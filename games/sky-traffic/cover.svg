@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".075"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <pattern id="grid" width="33" height="33" patternUnits="userSpaceOnUse"><path d="M33 0H0V33" stroke="#8aa5a2" stroke-width=".7" opacity=".24"/></pattern>
+ <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0v8" stroke="#b99383" stroke-width="1" opacity=".5"/></pattern>
+ <pattern id="grass" width="23" height="16" patternUnits="userSpaceOnUse"><path d="m4 11 2-4 1 3m11-6 2 2m-9 8 4-1" stroke="#8e9c7a" stroke-width=".8" opacity=".55"/></pattern>
+ <g id="plane"><path d="M0-21q4 0 4 11l1 5L24 7v4L4 6v13l6 5v3L0 23l-10 4v-3l6-5V6l-20 5V7L-5-5l1-5q0-11 4-11z" fill="#f6f1dc" stroke="#526c70" stroke-width="1.5"/><path d="m0-16 0 34m-2-29 4 0M-18 8l13-5M5 3l13 5" stroke="#7a9694" stroke-width=".7"/><path d="m-3-9 6 0" stroke="#788b8a" stroke-width="2"/></g>
+ <g id="tree"><path d="m0-13-6 11 3-1-7 9 20-1-6-8 3 1z" fill="#9bad8d" stroke="#6f846c" stroke-width="1"/><path d="M0-4v13" stroke="#7d846c"/></g>
+ <g id="boat"><path d="m-13-4 21 1 6 4-7 4-19-1z" fill="#f5edd7" stroke="#78969a"/><path d="m-5-2 8 1v4h-8z" fill="#bdcfca"/><path d="M-19-1h-12m12 5h-20" stroke="#b3c9c4"/></g>
+</defs>
+<path d="M0 0h660v400H0z" fill="#e4ebe3"/>
+<path d="M0 0h660v400H0z" fill="url(#grid)"/>
+<path d="M0 0h191q-37 18-43 37T99 63q-25 4-31 38T0 137z" fill="#cbd8bf" stroke="#9bad96" stroke-width="1.5"/>
+<path d="M0 0h191q-37 18-43 37T99 63q-25 4-31 38T0 137z" fill="url(#grass)"/>
+<path d="M0 145q71-19 79-52t39-22 42-36T211 0M0 154q78-16 86-50t39-25 43-38T226 0" stroke="#b3c9bc" stroke-width="1.3"/>
+<path d="M660 342q-38-5-53 16t-23 42h76z" fill="#d1dbc2" stroke="#9ead94"/>
+<path d="M660 332q-45-4-62 18t-27 50" stroke="#b4c5b4"/>
+<g opacity=".9"><use href="#tree" x="25" y="38"/><use href="#tree" x="50" y="28"/><use href="#tree" x="15" y="66"/><use href="#tree" x="77" y="22"/><use href="#tree" x="630" y="380"/><use href="#tree" x="648" y="365"/></g>
+<!-- Two airfield islands, a harbour and the small tower at the bay. -->
+<path d="M353 138q19-35 65-34l114 2 49 37 10 51-32 32-153-3-47-39z" fill="#c5d2b7" stroke="#95a58b" stroke-width="1.8"/>
+<path d="M347 135q22-38 70-37l118 2 52 39 12 57-37 37-158-4-50-42z" stroke="#b0c5b5" stroke-width="1.4"/>
+<path d="M353 138q19-35 65-34l114 2 49 37 10 51-32 32-153-3-47-39z" fill="url(#grass)"/>
+<path d="M351 288q18-35 58-36l131 6 30 24 3 48-36 24-153-9-29-30z" fill="#cbd7bb" stroke="#99a88c" stroke-width="1.7"/>
+<path d="M346 285q20-38 65-39l131 7 34 26 4 56-42 26-156-9-34-34z" stroke="#b6c7b5" stroke-width="1.2"/>
+<path d="M351 288q18-35 58-36l131 6 30 24 3 48-36 24-153-9-29-30z" fill="url(#grass)"/>
+<!-- Rough pencil edges, concrete strips and runway threshold bars. -->
+<path d="m378 142 158 1 0 27-158-1z" fill="#aeb4a2" stroke="#687b70" stroke-width="1.7"/>
+<path d="m380 145 154 1m-155 20 155 1" stroke="#e6e8d3" stroke-width=".9"/>
+<path d="M390 156h13m10 0h13m10 0h13m10 0h13m10 0h13m10 0h15" stroke="#f5f2d9" stroke-width="2"/>
+<g stroke="#f5f2d9" stroke-width="2"><path d="M384 148v16m5-16v16m139-16v16m-5-16v16"/></g>
+<path d="m378 286 153 2v24l-154-2z" fill="#b2b8a3" stroke="#6f7f6c" stroke-width="1.6"/>
+<path d="m384 289 142 2m-143 17 143 1" stroke="#e6e8d3"/><path d="m390 299 13 0m10 0h13m10 0h13m10 0h13m10 0h13m10 0h14" stroke="#f8f3dc" stroke-width="2"/>
+<g stroke="#f5f2d9" stroke-width="2"><path d="M384 291v14m5-14v14m135-13v14m-5-14v14"/></g>
+<g font-family="Georgia,serif" fill="#566e65" stroke="none" font-size="13"><text x="366" y="160">A</text><text x="365" y="303">B</text></g>
+<path d="M411 172v25h118v-22m-119 21 83 1M414 315v18h108v-18" stroke="#a5aa92" stroke-width="4"/>
+<g stroke="#89947f" stroke-width="1.2"><path d="M475 185h56v23h-56z" fill="#eee5c8"/><path d="m470 185 9-11 48 2 9 11z" fill="#b7bba0"/><path d="M483 191h7v8h-7zm13 0h7v8h-7zm14 0h7v8h-7z" fill="#bacbc2"/><path d="M480 321h50v19h-50z" fill="#e8e0c4"/><path d="m476 321 7-9 46 2 5 9z" fill="#b5bfa5"/><path d="M486 326h7v6h-7zm13 0h7v6h-7zm14 0h7v6h-7z" fill="#b4c9c2"/></g>
+<g stroke="#617b71" stroke-width="1.4"><path d="m553 122 8-1 2 34-14 1z" fill="#ede6cc"/><path d="m544 115 24-2 2 15-27 1z" fill="#c2d4cc"/><path d="m543 115 13-12 15 10z" fill="#99ae9d"/><path d="m557 104-1-15m-8 5 17-1"/><path d="m550 119 2 6m6-7v7m6-7-1 7" stroke-width=".8"/></g>
+<g stroke="#9c9276" stroke-width="1.2"><path d="M564 178v23m1-23 19 4-18 4z" fill="#d1a98d"/><path d="m570 179-1 5m7-3-1 3"/><path d="m548 332 18 16 21-1m-21 5 1-10m-2-136 22 12 18-2m-19 5v-7" stroke-width="2"/></g>
+<use href="#tree" x="402" y="123"/><use href="#tree" x="424" y="120"/><use href="#tree" x="386" y="198"/><use href="#tree" x="406" y="210"/><use href="#tree" x="391" y="274"/><use href="#tree" x="411" y="271"/>
+<!-- Airspace closures are a hatched disk with a tethered weather balloon. -->
+<circle cx="285" cy="275" r="45" fill="#e4d9c8" opacity=".8"/><circle cx="285" cy="275" r="45" fill="url(#hatch)" stroke="#ac8b79" stroke-width="1.5" stroke-dasharray="5 5"/>
+<path d="M285 245q-15 2-14 16c1 9 11 17 14 20 3-4 14-13 14-21q0-15-14-15z" fill="#dfc1a6" stroke="#9d8c77" stroke-width="1.4"/><path d="M285 246q-7 16 0 34m0-34q7 16 0 34m-4 1 8 0-1 6h-6zm4 7q-10 17-3 26" stroke="#a28e76" stroke-width=".9"/>
+<!-- The pencil routes describe a clear live conflict to the left of the airport. -->
+<path d="M93 203q-22-50 20-69t77 33q19 35-21 52-32 11-45-12" stroke="#8aaca4" stroke-width="1.2" stroke-dasharray="4 5"/>
+<path d="M116 195q59 14 92-9 47-34 95-31l71 1" stroke="#547e73" stroke-width="2.3" stroke-dasharray="6 4"/>
+<path d="M127 200q69 31 105 14 30-12 60-7" stroke="#a0a794" stroke-width="1.3" stroke-dasharray="3 6"/>
+<path d="M212 60q-31 32-19 75l21 50" stroke="#aa7b64" stroke-width="1.7" stroke-dasharray="4 5"/>
+<path d="M222 191q38 16 94 12l51-1" stroke="#aa7b64" stroke-width="1.4" stroke-dasharray="4 5"/>
+<path d="M447 300q-55 1-93 37t-71 36" stroke="#6b8c80" stroke-width="1.6" stroke-dasharray="6 5"/>
+<g fill="#edf0df" stroke="#719489" stroke-width="1.5"><circle cx="224" cy="173" r="4"/><circle cx="301" cy="156" r="4"/><circle cx="362" cy="156" r="4"/></g>
+<circle cx="155" cy="191" r="30" stroke="#7b9b8a" stroke-width="1.2"/><circle cx="155" cy="191" r="34" stroke="#9db7a6" stroke-width=".8" stroke-dasharray="2 7"/>
+<use href="#plane" transform="translate(155 191) rotate(72)"/>
+<use href="#plane" transform="translate(198 105) rotate(159) scale(.8)"/>
+<use href="#plane" transform="translate(435 299) rotate(-90) scale(.68)"/>
+<path d="m182 155 20-27" stroke="#b67b64" stroke-width="1.5" stroke-dasharray="3 4"/>
+<path d="m214 127 11 20h-23z" fill="#eed3af" stroke="#a57a5e" stroke-width="1.4"/><path d="M214 134v6m0 3v.3" stroke="#8c654e" stroke-width="1.8"/>
+<g font-family="monospace" font-size="11" fill="#4e7169"><rect x="108" y="225" width="48" height="20" rx="4" fill="#fff9e6" stroke="#9cac91"/><text x="116" y="239">C 07</text><rect x="220" y="80" width="47" height="20" rx="4" fill="#fff9e6" stroke="#a7ad97"/><text x="228" y="94">C 09</text></g>
+<g stroke="#a3beb8" stroke-width="1" opacity=".8"><path d="m46 302 37 1m-18 5 29-1m96 52 22 1m-10 5h27M320 49l25-2m-17 7 38-1M577 61l32-1m-16 6 20-1m-20 203 25-1m-13 5h27M23 189l25-2"/></g>
+<use href="#boat" transform="translate(336 223) rotate(-20) scale(.8)"/><use href="#boat" transform="translate(580 243) rotate(170)"/><use href="#boat" transform="translate(96 333) rotate(20) scale(.7)"/>
+<!-- A clipped controller's paper strip, compass and a wooden pencil. -->
+<g transform="translate(38 349) rotate(-8)"><path d="M0 0h140v32H0z" fill="#f4edda" stroke="#b5ad96"/><path d="M12 9h34m-34 7h54m-54 7h30m40-14h47m-47 7h47m-47 7h22" stroke="#aaa98f" stroke-width="1.2"/><path d="M72 3v26" stroke="#d0c8af"/><path d="M131-4v15q-5 7-8 0V0q3-6 6 0v10" stroke="#8e9d92" stroke-width="1.6"/></g>
+<g transform="translate(563 48)" stroke="#839e92"><circle r="20" stroke-width=".8"/><path d="M0-28v56M-28 0h56" stroke-width=".7"/><path d="M0-17 5 0 0 15-5 0z" fill="#c3d0b9"/><path d="M0-17 5 0H0z" fill="#7a9587"/></g>
+<g transform="translate(600 106) rotate(16)"><path d="M0 0h8v115l-4 16-4-16z" fill="#d6b77e" stroke="#9b8a6d" stroke-width="1.3"/><path d="M4 1v112m-4 2 8 0" stroke="#ad996b"/><path d="m0 115 4 16 4-16z" fill="#e7d4ad"/><path d="m2.5 125 1.5 6 1.5-6z" fill="#59695d"/><path d="M0 0v-9q4-6 8 0v9z" fill="#bb9690"/><path d="M0 0h8v6H0z" fill="#c9c9b3"/></g>
+<path d="M8 8h644v384H8z" stroke="#a8b6a1" stroke-width="1"/>
+<path d="M0 0h660v400H0z" fill="#efe8d6" opacity=".18" filter="url(#paper)"/>
+</svg>

@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const base=__dirname,root=path.resolve(base,'../..'),plan=require('./plan.json');
+const focus={
+ 'ink-poker':['Independent five-card rank enumeration and ace-low/high straights','Preview/effect ordering and score identity','Deck/discard/hand card conservation and duplicate IDs','Shop charges, upgrades, phase gates and all 24 challenges','Save validation and deterministic RNG continuation'],
+ 'paper-spire':['Energy legality and draw/discard/exhaust conservation','Status timing, block lifetime and advertised enemy intents','No duplicate reward, shop, camp or event transactions','Three acts with seven route nodes and a boss each','Corrupted saves and deterministic resumed battles'],
+ 'backpack-frontier':['Rotated footprints, overlap/bounds and neighbor/star bonuses','Stamina and cooldowns truly affect combat','Buy/sell/reroll/lock accounting and six craft recipes','Idempotent crafting and deterministic bounded combat including ties','All 16 rounds and restored layouts/inventories'],
+ 'charm-reels':['Symbol probability pools, held reels and reroll costs','Ordered triggers and effects applied exactly once','Quota decisions on the last spin and terminal-state guards','Twelve stages can be completed without direct score mutation','Corrupted saves and the same RNG after restoring'],
+ 'peg-expedition':['Fixed-step simulation, peg hit/refresh lifetime and crit rules','Physics termination without hidden autoplay or fake wins','Enemy turns only after shot resolution and correct target order','Three acts, routes/rewards/upgrades and bosses reachable','Save validation and deterministic orb/RNG continuation'],
+ 'ricochet-delvers':['Swept collision/ricochet and real-time enemy pressure','Pierce/explosion/freeze effects and fusion inventory conservation','Four chapters, five waves plus boss each through legal actions','Pause/hidden-tab behavior and fixed-step frame-rate invariance','Save validation with active entities and timers'],
+ 'salvage-shift':['Reachable generated maps and enough recoverable quota value','Weight/inertia/collision damage are real, bounded and reproducible','No repeated pickup, delivery or credit for one object','Patrol/noise decisions, exit/failure and all five shifts','Pause, checkpoint and corrupted-state restoration'],
+ 'summit-journal':['Geometric reach and all twenty route sections','Weight/stamina/rest, anchor/rope and fall consequences','No free teleport/duplicate supplies or unbounded recovery exploit','Camp checkpoints and final summit reachable without state mutation','Restoration consistency, invalid hold IDs and corrupted inventory'],
+ 'room-drafts':['Rotated doors and mutual neighbor connections','Draft feasibility and resource charges for every transition','Three chapter objectives and cross-room puzzle evidence','No repeated room-resource collection and persistent notebook clues','Goal reachability and malformed/contradictory saved maps'],
+ 'corridor-anomalies':['All 32 anomalies produce real visible scene changes','No-anomaly scenes match baseline and answer uses the displayed state','Streak reset, chapter unlock and four-chapter completion','Collection/inspection cannot expose the current answer prematurely','Saved scene/RNG consistency and corrupt answer/state rejection']
+};
+const file=path.join(base,'rule-review-a.json');
+let report=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{scope:'Independent rules review of trending games 1–10; game sources are read-only.',status:'waiting-for-deliveries',findings:[],validations:[],reviews:{}};
+report.updatedAt=new Date().toISOString();
+report.deliveries=plan.games.slice(0,10).map(game=>{
+ const dir=path.join(root,'games',game.slug),deliveryPath=path.join(dir,'delivery.json');
+ let delivery=null,parseError=null;try{if(fs.existsSync(deliveryPath))delivery=JSON.parse(fs.readFileSync(deliveryPath,'utf8'));}catch(error){parseError=error.message;}
+ const files=fs.existsSync(dir)?fs.readdirSync(dir).filter(name=>/\.(?:c?js|json|html)$/.test(name)&&fs.statSync(path.join(dir,name)).isFile()).map(name=>{const data=fs.readFileSync(path.join(dir,name));return {name,bytes:data.length,sha256:crypto.createHash('sha256').update(data).digest('hex')};}):[];
+ return {number:game.number,slug:game.slug,exists:fs.existsSync(dir),deliveryStatus:delivery?.status??'not-delivered',deliveryComplete:delivery?.status==='complete',parseError,files,focus:focus[game.slug]};
+});
+const ready=report.deliveries.filter(d=>d.deliveryComplete).map(d=>d.slug);
+fs.writeFileSync(file,JSON.stringify(report,null,2));
+const md=['# 独立规则审查 A：第 1–10 款','',`更新：${report.updatedAt}`,'','只有 delivery.json 的 status 为 complete 后，才对冻结快照作最终结论；未交付项目不计通过。','', '| 游戏 | 作者交付 | 独立审查 |','| --- | --- | --- |',...report.deliveries.map(d=>`| ${d.slug} | ${d.deliveryStatus} | ${report.reviews[d.slug]?.status||'待交付'} |`),'','## 审查重点','',...report.deliveries.flatMap(d=>[`### ${d.number}. ${d.slug}`,'',...d.focus.map(f=>'- '+f),'']),'## 已确认缺陷与修复状态','',...(report.findings.length?report.findings.flatMap(f=>[`### ${f.id} · ${f.severity} · ${f.slug} · ${f.status}`,'',f.title,'',`位置：${f.source}`,'',f.impact,'',...(f.reproduction||[]).map((step,i)=>`${i+1}. \`${step}\``),'',f.qualification||'',f.suggestion||'',f.resolution?`复验：${JSON.stringify(f.resolution)}`:'','']):['当前已审查项目没有已确认的严重规则缺陷；待交付项目没有最终结论。'])];
+fs.writeFileSync(path.join(base,'rule-review-a.md'),md.join('\n')+'\n');
+console.log(JSON.stringify({ready,awaiting:report.deliveries.filter(d=>!d.deliveryComplete).map(d=>({slug:d.slug,status:d.deliveryStatus,files:d.files.length}))},null,2));

@@ -1,0 +1,29 @@
+{
+  "slug": "salvage-shift",
+  "revision": "f94dc1f0077d",
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "field": "type",
+      "injected": -1,
+      "restoredWithUnknownFieldIgnored": true,
+      "actualDefinition": 2
+    },
+    {
+      "field": "weight",
+      "injected": -100,
+      "restoredWithUnknownFieldIgnored": true,
+      "actualDefinition": 4,
+      "outcome": 4
+    },
+    {
+      "field": "value",
+      "injected": 1000000000,
+      "restoredWithUnknownFieldIgnored": true,
+      "actualDefinition": 145,
+      "outcome": 145
+    }
+  ],
+  "nestedRuntimeFieldsIgnored": 7,
+  "legacySaveAnd120ContinuationStepsIdentical": true
+}

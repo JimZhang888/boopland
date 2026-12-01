@@ -1,0 +1,40 @@
+{
+  "slug": "rescue-dispatch",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/rescue-dispatch/engine.test.cjs games/rescue-dispatch/content.test.cjs",
+    "passed": 18,
+    "failed": 0,
+    "seededCampaignsCompleted": 32,
+    "riskySeedRoundTrips": 100
+  },
+  "browserVerified": true,
+  "browserTests": {
+    "command": "node games/rescue-dispatch/browser-check.cjs",
+    "browser": "Chrome via existing Playwright runtime",
+    "protocols": ["file://", "http://127.0.0.1 nested path"],
+    "viewports": ["320x568", "568x320", "1280x720", "768x1024"],
+    "layoutLanguages": ["zh-CN", "de"],
+    "runtimeLocales": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "initialHelpAndStartedStates": true,
+    "fullTeamAndVictoryLayouts": true,
+    "touchTapVerified": true,
+    "lossUiVerified": true,
+    "saveReloadVerified": true,
+    "corruptSaveFallbackVerified": true,
+    "storageDeniedVerified": true,
+    "fullCampaignUiActions": 214,
+    "fullCampaignSuccessfulCalls": 47,
+    "fullCampaignTotalCalls": 48,
+    "fullCampaignFinalTrust": 100,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "resourceFailures": 0
+  },
+  "knownIssues": [
+    "未进行实体手机硬件测试；移动端实测使用真实 Chrome 的指定视口与触控输入模拟。"
+  ],
+  "summary": "已完成原创街区志愿救援单机游戏：8 天 48 个任务、6 名队员、可见技能与成功率、互斥派遣和返程、疲劳恢复、招募训练、基地升级、三项前置准备与最终协同、完整胜负重开、种子化存档与损坏回退、八语言界面、原创 cover.svg 和街区地图。仅修改 games/rescue-dispatch/，已提供 catalog-entry.json 与 README.md，未改公共清单、未提交 Git、未部署或安装项目依赖。",
+  "durationDesignTargetMinutes": [20, 40],
+  "humanPlaytimeMeasured": false
+}

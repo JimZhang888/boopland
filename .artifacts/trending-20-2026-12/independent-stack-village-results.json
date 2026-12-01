@@ -1,0 +1,98 @@
+{
+  "slug": "stack-village",
+  "framework": "independent instance/recipe ledger around legal-action campaign",
+  "source": {
+    "capturedAt": "2026-12-01T15:23:59.290Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\stack-village",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\stack-village",
+    "sha256": {
+      "app.js": "caad785858a43912d1b67fc39b4ecc1bbb67b1be96fccc29a4cd1adbf42a122b",
+      "art.js": "62b2c6918394d68453e7acc70a42cebf5da4bcf447411349a85a0d3450431c99",
+      "browser.test.cjs": "4c88e475e7c94a5f0b50177df8cbb6fc52940c4a97e73d8cfa355fc25a4bd03b",
+      "campaign-solver.cjs": "e49f47a55b353bb1279fa10a895ad22d31158fc056de87bb85037ebcb1c454b6",
+      "catalog-entry.json": "14d65229357b1ce45212b3a37bf963faac400e95a58c30a3fa98c7feb035fe87",
+      "delivery.json": "92af6ed132bffcda6d0522cad8575c32f2ead6e1c7c72017306df092f0d66771",
+      "engine.js": "00a4168082628a242e38064a64a11cf15d3bfa90060bd09a69bb072eccf37fa5",
+      "engine.test.cjs": "42dbf9bb03abdcb1b463020232189577f6b510d3588b210febc1f45790ac66e2",
+      "fixtures/README.md": "8dad70d70f54770efaf74bcaf0a789e94147623221e1c95091051b319eac4f07",
+      "fixtures/stack-village-4.json": "50b492d9f5c87c9c8ec81f81c9500a99fe09c35b38eca16ea88f2a9f66ed2567",
+      "fixtures/stack-village-5.json": "1a73eb42e19a562aded3973818bc28eec470288675f673eb491f817749893b2b",
+      "i18n.js": "1e7d1280abcd6d132294f5f133683da17ef48181e65132c2ef1e9b362063fffb",
+      "index.html": "af7da0d9992d0dde23433377e7e62c219eeb6cf37ef70e58ed3400b221f760c3",
+      "README.md": "c2b9db91c11cfdab441ed096d31f0da94ea9e4a1084385324dc925877b91c7aa"
+    }
+  },
+  "checks": 226603,
+  "recipes": [
+    "forage",
+    "logging",
+    "quarrying",
+    "fishing",
+    "explore",
+    "mining",
+    "expedition",
+    "workbench",
+    "planks",
+    "rope",
+    "garden",
+    "grow",
+    "mill",
+    "flour",
+    "oven",
+    "bread",
+    "stew",
+    "bricks",
+    "charcoal",
+    "smelter",
+    "iron",
+    "hut",
+    "recruit",
+    "spear",
+    "train",
+    "bow",
+    "ranger",
+    "palisade",
+    "tower",
+    "bandages",
+    "heal",
+    "lens",
+    "beacon"
+  ],
+  "runs": [
+    {
+      "seed": 1,
+      "steps": 1440,
+      "actions": 184,
+      "day": 12,
+      "people": 4,
+      "quests": 12,
+      "fed": 12
+    },
+    {
+      "seed": 17,
+      "steps": 1440,
+      "actions": 184,
+      "day": 12,
+      "people": 4,
+      "quests": 12,
+      "fed": 12
+    },
+    {
+      "seed": 20261201,
+      "steps": 1440,
+      "actions": 184,
+      "day": 12,
+      "people": 4,
+      "quests": 12,
+      "fed": 12
+    }
+  ],
+  "ticks": 4320,
+  "resourceLedgerTicks": 4194,
+  "claims": [
+    "All 33 recipes get synthetic exact-input boundary fixtures via public stack moves and timing; these resource fixtures are not counted as campaign proof.",
+    "Three full campaigns use author-supplied source-audited planner calling move/cancel/repeat/pause/tick only. Independent instance, input/output, meal and save assertions monitor the actual actions; no cards/day/win injected in full runs."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

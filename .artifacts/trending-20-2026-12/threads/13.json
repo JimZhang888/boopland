@@ -1,0 +1,14 @@
+{
+  "number": 13,
+  "slug": "stack-village",
+  "title": "卡片聚落",
+  "category": "策略",
+  "minutes": "25–45",
+  "inspiration": "Stacklands",
+  "source": "https://store.steampowered.com/app/1948280/",
+  "brief": "拖叠人物/资源/设施卡进行劳动与配方生产；至少 35 种卡和 20 个配方，口粮/人口/探索/敌袭、12 天主线及后续自由模式。可暂停、快进、点击选卡再点目标作为触屏替代，配方簿、存档。",
+  "difference": "叠卡组合是操作语言；不是设施按钮农场或按城市回合发展。",
+  "tests": "配方输入输出守恒、同卡不可双重占用、计时/暂停、口粮结算、战斗/胜负、非法叠放与存档",
+  "threadId": "01a23214-4fd3-77d3-8cc5-51780b3c5947",
+  "hostId": "local"
+}

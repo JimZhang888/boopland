@@ -1,0 +1,14 @@
+{
+  "number": 18,
+  "slug": "relic-cabinet",
+  "title": "奇物鉴定室",
+  "category": "解谜",
+  "minutes": "20–40",
+  "inspiration": "Strange Antiquities",
+  "source": "https://store.steampowered.com/app/2885870/",
+  "brief": "原创奇物店鉴定：放大镜/重量/光照等检查揭示属性，翻查图鉴并匹配来客需求；至少 30 件外观独特奇物、24 个案件/6 天、交叉线索与结局。可做笔记、错误有解释、分级提示和存档。",
+  "difference": "核心是工具观察+图鉴推理，区别拍卖出价和纯证词；每题必须有充分可见证据。",
+  "tests": "每案正确候选唯一或多解合法、工具属性一致、提示不与解冲突、错误/回退和进展、案件全解验证",
+  "threadId": "01a23214-7f55-76e3-b84b-a8ea6ac41be8",
+  "hostId": "local"
+}

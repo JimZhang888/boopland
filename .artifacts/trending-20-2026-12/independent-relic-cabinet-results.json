@@ -1,0 +1,3480 @@
+{
+  "slug": "relic-cabinet",
+  "source": {
+    "capturedAt": "2026-12-01T15:11:20.998Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\relic-cabinet",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\relic-cabinet",
+    "sha256": {
+      "app.js": "d6559f08a96ce921ab5e150c6c37348b2a85b9152c7aaba943855ecdeab6e957",
+      "art.js": "911bee9eae3d64f946e9c99ec64cd218ae1d987960870b855fff596867dee6cb",
+      "browser.test.cjs": "d91c2bd5a32ba54080d14f80071fa12a5d72a7f8289b7c0886b123cc37b084bd",
+      "catalog-entry.json": "40b47446a7df45102783d88d25df848fd14127d674e2dfb5afc776a374a6bb9a",
+      "data.js": "00bdbb5c0493a37c6e4e5c2dd440a2ea715cfafe99ebb8885ba68aaafe2d862f",
+      "delivery.json": "e190bfa5bd8a111df936737f395c895414d090eea75760ec06aa100ce576e80f",
+      "engine.js": "5fa3122b3d4561a0c6bc2e19f5af7af823dfd20aa5336c13f64e995b0fb600da",
+      "engine.test.cjs": "9363d94037b306248ef2c2c10183c52b57340c40f6a94d97000a864f3b2faca3",
+      "index.html": "bf40a957e14539374741c16bdd36f17a1e2ba24669b4652bdfce2a30f016b85e",
+      "locales.js": "f2e5a0f08d1e7bb2bcb020ba151825872b3e1f478da4312e890d967dcbff31dd",
+      "README.md": "cf7fd8f48f8ef447afdccf94b829fd43067bb6b89dd3cf8cf2caf3bb6c9c78fb"
+    }
+  },
+  "framework": "independent assertion script",
+  "checks": 317,
+  "cases": [
+    {
+      "caseIndex": 0,
+      "day": 1,
+      "candidates": [
+        0
+      ],
+      "actualRecord": {
+        "case": 0,
+        "item": 0
+      }
+    },
+    {
+      "caseIndex": 1,
+      "day": 1,
+      "candidates": [
+        5
+      ],
+      "actualRecord": {
+        "case": 1,
+        "item": 5
+      }
+    },
+    {
+      "caseIndex": 2,
+      "day": 1,
+      "candidates": [
+        10
+      ],
+      "actualRecord": {
+        "case": 2,
+        "item": 10
+      }
+    },
+    {
+      "caseIndex": 3,
+      "day": 1,
+      "candidates": [
+        15
+      ],
+      "actualRecord": {
+        "case": 3,
+        "item": 15
+      }
+    },
+    {
+      "caseIndex": 4,
+      "day": 2,
+      "candidates": [
+        20
+      ],
+      "actualRecord": {
+        "case": 4,
+        "item": 20
+      }
+    },
+    {
+      "caseIndex": 5,
+      "day": 2,
+      "candidates": [
+        25
+      ],
+      "actualRecord": {
+        "case": 5,
+        "item": 25
+      }
+    },
+    {
+      "caseIndex": 6,
+      "day": 2,
+      "candidates": [
+        1
+      ],
+      "actualRecord": {
+        "case": 6,
+        "item": 1
+      }
+    },
+    {
+      "caseIndex": 7,
+      "day": 2,
+      "candidates": [
+        6
+      ],
+      "actualRecord": {
+        "case": 7,
+        "item": 6
+      }
+    },
+    {
+      "caseIndex": 8,
+      "day": 3,
+      "candidates": [
+        11
+      ],
+      "actualRecord": {
+        "case": 8,
+        "item": 11
+      }
+    },
+    {
+      "caseIndex": 9,
+      "day": 3,
+      "candidates": [
+        16
+      ],
+      "actualRecord": {
+        "case": 9,
+        "item": 16
+      }
+    },
+    {
+      "caseIndex": 10,
+      "day": 3,
+      "candidates": [
+        21
+      ],
+      "actualRecord": {
+        "case": 10,
+        "item": 21
+      }
+    },
+    {
+      "caseIndex": 11,
+      "day": 3,
+      "candidates": [
+        26
+      ],
+      "actualRecord": {
+        "case": 11,
+        "item": 26
+      }
+    },
+    {
+      "caseIndex": 12,
+      "day": 4,
+      "candidates": [
+        2
+      ],
+      "actualRecord": {
+        "case": 12,
+        "item": 2
+      }
+    },
+    {
+      "caseIndex": 13,
+      "day": 4,
+      "candidates": [
+        7
+      ],
+      "actualRecord": {
+        "case": 13,
+        "item": 7
+      }
+    },
+    {
+      "caseIndex": 14,
+      "day": 4,
+      "candidates": [
+        12
+      ],
+      "actualRecord": {
+        "case": 14,
+        "item": 12
+      }
+    },
+    {
+      "caseIndex": 15,
+      "day": 4,
+      "candidates": [
+        17
+      ],
+      "actualRecord": {
+        "case": 15,
+        "item": 17
+      }
+    },
+    {
+      "caseIndex": 16,
+      "day": 5,
+      "candidates": [
+        22
+      ],
+      "actualRecord": {
+        "case": 16,
+        "item": 22
+      }
+    },
+    {
+      "caseIndex": 17,
+      "day": 5,
+      "candidates": [
+        27
+      ],
+      "actualRecord": {
+        "case": 17,
+        "item": 27
+      }
+    },
+    {
+      "caseIndex": 18,
+      "day": 5,
+      "candidates": [
+        3
+      ],
+      "actualRecord": {
+        "case": 18,
+        "item": 3
+      }
+    },
+    {
+      "caseIndex": 19,
+      "day": 5,
+      "candidates": [
+        8
+      ],
+      "actualRecord": {
+        "case": 19,
+        "item": 8
+      }
+    },
+    {
+      "caseIndex": 20,
+      "day": 6,
+      "candidates": [
+        13
+      ],
+      "actualRecord": {
+        "case": 20,
+        "item": 13
+      }
+    },
+    {
+      "caseIndex": 21,
+      "day": 6,
+      "candidates": [
+        18
+      ],
+      "actualRecord": {
+        "case": 21,
+        "item": 18
+      }
+    },
+    {
+      "caseIndex": 22,
+      "day": 6,
+      "candidates": [
+        23
+      ],
+      "actualRecord": {
+        "case": 22,
+        "item": 23
+      }
+    },
+    {
+      "caseIndex": 23,
+      "day": 6,
+      "candidates": [
+        28
+      ],
+      "actualRecord": {
+        "case": 23,
+        "item": 28
+      }
+    }
+  ],
+  "findings": [],
+  "claims": [
+    "Independent matching uses published request predicates, tool-revealable item properties and prior legal records; no author solution function or target-answer list. Entire campaign uses inspect/identify/submit/next/finish actions."
+  ],
+  "actions": [
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 0,
+      "identity": 0
+    },
+    {
+      "type": "submit",
+      "item": 0
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 5,
+      "identity": 5
+    },
+    {
+      "type": "submit",
+      "item": 5
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 10,
+      "identity": 10
+    },
+    {
+      "type": "submit",
+      "item": 10
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 15,
+      "identity": 15
+    },
+    {
+      "type": "submit",
+      "item": 15
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 20,
+      "identity": 20
+    },
+    {
+      "type": "submit",
+      "item": 20
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 25,
+      "identity": 25
+    },
+    {
+      "type": "submit",
+      "item": 25
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 1,
+      "identity": 1
+    },
+    {
+      "type": "submit",
+      "item": 1
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 6,
+      "identity": 6
+    },
+    {
+      "type": "submit",
+      "item": 6
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 11,
+      "identity": 11
+    },
+    {
+      "type": "submit",
+      "item": 11
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 16,
+      "identity": 16
+    },
+    {
+      "type": "submit",
+      "item": 16
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 21,
+      "identity": 21
+    },
+    {
+      "type": "submit",
+      "item": 21
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 26,
+      "identity": 26
+    },
+    {
+      "type": "submit",
+      "item": 26
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 2,
+      "identity": 2
+    },
+    {
+      "type": "submit",
+      "item": 2
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 7,
+      "identity": 7
+    },
+    {
+      "type": "submit",
+      "item": 7
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 12,
+      "identity": 12
+    },
+    {
+      "type": "submit",
+      "item": 12
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 17,
+      "identity": 17
+    },
+    {
+      "type": "submit",
+      "item": 17
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 22,
+      "identity": 22
+    },
+    {
+      "type": "submit",
+      "item": 22
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 27,
+      "identity": 27
+    },
+    {
+      "type": "submit",
+      "item": 27
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 1,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 2,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 4,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 3,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 3,
+      "identity": 3
+    },
+    {
+      "type": "submit",
+      "item": 3
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 6,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 5,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 9,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 8,
+      "identity": 8
+    },
+    {
+      "type": "submit",
+      "item": 8
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 8,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 11,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 14,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 13,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 12,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 10,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 13,
+      "identity": 13
+    },
+    {
+      "type": "submit",
+      "item": 13
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 19,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 16,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 18,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 0,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 17,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 18,
+      "identity": 18
+    },
+    {
+      "type": "submit",
+      "item": 18
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 21,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 24,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 20,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 23,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 22,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 7,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 23,
+      "identity": 23
+    },
+    {
+      "type": "submit",
+      "item": 23
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 25,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 27,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 28,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 29,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 26,
+      "tool": "fork"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lens"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "scale"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "lamp"
+    },
+    {
+      "type": "inspect",
+      "item": 15,
+      "tool": "fork"
+    },
+    {
+      "type": "identify",
+      "item": 28,
+      "identity": 28
+    },
+    {
+      "type": "submit",
+      "item": 28
+    },
+    {
+      "type": "next"
+    },
+    {
+      "type": "finish",
+      "choice": "harbor"
+    }
+  ],
+  "archiveReidentification": {
+    "caseIndex": 6,
+    "action": {
+      "type": "identify",
+      "item": 0,
+      "identity": 3
+    },
+    "acceptedIdentity": 3,
+    "recovered": false,
+    "restoredIndex": 6
+  },
+  "changedDuringReview": [],
+  "status": "passed"
+}

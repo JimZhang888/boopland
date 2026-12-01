@@ -1,0 +1,291 @@
+{
+  "checkedAt": "2026-12-01T15:37:04.263Z",
+  "activeSlug": null,
+  "watching": true,
+  "completedDeliveries": 20,
+  "total": 20,
+  "states": [
+    {
+      "slug": "ink-poker",
+      "title": "墨牌工坊",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "paper-spire",
+      "title": "纸塔牌途",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "backpack-frontier",
+      "title": "背包远征",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "charm-reels",
+      "title": "符号奇匣",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "peg-expedition",
+      "title": "钉阵旅人",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "ricochet-delvers",
+      "title": "弹球小堡",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "salvage-shift",
+      "title": "夜班回收队",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "summit-journal",
+      "title": "攀峰手记",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "room-drafts",
+      "title": "移门庄园",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "corridor-anomalies",
+      "title": "异样回廊",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "title": "夜访登记簿",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "title": "街区调度局",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "title": "卡片聚落",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "title": "云港指挥台",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "title": "街角卡牌店",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "title": "地底手记",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "title": "纸兽家谱",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "title": "奇物鉴定室",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "title": "爆米花小径",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "title": "邻座小心愿",
+      "entry": true,
+      "deliveryStatus": "complete",
+      "eligible": true,
+      "error": null
+    }
+  ],
+  "audited": [
+    {
+      "slug": "ricochet-delvers",
+      "finishedAt": "2026-12-01T15:13:44.009Z",
+      "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "corridor-anomalies",
+      "finishedAt": "2026-12-01T15:14:22.552Z",
+      "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "rescue-dispatch",
+      "finishedAt": "2026-12-01T15:14:55.460Z",
+      "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "finishedAt": "2026-12-01T15:15:21.754Z",
+      "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "relic-cabinet",
+      "finishedAt": "2026-12-01T15:15:51.663Z",
+      "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "paper-blast-path",
+      "finishedAt": "2026-12-01T15:16:08.330Z",
+      "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "seat-harmony",
+      "finishedAt": "2026-12-01T15:16:22.602Z",
+      "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "charm-reels",
+      "finishedAt": "2026-12-01T15:17:33.505Z",
+      "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "card-shop-notebook",
+      "finishedAt": "2026-12-01T15:19:02.115Z",
+      "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "backpack-frontier",
+      "finishedAt": "2026-12-01T15:20:07.987Z",
+      "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "night-guestbook",
+      "finishedAt": "2026-12-01T15:21:53.256Z",
+      "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "sky-traffic",
+      "finishedAt": "2026-12-01T15:23:27.034Z",
+      "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+      "reviewCandidates": 6
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "finishedAt": "2026-12-01T15:23:40.537Z",
+      "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "summit-journal",
+      "finishedAt": "2026-12-01T15:24:16.412Z",
+      "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "stack-village",
+      "finishedAt": "2026-12-01T15:25:55.466Z",
+      "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "ink-poker",
+      "finishedAt": "2026-12-01T15:26:11.136Z",
+      "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "room-drafts",
+      "finishedAt": "2026-12-01T15:27:12.524Z",
+      "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "paper-spire",
+      "finishedAt": "2026-12-01T15:28:35.442Z",
+      "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "salvage-shift",
+      "finishedAt": "2026-12-01T15:32:12.261Z",
+      "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d",
+      "reviewCandidates": 0
+    },
+    {
+      "slug": "peg-expedition",
+      "finishedAt": "2026-12-01T15:37:02.103Z",
+      "sourceFingerprint": "606d0cf942130d461bb3ed6e8810a0a84eea14641613c82ca24bc3708ef7b051",
+      "reviewCandidates": 0
+    }
+  ]
+}

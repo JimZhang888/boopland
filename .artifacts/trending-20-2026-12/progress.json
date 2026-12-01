@@ -1,0 +1,474 @@
+{
+  "checkedAt": "2026-12-01T15:33:11.315Z",
+  "counts": {
+    "starting": 0,
+    "implementing": 0,
+    "complete": 20
+  },
+  "games": [
+    {
+      "number": 1,
+      "slug": "ink-poker",
+      "title": "墨牌工坊",
+      "status": "complete",
+      "files": 15,
+      "tests": {
+        "command": "node --test games/ink-poker/engine.test.cjs games/ink-poker/browser.test.cjs",
+        "passed": 49,
+        "failed": 0,
+        "engineTests": 30,
+        "browserTests": 19,
+        "corruptionAndCompatibilityRegressions": 13,
+        "legacySaveFixture": "fixtures/shop-v1.json",
+        "legacySaveVersionPreserved": 1,
+        "enumeratedPokerHands": 2598960,
+        "completeSimulationSeeds": [
+          "PAPER",
+          "INK",
+          "WORKSHOP",
+          "2026"
+        ],
+        "realUICampaign": {
+          "seed": "PAPER",
+          "locale": "de",
+          "viewport": "320x568",
+          "trialsCleared": 24
+        }
+      },
+      "knownIssues": [
+        "未进行真实手机、Safari 或 Firefox 实测；移动端验证使用 Chrome 视口与触摸模拟。"
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "paper-spire",
+      "title": "纸塔牌途",
+      "status": "complete",
+      "files": 14,
+      "tests": {
+        "command": "node --test games/paper-spire/engine.test.cjs games/paper-spire/browser.test.cjs",
+        "passed": 31,
+        "failed": 0,
+        "enginePassed": 23,
+        "browserPassed": 8,
+        "completeRunSeeds": [
+          "PAPER",
+          "CLOUD",
+          "FOLD",
+          "MAP",
+          "THREAD",
+          "INK",
+          "LANTERN",
+          "BOOK",
+          "PAGES",
+          "RIBBON",
+          "SPIRE",
+          "WAX"
+        ],
+        "browserFullRun": {
+          "seed": "PAPER",
+          "language": "de",
+          "viewport": "568x320",
+          "actions": 273,
+          "bosses": 3,
+          "nodes": 24
+        },
+        "viewports": [
+          "320x568",
+          "568x320",
+          "1280x720",
+          "768x1024",
+          "1024x768"
+        ],
+        "layoutLanguages": [
+          "zh-CN",
+          "de"
+        ],
+        "localeCoverage": [
+          "zh-CN",
+          "en",
+          "ja",
+          "ko",
+          "fr",
+          "de",
+          "es",
+          "pt-BR"
+        ],
+        "protocols": [
+          "file:",
+          "http:"
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "corruptionRegression": {
+          "prototypeKeysRejected": true,
+          "nestedArrayIdsRejected": true,
+          "locations": [
+            "deck",
+            "reward.cards",
+            "shop.cards",
+            "relics",
+            "enemy",
+            "route",
+            "phase"
+          ],
+          "invalidPlayLeavesStateUnchanged": true,
+          "browserRecoveryCases": 15,
+          "legacySaveVersion": 1,
+          "legacyFixture": "fixtures/legacy-v1-save.json",
+          "legacyNextActionChecksumPreserved": true
+        }
+      },
+      "knownIssues": [
+        "未在实体 iOS/Android 设备或非 Chromium 浏览器实测；移动端使用 Chrome 触摸视口模拟。"
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "backpack-frontier",
+      "title": "背包远征",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/backpack-frontier/engine.test.cjs",
+        "passed": 33,
+        "failed": 0
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 4,
+      "slug": "charm-reels",
+      "title": "符号奇匣",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/charm-reels/engine.test.cjs games/charm-reels/browser.test.cjs",
+        "passed": 26,
+        "failed": 0,
+        "engineTests": 20,
+        "browserTests": 6,
+        "fullRunSimulation": {
+          "seeds": 24,
+          "wins": 24,
+          "chaptersPerRun": 12
+        },
+        "realBrowserFullRun": true,
+        "saveSemanticRegressions": {
+          "engineTests": 3,
+          "browserTests": 1,
+          "checksumValidCorruptBrowserFixtures": 6
+        }
+      },
+      "knownIssues": [
+        "验证采用桌面 Chrome 的视口与触摸环境模拟，未在真实手机硬件或 Safari、Firefox 中实测。",
+        "20–35 分钟为完整流程设计目标，尚未做真人计时测量。"
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "peg-expedition",
+      "title": "钉阵旅人",
+      "status": "complete",
+      "files": 11,
+      "tests": {
+        "command": "node --test games/peg-expedition/engine.test.cjs games/peg-expedition/browser.test.cjs",
+        "passed": 38,
+        "failed": 0,
+        "enginePassed": 20,
+        "browserPassed": 18,
+        "cancelled": 0,
+        "fullCampaignSeeds": [
+          "post-2026",
+          "moss-42",
+          "amber-77"
+        ],
+        "campaignShots": [
+          71,
+          81,
+          90
+        ]
+      },
+      "knownIssues": [
+        "未在实体手机或 Safari/Firefox 上实测；已在真实 Chrome 中验证上述视口与触摸事件。",
+        "20–40 分钟为完整流程设计目标，未进行真人完整流程计时。"
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "ricochet-delvers",
+      "title": "弹球小堡",
+      "status": "complete",
+      "files": 14,
+      "tests": {
+        "command": "node --test games/ricochet-delvers/engine.test.cjs games/ricochet-delvers/browser.test.cjs",
+        "passed": 45,
+        "failed": 0
+      },
+      "knownIssues": [
+        "触屏已通过真实 Chrome 的双触点事件仿真；未在实体手机或 Safari/Firefox 中实测。",
+        "20–35 分钟为含波间决策的流程设计目标，未进行真人整局计时；三组种子的纯战斗完整模拟实际为 1089.8–1105.9 秒。"
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "salvage-shift",
+      "title": "夜班回收队",
+      "status": "complete",
+      "files": 12,
+      "tests": {
+        "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
+        "passed": 45,
+        "failed": 0,
+        "enginePassed": 16,
+        "browserPassed": 29,
+        "fullCampaignSeeds": [
+          7,
+          31,
+          20261201
+        ],
+        "reachableMapsChecked": 40
+      },
+      "knownIssues": [
+        "未进行实体 iOS / Android 设备测试；移动操作已用 Chrome 触屏模拟和真实页面事件验证。",
+        "未进行人工整轮通关计时；20–40 分钟为设计目标。三轮无阅读与决策延迟的规则模拟用时约 13.8–15.6 分钟。"
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "summit-journal",
+      "title": "攀峰手记",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/summit-journal/engine.test.cjs games/summit-journal/locales.test.cjs games/summit-journal/browser.test.cjs",
+        "passed": 44,
+        "failed": 0
+      },
+      "knownIssues": [
+        "20–40 分钟是完整流程的内容设计目标，尚未进行真人完整游玩时长测量。",
+        "移动端已在真实 Chrome 的触摸与视口模拟中验证；未在实体手机或其他浏览器验证。"
+      ]
+    },
+    {
+      "number": 9,
+      "slug": "room-drafts",
+      "title": "移门庄园",
+      "status": "complete",
+      "files": 14,
+      "tests": {
+        "command": "node --test games/room-drafts/engine.test.cjs games/room-drafts/save-regression.test.cjs games/room-drafts/browser.test.cjs",
+        "passed": 32,
+        "failed": 0,
+        "enginePassed": 19,
+        "coreRulesPassed": 13,
+        "saveRegressionPassed": 6,
+        "browserPassed": 13,
+        "fullCampaignSeeds": 30,
+        "resumedLegacyCampaigns": 1,
+        "originalInvalidSaveFixturesRejected": 4
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 10,
+      "slug": "corridor-anomalies",
+      "title": "异样回廊",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/corridor-anomalies/engine.test.cjs games/corridor-anomalies/browser.test.cjs",
+        "passed": 67,
+        "failed": 0,
+        "enginePassed": 47,
+        "browserPassed": 20
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 11,
+      "slug": "night-guestbook",
+      "title": "夜访登记簿",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/night-guestbook/engine.test.cjs games/night-guestbook/browser.test.cjs",
+        "passed": 29,
+        "failed": 0
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 12,
+      "slug": "rescue-dispatch",
+      "title": "街区调度局",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/rescue-dispatch/engine.test.cjs games/rescue-dispatch/content.test.cjs",
+        "passed": 18,
+        "failed": 0,
+        "seededCampaignsCompleted": 32,
+        "riskySeedRoundTrips": 100
+      },
+      "knownIssues": [
+        "未进行实体手机硬件测试；移动端实测使用真实 Chrome 的指定视口与触控输入模拟。"
+      ]
+    },
+    {
+      "number": 13,
+      "slug": "stack-village",
+      "title": "卡片聚落",
+      "status": "complete",
+      "files": 14,
+      "tests": {
+        "command": "node --test games/stack-village/engine.test.cjs games/stack-village/browser.test.cjs",
+        "passed": 71,
+        "failed": 0,
+        "rulesAndContent": 55,
+        "browser": 16,
+        "saveBoundaryOriginalRepros": 2,
+        "saveBoundaryRegressionTests": 9,
+        "browserSaveBoundaryRecoveryTests": 2,
+        "campaignSeeds": [
+          1,
+          42,
+          20261201
+        ],
+        "campaignSimulatedSecondsPerSeed": 1440
+      },
+      "knownIssues": [
+        "未在实体 iOS/Android 设备或其他浏览器上测试；已在 Windows Chrome 真实浏览器进程中完成触控与视口模拟。25–45 分钟是完整流程设计目标，未作真人整局计时。"
+      ]
+    },
+    {
+      "number": 14,
+      "slug": "sky-traffic",
+      "title": "云港指挥台",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/sky-traffic/engine.test.cjs games/sky-traffic/browser.test.cjs",
+        "passed": 28,
+        "failed": 0,
+        "engineTests": 23,
+        "browserTests": 5,
+        "saveBoundaryFixtures": [
+          "fixtures/save-type-array.json",
+          "fixtures/save-type-nested-array.json"
+        ],
+        "campaignSeeds": [
+          1,
+          42,
+          2026,
+          20261201,
+          17,
+          81,
+          314159,
+          10,
+          99,
+          1234
+        ],
+        "flightsPerCampaign": 78
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 15,
+      "slug": "card-shop-notebook",
+      "title": "街角卡牌店",
+      "status": "complete",
+      "files": 12,
+      "tests": {
+        "command": "node --test games/card-shop-notebook/engine.test.cjs games/card-shop-notebook/browser.test.cjs",
+        "passed": 30,
+        "failed": 0,
+        "engineTests": 17,
+        "browserTests": 13,
+        "fullCampaignSeeds": {
+          "business": 20,
+          "collection": 20
+        },
+        "randomInvariantActions": 2500
+      },
+      "knownIssues": [
+        "未进行真实手机硬件、Safari 或 Firefox 实测；已通过真实 Chrome 的指定视口、触摸点按和横竖屏切换验证。"
+      ]
+    },
+    {
+      "number": 16,
+      "slug": "deep-dig-notebook",
+      "title": "地底手记",
+      "status": "complete",
+      "files": 12,
+      "tests": {
+        "command": "node --test games/deep-dig-notebook/engine.test.cjs games/deep-dig-notebook/browser.test.cjs",
+        "passed": 21,
+        "failed": 0,
+        "engineAndLocalization": 15,
+        "browser": 6
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 17,
+      "slug": "paper-beast-lineage",
+      "title": "纸兽家谱",
+      "status": "complete",
+      "files": 14,
+      "tests": {
+        "command": "node --test games/paper-beast-lineage/engine.test.cjs games/paper-beast-lineage/browser.test.cjs",
+        "passed": 36,
+        "failed": 0
+      },
+      "knownIssues": [
+        "25–50 分钟为流程设计目标，未进行真人计时测量。",
+        "移动端已用 Chrome 视口与真实触摸事件模拟验证；未在真实移动硬件、Safari 或 Firefox 上实测。"
+      ]
+    },
+    {
+      "number": 18,
+      "slug": "relic-cabinet",
+      "title": "奇物鉴定室",
+      "status": "complete",
+      "files": 13,
+      "tests": {
+        "command": "node --test games/relic-cabinet/engine.test.cjs games/relic-cabinet/browser.test.cjs",
+        "passed": 29,
+        "failed": 0
+      },
+      "knownIssues": []
+    },
+    {
+      "number": 19,
+      "slug": "paper-blast-path",
+      "title": "爆米花小径",
+      "status": "complete",
+      "files": 12,
+      "tests": {
+        "command": "node --test games/paper-blast-path/engine.test.cjs games/paper-blast-path/browser.test.cjs",
+        "passed": 64,
+        "failed": 0,
+        "enginePassed": 48,
+        "browserPassed": 16
+      },
+      "knownIssues": [
+        "20–35 分钟是完整流程设计目标，尚未进行真人首次通关时长采样。",
+        "移动端已通过 Chrome 触屏仿真验证，未使用实体手机测试。"
+      ]
+    },
+    {
+      "number": 20,
+      "slug": "seat-harmony",
+      "title": "邻座小心愿",
+      "status": "complete",
+      "files": 18,
+      "tests": {
+        "command": "node --test games/seat-harmony/engine.test.cjs games/seat-harmony/browser.test.cjs",
+        "passed": 21,
+        "failed": 0
+      },
+      "knownIssues": []
+    }
+  ]
+}

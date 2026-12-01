@@ -1,11 +1,16 @@
 {
   "browser": "chrome.exe",
+  "levelCount": 99,
+  "chapterCount": 11,
   "checks": [
     "mouse turn, right-click lock, locked turn, keyboard selection/turn/reverse, undo and failed check",
     "touch lock mode and hint, file:// reload restores state and undo history",
     "restart, complete by touch rotations, win dialog and next-level progression",
+    "all 99 levels reachable through 11 chapter menus; real touch completion of levels 30 and 99; 30→31 progression, final-level resume/undo/restart, return to unfinished level",
     "72 viewport/language combinations at 7×7 with all main controls visible and no page overflow; localized help and language-preserving lobby link",
     "eight languages: long check/lock/hint feedback and restart/level dialogs at 320×568 and 568×320",
+    "original 30-level v1 saved game resumes in the expanded game without losing locks, undo history or completed stamps",
+    "99-completion saved fixture: localized full-campaign ending, no level 100, chapter return, final-level restart and reload retain all 99 stamps",
     "corrupt save recovery and blocked localStorage remain playable with language propagation",
     "ordinary static HTTP access and interaction"
   ],
@@ -1236,6 +1241,7 @@
     }
   ],
   "screenshots": [
+    "chapters-99-390x844.png",
     "zh-CN-320x568.png",
     "zh-CN-568x320.png",
     "zh-CN-1280x720.png"

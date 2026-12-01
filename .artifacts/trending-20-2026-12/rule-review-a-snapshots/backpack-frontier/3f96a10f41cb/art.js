@@ -1,0 +1,32 @@
+(function(){
+  'use strict';
+  const drawings={
+    knife:'<path fill="#bfcac6" d="M27 42 24 16 31 5l8 10-4 27Z"/><path d="m31 11 0 29" stroke="#899d98"/><path fill="#bda384" d="m23 40 17-1 1 5-19 1Z"/><path fill="#8d9d86" d="m28 45 7-1 1 14-7 1Z"/><path d="m29 49 6-1m-6 5 6-1"/>',
+    staff:'<path fill="#ae9474" d="m27 58 3-42q-10-8-5-13 9-6 14 3l-3 11-3 42Z"/><path d="m31 15 4-6m-3 20 4-1m-5 12 4-1"/><path fill="#9daf91" d="M31 23Q12 21 17 12q15-2 14 11Z"/>',
+    bow:'<path d="M16 6q41 23 2 52" stroke="#a58e6b" stroke-width="6"/><path d="M16 6q41 23 2 52" stroke="#69745e" stroke-width="1.5"/><path d="m17 6 0 52"/><path fill="#a6b7ab" d="m45 27 10 5-10 6 2-5-30-1v-2h30Z"/><path d="m21 28-6-5m6 12-6 5"/>',
+    hammer:'<path fill="#ac9373" d="m29 24 8-1-2 36-7 1Z"/><path fill="#a7b4b2" d="m9 10 40-3 7 7-3 14-42 2-5-7Z"/><path d="m12 12 0 15m36-17-2 15m-14 7-2 21m-15-35 21-2"/>',
+    spear:'<path fill="#b6a27a" d="m31 23 4 0 1 36-5 0Z"/><path fill="#acbfb6" d="m32 3 9 18-7 8-9-8Z"/><path d="m32 9 1 17m-4 4h8m-8 3h8"/>',
+    sling:'<path d="M25 38Q-2 7 17 9q15 6 10 29m12 0Q59 5 45 9q-17 7-8 29" fill="#ded2b5"/><path fill="#9e876b" d="m20 35 25-1 4 11-16 9-16-9Z"/><path d="m25 42 15 1m-9 9 0 8m6-9 4 8"/>',
+    buckler:'<path fill="#b3bda0" d="m11 12 22-7 22 8-5 30-17 16L16 44Z"/><path d="m16 16 17-5 17 5-4 25-13 12-13-12Z"/><path fill="#d4c29e" d="m29 12 7 0 1 36-8 0Z"/><circle fill="#a2aa8d" cx="33" cy="30" r="8"/><path d="m21 20 2 11m22-7-2 10"/>',
+    coat:'<path fill="#c3b7a4" d="m21 9 9 5 12-6 14 13-7 15-7-5 4 27-28-1 3-26-8 5-6-14Z"/><path d="m29 14 4 42m-12-32 22-2m-23 10 23-2m-22 10 22-2m-23 10 24-2m-17-31-3 34m12-34 3 34" stroke="#9a907d"/><path d="m21 9 10 10L42 8"/>',
+    boots:'<path fill="#b1977c" d="m13 9 18 1-2 26 10 8-2 9-28 1 1-14Z"/><path fill="#c4b08b" d="m34 7 18 1-3 30 9 7-1 8-17 1 1-14-8-5Z"/><path d="m15 15 13 1m-14 5 13 1m-13 5 12 1m10-14 13 1m-14 5 13 1m-14 5 12 1M9 48h27m4 3 17-2"/>',
+    water:'<path d="M25 17Q5 13 14 45" fill="none" stroke="#ad9c7c" stroke-width="4"/><path fill="#a8b8bc" d="m23 15 20-1 6 10-2 30-7 5-18-2-6-9 1-25Z"/><path fill="#c3b493" d="m25 6 16-1 1 11-18 1Z"/><path d="m25 30 17-1m-18 4 17-1m-21 13 3 6m21-28-1 24"/>',
+    berry:'<path d="m31 30 0-21m0 14Q13 20 16 9q12-1 15 14m1-3Q39 5 50 12 47 24 32 20" fill="#9cae92"/><g fill="#b58e8b"><circle cx="22" cy="37" r="11"/><circle cx="42" cy="35" r="10"/><circle cx="33" cy="49" r="11"/></g><path d="m19 34 4-2m17 0 3-2m-13 16 4-1" stroke="#e7c9ba" stroke-width="2"/>',
+    bread:'<path fill="#d4b78c" d="M12 52 8 31Q9 8 33 8t24 22l-4 23Z"/><path fill="#e6d5b4" d="M15 49 12 31Q14 13 32 13t21 18l-3 18Z"/><path d="m22 20 4 15m8-18 3 17m8-12 2 12m-29 8h29" stroke="#b39b78"/>',
+    herb:'<path d="m24 57 13-45m-8 31L12 29m20 3 18-12"/><path fill="#99b496" d="M31 32Q14 29 17 17 30 14 31 32Zm6-13Q30 3 43 5q9 9-6 14ZM28 44Q7 44 9 32q14-4 19 12Zm7-14q4-19 18-15 1 15-18 15Zm-4 14q7-18 22-12-1 13-22 12Z"/><path d="m22 50 13 3m-11-6 13 3" stroke="#c6aa84" stroke-width="3"/>',
+    tea:'<path d="M47 26q21-6 12 11l-12 6" fill="none" stroke-width="3"/><path fill="#c2d0bd" d="m9 24 40 0-3 29-30 0Z"/><ellipse fill="#bda880" cx="29" cy="24" rx="20" ry="5"/><path d="m15 58 32-1m-24-42q-8-7-1-11m14 11q-7-6-1-11" fill="none" stroke="#9b9c8b"/><path d="m31 28 0 15 8 1 1-8-8-1" fill="#e9dec3"/>',
+    resin:'<path fill="#cfac75" d="m28 7 16 9 9 20-14 21-25-6-7-25Z"/><path fill="#e6c790" d="m28 13 12 5 5 13-16 13-12-8 0-15Z"/><path d="m24 23 6 6-5 8m8-16 6 3m-20 22 14 4m13-14-7 11"/>',
+    stone:'<path fill="#b5b7ad" d="m9 39 13-26 17-7 16 29-7 18-29 4Z"/><path fill="#d0d0c0" d="m22 13 9 25L9 39Zm9 25 8-32 16 29Z"/><path d="m31 38 17 15m-17-15-12 19m5-36 3 10m15-11 4 9"/>',
+    whetstone:'<path fill="#a3aaa0" d="m13 13 26-6 12 39-25 12-14-8Z"/><path fill="#c8cbb9" d="m13 13 26-6 8 36-23 9Z"/><path d="m18 23 20-7m-18 15 20-7m-18 15 20-7m-16 15 16-6m-18 11 2 6" stroke="#8d998b"/>',
+    feather:'<path fill="#b9ced0" d="M12 54Q6 26 44 5q16 15-6 32L20 49Z"/><path d="M11 59 46 10M20 44l-4-11m9 4-3-13m9 6-3-13m9 5-2-10m-15 32 11-1m-5-7 12-1m-6-7 13-3" stroke="#768e91"/>',
+    clover:'<path d="m31 33 7 27"/><path fill="#a6bc94" d="M31 28Q9 33 9 20T23 8q10 2 8 20Zm3-1Q28 8 42 7t13 14q-3 10-21 6Zm-2 7Q11 29 10 43t15 13q10-2 7-22Zm3 0q17-7 20 7t-13 15q-10-2-7-22Z"/><path d="m31 29-10-11m13 10 10-10M30 35l-8 11m14-11 10 10" stroke="#829b76"/>',
+    compass:'<circle fill="#d3bf91" cx="32" cy="34" r="24"/><circle fill="#eee7cf" cx="32" cy="34" r="18"/><path d="m27 9 0-5 9-1 1 6" fill="none"/><path fill="#ad7f73" d="m39 19-2 20-13 10 2-20Z"/><path fill="#a7bac0" d="m32 34 5 5-13 10Z"/><path d="M32 16v4m0 28v4M14 34h4m28 0h4"/>',
+    lantern:'<path d="M22 14q-2-15 10-13 12 0 10 13" fill="none"/><path fill="#b1b49c" d="m17 15 30 0 5 9-6 3 4 26-5 6H19l-4-6 3-26-5-3Z"/><path fill="#ece0ac" d="m23 27 18 0 3 23-24 0Z"/><path d="m31 26 1 26m-12-36 25 0m-27 37h29"/><circle fill="#c7b66f" cx="30" cy="39" r="4"/>',
+    thread:'<ellipse fill="#acbd9b" cx="32" cy="31" rx="22" ry="23"/><path d="M13 18q32 4 35 29M21 10q27 10 31 30M12 29q22-7 33-16M14 44q19-15 38-19M24 51q11-15 29-13M17 14q-2 18 12 38m21-6q-5 17 7 13" fill="none" stroke="#778c71"/>',
+    map:'<path fill="#eee1bc" d="m6 13 18-5 16 5 17-5 1 44-18 5-16-7-17 7Z"/><path d="m24 8 0 42m16-37v44" stroke="#b2a585"/><path d="m11 43 9-10 9 6 8-13 12 2" fill="none" stroke="#b38872" stroke-dasharray="3 3"/><path fill="#a7b9a4" d="m9 26 7-9 5 7m24 17 5-10 6 9"/><circle cx="49" cy="21" r="4" fill="#c39c79"/>',
+    bell:'<path d="M27 16q-4-12 6-12 9 1 5 12" fill="none"/><path fill="#d1ba89" d="M16 47q5-8 4-22 0-13 12-12t13 13q-1 13 5 21Z"/><ellipse fill="#b59c70" cx="33" cy="48" rx="20" ry="5"/><circle fill="#c0a479" cx="33" cy="53" r="5"/><path d="m26 23-2 16m6-21 7 1" stroke="#f1dfb6" stroke-width="2"/>'
+  };
+  const bases={flintblade:'knife',emberstaff:'staff',leafshield:'buckler',springflask:'water',windbow:'bow',trailmaul:'hammer'};
+  function inner(type){return '<g fill="none" stroke="#596456" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+(drawings[type]||drawings[bases[type]]||'')+(bases[type]?'<path d="m50 4 2 5 6 1-5 4 1 6-5-3-5 3 1-6-4-4 6-1Z" fill="#d7bd7b" stroke="#9b8558"/><path d="m9 55 3 3m-4-8 3 1" stroke="#ad9465"/>':'')+'</g>';}
+  window.FrontierArt={inner,icon:(type,cls='')=>'<svg class="item-icon '+cls+'" viewBox="0 0 64 64" aria-hidden="true">'+inner(type)+'</svg>'};
+})();

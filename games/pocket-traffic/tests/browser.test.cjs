@@ -91,12 +91,12 @@ test('numbered destinations, explicit exit, win stars, undo from win and replay 
 });
 test('hints solve first and last puzzles through real UI; next-level and best-result progression work',async()=>{
   await fresh();for(let n=1;n<=3;n++){await useHint();await moves(n);}
-  await page.getByRole('button',{name:messages['zh-CN'].next,exact:true}).click();assert.equal(await page.locator('#level-stat').textContent(),'02 / 30');await moves(0);
-  await page.locator('#open-levels').click();await page.locator('[data-level="29"]').click();
-  for(let n=1;n<=23;n++){await useHint();await moves(n);}
+  await page.getByRole('button',{name:messages['zh-CN'].next,exact:true}).click();assert.equal(await page.locator('#level-stat').textContent(),'02 / 99');await moves(0);
+  await page.locator('#open-levels').click();await page.locator('[data-level="98"]').click();
+  for(let n=1;n<=levels[98].optimal;n++){await useHint();await moves(n);}
   assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].victory);
-  assert.equal(await page.locator('#best').textContent(),'23');
-  await page.locator('#dialog').getByRole('button',{name:messages['zh-CN'].levels,exact:true}).click();assert.equal(await page.locator('[data-level="29"]').getAttribute('class'),'level-button completed current');
+  assert.equal(await page.locator('#best').textContent(),String(levels[98].optimal));
+  await page.locator('#dialog').getByRole('button',{name:messages['zh-CN'].levels,exact:true}).click();assert.equal(await page.locator('[data-level="98"]').getAttribute('class'),'level-button completed current');
   await page.locator('#close-dialog').click();
 });
 test('reload preserves active level, exact state and undo; runtime language changes preserve play',async()=>{
@@ -123,11 +123,16 @@ test('all 8 languages fit 9 portrait and landscape viewports, with translated la
   await page.evaluate(()=>BooplandI18n.setLanguage('de',false));await fit(page,568,320);await page.screenshot({path:path.join(evidence,'landscape-de-568x320.png')});
   await page.evaluate(()=>BooplandI18n.setLanguage('pt-BR',false));await fit(page,390,844);await page.screenshot({path:path.join(evidence,'phone-pt-390x844.png')});
 });
-test('help and 30-level dialogs scroll internally and retain reachable close and lobby controls',async()=>{
+test('help and 99-level dialogs scroll internally and retain reachable close and lobby controls',async()=>{
   await fresh();await fit(page,320,568);await page.locator('#open-levels').click();
-  assert.equal(await page.locator('.level-button').count(),30);await page.screenshot({path:path.join(evidence,'levels-320x568.png')});
-  await page.locator('[data-level="29"]').click();assert.equal(await page.locator('#level-stat').textContent(),'30 / 30');
+  assert.equal(await page.locator('.level-button').count(),99);assert.equal(await page.locator('.chapter-title').count(),11);
+  await page.screenshot({path:path.join(evidence,'levels-320x568.png')});
+  await page.locator('[data-level="98"]').click();assert.equal(await page.locator('#level-stat').textContent(),'99 / 99');
   await page.screenshot({path:path.join(evidence,'hard-puzzle-320x568.png')});
+  await page.locator('#open-levels').click();
+  await page.waitForFunction(()=>{const b=document.querySelector('[data-level="98"]').getBoundingClientRect(),c=document.getElementById('dialog-content').getBoundingClientRect();return b.top>=c.top&&b.bottom<=c.bottom;});
+  await page.screenshot({path:path.join(evidence,'levels-last-320x568.png')});
+  await page.locator('#close-dialog').click();
   await page.locator('#open-help').click();await page.locator('.dialog-footer a').scrollIntoViewIfNeeded();
   const link=await page.locator('.dialog-footer a').boundingBox();assert.ok(link.y>=0&&link.y+link.height<=568);
   await page.locator('#close-dialog').scrollIntoViewIfNeeded();await page.locator('#close-dialog').click();
@@ -167,19 +172,40 @@ test('static HTTP access works and both lobby links preserve the language',async
   await useHint();await moves(1);await page.reload();await moves(1);
   assert.deepEqual(errors,[]);assert.deepEqual(externalRequests,[]);
 });
-test('the 30th completion shows campaign success, survives reload and keeps all stars on restart',async()=>{
-  const records=Object.fromEntries(levels.slice(0,29).map(l=>[l.id,l.optimal]));
+test('the 99th completion shows campaign success, survives reload and keeps 297 stars on restart',async()=>{
+  const records=Object.fromEntries(levels.slice(0,98).map(l=>[l.id,l.optimal]));
   await page.addInitScript(({records,trail})=>{
     if(sessionStorage.getItem('campaign-fixture'))return;
     sessionStorage.setItem('campaign-fixture','1');
-    localStorage.setItem('boopland-pocket-traffic-v1',JSON.stringify({version:1,current:29,levelId:'p30',records,trail}));
-  },{records,trail:levels[29].solution.slice(0,-1)});
-  await page.goto(`${fileURL}?lang=zh-CN`);await moves(22);await useHint();await moves(23);
+    localStorage.setItem('boopland-pocket-traffic-v1',JSON.stringify({version:1,current:98,levelId:'p99',records,trail}));
+  },{records,trail:levels[98].solution.slice(0,-1)});
+  await page.goto(`${fileURL}?lang=zh-CN`);await moves(levels[98].optimal-1);await useHint();await moves(levels[98].optimal);
   assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone);
   await page.reload();await page.waitForSelector('#dialog[open]');
   assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone);
   await page.locator('#close-dialog').click();await page.locator('#restart').click();await moves(0);
-  await page.locator('#open-levels').click();assert.equal(await page.locator('.level-button.completed').count(),30);
-  assert.ok((await page.locator('.level-overview').first().textContent()).includes('90 / 90'));
+  await page.locator('#open-levels').click();assert.equal(await page.locator('.level-button.completed').count(),99);
+  assert.ok((await page.locator('.level-overview').first().textContent()).includes('297 / 297'));
+  assert.deepEqual(errors,[]);
+});
+test('an old fully completed 30-level save continues at level 31, then resumes and undoes new moves',async()=>{
+  const legacy=require('../tools/legacy-levels.json');
+  const fixture={version:1,current:29,levelId:'p30',records:Object.fromEntries(legacy.map(l=>[l.id,l.optimal])),trail:legacy[29].solution};
+  await page.addInitScript(fixture=>{
+    if(sessionStorage.getItem('legacy-fixture'))return;
+    sessionStorage.setItem('legacy-fixture','1');localStorage.setItem('boopland-pocket-traffic-v1',JSON.stringify(fixture));
+  },fixture);
+  await page.goto(`${fileURL}?lang=zh-CN`);await page.waitForSelector('#dialog[open]');
+  assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].victory);
+  assert.equal(await page.locator('#level-stat').textContent(),'30 / 99');
+  await page.getByRole('button',{name:messages['zh-CN'].next,exact:true}).click();
+  assert.equal(await page.locator('#level-stat').textContent(),'31 / 99');await moves(0);
+  await useHint();await moves(1);await page.reload();await moves(1);
+  await page.locator('#undo').click();await moves(0);
+  for(let n=1;n<=levels[30].optimal;n++){await useHint();await moves(n);}
+  assert.equal(await page.locator('#best').textContent(),String(levels[30].optimal));
+  await page.locator('#close-dialog').click();await page.locator('#open-levels').click();
+  assert.equal(await page.locator('.level-button.completed').count(),31);
+  assert.ok((await page.locator('.level-overview').first().textContent()).includes('93 / 297'));
   assert.deepEqual(errors,[]);
 });

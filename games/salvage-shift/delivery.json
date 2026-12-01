@@ -1,0 +1,75 @@
+{
+  "slug": "salvage-shift",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
+    "passed": 45,
+    "failed": 0,
+    "enginePassed": 16,
+    "browserPassed": 29,
+    "fullCampaignSeeds": [
+      7,
+      31,
+      20261201
+    ],
+    "reachableMapsChecked": 40
+  },
+  "browserVerified": true,
+  "browser": "Windows Chrome, Playwright, file:// and loopback HTTP",
+  "viewports": [
+    "320x568",
+    "568x320",
+    "1280x720",
+    "768x1024"
+  ],
+  "primaryLayoutLocales": [
+    "zh-CN",
+    "de"
+  ],
+  "allLocalesVerified": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "resourceErrors": 0,
+  "knownIssues": [
+    "未进行实体 iOS / Android 设备测试；移动操作已用 Chrome 触屏模拟和真实页面事件验证。",
+    "未进行人工整轮通关计时；20–40 分钟为设计目标。三轮无阅读与决策延迟的规则模拟用时约 13.8–15.6 分钟。"
+  ],
+  "summary": "五夜回收探险全部功能已完成。本次修复存档恢复字段覆盖：物品类型、原价和重量保留种子定义；守卫路线与运行计时器由引擎重建；玩家、推车、升级、历史和目标坐标逐字段恢复，忽略额外字段及 __proto__。合法 v1 存档兼容，16 项规则与 29 项浏览器验证通过。只修改 games/salvage-shift/，未改公共清单、未提交或部署。",
+  "saveRecoveryVerification": {
+    "version": 1,
+    "policy": "Ignore unknown fields; restore validated progress fields only",
+    "itemDefinitions": [
+      "type",
+      "value",
+      "weight"
+    ],
+    "guardRuntimeFields": [
+      "route",
+      "rethink"
+    ],
+    "nestedObjects": [
+      "player",
+      "cart",
+      "upgrades",
+      "history",
+      "guard.target"
+    ],
+    "reviewSeed": 9127,
+    "afterFix": {
+      "type": 2,
+      "weight": 4,
+      "delivered": 145,
+      "collisionThrows": false
+    },
+    "legacyCompatible": true
+  }
+}

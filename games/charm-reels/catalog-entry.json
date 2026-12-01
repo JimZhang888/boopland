@@ -1,0 +1,17 @@
+{
+  "title": "符号奇匣",
+  "description": "保留纸符、改变抽取概率，用二十种符号与十八件饰物织出连锁，完成十二段墨点配额。",
+  "path": "./games/charm-reels/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/charm-reels/cover.svg",
+  "locales": {
+    "en": {"title": "Charm Reels", "description": "Hold paper symbols and reshape the odds. Combine twenty symbols and eighteen charms to complete twelve ink quotas."},
+    "ja": {"title": "紙符のからくり箱", "description": "紙符を固定し、抽選確率を変えよう。20種の紙符と18種の飾りを組み合わせ、12章の墨点目標を達成。"},
+    "ko": {"title": "종이 부적 상자", "description": "종이 부적을 고정하고 추첨 확률을 바꾸세요. 부적 20종과 장식 18종을 연결해 열두 먹물 목표를 달성하세요."},
+    "fr": {"title": "La boîte aux charmes", "description": "Gardez vos symboles et façonnez les probabilités. Combinez vingt symboles et dix-huit charmes pour atteindre douze quotas d’encre."},
+    "de": {"title": "Die Zeichenkiste", "description": "Halte Papiersymbole und verändere die Chancen. Verbinde zwanzig Symbole und achtzehn Talismane für zwölf Tintenziele."},
+    "es": {"title": "La caja de amuletos", "description": "Conserva símbolos de papel y cambia las probabilidades. Combina veinte símbolos y dieciocho amuletos para cumplir doce cuotas de tinta."},
+    "pt-BR": {"title": "A caixa de amuletos", "description": "Segure símbolos de papel e mude as chances. Combine vinte símbolos e dezoito amuletos para cumprir doze metas de tinta."}
+  }
+}

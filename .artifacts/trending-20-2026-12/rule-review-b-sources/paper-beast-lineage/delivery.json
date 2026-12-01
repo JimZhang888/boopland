@@ -1,0 +1,15 @@
+{
+  "slug": "paper-beast-lineage",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/paper-beast-lineage/engine.test.cjs games/paper-beast-lineage/browser.test.cjs",
+    "passed": 36,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "25–50 分钟为流程设计目标，未进行真人计时测量。",
+    "移动端已用 Chrome 视口与真实触摸事件模拟验证；未在真实移动硬件、Safari 或 Firefox 上实测。"
+  ],
+  "summary": "完成三代十二战、16 技能、12 特征、配对遗传、家谱、存档、八语界面及原创封面。本次已修复存档 ID 的属性键类型转换缺口：技能、特征、职业、敌人类型、阵营、阶段、地形和日志类型先验证原始字符串，再检查允许值；奖励与战斗副本同步验证，非法技能命令不修改状态。独立审查的 paper-beast-lineage-8.json 与 paper-beast-lineage-9.json 原始反例均已拒绝，字节一致的副本已纳入回归。全部 36 项测试通过，其中新增 7 项针对性规则及真实浏览器验证；四个种子的三代十二战和逐步存档恢复均无回归。Chrome 验证异常存档回退、重新开始后刷新恢复，以及合法奖励 sunrise 从营地到战斗和刷新后仍可选择。存档版本不变，合法旧存档无需迁移。仅修改所属游戏目录，README 与测试结果已更新，未提交或部署。"
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "backpack-frontier",
+  "revision": "3f96a10f41cb",
+  "capturedAt": "2026-12-01T15:14:12.504Z",
+  "delivery": {
+    "slug": "backpack-frontier",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/backpack-frontier/engine.test.cjs",
+      "passed": 28,
+      "failed": 0
+    },
+    "browserVerified": true,
+    "browserTests": {
+      "command": "node games/backpack-frontier/browser-check.cjs",
+      "passed": 17,
+      "failed": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "fileModeNetworkRequests": 0,
+      "engine": "Installed Google Chrome, Playwright, headless with touch input",
+      "protocols": [
+        "file://",
+        "http://127.0.0.1"
+      ],
+      "zhCnAndGermanViewports": [
+        "320x568",
+        "568x320",
+        "1280x720"
+      ],
+      "additionalViewports": [
+        "768x1024",
+        "1024x768"
+      ],
+      "checks": [
+        "First-entry guide and started layout; fixed reachable start, close and return controls",
+        "No page overflow at the six required language and viewport combinations",
+        "Touch selection, rotation, placement and rejected overlap/out-of-bounds moves",
+        "Buying, refresh, lock persistence and two actual crafting recipes",
+        "Pause, skip, report, advance, save/resume and report reward idempotency",
+        "Full 16-round losing browser campaign and restart",
+        "Restore a winning save earned by the independent 16-round solver and verify victory UI",
+        "Corrupt save recovery, blocked storage, language change preserves state",
+        "All eight dictionaries, file access and local static HTTP access"
+      ]
+    },
+    "campaignVerification": {
+      "solverCommand": "node games/backpack-frontier/solver.cjs frontier postcard 16",
+      "winningCampaignsTested": 3,
+      "roundsPerCampaign": 16,
+      "losingCampaignTested": true,
+      "publicRuleOperationsOnly": true,
+      "placementOutcomeRegression": "The same knife and flint inventory draws when disconnected and wins when the flint star covers the knife."
+    },
+    "content": {
+      "items": 30,
+      "shopItems": 24,
+      "recipes": 6,
+      "rounds": 16,
+      "regions": 4,
+      "localOpponentArchetypes": 4,
+      "locales": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ],
+      "targetMinutes": [
+        20,
+        40
+      ],
+      "targetDurationIsMeasured": false
+    },
+    "integration": {
+      "entry": "./games/backpack-frontier/index.html",
+      "catalog": "./games/backpack-frontier/catalog-entry.json",
+      "cover": "./games/backpack-frontier/cover.svg",
+      "category": "策略",
+      "publicFilesModified": false,
+      "gitCommitted": false,
+      "deployed": false,
+      "dependenciesInstalled": false
+    },
+    "knownIssues": [],
+    "summary": "已完成原创纸笔风格的纯静态单机背包自动战斗游戏：可旋转多格占位、八类星格加成、耐力预算、冷却、30 件差异装备、6 组合成、购买出售/刷新锁定、16 轮四地区路线及完全本地对手。战报含连接解释与关闭星格后的同种子对照；支持八语、存档续玩、损坏存档回退及重开。28 项引擎测试与 17 组真实 Chrome 检查全部通过。"
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "f0d1e20d101b1c538143c2f279e759eeed609363a3b01bfb0516f3d5c0072df8"
+    },
+    {
+      "name": "art.js",
+      "sha256": "d55c645e2cb61a973bd3ffbb49cc52b6c792ed8d722c44755dca16097ee82b50"
+    },
+    {
+      "name": "browser-check.cjs",
+      "sha256": "f2c12e0fea3bc4e614b13d16d71fae5b7d94cb7a6d6610ada40a8421c286d775"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "0f9ee02c48aad89b4d8f1bc6da5a506a4997020df5809b87fb74d7e1e6ab9de0"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "42937c7a595081d05bb78f2459b95bc8cd5e63eb32a0e0f25f231ee20775df86"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "d104eb24cd498987eb42b1e92ba2f530e9ed4e39e74ae07dd2466c050ff6fff0"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "f1e9bdf8c1332307dc2f644d40dfcec8093164c55c9423480fa8432bbcf0fd93"
+    },
+    {
+      "name": "index.html",
+      "sha256": "0c81ba551b45957d3b0a5fa55dfe1003f2ab1ed4841782187038cfb7b5e181a1"
+    },
+    {
+      "name": "solver.cjs",
+      "sha256": "ae55915e6abf7031fcbb4fdeb1ad318d0138931dba797a0e4030690b260546c4"
+    },
+    {
+      "name": "style.css",
+      "sha256": "bad5b6849e06058a267af56699418f02944f19d6674568c4fd429bbae1596682"
+    },
+    {
+      "name": "texts.js",
+      "sha256": "4fd07c15ea576a7a41ab7f92de64a31bcb47b5b602885dcf15dd2a7e2e304ec6"
+    }
+  ]
+}

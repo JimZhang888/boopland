@@ -1,0 +1,14 @@
+{
+  "number": 14,
+  "slug": "sky-traffic",
+  "title": "云港指挥台",
+  "category": "策略",
+  "minutes": "20–40",
+  "inspiration": "Mini Airways",
+  "source": "https://store.steampowered.com/app/2289650/",
+  "brief": "俯视实时空管，给飞机画航线或点选航点，速度/转弯限制、起降与跑道占用、冲突预警、风向/禁飞区、6 个班次递进。可暂停规划、加速，支持触屏，保留原图与路线的明确反馈。",
+  "difference": "实时移动对象空间冲突为核心，区别于固定线路地铁和电梯。",
+  "tests": "线段/扫掠碰撞避免穿透、转向限速、跑道互斥、航点消费、班次可完成、暂停恢复",
+  "threadId": "01a23214-520c-7f00-b2e6-5f041593a7c6",
+  "hostId": "local"
+}

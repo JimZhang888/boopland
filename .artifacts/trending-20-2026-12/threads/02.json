@@ -1,0 +1,14 @@
+{
+  "number": 2,
+  "slug": "paper-spire",
+  "title": "纸塔牌途",
+  "category": "策略",
+  "minutes": "25–50",
+  "inspiration": "Slay the Spire 2",
+  "source": "https://store.steampowered.com/app/2868840/",
+  "brief": "3 幕分岔路线，每幕至少 7 个节点加首领；至少 30 张原创卡牌、12 种遗物。完整抽牌/弃牌/洗牌、能量费用、敌人意图、防御与状态、战后选牌、删牌/升级、营地/商店/事件，保存途中进度。",
+  "difference": "以每回合牌组循环与能量选择为核心，区别于格子地牢和分配骰子。",
+  "tests": "合法出牌/能量扣除、牌库守恒、状态结算顺序、敌方意图一致、首领/路线可完成、同种子恢复",
+  "threadId": "01a23214-1e1b-75c1-bf6e-0596c303ef56",
+  "hostId": "local"
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reason": "Existing game directories changed during this batch in separate user-owned chats. Preserve those edits and do not claim their new content was tested by this batch.",
+  "games": [
+    {
+      "slug": "pocket-traffic",
+      "threadId": "01a231cc-2b5d-7ec2-a73a-231a64345046",
+      "title": "新增游戏 15｜口袋停车场",
+      "observedWork": "Expanded to 99 levels; separate completed chat."
+    },
+    {
+      "slug": "pipe-workshop",
+      "threadId": "01a231cc-2e3d-7ae3-81fa-af8dcc39d071",
+      "title": "新增游戏 17｜管线工坊",
+      "observedWork": "Expanding to 99 puzzles; separate active chat."
+    }
+  ]
+}

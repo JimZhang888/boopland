@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const E = require('./engine.js');
 const translations = require('./translations.js');
 
@@ -97,10 +98,10 @@ test('a closed fully connected network wins, even if it contains a cycle',()=>{
 test('invalid boards and out-of-range level identifiers are rejected',()=>{
   for(const cells of [[],[0,1,2,4],[1,2,4,16],[1,2,4,'8']])assert.throws(()=>E.analyze(2,cells));
   assert.throws(()=>E.analyze(2,[2,8,2,8],-1));
-  for(const level of [-1,30,1.5,'1'])assert.throws(()=>E.create(level));
+  for(const level of [-1,99,1.5,'1'])assert.throws(()=>E.create(level));
 });
-test('30 levels provide five sizes with distinct deterministic puzzles',()=>{
-  assert.equal(E.LEVELS.length,30);assert.deepEqual([...new Set(E.LEVELS.map(l=>l.size))],[3,4,5,6,7]);
+test('99 levels provide five sizes with distinct deterministic puzzles',()=>{
+  assert.equal(E.LEVELS.length,99);assert.deepEqual([...new Set(E.LEVELS.map(l=>l.size))],[3,4,5,6,7]);
   const seen=new Set();
   for(const level of E.LEVELS){
     const p=E.puzzle(level.id);assert.deepEqual(E.generate(p.size,p.seed),p);
@@ -108,9 +109,9 @@ test('30 levels provide five sizes with distinct deterministic puzzles',()=>{
     assert.ok(inspect(p.size,p.solution,p.source).solved);assert.ok(!inspect(p.size,p.initial,p.source).solved);
     seen.add(p.size+':'+p.initial.join(','));
   }
-  assert.equal(seen.size,30);
+  assert.equal(seen.size,99);
 });
-test('independent constraint solver finds a closed connected solution for all 30 shipped puzzles',()=>{
+test('independent constraint solver finds a closed connected solution for all 99 shipped puzzles',()=>{
   for(const level of E.LEVELS){
     const p=E.puzzle(level.id),answer=solve(p.size,p.initial,p.source);
     assert.ok(answer,`level ${level.id+1} is independently solvable`);
@@ -175,9 +176,9 @@ test('completion freezes moves and hints; undo can reopen a solved board',()=>{
   assert.equal(finish(undone).status,'solved');
 });
 test('restart after win restores the exact initial unsolved puzzle and clears local counters',()=>{
-  let state=E.tick(E.create(29),4567);state=E.act(state,{type:'hint'});state=finish(state);
+  let state=E.tick(E.create(98),4567);state=E.act(state,{type:'hint'});state=finish(state);
   assert.equal(state.status,'solved');const restarted=E.act(state,{type:'restart'});
-  assert.deepEqual(restarted,E.create(29));assert.equal(E.report(restarted).solved,false);
+  assert.deepEqual(restarted,E.create(98));assert.equal(E.report(restarted).solved,false);
 });
 test('clock accepts only finite positive time and does not run on a solved board',()=>{
   const state=E.create(0);for(const dt of [-1,0,NaN,Infinity])assert.equal(E.tick(state,dt),state);
@@ -196,7 +197,7 @@ test('damaged, incompatible, oversized or structurally invalid saves are rejecte
   for(const text of [null,'','null','[]','{','{}','x'.repeat(2000001),JSON.stringify({version:9,state:E.create(0),completed:{}})])assert.equal(E.decode(text),null);
   const mutations=[s=>s.cells[0]=0,s=>s.cells[0]=15,s=>s.locks[0]=1,s=>s.history=[{}],s=>s.level=-1,s=>s.moves=-1,s=>s.hints=999,s=>s.elapsedMs=-10,s=>s.checks='2'];
   for(const mutate of mutations){const state=E.create(0);mutate(state);assert.equal(E.decode(E.encode(state)),null);}
-  for(const completed of [[],{30:{moves:1,hints:0,elapsedMs:0}},{0:{moves:0,hints:1,elapsedMs:0}}])assert.equal(E.decode(E.encode(E.create(0),completed)),null);
+  for(const completed of [[],{99:{moves:1,hints:0,elapsedMs:0}},{0:{moves:0,hints:1,elapsedMs:0}}])assert.equal(E.decode(E.encode(E.create(0),completed)),null);
 });
 test('history stays bounded and survives repeated resume/undo at the boundary',()=>{
   let state=E.create(0);for(let k=0;k<E.MAX_HISTORY+37;k++)state=E.act(state,{type:'lock',index:0});
@@ -210,6 +211,9 @@ test('eight languages have full matching keys and placeholder sets',()=>{
   for(const [language,dictionary] of Object.entries(translations)){
     assert.deepEqual(Object.keys(dictionary).sort(),keys,language);
     for(const key of keys){assert.equal(typeof dictionary[key],'string');assert.ok(dictionary[key].trim(),`${language}.${key}`);assert.deepEqual(tokens(dictionary[key]),tokens(translations.en[key]),`${language}.${key}`);}
+    for(const chapter of E.CHAPTERS)assert.ok(dictionary['chapter'+chapter.id]);
+    for(const key of ['levelCaption','progress','winProgress','allDone'])assert.ok(dictionary[key].includes('{totalLevels}'),language+'.'+key);
+    assert.ok(dictionary.ruleJourney.includes('99'));assert.ok(!dictionary.ruleJourney.includes('30'));
   }
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const match of html.matchAll(/data-i18n(?:-label|-title)?="pipeWorkshop\.([^"]+)"/g))assert.ok(keys.includes(match[1]),match[1]);
@@ -222,4 +226,63 @@ test('static entry uses local resources and includes shared language and analyti
   assert.ok(html.indexOf('../../i18n.js')<html.indexOf('translations.js'));
 });
 
-module.exports = { inspect, solve };
+test('11 chapter menus cover all 99 levels once, with selectable groups of at most 12',()=>{
+  assert.equal(E.CHAPTERS.length,11);
+  const listed=[];
+  for(const chapter of E.CHAPTERS){
+    const levels=E.LEVELS.filter(l=>l.chapter===chapter.id);
+    assert.equal(levels.length,chapter.count);assert.ok(levels.length<=12);
+    assert.equal(levels[0].id,chapter.start);
+    assert.ok(levels.every(l=>l.size===chapter.size));listed.push(...levels.map(l=>l.id));
+  }
+  assert.deepEqual(listed,Array.from({length:99},(_,i)=>i));
+});
+test('the original 30 puzzle solutions and shuffles remain byte-for-byte compatible',()=>{
+  const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/legacy-v1.json'),'utf8'));
+  const fingerprint=crypto.createHash('sha256').update(JSON.stringify(E.LEVELS.slice(0,30).map(l=>E.puzzle(l.id)))).digest('hex');
+  assert.equal(fingerprint,fixture.firstThirtyHash);
+});
+test('a genuine 30-level v1 save restores its current puzzle, history and completed stamps',()=>{
+  const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/legacy-v1.json'),'utf8'));
+  const restored=E.decode(JSON.stringify(fixture.save));
+  assert.deepEqual(restored,{state:fixture.save.state,completed:fixture.save.completed});
+  assert.equal(restored.state.level,29);assert.equal(E.nextLevel(29,restored.completed),30);
+  assert.ok(E.act(restored.state,{type:'undo'}).history.length<restored.state.history.length);
+  assert.equal(finish(restored.state).status,'solved');
+});
+test('all 99 puzzles support legal play, failed checks, hints, undo, resume, completion and restart',()=>{
+  for(const level of E.LEVELS){
+    const p=E.puzzle(level.id),answer=solve(p.size,p.initial,p.source),initial=E.create(level.id);
+    assert.ok(answer);assert.equal(initial.status,'playing');
+    let state=E.act(initial,{type:'check'});assert.equal(state.status,'playing');
+    const chosen=state.cells.findIndex((m,i)=>m!==answer[i]);assert.ok(chosen>=0);
+    state=E.act(state,{type:'lock',index:chosen});assert.equal(E.act(state,{type:'rotate',index:chosen}),state);
+    state=E.act(state,{type:'undo'});assert.deepEqual(state.cells,initial.cells);assert.equal(state.locks[chosen],false);
+    state=E.act(state,{type:'hint'});state=E.act(state,{type:'undo'});
+    assert.deepEqual(state.cells,initial.cells);assert.equal(state.hints,0);
+    state=E.tick(state,12345);state=E.decode(E.encode(state)).state;assert.equal(state.elapsedMs,12345);
+    for(let i=0;i<state.cells.length&&state.status!=='solved';i++){
+      for(let k=0;k<3&&state.cells[i]!==answer[i]&&state.status!=='solved';k++)state=E.act(state,{type:'rotate',index:i});
+    }
+    assert.equal(state.status,'solved','level '+(level.id+1));assert.ok(inspect(p.size,state.cells,p.source).solved);
+    assert.equal(E.decode(E.encode(state)).state.status,'solved');
+    const reopened=E.act(state,{type:'undo'});assert.equal(reopened.status,'playing');
+    assert.deepEqual(E.act(state,{type:'restart'}),initial);
+  }
+});
+test('progression crosses every chapter boundary and handles level 99 and all-complete correctly',()=>{
+  for(let level=0;level<98;level++)assert.equal(E.nextLevel(level),level+1);
+  assert.equal(E.nextLevel(98),0);
+  const completed=Object.fromEntries(E.LEVELS.map(l=>[l.id,{moves:1,hints:0,elapsedMs:0}]));
+  assert.equal(E.nextLevel(98,completed),null);assert.equal(E.nextLevel(0,completed),null);
+  delete completed[46];assert.equal(E.nextLevel(98,completed),46);
+  for(const bad of [-1,99,'98',NaN])assert.throws(()=>E.nextLevel(bad));
+});
+test('99 real completion records and the final solved/restarted level survive save round trips',()=>{
+  const completed={};let last;
+  for(const level of E.LEVELS){last=finish(E.create(level.id));assert.equal(last.status,'solved');completed[level.id]={moves:last.moves,hints:last.hints,elapsedMs:last.elapsedMs};}
+  const saved=E.decode(E.encode(last,completed));assert.equal(saved.state.level,98);assert.equal(saved.state.status,'solved');
+  assert.equal(Object.keys(saved.completed).length,99);assert.equal(E.nextLevel(saved.state.level,saved.completed),null);
+  const restart=E.decode(E.encode(E.act(saved.state,{type:'restart'}),saved.completed));
+  assert.equal(restart.state.status,'playing');assert.equal(Object.keys(restart.completed).length,99);
+});

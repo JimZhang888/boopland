@@ -1,0 +1,14 @@
+{
+  "number": 12,
+  "slug": "rescue-dispatch",
+  "title": "街区调度局",
+  "category": "策略",
+  "minutes": "20–40",
+  "inspiration": "Dispatch",
+  "source": "https://store.steampowered.com/app/2592160/",
+  "brief": "管理原创街区志愿救援小队，角色技能/体力/特长和搭配，任务窗口/距离/持续时间、疲劳与恢复、招募升级、8 天任务战役及最终协同事件；可暂停或回合推进，不依赖真实时间长等。",
+  "difference": "任务成功率来自可见技能要求与队伍组合；区别于电梯排程，必须有多角色构筑和持续经营后果。",
+  "tests": "任务分配互斥、时间窗口与完成顺序、成功条件、疲劳恢复、战役可完成、存档与重复提交",
+  "threadId": "01a23214-4dc7-7c22-b04f-5af670b857f2",
+  "hostId": "local"
+}

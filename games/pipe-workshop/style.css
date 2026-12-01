@@ -9,3 +9,6 @@
 .game-shell{--shell-pad:18px;padding-top:max(var(--shell-pad),env(safe-area-inset-top));padding-right:max(var(--shell-pad),env(safe-area-inset-right));padding-bottom:max(var(--shell-pad),env(safe-area-inset-bottom));padding-left:max(var(--shell-pad),env(safe-area-inset-left))}
 @media(max-width:700px) and (min-height:501px){.game-shell{--shell-pad:10px}}
 @media(max-height:500px),(max-width:390px){.game-shell{--shell-pad:8px}}
+.chapter-label{display:block;font-size:14px;margin:8px 0 5px;color:var(--muted)}
+#chapter-select{width:100%;min-width:0;min-height:44px;appearance:none;font:inherit;font-size:15px;color:var(--ink);background-color:var(--card);background-image:linear-gradient(45deg,transparent 50%,var(--green) 50%),linear-gradient(135deg,var(--green) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;border:1px solid #a5af9d;border-radius:8px 5px 8px 6px;padding:9px 30px 9px 10px}
+#chapter-select:focus-visible{outline:3px solid var(--water);outline-offset:3px}

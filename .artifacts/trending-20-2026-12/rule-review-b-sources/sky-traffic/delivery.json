@@ -1,0 +1,30 @@
+{
+  "slug": "sky-traffic",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/sky-traffic/engine.test.cjs games/sky-traffic/browser.test.cjs",
+    "passed": 28,
+    "failed": 0,
+    "engineTests": 23,
+    "browserTests": 5,
+    "saveBoundaryFixtures": ["fixtures/save-type-array.json", "fixtures/save-type-nested-array.json"],
+    "campaignSeeds": [1, 42, 2026, 20261201, 17, 81, 314159, 10, 99, 1234],
+    "flightsPerCampaign": 78
+  },
+  "browserVerified": true,
+  "browser": {
+    "name": "Google Chrome",
+    "mode": "headless Playwright automation with actual touch events",
+    "protocols": ["file://", "http://127.0.0.1"],
+    "viewports": ["320x568", "568x320", "1280x720", "768x1024", "1024x768"],
+    "primaryLocales": ["zh-CN", "de"],
+    "additionalLocales": ["en", "ja", "ko", "fr", "es", "pt-BR"],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedResources": 0,
+    "liveOperationsVerified": "Two landings and one takeoff/outbound handoff via actual UI clicks and normal animation frames.",
+    "saveRecoveryVerified": "Both original malformed ID fixtures reset safely; a legitimate reserved approach restores unchanged, lands through normal animation frames, and retains progress after reload."
+  },
+  "knownIssues": [],
+  "summary": "已完成原创纸绘实时空管游戏：六班次、26 波、78 架航班，有限转向和速度、扫掠碰撞、双跑道互斥与尾流、风向和禁飞区、优先航班、触摸点按/拖线、暂停规划及 1/2/4 倍速、完整胜负重开、种子存档和损坏回退。已修复存档 ID 隐式强转缺口，文本标识先验证字符串类型，原始单层/双层机型数组反例与继承名回归通过，合法存档和完整流程无回归。八国语言完整，原创 cover.svg 和 map.svg，catalog-entry.json 与 README.md 齐全。只修改 games/sky-traffic/，公共清单由主会话统一集成；未提交、部署或安装依赖。"
+}

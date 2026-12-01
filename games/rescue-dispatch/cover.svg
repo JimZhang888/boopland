@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="paper" width="42" height="39" patternUnits="userSpaceOnUse"><path d="m4 8 5-1m23 21 7-1M12 35h2m25-29h2" stroke="#9b9b83" stroke-width=".8" opacity=".25"/></pattern>
+ <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v6" stroke="#6a7969" opacity=".18"/></pattern>
+ <g id="home"><path d="M0 18h55v43H0z" fill="#eee2c4"/><path d="m-6 18 31-25 37 25z" fill="#b5c3aa"/><path d="M23 36h13v25H23z" fill="#9eafa0"/><path d="M7 32h10v12H7zm35 0h10v12H42z" fill="#cbd4be"/><path d="m29-8 35 26m-68 1L28-8" stroke-width="2"/></g>
+ <g id="pin"><path d="M0 0q-13-17-11-25 2-15 15-12 16 5 8 18z" fill="currentColor"/><circle cx="1" cy="-25" r="4" fill="#f7f2db"/></g>
+</defs>
+<path fill="#e5e8dc" d="M0 0h660v400H0z"/><path fill="url(#paper)" d="M0 0h660v400H0z"/>
+<path d="m24 365 53-69 440-10 111 67-2 20-595 9z" fill="#95a58e" opacity=".24"/>
+<!-- A large, gently tilted map rests on the dispatch table. -->
+<g transform="translate(43 31) rotate(-3 244 157)" stroke="#687769" stroke-width="1.6">
+ <path d="m11 16 455-8 15 305-474 3z" fill="#d2c5a6"/>
+ <path d="m18 10 455-8 8 302-472 4z" fill="#f5f0dd"/>
+ <path d="m18 10 455-8 8 302-472 4z" fill="url(#paper)"/>
+ <path d="M36 232q66-35 120 1t125 17q79-28 179 14v30H28z" fill="#c3d9d3" stroke="none"/><path d="M40 251q67-34 120 0t126 17q77-26 175 15" stroke="#9dbcb8"/>
+ <path d="m49 149 388-12M197 24l11 264M58 46l22 162m315-177 10 187" stroke="#d0c7ab" stroke-width="21"/><path d="m49 149 388-12M197 24l11 264M58 46l22 162m315-177 10 187" stroke="#fff9e8" stroke-width="17"/>
+ <path d="m49 149 388-12M197 24l11 264" stroke="#d1cbb7" stroke-width="1" stroke-dasharray="5 9"/>
+ <use href="#home" transform="translate(106 65) scale(1.08)"/><path d="M128 70h17v17h-17z" fill="#f8f1d9"/><path d="M136 74v10m-5-5h10" stroke="#af7c70" stroke-width="3"/>
+ <use href="#home" transform="translate(268 62) scale(.95)"/>
+ <path d="m287 104 31-1v15l-31 1z" fill="#aaa98f"/><path d="m293 108 3 7m8-8 3 7"/>
+ <path d="m89 191 61-5 2 42-62 4z" fill="#afba99"/><path d="m91 198 59-5m-56 18 58-5m-55 18 55-5" stroke="#e7ddbc" stroke-width="6"/>
+ <path d="m273 189 62-2 4 46-65 1z" fill="#dfd7ba"/><path d="m267 190 35-24 38 23z" fill="#adbfb3"/><path d="m294 206 19-1v27h-19z" fill="#a1b5aa"/><circle cx="304" cy="214" r="4"/>
+ <path d="m216 265 36-1 2 28-36 2z" fill="#d3c49e"/><path d="m217 271 36-1m-35 7 35-1m-34 7 35-1"/>
+ <g stroke="#96a68a" fill="#c5d0b2"><path d="m41 53 2-16m-6 7q-13-14 1-21 11-11 20 2 11 15-4 21z"/><path d="m354 92 2-16m-6 7q-13-14 1-21 11-11 20 2 11 15-4 21z"/><path d="m176 223 2-16m-6 7q-13-14 1-21 11-11 20 2 11 15-4 21z"/></g>
+ <path d="m303 245-95-97-73-14m73 14 85-21" stroke="#b6806d" stroke-width="2" stroke-dasharray="6 6"/>
+ <use href="#pin" transform="translate(134 127)" color="#b88879"/><use href="#pin" transform="translate(296 121)" color="#8fa591"/><use href="#pin" transform="translate(302 240)" color="#8ba9ae"/>
+ <circle cx="208" cy="148" r="9" fill="#fff9e8"/><path d="m203 148 4 4 7-9" stroke="#7d9777" stroke-width="2.5"/>
+ <path d="m32 21 42-2-2 13-39 2zM420 290l39-2 2 13-39 1z" fill="#e5d7a8" stroke="none" opacity=".75"/>
+</g>
+<!-- Radio, pencilled timetable, and volunteer portrait badges in the foreground. -->
+<g transform="translate(474 44) rotate(7)" stroke="#61736b" stroke-width="1.8">
+ <path d="M37 30 47-20" stroke-width="4"/><path d="M7 24 83 26l4 136-82-1z" fill="#9cae9b"/><path d="M14 37h62v37H14z" fill="#dce1c5"/><path d="M20 60h7l4-10 6 17 6-20 7 13h18" stroke="#839984"/><path d="M15 88h58m-58 7h58m-57 7h57m-57 7h57"/><circle cx="25" cy="139" r="9" fill="#e3dbbc"/><circle cx="61" cy="139" r="8" fill="#c6c8ad"/><path d="M23 132v7m37-6v7"/>
+ <path d="m87 105 9 1q15 10 1 23t6 19"/>
+</g>
+<g stroke="#687668" stroke-width="1.6" transform="translate(416 238) rotate(8)">
+ <path d="M-10-4h164v109H-10z" fill="#d8ccb1"/><path d="M-4-11h164v108H-4z" fill="#faf4df"/><path d="M8 14h136M8 38h136M8 62h136M8 86h136M37 10v76M92 10v76" stroke="#c4c6ae"/><path d="m14 25 6 6 9-12m-15 31 6 6 9-12m-15 30 6 6 9-12" stroke="#93a383" stroke-width="2"/><path d="M46 24h34m-34 25h25m-26 25h33m25-49h26m-27 25h33m-33 24h19" stroke="#9ba48e"/><path d="m52-14 55 1v14H52z" fill="#bfc8b1"/>
+</g>
+<g stroke="#716e5d" stroke-width="1.4"><path d="m602 224 9-4 27 119-5 17-10-14z" fill="#cbbd8e"/><path d="m605 226 25 114m-5 2 8 14 5-17"/><path d="m632 350 1 6 3-6" fill="#6a715f"/></g>
+<g stroke="#6b7466" stroke-width="1.5">
+ <g transform="translate(65 291) rotate(-7)"><path d="M0 0h91v88H0z" fill="#f8f0da"/><path d="M6 7h79v58H6z" fill="#d4d9bd"/><path d="M21 65q2-29 27-29t24 29" fill="#b88778"/><circle cx="46" cy="29" r="15" fill="#dec5a4"/><path d="M31 29q-4-23 14-22 21-1 17 21l-8-14-10 6-13-1z" fill="#746e5d"/><path d="M39 29h1m13 0h1m-11 8 8 1"/><path d="M40 48h12m-6-6v12" stroke="#f7eed9" stroke-width="3"/><path d="M16 75h57" stroke="#b1b59e"/><path d="m35-5 25 1-1 13-25-1z" fill="#dfd2a8" stroke="none"/></g>
+ <g transform="translate(177 303) rotate(4)"><path d="M0 0h91v88H0z" fill="#f8f0da"/><path d="M6 7h79v58H6z" fill="#cedbd3"/><path d="M19 65q3-28 28-28t25 28" fill="#b7a17a"/><circle cx="46" cy="27" r="15" fill="#cba887"/><path d="m28 23 6-15 22-1 10 16z" fill="#9aab91"/><path d="M27 24h40m-28 4h1m12 0h1m-10 8 7 1"/><path d="m53 51 4 6 8-12" stroke="#ede7d1" stroke-width="3"/><path d="M16 75h57" stroke="#b1b59e"/></g>
+ <g transform="translate(293 292) rotate(-3)"><path d="M0 0h91v88H0z" fill="#f8f0da"/><path d="M6 7h79v58H6z" fill="#dce0c3"/><path d="M20 65q3-29 27-28t26 28" fill="#8eafb0"/><circle cx="46" cy="29" r="15" fill="#e0c1a0"/><path d="m29 27 5-17 21-1 11 18-10-9-13 3-12-1z" fill="#77715f"/><path d="M37 29h2m12 0h2m-10 8 9-1m-18 8 20 12"/><path d="M16 75h57" stroke="#b1b59e"/><path d="m34-5 25 1-1 13-25-1z" fill="#dfd2a8" stroke="none"/></g>
+</g>
+<path d="m9 10 641-2 1 382-641 1z" stroke="#b9c1ad" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="relic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dce5d8">
+  <title>The Relic Cabinet</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back"></a>
+      <div class="brand"><strong data-i18n="relic.title"></strong><span data-i18n="relic.subtitle"></span></div>
+      <button id="help" data-i18n="relic.help"></button>
+    </header>
+    <div class="statusbar"><span id="day"></span><span id="case-number"></span><span id="trust"></span><div class="progress"><i id="progress"></i></div></div>
+    <nav class="tabs" aria-label=""><button data-pane="request" data-i18n="relic.caseTab"></button><button data-pane="desk" data-i18n="relic.deskTab"></button><button data-pane="atlas" data-i18n="relic.atlasTab"></button></nav>
+    <main class="workspace" data-active="desk">
+      <section id="request" class="panel request-panel">
+        <div class="case-heading"><div id="portrait"></div><div><span id="visitor" class="eyebrow"></span><h1 id="case-title"></h1></div></div>
+        <div class="request-scroll scrollable"><p id="request-text"></p><h2 data-i18n="relic.conditions"></h2><ol id="requirements"></ol><p id="required-tools" class="small"></p><div class="letter-stamp" aria-hidden="true">✦</div></div>
+        <div class="request-actions"><button id="hint" data-i18n="relic.hint"></button><button id="archive" data-i18n="relic.log"></button></div>
+      </section>
+      <section id="desk" class="panel desk-panel">
+        <div class="tray-label"><span data-i18n="relic.tray"></span><span id="desk-case" class="small"></span></div>
+        <div id="tray" class="tray"></div>
+        <div id="stage" class="stage"><div class="desk-mat"></div><div id="stage-object"></div><div id="tool-visual"></div><div id="slot-tag"></div></div>
+        <div id="readings" class="readings"></div>
+        <div id="tools" class="tools"></div>
+        <button id="open-atlas" class="identification"><span id="identity"></span><span aria-hidden="true">▤</span></button>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <button id="submit" class="primary" data-i18n="relic.submit"></button>
+      </section>
+      <section id="atlas" class="panel atlas-panel">
+        <div class="atlas-heading"><span class="book-icon" aria-hidden="true">▤</span><h2 data-i18n="relic.atlasTab"></h2><span class="small">30</span></div>
+        <label class="sr-only" for="chapter" data-i18n="relic.chapter"></label><select id="chapter"></select>
+        <p class="atlas-note small" data-i18n="relic.atlasIntro"></p>
+        <div id="entries" class="entries scrollable"></div>
+      </section>
+    </main>
+    <footer><button id="notes" data-i18n="relic.notes"></button><span id="save-status"></span><button id="restart" data-i18n="relic.restart"></button></footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-head"><h2 id="modal-title"></h2><button id="modal-x" data-i18n="relic.close"></button></div>
+    <div id="modal-content" class="modal-content scrollable"></div>
+    <div id="modal-actions" class="modal-actions"></div>
+    <a class="modal-back" href="../../games.html" data-i18n="common.back"></a>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="art.js"></script>
+  <script src="locales.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

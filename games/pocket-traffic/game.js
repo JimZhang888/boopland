@@ -224,7 +224,7 @@
     }else if(view==='levels'){
       $('dialog-title').textContent=t('levels');
       content.append(element('p',`${t('progress',{done:Object.keys(progress.records).length,total:levels.length})} · ${t('starsTotal',{stars:totalStars(),max:levels.length*3})}`,'level-overview'));
-      for(let chapter=0;chapter<5;chapter++){
+      for(const chapter of [...new Set(levels.map(l=>l.chapter))]){
         content.append(element('h3',t(`chapter${chapter}`),'chapter-title'));
         const grid=element('div',undefined,'level-grid');
         levels.forEach((l,index)=>{
@@ -256,6 +256,9 @@
   function openDialog(view) {
     cancelHint();previewTo=null;dialogView=view;render();fillDialog(view);
     if(!$('dialog').open)$('dialog').showModal();
+    if(view==='levels')requestAnimationFrame(()=>{
+      if(dialogView==='levels')$('dialog-content').querySelector('.level-button.current')?.scrollIntoView({block:'nearest'});
+    });
   }
   function closeDialog() { if($('dialog').open)$('dialog').close();dialogView=null; }
   $('open-levels').addEventListener('click',()=>openDialog('levels'));

@@ -1,0 +1,99 @@
+{
+  "slug": "corridor-anomalies",
+  "revision": "2263468df4b1",
+  "capturedAt": "2026-12-01T15:07:20.111Z",
+  "delivery": {
+    "slug": "corridor-anomalies",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/corridor-anomalies/engine.test.cjs games/corridor-anomalies/browser.test.cjs",
+      "passed": 67,
+      "failed": 0,
+      "enginePassed": 47,
+      "browserPassed": 20
+    },
+    "browserVerified": true,
+    "knownIssues": [],
+    "summary": "已完成四章原创手绘场景、32种实际视觉异常、至少80次判断的完整流程、累计20次正确与末尾6连胜的逐章解锁、可复看基准、触屏放大拖动、32项图鉴、种子重放存档及损坏存档安全回退。支持八语言，提供原创cover.svg、catalog-entry.json与README.md。通过40个种子的引擎完整通关、80次真实浏览器判断通关、32种异常像素差异测试、指定尺寸中德文弹窗和游玩布局检查，以及file和HTTP访问测试。",
+    "verification": {
+      "date": "2026-12-01",
+      "browser": "Installed Google Chrome via Playwright",
+      "viewports": [
+        "320x568",
+        "568x320",
+        "1280x720",
+        "768x1024",
+        "1024x768"
+      ],
+      "layoutLanguages": [
+        "zh-CN",
+        "de"
+      ],
+      "localizedLanguages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "runtimeDependenciesInstalled": false,
+      "humanPlaytimeMeasured": false,
+      "designDurationMinutes": [
+        15,
+        30
+      ],
+      "publicFilesModified": false
+    }
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "4855c52f846d9bed39daac12b246d6164f0f98b598dbb5ab2a38136e1c8583fa"
+    },
+    {
+      "name": "browser.test.cjs",
+      "sha256": "43bd92ca15a9109e93451258ac746602e213161e1c728fb92a1eca6c054bc6de"
+    },
+    {
+      "name": "build-artifacts.cjs",
+      "sha256": "805fd5f3ace3e442cb8950032221eb347eded12644046635628b7f0dec1c5eae"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "c3de58993f669e8928fedf66632b41a1787840dc205f80449dba8af399b6cf0e"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "146e9db5f685eb1984a96ca482f013d78890528f3ef45ee3fceb7a9b37ae0f34"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "15234c7ebb592909f7be9def1a4637c69083f6f1e1b8afae9732e3e443d0e823"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "fb1598b423747f882e55abba87dde801b6024a0758a2123c83e90af79287e395"
+    },
+    {
+      "name": "index.html",
+      "sha256": "14aac888501ab7290a13be97c55a4a392081951b8ba15e889fd874a14a8c7f17"
+    },
+    {
+      "name": "locales.js",
+      "sha256": "01e42e54b6fa9bb16b45750c484aa329f6cdcf5b267106075a08bf8e909e3860"
+    },
+    {
+      "name": "scene.js",
+      "sha256": "9bd290bdf933875fd35796ff8e3296f02d225d99f360479016c7bb3bf9e49d79"
+    },
+    {
+      "name": "style.css",
+      "sha256": "c889b313d3cce55e74135313e3dd91f4afee04a70990f9787e9714c85017122e"
+    }
+  ]
+}

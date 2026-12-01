@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-01T15:32:47.356Z",
+  "slug": "salvage-shift",
+  "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d",
+  "auditedAt": "2026-12-01T15:32:12.261Z",
+  "cards": [
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-320x568-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-320x568-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-568x320-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-568x320-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-1280x720-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-1280x720-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-320x568-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-320x568-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-568x320-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-568x320-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-1280x720-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-1280x720-after-input.png"
+        }
+      ]
+    }
+  ],
+  "html": "ux-focus-salvage-shift.html",
+  "png": "ux-focus-salvage-shift.png"
+}

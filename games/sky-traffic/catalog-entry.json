@@ -1,0 +1,17 @@
+{
+  "title": "云港指挥台",
+  "description": "在海岛上空画航线、调速度、安排起降，让 78 架航班安全穿过六个风向与禁飞区交织的班次。",
+  "path": "./games/sky-traffic/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/sky-traffic/cover.svg",
+  "locales": {
+    "en": { "title": "Cloud Harbour", "description": "Draw routes, adjust speeds and share two island runways as 78 flights cross six shifts of changing winds and restricted skies." },
+    "ja": { "title": "雲港管制室", "description": "海島の上空に経路を描き、速度と離着陸を調整。風と飛行禁止区域が変わる6つの勤務で78便を安全に誘導しよう。" },
+    "ko": { "title": "구름항 관제실", "description": "섬 위에 경로를 그리고 속도와 이착륙을 조절하세요. 바람과 금지 구역이 달라지는 6개 근무에서 78편을 안전하게 유도하세요." },
+    "fr": { "title": "La tour des nuages", "description": "Tracez des routes, réglez les vitesses et partagez deux pistes insulaires pour guider 78 vols au fil de six services entre vents et zones interdites." },
+    "de": { "title": "Wolkenhafen-Tower", "description": "Zeichne Routen, regle das Tempo und teile zwei Inselbahnen: Leite 78 Flüge durch sechs Schichten mit wechselnden Winden und Sperrgebieten." },
+    "es": { "title": "Torre del puerto nuboso", "description": "Dibuja rutas, ajusta velocidades y comparte dos pistas isleñas para guiar 78 vuelos en seis turnos de vientos cambiantes y zonas prohibidas." },
+    "pt-BR": { "title": "Torre do porto das nuvens", "description": "Desenhe rotas, ajuste velocidades e compartilhe duas pistas em ilhas para guiar 78 voos em seis turnos de ventos variáveis e zonas proibidas." }
+  }
+}

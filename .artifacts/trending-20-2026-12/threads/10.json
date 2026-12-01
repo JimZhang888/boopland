@@ -1,0 +1,14 @@
+{
+  "number": 10,
+  "slug": "corridor-anomalies",
+  "title": "异样回廊",
+  "category": "解谜",
+  "minutes": "15–30",
+  "inspiration": "The Exit 8",
+  "source": "https://store.steampowered.com/app/2653790/",
+  "brief": "观察基准走廊，有异常折返、无异常前行；4 个不同场景章节、至少 32 种可见且可辨别的环境异常、连续正确推进与图鉴。绘制真正场景和细节变化，不能只显示“异常”文字。可重看基准教学，逐章存档。",
+  "difference": "重点是跨循环观察变化，区别于指定物寻物或文字证词题。多章节避免两分钟结束。",
+  "tests": "每种异常实际改变场景、无异常不误标、答案与视觉状态一致、连胜重置/章节解锁、覆盖图鉴、恢复不泄题",
+  "threadId": "01a23214-49f7-7a71-bf51-9e3f124650b6",
+  "hostId": "local"
+}

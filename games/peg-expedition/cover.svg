@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <filter id="paper"><feTurbulence baseFrequency=".72" numOctaves="3" seed="12" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".065"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><path d="M1 0v9" stroke="#87917a" stroke-width=".7" opacity=".16"/></pattern>
+ <g id="pin"><ellipse cx="1" cy="2" rx="6.5" ry="4.8" fill="#657559" opacity=".12"/><circle r="5.4" fill="#bdccab" stroke="#6d805e" stroke-width="1.3"/><path d="m-2-2 3-1" stroke="#f8f5e7" stroke-width="1.3"/></g>
+ <g id="crit"><circle r="8" fill="#e0c889" stroke="#8b835d" stroke-width="1.3"/><path d="m0-5 1.5 3.2 3.5.4-2.6 2.3.7 3.7L0 2l-3.1 1.6.7-3.7L-5-2l3.5-.3Z" fill="#8e7948"/></g>
+ <g id="refresh"><circle r="8" fill="#b5cbd0" stroke="#6e8584" stroke-width="1.3"/><path d="M3-3a4.2 4.2 0 1 0 .4 6m-.3-9v3H0" stroke="#567575" stroke-width="1.4"/></g>
+ <g id="plant"><path d="M0 0q-3-20 3-39" stroke="#829471" stroke-width="1.4"/><path d="M0-9q-16-3-12-13Q0-19 0-9ZM1-19Q15-23 14-32 2-30 1-19ZM2-30Q-8-32-6-40 3-39 2-30Z" fill="#b1c4a0" stroke="#829471" stroke-width=".9"/></g>
+ <g id="mountain"><path d="m0 74 51-73 22 29 18-17 58 61Z" fill="#c7d2c1" stroke="#a8b7a2"/><path d="m51 1-12 28 13-6 9 12 12-5m18-17-7 22 9-4 10 16" stroke="#a4b39d"/><path d="m16 59 17-26m-5 23 8-13m68 7 12 15m-7-6 3 7" stroke="#afbaa4"/></g>
+</defs>
+<g filter="url(#paper)">
+<path fill="#f1efdf" d="M0 0h660v400H0z"/>
+<circle cx="565" cy="53" r="24" fill="#e6d5a5"/>
+<path d="M0 163 48 108l31 19 57-75 51 55 45-36 57 55 60-61 40 37 50-65 45 64 42-20 61 42 73-24v301H0Z" fill="#dbe2d1" stroke="#bdcbb5"/>
+<use href="#mountain" transform="translate(6 77) scale(1.2)"/><use href="#mountain" transform="translate(408 26) scale(1.5)"/>
+<path d="M0 199q75-69 144-36t148 6q106-62 164-32t204-2v265H0Z" fill="#d1dbc4"/>
+<path d="M0 274q107-42 201-9t162-4q97-41 152-13t145-12v164H0Z" fill="#becda9"/>
+<path d="M0 345q104-42 183-9t190-8q121-35 287-4v76H0Z" fill="#d4d8b9"/>
+<path d="M660 291q-130 1-141 42t-146 67h-80q72-33 136-43t38-37q45-50 193-55Z" fill="#e5dabb"/>
+<g stroke="#a7b79c" stroke-width="1"><path d="m22 62 56-2m-40 7 31-1m481-45 25-2m-18 8 52-2M10 365l58-3m486 24 49-1m-25-6 53-3m-153-75 19-1"/></g>
+<!-- A folded route postcard behind the wooden peg tray. -->
+<path d="m193 57 250-10 56 264-261 21Z" fill="#e9e3c8" stroke="#8b9278" stroke-width="1.5"/>
+<path d="m276 54 16 274m69-279 16 272" stroke="#c5c0a6"/>
+<path d="m242 94 46 17 44-29 54 32 52-33m-188 202 55-47 45 17 34-54 59 20" stroke="#b2bc9e" stroke-width="2" stroke-dasharray="3 5"/>
+<g fill="#d2bf8d" stroke="#8e8c67"><circle cx="242" cy="94" r="5"/><circle cx="332" cy="82" r="5"/><circle cx="438" cy="81" r="5"/></g>
+<!-- Peg tray: curved pencil double outlines and brass corner tacks. -->
+<path d="m177 93 239-16 29 271-243 21-10-8Z" fill="#ac9d7b" stroke="#6e745d" stroke-width="2"/>
+<path d="m165 82 242-17 26 273-244 21Z" fill="#d8c7a1" stroke="#6e745d" stroke-width="2.1"/>
+<path d="m177 94 219-16 22 248-219 19Z" fill="#f7f2df" stroke="#958e6f" stroke-width="1.4"/>
+<path d="m179 96 215-15 21 242-215 19m-30-256 242-17m-219 279 242-21" stroke="#c8bc99" stroke-width=".9"/>
+<path d="m195 344 236-20 1 11-237 20Z" fill="url(#hatch)"/>
+<g fill="#998963" stroke="#746e52"><circle cx="171" cy="88" r="2.5"/><circle cx="402" cy="72" r="2.5"/><circle cx="195" cy="352" r="2.5"/><circle cx="426" cy="332" r="2.5"/></g>
+<!-- One marble, a single trajectory, three kinds of peg. -->
+<g transform="matrix(1 -.07 .08 1 192 129)">
+ <use href="#pin" x="12" y="18"/><use href="#pin" x="46" y="18"/><use href="#crit" x="80" y="18"/><use href="#pin" x="114" y="18"/><use href="#pin" x="148" y="18"/><use href="#pin" x="182" y="18"/>
+ <use href="#pin" x="24" y="48"/><use href="#refresh" x="58" y="48"/><use href="#pin" x="92" y="48"/><use href="#pin" x="126" y="48"/><use href="#pin" x="160" y="48"/>
+ <use href="#pin" x="12" y="78"/><use href="#pin" x="46" y="78"/><use href="#pin" x="80" y="78"/><use href="#pin" x="114" y="78"/><use href="#crit" x="148" y="78"/><use href="#pin" x="182" y="78"/>
+ <use href="#pin" x="24" y="108"/><use href="#pin" x="58" y="108"/><use href="#pin" x="92" y="108"/><use href="#pin" x="126" y="108"/><use href="#refresh" x="160" y="108"/>
+ <use href="#crit" x="12" y="138"/><use href="#pin" x="46" y="138"/><use href="#pin" x="80" y="138"/><use href="#pin" x="114" y="138"/><use href="#pin" x="148" y="138"/><use href="#pin" x="182" y="138"/>
+ <use href="#pin" x="24" y="168"/><use href="#pin" x="58" y="168"/><use href="#refresh" x="92" y="168"/><use href="#pin" x="126" y="168"/><use href="#pin" x="160" y="168"/>
+</g>
+<path d="M280 105q5 18-4 34l-23 34q32-23 49 13t-11 45" stroke="#a18f5b" stroke-width="1.8" stroke-dasharray="3 5"/>
+<circle cx="300" cy="195" r="9" fill="#d6ba73" stroke="#7c7a53" stroke-width="1.7"/><path d="m295 191 4-2" stroke="#fff9dc" stroke-width="2.2"/>
+<path d="m287 187-7-4m18-5 1-8m11 17 7-5" stroke="#baa368" stroke-width="1.2"/>
+<path d="m276 99 12-1-5-10Z" fill="#9ba782" stroke="#697758"/>
+<!-- Courier, satchel and field journal. -->
+<ellipse cx="118" cy="338" rx="53" ry="9" fill="#738461" opacity=".13"/>
+<g stroke="#56684f" stroke-width="1.8">
+ <path d="m103 298-3 34-15 3 1 6 28-2 7-38m14-3 10 31 13 4-1 7-25-4-14-34" fill="#7e8e73"/>
+ <path d="m98 229-15 72q30 17 67 0l-17-73Z" fill="#a8bda0"/><path d="m90 270 51 3m-48 4 45 2" stroke="#8ba57f" stroke-width="1"/>
+ <path d="m95 235-29 29 8 9 31-21m30-18 23 25 19-8 5 10-27 13-24-21" fill="#b0c2a5"/>
+ <path d="m169 251 14-4 5 7-10 8" fill="#e6cfac"/>
+ <path d="m100 217 2 15q15 10 25-1l3-18" fill="#dec29c"/>
+ <path d="M92 199q6-28 35-19 23 8 11 39-9 16-30 4-13-7-16-24Z" fill="#e8d4b0"/>
+ <path d="m83 197 10-35 31-7 21 35-5 8Z" fill="#a2b48e"/><path d="m77 200 74-9-1 8-72 8Z" fill="#b7c59e"/>
+ <path d="m98 170 18-4m-22 10 13-4m21 15 6 2" stroke="#7f966d" stroke-width="1"/>
+ <circle cx="129" cy="205" r="1.8" fill="#56684f"/><path d="m132 214-6 2"/>
+ <path d="m102 232 40 65" stroke="#8b7757" stroke-width="5"/>
+ <path d="m125 270 34-3 8 36-34 7Z" fill="#c4a77e"/><path d="m127 271 17 15 16-17" stroke="#8b7757"/><path d="m142 283 8 1 1 9-7 1Z" fill="#cdbc8f"/>
+ <path d="m56 256 16-2 6 21-17 3Z" fill="#e9dfbd"/><path d="m60 260 8-1m-7 5 8-1m-7 5 9-1" stroke-width=".8"/>
+</g>
+<!-- The guardian is a gentle moss-antlered deer, not a borrowed character. -->
+<ellipse cx="533" cy="276" rx="61" ry="10" fill="#778562" opacity=".14"/>
+<g stroke="#6d785a" stroke-width="1.8">
+ <path d="m500 231-8 41 13 1 11-34m33-8 13 42 12-1-10-42" fill="#b4b28a"/>
+ <path d="m491 202 12-18 46 5 23 27-14 27-52-3Z" fill="#c2bd94"/><path d="m503 208 14 10 35-5m-44 13 11 4" stroke="#a6a67f" stroke-width="1"/>
+ <path d="m506 175-15-27-3-29m3 23-17-10-8-19m46 51-1-30 13-15m-13 28-14-14" stroke="#7e8f6b" stroke-width="4"/>
+ <path d="m549 173 17-28 3-30m-3 25 18-13 8-16m-36 48-4-28-14-14m15 27 13-15" stroke="#7e8f6b" stroke-width="4"/>
+ <path d="m502 175-24-13-5 11 24 17m56-13 21-16 6 11-20 20" fill="#aabd94"/>
+ <path d="m500 166 45-3 16 23-14 34-31 2-22-32Z" fill="#d2c69d"/>
+ <path d="m506 173 15-7 15 4" stroke="#b4bb8b" stroke-width="3"/>
+ <circle cx="510" cy="187" r="2.4" fill="#58654b"/><circle cx="542" cy="185" r="2.4" fill="#58654b"/>
+ <path d="m522 201 11-1-5 6Z" fill="#829173"/><path d="m526 209 5 1"/>
+ <path d="m506 220 33 6-14 16-21-9Z" fill="#a8ba94"/>
+</g>
+<use href="#plant" transform="translate(484 146) rotate(-25) scale(.65)"/><use href="#plant" transform="translate(570 143) rotate(30) scale(.7)"/>
+<!-- Wooden milestone, parcel seal, bell and marble pouch establish the travel story. -->
+<g stroke="#7e8063" stroke-width="1.4"><path d="m581 335 2-56h7l2 56" fill="#b7a17d"/><path d="m564 280 44-2 14 10-13 10-45-1Z" fill="#d9c9a4"/><path d="m577 287 22-1m-6-4 6 4-6 5"/><path d="m587 308 21 2-1 17-22-3Z" fill="#ece1bd"/><path d="m587 308 10 11 11-9"/></g>
+<path d="m451 349 12-21 34-2 14 28q-4 17-33 15-31-1-27-20Z" fill="#b7c0a2" stroke="#6d7c5d" stroke-width="1.5"/><path d="m465 327 31-1-5-10-22 1Z" fill="#d3ceaa" stroke="#6d7c5d"/><path d="m466 331 27-1m-19 2-8 17m24-17 9 18" stroke="#7c8c68"/>
+<circle cx="443" cy="365" r="9" fill="#c7cfba" stroke="#798966"/><circle cx="465" cy="378" r="8" fill="#b6c9cc" stroke="#718b86"/><circle cx="419" cy="374" r="7" fill="#dac19c" stroke="#968361"/>
+<g stroke="#8d8561" stroke-width="1.3"><path d="m507 354 2-11q9-12 18-1l2 12 4 3-29 1Z" fill="#dfcc93"/><path d="m516 334 1-4h4l1 4m-5 25 1 5 4-1 1-5"/><path d="m513 340-2 10" stroke="#faf0cb"/></g>
+<g><use href="#plant" transform="translate(29 345) scale(1.2)"/><use href="#plant" transform="translate(49 358) rotate(15) scale(.65)"/><use href="#plant" transform="translate(627 366) scale(1.1)"/><use href="#plant" transform="translate(610 358) rotate(-19) scale(.75)"/></g>
+<g stroke="#9ca78a" stroke-width="1"><path d="m23 375 3-8 2 7 5-4m35-2 4-7 1 7m133 8 4-8 2 6 4-2m352 8 3-7 3 6 4-3m-369-17 7-1m-61 12 11-2m383-49 14-2"/></g>
+</g></svg>

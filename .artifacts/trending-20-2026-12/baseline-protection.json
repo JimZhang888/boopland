@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-01T15:24:10.087Z",
+  "status": "passed",
+  "protectedFiles": 1198,
+  "originalEntries": 129,
+  "concurrentChanges": [
+    "games/pocket-traffic/catalog-entry.json",
+    "games/pocket-traffic/delivery.json",
+    "games/pocket-traffic/game.js",
+    "games/pocket-traffic/index.html",
+    "games/pocket-traffic/levels.js",
+    "games/pocket-traffic/tests/browser.test.cjs",
+    "games/pocket-traffic/tests/engine.test.cjs",
+    "games/pocket-traffic/tools/generate-levels.cjs",
+    "games/pocket-traffic/translations.js",
+    "games/pipe-workshop/catalog-entry.json",
+    "games/pipe-workshop/engine.js",
+    "games/pipe-workshop/engine.test.cjs",
+    "games/pipe-workshop/game.js",
+    "games/pipe-workshop/index.html",
+    "games/pipe-workshop/style.css",
+    "games/pipe-workshop/translations.js"
+  ],
+  "changed": [
+    "games/pocket-traffic/catalog-entry.json",
+    "games/pocket-traffic/delivery.json",
+    "games/pocket-traffic/game.js",
+    "games/pocket-traffic/index.html",
+    "games/pocket-traffic/levels.js",
+    "games/pocket-traffic/tests/browser.test.cjs",
+    "games/pocket-traffic/tests/engine.test.cjs",
+    "games/pocket-traffic/tools/generate-levels.cjs",
+    "games/pocket-traffic/translations.js",
+    "games/pipe-workshop/catalog-entry.json",
+    "games/pipe-workshop/engine.js",
+    "games/pipe-workshop/engine.test.cjs",
+    "games/pipe-workshop/game.js",
+    "games/pipe-workshop/index.html",
+    "games/pipe-workshop/style.css",
+    "games/pipe-workshop/translations.js"
+  ],
+  "catalogueChanges": [],
+  "unexpectedChanges": [],
+  "unexpectedCatalogueChanges": [],
+  "concurrentWork": [
+    {
+      "slug": "pocket-traffic",
+      "threadId": "01a231cc-2b5d-7ec2-a73a-231a64345046",
+      "title": "新增游戏 15｜口袋停车场",
+      "observedWork": "Expanded to 99 levels; separate completed chat."
+    },
+    {
+      "slug": "pipe-workshop",
+      "threadId": "01a231cc-2e3d-7ae3-81fa-af8dcc39d071",
+      "title": "新增游戏 17｜管线工坊",
+      "observedWork": "Expanding to 99 puzzles; separate active chat."
+    }
+  ]
+}

@@ -1,0 +1,1577 @@
+{
+  "generatedAt": "2026-12-01T15:32:50.454Z",
+  "outputs": [
+    {
+      "lang": "zh-CN",
+      "phase": "initial",
+      "width": 320,
+      "height": 568,
+      "count": 20,
+      "html": "ux-contact-initial-320x568.html",
+      "png": "ux-contact-initial-320x568.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/zh-CN-320x568-initial.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "phase": "initial",
+      "width": 568,
+      "height": 320,
+      "count": 20,
+      "html": "ux-contact-initial-568x320.html",
+      "png": "ux-contact-initial-568x320.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/zh-CN-568x320-initial.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "phase": "initial",
+      "width": 1280,
+      "height": 720,
+      "count": 20,
+      "html": "ux-contact-initial-1280x720.html",
+      "png": "ux-contact-initial-1280x720.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/zh-CN-1280x720-initial.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "phase": "after-input",
+      "width": 320,
+      "height": 568,
+      "count": 20,
+      "html": "ux-contact-after-input-320x568.html",
+      "png": "ux-contact-after-input-320x568.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/zh-CN-320x568-after-input.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "phase": "after-input",
+      "width": 568,
+      "height": 320,
+      "count": 20,
+      "html": "ux-contact-after-input-568x320.html",
+      "png": "ux-contact-after-input-568x320.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/zh-CN-568x320-after-input.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "phase": "after-input",
+      "width": 1280,
+      "height": 720,
+      "count": 20,
+      "html": "ux-contact-after-input-1280x720.html",
+      "png": "ux-contact-after-input-1280x720.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/zh-CN-1280x720-after-input.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "phase": "initial",
+      "width": 320,
+      "height": 568,
+      "count": 20,
+      "html": "ux-contact-de-initial-320x568.html",
+      "png": "ux-contact-de-initial-320x568.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/de-320x568-initial.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/de-320x568-initial.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/de-320x568-initial.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/de-320x568-initial.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-320x568-initial.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/de-320x568-initial.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-320x568-initial.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/de-320x568-initial.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/de-320x568-initial.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/de-320x568-initial.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/de-320x568-initial.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/de-320x568-initial.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/de-320x568-initial.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/de-320x568-initial.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/de-320x568-initial.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/de-320x568-initial.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/de-320x568-initial.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/de-320x568-initial.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/de-320x568-initial.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/de-320x568-initial.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "phase": "initial",
+      "width": 568,
+      "height": 320,
+      "count": 20,
+      "html": "ux-contact-de-initial-568x320.html",
+      "png": "ux-contact-de-initial-568x320.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/de-568x320-initial.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/de-568x320-initial.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/de-568x320-initial.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/de-568x320-initial.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-568x320-initial.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/de-568x320-initial.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-568x320-initial.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/de-568x320-initial.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/de-568x320-initial.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/de-568x320-initial.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/de-568x320-initial.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/de-568x320-initial.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/de-568x320-initial.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/de-568x320-initial.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/de-568x320-initial.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/de-568x320-initial.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/de-568x320-initial.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/de-568x320-initial.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/de-568x320-initial.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/de-568x320-initial.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "phase": "initial",
+      "width": 1280,
+      "height": 720,
+      "count": 20,
+      "html": "ux-contact-de-initial-1280x720.html",
+      "png": "ux-contact-de-initial-1280x720.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/de-1280x720-initial.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/de-1280x720-initial.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/de-1280x720-initial.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/de-1280x720-initial.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-1280x720-initial.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/de-1280x720-initial.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-1280x720-initial.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/de-1280x720-initial.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/de-1280x720-initial.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/de-1280x720-initial.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/de-1280x720-initial.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/de-1280x720-initial.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/de-1280x720-initial.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/de-1280x720-initial.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/de-1280x720-initial.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/de-1280x720-initial.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/de-1280x720-initial.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/de-1280x720-initial.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/de-1280x720-initial.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/de-1280x720-initial.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "phase": "after-input",
+      "width": 320,
+      "height": 568,
+      "count": 20,
+      "html": "ux-contact-de-after-input-320x568.html",
+      "png": "ux-contact-de-after-input-320x568.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/de-320x568-after-input.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/de-320x568-after-input.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/de-320x568-after-input.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/de-320x568-after-input.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-320x568-after-input.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/de-320x568-after-input.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-320x568-after-input.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/de-320x568-after-input.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/de-320x568-after-input.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/de-320x568-after-input.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/de-320x568-after-input.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/de-320x568-after-input.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/de-320x568-after-input.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/de-320x568-after-input.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/de-320x568-after-input.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/de-320x568-after-input.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/de-320x568-after-input.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/de-320x568-after-input.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/de-320x568-after-input.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/de-320x568-after-input.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "phase": "after-input",
+      "width": 568,
+      "height": 320,
+      "count": 20,
+      "html": "ux-contact-de-after-input-568x320.html",
+      "png": "ux-contact-de-after-input-568x320.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/de-568x320-after-input.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/de-568x320-after-input.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/de-568x320-after-input.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/de-568x320-after-input.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-568x320-after-input.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/de-568x320-after-input.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-568x320-after-input.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/de-568x320-after-input.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/de-568x320-after-input.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/de-568x320-after-input.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/de-568x320-after-input.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/de-568x320-after-input.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/de-568x320-after-input.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/de-568x320-after-input.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/de-568x320-after-input.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/de-568x320-after-input.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/de-568x320-after-input.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/de-568x320-after-input.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/de-568x320-after-input.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/de-568x320-after-input.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "phase": "after-input",
+      "width": 1280,
+      "height": 720,
+      "count": 20,
+      "html": "ux-contact-de-after-input-1280x720.html",
+      "png": "ux-contact-de-after-input-1280x720.png",
+      "cards": [
+        {
+          "slug": "ink-poker",
+          "title": "墨牌工坊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ink-poker/de-1280x720-after-input.png",
+          "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6"
+        },
+        {
+          "slug": "paper-spire",
+          "title": "纸塔牌途",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-spire/de-1280x720-after-input.png",
+          "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617"
+        },
+        {
+          "slug": "backpack-frontier",
+          "title": "背包远征",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/backpack-frontier/de-1280x720-after-input.png",
+          "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619"
+        },
+        {
+          "slug": "charm-reels",
+          "title": "符号奇匣",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/charm-reels/de-1280x720-after-input.png",
+          "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56"
+        },
+        {
+          "slug": "peg-expedition",
+          "title": "钉阵旅人",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-1280x720-after-input.png",
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50"
+        },
+        {
+          "slug": "ricochet-delvers",
+          "title": "弹球小堡",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/ricochet-delvers/de-1280x720-after-input.png",
+          "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00"
+        },
+        {
+          "slug": "salvage-shift",
+          "title": "夜班回收队",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/salvage-shift/de-1280x720-after-input.png",
+          "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d"
+        },
+        {
+          "slug": "summit-journal",
+          "title": "攀峰手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/summit-journal/de-1280x720-after-input.png",
+          "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912"
+        },
+        {
+          "slug": "room-drafts",
+          "title": "移门庄园",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/room-drafts/de-1280x720-after-input.png",
+          "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f"
+        },
+        {
+          "slug": "corridor-anomalies",
+          "title": "异样回廊",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/corridor-anomalies/de-1280x720-after-input.png",
+          "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8"
+        },
+        {
+          "slug": "night-guestbook",
+          "title": "夜访登记簿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/night-guestbook/de-1280x720-after-input.png",
+          "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5"
+        },
+        {
+          "slug": "rescue-dispatch",
+          "title": "街区调度局",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/rescue-dispatch/de-1280x720-after-input.png",
+          "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88"
+        },
+        {
+          "slug": "stack-village",
+          "title": "卡片聚落",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/stack-village/de-1280x720-after-input.png",
+          "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655"
+        },
+        {
+          "slug": "sky-traffic",
+          "title": "云港指挥台",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/sky-traffic/de-1280x720-after-input.png",
+          "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b"
+        },
+        {
+          "slug": "card-shop-notebook",
+          "title": "街角卡牌店",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/card-shop-notebook/de-1280x720-after-input.png",
+          "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3"
+        },
+        {
+          "slug": "deep-dig-notebook",
+          "title": "地底手记",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/deep-dig-notebook/de-1280x720-after-input.png",
+          "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6"
+        },
+        {
+          "slug": "paper-beast-lineage",
+          "title": "纸兽家谱",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-beast-lineage/de-1280x720-after-input.png",
+          "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e"
+        },
+        {
+          "slug": "relic-cabinet",
+          "title": "奇物鉴定室",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/relic-cabinet/de-1280x720-after-input.png",
+          "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4"
+        },
+        {
+          "slug": "paper-blast-path",
+          "title": "爆米花小径",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/paper-blast-path/de-1280x720-after-input.png",
+          "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001"
+        },
+        {
+          "slug": "seat-harmony",
+          "title": "邻座小心愿",
+          "shot": ".artifacts/trending-20-2026-12/ux-screens/seat-harmony/de-1280x720-after-input.png",
+          "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476"
+        }
+      ]
+    }
+  ]
+}

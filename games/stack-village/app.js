@@ -1,0 +1,175 @@
+(function(){
+  'use strict';
+  const E=StackVillage,B=BooplandI18n,$=id=>document.getElementById(id),T=(key,v)=>B.t('stack-village.'+key,v),C=type=>T('card_'+type),R=id=>T('recipe_'+id);
+  const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const STORAGE='boopland-stack-village-v1';
+  let state=E.create(Date.now()>>>0),loaded=false,broken=false,started=false,selected=null,page=0,capacity=6,cols=3,rows=2,signature='',drag=null,ignoreClick=false,toastTimer=0,modalType='',wasPaused=true,lastNightSeen=0,lastStatus='playing',lastFrame=0,renderAt=0,saveAt=0;
+  try {const raw=localStorage.getItem(STORAGE);if(raw){const result=E.restore(raw,state.seed);state=result.state;loaded=result.ok;broken=!result.ok;}}catch{}
+  lastNightSeen=state.lastNight?.day||0;lastStatus=state.status;
+  const typesForDescription={person:'typePerson',place:'typePlace',food:'typeFood',resource:'typeResource',tool:'typeTool',building:'typeBuilding',enemy:'typeEnemy'};
+  function save(manual=false){
+    try{localStorage.setItem(STORAGE,E.snapshot(state));if(manual)toast(T('saveOk'));return true;}
+    catch{if(manual)toast(T('saveFail'));return false;}
+  }
+  function toast(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),3800);}
+  function selectedStack(){return selected===null?null:E.locate(state,selected);}
+  function selectedCard(){return selectedStack()?.cards.find(c=>c.id===selected);}
+  function topCard(st){return st.cards.find(c=>c.id===selected)||st.cards[st.cards.length-1];}
+  function resourceList(obj){return Object.entries(obj).map(([k,v])=>`${C(k)} ×${v}`).join(' · ')||T('nothing');}
+  function measure(){
+    const box=$('card-grid').getBoundingClientRect();
+    cols=Math.min(6,Math.max(2,Math.floor((box.width+9)/97)));
+    rows=Math.min(3,Math.max(1,Math.floor((box.height+9)/(innerHeight<=420?105:135))));
+    capacity=cols*rows;$('card-grid').style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;$('card-grid').style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;
+    signature='';render();
+  }
+  function render(){
+    document.title=T('title');
+    $('day').textContent=T(state.mode==='free'?'freeDay':'day',{n:state.day});
+    const threats=E.enemies(state);
+    $('help').textContent=threats.length?'⚔'+threats.length:'?';
+    $('help').title=threats.length?T('incoming',{count:threats.length}):T('help');
+    $('help').setAttribute('aria-label',$('help').title);$('help').classList.toggle('threat',!!threats.length);
+    $('population').textContent=T('pop',{n:E.people(state).length,cap:E.capacity(state)});
+    $('food').textContent=T('food',{n:E.availableFood(state),need:E.needFood(state)});
+    $('food').classList.toggle('warning',E.availableFood(state)<E.needFood(state));
+    const sec=Math.max(0,Math.ceil(E.DAY-state.time));$('clock').textContent=`${state.paused?'Ⅱ ':''}${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+    $('clock').title=[5,9].includes(state.day)?T('weather'):T('duration',{n:E.DAY});
+    $('day-fill').style.width=`${state.time/E.DAY*100}%`;
+    $('chapter').textContent=state.mode==='story'?`${String(state.day).padStart(2,'0')} · ${T('chapter_'+state.day)}`:T('freeMode');
+    $('quest').textContent=state.mode==='story'?`${E.quest(state)?'✓ ':''}${T('today',{name:T('quest_'+state.day)})}`:T('freeText');
+    $('mission').title=T('mainGoal');
+    $('pause').textContent=T(state.paused?'resume':'pause');$('pause').disabled=state.status!=='playing';
+    $('speed').textContent=state.speed+'×';$('speed').setAttribute('aria-label',state.speed+'×');
+    const pages=Math.max(1,Math.ceil((state.stacks.length+1)/capacity));page=Math.min(page,pages-1);
+    $('page-label').textContent=T('page',{n:page+1,total:pages});$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+    const st=selectedStack(),card=selectedCard();if(!card)selected=null;
+    $('selection').textContent=card?T('selection',{name:C(card.type)}):T('choose');
+    $('selection').title=card?T('selectedHint'):T('introTip');
+    $('inspect').disabled=!card;$('split').disabled=!card||!!st.job;$('cancel').disabled=!st?.job||st.job.recipe==='combat';
+    $('repeat').disabled=!st?.job||!E.RECIPE[st.job.recipe]?.repeat;
+    $('repeat').classList.toggle('active',!!st?.job?.repeat);$('repeat').title=T(st?.job?.repeat?'loopOn':'loopOff');
+    for(const id of ['split','cancel','inspect'])$(id).title=T(id);
+    const visible=state.stacks.slice(page*capacity,(page+1)*capacity);
+    const nextSignature=JSON.stringify([B.language,page,capacity,selected,visible.map(st=>[st.id,st.cards.map(c=>[c.id,c.hp,Math.ceil(c.raid)]),st.job&&[st.job.recipe,Math.ceil(st.job.remaining),st.job.repeat]])]);
+    if(signature!==nextSignature&&!drag?.moved){
+      signature=nextSignature;
+      $('card-grid').innerHTML=visible.map(stackHTML).join('')+Array.from({length:capacity-visible.length},()=>`<button class="stack empty" data-empty="true" aria-label="${escape(T('empty'))}">＋</button>`).join('');
+    }
+  }
+  function stackHTML(st){
+    const c=topCard(st),enemy=st.cards.find(x=>E.TYPES[x.type].group==='enemy'),base=st.cards.find(x=>['place','building'].includes(E.TYPES[x.type].group)),job=st.job,group=E.TYPES[c.type].group;
+    let meta='',progress=0;
+    if(job){meta=job.recipe==='combat'?T('combat'):T('workProgress',{name:R(job.recipe),n:Math.ceil(job.remaining)});progress=1-job.remaining/job.total;}
+    else if(enemy)meta=T('raidIn',{n:Math.ceil(enemy.raid)});
+    else if(c.hp)meta=`♡ ${c.hp}/${E.TYPES[c.type].hp} · ⚔ ${E.TYPES[c.type].attack}`;
+    else if(E.TYPES[c.type].food)meta=T('foodValue',{n:E.TYPES[c.type].food});
+    else if(st.cards.length>1&&!st.cards.every(x=>x.type===c.type))meta=st.cards.filter(x=>x.id!==c.id).map(x=>C(x.type)).join(' + ');
+    else meta=base?C(base.type):'';
+    const hasBase=base&&base.id!==c.id,summary=st.cards.map(x=>C(x.type)).join(', ');
+    return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}"><span class="card-name">${escape(C(c.type))}</span>${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}<span class="card-scene ${hasBase?'has-base':''}">${hasBase?CardArt(base.type):''}${CardArt(c.type)}</span><span class="stack-meta">${escape(meta)}</span>${job?`<span class="job-track"><span style="width:${Math.round(progress*100)}%"></span></span>`:''}</button>`;
+  }
+  function moveCard(id,target){
+    const result=E.move(state,id,target);
+    if(result.ok){selected=null;save();signature='';}
+    else toast(T(result.error));
+    render();return result.ok;
+  }
+  $('card-grid').addEventListener('click',event=>{
+    if(ignoreClick){ignoreClick=false;return;}
+    const button=event.target.closest('.stack');if(!button)return;
+    const stackId=button.hasAttribute('data-stack')?Number(button.dataset.stack):null;
+    if(selected!==null){if(selectedStack()?.id===stackId)selected=null;else moveCard(selected,stackId);}
+    else if(stackId!==null)selected=Number(button.dataset.card);
+    render();
+  });
+  $('card-grid').addEventListener('pointerdown',event=>{
+    const button=event.target.closest('[data-card]');if(!button||event.button>0)return;
+    drag={id:Number(button.dataset.card),source:Number(button.dataset.stack),x:event.clientX,y:event.clientY,moved:false};
+  });
+  window.addEventListener('pointermove',event=>{
+    if(!drag)return;
+    if(!drag.moved&&Math.hypot(event.clientX-drag.x,event.clientY-drag.y)>8){
+      drag.moved=true;const st=E.locate(state,drag.id),card=st?.cards.find(c=>c.id===drag.id);if(!card){drag=null;return;}
+      drag.ghost=document.createElement('div');drag.ghost.className='drag-ghost';drag.ghost.innerHTML=CardArt(card.type);document.body.appendChild(drag.ghost);
+    }
+    if(drag.moved){event.preventDefault();drag.ghost.style.left=event.clientX-40+'px';drag.ghost.style.top=event.clientY-50+'px';document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));document.elementFromPoint(event.clientX,event.clientY)?.closest('.stack')?.classList.add('drop-target');}
+  },{passive:false});
+  window.addEventListener('pointerup',event=>{
+    if(!drag)return;const current=drag;drag=null;
+    if(current.moved){current.ghost?.remove();ignoreClick=true;setTimeout(()=>ignoreClick=false,60);const target=document.elementFromPoint(event.clientX,event.clientY)?.closest('.stack');if(target){const id=target.hasAttribute('data-stack')?Number(target.dataset.stack):null;if(id!==current.source)moveCard(current.id,id);}document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));signature='';render();}
+  });
+  window.addEventListener('pointercancel',()=>{drag?.ghost?.remove();drag=null;document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));signature='';render();});
+  $('prev').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};
+  $('pause').onclick=()=>{E.pause(state);render();save();};
+  $('speed').onclick=()=>{E.speed(state,{1:2,2:4,4:1}[state.speed]);render();save();};
+  $('split').onclick=()=>{if(selected!==null&&moveCard(selected,null)){page=Math.floor((state.stacks.length-1)/capacity);render();}};
+  $('cancel').onclick=()=>{if(E.cancel(state,selectedStack()?.id)){toast(T('repeatHint'));save();render();}};
+  $('repeat').onclick=()=>{if(E.repeat(state,selectedStack()?.id)){save();render();}};
+  $('help').onclick=()=>{const foe=E.enemies(state)[0];if(foe){page=Math.floor(state.stacks.indexOf(E.locate(state,foe.id))/capacity);render();}else openModal('help');};
+  $('book').onclick=()=>openModal('book');$('menu').onclick=()=>openModal('menu');$('mission').onclick=()=>openModal('goal');$('inspect').onclick=()=>openModal('inspect');
+  function tutorialHTML(){return `<div class="tutorial-picture"><span class="mini-card">${CardArt('forest')}</span><span class="mini-card">${CardArt('villager')}</span><span>→</span><span class="mini-card">${CardArt('wood')}</span></div>${[1,2,3,4].map(n=>`<p>${escape(T('intro'+n))}</p>`).join('')}<p class="tip">${escape(T('introTip'))}</p><p>${escape(T('controls'))}</p>${broken?`<p class="tip">${escape(T('storageBroken'))}</p>`:''}`;}
+  function recipeHTML(r){const note={explore:'exploreNote',expedition:'expeditionNote',heal:'healNote',recruit:'recruitNote'}[r.id];return `<article class="recipe-row" id="recipe-${r.id}"><h3>${escape(R(r.id))}<small>${escape(T('duration',{n:r.time}))}</small></h3><div class="recipe-parts">${Object.entries(r.need).map(([type,n])=>`<span class="recipe-part ${r.consume[type]?'consumed':''}" title="${escape(T(r.consume[type]?'spent':'kept'))}">${CardArt(type==='person'?'villager':type)}${escape(type==='person'?T('person'):C(type))} ×${n}</span>`).join('')}</div><div class="recipe-output">${escape(T('outputs'))}: ${escape(r.effect==='heal'?R('heal'):resourceList(r.out))}</div>${note?`<p class="meta-note">${escape(T(note))}</p>`:''}</article>`;}
+  function goalHTML(){return `<p class="tip">${escape(T('mainGoal'))}</p><ol class="chapter-list">${Array.from({length:12},(_,i)=>`<li class="${state.day===i+1?'current':''}"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="chapter-name">${escape(T('chapter_'+(i+1)))}<div class="chapter-task">${escape(T('quest_'+(i+1)))}</div></div></li>`).join('')}</ol>`;}
+  function inspectorHTML(){
+    const st=selectedStack(),c=selectedCard();if(!c)return '';
+    const used=E.RECIPES.filter(r=>r.need[c.type]||E.TYPES[c.type].group==='person'&&r.need.person).map(r=>R(r.id)).join(' · ');
+    return `<div class="card-inspector">${CardArt(c.type)}<div><p>${escape(T(typesForDescription[E.TYPES[c.type].group]))}</p>${c.hp?`<p>${escape(T('power',{hp:c.hp,max:E.TYPES[c.type].hp,atk:E.TYPES[c.type].attack}))}</p>`:''}${E.TYPES[c.type].food?`<p>${escape(T('foodValue',{n:E.TYPES[c.type].food}))}</p>`:''}</div></div><p class="tip">${escape(st.job?.recipe==='combat'?T('battleHint'):T('selectedHint'))}</p><p>${escape(T('stockCount',{n:st.cards.length}))}</p><div class="inspect-grid">${st.cards.map(c=>`<button data-pick="${c.id}">${CardArt(c.type)}${escape(C(c.type))}${c.hp?' ♡'+c.hp:''}</button>`).join('')}</div><p class="meta-note">${escape(T('usedIn',{names:used||T('nothing')}))}</p>`;
+  }
+  function nightHTML(){
+    const n=state.lastNight;if(!n)return '';
+    const peopleAtNight=Math.max(1,Math.round(n.demand/([5,9].includes(n.day)?3:2)));
+    return `<div class="night-art">${CardArt(n.missing?'berry':'stew')}</div><p>${escape(n.missing?T('nightHungry',{n:n.missing,damage:Math.ceil(n.missing/peopleAtNight)}):T('nightFed',{eaten:n.eaten,need:n.demand}))}</p>${state.mode==='story'?`<p>${escape(T(n.quest?'nightQuest':'nightNoQuest'))}</p>`:''}${Object.keys(n.reward).length?`<p class="tip">${escape(T('reward',{items:resourceList(n.reward)}))}</p>`:''}${E.enemies(state).length?`<p class="tip">${escape(T('battleHint'))}</p>`:''}`;
+  }
+  function journalHTML(){return `<ul class="journal">${[...state.log].reverse().map(item=>{const v={...item.values};if(v.recipe)v.recipe=R(v.recipe);if(v.type)v.type=C(v.type);return `<li>${escape(T('day',{n:item.day}))} · ${escape(T(item.key,v))}</li>`;}).join('')}</ul>`;}
+  let action=()=>{};
+  function openModal(type,carryPause=false){
+    if(!carryPause)wasPaused=state.paused;
+    E.pause(state,true);modalType=type;
+    $('modal-close').hidden=!started||type==='night'||type==='result';
+    let title='',html='',button=T('close');action=closeModal;
+    if(type==='help'){title=T('introTitle');html=tutorialHTML();if(!started){button=T(loaded?'continue':'start');action=begin;}}
+    if(type==='book'){title=T('book');html=`<p>${escape(T('recipeIntro'))}</p><div class="recipe-legend"><span>${escape(T('kept'))}</span><span>${escape(T('spent'))}</span></div><div class="recipe-list">${E.RECIPES.map(recipeHTML).join('')}</div>`;}
+    if(type==='goal'){title=T('goal');html=goalHTML();}
+    if(type==='inspect'){title=selectedCard()?C(selectedCard().type):T('inspect');html=inspectorHTML();}
+    if(type==='menu'){title=T('menu');html=`<div class="menu-list"><button data-menu="save">${escape(T('save'))}</button><span id="save-status" role="status"></span><button data-menu="help">${escape(T('help'))}</button><button data-menu="log">${escape(T('log'))}</button><button data-menu="restart">${escape(T('restart'))}</button><p class="meta-note">${escape(T('seed',{n:state.seed}))}</p></div>`;}
+    if(type==='log'){title=T('log');html=journalHTML();}
+    if(type==='restart'){title=T('restart');html=`<p>${escape(T('restartText'))}</p>`;button=T('restartGo');action=()=>{state=E.create(state.seed);selected=null;page=0;loaded=false;broken=false;lastNightSeen=0;lastStatus='playing';begin();save();};}
+    if(type==='night'){title=T('nightTitle',{n:state.lastNight.day});html=nightHTML();button=T('continueDay');action=()=>{wasPaused=false;closeModal();};}
+    if(type==='result'){
+      const won=state.status==='won';title=T(won?'winTitle':'loseTitle');const lose={people:'losePeople',beacon:'loseBeacon',population:'losePopulation',enemies:'loseEnemies'};
+      html=`<div class="night-art">${CardArt(won?'beacon':'villager')}</div><p class="outcome-title">${escape(T(won?'winText':lose[state.reason]||'losePeople'))}</p>${won?`<p>${escape(T('freeText'))}</p><button data-menu="restart">${escape(T('restart'))}</button>`:''}`;
+      button=T(won?'freeMode':'restartGo');action=()=>{if(won){E.free(state);lastStatus='playing';lastNightSeen=0;begin();}else{state=E.create(state.seed);page=0;selected=null;lastNightSeen=0;lastStatus='playing';begin();}save();};
+    }
+    $('modal-title').textContent=title;$('modal-content').innerHTML=html;$('modal-content').scrollTop=0;$('modal-action').textContent=button;
+    if(!$('modal').open)$('modal').showModal();
+    render();
+  }
+  function closeModal(){
+    $('modal').close();modalType='';if(started&&state.status==='playing')E.pause(state,wasPaused);render();save();
+    if(started&&state.status!=='playing')openModal('result');
+  }
+  function begin(){started=true;wasPaused=false;$('modal').close();modalType='';E.pause(state,false);save();signature='';render();if(state.status!=='playing')openModal('result');}
+  $('modal-action').onclick=()=>action();$('modal-close').onclick=closeModal;
+  $('modal').addEventListener('cancel',event=>{event.preventDefault();if(started&&modalType!=='night'&&modalType!=='result')closeModal();});
+  $('modal-content').addEventListener('click',event=>{
+    const menu=event.target.closest('[data-menu]');
+    if(menu){if(menu.dataset.menu==='save')$('save-status').textContent=T(save()?'saveOk':'saveFail');else openModal(menu.dataset.menu,true);}
+    const pick=event.target.closest('[data-pick]');if(pick){selected=Number(pick.dataset.pick);closeModal();}
+  });
+  window.addEventListener('boopland:languagechange',()=>{signature='';render();if(modalType)openModal(modalType,true);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){E.pause(state,true);wasPaused=true;save();render();lastFrame=0;}});
+  window.addEventListener('pagehide',()=>{E.pause(state,true);save();});
+  window.addEventListener('keydown',event=>{if(event.code==='Space'&&!$('modal').open&&!['BUTTON','A'].includes(document.activeElement?.tagName)){event.preventDefault();E.pause(state);render();}});
+  function frame(now){
+    if(lastFrame&&started&&!document.hidden&&!$('modal').open)E.tick(state,Math.min(.25,(now-lastFrame)/1000));lastFrame=now;
+    if(started&&state.status!==lastStatus){lastStatus=state.status;if(state.status!=='playing'){lastNightSeen=state.lastNight?.day||0;save();openModal('result');}}
+    else if(started&&state.status==='playing'&&state.lastNight&&state.lastNight.day!==lastNightSeen){lastNightSeen=state.lastNight.day;save();openModal('night');}
+    if(now-renderAt>160){render();renderAt=now;}
+    if(started&&now-saveAt>5000){save();saveAt=now;}
+    requestAnimationFrame(frame);
+  }
+  window.CardValley=Object.freeze({get state(){return state;},get selected(){return selected;},get page(){return page;},render});
+  new ResizeObserver(measure).observe($('table'));
+  B.apply();measure();openModal('help');requestAnimationFrame(frame);
+})();

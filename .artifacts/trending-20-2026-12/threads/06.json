@@ -1,0 +1,14 @@
+{
+  "number": 6,
+  "slug": "ricochet-delvers",
+  "title": "弹球小堡",
+  "category": "动作",
+  "minutes": "20–35",
+  "inspiration": "BALL x PIT",
+  "source": "https://store.steampowered.com/app/2062430/",
+  "brief": "实时移动/瞄准发射，敌阵持续推进压迫城墙；至少 8 种特殊球、6 个融合配方、局内进化、4 章各 5 波和首领、战后基地选择。固定步长，暂停与存档，触屏可用。",
+  "difference": "核心是实时守城、球种组合与进化；不能退化成齐射压砖或传统挡板打砖。",
+  "tests": "碰撞/反弹、穿透爆炸冻结效果、融合守恒、波次/首领完整通关、暂停不推进、跨帧率稳定",
+  "threadId": "01a23214-26d0-7ef2-8b47-1cadd14598b4",
+  "hostId": "local"
+}

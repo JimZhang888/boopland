@@ -1,0 +1,764 @@
+{
+  "slug": "corridor-anomalies",
+  "revision": "2263468df4b1",
+  "sourceUnchanged": true,
+  "sceneChecks": [
+    {
+      "id": "post-1",
+      "feature": "clockLeft",
+      "declaredRegion": [
+        255,
+        84
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-1.png",
+      "changed": 156,
+      "bounds": {
+        "x": 231,
+        "y": 94,
+        "width": 46,
+        "height": 4
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-2",
+      "feature": "missingSlot",
+      "declaredRegion": [
+        92,
+        235
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-2.png",
+      "changed": 1679,
+      "bounds": {
+        "x": 124,
+        "y": 283,
+        "width": 51,
+        "height": 33
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-3",
+      "feature": "invertedBird",
+      "declaredRegion": [
+        738,
+        140
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-3.png",
+      "changed": 3188,
+      "bounds": {
+        "x": 683,
+        "y": 104,
+        "width": 110,
+        "height": 74
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-4",
+      "feature": "floatingParcel",
+      "declaredRegion": [
+        240,
+        380
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-4.png",
+      "changed": 10797,
+      "bounds": {
+        "x": 193,
+        "y": 282,
+        "width": 100,
+        "height": 128
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-5",
+      "feature": "stripedUmbrella",
+      "declaredRegion": [
+        765,
+        365
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-5.png",
+      "changed": 2429,
+      "bounds": {
+        "x": 734,
+        "y": 274,
+        "width": 62,
+        "height": 56
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-6",
+      "feature": "openBox",
+      "declaredRegion": [
+        113,
+        370
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-6.png",
+      "changed": 2709,
+      "bounds": {
+        "x": 60,
+        "y": 355,
+        "width": 85,
+        "height": 46
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-7",
+      "feature": "ceilingTracks",
+      "declaredRegion": [
+        442,
+        62
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-7.png",
+      "changed": 1626,
+      "bounds": {
+        "x": 396,
+        "y": 44,
+        "width": 93,
+        "height": 50
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "post-8",
+      "feature": "doubleHandle",
+      "declaredRegion": [
+        476,
+        262
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\post-8.png",
+      "changed": 164,
+      "bounds": {
+        "x": 420,
+        "y": 247,
+        "width": 6,
+        "height": 28
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-1",
+      "feature": "eyeFlower",
+      "declaredRegion": [
+        127,
+        275
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-1.png",
+      "changed": 730,
+      "bounds": {
+        "x": 106,
+        "y": 255,
+        "width": 42,
+        "height": 26
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-2",
+      "feature": "doubleSpout",
+      "declaredRegion": [
+        770,
+        403
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-2.png",
+      "changed": 1113,
+      "bounds": {
+        "x": 689,
+        "y": 358,
+        "width": 50,
+        "height": 58
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-3",
+      "feature": "dryVine",
+      "declaredRegion": [
+        253,
+        166
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-3.png",
+      "changed": 3901,
+      "bounds": {
+        "x": 200,
+        "y": 97,
+        "width": 91,
+        "height": 129
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-4",
+      "feature": "invertedPot",
+      "declaredRegion": [
+        706,
+        96
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-4.png",
+      "changed": 5518,
+      "bounds": {
+        "x": 666,
+        "y": 46,
+        "width": 82,
+        "height": 102
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-5",
+      "feature": "pondFish",
+      "declaredRegion": [
+        450,
+        427
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-5.png",
+      "changed": 925,
+      "bounds": {
+        "x": 453,
+        "y": 414,
+        "width": 58,
+        "height": 28
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-6",
+      "feature": "nightWindow",
+      "declaredRegion": [
+        437,
+        183
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-6.png",
+      "changed": 880,
+      "bounds": {
+        "x": 432,
+        "y": 173,
+        "width": 47,
+        "height": 34
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-7",
+      "feature": "mushroomCactus",
+      "declaredRegion": [
+        237,
+        365
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-7.png",
+      "changed": 5754,
+      "bounds": {
+        "x": 194,
+        "y": 277,
+        "width": 95,
+        "height": 84
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "glass-8",
+      "feature": "floatingBench",
+      "declaredRegion": [
+        655,
+        337
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\glass-8.png",
+      "changed": 9255,
+      "bounds": {
+        "x": 586,
+        "y": 275,
+        "width": 138,
+        "height": 127
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-1",
+      "feature": "boneFish",
+      "declaredRegion": [
+        150,
+        238
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-1.png",
+      "changed": 2565,
+      "bounds": {
+        "x": 105,
+        "y": 221,
+        "width": 94,
+        "height": 44
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-2",
+      "feature": "strayBubbles",
+      "declaredRegion": [
+        239,
+        339
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-2.png",
+      "changed": 1253,
+      "bounds": {
+        "x": 223,
+        "y": 323,
+        "width": 51,
+        "height": 73
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-3",
+      "feature": "invertedAnchor",
+      "declaredRegion": [
+        264,
+        149
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-3.png",
+      "changed": 2915,
+      "bounds": {
+        "x": 231,
+        "y": 97,
+        "width": 70,
+        "height": 106
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-4",
+      "feature": "giantShell",
+      "declaredRegion": [
+        730,
+        369
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-4.png",
+      "changed": 15137,
+      "bounds": {
+        "x": 642,
+        "y": 291,
+        "width": 184,
+        "height": 139
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-5",
+      "feature": "southCompass",
+      "declaredRegion": [
+        440,
+        125
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-5.png",
+      "changed": 444,
+      "bounds": {
+        "x": 429,
+        "y": 101,
+        "width": 20,
+        "height": 48
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-6",
+      "feature": "invertedWave",
+      "declaredRegion": [
+        723,
+        166
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-6.png",
+      "changed": 9922,
+      "bounds": {
+        "x": 665,
+        "y": 107,
+        "width": 116,
+        "height": 118
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-7",
+      "feature": "floorPuddle",
+      "declaredRegion": [
+        446,
+        427
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-7.png",
+      "changed": 8492,
+      "bounds": {
+        "x": 344,
+        "y": 404,
+        "width": 204,
+        "height": 56
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "tide-8",
+      "feature": "snakeRope",
+      "declaredRegion": [
+        596,
+        353
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\tide-8.png",
+      "changed": 1162,
+      "bounds": {
+        "x": 613,
+        "y": 362,
+        "width": 66,
+        "height": 33
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-1",
+      "feature": "paperSnail",
+      "declaredRegion": [
+        161,
+        280
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-1.png",
+      "changed": 5617,
+      "bounds": {
+        "x": 102,
+        "y": 234,
+        "width": 126,
+        "height": 71
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-2",
+      "feature": "tiltedArt",
+      "declaredRegion": [
+        739,
+        163
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-2.png",
+      "changed": 14477,
+      "bounds": {
+        "x": 642,
+        "y": 75,
+        "width": 193,
+        "height": 178
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-3",
+      "feature": "risingThread",
+      "declaredRegion": [
+        704,
+        370
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-3.png",
+      "changed": 1291,
+      "bounds": {
+        "x": 728,
+        "y": 191,
+        "width": 59,
+        "height": 240
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-4",
+      "feature": "watchingBust",
+      "declaredRegion": [
+        260,
+        271
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-4.png",
+      "changed": 456,
+      "bounds": {
+        "x": 236,
+        "y": 213,
+        "width": 46,
+        "height": 32
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-5",
+      "feature": "giantScissors",
+      "declaredRegion": [
+        372,
+        368
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-5.png",
+      "changed": 4548,
+      "bounds": {
+        "x": 316,
+        "y": 312,
+        "width": 126,
+        "height": 113
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-6",
+      "feature": "starLantern",
+      "declaredRegion": [
+        443,
+        75
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-6.png",
+      "changed": 5667,
+      "bounds": {
+        "x": 396,
+        "y": 32,
+        "width": 94,
+        "height": 86
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-7",
+      "feature": "inkSpill",
+      "declaredRegion": [
+        464,
+        438
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-7.png",
+      "changed": 6380,
+      "bounds": {
+        "x": 394,
+        "y": 401,
+        "width": 149,
+        "height": 66
+      },
+      "duplicate": false,
+      "passed": true
+    },
+    {
+      "id": "paper-8",
+      "feature": "floatingStool",
+      "declaredRegion": [
+        591,
+        372
+      ],
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\corridor-scenes-a\\2263468df4b1\\paper-8.png",
+      "changed": 4573,
+      "bounds": {
+        "x": 553,
+        "y": 311,
+        "width": 76,
+        "height": 109
+      },
+      "duplicate": false,
+      "passed": true
+    }
+  ],
+  "renderedAnomalies": 32,
+  "distinctVisibleAnomalies": 32,
+  "legalCampaignRuns": [
+    {
+      "seed": 1,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 2,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 3,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 4,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 5,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 6,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 7,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 8,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 9,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 10,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 11,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 12,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 13,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 14,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 15,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 16,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 17,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 18,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 19,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 20,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 21,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 22,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 23,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    },
+    {
+      "seed": 24,
+      "decisions": 80,
+      "restores": 80,
+      "duplicateRejections": 80,
+      "journal": 32
+    }
+  ],
+  "corruptInputs": 8,
+  "wrongChoiceReset": true,
+  "visualInspection": {
+    "status": "complete",
+    "chaptersReviewed": 4,
+    "anomaliesReviewed": 32,
+    "notes": "All 32 changes are visibly distinguishable from the corresponding baseline in the four contact sheets; no anomaly is represented solely by text or an invisible marker."
+  },
+  "passed": true
+}

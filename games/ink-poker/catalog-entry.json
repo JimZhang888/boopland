@@ -1,0 +1,17 @@
+{
+  "title": "墨牌工坊",
+  "description": "挑选牌型、叠加印章、改造牌组，完成八个阶段的二十四份印制委托。",
+  "path": "./games/ink-poker/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/ink-poker/cover.svg",
+  "locales": {
+    "en": { "title": "Ink & Cards", "description": "Craft poker hands, combine stamps and reshape your deck through 24 printing commissions across eight stages." },
+    "ja": { "title": "インクとカードの工房", "description": "役を組み、印章を重ね、デッキを加工。8章にわたる24の印刷依頼を完成させよう。" },
+    "ko": { "title": "잉크 카드 공방", "description": "포커 패와 인장을 조합하고 덱을 개조하며 8단계의 인쇄 의뢰 24개를 완성하세요." },
+    "fr": { "title": "Cartes & Encre", "description": "Composez des mains, combinez des tampons et façonnez votre jeu dans 24 commandes réparties sur huit étapes." },
+    "de": { "title": "Karten & Tinte", "description": "Bilde Kartenkombinationen, kombiniere Stempel und verändere dein Deck für 24 Druckaufträge in acht Etappen." },
+    "es": { "title": "Taller de tinta", "description": "Forma manos de póquer, combina sellos y transforma tu mazo en 24 encargos de impresión a lo largo de ocho etapas." },
+    "pt-BR": { "title": "Ateliê de tinta", "description": "Monte mãos de pôquer, combine selos e transforme seu baralho em 24 encomendas de impressão por oito etapas." }
+  }
+}

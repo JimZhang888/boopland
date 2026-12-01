@@ -1,0 +1,14 @@
+{
+  "number": 9,
+  "slug": "room-drafts",
+  "title": "移门庄园",
+  "category": "解谜",
+  "minutes": "25–50",
+  "inspiration": "Blue Prince",
+  "source": "https://store.steampowered.com/app/1569580/",
+  "brief": "开门时从 3 张房间草图选一张并可旋转，拼成庄园地图；门向匹配、钥匙/步数、房间资源与跨房线索。至少 24 种房间、3 章节目标/原创谜题，跨局保存线索簿，保证合理选择可到终点。",
+  "difference": "玩家逐间决定地图；不是生成后探索的战斗地牢。谜题提示分级，不靠猜开发者密码。",
+  "tests": "门向/邻居连接、资源扣除、草稿可扩展性、目标可达和谜题解一致、跨局线索与存档",
+  "threadId": "01a23214-47be-7050-938e-8be4d75b99f7",
+  "hostId": "local"
+}

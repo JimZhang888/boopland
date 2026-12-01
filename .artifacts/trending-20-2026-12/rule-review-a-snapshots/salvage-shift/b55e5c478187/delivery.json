@@ -1,0 +1,26 @@
+{
+  "slug": "salvage-shift",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
+    "passed": 38,
+    "failed": 0,
+    "enginePassed": 13,
+    "browserPassed": 25,
+    "fullCampaignSeeds": [7, 31, 20261201],
+    "reachableMapsChecked": 40
+  },
+  "browserVerified": true,
+  "browser": "Windows Chrome, Playwright, file:// and loopback HTTP",
+  "viewports": ["320x568", "568x320", "1280x720", "768x1024"],
+  "primaryLayoutLocales": ["zh-CN", "de"],
+  "allLocalesVerified": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "resourceErrors": 0,
+  "knownIssues": [
+    "未进行实体 iOS / Android 设备测试；移动操作已用 Chrome 触屏模拟和真实页面事件验证。",
+    "未进行人工整轮通关计时；20–40 分钟为设计目标。三轮无阅读与决策延迟的规则模拟用时约 13.8–15.6 分钟。"
+  ],
+  "summary": "完成原创五夜俯视回收探险，五种建筑蓝图、140 件种子生成货物、重量与惯性、碰撞磨损上限、噪声巡逻、撤离配额、工坊升级、暂停/失败/重开与安全存档；提供八语言界面、触控与键盘操作、原创纸笔封面、清单记录、README 及自动验证。只修改 games/salvage-shift/，未登记公共清单、未提交或部署。"
+}

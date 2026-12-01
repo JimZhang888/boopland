@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="seat-harmony">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Little Seat Wishes</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a>
+      <h1 data-i18n="seat-harmony.title"></h1>
+      <button id="journey" class="icon-button" data-i18n-label="seat-harmony.journey" data-i18n-title="seat-harmony.journey"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg></button>
+      <button id="help" class="icon-button" data-i18n-label="seat-harmony.help" data-i18n-title="seat-harmony.help">?</button>
+    </header>
+    <div class="chapter-bar">
+      <div><strong id="scene-name"></strong><span id="level-number"></span></div>
+      <div class="counters"><strong id="happy-count" aria-live="polite"></strong><span id="move-count"></span></div>
+    </div>
+    <main class="play-area">
+      <section class="board-panel">
+        <div id="board" class="board" role="group" data-i18n-label="seat-harmony.title"><div id="scenery" aria-hidden="true"></div><div id="seats"></div></div>
+        <div class="legend"><span>▣ <span data-i18n="seat-harmony.window"></span></span><span>┊ <span data-i18n="seat-harmony.aisle"></span></span><span>♪ <span data-i18n="seat-harmony.noise"></span></span><span>≋ <span data-i18n="seat-harmony.scent"></span></span></div>
+      </section>
+      <aside class="sidebar">
+        <section id="inspector" class="inspector" aria-live="polite"></section>
+        <div id="roster" class="roster" role="group" data-i18n-label="seat-harmony.wishes"></div>
+      </aside>
+    </main>
+    <footer class="actions">
+      <button id="undo" data-i18n="seat-harmony.undo"></button>
+      <button id="hint" class="primary" data-i18n="seat-harmony.hint"></button>
+      <button id="restart" data-i18n="seat-harmony.restart"></button>
+    </footer>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <div id="drag-ghost" aria-hidden="true" hidden></div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="dialog-header"><a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a><h2 id="modal-title"></h2><button id="modal-close" class="icon-button" data-i18n-label="seat-harmony.close">×</button></div>
+    <div id="modal-body" class="dialog-body"></div>
+    <div id="modal-actions" class="dialog-actions"></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="locales.js"></script>
+  <script src="levels.js"></script>
+  <script src="engine.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

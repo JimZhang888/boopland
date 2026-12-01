@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grain" width="56" height="43" patternUnits="userSpaceOnUse"><path d="m4 8 4-1m24 17 7 1m-20 12 3-1m28-29 2 1m-6 25 3 1" stroke="#8c927b" stroke-width=".6" opacity=".18"/><circle cx="12" cy="21" r=".5" fill="#a1987a"/><circle cx="44" cy="3" r=".6" fill="#a1987a"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0v7" stroke="#8d927e" opacity=".35" stroke-width=".8"/></pattern>
+ <g id="leaf" stroke="#647256" stroke-width="1.3"><path d="M-15 12C-22-9 0-18 19-21c0 18-7 39-29 36Z" fill="#b7c89f"/><path d="m-17 19 31-34m-18 20-4-13m11 5 9-2m-10 3 3 10"/></g>
+ <g id="dew" stroke="#677c75" stroke-width="1.4"><path d="M0-23C-5-10-19 1-18 13c1 21 34 20 36 0C18-1 7-10 0-23Z" fill="#bad1cf"/><path d="M-10 4q-5 12 5 16" stroke="#f5f5e8" stroke-width="2.6"/></g>
+ <g id="flower" stroke="#7b765b" stroke-width="1.3"><path d="M0 28V2m0 19q-15-13-16-4 5 7 16 4" fill="#b9caa2"/><path d="M-7-10C-26-10-19-29-8-22-8-40 11-34 9-23c16-6 20 13 6 16C27 4 9 14 2 0c-8 15-24 1-9-10Z" fill="#d8b8ac"/><circle cx="2" cy="-11" r="6" fill="#dfcc95"/></g>
+ <g id="sun" stroke="#8c805e" stroke-width="1.3"><circle r="13" fill="#e0ca93"/><path d="M0-24v6m0 36v6m-24-24h6m36 0h6m-41-17 5 5m24 24 5 5m-34 0 5-5m24-24 5-5"/></g>
+ <g id="seed" stroke="#7c775b" stroke-width="1.2"><path d="M-12 17C-28-2-8-17 16-19c2 25-4 47-28 36Z" fill="#cbbb94"/><path d="m-12 17 23-29m-12 15-9-4m10 5 9 1"/></g>
+ <g id="ticket" stroke="#9ba28a" stroke-width="1.2"><path d="m-30-33 59 1 1 63-58 1Z" fill="#fffbed"/><path d="m-26-28 51 1 1 54-51 1Z" stroke="#e2ddc6"/><path d="m-22 24 12 1m20-1 12 1" stroke="#c3c4ac"/></g>
+ <g id="screw" stroke="#7c8770" stroke-width="1"><circle r="3" fill="#c4cbb4"/><path d="m-1-1 2 2"/></g>
+ <g id="seal" stroke="#869374" stroke-width="1.2"><path d="m0-9 4 1 4-1 2 4 3 3-1 4 1 4-4 2-3 3-4-1-4 1-2-4-3-3 1-4-1-4 4-2Z" fill="#e3e6d2"/><path d="m-4 1 3 4 7-8"/></g>
+</defs>
+<path d="M0 0h660v400H0Z" fill="#f0eee2"/>
+<path d="M0 0h660v287H0Z" fill="#e5e9dd"/>
+<path d="M18 18h624v365H18Z" stroke="#bdc5b0" stroke-width="1"/>
+<!-- A small paper workshop, with quiet morning light and pencil studies. -->
+<g stroke="#c3cab7" stroke-width="1.2"><path d="M0 282q213-5 660 1M35 280V47h146v231M42 55h132v196H42zM107 55v196M42 150h132" fill="#eff1e5"/><path d="m47 99 25-25m-25 37 37-37m31 116 22-21m-22 32 32-31" stroke="#dce3d2"/></g>
+<path d="M42 252q36-17 65 0 29-12 67-4v12H42Z" fill="#d3ddc4"/>
+<g stroke="#8e9d7f" stroke-width="1.1"><path d="M83 268V155m0 76q-38-4-32-28 29-1 32 28m0-18q40 3 37-25-28 2-37 25m0-26q-25-2-22-25 23 1 22 25m0-18q21-7 16-24-20 2-16 24" fill="#b8cba7"/><path d="m57 203 25 28m32-37-30 18"/><path d="m61 247 45 1-7 32-31-1Z" fill="#d5b9a1"/><path d="m65 257 37 1m-33 9 28 1" stroke="#b79e89"/></g>
+<path d="m500 40 80 5-4 110-82-4Z" fill="#f8f4e6" stroke="#c1bfa9"/>
+<path d="m516 34 38 3-1 13-38-2Z" fill="#d8d6bd" opacity=".8"/>
+<g stroke="#9caa90" stroke-width="1.2"><path d="M511 70q18-12 52 0m-50 8 42 2m-44 8 23 2m-23 9 44 1"/><circle cx="520" cy="126" r="11"/><path d="m514 126 4 4 7-9m19-4 17 2m-17 5 13 1m-14 6 9 1"/></g>
+<path d="M45 351q246-24 532-6l-15 18q-293 19-517 1Z" fill="#8c947b" opacity=".13"/>
+<!-- Folded probability notebook, open beside the machine. -->
+<g transform="translate(79 207) rotate(-9)" stroke="#9c9e83" stroke-width="1.2">
+ <path d="m-29-54 92-4 5 109-98-1Z" fill="#d6d7bf"/><path d="m-26-59 87 1 2 102-88 4Z" fill="#fffced"/>
+ <path d="M-14-47v80m9-63 51 1m-51 9 41 1m-41 58 49-1m-48 9 39-1" stroke="#d3d6bf"/>
+ <g stroke="#819276"><circle cx="10" cy="1" r="11" fill="#dce4cb"/><circle cx="42" cy="27" r="10" fill="#cdded8"/><path d="m18 8 17 12m-8-1 8 1-2-7m-27 21 13 1m-13 6 28-1"/></g>
+ <path d="m-29-45 7-1m-7 14 7-1m-7 14 7-1m-7 14 7-1m-7 14 7-1m-7 14 7-1m-7 14 7-1" stroke="#a69b7b" stroke-width="2"/>
+</g>
+<!-- Pale-green box, with inset paper reels and a wooden crank. -->
+<g stroke="#717d64" stroke-width="1.7">
+ <path d="m212 69 28-17 248 10 12 278-28 18-258-10Z" fill="#acb99c"/>
+ <path d="m212 69 256 8 7 282-264-10Z" fill="#d2ddc5"/>
+ <path d="m468 77 20-15 12 278-25 19Z" fill="#bbc8ab"/>
+ <path d="m222 83 234 7 6 255-239-8Z" fill="#e7ebdc" stroke-width="1.1"/>
+ <path d="m231 121 214 5 5 188-218-4Z" fill="#a6b398"/>
+ <path d="m233 125 210 5 4 179-211-3Z" fill="url(#hatch)" stroke-width=".8"/>
+ <path d="m244 100 50 1m70 2 70 2m-174 221 161 4" stroke="#a5b092" stroke-width="1"/>
+ <path d="M307 99h40v13h-40Z" fill="#ded1ab" stroke="#b5a884"/><path d="m317 102 5 7m0-7-5 7m11-7v7m6-7v7" stroke="#938c71" stroke-width="1"/>
+ <path d="m226 335 221 7m-211-1 62 2" stroke="#99a789" stroke-width="1"/>
+ <path d="m219 348 1 13 24 1 1-12m194 6 1 11 27 1 2-11" fill="#a8b599"/>
+</g>
+<g transform="translate(272 161)"><use href="#ticket"/><use href="#seed" transform="scale(.8)"/></g>
+<g transform="translate(338 163)"><use href="#ticket"/><use href="#dew" transform="scale(.75)"/></g>
+<g transform="translate(405 165)"><use href="#ticket"/><use href="#seed" transform="scale(.8)"/></g>
+<g transform="translate(273 226)"><use href="#ticket"/><use href="#flower" transform="translate(0 5) scale(.8)"/></g>
+<g transform="translate(339 228)"><use href="#ticket"/><use href="#sun" transform="scale(.85)"/></g>
+<g transform="translate(406 230)"><use href="#ticket"/><use href="#flower" transform="translate(0 5) scale(.8)"/></g>
+<g transform="translate(274 290)"><use href="#ticket"/><use href="#leaf" transform="scale(.8)"/></g>
+<g transform="translate(340 292)"><use href="#ticket"/><use href="#seed" transform="scale(.8)"/></g>
+<g transform="translate(407 294)"><use href="#ticket"/><use href="#leaf" transform="scale(.8)"/></g>
+<!-- Two chosen tickets are held with small paper clips. -->
+<g stroke="#9c8053" stroke-width="2.2"><path d="M355 137v21q0 8-7 7-5-1-4-7v-15q0-5 4-4v18"/><path d="M423 204v21q0 8-7 7-5-1-4-7v-15q0-5 4-4v18"/></g>
+<g><use href="#screw" x="225" y="91"/><use href="#screw" x="450" y="98"/><use href="#screw" x="228" y="332"/><use href="#screw" x="449" y="339"/></g>
+<g stroke="#827c62" stroke-width="1.7"><ellipse cx="490" cy="235" rx="8" ry="13" fill="#b5b596"/><path d="m492 234 20 3 3-52 17 3" stroke-width="6"/><path d="m492 233 19 3 4-53 17 4" stroke="#d5c9aa" stroke-width="2.5"/><path d="M526 177q14-5 25 5l-2 23q-14 4-25-3Z" fill="#c4a587"/><path d="m531 184 12 3m-14 3 13 3m-13 3 9 2" stroke="#a28d73" stroke-width="1"/></g>
+<!-- Hanging charms: a lens, shell and compass are knotted onto linen string. -->
+<g stroke="#a9a17f" stroke-width="1.2"><path d="M233 57q16-39 41 0m24 1q15-35 28 0m25 1q13-32 29 1"/><path d="m240 57-6 24m36-24 3 20m24-20 7 16m19-16 9 21m24-19 2 19m21-18 5 21"/></g>
+<g stroke="#877c62" stroke-width="1.3"><circle cx="254" cy="48" r="13" fill="#e2d2aa"/><circle cx="254" cy="48" r="9" fill="#c2d3ce"/><path d="m250 49 7-6m6 17 5 9"/><path d="M300 44q12-21 27 1l-11 11Z" fill="#d7c1ab"/><path d="m305 43 10 10m-4-14 5 13m4-13-2 12"/><circle cx="367" cy="46" r="13" fill="#e8dbb5"/><path d="m367 35 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#a5b89e"/></g>
+<!-- Spare tickets, ink bottle, spool and an unhurried cup of tea. -->
+<g transform="translate(550 281) rotate(12)"><use href="#ticket"/><use href="#dew" transform="scale(.75)"/></g>
+<g transform="translate(588 302) rotate(-7)"><use href="#ticket"/><use href="#flower" transform="translate(0 3) scale(.7)"/></g>
+<g stroke="#8c846a" stroke-width="1.4"><path d="m129 303 37 1-2 39-38-1Z" fill="#c1bf9d"/><ellipse cx="147" cy="303" rx="22" ry="7" fill="#e1d2ae"/><ellipse cx="145" cy="341" rx="22" ry="7" fill="#d5c4a0"/><path d="m129 311 34 2m-35 5 34 2m-34 5 33 2m-33 5 32 2m-7-12q40 1 34 35-4 18 13 16" stroke="#a49875"/><path d="m67 309 22-2 6 33-30 2Z" fill="#94a99e"/><path d="m69 302 18-1 1 9-18 1Z" fill="#b4a185"/><path d="m71 319 17-1 1 13-18 1Z" fill="#e8e6d0"/><path d="m76 323 6 5m-1-6-4 6"/><ellipse cx="573" cy="357" rx="35" ry="8" fill="#dfdcc3"/><path d="M549 327q23 7 47 0l-4 27q-19 10-38 0Z" fill="#e4e4d0"/><ellipse cx="573" cy="327" rx="23" ry="7" fill="#b9a583"/><path d="M596 333q19-4 14 9-4 8-15 2m-27-29q-10-10-1-19m13 18q-6-9 0-14"/></g>
+<path d="m91 369 77-21 3 7-78 22-11-1Z" fill="#c6ab82" stroke="#8c8167" stroke-width="1.2"/><path d="m91 369 2 8-11-1Z" fill="#e4d9b8" stroke="#8c8167" stroke-width="1"/>
+<!-- Twelve little seals read as a trail rather than a title. -->
+<g transform="translate(215 376) scale(.66)"><use href="#seal"/><use href="#seal" x="34"/><use href="#seal" x="68"/><use href="#seal" x="102"/><use href="#seal" x="136"/><use href="#seal" x="170"/><use href="#seal" x="204"/><use href="#seal" x="238"/><use href="#seal" x="272"/><use href="#seal" x="306"/><use href="#seal" x="340"/><use href="#seal" x="374"/></g>
+<g stroke="#b2baa4" stroke-width="1"><path d="m33 375 32-1m107 9 45-1m395 1 33-1m-452-30 14-2m387-135 16 1m-4 8 10 1"/></g>
+<path d="M0 0h660v400H0Z" fill="url(#grain)"/>
+</svg>

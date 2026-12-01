@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grain" width="37" height="31" patternUnits="userSpaceOnUse"><path d="m3 8 3-1m17 16 4 1M16 3h1M8 26h1m24-13h1" stroke="#8a8d77" stroke-width=".7" opacity=".22"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m-2 7 9-9M4 9l5-5" stroke="#697b72" stroke-width=".6" opacity=".3"/></pattern>
+ <g id="lamp" stroke="#6a7462" stroke-width="1.5"><path d="M-9 2h18l-2 23H-7z" fill="#efd9a0"/><path d="m-11 2 11-7 11 7M0-5v-6M-7 25l7 4 7-4M0 8v10m-3-7 3-4 3 4"/><path d="M-4 7v12m8-13v13" stroke="#fff9d8" stroke-width="2"/></g>
+ <g id="tower" stroke="#606f65" stroke-width="1.6"><path d="m-39 8 7-87 64-4 6 93z" fill="#f2efdc"/><path d="m-36-30 71-3m-69-20 67-3m-65-21 62-3" stroke="#b5baa4"/><path d="m-35-78 35-32 35 29-37 7z" fill="#a8bbb0"/><path d="m0-110-2 36 37-7m-31 0 28-1"/><path d="m-33-75-3 83 74 2M-31-49l16-1m-18 6 22-1m21-20 15-1m-16 6 13-1M-30-15l17-1m22-8 21-1" stroke-width=".8"/><path d="M-10 8v-26q8-15 17-1v27" fill="#7f9689"/><path d="M-10-48v-12q8-9 16-1v13z" fill="#e6cd8e"/><path d="M-3-61v13m-6-6H6" stroke-width="1"/><path d="m-44 10 85 2-9 8-68-2z" fill="#c0c9b2"/></g>
+ <g id="book" stroke="#727566" stroke-width="1.4"><path d="m-71 0 70 12L67 0l4 18L0 34l-72-17z" fill="#d5d0b8"/><path d="m-71 3 70 12 69-12m-137 6 67 12L68 9m-139 6 70 12 70-12" stroke="#a8a18c" stroke-width=".8"/><path d="m-76-3 75 13L71-3l-1 8-71 13-75-13z" fill="#9daf9c"/><path d="m-1 10 1 24m-76-30-2 14L0 39l76-19-5-15"/><path d="m-61 24 4 24 10-5 9 9 2-22" fill="#c69783"/></g>
+ <g id="cloud" fill="#f5f4e8" stroke="#c7cebf" stroke-width="1"><path d="M-60 7q-6-15 11-19 5-22 26-11 16-27 34-3 20-9 25 11 25-4 25 15z"/><path d="M-50 9q47-7 96-2"/></g>
+</defs>
+<path fill="#e6eadd" d="M0 0h660v400H0z"/>
+<path d="M0 255q91-33 164-8T333 221t166 23 161-26v182H0z" fill="#d7e0d1"/>
+<path d="M0 313q102-37 194-8t197-22 269 16v101H0z" fill="#c8d7c7" opacity=".7"/>
+<circle cx="526" cy="65" r="35" fill="#e8d5a7" opacity=".7"/><circle cx="526" cy="65" r="39" stroke="#b7bba3" stroke-dasharray="2 7" opacity=".6"/>
+<use href="#cloud" transform="translate(72 77) scale(.7)"/><use href="#cloud" transform="translate(379 40) scale(.65)"/><use href="#cloud" transform="translate(612 173) scale(.8)"/><use href="#cloud" transform="translate(283 216) scale(.85)"/>
+<!-- Three towers rise out of folded books. Winding dotted paths make the route readable. -->
+<g stroke="#8e9c88" stroke-width="2" stroke-dasharray="3 6"><path d="M193 295q68-27 9-73t-6-45M199 206q66-3 105-45t44-19M231 220q104 0 135-58M365 150q53 29 99-31t52-6M345 150q51-63 135-50"/></g>
+<g transform="translate(181 180)"><use href="#book"/><use href="#tower" transform="scale(.87)"/><use href="#lamp" transform="translate(-1 -97) scale(.66)"/></g>
+<g transform="translate(351 144)"><use href="#book" transform="scale(.85)"/><use href="#tower" transform="scale(.7)"/><use href="#lamp" transform="translate(-1 -83) scale(.6)"/></g>
+<g transform="translate(521 116)"><use href="#book" transform="scale(.75)"/><use href="#tower" transform="scale(.63)"/><use href="#lamp" transform="translate(-1 -76) scale(.5)"/></g>
+<g stroke="#768571" fill="#ede7cd" stroke-width="1.4"><circle cx="243" cy="210" r="8"/><path d="m240 210 3-4 3 4-3 4z" fill="#a1b6a7"/><circle cx="282" cy="183" r="7"/><path d="m279 184 3-5 3 5z"/><circle cx="420" cy="145" r="8"/><path d="m417 142 6 6m0-6-6 6"/><circle cx="450" cy="104" r="7"/><path d="m447 105 3-5 3 5z"/></g>
+<!-- A paper mender and their travelling desk. -->
+<path d="M37 350q130-38 246-9l12 21q-146 24-271 4z" fill="#adb9a3" opacity=".4"/>
+<g stroke="#5e6b60" stroke-width="2">
+ <path d="m47 326 104-10 107 23-106 20z" fill="#e7dfc5"/><path d="m47 326 3 25 102 23 106-21v-14M152 359v15" fill="#cdcbb3"/><path d="m57 338 85 20m-80-12 80 19m18-1 84-16" stroke-width=".8"/>
+ <path d="m104 304 6-48q19-21 39-4l22 50-26 16z" fill="#8eaaa0"/><path d="m111 259 17 18 20-24m-20 24-6 37m-10-15 8 3m32-17 10 5"/><path d="m117 309-5 21 14 1 8-17m12 0 6 20 14-3-9-22" fill="#847e6e"/>
+ <path d="m108 245 3-31 26 9 20-12 4 34-25 20z" fill="#f2e7ca"/><path d="m111 214 25 51 21-54m-49 34 28-11 25 11"/><path d="m121 242 3 1m23-2 3-1" stroke-width="3"/>
+ <path d="m149 273 28-11 6 7-25 20" fill="#8eaaa0"/><path d="m176 262 31-67 7 3-30 70z" fill="#d7b783"/><path d="m207 195 7 3 2-15z" fill="#f4e8c9"/><path d="m214 188 2-5-1 7" fill="#667366"/>
+ <path d="m90 279 15-15 5 27-17 11z" fill="#bd9d81"/><path d="m95 277 8-5m-8 12 9-5" stroke-width="1"/>
+</g>
+<!-- Opponent: a little moth assembled from inked scraps. -->
+<g transform="translate(280 284) rotate(-12)" stroke="#617469" stroke-width="1.6"><path d="M0 0q-30-42-47-25-9 26 36 38-24 6-18 22 25 7 32-26 12 28 34 16 5-22-23-20 34-29 15-39Q13-42 0 0z" fill="#a5b9b2"/><path d="m-38-21 31 23-18 26m44-55L8 1l20 19M-8-4l8 14 9-17"/><path d="M-2-3q-10-20-13-17m16 15q13-19 18-14"/><ellipse cx="1" cy="7" rx="4" ry="12" fill="#627e75"/></g>
+<!-- Three illustrated cards and a collection of relics in the foreground. -->
+<g transform="translate(378 257) rotate(-13)" stroke="#6c7665" stroke-width="1.7"><rect x="0" y="0" width="79" height="116" rx="7" fill="#f9f4e3"/><rect x="7" y="26" width="65" height="54" rx="3" fill="#d6dfca"/><path d="m22 65 24-29 13 10-24 29z" fill="#a5b59b"/><path d="m46 36 13 10-23 29m-10-4-3 6 8-1"/><circle cx="13" cy="13" r="8" fill="#dec798"/><path d="M13 9v8m-3 0h6m-16 77h48m-48 7h35" transform="translate(0 0)"/><path d="M14 93h48m-48 7h35" stroke-width=".9"/></g>
+<g transform="translate(453 237) rotate(4)" stroke="#6c7665" stroke-width="1.7"><rect width="79" height="116" rx="7" fill="#faf4e4"/><rect x="7" y="26" width="65" height="54" rx="3" fill="#c3d5d4"/><path d="M28 42h25l-3 28H31z" fill="#6e9594"/><path d="M33 36h15v8H33z" fill="#c7b794"/><path d="m35 53 12 8m-12 0 12-8" stroke="#dce4d8"/><circle cx="13" cy="13" r="8" fill="#dec798"/><path d="M13 9v8m-3 0h6M14 93h48m-48 7h35" stroke-width="1"/></g>
+<g transform="translate(525 259) rotate(17)" stroke="#6c7665" stroke-width="1.7"><rect width="79" height="116" rx="7" fill="#faf4e4"/><rect x="7" y="26" width="65" height="54" rx="3" fill="#d7cbb3"/><path d="m39 36 20 9-6 22-14 8-14-8-6-22z" fill="#a1b6a3"/><path d="M39 36v39m-20-30 20 9 20-9"/><circle cx="13" cy="13" r="8" fill="#dec798"/><path d="M13 9v8m-3 0h6M14 93h48m-48 7h35" stroke-width="1"/></g>
+<g stroke="#6e7965" stroke-width="1.5"><path d="m311 345 24-4 3 22-23 4z" fill="#e4d2a5"/><path d="m315 344 7-8 9 4m-11 4 5 19m-6-10 14-3"/><circle cx="349" cy="365" r="11" fill="#d8bf89"/><circle cx="349" cy="365" r="7"/><path d="m346 365 3-3 3 3-3 3z"/><path d="M288 357q-7-10 1-19 14-2 17 10-7 15-18 12z" fill="#bfd0ac"/><path d="m288 360 10-15m-4 6-5-5m7 3 5 1"/></g>
+<path fill="url(#grain)" d="M0 0h660v400H0z"/>
+<path d="M10 12 648 9l2 380-641 2z" stroke="#99a58f" opacity=".35"/>
+</svg>

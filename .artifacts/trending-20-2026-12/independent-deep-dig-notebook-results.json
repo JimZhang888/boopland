@@ -1,0 +1,5641 @@
+{
+  "slug": "deep-dig-notebook",
+  "source": {
+    "capturedAt": "2026-12-01T15:10:29.873Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\deep-dig-notebook",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\deep-dig-notebook",
+    "sha256": {
+      "browser.test.cjs": "eb3d12432d8afbe0ac869de61319f11bd0ecfb8cc41f8a9768ceeb38eb1faaf1",
+      "catalog-entry.json": "e4235f38249fd181ca1a57563a329efccdb386854efd447474dbffd0ed7d881c",
+      "delivery.json": "fec419aed2f3d6b5398fb61f7104dcd7e9ea1e1c8d3aa3dcef76d38ed267fbfd",
+      "engine.js": "13e2b4990a313f5952daa3873005c268c21ed39f580c5d5ef94fd3177d1bc7e6",
+      "engine.test.cjs": "f65dd0d8bedc6c5b1380e3383db8f00cbd1d0161f8ff6ea5de9bc6e67187db91",
+      "game.js": "bd847c5caa1e2c18c83566a10dd2dcbeae1a44a169dcb4a12fe59ec21b300e97",
+      "index.html": "a61f9e8b026ebcf2e0385ad2ed680926513bd0d47d1e7200dc44d6c47d4164ca",
+      "README.md": "bdda483d4a1fc51f83375a24cd72d1517002505c77cc7d8377ba143c52e94509",
+      "solver.cjs": "b85b75424ddc88c0fa0cb54bdbad766e82ddbf3e0a696192cba4897c14160a22",
+      "text.js": "b96f723f33f5fcf2f3e2eed68c66a20b7f4134485ba1d77618fc204ed289f110"
+    }
+  },
+  "framework": "independent assertion script",
+  "checks": 7965,
+  "runs": [
+    {
+      "seed": 1642026,
+      "phase": "won",
+      "completed": 12,
+      "dug": 160,
+      "money": 776,
+      "actions": [
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "cell"
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "drill"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "cell"
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "battery"
+        },
+        {
+          "type": "upgrade",
+          "gear": "bag"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "drill"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "cell"
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "battery"
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "bag"
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "battery"
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "drill"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "phase": "won",
+      "completed": 12,
+      "dug": 175,
+      "money": 778,
+      "actions": [
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "cell"
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "battery"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "drill"
+        },
+        {
+          "type": "upgrade",
+          "gear": "battery"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "bag"
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "drill"
+        },
+        {
+          "type": "upgrade",
+          "gear": "bag"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "battery"
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "bag"
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": -1
+        },
+        {
+          "type": "dig",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "return"
+        },
+        {
+          "type": "upgrade",
+          "gear": "drill"
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": -1,
+          "dy": 0
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "step",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 1,
+          "dy": 0
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "dig",
+          "dx": 0,
+          "dy": 1
+        },
+        {
+          "type": "return"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    "Independent shortest excavation planner issues only perform(step/dig/return/cell/upgrade/rescue). It uses complete map knowledge for verification, without teleporting, injecting ore, editing terrain or changing progression."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

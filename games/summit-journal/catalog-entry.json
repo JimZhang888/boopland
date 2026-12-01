@@ -1,0 +1,38 @@
+{
+  "title": "攀峰手记",
+  "description": "选好手脚支点，安排体力、补给和绳索保护，翻过四片山景，把云海写进手记。",
+  "path": "./games/summit-journal/index.html",
+  "category": "动作",
+  "color": "#cbd5be",
+  "cover": "./games/summit-journal/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Summit Journal",
+      "description": "Choose handholds and footholds, manage stamina, supplies and rope protection, and climb through four mountain regions."
+    },
+    "ja": {
+      "title": "山頂の手帳",
+      "description": "手がかりと足場を選び、体力・補給・ロープを管理。4つの山域を越え、雲海を手帳に記そう。"
+    },
+    "ko": {
+      "title": "정상 일지",
+      "description": "손잡이와 발판을 고르고 체력, 보급품, 로프를 관리하며 네 산악 지대를 넘어 구름바다를 기록하세요."
+    },
+    "fr": {
+      "title": "Carnet des cimes",
+      "description": "Choisissez prises et appuis, gérez énergie, réserves et assurage, puis traversez quatre massifs jusqu’aux nuages."
+    },
+    "de": {
+      "title": "Gipfeltagebuch",
+      "description": "Wähle Handgriffe und Tritte, plane Ausdauer, Vorräte und Seilsicherung und durchquere vier Berggebiete."
+    },
+    "es": {
+      "title": "Diario de cumbres",
+      "description": "Elige presas y apoyos, administra energía, suministros y cuerda, y atraviesa cuatro regiones de montaña."
+    },
+    "pt-BR": {
+      "title": "Diário do cume",
+      "description": "Escolha agarras e apoios, cuide da energia, dos suprimentos e da corda e atravesse quatro regiões de montanha."
+    }
+  }
+}

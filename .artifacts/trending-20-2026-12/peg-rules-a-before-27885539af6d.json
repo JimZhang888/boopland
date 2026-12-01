@@ -1,0 +1,22 @@
+{
+  "slug": "peg-expedition",
+  "revision": "27885539af6d",
+  "sourceUnchanged": true,
+  "scoreChecks": 120,
+  "physicsChecks": 7,
+  "completeCampaigns": 1,
+  "independentPolicy": true,
+  "decisions": 142,
+  "shots": 94,
+  "shopVisits": 3,
+  "rewards": 18,
+  "nodes": 24,
+  "battles": 18,
+  "hits": 466,
+  "finalHp": 130,
+  "midFlightComparisons": 94,
+  "saveRestores": 236,
+  "duplicateChecks": 112,
+  "corruptSavesRejected": 8,
+  "authorTestReview": "Full engine/browser tests inspected. Campaigns launch actual shots and advance fixed-step physics; HP/progress mutations exist only in explicitly named isolated boundary fixtures. UI frame loop gates advancement on started, overlay hidden and document visible."
+}

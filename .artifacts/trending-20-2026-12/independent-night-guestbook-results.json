@@ -1,0 +1,2243 @@
+{
+  "slug": "night-guestbook",
+  "source": {
+    "capturedAt": "2026-12-01T15:23:59.283Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\night-guestbook",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\night-guestbook",
+    "sha256": {
+      "app.js": "9defdd715e5e957ad22dfa06cb64e6f2201d9956ecd3c974de1081b46922b77b",
+      "art.js": "16edaa1d7ac525f0c40da02261fab283e8bcfef181ae1bdfacc1fcccfe124251",
+      "browser.test.cjs": "2df2b0496821a6fb6e89d2f301162aa95c1b338a348f6bb1abd2c861ad927a6b",
+      "catalog-entry.json": "c271c17e564543a6cf3e954eb815a2ed9b0fe6438ed492c836353c453dac72e3",
+      "delivery.json": "06fdab7b69181bc6b683f2e3571a7fd93a54443b66df3753230c9b74a5f901ef",
+      "engine.js": "c32215d3ddaa170c00ef08f79be4c13e7c0d91aebac77cb77207b5dfeee5c615",
+      "engine.test.cjs": "cd9b54cf6fdaec012c25aefab1769e0f17b4420bc8d7a76ce3b06f53eaf7a8f2",
+      "index.html": "675bfad37ba3a94d666d311a89d0bca28cb4af4caf730f07ac577b73f4516609",
+      "locales.js": "218bd55a0846c6ffeb67838e00171087d78c3dc44176aec179b507cf27b4e317",
+      "README.md": "77accda6e08cd319b822743266a0023fa6d1b5a77a4f98c1566109fa8b6598f3",
+      "save-fixtures.cjs": "2c889d99fde6689ee4695f05adae46262c08f8ae9b82c912919862b93fc40cd9"
+    }
+  },
+  "framework": "independent assertion script",
+  "checks": 1502,
+  "runs": [
+    {
+      "seed": 1,
+      "ending": "beacon",
+      "saved": 30,
+      "mistakes": 0,
+      "visitorCount": 50,
+      "searchedStates": 11,
+      "commands": [
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "ending": "beacon",
+      "saved": 30,
+      "mistakes": 0,
+      "visitorCount": 50,
+      "searchedStates": 11,
+      "commands": [
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "ending": "beacon",
+      "saved": 30,
+      "mistakes": 0,
+      "visitorCount": 50,
+      "searchedStates": 11,
+      "commands": [
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        }
+      ]
+    },
+    {
+      "seed": 20261201,
+      "ending": "beacon",
+      "saved": 30,
+      "mistakes": 0,
+      "visitorCount": 50,
+      "searchedStates": 11,
+      "commands": [
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 3,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "ask"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "admit"
+        },
+        {
+          "type": "settle"
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "start",
+          "plan": "balanced"
+        },
+        {
+          "type": "inspect",
+          "index": 0,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 1,
+          "method": "ask"
+        },
+        {
+          "type": "inspect",
+          "index": 2,
+          "method": "register"
+        },
+        {
+          "type": "inspect",
+          "index": 4,
+          "method": "register"
+        },
+        {
+          "type": "decide",
+          "index": 0,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 1,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 2,
+          "choice": "admit"
+        },
+        {
+          "type": "decide",
+          "index": 3,
+          "choice": "leave"
+        },
+        {
+          "type": "decide",
+          "index": 4,
+          "choice": "leave"
+        },
+        {
+          "type": "settle"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    "Four full ten-night command witnesses derive identity only from publicGuest clues and legal checks. Search explores legal bed allocations; it does not inject resources, identities, nights or endings."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

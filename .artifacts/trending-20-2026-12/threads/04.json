@@ -1,0 +1,14 @@
+{
+  "number": 4,
+  "slug": "charm-reels",
+  "title": "符号奇匣",
+  "category": "策略",
+  "minutes": "20–35",
+  "inspiration": "CloverPit",
+  "source": "https://store.steampowered.com/app/3314790/",
+  "brief": "原创纸符转轮与连锁构筑，12 段递进配额，有限转动、保留/重转、符号池增删、20 种符号/18 种饰物联动、商店及可复现种子。显示一次转动的触发明细，采用虚构墨点，不涉及真钱。",
+  "difference": "核心是改变概率与触发链，区别于普通骰子记分。气氛温和，纸质机械奇匣。",
+  "tests": "触发顺序/重复执行、奖励与扣费边界、锁定重转、零次机会胜负、配额合理可过、RNG 续玩一致",
+  "threadId": "01a23214-2286-72f1-8e94-5c04f3326eec",
+  "hostId": "local"
+}

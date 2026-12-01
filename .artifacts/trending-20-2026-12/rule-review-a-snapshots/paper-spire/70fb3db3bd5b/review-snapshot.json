@@ -1,0 +1,134 @@
+{
+  "slug": "paper-spire",
+  "revision": "70fb3db3bd5b",
+  "capturedAt": "2026-12-01T15:30:25.949Z",
+  "delivery": {
+    "slug": "paper-spire",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/paper-spire/engine.test.cjs games/paper-spire/browser.test.cjs",
+      "passed": 31,
+      "failed": 0,
+      "enginePassed": 23,
+      "browserPassed": 8,
+      "completeRunSeeds": [
+        "PAPER",
+        "CLOUD",
+        "FOLD",
+        "MAP",
+        "THREAD",
+        "INK",
+        "LANTERN",
+        "BOOK",
+        "PAGES",
+        "RIBBON",
+        "SPIRE",
+        "WAX"
+      ],
+      "browserFullRun": {
+        "seed": "PAPER",
+        "language": "de",
+        "viewport": "568x320",
+        "actions": 273,
+        "bosses": 3,
+        "nodes": 24
+      },
+      "viewports": [
+        "320x568",
+        "568x320",
+        "1280x720",
+        "768x1024",
+        "1024x768"
+      ],
+      "layoutLanguages": [
+        "zh-CN",
+        "de"
+      ],
+      "localeCoverage": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ],
+      "protocols": [
+        "file:",
+        "http:"
+      ],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "corruptionRegression": {
+        "prototypeKeysRejected": true,
+        "nestedArrayIdsRejected": true,
+        "locations": [
+          "deck",
+          "reward.cards",
+          "shop.cards",
+          "relics",
+          "enemy",
+          "route",
+          "phase"
+        ],
+        "invalidPlayLeavesStateUnchanged": true,
+        "browserRecoveryCases": 15,
+        "legacySaveVersion": 1,
+        "legacyFixture": "fixtures/legacy-v1-save.json",
+        "legacyNextActionChecksumPreserved": true
+      }
+    },
+    "browserVerified": true,
+    "knownIssues": [
+      "未在实体 iOS/Android 设备或非 Chromium 浏览器实测；移动端使用 Chrome 触摸视口模拟。"
+    ],
+    "summary": "完成原生静态三幕卡牌冒险：每幕 7 层三路分岔节点与首领，共 24 个必经节点、36 张原创可升级卡牌、12 种遗物、6 种普通敌人和 3 位首领；完整牌堆循环、能量、敌方意图、护盾与状态结算、奖励选牌、营地、商店、事件、删牌、升级、胜负重开、确定性种子与校验存档。原创纸纹封面及纸偶场景、八国语言、可触摸操作。已验证 12 个种子完整通关与真实浏览器逐动作一致性。只修改 games/paper-spire/，提供独立 catalog-entry.json，未登记公共清单、提交或部署。 修复异常存档继承键及嵌套数组 ID：统一严格字符串与自有键校验，冻结卡牌定义，非法出牌、选牌和购买在资源变更前失败；保留 v1 合法存档兼容。"
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "5d24566697b6129622c9efc55c6b9226f4f1b4f97fa22ebd6de653673caf4306"
+    },
+    {
+      "name": "art.js",
+      "sha256": "b99dd503437f279d9fa4a3a40ca63a3324ad6c629476f37178b4949380096cf0"
+    },
+    {
+      "name": "browser.test.cjs",
+      "sha256": "f4d16251506615e3ff1a705ee6a856059d5f9c027dfd1c6c0651ef11a317cb1a"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "bac836a07ca9983b60d494c5a00c1c08220fdfa9aaf8c8f25e7ead17b0c217d9"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "beccd59a139e78cf628b5dc70c2c755c681bf1266c6232617c462cab497a7c5d"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "70018f09039bccb5c4803cb584eca5c083723d9939b686c558ae848c8b4bf623"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "d0390b629c548050e4d05b733ab39a47f5ef07327f7830da90115c18e1c131ce"
+    },
+    {
+      "name": "index.html",
+      "sha256": "2a3b5da073abbf61fa95341597dcb8b28b251859ef3b8e5a521c14b2ecdb5000"
+    },
+    {
+      "name": "locales.js",
+      "sha256": "fafa2becc038ada79b8dbee72f8f90d6f4b944443e211759a157507b4fdaecf9"
+    },
+    {
+      "name": "solver.cjs",
+      "sha256": "73bdaff4f802a51e6531fe6dee5b011b988e39c22efa3a22ef8fb0d747ee68e2"
+    },
+    {
+      "name": "style.css",
+      "sha256": "d404dc48c74c88424470439f8bfa99de734caf78b05434058eae0da88031c309"
+    }
+  ]
+}

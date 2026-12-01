@@ -1,0 +1,49 @@
+{
+  "confirmedProductDefects": [],
+  "auditCorrections": [
+    {
+      "slug": "backpack-frontier",
+      "classification": "false-positive-input-tolerance",
+      "evidence": "ux-backpack-return-check.json",
+      "detail": "In 568x320 both language versions have a lobby link with y=-1 and a fully exposed center. Layout inspection allowed 1 px rounding while the input helper allowed none. Two actual touchscreen taps navigated correctly. Audit v3 uses the same 1 px tolerance and all six full scenarios passed."
+    },
+    {
+      "slug": "ricochet-delvers",
+      "classification": "false-positive-exposed-external-navigation",
+      "evidence": "ux-ricochet-return-check.json",
+      "detail": "The non-native welcome overlay begins below the topbar. Its lobby link is deliberately above the overlay and receives real input. Six language/viewport combinations navigated successfully. Audit v3 includes only exposed, non-inert external lobby links while excluding native dialog background controls; all six full scenarios passed."
+    },
+    {
+      "slug": "room-drafts",
+      "classification": "stale-pre-delivery-test-selector",
+      "detail": "The author changed pre-delivery card actions from data-choose to data-select followed by the fixed modal-action confirmation. Updated the independent adapter to use the final UI, retaining assertions that position and placed-room count change. All six full scenarios passed."
+    },
+    {
+      "slug": "card-shop-notebook",
+      "classification": "incorrect-test-fixture-expectation",
+      "detail": "The independent smoke buys and opens packs without buying the table upgrade. The initial shop therefore receives four customers; the author's five-customer browser path first purchases the table upgrade. Corrected the expected queue to four and explicitly assert table level zero and trade phase, retaining cash/stock conservation and customer progression assertions. All six full scenarios passed."
+    },
+    {
+      "slug": "salvage-shift",
+      "classification": "incorrect-responsive-input-assumption",
+      "detail": "The directional touch pad is intentionally hidden at desktop widths >=900px; the documented desktop interface accepts floor destination clicks and keyboard movement. Kept touch-hold movement at both mobile sizes and changed the desktop probe to a real click on an open floor destination, retaining the actual player-displacement assertion. All six full scenarios passed with the intended responsive input methods."
+    },
+    {
+      "slug": "stack-village",
+      "classification": "insufficient-async-test-wait",
+      "detail": "Logging takes 14 game seconds. The previous 10-second timeout was too short. The adapter now uses the real 2x speed control and waits up to 20 seconds, retaining exact production of 2 wood and pause/resume assertions. All six full scenarios passed."
+    }
+  ],
+  "acceptedScrollableActions": [
+    {
+      "slug": "sky-traffic",
+      "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+      "phase": "help",
+      "element": "#restart",
+      "kind": "primary-requires-scroll-or-covered",
+      "evidence": "ux-sky-scroll-check.json",
+      "classification": "reachable-secondary-internal-scroll",
+      "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
+    }
+  ]
+}

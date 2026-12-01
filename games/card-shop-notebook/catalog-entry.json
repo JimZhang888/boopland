@@ -1,0 +1,38 @@
+{
+  "title": "街角卡牌店",
+  "description": "经营十四天的街角小店：跟随趋势进货定价，在库存周转与48张原创卡牌收藏之间找到平衡。",
+  "path": "./games/card-shop-notebook/index.html",
+  "category": "策略",
+  "color": "#cbd7bd",
+  "cover": "./games/card-shop-notebook/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Corner Card Shop",
+      "description": "Run a card shop for fourteen days: follow trends, price your stock, and balance trading with collecting 48 original cards."
+    },
+    "ja": {
+      "title": "街角カード店",
+      "description": "14日間の小さなカード店。流行に合わせて仕入れと価格を決め、経営と48種のオリジナルカード収集を両立しよう。"
+    },
+    "ko": {
+      "title": "골목 카드 가게",
+      "description": "14일간 카드 가게를 운영하세요. 유행에 맞춰 매입하고 가격을 정하며 재고 회전과 창작 카드 48종 수집의 균형을 잡아 보세요."
+    },
+    "fr": {
+      "title": "Cartes du coin",
+      "description": "Gérez une boutique pendant quatorze jours : suivez les tendances, fixez vos prix et équilibrez ventes et collection de 48 cartes originales."
+    },
+    "de": {
+      "title": "Kartenladen ums Eck",
+      "description": "Führe vierzehn Tage lang einen Kartenladen. Folge Trends, bestimme Preise und verbinde gute Geschäfte mit 48 eigenen Sammelkarten."
+    },
+    "es": {
+      "title": "Cartas de la esquina",
+      "description": "Lleva una tienda durante catorce días: sigue tendencias, fija precios y equilibra las ventas con una colección de 48 cartas originales."
+    },
+    "pt-BR": {
+      "title": "Cartas da esquina",
+      "description": "Cuide de uma loja por catorze dias: siga tendências, defina preços e equilibre as vendas com uma coleção de 48 cartas originais."
+    }
+  }
+}

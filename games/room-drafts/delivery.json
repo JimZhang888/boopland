@@ -1,0 +1,30 @@
+{
+  "slug": "room-drafts",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/room-drafts/engine.test.cjs games/room-drafts/save-regression.test.cjs games/room-drafts/browser.test.cjs",
+    "passed": 32,
+    "failed": 0,
+    "enginePassed": 19,
+    "coreRulesPassed": 13,
+    "saveRegressionPassed": 6,
+    "browserPassed": 13,
+    "fullCampaignSeeds": 30,
+    "resumedLegacyCampaigns": 1,
+    "originalInvalidSaveFixturesRejected": 4
+  },
+  "browserVerified": true,
+  "browser": {
+    "name": "Chrome via existing Playwright runtime",
+    "protocols": ["file://", "http://127.0.0.1"],
+    "viewports": ["320x568", "568x320", "1280x720", "768x1024"],
+    "primaryLayoutLanguages": ["zh-CN", "de"],
+    "localesChecked": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "fullUiCampaign": "German, 320x568; all three chapters via actual map, draft, dial and window controls",
+    "saveRecovery": "All 4 original checksum-valid malformed room-ID fixtures safely reset and remain playable; a legitimate pre-fix v1 pending save resumes through real draft, walk and reload controls",
+    "consoleErrors": 0,
+    "pageErrors": 0
+  },
+  "knownIssues": [],
+  "summary": "完成原创纸绘风《移门庄园》：28种可旋转草图房间、7×7玩家建造地图、三章目标与三类有唯一解的机关、钥匙/步数、门向及扩建可达校验、九条跨局线索和三级提示、确定性随机、自动续存与损坏回退、完整八语界面。独立复审指出的原型链及非字符串房间ID问题已修复：地图、缓存和待选草图统一使用字符串及自有键守卫，动作计算前完整校验，非法状态原样失败，不污染资源。32项回归全通过，包含四份原始复现和合法旧档续玩。25–50分钟为设计目标，非人工实测时长；修改均位于games/room-drafts/。"
+}

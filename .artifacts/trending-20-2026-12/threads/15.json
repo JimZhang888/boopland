@@ -1,0 +1,14 @@
+{
+  "number": 15,
+  "slug": "card-shop-notebook",
+  "title": "街角卡牌店",
+  "category": "策略",
+  "minutes": "25–45",
+  "inspiration": "TCG Card Shop Simulator",
+  "source": "https://store.steampowered.com/app/3070070/",
+  "brief": "经营原创卡牌小店，14 天战役，批发进货/陈列定价、顾客偏好/每日趋势、库存与现金流、开包收藏册/重复卡处理、展台/设施升级。至少 48 张原创图鉴卡，经营与收藏两种目标，存档续玩。",
+  "difference": "库存周转与收藏投入相互牵制；非咖啡制作或拍卖估值。所有货币仅局内虚拟，卡图原创。",
+  "tests": "库存/金钱守恒、价格与需求、开包可复现与卡池、日末结算幂等、破产防软锁、战役与存档",
+  "threadId": "01a23214-7855-7b51-a1d8-99daf387a9af",
+  "hostId": "local"
+}

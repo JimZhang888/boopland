@@ -1,0 +1,45 @@
+{
+  "slug": "summit-journal",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/summit-journal/engine.test.cjs games/summit-journal/locales.test.cjs games/summit-journal/browser.test.cjs",
+    "passed": 44,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "saveValidationReview": {
+    "date": "2026-12-01",
+    "status": "fixed",
+    "issue": "Object.hasOwn 会把数组等值隐式转换成方案名称，导致非字符串 checkpoint.pack 被读档并带入营地。",
+    "fix": "leaveCamp、load 的 checkpoint.pack 校验和 rescue 入口统一先要求 typeof === 'string'，再检查 PACKS 的自有键；非法操作不部分修改状态，合法存档版本与方案保持兼容。",
+    "originalFixturesRejected": 5,
+    "originalFixtureCopiesByteIdentical": true,
+    "originalReviewArtifactsModified": false,
+    "newEngineTests": 5,
+    "newBrowserTests": 2,
+    "validCampAndRescueBrowserCases": 6,
+    "verified": [
+      "原始一层数组、二层嵌套数组和三个继承键存档均拒绝",
+      "三种方案的一至三层数组、包装字符串、隐式转换对象及非法 ID 均拒绝",
+      "合法攀登、失败和营地存档正常恢复，并继续通过真实手脚操作攀登",
+      "浏览器异常档安全回退后可开局；合法救援后选中方案、库存、出营及刷新续玩一致",
+      "完整规则、翻译和浏览器套件 44 项通过，0 项失败"
+    ]
+  },
+  "knownIssues": [
+    "20–40 分钟是完整流程的内容设计目标，尚未进行真人完整游玩时长测量。",
+    "移动端已在真实 Chrome 的触摸与视口模拟中验证；未在实体手机或其他浏览器验证。"
+  ],
+  "summary": "完成原创纸张手绘侧视攀登冒险：4 山段 × 5 路段，每路段 14 层主线，全程 280 次有效攀移；手脚分别点选、几何可达性、体力与负重、绳索岩钉、补给支路、天气、营地检查点、完整胜负、暂停、种子存档及损坏回退。提供八国语言、原创 cover.svg、catalog-entry.json 与 README.md。20 个种子按真实规则完整通关，30 个种子验证全部天气下的重装路线；真实浏览器使用可见控件通关并检查中德文五种视口、续玩、重开、损坏/禁用存储和静态子目录。仅修改本游戏目录，未登记公共清单、未提交、未部署、未安装运行依赖。",
+  "browser": {
+    "engine": "Installed Google Chrome via existing Playwright runtime",
+    "languagesForLayout": ["zh-CN", "de"],
+    "viewports": ["320x568", "568x320", "1280x720", "768x1024", "1024x768"],
+    "allEightLanguagesChecked": true,
+    "visibleControlCampaignCompleted": true,
+    "fileProtocolVerified": true,
+    "staticSubdirectoryVerified": true,
+    "consoleErrors": 0,
+    "pageErrors": 0
+  }
+}

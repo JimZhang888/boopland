@@ -1,0 +1,17 @@
+{
+  "title": "背包远征",
+  "description": "旋转装备、连接星格、合成山野奇物，走完十六站单机背包远征。",
+  "path": "./games/backpack-frontier/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/backpack-frontier/cover.svg",
+  "locales": {
+    "en": { "title": "Backpack Frontier", "description": "Rotate gear, connect star bonuses and craft trail treasures across sixteen offline battles." },
+    "ja": { "title": "リュックの遠征", "description": "道具を回し、星をつなぎ、山の装備を合成。16駅のオフライン遠征へ。" },
+    "ko": { "title": "배낭 원정", "description": "장비를 회전하고 별 효과를 연결하며 합성하세요. 열여섯 정거장을 떠나는 오프라인 원정." },
+    "fr": { "title": "Sac en expédition", "description": "Tournez vos objets, reliez les étoiles et fabriquez votre équipement pour seize combats hors ligne." },
+    "de": { "title": "Rucksack-Expedition", "description": "Drehe Ausrüstung, verbinde Sternboni und stelle Wegschätze für sechzehn Offlinekämpfe her." },
+    "es": { "title": "Expedición de mochila", "description": "Gira equipo, conecta estrellas y crea tesoros del sendero en dieciséis combates sin conexión." },
+    "pt-BR": { "title": "Expedição de mochila", "description": "Gire equipamentos, conecte estrelas e crie tesouros da trilha em dezesseis batalhas offline." }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "night-guestbook",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/night-guestbook/engine.test.cjs games/night-guestbook/browser.test.cjs",
+    "passed": 29,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": [],
+  "summary": "已完成原创雨夜驿站解谜：十夜、五十位访客及五十种不重复服饰组合，确定性查证、有限资源、跨夜谢礼、逐人复盘、四种结局、八语言和原创SVG美术。已修复存档枚举ID的字符串类型校验缺口，四份原始带合法校验和的数组/嵌套数组反例全部拒绝，合法v1存档兼容。29项测试全部通过，含100局公开线索十夜模拟、真实Chrome中德三尺寸与完整通关、四份异常存档回退后续玩、修复前合法存档恢复并推进下一夜。仅修改本游戏目录，公共文件与审查原件未改动。"
+}

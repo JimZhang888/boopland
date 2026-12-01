@@ -1,0 +1,38 @@
+{
+  "title": "爆米花小径",
+  "description": "用三种爆风跳过纸页、撕开折痕，走遍 24 间相连纸景，把春天送到灯塔。",
+  "path": "./games/paper-blast-path/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "cover": "./games/paper-blast-path/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Popcorn Path",
+      "description": "Ride three kinds of blast, tear paper folds and explore 24 connected rooms to carry spring to a lighthouse."
+    },
+    "ja": {
+      "title": "ポップコーンの小径",
+      "description": "3種類の爆風で紙を跳び、折り目を開き、24の部屋を巡って灯台へ春を届けよう。"
+    },
+    "ko": {
+      "title": "팝콘 오솔길",
+      "description": "세 가지 폭풍으로 종이를 뛰어넘고 접힌 길을 열며 이어진 방 24곳을 지나 등대에 봄을 전하세요."
+    },
+    "fr": {
+      "title": "Le sentier pop-corn",
+      "description": "Voyagez grâce à trois souffles, ouvrez les plis et explorez 24 salles reliées pour apporter le printemps au phare."
+    },
+    "de": {
+      "title": "Der Popcornpfad",
+      "description": "Reite auf drei Druckwellen, öffne Papierfalten und erkunde 24 verbundene Räume, um den Frühling zum Leuchtturm zu bringen."
+    },
+    "es": {
+      "title": "El sendero de palomitas",
+      "description": "Viaja con tres tipos de onda, abre pliegues de papel y explora 24 salas conectadas para llevar la primavera al faro."
+    },
+    "pt-BR": {
+      "title": "Trilha de Pipoca",
+      "description": "Viaje com três tipos de onda, abra dobras de papel e explore 24 salas conectadas para levar a primavera ao farol."
+    }
+  }
+}

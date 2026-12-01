@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="paper" width="38" height="32" patternUnits="userSpaceOnUse"><path d="m3 4 2 1m17 13 3-1M9 27h1m22-20h2" stroke="#8d967e" stroke-width=".65" opacity=".22"/></pattern>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="m0 6 6-6" stroke="#848b70" opacity=".27" stroke-width=".7"/></pattern>
+ <pattern id="tiles" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h18v18" stroke="#a6b49d" stroke-width=".65" fill="#e2e7d6"/></pattern>
+ <g id="plant"><path d="M0 0v-22m0 9q-20-9-11-18 14-1 11 18 15-20 21-9 1 13-21 15" stroke="#718267" stroke-width="1.3" fill="#b4c69b"/><path d="m-9 0 3 12H7L11 0z" fill="#c6ae8e" stroke="#857b64" stroke-width="1.3"/></g>
+ <g id="book"><path d="m0 0 18-3 16 4v25l-16-4-18 3z" fill="#f4efd8" stroke="#827c65" stroke-width="1.2"/><path d="M18-3v25m-14-15 10-2m-10 7 10-2m9-6 9 3m-9 3 9 3" stroke="#a1a28a" stroke-width=".8"/></g>
+ <g id="gate"><path d="M0 47V13q20-26 40 0v34" stroke="#718164" fill="#d3dfc2" stroke-width="2"/><path d="M7 45V15q14-18 26 0v30M20 1v45M7 27h26m-20-15v33m14-33v33" stroke="#8e9c7b" stroke-width="1.3"/></g>
+</defs>
+<path d="M0 0h660v400H0z" fill="#e6e9dc"/><path d="M0 0h660v400H0z" fill="url(#paper)"/>
+<path d="M0 334q71-31 140-7t137 3q98-27 186-5t197-6v81H0z" fill="#d2dac3"/>
+<path d="M21 49q72-29 142-20m352 5q70-3 118 37M10 360q65-15 105-5m428 15q50-7 95-1" stroke="#b7c5a7" stroke-width="1.1"/>
+<!-- The greenhouse beyond the drawn plan. -->
+<path d="M57 101V63l56-35 60 35v40" fill="#d2ded0" stroke="#84977e" stroke-width="1.6"/><path d="m57 63 116 1M113 28v73m-30-57v59m61-59v60M57 80h116" stroke="#a1b19b" stroke-width="1"/><path d="m46 65 67-45 70 45" stroke="#73876d" stroke-width="2"/>
+<use href="#plant" transform="translate(77 97) scale(.57)"/><use href="#plant" transform="translate(112 99) scale(.72)"/><use href="#plant" transform="translate(149 97) scale(.6)"/>
+<g stroke="#92a57f" stroke-width="1.2"><path d="M26 142q-3-45 28-62M32 115q-17-4-12-16 13 0 12 16m11-21q-3-20 10-18 4 11-10 18M608 196q24-19 27-58m-15 39q-6-18 5-19 8 11-5 19m13-28q-10-15 0-20 8 8 0 20" fill="#c4d1b0"/></g>
+<!-- Loose foundation sheet, pencil grid and a raised room plan. -->
+<path d="m48 120 299-43 140 211-281 82-166-40z" fill="#aab297" opacity=".2"/>
+<path d="m29 111 300-45 158 222-284 70L25 319z" fill="#fcf8e9" stroke="#a3aa92" stroke-width="1.3"/>
+<path d="m42 122 278-42 149 201-270 64-161-34z" stroke="#d1d3ba" stroke-width="1"/>
+<path d="m70 137 269 160m-240-164 269 156m-237-163 260 155M65 164l267-53M64 194l286-55M62 225l308-57M61 256l330-58M60 286l352-58" stroke="#d4d7c3" stroke-width=".7"/>
+<!-- Seven hand drawn rooms, the missing eighth is a decision. -->
+<g transform="translate(82 109) rotate(-8)">
+ <path d="M-5 9h274v206H-5z" fill="#8f997f" opacity=".16"/>
+ <path d="M0 0h174v65h87v136H0z" fill="#c5c9b2" stroke="#66745f" stroke-width="2"/>
+ <path d="M5 6h78v56H5z" fill="#dce4ca"/><path d="M91 6h77v56H91z" fill="#e5d9bb"/>
+ <path d="M5 72h78v56H5z" fill="#d4e1dd"/><path d="M91 72h77v56H91z" fill="#e7e1c9"/><path d="M180 72h74v56h-74z" fill="#d8dec8"/>
+ <path d="M5 139h78v55H5z" fill="#e9ddc6"/><path d="M91 139h77v55H91z" fill="#d5dfc8"/><path d="M180 139h74v55h-74z" fill="#ded7c5"/>
+ <path d="M0 0h174v65h87v136H0z" fill="url(#paper)"/>
+ <path d="M87 0v201M174 64v137M0 67h261M0 134h261" stroke="#68765e" stroke-width="4"/>
+ <!-- Door apertures and swung leaves. -->
+ <g stroke="#f9f3df" stroke-width="7"><path d="M35 67h20m67 0h20m-55 29v20m87-18v20M35 134h20m68 0h20m66 0h20m-55 24v20m-87-20v20M124 0h20m-20 201h20"/></g>
+ <g stroke="#8c987b" stroke-width="1.1"><path d="M35 66v-18q16 0 20 18m67 0V48q17 1 20 18M86 96H68q0 17 18 20m88-18h18q0 18-18 20M35 134v18q17-1 20-18m68 0v-18q16 0 20 18m66 0v18q18-2 20-18m-55 24h18q-1 15-18 20m-87-20H69q0 16 18 20"/></g>
+ <!-- Herbarium. -->
+ <path d="M12 15h26v38H12zM49 14h27v40H49z" fill="#c0cbaa" stroke="#8b9979" stroke-width="1"/>
+ <use href="#plant" transform="translate(24 43) scale(.6)"/><use href="#plant" transform="translate(62 43) scale(.6)"/>
+ <path d="M41 20h6v30h-6z" fill="#ede8ca"/>
+ <!-- Sundial. -->
+ <circle cx="129" cy="34" r="22" fill="#efe3bf" stroke="#958b6d" stroke-width="1.3"/><circle cx="129" cy="34" r="17" stroke="#b4a67f" stroke-width=".8"/>
+ <path d="m125 38 6-21 9 22z" fill="#94a17e" stroke="#738065" stroke-width="1"/><path d="M129 13v5m20 16h-5m-15 20v-5m-20-15h5" stroke="#988c70"/>
+ <!-- Cistern and blue pipes. -->
+ <ellipse cx="39" cy="91" rx="23" ry="9" fill="#c5d6d3" stroke="#8b9f95"/><path d="M16 91v21c0 11 46 11 46 0V91" fill="#a7c7c6" stroke="#799993"/>
+ <ellipse cx="39" cy="91" rx="23" ry="9" fill="#d9e6da" stroke="#8b9f95"/><path d="M25 109q14 4 28 0" stroke="#d6e3d5"/>
+ <path d="M65 83h9v30h-9" stroke="#7a9a91" stroke-width="4"/>
+ <!-- A reading table, folded notes and tiny cup. -->
+ <path d="M105 80h48v39h-48z" fill="#bca98b" stroke="#81785e"/><use href="#book" transform="translate(111 85) scale(.85)"/>
+ <circle cx="144" cy="111" r="5" fill="#f3ecd6" stroke="#8c8d71"/>
+ <path d="M96 89v19m66-19v19" stroke="#a29273" stroke-width="4"/>
+ <!-- A light-window mosaic. -->
+ <path d="M190 78h54v44h-54z" fill="#b3c1ba" stroke="#879589"/><g fill="#e7cf8e" stroke="#a7ad8c" stroke-width=".7"><path d="M194 82h10v8h-10zm34 0h11v8h-11zm-23 9h10v9h-10zm11 0h10v9h-10zm-11 10h10v9h-10zm11 0h10v9h-10zm-22 10h10v7h-10zm34 0h11v7h-11z"/></g>
+ <!-- Pantry, greenhouse bench and a music room. -->
+ <path d="M14 144h60v14H14zm0 28h60v14H14z" fill="#bbaa8a" stroke="#897e66"/>
+ <g fill="#d3be8c" stroke="#8f8769"><path d="M19 145v-6h9v6m9 0v-6h10v6m12 0v-6h9v6m-49 28v-6h9v6m9 0v-6h10v6m12 0v-6h9v6"/></g>
+ <path d="M102 151h53v12h-53zm0 21h53v11h-53z" fill="#af9f7e" stroke="#7b7b62"/><path d="M107 146v44m43-44v44" stroke="#877d63" stroke-width="2"/>
+ <path d="M191 147h39q18 0 16 14l-16 12v17h-39z" fill="#929d92" stroke="#6e796a"/>
+ <path d="M194 171h33v16h-33z" fill="#f3edda"/><path d="M200 171v16m6-16v16m6-16v16m6-16v16m6-16v16" stroke="#697463"/>
+ <path d="M35 10h36m24 62h39M7 190h23m159 3h45" stroke="#faf4df" stroke-width="1" opacity=".8"/>
+ <!-- The visitor's green pencil marker. -->
+ <circle cx="134" cy="193" r="8" fill="#5c7855" stroke="#f7f1db" stroke-width="2"/><path d="m131 195 3-7 3 7" fill="#f7f1db"/>
+</g>
+<!-- Gate and the translucent room yet to be selected. -->
+<g transform="translate(287 59) rotate(-8)"><path d="M-10 0h94v66h-94z" fill="#e9ecd9" stroke="#9daa89" stroke-width="1.5" stroke-dasharray="5 4"/><use href="#gate" transform="translate(17 8)"/></g>
+<path d="M371 107q19-6 40 9m-8-12 10 13-17 1" stroke="#80936b" stroke-width="2" stroke-dasharray="4 4"/>
+<!-- Three selectable blueprint cards, with genuinely different door directions. -->
+<g transform="translate(440 62) rotate(10)">
+ <path d="M0 4h135v165H0z" fill="#7c8569" opacity=".15"/><path d="M-2-2h132v164H-2z" fill="#fbf6e4" stroke="#a0a88b" stroke-width="1.3"/>
+ <path d="M7 9h114v15H7z" fill="#e4dac0"/><path d="M21 15h44m14 0h28" stroke="#a5a386"/>
+ <path d="M17 37h94v87H17z" fill="#d3e1d5" stroke="#74856c" stroke-width="2"/><path d="M53 37h21m37 35v20" stroke="#faf6e5" stroke-width="7"/>
+ <use href="#plant" transform="translate(46 83)"/><use href="#plant" transform="translate(83 102) scale(.7)"/>
+ <path d="M18 139h64m-64 8h38" stroke="#b0af91"/><circle cx="107" cy="144" r="10" stroke="#8d9a79"/><path d="m103 144 3 3 6-7" stroke="#7d8e68" stroke-width="1.5"/>
+</g>
+<g transform="translate(462 171) rotate(4)">
+ <path d="M0 4h132v159H0z" fill="#7c8569" opacity=".16"/><path d="M-2-2h132v157H-2z" fill="#fbf6e4" stroke="#9ba588" stroke-width="1.3"/>
+ <path d="M9 9h111v15H9z" fill="#dce4d0"/><path d="M20 15h48m9 0h30" stroke="#a1ab8b"/>
+ <path d="M18 36h94v81H18z" fill="#d0dedd" stroke="#728477" stroke-width="2"/><path d="M53 36h22m-22 81h22m37-51v22" stroke="#faf6e5" stroke-width="7"/>
+ <path d="M38 60h54v34H38z" fill="#bacac3" stroke="#83988a"/><path d="M43 85h44M49 84V60m16 24V60m16 24V60" stroke="#7d9f96" stroke-width="3"/>
+ <g fill="#e5d6a5" stroke="#8c977a"><circle cx="49" cy="61" r="7"/><circle cx="65" cy="61" r="7"/><circle cx="81" cy="61" r="7"/></g>
+ <path d="M20 132h58m-58 8h37" stroke="#a8ae8e"/><path d="M109 127a10 10 0 1 0 3 15m-3-15 4 7-8 1" stroke="#788d67" stroke-width="1.5"/>
+</g>
+<g transform="translate(375 240) rotate(-10)">
+ <path d="M0 3h106v139H0z" fill="#7c8569" opacity=".19"/><path d="M-2-2h106v137H-2z" fill="#fff9e8" stroke="#8c9a7c" stroke-width="1.4"/>
+ <path d="M8 10h85v12H8z" fill="#dedcc5"/><path d="M17 16h30m8 0h28" stroke="#a1a486"/>
+ <path d="M14 34h73v64H14z" fill="#e1ddc7" stroke="#71816b" stroke-width="2"/><path d="M14 56v20m30 22h19" stroke="#fff9e8" stroke-width="7"/>
+ <use href="#book" transform="translate(33 47)"/><path d="M24 82h52" stroke="#baa98b" stroke-width="5"/>
+ <path d="M14 113h44m-44 8h27" stroke="#a1a98b"/><circle cx="83" cy="116" r="9" fill="#dbe5c8" stroke="#8b9b78"/><path d="m79 116 3 3 6-7" stroke="#6c8359" stroke-width="1.5"/>
+</g>
+<!-- Tactile objects on the work table: pencil, brass keys, seed envelope. -->
+<g transform="translate(76 357) rotate(-15)" stroke="#8d8167" stroke-width="1.1"><path d="M0 0h164v9H0z" fill="#c2b183"/><path d="M0 0h147v3H0z" fill="#ded0a9"/><path d="m164 0 19 4-19 5z" fill="#eadbc0"/><path d="m177 3 6 1-6 2z" fill="#68735d"/><path d="M-6 0h12v9H-6z" fill="#b8c3aa"/></g>
+<g transform="translate(270 339) rotate(19)" stroke="#8c805e" stroke-width="2"><circle cx="0" cy="0" r="14" fill="none"/><path d="m9 9 24 25m-8-7 6-6m-1 12 6-6" stroke-width="5"/><circle cx="12" cy="-5" r="9" fill="#ddcc9a"/><path d="M18 1l24 11m-9-5 3-7m2 10 3-6" stroke="#b9a471" stroke-width="4"/></g>
+<path d="m534 348 69-7 4 40-70 6z" fill="#e9dec1" stroke="#b1a487"/><path d="m534 348 37 15 32-22" stroke="#b1a487"/><path d="m568 376 4-9m-4 5q-10-7-3-10 7 1 3 10 8-10 11-3-2 5-11 4" fill="#a5b38b" stroke="#8c9c77"/>
+<g stroke="#9ba98a" stroke-width="1"><path d="m12 381 6-9 2 9 6-12m610-32 6-9 1 8 5-11m-98 48 4-7 2 6"/><path d="m195 24 20 1m-10 4h25m359 42h26m-16 5h26"/></g>
+<path d="M13 10h634v379H13z" stroke="#b9c2aa" stroke-width=".8"/>
+</svg>

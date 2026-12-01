@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="night-guestbook">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#edece1">
+  <title>The Night Guestbook</title>
+  <link rel="icon" href="./cover.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<div class="game-shell">
+  <header class="topbar">
+    <a class="icon-button back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a>
+    <div class="masthead"><h1 data-i18n="night-guestbook.title"></h1><span data-i18n="night-guestbook.subtitle"></span></div>
+    <button id="help" class="icon-button" data-i18n-label="night-guestbook.help" data-i18n-title="night-guestbook.help">?</button>
+    <button id="restart" class="icon-button" data-i18n-label="night-guestbook.restart" data-i18n-title="night-guestbook.restart">↻</button>
+  </header>
+  <section class="status-bar" aria-live="polite">
+    <div class="night-status"><span id="night-number"></span><small id="phase-status"></small></div>
+    <div><span data-i18n="night-guestbook.warmth"></span><strong id="warmth"></strong></div>
+    <div><span data-i18n="night-guestbook.trust"></span><strong id="trust"></strong></div>
+    <div><span data-i18n="night-guestbook.beds"></span><strong id="beds"></strong></div>
+    <div><span data-i18n="night-guestbook.checks"></span><strong id="checks"></strong></div>
+  </section>
+  <main class="workbench">
+    <nav id="queue" class="queue" data-i18n-label="night-guestbook.chooseGuest"></nav>
+    <div class="counter">
+      <section class="scene-panel">
+        <div class="scene-pin" aria-hidden="true"></div>
+        <div id="scene" class="scene" aria-hidden="true"></div>
+        <div id="scene-caption" class="scene-caption"></div>
+        <div id="bed-drawing" class="bed-drawing" aria-hidden="true"></div>
+      </section>
+      <section class="dossier" aria-labelledby="guest-name">
+        <div class="dossier-heading"><div><h2 id="guest-name"></h2><p id="guest-type"></p></div><span id="guest-stamp" class="guest-stamp" aria-hidden="true"></span></div>
+        <div id="evidence" class="evidence" tabindex="0" data-i18n-label="night-guestbook.reference"></div>
+        <div class="check-tools"><button id="ask" data-i18n="night-guestbook.ask"></button><button id="register" data-i18n="night-guestbook.register"></button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="bottom-bar">
+    <div id="actions" class="actions"><button id="leave" class="secondary" data-i18n="night-guestbook.leave"></button><button id="admit" class="primary" data-i18n="night-guestbook.admit"></button><button id="oil" class="oil" data-i18n="night-guestbook.oil"></button><button id="advance" class="primary" hidden></button></div>
+    <div class="footnote"><span id="notice" role="status"></span><span id="save-state"></span></div>
+  </footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-header"><div><span id="dialog-kicker"></span><h2 id="dialog-title"></h2></div><button id="dialog-close" class="icon-button" data-i18n-label="night-guestbook.close">×</button></div>
+  <div id="dialog-body" class="dialog-body"></div>
+  <div id="dialog-footer" class="dialog-footer"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./engine.js"></script>
+<script src="./locales.js"></script>
+<script src="./art.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

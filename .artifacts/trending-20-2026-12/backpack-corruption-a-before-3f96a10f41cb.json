@@ -1,0 +1,25 @@
+{
+  "slug": "backpack-frontier",
+  "revision": "3f96a10f41cb",
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "kind": "offer",
+      "invalidType": "toString",
+      "accepted": true,
+      "pageErrors": [
+        "Cannot read properties of undefined (reading 'map')"
+      ],
+      "goldAfter": 12,
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\backpack-corrupt-offer-a.png"
+    },
+    {
+      "kind": "stash",
+      "invalidType": "toString",
+      "accepted": true,
+      "pageErrors": [],
+      "goldAfter": null,
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\backpack-corrupt-stash-a.png"
+    }
+  ]
+}

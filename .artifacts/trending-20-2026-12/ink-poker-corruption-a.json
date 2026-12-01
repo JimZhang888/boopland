@@ -1,0 +1,23 @@
+{
+  "revision": "c48a05cdc8fe",
+  "cases": [
+    {
+      "type": "offer",
+      "accepted": true,
+      "result": {
+        "ok": true
+      },
+      "moneyIsFinite": false,
+      "money": null
+    },
+    {
+      "type": "owned",
+      "accepted": true,
+      "result": {
+        "ok": true
+      },
+      "moneyIsFinite": false,
+      "money": null
+    }
+  ]
+}

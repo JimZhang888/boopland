@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-12-01T15:12:27.048Z",
+  "results": [
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "link": {
+        "rect": {
+          "x": 8,
+          "y": 5,
+          "w": 61.671875,
+          "h": 44
+        },
+        "x": 38.8359375,
+        "y": 27,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=zh-CN"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+      "passed": true
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "link": {
+        "rect": {
+          "x": 9,
+          "y": 3,
+          "w": 76.265625,
+          "h": 44
+        },
+        "x": 47.1328125,
+        "y": 25,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=zh-CN"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+      "passed": true
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "link": {
+        "rect": {
+          "x": 10,
+          "y": 8,
+          "w": 76.265625,
+          "h": 44
+        },
+        "x": 48.1328125,
+        "y": 30,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=zh-CN"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+      "passed": true
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "link": {
+        "rect": {
+          "x": 8,
+          "y": 5,
+          "w": 121.0625,
+          "h": 44
+        },
+        "x": 68.53125,
+        "y": 27,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=de"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=de",
+      "passed": true
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "link": {
+        "rect": {
+          "x": 9,
+          "y": 3,
+          "w": 146.453125,
+          "h": 44
+        },
+        "x": 82.2265625,
+        "y": 25,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=de"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=de",
+      "passed": true
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "link": {
+        "rect": {
+          "x": 10,
+          "y": 8,
+          "w": 146.453125,
+          "h": 44
+        },
+        "x": 83.2265625,
+        "y": 30,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=de"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=de",
+      "passed": true
+    }
+  ],
+  "conclusion": "The lobby link deliberately remains above the non-native overlay and receives real input while the welcome sheet is open."
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="backpack-frontier">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dce5d8">
+  <title>Backpack Frontier</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../../i18n.js"></script>
+  <script defer src="../../analytics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="texts.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back"></a>
+      <h1 data-i18n="backpack-frontier.title"></h1>
+      <button id="guideButton" class="icon-button" data-i18n-label="backpack-frontier.help">?</button>
+      <button id="restartButton" class="icon-button" data-i18n-label="backpack-frontier.restart">↺</button>
+    </header>
+    <div class="statusbar"><span id="round"></span><span id="region"></span><strong id="coins"></strong><span id="score"></span></div>
+    <section class="workbench">
+      <section class="shop-panel paper">
+        <div class="panel-heading"><h2 data-i18n="backpack-frontier.shop"></h2><button id="refresh" data-i18n="backpack-frontier.refresh"></button></div>
+        <div id="offers" class="offers"></div>
+      </section>
+      <section class="pack-panel paper">
+        <div class="pack-heading"><h2 data-i18n="backpack-frontier.backpack"></h2><button id="scout" data-i18n="backpack-frontier.inspect"></button></div>
+        <div class="pack-body"><div class="board-wrap"><svg id="board" viewBox="0 0 312 264" role="img" data-i18n-label="backpack-frontier.backpack"></svg></div><aside class="stash"><span data-i18n="backpack-frontier.stash"></span><div id="stash"></div></aside></div>
+        <div class="pack-summary"><div id="packStats"></div><div id="budget"></div></div>
+      </section>
+      <section class="inspector paper">
+        <div class="item-detail"><div id="selectedIcon"></div><div class="selected-copy"><strong id="selectedName"></strong><p id="selectedDesc"></p></div><button id="details" class="icon-button" data-i18n-label="backpack-frontier.details">ⓘ</button></div>
+        <div id="selectionTools" class="selection-tools"><button id="rotate" data-i18n="backpack-frontier.rotate"></button><button id="stow" data-i18n="backpack-frontier.stow"></button><button id="sell"></button></div>
+        <div id="notice" class="notice" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer class="main-actions"><button id="recipes" data-i18n="backpack-frontier.recipes"></button><button id="fight" class="primary" data-i18n="backpack-frontier.fight"></button></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modal-shell"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="icon-button" data-i18n-label="backpack-frontier.close">×</button></div><div id="modalBody" class="modal-body"></div><div id="modalActions" class="modal-actions"></div><a class="modal-back" href="../../games.html" data-i18n="common.back"></a></div>
+  </dialog>
+</body>
+</html>

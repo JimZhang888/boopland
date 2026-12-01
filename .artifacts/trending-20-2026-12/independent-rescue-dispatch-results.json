@@ -1,0 +1,2669 @@
+{
+  "slug": "rescue-dispatch",
+  "source": {
+    "capturedAt": "2026-12-01T15:13:43.304Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\rescue-dispatch",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\rescue-dispatch",
+    "sha256": {
+      "app.js": "642b02562f85c761a83154fe5ecf307d2ae78372d99c44b6444021e489408ffa",
+      "browser-check.cjs": "a0ae52a50295a94d3a7db8e781b084e16df9f11e689ecb7bdd0dfcbeecf4c1e4",
+      "catalog-entry.json": "38d5260d86bcd14b3610cc6310d04812e532d5772fdf75b9cbc5bebd3c1ddee4",
+      "content.test.cjs": "730db8d33e04b54436719b5adaa8f17176eef93a6b2d7c465d076945a3ad563a",
+      "delivery.json": "f956140b09989d5d36c32061c003863bdc83f4021ac51a073ef13e5d50f1859e",
+      "engine.js": "ea75eda76d99ce1824cd7d8320f79c4dc54a4068d3467be1c133bf8510858d60",
+      "engine.test.cjs": "4fc1ccfab91e6fa005ca16a30bf3c93438ec3e77e3c4dae7e803de5464cce038",
+      "index.html": "396a158b3d657579309f163b7377d96f31780dee65504e09052ec16648d16760",
+      "README.md": "c86b4f3d559351e4007eef24e40922aa0252a05b31208480bdb23207cb6a4be0",
+      "strings.js": "0653c48c9cf729ce9ee8e838f00590ff58dc0628efd536e3624cbd006ece5f99"
+    }
+  },
+  "framework": "independent assertion script",
+  "checks": 46711,
+  "runs": [
+    {
+      "seed": 1,
+      "phase": "won",
+      "day": 8,
+      "trust": 100,
+      "funds": 158,
+      "actions": [
+        {
+          "type": "start"
+        },
+        {
+          "type": "upgrade",
+          "upgrade": "beds"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "upgrade",
+          "upgrade": "bikes"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-5",
+          "team": [
+            "aya",
+            "basil",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "dara"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-4",
+          "team": [
+            "basil",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-5",
+          "team": [
+            "cleo",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "emi"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-0",
+          "team": [
+            "aya",
+            "basil"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-1",
+          "team": [
+            "cleo",
+            "dara",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-2",
+          "team": [
+            "basil",
+            "cleo"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-3",
+          "team": [
+            "aya",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-5",
+          "team": [
+            "basil",
+            "cleo",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "finn"
+        },
+        {
+          "type": "train",
+          "hero": "aya",
+          "skill": "care"
+        },
+        {
+          "type": "train",
+          "hero": "basil",
+          "skill": "repair"
+        },
+        {
+          "type": "train",
+          "hero": "cleo",
+          "skill": "reach"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "train",
+          "hero": "cleo",
+          "skill": "reach"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-3",
+          "team": [
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "train",
+          "hero": "aya",
+          "skill": "care"
+        },
+        {
+          "type": "train",
+          "hero": "basil",
+          "skill": "repair"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-4",
+          "team": [
+            "aya",
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-5",
+          "team": [
+            "cleo",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-2",
+          "team": [
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-4",
+          "team": [
+            "basil",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-5",
+          "team": [
+            "aya",
+            "basil",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-4",
+          "team": [
+            "basil",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-5",
+          "team": [
+            "cleo",
+            "dara",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-2",
+          "team": [
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-4",
+          "team": [
+            "basil",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-5",
+          "team": [
+            "cleo",
+            "dara",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-1",
+          "team": [
+            "basil",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-2",
+          "team": [
+            "cleo",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-3",
+          "team": [
+            "aya",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-4",
+          "team": [
+            "basil",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-5",
+          "team": [
+            "aya",
+            "basil",
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "phase": "won",
+      "day": 8,
+      "trust": 100,
+      "funds": 158,
+      "actions": [
+        {
+          "type": "start"
+        },
+        {
+          "type": "upgrade",
+          "upgrade": "beds"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "upgrade",
+          "upgrade": "bikes"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-5",
+          "team": [
+            "aya",
+            "basil",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "dara"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-4",
+          "team": [
+            "basil",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-5",
+          "team": [
+            "cleo",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "emi"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-0",
+          "team": [
+            "aya",
+            "basil"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-1",
+          "team": [
+            "cleo",
+            "dara",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-2",
+          "team": [
+            "basil",
+            "cleo"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-3",
+          "team": [
+            "aya",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-5",
+          "team": [
+            "basil",
+            "cleo",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "finn"
+        },
+        {
+          "type": "train",
+          "hero": "aya",
+          "skill": "care"
+        },
+        {
+          "type": "train",
+          "hero": "basil",
+          "skill": "repair"
+        },
+        {
+          "type": "train",
+          "hero": "cleo",
+          "skill": "reach"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "train",
+          "hero": "cleo",
+          "skill": "reach"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-3",
+          "team": [
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "train",
+          "hero": "aya",
+          "skill": "care"
+        },
+        {
+          "type": "train",
+          "hero": "basil",
+          "skill": "repair"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-4",
+          "team": [
+            "aya",
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-5",
+          "team": [
+            "cleo",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-2",
+          "team": [
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-4",
+          "team": [
+            "basil",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-5",
+          "team": [
+            "aya",
+            "basil",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-4",
+          "team": [
+            "basil",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-5",
+          "team": [
+            "cleo",
+            "dara",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-2",
+          "team": [
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-4",
+          "team": [
+            "basil",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-5",
+          "team": [
+            "cleo",
+            "dara",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-1",
+          "team": [
+            "basil",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-2",
+          "team": [
+            "cleo",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-3",
+          "team": [
+            "aya",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-4",
+          "team": [
+            "basil",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-5",
+          "team": [
+            "aya",
+            "basil",
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ]
+    },
+    {
+      "seed": 20261201,
+      "phase": "won",
+      "day": 8,
+      "trust": 100,
+      "funds": 158,
+      "actions": [
+        {
+          "type": "start"
+        },
+        {
+          "type": "upgrade",
+          "upgrade": "beds"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "upgrade",
+          "upgrade": "bikes"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d1-5",
+          "team": [
+            "aya",
+            "basil",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "dara"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-4",
+          "team": [
+            "basil",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d2-5",
+          "team": [
+            "cleo",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "emi"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-0",
+          "team": [
+            "aya",
+            "basil"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-1",
+          "team": [
+            "cleo",
+            "dara",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-2",
+          "team": [
+            "basil",
+            "cleo"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-3",
+          "team": [
+            "aya",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d3-5",
+          "team": [
+            "basil",
+            "cleo",
+            "dara"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "recruit",
+          "hero": "finn"
+        },
+        {
+          "type": "train",
+          "hero": "aya",
+          "skill": "care"
+        },
+        {
+          "type": "train",
+          "hero": "basil",
+          "skill": "repair"
+        },
+        {
+          "type": "train",
+          "hero": "cleo",
+          "skill": "reach"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "train",
+          "hero": "cleo",
+          "skill": "reach"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-3",
+          "team": [
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "train",
+          "hero": "aya",
+          "skill": "care"
+        },
+        {
+          "type": "train",
+          "hero": "basil",
+          "skill": "repair"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-4",
+          "team": [
+            "aya",
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d4-5",
+          "team": [
+            "cleo",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-2",
+          "team": [
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-4",
+          "team": [
+            "basil",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d5-5",
+          "team": [
+            "aya",
+            "basil",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-0",
+          "team": [
+            "aya"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-2",
+          "team": [
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-4",
+          "team": [
+            "basil",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d6-5",
+          "team": [
+            "cleo",
+            "dara",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-1",
+          "team": [
+            "basil"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-2",
+          "team": [
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-3",
+          "team": [
+            "aya",
+            "cleo"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-4",
+          "team": [
+            "basil",
+            "emi",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d7-5",
+          "team": [
+            "cleo",
+            "dara",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "nextDay"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-0",
+          "team": [
+            "aya",
+            "dara"
+          ]
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-1",
+          "team": [
+            "basil",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-2",
+          "team": [
+            "cleo",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-3",
+          "team": [
+            "aya",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-4",
+          "team": [
+            "basil",
+            "finn"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "dispatch",
+          "task": "d8-5",
+          "team": [
+            "aya",
+            "basil",
+            "cleo",
+            "emi"
+          ]
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        },
+        {
+          "type": "advance"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    "Independent subset scheduler computes visible skill, travel, fatigue, time and dependency rules without production preview; it compares those predictions and issues only public apply commands. Full runs contain no injected resources/skills or direct time mutation."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

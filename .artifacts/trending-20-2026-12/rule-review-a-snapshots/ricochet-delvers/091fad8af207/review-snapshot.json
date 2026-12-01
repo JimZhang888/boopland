@@ -1,0 +1,112 @@
+{
+  "slug": "ricochet-delvers",
+  "revision": "091fad8af207",
+  "capturedAt": "2026-12-01T15:28:14.737Z",
+  "delivery": {
+    "slug": "ricochet-delvers",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/ricochet-delvers/engine.test.cjs games/ricochet-delvers/browser.test.cjs",
+      "passed": 45,
+      "failed": 0
+    },
+    "browserVerified": true,
+    "knownIssues": [
+      "触屏已通过真实 Chrome 的双触点事件仿真；未在实体手机或 Safari/Firefox 中实测。",
+      "20–35 分钟为含波间决策的流程设计目标，未进行真人整局计时；三组种子的纯战斗完整模拟实际为 1089.8–1105.9 秒。"
+    ],
+    "summary": "完成原创纸质手绘实时守城游戏：8 种基础特殊球、6 种融合球与精华守恒、3 级自动进化、4 章 20 波和 4 首领、19 次补给及 3 次基地建造。含移动瞄准连续发射、14 秒号角、双触点操作、120 Hz 固定步长、暂停重开、确定性种子与严格存档恢复、八国语言、原创 cover.svg 和独立 catalog-entry.json。三组正常规则自动玩家均完整通关；file:// 与 HTTP 子目录、UI 操作、尺寸、无错误及损坏存档回退均验证。未修改公共清单，未安装依赖、提交或部署。",
+    "browserCoverage": {
+      "engine": "Installed Google Chrome via existing Playwright",
+      "localesAtRequiredSizes": [
+        "zh-CN",
+        "de"
+      ],
+      "viewports": [
+        "320x568",
+        "568x320",
+        "1280x720",
+        "768x1024",
+        "1024x768"
+      ],
+      "allLocaleSmokeChecks": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ],
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0
+    },
+    "campaignSimulations": [
+      {
+        "seed": 726031,
+        "waves": 20,
+        "bosses": 4,
+        "combatSeconds": 1105.9,
+        "kills": 1658
+      },
+      {
+        "seed": 42,
+        "waves": 20,
+        "bosses": 4,
+        "combatSeconds": 1090.9,
+        "kills": 1660
+      },
+      {
+        "seed": 1337,
+        "waves": 20,
+        "bosses": 4,
+        "combatSeconds": 1089.8,
+        "kills": 1656
+      }
+    ]
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "b45e4e2f74f966f4ffbb10a619a4920feb34ac37ddc973846067c52e3345a199"
+    },
+    {
+      "name": "browser.test.cjs",
+      "sha256": "c8eca22d086a248d18845ae7c602b3cbc106a0cafd7959d4b9f4d3318427793b"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "0971ec04476ec81e5db0dc772f445fd2bbceb52344d3c77e0dadbf85727abe7f"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "f1a4c2fc631eb53a6c7356c8c8c725b1f5db1a5c6c10af0deabadc832705cbe9"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "9f36b6b76328067ccdc6b3be964d6907958a883fc819e9f4b80680d0b9212f91"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "ae3e9c0d146116682aae52d942a246844d58f6acddb88b6852f350950d21779f"
+    },
+    {
+      "name": "index.html",
+      "sha256": "89ce4d22d397e6a49969690fe98c7d1dae1b2439efb4b13962c0bc17fc187746"
+    },
+    {
+      "name": "simulation.cjs",
+      "sha256": "06f4a2301e58364b8ec1d01399f266eeabeb3cea3d927b88421e7c4190c270df"
+    },
+    {
+      "name": "strings.js",
+      "sha256": "c97e8c6706fd39b32aedfaf7036d1a9dff8d98c15d6cc01f6ffa7a343e4e7296"
+    },
+    {
+      "name": "style.css",
+      "sha256": "4e748a647940be8543296ae60d78dd79792d8da03d8c3619d3fb0583459226ff"
+    }
+  ]
+}

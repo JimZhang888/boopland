@@ -1,0 +1,10406 @@
+{
+  "scope": "Auxiliary independent review of room-drafts and summit-journal",
+  "generatedAt": "2026-12-01T15:28:20.276Z",
+  "framework": "Standalone node:assert scripts; checks are assertions, not node:test test cases",
+  "games": [
+    {
+      "slug": "room-drafts",
+      "status": "passed",
+      "checks": 2671,
+      "source": {
+        "engineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+        "delivery": {
+          "slug": "room-drafts",
+          "status": "complete",
+          "tests": {
+            "command": "node --test games/room-drafts/engine.test.cjs games/room-drafts/save-regression.test.cjs games/room-drafts/browser.test.cjs",
+            "passed": 32,
+            "failed": 0,
+            "enginePassed": 19,
+            "coreRulesPassed": 13,
+            "saveRegressionPassed": 6,
+            "browserPassed": 13,
+            "fullCampaignSeeds": 30,
+            "resumedLegacyCampaigns": 1,
+            "originalInvalidSaveFixturesRejected": 4
+          },
+          "browserVerified": true,
+          "browser": {
+            "name": "Chrome via existing Playwright runtime",
+            "protocols": [
+              "file://",
+              "http://127.0.0.1"
+            ],
+            "viewports": [
+              "320x568",
+              "568x320",
+              "1280x720",
+              "768x1024"
+            ],
+            "primaryLayoutLanguages": [
+              "zh-CN",
+              "de"
+            ],
+            "localesChecked": [
+              "zh-CN",
+              "en",
+              "ja",
+              "ko",
+              "fr",
+              "de",
+              "es",
+              "pt-BR"
+            ],
+            "fullUiCampaign": "German, 320x568; all three chapters via actual map, draft, dial and window controls",
+            "saveRecovery": "All 4 original checksum-valid malformed room-ID fixtures safely reset and remain playable; a legitimate pre-fix v1 pending save resumes through real draft, walk and reload controls",
+            "consoleErrors": 0,
+            "pageErrors": 0
+          },
+          "knownIssues": [],
+          "summary": "完成原创纸绘风《移门庄园》：28种可旋转草图房间、7×7玩家建造地图、三章目标与三类有唯一解的机关、钥匙/步数、门向及扩建可达校验、九条跨局线索和三级提示、确定性随机、自动续存与损坏回退、完整八语界面。独立复审指出的原型链及非字符串房间ID问题已修复：地图、缓存和待选草图统一使用字符串及自有键守卫，动作计算前完整校验，非法状态原样失败，不污染资源。32项回归全通过，包含四份原始复现和合法旧档续玩。25–50分钟为设计目标，非人工实测时长；修改均位于games/room-drafts/。"
+        }
+      },
+      "commands": [
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 1
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "rotate",
+          "index": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "walk",
+          "to": "2,1"
+        },
+        {
+          "type": "door",
+          "dir": 2
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "edit",
+          "index": 1
+        },
+        {
+          "type": "edit",
+          "index": 2
+        },
+        {
+          "type": "edit",
+          "index": 2
+        },
+        {
+          "type": "edit",
+          "index": 3
+        },
+        {
+          "type": "edit",
+          "index": 3
+        },
+        {
+          "type": "edit",
+          "index": 3
+        },
+        {
+          "type": "solve",
+          "answer": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "walk",
+          "to": "3,1"
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "rotate",
+          "index": 1
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "walk",
+          "to": "1,1"
+        },
+        {
+          "type": "edit",
+          "index": 0
+        },
+        {
+          "type": "edit",
+          "index": 0
+        },
+        {
+          "type": "edit",
+          "index": 1
+        },
+        {
+          "type": "edit",
+          "index": 1
+        },
+        {
+          "type": "edit",
+          "index": 1
+        },
+        {
+          "type": "edit",
+          "index": 2
+        },
+        {
+          "type": "solve",
+          "answer": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "type": "walk",
+          "to": "1,0"
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 2
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 2
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 1
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "walk",
+          "to": "3,1"
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "next"
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 1
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 1
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 0
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 1
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "door",
+          "dir": 1
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "walk",
+          "to": "3,2"
+        },
+        {
+          "type": "edit",
+          "index": 0
+        },
+        {
+          "type": "edit",
+          "index": 3
+        },
+        {
+          "type": "edit",
+          "index": 5
+        },
+        {
+          "type": "edit",
+          "index": 6
+        },
+        {
+          "type": "edit",
+          "index": 9
+        },
+        {
+          "type": "edit",
+          "index": 10
+        },
+        {
+          "type": "edit",
+          "index": 12
+        },
+        {
+          "type": "edit",
+          "index": 15
+        },
+        {
+          "type": "solve",
+          "answer": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "type": "walk",
+          "to": "4,3"
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 2
+        },
+        {
+          "type": "choose",
+          "index": 2
+        },
+        {
+          "type": "door",
+          "dir": 3
+        },
+        {
+          "type": "choose",
+          "index": 0
+        },
+        {
+          "type": "walk",
+          "to": "3,1"
+        },
+        {
+          "type": "door",
+          "dir": 0
+        }
+      ],
+      "findings": [
+        {
+          "id": "room-save-inherited-or-array-room-id",
+          "severity": "P2",
+          "impact": "Correct-checksum saved pending room IDs toString, constructor or __proto__ restored; choosing that offer through the normal command made steps and keys NaN. An array room ID also passed restoration.",
+          "originalFiles": [
+            "room-drafts-0.json",
+            "room-drafts-1.json",
+            "room-drafts-2.json",
+            "room-drafts-3.json"
+          ],
+          "confirmed": true,
+          "scope": "Constructed malformed local save; not observed during legitimate UI play",
+          "resolution": "verified_fixed",
+          "fixVerification": {
+            "slug": "room-drafts",
+            "status": "passed",
+            "engineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+            "deliveryStatus": "complete",
+            "checks": 5,
+            "cases": [
+              {
+                "name": "pending.cards[0].type \"toString\"",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-0.json",
+                "rejected": true
+              },
+              {
+                "name": "pending.cards[0].type \"constructor\"",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-1.json",
+                "rejected": true
+              },
+              {
+                "name": "pending.cards[0].type \"__proto__\"",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-2.json",
+                "rejected": true
+              },
+              {
+                "name": "pending.cards[0].type [\"pantry\"]",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-3.json",
+                "rejected": true
+              }
+            ],
+            "verifiedAt": "2026-12-01T15:28:20.280Z"
+          }
+        }
+      ],
+      "campaign": {
+        "seed": 71,
+        "actions": 110,
+        "chapters": [
+          {
+            "chapter": 0,
+            "drafted": 12,
+            "steps": 85,
+            "keys": 4
+          },
+          {
+            "chapter": 1,
+            "drafted": 12,
+            "steps": 77,
+            "keys": 7
+          },
+          {
+            "chapter": 2,
+            "drafted": 12,
+            "steps": 67,
+            "keys": 8
+          }
+        ],
+        "notes": [
+          "herbarium",
+          "clockroom",
+          "moonstudy",
+          "cistern",
+          "aqueduct",
+          "bath",
+          "printroom",
+          "loom",
+          "lanternroom"
+        ]
+      },
+      "authorTestAudit": "Author planAction is source-audited and legal; reviewer replaces direct solve answer with actual edit commands before solve, independently enumerates clues and validates all resource/mask changes. Browser source uses actual map/card/dial/window clicks for all chapters.",
+      "limitations": [
+        "Complete independent flow uses public engine commands. Author full physical Chrome run and UI bindings were source-audited, not independently rerun.",
+        "Single additional full campaign seed; author multi-seed campaigns were audited rather than duplicated. Human playing duration was not measured."
+      ]
+    },
+    {
+      "slug": "summit-journal",
+      "status": "passed",
+      "checks": 11898,
+      "source": {
+        "engineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+        "delivery": {
+          "slug": "summit-journal",
+          "status": "complete",
+          "tests": {
+            "command": "node --test games/summit-journal/engine.test.cjs games/summit-journal/locales.test.cjs games/summit-journal/browser.test.cjs",
+            "passed": 44,
+            "failed": 0
+          },
+          "browserVerified": true,
+          "saveValidationReview": {
+            "date": "2026-12-01",
+            "status": "fixed",
+            "issue": "Object.hasOwn 会把数组等值隐式转换成方案名称，导致非字符串 checkpoint.pack 被读档并带入营地。",
+            "fix": "leaveCamp、load 的 checkpoint.pack 校验和 rescue 入口统一先要求 typeof === 'string'，再检查 PACKS 的自有键；非法操作不部分修改状态，合法存档版本与方案保持兼容。",
+            "originalFixturesRejected": 5,
+            "originalFixtureCopiesByteIdentical": true,
+            "originalReviewArtifactsModified": false,
+            "newEngineTests": 5,
+            "newBrowserTests": 2,
+            "validCampAndRescueBrowserCases": 6,
+            "verified": [
+              "原始一层数组、二层嵌套数组和三个继承键存档均拒绝",
+              "三种方案的一至三层数组、包装字符串、隐式转换对象及非法 ID 均拒绝",
+              "合法攀登、失败和营地存档正常恢复，并继续通过真实手脚操作攀登",
+              "浏览器异常档安全回退后可开局；合法救援后选中方案、库存、出营及刷新续玩一致",
+              "完整规则、翻译和浏览器套件 44 项通过，0 项失败"
+            ]
+          },
+          "knownIssues": [
+            "20–40 分钟是完整流程的内容设计目标，尚未进行真人完整游玩时长测量。",
+            "移动端已在真实 Chrome 的触摸与视口模拟中验证；未在实体手机或其他浏览器验证。"
+          ],
+          "summary": "完成原创纸张手绘侧视攀登冒险：4 山段 × 5 路段，每路段 14 层主线，全程 280 次有效攀移；手脚分别点选、几何可达性、体力与负重、绳索岩钉、补给支路、天气、营地检查点、完整胜负、暂停、种子存档及损坏回退。提供八国语言、原创 cover.svg、catalog-entry.json 与 README.md。20 个种子按真实规则完整通关，30 个种子验证全部天气下的重装路线；真实浏览器使用可见控件通关并检查中德文五种视口、续玩、重开、损坏/禁用存储和静态子目录。仅修改本游戏目录，未登记公共清单、未提交、未部署、未安装运行依赖。",
+          "browser": {
+            "engine": "Installed Google Chrome via existing Playwright runtime",
+            "languagesForLayout": [
+              "zh-CN",
+              "de"
+            ],
+            "viewports": [
+              "320x568",
+              "568x320",
+              "1280x720",
+              "768x1024",
+              "1024x768"
+            ],
+            "allEightLanguagesChecked": true,
+            "visibleControlCampaignCompleted": true,
+            "fileProtocolVerified": true,
+            "staticSubdirectoryVerified": true,
+            "consoleErrors": 0,
+            "pageErrors": 0
+          }
+        }
+      },
+      "commands": [
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "leaveCamp",
+          "pack": "balanced"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "leaveCamp",
+          "pack": "balanced"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "leaveCamp",
+          "pack": "balanced"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "food"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        },
+        {
+          "type": "nextPitch"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h1"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh1L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h2"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh2L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h3"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh3L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h4"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh4L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h5"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh5L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h6"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh6L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h7"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh7L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h8"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh8L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h9"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh9L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h10"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh10L"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "rest"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h11"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh11L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h12"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh12L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h13"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh13L"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "grip",
+          "id": "h14"
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "tick",
+          "seconds": 1
+        },
+        {
+          "type": "step",
+          "id": "fh14L"
+        }
+      ],
+      "findings": [
+        {
+          "id": "summit-save-array-checkpoint-pack",
+          "severity": "P3",
+          "impact": "Array and nested-array checkpoint pack IDs passed load and remained non-string after a normal rescue. No NaN or normal-UI generation of this state was observed.",
+          "originalFiles": [
+            "summit-journal-7.json",
+            "summit-journal-8.json"
+          ],
+          "confirmed": true,
+          "scope": "Constructed malformed local save; not observed during legitimate UI play",
+          "resolution": "verified_fixed",
+          "fixVerification": {
+            "slug": "summit-journal",
+            "status": "passed",
+            "engineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+            "deliveryStatus": "complete",
+            "checks": 12,
+            "cases": [
+              {
+                "name": "checkpoint.pack \"toString\"",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-4.json",
+                "rejected": true
+              },
+              {
+                "name": "checkpoint.pack \"constructor\"",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-5.json",
+                "rejected": true
+              },
+              {
+                "name": "checkpoint.pack \"__proto__\"",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-6.json",
+                "rejected": true
+              },
+              {
+                "name": "checkpoint.pack [\"balanced\"]",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-7.json",
+                "rejected": true
+              },
+              {
+                "name": "checkpoint.pack [[\"balanced\"]]",
+                "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-8.json",
+                "rejected": true
+              }
+            ],
+            "verifiedAt": "2026-12-01T15:28:20.296Z"
+          }
+        }
+      ],
+      "campaign": {
+        "seed": 813,
+        "moves": 280,
+        "seconds": 1680,
+        "pitches": [
+          {
+            "pitch": 0,
+            "stamina": 35.78020000000003,
+            "phase": "pitchEnd",
+            "moves": 14
+          },
+          {
+            "pitch": 1,
+            "stamina": 30.820200000000007,
+            "phase": "pitchEnd",
+            "moves": 28
+          },
+          {
+            "pitch": 2,
+            "stamina": 20.5802,
+            "phase": "pitchEnd",
+            "moves": 42
+          },
+          {
+            "pitch": 3,
+            "stamina": 35.78020000000003,
+            "phase": "pitchEnd",
+            "moves": 56
+          },
+          {
+            "pitch": 4,
+            "stamina": 29.580200000000012,
+            "phase": "pitchEnd",
+            "moves": 70
+          },
+          {
+            "pitch": 5,
+            "stamina": 24.825899999999972,
+            "phase": "pitchEnd",
+            "moves": 84
+          },
+          {
+            "pitch": 6,
+            "stamina": 27.345900000000015,
+            "phase": "pitchEnd",
+            "moves": 98
+          },
+          {
+            "pitch": 7,
+            "stamina": 56.8961,
+            "phase": "pitchEnd",
+            "moves": 112
+          },
+          {
+            "pitch": 8,
+            "stamina": 26.917299999999983,
+            "phase": "pitchEnd",
+            "moves": 126
+          },
+          {
+            "pitch": 9,
+            "stamina": 27.8373,
+            "phase": "pitchEnd",
+            "moves": 140
+          },
+          {
+            "pitch": 10,
+            "stamina": 54.9704,
+            "phase": "pitchEnd",
+            "moves": 154
+          },
+          {
+            "pitch": 11,
+            "stamina": 53.14180000000002,
+            "phase": "pitchEnd",
+            "moves": 168
+          },
+          {
+            "pitch": 12,
+            "stamina": 15.883000000000028,
+            "phase": "pitchEnd",
+            "moves": 182
+          },
+          {
+            "pitch": 13,
+            "stamina": 22.843000000000035,
+            "phase": "pitchEnd",
+            "moves": 196
+          },
+          {
+            "pitch": 14,
+            "stamina": 17.563000000000002,
+            "phase": "pitchEnd",
+            "moves": 210
+          },
+          {
+            "pitch": 15,
+            "stamina": 46.55040000000002,
+            "phase": "pitchEnd",
+            "moves": 224
+          },
+          {
+            "pitch": 16,
+            "stamina": 51.10179999999997,
+            "phase": "pitchEnd",
+            "moves": 238
+          },
+          {
+            "pitch": 17,
+            "stamina": 20.28300000000002,
+            "phase": "pitchEnd",
+            "moves": 252
+          },
+          {
+            "pitch": 18,
+            "stamina": 14.463000000000036,
+            "phase": "pitchEnd",
+            "moves": 266
+          },
+          {
+            "pitch": 19,
+            "stamina": 12.58300000000002,
+            "phase": "won",
+            "moves": 280
+          }
+        ]
+      },
+      "authorTestAudit": "Independent main-route policy uses public grip/step/rest/consume/tick/camp/next commands, with independent geometry, energy and weather expectations. Author browser full run clicks visible hand/foot and rest/camp controls for all 280 moves; no direct victory injection. Rescue UI test restores an earned fall snapshot.",
+      "limitations": [
+        "Complete independent flow uses public engine commands. Author full physical Chrome run and UI bindings were source-audited, not independently rerun.",
+        "Single additional full campaign seed; author multi-seed campaigns were audited rather than duplicated. Human playing duration was not measured."
+      ]
+    }
+  ],
+  "summary": {
+    "reviewed": 2,
+    "pending": 0,
+    "failed": 0,
+    "checks": 14569,
+    "confirmedHistoricalBugs": 2,
+    "verifiedFixedBugs": 2,
+    "unresolvedBugs": 0
+  },
+  "status": "complete",
+  "completedAt": "2026-12-01T15:28:35.933Z"
+}

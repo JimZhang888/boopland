@@ -1,0 +1,14 @@
+{
+  "number": 17,
+  "slug": "paper-beast-lineage",
+  "title": "纸兽家谱",
+  "category": "策略",
+  "minutes": "25–50",
+  "inspiration": "Mewgenics",
+  "source": "https://store.steampowered.com/app/686060/",
+  "brief": "原创纸兽小队，4 单位网格回合战术、不同职业技能/地形与敌人意图、战后选能力，回营配对育种继承特征；3 代各 4 场战斗含首领，至少 12 特征/16 技能、家谱图与存档。",
+  "difference": "育种继承影响下一代战斗构筑，区别现有固定兵种战棋。世界、造型和技能全部原创，规则清楚可推理。",
+  "tests": "行动点/射程/路径与占格、回合终止、遗传合法范围/种子一致、角色不可重复上场、完整战役与恢复",
+  "threadId": "01a23214-7d50-7740-9dc4-7fd919e8e5a6",
+  "hostId": "local"
+}

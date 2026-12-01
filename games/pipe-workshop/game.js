@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   const E = window.PipeWorkshop, I = window.BooplandI18n;
-  const t = (key, values) => I.t('pipeWorkshop.' + key, values);
+  const t = (key, values) => I.t('pipeWorkshop.' + key, { totalLevels: E.LEVELS.length, ...values });
   const $ = id => document.getElementById(id);
   const STORE_KEY = 'boopland-pipe-workshop-v1';
   const board = $('board'), stage = $('board-stage');
@@ -10,6 +10,7 @@
   let state = restored ? restored.state : E.create(0);
   let completed = restored ? restored.completed : {};
   let selected = E.puzzle(state.level).source, lockMode = false, showErrors = false, highlighted = -1;
+  let menuChapter = E.LEVELS[state.level].chapter;
   let message = { key: !storageAvailable ? 'saveFailed' : restored ? 'resumed' : raw ? 'saveCorrupt' : 'ready' };
   let lastTick = performance.now(), saveTicks = 0;
   const dialogs = [...document.querySelectorAll('dialog')];
@@ -143,12 +144,23 @@
   }
   function renderLevels() {
     $('progress-caption').textContent = t('progress', { count: Object.keys(completed).length });
+    $('chapter-select').replaceChildren();
+    for (const chapter of E.CHAPTERS) {
+      const option = document.createElement('option'); option.value = String(chapter.id);
+      option.textContent = `${chapter.start + 1}–${chapter.start + chapter.count} · ${t('chapter' + chapter.id)}`;
+      $('chapter-select').append(option);
+    }
+    $('chapter-select').value = String(menuChapter);
     $('level-list').replaceChildren();
-    for (let chapter = 0; chapter < 5; chapter++) {
+    {
+      const chapter = E.CHAPTERS[menuChapter];
+      const levels = E.LEVELS.filter(l => l.chapter === chapter.id);
       const section = document.createElement('section'); section.className = 'chapter-group';
-      const h = document.createElement('h3'); h.textContent = t('chapter' + chapter) + ' · ' + t('sizeCaption', { size: chapter + 3 }); section.append(h);
+      const h = document.createElement('h3');
+      h.textContent = t('sizeCaption', { size: chapter.size }) + ' · ' + t('chapterProgress', { done: levels.filter(l => completed[l.id]).length, count: chapter.count });
+      section.append(h);
       const grid = document.createElement('div'); grid.className = 'level-grid';
-      for (const level of E.LEVELS.filter(l => l.chapter === chapter)) {
+      for (const level of levels) {
         const button = document.createElement('button'); button.textContent = String(level.id + 1); button.dataset.level = String(level.id);
         button.className = 'level-choice' + (completed[level.id] ? ' complete' : '') + (state.level === level.id ? ' current' : '');
         button.setAttribute('aria-label', t('levelLabel', { n: level.id + 1, size: level.size, state: t(state.level === level.id ? 'levelActive' : completed[level.id] ? 'levelDone' : 'levelOpen') }));
@@ -157,6 +169,10 @@
       }
       section.append(grid); $('level-list').append(section);
     }
+  }
+  function openLevels() {
+    menuChapter = E.LEVELS[state.level].chapter;
+    renderLevels(); openDialog('levels-dialog');
   }
   board.addEventListener('focusin', event => {
     const tile = event.target.closest('[data-index]'); if (tile) setSelected(Number(tile.dataset.index));
@@ -194,7 +210,11 @@
   $('hint').addEventListener('click', () => perform({ type: 'hint' }));
   $('check').addEventListener('click', () => perform({ type: 'check' }));
   $('help').addEventListener('click', () => openDialog('help-dialog'));
-  $('levels').addEventListener('click', () => { renderLevels(); openDialog('levels-dialog'); });
+  $('levels').addEventListener('click', openLevels);
+  $('chapter-select').addEventListener('change', () => {
+    const chapter = Number($('chapter-select').value);
+    if (E.CHAPTERS[chapter]) { menuChapter = chapter; renderLevels(); }
+  });
   $('level-list').addEventListener('click', event => {
     const button = event.target.closest('[data-level]'); if (!button) return;
     const level = Number(button.dataset.level);
@@ -204,8 +224,8 @@
   $('confirm-restart').addEventListener('click', () => { closeDialogs(); perform({ type: 'restart' }); });
   $('win-replay').addEventListener('click', () => { closeDialogs(); perform({ type: 'restart' }); });
   $('next-level').addEventListener('click', () => {
-    if (Object.keys(completed).length === E.LEVELS.length) { renderLevels(); openDialog('levels-dialog'); return; }
-    const next = state.level < E.LEVELS.length - 1 ? state.level + 1 : E.LEVELS.find(l => !completed[l.id]).id;
+    const next = E.nextLevel(state.level, completed);
+    if (next === null) { openLevels(); return; }
     loadLevel(next);
   });
   document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));

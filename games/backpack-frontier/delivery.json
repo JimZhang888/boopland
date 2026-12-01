@@ -1,0 +1,76 @@
+{
+  "slug": "backpack-frontier",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/backpack-frontier/engine.test.cjs",
+    "passed": 33,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "browserTests": {
+    "command": "node games/backpack-frontier/browser-check.cjs",
+    "passed": 29,
+    "failed": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "fileModeNetworkRequests": 0,
+    "engine": "Installed Google Chrome, Playwright, headless with touch input",
+    "protocols": ["file://", "http://127.0.0.1"],
+    "zhCnAndGermanViewports": ["320x568", "568x320", "1280x720"],
+    "additionalViewports": ["768x1024", "1024x768"],
+    "checks": [
+      "First-entry guide and started layout; fixed reachable start, close and return controls",
+      "No page overflow at the six required language and viewport combinations",
+      "Touch selection, rotation, placement and rejected overlap/out-of-bounds moves",
+      "Buying, refresh, lock persistence and two actual crafting recipes",
+      "Pause, skip, report, advance, save/resume and report reward idempotency",
+      "Full 16-round losing browser campaign and restart",
+      "Restore a winning save earned by the independent 16-round solver and verify victory UI",
+      "Corrupt save recovery, blocked storage, language change preserves state",
+      "12 raw-JSON regressions for inherited and non-string item IDs in offers, stash and events; recover, click offer, buy, select stash, sell, reload and battle with finite coins",
+      "All eight dictionaries, file access and local static HTTP access"
+    ]
+  },
+  "campaignVerification": {
+    "solverCommand": "node games/backpack-frontier/solver.cjs frontier postcard 16",
+    "winningCampaignsTested": 3,
+    "roundsPerCampaign": 16,
+    "losingCampaignTested": true,
+    "publicRuleOperationsOnly": true,
+    "placementOutcomeRegression": "The same knife and flint inventory draws when disconnected and wins when the flint star covers the knife."
+  },
+  "content": {
+    "items": 30,
+    "shopItems": 24,
+    "recipes": 6,
+    "rounds": 16,
+    "regions": 4,
+    "localOpponentArchetypes": 4,
+    "locales": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "targetMinutes": [20, 40],
+    "targetDurationIsMeasured": false
+  },
+  "integration": {
+    "entry": "./games/backpack-frontier/index.html",
+    "catalog": "./games/backpack-frontier/catalog-entry.json",
+    "cover": "./games/backpack-frontier/cover.svg",
+    "category": "策略",
+    "publicFilesModified": false,
+    "gitCommitted": false,
+    "deployed": false,
+    "dependenciesInstalled": false
+  },
+  "knownIssues": [],
+  "saveHardening": {
+    "registry": "Frozen null-prototype dictionary; primitive string ID and Object.hasOwn required",
+    "validatedLocations": ["packed inventory", "stash", "shop offers", "enemy inventory", "report events"],
+    "currency": "All purchases, sales, refreshes and round rewards validate integer balances before mutation",
+    "browserCorruptionCases": 12,
+    "browserCorruptionCasesPassed": 12,
+    "inheritedKeys": ["toString", "constructor", "__proto__"],
+    "nonStringCase": ["knife"],
+    "postRecoveryBuySellCoins": 10,
+    "schemaVersionChanged": false
+  },
+  "summary": "已完成原创纸笔风格的纯静态单机背包自动战斗游戏：可旋转多格占位、八类星格加成、耐力预算、冷却、30 件差异装备、6 组合成、购买出售/刷新锁定、16 轮四地区路线及完全本地对手。战报含连接解释与关闭星格后的同种子对照；支持八语、存档续玩、损坏存档回退及重开。已修复继承键和非字符串物品 ID 存档校验，统一校验金币写入。33 项引擎测试与 29 组真实 Chrome 检查全部通过。"
+}

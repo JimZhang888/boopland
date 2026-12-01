@@ -3,7 +3,7 @@
   "slug": "pipe-workshop",
   "tests": {
     "command": "node --test games/pipe-workshop/engine.test.cjs",
-    "passed": 25,
+    "passed": 31,
     "failed": 0
   },
   "browserVerified": true,

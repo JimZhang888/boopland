@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grain" width="29" height="23" patternUnits="userSpaceOnUse"><path d="m2 4 3-1m14 12 3 1M7 20h2m17-17h2" stroke="#8e9278" stroke-width=".55" opacity=".2"/><circle cx="14" cy="7" r=".65" fill="#fffdf5"/></pattern>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M1 0v9" stroke="#9b9f83" stroke-width=".7" opacity=".48"/></pattern>
+ <pattern id="pages" width="70" height="7" patternUnits="userSpaceOnUse"><path d="M0 5.7h70m-62-3h16m31 0h8" stroke="#b3a887" stroke-width=".7"/></pattern>
+ <g id="petal"><path d="M0 1C-14-6-10-17-3-13c2-10 14-8 12 0 12-3 15 9 5 13 3 10-10 15-14 6-10 9-18-1-11-8" fill="#f8edc9" stroke="#a79b70" stroke-width="1.25"/><circle r="3.3" fill="#dfbd72" stroke="#9d895b"/></g>
+ <g id="leaf"><path d="M0 0q-17-4-15-19Q0-16 0 0Z" fill="#adc09c" stroke="#7d9273" stroke-width="1.1"/><path d="m0 0-11-15" stroke="#7d9273" stroke-width=".7"/></g>
+ <g id="bell"><path d="M0-15v6" stroke="#8d8d76" stroke-width="1.2"/><path d="M-8 1q-4-13 6-16 12-2 13 14l3 5H-12Z" fill="#d9b7b7" stroke="#9a7e80" stroke-width="1.3"/><path d="M-6-1q0-9 4-11" stroke="#f6e7d8" stroke-width="1.3"/><circle cy="7" r="3" fill="#cfb683" stroke="#9b8464"/><path d="M-12 4q13 3 26 0" stroke="#9a7e80" stroke-width=".8"/></g>
+ <g id="sprig"><path d="M0 0q-4-25 3-48m-4 28-12-12m13 4 12-10" stroke="#87996f" stroke-width="1.8"/><use href="#leaf" transform="translate(-1 -20) scale(.65)"/><use href="#leaf" transform="translate(0 -27) scale(-.65 .65)"/><use href="#petal" transform="translate(4 -49) scale(.68)"/></g>
+</defs>
+<path fill="#f2efe1" d="M0 0h660v400H0z"/>
+<circle cx="545" cy="76" r="38" fill="#e9d7ad"/>
+<path d="M0 251Q82 164 162 215t163-39q79-59 156 4t179-32v252H0Z" fill="#dce3cf"/>
+<path d="M0 303q126-94 217-27 88 47 197-25 125-59 246-9v158H0Z" fill="#c8d5bb"/>
+<g stroke="#b0bca2" stroke-width="1.1" opacity=".65"><path d="M31 83q25-7 56-1m-32 6 40 1m259-49 47-1m-17 6 28-2m164 96 47-1m-12 6 22-1M15 178l24 1m258 113 34-3"/><path d="m64 267 4-16 3 9 7-15m407 51 5-15 4 12 7-8m129-83 4-13 6 8"/></g>
+<!-- A glasshouse drawn as folded tracing paper. -->
+<path d="M350 321V151q80-125 162 0v163" fill="#e9eadb" fill-opacity=".45" stroke="#b2bda5" stroke-width="1.4"/>
+<path d="M350 152h162m-151-24h140m-138 90h144m-74-148v243m-42-224 2 224m80-224-1 225" stroke="#bbc3ac" stroke-width="1"/>
+<path d="M369 109q64-61 126 2" stroke="#c4cab7" stroke-width=".8"/>
+<path d="M392 89q16-23 38-29" stroke="#c4cab7" stroke-width="1"/>
+<!-- The room is built from cut paper terraces and thick little notebooks. -->
+<path d="m-10 334 136-2 3 68H-10Z" fill="#d4ccb0" stroke="#7f8b70" stroke-width="2"/>
+<path d="M0 343h123v57H0z" fill="url(#hatch)"/>
+<path d="m-8 329 136-2 9 10-137 8Z" fill="#e6dcbd" stroke="#7f8b70" stroke-width="1.5"/>
+<path d="m190 273 129-10 11 27-136 13Z" fill="#d9c8a2" stroke="#7a7f66" stroke-width="1.9"/>
+<path d="m192 279 132-9 4 16-134 12Z" fill="url(#pages)"/>
+<path d="m184 268 133-10 14 12-139 15Z" fill="#eee4c5" stroke="#7a7f66" stroke-width="1.8"/>
+<path d="m304 259 10 14 14-2" stroke="#9f9575" stroke-width="1"/>
+<path d="m339 206 118-4 13 23-127 5Z" fill="#d9c9a8" stroke="#7a826c" stroke-width="1.8"/>
+<path d="m343 211 121-2 3 13-123 5Z" fill="url(#pages)"/>
+<path d="m334 201 121-5 15 13-131 6Z" fill="#eee4c8" stroke="#7a826c" stroke-width="1.7"/>
+<path d="m442 198 11 12 15-1" stroke="#a3997d" stroke-width="1"/>
+<path d="m505 298 163-5 2 107H505Z" fill="#c9d1b3" stroke="#7d8a6e" stroke-width="2"/>
+<path d="M509 309h151v91H509z" fill="url(#hatch)"/>
+<path d="m500 294 168-7 2 16-166 5Z" fill="#e1dfbf" stroke="#7d8a6e" stroke-width="1.8"/>
+<path d="m514 321 16 1m41 13 38-2m-21 20 49-1m-116 31 25-1m36-13 13-1" stroke="#a4ae8d"/>
+<!-- Letterbox lighthouse; the spring letter is its door. -->
+<path d="m565 292 6-105 53-2 12 107Z" fill="#e4e6cb" stroke="#7c8b74" stroke-width="1.7"/>
+<path d="m573 190 10 102m28-102 13 102" stroke="#c1c9ab" stroke-width="1"/>
+<path d="m564 184 62-2 5 11-69 2Z" fill="#aebfa3" stroke="#7c8b74" stroke-width="1.5"/>
+<path d="m573 156 43-2 5 28-50 2Z" fill="#f1dfac" stroke="#7c8b74" stroke-width="1.6"/>
+<path d="m569 155 25-20 26 19Z" fill="#adc0a3" stroke="#7c8b74" stroke-width="1.6"/>
+<path d="m583 159 1 20m16-22 1 21m-26-10 40-1" stroke="#a29363" stroke-width="1"/>
+<path d="m579 249 37-2 4 40-40 2Z" fill="#d4ddba" stroke="#81916f" stroke-width="1.5"/>
+<path d="m581 252 18 16 18-17m-35 35 12-14m10-1 14 13" stroke="#91a17a" stroke-width="1.1"/>
+<circle cx="600" cy="269" r="6" fill="#9db488" stroke="#7a9468"/>
+<path d="m597 269 2 3 4-6" stroke="#fff9dc" stroke-width="1.2"/>
+<path d="M595 135q-8-23-3-36m0 16-16-11m17 3 19-11" stroke="#8b9770" stroke-width="2"/>
+<use href="#petal" transform="translate(574 101) scale(.9)"/><use href="#petal" transform="translate(613 92) scale(.95)"/><use href="#petal" transform="translate(591 82) scale(1.1)"/>
+<!-- Paper courier, airborne above the first explosion. -->
+<path d="M94 302q25-103 111-124" stroke="#9aa988" stroke-width="1.6" stroke-dasharray="5 7"/>
+<path d="m198 174 11 3-7 10" stroke="#9aa988" stroke-width="1.6"/>
+<g transform="translate(204 178) rotate(-13)">
+ <path d="m-20 8-26 0 5 10-6 8 26-10" fill="#d9b87b" stroke="#927b54" stroke-width="1.5"/>
+ <path d="m-11 19-5 12-8-1m31-11 5 10 8-2" stroke="#69735b" stroke-width="2.5"/>
+ <path d="m-25-8 11-18 21-3 20 12 5 21-13 20-20 4-21-14-9-12Z" fill="#fffbed" stroke="#637056" stroke-width="2.1"/>
+ <path d="m-14-24 5 19-17 14m17-14 15-9 20 1M-9-5l13 17-6 14m6-14 21-6m-16-31-3 11" stroke="#b7bca4" stroke-width="1.3"/>
+ <ellipse cx="10" cy="-4" rx="2.5" ry="3.5" fill="#505a45"/><ellipse cx="22" cy="-1" rx="2.2" ry="3.2" fill="#505a45"/>
+ <path d="m11 7 6 3 5-4" stroke="#6e7054" stroke-width="1.5"/>
+ <path d="m-26-6 5-16 8-4m31 50 12-14" stroke="#869176" stroke-width=".7" opacity=".65"/>
+</g>
+<!-- Popcorn blast petals form a readable upward launch. -->
+<path d="m73 323-17-12 13-12-5-18 20 2 9-22 12 17 19-10 3 24 19 5-12 14 9 13-28 8Z" fill="#eee0b3" stroke="#b89e65" stroke-width="1.8"/>
+<path d="m76 316-1-14 12 3 6-15 9 12 12-5-1 17" stroke="#cbb27c" stroke-width="1.5"/>
+<use href="#petal" transform="translate(97 322) scale(.95)"/>
+<g stroke="#b99c60" stroke-width="1.5"><path d="m68 278-7-12m11 6-2-8m40-1 5-14m14 32 12-9m-84 28-14-5m96 16 15-2"/></g>
+<!-- A directional folded nozzle and a windmill with paper vanes. -->
+<path d="m257 255 24-10-23-10 5 10Z" fill="#bfd5d7" stroke="#708e95" stroke-width="1.6"/>
+<path d="m285 242 16-5 16 2m-32 7 21 2 17-2m-39 5 15 6 17-1" stroke="#9ebbc0" stroke-width="1.5"/>
+<path d="m383 194 1-63" stroke="#7e9179" stroke-width="2.3"/>
+<g transform="translate(384 137) rotate(10)">
+ <path d="M0 0 4-29 24-17ZM0 0 29 4 17 24ZM0 0-4 29-24 17ZM0 0-29-4-17-24Z" fill="#c5dbdb" stroke="#79989b" stroke-width="1.4"/>
+ <path d="M0 0 4-29M0 0l29 4M0 0l-4 29M0 0l-29-4" stroke="#9cb8b6" stroke-width=".8"/>
+ <circle r="4.2" fill="#d5bc7e" stroke="#81927b"/>
+</g>
+<!-- Resonant bell pods, visibly connected by a stitch of sound. -->
+<path d="M440 114q21-23 44-5t40-2" stroke="#b5989d" stroke-width="1.2" stroke-dasharray="3 5"/>
+<path d="M439 73v25m45-35v26m40-23v27" stroke="#bbc2a9" stroke-width="1"/>
+<use href="#bell" transform="translate(440 113)"/><use href="#bell" transform="translate(484 107) scale(.9)"/><use href="#bell" transform="translate(524 109) scale(.8)"/>
+<path d="m420 193 10-14 14 10-10 13Z" fill="#d5b2bc" stroke="#987f89" stroke-width="1.6"/><circle cx="432" cy="190" r="3" fill="#f4e4bf"/>
+<!-- Optional postage stamp above the normal route. -->
+<g transform="translate(296 95) rotate(10)"><path d="M-18-24h36v48h-36Z" fill="#e3ead9" stroke="#819b95" stroke-width="1.5"/><path d="M-12-18h24v36h-24Z" stroke="#a5b7a4"/><path d="m-9 11 7-14 7 10 5-7" stroke="#849a89" stroke-width="1.1"/><circle cx="5" cy="-8" r="4" fill="#dfc78f"/><g fill="#f2efe1"><circle cx="-18" cy="-16" r="2"/><circle cx="-18" cy="-7" r="2"/><circle cx="-18" cy="2" r="2"/><circle cx="-18" cy="11" r="2"/><circle cx="-18" cy="20" r="2"/><circle cx="18" cy="-16" r="2"/><circle cx="18" cy="-7" r="2"/><circle cx="18" cy="2" r="2"/><circle cx="18" cy="11" r="2"/><circle cx="18" cy="20" r="2"/></g></g>
+<use href="#petal" transform="translate(242 236) scale(.6)"/><use href="#petal" transform="translate(351 172) scale(.6)"/><use href="#petal" transform="translate(538 265) scale(.65)"/>
+<!-- Hand-cut garden details anchor the foreground. -->
+<use href="#sprig" transform="translate(24 331) scale(1.1)"/><use href="#sprig" transform="translate(47 329) scale(.75)"/><use href="#sprig" transform="translate(647 294) scale(.9)"/><use href="#leaf" transform="translate(519 294) scale(-1 .8)"/>
+<path d="m145 368 38-9 16 11-39 11Z" fill="#f0e6c7" stroke="#a8a487" stroke-width="1.1"/><path d="m151 370 30-7 13 7m-29 7 11-4" stroke="#c4bb99" stroke-width=".8"/>
+<path d="m365 363 49 1 20 10-51-2Z" fill="#e8d8b8" stroke="#b0aa8c" stroke-width="1"/>
+<path d="M0 0h660v400H0z" fill="url(#grain)"/>
+<path d="m7 8 646-1 1 384-647 2Z" stroke="#b1b69f" stroke-width=".7" opacity=".6"/>
+</svg>

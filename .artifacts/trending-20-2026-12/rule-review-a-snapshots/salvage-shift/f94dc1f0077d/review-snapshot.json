@@ -1,0 +1,122 @@
+{
+  "slug": "salvage-shift",
+  "revision": "f94dc1f0077d",
+  "capturedAt": "2026-12-01T15:32:51.572Z",
+  "delivery": {
+    "slug": "salvage-shift",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
+      "passed": 45,
+      "failed": 0,
+      "enginePassed": 16,
+      "browserPassed": 29,
+      "fullCampaignSeeds": [
+        7,
+        31,
+        20261201
+      ],
+      "reachableMapsChecked": 40
+    },
+    "browserVerified": true,
+    "browser": "Windows Chrome, Playwright, file:// and loopback HTTP",
+    "viewports": [
+      "320x568",
+      "568x320",
+      "1280x720",
+      "768x1024"
+    ],
+    "primaryLayoutLocales": [
+      "zh-CN",
+      "de"
+    ],
+    "allLocalesVerified": [
+      "zh-CN",
+      "en",
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "es",
+      "pt-BR"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "resourceErrors": 0,
+    "knownIssues": [
+      "未进行实体 iOS / Android 设备测试；移动操作已用 Chrome 触屏模拟和真实页面事件验证。",
+      "未进行人工整轮通关计时；20–40 分钟为设计目标。三轮无阅读与决策延迟的规则模拟用时约 13.8–15.6 分钟。"
+    ],
+    "summary": "五夜回收探险全部功能已完成。本次修复存档恢复字段覆盖：物品类型、原价和重量保留种子定义；守卫路线与运行计时器由引擎重建；玩家、推车、升级、历史和目标坐标逐字段恢复，忽略额外字段及 __proto__。合法 v1 存档兼容，16 项规则与 29 项浏览器验证通过。只修改 games/salvage-shift/，未改公共清单、未提交或部署。",
+    "saveRecoveryVerification": {
+      "version": 1,
+      "policy": "Ignore unknown fields; restore validated progress fields only",
+      "itemDefinitions": [
+        "type",
+        "value",
+        "weight"
+      ],
+      "guardRuntimeFields": [
+        "route",
+        "rethink"
+      ],
+      "nestedObjects": [
+        "player",
+        "cart",
+        "upgrades",
+        "history",
+        "guard.target"
+      ],
+      "reviewSeed": 9127,
+      "afterFix": {
+        "type": 2,
+        "weight": 4,
+        "delivered": 145,
+        "collisionThrows": false
+      },
+      "legacyCompatible": true
+    }
+  },
+  "manifest": [
+    {
+      "name": "browser-check.cjs",
+      "sha256": "cdab6f29ffaa32d6c6265904010035050a162932ca966708c5d6296f16534cdd"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "1305c55990e9b73173aff978b2889bdb9c7aef78cce52d76f3f12ef63f67f10f"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "272c0fb2e7d3fa9c451f8ef2066d58921ce2394b6d90d08884d1821fdb8b7f6f"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "512b79ecb547c890621a4ad1e77bfc929c04602093423f43c5dca006e65a73dc"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "093d02e464e956597b5d64c34ee39720a87f369de11ee0b7f93c2ef92418c8a8"
+    },
+    {
+      "name": "game.js",
+      "sha256": "d8c3dcaea3d619f2938793d1a6a7409e3f58ea7619c9625258fd3e62f5bbea86"
+    },
+    {
+      "name": "index.html",
+      "sha256": "a14af4c2151d647645d153d4052cdb01352139350a6b25906405cb2f5c6c7bcb"
+    },
+    {
+      "name": "locales.js",
+      "sha256": "af3e2acf654a7be695e1ce2c9a40e5f3d9a3fd75aa95d01b1a07d5e88fc14873"
+    },
+    {
+      "name": "simulator.cjs",
+      "sha256": "b7d0f243533dad2a872b0693f1c9fcba7ee6fb4047cd1fe009a6e80dba45826e"
+    },
+    {
+      "name": "style.css",
+      "sha256": "8f0bf113e1fe0b488576ad6b13ee0059f653296f6307b5446a8fc291c8b6b7c4"
+    }
+  ]
+}

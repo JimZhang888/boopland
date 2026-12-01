@@ -1,0 +1,12 @@
+{
+  "slug": "seat-harmony",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/seat-harmony/engine.test.cjs games/seat-harmony/browser.test.cjs",
+    "passed": 21,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": [],
+  "summary": "完成《邻座小心愿》：4 个原创场景、32 个递进关卡，邻座与距离、窗边与过道、声响与气味、同桌与分桌约束；点按和触摸/鼠标拖放、交换、撤销、三级提示、星级、自动存档与损坏回退、八语界面及原创手绘 SVG 封面。独立穷举验证所有关卡，真实 Chrome 经界面完整通关 32 关；指定三种尺寸的中文和德语首次说明与游玩布局均验证，无 console/pageerror。仅修改 games/seat-harmony/，未登记公共清单。"
+}

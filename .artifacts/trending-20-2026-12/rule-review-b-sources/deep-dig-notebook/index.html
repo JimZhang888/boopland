@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="deep-dig">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Underfoot Notebook</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back"></span></a>
+      <div class="heading"><h1 data-i18n="deep-dig.title"></h1><span id="region"></span></div>
+      <button id="help" data-i18n-label="deep-dig.help" title="Help">?</button>
+      <button id="pause" data-i18n-label="deep-dig.pause">Ⅱ</button>
+      <button id="restart" data-i18n-label="deep-dig.restart">↺</button>
+    </header>
+    <section class="stats" data-i18n-label="deep-dig.notebook">
+      <div class="stat energy"><span data-i18n="deep-dig.energy"></span><strong id="energy"></strong><i><b id="energy-fill"></b></i></div>
+      <div class="stat"><span data-i18n="deep-dig.bag"></span><strong id="bag"></strong><i><b id="bag-fill"></b></i></div>
+      <div class="stat coins"><span data-i18n="deep-dig.coins"></span><strong id="coins"></strong></div>
+      <div class="stat"><span data-i18n="deep-dig.depth"></span><strong id="depth"></strong></div>
+    </section>
+    <button class="goalbar" id="goal"><span class="goal-number" id="goal-number"></span><span id="goal-text"></span><span class="goal-count" id="goal-count"></span><span aria-hidden="true">↗</span></button>
+    <section class="stage" id="stage">
+      <canvas id="mine" tabindex="0" data-i18n-label="deep-dig.mapLabel"></canvas>
+      <div class="map-stamp" id="map-stamp"></div>
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    </section>
+    <footer class="controls">
+      <div class="dpad">
+        <button class="up" data-dir="0,-1" data-i18n-label="deep-dig.up">↑</button>
+        <button class="left" data-dir="-1,0" data-i18n-label="deep-dig.left">←</button>
+        <button class="down" data-dir="0,1" data-i18n-label="deep-dig.down">↓</button>
+        <button class="right" data-dir="1,0" data-i18n-label="deep-dig.right">→</button>
+        <span class="pad-mark" aria-hidden="true">✦</span>
+      </div>
+      <div class="actions">
+        <button id="return" class="primary"><span aria-hidden="true">⇡</span><span data-i18n="deep-dig.surface"></span></button>
+        <button id="cell"><span aria-hidden="true">▰</span><span data-i18n="deep-dig.cell"></span><b id="cell-count"></b></button>
+        <button id="camp"><span aria-hidden="true">⌂</span><span data-i18n="deep-dig.shop"></span></button>
+      </div>
+      <div class="desktop-note"><span data-i18n="deep-dig.controls"></span><small id="save-status"></small></div>
+    </footer>
+  </main>
+  <div class="modal-layer" id="modal-layer" hidden>
+    <section class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head"><h2 id="modal-title"></h2><a href="../../games.html" class="modal-back" data-i18n="common.back"></a></header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-footer" id="modal-footer"></footer>
+    </section>
+  </div>
+  <script src="../../i18n.js"></script>
+  <script src="engine.js"></script>
+  <script src="text.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

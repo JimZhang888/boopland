@@ -1,0 +1,105 @@
+{
+  "slug": "charm-reels",
+  "revision": "55c85bcd38ad",
+  "capturedAt": "2026-12-01T15:15:06.619Z",
+  "delivery": {
+    "slug": "charm-reels",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/charm-reels/engine.test.cjs games/charm-reels/browser.test.cjs",
+      "passed": 26,
+      "failed": 0,
+      "engineTests": 20,
+      "browserTests": 6,
+      "fullRunSimulation": {
+        "seeds": 24,
+        "wins": 24,
+        "chaptersPerRun": 12
+      },
+      "realBrowserFullRun": true,
+      "saveSemanticRegressions": {
+        "engineTests": 3,
+        "browserTests": 1,
+        "checksumValidCorruptBrowserFixtures": 6
+      }
+    },
+    "browserVerified": true,
+    "browser": "Installed Google Chrome via existing Playwright; file:// and local static HTTP",
+    "viewports": [
+      "320x568",
+      "568x320",
+      "390x844",
+      "768x1024",
+      "1024x768",
+      "1280x720"
+    ],
+    "layoutLanguages": [
+      "zh-CN",
+      "de"
+    ],
+    "localizedSmokeTests": [
+      "zh-CN",
+      "en",
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "es",
+      "pt-BR"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "knownIssues": [
+      "验证采用桌面 Chrome 的视口与触摸环境模拟，未在真实手机硬件或 Safari、Firefox 中实测。",
+      "20–35 分钟为完整流程设计目标，尚未做真人计时测量。"
+    ],
+    "summary": "已完成原创纸质机械奇匣：12 段递进配额、20 种纸符、18 件饰物、有限转动与保留重转、概率池增删、工坊、可复现种子、顺序触发账本、完整胜负与重开、校验存档及八语界面。原创 cover.svg、catalog-entry.json 和 README.md 已就绪。仅修改 games/charm-reels/，未改公共清单、未提交或部署。",
+    "revision": "2026-12-01: fixed phase-specific ink/earned invariants and primitive-string symbol/charm IDs; the full suite and browser save-recovery regressions passed."
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "eb9092cf02fa0e01d78887fa1f033779d1aeaeb3aac9e4ffa91cce152407f3ec"
+    },
+    {
+      "name": "art.js",
+      "sha256": "ac019e26f539014973244aa09673f27503bfbb79ac76dba52cb9dcac1a9612b3"
+    },
+    {
+      "name": "browser.test.cjs",
+      "sha256": "111f70d28a55fea4f8d98e746887d0578cfa70947a7427fdbe23ae3f441a9f67"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "cb4cbd01ef37af9ef78bf7ad578cb17b674023a822f9616fb9b89511ff0a69ab"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "be39ee42e1f4d5b6a8a56f4ca53bbd91875d6cebaa50428d9270f5afbf6e8dc8"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "7c22b47493f84058fd28d84c4591f4f94c091477c824be735496de450a28b3b6"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "e09ca0f37d744155e9e546a7d0850976f42263698f9da5ada851b91e90823793"
+    },
+    {
+      "name": "index.html",
+      "sha256": "fe990f18fa057d96e674837fde8366f69b7072cd37065af61156d0666d622cda"
+    },
+    {
+      "name": "locale.js",
+      "sha256": "9e516fb9fed0fb6f8bf1687c7dc1b19147e64a78b461b2ebd8c77ed0dd077d0d"
+    },
+    {
+      "name": "simulate.cjs",
+      "sha256": "2340c1205e708a8a0aa81fa1ac5434c3d7909b3cf9bec74c98e1454ecb52d182"
+    },
+    {
+      "name": "style.css",
+      "sha256": "081b042a5adfd54f4456ddda443176860ff84de8982a5806c015bbf607299b0d"
+    }
+  ]
+}

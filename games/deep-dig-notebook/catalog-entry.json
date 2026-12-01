@@ -1,0 +1,38 @@
+{
+  "title": "地底手记",
+  "description": "亲手凿通四层矿井，规划电量与返程，出售矿物升级装备，带回温室遗落的四件珍物。",
+  "path": "./games/deep-dig-notebook/index.html",
+  "category": "休闲",
+  "color": "#d9c9a8",
+  "cover": "./games/deep-dig-notebook/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Underfoot Notebook",
+      "description": "Carve connected tunnels through four layers, manage power and cargo, upgrade your gear and bring four forgotten greenhouse relics home."
+    },
+    "ja": {
+      "title": "地底の手帖",
+      "description": "4つの地層に道を掘り、電力と荷物を管理。鉱物を売って装備を強化し、忘れられた温室の4つの遺物を持ち帰ろう。"
+    },
+    "ko": {
+      "title": "땅속 수첩",
+      "description": "네 지층에 터널을 내고 전력과 짐을 관리하세요. 광물을 팔아 장비를 강화하고 잊힌 온실의 유물 네 개를 가져오세요."
+    },
+    "fr": {
+      "title": "Carnet souterrain",
+      "description": "Creusez des galeries dans quatre couches, gérez énergie et minerais, améliorez votre équipement et rapportez quatre reliques d’une serre oubliée."
+    },
+    "de": {
+      "title": "Unter Tage",
+      "description": "Grabe verbundene Tunnel durch vier Schichten, plane Energie und Gepäck, verbessere deine Ausrüstung und berge vier Relikte eines vergessenen Gewächshauses."
+    },
+    "es": {
+      "title": "Cuaderno del subsuelo",
+      "description": "Abre túneles por cuatro capas, administra energía y carga, mejora tu equipo y recupera cuatro reliquias de un invernadero olvidado."
+    },
+    "pt-BR": {
+      "title": "Caderno do subsolo",
+      "description": "Abra túneis por quatro camadas, planeje energia e carga, melhore o equipamento e traga quatro relíquias de uma estufa esquecida."
+    }
+  }
+}

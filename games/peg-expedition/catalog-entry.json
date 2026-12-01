@@ -1,0 +1,38 @@
+{
+  "title": "钉阵旅人",
+  "description": "瞄准星光钉阵，用弹珠的每次碰撞结算战斗，构筑邮袋并穿过三幕山野。",
+  "path": "./games/peg-expedition/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/peg-expedition/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Peg Expedition",
+      "description": "Aim into a starlit peg board, turn each marble hit into battle damage, and build your bag across three wild regions."
+    },
+    "ja": {
+      "title": "ペグの旅人",
+      "description": "星のピン盤を狙い、ビー玉の命中を戦闘の力に。玉袋を育てて三つの野山を旅しよう。"
+    },
+    "ko": {
+      "title": "페그 여행자",
+      "description": "별빛 핀 보드를 조준하고 구슬의 명중을 전투 피해로 바꾸세요. 구슬 주머니를 꾸려 세 지역을 여행하세요."
+    },
+    "fr": {
+      "title": "Voyage à billes",
+      "description": "Visez les chevilles étoilées, transformez chaque touche en dégâts et composez votre sac à travers trois contrées."
+    },
+    "de": {
+      "title": "Reise der Murmeln",
+      "description": "Ziele auf leuchtende Stifte, verwandle Murmeltreffer in Kampfschaden und stelle deinen Beutel für drei Landschaften zusammen."
+    },
+    "es": {
+      "title": "Viaje de canicas",
+      "description": "Apunta a clavijas estelares, convierte cada impacto en daño y construye tu bolsa a través de tres regiones."
+    },
+    "pt-BR": {
+      "title": "Jornada de bolinhas",
+      "description": "Mire nos pinos estelares, transforme cada acerto em dano e monte sua bolsa por três regiões."
+    }
+  }
+}

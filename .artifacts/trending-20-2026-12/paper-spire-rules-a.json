@@ -1,0 +1,19 @@
+{
+  "slug": "paper-spire",
+  "revision": "70fb3db3bd5b",
+  "sourceUnchanged": true,
+  "originalReproductionRejected": true,
+  "malformedSaveCasesRejected": 24,
+  "invalidActionsAtomic": 24,
+  "independentDamageScenarios": 480,
+  "completeCampaigns": 1,
+  "legalActions": 273,
+  "playedCards": 172,
+  "bosses": 3,
+  "nodes": 24,
+  "saveRoundTrips": 273,
+  "duplicateRejections": 29,
+  "legacySaveAndNextActionIdentical": true,
+  "externalStateMutations": false,
+  "authorTestReview": "Read solver, engine tests and browser action dispatcher. Browser full run maps the complete legal trace to visible clicks, then compares snapshots with the rule engine. Independent monitor allowed campaign mutations only inside real dispatch; no edited HP/gold/energy/progress clear."
+}

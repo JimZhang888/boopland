@@ -1,0 +1,38 @@
+{
+  "slug": "stack-village",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/stack-village/engine.test.cjs games/stack-village/browser.test.cjs",
+    "passed": 71,
+    "failed": 0,
+    "rulesAndContent": 55,
+    "browser": 16,
+    "saveBoundaryOriginalRepros": 2,
+    "saveBoundaryRegressionTests": 9,
+    "browserSaveBoundaryRecoveryTests": 2,
+    "campaignSeeds": [1, 42, 20261201],
+    "campaignSimulatedSecondsPerSeed": 1440
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "未在实体 iOS/Android 设备或其他浏览器上测试；已在 Windows Chrome 真实浏览器进程中完成触控与视口模拟。25–45 分钟是完整流程设计目标，未作真人整局计时。"
+  ],
+  "verification": {
+    "date": "2026-12-01",
+    "entryModes": ["file://", "static HTTP"],
+    "viewportsZhAndDe": ["320x568", "568x320", "1280x720", "768x1024"],
+    "allLocaleSmokeViewport": "390x844",
+    "locales": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "checked": ["首次说明与固定开始/返回入口", "游戏一屏布局", "触屏跨页点选叠卡", "鼠标拖放", "非法组合", "暂停与快进", "循环与取消", "叠内卡选择", "配方簿内部滚动", "口粮与夜晚结算", "真实终局与自由模式", "存档续玩及重开", "损坏与禁用存储", "原始数组与嵌套数组 ID 反例拒绝及真实浏览器恢复", "全部 33 配方合法劳动存档往返兼容", "语言刷新不重置进度", "返回链接保留语言", "原创封面目视检查"]
+  },
+  "content": {
+    "cards": 45,
+    "recipes": 33,
+    "storyDays": 12,
+    "freePlay": true,
+    "durationTargetMinutes": [25, 45]
+  },
+  "summary": "已完成原创纸上河谷叠卡生存游戏：45 种卡、33 个守恒配方、口粮人口探索敌袭、12 天主线和自由模式、八语、拖动/点选、暂停/快进及存档。已修复独立审查发现的 ID 类型校验缺口：所有符号标识先检查原始字符串，再检查字典自有键；数值实例 ID 与合法 v1 存档保持兼容。两个原始反例均被拒绝且完成真实 Chrome 回退、保存重载与生产验证；全部配方恢复和三种子完整主线无回归，71 项测试全过。仅修改本游戏目录，原始审查文件保持只读，未改共享文件、未提交或部署。"
+}

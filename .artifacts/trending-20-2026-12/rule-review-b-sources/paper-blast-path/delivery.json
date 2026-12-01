@@ -1,0 +1,17 @@
+{
+  "slug": "paper-blast-path",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/paper-blast-path/engine.test.cjs games/paper-blast-path/browser.test.cjs",
+    "passed": 64,
+    "failed": 0,
+    "enginePassed": 48,
+    "browserPassed": 16
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "20–35 分钟是完整流程设计目标，尚未进行真人首次通关时长采样。",
+    "移动端已通过 Chrome 触屏仿真验证，未使用实体手机测试。"
+  ],
+  "summary": "完成原创纸团爆风平台解谜《爆米花小径》：24 个手工连通房间，3 种逐步解锁的爆风、74 枚必需花片、24 张可选邮票、遮挡和纸墙破坏、侧风风车、回声铃荚链、检查点、回访地图、明确结局与八语言。120 Hz 共用纯 JS 引擎；完整路线与全部邮票通过真实输入模拟验证，十万步物理稳定测试通过。浏览器验证包含中文/德语 320×568、568×320、1280×720 首屏与游玩状态、补充手机和平板尺寸、真实触屏/键盘操作、第一房实际通关、存档/损坏回退、方向切换、file:// 和 HTTP。已提供原创 cover.svg、catalog-entry.json 和 README.md；仅修改 games/paper-blast-path/，未登记公共清单、提交 Git 或部署。"
+}

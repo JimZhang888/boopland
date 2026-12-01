@@ -1,0 +1,14 @@
+{
+  "number": 5,
+  "slug": "peg-expedition",
+  "title": "钉阵旅人",
+  "category": "策略",
+  "minutes": "20–40",
+  "inspiration": "Peglin",
+  "source": "https://store.steampowered.com/app/1296610/",
+  "brief": "单球瞄准打钉，普通/暴击/刷新钉、不同弹珠和遗物、打钉伤害驱动敌我回合战斗、3 幕至少 7 节点加首领、路线奖励、升级/商店。桌面瞄准与手机点击/拖动瞄准都可玩。",
+  "difference": "区别于多球压砖和挡板弹珠台，以弹射结果决定回合战斗、弹珠牌组构筑为核心。",
+  "tests": "固定步长物理、单钉一次触发/刷新、暴击伤害、球永不卡住、敌方回合与胜负、种子与存档一致",
+  "threadId": "01a23214-24b4-73e2-956f-838ebec0f8fc",
+  "hostId": "local"
+}

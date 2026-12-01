@@ -1,0 +1,219 @@
+{
+  "checkedAt": "2026-12-01T15:25:08.127Z",
+  "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialRestart": {
+        "x": 160,
+        "y": 954.109375,
+        "rect": {
+          "x": 23,
+          "y": 932.109375,
+          "w": 274,
+          "h": 44
+        },
+        "inside": false,
+        "hit": false
+      },
+      "scrolledRestart": {
+        "x": 160,
+        "y": 462.109375,
+        "rect": {
+          "x": 23,
+          "y": 440.109375,
+          "w": 274,
+          "h": 44
+        },
+        "inside": true,
+        "hit": true
+      },
+      "scrollTop": 492,
+      "gestures": 2,
+      "confirmedRestartDialogOpenedAndCancelled": true,
+      "screenshot": ".artifacts/trending-20-2026-12/ux-scroll-probes/sky-traffic-zh-CN-320x568-restart-visible.png"
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "initialRestart": {
+        "x": 284,
+        "y": 609.265625,
+        "rect": {
+          "x": 23,
+          "y": 587.265625,
+          "w": 522,
+          "h": 44
+        },
+        "inside": false,
+        "hit": false
+      },
+      "scrolledRestart": {
+        "x": 284,
+        "y": 222.265625,
+        "rect": {
+          "x": 23,
+          "y": 200.265625,
+          "w": 522,
+          "h": 44
+        },
+        "inside": true,
+        "hit": true
+      },
+      "scrollTop": 387,
+      "gestures": 5,
+      "confirmedRestartDialogOpenedAndCancelled": true,
+      "screenshot": ".artifacts/trending-20-2026-12/ux-scroll-probes/sky-traffic-zh-CN-568x320-restart-visible.png"
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "initialRestart": {
+        "x": 640,
+        "y": 764.703125,
+        "rect": {
+          "x": 355,
+          "y": 742.703125,
+          "w": 570,
+          "h": 44
+        },
+        "inside": false,
+        "hit": false
+      },
+      "scrolledRestart": {
+        "x": 640,
+        "y": 603.703125,
+        "rect": {
+          "x": 355,
+          "y": 581.703125,
+          "w": 570,
+          "h": 44
+        },
+        "inside": true,
+        "hit": true
+      },
+      "scrollTop": 161,
+      "gestures": 1,
+      "confirmedRestartDialogOpenedAndCancelled": true,
+      "screenshot": ".artifacts/trending-20-2026-12/ux-scroll-probes/sky-traffic-zh-CN-1280x720-restart-visible.png"
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialRestart": {
+        "x": 160,
+        "y": 1173.515625,
+        "rect": {
+          "x": 23,
+          "y": 1151.515625,
+          "w": 274,
+          "h": 44
+        },
+        "inside": false,
+        "hit": false
+      },
+      "scrolledRestart": {
+        "x": 160,
+        "y": 461.515625,
+        "rect": {
+          "x": 23,
+          "y": 439.515625,
+          "w": 274,
+          "h": 44
+        },
+        "inside": true,
+        "hit": true
+      },
+      "scrollTop": 712,
+      "gestures": 2,
+      "confirmedRestartDialogOpenedAndCancelled": true,
+      "screenshot": ".artifacts/trending-20-2026-12/ux-scroll-probes/sky-traffic-de-320x568-restart-visible.png"
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "initialRestart": {
+        "x": 284,
+        "y": 789.078125,
+        "rect": {
+          "x": 23,
+          "y": 767.078125,
+          "w": 522,
+          "h": 44
+        },
+        "inside": false,
+        "hit": false
+      },
+      "scrolledRestart": {
+        "x": 284,
+        "y": 222.078125,
+        "rect": {
+          "x": 23,
+          "y": 200.078125,
+          "w": 522,
+          "h": 44
+        },
+        "inside": true,
+        "hit": true
+      },
+      "scrollTop": 567,
+      "gestures": 7,
+      "confirmedRestartDialogOpenedAndCancelled": true,
+      "screenshot": ".artifacts/trending-20-2026-12/ux-scroll-probes/sky-traffic-de-568x320-restart-visible.png"
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "initialRestart": {
+        "x": 640,
+        "y": 924.71875,
+        "rect": {
+          "x": 355,
+          "y": 902.71875,
+          "w": 570,
+          "h": 44
+        },
+        "inside": false,
+        "hit": false
+      },
+      "scrolledRestart": {
+        "x": 640,
+        "y": 603.71875,
+        "rect": {
+          "x": 355,
+          "y": 581.71875,
+          "w": 570,
+          "h": 44
+        },
+        "inside": true,
+        "hit": true
+      },
+      "scrollTop": 321,
+      "gestures": 1,
+      "confirmedRestartDialogOpenedAndCancelled": true,
+      "screenshot": ".artifacts/trending-20-2026-12/ux-scroll-probes/sky-traffic-de-1280x720-restart-visible.png"
+    }
+  ],
+  "conclusion": "Restart is a reachable secondary action in the help panel. Main close and lobby actions remain fixed and visible; real touch swipes or mouse-wheel scrolling expose restart, and its confirmation can be cancelled."
+}

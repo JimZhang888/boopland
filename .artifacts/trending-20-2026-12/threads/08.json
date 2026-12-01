@@ -1,0 +1,14 @@
+{
+  "number": 8,
+  "slug": "summit-journal",
+  "title": "攀峰手记",
+  "category": "动作",
+  "minutes": "20–40",
+  "inspiration": "PEAK",
+  "source": "https://store.steampowered.com/app/3527290/",
+  "brief": "侧视攀登冒险，选择手脚支点与路线，体力/重量、绳索岩钉、补给、天气；4 个山段各至少 5 个屏幕/路段，营地检查点，原创山景。保留单人攀登的路线判断，手机点选支点可操作。",
+  "difference": "与抓钩、走钢丝不同，以攀登支点、体力规划和补给为核心。不要做纯点下一步文字游戏。",
+  "tests": "可达支点和完整路线验证、抓取范围、体力消耗/休息、坠落与绳索保护、检查点恢复、终点完成",
+  "threadId": "01a23214-2ada-76d3-9e74-60f9e7101767",
+  "hostId": "local"
+}

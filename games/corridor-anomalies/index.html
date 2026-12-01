@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="corridor">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e1e5d5">
+  <title>The Odd Passage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="lobby" href="../../games.html" data-i18n="common.back"></a>
+      <h1 data-i18n="corridor.title"></h1>
+      <div class="tools">
+        <button id="help" data-i18n="corridor.guide"></button>
+        <button id="journal" data-i18n="corridor.atlas"></button>
+        <button id="restart" data-i18n="corridor.reset"></button>
+      </div>
+    </header>
+    <section class="statusbar" aria-live="polite">
+      <div class="chapter-heading"><span id="chapter-number"></span><strong id="chapter-name"></strong></div>
+      <div class="journey" id="journey" aria-label=""></div>
+      <div class="scores"><span id="correct"></span><span id="streak"></span></div>
+    </section>
+    <section class="stage" aria-label="">
+      <div id="scene" class="scene" tabindex="0" role="button"></div>
+      <div class="scene-top"><span id="scene-label"></span><button id="reference"></button></div>
+      <div class="scene-bottom"><span id="zoom-hint" data-i18n="corridor.zoomHint"></span><button id="zoom-out" data-i18n="corridor.overview" hidden></button></div>
+      <div id="victory-card" hidden><span class="sun-mark" aria-hidden="true">☼</span><h2 data-i18n="corridor.winTitle"></h2><p data-i18n="corridor.winText"></p><p id="victory-stats"></p></div>
+    </section>
+    <section class="decision-panel">
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+      <div id="choices" class="choices"><button id="back" class="back-choice" data-i18n="corridor.back"></button><button id="forward" class="forward-choice" data-i18n="corridor.forward"></button></div>
+      <button id="advance" class="primary"></button>
+      <div class="footnote"><span id="save-status"></span><span id="journal-progress"></span></div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <header class="modal-header"><h2 id="modal-title"></h2><button id="modal-close" data-i18n="corridor.close"></button></header>
+    <div id="modal-content" class="modal-content"></div>
+    <footer class="modal-footer"><a href="../../games.html" data-i18n="common.back"></a><div id="modal-actions"></div></footer>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="engine.js"></script>
+  <script src="scene.js"></script>
+  <script src="locales.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "title": "卡片聚落",
+  "description": "拖叠人物、资源与设施，在十二天的河谷手记里生产口粮、抵御敌袭并修复信标。",
+  "path": "./games/stack-village/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/stack-village/cover.svg",
+  "locales": {
+    "en": {"title":"Card Valley","description":"Stack people, resources and facilities to feed a village, repel raids and restore its beacon over twelve days."},
+    "ja": {"title":"カードの集落","description":"人物・資源・施設を重ねて食料を作り、敵を退け、十二日間で谷の灯台を修復しよう。"},
+    "ko": {"title":"카드 마을","description":"인물, 자원, 시설을 겹쳐 식량을 만들고 습격을 막으며 열두 날 동안 계곡의 봉화탑을 복구하세요."},
+    "fr": {"title":"La vallée des cartes","description":"Empilez habitants, ressources et installations pour nourrir le village, repousser les raids et restaurer son phare en douze jours."},
+    "de": {"title":"Kartensiedlung","description":"Staple Menschen, Ressourcen und Anlagen, versorge das Dorf und erneuere in zwölf Tagen sein Leuchtfeuer."},
+    "es": {"title":"Aldea de cartas","description":"Apila personas, recursos e instalaciones para alimentar la aldea, repeler ataques y restaurar su faro en doce días."},
+    "pt-BR": {"title":"Aldeia de cartas","description":"Empilhe pessoas, recursos e instalações para alimentar a aldeia, repelir ataques e restaurar o farol em doze dias."}
+  }
+}

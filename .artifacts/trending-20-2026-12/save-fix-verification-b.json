@@ -1,0 +1,169 @@
+{
+  "scope": "Re-load the exact pre-fix malformed files, gated on re-completed delivery",
+  "games": [
+    {
+      "slug": "night-guestbook",
+      "status": "passed",
+      "engineSha256": "c32215d3ddaa170c00ef08f79be4c13e7c0d91aebac77cb77207b5dfeee5c615",
+      "deliveryStatus": "complete",
+      "checks": 11,
+      "cases": [
+        {
+          "name": "start plan [\"balanced\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\night-guestbook-0.json",
+          "rejected": true
+        },
+        {
+          "name": "start plan [[\"balanced\"]]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\night-guestbook-1.json",
+          "rejected": true
+        },
+        {
+          "name": "inspection method [\"ask\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\night-guestbook-2.json",
+          "rejected": true
+        },
+        {
+          "name": "inspection method [[\"ask\"]]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\night-guestbook-3.json",
+          "rejected": true
+        }
+      ],
+      "verifiedAt": "2026-12-01T15:28:20.267Z"
+    },
+    {
+      "slug": "stack-village",
+      "status": "passed",
+      "engineSha256": "00a4168082628a242e38064a64a11cf15d3bfa90060bd09a69bb072eccf37fa5",
+      "deliveryStatus": "complete",
+      "checks": 3,
+      "cases": [
+        {
+          "name": "card type [\"meadow\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\stack-village-4.json",
+          "rejected": true
+        },
+        {
+          "name": "card type [[\"meadow\"]]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\stack-village-5.json",
+          "rejected": true
+        }
+      ],
+      "verifiedAt": "2026-12-01T15:28:20.271Z"
+    },
+    {
+      "slug": "sky-traffic",
+      "status": "passed",
+      "engineSha256": "b1c4396ac97aa1421b4e759b35acc8b726f960480633449337e2453179a5d805",
+      "deliveryStatus": "complete",
+      "checks": 3,
+      "cases": [
+        {
+          "name": "aircraft type [\"swift\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\sky-traffic-6.json",
+          "rejected": true
+        },
+        {
+          "name": "aircraft type [[\"swift\"]]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\sky-traffic-7.json",
+          "rejected": true
+        }
+      ],
+      "verifiedAt": "2026-12-01T15:28:20.273Z"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "status": "passed",
+      "engineSha256": "14f38e292a6a6df64cb20b80105f60f8bb9ed8e36468b91a7c0bbf1b469922cf",
+      "deliveryStatus": "complete",
+      "checks": 3,
+      "cases": [
+        {
+          "name": "string identifier [\"sunrise\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\paper-beast-lineage-8.json",
+          "rejected": true
+        },
+        {
+          "name": "string identifier [[\"sunrise\"]]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\save-boundary-repros\\paper-beast-lineage-9.json",
+          "rejected": true
+        }
+      ],
+      "verifiedAt": "2026-12-01T15:28:20.275Z"
+    },
+    {
+      "slug": "room-drafts",
+      "status": "passed",
+      "engineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+      "deliveryStatus": "complete",
+      "checks": 5,
+      "cases": [
+        {
+          "name": "pending.cards[0].type \"toString\"",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-0.json",
+          "rejected": true
+        },
+        {
+          "name": "pending.cards[0].type \"constructor\"",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-1.json",
+          "rejected": true
+        },
+        {
+          "name": "pending.cards[0].type \"__proto__\"",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-2.json",
+          "rejected": true
+        },
+        {
+          "name": "pending.cards[0].type [\"pantry\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-3.json",
+          "rejected": true
+        }
+      ],
+      "verifiedAt": "2026-12-01T15:28:20.280Z"
+    },
+    {
+      "slug": "summit-journal",
+      "status": "passed",
+      "engineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+      "deliveryStatus": "complete",
+      "checks": 12,
+      "cases": [
+        {
+          "name": "checkpoint.pack \"toString\"",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-4.json",
+          "rejected": true
+        },
+        {
+          "name": "checkpoint.pack \"constructor\"",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-5.json",
+          "rejected": true
+        },
+        {
+          "name": "checkpoint.pack \"__proto__\"",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-6.json",
+          "rejected": true
+        },
+        {
+          "name": "checkpoint.pack [\"balanced\"]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-7.json",
+          "rejected": true
+        },
+        {
+          "name": "checkpoint.pack [[\"balanced\"]]",
+          "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-8.json",
+          "rejected": true
+        }
+      ],
+      "verifiedAt": "2026-12-01T15:28:20.296Z"
+    }
+  ],
+  "updatedAt": "2026-12-01T15:28:20.297Z",
+  "summary": {
+    "games": 6,
+    "passed": 6,
+    "pending": 0,
+    "failed": 0,
+    "checks": 37
+  },
+  "status": "complete"
+}

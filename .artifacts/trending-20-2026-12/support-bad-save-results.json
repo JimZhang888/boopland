@@ -1,0 +1,124 @@
+[
+  {
+    "slug": "room-drafts",
+    "field": "pending.cards[0].type",
+    "type": "toString",
+    "restored": true,
+    "consequence": {
+      "accepted": true,
+      "steps": null,
+      "keys": null,
+      "finite": false
+    },
+    "repro": "room-drafts-0.json"
+  },
+  {
+    "slug": "room-drafts",
+    "field": "pending.cards[0].type",
+    "type": "constructor",
+    "restored": true,
+    "consequence": {
+      "accepted": true,
+      "steps": null,
+      "keys": null,
+      "finite": false
+    },
+    "repro": "room-drafts-1.json"
+  },
+  {
+    "slug": "room-drafts",
+    "field": "pending.cards[0].type",
+    "type": "__proto__",
+    "restored": true,
+    "consequence": {
+      "accepted": true,
+      "steps": null,
+      "keys": null,
+      "finite": false
+    },
+    "repro": "room-drafts-2.json"
+  },
+  {
+    "slug": "room-drafts",
+    "field": "pending.cards[0].type",
+    "type": [
+      "pantry"
+    ],
+    "restored": true,
+    "consequence": {
+      "accepted": true,
+      "steps": 59,
+      "keys": 3,
+      "finite": true,
+      "mapType": "pantry"
+    },
+    "repro": "room-drafts-3.json"
+  },
+  {
+    "slug": "summit-journal",
+    "field": "checkpoint.pack",
+    "pack": "toString",
+    "restored": false,
+    "repro": "summit-journal-4.json"
+  },
+  {
+    "slug": "summit-journal",
+    "field": "checkpoint.pack",
+    "pack": "constructor",
+    "restored": false,
+    "repro": "summit-journal-5.json"
+  },
+  {
+    "slug": "summit-journal",
+    "field": "checkpoint.pack",
+    "pack": "__proto__",
+    "restored": false,
+    "repro": "summit-journal-6.json"
+  },
+  {
+    "slug": "summit-journal",
+    "field": "checkpoint.pack",
+    "pack": [
+      "balanced"
+    ],
+    "restored": true,
+    "consequence": {
+      "pack": [
+        "balanced"
+      ],
+      "phase": "camp",
+      "inventory": {
+        "food": 4,
+        "tea": 3,
+        "pitons": 5
+      },
+      "primitiveString": false
+    },
+    "repro": "summit-journal-7.json"
+  },
+  {
+    "slug": "summit-journal",
+    "field": "checkpoint.pack",
+    "pack": [
+      [
+        "balanced"
+      ]
+    ],
+    "restored": true,
+    "consequence": {
+      "pack": [
+        [
+          "balanced"
+        ]
+      ],
+      "phase": "camp",
+      "inventory": {
+        "food": 4,
+        "tea": 3,
+        "pitons": 5
+      },
+      "primitiveString": false
+    },
+    "repro": "summit-journal-8.json"
+  }
+]

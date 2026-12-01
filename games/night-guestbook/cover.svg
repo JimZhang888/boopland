@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <pattern id="rain" width="31" height="43" patternUnits="userSpaceOnUse"><path d="m9 1-4 13m21 13-3 11" stroke="#8ca1a2" stroke-width="1" opacity=".65"/></pattern>
+  <pattern id="grain" width="72" height="19" patternUnits="userSpaceOnUse"><path d="M0 17q24-4 72-1M8 8l23-1m16 3 18-1" stroke="#958a73" stroke-width=".65" opacity=".36"/></pattern>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path d="M0 0v6" stroke="#667367" stroke-width=".7" opacity=".22"/></pattern>
+  <pattern id="paper" width="47" height="41" patternUnits="userSpaceOnUse"><path d="m3 4 2 1m28 9 3-1M16 31l2-1m21 5 1 1" stroke="#898e79" stroke-width=".5" opacity=".25"/></pattern>
+  <filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="18" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".045"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+  <g id="leaf"><path d="M-7 5Q-14-9 9-12Q11 7-7 5Z" fill="#a9b79a" stroke="#6f816b"/><path d="m-8 9 12-15m-8 9-2-7m5 5 6-2" stroke="#6f816b"/></g>
+  <g id="reed" stroke="#6a806e" stroke-width="1.2"><path d="m0 12 2-21m6 20-2-18m-4 9-7-6m12 9 6-6"/><path d="M0-8v-7h4v7m1 3v-6h4v6" fill="#7e927b"/></g>
+  <g id="bed" stroke="#6d7967" stroke-width="1.4"><path d="M0 28V4m58 24V7M1 23h56M5 9h48v13H5Z" fill="#c1ccb4"/><path d="M5 9h18v12H5Z" fill="#f2eddb"/><path d="m27 13 23 0m-20 5 18-1" stroke="#8d9e85" stroke-width=".8"/></g>
+</defs>
+<!-- Rain, shelter and the keeper's desk are the three planes of this original scene. -->
+<path d="M0 0h660v400H0Z" fill="#e8eadf"/>
+<path d="M0 0h660v400H0Z" fill="url(#paper)"/>
+<path d="M0 0h354v307H0Z" fill="#c4d1d0"/>
+<path d="M0 0h354v307H0Z" fill="url(#rain)"/>
+<circle cx="72" cy="61" r="24" fill="#e3e2cf" opacity=".8"/>
+<path d="M0 175q44-21 73-7 66-23 117-3 65-19 164-1v151H0Z" fill="#a8baad" stroke="#9aafa1"/>
+<path d="M0 214q70-18 119-2 94-14 235 4v101H0Z" fill="#b7c5b5"/>
+<g stroke="#7c9587" stroke-width="1"><path d="m0 238 47-4m-20 14 32-3m175-44 49-1m-39 11 22-1m52 27 36 2m-336 42 30-3"/><path d="m39 193 7-8-1 8m218-10 4-9 3 8 5-5m55 41 3-6 2 4"/></g>
+<path d="m0 302 84-29 155 10 115-13v73H0Z" fill="#c6c7b3"/>
+<path d="m0 319 69-12 107-3 67 7 111-19" stroke="#a2afa0"/>
+<!-- A timber doorframe and a wall with the sleeping alcove. -->
+<path d="M0 0h660v31H0Z" fill="#a9ad95" stroke="#6d7b67" stroke-width="2"/>
+<path d="M0 0h660v31H0Z" fill="url(#grain)"/>
+<path d="M319 24h341v282H319Z" fill="#e2dfcc" stroke="#8e947e" stroke-width="1.5"/>
+<path d="M325 27v279M331 34v259" stroke="#a6ad92"/>
+<path d="M14 24h17v290H14Z" fill="#a4b49e" stroke="#6e816b" stroke-width="1.5"/>
+<path d="M302 25h22v279h-22Z" fill="#aab99f" stroke="#6e816b" stroke-width="1.5"/>
+<path d="M20 28v278m289-264 9 0m8 65v65" stroke="#dce0c8"/>
+<path d="m30 311 282-8 25 15-316 10Z" fill="#b4ae92" stroke="#8c8b74"/>
+<path d="m32 318 270-8" stroke="#d8d1b5"/>
+<path d="M490 65h144v176H490Z" fill="#c1c7af" stroke="#7f8e77" stroke-width="1.6"/>
+<path d="M495 70h134v163H495Z" fill="#e5e5d1"/>
+<path d="M493 139h138m-66-70v169" stroke="#89947d" stroke-width="2"/>
+<use href="#bed" transform="translate(501 100) scale(.94)"/>
+<use href="#bed" transform="translate(570 100) scale(.94)"/>
+<use href="#bed" transform="translate(501 169) scale(.94)"/>
+<path d="m496 73 15 2-9 42-8 10m132-52-14-1 9 47 4 8" fill="#b6c4ad" stroke="#8c9e85"/>
+<path d="m506 78-5 35m119-33 6 39" stroke="#d2dbc4"/>
+<path d="M562 150h62v76h-62Z" fill="url(#hatch)" stroke="none"/>
+<path d="M573 186h41m-21-18v41" stroke="#82957e" stroke-dasharray="3 5"/>
+<!-- Quiet queue: no ominous faces, just coats, cards and weathered luggage. -->
+<g stroke="#627367" stroke-width="1.5">
+<path d="m77 247-5 49 17 6 12-51m9 0 2 46 18 2 1-50" fill="#7b8e82"/>
+<path d="m73 293-12 9q-3 7 8 7h21l-1-12m24-2 1 14h27q9-6-13-13" fill="#797e6b"/>
+<path d="M76 153q-21 7-28 28l-8 51 16 4 17-39-8 65q34 13 70-1l-6-63 16 31 15-6-16-47q-5-14-27-22Z" fill="#a1b5ad"/>
+<path d="m76 155 19 24 21-26m-17 23-2 86m-18-32 13 1m16-1 14 0"/>
+<path d="M80 136v20q17 12 28-2v-20Z" fill="#d6c0a0"/>
+<path d="M71 106q-6 39 23 42 29-2 25-41l-20-17Z" fill="#e0ccb0"/>
+<path d="m82 122 3 0m17-1h3m-11 3-1 7 3 0m-8 7 14-1"/>
+<path d="M69 111q-6-33 24-37 29-1 28 34l-14-4-20 5Z" fill="#879b8f"/>
+<path d="M67 107q30-10 57-1l1 10-56 5Z" fill="#b8c4aa"/>
+<path d="m80 84-5 17m14-19-2 17m9-16 2 15m8-12 5 12" stroke-width=".7"/>
+<path d="m42 233-2 10q2 6 11 4l5-10m89-9 4 7q7 8 12-3l-4-9" fill="#ddc4a4"/>
+<path d="m142 222 17-10 18 21-20 11Z" fill="#f4efdc"/>
+<path d="m151 224 7-4m-4 8 8-5" stroke="#9da58b"/>
+<path d="m29 253 28-3 7 45-34 2Z" fill="#c1b18f"/><path d="M35 251q1-12 13-3m-9 7 3 38m-10-27 26-2"/>
+<path d="m62 303 13-3m5 5 8-1m28-2 18 2" stroke="#ddd2a3" stroke-width="2"/>
+</g>
+<g stroke="#5d6b61" stroke-width="1.6">
+<path d="m198 263-1 51 18 3 13-54m13 0 5 50 18 1-4-54" fill="#89968b"/>
+<path d="M198 310q-5 8-16 10-5 7 7 8h26v-13m31-4v17h33q7-7-15-14" fill="#787a68"/>
+<path d="M195 161q-23 7-31 33l-8 50 17 4 18-43-9 74q43 14 87-1l-8-75 17 37 18-7-21-55q-4-10-26-17Z" fill="#b1a48d"/>
+<path d="m195 163 29 19 23-20-9 39-14-17-11 14Z" fill="#d1c6a7"/>
+<path d="m225 184-2 91m-26-39 16 1m23 0 18-1m-66 32 16 3m34-1 20-3" stroke-width="1"/>
+<path d="M207 143v20q17 12 31-2v-19Z" fill="#d3b99b"/>
+<path d="M195 107q-7 44 25 49 34-1 32-47l-26-18Z" fill="#e0c4a6"/>
+<path d="m206 125 4 0m24-1h4m-16 3-2 8 5 0m-12 10q10 4 17-1"/>
+<path d="M195 112q-6-41 27-45 29 2 32 40l-21 5-27-2Z" fill="#b5b398"/>
+<path d="m186 110 79-5-8 11-63 6Z" fill="#9c9b81"/>
+<path d="m206 78 13-5m18 9 8 10" stroke="#d3ceb2"/>
+<path d="m158 244-4 10q1 10 12 7l7-12m104-11 8 10q10 7 12-5l-4-9" fill="#dfc4a6"/>
+<path d="m273 229 25-11 18 25-27 13Z" fill="#f3ecd5"/>
+<path d="m280 232 12-5m-8 11 13-5m-9 10 9-4" stroke="#a0ac92"/>
+<path d="m174 248 15-1 5 51-38 1Z" fill="#a7b79b"/><path d="m176 246 2-12 9 0 2 12m-26 29 29-1"/>
+<path d="m191 324 7-5 10 2 4 4m35-3 13 2 7-3" stroke="#a79573" stroke-width="3"/>
+</g>
+<!-- Brass lamp, dried fern, spare keys and a pinned daily notice. -->
+<path d="M373 43h66l5 90-69 3Z" fill="#f8f1dd" stroke="#b1ae94"/>
+<path d="m389 37 36 2-2 12-36-2Z" fill="#d9ccab" opacity=".8"/>
+<use href="#reed" transform="translate(389 73) scale(.8)"/>
+<use href="#leaf" transform="translate(422 79) scale(.65)"/>
+<path d="m385 99 47-2m-47 8 30 0m-28 9 44-2m-42 9 20-1" stroke="#a7b096"/>
+<path d="m354 167 101-4 3 20-105 3Z" fill="#b6ae91" stroke="#8d8a72"/>
+<g stroke="#7d8874" stroke-width="1.3"><path d="M368 179v15m21-15v15m23-15v15m23-15v15"/><circle cx="369" cy="198" r="5"/><path d="m369 203 1 13h7m-7-4h5"/><circle cx="413" cy="198" r="5"/><path d="m413 203 0 13h8m-8-4h5"/></g>
+<path d="M41 47v28" stroke="#6f7b66"/>
+<path d="M35 78q-2-13 9-13 10 1 8 13m-22 2 24-1-1 47-23 1Z" fill="#e8dcb6" stroke="#74816b" stroke-width="1.5"/>
+<path d="m30 80 4-6 17 0 5 7m-26 45-5 6 35-1-6-5m-11-44 0 43" stroke="#74816b"/>
+<ellipse cx="43" cy="108" rx="6" ry="11" fill="#ead397" stroke="none"/>
+<!-- Foreground ledger: three comparison columns, actual ink marks and a leaf seal. -->
+<path d="m296 280 345-17 19 137H257Z" fill="#c0b397" stroke="#8a8a72" stroke-width="1.7"/>
+<path d="m296 280 345-17 19 137H257Z" fill="url(#grain)"/>
+<path d="m328 281 124-19 159 24-16 98-153-8-139 10Z" fill="#d6c6a5" stroke="#7d8570" stroke-width="2"/>
+<path d="m327 276 120-20 160 23-17 98-149-9-140 12Z" fill="#fff8e6" stroke="#87907a" stroke-width="1.5"/>
+<path d="m447 256-7 111m6-108-4 105" stroke="#b8b49a" stroke-width="1.2"/>
+<path d="m328 287 104-16m-109 32 107-15m-111 31 110-14m-114 30 112-13m-116 29 115-12m-120 28 118-12M460 275l132 16m-135 1 132 15m-135 1 131 15m-134 1 131 14m-134 3 132 13" stroke="#d0d3bd" stroke-width=".9"/>
+<path d="m362 281-16 84m37-88-13 85m37-90-10 86m81-72-12 68m49-64-12 65m49-60-12 64" stroke="#e0d5be" stroke-width=".7"/>
+<g stroke="#788772" stroke-width="1.5"><path d="m334 300 5 3 9-10m-15 25 12-2m-17 17 4 4 10-12m-15 27 5 3 9-9m-19 24 12-3m30-54 6 0m-9 16 8-2m-12 19 8-1m-12 17 7-1"/><path d="m464 298 5 5 9-7m23 8 13 2m25 2 9 0m-88 6 5 5 9-6m24 9 10 2m-50 5 11 1m24 2 6 6 9-6m-56 15 11 1m29 2 12 2m21 0 4 6 11-6"/></g>
+<path d="m394 291 14 11m-13 2 15-16" stroke="#a77e6a" stroke-width="1.7"/>
+<path d="m476 260 7-24 4-1 5 26" fill="#bec7ac" stroke="#829276"/><path d="m479 247 11 2" stroke="#829276"/>
+<path d="m598 349 9-52 5-6 4 8-10 52Z" fill="#b39d79" stroke="#7f806a"/><path d="m607 300 5 1m-11 48 1 10 4-9" stroke="#5d695c"/>
+<path d="m450 366 66 2-3 12-65-2Z" fill="#b9b79b" stroke="#7c866d"/>
+<path d="m468 364 2-14q1-9 11-8 11 2 8 12l-3 12" fill="#9aa88c" stroke="#6c7c62"/>
+<circle cx="569" cy="359" r="17" stroke="#809272" stroke-width="1.4" stroke-dasharray="2 2"/>
+<use href="#leaf" transform="translate(569 360) scale(.9)"/>
+<!-- Tea and a folded welcome blanket: practical warmth. -->
+<path d="m270 325 28-1 4 34-26 2Z" fill="#e7e5ce" stroke="#849076" stroke-width="1.5"/><path d="M298 329q22-6 16 15-3 9-13 7" stroke="#849076" stroke-width="3"/>
+<ellipse cx="283" cy="325" rx="14" ry="4" fill="#ac9b7b" stroke="#849076"/>
+<path d="M278 315q-7-8 1-14m10 11q8-7 0-14" stroke="#a5ae96" stroke-width="1.3"/>
+<path d="m61 357 87-19 106 23-84 37Z" fill="#b9c6ae" stroke="#819276" stroke-width="1.4"/><path d="m73 357 96 29 71-23m-144-4 34-10m-20 17 34-11m-17 16 35-12m-17 18 36-14" stroke="#dce1c9" stroke-width="2"/>
+<path d="m65 361 98 31 6 6-108-35Z" fill="url(#hatch)"/>
+<path d="M0 0h660v400H0Z" filter="url(#texture)" opacity=".4"/>
+<path d="M7 7h647v386H7Z" stroke="#64775d" opacity=".2"/>
+</svg>

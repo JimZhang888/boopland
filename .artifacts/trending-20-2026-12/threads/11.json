@@ -1,0 +1,14 @@
+{
+  "number": 11,
+  "slug": "night-guestbook",
+  "title": "夜访登记簿",
+  "category": "解谜",
+  "minutes": "20–40",
+  "inspiration": "No, I'm not a Human",
+  "source": "https://store.steampowered.com/app/3180070/",
+  "brief": "原创夜间避雨驿站，10 夜/至少 40 种访客组合；核对身份、观察可见特征、询问与查证，分配有限检查行动和床位资源，收留/请离影响后续。所有判断都有可验证线索和复盘，温和神秘氛围。",
+  "difference": "以访客查证和跨夜资源取舍为核心，非纯对话随机猜测；不照搬原作人物、剧情或暴力内容。",
+  "tests": "线索与隐藏身份一致、每访客可推理、检查预算、重复接待幂等、夜间结算/多结局、存档续玩",
+  "threadId": "01a23214-4bc7-7602-98ea-480a5fb69c2a",
+  "hostId": "local"
+}

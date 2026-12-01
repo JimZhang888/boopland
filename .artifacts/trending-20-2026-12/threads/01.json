@@ -1,0 +1,14 @@
+{
+  "number": 1,
+  "slug": "ink-poker",
+  "title": "墨牌工坊",
+  "category": "策略",
+  "minutes": "20–45",
+  "inspiration": "Balatro",
+  "source": "https://store.steampowered.com/app/2379780/",
+  "brief": "扑克牌型计分、有限出牌和弃牌、原创新的被动印章协同、牌组改造、商店、8 个阶段各 3 场计分挑战。计分预览必须与实算一致，包含至少 20 种有可解释顺序的印章效果、升级牌型和种子存档。",
+  "difference": "与接龙/五骰不同，重点是持续改变牌组和加乘连锁，不涉及真钱。",
+  "tests": "牌型枚举与 A 高低顺子、加乘顺序、卡牌唯一/数量守恒、商店扣费、阶段胜负、存档 RNG 一致性",
+  "threadId": "01a23213-f76d-7aa0-9055-6a24e55020e9",
+  "hostId": "local"
+}

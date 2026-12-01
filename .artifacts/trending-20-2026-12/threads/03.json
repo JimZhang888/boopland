@@ -1,0 +1,14 @@
+{
+  "number": 3,
+  "slug": "backpack-frontier",
+  "title": "背包远征",
+  "category": "策略",
+  "minutes": "20–40",
+  "inspiration": "Backpack Battles",
+  "source": "https://store.steampowered.com/app/2427700/",
+  "brief": "可旋转多格装备的背包网格、邻接星格加成、耐力预算、武器冷却、合成、购买出售/刷新锁定、16 轮商店与离线电脑自动战斗。至少 24 件有明确差异的物品及 6 组合成。战报应能解释摆放影响。",
+  "difference": "摆放必须真实改变战斗结果；不是单纯行李箱装满。对手完全本地生成。",
+  "tests": "占格越界与重叠、旋转/邻接、物品守恒与交易、合成幂等、战斗终止/平局、存档恢复",
+  "threadId": "01a23214-2040-7ca0-aee2-362eaa03e36e",
+  "hostId": "local"
+}

@@ -1,0 +1,43 @@
+{
+  "scope": "Independent standard-deck rank enumeration; does not claim to validate campaign balance or UI.",
+  "slug": "ink-poker",
+  "revision": "c48a05cdc8fe",
+  "engineHash": "1fde0ea90ebdecfe98ae7d0321454121ac0b9430034a8b31d052fca882dbe7f6",
+  "visited": 2598960,
+  "counts": {
+    "high": 1302540,
+    "pair": 1098240,
+    "two-pair": 123552,
+    "trips": 54912,
+    "straight": 10200,
+    "flush": 5108,
+    "full-house": 3744,
+    "quads": 624,
+    "straight-flush": 40
+  },
+  "edges": [
+    {
+      "name": "ace-low straight",
+      "expected": "straight",
+      "actual": "straight"
+    },
+    {
+      "name": "ace-high straight",
+      "expected": "straight",
+      "actual": "straight"
+    },
+    {
+      "name": "no wraparound straight",
+      "expected": "high",
+      "actual": "high"
+    },
+    {
+      "name": "four suited cards are not a flush",
+      "expected": "high",
+      "actual": "high"
+    }
+  ],
+  "mismatch": null,
+  "sourceUnchanged": true,
+  "passed": true
+}

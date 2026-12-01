@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e7e9dc">
+  <title>Ink &amp; Cards</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↖</span><span class="back-text" data-i18n="common.back"></span></a>
+      <h1 data-i18n="ink.title"></h1>
+      <button id="book" class="icon-button" data-i18n-label="ink.collection" title=""><span aria-hidden="true">▤</span></button>
+      <button id="guide" class="icon-button" data-i18n-label="ink.guide"><span aria-hidden="true">?</span></button>
+      <button id="new" class="icon-button" data-i18n-label="ink.newRun"><span aria-hidden="true">↻</span></button>
+    </header>
+    <section class="workshop" aria-label="">
+      <aside class="dashboard">
+        <div class="chapter"><span id="chapter"></span><span id="round"></span></div>
+        <div class="route" id="route" aria-hidden="true"></div>
+        <div class="scoreboard">
+          <div><small data-i18n="ink.score"></small><strong id="score">0</strong></div>
+          <div><small data-i18n="ink.target"></small><strong id="target">300</strong></div>
+        </div>
+        <div class="progress"><div id="progress"></div></div>
+        <div class="resources">
+          <div><span aria-hidden="true">▣</span> <b id="hands"></b><small data-i18n="ink.hands"></small></div>
+          <div><span aria-hidden="true">↺</span> <b id="discards"></b><small data-i18n="ink.discards"></small></div>
+          <div><span aria-hidden="true">◉</span> <b id="money"></b><small data-i18n="ink.coins"></small></div>
+        </div>
+        <div class="seed-tag" id="seedTag"></div>
+      </aside>
+      <section id="stampbar" class="stampbar" data-i18n-label="ink.stampsTitle"></section>
+      <section class="arena">
+        <div class="ink-doodle" aria-hidden="true"><svg viewBox="0 0 170 115"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M18 92q64-7 140 0M32 91l7-16h80l7 16M50 74v-9q26-10 53 0v9M65 63l3-26q-9-10-4-20 14-14 29 0 6 11-5 21l4 25" stroke-width="2"/><path d="m46 79 65 1m-40-60q7-6 15 0M22 64l-6-7m12-3-2-8m97 13 7-7m-4 16 10-2M35 102l84 1"/><path d="m133 90 7-27 14 3-7 27zM140 63l5-14 9 3-1 13M145 49l7-15 2 18" fill="#c0cbb6"/></g></svg></div>
+        <div class="challenge-tag" id="challengeTag"></div>
+        <div class="preview" id="preview" aria-live="polite">
+          <div id="handType"></div><div class="equation"><b id="chips">—</b><span>×</span><b id="mult">—</b><span>=</span><strong id="forecast">0</strong></div>
+          <button id="details" class="text-button" data-i18n="ink.details"></button>
+        </div>
+        <div id="message" class="message" role="status"></div>
+        <div class="deck-counter"><span class="deck-drawing" aria-hidden="true">♧</span><span id="deckCount"></span></div>
+      </section>
+      <section id="hand" class="hand" data-i18n-label="ink.hand"></section>
+      <div class="actions">
+        <button id="discard" data-i18n="ink.discard"></button>
+        <button id="play" class="primary" data-i18n="ink.play"></button>
+        <button id="sort" data-i18n="ink.sort"></button>
+      </div>
+    </section>
+  </main>
+  <div id="overlay" class="overlay" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header><h2 id="modalTitle"></h2><button id="modalClose" class="icon-button" data-i18n-label="ink.close">×</button></header>
+      <div id="modalBody" class="modal-body"></div>
+      <footer id="modalFooter"></footer>
+    </section>
+  </div>
+  <script src="../../i18n.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "number": 20,
+  "slug": "seat-harmony",
+  "title": "邻座小心愿",
+  "category": "益智",
+  "minutes": "20–35",
+  "inspiration": "Is This Seat Taken?",
+  "source": "https://store.steampowered.com/app/3035120/",
+  "brief": "给偏好不同的人安排座位：邻座/距离、窗边/过道、噪声/气味、朋友同桌等可视约束；4 个场景至少 32 个原创递进关卡，拖放和点选移动、撤销、分级提示、星级及存档。清楚指出不满意原因。",
+  "difference": "区别六间旅馆订单分配，以多人物座位图的空间关系与约束推理为核心。",
+  "tests": "所有关卡用独立求解器验证可解、约束与视觉判定一致、座位唯一/交换/撤销、提示合法、进度恢复",
+  "threadId": "01a23214-8320-78d1-b067-688359885e66",
+  "hostId": "local"
+}

@@ -1,0 +1,38 @@
+{
+  "title": "夜班回收队",
+  "description": "轻推满载珍物的小车，穿过五座夜间旧仓；保住易碎价值，完成配额，升级工具平安归来。",
+  "path": "./games/salvage-shift/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "cover": "./games/salvage-shift/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Salvage Shift",
+      "description": "Guide a loaded handcart through five night locations. Protect fragile treasures, meet delivery quotas and improve your tools."
+    },
+    "ja": {
+      "title": "夜の回収便",
+      "description": "五つの夜の建物で手押し車を押そう。こわれものを守り、回収ノルマを満たして道具を強化。"
+    },
+    "ko": {
+      "title": "밤의 회수대",
+      "description": "다섯 야간 장소에서 손수레를 끌고, 깨지기 쉬운 보물을 지키며 회수 할당량과 도구 강화를 완성하세요."
+    },
+    "fr": {
+      "title": "La tournée de nuit",
+      "description": "Guidez un chariot dans cinq lieux nocturnes. Préservez les trésors fragiles, livrez votre quota et améliorez vos outils."
+    },
+    "de": {
+      "title": "Die Nachtschicht-Sammler",
+      "description": "Führe deinen Handwagen durch fünf nächtliche Orte. Schütze zerbrechliche Schätze, erreiche Lieferziele und verbessere deine Werkzeuge."
+    },
+    "es": {
+      "title": "La cuadrilla nocturna",
+      "description": "Guía un carrito por cinco lugares nocturnos. Protege tesoros frágiles, cumple cuotas de entrega y mejora tus herramientas."
+    },
+    "pt-BR": {
+      "title": "A equipe da madrugada",
+      "description": "Guie um carrinho por cinco locais noturnos. Proteja tesouros frágeis, cumpra metas de entrega e melhore suas ferramentas."
+    }
+  }
+}

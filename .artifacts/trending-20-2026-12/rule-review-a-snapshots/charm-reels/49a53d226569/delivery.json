@@ -1,0 +1,25 @@
+{
+  "slug": "charm-reels",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/charm-reels/engine.test.cjs games/charm-reels/browser.test.cjs",
+    "passed": 22,
+    "failed": 0,
+    "engineTests": 17,
+    "browserTests": 5,
+    "fullRunSimulation": {"seeds": 24, "wins": 24, "chaptersPerRun": 12},
+    "realBrowserFullRun": true
+  },
+  "browserVerified": true,
+  "browser": "Installed Google Chrome via existing Playwright; file:// and local static HTTP",
+  "viewports": ["320x568", "568x320", "390x844", "768x1024", "1024x768", "1280x720"],
+  "layoutLanguages": ["zh-CN", "de"],
+  "localizedSmokeTests": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "knownIssues": [
+    "验证采用桌面 Chrome 的视口与触摸环境模拟，未在真实手机硬件或 Safari、Firefox 中实测。",
+    "20–35 分钟为完整流程设计目标，尚未做真人计时测量。"
+  ],
+  "summary": "已完成原创纸质机械奇匣：12 段递进配额、20 种纸符、18 件饰物、有限转动与保留重转、概率池增删、工坊、可复现种子、顺序触发账本、完整胜负与重开、校验存档及八语界面。原创 cover.svg、catalog-entry.json 和 README.md 已就绪。仅修改 games/charm-reels/，未改公共清单、未提交或部署。"
+}

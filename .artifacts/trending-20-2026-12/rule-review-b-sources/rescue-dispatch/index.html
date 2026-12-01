@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="dispatch">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dce5d8">
+  <title>Block Dispatch</title>
+  <link rel="icon" href="cover.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+  <script src="../../i18n.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="strings.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="back" href="../../games.html" data-i18n="common.back"></a>
+    <h1 data-i18n="dispatch.title"></h1>
+    <button id="help" class="icon-button" data-i18n-label="dispatch.help">?</button>
+    <button id="restart" class="icon-button" data-i18n-label="dispatch.newGame">↻</button>
+  </header>
+  <section class="statusbar" aria-live="polite">
+    <b id="day"></b><span id="clock"></span><span id="trust"></span><span id="funds"></span>
+  </section>
+  <nav class="tabs" data-i18n-label="dispatch.navigation">
+    <button data-tab="dispatch" class="selected" data-i18n="dispatch.desk" aria-pressed="true"></button>
+    <button data-tab="team" data-i18n="dispatch.team" aria-pressed="false"></button>
+    <button data-tab="journal" data-i18n="dispatch.journal" aria-pressed="false"></button>
+  </nav>
+  <section id="dispatch-view" class="view dispatch-view">
+    <div class="map-panel">
+      <div class="day-note"><b id="day-name"></b><span id="day-effect"></span></div>
+      <div class="map" id="map">
+        <img src="neighborhood.svg" alt="" draggable="false">
+        <svg id="routes" viewBox="0 0 660 400" aria-hidden="true"></svg>
+        <div id="pins"></div>
+      </div>
+      <div class="map-legend"><span data-i18n="dispatch.mapHint"></span><span id="progress"></span></div>
+    </div>
+    <div class="dispatch-paper">
+      <div class="mission-heading"><button id="prev" class="icon-button" data-i18n-label="dispatch.previous">‹</button><div id="mission-info" role="button" tabindex="0"><small id="task-number"></small><h2 id="mission-name"></h2></div><button id="next" class="icon-button" data-i18n-label="dispatch.next">›</button></div>
+      <div class="mission-meta"><p id="mission-window"></p><p id="mission-work"></p></div>
+      <div id="requirements" class="requirements"></div>
+      <div id="crew" class="crew"></div>
+      <div class="forecast" id="forecast" aria-live="polite"></div>
+      <button id="details" class="text-button" data-i18n="dispatch.details"></button>
+    </div>
+  </section>
+  <section id="team-view" class="view scroll-view" hidden><div id="base-upgrades" class="base-upgrades"></div><div id="team-cards" class="team-cards"></div></section>
+  <section id="journal-view" class="view scroll-view" hidden><div id="journal-content"></div></section>
+  <footer class="controls"><div id="notice" role="status"></div><div class="control-row"><button id="dispatch" class="primary" data-i18n="dispatch.send"></button><button id="advance" class="secondary"></button></div></footer>
+</main>
+<div id="overlay" class="overlay" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <header><h2 id="modal-title"></h2><button id="modal-close" class="icon-button" data-i18n-label="dispatch.close">×</button></header>
+    <div id="modal-content" class="modal-content"></div>
+    <footer><a href="../../games.html" data-i18n="common.back"></a><div id="modal-actions"></div></footer>
+  </section>
+</div>
+</body>
+</html>

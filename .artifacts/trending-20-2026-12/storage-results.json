@@ -1,0 +1,1391 @@
+{
+  "startedAt": "2026-12-01T15:07:48.016Z",
+  "games": [
+    {
+      "slug": "corridor-anomalies",
+      "sourceFingerprint": "84aa0645f7f02468fa7193845ad4c783288fb909a3621128f1b147d4ea290023",
+      "keys": [
+        "boopland-corridor-anomalies-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "异样回廊 · Boopland",
+            "text": 396,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "异样回廊 · Boopland",
+            "text": 396,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "异样回廊 · Boopland",
+            "text": 396,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "异样回廊 · Boopland",
+            "text": 396,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "异样回廊 · Boopland",
+            "text": 396,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "seat-harmony",
+      "sourceFingerprint": "56f510bcc336517b585f3611fe4c2b23ad2784ed66a336d377a0253dda5f7b61",
+      "keys": [
+        "boopland-seat-harmony-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "邻座小心愿",
+            "text": 157,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "邻座小心愿",
+            "text": 157,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "邻座小心愿",
+            "text": 157,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "邻座小心愿",
+            "text": 157,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "邻座小心愿",
+            "text": 157,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "sourceFingerprint": "34d1cc2537512ac4b0b545ccc22674c22f956fd7511f7d34d91447a5cbd6c22c",
+      "keys": [
+        "boopland-deep-dig-notebook-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "地底手记",
+            "text": 472,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1138,
+                "h": 438
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "地底手记",
+            "text": 472,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1138,
+                "h": 438
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "地底手记",
+            "text": 472,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1138,
+                "h": 438
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "地底手记",
+            "text": 472,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1138,
+                "h": 438
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "地底手记",
+            "text": 472,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1138,
+                "h": 438
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "ricochet-delvers",
+      "sourceFingerprint": "f550383817c3f38c858df90f852a4841545117b5058ffb12155216e2a7ad2784",
+      "keys": [
+        "boopland-ricochet-delvers-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "弹球小堡",
+            "text": 555,
+            "back": true,
+            "canvases": [
+              {
+                "w": 595,
+                "h": 476
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "弹球小堡",
+            "text": 555,
+            "back": true,
+            "canvases": [
+              {
+                "w": 595,
+                "h": 476
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "弹球小堡",
+            "text": 555,
+            "back": true,
+            "canvases": [
+              {
+                "w": 595,
+                "h": 476
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "弹球小堡",
+            "text": 555,
+            "back": true,
+            "canvases": [
+              {
+                "w": 595,
+                "h": 476
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "弹球小堡",
+            "text": 555,
+            "back": true,
+            "canvases": [
+              {
+                "w": 595,
+                "h": 476
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "relic-cabinet",
+      "sourceFingerprint": "e175dcec803b87350d2ae4f7847b2b89408d597d761cae7dc164b1514ffbc17b",
+      "keys": [
+        "boopland-relic-cabinet-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "奇物鉴定室",
+            "text": 543,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "奇物鉴定室",
+            "text": 543,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "奇物鉴定室",
+            "text": 543,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "奇物鉴定室",
+            "text": 543,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "奇物鉴定室",
+            "text": 543,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "rescue-dispatch",
+      "sourceFingerprint": "5103c12b5af21743b844d3b2c935fe8890210ffa5b3be57aec2295835ca0edf2",
+      "keys": [
+        "boopland-rescue-dispatch-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "街区调度局",
+            "text": 274,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "街区调度局",
+            "text": 274,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "街区调度局",
+            "text": 274,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "街区调度局",
+            "text": 274,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "街区调度局",
+            "text": 274,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "paper-blast-path",
+      "sourceFingerprint": "f693f50a3fc86e91f6f178e92dac4cec85edc7c1c5dc21d39eeadf92334c5638",
+      "keys": [
+        "boopland-paper-blast-path-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "爆米花小径",
+            "text": 457,
+            "back": true,
+            "canvases": [
+              {
+                "w": 755,
+                "h": 472
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "爆米花小径",
+            "text": 457,
+            "back": true,
+            "canvases": [
+              {
+                "w": 755,
+                "h": 472
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "爆米花小径",
+            "text": 457,
+            "back": true,
+            "canvases": [
+              {
+                "w": 755,
+                "h": 472
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "爆米花小径",
+            "text": 457,
+            "back": true,
+            "canvases": [
+              {
+                "w": 755,
+                "h": 472
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "爆米花小径",
+            "text": 457,
+            "back": true,
+            "canvases": [
+              {
+                "w": 755,
+                "h": 472
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "card-shop-notebook",
+      "sourceFingerprint": "885ec54c48f29cec5fdd35e1464be1b5f162a9c177fa41bae93d7f9e8d8e088e",
+      "keys": [
+        "boopland-card-shop-notebook-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "街角卡牌店",
+            "text": 845,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "街角卡牌店",
+            "text": 846,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "街角卡牌店",
+            "text": 845,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "街角卡牌店",
+            "text": 846,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "街角卡牌店",
+            "text": 846,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "charm-reels",
+      "sourceFingerprint": "9b59688aec5cca877bc90852b6de573b4526a81e658a96c12b6f2b8682d7452f",
+      "keys": [
+        "boopland-charm-reels-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "符号奇匣 · Boopland",
+            "text": 381,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "符号奇匣 · Boopland",
+            "text": 381,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "符号奇匣 · Boopland",
+            "text": 381,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "符号奇匣 · Boopland",
+            "text": 381,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "符号奇匣 · Boopland",
+            "text": 381,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "peg-expedition",
+      "sourceFingerprint": "199203f51ab512b5e5910b6934c7bc3afcfef48c629fc9e48ee45fc66edbca13",
+      "keys": [
+        "boopland-peg-expedition-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 484,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "salvage-shift",
+      "sourceFingerprint": "711c225b70d4a5ff6c5073bab2831c3bab738cce31f5de1c8570f2e2937f3984",
+      "keys": [
+        "boopland-salvage-shift-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "backpack-frontier",
+      "sourceFingerprint": "02fdb3a0627314424416495ea50d846bdfcbc9ab91d0e0cc6f14c75563cbb542",
+      "keys": [
+        "boopland-backpack-frontier-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "背包远征 · Boopland",
+            "text": 672,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "背包远征 · Boopland",
+            "text": 672,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "背包远征 · Boopland",
+            "text": 672,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "背包远征 · Boopland",
+            "text": 672,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "背包远征 · Boopland",
+            "text": 672,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "ink-poker",
+      "sourceFingerprint": "8a96264fccacb1d6ceafb3d8f0bbcc949d5872bd126b0c009bafef7d02004105",
+      "keys": [
+        "boopland-ink-poker-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "墨牌工坊",
+            "text": 716,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "墨牌工坊",
+            "text": 716,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "墨牌工坊",
+            "text": 716,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "墨牌工坊",
+            "text": 716,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "墨牌工坊",
+            "text": 716,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "paper-spire",
+      "sourceFingerprint": "f3363a172dc53d75513f5ebb69b4b5becd44f10950aafa7055490420dae870ac",
+      "keys": [
+        "boopland-paper-spire-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "纸塔牌途",
+            "text": 593,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "纸塔牌途",
+            "text": 593,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "纸塔牌途",
+            "text": 593,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "纸塔牌途",
+            "text": 593,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "纸塔牌途",
+            "text": 593,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "summit-journal",
+      "sourceFingerprint": "46b0babba6eb977c39b9c0be95276b93aaf929dc1628d62347469a109f2f58a1",
+      "keys": [
+        "boopland-summit-journal-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "攀峰手记",
+            "text": 662,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1004,
+                "h": 511
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "攀峰手记",
+            "text": 662,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1004,
+                "h": 511
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "攀峰手记",
+            "text": 662,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1004,
+                "h": 511
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "攀峰手记",
+            "text": 662,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1004,
+                "h": 511
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "攀峰手记",
+            "text": 662,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1004,
+                "h": 511
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "room-drafts",
+      "sourceFingerprint": "e223278716d9f3705c8afb8631d578b09bca7ccc40e356078d1dcbb59f0659db",
+      "keys": [
+        "boopland-room-drafts-run-v1",
+        "boopland-room-drafts-notes-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "移门庄园",
+            "text": 550,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "移门庄园",
+            "text": 550,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "移门庄园",
+            "text": 550,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "移门庄园",
+            "text": 549,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "移门庄园",
+            "text": 548,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "night-guestbook",
+      "sourceFingerprint": "f2fd711452631ee90ac0bc3a3cd2b6cd56d94f0568a0fc28adedb63074df444e",
+      "keys": [
+        "boopland-night-guestbook-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "夜访登记簿",
+            "text": 321,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "夜访登记簿",
+            "text": 321,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "夜访登记簿",
+            "text": 321,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "夜访登记簿",
+            "text": 321,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "夜访登记簿",
+            "text": 321,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "stack-village",
+      "sourceFingerprint": "1ec29513579bea0df47f41e8e81035aa0e3a4881ea8413f51704475db68b08c7",
+      "keys": [
+        "boopland-stack-village-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "卡片聚落",
+            "text": 524,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "卡片聚落",
+            "text": 524,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "卡片聚落",
+            "text": 524,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "卡片聚落",
+            "text": 524,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "卡片聚落",
+            "text": 524,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "sky-traffic",
+      "sourceFingerprint": "a0d0a9087127edbbdf44cf8b88e854d8bcaebe9bc38d17e3fafeebde6d504ad2",
+      "keys": [
+        "boopland-sky-traffic-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "云港指挥台 · Boopland",
+            "text": 792,
+            "back": true,
+            "canvases": [
+              {
+                "w": 649,
+                "h": 505
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "云港指挥台 · Boopland",
+            "text": 792,
+            "back": true,
+            "canvases": [
+              {
+                "w": 649,
+                "h": 505
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "云港指挥台 · Boopland",
+            "text": 792,
+            "back": true,
+            "canvases": [
+              {
+                "w": 649,
+                "h": 505
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "云港指挥台 · Boopland",
+            "text": 792,
+            "back": true,
+            "canvases": [
+              {
+                "w": 649,
+                "h": 505
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "云港指挥台 · Boopland",
+            "text": 792,
+            "back": true,
+            "canvases": [
+              {
+                "w": 649,
+                "h": 505
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "sourceFingerprint": "3b4894cec7f57bd1ae7416ae48b55b7e14beb225b51f15e478242a74aa376745",
+      "keys": [
+        "boopland-paper-beast-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "纸兽家谱",
+            "text": 722,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "纸兽家谱",
+            "text": 722,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "纸兽家谱",
+            "text": 722,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "纸兽家谱",
+            "text": 722,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "纸兽家谱",
+            "text": 722,
+            "back": true,
+            "canvases": [],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "unverified": [],
+  "limitations": [
+    "Corruption recovery smoke checks identify crashes and unusable entry screens; rule-level state validation is covered by the game suites and independent reviews."
+  ],
+  "pending": [
+    "salvage-shift"
+  ],
+  "status": "partial",
+  "finishedAt": "2026-12-01T15:29:18.030Z"
+}

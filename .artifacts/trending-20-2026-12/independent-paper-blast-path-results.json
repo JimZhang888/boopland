@@ -1,0 +1,351 @@
+{
+  "slug": "paper-blast-path",
+  "framework": "independent physics/progress assertions around public fixed-step input replay",
+  "source": {
+    "capturedAt": "2026-12-01T15:11:55.275Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\paper-blast-path",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\paper-blast-path",
+    "sha256": {
+      "browser.test.cjs": "f27f4feae4293ec219438f6d19e81ef214ac90afe73a9abff96fc95cd115cb43",
+      "catalog-entry.json": "21b38e66c0a4967c704b415c236dca36aee2f42772bafde835e984a5f9a2702c",
+      "delivery.json": "7acf2f3a3a2efe793c8fd8cf3ec4875b5ade810c400f9a0cd9fe2dd77d6fc5b2",
+      "engine.js": "96ee591291f234422f7ea25fff498035117b69faaf17f63bdb811d49d496cbc8",
+      "engine.test.cjs": "90fd97a361dd342285a75eca2a7ba172dbd9b9bfb28a0da4b3dda1378b97bd5e",
+      "game.js": "6c02b3a37019f8fc6e357a3e7eddb249085b21c82ee7158dacb32af631e8a389",
+      "index.html": "f4751fa2c68b519efbd6b69d005516131e3a6d3b2fc254a8146c579f8308f605",
+      "locales.js": "232154debbb9a4719c827400fb1fe56da46bee402cb828703c5bcd5f055c888b",
+      "README.md": "e11b66c11111f6c7caa0021735e8d1bfbf00d0df5933a5cafc87a81d2915079a",
+      "replay.cjs": "5627b734934e25c29c9a48a3252b440f68f144bf5598c87ac2e4f869253ff31b"
+    }
+  },
+  "checks": 186454,
+  "runs": [
+    {
+      "seed": 4319,
+      "collectStamp": false,
+      "rooms": [
+        {
+          "room": 0,
+          "frames": 693,
+          "deaths": 0,
+          "stamps": 0
+        },
+        {
+          "room": 1,
+          "frames": 686,
+          "deaths": 0,
+          "stamps": 1
+        },
+        {
+          "room": 2,
+          "frames": 674,
+          "deaths": 0,
+          "stamps": 1
+        },
+        {
+          "room": 3,
+          "frames": 817,
+          "deaths": 0,
+          "stamps": 2
+        },
+        {
+          "room": 4,
+          "frames": 738,
+          "deaths": 0,
+          "stamps": 2
+        },
+        {
+          "room": 5,
+          "frames": 681,
+          "deaths": 0,
+          "stamps": 3
+        },
+        {
+          "room": 6,
+          "frames": 475,
+          "deaths": 0,
+          "stamps": 3
+        },
+        {
+          "room": 7,
+          "frames": 459,
+          "deaths": 0,
+          "stamps": 3
+        },
+        {
+          "room": 8,
+          "frames": 617,
+          "deaths": 0,
+          "stamps": 3
+        },
+        {
+          "room": 9,
+          "frames": 781,
+          "deaths": 0,
+          "stamps": 4
+        },
+        {
+          "room": 10,
+          "frames": 648,
+          "deaths": 0,
+          "stamps": 5
+        },
+        {
+          "room": 11,
+          "frames": 434,
+          "deaths": 0,
+          "stamps": 5
+        },
+        {
+          "room": 12,
+          "frames": 684,
+          "deaths": 0,
+          "stamps": 5
+        },
+        {
+          "room": 13,
+          "frames": 682,
+          "deaths": 0,
+          "stamps": 6
+        },
+        {
+          "room": 14,
+          "frames": 680,
+          "deaths": 0,
+          "stamps": 6
+        },
+        {
+          "room": 15,
+          "frames": 740,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 16,
+          "frames": 875,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 17,
+          "frames": 750,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 18,
+          "frames": 736,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 19,
+          "frames": 776,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 20,
+          "frames": 714,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 21,
+          "frames": 735,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 22,
+          "frames": 777,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 23,
+          "frames": 839,
+          "deaths": 0,
+          "stamps": 7
+        }
+      ],
+      "final": {
+        "won": true,
+        "frames": 16691,
+        "deaths": 0,
+        "blasts": 83,
+        "seals": 74,
+        "total": 74,
+        "stamps": 7,
+        "cleared": 24
+      }
+    },
+    {
+      "seed": 4319,
+      "collectStamp": true,
+      "rooms": [
+        {
+          "room": 0,
+          "frames": 923,
+          "deaths": 0,
+          "stamps": 1
+        },
+        {
+          "room": 1,
+          "frames": 686,
+          "deaths": 0,
+          "stamps": 2
+        },
+        {
+          "room": 2,
+          "frames": 905,
+          "deaths": 0,
+          "stamps": 3
+        },
+        {
+          "room": 3,
+          "frames": 817,
+          "deaths": 0,
+          "stamps": 4
+        },
+        {
+          "room": 4,
+          "frames": 969,
+          "deaths": 0,
+          "stamps": 5
+        },
+        {
+          "room": 5,
+          "frames": 681,
+          "deaths": 0,
+          "stamps": 6
+        },
+        {
+          "room": 6,
+          "frames": 708,
+          "deaths": 0,
+          "stamps": 7
+        },
+        {
+          "room": 7,
+          "frames": 690,
+          "deaths": 0,
+          "stamps": 8
+        },
+        {
+          "room": 8,
+          "frames": 849,
+          "deaths": 0,
+          "stamps": 9
+        },
+        {
+          "room": 9,
+          "frames": 781,
+          "deaths": 0,
+          "stamps": 10
+        },
+        {
+          "room": 10,
+          "frames": 648,
+          "deaths": 0,
+          "stamps": 11
+        },
+        {
+          "room": 11,
+          "frames": 665,
+          "deaths": 0,
+          "stamps": 12
+        },
+        {
+          "room": 12,
+          "frames": 916,
+          "deaths": 0,
+          "stamps": 13
+        },
+        {
+          "room": 13,
+          "frames": 682,
+          "deaths": 0,
+          "stamps": 14
+        },
+        {
+          "room": 14,
+          "frames": 912,
+          "deaths": 0,
+          "stamps": 15
+        },
+        {
+          "room": 15,
+          "frames": 740,
+          "deaths": 0,
+          "stamps": 16
+        },
+        {
+          "room": 16,
+          "frames": 1105,
+          "deaths": 0,
+          "stamps": 17
+        },
+        {
+          "room": 17,
+          "frames": 982,
+          "deaths": 0,
+          "stamps": 18
+        },
+        {
+          "room": 18,
+          "frames": 967,
+          "deaths": 0,
+          "stamps": 19
+        },
+        {
+          "room": 19,
+          "frames": 1006,
+          "deaths": 0,
+          "stamps": 20
+        },
+        {
+          "room": 20,
+          "frames": 891,
+          "deaths": 0,
+          "stamps": 21
+        },
+        {
+          "room": 21,
+          "frames": 926,
+          "deaths": 0,
+          "stamps": 22
+        },
+        {
+          "room": 22,
+          "frames": 1007,
+          "deaths": 0,
+          "stamps": 23
+        },
+        {
+          "room": 23,
+          "frames": 1071,
+          "deaths": 0,
+          "stamps": 24
+        }
+      ],
+      "final": {
+        "won": true,
+        "frames": 20527,
+        "deaths": 0,
+        "blasts": 100,
+        "seals": 74,
+        "total": 74,
+        "stamps": 24,
+        "cleared": 24
+      }
+    }
+  ],
+  "frameChecks": 37218,
+  "claims": [
+    "Both full 24-room input replays use the author-provided authored route and controller. Source inspected: controller writes no positions, progress, inventory or victory; only step inputs. Independent per-frame geometry/progress checks wrap it.",
+    "Full-map/route knowledge is a test witness, not a claim of human difficulty or completion time. Synthetic ray/cone fixtures and UI-equivalent pause flag are reported separately."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

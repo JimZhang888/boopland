@@ -1,0 +1,473 @@
+{
+  "slug": "seat-harmony",
+  "source": {
+    "capturedAt": "2026-12-01T15:08:12.550Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\seat-harmony",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\seat-harmony",
+    "sha256": {
+      "app.js": "aa0671c13e34c98119804d1d8a275a0e397c01bd05ff9efcbef07feae9137d07",
+      "art.js": "fa6d801f00619650af7d9c14847d5f25451d8dc527fe5492e8e0f80bf0a0dc37",
+      "author-levels.cjs": "6874bdff87a7df10d07a1e5a44fd5abc6fee217f1f8b2d29fdcc6e6c699500eb",
+      "browser.test.cjs": "b279ab92c75f8e4e8a1f73a853520239d352f6db633366cccbc8375841af97fa",
+      "catalog-entry.json": "f681f8f1620baf5668d81b5f2128b7b2a822b8f0609950a8e1875d82735ac8f8",
+      "delivery.json": "62a2635e1a2d361e9276ff3768e343cdb6591fce1bd9f518c68c1d1b2b8e9716",
+      "engine.js": "387c5cd58d7b129253ea724451f294155a95199a50ca93b386f32f25ee8b929b",
+      "engine.test.cjs": "08846be22198ea8ab1da5e2130cd74c8de4493be919a7eccca021766aa512f98",
+      "index.html": "bd46bcfd9a307164c412851acb6e1bb3d2aa126b9739317e6b5ae17a1db89ac7",
+      "levels.js": "d9615062030b1cccfb9c8652466a1814253dda00b185fa0e4ff923acbbd30a2d",
+      "locales.js": "74272b0faa64ca56eb3c5636e49abde128eedcb45e85d9c9894505c09b65a026",
+      "README.md": "19380b2b0eb05b60350a39c6be51cc8d5d613b7abec7e89c5c5387e9dd5bf26b",
+      "solver-oracle.cjs": "e878ab402d5bf4bec738b96b872d2a70c9164f20303af45d5f367a6e09a068fd"
+    }
+  },
+  "framework": "independent assertion script",
+  "levels": [
+    {
+      "id": 0,
+      "solutionsAtLeast": 2,
+      "nodes": 5,
+      "witness": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "solutionsAtLeast": 2,
+      "nodes": 6,
+      "witness": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "solutionsAtLeast": 2,
+      "nodes": 9,
+      "witness": [
+        1,
+        3,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "solutionsAtLeast": 2,
+      "nodes": 7,
+      "witness": [
+        1,
+        4,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "id": 4,
+      "solutionsAtLeast": 2,
+      "nodes": 12,
+      "witness": [
+        6,
+        3,
+        1,
+        5,
+        0,
+        2
+      ]
+    },
+    {
+      "id": 5,
+      "solutionsAtLeast": 2,
+      "nodes": 13,
+      "witness": [
+        1,
+        4,
+        0,
+        5,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 6,
+      "solutionsAtLeast": 2,
+      "nodes": 120,
+      "witness": [
+        0,
+        4,
+        6,
+        3,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "id": 7,
+      "solutionsAtLeast": 2,
+      "nodes": 245,
+      "witness": [
+        7,
+        0,
+        1,
+        6,
+        4,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": 8,
+      "solutionsAtLeast": 2,
+      "nodes": 7,
+      "witness": [
+        0,
+        4,
+        3,
+        1,
+        5
+      ]
+    },
+    {
+      "id": 9,
+      "solutionsAtLeast": 2,
+      "nodes": 8,
+      "witness": [
+        2,
+        0,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "id": 10,
+      "solutionsAtLeast": 2,
+      "nodes": 10,
+      "witness": [
+        3,
+        0,
+        2,
+        7,
+        4,
+        6
+      ]
+    },
+    {
+      "id": 11,
+      "solutionsAtLeast": 2,
+      "nodes": 10,
+      "witness": [
+        1,
+        6,
+        7,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 12,
+      "solutionsAtLeast": 2,
+      "nodes": 14,
+      "witness": [
+        3,
+        2,
+        7,
+        1,
+        4,
+        5,
+        0
+      ]
+    },
+    {
+      "id": 13,
+      "solutionsAtLeast": 2,
+      "nodes": 121,
+      "witness": [
+        3,
+        2,
+        7,
+        0,
+        5,
+        1,
+        6
+      ]
+    },
+    {
+      "id": 14,
+      "solutionsAtLeast": 2,
+      "nodes": 92,
+      "witness": [
+        6,
+        1,
+        5,
+        0,
+        2,
+        3,
+        4,
+        7
+      ]
+    },
+    {
+      "id": 15,
+      "solutionsAtLeast": 2,
+      "nodes": 13,
+      "witness": [
+        4,
+        0,
+        6,
+        3,
+        1,
+        5,
+        7,
+        2
+      ]
+    },
+    {
+      "id": 16,
+      "solutionsAtLeast": 2,
+      "nodes": 36,
+      "witness": [
+        3,
+        2,
+        0,
+        5,
+        7,
+        6
+      ]
+    },
+    {
+      "id": 17,
+      "solutionsAtLeast": 2,
+      "nodes": 22,
+      "witness": [
+        5,
+        3,
+        6,
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "id": 18,
+      "solutionsAtLeast": 2,
+      "nodes": 126,
+      "witness": [
+        7,
+        2,
+        1,
+        5,
+        4,
+        3,
+        6
+      ]
+    },
+    {
+      "id": 19,
+      "solutionsAtLeast": 2,
+      "nodes": 96,
+      "witness": [
+        3,
+        1,
+        0,
+        4,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "id": 20,
+      "solutionsAtLeast": 2,
+      "nodes": 124,
+      "witness": [
+        5,
+        1,
+        2,
+        0,
+        4,
+        3,
+        7,
+        6
+      ]
+    },
+    {
+      "id": 21,
+      "solutionsAtLeast": 2,
+      "nodes": 22,
+      "witness": [
+        1,
+        7,
+        2,
+        3,
+        6,
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "id": 22,
+      "solutionsAtLeast": 2,
+      "nodes": 72,
+      "witness": [
+        5,
+        0,
+        3,
+        2,
+        1,
+        6,
+        7,
+        4
+      ]
+    },
+    {
+      "id": 23,
+      "solutionsAtLeast": 2,
+      "nodes": 69,
+      "witness": [
+        0,
+        4,
+        7,
+        3,
+        5,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "id": 24,
+      "solutionsAtLeast": 1,
+      "nodes": 16,
+      "witness": [
+        4,
+        2,
+        1,
+        7,
+        5,
+        0,
+        6
+      ]
+    },
+    {
+      "id": 25,
+      "solutionsAtLeast": 1,
+      "nodes": 94,
+      "witness": [
+        5,
+        2,
+        3,
+        6,
+        7,
+        4,
+        1
+      ]
+    },
+    {
+      "id": 26,
+      "solutionsAtLeast": 1,
+      "nodes": 161,
+      "witness": [
+        4,
+        7,
+        1,
+        6,
+        2,
+        3,
+        0,
+        5
+      ]
+    },
+    {
+      "id": 27,
+      "solutionsAtLeast": 1,
+      "nodes": 22,
+      "witness": [
+        5,
+        1,
+        6,
+        7,
+        4,
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "id": 28,
+      "solutionsAtLeast": 1,
+      "nodes": 27,
+      "witness": [
+        0,
+        1,
+        3,
+        7,
+        5,
+        6,
+        2,
+        4
+      ]
+    },
+    {
+      "id": 29,
+      "solutionsAtLeast": 1,
+      "nodes": 43,
+      "witness": [
+        6,
+        0,
+        5,
+        2,
+        1,
+        7,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 30,
+      "solutionsAtLeast": 1,
+      "nodes": 23,
+      "witness": [
+        1,
+        7,
+        4,
+        3,
+        6,
+        2,
+        5,
+        0
+      ]
+    },
+    {
+      "id": 31,
+      "solutionsAtLeast": 1,
+      "nodes": 109,
+      "witness": [
+        5,
+        4,
+        7,
+        6,
+        1,
+        2,
+        0,
+        3
+      ]
+    }
+  ],
+  "checks": 7240,
+  "claims": [
+    "All levels solved independently and completed consecutively through create/move/markWin/openLevel commands. No injected win/score/unlock state was used in the campaign witness.",
+    "Generated partial placement boards are explicitly synthetic rule-comparison fixtures, not complete-run evidence."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

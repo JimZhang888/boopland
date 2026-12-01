@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-12-01T15:12:27.490Z",
+  "passed": 3,
+  "failed": 0,
+  "checks": [
+    "Native modal excludes inert background controls and distinguishes scrollable secondary choices.",
+    "An actually offscreen active main control remains detectable.",
+    "Visible fixed custom overlays exclude covered background controls."
+  ]
+}

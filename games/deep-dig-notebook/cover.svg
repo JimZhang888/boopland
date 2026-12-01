@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="paper" width="31" height="27" patternUnits="userSpaceOnUse"><path d="m3 5 3 1m16 10 4-1M9 24h2" stroke="#716b53" opacity=".1" stroke-width=".7"/><circle cx="24" cy="4" r=".6" fill="#8e876b" opacity=".15"/></pattern>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="m-2 9 11-11m-3 14 8-8" stroke="#806b50" opacity=".13" stroke-width=".8"/></pattern>
+ <g id="ore" stroke="#7d6d58" stroke-width="1.1"><path d="m-13 3 5-12 11-3 9 11-5 12-16-1z" fill="currentColor"/><path d="m-8-9 5 10 10 10M-3 1l15-2m-15 2L3-12" opacity=".6"/><path d="m-5-7 6-2" stroke="#f8efd6" stroke-width="1.5"/></g>
+ <g id="leaf" stroke="#677653" stroke-width="1.5"><path d="M0 17Q-24 9-16-12Q8-19 10-2Q9 13 0 17Z" fill="#aebf8c"/><path d="m0 17-4-25m2 13-9-7m9 11 7-10"/></g>
+ <g id="rock" fill="#c0b695" stroke="#95896d" stroke-width="1"><path d="m0 7 7-11 18-3 13 11-5 9H4z"/><path d="m7-4 8 6 18 11M15 2l10-9"/></g>
+</defs>
+<path d="M0 0h660v400H0z" fill="#f2f0e4"/>
+<!-- A quiet meadow above a cutaway world. -->
+<path d="M0 91Q69 54 123 69T225 60Q268 40 324 64T428 59Q491 31 559 60T660 52V160H0Z" fill="#dde4d0"/>
+<path d="M0 104Q71 80 146 94T270 85Q328 72 389 89T526 78Q601 65 660 83V141H0Z" fill="#c6d2b5"/>
+<circle cx="540" cy="33" r="17" fill="#e5cf9e"/>
+<g stroke="#b1bea3" stroke-width="1"><path d="M26 37h48m-20 5h37m299-14h28m-11 5h39M555 48h44m-14 5h37"/></g>
+<!-- Four strata, with seams that gently slip and fold. -->
+<path d="M0 121Q74 113 160 123T300 119Q391 108 479 121T660 115V190H0Z" fill="#d9c9a8" stroke="#9e9e78" stroke-width="1.6"/>
+<path d="M0 184Q91 170 157 188T298 185Q388 164 475 187T660 177V256H0Z" fill="#e3dcc2" stroke="#b9ad8f"/>
+<path d="M0 249Q67 238 146 254T281 246Q376 229 468 254T660 247V326H0Z" fill="#c4d0c8" stroke="#9aac9f"/>
+<path d="M0 320Q90 305 165 327T306 319Q398 302 488 322T660 315V400H0Z" fill="#d8c29a" stroke="#b5a180"/>
+<path d="M0 121Q74 113 160 123T300 119Q391 108 479 121T660 115V400H0Z" fill="url(#hatch)"/>
+<g stroke="#a68d6b" stroke-width="1.2" opacity=".64"><path d="m33 140 5 19-7 12m5-12 14 2m-4-18 1 9m78-19 9 16-3 15m3-15 16 6m1-18 5 14m231-14-7 15 5 16m-5-16-18 5m139-13 8 13-2 14m0-11 15-9M613 128l-3 16 9 7"/></g>
+<g stroke="#a69e85" stroke-width="1"><path d="m9 218 61-4m-40 7 31-1m65 14 44-3m-13-5 23 1m208-18 55 4m-22 6 28-2m78 12 71-8m-30 15 54-3M13 280l57-7m-27 12 34-6m32 17 53 1m-29-8 25 3m237-17 43 4m86-4 58-5m-39 14 45-7" opacity=".5"/></g>
+<!-- The player's connected, deliberately dug route. -->
+<path d="M278 116v41h-65v35h91v45h-49v45h86v38h-42v57" stroke="#9b8d70" stroke-width="39"/>
+<path d="M278 116v41h-65v35h91v45h-49v45h86v38h-42v57" stroke="#f1e9d6" stroke-width="33"/>
+<path d="M278 119v38h-65v35h91v45h-49v45h86v38h-42v57" stroke="#b79a70" stroke-width="2.2"/>
+<g stroke="#a88d66" stroke-width="1.8"><path d="M272 126h12m-12 9h12m-12 9h12m-77 21h12m-12 9h12m-12 9h12m79 16h12m-12 10h12m-12 10h12m-61 27h12m-12 10h12m-12 10h12m74 28h12m-12 10h12m-12 10h12m-54 25h12m-12 10h12m-12 10h12"/></g>
+<g stroke="#8f8067" stroke-width="1.4"><path d="m197 180 1-36h31m-31 3 7 6m83 69 1-34h31m-31 2 7 6m-59 69v-36h30m-30 3 7 6m62 57v-36h31m-31 3 7 6"/></g>
+<!-- Camp, hand-cranked winch, crates and folded survey map. -->
+<g stroke="#65715a" stroke-width="1.6"><path d="m76 112 46-70 51 71z" fill="#b2c39b"/><path d="m122 42 6 71h45z" fill="#9daf88"/><path d="m95 112 26-47 21 48z" fill="#7f9271"/><path d="M122 42V29m-45 84-13 5m109-5 18 6m-17-6-19-46"/><path d="m127 51 32 51m-21-22 12 19" stroke="#cfdbbc" stroke-width="1"/>
+<path d="m254 119 7-53h34l10 53" fill="none" stroke="#8c785a" stroke-width="5"/><path d="M257 87h42m-37-20 37 47m-41 0 35-46" stroke="#968264" stroke-width="1.2"/>
+<circle cx="278" cy="74" r="10" fill="#c0a57b"/><circle cx="278" cy="74" r="4" fill="#8a785e"/><path d="M278 84v33m9-42 18 1 2 9h8" stroke="#6b725e" stroke-width="2"/>
+<path d="m184 113 1-22 30-2 1 23z" fill="#c4ae85"/><path d="m188 94 22 15m-22 1 22-16m-26 5h31" stroke="#927f60"/>
+</g>
+<g stroke="#80956d" stroke-width="1.2"><path d="m18 117 3-9 2 7 4-6m23 8 4-11m-1 7 6-4m144 13 3-6 2 5m161-10 3-10 3 9 4-4m70 9 3-10 2 6m110-2 2-8 3 7 4-4m63 9 3-7 2 5"/></g>
+<!-- Copper, calcite, azurite and amber seams. -->
+<g color="#bd8868"><use href="#ore" transform="translate(155 162) scale(.75)"/><use href="#ore" transform="translate(176 150) scale(.58)"/><use href="#ore" transform="translate(145 181) scale(.45)"/><use href="#ore" transform="translate(344 155) scale(.8)"/><use href="#ore" transform="translate(363 171) scale(.5)"/></g>
+<g color="#f8f3db"><use href="#ore" transform="translate(180 219) scale(.8)"/><use href="#ore" transform="translate(161 230) scale(.58)"/><use href="#ore" transform="translate(355 222) scale(.65)"/></g>
+<g color="#739ba4"><use href="#ore" transform="translate(191 280) scale(.85)"/><use href="#ore" transform="translate(213 298) scale(.65)"/><use href="#ore" transform="translate(177 303) scale(.5)"/><use href="#ore" transform="translate(389 274) scale(.9)"/></g>
+<g color="#d3a351"><use href="#ore" transform="translate(220 354) scale(.9)"/><use href="#ore" transform="translate(200 372) scale(.6)"/><use href="#ore" transform="translate(372 357) scale(.85)"/><use href="#ore" transform="translate(396 376) scale(.55)"/></g>
+<g opacity=".65"><use href="#rock" transform="translate(42 176) scale(.7)"/><use href="#rock" transform="translate(109 341) scale(.7)"/><use href="#rock" transform="translate(565 297) scale(.6)"/></g>
+<!-- A miner with a yellow lamp and a drill, working into an untouched wall. -->
+<g transform="translate(326 285)" stroke="#4f5a49" stroke-width="1.5"><path d="m-8 8-4 13h6l5-10 4 10h6L4 7" fill="#758773"/><path d="m-9-7-4 15h19L2-8z" fill="#b58265"/><path d="m-12-4-7 1-1 11 8 1" fill="#a79e73"/><circle cx="-2" cy="-14" r="7" fill="#dec29b"/><path d="m-12-14 3-8 12-1 5 9z" fill="#d7b574"/><circle cx="6" cy="-16" r="3" fill="#fff3bd"/><path d="M5 1 19-1l3 5-15 4z" fill="#8e9c86"/><path d="m21 0 8-2-1 6-6 1" fill="#b6bca9"/><path d="m33-7 4-3m-2 14 5 2m-8-5 7-1" stroke="#a08661" stroke-width="1.2"/></g>
+<!-- A field notebook on the right carries clues, rather than a title. -->
+<g transform="translate(457 81) rotate(8)" stroke="#7e8068" stroke-width="1.3"><path d="m-6 4 155 2 3 184-159-2z" fill="#c3c7ac"/><path d="M0 0h149v181H0z" fill="#fffbed"/><path d="M14 0v181" stroke="#c8b19b"/><g stroke="#d3d6c5" stroke-width=".8"><path d="M21 32h116M21 57h116M21 82h116M21 107h116M21 132h116M21 157h116"/></g><path d="m36-5 45-1-2 12-45-1z" fill="#e4d5b4" stroke="none" opacity=".8"/>
+<use href="#leaf" transform="translate(50 44) scale(.75)"/><path d="M78 37h45m-45 7h29m-29 7h37" stroke="#9ea58b"/>
+<circle cx="48" cy="91" r="16" fill="#e1c798"/><path d="M48 75v32m-16-16h32m-27-11 22 22m-22 0 22-22" stroke="#a0865f"/><circle cx="48" cy="91" r="4" fill="#ac8d64"/>
+<path d="m78 86 8 6 12-17m6 11h21m-21 7h15" stroke="#8a9c75"/>
+<circle cx="49" cy="139" r="16" fill="#e3d5af"/><path d="m49 126-8 21 8-6 7 6z" fill="#a58061"/><path d="M78 131h45m-45 7h29m-29 7h37" stroke="#9ea58b"/>
+</g>
+<!-- The deepest object: a clock whose movement is a living seed. -->
+<g transform="translate(299 365)" stroke="#88734e" stroke-width="1.6"><circle r="20" fill="#e7cb8e"/><circle r="15" fill="#f5e7bd"/><path d="M0-20v-5m-5 0h10M-20 0h4m32 0h4M0 16v4"/><path d="M0 10V-9" stroke="#6e8159"/><use href="#leaf" transform="translate(2 -1) scale(.43)"/></g>
+<path d="m423 344 14-10 5 7 10-9m-25 25 29-1m-14 6 17-2" stroke="#a48c67" stroke-width="1.2"/>
+<path d="M0 0h660v400H0z" fill="url(#paper)"/>
+<path d="m8 8 644-1 1 384-645 1z" stroke="#6c765e" opacity=".24"/>
+</svg>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="charm">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Charm Reels</title>
+  <link rel="icon" type="image/svg+xml" href="cover.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="game-shell">
+  <header class="topbar">
+    <a class="back icon-button" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↶</span><span class="back-label" data-i18n="common.back"></span></a>
+    <h1 data-i18n="charm.title"></h1>
+    <button class="icon-button" id="help" data-i18n-label="charm.help">?</button>
+    <button class="icon-button" id="menu" data-i18n-label="charm.menu">☰</button>
+  </header>
+  <section class="meters" aria-label="Status">
+    <div><span data-i18n="charm.chapter"></span><strong id="round"></strong></div>
+    <div><span data-i18n="charm.ink"></span><strong id="ink"></strong></div>
+    <div><span data-i18n="charm.spins"></span><strong id="spins"></strong></div>
+  </section>
+  <section class="quota-panel">
+    <div><span data-i18n="charm.quota"></span><strong id="quota"></strong><span id="quota-state"></span></div>
+    <progress id="quota-bar" max="160" value="0" data-i18n-label="charm.quota"></progress>
+  </section>
+  <section class="stage">
+    <aside class="journey paper-panel"><span class="eyebrow" data-i18n="charm.journey"></span><div id="stamps"></div><p data-i18n="charm.journeyHint"></p><div class="botanical" aria-hidden="true"></div></aside>
+    <div class="machine-wrap">
+      <div class="machine">
+        <div class="machine-cap"><span aria-hidden="true">✧</span><span data-i18n="charm.machine"></span><span aria-hidden="true">✧</span></div>
+        <div class="reels" id="reels"></div>
+        <div class="machine-foot"><span class="rivet" aria-hidden="true"></span><span id="lock-hint"></span><span class="rivet" aria-hidden="true"></span></div>
+      </div>
+      <div class="crank" aria-hidden="true"><span></span></div>
+    </div>
+    <aside class="ledger paper-panel"><span class="eyebrow" data-i18n="charm.workbench"></span><div class="ledger-score" id="preview-desktop"></div><p id="desktop-hint"></p><div id="charm-rack"></div><button id="collection" class="soft" data-i18n="charm.collection"></button></aside>
+  </section>
+  <section class="controls">
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="main-actions"><button id="primary" class="primary"></button><button id="secondary" class="secondary"></button></div>
+    <div class="tools"><button id="bag" data-i18n="charm.bag"></button><button id="details" data-i18n="charm.details"></button></div>
+  </section>
+  <footer class="footnote"><span id="seed-label"></span><span id="saved"></span></footer>
+</main>
+<dialog id="modal">
+  <div class="modal-head"><h2 id="modal-title"></h2><a class="icon-button" href="../../games.html" data-i18n-label="common.back">↶</a><button class="icon-button" id="modal-close" data-i18n-label="charm.close">×</button></div>
+  <div class="modal-body" id="modal-body"></div>
+  <div class="modal-actions" id="modal-actions"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="engine.js"></script>
+<script src="locale.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

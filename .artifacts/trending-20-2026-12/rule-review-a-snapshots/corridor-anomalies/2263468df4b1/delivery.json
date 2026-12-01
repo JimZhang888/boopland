@@ -1,0 +1,27 @@
+{
+  "slug": "corridor-anomalies",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/corridor-anomalies/engine.test.cjs games/corridor-anomalies/browser.test.cjs",
+    "passed": 67,
+    "failed": 0,
+    "enginePassed": 47,
+    "browserPassed": 20
+  },
+  "browserVerified": true,
+  "knownIssues": [],
+  "summary": "已完成四章原创手绘场景、32种实际视觉异常、至少80次判断的完整流程、累计20次正确与末尾6连胜的逐章解锁、可复看基准、触屏放大拖动、32项图鉴、种子重放存档及损坏存档安全回退。支持八语言，提供原创cover.svg、catalog-entry.json与README.md。通过40个种子的引擎完整通关、80次真实浏览器判断通关、32种异常像素差异测试、指定尺寸中德文弹窗和游玩布局检查，以及file和HTTP访问测试。",
+  "verification": {
+    "date": "2026-12-01",
+    "browser": "Installed Google Chrome via Playwright",
+    "viewports": ["320x568", "568x320", "1280x720", "768x1024", "1024x768"],
+    "layoutLanguages": ["zh-CN", "de"],
+    "localizedLanguages": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "runtimeDependenciesInstalled": false,
+    "humanPlaytimeMeasured": false,
+    "designDurationMinutes": [15, 30],
+    "publicFilesModified": false
+  }
+}

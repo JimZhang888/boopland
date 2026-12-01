@@ -1,0 +1,48 @@
+{
+  "before": [
+    {
+      "ProcessId": 7356,
+      "ParentProcessId": 5544,
+      "Name": "node.exe",
+      "CreationDate": "2026-12-01T23:12:50.510056+08:00"
+    },
+    {
+      "ProcessId": 40952,
+      "ParentProcessId": 7356,
+      "Name": "chrome.exe",
+      "CreationDate": "2026-12-01T23:12:50.743951+08:00"
+    },
+    {
+      "ProcessId": 1792,
+      "ParentProcessId": 40952,
+      "Name": "chrome.exe",
+      "CreationDate": "2026-12-01T23:12:50.752982+08:00"
+    },
+    {
+      "ProcessId": 19316,
+      "ParentProcessId": 40952,
+      "Name": "chrome.exe",
+      "CreationDate": "2026-12-01T23:12:50.811525+08:00"
+    },
+    {
+      "ProcessId": 27752,
+      "ParentProcessId": 40952,
+      "Name": "chrome.exe",
+      "CreationDate": "2026-12-01T23:12:50.81567+08:00"
+    },
+    {
+      "ProcessId": 36608,
+      "ParentProcessId": 40952,
+      "Name": "chrome.exe",
+      "CreationDate": "2026-12-01T23:12:50.823069+08:00"
+    }
+  ],
+  "method": "Owned watcher requests Playwright browser.close; no unrelated process is terminated.",
+  "owner": {
+    "pid": 7356,
+    "startedAt": "2026-12-01T15:16:22.649Z",
+    "script": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\ux-audit.cjs"
+  },
+  "complete": false,
+  "recordedAt": "2026-12-01T15:31:38.1069281Z"
+}

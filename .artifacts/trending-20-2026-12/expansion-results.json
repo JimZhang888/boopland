@@ -1,0 +1,404 @@
+{
+  "checkedAt": "2026-12-01T15:24:34.554Z",
+  "completed": 17,
+  "pending": [
+    "ink-poker",
+    "paper-spire",
+    "room-drafts"
+  ],
+  "errors": [],
+  "games": [
+    {
+      "slug": "ink-poker",
+      "errors": [],
+      "status": "pending"
+    },
+    {
+      "slug": "paper-spire",
+      "errors": [],
+      "status": "pending"
+    },
+    {
+      "slug": "backpack-frontier",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/backpack-frontier/engine.test.cjs",
+        "passed": 33,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/backpack-frontier/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "charm-reels",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/charm-reels/engine.test.cjs games/charm-reels/browser.test.cjs",
+        "passed": 26,
+        "failed": 0,
+        "engineTests": 20,
+        "browserTests": 6,
+        "fullRunSimulation": {
+          "seeds": 24,
+          "wins": 24,
+          "chaptersPerRun": 12
+        },
+        "realBrowserFullRun": true,
+        "saveSemanticRegressions": {
+          "engineTests": 3,
+          "browserTests": 1,
+          "checksumValidCorruptBrowserFixtures": 6
+        }
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "验证采用桌面 Chrome 的视口与触摸环境模拟，未在真实手机硬件或 Safari、Firefox 中实测。",
+        "20–35 分钟为完整流程设计目标，尚未做真人计时测量。"
+      ],
+      "testFiles": [
+        "games/charm-reels/browser.test.cjs",
+        "games/charm-reels/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "peg-expedition",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/peg-expedition/engine.test.cjs games/peg-expedition/browser.test.cjs",
+        "passed": 38,
+        "failed": 0,
+        "enginePassed": 20,
+        "browserPassed": 18,
+        "cancelled": 0,
+        "fullCampaignSeeds": [
+          "post-2026",
+          "moss-42",
+          "amber-77"
+        ],
+        "campaignShots": [
+          71,
+          81,
+          90
+        ]
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未在实体手机或 Safari/Firefox 上实测；已在真实 Chrome 中验证上述视口与触摸事件。",
+        "20–40 分钟为完整流程设计目标，未进行真人完整流程计时。"
+      ],
+      "testFiles": [
+        "games/peg-expedition/browser.test.cjs",
+        "games/peg-expedition/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "ricochet-delvers",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/ricochet-delvers/engine.test.cjs games/ricochet-delvers/browser.test.cjs",
+        "passed": 45,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "触屏已通过真实 Chrome 的双触点事件仿真；未在实体手机或 Safari/Firefox 中实测。",
+        "20–35 分钟为含波间决策的流程设计目标，未进行真人整局计时；三组种子的纯战斗完整模拟实际为 1089.8–1105.9 秒。"
+      ],
+      "testFiles": [
+        "games/ricochet-delvers/browser.test.cjs",
+        "games/ricochet-delvers/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "salvage-shift",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
+        "passed": 38,
+        "failed": 0,
+        "enginePassed": 13,
+        "browserPassed": 25,
+        "fullCampaignSeeds": [
+          7,
+          31,
+          20261201
+        ],
+        "reachableMapsChecked": 40
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未进行实体 iOS / Android 设备测试；移动操作已用 Chrome 触屏模拟和真实页面事件验证。",
+        "未进行人工整轮通关计时；20–40 分钟为设计目标。三轮无阅读与决策延迟的规则模拟用时约 13.8–15.6 分钟。"
+      ],
+      "testFiles": [
+        "games/salvage-shift/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "summit-journal",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/summit-journal/engine.test.cjs games/summit-journal/locales.test.cjs games/summit-journal/browser.test.cjs",
+        "passed": 44,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "20–40 分钟是完整流程的内容设计目标，尚未进行真人完整游玩时长测量。",
+        "移动端已在真实 Chrome 的触摸与视口模拟中验证；未在实体手机或其他浏览器验证。"
+      ],
+      "testFiles": [
+        "games/summit-journal/browser.test.cjs",
+        "games/summit-journal/engine.test.cjs",
+        "games/summit-journal/locales.test.cjs"
+      ]
+    },
+    {
+      "slug": "room-drafts",
+      "errors": [],
+      "status": "pending"
+    },
+    {
+      "slug": "corridor-anomalies",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/corridor-anomalies/engine.test.cjs games/corridor-anomalies/browser.test.cjs",
+        "passed": 67,
+        "failed": 0,
+        "enginePassed": 47,
+        "browserPassed": 20
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/corridor-anomalies/browser.test.cjs",
+        "games/corridor-anomalies/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "night-guestbook",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/night-guestbook/engine.test.cjs games/night-guestbook/browser.test.cjs",
+        "passed": 29,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/night-guestbook/browser.test.cjs",
+        "games/night-guestbook/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "rescue-dispatch",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/rescue-dispatch/engine.test.cjs games/rescue-dispatch/content.test.cjs",
+        "passed": 18,
+        "failed": 0,
+        "seededCampaignsCompleted": 32,
+        "riskySeedRoundTrips": 100
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未进行实体手机硬件测试；移动端实测使用真实 Chrome 的指定视口与触控输入模拟。"
+      ],
+      "testFiles": [
+        "games/rescue-dispatch/content.test.cjs",
+        "games/rescue-dispatch/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "stack-village",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/stack-village/engine.test.cjs games/stack-village/browser.test.cjs",
+        "passed": 71,
+        "failed": 0,
+        "rulesAndContent": 55,
+        "browser": 16,
+        "saveBoundaryOriginalRepros": 2,
+        "saveBoundaryRegressionTests": 9,
+        "browserSaveBoundaryRecoveryTests": 2,
+        "campaignSeeds": [
+          1,
+          42,
+          20261201
+        ],
+        "campaignSimulatedSecondsPerSeed": 1440
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未在实体 iOS/Android 设备或其他浏览器上测试；已在 Windows Chrome 真实浏览器进程中完成触控与视口模拟。25–45 分钟是完整流程设计目标，未作真人整局计时。"
+      ],
+      "testFiles": [
+        "games/stack-village/browser.test.cjs",
+        "games/stack-village/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "sky-traffic",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/sky-traffic/engine.test.cjs games/sky-traffic/browser.test.cjs",
+        "passed": 28,
+        "failed": 0,
+        "engineTests": 23,
+        "browserTests": 5,
+        "saveBoundaryFixtures": [
+          "fixtures/save-type-array.json",
+          "fixtures/save-type-nested-array.json"
+        ],
+        "campaignSeeds": [
+          1,
+          42,
+          2026,
+          20261201,
+          17,
+          81,
+          314159,
+          10,
+          99,
+          1234
+        ],
+        "flightsPerCampaign": 78
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/sky-traffic/browser.test.cjs",
+        "games/sky-traffic/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "card-shop-notebook",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/card-shop-notebook/engine.test.cjs games/card-shop-notebook/browser.test.cjs",
+        "passed": 30,
+        "failed": 0,
+        "engineTests": 17,
+        "browserTests": 13,
+        "fullCampaignSeeds": {
+          "business": 20,
+          "collection": 20
+        },
+        "randomInvariantActions": 2500
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未进行真实手机硬件、Safari 或 Firefox 实测；已通过真实 Chrome 的指定视口、触摸点按和横竖屏切换验证。"
+      ],
+      "testFiles": [
+        "games/card-shop-notebook/browser.test.cjs",
+        "games/card-shop-notebook/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/deep-dig-notebook/engine.test.cjs games/deep-dig-notebook/browser.test.cjs",
+        "passed": 21,
+        "failed": 0,
+        "engineAndLocalization": 15,
+        "browser": 6
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/deep-dig-notebook/browser.test.cjs",
+        "games/deep-dig-notebook/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/paper-beast-lineage/engine.test.cjs games/paper-beast-lineage/browser.test.cjs",
+        "passed": 36,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "25–50 分钟为流程设计目标，未进行真人计时测量。",
+        "移动端已用 Chrome 视口与真实触摸事件模拟验证；未在真实移动硬件、Safari 或 Firefox 上实测。"
+      ],
+      "testFiles": [
+        "games/paper-beast-lineage/browser.test.cjs",
+        "games/paper-beast-lineage/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "relic-cabinet",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/relic-cabinet/engine.test.cjs games/relic-cabinet/browser.test.cjs",
+        "passed": 29,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/relic-cabinet/browser.test.cjs",
+        "games/relic-cabinet/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "paper-blast-path",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/paper-blast-path/engine.test.cjs games/paper-blast-path/browser.test.cjs",
+        "passed": 64,
+        "failed": 0,
+        "enginePassed": 48,
+        "browserPassed": 16
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "20–35 分钟是完整流程设计目标，尚未进行真人首次通关时长采样。",
+        "移动端已通过 Chrome 触屏仿真验证，未使用实体手机测试。"
+      ],
+      "testFiles": [
+        "games/paper-blast-path/browser.test.cjs",
+        "games/paper-blast-path/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "seat-harmony",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/seat-harmony/engine.test.cjs games/seat-harmony/browser.test.cjs",
+        "passed": 21,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/seat-harmony/browser.test.cjs",
+        "games/seat-harmony/engine.test.cjs"
+      ]
+    }
+  ]
+}

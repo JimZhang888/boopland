@@ -1,0 +1,17 @@
+{
+  "title": "纸塔牌途",
+  "description": "踏上三幕云上书塔，在分岔路线中构筑牌组、预读敌意，用能量与纸艺点亮天穹。",
+  "path": "./games/paper-spire/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/paper-spire/cover.svg",
+  "locales": {
+    "en": {"title":"Paper Spire","description":"Build a deck across three cloudborne book towers. Read enemy intentions, choose branching paths, and spend your energy wisely."},
+    "ja": {"title":"紙塔のカード旅","description":"雲の上の三つの書塔へ。分かれ道でデッキを育て、敵の予告を読み、エネルギーを使いこなそう。"},
+    "ko": {"title":"종이탑 카드 여행","description":"구름 위 세 개의 책 탑을 여행하세요. 갈림길에서 덱을 만들고 적의 의도를 읽으며 에너지를 현명하게 사용하세요."},
+    "fr": {"title":"La Tour de papier","description":"Composez votre paquet dans trois tours de livres au-dessus des nuages. Lisez les intentions ennemies et choisissez vos chemins et vos dépenses d’énergie."},
+    "de": {"title":"Papierpfad zum Himmel","description":"Baue deinen Kartensatz in drei Büchertürmen über den Wolken. Lies gegnerische Absichten, wähle verzweigte Pfade und teile deine Energie ein."},
+    "es": {"title":"La Torre de papel","description":"Construye tu mazo en tres torres de libros sobre las nubes. Lee las intenciones enemigas, elige rutas y administra tu energía."},
+    "pt-BR": {"title":"A Torre de Papel","description":"Monte seu baralho em três torres de livros acima das nuvens. Leia as intenções dos inimigos, escolha caminhos e use bem sua energia."}
+  }
+}

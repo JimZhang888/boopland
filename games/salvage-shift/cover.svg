@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grain" width="19" height="17" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r=".65" fill="#616e54" opacity=".13"/><circle cx="15" cy="12" r=".45" fill="#69745e" opacity=".14"/><path d="m8 14 2-1M13 3h2" stroke="#86917b" stroke-width=".5" opacity=".15"/></pattern>
+ <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="m-2 8 10-10M6 10l4-4" stroke="#67735d" opacity=".28" stroke-width=".8"/></pattern>
+ <pattern id="floor" width="64" height="45" patternUnits="userSpaceOnUse"><path d="M0 0h64v45H0z" stroke="#9ba48b" stroke-width=".7" opacity=".38"/><path d="m8 29 11-1m18 9h7M52 8l4-1" stroke="#89977b" opacity=".24" stroke-width=".8"/></pattern>
+ <g id="book"><path d="m0 0 19-2 3 28-19 2z" fill="#b6bd9b" stroke="#6c795f" stroke-width="1.4"/><path d="m4 2 3 24m0-18 11-1m-10 16 10-1" stroke="#e3dfc1" stroke-width="1.1"/></g>
+ <g id="vase"><path d="M-9-23H9C3-7 22-7 19 10c-1 14-36 16-38 0C-22-8-3-8-9-23Z" fill="#aec8c8" stroke="#607c7c" stroke-width="1.9"/><ellipse cy="-23" rx="9" ry="3" fill="#d5e2d9" stroke="#678481" stroke-width="1.5"/><path d="M-13 3q12 10 26-1m-24-13-3 11" stroke="#789d99" stroke-width="1.3"/><path d="m-4-17-3 8" stroke="#f2f1d9" stroke-width="2"/></g>
+ <g id="plant"><path d="m-11 0 4 22 16-1L13 0z" fill="#c0a283" stroke="#80745c" stroke-width="1.3"/><path d="M1 4 0-28m0 13c-17 2-19-18-5-13 8 4 6 12 5 13m1-7c16 3 17-13 9-13-6 1-9 7-9 13" fill="#a7b996" stroke="#6f8866" stroke-width="1.5"/><path d="M-13-1h28v6h-28z" fill="#d4b597" stroke="#8a775e"/></g>
+</defs>
+<path fill="#eeeede" d="M0 0h660v400H0z"/>
+<!-- The quiet night is seen through three tall warehouse windows. -->
+<path d="M26 34 635 32l-1 290-607 2Z" fill="#d8dfcb" stroke="#9da992" stroke-width="1.4"/>
+<path d="M27 113h607v211H27Z" fill="#e7e7d5"/>
+<g stroke="#849983" stroke-width="1.4">
+ <path d="M80 45h88v64H80zM285 45h88v64h-88zM506 44h88v65h-88z" fill="#9fbbb7"/>
+ <path d="M85 49h78v55H85zM290 49h78v55h-78zM511 49h78v55h-78z" fill="#afc7c0"/>
+ <path d="M124 45v64m-44-34h88m161-30v64m-44-34h88m177-31v65m-44-34h88"/>
+</g>
+<path d="M568 54a13 13 0 1 1-17 18 16 16 0 0 0 17-18" fill="#eee4b3"/>
+<g fill="#e6ebd1"><circle cx="528" cy="59" r="1.4"/><circle cx="578" cy="84" r="1.2"/><circle cx="337" cy="60" r="1.4"/><circle cx="101" cy="89" r="1.1"/></g>
+<path d="M81 111 168 111 244 201 147 214zM285 111h88l63 88-100 8zM506 111h88l28 84-77 6z" fill="#eef0cf" opacity=".44"/>
+<path d="m26 118 610-1-1 238H27z" fill="url(#floor)"/>
+<!-- Partition with a wide, pencilled doorway. -->
+<path d="m408 116 16-9v83l-16 8zM408 278l16-9v87l-16 11Z" fill="#b5c0a6" stroke="#7e8d75" stroke-width="1.6"/>
+<path d="M409 118h14v72h-14zM409 280h14v76h-14z" fill="url(#hatch)"/>
+<path d="m410 198 13-8m-13 90 13-10" stroke="#667b62" stroke-width="3"/>
+<path d="m413 204 57 39-49 31" stroke="#a9b297" stroke-dasharray="3 6" stroke-width="1.3"/>
+<!-- Left shelves: old radios, seedlings, books, labels and empty spaces. -->
+<path d="m51 135 139-3 5 115-140 3Z" fill="#b29b79" stroke="#746d55" stroke-width="2"/>
+<path d="m59 141 122-2 2 100-121 4Z" fill="#d4c5a0" stroke="#8a805f" stroke-width="1.3"/>
+<path d="M54 179h137m-135 32 136-2m-131 32 2-105m119 0 2 106" stroke="#8f7f5f" stroke-width="4"/>
+<g transform="translate(75 146)"><use href="#book"/><use href="#book" x="23"/><use href="#book" x="46"/></g>
+<path d="m150 146 23-1 2 28-24 1z" fill="#b98573" stroke="#816756" stroke-width="1.3"/><path d="m155 150 2 20m4-14 8-1" stroke="#ddc0a0"/>
+<use href="#plant" transform="translate(79 192) scale(.62)"/>
+<path d="m103 190 62-2 1 16-63 2z" fill="#b59d7e" stroke="#7d7159" stroke-width="1.3"/><path d="m108 193 34-1v9l-34 1z" fill="#d7c9a8" stroke="#a28e6c"/><path d="m112 195 25-1m-25 4 25-1" stroke="#8f8268" stroke-width=".8"/><circle cx="156" cy="196" r="3" fill="#e6d8b2" stroke="#8a7b5e"/>
+<path d="m72 222 37-2 1 18-37 1zM118 219l55-1 1 19-55 1z" fill="#c8b390" stroke="#93815e" stroke-width="1.2"/>
+<path d="m78 225 9-1 1 8-9 1zM136 224h16v6h-16z" fill="#e8dfbf" stroke="#aa9a7e"/>
+<path d="m47 252 153-1" stroke="#8d987d" opacity=".5" stroke-width="3"/>
+<!-- Safe dock, chalk arrow and the winding planned route. -->
+<path d="m39 278 141 1-1 83-140-1Z" fill="#cedab6" stroke="#839b70" stroke-width="1.7"/>
+<g stroke="#9aaf82" stroke-width="5" opacity=".65"><path d="m41 290 27-11m-27 32 68-31m-68 52 110-52m-110 73 137-65m-111 74 112-53m-68 53 68-31m-25 31 25-11"/></g>
+<path d="m88 306 47 1-1 30-46-1z" fill="#edf0d6" stroke="#708b63" stroke-width="1.6"/><path d="m99 321 9 8 18-19" stroke="#769666" stroke-width="3.2"/>
+<path d="M172 321c70 4 64-54 120-51s82-2 104-29 80-39 112-16" stroke="#839778" stroke-width="2" stroke-dasharray="5 9"/>
+<path d="m220 302 5-13-13 3" stroke="#839778" stroke-width="2"/>
+<!-- Handcart: the central cargo has visible wheels, straps and a value tag. -->
+<ellipse cx="337" cy="284" rx="80" ry="24" fill="#758064" opacity=".14"/>
+<g transform="rotate(-12 340 252)">
+ <path d="m286 223 97-2 15 69-98 4Z" fill="#b9a27b" stroke="#70664f" stroke-width="2.3"/>
+ <path d="m293 227 83-2 14 58-84 4Z" fill="#e0d0a3" stroke="#96845f" stroke-width="1.5"/>
+ <path d="m302 238 67-2m-63 13 66-2m-63 13 67-2m-64 13 67-2" stroke="#b6a375" stroke-width=".8"/>
+ <path d="m299 286 6 15 18-1-6-15m53-4 6 15 18-2-5-15" fill="#6f7c65" stroke="#53634c" stroke-width="1.8"/>
+ <path d="m287 227-24 3-10 19 11 32 34-4" stroke="#717f65" stroke-width="5"/>
+ <path d="m286 227-21 4-10 19" stroke="#b4bfa0" stroke-width="1.5"/>
+ <use href="#vase" transform="translate(319 241) scale(1.2)"/>
+ <path d="m341 216 33-1 10 50-34 3Z" fill="#be9f7c" stroke="#7b6c54" stroke-width="1.7"/>
+ <path d="m348 220 21-1 3 21-20 2z" fill="#ebe1bd" stroke="#95886a"/>
+ <circle cx="360" cy="229" r="9" fill="#efe9cd" stroke="#8a8367"/><path d="m360 223 1 6 5 3" stroke="#6b7860" stroke-width="1.4"/>
+ <path d="m302 268 71-4" stroke="#8f9e7b" stroke-width="5"/>
+ <path d="m304 268 67-4" stroke="#c5d0a8" stroke-width="1.3"/>
+ <path d="m377 242 20 3-2 22-20-4z" fill="#f1e6c2" stroke="#9a8e70"/><circle cx="382" cy="248" r="1.6" stroke="#8a7d62"/><path d="m384 253 6 1m-7 4 8 1" stroke="#9e9d7d"/>
+</g>
+<!-- The recycler's soft cap, apron, gloves and boots. -->
+<ellipse cx="242" cy="290" rx="30" ry="10" fill="#7b8469" opacity=".17"/>
+<g stroke="#6d715b" stroke-width="1.8">
+ <path d="m229 266-3 24 14 2 4-25m4-1 5 25 14-3-8-25" fill="#70877b"/>
+ <path d="m225 289 16 1v7l-22-1zM252 289l15-2 7 8-21 2z" fill="#68766a"/>
+ <path d="m225 224 24-4 14 41-39 8-5-31z" fill="#b78d72"/>
+ <path d="m231 224 4 31 16-3-5-31" fill="#d3c49c"/>
+ <path d="m222 232-8 18 11 13 7-4-6-11 8-12m20-7 12 15 10-3 3 8-17 4-18-18" fill="#bd987a"/>
+ <path d="m273 242 9-3 4 8-11 4zM224 259l10-3 4 7-11 5z" fill="#e1d1ae"/>
+ <ellipse cx="237" cy="212" rx="15" ry="16" fill="#dec7a5"/>
+ <path d="M217 208q-1-24 24-22 17 1 19 19z" fill="#98ac87"/>
+ <path d="m213 210 52-7 1 5-50 8z" fill="#849c73"/>
+ <path d="m224 200 3-8m6-2 2 12" stroke="#c1ceaa" stroke-width="1.2"/>
+ <path d="m243 215 2 1m-2 6 6-2" stroke="#81735b" stroke-width="1.3"/>
+</g>
+<!-- A friendly mechanical caretaker and quiet, questioning sound rings. -->
+<ellipse cx="526" cy="191" rx="36" ry="12" fill="#7b886b" opacity=".16"/>
+<g stroke="#607769" stroke-width="1.8">
+ <path d="m501 154-7 3v30l9 2m44-36 8 3v29l-8 3" fill="#788f7b"/>
+ <path d="m500 141 44-3 6 48-47 3z" fill="#a7bfad"/>
+ <path d="m506 147 32-2 2 18-32 2z" fill="#dce5c8"/>
+ <path d="m514 153 1 4m13-5 1 4m-12 12 8 3 7-4" stroke="#5e7961" stroke-width="2.5"/>
+ <path d="m523 139-1-10"/><circle cx="522" cy="125" r="5" fill="#dbc898"/>
+ <path d="m512 178 26-2m-21 5 16-1" stroke="#d0dcc0" stroke-width="1.3"/>
+</g>
+<g stroke="#a8b79c" stroke-width="1.5"><path d="M562 147q12 14 3 27m6-34q18 22 5 40m-82-40q-12 17-4 31"/></g>
+<!-- Loose fragile globe and forgotten paperwork invite one more trip. -->
+<g transform="translate(553 285)" stroke="#75816d" stroke-width="1.6"><ellipse cy="21" rx="29" ry="7" fill="#abb69a" opacity=".3" stroke="none"/><path d="M-18 18h36v6h-36z" fill="#b89f7a"/><path d="M-3 18V4h6v14" fill="#bba37b"/><circle cy="-11" r="23" fill="#bdd1c5"/><ellipse cy="-11" rx="11" ry="23"/><path d="M-22-15q21 14 43 4m-34-25Q34-25 14 13"/><path d="m-9-29-6 9 5 6 3 10 8-3 1-9 8-5-6-7z" fill="#92b09c" stroke="#82a08b" stroke-width="1"/></g>
+<path d="m463 300 29-5 8 31-30 6z" fill="#f5ebcc" stroke="#a7a17e"/><path d="m470 303 15-3m-14 9 17-3m-16 8 14-3m-13 8 18-4" stroke="#abb096" stroke-width="1"/>
+<use href="#plant" transform="translate(608 300) scale(1.2)"/>
+<path d="m30 368 159 1m-150 5 68 1m330-8 190-1m-90 7 70-1M24 26l75-1m495 1 40-1" stroke="#aab39a" stroke-width="1"/>
+<rect width="660" height="400" fill="url(#grain)"/>
+</svg>

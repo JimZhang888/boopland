@@ -1,0 +1,14 @@
+{
+  "number": 16,
+  "slug": "deep-dig-notebook",
+  "title": "地底手记",
+  "category": "休闲",
+  "minutes": "20–40",
+  "inspiration": "A Game About Digging A Hole",
+  "source": "https://store.steampowered.com/app/3244220/",
+  "brief": "2D 侧视可挖地层，主动凿路、矿脉/遗物、背包/电量、返回地面出售升级工具和补给，4 个深度区域/至少 12 个阶段目标及结局。地图固定种子，可达路线、升降绳索/梯子防卡死，保存挖掘状态。",
+  "difference": "区别摆钩采矿和下落跳台：主动开凿连接路径与返程资源管理。",
+  "tests": "地形连通/邻格挖掘、背包电量边界、矿物只能获取一次、升级经济、脱困与结局、地图保存",
+  "threadId": "01a23214-7aea-7471-8dd7-d59f9d394a59",
+  "hostId": "local"
+}

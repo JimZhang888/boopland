@@ -1,0 +1,14 @@
+{
+  "number": 7,
+  "slug": "salvage-shift",
+  "title": "夜班回收队",
+  "category": "动作",
+  "minutes": "20–40",
+  "inspiration": "R.E.P.O.",
+  "source": "https://store.steampowered.com/app/3241660/",
+  "brief": "原创 2D 俯视回收探险，5 个夜班地图，搬运易碎物的重量/惯性/碰撞损耗、噪声巡逻、撤离配额、升级手推车和工具。全单人，路线与物品随机但有可达性保证，具有风险取舍和存档。",
+  "difference": "区别于猫咪潜行的纯躲避：搬运物理、易碎价值与撤离经济是核心。用温和机械守卫。",
+  "tests": "碰撞损耗上限、物品不可重复计价、路径可达、配额可完成、撤离/失败与重开、暂停和恢复",
+  "threadId": "01a23214-28e1-7f42-ba96-06f998d6ccbe",
+  "hostId": "local"
+}

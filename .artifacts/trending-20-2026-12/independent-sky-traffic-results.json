@@ -1,0 +1,1112 @@
+{
+  "slug": "sky-traffic",
+  "source": {
+    "capturedAt": "2026-12-01T15:24:44.365Z",
+    "sourceDirectory": "D:\\boopland\\boopland\\games\\sky-traffic",
+    "snapshotDirectory": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\rule-review-b-sources\\sky-traffic",
+    "sha256": {
+      "browser.test.cjs": "2b252d11340b4499e8b0e4fff886fe9b21f76b9cab08138a4ffb1c225baa2b54",
+      "catalog-entry.json": "be7a2da0ab9516c9a98a0b47cd107a6fd16c204f5a0fde85a34601dd4cfa3e7f",
+      "delivery.json": "84cd6d323cde7e6474f27dab059c9654bfa740a5d435129fd2f6e695f913abd4",
+      "engine.js": "b1c4396ac97aa1421b4e759b35acc8b726f960480633449337e2453179a5d805",
+      "engine.test.cjs": "88ded827a58d1d6c9c7ef2f7651ad6f97ff2ca6df00e31622f444edbb1bbb913",
+      "fixtures/save-type-array.json": "ca94aad71c157c4890eecb7567970f8d2c1b984f9433fc8277ea14702cab25f8",
+      "fixtures/save-type-nested-array.json": "79305fa8c52ef250e13f161546bdbfd94aada6a32c7d5d2ee48385c6ff2a97eb",
+      "game.js": "c1a0007f0f9c0b5df86cc64e784639c1dd1d22aac33d39f08df4d2e3dc2e787d",
+      "index.html": "4d805aefa96ba2f385b2c5b9cf479ed060786cd8e40c526dd9bc9a89bb886480",
+      "locales.js": "e56722b8277d2e5ab1e728513a354cac480cc856d3c65d163fc7bf2464a3a37d",
+      "README.md": "3b4cf2bcd594ca5f6b68dcca32c674cb6c285e4a8e1088e331e3b70fb2c85dd1"
+    }
+  },
+  "framework": "independent assertion script",
+  "checks": 849199,
+  "runs": [
+    {
+      "seed": 314159,
+      "status": "won",
+      "incident": null,
+      "shift": 5,
+      "frames": 93030,
+      "seconds": 3100.999999997837,
+      "results": [
+        {
+          "time": 270.49999999999955,
+          "handled": 8,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 469.23333333349103,
+          "handled": 10,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 470.1666666668251,
+          "handled": 12,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 515.2000000001888,
+          "handled": 14,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 736.1333333333212,
+          "handled": 16,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 639.7666666667421,
+          "handled": 18,
+          "nearMisses": 0,
+          "stars": 3
+        }
+      ],
+      "commands": [
+        {
+          "frame": 0,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 0,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 875,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 2178,
+          "type": "land",
+          "plane": "C03",
+          "runway": "A"
+        },
+        {
+          "frame": 3204,
+          "type": "takeoff",
+          "plane": "C04"
+        },
+        {
+          "frame": 3717,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 4743,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 5784,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 6810,
+          "type": "takeoff",
+          "plane": "C08"
+        },
+        {
+          "frame": 8115,
+          "type": "advance"
+        },
+        {
+          "frame": 8115,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 8115,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 10011,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 11697,
+          "type": "takeoff",
+          "plane": "C03"
+        },
+        {
+          "frame": 12692,
+          "type": "land",
+          "plane": "C04",
+          "runway": "A"
+        },
+        {
+          "frame": 14588,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 15724,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 17009,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 18351,
+          "type": "land",
+          "plane": "C08",
+          "runway": "A"
+        },
+        {
+          "frame": 20128,
+          "type": "takeoff",
+          "plane": "C09"
+        },
+        {
+          "frame": 20951,
+          "type": "takeoff",
+          "plane": "C10"
+        },
+        {
+          "frame": 22192,
+          "type": "advance"
+        },
+        {
+          "frame": 22192,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 22192,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 23855,
+          "type": "land",
+          "plane": "C02",
+          "runway": "B"
+        },
+        {
+          "frame": 25576,
+          "type": "takeoff",
+          "plane": "C03"
+        },
+        {
+          "frame": 26860,
+          "type": "land",
+          "plane": "C05",
+          "runway": "B"
+        },
+        {
+          "frame": 27818,
+          "type": "land",
+          "plane": "C04",
+          "runway": "A"
+        },
+        {
+          "frame": 29256,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 30261,
+          "type": "land",
+          "plane": "C07",
+          "runway": "B"
+        },
+        {
+          "frame": 31168,
+          "type": "land",
+          "plane": "C08",
+          "runway": "A"
+        },
+        {
+          "frame": 32179,
+          "type": "takeoff",
+          "plane": "C09"
+        },
+        {
+          "frame": 32713,
+          "type": "land",
+          "plane": "C11",
+          "runway": "B"
+        },
+        {
+          "frame": 34436,
+          "type": "land",
+          "plane": "C10",
+          "runway": "A"
+        },
+        {
+          "frame": 35394,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 36297,
+          "type": "advance"
+        },
+        {
+          "frame": 36297,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 36297,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 37641,
+          "type": "land",
+          "plane": "C02",
+          "runway": "B"
+        },
+        {
+          "frame": 38992,
+          "type": "takeoff",
+          "plane": "C03"
+        },
+        {
+          "frame": 39871,
+          "type": "land",
+          "plane": "C05",
+          "runway": "B"
+        },
+        {
+          "frame": 40587,
+          "type": "land",
+          "plane": "C04",
+          "runway": "A"
+        },
+        {
+          "frame": 41914,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 43300,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 44560,
+          "type": "land",
+          "plane": "C08",
+          "runway": "B"
+        },
+        {
+          "frame": 45263,
+          "type": "takeoff",
+          "plane": "C09"
+        },
+        {
+          "frame": 46371,
+          "type": "land",
+          "plane": "C11",
+          "runway": "B"
+        },
+        {
+          "frame": 47087,
+          "type": "land",
+          "plane": "C10",
+          "runway": "B"
+        },
+        {
+          "frame": 48516,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 49466,
+          "type": "land",
+          "plane": "C13",
+          "runway": "B"
+        },
+        {
+          "frame": 50847,
+          "type": "takeoff",
+          "plane": "C14"
+        },
+        {
+          "frame": 51753,
+          "type": "advance"
+        },
+        {
+          "frame": 51753,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 51753,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 53428,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 54427,
+          "type": "land",
+          "plane": "C03",
+          "runway": "B"
+        },
+        {
+          "frame": 56412,
+          "type": "takeoff",
+          "plane": "C04"
+        },
+        {
+          "frame": 57172,
+          "type": "land",
+          "plane": "C05",
+          "runway": "B"
+        },
+        {
+          "frame": 59294,
+          "type": "land",
+          "plane": "C06",
+          "runway": "A"
+        },
+        {
+          "frame": 60290,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 62076,
+          "type": "takeoff",
+          "plane": "C08"
+        },
+        {
+          "frame": 63346,
+          "type": "land",
+          "plane": "C09",
+          "runway": "A"
+        },
+        {
+          "frame": 65021,
+          "type": "land",
+          "plane": "C11",
+          "runway": "B"
+        },
+        {
+          "frame": 65972,
+          "type": "land",
+          "plane": "C10",
+          "runway": "B"
+        },
+        {
+          "frame": 67936,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 68929,
+          "type": "land",
+          "plane": "C13",
+          "runway": "A"
+        },
+        {
+          "frame": 69885,
+          "type": "land",
+          "plane": "C15",
+          "runway": "A"
+        },
+        {
+          "frame": 71494,
+          "type": "land",
+          "plane": "C14",
+          "runway": "B"
+        },
+        {
+          "frame": 73336,
+          "type": "takeoff",
+          "plane": "C16"
+        },
+        {
+          "frame": 73837,
+          "type": "advance"
+        },
+        {
+          "frame": 73837,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 73837,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 74430,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 75870,
+          "type": "land",
+          "plane": "C03",
+          "runway": "B"
+        },
+        {
+          "frame": 76692,
+          "type": "takeoff",
+          "plane": "C04"
+        },
+        {
+          "frame": 77661,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 79042,
+          "type": "land",
+          "plane": "C06",
+          "runway": "B"
+        },
+        {
+          "frame": 80486,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 81244,
+          "type": "takeoff",
+          "plane": "C08"
+        },
+        {
+          "frame": 82174,
+          "type": "land",
+          "plane": "C09",
+          "runway": "B"
+        },
+        {
+          "frame": 82873,
+          "type": "land",
+          "plane": "C10",
+          "runway": "A"
+        },
+        {
+          "frame": 83666,
+          "type": "land",
+          "plane": "C11",
+          "runway": "B"
+        },
+        {
+          "frame": 85205,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 86547,
+          "type": "land",
+          "plane": "C13",
+          "runway": "B"
+        },
+        {
+          "frame": 87865,
+          "type": "land",
+          "plane": "C14",
+          "runway": "B"
+        },
+        {
+          "frame": 88553,
+          "type": "land",
+          "plane": "C15",
+          "runway": "A"
+        },
+        {
+          "frame": 90015,
+          "type": "takeoff",
+          "plane": "C16"
+        },
+        {
+          "frame": 91223,
+          "type": "land",
+          "plane": "C17",
+          "runway": "A"
+        },
+        {
+          "frame": 91816,
+          "type": "takeoff",
+          "plane": "C18"
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "status": "won",
+      "incident": null,
+      "shift": 5,
+      "frames": 90122,
+      "seconds": 3004.066666664592,
+      "results": [
+        {
+          "time": 270.49999999999955,
+          "handled": 8,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 425.8333333334565,
+          "handled": 10,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 495.6000000001787,
+          "handled": 12,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 500.3000000001824,
+          "handled": 14,
+          "nearMisses": 2,
+          "stars": 2
+        },
+        {
+          "time": 639.3000000000759,
+          "handled": 16,
+          "nearMisses": 0,
+          "stars": 3
+        },
+        {
+          "time": 672.533333333379,
+          "handled": 18,
+          "nearMisses": 0,
+          "stars": 3
+        }
+      ],
+      "commands": [
+        {
+          "frame": 0,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 0,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 875,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 2178,
+          "type": "land",
+          "plane": "C03",
+          "runway": "A"
+        },
+        {
+          "frame": 3204,
+          "type": "takeoff",
+          "plane": "C04"
+        },
+        {
+          "frame": 3717,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 4743,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 5784,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 6810,
+          "type": "takeoff",
+          "plane": "C08"
+        },
+        {
+          "frame": 8115,
+          "type": "advance"
+        },
+        {
+          "frame": 8115,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 8115,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 9457,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 10483,
+          "type": "takeoff",
+          "plane": "C03"
+        },
+        {
+          "frame": 11478,
+          "type": "land",
+          "plane": "C04",
+          "runway": "A"
+        },
+        {
+          "frame": 13140,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 14509,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 15794,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 17690,
+          "type": "land",
+          "plane": "C08",
+          "runway": "A"
+        },
+        {
+          "frame": 18826,
+          "type": "takeoff",
+          "plane": "C09"
+        },
+        {
+          "frame": 19649,
+          "type": "takeoff",
+          "plane": "C10"
+        },
+        {
+          "frame": 20890,
+          "type": "advance"
+        },
+        {
+          "frame": 20890,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 20890,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 21793,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 23389,
+          "type": "takeoff",
+          "plane": "C03"
+        },
+        {
+          "frame": 24749,
+          "type": "land",
+          "plane": "C05",
+          "runway": "B"
+        },
+        {
+          "frame": 25707,
+          "type": "land",
+          "plane": "C04",
+          "runway": "B"
+        },
+        {
+          "frame": 27355,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 28360,
+          "type": "land",
+          "plane": "C07",
+          "runway": "A"
+        },
+        {
+          "frame": 30023,
+          "type": "land",
+          "plane": "C08",
+          "runway": "B"
+        },
+        {
+          "frame": 31744,
+          "type": "takeoff",
+          "plane": "C09"
+        },
+        {
+          "frame": 32249,
+          "type": "land",
+          "plane": "C10",
+          "runway": "B"
+        },
+        {
+          "frame": 33207,
+          "type": "land",
+          "plane": "C11",
+          "runway": "B"
+        },
+        {
+          "frame": 34855,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 35758,
+          "type": "advance"
+        },
+        {
+          "frame": 35758,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 35758,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 36349,
+          "type": "land",
+          "plane": "C02",
+          "runway": "A"
+        },
+        {
+          "frame": 37982,
+          "type": "takeoff",
+          "plane": "C03"
+        },
+        {
+          "frame": 38921,
+          "type": "land",
+          "plane": "C05",
+          "runway": "B"
+        },
+        {
+          "frame": 40237,
+          "type": "land",
+          "plane": "C04",
+          "runway": "B"
+        },
+        {
+          "frame": 41091,
+          "type": "takeoff",
+          "plane": "C06"
+        },
+        {
+          "frame": 42477,
+          "type": "land",
+          "plane": "C07",
+          "runway": "B"
+        },
+        {
+          "frame": 43793,
+          "type": "land",
+          "plane": "C08",
+          "runway": "A"
+        },
+        {
+          "frame": 44538,
+          "type": "takeoff",
+          "plane": "C09"
+        },
+        {
+          "frame": 45730,
+          "type": "land",
+          "plane": "C10",
+          "runway": "A"
+        },
+        {
+          "frame": 47074,
+          "type": "land",
+          "plane": "C11",
+          "runway": "B"
+        },
+        {
+          "frame": 47958,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 48908,
+          "type": "land",
+          "plane": "C13",
+          "runway": "B"
+        },
+        {
+          "frame": 49775,
+          "type": "takeoff",
+          "plane": "C14"
+        },
+        {
+          "frame": 50767,
+          "type": "advance"
+        },
+        {
+          "frame": 50767,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 50767,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 52442,
+          "type": "land",
+          "plane": "C02",
+          "runway": "B"
+        },
+        {
+          "frame": 53393,
+          "type": "land",
+          "plane": "C03",
+          "runway": "A"
+        },
+        {
+          "frame": 54349,
+          "type": "takeoff",
+          "plane": "C04"
+        },
+        {
+          "frame": 55109,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 56784,
+          "type": "land",
+          "plane": "C06",
+          "runway": "B"
+        },
+        {
+          "frame": 58805,
+          "type": "land",
+          "plane": "C07",
+          "runway": "B"
+        },
+        {
+          "frame": 59781,
+          "type": "takeoff",
+          "plane": "C08"
+        },
+        {
+          "frame": 60983,
+          "type": "land",
+          "plane": "C10",
+          "runway": "B"
+        },
+        {
+          "frame": 62041,
+          "type": "land",
+          "plane": "C11",
+          "runway": "A"
+        },
+        {
+          "frame": 63594,
+          "type": "land",
+          "plane": "C09",
+          "runway": "A"
+        },
+        {
+          "frame": 64541,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 65603,
+          "type": "land",
+          "plane": "C13",
+          "runway": "A"
+        },
+        {
+          "frame": 66559,
+          "type": "land",
+          "plane": "C14",
+          "runway": "B"
+        },
+        {
+          "frame": 68659,
+          "type": "land",
+          "plane": "C15",
+          "runway": "B"
+        },
+        {
+          "frame": 69476,
+          "type": "takeoff",
+          "plane": "C16"
+        },
+        {
+          "frame": 69946,
+          "type": "advance"
+        },
+        {
+          "frame": 69946,
+          "type": "pause",
+          "value": false
+        },
+        {
+          "frame": 69946,
+          "type": "land",
+          "plane": "C03",
+          "runway": "A"
+        },
+        {
+          "frame": 70586,
+          "type": "land",
+          "plane": "C01",
+          "runway": "A"
+        },
+        {
+          "frame": 72013,
+          "type": "land",
+          "plane": "C02",
+          "runway": "B"
+        },
+        {
+          "frame": 73530,
+          "type": "takeoff",
+          "plane": "C04"
+        },
+        {
+          "frame": 74499,
+          "type": "land",
+          "plane": "C05",
+          "runway": "A"
+        },
+        {
+          "frame": 75880,
+          "type": "land",
+          "plane": "C07",
+          "runway": "B"
+        },
+        {
+          "frame": 76655,
+          "type": "land",
+          "plane": "C06",
+          "runway": "B"
+        },
+        {
+          "frame": 78100,
+          "type": "takeoff",
+          "plane": "C08"
+        },
+        {
+          "frame": 78971,
+          "type": "land",
+          "plane": "C09",
+          "runway": "B"
+        },
+        {
+          "frame": 80365,
+          "type": "land",
+          "plane": "C10",
+          "runway": "A"
+        },
+        {
+          "frame": 81116,
+          "type": "land",
+          "plane": "C11",
+          "runway": "A"
+        },
+        {
+          "frame": 82504,
+          "type": "takeoff",
+          "plane": "C12"
+        },
+        {
+          "frame": 83762,
+          "type": "land",
+          "plane": "C13",
+          "runway": "B"
+        },
+        {
+          "frame": 84439,
+          "type": "land",
+          "plane": "C15",
+          "runway": "A"
+        },
+        {
+          "frame": 85966,
+          "type": "land",
+          "plane": "C14",
+          "runway": "A"
+        },
+        {
+          "frame": 86868,
+          "type": "takeoff",
+          "plane": "C16"
+        },
+        {
+          "frame": 88184,
+          "type": "land",
+          "plane": "C17",
+          "runway": "A"
+        },
+        {
+          "frame": 88824,
+          "type": "takeoff",
+          "plane": "C18"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    "Distance checks use independent numerical minimization. Complete flight policy uses assignLanding/takeoff/advance and fixed step, with paused toggled exactly as a UI pause control. No aircraft coordinates, handled counts, fuel or victory flags are injected."
+  ],
+  "changedDuringReview": [],
+  "status": "passed"
+}

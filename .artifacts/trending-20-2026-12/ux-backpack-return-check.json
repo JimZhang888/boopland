@@ -1,0 +1,48 @@
+{
+  "checkedAt": "2026-12-01T15:11:42.642Z",
+  "results": [
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        568,
+        320
+      ],
+      "link": {
+        "rect": {
+          "x": 7,
+          "y": -1,
+          "w": 55.796875,
+          "h": 42
+        },
+        "x": 34.8984375,
+        "y": 20,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=zh-CN"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+      "passed": true
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        568,
+        320
+      ],
+      "link": {
+        "rect": {
+          "x": 7,
+          "y": -1,
+          "w": 115.1875,
+          "h": 42
+        },
+        "x": 64.59375,
+        "y": 20,
+        "hit": true,
+        "href": "file:///D:/boopland/boopland/games.html?lang=de"
+      },
+      "url": "file:///D:/boopland/boopland/games.html?lang=de",
+      "passed": true
+    }
+  ],
+  "conclusion": "Both links navigate on a real touchscreen tap. The prior candidates were caused by inconsistent 1 px layout/input tolerance, not a blocked return action."
+}

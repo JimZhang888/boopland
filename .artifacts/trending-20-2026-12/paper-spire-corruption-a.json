@@ -1,0 +1,9 @@
+{
+  "revision": "4d00be1692aa",
+  "accepted": true,
+  "invalidId": "toString",
+  "uid": 9,
+  "error": "d.effects is not iterable",
+  "energyIsFinite": false,
+  "energy": null
+}

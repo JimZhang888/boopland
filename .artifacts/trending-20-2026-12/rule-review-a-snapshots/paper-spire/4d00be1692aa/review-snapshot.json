@@ -1,0 +1,116 @@
+{
+  "slug": "paper-spire",
+  "revision": "4d00be1692aa",
+  "capturedAt": "2026-12-01T15:20:35.199Z",
+  "delivery": {
+    "slug": "paper-spire",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/paper-spire/engine.test.cjs games/paper-spire/browser.test.cjs",
+      "passed": 23,
+      "failed": 0,
+      "enginePassed": 17,
+      "browserPassed": 6,
+      "completeRunSeeds": [
+        "PAPER",
+        "CLOUD",
+        "FOLD",
+        "MAP",
+        "THREAD",
+        "INK",
+        "LANTERN",
+        "BOOK",
+        "PAGES",
+        "RIBBON",
+        "SPIRE",
+        "WAX"
+      ],
+      "browserFullRun": {
+        "seed": "PAPER",
+        "language": "de",
+        "viewport": "568x320",
+        "actions": 273,
+        "bosses": 3,
+        "nodes": 24
+      },
+      "viewports": [
+        "320x568",
+        "568x320",
+        "1280x720",
+        "768x1024",
+        "1024x768"
+      ],
+      "layoutLanguages": [
+        "zh-CN",
+        "de"
+      ],
+      "localeCoverage": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ],
+      "protocols": [
+        "file:",
+        "http:"
+      ],
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "browserVerified": true,
+    "knownIssues": [
+      "未在实体 iOS/Android 设备或非 Chromium 浏览器实测；移动端使用 Chrome 触摸视口模拟。"
+    ],
+    "summary": "完成原生静态三幕卡牌冒险：每幕 7 层三路分岔节点与首领，共 24 个必经节点、36 张原创可升级卡牌、12 种遗物、6 种普通敌人和 3 位首领；完整牌堆循环、能量、敌方意图、护盾与状态结算、奖励选牌、营地、商店、事件、删牌、升级、胜负重开、确定性种子与校验存档。原创纸纹封面及纸偶场景、八国语言、可触摸操作。已验证 12 个种子完整通关与真实浏览器逐动作一致性。只修改 games/paper-spire/，提供独立 catalog-entry.json，未登记公共清单、提交或部署。"
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "6edef15154359f58964a220f06ae9697683a2307b62a07d12fee006b068ae5ec"
+    },
+    {
+      "name": "art.js",
+      "sha256": "ddd0b831517aa3b4cb3adc495c7f1985d09c86de437944cd97f193e24d1ed10d"
+    },
+    {
+      "name": "browser.test.cjs",
+      "sha256": "d1e6e1b110214204f7a74079eb81ff04e9315732990ceba956fedc3de0325d5c"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "bac836a07ca9983b60d494c5a00c1c08220fdfa9aaf8c8f25e7ead17b0c217d9"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "3b6bf5059f8586c5a26e699cf7b2c35860f652fa32d408662ae1892ca319eb93"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "600ab6808cab64ce03ad83ab792d64a83b1771c3650dffce815331fccb1ad3d1"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "d35a27327d89fac1818bfb79035a64c590a691f7a5b06612cafb0bb658689008"
+    },
+    {
+      "name": "index.html",
+      "sha256": "2a3b5da073abbf61fa95341597dcb8b28b251859ef3b8e5a521c14b2ecdb5000"
+    },
+    {
+      "name": "locales.js",
+      "sha256": "fafa2becc038ada79b8dbee72f8f90d6f4b944443e211759a157507b4fdaecf9"
+    },
+    {
+      "name": "solver.cjs",
+      "sha256": "8c2f878909415531a3c54e27b9b1d90aea07274282c996a7468564316760267d"
+    },
+    {
+      "name": "style.css",
+      "sha256": "d404dc48c74c88424470439f8bfa99de734caf78b05434058eae0da88031c309"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <pattern id="paper" width="57" height="43" patternUnits="userSpaceOnUse"><path d="m4 8 8-1m20 15 11 1M12 37l4-1m34-24 4 1M23 4h3" stroke="#6f7c5c" stroke-width=".55" opacity=".16"/><circle cx="9" cy="23" r=".7" fill="#7d866c" opacity=".16"/></pattern>
+  <pattern id="hatch" width="9" height="8" patternUnits="userSpaceOnUse"><path d="m-2 8 9-9m0 10 4-4" stroke="#7c8b6c" opacity=".17" stroke-width=".8"/></pattern>
+  <pattern id="brick" width="49" height="26" patternUnits="userSpaceOnUse"><path d="M0 25h49M24 0v25M0 12h24m25 0H24" stroke="#899879" stroke-width=".7" opacity=".7"/><path d="m4 19 9-1m17-10 11 1" stroke="#899879" stroke-width=".7" opacity=".4"/></pattern>
+  <g id="beetle"><ellipse cy="16" rx="22" ry="7" fill="#5a6d4c" opacity=".13"/><g stroke="#63734f" stroke-width="1.7"><path d="m-13 4-9 4 3 5m8-2-7 6 4 3m28-16 9 5-3 4m-8-2 6 7-4 2"/><path d="m-16-6 7-10 18 1 9 11-3 18-20 4-12-11z" fill="#bac29b"/><path d="m-12-5 5-7 13 1" stroke="#eef0d9" stroke-width="1.3"/><path d="m9-15-4 12 13-1M5-3l-3 19" stroke-width="1"/><path d="m-9 0 3 1m6-1 3 1" stroke="#42563f" stroke-width="2.6"/></g></g>
+  <g id="fern" stroke="#81946c" stroke-width="1.5"><path d="M0 5q7-18 0-40M2-6l-13-6m14-3 12-9M3-23l-10-7M2-30l6-7"/><path d="m-11-12 1-7 12 11m13-16-8-3-4 11m-10-14 6-2 5 9" fill="#a9ba8e"/></g>
+  <g id="spark"><path d="m0-9 2 6 7 3-7 2-2 7-3-7-6-2 7-3z" fill="#d5bb79" stroke="#9c8b56" stroke-width="1"/></g>
+  <g id="snow" stroke="#729ca7" stroke-width="1.5"><path d="M-9 0H9M0-9V9m-6-6 12 12M-6 6 6-6m-15 3 3 3-3 3M9-3 6 0l3 3M-3-9l3 3 3-3M-3 9l3-3 3 3"/></g>
+</defs>
+<path d="M0 0h660v400H0z" fill="#eef0e5"/>
+<path d="M0 122Q82 65 157 96 248 48 338 91 445 31 535 80q76-22 125 3v317H0z" fill="#d9e1cb"/>
+<path d="M0 181q85-78 153-34 107-47 194-13 107-51 191-20 80-14 122-3v289H0z" fill="#cbd7bc"/>
+<circle cx="565" cy="48" r="24" fill="#e4d3a4" opacity=".75"/>
+<g stroke="#bac7ac" stroke-width="1.4"><path d="m39 48 49-3m-25 10 35-1m316-13 31-1m169 40 21 2"/><path d="m34 105 17-21 12 13 27-35 18 24m-91 61 26-30 24 8m513 29 16-26 16 11 20-28"/></g>
+<g fill="#b3c3a1" stroke="#91a584" stroke-width="1.2"><path d="m14 210-2-81 7 1 5 78z"/><path d="m-9 136 14-39 19-6 25 18 6 27-17 17-35-2z"/><path d="m619 187 8-94 8 1-2 94z"/><path d="m605 113 9-40 23-21 27 21 10 31-15 24-31 8z"/></g>
+<path d="m139 55 398 18 74 221-517 19z" fill="#b6c3a3" stroke="#697c5b" stroke-width="2"/>
+<path d="m151 66 373 16 67 199-480 19z" fill="#ececda" stroke="#849574" stroke-width="1.3"/>
+<path d="m151 66 373 16 67 199-480 19z" fill="url(#paper)"/>
+<!-- Ricochet walls, sketched twice, enclosing a real advancing field. -->
+<g stroke="#738566" stroke-width="1.5"><path d="m134 55 13-6-38 251-17 12z" fill="#b9c7a7"/><path d="m530 71 13-2 74 222-14 9z" fill="#bac5a6"/><path d="m145 51 388 17 3 13-391-16z" fill="#c9d2b6"/><path d="m137 62-31 225m435-201 60 194" stroke="#f0f1df"/><path d="m129 105 14 2m-21 45 14 3m-22 48 14 2m-21 47 13 2m430-137 13-3m1 46 14-4m1 45 14-5m1 45 14-5"/></g>
+<g stroke="#c4cbb1" stroke-width="1"><path d="m180 92 45 3m20 2 64 1m45 6 83 3m-231 43 64 2m28 4 70 1m-204 53 53-2m35 4 64-1m40-5 70 2m-274 57 78-4m29-1 82-3m37-1 90-4"/><path d="m180 82-8 180m96-175-2 171m91-168 9 163m81-156 30 153" opacity=".45"/></g>
+<!-- Distant paper moth captain, with folded wings and bell antennae. -->
+<g transform="translate(374 106)" stroke="#66775c" stroke-width="1.5"><ellipse cy="34" rx="54" ry="9" fill="#72815c" opacity=".13" stroke="none"/><path d="m-8-3-42-23-15 20 12 27 40-10z" fill="#c0ccba"/><path d="m8-3 41-19 19 19-13 29-41-14z" fill="#d7cda5"/><path d="m-50-26 17 27-20 20m102-43L32 3l23 23"/><path d="m-33 2-10 9 13 1m64-7 12 11-14-2" stroke="#92a087"/><path d="m-12-11 10-8 13 8 6 24-8 18-17-3-9-15z" fill="#9eaf91"/><path d="m-7-17-10-17-8 1m30 16 9-17 8 3"/><circle cx="-25" cy="-32" r="4" fill="#d1b976"/><circle cx="23" cy="-31" r="4" fill="#d1b976"/><path d="m-7 1 3 1m8-1 3 1" stroke-width="2.5"/><path d="m-5 15 12 1-5 6z" fill="#d5c99f"/></g>
+<!-- The marching paper creatures carry folded leaf shields. -->
+<use href="#beetle" transform="translate(193 131) scale(.78) rotate(-9)"/>
+<use href="#beetle" transform="translate(271 148) scale(.85) rotate(7)"/>
+<use href="#beetle" transform="translate(471 147) scale(.83) rotate(-5)"/>
+<use href="#beetle" transform="translate(234 206) rotate(-8)"/>
+<use href="#beetle" transform="translate(413 190) scale(1.1) rotate(4)"/>
+<use href="#beetle" transform="translate(505 244) scale(1.08) rotate(11)"/>
+<g stroke="#799a9c" stroke-width="1.2" fill="#b5d1d7" opacity=".8"><path d="m256 126 18-8 16 20-5 29-23 6-13-27z"/><path d="m262 126 5 37m18-30-27 20"/></g>
+<use href="#snow" transform="translate(271 142) scale(.85)"/>
+<!-- Three simultaneous orb trails, illustrating movement and angled rebounds. -->
+<g stroke-width="2" stroke-dasharray="4 7"><path d="M344 303 539 135 294 76 198 153" stroke="#b78f64"/><path d="m354 300-117-72-110-12 81-106" stroke="#86a3ac"/><path d="M351 305 400 188 447 121" stroke="#8c9e6d"/></g>
+<path d="m530 138 9-3-3 10m-249-65 7-4 2 9" stroke="#aa8961" stroke-width="1.6"/>
+<g fill="#cf9a79" stroke="#8c755b" stroke-width="1.4"><circle cx="491" cy="177" r="9"/><circle cx="224" cy="133" r="8"/></g>
+<g fill="#a5c5d0" stroke="#6f8990" stroke-width="1.3"><circle cx="184" cy="220" r="8"/><circle cx="271" cy="130" r="7"/></g>
+<g fill="#b4c08a" stroke="#71845b" stroke-width="1.2"><circle cx="400" cy="194" r="8"/><path d="m403 186-6 17m10-11-15 4"/></g>
+<circle cx="414" cy="190" r="31" stroke="#c5a47c" stroke-width="1.5" opacity=".65"/>
+<circle cx="414" cy="190" r="37" stroke="#d9bd94" stroke-width="1" stroke-dasharray="5 7"/>
+<use href="#spark" transform="translate(539 135) scale(1.2)"/>
+<use href="#spark" transform="translate(442 180) scale(.6)"/>
+<use href="#snow" transform="translate(252 112) scale(.65)"/>
+<!-- Town at the near edge: a watchtower, a working fusion bench and battlements. -->
+<path d="M0 330q77-30 150-9 129-25 256-9 132-22 254 14v74H0z" fill="#d3d9be"/>
+<path d="M11 355q256-33 622-7l-1 21-614 3z" fill="#8d9b78" opacity=".18"/>
+<g stroke="#6d795d" stroke-width="1.7"><path d="m63 304 6-150 59-6 11 158z" fill="#c5cfb1"/><path d="m73 165 3 134 53-1-8-136z" fill="url(#brick)"/><path d="m57 157 16-15 2-29 13-2 2 28 18-1-1-30 13-2 4 31 16 15-4 15z" fill="#d2d8be"/><path d="m61 161 70-4" stroke="#f2f0dc"/><path d="m79 205 1-21q15-18 29-1l2 19z" fill="#809372"/><path d="m95 174 1 29m-16-10 29-1"/><path d="m78 294 1-41q17-27 37-2l3 42z" fill="#938f6e"/><path d="m83 290 1-35q13-22 27-2l3 36z" fill="#b6ad86"/><path d="m98 249 1 42m-14-25 27-1m-26 15 27-1"/><path d="m89 116-9-34 23-16 27 13-10 34z" fill="#a0b18e"/><path d="m81 84 22-24 31 20-3 7-27-18-21 20z" fill="#7d9674"/><path d="M104 60V32l30 10-30 11" fill="#c8b778"/><path d="m78 225 15-1m9-10 17 1m-40 24 9-1m26-2 10 1" stroke-width="1"/></g>
+<g stroke="#778166" stroke-width="1.7"><path d="m140 312 444-14 15 46-462 19z" fill="#bdc7a9"/><path d="m139 313 451-14 4 13-455 19z" fill="#d5d9bf"/><path d="m143 331 449-15 8 30-461 18z" fill="url(#brick)"/><path d="m149 326-2-26 23-1 2 26m34-2-1-26 24-1 1 25m34-1-1-26 24-1 1 25m35-1-1-26 24-1 1 25m35-1-1-25 24-1 1 25m34-1-1-26 24-1 2 25m34-1-2-25 23-1 3 25m33-1-3-25 23-1 5 25" fill="#d0d6b8"/>
+<path d="m154 304 12-1m44-2 15-1m43 0 15-1m44-1 15-1m44-1 15-1m44-1 15-1m43-1 15-1m41-1 14-1" stroke="#f1f1db" stroke-width="1.1"/></g>
+<!-- Moss-cloaked marble keeper: no paddle, free movement along the rampart. -->
+<g transform="translate(350 305)" stroke="#606e52" stroke-width="1.8"><ellipse cy="16" rx="27" ry="8" fill="#71825b" opacity=".18" stroke="none"/><path d="m-8 8-4 17-12 1m30-17 5 16 11-1" stroke="#7c7358" stroke-width="5"/><path d="m-15-23 17-5 18 12 8 27-47 2z" fill="#8ea77e"/><path d="m-12-16 1 22 18 2" stroke="#bfd0ae" stroke-width="1.2"/><circle cy="-31" r="12" fill="#dfc8a1"/><path d="m-19-33 11-20 12-3 16 23z" fill="#7f9b73"/><path d="m-17-31 35-2" stroke="#bed0aa"/><path d="m-7-39 4-12 10 2" stroke="#9fb58c" stroke-width="1"/><circle cx="7" cy="-30" r="1.6" fill="#44533b" stroke="none"/><path d="m11-12 16-13 11-4" stroke="#cfb48c" stroke-width="5"/><path d="m29-20 11-27" stroke="#85734d" stroke-width="5"/><path d="m36-38-8-12m9 11 13-8" stroke="#a58c58" stroke-width="3"/><path d="m29-50 8 10 12-7" stroke="#b19870" stroke-width="1.3"/><circle cx="38" cy="-44" r="6" fill="#ddb777"/><path d="m-14-8-18 12 8 10" stroke="#ad9471" stroke-width="4"/><path d="m-30 7 13-2 3 16-15 2z" fill="#b9a27b"/><circle cx="-22" cy="12" r="4" fill="#91afbd"/></g>
+<g transform="translate(188 349)" stroke="#7c7f63" stroke-width="1.5"><path d="m-35-5 80-5 2 17-80 5z" fill="#d4c09b"/><path d="m-30 11-1 24m70-27 3 23" stroke="#9e8c69" stroke-width="5"/><path d="m-24 0 43-4m-13 11 32-2" stroke="#b19e7c"/><path d="m-17-9 4-26 10-1 4 25" fill="#cfddd6"/><path d="m-14-21 12-1 2 12-16 1z" fill="#98b9c3"/><path d="m18-9 1-29 10-1 8 26" fill="#dfe1c7"/><path d="m20-24 11-1 4 12-16 3z" fill="#cba57b"/><path d="M-2-23q9-13 21-2" stroke="#9da88f" stroke-dasharray="2 3"/><circle cx="9" cy="-40" r="11" fill="#c3c9bb"/><path d="m3-44 4-3m5 11 4-3" stroke="#faf6e4" stroke-width="2"/><path d="m4-56 1-7m8 8 4-6" stroke="#a4ad93"/></g>
+<g transform="translate(464 354)" stroke="#8b8162" stroke-width="1.4"><path d="m-23-7 66-4-7 32-50 2z" fill="#c7af85"/><path d="m-19 0 58-4m-55 14 51-4m-42-13 5 25m9-26 4 26m10-27 1 26m10-27-2 26" stroke="#a3946e"/><circle cx="-10" cy="-7" r="11" fill="#a4bdc4"/><circle cx="10" cy="-11" r="12" fill="#be997f"/><circle cx="31" cy="-10" r="10" fill="#a4b786"/><circle cx="2" cy="3" r="10" fill="#b8a7c1"/><circle cx="23" cy="4" r="10" fill="#c5ad78"/><path d="m20-2-2 8 6-2-4 7" stroke="#8b794a"/><path d="m-15-12 3-2m18-3 4-1m21 3 3 1m-36 2 2-2" stroke="#f8f3de" stroke-width="2"/></g>
+<use href="#fern" transform="translate(35 348) rotate(-18) scale(1.3)"/><use href="#fern" transform="translate(616 350) rotate(20) scale(1.5)"/><use href="#fern" transform="translate(597 360) rotate(-22)"/>
+<g stroke="#8e9d79" stroke-width="1.2"><path d="m37 379 9-3m19-14 4-7 1 6 5-8m40 29 15-1m140-4 18-2m38 12 22-3m250-3 18 1m39-16 2-8 3 6 5-8"/><path d="m256 352 16-10m-6-2 9-1-3 8m111 11 21 7m-6-6 8 7-10 1" stroke-dasharray="2 3"/></g>
+<path d="M0 0h660v400H0z" fill="url(#paper)"/>
+<path d="M9 10q320-6 642 1l-1 379q-319 4-641-1z" stroke="#899677" stroke-width=".7" opacity=".45"/>
+</svg>

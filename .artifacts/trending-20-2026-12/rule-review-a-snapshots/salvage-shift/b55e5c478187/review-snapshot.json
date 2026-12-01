@@ -1,0 +1,94 @@
+{
+  "slug": "salvage-shift",
+  "revision": "b55e5c478187",
+  "capturedAt": "2026-12-01T15:27:12.247Z",
+  "delivery": {
+    "slug": "salvage-shift",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
+      "passed": 38,
+      "failed": 0,
+      "enginePassed": 13,
+      "browserPassed": 25,
+      "fullCampaignSeeds": [
+        7,
+        31,
+        20261201
+      ],
+      "reachableMapsChecked": 40
+    },
+    "browserVerified": true,
+    "browser": "Windows Chrome, Playwright, file:// and loopback HTTP",
+    "viewports": [
+      "320x568",
+      "568x320",
+      "1280x720",
+      "768x1024"
+    ],
+    "primaryLayoutLocales": [
+      "zh-CN",
+      "de"
+    ],
+    "allLocalesVerified": [
+      "zh-CN",
+      "en",
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "es",
+      "pt-BR"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "resourceErrors": 0,
+    "knownIssues": [
+      "未进行实体 iOS / Android 设备测试；移动操作已用 Chrome 触屏模拟和真实页面事件验证。",
+      "未进行人工整轮通关计时；20–40 分钟为设计目标。三轮无阅读与决策延迟的规则模拟用时约 13.8–15.6 分钟。"
+    ],
+    "summary": "完成原创五夜俯视回收探险，五种建筑蓝图、140 件种子生成货物、重量与惯性、碰撞磨损上限、噪声巡逻、撤离配额、工坊升级、暂停/失败/重开与安全存档；提供八语言界面、触控与键盘操作、原创纸笔封面、清单记录、README 及自动验证。只修改 games/salvage-shift/，未登记公共清单、未提交或部署。"
+  },
+  "manifest": [
+    {
+      "name": "browser-check.cjs",
+      "sha256": "3e999e02f7c177e5d4e5d4f968e09fd780a2a50083f14565101268593c2f4063"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "1305c55990e9b73173aff978b2889bdb9c7aef78cce52d76f3f12ef63f67f10f"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "4810f0e73b906960fdca31b7128271a52c15d01c53150fb79ef1ff40109f575f"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "1c3a0768be304fe1ece254dd40433ccb5dd28d5f65d5cdc6305e04056bb9d243"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "1b03f617a1a0f91f65aa0e0e9e2813fffc235aef2a65926205dae5ea8608bf02"
+    },
+    {
+      "name": "game.js",
+      "sha256": "d8c3dcaea3d619f2938793d1a6a7409e3f58ea7619c9625258fd3e62f5bbea86"
+    },
+    {
+      "name": "index.html",
+      "sha256": "a14af4c2151d647645d153d4052cdb01352139350a6b25906405cb2f5c6c7bcb"
+    },
+    {
+      "name": "locales.js",
+      "sha256": "af3e2acf654a7be695e1ce2c9a40e5f3d9a3fd75aa95d01b1a07d5e88fc14873"
+    },
+    {
+      "name": "simulator.cjs",
+      "sha256": "b7d0f243533dad2a872b0693f1c9fcba7ee6fb4047cd1fe009a6e80dba45826e"
+    },
+    {
+      "name": "style.css",
+      "sha256": "8f0bf113e1fe0b488576ad6b13ee0059f653296f6307b5446a8fc291c8b6b7c4"
+    }
+  ]
+}

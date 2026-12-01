@@ -1,0 +1,49 @@
+{
+  "slug": "backpack-frontier",
+  "revision": "f908857884e6",
+  "sourceUnchanged": true,
+  "geometryChecks": 120,
+  "placementChecks": 20160,
+  "linkChecks": 12800,
+  "crafts": 6,
+  "combatChecks": 40,
+  "combatHandCalculations": {
+    "knifeDuelSeconds": 25.2,
+    "attacksPerSide": 14,
+    "damageToUnarmoredTarget": 68,
+    "placementChangesOutcome": true
+  },
+  "authorCampaignMutationAudits": [
+    {
+      "seed": "frontier",
+      "wins": 16,
+      "draws": 0,
+      "realRuleCalls": 227,
+      "externalMutationChecks": 288,
+      "purchases": 31,
+      "crafts": 6,
+      "forgedStateDetected": false
+    },
+    {
+      "seed": "postcard",
+      "wins": 16,
+      "draws": 0,
+      "realRuleCalls": 230,
+      "externalMutationChecks": 293,
+      "purchases": 34,
+      "crafts": 7,
+      "forgedStateDetected": false
+    },
+    {
+      "seed": 16,
+      "wins": 16,
+      "draws": 0,
+      "realRuleCalls": 199,
+      "externalMutationChecks": 260,
+      "purchases": 26,
+      "crafts": 6,
+      "forgedStateDetected": false
+    }
+  ],
+  "scope": "The three campaign policies come from the author. Their live state transitions were independently monitored and checked; they are not claimed as newly authored independent policies."
+}

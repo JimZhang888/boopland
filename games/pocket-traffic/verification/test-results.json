@@ -8,17 +8,32 @@
   "environment": {
     "NODE_PATH": "C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-1169-0_26.1130.1169.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules"
   },
-  "passed": 58,
+  "passed": 129,
   "failed": 0,
-  "ruleTests": 47,
-  "browserTests": 11,
-  "independentlySolvedLevels": 30,
-  "randomStateChecks": 2400,
+  "ruleTests": 117,
+  "browserTests": 12,
+  "independentlySolvedLevels": 99,
+  "randomStateChecks": 7920,
   "randomSeed": "0xcafebabe",
   "languageViewportCombinations": 72,
   "fileProtocolVerified": true,
   "staticHttpVerified": true,
   "scriptErrors": [],
   "externalRequests": [],
-  "limitations": ["No physical mobile device test", "No Safari or Firefox test", "No screen-reader device test", "15–35 minute duration is a design target, not a measured human playtest"]
+  "limitations": [
+    "No physical mobile device test",
+    "No Safari or Firefox test",
+    "No screen-reader device test",
+    "15–35 minute duration is a design target, not a measured human playtest"
+  ],
+  "legacyLevelsPreserved": 30,
+  "addedLevels": 69,
+  "distinctVehicleLayouts": 99,
+  "minimumMovesRange": [
+    3,
+    46
+  ],
+  "totalOptimalMoves": 2239,
+  "maximumStars": 297,
+  "durationMs": 12255.6762
 }

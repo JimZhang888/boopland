@@ -1,0 +1,46 @@
+{
+  "slug": "card-shop-notebook",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/card-shop-notebook/engine.test.cjs games/card-shop-notebook/browser.test.cjs",
+    "passed": 30,
+    "failed": 0,
+    "engineTests": 17,
+    "browserTests": 13,
+    "fullCampaignSeeds": {
+      "business": 20,
+      "collection": 20
+    },
+    "randomInvariantActions": 2500
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "未进行真实手机硬件、Safari 或 Firefox 实测；已通过真实 Chrome 的指定视口、触摸点按和横竖屏切换验证。"
+  ],
+  "summary": "已完整实现14天、42轮的原创卡牌店经营战役：批发进货与陈列定价、顾客偏好和每日趋势、库存及现金流、48张原创SVG图鉴卡、种子可复现开包、重复卡出售和换墨、指定补卡、展台及设施升级、经营与收藏双目标、借款恢复和明确破产结局、自动存档续玩与损坏存档回退。八语言完整覆盖，原创660×400封面已绘制。提供目录登记JSON、README、纯JS引擎、规则测试和浏览器测试；未修改公共清单，未提交Git，未部署，未安装运行依赖。",
+  "verification": {
+    "date": "2026-12-01",
+    "browser": "Google Chrome via existing Playwright runtime",
+    "viewportLocales": {
+      "320x568": ["zh-CN", "de"],
+      "568x320": ["zh-CN", "de"],
+      "1280x720": ["zh-CN", "de"],
+      "768x1024": ["de"],
+      "1024x768": ["de"]
+    },
+    "allLocales": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "protocols": ["file://", "HTTP under /boopland/ subdirectory"],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "realUiCampaignVictory": true,
+    "realUiBankruptcy": true,
+    "touchAndOrientation": true,
+    "storageCorruptionAndDenial": true,
+    "manualScreenshotReview": true
+  },
+  "entry": "./games/card-shop-notebook/index.html",
+  "catalogEntry": "catalog-entry.json",
+  "cover": "cover.svg",
+  "durationDesignTargetMinutes": [25, 45],
+  "humanPlayDurationMeasured": false
+}

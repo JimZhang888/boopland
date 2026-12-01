@@ -1,0 +1,25 @@
+{
+  "slug": "salvage-shift",
+  "revision": "b55e5c478187",
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "field": "type",
+      "injected": -1,
+      "accepted": true,
+      "error": "Cannot read properties of undefined (reading 'fragile')"
+    },
+    {
+      "field": "weight",
+      "injected": -100,
+      "accepted": true,
+      "outcome": -100
+    },
+    {
+      "field": "value",
+      "injected": 1000000000,
+      "accepted": true,
+      "outcome": 1000000000
+    }
+  ]
+}

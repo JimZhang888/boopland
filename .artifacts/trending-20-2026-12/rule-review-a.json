@@ -1,0 +1,2092 @@
+{
+  "scope": "Independent rules review of trending games 1–10; game sources are read-only.",
+  "status": "in-progress",
+  "findings": [
+    {
+      "id": "A-CR-01",
+      "severity": "P2",
+      "slug": "charm-reels",
+      "status": "resolved",
+      "revision": "49a53d226569",
+      "title": "恢复校验接受零机会但无力结算的存档，导致本局不能继续",
+      "source": "games/charm-reels/engine.js:154,162",
+      "impact": "恢复后 spin 与 close 均被拒绝，玩家只能放弃这局重开。",
+      "reproduction": [
+        "const s=E.newGame('CORRUPT-WALLET'); s.spins=0; s.earned=160; s.ink=0;",
+        "const restored=E.restore(E.serialize(s)); // accepted, E.valid(restored) === true",
+        "E.reduce(restored,{type:'spin'}) === restored; E.reduce(restored,{type:'close'}) === restored;"
+      ],
+      "qualification": "需要语义不一致但 checksum 正确的封装；随机字节损坏会被 checksum 拦截。正常操作未观察到此状态。",
+      "suggestion": "在 ready/select/lost 阶段验证 ink >= earned，或对不能继续的零机会状态安全回退。",
+      "resolution": {
+        "revision": "55c85bcd38ad",
+        "retestedAt": "2026-12-01T15:16:08.016Z",
+        "bothExactReproductionsRejected": true,
+        "malformedCasesRejected": 8,
+        "legalCampaignsStillWon": 12,
+        "evidence": "charm-reels-rules-a.json"
+      }
+    },
+    {
+      "id": "A-CR-02",
+      "severity": "P3",
+      "slug": "charm-reels",
+      "status": "resolved",
+      "revision": "49a53d226569",
+      "title": "存档符号 ID 未校验字符串类型，嵌套数组可绕过合法 ID 校验",
+      "source": "games/charm-reels/engine.js:155,158",
+      "impact": "数组符号可恢复并参与抽取，但严格 includes/计数/移除与其显示的字符串 ID 不一致。",
+      "reproduction": [
+        "const s=E.newGame('CORRUPT-ID'); s.pool[0]=['seed'];",
+        "E.restore(E.serialize(s)) !== null; // nested array accepted as a symbol ID"
+      ],
+      "qualification": "需要正确 checksum 的语义坏数据；不是正常玩法可触发的收益漏洞。",
+      "suggestion": "对 pool/board/last.resolved/shop.symbols 中的每个 ID 显式要求 typeof id === string，再查合法 ID 集合。",
+      "resolution": {
+        "revision": "55c85bcd38ad",
+        "retestedAt": "2026-12-01T15:16:08.016Z",
+        "bothExactReproductionsRejected": true,
+        "malformedCasesRejected": 8,
+        "legalCampaignsStillWon": 12,
+        "evidence": "charm-reels-rules-a.json"
+      }
+    },
+    {
+      "id": "A-BF-01",
+      "severity": "P2",
+      "slug": "backpack-frontier",
+      "status": "resolved",
+      "revision": "3f96a10f41cb",
+      "title": "继承自 Object 原型的物品名通过存档校验，导致商品详情报错或金币 NaN",
+      "source": "games/backpack-frontier/engine.js:validateItems / validate / buy / sell; app.js:shapePreview",
+      "impact": "非法商品在恢复后可见，点击详情触发 TypeError；非法暂存物品出售后金币变为 NaN，后续存档失效。真实 Chrome 已复现两条路径。",
+      "reproduction": [
+        "const s=E.newGame('CORRUPT'); s.shop[0].type='toString'; E.restore(JSON.stringify(s),99).recovered === false;",
+        "把 JSON 写入 boopland-backpack-frontier-v1，重载后开始并点第一件商品：Cannot read properties of undefined (reading 'map')。",
+        "另一夹具：s.items.push({uid:s.nextId++,type:'toString',x:null,y:null,rot:0}); 恢复后选中该暂存物品并出售，gold=NaN。"
+      ],
+      "qualification": "这是语义坏存档恢复问题，未发现正常游戏生成这些 ID。该游戏存档无 checksum，单字段非法值应安全回退。",
+      "suggestion": "统一使用字符串 ID + Object.hasOwn 或空原型字典，覆盖物品、商品、事件及所有查表入口。",
+      "evidence": [
+        "backpack-corruption-a.json",
+        "backpack-corrupt-offer-a.png",
+        "backpack-corrupt-stash-a.png"
+      ],
+      "resolution": {
+        "revision": "f908857884e6",
+        "retestedAt": "2026-12-01T15:24:57.739Z",
+        "bothExactReproductionsRejected": true,
+        "realBrowserRecoveryPassed": true,
+        "evidence": [
+          "backpack-corruption-a.json",
+          "backpack-rules-a.json"
+        ]
+      }
+    },
+    {
+      "id": "A-IP-01",
+      "severity": "P2",
+      "slug": "ink-poker",
+      "status": "resolved",
+      "revision": "c48a05cdc8fe",
+      "title": "继承键邮戳 ID 通过存档校验，购买或出售后金币 NaN",
+      "source": "games/ink-poker/engine.js: validate / buyStamp / sell / editCard",
+      "impact": "恢复语义坏存档后，正常商店交易返回成功但破坏金钱，存档不能再可靠恢复。",
+      "reproduction": [
+        "Legally reach shop with play(bestHand). Mutate s.shop.offers[0].id='toString'; a correctly checksummed old save was accepted and buyStamp(s,0) set money=NaN.",
+        "Mutate s.stamps[0]='toString'; old deserialize accepted it and sell(s,'toString') set money=NaN."
+      ],
+      "qualification": "需要 checksum 正确但语义非法的存档，未发现正常玩法产生这种 ID。",
+      "suggestion": "所有 STAMP_MAP / EDIT_COSTS 查表入口要求原始字符串和自有键，失败交易须保持资源与 RNG 不变。",
+      "evidence": [
+        "ink-poker-corruption-a.json"
+      ],
+      "resolution": {
+        "revision": "a9f8d459c87c",
+        "retestedAt": "2026-12-01T15:29:25.566Z",
+        "originalTwoReproductionsRejected": true,
+        "rejectedSemanticSaves": 16,
+        "atomicInvalidTransactions": 23,
+        "evidence": "ink-poker-rules-a.json"
+      }
+    },
+    {
+      "id": "A-PS-01",
+      "severity": "P2",
+      "slug": "paper-spire",
+      "status": "resolved",
+      "revision": "4d00be1692aa",
+      "title": "原型继承卡牌 ID 可恢复，正常出牌抛错且先污染能量",
+      "source": "games/paper-spire/engine.js: validate deck/reward/shop cards / play",
+      "impact": "坏存档恢复到战斗后点击该牌会抛出 d.effects is not iterable，能量已变成 NaN，无法继续该局。",
+      "reproduction": [
+        "const s=E.createGame('CORRUPT-CARD'); E.dispatch(s,{type:'enter',lane:E.legalNodes(s)[0].lane});",
+        "const uid=s.battle.hand[0]; s.deck.find(c=>c.uid===uid).id='toString'; const t=E.restore(E.serialize(s)); // accepted",
+        "E.dispatch(t,{type:'play',uid,target:0}); // throws; t.player.energy is NaN"
+      ],
+      "qualification": "正确 checksum 的语义坏存档复现；正常流程未观察到继承键卡牌。",
+      "suggestion": "CARD 及所有枚举入口要求字符串、自有键；校验非法动作在扣资源前完成。",
+      "evidence": [
+        "paper-spire-corruption-a.json"
+      ],
+      "resolution": {
+        "revision": "70fb3db3bd5b",
+        "retestedAt": "2026-12-01T15:30:26.181Z",
+        "originalReproductionRejected": true,
+        "malformedSaveCasesRejected": 24,
+        "invalidActionsAtomic": 24,
+        "legacyCompatible": true,
+        "evidence": "paper-spire-rules-a.json"
+      }
+    },
+    {
+      "id": "A-SS-01",
+      "severity": "P2",
+      "slug": "salvage-shift",
+      "status": "resolved",
+      "revision": "b55e5c478187",
+      "title": "恢复时无白名单复制货物字段，坏档可覆盖种子生成的类型、重量和价值",
+      "source": "games/salvage-shift/engine.js:261,268",
+      "impact": "非法 type 导致正常碰撞规则抛错；负 weight 破坏容量规则；额外 value 可以令正常卸货计入十亿元。",
+      "reproduction": [
+        "const raw=JSON.parse(E.serialize(E.create(9127))); raw.items[0].status='loaded';",
+        "分别设置 raw.items[0].type=-1、weight=-100、value=1e9；E.restore(JSON.stringify(raw)) 均接受。",
+        "对 type 夹具 start + hitCargo(120) 抛 fragile 错误；对 weight 夹具 E.weight=-100；对 value 夹具 start + interact 后 delivered=1e9。"
+      ],
+      "qualification": "仅在构造语义坏存档时复现，正常保存数据不会包含 type/weight/value 三个额外字段。合法五夜流程正常通过。",
+      "suggestion": "只恢复明确允许保存的字段；items 和 guards 均禁止未校验字段覆盖种子重建的规则数据。保留合法版本 1 存档兼容。",
+      "evidence": [
+        "salvage-corruption-a.json",
+        "salvage-rules-a.json"
+      ],
+      "resolution": {
+        "revision": "f94dc1f0077d",
+        "verifiedAt": "2026-12-01T15:33:25.456Z",
+        "originalThreeBadFieldsNeutralized": true,
+        "nestedExtraFieldsIgnored": 7,
+        "legacySaveAnd120ContinuationStepsIdentical": true,
+        "normalFiveNightsPassed": true,
+        "evidence": [
+          "salvage-corruption-a.json",
+          "salvage-rules-a.json"
+        ]
+      }
+    },
+    {
+      "id": "room-save-inherited-or-array-room-id",
+      "slug": "room-drafts",
+      "severity": "P2",
+      "status": "resolved",
+      "title": "Correct-checksum saved pending room IDs toString, constructor or __proto__ restored; choosing that offer through the normal command made steps and keys NaN. An array room ID also passed restoration.",
+      "source": "games/room-drafts/engine.js",
+      "impact": "Correct-checksum saved pending room IDs toString, constructor or __proto__ restored; choosing that offer through the normal command made steps and keys NaN. An array room ID also passed restoration.",
+      "qualification": "Constructed malformed local save; not observed during legitimate UI play",
+      "evidence": [
+        "review-support.json",
+        "support-save-repros/room-drafts-0.json",
+        "support-save-repros/room-drafts-1.json",
+        "support-save-repros/room-drafts-2.json",
+        "support-save-repros/room-drafts-3.json"
+      ],
+      "resolution": {
+        "slug": "room-drafts",
+        "status": "passed",
+        "engineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+        "deliveryStatus": "complete",
+        "checks": 5,
+        "cases": [
+          {
+            "name": "pending.cards[0].type \"toString\"",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-0.json",
+            "rejected": true
+          },
+          {
+            "name": "pending.cards[0].type \"constructor\"",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-1.json",
+            "rejected": true
+          },
+          {
+            "name": "pending.cards[0].type \"__proto__\"",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-2.json",
+            "rejected": true
+          },
+          {
+            "name": "pending.cards[0].type [\"pantry\"]",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\room-drafts-3.json",
+            "rejected": true
+          }
+        ],
+        "verifiedAt": "2026-12-01T15:28:20.280Z"
+      }
+    },
+    {
+      "id": "summit-save-array-checkpoint-pack",
+      "slug": "summit-journal",
+      "severity": "P3",
+      "status": "resolved",
+      "title": "Array and nested-array checkpoint pack IDs passed load and remained non-string after a normal rescue. No NaN or normal-UI generation of this state was observed.",
+      "source": "games/summit-journal/engine.js",
+      "impact": "Array and nested-array checkpoint pack IDs passed load and remained non-string after a normal rescue. No NaN or normal-UI generation of this state was observed.",
+      "qualification": "Constructed malformed local save; not observed during legitimate UI play",
+      "evidence": [
+        "review-support.json",
+        "support-save-repros/summit-journal-7.json",
+        "support-save-repros/summit-journal-8.json"
+      ],
+      "resolution": {
+        "slug": "summit-journal",
+        "status": "passed",
+        "engineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+        "deliveryStatus": "complete",
+        "checks": 12,
+        "cases": [
+          {
+            "name": "checkpoint.pack \"toString\"",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-4.json",
+            "rejected": true
+          },
+          {
+            "name": "checkpoint.pack \"constructor\"",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-5.json",
+            "rejected": true
+          },
+          {
+            "name": "checkpoint.pack \"__proto__\"",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-6.json",
+            "rejected": true
+          },
+          {
+            "name": "checkpoint.pack [\"balanced\"]",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-7.json",
+            "rejected": true
+          },
+          {
+            "name": "checkpoint.pack [[\"balanced\"]]",
+            "file": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-8.json",
+            "rejected": true
+          }
+        ],
+        "verifiedAt": "2026-12-01T15:28:20.296Z"
+      }
+    },
+    {
+      "id": "A-PE-01",
+      "severity": "P3",
+      "slug": "peg-expedition",
+      "status": "open",
+      "revision": "27885539af6d",
+      "title": "购买类型使用原型链 in 判断，非法命令能污染金币，已购买字段允许嵌套数组",
+      "source": "games/peg-expedition/engine.js: buy / valid shop.bought",
+      "impact": "有效商店状态中 buy(s,toString) 返回 true 并令 gold=NaN；正确 checksum 的 shop.bought=[[heal]] 可恢复为非字符串记录。",
+      "reproduction": [
+        "在 valid 的 shop 夹具中 E.buy(s,'toString') 返回 true；Number.isFinite(s.gold) 为 false。",
+        "把 shop.bought 改成 [['heal']] 后，E.restore(E.serialize(s)) 接受并保留数组元素。"
+      ],
+      "qualification": "低严重度防御入口问题。UI 仅传固定合法购买类型，没有发现普通玩家通过未修改界面触发 NaN 的路径；完整 24 节点流程正常。",
+      "suggestion": "buy 与 bought 校验统一要求字符串和 PRICES 自有键；非法动作原子失败。",
+      "evidence": [
+        "peg-shop-hardening-a.json"
+      ]
+    }
+  ],
+  "validations": [],
+  "reviews": {
+    "corridor-anomalies": {
+      "status": "complete-no-major-findings",
+      "reviewedAt": "2026-12-01T15:08:11.166Z",
+      "revision": "2263468df4b1",
+      "productionSourceUnchanged": true,
+      "findings": [],
+      "independentValidation": {
+        "visibleAnomalies": 32,
+        "completeCampaigns": 24,
+        "legalDecisions": 1920,
+        "saveRestoreComparisons": 1920,
+        "duplicateActionRejections": 1920,
+        "corruptSaveCases": 8,
+        "wrongChoiceReset": true
+      },
+      "authorTestReview": "Read engine and browser tests. Full-campaign tests call normal actions/UI buttons and derive answers from scene changes; no direct progress/HP/currency mutation masquerades as a clear.",
+      "evidence": [
+        "corridor-rules-a.json",
+        "corridor-scenes-a/2263468df4b1/chapter-0.png",
+        "corridor-scenes-a/2263468df4b1/chapter-1.png",
+        "corridor-scenes-a/2263468df4b1/chapter-2.png",
+        "corridor-scenes-a/2263468df4b1/chapter-3.png"
+      ],
+      "limits": [
+        "Independent review does not measure a human play session duration.",
+        "Author browser tests were inspected, not rerun; independent Chrome rendering used its own artifact paths."
+      ]
+    },
+    "charm-reels": {
+      "status": "complete-fixed-and-retested",
+      "reviewedAt": "2026-12-01T15:11:55.956Z",
+      "revision": "55c85bcd38ad",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "A-CR-01",
+        "A-CR-02"
+      ],
+      "independentValidation": {
+        "manualScoringFixtures": 7,
+        "magnetDraws": 10800,
+        "completeCampaigns": 12,
+        "legalOperations": 9344,
+        "saveRestoreComparisons": 9344,
+        "duplicateRejections": 2470
+      },
+      "authorTestReview": "Reviewed the engine tests, browser tests and simulate.cjs. Full-campaign proofs use legal reducer operations and real UI clicks; scenario mutation is confined to boundary fixtures, not victory evidence.",
+      "evidence": [
+        "charm-reels-rules-a.json"
+      ],
+      "limits": [
+        "Both findings concern malformed semantic state in a correctly checksummed save; no normal-play path to that state was observed.",
+        "Human play duration was not measured."
+      ]
+    },
+    "backpack-frontier": {
+      "status": "complete-fixed-and-retested",
+      "reviewedAt": "2026-12-01T15:24:57.739Z",
+      "revision": "f908857884e6",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "A-BF-01"
+      ],
+      "independentValidation": {
+        "slug": "backpack-frontier",
+        "revision": "f908857884e6",
+        "sourceUnchanged": true,
+        "geometryChecks": 120,
+        "placementChecks": 20160,
+        "linkChecks": 12800,
+        "crafts": 6,
+        "combatChecks": 40,
+        "combatHandCalculations": {
+          "knifeDuelSeconds": 25.2,
+          "attacksPerSide": 14,
+          "damageToUnarmoredTarget": 68,
+          "placementChangesOutcome": true
+        },
+        "authorCampaignMutationAudits": [
+          {
+            "seed": "frontier",
+            "wins": 16,
+            "draws": 0,
+            "realRuleCalls": 227,
+            "externalMutationChecks": 288,
+            "purchases": 31,
+            "crafts": 6,
+            "forgedStateDetected": false
+          },
+          {
+            "seed": "postcard",
+            "wins": 16,
+            "draws": 0,
+            "realRuleCalls": 230,
+            "externalMutationChecks": 293,
+            "purchases": 34,
+            "crafts": 7,
+            "forgedStateDetected": false
+          },
+          {
+            "seed": 16,
+            "wins": 16,
+            "draws": 0,
+            "realRuleCalls": 199,
+            "externalMutationChecks": 260,
+            "purchases": 26,
+            "crafts": 6,
+            "forgedStateDetected": false
+          }
+        ],
+        "scope": "The three campaign policies come from the author. Their live state transitions were independently monitored and checked; they are not claimed as newly authored independent policies."
+      },
+      "authorTestReview": "Reviewed source and test strategy; 3 author campaigns monitored at every public API call for external state mutation, legal occupancy, conservation and transaction invariants. No forged victory state observed.",
+      "evidence": [
+        "backpack-rules-a.json",
+        "backpack-corruption-a.json"
+      ],
+      "limits": [
+        "Campaign policies are the author's; independent monitoring and geometry/link oracles are separately written.",
+        "Malformed ID issue was not generated by normal gameplay; human duration was not measured."
+      ]
+    },
+    "ink-poker": {
+      "status": "complete-fixed-and-retested",
+      "revision": "a9f8d459c87c",
+      "reviewedAt": "2026-12-01T15:29:25.566Z",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "A-IP-01"
+      ],
+      "independentValidation": {
+        "slug": "ink-poker",
+        "revision": "a9f8d459c87c",
+        "sourceUnchanged": true,
+        "scoringFixtures": 9,
+        "reusedIndependentEnumeration": {
+          "hands": 2598960,
+          "oldRevision": "c48a05cdc8fe",
+          "evaluatorFunctionIdentical": true,
+          "evidence": "ink-poker-enumeration-a.json"
+        },
+        "originalTwoReproductionsRejected": true,
+        "rejectedSemanticSaves": 16,
+        "invalidTransactionsAtomic": 23,
+        "fullCampaigns": 1,
+        "clearedChallenges": 24,
+        "scoredPlays": 30,
+        "monitoredAPICalls": 282,
+        "saveRoundTrips": 53,
+        "failedCampaignTransactionsAtomic": 0,
+        "externalStateMutations": false,
+        "authorTestReview": "Author simulation inspected and run with public API state-mutation monitoring; preview score equals each real score increase. The 24-trial campaign does not patch money/levels/deck/progress."
+      },
+      "evidence": [
+        "ink-poker-enumeration-a.json",
+        "ink-poker-rules-a.json"
+      ],
+      "limits": [
+        "Full enumeration was reused after exact evaluator-function comparison; all changed ID/transaction paths were freshly tested.",
+        "Campaign policy is the author's, independently monitored; human duration was not measured."
+      ]
+    },
+    "paper-spire": {
+      "status": "complete-fixed-and-retested",
+      "revision": "70fb3db3bd5b",
+      "reviewedAt": "2026-12-01T15:30:26.181Z",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "A-PS-01"
+      ],
+      "independentValidation": {
+        "slug": "paper-spire",
+        "revision": "70fb3db3bd5b",
+        "sourceUnchanged": true,
+        "originalReproductionRejected": true,
+        "malformedSaveCasesRejected": 24,
+        "invalidActionsAtomic": 24,
+        "independentDamageScenarios": 480,
+        "completeCampaigns": 1,
+        "legalActions": 273,
+        "playedCards": 172,
+        "bosses": 3,
+        "nodes": 24,
+        "saveRoundTrips": 273,
+        "duplicateRejections": 29,
+        "legacySaveAndNextActionIdentical": true,
+        "externalStateMutations": false,
+        "authorTestReview": "Read solver, engine tests and browser action dispatcher. Browser full run maps the complete legal trace to visible clicks, then compares snapshots with the rule engine. Independent monitor allowed campaign mutations only inside real dispatch; no edited HP/gold/energy/progress clear."
+      },
+      "evidence": [
+        "paper-spire-rules-a.json"
+      ],
+      "limits": [
+        "Campaign planning policy is the author's, independently monitored; damage/rounding/block oracle is separately written.",
+        "Human duration was not measured."
+      ]
+    },
+    "peg-expedition": {
+      "status": "in-progress-minor-fix-requested",
+      "revision": "27885539af6d",
+      "reviewedAt": "2026-12-01T15:26:04.344Z",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "A-PE-01"
+      ],
+      "independentValidation": {
+        "slug": "peg-expedition",
+        "revision": "27885539af6d",
+        "sourceUnchanged": true,
+        "scoreChecks": 120,
+        "physicsChecks": 7,
+        "completeCampaigns": 1,
+        "independentPolicy": true,
+        "decisions": 142,
+        "shots": 94,
+        "shopVisits": 3,
+        "rewards": 18,
+        "nodes": 24,
+        "battles": 18,
+        "hits": 466,
+        "finalHp": 130,
+        "midFlightComparisons": 94,
+        "saveRestores": 236,
+        "duplicateChecks": 112,
+        "corruptSavesRejected": 8,
+        "authorTestReview": "Full engine/browser tests inspected. Campaigns launch actual shots and advance fixed-step physics; HP/progress mutations exist only in explicitly named isolated boundary fixtures. UI frame loop gates advancement on started, overlay hidden and document visible."
+      },
+      "evidence": [
+        "peg-rules-a.json"
+      ],
+      "limits": [
+        "Analytic free-flight/restitution/scoring oracles cover selected mechanics, not a second full physics engine.",
+        "Human session duration was not measured."
+      ]
+    },
+    "ricochet-delvers": {
+      "status": "complete-no-major-findings",
+      "revision": "091fad8af207",
+      "reviewedAt": "2026-12-01T15:28:14.950Z",
+      "productionSourceUnchanged": true,
+      "findings": [],
+      "independentValidation": {
+        "slug": "ricochet-delvers",
+        "revision": "091fad8af207",
+        "sourceUnchanged": true,
+        "sweepChecks": 2000,
+        "fusionChecks": 576,
+        "damageChecks": 112,
+        "legalFullCampaigns": 1,
+        "actualPhysicsSteps": 132704,
+        "simulatedCombatSeconds": 1105.867,
+        "waves": 20,
+        "bosses": 4,
+        "shots": 3698,
+        "kills": 1658,
+        "rewards": 19,
+        "bases": 3,
+        "liveFusions": 8,
+        "saveRoundTrips": 66,
+        "exactResumedPhysicsSteps": 660,
+        "pauseChecks": 66,
+        "duplicateChecks": 41,
+        "corruptSavesRejected": 8,
+        "policy": "Author aim/movement pilot is reused. Campaign progression, reward/fusion accounting, movement bounds and restoration were independently orchestrated and asserted. No direct combat/progress mutation is used in this campaign.",
+        "authorTestReview": "Read engine tests and campaign source; browser tests restore checkpoints from simulate(), then exercise real menu/button/touch bindings. Fixed-rule scenario mutations are separate from full-campaign evidence."
+      },
+      "evidence": [
+        "ricochet-rules-a.json"
+      ],
+      "limits": [
+        "Aim policy reused from author; collision/fusion oracles and transition accounting are independent.",
+        "Simulated combat time excludes human decision time and is not a human play-duration measurement."
+      ]
+    },
+    "salvage-shift": {
+      "status": "complete-fixed-and-retested",
+      "revision": "f94dc1f0077d",
+      "reviewedAt": "2026-12-01T15:33:25.456Z",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "A-SS-01"
+      ],
+      "independentValidation": {
+        "slug": "salvage-shift",
+        "revision": "f94dc1f0077d",
+        "sourceUnchanged": true,
+        "maps": 15,
+        "reachableItemChecks": 420,
+        "legalCampaigns": 1,
+        "nights": [
+          {
+            "night": 1,
+            "seconds": 180.97,
+            "delivered": 1670,
+            "quota": 1610,
+            "warnings": 0
+          },
+          {
+            "night": 2,
+            "seconds": 156,
+            "delivered": 1740,
+            "quota": 1740,
+            "warnings": 0
+          },
+          {
+            "night": 3,
+            "seconds": 192.9,
+            "delivered": 2013,
+            "quota": 2000,
+            "warnings": 2
+          },
+          {
+            "night": 4,
+            "seconds": 178.2,
+            "delivered": 2075,
+            "quota": 2000,
+            "warnings": 0
+          },
+          {
+            "night": 5,
+            "seconds": 195.37,
+            "delivered": 2434,
+            "quota": 2350,
+            "warnings": 1
+          }
+        ],
+        "continuousMovementSteps": 27103,
+        "loads": 96,
+        "unloads": 23,
+        "saveChecks": 124,
+        "duplicateChecks": 28,
+        "allFiveNightsComplete": true,
+        "pauseFrozen": true,
+        "authorTestReview": "Simulator and browser tests inspected; live campaigns use setTarget/tick/interact/extract/buy/next rather than direct position/progress edits. Teleports in engine tests are explicitly local physics/economy fixtures, not clear evidence."
+      },
+      "fixValidation": {
+        "slug": "salvage-shift",
+        "revision": "f94dc1f0077d",
+        "sourceUnchanged": true,
+        "results": [
+          {
+            "field": "type",
+            "injected": -1,
+            "restoredWithUnknownFieldIgnored": true,
+            "actualDefinition": 2
+          },
+          {
+            "field": "weight",
+            "injected": -100,
+            "restoredWithUnknownFieldIgnored": true,
+            "actualDefinition": 4,
+            "outcome": 4
+          },
+          {
+            "field": "value",
+            "injected": 1000000000,
+            "restoredWithUnknownFieldIgnored": true,
+            "actualDefinition": 145,
+            "outcome": 145
+          }
+        ],
+        "nestedRuntimeFieldsIgnored": 7,
+        "legacySaveAnd120ContinuationStepsIdentical": true
+      },
+      "evidence": [
+        "salvage-rules-a.json",
+        "salvage-corruption-a.json",
+        "salvage-corruption-a-before-b55e5c478187.json"
+      ],
+      "limits": [
+        "Unknown fields are ignored rather than rejecting otherwise valid progress; regenerated rule definitions remain authoritative.",
+        "Independent complete flow uses normal commands with intermediate save/resume; human play duration was not measured."
+      ]
+    },
+    "room-drafts": {
+      "status": "complete-fixed-and-retested-by-support",
+      "reviewer": "/root/baseline_game_audit",
+      "reviewedAt": "2026-12-01T15:28:35.933Z",
+      "engineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "room-save-inherited-or-array-room-id"
+      ],
+      "independentValidation": {
+        "checks": 2671,
+        "campaign": {
+          "seed": 71,
+          "actions": 110,
+          "chapters": [
+            {
+              "chapter": 0,
+              "drafted": 12,
+              "steps": 85,
+              "keys": 4
+            },
+            {
+              "chapter": 1,
+              "drafted": 12,
+              "steps": 77,
+              "keys": 7
+            },
+            {
+              "chapter": 2,
+              "drafted": 12,
+              "steps": 67,
+              "keys": 8
+            }
+          ],
+          "notes": [
+            "herbarium",
+            "clockroom",
+            "moonstudy",
+            "cistern",
+            "aqueduct",
+            "bath",
+            "printroom",
+            "loom",
+            "lanternroom"
+          ]
+        }
+      },
+      "authorTestReview": "Author planAction is source-audited and legal; reviewer replaces direct solve answer with actual edit commands before solve, independently enumerates clues and validates all resource/mask changes. Browser source uses actual map/card/dial/window clicks for all chapters.",
+      "evidence": [
+        "review-support.json",
+        "review-support.md"
+      ],
+      "limits": [
+        "Complete independent flow uses public engine commands. Author full physical Chrome run and UI bindings were source-audited, not independently rerun.",
+        "Single additional full campaign seed; author multi-seed campaigns were audited rather than duplicated. Human playing duration was not measured."
+      ]
+    },
+    "summit-journal": {
+      "status": "complete-fixed-and-retested-by-support",
+      "reviewer": "/root/baseline_game_audit",
+      "reviewedAt": "2026-12-01T15:28:35.933Z",
+      "engineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+      "productionSourceUnchanged": true,
+      "findings": [
+        "summit-save-array-checkpoint-pack"
+      ],
+      "independentValidation": {
+        "checks": 11898,
+        "campaign": {
+          "seed": 813,
+          "moves": 280,
+          "seconds": 1680,
+          "pitches": [
+            {
+              "pitch": 0,
+              "stamina": 35.78020000000003,
+              "phase": "pitchEnd",
+              "moves": 14
+            },
+            {
+              "pitch": 1,
+              "stamina": 30.820200000000007,
+              "phase": "pitchEnd",
+              "moves": 28
+            },
+            {
+              "pitch": 2,
+              "stamina": 20.5802,
+              "phase": "pitchEnd",
+              "moves": 42
+            },
+            {
+              "pitch": 3,
+              "stamina": 35.78020000000003,
+              "phase": "pitchEnd",
+              "moves": 56
+            },
+            {
+              "pitch": 4,
+              "stamina": 29.580200000000012,
+              "phase": "pitchEnd",
+              "moves": 70
+            },
+            {
+              "pitch": 5,
+              "stamina": 24.825899999999972,
+              "phase": "pitchEnd",
+              "moves": 84
+            },
+            {
+              "pitch": 6,
+              "stamina": 27.345900000000015,
+              "phase": "pitchEnd",
+              "moves": 98
+            },
+            {
+              "pitch": 7,
+              "stamina": 56.8961,
+              "phase": "pitchEnd",
+              "moves": 112
+            },
+            {
+              "pitch": 8,
+              "stamina": 26.917299999999983,
+              "phase": "pitchEnd",
+              "moves": 126
+            },
+            {
+              "pitch": 9,
+              "stamina": 27.8373,
+              "phase": "pitchEnd",
+              "moves": 140
+            },
+            {
+              "pitch": 10,
+              "stamina": 54.9704,
+              "phase": "pitchEnd",
+              "moves": 154
+            },
+            {
+              "pitch": 11,
+              "stamina": 53.14180000000002,
+              "phase": "pitchEnd",
+              "moves": 168
+            },
+            {
+              "pitch": 12,
+              "stamina": 15.883000000000028,
+              "phase": "pitchEnd",
+              "moves": 182
+            },
+            {
+              "pitch": 13,
+              "stamina": 22.843000000000035,
+              "phase": "pitchEnd",
+              "moves": 196
+            },
+            {
+              "pitch": 14,
+              "stamina": 17.563000000000002,
+              "phase": "pitchEnd",
+              "moves": 210
+            },
+            {
+              "pitch": 15,
+              "stamina": 46.55040000000002,
+              "phase": "pitchEnd",
+              "moves": 224
+            },
+            {
+              "pitch": 16,
+              "stamina": 51.10179999999997,
+              "phase": "pitchEnd",
+              "moves": 238
+            },
+            {
+              "pitch": 17,
+              "stamina": 20.28300000000002,
+              "phase": "pitchEnd",
+              "moves": 252
+            },
+            {
+              "pitch": 18,
+              "stamina": 14.463000000000036,
+              "phase": "pitchEnd",
+              "moves": 266
+            },
+            {
+              "pitch": 19,
+              "stamina": 12.58300000000002,
+              "phase": "won",
+              "moves": 280
+            }
+          ]
+        }
+      },
+      "authorTestReview": "Independent main-route policy uses public grip/step/rest/consume/tick/camp/next commands, with independent geometry, energy and weather expectations. Author browser full run clicks visible hand/foot and rest/camp controls for all 280 moves; no direct victory injection. Rescue UI test restores an earned fall snapshot.",
+      "evidence": [
+        "review-support.json",
+        "review-support.md"
+      ],
+      "limits": [
+        "Complete independent flow uses public engine commands. Author full physical Chrome run and UI bindings were source-audited, not independently rerun.",
+        "Single additional full campaign seed; author multi-seed campaigns were audited rather than duplicated. Human playing duration was not measured."
+      ]
+    }
+  },
+  "updatedAt": "2026-12-01T15:33:25.456Z",
+  "deliveries": [
+    {
+      "number": 1,
+      "slug": "ink-poker",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 18980,
+          "sha256": "cc6b91262dc171a5730652810b8cff18a34168a9fd9b0f5fea64e2f55fec51c3"
+        },
+        {
+          "name": "browser.test.cjs",
+          "bytes": 15248,
+          "sha256": "44c9777079a2a75b34ddaddecd3ad1b4be78926241a0aea60947c469dbb40e7d"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1509,
+          "sha256": "dfacd31e555b9c796827d9731a1cbcdf24c6953a3e80c09a92cb81c25a63b36c"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1574,
+          "sha256": "ba153b5eb261920fd8575f4a0fe8548b5bd7980b214693e3478c4050c8da0c8a"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 17109,
+          "sha256": "1fde0ea90ebdecfe98ae7d0321454121ac0b9430034a8b31d052fca882dbe7f6"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 14399,
+          "sha256": "aa8bf347ca4ca506c5c13fdd1c520cb134bef05e8af6527923544799d19ef071"
+        },
+        {
+          "name": "index.html",
+          "bytes": 4125,
+          "sha256": "3026d7b1cb296435519e6413de16ee0879ed992a159ab0c5f46f4dd2fc7a81e8"
+        },
+        {
+          "name": "simulation.cjs",
+          "bytes": 3037,
+          "sha256": "9e66fed51037cf6a42c2f5a23271044230773620a16131142c4df2b94f1e6cf1"
+        },
+        {
+          "name": "translations.js",
+          "bytes": 56675,
+          "sha256": "cfc4b603c53a613a12388018dcf9447cecb6c3f181c0a1846a5a1fd3bc16b594"
+        }
+      ],
+      "focus": [
+        "Independent five-card rank enumeration and ace-low/high straights",
+        "Preview/effect ordering and score identity",
+        "Deck/discard/hand card conservation and duplicate IDs",
+        "Shop charges, upgrades, phase gates and all 24 challenges",
+        "Save validation and deterministic RNG continuation"
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "paper-spire",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 20086,
+          "sha256": "6edef15154359f58964a220f06ae9697683a2307b62a07d12fee006b068ae5ec"
+        },
+        {
+          "name": "art.js",
+          "bytes": 6539,
+          "sha256": "ddd0b831517aa3b4cb3adc495c7f1985d09c86de437944cd97f193e24d1ed10d"
+        },
+        {
+          "name": "browser.test.cjs",
+          "bytes": 13097,
+          "sha256": "d1e6e1b110214204f7a74079eb81ff04e9315732990ceba956fedc3de0325d5c"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1701,
+          "sha256": "bac836a07ca9983b60d494c5a00c1c08220fdfa9aaf8c8f25e7ead17b0c217d9"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1567,
+          "sha256": "3b6bf5059f8586c5a26e699cf7b2c35860f652fa32d408662ae1892ca319eb93"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 21798,
+          "sha256": "600ab6808cab64ce03ad83ab792d64a83b1771c3650dffce815331fccb1ad3d1"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 13509,
+          "sha256": "d35a27327d89fac1818bfb79035a64c590a691f7a5b06612cafb0bb658689008"
+        },
+        {
+          "name": "index.html",
+          "bytes": 1524,
+          "sha256": "2a3b5da073abbf61fa95341597dcb8b28b251859ef3b8e5a521c14b2ecdb5000"
+        },
+        {
+          "name": "locales.js",
+          "bytes": 58926,
+          "sha256": "fafa2becc038ada79b8dbee72f8f90d6f4b944443e211759a157507b4fdaecf9"
+        },
+        {
+          "name": "solver.cjs",
+          "bytes": 4868,
+          "sha256": "8c2f878909415531a3c54e27b9b1d90aea07274282c996a7468564316760267d"
+        }
+      ],
+      "focus": [
+        "Energy legality and draw/discard/exhaust conservation",
+        "Status timing, block lifetime and advertised enemy intents",
+        "No duplicate reward, shop, camp or event transactions",
+        "Three acts with seven route nodes and a boss each",
+        "Corrupted saves and deterministic resumed battles"
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "backpack-frontier",
+      "exists": true,
+      "deliveryStatus": "repairing",
+      "deliveryComplete": false,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 23748,
+          "sha256": "f0d1e20d101b1c538143c2f279e759eeed609363a3b01bfb0516f3d5c0072df8"
+        },
+        {
+          "name": "art.js",
+          "bytes": 6417,
+          "sha256": "d55c645e2cb61a973bd3ffbb49cc52b6c792ed8d722c44755dca16097ee82b50"
+        },
+        {
+          "name": "browser-check.cjs",
+          "bytes": 12527,
+          "sha256": "f2c12e0fea3bc4e614b13d16d71fae5b7d94cb7a6d6610ada40a8421c286d775"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1448,
+          "sha256": "0f9ee02c48aad89b4d8f1bc6da5a506a4997020df5809b87fb74d7e1e6ab9de0"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 2899,
+          "sha256": "38a4af8910d032ab4720328626e6a869ce7b7683d249817be32b04dc0281e819"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 19105,
+          "sha256": "d104eb24cd498987eb42b1e92ba2f530e9ed4e39e74ae07dd2466c050ff6fff0"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 12833,
+          "sha256": "f1e9bdf8c1332307dc2f644d40dfcec8093164c55c9423480fa8432bbcf0fd93"
+        },
+        {
+          "name": "index.html",
+          "bytes": 3258,
+          "sha256": "0c81ba551b45957d3b0a5fa55dfe1003f2ab1ed4841782187038cfb7b5e181a1"
+        },
+        {
+          "name": "solver.cjs",
+          "bytes": 3752,
+          "sha256": "ae55915e6abf7031fcbb4fdeb1ad318d0138931dba797a0e4030690b260546c4"
+        },
+        {
+          "name": "texts.js",
+          "bytes": 40778,
+          "sha256": "4fd07c15ea576a7a41ab7f92de64a31bcb47b5b602885dcf15dd2a7e2e304ec6"
+        }
+      ],
+      "focus": [
+        "Rotated footprints, overlap/bounds and neighbor/star bonuses",
+        "Stamina and cooldowns truly affect combat",
+        "Buy/sell/reroll/lock accounting and six craft recipes",
+        "Idempotent crafting and deterministic bounded combat including ties",
+        "All 16 rounds and restored layouts/inventories"
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "charm-reels",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 15488,
+          "sha256": "eb9092cf02fa0e01d78887fa1f033779d1aeaeb3aac9e4ffa91cce152407f3ec"
+        },
+        {
+          "name": "art.js",
+          "bytes": 4563,
+          "sha256": "ac019e26f539014973244aa09673f27503bfbb79ac76dba52cb9dcac1a9612b3"
+        },
+        {
+          "name": "browser.test.cjs",
+          "bytes": 14237,
+          "sha256": "111f70d28a55fea4f8d98e746887d0578cfa70947a7427fdbe23ae3f441a9f67"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1666,
+          "sha256": "cb4cbd01ef37af9ef78bf7ad578cb17b674023a822f9616fb9b89511ff0a69ab"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1751,
+          "sha256": "be39ee42e1f4d5b6a8a56f4ca53bbd91875d6cebaa50428d9270f5afbf6e8dc8"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 13983,
+          "sha256": "7c22b47493f84058fd28d84c4591f4f94c091477c824be735496de450a28b3b6"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 15038,
+          "sha256": "e09ca0f37d744155e9e546a7d0850976f42263698f9da5ada851b91e90823793"
+        },
+        {
+          "name": "index.html",
+          "bytes": 3465,
+          "sha256": "fe990f18fa057d96e674837fde8366f69b7072cd37065af61156d0666d622cda"
+        },
+        {
+          "name": "locale.js",
+          "bytes": 43516,
+          "sha256": "9e516fb9fed0fb6f8bf1687c7dc1b19147e64a78b461b2ebd8c77ed0dd077d0d"
+        },
+        {
+          "name": "simulate.cjs",
+          "bytes": 2884,
+          "sha256": "2340c1205e708a8a0aa81fa1ac5434c3d7909b3cf9bec74c98e1454ecb52d182"
+        }
+      ],
+      "focus": [
+        "Symbol probability pools, held reels and reroll costs",
+        "Ordered triggers and effects applied exactly once",
+        "Quota decisions on the last spin and terminal-state guards",
+        "Twelve stages can be completed without direct score mutation",
+        "Corrupted saves and the same RNG after restoring"
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "peg-expedition",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "browser.test.cjs",
+          "bytes": 20293,
+          "sha256": "de12bfdab04e6002551d614b8a454c5783265338db66c8b458aba0cb384664af"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1679,
+          "sha256": "01d25e889c71cabd92684e99804810d28becce63a4575b1f3bcfd26dd31faf11"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1410,
+          "sha256": "bee23383bb3da33b2810f614909b0a05e307b581c9e11dc6ba4809ecdddfef1a"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 18853,
+          "sha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 13956,
+          "sha256": "d326c81060239957afa8130d7c19018ac2edd772194d79d8c99f4653630a16d0"
+        },
+        {
+          "name": "game.js",
+          "bytes": 28860,
+          "sha256": "9d28babed5b3430de040332a27292c2b988f762a8701bbbd7f4d3f9961baecf0"
+        },
+        {
+          "name": "index.html",
+          "bytes": 2095,
+          "sha256": "51e5a0dc4f018f281b942404c917de6c5252dd9ccb5ad412ba0de56cee99b72c"
+        },
+        {
+          "name": "locales.js",
+          "bytes": 34312,
+          "sha256": "20eb9dd356a1fb2fddbb6c9c29ed6a6185eb3b57794b61f351ff3a9194edf8ac"
+        }
+      ],
+      "focus": [
+        "Fixed-step simulation, peg hit/refresh lifetime and crit rules",
+        "Physics termination without hidden autoplay or fake wins",
+        "Enemy turns only after shot resolution and correct target order",
+        "Three acts, routes/rewards/upgrades and bosses reachable",
+        "Save validation and deterministic orb/RNG continuation"
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "ricochet-delvers",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 28844,
+          "sha256": "b45e4e2f74f966f4ffbb10a619a4920feb34ac37ddc973846067c52e3345a199"
+        },
+        {
+          "name": "browser.test.cjs",
+          "bytes": 16207,
+          "sha256": "c8eca22d086a248d18845ae7c602b3cbc106a0cafd7959d4b9f4d3318427793b"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1583,
+          "sha256": "0971ec04476ec81e5db0dc772f445fd2bbceb52344d3c77e0dadbf85727abe7f"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1810,
+          "sha256": "f1a4c2fc631eb53a6c7356c8c8c725b1f5db1a5c6c10af0deabadc832705cbe9"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 24203,
+          "sha256": "9f36b6b76328067ccdc6b3be964d6907958a883fc819e9f4b80680d0b9212f91"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 13229,
+          "sha256": "ae3e9c0d146116682aae52d942a246844d58f6acddb88b6852f350950d21779f"
+        },
+        {
+          "name": "index.html",
+          "bytes": 3124,
+          "sha256": "89ce4d22d397e6a49969690fe98c7d1dae1b2439efb4b13962c0bc17fc187746"
+        },
+        {
+          "name": "simulation.cjs",
+          "bytes": 3685,
+          "sha256": "06f4a2301e58364b8ec1d01399f266eeabeb3cea3d927b88421e7c4190c270df"
+        },
+        {
+          "name": "strings.js",
+          "bytes": 37594,
+          "sha256": "c97e8c6706fd39b32aedfaf7036d1a9dff8d98c15d6cc01f6ffa7a343e4e7296"
+        }
+      ],
+      "focus": [
+        "Swept collision/ricochet and real-time enemy pressure",
+        "Pierce/explosion/freeze effects and fusion inventory conservation",
+        "Four chapters, five waves plus boss each through legal actions",
+        "Pause/hidden-tab behavior and fixed-step frame-rate invariance",
+        "Save validation with active entities and timers"
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "salvage-shift",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "browser-check.cjs",
+          "bytes": 13654,
+          "sha256": "3e999e02f7c177e5d4e5d4f968e09fd780a2a50083f14565101268593c2f4063"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1794,
+          "sha256": "1305c55990e9b73173aff978b2889bdb9c7aef78cce52d76f3f12ef63f67f10f"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1398,
+          "sha256": "4810f0e73b906960fdca31b7128271a52c15d01c53150fb79ef1ff40109f575f"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 18801,
+          "sha256": "1c3a0768be304fe1ece254dd40433ccb5dd28d5f65d5cdc6305e04056bb9d243"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 7901,
+          "sha256": "1b03f617a1a0f91f65aa0e0e9e2813fffc235aef2a65926205dae5ea8608bf02"
+        },
+        {
+          "name": "game.js",
+          "bytes": 21534,
+          "sha256": "d8c3dcaea3d619f2938793d1a6a7409e3f58ea7619c9625258fd3e62f5bbea86"
+        },
+        {
+          "name": "index.html",
+          "bytes": 3370,
+          "sha256": "a14af4c2151d647645d153d4052cdb01352139350a6b25906405cb2f5c6c7bcb"
+        },
+        {
+          "name": "locales.js",
+          "bytes": 31773,
+          "sha256": "af3e2acf654a7be695e1ce2c9a40e5f3d9a3fd75aa95d01b1a07d5e88fc14873"
+        },
+        {
+          "name": "simulator.cjs",
+          "bytes": 2795,
+          "sha256": "b7d0f243533dad2a872b0693f1c9fcba7ee6fb4047cd1fe009a6e80dba45826e"
+        }
+      ],
+      "focus": [
+        "Reachable generated maps and enough recoverable quota value",
+        "Weight/inertia/collision damage are real, bounded and reproducible",
+        "No repeated pickup, delivery or credit for one object",
+        "Patrol/noise decisions, exit/failure and all five shifts",
+        "Pause, checkpoint and corrupted-state restoration"
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "summit-journal",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "browser.test.cjs",
+          "bytes": 13630,
+          "sha256": "55c14c283c87e2c1b614407c2feaa01ef8c9e478cc124fec62f19f427b0bc24b"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1676,
+          "sha256": "862d5a2eb4f0ed8dd2db133067cb1c185a00baaf337ab9d4f1358defc7fcc852"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1642,
+          "sha256": "4c31c665fb969c705ce5a4d6b04b36bf20dd5e772df9c963e569a382f159b880"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 15330,
+          "sha256": "c0403627c75167b380faba96da947d092668a7f456cf8c32ea55c1073295146e"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 10950,
+          "sha256": "28f0c302acb81e5d5746d76a115404f43970d658b71f3aeb79e900d05cf8669b"
+        },
+        {
+          "name": "game.js",
+          "bytes": 28214,
+          "sha256": "8c2d81ea13583e1931c1d2ff2b2465fc814f0192d519282a3883f2e39bc77a1b"
+        },
+        {
+          "name": "index.html",
+          "bytes": 6120,
+          "sha256": "00a35d7deae195d468e715a09771ad2c35d9fac249f52711e2ce8a532a1d4bf3"
+        },
+        {
+          "name": "locales.js",
+          "bytes": 38737,
+          "sha256": "bf9a90808495d0da97ba734e8aec14e2f1e1ef3cd42f573b63b568a98dea95f0"
+        },
+        {
+          "name": "locales.test.cjs",
+          "bytes": 1412,
+          "sha256": "f5265d2f2bbbbda3ace233adab7bd427844f5be680b18884a01aba1809b6294f"
+        }
+      ],
+      "focus": [
+        "Geometric reach and all twenty route sections",
+        "Weight/stamina/rest, anchor/rope and fall consequences",
+        "No free teleport/duplicate supplies or unbounded recovery exploit",
+        "Camp checkpoints and final summit reachable without state mutation",
+        "Restoration consistency, invalid hold IDs and corrupted inventory"
+      ]
+    },
+    {
+      "number": 9,
+      "slug": "room-drafts",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 24704,
+          "sha256": "c63dcd0de6c944520f81eeacad5216761a5908849c6c1560d9f3ad205cc404b9"
+        },
+        {
+          "name": "browser.test.cjs",
+          "bytes": 12133,
+          "sha256": "dcdd695774945db32578b42f45548214e2699b84073774c8bd667a894afc026d"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1819,
+          "sha256": "6e5ae8788f0c19b5906965c7f31d6fd1bf6793fa0c3a5332e9a4d89e054f12c5"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1339,
+          "sha256": "6e5518cefdb29b3976153ba6b4bf5ebf5b3a711fd94e65bd5add6e61333f9ae3"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 15177,
+          "sha256": "8c1e9ab25cd02e1b680dc43ef53bcc0b01813dc603da25cc66dc1cb761c47c6f"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 8263,
+          "sha256": "9876f089202d739bcc4ce07f98b13b7457a17296e315f27947ff77282d7d6675"
+        },
+        {
+          "name": "index.html",
+          "bytes": 3524,
+          "sha256": "0094df9204b97fded9c636e4143ca53c3c93a8ebb9c43031a9a33e073525e2b5"
+        },
+        {
+          "name": "locales.js",
+          "bytes": 42817,
+          "sha256": "bebd2dceeb711998918b1964463da477f59958038c07eb1c06d3e6d4c57f7acf"
+        },
+        {
+          "name": "solver.cjs",
+          "bytes": 4294,
+          "sha256": "39050e627ac1345f363ef9ddf412d3a184cad1bc9292841c190161228b065d18"
+        }
+      ],
+      "focus": [
+        "Rotated doors and mutual neighbor connections",
+        "Draft feasibility and resource charges for every transition",
+        "Three chapter objectives and cross-room puzzle evidence",
+        "No repeated room-resource collection and persistent notebook clues",
+        "Goal reachability and malformed/contradictory saved maps"
+      ]
+    },
+    {
+      "number": 10,
+      "slug": "corridor-anomalies",
+      "exists": true,
+      "deliveryStatus": "complete",
+      "deliveryComplete": true,
+      "parseError": null,
+      "files": [
+        {
+          "name": "app.js",
+          "bytes": 10361,
+          "sha256": "4855c52f846d9bed39daac12b246d6164f0f98b598dbb5ab2a38136e1c8583fa"
+        },
+        {
+          "name": "browser.test.cjs",
+          "bytes": 17555,
+          "sha256": "43bd92ca15a9109e93451258ac746602e213161e1c728fb92a1eca6c054bc6de"
+        },
+        {
+          "name": "build-artifacts.cjs",
+          "bytes": 3475,
+          "sha256": "805fd5f3ace3e442cb8950032221eb347eded12644046635628b7f0dec1c5eae"
+        },
+        {
+          "name": "catalog-entry.json",
+          "bytes": 1577,
+          "sha256": "c3de58993f669e8928fedf66632b41a1787840dc205f80449dba8af399b6cf0e"
+        },
+        {
+          "name": "delivery.json",
+          "bytes": 1356,
+          "sha256": "146e9db5f685eb1984a96ca482f013d78890528f3ef45ee3fceb7a9b37ae0f34"
+        },
+        {
+          "name": "engine.js",
+          "bytes": 6402,
+          "sha256": "15234c7ebb592909f7be9def1a4637c69083f6f1e1b8afae9732e3e443d0e823"
+        },
+        {
+          "name": "engine.test.cjs",
+          "bytes": 9562,
+          "sha256": "fb1598b423747f882e55abba87dde801b6024a0758a2123c83e90af79287e395"
+        },
+        {
+          "name": "index.html",
+          "bytes": 2806,
+          "sha256": "14aac888501ab7290a13be97c55a4a392081951b8ba15e889fd874a14a8c7f17"
+        },
+        {
+          "name": "locales.js",
+          "bytes": 36672,
+          "sha256": "01e42e54b6fa9bb16b45750c484aa329f6cdcf5b267106075a08bf8e909e3860"
+        },
+        {
+          "name": "scene.js",
+          "bytes": 18233,
+          "sha256": "9bd290bdf933875fd35796ff8e3296f02d225d99f360479016c7bb3bf9e49d79"
+        }
+      ],
+      "focus": [
+        "All 32 anomalies produce real visible scene changes",
+        "No-anomaly scenes match baseline and answer uses the displayed state",
+        "Streak reset, chapter unlock and four-chapter completion",
+        "Collection/inspection cannot expose the current answer prematurely",
+        "Saved scene/RNG consistency and corrupt answer/state rejection"
+      ]
+    }
+  ],
+  "delegated": {
+    "summit-journal": {
+      "reviewer": "/root/baseline_game_audit",
+      "evidence": "review-support.json",
+      "status": "complete-fixed-and-retested-by-support"
+    },
+    "room-drafts": {
+      "reviewer": "/root/baseline_game_audit",
+      "evidence": "review-support.json",
+      "status": "complete-fixed-and-retested-by-support"
+    }
+  },
+  "currentSources": [
+    {
+      "slug": "ink-poker",
+      "deliveryStatus": "complete",
+      "revision": "a9f8d459c87c",
+      "engineSha256": "f8bc176fa6ee8ca0c5a0b12b9a47de0de1ec0aab1f3b7087db9aa49435c8ae1a",
+      "reviewedRevision": "a9f8d459c87c",
+      "reviewedEngineSha256": "f8bc176fa6ee8ca0c5a0b12b9a47de0de1ec0aab1f3b7087db9aa49435c8ae1a",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "cc6b91262dc171a5730652810b8cff18a34168a9fd9b0f5fea64e2f55fec51c3"
+        },
+        {
+          "name": "browser.test.cjs",
+          "sha256": "4777983ddbbfc0b58ce86d0c1d284c931a33e87b8dd2fd49b8e6d6be86974c24"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "dfacd31e555b9c796827d9731a1cbcdf24c6953a3e80c09a92cb81c25a63b36c"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "cbdab41c28fed0febaa8b709974cb26571d301aea9f483ae3fea5954b421d79e"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "f8bc176fa6ee8ca0c5a0b12b9a47de0de1ec0aab1f3b7087db9aa49435c8ae1a"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "a3d4b39964d98d7a3667e8bc4e45041898d787d95c954bb4222d7eabe96dad33"
+        },
+        {
+          "name": "index.html",
+          "sha256": "3026d7b1cb296435519e6413de16ee0879ed992a159ab0c5f46f4dd2fc7a81e8"
+        },
+        {
+          "name": "simulation.cjs",
+          "sha256": "9e66fed51037cf6a42c2f5a23271044230773620a16131142c4df2b94f1e6cf1"
+        },
+        {
+          "name": "style.css",
+          "sha256": "5a12767894f4ef23e386efa156003619ad1b1fe7a0e21c837e7d68cb10e504b5"
+        },
+        {
+          "name": "translations.js",
+          "sha256": "cfc4b603c53a613a12388018dcf9447cecb6c3f181c0a1846a5a1fd3bc16b594"
+        }
+      ]
+    },
+    {
+      "slug": "paper-spire",
+      "deliveryStatus": "complete",
+      "revision": "70fb3db3bd5b",
+      "engineSha256": "70018f09039bccb5c4803cb584eca5c083723d9939b686c558ae848c8b4bf623",
+      "reviewedRevision": "70fb3db3bd5b",
+      "reviewedEngineSha256": "70018f09039bccb5c4803cb584eca5c083723d9939b686c558ae848c8b4bf623",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "5d24566697b6129622c9efc55c6b9226f4f1b4f97fa22ebd6de653673caf4306"
+        },
+        {
+          "name": "art.js",
+          "sha256": "b99dd503437f279d9fa4a3a40ca63a3324ad6c629476f37178b4949380096cf0"
+        },
+        {
+          "name": "browser.test.cjs",
+          "sha256": "f4d16251506615e3ff1a705ee6a856059d5f9c027dfd1c6c0651ef11a317cb1a"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "bac836a07ca9983b60d494c5a00c1c08220fdfa9aaf8c8f25e7ead17b0c217d9"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "beccd59a139e78cf628b5dc70c2c755c681bf1266c6232617c462cab497a7c5d"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "70018f09039bccb5c4803cb584eca5c083723d9939b686c558ae848c8b4bf623"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "d0390b629c548050e4d05b733ab39a47f5ef07327f7830da90115c18e1c131ce"
+        },
+        {
+          "name": "index.html",
+          "sha256": "2a3b5da073abbf61fa95341597dcb8b28b251859ef3b8e5a521c14b2ecdb5000"
+        },
+        {
+          "name": "locales.js",
+          "sha256": "fafa2becc038ada79b8dbee72f8f90d6f4b944443e211759a157507b4fdaecf9"
+        },
+        {
+          "name": "solver.cjs",
+          "sha256": "73bdaff4f802a51e6531fe6dee5b011b988e39c22efa3a22ef8fb0d747ee68e2"
+        },
+        {
+          "name": "style.css",
+          "sha256": "d404dc48c74c88424470439f8bfa99de734caf78b05434058eae0da88031c309"
+        }
+      ]
+    },
+    {
+      "slug": "backpack-frontier",
+      "deliveryStatus": "complete",
+      "revision": "f908857884e6",
+      "engineSha256": "4a542bea95f3de6c567b0046d24fd722eaaccababfc00f99e461474ef45c0930",
+      "reviewedRevision": "f908857884e6",
+      "reviewedEngineSha256": "4a542bea95f3de6c567b0046d24fd722eaaccababfc00f99e461474ef45c0930",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "f0d1e20d101b1c538143c2f279e759eeed609363a3b01bfb0516f3d5c0072df8"
+        },
+        {
+          "name": "art.js",
+          "sha256": "200804ed590410f29f5fa358fa80036168ce4a9ad14454ab4d441580018d0856"
+        },
+        {
+          "name": "browser-check.cjs",
+          "sha256": "854dd3b197af82152f3c63ae5fbca396d9ba77886c6241df3bc6fc17c9844f54"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "0f9ee02c48aad89b4d8f1bc6da5a506a4997020df5809b87fb74d7e1e6ab9de0"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "a0485d8275e37230e49f99514e09e83d13862200898c4d9b03453532458a3648"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "4a542bea95f3de6c567b0046d24fd722eaaccababfc00f99e461474ef45c0930"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "6d77386644883f75f0f7e54063ca3961629f904a40ce8565bd24f0a3f1769a1a"
+        },
+        {
+          "name": "index.html",
+          "sha256": "0c81ba551b45957d3b0a5fa55dfe1003f2ab1ed4841782187038cfb7b5e181a1"
+        },
+        {
+          "name": "solver.cjs",
+          "sha256": "ae55915e6abf7031fcbb4fdeb1ad318d0138931dba797a0e4030690b260546c4"
+        },
+        {
+          "name": "style.css",
+          "sha256": "bad5b6849e06058a267af56699418f02944f19d6674568c4fd429bbae1596682"
+        },
+        {
+          "name": "texts.js",
+          "sha256": "4fd07c15ea576a7a41ab7f92de64a31bcb47b5b602885dcf15dd2a7e2e304ec6"
+        }
+      ]
+    },
+    {
+      "slug": "charm-reels",
+      "deliveryStatus": "complete",
+      "revision": "55c85bcd38ad",
+      "engineSha256": "7c22b47493f84058fd28d84c4591f4f94c091477c824be735496de450a28b3b6",
+      "reviewedRevision": "55c85bcd38ad",
+      "reviewedEngineSha256": "7c22b47493f84058fd28d84c4591f4f94c091477c824be735496de450a28b3b6",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "eb9092cf02fa0e01d78887fa1f033779d1aeaeb3aac9e4ffa91cce152407f3ec"
+        },
+        {
+          "name": "art.js",
+          "sha256": "ac019e26f539014973244aa09673f27503bfbb79ac76dba52cb9dcac1a9612b3"
+        },
+        {
+          "name": "browser.test.cjs",
+          "sha256": "111f70d28a55fea4f8d98e746887d0578cfa70947a7427fdbe23ae3f441a9f67"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "cb4cbd01ef37af9ef78bf7ad578cb17b674023a822f9616fb9b89511ff0a69ab"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "be39ee42e1f4d5b6a8a56f4ca53bbd91875d6cebaa50428d9270f5afbf6e8dc8"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "7c22b47493f84058fd28d84c4591f4f94c091477c824be735496de450a28b3b6"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "e09ca0f37d744155e9e546a7d0850976f42263698f9da5ada851b91e90823793"
+        },
+        {
+          "name": "index.html",
+          "sha256": "fe990f18fa057d96e674837fde8366f69b7072cd37065af61156d0666d622cda"
+        },
+        {
+          "name": "locale.js",
+          "sha256": "9e516fb9fed0fb6f8bf1687c7dc1b19147e64a78b461b2ebd8c77ed0dd077d0d"
+        },
+        {
+          "name": "simulate.cjs",
+          "sha256": "2340c1205e708a8a0aa81fa1ac5434c3d7909b3cf9bec74c98e1454ecb52d182"
+        },
+        {
+          "name": "style.css",
+          "sha256": "081b042a5adfd54f4456ddda443176860ff84de8982a5806c015bbf607299b0d"
+        }
+      ]
+    },
+    {
+      "slug": "peg-expedition",
+      "deliveryStatus": "in_progress",
+      "revision": "1fa32e6d07d3",
+      "engineSha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27",
+      "reviewedRevision": "27885539af6d",
+      "reviewedEngineSha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [
+        "delivery.json"
+      ],
+      "manifest": [
+        {
+          "name": "browser.test.cjs",
+          "sha256": "de12bfdab04e6002551d614b8a454c5783265338db66c8b458aba0cb384664af"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "01d25e889c71cabd92684e99804810d28becce63a4575b1f3bcfd26dd31faf11"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "c2560526f9406a22c23a902a871faf9a9ed52b657f8439dc4a6a819f2238c290"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "d326c81060239957afa8130d7c19018ac2edd772194d79d8c99f4653630a16d0"
+        },
+        {
+          "name": "game.js",
+          "sha256": "9d28babed5b3430de040332a27292c2b988f762a8701bbbd7f4d3f9961baecf0"
+        },
+        {
+          "name": "index.html",
+          "sha256": "51e5a0dc4f018f281b942404c917de6c5252dd9ccb5ad412ba0de56cee99b72c"
+        },
+        {
+          "name": "locales.js",
+          "sha256": "20eb9dd356a1fb2fddbb6c9c29ed6a6185eb3b57794b61f351ff3a9194edf8ac"
+        },
+        {
+          "name": "style.css",
+          "sha256": "41fa9d66730e6f0929deb7f5c63c0f32e09f7a356a83609d0e48925e44d79624"
+        }
+      ]
+    },
+    {
+      "slug": "ricochet-delvers",
+      "deliveryStatus": "complete",
+      "revision": "091fad8af207",
+      "engineSha256": "9f36b6b76328067ccdc6b3be964d6907958a883fc819e9f4b80680d0b9212f91",
+      "reviewedRevision": "091fad8af207",
+      "reviewedEngineSha256": "9f36b6b76328067ccdc6b3be964d6907958a883fc819e9f4b80680d0b9212f91",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "b45e4e2f74f966f4ffbb10a619a4920feb34ac37ddc973846067c52e3345a199"
+        },
+        {
+          "name": "browser.test.cjs",
+          "sha256": "c8eca22d086a248d18845ae7c602b3cbc106a0cafd7959d4b9f4d3318427793b"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "0971ec04476ec81e5db0dc772f445fd2bbceb52344d3c77e0dadbf85727abe7f"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "f1a4c2fc631eb53a6c7356c8c8c725b1f5db1a5c6c10af0deabadc832705cbe9"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "9f36b6b76328067ccdc6b3be964d6907958a883fc819e9f4b80680d0b9212f91"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "ae3e9c0d146116682aae52d942a246844d58f6acddb88b6852f350950d21779f"
+        },
+        {
+          "name": "index.html",
+          "sha256": "89ce4d22d397e6a49969690fe98c7d1dae1b2439efb4b13962c0bc17fc187746"
+        },
+        {
+          "name": "simulation.cjs",
+          "sha256": "06f4a2301e58364b8ec1d01399f266eeabeb3cea3d927b88421e7c4190c270df"
+        },
+        {
+          "name": "strings.js",
+          "sha256": "c97e8c6706fd39b32aedfaf7036d1a9dff8d98c15d6cc01f6ffa7a343e4e7296"
+        },
+        {
+          "name": "style.css",
+          "sha256": "4e748a647940be8543296ae60d78dd79792d8da03d8c3619d3fb0583459226ff"
+        }
+      ]
+    },
+    {
+      "slug": "salvage-shift",
+      "deliveryStatus": "complete",
+      "revision": "f94dc1f0077d",
+      "engineSha256": "512b79ecb547c890621a4ad1e77bfc929c04602093423f43c5dca006e65a73dc",
+      "reviewedRevision": "f94dc1f0077d",
+      "reviewedEngineSha256": "512b79ecb547c890621a4ad1e77bfc929c04602093423f43c5dca006e65a73dc",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "browser-check.cjs",
+          "sha256": "cdab6f29ffaa32d6c6265904010035050a162932ca966708c5d6296f16534cdd"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "1305c55990e9b73173aff978b2889bdb9c7aef78cce52d76f3f12ef63f67f10f"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "272c0fb2e7d3fa9c451f8ef2066d58921ce2394b6d90d08884d1821fdb8b7f6f"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "512b79ecb547c890621a4ad1e77bfc929c04602093423f43c5dca006e65a73dc"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "093d02e464e956597b5d64c34ee39720a87f369de11ee0b7f93c2ef92418c8a8"
+        },
+        {
+          "name": "game.js",
+          "sha256": "d8c3dcaea3d619f2938793d1a6a7409e3f58ea7619c9625258fd3e62f5bbea86"
+        },
+        {
+          "name": "index.html",
+          "sha256": "a14af4c2151d647645d153d4052cdb01352139350a6b25906405cb2f5c6c7bcb"
+        },
+        {
+          "name": "locales.js",
+          "sha256": "af3e2acf654a7be695e1ce2c9a40e5f3d9a3fd75aa95d01b1a07d5e88fc14873"
+        },
+        {
+          "name": "simulator.cjs",
+          "sha256": "b7d0f243533dad2a872b0693f1c9fcba7ee6fb4047cd1fe009a6e80dba45826e"
+        },
+        {
+          "name": "style.css",
+          "sha256": "8f0bf113e1fe0b488576ad6b13ee0059f653296f6307b5446a8fc291c8b6b7c4"
+        }
+      ]
+    },
+    {
+      "slug": "summit-journal",
+      "deliveryStatus": "complete",
+      "revision": "5248291d0642",
+      "engineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+      "reviewedRevision": null,
+      "reviewedEngineSha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "browser.test.cjs",
+          "sha256": "d25094de10826ac2c5ce6e9b0b8e6502997e1afe1d01af9da7b514e143b250e7"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "862d5a2eb4f0ed8dd2db133067cb1c185a00baaf337ab9d4f1358defc7fcc852"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "178e6fa9786c75442cc12e82bcc9e5e8e6dc5d7e6f0aa3077a74a5fe9127d58b"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "09bb1eff761d3f224d2fe814fbb1ac2ff4d64dc5c52a702410d012a90892f0cb"
+        },
+        {
+          "name": "game.js",
+          "sha256": "8c2d81ea13583e1931c1d2ff2b2465fc814f0192d519282a3883f2e39bc77a1b"
+        },
+        {
+          "name": "index.html",
+          "sha256": "00a35d7deae195d468e715a09771ad2c35d9fac249f52711e2ce8a532a1d4bf3"
+        },
+        {
+          "name": "locales.js",
+          "sha256": "bf9a90808495d0da97ba734e8aec14e2f1e1ef3cd42f573b63b568a98dea95f0"
+        },
+        {
+          "name": "locales.test.cjs",
+          "sha256": "f5265d2f2bbbbda3ace233adab7bd427844f5be680b18884a01aba1809b6294f"
+        },
+        {
+          "name": "style.css",
+          "sha256": "dc1aff0de4f8a08daa302b2610f3a008706af4ab5e4b3e520f52169f0c024f2f"
+        }
+      ]
+    },
+    {
+      "slug": "room-drafts",
+      "deliveryStatus": "complete",
+      "revision": "5a6aac4bb3ee",
+      "engineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+      "reviewedRevision": null,
+      "reviewedEngineSha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "c63dcd0de6c944520f81eeacad5216761a5908849c6c1560d9f3ad205cc404b9"
+        },
+        {
+          "name": "browser.test.cjs",
+          "sha256": "63c37bc5cd92755df861640f186bab4f7a8621dbea654211666378957a316fb8"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "6e5ae8788f0c19b5906965c7f31d6fd1bf6793fa0c3a5332e9a4d89e054f12c5"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "bd2a288480deafa18fc6525c97ce48a0f7426856bf909ee3371debb3da756089"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "9876f089202d739bcc4ce07f98b13b7457a17296e315f27947ff77282d7d6675"
+        },
+        {
+          "name": "index.html",
+          "sha256": "0094df9204b97fded9c636e4143ca53c3c93a8ebb9c43031a9a33e073525e2b5"
+        },
+        {
+          "name": "locales.js",
+          "sha256": "bebd2dceeb711998918b1964463da477f59958038c07eb1c06d3e6d4c57f7acf"
+        },
+        {
+          "name": "save-regression.test.cjs",
+          "sha256": "84889df27b40eb241aed9e4fc8cb757d0d54a5cf7b1352f514bb3a80974a9ffd"
+        },
+        {
+          "name": "solver.cjs",
+          "sha256": "39050e627ac1345f363ef9ddf412d3a184cad1bc9292841c190161228b065d18"
+        },
+        {
+          "name": "style.css",
+          "sha256": "f19783ae9c17f33cbea491359dacefcd660d10974fa820440b3ab5b3b8abfa89"
+        }
+      ]
+    },
+    {
+      "slug": "corridor-anomalies",
+      "deliveryStatus": "complete",
+      "revision": "2263468df4b1",
+      "engineSha256": "15234c7ebb592909f7be9def1a4637c69083f6f1e1b8afae9732e3e443d0e823",
+      "reviewedRevision": "2263468df4b1",
+      "reviewedEngineSha256": "15234c7ebb592909f7be9def1a4637c69083f6f1e1b8afae9732e3e443d0e823",
+      "rulesSourceMatches": true,
+      "changedFilesSinceReview": [],
+      "manifest": [
+        {
+          "name": "app.js",
+          "sha256": "4855c52f846d9bed39daac12b246d6164f0f98b598dbb5ab2a38136e1c8583fa"
+        },
+        {
+          "name": "browser.test.cjs",
+          "sha256": "43bd92ca15a9109e93451258ac746602e213161e1c728fb92a1eca6c054bc6de"
+        },
+        {
+          "name": "build-artifacts.cjs",
+          "sha256": "805fd5f3ace3e442cb8950032221eb347eded12644046635628b7f0dec1c5eae"
+        },
+        {
+          "name": "catalog-entry.json",
+          "sha256": "c3de58993f669e8928fedf66632b41a1787840dc205f80449dba8af399b6cf0e"
+        },
+        {
+          "name": "delivery.json",
+          "sha256": "146e9db5f685eb1984a96ca482f013d78890528f3ef45ee3fceb7a9b37ae0f34"
+        },
+        {
+          "name": "engine.js",
+          "sha256": "15234c7ebb592909f7be9def1a4637c69083f6f1e1b8afae9732e3e443d0e823"
+        },
+        {
+          "name": "engine.test.cjs",
+          "sha256": "fb1598b423747f882e55abba87dde801b6024a0758a2123c83e90af79287e395"
+        },
+        {
+          "name": "index.html",
+          "sha256": "14aac888501ab7290a13be97c55a4a392081951b8ba15e889fd874a14a8c7f17"
+        },
+        {
+          "name": "locales.js",
+          "sha256": "01e42e54b6fa9bb16b45750c484aa329f6cdcf5b267106075a08bf8e909e3860"
+        },
+        {
+          "name": "scene.js",
+          "sha256": "9bd290bdf933875fd35796ff8e3296f02d225d99f360479016c7bb3bf9e49d79"
+        },
+        {
+          "name": "style.css",
+          "sha256": "c889b313d3cce55e74135313e3dd91f4afee04a70990f9787e9714c85017122e"
+        }
+      ]
+    }
+  ],
+  "methodology": {
+    "assertionCountsAreNotNodeTestCounts": true,
+    "productionFilesEdited": false,
+    "sourceSnapshotRequiredComplete": true,
+    "authorBrowserSuites": "Inspected but not rerun by A; root owns the final unified suite. Independent corridor rendering and backpack bad-save UI recovery used separate Chrome outputs.",
+    "limits": [
+      "Finite sampled campaigns and boundary checks cannot prove absence of every possible bug.",
+      "Some author planning policies were reused with independent live-transition monitoring; this is explicitly labeled per game.",
+      "No human play duration measured."
+    ]
+  },
+  "summary": {
+    "games": 10,
+    "complete": 9,
+    "pending": [
+      "peg-expedition"
+    ],
+    "historicalFindings": 9,
+    "resolvedFindings": 8,
+    "unresolvedFindings": [
+      {
+        "id": "A-PE-01",
+        "slug": "peg-expedition",
+        "severity": "P3"
+      }
+    ],
+    "gamesWithCompleteLegalFlow": 10
+  }
+}

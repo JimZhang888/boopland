@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="salvage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e4e9de">
+  <title>Salvage Shift</title>
+  <link rel="icon" type="image/svg+xml" href="cover.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+    <div class="heading"><strong data-i18n="salvage.title">Salvage Shift</strong><span id="night-name"></span></div>
+    <button id="help" class="icon-button" data-i18n-label="salvage.help">?</button>
+    <button id="pause" data-i18n="salvage.pause">Pause</button>
+  </header>
+  <section class="dashboard" aria-live="off">
+    <div class="quota-block"><span data-i18n="salvage.quota">Quota</span><strong id="quota-value"></strong><div class="track"><i id="quota-fill"></i></div></div>
+    <div><span data-i18n="salvage.cargo">Load</span><strong id="cargo-value"></strong></div>
+    <div><span data-i18n="salvage.noise">Noise</span><strong id="noise-value"></strong></div>
+    <div><span data-i18n="salvage.safety">Warnings</span><strong id="safety-value"></strong></div>
+    <div><span data-i18n="salvage.time">Time</span><strong id="time-value"></strong></div>
+  </section>
+  <section class="stage" id="stage">
+    <canvas id="world" tabindex="0" data-i18n-label="salvage.canvasLabel"></canvas>
+    <div class="map-caption"><span id="location-label"></span><button id="map" data-i18n="salvage.map">Map</button></div>
+    <div class="notice" id="notice" role="status"></div>
+    <div class="item-card" id="item-card"></div>
+  </section>
+  <footer class="controls">
+    <div class="move-pad" aria-label="Movement">
+      <button data-move="0,-1" class="up" data-i18n-label="salvage.up">▲</button>
+      <button data-move="-1,0" class="left" data-i18n-label="salvage.left">◀</button>
+      <button data-move="0,1" class="down" data-i18n-label="salvage.down">▼</button>
+      <button data-move="1,0" class="right" data-i18n-label="salvage.right">▶</button>
+    </div>
+    <div class="actions">
+      <button id="interact" class="primary" data-i18n="salvage.load">Load</button>
+      <button id="brake" class="selected" data-i18n="salvage.brakeOn">Careful</button>
+      <button id="pulse" data-i18n="salvage.pulse">Hush</button>
+      <button id="drop" data-i18n="salvage.drop">Set down</button>
+      <button id="extract" data-i18n="salvage.extract">Depart</button>
+    </div>
+    <div class="control-hint" data-i18n="salvage.shortHint">Tap a floor tile to walk. Load near an object; unload at the dock.</div>
+  </footer>
+</main>
+<div class="modal-layer" id="modal-layer">
+  <section class="paper-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-heading"><span class="stamp">☾</span><div><p class="eyebrow" id="modal-eyebrow"></p><h1 id="modal-title"></h1></div></div>
+    <div class="modal-content" id="modal-content"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="locales.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

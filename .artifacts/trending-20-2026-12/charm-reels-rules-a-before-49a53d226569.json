@@ -1,0 +1,261 @@
+{
+  "slug": "charm-reels",
+  "revision": "49a53d226569",
+  "sourceUnchanged": true,
+  "fixtureChecks": [
+    {
+      "name": "nine stones: 9 base + 42 group + 30 rows",
+      "total": 81
+    },
+    {
+      "name": "nine seeds: 18 base + 42 group + 30 rows",
+      "total": 90
+    },
+    {
+      "name": "eight seeds one dew: 18 base + 24 seed links + 36 group + 20 rows",
+      "total": 98
+    },
+    {
+      "name": "three flower/dew/sun groups: 30 base + 72 flower + 27 sun + 18 groups + 30 rows",
+      "total": 177
+    },
+    {
+      "name": "ordered charms: 39 base + 99 links + 36 groups + 60 rows + 24 echo + 6 ink, then 25%, then floor(12%)",
+      "total": 369
+    },
+    {
+      "name": "mirror chains do not recurse; two mirrors plus lens and family buffs",
+      "total": 144
+    },
+    {
+      "name": "thread adjacency has no row wrap",
+      "threadBonus": 3
+    }
+  ],
+  "magnet": {
+    "draws": 10800,
+    "nature": 4369,
+    "ratio": 0.40453703703703703,
+    "expected": 0.4
+  },
+  "accounting": {
+    "actions": 9344,
+    "settlements": 989,
+    "duplicateRejections": 2470,
+    "restores": 9344
+  },
+  "runs": [
+    {
+      "seed": "INDEPENDENT-A-0",
+      "phase": "won",
+      "round": 12,
+      "turns": 83,
+      "steps": 320,
+      "total": 22091,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-1",
+      "phase": "won",
+      "round": 12,
+      "turns": 82,
+      "steps": 309,
+      "total": 21380,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-2",
+      "phase": "won",
+      "round": 12,
+      "turns": 82,
+      "steps": 315,
+      "total": 20578,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-3",
+      "phase": "won",
+      "round": 12,
+      "turns": 83,
+      "steps": 323,
+      "total": 21016,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-4",
+      "phase": "won",
+      "round": 12,
+      "turns": 82,
+      "steps": 313,
+      "total": 21591,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-5",
+      "phase": "won",
+      "round": 12,
+      "turns": 83,
+      "steps": 302,
+      "total": 21630,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-6",
+      "phase": "won",
+      "round": 12,
+      "turns": 81,
+      "steps": 313,
+      "total": 21656,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-7",
+      "phase": "won",
+      "round": 12,
+      "turns": 83,
+      "steps": 300,
+      "total": 22155,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-8",
+      "phase": "won",
+      "round": 12,
+      "turns": 82,
+      "steps": 325,
+      "total": 20294,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-9",
+      "phase": "won",
+      "round": 12,
+      "turns": 83,
+      "steps": 325,
+      "total": 21495,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-10",
+      "phase": "won",
+      "round": 12,
+      "turns": 83,
+      "steps": 326,
+      "total": 21512,
+      "chapters": 12
+    },
+    {
+      "seed": "INDEPENDENT-A-11",
+      "phase": "won",
+      "round": 12,
+      "turns": 82,
+      "steps": 321,
+      "total": 20970,
+      "chapters": 12
+    }
+  ],
+  "wins": 12,
+  "malformedSaves": [
+    {
+      "name": "negative currency",
+      "rejected": true
+    },
+    {
+      "name": "zero RNG",
+      "rejected": true
+    },
+    {
+      "name": "bad phase",
+      "rejected": true
+    },
+    {
+      "name": "unknown symbol",
+      "rejected": true
+    },
+    {
+      "name": "non-string symbol",
+      "rejected": false,
+      "state": {
+        "version": 1,
+        "seed": "CORRUPT",
+        "rng": 1182768754,
+        "round": 0,
+        "phase": "ready",
+        "ink": 55,
+        "earned": 0,
+        "spins": 6,
+        "rerolls": 0,
+        "board": [],
+        "locked": [],
+        "pool": [
+          [
+            "seed"
+          ],
+          "seed",
+          "seed",
+          "leaf",
+          "leaf",
+          "leaf",
+          "dew",
+          "dew",
+          "dew",
+          "bell",
+          "stone",
+          "cloud"
+        ],
+        "charms": [],
+        "turn": 0,
+        "last": null,
+        "history": [],
+        "shop": null,
+        "total": 0
+      }
+    },
+    {
+      "name": "duplicate charms",
+      "rejected": true
+    },
+    {
+      "name": "inconsistent zero-spin wallet",
+      "rejected": false,
+      "state": {
+        "version": 1,
+        "seed": "CORRUPT",
+        "rng": 1182768754,
+        "round": 0,
+        "phase": "ready",
+        "ink": 0,
+        "earned": 160,
+        "spins": 0,
+        "rerolls": 0,
+        "board": [],
+        "locked": [],
+        "pool": [
+          "seed",
+          "seed",
+          "seed",
+          "leaf",
+          "leaf",
+          "leaf",
+          "dew",
+          "dew",
+          "dew",
+          "bell",
+          "stone",
+          "cloud"
+        ],
+        "charms": [],
+        "turn": 0,
+        "last": null,
+        "history": [],
+        "shop": null,
+        "total": 0
+      }
+    },
+    {
+      "name": "nonfinite counter",
+      "rejected": true
+    }
+  ],
+  "normalPlayAssertionsPassed": true
+}

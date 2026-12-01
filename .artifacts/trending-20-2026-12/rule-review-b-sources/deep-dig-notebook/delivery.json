@@ -1,0 +1,38 @@
+{
+  "slug": "deep-dig-notebook",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/deep-dig-notebook/engine.test.cjs games/deep-dig-notebook/browser.test.cjs",
+    "passed": 21,
+    "failed": 0,
+    "engineAndLocalization": 15,
+    "browser": 6
+  },
+  "browserVerified": true,
+  "knownIssues": [],
+  "summary": "完成原创侧视挖掘游戏《地底手记》：固定种子四层地貌、12 项阶段目标、四件遗物与结局、相邻格凿路、安全绳网络、背包电量管理、出售升级、免费补给、失败救援、暂停重开和严格存档恢复。提供完整八语言界面、原创纸纹 cover.svg、catalog-entry.json 与 README.md；仅修改本游戏目录，等待主会话统一登记。",
+  "verification": {
+    "browser": "Google Chrome, headless Playwright, real DOM / pointer / touch / keyboard events",
+    "protocols": ["file://", "http://127.0.0.1"],
+    "viewports": ["320x568", "568x320", "1280x720", "768x1024"],
+    "layoutLanguages": ["zh-CN", "de"],
+    "localizedLanguages": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "campaignSeeds": [1642026, 42, 20261201],
+    "browserCampaign": {
+      "legalActions": 741,
+      "trips": 15,
+      "excavatedTiles": 176,
+      "completedGoals": 12,
+      "matchesIndependentSolver": true
+    },
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "missingResources": 0,
+    "screenshots": "System temporary directory / boopland-deep-dig-browser; not included in the game directory"
+  },
+  "duration": {
+    "designTargetMinutes": [20, 40],
+    "humanTimedPlaythrough": false,
+    "note": "20–40 分钟为内容与决策流程的设计目标，不是实际真人测量时长。移动端验证为桌面 Chrome 触控仿真，不宣称测试实体移动设备。"
+  }
+}

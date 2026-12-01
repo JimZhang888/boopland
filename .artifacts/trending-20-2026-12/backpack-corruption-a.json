@@ -1,0 +1,25 @@
+{
+  "slug": "backpack-frontier",
+  "revision": "f908857884e6",
+  "sourceUnchanged": true,
+  "results": [
+    {
+      "kind": "offer",
+      "invalidType": "toString",
+      "accepted": false,
+      "pageErrors": [],
+      "goldAfter": 12,
+      "recoveredUI": true,
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\backpack-corrupt-offer-a.png"
+    },
+    {
+      "kind": "stash",
+      "invalidType": "toString",
+      "accepted": false,
+      "pageErrors": [],
+      "goldAfter": 12,
+      "recoveredUI": true,
+      "screenshot": "D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\backpack-corrupt-stash-a.png"
+    }
+  ]
+}

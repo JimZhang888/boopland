@@ -1,0 +1,469 @@
+{
+  "checkedAt": "2026-12-01T15:29:09.709Z",
+  "results": [
+    {
+      "slug": "ink-poker",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "ink",
+          "keys": 201,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "paper-spire",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "paper-spire",
+          "keys": 286,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "backpack-frontier",
+      "files": [
+        "texts.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "FrontierTexts",
+          "keys": 157,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "charm-reels",
+      "files": [
+        "locale.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "charm",
+          "keys": 160,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "peg-expedition",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "peg",
+          "keys": 125,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "ricochet-delvers",
+      "files": [
+        "strings.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "ricochet",
+          "keys": 110,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "salvage-shift",
+      "status": "pending",
+      "errors": [],
+      "dictionaries": []
+    },
+    {
+      "slug": "summit-journal",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "summit",
+          "keys": 120,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "room-drafts",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "manor",
+          "keys": 123,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "corridor-anomalies",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "CorridorLocales",
+          "keys": 94,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "night-guestbook",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "night-guestbook",
+          "keys": 159,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "rescue-dispatch",
+      "files": [
+        "strings.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "dispatch",
+          "keys": 151,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "stack-village",
+      "files": [
+        "i18n.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "stack-village",
+          "keys": 210,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "sky-traffic",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "sky",
+          "keys": 92,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "card-shop-notebook",
+      "files": [
+        "texts.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "cardShop",
+          "keys": 186,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "files": [
+        "text.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "DeepDigMessages",
+          "keys": 112,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "files": [
+        "strings.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "paper-beast",
+          "keys": 144,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "relic-cabinet",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "relic",
+          "keys": 184,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "paper-blast-path",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "paperBlast",
+          "keys": 135,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "seat-harmony",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "seat-harmony",
+          "keys": 98,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "unverified": []
+}

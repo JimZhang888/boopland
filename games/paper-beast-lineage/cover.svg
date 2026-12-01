@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="grain" width="19" height="17" patternUnits="userSpaceOnUse"><path d="m2 4 2-.3m7 7 3-.5M5 15h1m11-10h1" stroke="#77826e" stroke-width=".7" opacity=".17"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v7" stroke="#9d7765" stroke-width="1" opacity=".32"/></pattern>
+ <pattern id="grid" width="47" height="40" patternUnits="userSpaceOnUse"><path d="M0 0h47v40H0Z" fill="#edf0dc" stroke="#a6b394" stroke-width=".8"/><path d="m6 7 5-1m26 25 5 1" stroke="#c3cbb5" stroke-width=".6"/></pattern>
+ <g id="leaf" stroke="#6d8064" stroke-width="1.1"><path d="M0 0Q-15-24-5-30 12-26 0 0" fill="#b7c9a8"/><path d="m0 0-5-24"/></g>
+ <g id="fold" stroke="#4e5a4b" stroke-width="1.5"><path d="m-26 16-4-23 13-24L0-13l20-16L34-5l-6 25-27 9Z" fill="#c4d6b2"/><path d="m-30-7 30-6 34 8L8 13l-21-1Z" fill="#e2e8c9"/><path d="m-17-24 4 36 14 17 7-16 12-42M0-13l8 26"/><path d="m-24 16-7 16 17-8m35-5 13 11-6-16" fill="#9fb993"/><path d="m-2 3 13 9-9 16-12-16Z" fill="#9baf8f"/><path d="m-14-1 4 2m23-2 4-2" stroke-width="2.8"/></g>
+ <g id="quill" stroke="#4c5960" stroke-width="1.5"><path d="m-14 20-27-10 13-12-12-18 26 9" fill="#b6cad0"/><path d="m-18 18-4-28 7-25 16 24 23-21 4 27-15 28-12 6Z" fill="#d5e2df"/><path d="m-22-10 23-1L28-5 1 11Z" fill="#edf0df"/><path d="m-15-25 5 20m34-27L15-2M-18 18 1 11l12 12m-12-12v18"/><path d="m-13 22-6 11 16-6m14-2 14 6-7-12" fill="#9eb9bf"/><path d="m-10 0 4 2m15 0 4-2m-16 9h4" stroke-width="2.3"/><path d="m23 21 12-33-2 35m-6-8 7 1" fill="#e9d8ae"/></g>
+ <g id="thread" stroke="#63584e" stroke-width="1.5"><path d="m-15-9-10-26 5-10 10 5 8 28m10 0 8-28 10-5 4 11-11 26" fill="#d3bfb9"/><path d="m-19-36 10 27m29-27-8 26"/><path d="m-23-5 17-13 22 3L27 1l-8 25-20 6-20-9Z" fill="#e8dbcc"/><path d="m-23-5 22 17 28-11M-21 23-1 12l20 14m-20-14v20"/><path d="m-12-2 1 1m19-2 1 1m-10 8h4" stroke-width="3"/><path d="m-22 22-12 7 13 7 13-11m24 0 15 4-5 8-15-10" fill="#baa49e"/><path d="m-26 9 7-6 13 6-6 8Z" fill="#f2e6c7"/><path d="m-22 8 12 5m-13-1 10 4" stroke-width=".8"/></g>
+ <g id="glow" stroke="#6b624c" stroke-width="1.4"><path d="m-5-8-15-29-20 14 5 28 24 17 7-16m9-13 19-31 16 17-9 29-20 14-6-15" fill="#e7cfa3"/><path d="m-20-37 2 37-22-23m5 28 17-5 7 22m35-60-6 37 22-20M18-1l-7 22"/><path d="m-11-18 15-1L15 5 4 28l-15-2-9-21Z" fill="#e9e2bf"/><path d="m-11-18 9 19 6-20M-2 1l-9 25m9-25 6 27"/><path d="m-9-7 1 1m12-1 1 1" stroke-width="3"/><path d="m-7 11 6-3 5 9-7 5-7-5Z" fill="#bd9a51"/></g>
+ <g id="enemy" stroke="#666c65" stroke-width="1.3"><path d="m-18 15 4-22-4-14 17 8 12-10 5 14 14 8-11 8 6 19L6 18-5 27Z" fill="#a3aaa0"/><path d="m-14-7 16 12 14-14M2 5l4 13-11 9"/><path d="m-7-4 4 3m9-2 5-3" stroke="#f0ebd8" stroke-width="2.8"/></g>
+ <g id="nest" stroke="#849477" stroke-width="1.1"><ellipse cx="0" cy="0" rx="17" ry="10" fill="#cad7b5"/><path d="m-12-2q11 9 25 0m-17 2 2-9m4 9 2-7m-16 10 8 3"/><path d="m-3-3 3-11 7 9-5 5Z" fill="#e8e6c7"/></g>
+</defs>
+<rect width="660" height="400" fill="#e7eade"/><rect width="660" height="400" fill="url(#grain)"/>
+<path d="M0 330q127-32 242-4t227-5q124-15 191 3v76H0Z" fill="#d7dec9"/>
+<path d="m21 35 29-3m-17 8 42-5m501 322 43-5m-31 12 35-4" stroke="#b8c5ac" stroke-width="1.2"/>
+<!-- Open field journal: a real gridded battlefield and a family page. -->
+<path d="m42 61 327-15 245 30 8 271-260-18-317 28Z" fill="#9ba98d" opacity=".24"/>
+<path d="m37 47 322-13 253 27 3 275-256-22-319 28Z" fill="#adbb9e" stroke="#65755b" stroke-width="1.9"/>
+<path d="m39 43 319-13 249 28 2 271-252-22-316 28Z" fill="#eee9d5" stroke="#859074" stroke-width="1.3"/>
+<path d="m44 39 311-13 248 27 2 269-249-22-309 28Z" fill="#faf7e8" stroke="#919a7e" stroke-width="1.2"/>
+<path d="M355 26q-10 137 1 274m3-270q-5 136 1 267" stroke="#b1b79f" stroke-width="1.2"/>
+<path d="m52 53 292-12 3 242-289 23Z" fill="url(#grid)" stroke="#94a582" stroke-width="1.6"/>
+<g stroke="#a5b298" stroke-width=".8" opacity=".75"><path d="m52 93 293-13M54 134l291-15M55 174l291-16M56 215l290-18M57 256l290-19M95 51l7 252m40-254 4 250m43-252 3 249m44-251 2 248m45-249 0 245"/></g>
+<path d="m146 159 44-1 1 40-45 4Z" fill="#c9d0d3" opacity=".65"/><path d="m156 173 12-3m5 15 8-3" stroke="#949da1" stroke-width="1"/>
+<path d="m240 117 44-2v40l-45 2Z" fill="url(#hatch)" stroke="#b58c73" stroke-dasharray="3 3"/>
+<path d="m96 249 46-3 2 49-42 6Z" fill="#d6e3ca"/>
+<path d="m107 274 15-1 0-24 31-1" stroke="#718961" stroke-width="2" stroke-dasharray="4 4"/><path d="m148 244 6 4-5 5" stroke="#718961" stroke-width="2"/>
+<g stroke="#778767" stroke-width="1.1"><path d="m195 140 12-24 22 3 7 26-22 9Z" fill="#d5d8bd"/><path d="m207 116 7 38 15-35m-34 21 19 14"/><path d="m209 126 3 13m1-16 4 16" opacity=".55"/></g>
+<use href="#nest" x="75" y="223"/><use href="#nest" x="307" y="202"/>
+<g transform="translate(120 140)"><use href="#leaf" transform="rotate(-20)"/><use href="#leaf" transform="translate(13 0) rotate(16)"/><use href="#leaf" transform="translate(-9 0) rotate(-45)"/></g>
+<g opacity=".4" fill="#77856c"><ellipse cx="78" cy="292" rx="30" ry="5"/><ellipse cx="173" cy="251" rx="31" ry="5"/><ellipse cx="267" cy="285" rx="28" ry="5"/><ellipse cx="317" cy="243" rx="24" ry="5"/></g>
+<use href="#fold" transform="translate(80 260) scale(.95)"/>
+<use href="#quill" transform="translate(170 221) scale(.9)"/>
+<use href="#thread" transform="translate(267 253) scale(.85)"/>
+<use href="#glow" transform="translate(317 215) scale(.74)"/>
+<use href="#enemy" transform="translate(118 80) scale(.8)"/><use href="#enemy" transform="translate(259 74) scale(.9)"/>
+<g stroke="#a27e64" stroke-width="1.5"><path d="m262 116 0 13"/><circle cx="262" cy="135" r="1.2" fill="#a27e64"/></g>
+<!-- Genealogy ribbons and the new, smaller paper beasts. -->
+<g stroke="#94a482" stroke-width="1.4"><path d="M403 112v30h141v-30m-141 30v39m47-39v39m47-39v39m47-39v39"/><path d="M403 224v28h141v-28m-141 28v22m47-22v22m47-22v22m47-22v22"/></g>
+<g stroke="#b6bea6" stroke-width="1" fill="#eef0dd"><path d="m376 66 58 3-1 50-57-4Z"/><path d="m464 72 57 4-1 49-56-3Z"/></g>
+<use href="#fold" transform="translate(405 91) scale(.52)"/><use href="#glow" transform="translate(492 98) scale(.52)"/>
+<path d="m440 91 5 5 8-7" stroke="#b29179" stroke-width="1.4"/>
+<g stroke="#acb99c" stroke-width="1.1" fill="#f2efd9"><rect x="381" y="177" width="42" height="48" rx="3" transform="rotate(-2 402 201)"/><rect x="429" y="177" width="42" height="48" rx="3"/><rect x="477" y="177" width="42" height="48" rx="3"/><rect x="525" y="177" width="42" height="48" rx="3" transform="rotate(2 546 201)"/></g>
+<use href="#fold" transform="translate(402 199) scale(.43)"/><use href="#quill" transform="translate(450 199) scale(.43)"/><use href="#thread" transform="translate(498 200) scale(.42)"/><use href="#glow" transform="translate(547 200) scale(.43)"/>
+<g fill="#c4d4b6" stroke="#8c9d7c" stroke-width="1"><path d="m396 277 7-7 7 7-7 8Z"/><path d="m443 277 7-7 7 7-7 8Z"/><path d="m490 277 7-7 7 7-7 8Z"/><path d="m537 277 7-7 7 7-7 8Z"/></g>
+<g stroke="#b8bba5" stroke-width=".9"><path d="m382 51 58 4m-58 0 34 3m90 88 57 6m-54 0 41 4m-24 156 26 3"/></g>
+<path d="m570 45 17 1-5 40-16-1Z" fill="#ddd2ab" opacity=".7"/><path d="m50 29 26-1 4 21-27 3Z" fill="#d2d8be" opacity=".8"/>
+<!-- A spool, loose stitch, pencil and leaf cuttings on the work table. -->
+<path d="M235 337q-16 26 28 26t57-8q25-18 43-10" stroke="#b8a18b" stroke-width="1.4" stroke-dasharray="2 3"/>
+<g transform="translate(393 350) rotate(-8)" stroke="#7a705c" stroke-width="1.3"><path d="M-17-15h34v30h-34Z" fill="#c5b092"/><ellipse cy="-15" rx="24" ry="7" fill="#e8dcc1"/><ellipse cy="15" rx="24" ry="7" fill="#dfcfad"/><path d="m-17-8 34 2m-34 4 34 2m-34 4 34 2" stroke="#b08e7c"/><ellipse cy="-15" rx="6" ry="2" fill="#938673"/></g>
+<g transform="translate(499 356) rotate(-14)" stroke="#79775f" stroke-width="1.2"><path d="M-63-4H57l15 4-15 4H-63Z" fill="#cfba82"/><path d="M-63-4h8v8h-8Z" fill="#c7a89a"/><path d="M57-4 72 0 57 4Z" fill="#e8dbc0"/><path d="M67-1.4 72 0l-5 1.4" fill="#596453"/><path d="M-53 0H57"/></g>
+<use href="#leaf" transform="translate(620 296) rotate(35) scale(1.8)"/><use href="#leaf" transform="translate(628 338) rotate(65) scale(1.3)"/><use href="#leaf" transform="translate(26 281) rotate(-40) scale(1.3)"/>
+<path d="m33 374 32-4m-11 7 19-2m529-7 28-4" stroke="#abb79b" stroke-width="1.2"/>
+<rect width="660" height="400" fill="url(#grain)" opacity=".45"/>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "slug": "peg-expedition",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/peg-expedition/engine.test.cjs games/peg-expedition/browser.test.cjs",
+    "passed": 38,
+    "failed": 0,
+    "enginePassed": 20,
+    "browserPassed": 18,
+    "cancelled": 0,
+    "fullCampaignSeeds": ["post-2026", "moss-42", "amber-77"],
+    "campaignShots": [71, 81, 90]
+  },
+  "browserVerified": true,
+  "verifiedViewports": ["320x568", "568x320", "1280x720", "768x1024", "1024x768"],
+  "layoutLanguages": ["zh-CN", "de"],
+  "supportedLanguages": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+  "knownIssues": [
+    "未在实体手机或 Safari/Firefox 上实测；已在真实 Chrome 中验证上述视口与触摸事件。",
+    "20–40 分钟为完整流程设计目标，未进行真人完整流程计时。"
+  ],
+  "summary": "完整实现原生静态单球打钉回合战斗：固定120Hz物理、普通/暴击/刷新钉、5种弹珠、6种遗物、四颗起始袋与三颗手牌、3幕24节点及18场战斗、3位首领、路线奖励、营地/遗迹/商店、升级/移除、完整胜负与重开、暂停、种子复现、飞行中存档及损坏回退。含原创手绘cover.svg、Canvas场景、八国语言、catalog-entry.json与README.md。file://和HTTP均已验证，38项测试全过；未改公共清单、其他游戏或公共资源，未提交、部署或安装依赖。"
+}

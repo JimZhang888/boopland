@@ -1,0 +1,38 @@
+{
+  "title": "奇物鉴定室",
+  "description": "用工具观察三十件原创奇物，翻查图鉴与旧案，解开雾湾六天二十四份委托中的灯塔往事。",
+  "path": "./games/relic-cabinet/index.html",
+  "category": "解谜",
+  "color": "#c6d4c3",
+  "cover": "./games/relic-cabinet/cover.svg",
+  "locales": {
+    "en": {
+      "title": "The Relic Cabinet",
+      "description": "Examine thirty curious relics, consult an illustrated atlas and solve twenty-four requests across six days in Mistbay."
+    },
+    "ja": {
+      "title": "奇物鑑定室",
+      "description": "三十の奇物を道具で調べ、図鑑と記録を照合。六日間、二十四件の依頼から灯台の秘密を解き明かそう。"
+    },
+    "ko": {
+      "title": "기묘한 물건 감정실",
+      "description": "서른 가지 기묘한 물건을 조사하고 도감과 기록을 대조하며 엿새 동안 스물네 의뢰를 해결하세요."
+    },
+    "fr": {
+      "title": "Le Cabinet des curiosités",
+      "description": "Examinez trente curiosités, consultez un atlas illustré et résolvez vingt-quatre demandes en six jours dans la baie des brumes."
+    },
+    "de": {
+      "title": "Das Kuriositätenkabinett",
+      "description": "Untersuche dreißig Relikte, vergleiche Atlas und Archiv und löse in sechs Tagen vierundzwanzig Aufträge in der Nebelbucht."
+    },
+    "es": {
+      "title": "El Gabinete de reliquias",
+      "description": "Examina treinta reliquias, consulta el atlas y resuelve veinticuatro encargos en seis días en la bahía de niebla."
+    },
+    "pt-BR": {
+      "title": "O Gabinete de relíquias",
+      "description": "Examine trinta relíquias, consulte o atlas e resolva vinte e quatro pedidos em seis dias na baía da névoa."
+    }
+  }
+}

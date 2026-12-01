@@ -11,9 +11,19 @@
     Object.freeze({ bit: 4, opposite: 1, dx: 0, dy: 1 }),
     Object.freeze({ bit: 8, opposite: 2, dx: -1, dy: 0 })
   ]);
-  const LEVELS = Object.freeze(Array.from({ length: 30 }, (_, id) => Object.freeze({
-    id, chapter: Math.floor(id / 6), size: 3 + Math.floor(id / 6),
-    seed: (0x5f3759df + Math.imul(id + 1, 2654435761)) >>> 0
+  // Keep the original first 30 sizes and seeds unchanged for existing v1 saves.
+  const chapterSizes = [3, 4, 5, 6, 7, 5, 5, 6, 6, 7, 7];
+  const chapterCounts = [6, 6, 6, 6, 6, 12, 12, 12, 12, 12, 9];
+  let firstLevel = 0;
+  const CHAPTERS = Object.freeze(chapterSizes.map((size, id) => {
+    const chapter = Object.freeze({ id, size, start: firstLevel, count: chapterCounts[id] });
+    firstLevel += chapter.count;
+    return chapter;
+  }));
+  const LEVELS = Object.freeze(CHAPTERS.flatMap(chapter => Array.from({ length: chapter.count }, (_, offset) => {
+    const id = chapter.start + offset;
+    return Object.freeze({ id, chapter: chapter.id, size: chapter.size,
+      seed: (0x5f3759df + Math.imul(id + 1, 2654435761)) >>> 0 });
   })));
   const MAX_HISTORY = 240;
   const SAVE_VERSION = 1;
@@ -115,6 +125,12 @@
     const p = puzzle(level);
     return { level, cells: [...p.initial], locks: p.initial.map(() => false), moves: 0, hints: 0, checks: 0, elapsedMs: 0, status: 'playing', history: [] };
   }
+  function nextLevel(level, completed = {}) {
+    if (!Number.isInteger(level) || !LEVELS[level]) throw new RangeError('Unknown level');
+    const unfinished = LEVELS.find(item => !Object.hasOwn(completed, item.id));
+    if (!unfinished) return null;
+    return level < LEVELS.length - 1 ? level + 1 : unfinished.id;
+  }
   function report(state) { const p = puzzle(state.level); return analyze(p.size, state.cells, p.source); }
   function snapshot(state) { return { cells: [...state.cells], locks: [...state.locks], moves: state.moves, hints: state.hints }; }
   function update(state, changes) {
@@ -208,5 +224,5 @@
       return { state, completed };
     } catch { return null; }
   }
-  return Object.freeze({ DIRECTIONS, LEVELS, MAX_HISTORY, SAVE_VERSION, random, rotate, orientations, neighbor, degree, analyze, generate, puzzle, create, report, hintIndex, act, tick, encode, decode, restoreState });
+  return Object.freeze({ DIRECTIONS, CHAPTERS, LEVELS, MAX_HISTORY, SAVE_VERSION, random, rotate, orientations, neighbor, degree, analyze, generate, puzzle, create, nextLevel, report, hintIndex, act, tick, encode, decode, restoreState });
 });

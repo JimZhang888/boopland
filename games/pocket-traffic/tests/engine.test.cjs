@@ -68,11 +68,31 @@ test('incremental hint search agrees with complete search and is idempotent once
   assert.ok(calls>1);assert.equal(result.moves.length,levels[15].optimal);
   assert.strictEqual(search.step(1),result);
 });
-test('30 distinct puzzles progress from 3 to 23 optimal moves across five chapters',()=>{
-  assert.equal(levels.length,30);assert.equal(new Set(levels.map(l=>JSON.stringify(l.vehicles))).size,30);
-  assert.equal(new Set(levels.map(l=>l.id)).size,30);
-  assert.equal(levels[0].optimal,3);assert.equal(levels.at(-1).optimal,23);
-  levels.forEach((l,i)=>{assert.equal(l.chapter,Math.floor(i/6));if(i)assert.ok(l.optimal>=levels[i-1].optimal);});
+test('99 distinct puzzles rise in difficulty across eleven chapters, with no relabeled layouts',()=>{
+  assert.equal(levels.length,99);assert.equal(new Set(levels.map(l=>JSON.stringify(l.vehicles))).size,99);
+  assert.equal(new Set(levels.map(l=>l.id)).size,99);
+  const topology=l=>l.vehicles.map(v=>`${v.axis}${v.lane}${v.length}`).sort().join('|');
+  assert.equal(new Set(levels.map(topology)).size,99);
+  assert.equal(levels[0].optimal,3);assert.ok(levels.at(-1).optimal>=30);
+  assert.equal(new Set(levels.map(l=>l.chapter)).size,11);
+  levels.forEach((l,i)=>{
+    assert.equal(l.id,`p${String(i+1).padStart(2,'0')}`);
+    assert.equal(l.chapter,i<30?Math.floor(i/6):5+Math.floor((i-30)/12));
+    if(i)assert.ok(l.optimal>=levels[i-1].optimal);
+    if(i>=30)assert.ok(l.componentStates<35000);
+  });
+});
+test('the original 30 boards and all saved positions, undo histories and best results remain compatible',()=>{
+  const legacy=require('../tools/legacy-levels.json');
+  assert.deepEqual(levels.slice(0,30),legacy);
+  for(let current=0;current<legacy.length;current++){
+    const old=Save.empty(legacy);old.current=current;
+    old.records=Object.fromEntries(legacy.slice(0,current).map(l=>[l.id,l.optimal]));
+    old.session=E.restoreSession(legacy[current],legacy[current].solution.slice(0,-1));
+    const restored=Save.decode(Save.encode(old,legacy),levels);
+    assert.equal(restored.recovered,false);assert.equal(restored.current,current);
+    assert.deepEqual(restored.records,old.records);assert.deepEqual(restored.session,old.session);
+  }
 });
 for(const [index,l] of levels.entries())test(`level ${index+1}: independent BFS proves optimal ${l.optimal}, stored and live solutions win`,()=>{
   E.validate(l);const answer=oracle.distance(l);assert.equal(answer.distance,l.optimal);
@@ -85,7 +105,7 @@ for(const [index,l] of levels.entries())test(`level ${index+1}: independent BFS 
     while(s.history.length)s=E.undo(s);assert.deepEqual(s,E.newSession(l));
   }
 });
-test('seed 0xcafebabe: 2400 random reachable states agree with independent geometry and undo',()=>{
+test('seed 0xcafebabe: 7920 random reachable states agree with independent geometry and undo',()=>{
   let seed=0xcafebabe;
   const random=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n;};
   for(const l of levels){

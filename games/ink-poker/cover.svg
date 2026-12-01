@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <pattern id="grain" width="72" height="53" patternUnits="userSpaceOnUse"><path d="m5 12 7-1m22 31 12 1m13-26 4 1M13 39l4-1" stroke="#737a66" stroke-width=".55" opacity=".22"/><circle cx="51" cy="45" r=".65" fill="#6b755e" opacity=".18"/></pattern>
+  <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0v7" stroke="#65735d" stroke-width=".8" opacity=".35"/></pattern>
+  <pattern id="wood" width="93" height="18" patternUnits="userSpaceOnUse"><path d="M0 12q31-7 93-1M15 15q19-3 33-2m19-11 26 1" stroke="#a49170" stroke-width=".7" opacity=".3"/></pattern>
+  <g id="spade"><path d="M0-15C-4-8-14-5-14 3c0 7 8 10 12 5l-3 10H5L2 8c5 5 13 2 13-5C13-5 4-8 0-15Z" fill="currentColor"/></g>
+  <g id="heart"><path d="M0 15C-7 8-17 0-14-8c3-7 11-6 14-1 4-5 12-6 15 1C18 0 7 9 0 15Z" fill="currentColor"/></g>
+  <g id="diamond"><path d="m0-17 13 17L0 17-13 0Z" fill="currentColor"/></g>
+  <g id="club"><path d="M-3 7c-9 9-19-3-12-9 3-4 7-3 9-1-9-12 9-19 13-9 1 4-1 6-4 9 10-6 17 5 9 11-4 3-8 2-11-1l4 11H-6Z" fill="currentColor"/></g>
+  <g id="card"><path d="M1 1q38-3 78 0l1 115q-42 2-79 0Z" fill="#fffdf2" stroke="#66715d" stroke-width="1.6"/><path d="M6 6h68v104H7Z" stroke="#c5cbb7" stroke-width=".8"/><path d="m10 98 16 1m35-90 10 1" stroke="#aeb69f" stroke-width=".6"/></g>
+  <g id="seal"><path d="m-24 17 3-9h42l4 9-2 7h-46Z" fill="#b59e7a" stroke="#6d705a" stroke-width="1.5"/><path d="m-14 8 3-16q-12-16 3-24 9-5 17 1 13 10 0 24l3 15Z" fill="#c6b28d" stroke="#6d705a" stroke-width="1.5"/><path d="m-18 15 36 1m-29-45q9-6 16 0m-12 27 1 8" stroke="#e5d6b2" stroke-width="1.5"/><path d="m-22 23 45 1-2 5h-41Z" fill="#7e8d70" stroke="#65765d"/></g>
+  <g id="screw"><circle r="3.4" fill="#b7bba8" stroke="#68765e"/><path d="m-1.5 1.5 3-3" stroke="#68765e"/></g>
+</defs>
+<path fill="#eae9dc" d="M0 0h660v400H0Z"/>
+<!-- Quiet studio wall and eight little commissions. -->
+<path d="M0 149q229-9 660 1V0H0Z" fill="#e3e9dd"/><path d="M0 145q303-6 660 2" stroke="#b9c3ad" stroke-width="1.5"/>
+<g stroke="#b5c0aa" stroke-width="1"><path d="m15 32 67-2m-51 7h35m533 60 46-1M19 106l19 1m566-68 21-1"/><path d="m212 20 194 3-1 88-194-2Z" fill="#d2dbca" stroke="#a3b196"/><path d="m218 26 181 3v75l-181-1Z" fill="#e8ebde"/></g>
+<path d="m224 43 163 1" stroke="#a39376" stroke-width="1.1"/>
+<g stroke="#849379" stroke-width=".9" fill="#fcf9e9"><path d="m231 38 26 2-3 42-27-2Z"/><path d="m270 41 27-2 2 43-28 1Z"/><path d="m309 40 28 1-3 43-26-1Z"/><path d="m350 39 27-1 3 42-28 2Z"/></g>
+<g stroke="#a9b69c" stroke-width="1" fill="none"><path d="m233 68 7-13 9 15m-8-17v24M275 71l8-15 8 15m-12-4 9 1M314 69q9-16 15 0m-16 5h17m31-17-5 16 16-3Z"/></g>
+<g fill="#9cab86" stroke="#738363"><path d="m240 37 6 1-1 10-5-1ZM279 38h6v10h-6ZM318 37h6v11h-6ZM361 36h6v10h-6Z"/></g>
+<g stroke="#98a58a" stroke-width="1.3"><path d="m232 91 8 1m11 0 8 1m12-1 9 1m10-1h8m12 0 9 1m10-1h8m11 0h8m12 0 9-1"/></g>
+<!-- A window and a tiny stem put the workbench in a place. -->
+<g stroke="#9eae94" stroke-width="1.5"><path d="m34 21 115-3 2 112-116 3Z" fill="#f3f0de"/><path d="m42 27 99-2 2 97-100 3Z" fill="#cddbd2"/><path d="M91 25v99M43 75l100-3"/><path d="m43 99 22-13 19 7 34-19 25 16v32l-100 4Z" fill="#bbcdb7" stroke="none"/><path d="m42 123 101-3m-111 15 123-3"/><path d="m52 36 24-1m-26 6 12-1" stroke="#e8eee3" stroke-width="2"/></g>
+<g stroke="#6d8265" stroke-width="1.3"><path d="m89 128 3-41m1 19 12-16m-13 9L79 87"/><path d="M92 91q-13-17-15-6 2 9 15 13m3-8q10-19 13-10 3 9-13 18m-3 7q-15-9-17-3 3 7 17 9" fill="#9fb58e"/><path d="m78 117 30-1-4 32-22 1Z" fill="#c6b395" stroke="#9b997c"/><path d="m81 120 24-1m-20 8 1 13" stroke="#e1d3b3"/></g>
+<!-- Wide wooden bench, softened by a green paper cutting mat. -->
+<path d="M0 157q278-11 660 1v242H0Z" fill="#e2d6b9" stroke="#aa9b7e" stroke-width="1.6"/><path d="M0 157h660v243H0Z" fill="url(#wood)"/>
+<path d="m65 194 465-18 47 188-482 13Z" fill="#c5d1b9" stroke="#9dad8c" stroke-width="1.5"/><path d="m76 201 447-15 43 170-464 13Z" stroke="#a6b795" stroke-width="1"/>
+<g stroke="#9cad8e" stroke-width=".55" opacity=".42"><path d="m92 218 435-16M96 237l436-15M101 258l435-15M106 279l435-15M111 301l435-15M117 323l434-15M122 346l434-15M135 201l35 160m10-162 36 160m10-161 36 160m11-162 36 160m10-161 36 160m11-162 36 161m10-163 37 161m11-163 37 161"/></g>
+<!-- Hand of cards: pair, red-black suit rhythm, and a gilded portrait. -->
+<path d="m108 217 161-34 112 127-202 29Z" fill="#879979" opacity=".2"/>
+<g transform="translate(99 196) rotate(-15)"><use href="#card"/><g fill="#65775f" font-family="Georgia,serif" font-size="16"><text x="12" y="23">A</text><text x="57" y="103" transform="rotate(180 63 98)">A</text></g><use href="#spade" transform="translate(41 59) scale(1.25)" color="#6e8067"/><use href="#spade" transform="translate(16 36) scale(.3)" color="#6e8067"/></g>
+<g transform="translate(157 179) rotate(-5)"><use href="#card"/><g fill="#aa6c61" font-family="Georgia,serif" font-size="16"><text x="12" y="23">9</text></g><g color="#b77b6c"><use href="#heart" transform="translate(29 38) scale(.38)"/><use href="#heart" transform="translate(56 38) scale(.38)"/><use href="#heart" transform="translate(29 58) scale(.38)"/><use href="#heart" transform="translate(56 58) scale(.38)"/><use href="#heart" transform="translate(29 78) scale(.38)"/><use href="#heart" transform="translate(56 78) scale(.38)"/><use href="#heart" transform="translate(29 98) scale(.38)"/><use href="#heart" transform="translate(56 98) scale(.38)"/><use href="#heart" transform="translate(42 27) scale(.38)"/></g></g>
+<g transform="translate(220 171) rotate(6)"><use href="#card"/><text x="11" y="23" fill="#687b61" font-family="Georgia,serif" font-size="16">9</text><g color="#6c8263"><use href="#club" transform="translate(29 38) scale(.36)"/><use href="#club" transform="translate(56 38) scale(.36)"/><use href="#club" transform="translate(29 58) scale(.36)"/><use href="#club" transform="translate(56 58) scale(.36)"/><use href="#club" transform="translate(29 78) scale(.36)"/><use href="#club" transform="translate(56 78) scale(.36)"/><use href="#club" transform="translate(29 98) scale(.36)"/><use href="#club" transform="translate(56 98) scale(.36)"/><use href="#club" transform="translate(42 27) scale(.36)"/></g></g>
+<g transform="translate(283 182) rotate(16)"><use href="#card"/><text x="11" y="23" fill="#aa6c61" font-family="Georgia,serif" font-size="16">Q</text><use href="#diamond" color="#b77b6c" transform="translate(17 35) scale(.27)"/><path d="m26 39 34 1 1 57-36-1Z" fill="#e1d6b6" stroke="#b49d75"/><g stroke="#8a8569" stroke-width=".9"><path d="m31 83 4-19 13-3 9 22-1 10-29-1Z" fill="#bdc8a8"/><path d="m35 46 4-9 4 6 5-7 4 12Z" fill="#d4b876"/><path d="m36 47 15 1-1 13-6 5-7-6Z" fill="#efdec0"/><path d="m36 49-5 18 9-5m11-12 4 20-8-6" fill="#a99d79"/><path d="M40 52h2m4 0h2m-6 7 4 1m-5 10 5 15m-9-11 10 1M29 88l25 1"/><path d="m52 72 8-17m-2 2-3-6m4 4 5-1"/></g></g>
+<!-- Press: turned handle, iron frame, platen, stacked finished prints. -->
+<path d="m407 316 178-4 19 27-187 9Z" fill="#738267" opacity=".2"/>
+<g stroke="#61715a" stroke-width="1.7"><path d="m415 311 153-6 22 18-162 9-15-7Z" fill="#9f9275"/><path d="m428 325 161-7v8l-162 9Z" fill="#c3b18e"/><path d="m424 309 143-5 13 13-147 8Z" fill="#d2c1a0"/><path d="m435 306 107-4 9 7-112 5Z" fill="#faf4df"/><path d="m436 302 107-4 9 7-112 5Z" fill="#f2ecd6"/><path d="m444 302 69-3m-57 7 72-3" stroke="#9cac8e" stroke-width=".8"/>
+<path d="m422 307-2-167q3-34 37-35l70-2q36 1 39 34l4 168-17 1-3-165q-2-21-25-22l-65 3q-22 0-23 24l1 159Z" fill="#a1b29a"/><path d="m428 302-1-156q1-29 33-31l66-2q29 1 31 27l3 164" stroke="#d6e0cc" stroke-width="1.3"/>
+<path d="m485 105-1 134 17-1-2-134Z" fill="#c4c9b7"/><g stroke="#6f7d65" stroke-width="1"><path d="m486 120 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6m-12 14 12-6"/></g>
+<path d="m479 103 2-12 22-1 3 13Z" fill="#7c8d70"/><path d="m443 91 96-8 1 8-97 8Z" fill="#9c9276"/><path d="m440 90-1-7q10-6 14-1l2 13q-9 6-14 0Zm89-7 1-8q9-7 15-1l2 13q-9 8-15 1Z" fill="#b79c72"/>
+<path d="m478 228 31-1 6 15-43 2Z" fill="#879b7b"/><path d="m446 244 97-4 10 20-115 5Z" fill="#a9b998"/><path d="m437 264 116-4v9l-114 5Z" fill="#72886c"/><path d="m447 250 92-4" stroke="#d5dfca"/>
+<path d="m415 308 24-2 1 8-26 1m138-10 24-1 2 9-26 1" fill="#7f9272"/>
+<use href="#screw" transform="translate(429 137)"/><use href="#screw" transform="translate(559 134)"/><use href="#screw" transform="translate(425 309)"/><use href="#screw" transform="translate(562 307)"/>
+</g>
+<!-- Rubber stamp tray and a visible multiplication chain. -->
+<g stroke="#8f9277" stroke-width="1.3"><path d="m93 334 190-5 16 43-194 6Z" fill="#bcb495"/><path d="m99 338 179-5 14 33-185 6Z" fill="#dfd7bb"/><path d="m160 335 10 35m56-37 12 35" stroke="#b2ab8c"/></g>
+<g transform="translate(130 332) rotate(-3)"><use href="#seal"/><path d="m-6-17 12 1m-6-7 1 14" stroke="#6f7d62" stroke-width="1.7"/></g>
+<g transform="translate(190 331) rotate(3)"><use href="#seal"/><path d="m-6-22 11 11m0-11-11 11" stroke="#6f7d62" stroke-width="1.7"/></g>
+<g transform="translate(249 330) rotate(-4)"><use href="#seal"/><path d="M-5-17q5-10 10 0-5 10-10 0Z" stroke="#6f7d62" stroke-width="1.7"/></g>
+<g transform="translate(316 322) rotate(-5)"><path d="M0 0h75l-1 49-10-3-9 4-10-4-12 4-9-4-12 4L0 46Z" fill="#fff9e8" stroke="#b5af95"/><path d="m8 8 57 1m-55 30 49 1" stroke="#c6bea2"/><g font-family="Georgia,serif" fill="#718466"><text x="9" y="29" font-size="16">+4 ×1.5</text></g><path d="m22-3 28-1 1 8-30 1Z" fill="#d5c99e" opacity=".7"/></g>
+<!-- Ink tin, pencils, rag, and brass paper coins. -->
+<g stroke="#6f7d65" stroke-width="1.4"><path d="m31 244 40-5 6 48-39 6Z" fill="#b3bdab"/><ellipse cx="51" cy="241" rx="20" ry="8" transform="rotate(-8 51 241)" fill="#e8e4ce"/><ellipse cx="51" cy="241" rx="15" ry="5" transform="rotate(-8 51 241)" fill="#687e6d"/><path d="m40 260 29-3 2 17-28 4Z" fill="#e8e2c9"/><use href="#club" transform="translate(56 267) scale(.4)" color="#78896e"/><path d="m48 231 11-46 6 2-10 47Z" fill="#c7b382"/><path d="m59 185 8-15-2 17Z" fill="#e9d6b0"/><path d="m65 174 2-4-1 6" stroke="#596c55"/>
+<path d="m594 192 18 6-20 80-13-3Z" fill="#d0b78e"/><path d="m579 275 13 3-14 18Z" fill="#e9d6b0"/><path d="m578 296 3-10 4 2Z" fill="#6d7c5d"/><path d="m599 195-18 77" stroke="#eee0bb"/>
+<path d="m587 334 33-8 19 18-10 19-39-4-7-12Z" fill="#e7e6d6"/><path d="m591 338 28-6 10 12-5 11-27-4m11-11 6 8m-17-7 6 8" stroke="#bfc7b1"/>
+</g>
+<g stroke="#9e926b" stroke-width="1"><ellipse cx="45" cy="335" rx="15" ry="9" fill="#d9c996"/><ellipse cx="44" cy="331" rx="15" ry="9" fill="#e9d9aa"/><ellipse cx="62" cy="350" rx="14" ry="8" fill="#d5c38f"/><ellipse cx="62" cy="347" rx="14" ry="8" fill="#e4d3a4"/><circle cx="44" cy="331" r="4"/><circle cx="62" cy="347" r="3.5"/><path d="m35 327 4-2m15 18 4-2" stroke="#f9ebc4"/></g>
+<g stroke="#70835f" stroke-width="1.1" opacity=".6"><path d="m376 233 8-1m-10 7 5 1m-22 57 6-4m-2 9 10-2m-291 23-7-3m9-3-4-6M467 354l7-1m5 5 7-1"/></g>
+<path fill="url(#grain)" d="M0 0h660v400H0Z"/>
+<path d="M7 8q324-5 646-1l-1 385-644 1Z" stroke="#8e987e" stroke-width=".7" opacity=".35"/>
+</svg>

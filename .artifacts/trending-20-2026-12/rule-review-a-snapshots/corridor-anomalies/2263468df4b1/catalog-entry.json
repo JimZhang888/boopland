@@ -1,0 +1,38 @@
+{
+  "title": "异样回廊",
+  "description": "穿过四座手绘回廊，记住寻常细节，辨认三十二种悄然变化。",
+  "path": "./games/corridor-anomalies/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "cover": "./games/corridor-anomalies/cover.svg",
+  "locales": {
+    "en": {
+      "title": "The Odd Passage",
+      "description": "Explore four hand-drawn corridors, remember ordinary details and spot thirty-two quiet changes."
+    },
+    "ja": {
+      "title": "異変の回廊",
+      "description": "手描きの四つの回廊を巡り、いつもの景色に潜む三十二の変化を見つけよう。"
+    },
+    "ko": {
+      "title": "이상한 회랑",
+      "description": "손으로 그린 네 회랑을 살피며 익숙한 풍경 속 서른두 가지 변화를 찾아보세요."
+    },
+    "fr": {
+      "title": "Le Passage insolite",
+      "description": "Explorez quatre couloirs dessinés à la main et repérez trente-deux changements dans leurs détails familiers."
+    },
+    "de": {
+      "title": "Der seltsame Gang",
+      "description": "Erkunde vier handgezeichnete Gänge und entdecke zweiunddreißig Veränderungen in vertrauten Details."
+    },
+    "es": {
+      "title": "El pasaje extraño",
+      "description": "Explora cuatro pasillos dibujados a mano y descubre treinta y dos cambios en sus detalles cotidianos."
+    },
+    "pt-BR": {
+      "title": "O corredor estranho",
+      "description": "Explore quatro corredores desenhados à mão e perceba trinta e duas mudanças em detalhes familiares."
+    }
+  }
+}

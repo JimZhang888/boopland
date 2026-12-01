@@ -1,0 +1,28 @@
+{
+  "slug": "ink-poker",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/ink-poker/engine.test.cjs games/ink-poker/browser.test.cjs",
+    "passed": 49,
+    "failed": 0,
+    "engineTests": 30,
+    "browserTests": 19,
+    "corruptionAndCompatibilityRegressions": 13,
+    "legacySaveFixture": "fixtures/shop-v1.json",
+    "legacySaveVersionPreserved": 1,
+    "enumeratedPokerHands": 2598960,
+    "completeSimulationSeeds": ["PAPER", "INK", "WORKSHOP", "2026"],
+    "realUICampaign": {"seed": "PAPER", "locale": "de", "viewport": "320x568", "trialsCleared": 24}
+  },
+  "browserVerified": true,
+  "browser": "Google Chrome / Playwright，真实浏览器点击与触摸模拟",
+  "verifiedViewports": ["320x568", "568x320", "1280x720", "768x1024"],
+  "layoutLocales": ["zh-CN", "de"],
+  "allLocalesVerified": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+  "verifiedProtocols": ["file://", "http://127.0.0.1（静态子目录）"],
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "knownIssues": ["未进行真实手机、Safari 或 Firefox 实测；移动端验证使用 Chrome 视口与触摸模拟。"],
+  "duration": {"designTargetMinutes": [20, 45], "humanTimed": false},
+  "summary": "完成八阶段二十四场挑战、十二种牌型、二十六枚原创印章及顺序加乘、牌型升级、七类牌组改造、商店、种子与 RNG 存档、损坏存档回退、完整八语言界面、原创工坊 SVG 封面。已修复继承键与嵌套数组 ID 可污染资源的问题：采用严格字符串及自有键校验、冻结无原型价格表、交易前状态验证，非法请求不改变资源或 RNG。合法 v1 存档保持兼容。49 项测试全部通过，包含新增的 13 项异常数据与旧存档恢复交易回归、标准扑克牌型穷举、四种种子完整规则通关，以及德语小屏真实 UI 的 24 场通关。仅修改 games/ink-poker/，未改公共文件、未安装依赖、未提交或部署。"
+}

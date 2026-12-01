@@ -1,0 +1,93 @@
+{
+  "reviewer": "Main integration agent",
+  "date": "2026-12-01",
+  "status": "passed",
+  "evidence": "covers/in-progress-covers.png",
+  "games": [
+    {
+      "slug": "ink-poker",
+      "title": "墨牌工坊"
+    },
+    {
+      "slug": "paper-spire",
+      "title": "纸塔牌途"
+    },
+    {
+      "slug": "backpack-frontier",
+      "title": "背包远征"
+    },
+    {
+      "slug": "charm-reels",
+      "title": "符号奇匣"
+    },
+    {
+      "slug": "peg-expedition",
+      "title": "钉阵旅人"
+    },
+    {
+      "slug": "ricochet-delvers",
+      "title": "弹球小堡"
+    },
+    {
+      "slug": "salvage-shift",
+      "title": "夜班回收队"
+    },
+    {
+      "slug": "summit-journal",
+      "title": "攀峰手记"
+    },
+    {
+      "slug": "room-drafts",
+      "title": "移门庄园"
+    },
+    {
+      "slug": "corridor-anomalies",
+      "title": "异样回廊"
+    },
+    {
+      "slug": "night-guestbook",
+      "title": "夜访登记簿"
+    },
+    {
+      "slug": "rescue-dispatch",
+      "title": "街区调度局"
+    },
+    {
+      "slug": "stack-village",
+      "title": "卡片聚落"
+    },
+    {
+      "slug": "sky-traffic",
+      "title": "云港指挥台"
+    },
+    {
+      "slug": "card-shop-notebook",
+      "title": "街角卡牌店"
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "title": "地底手记"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "title": "纸兽家谱"
+    },
+    {
+      "slug": "relic-cabinet",
+      "title": "奇物鉴定室"
+    },
+    {
+      "slug": "paper-blast-path",
+      "title": "爆米花小径"
+    },
+    {
+      "slug": "seat-harmony",
+      "title": "邻座小心愿"
+    }
+  ],
+  "observations": [
+    "All 20 covers were visually inspected as rendered local SVG illustrations.",
+    "Each has a distinct scene or composition showing its core game props; none is a title-only placeholder.",
+    "Paper texture, pencil lines and muted colors are consistent with the existing lobby."
+  ]
+}

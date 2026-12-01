@@ -1,37 +1,37 @@
 {
   "title": "管线工坊",
-  "description": "旋转纸上管件，接通中心与每个终端；五种尺寸、三十张图纸等你修通。",
+  "description": "旋转纸上管件，接通中心与每个终端；五种尺寸、99 张图纸等你修通。",
   "path": "./games/pipe-workshop/index.html",
   "category": "益智",
   "color": "#dce5d8",
   "locales": {
     "en": {
       "title": "Pipe Workshop",
-      "description": "Turn paper pipes to connect every terminal to the source. Solve thirty blueprints across five board sizes."
+      "description": "Turn paper pipes to connect every terminal to the source. Solve 99 blueprints across five board sizes."
     },
     "ja": {
       "title": "パイプ工房",
-      "description": "紙の上のパイプを回して、水源とすべての端末をつなごう。5サイズ、30枚の図面に挑戦。"
+      "description": "紙の上のパイプを回して、水源とすべての端末をつなごう。5サイズ、99枚の図面に挑戦。"
     },
     "ko": {
       "title": "파이프 공방",
-      "description": "종이 위 파이프를 돌려 수원과 모든 말단을 연결하세요. 다섯 크기의 도면 30개에 도전하세요."
+      "description": "종이 위 파이프를 돌려 수원과 모든 말단을 연결하세요. 다섯 크기의 도면 99개에 도전하세요."
     },
     "fr": {
       "title": "Atelier de tuyaux",
-      "description": "Tournez les tuyaux dessinés pour relier chaque extrémité à la source. Trente plans, cinq tailles de grille."
+      "description": "Tournez les tuyaux dessinés pour relier chaque extrémité à la source. 99 plans, cinq tailles de grille."
     },
     "de": {
       "title": "Rohrwerkstatt",
-      "description": "Drehe gezeichnete Rohre und verbinde alle Endpunkte mit der Quelle. Dreißig Baupläne in fünf Größen."
+      "description": "Drehe gezeichnete Rohre und verbinde alle Endpunkte mit der Quelle. 99 Baupläne in fünf Größen."
     },
     "es": {
       "title": "Taller de tuberías",
-      "description": "Gira las tuberías de papel para unir cada terminal a la fuente. Treinta planos en cinco tamaños."
+      "description": "Gira las tuberías de papel para unir cada terminal a la fuente. 99 planos en cinco tamaños."
     },
     "pt-BR": {
       "title": "Oficina de Canos",
-      "description": "Gire os canos de papel para ligar cada terminal à fonte. Trinta plantas em cinco tamanhos de tabuleiro."
+      "description": "Gire os canos de papel para ligar cada terminal à fonte. 99 plantas em cinco tamanhos de tabuleiro."
     }
   },
   "cover": "./games/pipe-workshop/cover.svg"

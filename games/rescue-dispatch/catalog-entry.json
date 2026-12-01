@@ -1,0 +1,38 @@
+{
+  "title": "街区调度局",
+  "description": "在手绘街区中组建志愿小队，搭配技能、安排出勤与休息，经营八天并完成最终协同救援。",
+  "path": "./games/rescue-dispatch/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/rescue-dispatch/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Block Dispatch",
+      "description": "Build a volunteer team in a hand-drawn neighborhood, balance skills and rest, and lead an eight-day rescue campaign."
+    },
+    "ja": {
+      "title": "まちの救援局",
+      "description": "手描きの街でボランティア隊を結成。技能、出動、休息を組み合わせ、8日間の最終連携救援を目指そう。"
+    },
+    "ko": {
+      "title": "우리 동네 구조국",
+      "description": "손으로 그린 마을에서 자원봉사팀을 꾸리고 능력과 휴식을 조율해 8일간의 협동 구조를 완수하세요."
+    },
+    "fr": {
+      "title": "Le Bureau du quartier",
+      "description": "Formez une équipe de volontaires, combinez talents et repos et menez huit jours de secours dans un quartier dessiné à la main."
+    },
+    "de": {
+      "title": "Die Nachbarschaftszentrale",
+      "description": "Stelle ein Helferteam zusammen, kombiniere Talente und Ruhepausen und leite acht Tage lang Einsätze im handgezeichneten Viertel."
+    },
+    "es": {
+      "title": "La central del barrio",
+      "description": "Forma un equipo de voluntarios, combina habilidades y descanso y dirige ocho días de rescates en un barrio dibujado a mano."
+    },
+    "pt-BR": {
+      "title": "Central do bairro",
+      "description": "Forme uma equipe de voluntários, combine habilidades e descanso e comande oito dias de resgates em um bairro desenhado à mão."
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "slug": "salvage-shift",
+  "revision": "f94dc1f0077d",
+  "sourceUnchanged": true,
+  "maps": 15,
+  "reachableItemChecks": 420,
+  "legalCampaigns": 1,
+  "nights": [
+    {
+      "night": 1,
+      "seconds": 180.97,
+      "delivered": 1670,
+      "quota": 1610,
+      "warnings": 0
+    },
+    {
+      "night": 2,
+      "seconds": 156,
+      "delivered": 1740,
+      "quota": 1740,
+      "warnings": 0
+    },
+    {
+      "night": 3,
+      "seconds": 192.9,
+      "delivered": 2013,
+      "quota": 2000,
+      "warnings": 2
+    },
+    {
+      "night": 4,
+      "seconds": 178.2,
+      "delivered": 2075,
+      "quota": 2000,
+      "warnings": 0
+    },
+    {
+      "night": 5,
+      "seconds": 195.37,
+      "delivered": 2434,
+      "quota": 2350,
+      "warnings": 1
+    }
+  ],
+  "continuousMovementSteps": 27103,
+  "loads": 96,
+  "unloads": 23,
+  "saveChecks": 124,
+  "duplicateChecks": 28,
+  "allFiveNightsComplete": true,
+  "pauseFrozen": true,
+  "authorTestReview": "Simulator and browser tests inspected; live campaigns use setTarget/tick/interact/extract/buy/next rather than direct position/progress edits. Teleports in engine tests are explicitly local physics/economy fixtures, not clear evidence."
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "peg-expedition",
+  "revision": "27885539af6d",
+  "capturedAt": "2026-12-01T15:32:13.365Z",
+  "delivery": {
+    "slug": "peg-expedition",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/peg-expedition/engine.test.cjs games/peg-expedition/browser.test.cjs",
+      "passed": 38,
+      "failed": 0,
+      "enginePassed": 20,
+      "browserPassed": 18,
+      "cancelled": 0,
+      "fullCampaignSeeds": [
+        "post-2026",
+        "moss-42",
+        "amber-77"
+      ],
+      "campaignShots": [
+        71,
+        81,
+        90
+      ]
+    },
+    "browserVerified": true,
+    "verifiedViewports": [
+      "320x568",
+      "568x320",
+      "1280x720",
+      "768x1024",
+      "1024x768"
+    ],
+    "layoutLanguages": [
+      "zh-CN",
+      "de"
+    ],
+    "supportedLanguages": [
+      "zh-CN",
+      "en",
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "es",
+      "pt-BR"
+    ],
+    "knownIssues": [
+      "未在实体手机或 Safari/Firefox 上实测；已在真实 Chrome 中验证上述视口与触摸事件。",
+      "20–40 分钟为完整流程设计目标，未进行真人完整流程计时。"
+    ],
+    "summary": "完整实现原生静态单球打钉回合战斗：固定120Hz物理、普通/暴击/刷新钉、5种弹珠、6种遗物、四颗起始袋与三颗手牌、3幕24节点及18场战斗、3位首领、路线奖励、营地/遗迹/商店、升级/移除、完整胜负与重开、暂停、种子复现、飞行中存档及损坏回退。含原创手绘cover.svg、Canvas场景、八国语言、catalog-entry.json与README.md。file://和HTTP均已验证，38项测试全过；未改公共清单、其他游戏或公共资源，未提交、部署或安装依赖。"
+  },
+  "manifest": [
+    {
+      "name": "browser.test.cjs",
+      "sha256": "de12bfdab04e6002551d614b8a454c5783265338db66c8b458aba0cb384664af"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "01d25e889c71cabd92684e99804810d28becce63a4575b1f3bcfd26dd31faf11"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "bee23383bb3da33b2810f614909b0a05e307b581c9e11dc6ba4809ecdddfef1a"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "d326c81060239957afa8130d7c19018ac2edd772194d79d8c99f4653630a16d0"
+    },
+    {
+      "name": "game.js",
+      "sha256": "9d28babed5b3430de040332a27292c2b988f762a8701bbbd7f4d3f9961baecf0"
+    },
+    {
+      "name": "index.html",
+      "sha256": "51e5a0dc4f018f281b942404c917de6c5252dd9ccb5ad412ba0de56cee99b72c"
+    },
+    {
+      "name": "locales.js",
+      "sha256": "20eb9dd356a1fb2fddbb6c9c29ed6a6185eb3b57794b61f351ff3a9194edf8ac"
+    },
+    {
+      "name": "style.css",
+      "sha256": "41fa9d66730e6f0929deb7f5c63c0f32e09f7a356a83609d0e48925e44d79624"
+    }
+  ]
+}

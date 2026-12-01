@@ -1,0 +1,993 @@
+{
+  "scope": "Focused malformed-save ID/type/prototype/numeric review, not a normal-play exploit claim",
+  "checks": [
+    {
+      "slug": "night-guestbook",
+      "name": "start plan \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "start plan \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "start plan \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "start plan [\"balanced\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": "Malformed ID remains in accepted save"
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "start plan [[\"balanced\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": "Malformed ID remains in accepted save"
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "start plan {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method [\"ask\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "checks": 6,
+        "publicWord": null,
+        "publicChecked": [
+          [
+            "ask"
+          ]
+        ],
+        "expected": "invalid save rejected; alternatively correctly recorded ask reveals a word"
+      }
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method [[\"ask\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "checks": 6,
+        "publicWord": null,
+        "publicChecked": [
+          [
+            [
+              "ask"
+            ]
+          ]
+        ],
+        "expected": "invalid save rejected; alternatively correctly recorded ask reveals a word"
+      }
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "string identifier \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "string identifier \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "string identifier \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "string identifier [\"aya\"]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "string identifier [[\"aya\"]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "string identifier {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "number funds null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "number funds [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "number funds \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "number funds -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "rescue-dispatch",
+      "name": "number funds 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type [\"meadow\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedType": [
+          "meadow"
+        ],
+        "normalMeadowCount": 0,
+        "expectedMeadowCount": 1
+      }
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type [[\"meadow\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedType": [
+          [
+            "meadow"
+          ]
+        ],
+        "normalMeadowCount": 0,
+        "expectedMeadowCount": 1
+      }
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "clock number null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "clock number [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "clock number \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "clock number -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "stack-village",
+      "name": "clock number 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type [\"swift\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "type": [
+          "swift"
+        ],
+        "finite": true
+      }
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type [[\"swift\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "type": [
+          [
+            "swift"
+          ]
+        ],
+        "finite": true
+      }
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft fuel null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft fuel [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft fuel \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft fuel -1",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft fuel 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "string identifier \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "string identifier \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "string identifier \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "string identifier [\"shop\"]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "string identifier [[\"shop\"]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "string identifier {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "number cash null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "number cash [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "number cash \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "number cash -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "card-shop-notebook",
+      "name": "number cash 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "string identifier \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "string identifier \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "string identifier \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "string identifier [\"playing\"]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "string identifier [[\"playing\"]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "string identifier {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "number money null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "number money [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "number money \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "number money -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "name": "number money 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier [\"sunrise\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedSkill": [
+          "sunrise"
+        ],
+        "normalUISelectionRecognized": false,
+        "saveStillValid": false
+      }
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier [[\"sunrise\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedSkill": [
+          [
+            "sunrise"
+          ]
+        ],
+        "normalUISelectionRecognized": false,
+        "saveStillValid": false
+      }
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "number turns null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "number turns [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "number turns \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "number turns -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "number turns 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "identity \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "identity \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "identity \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "identity [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "identity [[0]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "identity {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "observation tool \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "observation tool \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "observation tool \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "observation tool [\"lens\"]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "observation tool [[\"lens\"]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "observation tool {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "trust number null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "trust number [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "trust number \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "trust number -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "relic-cabinet",
+      "name": "trust number 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "selected blast type \"toString\"",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "selected blast type \"constructor\"",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "selected blast type \"__proto__\"",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "selected blast type [\"pop\"]",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "selected blast type [[\"pop\"]]",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "selected blast type {}",
+      "accepted": true,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "collected seal \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "collected seal \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "collected seal \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "collected seal [\"s0\"]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "collected seal [[\"s0\"]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "collected seal {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "frame number null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "frame number [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "frame number \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "frame number -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "paper-blast-path",
+      "name": "frame number 1e+100",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "seat index \"toString\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "seat index \"constructor\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "seat index \"__proto__\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "seat index [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "seat index [[0]]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "seat index {}",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "move number null",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "move number [0]",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "move number \"0\"",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "move number -1",
+      "accepted": false,
+      "error": null
+    },
+    {
+      "slug": "seat-harmony",
+      "name": "move number 1e+100",
+      "accepted": false,
+      "error": null
+    }
+  ],
+  "findings": [
+    {
+      "slug": "night-guestbook",
+      "name": "start plan [\"balanced\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": "Malformed ID remains in accepted save",
+      "reproStateFile": "night-guestbook-0.json"
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "start plan [[\"balanced\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": "Malformed ID remains in accepted save",
+      "reproStateFile": "night-guestbook-1.json"
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method [\"ask\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "checks": 6,
+        "publicWord": null,
+        "publicChecked": [
+          [
+            "ask"
+          ]
+        ],
+        "expected": "invalid save rejected; alternatively correctly recorded ask reveals a word"
+      },
+      "reproStateFile": "night-guestbook-2.json"
+    },
+    {
+      "slug": "night-guestbook",
+      "name": "inspection method [[\"ask\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "checks": 6,
+        "publicWord": null,
+        "publicChecked": [
+          [
+            [
+              "ask"
+            ]
+          ]
+        ],
+        "expected": "invalid save rejected; alternatively correctly recorded ask reveals a word"
+      },
+      "reproStateFile": "night-guestbook-3.json"
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type [\"meadow\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedType": [
+          "meadow"
+        ],
+        "normalMeadowCount": 0,
+        "expectedMeadowCount": 1
+      },
+      "reproStateFile": "stack-village-4.json"
+    },
+    {
+      "slug": "stack-village",
+      "name": "card type [[\"meadow\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedType": [
+          [
+            "meadow"
+          ]
+        ],
+        "normalMeadowCount": 0,
+        "expectedMeadowCount": 1
+      },
+      "reproStateFile": "stack-village-5.json"
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type [\"swift\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "type": [
+          "swift"
+        ],
+        "finite": true
+      },
+      "reproStateFile": "sky-traffic-6.json"
+    },
+    {
+      "slug": "sky-traffic",
+      "name": "aircraft type [[\"swift\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "type": [
+          [
+            "swift"
+          ]
+        ],
+        "finite": true
+      },
+      "reproStateFile": "sky-traffic-7.json"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier [\"sunrise\"]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedSkill": [
+          "sunrise"
+        ],
+        "normalUISelectionRecognized": false,
+        "saveStillValid": false
+      },
+      "reproStateFile": "paper-beast-lineage-8.json"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "name": "string identifier [[\"sunrise\"]]",
+      "accepted": true,
+      "error": null,
+      "invalidValuePreserved": true,
+      "effect": {
+        "storedSkill": [
+          [
+            "sunrise"
+          ]
+        ],
+        "normalUISelectionRecognized": false,
+        "saveStillValid": false
+      },
+      "reproStateFile": "paper-beast-lineage-9.json"
+    }
+  ],
+  "hashes": {
+    "night-guestbook": "e457e7480d935ded79b8a854a280e3f5d83486ccc8c1e3b96f1fe158f5decf93",
+    "rescue-dispatch": "ea75eda76d99ce1824cd7d8320f79c4dc54a4068d3467be1c133bf8510858d60",
+    "stack-village": "8884a49ce767ac28c60fd054123847c24caee275680b88b6acefeb1c115bd1b7",
+    "sky-traffic": "1171aa8fa5bcc7532b7e6dfa7cf8d709ca008940284ed94c736ce86a8a30088a",
+    "card-shop-notebook": "4faa460111f1e742d191b3224da850efa79d5d6e835a0f8e35419021b46cf44a",
+    "deep-dig-notebook": "13e2b4990a313f5952daa3873005c268c21ed39f580c5d5ef94fd3177d1bc7e6",
+    "paper-beast-lineage": "afdc8e910d1122f56f02f734f92fa8842d48262688fee70a4c9835865867d9c5",
+    "relic-cabinet": "5fa3122b3d4561a0c6bc2e19f5af7af823dfd20aa5336c13f64e995b0fb600da",
+    "paper-blast-path": "96ee591291f234422f7ea25fff498035117b69faaf17f63bdb811d49d496cbc8",
+    "seat-harmony": "387c5cd58d7b129253ea724451f294155a95199a50ca93b386f32f25ee8b929b"
+  },
+  "summary": {
+    "checks": 123,
+    "accepted": 17,
+    "malformedIDsPreserved": 10,
+    "exceptions": 0
+  }
+}

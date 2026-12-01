@@ -47,7 +47,7 @@ class CDP {
     await this.call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000||height<500});
     await this.call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await sleep(65);
   }
-  async point(selector){return this.val(s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];},selector);}
+  async point(selector){return this.val(s=>{const e=document.querySelector(s);if(!e)throw new Error('Missing element: '+s);e.scrollIntoView({block:'nearest',inline:'nearest'});const r=e.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2];},selector);}
   async click(selector,button='left'){
     const [x,y]=await this.point(selector);
     await this.call('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button,clickCount:1});
@@ -62,12 +62,28 @@ async function main(){
   const profile=fs.mkdtempSync(path.join(__dirname,'.browser-profile-'));
   const child=spawn(chromePath,['--headless=new','--disable-gpu','--disable-background-networking','--disable-breakpad','--disable-extensions','--disable-sync','--no-first-run','--no-default-browser-check','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
   const c=new CDP(child);let server;
-  const result={browser:path.basename(chromePath),checks:[],viewports:[],screenshots:[],errors:[]};
+  const result={browser:path.basename(chromePath),levelCount:E.LEVELS.length,chapterCount:E.CHAPTERS.length,checks:[],viewports:[],screenshots:[],errors:[]};
   try{
     const target=await c.call('Target.createTarget',{url:'about:blank'});c.session=(await c.call('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId;
     for(const name of ['Page','Runtime','Network'])await c.call(name+'.enable');
     const url=pathToFileURL(path.join(__dirname,'index.html')).href;
     const save=()=>c.val("JSON.parse(localStorage.getItem('boopland-pipe-workshop-v1'))");
+    const chapter=async id=>c.val(value=>{const select=document.querySelector('#chapter-select');select.value=String(value);select.dispatchEvent(new Event('change',{bubbles:true}));},id);
+    async function chooseLevel(id){await c.tap('#levels');await chapter(E.LEVELS[id].chapter);await c.tap('[data-level="'+id+'"]');}
+    async function finishByTouch(){
+      const current=(await save()).state,p=E.puzzle(current.level);
+      for(let i=0;i<current.cells.length;i++)for(let n=0;n<3;n++){
+        const s=(await save()).state;if(s.status==='solved'||s.cells[i]===p.solution[i])break;
+        if(s.locks[i])await c.click('.tile[data-index="'+i+'"]','right');
+        await c.tap('.tile[data-index="'+i+'"]');
+      }
+      assert.equal((await save()).state.status,'solved');assert.equal(await c.val('document.querySelector("#win-dialog").open'),true);
+    }
+    async function seedSavedGame(data,lang='zh-CN'){
+      const source='localStorage.setItem("boopland-pipe-workshop-v1",'+JSON.stringify(JSON.stringify(data))+');';
+      const script=await c.call('Page.addScriptToEvaluateOnNewDocument',{source});
+      await c.nav(url+'?lang='+lang);await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:script.identifier});
+    }
     await c.size(1280,720);await c.nav(url+'?lang=zh-CN');
     assert.equal(await c.val('document.querySelectorAll(".tile").length'),9);assert.equal((await save()).state.status,'playing');
     const before=(await save()).state;
@@ -98,7 +114,28 @@ async function main(){
     assert.equal((await save()).state.status,'solved');assert.equal(await c.val('document.querySelector("#win-dialog").open'),true);
     assert.ok((await save()).completed['0']);await c.tap('#next-level');assert.equal((await save()).state.level,1);
     result.checks.push('restart, complete by touch rotations, win dialog and next-level progression');
-    await c.tap('#levels');await c.tap('[data-level="29"]');assert.equal(await c.val('document.querySelectorAll(".tile").length'),49);
+    await c.tap('#levels');assert.equal(await c.val('document.querySelector("#chapter-select").options.length'),11);
+    const listed=[];
+    for(const group of E.CHAPTERS){
+      await chapter(group.id);const ids=await c.val(()=>[...document.querySelectorAll('[data-level]')].map(b=>Number(b.dataset.level)));
+      assert.equal(ids.length,group.count);listed.push(...ids);
+    }
+    assert.deepEqual(listed,Array.from({length:99},(_,i)=>i));
+    const menuImage=await c.call('Page.captureScreenshot',{format:'png'});
+    fs.writeFileSync(path.join(output,'chapters-99-390x844.png'),Buffer.from(menuImage.data,'base64'));result.screenshots.push('chapters-99-390x844.png');
+    await c.tap('#levels-dialog .close');
+    await chooseLevel(29);await finishByTouch();await c.tap('#next-level');
+    assert.equal((await save()).state.level,30);assert.equal(await c.val('document.querySelectorAll(".tile").length'),25);
+    assert.ok((await c.val('document.querySelector("#level-caption").textContent')).includes('31 / 99'));
+    await chooseLevel(98);assert.equal(await c.val('document.querySelectorAll(".tile").length'),49);
+    await c.tap('#hint');const late=(await save()).state;await c.nav(url+'?lang=zh-CN');
+    for(const property of ['level','cells','locks','hints','history'])assert.deepEqual((await save()).state[property],late[property]);
+    await c.tap('#undo');await finishByTouch();
+    assert.ok((await c.val('document.querySelector("#win-copy").textContent')).includes('99'));
+    await c.tap('#next-level');assert.equal((await save()).state.level,1);
+    await chooseLevel(98);await c.tap('#hint');await c.tap('#restart');await c.tap('#confirm-restart');
+    assert.deepEqual((await save()).state.cells,E.create(98).cells);assert.ok((await save()).completed['98']);
+    result.checks.push('all 99 levels reachable through 11 chapter menus; real touch completion of levels 30 and 99; 30→31 progression, final-level resume/undo/restart, return to unfinished level');
     const viewports=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
     function layout(){
       const bad=[];
@@ -114,6 +151,7 @@ async function main(){
       assert.equal(await c.val('document.documentElement.lang'),lang);
       assert.ok((await c.val('document.querySelector("#back").href')).includes('lang='+lang));
       assert.ok(!(await c.val('document.title')).includes('pipeWorkshop.'));
+      assert.ok((await c.val('document.querySelector("#level-caption").textContent')).includes('99 / 99'));
       for(const [w,h] of viewports){
         await c.size(w,h);const measurement=await c.val(layout);
         assert.deepEqual(measurement.scroll,[w,h],lang+' '+w+'×'+h+' document overflow');
@@ -139,14 +177,45 @@ async function main(){
         for(const [open,dialog] of [['#restart','#restart-dialog'],['#levels','#levels-dialog']]){
           await c.tap(open);
           const visible=await c.val(s=>{const d=document.querySelector(s),r=d.getBoundingClientRect(),b=d.querySelector('.close').getBoundingClientRect();return {open:d.open,inside:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,close:b.bottom<=innerHeight};},dialog);
-          assert.deepEqual(visible,{open:true,inside:true,close:true});await c.tap(dialog+' .close');
+          assert.deepEqual(visible,{open:true,inside:true,close:true});
+          if(dialog==='#levels-dialog'){
+            assert.equal(await c.val('document.querySelector("#chapter-select").value'),'10');
+            assert.ok((await c.val('document.querySelector("#progress-caption").textContent')).includes('99'));
+            assert.ok(!(await c.val('document.querySelector("#level-list").textContent')).includes('{'));
+          }
+          await c.tap(dialog+' .close');
         }
       }
     }
     result.checks.push('72 viewport/language combinations at 7×7 with all main controls visible and no page overflow; localized help and language-preserving lobby link');
     result.checks.push('eight languages: long check/lock/hint feedback and restart/level dialogs at 320×568 and 568×320');
     // Language changes must not alter the running puzzle.
-    assert.equal((await save()).state.level,29);assert.ok((await save()).completed['0']);
+    assert.equal((await save()).state.level,98);assert.ok((await save()).completed['0']);
+    const legacy=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/legacy-v1.json'),'utf8'));
+    await seedSavedGame(legacy.save);
+    const migrated=(await save()).state;
+    for(const property of ['level','cells','locks','moves','hints','history'])assert.deepEqual(migrated[property],legacy.save.state[property]);
+    assert.deepEqual((await save()).completed,legacy.save.completed);
+    assert.ok((await c.val('document.querySelector("#level-caption").textContent')).includes('30 / 99'));
+    await c.tap('#undo');assert.equal((await save()).state.history.length,legacy.save.state.history.length-1);
+    result.checks.push('original 30-level v1 saved game resumes in the expanded game without losing locks, undo history or completed stamps');
+    const allCompleted={};let finalState;
+    for(const level of E.LEVELS){
+      let s=E.create(level.id);for(let n=0;n<s.cells.length&&s.status!=='solved';n++)s=E.act(s,{type:'hint'});
+      assert.equal(s.status,'solved');allCompleted[level.id]={moves:s.moves,hints:s.hints,elapsedMs:s.elapsedMs};finalState=s;
+    }
+    await seedSavedGame(JSON.parse(E.encode(finalState,allCompleted)));
+    for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+      await c.val(l=>BooplandI18n.setLanguage(l,false),lang);
+      const text=await c.val('document.querySelector("#win-copy").textContent');assert.ok(text.includes('99'));assert.ok(!text.includes('{'));
+      assert.equal(await c.val('document.querySelector("#next-level").textContent===BooplandI18n.t("pipeWorkshop.chooseLevel")'),true,lang+' all-complete action label');
+    }
+    await c.tap('#next-level');assert.equal(await c.val('document.querySelector("#levels-dialog").open'),true);
+    assert.equal(await c.val('document.querySelectorAll("[data-level]").length'),9);
+    await c.tap('#levels-dialog .close');await c.tap('#restart');await c.tap('#confirm-restart');
+    assert.equal((await save()).state.level,98);assert.equal((await save()).state.status,'playing');assert.equal(Object.keys((await save()).completed).length,99);
+    await c.nav(url+'?lang=zh-CN');assert.equal((await save()).state.level,98);assert.equal(Object.keys((await save()).completed).length,99);
+    result.checks.push('99-completion saved fixture: localized full-campaign ending, no level 100, chapter return, final-level restart and reload retain all 99 stamps');
     const corrupt=await c.call('Page.addScriptToEvaluateOnNewDocument',{source:"localStorage.setItem('boopland-pipe-workshop-v1','{\"broken\":true}');"});
     await c.nav(url+'?lang=fr');
     await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:corrupt.identifier});

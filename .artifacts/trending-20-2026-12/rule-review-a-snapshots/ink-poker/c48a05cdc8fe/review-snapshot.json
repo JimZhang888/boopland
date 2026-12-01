@@ -1,0 +1,110 @@
+{
+  "slug": "ink-poker",
+  "revision": "c48a05cdc8fe",
+  "capturedAt": "2026-12-01T15:18:43.088Z",
+  "delivery": {
+    "slug": "ink-poker",
+    "status": "complete",
+    "tests": {
+      "command": "node --test games/ink-poker/engine.test.cjs games/ink-poker/browser.test.cjs",
+      "passed": 36,
+      "failed": 0,
+      "engineTests": 21,
+      "browserTests": 15,
+      "enumeratedPokerHands": 2598960,
+      "completeSimulationSeeds": [
+        "PAPER",
+        "INK",
+        "WORKSHOP",
+        "2026"
+      ],
+      "realUICampaign": {
+        "seed": "PAPER",
+        "locale": "de",
+        "viewport": "320x568",
+        "trialsCleared": 24
+      }
+    },
+    "browserVerified": true,
+    "browser": "Google Chrome / Playwright，真实浏览器点击与触摸模拟",
+    "verifiedViewports": [
+      "320x568",
+      "568x320",
+      "1280x720",
+      "768x1024"
+    ],
+    "layoutLocales": [
+      "zh-CN",
+      "de"
+    ],
+    "allLocalesVerified": [
+      "zh-CN",
+      "en",
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "es",
+      "pt-BR"
+    ],
+    "verifiedProtocols": [
+      "file://",
+      "http://127.0.0.1（静态子目录）"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "knownIssues": [
+      "未进行真实手机、Safari 或 Firefox 实测；移动端验证使用 Chrome 视口与触摸模拟。"
+    ],
+    "duration": {
+      "designTargetMinutes": [
+        20,
+        45
+      ],
+      "humanTimed": false
+    },
+    "summary": "完成八阶段二十四场挑战、十二种牌型、二十六枚原创印章及顺序加乘、牌型升级、七类牌组改造、商店、种子与 RNG 存档、损坏存档回退、完整八语言界面、原创工坊 SVG 封面。36 项测试全部通过，含标准扑克牌型穷举、四种种子完整规则通关，以及德语小屏通过真实 UI 正常购物与出牌完成全部 24 场。仅修改 games/ink-poker/，未登记公共清单、未安装依赖、未提交或部署。"
+  },
+  "manifest": [
+    {
+      "name": "app.js",
+      "sha256": "cc6b91262dc171a5730652810b8cff18a34168a9fd9b0f5fea64e2f55fec51c3"
+    },
+    {
+      "name": "browser.test.cjs",
+      "sha256": "44c9777079a2a75b34ddaddecd3ad1b4be78926241a0aea60947c469dbb40e7d"
+    },
+    {
+      "name": "catalog-entry.json",
+      "sha256": "dfacd31e555b9c796827d9731a1cbcdf24c6953a3e80c09a92cb81c25a63b36c"
+    },
+    {
+      "name": "delivery.json",
+      "sha256": "ba153b5eb261920fd8575f4a0fe8548b5bd7980b214693e3478c4050c8da0c8a"
+    },
+    {
+      "name": "engine.js",
+      "sha256": "1fde0ea90ebdecfe98ae7d0321454121ac0b9430034a8b31d052fca882dbe7f6"
+    },
+    {
+      "name": "engine.test.cjs",
+      "sha256": "aa8bf347ca4ca506c5c13fdd1c520cb134bef05e8af6527923544799d19ef071"
+    },
+    {
+      "name": "index.html",
+      "sha256": "3026d7b1cb296435519e6413de16ee0879ed992a159ab0c5f46f4dd2fc7a81e8"
+    },
+    {
+      "name": "simulation.cjs",
+      "sha256": "9e66fed51037cf6a42c2f5a23271044230773620a16131142c4df2b94f1e6cf1"
+    },
+    {
+      "name": "style.css",
+      "sha256": "5a12767894f4ef23e386efa156003619ad1b1fe7a0e21c837e7d68cb10e504b5"
+    },
+    {
+      "name": "translations.js",
+      "sha256": "cfc4b603c53a613a12388018dcf9447cecb6c3f181c0a1846a5a1fd3bc16b594"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "移门庄园",
+  "description": "从三张可旋转草图中逐间建造庄园，管理钥匙与脚步，用跨房线索修复三翼的机关。",
+  "path": "./games/room-drafts/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "cover": "./games/room-drafts/cover.svg",
+  "locales": {
+    "en": { "title": "Moving-door Manor", "description": "Build a manor one room at a time from three rotating plans. Manage keys and steps, and restore three wings with clues found across rooms." },
+    "ja": { "title": "移ろう扉の屋敷", "description": "回転できる3枚の設計図から部屋を選び、屋敷を建てよう。鍵と歩数を管理し、部屋をまたぐ手掛かりで3つの棟を修復。" },
+    "ko": { "title": "움직이는 문 저택", "description": "회전 가능한 설계도 세 장에서 방을 골라 저택을 만드세요. 열쇠와 걸음을 관리하고 여러 방의 단서로 세 구역을 복원하세요." },
+    "fr": { "title": "Le Manoir mobile", "description": "Bâtissez un manoir pièce par pièce parmi trois plans orientables. Gérez clés et pas, puis restaurez trois ailes grâce aux indices dispersés." },
+    "de": { "title": "Wandelndes Herrenhaus", "description": "Baue Raum für Raum mit drei drehbaren Entwürfen. Verwalte Schlüssel und Schritte und restauriere drei Flügel mit verteilten Hinweisen." },
+    "es": { "title": "La mansión móvil", "description": "Construye una mansión sala por sala eligiendo entre tres planos giratorios. Administra llaves y pasos y restaura tres alas con pistas dispersas." },
+    "pt-BR": { "title": "Mansão das portas", "description": "Construa uma mansão sala por sala entre três plantas giratórias. Gerencie chaves e passos e restaure três alas com pistas espalhadas pelos quartos." }
+  }
+}

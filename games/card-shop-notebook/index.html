@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="cardShop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Corner Card Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <div class="game-shell" id="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back"></a>
+      <h1 data-i18n="cardShop.title"></h1>
+      <button class="help-button" data-action="help" data-i18n-label="cardShop.help">?</button>
+    </header>
+    <section class="stats" id="stats"></section>
+    <main class="play-area">
+      <section class="shop-scene" id="scene"></section>
+      <section class="notebook">
+        <nav class="tabs" id="tabs"></nav>
+        <div class="panel-content" id="panel"></div>
+      </section>
+    </main>
+    <footer class="actionbar" id="actionbar"></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div class="modal-wrap" id="modal-wrap" hidden>
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal-head"><h2 id="modal-title"></h2></header>
+      <div class="modal-body" id="modal-body"></div>
+      <footer class="modal-footer" id="modal-footer"></footer>
+    </section>
+  </div>
+  <script src="../../i18n.js"></script>
+  <script src="texts.js"></script>
+  <script src="engine.js"></script>
+  <script src="art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

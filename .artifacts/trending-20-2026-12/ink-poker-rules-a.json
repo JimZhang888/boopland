@@ -1,0 +1,23 @@
+{
+  "slug": "ink-poker",
+  "revision": "a9f8d459c87c",
+  "sourceUnchanged": true,
+  "scoringFixtures": 9,
+  "reusedIndependentEnumeration": {
+    "hands": 2598960,
+    "oldRevision": "c48a05cdc8fe",
+    "evaluatorFunctionIdentical": true,
+    "evidence": "ink-poker-enumeration-a.json"
+  },
+  "originalTwoReproductionsRejected": true,
+  "rejectedSemanticSaves": 16,
+  "invalidTransactionsAtomic": 23,
+  "fullCampaigns": 1,
+  "clearedChallenges": 24,
+  "scoredPlays": 30,
+  "monitoredAPICalls": 282,
+  "saveRoundTrips": 53,
+  "failedCampaignTransactionsAtomic": 0,
+  "externalStateMutations": false,
+  "authorTestReview": "Author simulation inspected and run with public API state-mutation monitoring; preview score equals each real score increase. The 24-trial campaign does not patch money/levels/deck/progress."
+}

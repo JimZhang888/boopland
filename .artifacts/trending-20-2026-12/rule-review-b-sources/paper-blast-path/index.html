@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="paperBlast">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Popcorn Path</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+      <h1 data-i18n="paperBlast.title">Popcorn Path</h1>
+      <div class="toolbar">
+        <button id="mapButton" data-i18n-label="paperBlast.map" data-i18n-title="paperBlast.map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zm6-2v15m6-12v15"/></svg></button>
+        <button id="helpButton" data-i18n-label="paperBlast.help" data-i18n-title="paperBlast.help">?</button>
+        <button id="pauseButton" data-i18n-label="paperBlast.pause" data-i18n-title="paperBlast.pause">Ⅱ</button>
+      </div>
+    </header>
+    <section class="roomline" aria-live="polite">
+      <span id="roomNumber"></span><strong id="roomName"></strong><span id="chapter"></span>
+    </section>
+    <main class="playarea">
+      <aside class="notebook">
+        <p class="eyebrow" data-i18n="paperBlast.fieldnotes">FIELD NOTES</p>
+        <h2 id="chapterTitle"></h2>
+        <p id="chapterText"></p>
+        <div class="sketch" aria-hidden="true"><svg viewBox="0 0 180 125"><path d="M9 107q65-12 162 0M24 99V86h34v13m62-29V53h39v16" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M42 84q23-64 93-40" fill="none" stroke="#a58c60" stroke-width="2" stroke-dasharray="4 5"/><path d="m131 38 8 7-10 4" fill="none" stroke="#a58c60" stroke-width="2"/><path d="m52 76 4-7 7 2 5-6 7 4-1 7 7 4-6 7-9-2-4 5-9-5Z" fill="#e7d4a4" stroke="currentColor"/><path d="m128 29 7-8 9 2 8 7-3 11-11 5-10-5-4-6Z" fill="#fffdf1" stroke="currentColor"/><path d="m133 24 5 9-8 7m8-7 9-6m-9 6 8 9" fill="none" stroke="#b9b5a6"/><circle cx="141" cy="30" r="1.5"/><circle cx="147" cy="32" r="1.5"/></svg></div>
+        <p class="notebook-tip" id="sideHint"></p>
+        <button id="hintButton" data-i18n="paperBlast.hint">A small hint</button>
+        <div class="journey-progress"><span id="journeyLabel"></span><div><i id="journeyFill"></i></div></div>
+        <p class="keyboard" data-i18n="paperBlast.shortkeys"></p>
+      </aside>
+      <div class="stage-wrap">
+        <div class="hud"><span id="sealStatus"></span><span id="stampStatus"></span><span id="doorStatus"></span></div>
+        <div class="canvas-box"><canvas id="scene" width="960" height="600" tabindex="0" data-i18n-label="paperBlast.canvasLabel"></canvas></div>
+        <div class="notice"><span id="noticeText" role="status"></span><button id="smallHint" data-i18n-label="paperBlast.hint">?</button></div>
+      </div>
+    </main>
+    <footer class="controls">
+      <div class="movement"><button id="left" class="direction" data-i18n-label="paperBlast.left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-8 7 8 7"/></svg></button><button id="right" class="direction" data-i18n-label="paperBlast.right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 8 7-8 7"/></svg></button></div>
+      <div class="bombs" role="group" data-i18n-label="paperBlast.chooseBomb">
+        <button class="bomb-choice" data-type="pop" aria-pressed="true"><span class="bomb-icon">✹</span><span data-i18n="paperBlast.pop">Puff</span></button>
+        <button class="bomb-choice" data-type="gust" aria-pressed="false"><span class="bomb-icon">≋</span><span data-i18n="paperBlast.gust">Gust</span></button>
+        <button class="bomb-choice" data-type="echo" aria-pressed="false"><span class="bomb-icon">◇</span><span data-i18n="paperBlast.echo">Echo</span></button>
+      </div>
+      <div class="actions"><button id="placeButton" class="place"><b>＋</b><span data-i18n="paperBlast.place">Place</span></button><button id="blastButton" class="blast"><b>✹</b><span data-i18n="paperBlast.blast">Pop!</span></button></div>
+      <button id="resetButton" class="reset" data-i18n-label="paperBlast.retry" data-i18n-title="paperBlast.retry">↻</button>
+    </footer>
+  </div>
+  <div id="overlay" class="overlay">
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <header class="dialog-head"><span class="eyebrow" id="dialogEyebrow"></span><h2 id="dialogTitle"></h2></header>
+      <div class="dialog-scroll" id="dialogBody"></div>
+      <footer class="dialog-actions"><a href="../../games.html" data-i18n="common.back">Back to the lobby</a><button id="secondaryButton" class="secondary" hidden></button><button id="primaryButton" class="primary"></button></footer>
+    </section>
+  </div>
+  <script src="../../i18n.js"></script>
+  <script src="locales.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+{
+  "slug": "paper-spire",
+  "status": "complete",
+  "tests": {
+    "command": "node --test games/paper-spire/engine.test.cjs games/paper-spire/browser.test.cjs",
+    "passed": 31,
+    "failed": 0,
+    "enginePassed": 23,
+    "browserPassed": 8,
+    "completeRunSeeds": [
+      "PAPER",
+      "CLOUD",
+      "FOLD",
+      "MAP",
+      "THREAD",
+      "INK",
+      "LANTERN",
+      "BOOK",
+      "PAGES",
+      "RIBBON",
+      "SPIRE",
+      "WAX"
+    ],
+    "browserFullRun": {
+      "seed": "PAPER",
+      "language": "de",
+      "viewport": "568x320",
+      "actions": 273,
+      "bosses": 3,
+      "nodes": 24
+    },
+    "viewports": [
+      "320x568",
+      "568x320",
+      "1280x720",
+      "768x1024",
+      "1024x768"
+    ],
+    "layoutLanguages": [
+      "zh-CN",
+      "de"
+    ],
+    "localeCoverage": [
+      "zh-CN",
+      "en",
+      "ja",
+      "ko",
+      "fr",
+      "de",
+      "es",
+      "pt-BR"
+    ],
+    "protocols": [
+      "file:",
+      "http:"
+    ],
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "corruptionRegression": {
+      "prototypeKeysRejected": true,
+      "nestedArrayIdsRejected": true,
+      "locations": [
+        "deck",
+        "reward.cards",
+        "shop.cards",
+        "relics",
+        "enemy",
+        "route",
+        "phase"
+      ],
+      "invalidPlayLeavesStateUnchanged": true,
+      "browserRecoveryCases": 15,
+      "legacySaveVersion": 1,
+      "legacyFixture": "fixtures/legacy-v1-save.json",
+      "legacyNextActionChecksumPreserved": true
+    }
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "未在实体 iOS/Android 设备或非 Chromium 浏览器实测；移动端使用 Chrome 触摸视口模拟。"
+  ],
+  "summary": "完成原生静态三幕卡牌冒险：每幕 7 层三路分岔节点与首领，共 24 个必经节点、36 张原创可升级卡牌、12 种遗物、6 种普通敌人和 3 位首领；完整牌堆循环、能量、敌方意图、护盾与状态结算、奖励选牌、营地、商店、事件、删牌、升级、胜负重开、确定性种子与校验存档。原创纸纹封面及纸偶场景、八国语言、可触摸操作。已验证 12 个种子完整通关与真实浏览器逐动作一致性。只修改 games/paper-spire/，提供独立 catalog-entry.json，未登记公共清单、提交或部署。 修复异常存档继承键及嵌套数组 ID：统一严格字符串与自有键校验，冻结卡牌定义，非法出牌、选牌和购买在资源变更前失败；保留 v1 合法存档兼容。"
+}
