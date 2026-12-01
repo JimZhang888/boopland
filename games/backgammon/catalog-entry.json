@@ -1,0 +1,38 @@
+{
+  "title": "纸间双陆棋",
+  "description": "掷骰、打吃、回家与收子，在纸上和铅笔对手展开五分赛。",
+  "path": "./games/backgammon/index.html",
+  "category": "棋牌",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Paper Backgammon",
+      "description": "Roll, hit, race home and bear off against Pencil in a match to five."
+    },
+    "ja": {
+      "title": "紙のバックギャモン",
+      "description": "サイコロを振り、ヒットし、駒をホームへ。えんぴつと5点先取の対局。"
+    },
+    "ko": {
+      "title": "종이 백개먼",
+      "description": "주사위를 굴려 잡고, 홈으로 돌아와 말을 반출하세요. 연필과 5점 매치를 즐겨요."
+    },
+    "fr": {
+      "title": "Backgammon de papier",
+      "description": "Lancez les dés, frappez et sortez vos pions face à Crayon, dans un match en cinq points."
+    },
+    "de": {
+      "title": "Papier-Backgammon",
+      "description": "Würfeln, schlagen, heimziehen und auswürfeln: Spiele gegen Bleistift bis fünf Punkte."
+    },
+    "es": {
+      "title": "Backgammon de papel",
+      "description": "Tira, captura, vuelve a casa y saca tus fichas contra Lápiz en un encuentro a cinco puntos."
+    },
+    "pt-BR": {
+      "title": "Gamão de papel",
+      "description": "Lance, capture, volte para casa e retire as peças contra Lápis em uma disputa até cinco."
+    }
+  },
+  "cover": "./games/backgammon/cover.svg"
+}

@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-12-01T14:32:13.641Z",
+  "status": "passed",
+  "games": 129,
+  "categories": {
+    "休闲": 21,
+    "益智": 32,
+    "解谜": 15,
+    "动作": 21,
+    "策略": 21,
+    "棋牌": 19
+  },
+  "checks": [
+    {
+      "label": "129 unique registered games and no orphan entry pages",
+      "status": "passed"
+    },
+    {
+      "label": "all 30 deliveries integrated",
+      "status": "passed"
+    },
+    {
+      "label": "original game test suites passed",
+      "status": "passed"
+    },
+    {
+      "label": "new game full test suite and static checks passed",
+      "status": "passed"
+    },
+    {
+      "label": "all language dictionaries passed",
+      "status": "passed"
+    },
+    {
+      "label": "99 original and 30 new browser loads passed; scroll exceptions independently verified",
+      "status": "passed"
+    },
+    {
+      "label": "60 lobby round trips and eight language searches passed",
+      "status": "passed"
+    },
+    {
+      "label": "font subsets contain all needed source-supported characters",
+      "status": "passed"
+    },
+    {
+      "label": "all catalogue covers exist and new-game illustrations render",
+      "status": "passed"
+    }
+  ],
+  "errors": []
+}

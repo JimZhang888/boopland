@@ -1,0 +1,242 @@
+{
+  "checkedAt": "2026-12-01T14:28:34.913Z",
+  "browser": "Isolated headless Chrome",
+  "viewBox": "0 0 660 400",
+  "cases": [
+    {
+      "slug": "brick-breaker",
+      "file": "games/brick-breaker/cover.svg",
+      "bytes": 9124,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 124,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/brick-breaker.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/brick-breaker/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Spiral notebook, cracked pastel brick array, rebound path, ball, pencil paddle and falling bonus; no clipped subjects."
+      }
+    },
+    {
+      "slug": "maze-muncher",
+      "file": "games/maze-muncher/cover.svg",
+      "bytes": 6386,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 88,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/maze-muncher.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/maze-muncher/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Large bean, maze lanes, collectible trail, energy stars and two patterned paper rivals; no clipped subjects."
+      }
+    },
+    {
+      "slug": "asteroid-patrol",
+      "file": "games/asteroid-patrol/cover.svg",
+      "bytes": 4639,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 49,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/asteroid-patrol.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/asteroid-patrol/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Folded spacecraft, thrust, asteroids with crater hatching, orbit chart and saucer; no clipped subjects."
+      }
+    },
+    {
+      "slug": "ladder-rescue",
+      "file": "games/ladder-rescue/cover.svg",
+      "bytes": 9907,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 144,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/ladder-rescue.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/ladder-rescue/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Four ruin ledges, climbing explorer, guard, hanging bar, gold gems and open exit; no clipped subjects."
+      }
+    },
+    {
+      "slug": "ink-territory",
+      "file": "games/ink-territory/cover.svg",
+      "bytes": 5553,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 86,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/ink-territory.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/ink-territory/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Gridded garden, active boundary, pencil tip, flowers, roaming ink blots and ink pot; tip aligned to active line."
+      }
+    },
+    {
+      "slug": "bubble-orchard",
+      "file": "games/bubble-orchard/cover.svg",
+      "bytes": 12270,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 151,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/bubble-orchard.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/bubble-orchard/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Orchard trunks, fruit-symbol honeycomb bubbles, shot path, basket and wooden launcher; no clipped subjects."
+      }
+    },
+    {
+      "slug": "dungeon-expedition",
+      "file": "games/dungeon-expedition/cover.svg",
+      "bytes": 5802,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 66,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/dungeon-expedition.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/dungeon-expedition/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Stone arch, lantern bearer, descending steps, chest and potion; foreground remains readable at thumbnail scale."
+      }
+    },
+    {
+      "slug": "caravan-trader",
+      "file": "games/caravan-trader/cover.svg",
+      "bytes": 7165,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 78,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/caravan-trader.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/caravan-trader/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Canvas wagon, crates, sacks, driver, horse and six-city map; wheel spokes corrected to stay within rims."
+      }
+    },
+    {
+      "slug": "siege-tactics",
+      "file": "games/siege-tactics/cover.svg",
+      "bytes": 6948,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 100,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/siege-tactics.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/siege-tactics/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Terrain grid with infantry, tank, artillery, river crossing, flags and movement route; compass stray segment removed."
+      }
+    },
+    {
+      "slug": "corner-polyomino",
+      "file": "games/corner-polyomino/cover.svg",
+      "bytes": 16468,
+      "root": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 660 400",
+      "parserErrors": 0,
+      "externalRefs": [],
+      "images": 0,
+      "shapes": 225,
+      "errors": [],
+      "screenshot": ".artifacts/expansion-2026-12/covers-action-strategy/corner-polyomino.png",
+      "passed": true,
+      "absoluteFile": "D:/boopland/boopland/games/corner-polyomino/cover.svg",
+      "visualReview": {
+        "fullSize": "660x400",
+        "thumbnailSize": "220x133.33",
+        "passed": true,
+        "note": "Fourteen-square board, green and blue-hatched pieces, two highlighted corner contacts, loose wooden pieces and notes; isolated green piece moved into corner contact."
+      }
+    }
+  ],
+  "limitations": [
+    "SVG artwork was visually reviewed in Chromium at full size and at lobby-thumbnail scale; no physical-device or Safari/Firefox rendering checks."
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "totalBytes": 84262
+  },
+  "preview": {
+    "html": "D:/boopland/boopland/.artifacts/expansion-2026-12/covers-action-strategy/contact-sheet.html",
+    "fullSize": "D:/boopland/boopland/.artifacts/expansion-2026-12/covers-action-strategy/contact-sheet.png",
+    "thumbnails": "D:/boopland/boopland/.artifacts/expansion-2026-12/covers-action-strategy/contact-sheet-thumbnails.png"
+  },
+  "scope": "Only the ten assigned cover.svg files and this task’s helper scripts/previews/report changed. No logic, HTML, translations, catalog entries, lobby or public files changed. No commit or publication.",
+  "generation": "Original native SVG compositions with local vector paths, shapes and patterns; no ImageGen, raster embeds, external fonts, images, scripts or remote resources."
+}

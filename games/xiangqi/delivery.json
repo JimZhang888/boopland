@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "slug": "xiangqi",
+  "tests": {
+    "command": "node --test games/xiangqi/engine.test.js games/xiangqi/ui.test.js",
+    "passed": 42,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "采用已在规则中说明的休闲循环裁定，未实现完整赛事级复杂长捉裁定。",
+    "浏览器实测为独立无界面 Chromium；未实测 Safari、Firefox、实体触屏设备和屏幕阅读器。"
+  ]
+}

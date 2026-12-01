@@ -1,0 +1,366 @@
+{
+  "browser": "Chromium headless",
+  "version": "158.0.8127.37",
+  "records": [
+    {
+      "viewport": "320x568",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "320x568",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "360x640",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "390x844",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "568x320",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "844x390",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "768x1024",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1024x768",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1280x720",
+      "language": "pt-BR",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "zh-CN",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "en",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "ja",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "ko",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "fr",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "de",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "es",
+      "layout": "passed"
+    },
+    {
+      "viewport": "1920x1080",
+      "language": "pt-BR",
+      "layout": "passed"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+✔ toroidal coordinates wrap both directions and preserve corner distance (0.6466ms)
+✔ swept collisions detect x, y, corner seams and choose earliest contact (0.1557ms)
+✔ ship contact sees hazards on the opposite edge and charges one hull (1.9057ms)
+✔ bullets wrap into rocks and high-speed shots cannot tunnel (0.4899ms)
+✔ the first rock on a projectile path intercepts it (0.3023ms)
+✔ player and hostile shots expire; expired overlapping shots score nothing (0.3392ms)
+✔ asteroids persist for minutes and cannot be cleared by waiting (7.2006ms)
+✔ one large rock produces exactly seven kills and 520 rock points (0.9075ms)
+✔ simultaneous hits never double-count the same asteroid or wave bonus (0.3968ms)
+✔ saucer damage, destruction score and hostile fire are functional (0.4592ms)
+✔ saucers retreat after their lifetime without granting a kill reward (7.0754ms)
+✔ safe spawn maximizes independently calculated toroidal clearance (0.7145ms)
+✔ respawn grants safety, resets velocity and cannot chain hull losses (0.6746ms)
+✔ active shield protects, recharges and is not retriggered every frame (3.1625ms)
+✔ wave cannot end while reserve rocks or a pending saucer remain (0.237ms)
+✔ upgrade choice is mandatory, bounded, and starts exactly one next wave (0.5796ms)
+✔ every third cleared wave repairs one hull up to the cap (0.477ms)
+✔ 12-wave campaign wins, freezes, then carries score into endless wave 13 (0.3085ms)
+✔ endless mode passes wave 12 and scales enemy counts (0.2546ms)
+✔ last hull causes defeat once; deterministic restart resets the whole run (0.4019ms)
+✔ pause freezes movement, projectile life, shields, score and spawn timers (1.0741ms)
+✔ momentum persists without thrust, brakes dissipate it and speed is bounded (3.4469ms)
+✔ upgrades change actual fire rate, thrust and shield recharge (0.85ms)
+✔ resize preserves normalized positions and never resets progress (0.6572ms)
+✔ valid saves restore paused and reproduce the uninterrupted seeded future (5.42ms)
+✔ corrupt saves fail safely including malformed nested entities and inconsistent phases (1.3401ms)
+✔ win, intermission and defeat saves keep terminal boundaries (0.7247ms)
+✔ an input-only pilot completes all 12 waves and their 1260 asteroid fragments (301.5912ms)
+✔ an input-only pilot also reaches genuine defeat without bypassing damage (148.2058ms)
+✔ independent geometry oracle checks 5000 seeded toroidal sweeps (3.6258ms)
+✔ 80 seeds × 600 input frames preserve combat and serialization invariants (661.8799ms)
+✔ all eight dictionaries have complete matching keys and placeholders (2.083ms)
+✔ entry is static, resource paths exist, shared scripts appear exactly once (1.1203ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1216.8809

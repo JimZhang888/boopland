@@ -1,0 +1,290 @@
+{
+  "passed": 40,
+  "failed": 0,
+  "cases": [
+    {
+      "name": "direct file launch and keyboard closure",
+      "passed": true
+    },
+    {
+      "name": "pause freezes simulation and retains unfinished line on reload",
+      "passed": true
+    },
+    {
+      "name": "cancel and confirm page restart clear the correct state",
+      "passed": true
+    },
+    {
+      "name": "last-life self collision opens defeat and retry works",
+      "passed": true
+    },
+    {
+      "name": "live closing move wins and advances to the next page",
+      "passed": true
+    },
+    {
+      "name": "twelfth page closes the book and new book resets progression",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 320x568",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 360x640",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 390x844",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 568x320",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 844x390",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 768x1024",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 1024x768",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 1280x720",
+      "passed": true
+    },
+    {
+      "name": "one-screen layout 1920x1080",
+      "passed": true
+    },
+    {
+      "name": "touch controls arm and move a pencil, then release stops movement",
+      "passed": true
+    },
+    {
+      "name": "held mouse and keyboard directions repeat and release correctly",
+      "passed": true
+    },
+    {
+      "name": "rotation preserves an unfinished line and paused time",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout zh-CN",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout en",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout ja",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout ko",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout fr",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout de",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout es",
+      "passed": true
+    },
+    {
+      "name": "complete language and compact layout pt-BR",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations zh-CN",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations en",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations ja",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations ko",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations fr",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations de",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations es",
+      "passed": true
+    },
+    {
+      "name": "late-page names and long hints fit both phone orientations pt-BR",
+      "passed": true
+    },
+    {
+      "name": "help is scrollable on a short screen with reachable return controls",
+      "passed": true
+    },
+    {
+      "name": "language change updates text without resetting progress",
+      "passed": true
+    },
+    {
+      "name": "corrupt storage falls back to a playable new book",
+      "passed": true
+    },
+    {
+      "name": "disabled storage never prevents play",
+      "passed": true
+    },
+    {
+      "name": "local HTTP launch and language-preserving return link",
+      "passed": true
+    },
+    {
+      "name": "no browser script errors or failed game resources",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 10,
+        "y": 120.09375,
+        "w": 300,
+        "h": 252
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 10,
+        "y": 140.25,
+        "w": 340,
+        "h": 285
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 10,
+        "y": 229.75,
+        "w": 370,
+        "h": 310
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 42.5,
+        "y": 100.5,
+        "w": 215,
+        "h": 181
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 139,
+        "y": 100.5,
+        "w": 298,
+        "h": 251
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 18,
+        "y": 169.5625,
+        "w": 732,
+        "h": 614
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 71.5,
+        "y": 143.390625,
+        "w": 671,
+        "h": 563.609375
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 228,
+        "y": 143.390625,
+        "w": 614,
+        "h": 515.609375
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "passed": true,
+      "board": {
+        "id": "board",
+        "x": 353.5,
+        "y": 159.6875,
+        "w": 1003,
+        "h": 843
+      }
+    }
+  ],
+  "screenshots": [
+    "welcome-desktop.png",
+    "play-desktop.png",
+    "complete-desktop.png",
+    "play-320x568.png",
+    "play-390x844.png",
+    "play-568x320.png",
+    "play-768x1024.png",
+    "paused-landscape.png",
+    "play-320x568-fr.png",
+    "play-320x568-de.png"
+  ],
+  "errors": [],
+  "browser": "Chrome/158.0.8127.37"
+}

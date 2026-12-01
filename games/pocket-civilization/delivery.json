@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "pocket-civilization",
+  "tests": {
+    "command": "node --test games/pocket-civilization/engine.test.cjs",
+    "passed": 37,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

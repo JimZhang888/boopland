@@ -1,0 +1,547 @@
+{
+  "checkedAt": "2026-12-01T14:11:41.217Z",
+  "completed": 30,
+  "pending": [],
+  "errors": [],
+  "games": [
+    {
+      "slug": "klondike",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "$env:PLAYWRIGHT_MODULE = 'C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-1169-0_26.1130.1169.0_x64__3k8sg7r9htsxt\\dependencies\\node\\node_modules\\playwright'; node --test games/klondike/engine.test.js games/klondike/content.test.js games/klondike/browser.test.js",
+        "passed": 32,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/klondike/browser.test.js",
+        "games/klondike/content.test.js",
+        "games/klondike/engine.test.js"
+      ]
+    },
+    {
+      "slug": "freecell",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/freecell/tests/engine.test.js",
+        "passed": 21,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/freecell/tests/engine.test.js"
+      ]
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/mahjong-solitaire/engine.test.js games/mahjong-solitaire/content.test.js",
+        "passed": 27,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/mahjong-solitaire/content.test.js",
+        "games/mahjong-solitaire/engine.test.js"
+      ]
+    },
+    {
+      "slug": "xiangqi",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/xiangqi/engine.test.js games/xiangqi/ui.test.js",
+        "passed": 42,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "采用已在规则中说明的休闲循环裁定，未实现完整赛事级复杂长捉裁定。",
+        "浏览器实测为独立无界面 Chromium；未实测 Safari、Firefox、实体触屏设备和屏幕阅读器。"
+      ],
+      "testFiles": [
+        "games/xiangqi/engine.test.js",
+        "games/xiangqi/ui.test.js"
+      ]
+    },
+    {
+      "slug": "chess",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/chess/engine.test.js games/chess/browser.test.js",
+        "passed": 43,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/chess/browser.test.js",
+        "games/chess/engine.test.js"
+      ]
+    },
+    {
+      "slug": "checkers",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/checkers/engine.test.cjs games/checkers/content.test.cjs games/checkers/browser.test.cjs",
+        "passed": 37,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/checkers/browser.test.cjs",
+        "games/checkers/content.test.cjs",
+        "games/checkers/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "backgammon",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/backgammon/engine.test.cjs",
+        "passed": 27,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/backgammon/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "mancala",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/mancala/engine.test.cjs",
+        "passed": 21,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/mancala/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "pencil-kakuro",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/pencil-kakuro/engine.test.cjs",
+        "passed": 46,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/pencil-kakuro/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "pencil-bridges",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test tests/*.test.cjs",
+        "passed": 57,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/pencil-bridges/tests/browser.test.cjs",
+        "games/pencil-bridges/tests/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "akari-lanterns",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/akari-lanterns/engine.test.js",
+        "passed": 49,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/akari-lanterns/engine.test.js"
+      ]
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test tests/engine.test.cjs",
+        "passed": 44,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/pencil-futoshiki/tests/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "skyscraper-garden",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test tests/engine.test.cjs",
+        "passed": 47,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/skyscraper-garden/tests/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "tent-camp",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/tent-camp/engine.test.cjs",
+        "passed": 47,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/tent-camp/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "$env:NODE_PATH='C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-1169-0_26.1130.1169.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules'; node --test games/pocket-traffic/tests/engine.test.cjs games/pocket-traffic/tests/browser.test.cjs",
+        "passed": 58,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/pocket-traffic/tests/browser.test.cjs",
+        "games/pocket-traffic/tests/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "rolling-block",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/rolling-block/tests/engine.test.cjs",
+        "passed": 55,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/rolling-block/tests/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/pipe-workshop/engine.test.cjs",
+        "passed": 25,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/pipe-workshop/browser.test.cjs",
+        "games/pipe-workshop/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "domino-tiling",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/domino-tiling/engine.test.cjs",
+        "passed": 17,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/domino-tiling/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "paper-2048",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/paper-2048/engine.test.cjs",
+        "passed": 27,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/paper-2048/browser.test.cjs",
+        "games/paper-2048/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "brick-breaker",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/brick-breaker/engine.test.cjs",
+        "passed": 37,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/brick-breaker/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "maze-muncher",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/maze-muncher/engine.test.cjs",
+        "passed": 22,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "验证范围限制：未进行真实 iOS/Android 设备、Safari/Firefox 或屏幕阅读器人工测试。",
+        "15–35 分钟为设计目标；独立无敌人收集求解为 13.67 分钟模拟时间，真人完整通关时长未实测。"
+      ],
+      "testFiles": [
+        "games/maze-muncher/browser.test.cjs",
+        "games/maze-muncher/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "asteroid-patrol",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/asteroid-patrol/engine.test.cjs",
+        "passed": 33,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/asteroid-patrol/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "ladder-rescue",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/ladder-rescue/engine.test.js games/ladder-rescue/storage.test.js",
+        "passed": 62,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/ladder-rescue/engine.test.js",
+        "games/ladder-rescue/storage.test.js"
+      ]
+    },
+    {
+      "slug": "ink-territory",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/ink-territory/engine.test.cjs games/ink-territory/content.test.cjs",
+        "passed": 28,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/ink-territory/content.test.cjs",
+        "games/ink-territory/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "bubble-orchard",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/bubble-orchard/engine.test.js",
+        "passed": 31,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/bubble-orchard/engine.test.js"
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/dungeon-expedition/tests/engine.test.cjs games/dungeon-expedition/tests/progression.test.cjs",
+        "passed": 40,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/dungeon-expedition/tests/engine.test.cjs",
+        "games/dungeon-expedition/tests/progression.test.cjs"
+      ]
+    },
+    {
+      "slug": "caravan-trader",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/caravan-trader/engine.test.cjs",
+        "passed": 29,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/caravan-trader/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "pocket-civilization",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/pocket-civilization/engine.test.cjs",
+        "passed": 37,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/pocket-civilization/browser.test.cjs",
+        "games/pocket-civilization/engine.test.cjs"
+      ]
+    },
+    {
+      "slug": "siege-tactics",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/siege-tactics/engine.test.js",
+        "passed": 48,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/siege-tactics/engine.test.js"
+      ]
+    },
+    {
+      "slug": "corner-polyomino",
+      "errors": [],
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test engine.test.js",
+        "passed": 24,
+        "failed": 0
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/corner-polyomino/browser.test.cjs",
+        "games/corner-polyomino/engine.test.js"
+      ]
+    }
+  ],
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=2",
+    "--test-timeout=120000",
+    "--test-reporter=tap",
+    "games\\klondike\\browser.test.js",
+    "games\\klondike\\content.test.js",
+    "games\\klondike\\engine.test.js",
+    "games\\freecell\\tests\\engine.test.js",
+    "games\\mahjong-solitaire\\content.test.js",
+    "games\\mahjong-solitaire\\engine.test.js",
+    "games\\xiangqi\\engine.test.js",
+    "games\\xiangqi\\ui.test.js",
+    "games\\chess\\browser.test.js",
+    "games\\chess\\engine.test.js",
+    "games\\checkers\\browser.test.cjs",
+    "games\\checkers\\content.test.cjs",
+    "games\\checkers\\engine.test.cjs",
+    "games\\backgammon\\engine.test.cjs",
+    "games\\mancala\\engine.test.cjs",
+    "games\\pencil-kakuro\\engine.test.cjs",
+    "games\\pencil-bridges\\tests\\browser.test.cjs",
+    "games\\pencil-bridges\\tests\\engine.test.cjs",
+    "games\\akari-lanterns\\engine.test.js",
+    "games\\pencil-futoshiki\\tests\\engine.test.cjs",
+    "games\\skyscraper-garden\\tests\\engine.test.cjs",
+    "games\\tent-camp\\engine.test.cjs",
+    "games\\pocket-traffic\\tests\\browser.test.cjs",
+    "games\\pocket-traffic\\tests\\engine.test.cjs",
+    "games\\rolling-block\\tests\\engine.test.cjs",
+    "games\\pipe-workshop\\browser.test.cjs",
+    "games\\pipe-workshop\\engine.test.cjs",
+    "games\\domino-tiling\\engine.test.cjs",
+    "games\\paper-2048\\browser.test.cjs",
+    "games\\paper-2048\\engine.test.cjs",
+    "games\\brick-breaker\\engine.test.cjs",
+    "games\\maze-muncher\\browser.test.cjs",
+    "games\\maze-muncher\\engine.test.cjs",
+    "games\\asteroid-patrol\\engine.test.cjs",
+    "games\\ladder-rescue\\engine.test.js",
+    "games\\ladder-rescue\\storage.test.js",
+    "games\\ink-territory\\content.test.cjs",
+    "games\\ink-territory\\engine.test.cjs",
+    "games\\bubble-orchard\\engine.test.js",
+    "games\\dungeon-expedition\\tests\\engine.test.cjs",
+    "games\\dungeon-expedition\\tests\\progression.test.cjs",
+    "games\\caravan-trader\\engine.test.cjs",
+    "games\\pocket-civilization\\browser.test.cjs",
+    "games\\pocket-civilization\\engine.test.cjs",
+    "games\\siege-tactics\\engine.test.js",
+    "games\\corner-polyomino\\browser.test.cjs",
+    "games\\corner-polyomino\\engine.test.js"
+  ],
+  "exitCode": 0,
+  "testFiles": 47,
+  "summary": {
+    "tests": 1118,
+    "suites": 0,
+    "pass": 1118,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 81238.4001
+  }
+}

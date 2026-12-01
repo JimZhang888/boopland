@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pencilKakuro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="pencilKakuro.pageTitle">铅笔数和 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
+      <div class="brand"><span class="edition" aria-hidden="true">KAKURO / 09</span><h1 data-i18n="pencilKakuro.title">铅笔数和</h1></div>
+      <button id="help" class="icon-button" data-i18n-label="pencilKakuro.help" data-i18n-title="pencilKakuro.help">?</button>
+      <button id="menu" class="icon-button" data-i18n-label="pencilKakuro.menu" data-i18n-title="pencilKakuro.menu">···</button>
+    </header>
+    <div class="meta">
+      <button id="library" class="puzzle-button"><span id="puzzle-label"></span><span aria-hidden="true">⌄</span></button>
+      <span id="route-progress" class="route-label" hidden></span>
+      <span id="progress" class="progress"></span>
+      <time id="clock">00:00</time>
+      <button id="pause" class="pause-button" data-i18n-label="pencilKakuro.pause" data-i18n-title="pencilKakuro.pause"><span aria-hidden="true">Ⅱ</span></button>
+    </div>
+    <div class="workspace">
+      <section class="board-stage" id="board-stage">
+        <div class="board-paper"><div id="board" class="board" role="group" data-i18n-label="pencilKakuro.boardLabel"></div></div>
+      </section>
+      <aside class="tools">
+        <div class="margin-doodle" aria-hidden="true"><svg viewBox="0 0 240 74"><path d="M14 54q18-10 34-3t27-4M15 58q25-10 34-4m39-32 5 28 16-5-6-27Zm5 4 8-2m-5 27 3 7 4-9m14-17 17-4m-15 9 17-4m11 7q16-24 26-5t25 0m7-17 5 7 10-13"/></svg><span data-i18n="pencilKakuro.margin">一格一格，把线索连起来。</span></div>
+        <div class="run-inspector"><div id="across-info" class="run-info"></div><div id="down-info" class="run-info"></div></div>
+        <div id="keypad" class="keypad" role="group" data-i18n-label="pencilKakuro.keypadLabel"></div>
+        <div class="toolbar">
+          <button id="notes" aria-pressed="false"><span aria-hidden="true">✎</span><span data-i18n="pencilKakuro.notes">笔记</span></button>
+          <button id="undo"><span aria-hidden="true">↶</span><span data-i18n="pencilKakuro.undo">撤销</span></button>
+          <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="pencilKakuro.hint">提示</span></button>
+          <button id="check"><span aria-hidden="true">✓</span><span data-i18n="pencilKakuro.check">检查</span></button>
+        </div>
+        <p class="desk-tip" data-i18n="pencilKakuro.deskTip">1–9 填数 · N 切换笔记 · 方向键移动</p>
+      </aside>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" data-i18n-label="pencilKakuro.close">×</button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+    <div id="dialog-actions" class="dialog-actions"></div>
+    <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

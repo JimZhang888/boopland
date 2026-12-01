@@ -1,0 +1,225 @@
+(function () {
+  'use strict';
+  const E = window.PipeWorkshop, I = window.BooplandI18n;
+  const t = (key, values) => I.t('pipeWorkshop.' + key, values);
+  const $ = id => document.getElementById(id);
+  const STORE_KEY = 'boopland-pipe-workshop-v1';
+  const board = $('board'), stage = $('board-stage');
+  let raw = null, storageAvailable = true, restored = null;
+  try { raw = localStorage.getItem(STORE_KEY); restored = E.decode(raw); } catch { storageAvailable = false; }
+  let state = restored ? restored.state : E.create(0);
+  let completed = restored ? restored.completed : {};
+  let selected = E.puzzle(state.level).source, lockMode = false, showErrors = false, highlighted = -1;
+  let message = { key: !storageAvailable ? 'saveFailed' : restored ? 'resumed' : raw ? 'saveCorrupt' : 'ready' };
+  let lastTick = performance.now(), saveTicks = 0;
+  const dialogs = [...document.querySelectorAll('dialog')];
+  const formatTime = milliseconds => {
+    const seconds = Math.floor(milliseconds / 1000);
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  };
+  function save() {
+    try { localStorage.setItem(STORE_KEY, E.encode(state, completed)); storageAvailable = true; }
+    catch { storageAvailable = false; }
+    $('save-note').textContent = t(storageAvailable ? 'saved' : 'saveFailed');
+    $('save-note').classList.toggle('unsaved', !storageAvailable);
+  }
+  function accountTime() {
+    const now = performance.now(), delta = Math.max(0, now - lastTick);
+    lastTick = now;
+    if (!document.hidden && !dialogs.some(d => d.open)) state = E.tick(state, Math.min(delta, 5000));
+  }
+  function fitBoard() {
+    const style = getComputedStyle(stage);
+    const width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const height = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    board.style.setProperty('--board-size', Math.max(1, Math.floor(Math.min(width, height, 680))) + 'px');
+  }
+  function setSelected(index, focus = false) {
+    selected = index;
+    [...board.children].forEach((button, i) => {
+      button.classList.toggle('selected', i === selected);
+      button.tabIndex = i === selected ? 0 : -1;
+    });
+    if (focus) board.children[selected]?.focus({ preventScroll: true });
+  }
+  function drawTile(button, index, report, p) {
+    const mask = state.cells[index];
+    const paths = E.DIRECTIONS.filter(d => mask & d.bit).map(d => `M50 50L${50 + d.dx * 50} ${50 + d.dy * 50}`).join('');
+    const isSource = index === p.source, isTerminal = E.degree(mask) === 1 && !isSource;
+    let center = isSource
+      ? '<circle class="source" cx="50" cy="50" r="15"/><circle class="source-core" cx="50" cy="50" r="4"/><path class="source-rays" d="M50 29v-4M50 71v4M29 50h-4M71 50h4M35 35l-3-3M65 65l3 3M35 65l-3 3M65 35l3-3"/>'
+      : isTerminal ? '<circle class="terminal" cx="50" cy="50" r="9"/>' : '<circle class="joint" cx="50" cy="50" r="4"/>';
+    const lock = state.locks[index] ? '<g class="lock-badge"><rect x="76" y="12" width="16" height="12" rx="2"/><path d="M79 12V9a5 5 0 0 1 10 0v3" fill="none"/></g>' : '';
+    const errors = showErrors ? report.leaks.filter(l => l.index === index).map(l => {
+      const d = E.DIRECTIONS.find(d => d.bit === l.bit);
+      return `<circle class="leak" cx="${50 + d.dx * 41}" cy="${50 + d.dy * 41}" r="5"/>`;
+    }).join('') : '';
+    button.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="pipe-outline" d="${paths}"/><path class="pipe-core" d="${paths}"/><path class="pencil-line" transform="translate(1.2 1.4)" d="${paths}"/>${center}${lock}${errors}</svg>`;
+    button.className = ['tile', report.reached[index] ? 'live' : '', state.locks[index] ? 'locked' : '', index === selected ? 'selected' : '', index === highlighted ? 'hinted' : ''].filter(Boolean).join(' ');
+    button.tabIndex = index === selected ? 0 : -1;
+    const directions = ['north', 'east', 'south', 'west'].filter((_, k) => mask & (1 << k)).map(k => t(k)).join(' · ');
+    button.setAttribute('aria-label', t('cellLabel', {
+      row: Math.floor(index / p.size) + 1, col: index % p.size + 1,
+      kind: t(isSource ? 'source' : isTerminal ? 'terminal' : 'pipe'), ports: directions,
+      flow: t(report.reached[index] ? 'connected' : 'unconnected'), lock: t(state.locks[index] ? 'locked' : 'unlocked')
+    }));
+    button.setAttribute('aria-pressed', String(state.locks[index]));
+  }
+  function render() {
+    const p = E.puzzle(state.level), report = E.report(state);
+    if (board.children.length !== state.cells.length) {
+      board.replaceChildren();
+      for (let index = 0; index < state.cells.length; index++) {
+        const button = document.createElement('button');
+        button.type = 'button'; button.dataset.index = String(index); board.append(button);
+      }
+    }
+    board.style.setProperty('--size', p.size);
+    [...board.children].forEach((button, index) => drawTile(button, index, report, p));
+    $('level-caption').textContent = t('levelCaption', { n: state.level + 1 });
+    $('size-caption').textContent = t('sizeCaption', { size: p.size });
+    $('chapter-caption').textContent = t('chapter' + E.LEVELS[state.level].chapter);
+    $('connected-value').textContent = report.connected + '/' + report.total;
+    $('moves-value').textContent = state.moves;
+    $('time-value').textContent = formatTime(state.elapsedMs);
+    $('undo').disabled = state.history.length === 0;
+    $('hint').disabled = state.status === 'solved';
+    $('lock-mode').disabled = state.status === 'solved';
+    $('lock-mode').setAttribute('aria-pressed', String(lockMode));
+    const display = state.status === 'solved' ? { key: 'won' } : message;
+    const values = { on: report.terminalsConnected, total: report.terminals, leaks: report.leaks.length, missing: report.total - report.connected, ...display.values };
+    $('status').textContent = t(display.key, values);
+    $('status').classList.toggle('warning', ['checkStatus','allConnected','tileLocked','saveFailed'].includes(display.key));
+    $('save-note').textContent = t(storageAvailable ? 'saved' : 'saveFailed');
+    document.title = t('pageTitle');
+    fitBoard();
+  }
+  function closeDialogs() { dialogs.forEach(d => { if (d.open) d.close(); }); }
+  function openDialog(id) {
+    accountTime(); closeDialogs(); $(id).showModal(); lastTick = performance.now();
+  }
+  function recordWin() {
+    const item = { moves: state.moves, hints: state.hints, elapsedMs: state.elapsedMs };
+    const old = completed[state.level];
+    if (!old || item.hints < old.hints || item.hints === old.hints && (item.moves < old.moves || item.moves === old.moves && item.elapsedMs < old.elapsedMs)) {
+      completed = { ...completed, [state.level]: item };
+    }
+    save();
+  }
+  function winText() {
+    const count = Object.keys(completed).length;
+    $('win-copy').textContent = count === E.LEVELS.length ? t('allDone') : t('winCopy', { n: state.level + 1 });
+    $('win-stats').textContent = t('winStats', { moves: state.moves, hints: state.hints, time: formatTime(state.elapsedMs) });
+    $('win-progress').textContent = t('winProgress', { count });
+    $('next-level').textContent = t(count === E.LEVELS.length ? 'chooseLevel' : state.level === E.LEVELS.length - 1 ? 'nextUnfinished' : 'next');
+  }
+  function showWin() { winText(); openDialog('win-dialog'); }
+  function perform(action) {
+    accountTime();
+    const before = state, p = E.puzzle(state.level);
+    if (action.type === 'rotate' && state.locks[action.index] && state.status !== 'solved') {
+      message = { key: 'tileLocked' }; render(); return;
+    }
+    highlighted = action.type === 'hint' ? E.hintIndex(state) : -1;
+    showErrors = action.type === 'check';
+    state = E.act(state, action);
+    if (action.type === 'hint' && highlighted >= 0) {
+      selected = highlighted;
+      message = { key: 'hintStatus', values: { row: Math.floor(highlighted / p.size) + 1, col: highlighted % p.size + 1 } };
+    } else if (action.type === 'check') {
+      message = { key: E.report(state).connected === state.cells.length ? 'allConnected' : 'checkStatus' };
+    } else if (action.type === 'undo') message = { key: 'undoStatus' };
+    else if (action.type === 'restart') { lockMode = false; selected = p.source; message = { key: 'ready' }; }
+    else message = { key: lockMode ? 'lockOn' : 'turnStatus' };
+    render(); save();
+    if (state.status === 'solved' && (before.status !== 'solved' || action.type === 'check')) {
+      recordWin(); showWin();
+    }
+  }
+  function loadLevel(level) {
+    closeDialogs(); state = E.create(level); selected = E.puzzle(level).source;
+    lockMode = false; showErrors = false; highlighted = -1; message = { key: 'ready' };
+    lastTick = performance.now(); render(); save();
+  }
+  function renderLevels() {
+    $('progress-caption').textContent = t('progress', { count: Object.keys(completed).length });
+    $('level-list').replaceChildren();
+    for (let chapter = 0; chapter < 5; chapter++) {
+      const section = document.createElement('section'); section.className = 'chapter-group';
+      const h = document.createElement('h3'); h.textContent = t('chapter' + chapter) + ' · ' + t('sizeCaption', { size: chapter + 3 }); section.append(h);
+      const grid = document.createElement('div'); grid.className = 'level-grid';
+      for (const level of E.LEVELS.filter(l => l.chapter === chapter)) {
+        const button = document.createElement('button'); button.textContent = String(level.id + 1); button.dataset.level = String(level.id);
+        button.className = 'level-choice' + (completed[level.id] ? ' complete' : '') + (state.level === level.id ? ' current' : '');
+        button.setAttribute('aria-label', t('levelLabel', { n: level.id + 1, size: level.size, state: t(state.level === level.id ? 'levelActive' : completed[level.id] ? 'levelDone' : 'levelOpen') }));
+        if (state.level === level.id) button.setAttribute('aria-current', 'true');
+        grid.append(button);
+      }
+      section.append(grid); $('level-list').append(section);
+    }
+  }
+  board.addEventListener('focusin', event => {
+    const tile = event.target.closest('[data-index]'); if (tile) setSelected(Number(tile.dataset.index));
+  });
+  board.addEventListener('click', event => {
+    const tile = event.target.closest('[data-index]'); if (!tile) return;
+    setSelected(Number(tile.dataset.index));
+    perform(lockMode ? { type: 'lock', index: selected } : { type: 'rotate', index: selected, turns: event.shiftKey ? -1 : 1 });
+  });
+  board.addEventListener('contextmenu', event => {
+    const tile = event.target.closest('[data-index]'); if (!tile) return;
+    event.preventDefault(); setSelected(Number(tile.dataset.index)); perform({ type: 'lock', index: selected });
+  });
+  board.addEventListener('keydown', event => {
+    const p = E.puzzle(state.level), row = Math.floor(selected / p.size), col = selected % p.size;
+    const keys = { ArrowUp: [row - 1, col], ArrowRight: [row, col + 1], ArrowDown: [row + 1, col], ArrowLeft: [row, col - 1] };
+    if (keys[event.key]) {
+      event.preventDefault(); const [r, c] = keys[event.key];
+      setSelected(Math.max(0, Math.min(p.size - 1, r)) * p.size + Math.max(0, Math.min(p.size - 1, c)), true); return;
+    }
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    const key = event.key.toLowerCase();
+    if (['enter',' ','q','f','u','z','h'].includes(key)) {
+      event.preventDefault(); if (event.repeat) return;
+      if (key === 'f') perform({ type: 'lock', index: selected });
+      else if (key === 'u' || key === 'z') perform({ type: 'undo' });
+      else if (key === 'h') perform({ type: 'hint' });
+      else perform({ type: 'rotate', index: selected, turns: key === 'q' || event.shiftKey ? -1 : 1 });
+    }
+  });
+  $('lock-mode').addEventListener('click', () => {
+    lockMode = !lockMode; highlighted = -1; message = { key: lockMode ? 'lockOn' : 'lockOff' }; render();
+  });
+  $('undo').addEventListener('click', () => perform({ type: 'undo' }));
+  $('hint').addEventListener('click', () => perform({ type: 'hint' }));
+  $('check').addEventListener('click', () => perform({ type: 'check' }));
+  $('help').addEventListener('click', () => openDialog('help-dialog'));
+  $('levels').addEventListener('click', () => { renderLevels(); openDialog('levels-dialog'); });
+  $('level-list').addEventListener('click', event => {
+    const button = event.target.closest('[data-level]'); if (!button) return;
+    const level = Number(button.dataset.level);
+    if (level === state.level) closeDialogs(); else loadLevel(level);
+  });
+  $('restart').addEventListener('click', () => openDialog('restart-dialog'));
+  $('confirm-restart').addEventListener('click', () => { closeDialogs(); perform({ type: 'restart' }); });
+  $('win-replay').addEventListener('click', () => { closeDialogs(); perform({ type: 'restart' }); });
+  $('next-level').addEventListener('click', () => {
+    if (Object.keys(completed).length === E.LEVELS.length) { renderLevels(); openDialog('levels-dialog'); return; }
+    const next = state.level < E.LEVELS.length - 1 ? state.level + 1 : E.LEVELS.find(l => !completed[l.id]).id;
+    loadLevel(next);
+  });
+  document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  dialogs.forEach(dialog => dialog.addEventListener('close', () => { lastTick = performance.now(); }));
+  window.addEventListener('boopland:languagechange', () => { render(); renderLevels(); winText(); });
+  document.addEventListener('visibilitychange', () => { lastTick = performance.now(); if (document.hidden) save(); });
+  window.addEventListener('pagehide', () => { accountTime(); save(); });
+  window.addEventListener('resize', fitBoard);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitBoard).observe(stage);
+  setInterval(() => {
+    accountTime(); $('time-value').textContent = formatTime(state.elapsedMs);
+    if (++saveTicks % 5 === 0 && !document.hidden) save();
+  }, 1000);
+  render(); save();
+  if (!storageAvailable && !restored) { message = { key: 'saveFailed' }; render(); }
+  if (state.status === 'solved') { recordWin(); showWin(); }
+})();

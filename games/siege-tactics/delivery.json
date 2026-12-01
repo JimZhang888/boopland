@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "siege-tactics",
+  "tests": {
+    "command": "node --test games/siege-tactics/engine.test.js",
+    "passed": 48,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

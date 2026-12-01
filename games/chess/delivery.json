@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "chess",
+  "tests": {
+    "command": "node --test games/chess/engine.test.js games/chess/browser.test.js",
+    "passed": 43,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

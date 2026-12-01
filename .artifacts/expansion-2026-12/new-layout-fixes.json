@@ -1,0 +1,5798 @@
+{
+  "startedAt": "2026-12-01T13:48:27.460Z",
+  "browser": "Headless Chrome via Playwright",
+  "languages": [
+    "zh-CN",
+    "de"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 568,
+      "height": 320
+    },
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "before": [
+    {
+      "slug": "chess",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "close-modal",
+          "text": "×",
+          "top": 118.90625,
+          "bottom": 162.90625,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "取消",
+          "top": 405.09375,
+          "bottom": 449.09375,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "开始对弈",
+          "top": 405.09375,
+          "bottom": 449.09375,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "chess",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "close-modal",
+          "text": "×",
+          "top": 29,
+          "bottom": 73,
+          "ancestors": [
+            {
+              "id": "modal",
+              "overflow": "auto",
+              "scrollHeight": 330,
+              "clientHeight": 290,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "取消",
+          "top": 287.09375,
+          "bottom": 331.09375,
+          "ancestors": [
+            {
+              "id": "modal",
+              "overflow": "auto",
+              "scrollHeight": 330,
+              "clientHeight": 290,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "开始对弈",
+          "top": 287.09375,
+          "bottom": 331.09375,
+          "ancestors": [
+            {
+              "id": "modal",
+              "overflow": "auto",
+              "scrollHeight": 330,
+              "clientHeight": 290,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "chess",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "close-modal",
+          "text": "×",
+          "top": 107.359375,
+          "bottom": 151.359375,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "Abbrechen",
+          "top": 416.640625,
+          "bottom": 460.640625,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "Spielen",
+          "top": 416.640625,
+          "bottom": 460.640625,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "chess",
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "close-modal",
+          "text": "×",
+          "top": 29,
+          "bottom": 73,
+          "ancestors": [
+            {
+              "id": "modal",
+              "overflow": "auto",
+              "scrollHeight": 353,
+              "clientHeight": 290,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Abbrechen",
+          "top": 310.1875,
+          "bottom": 354.1875,
+          "ancestors": [
+            {
+              "id": "modal",
+              "overflow": "auto",
+              "scrollHeight": 353,
+              "clientHeight": 290,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Spielen",
+          "top": 310.1875,
+          "bottom": 354.1875,
+          "ancestors": [
+            {
+              "id": "modal",
+              "overflow": "auto",
+              "scrollHeight": 353,
+              "clientHeight": 290,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mancala",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "×",
+          "top": 40,
+          "bottom": 84,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 585,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "开始播种",
+          "top": 475.484375,
+          "bottom": 519.484375,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 585,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "menu-help",
+          "text": "玩法",
+          "top": 535.484375,
+          "bottom": 579.484375,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 585,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "返回大厅",
+          "top": 542.78125,
+          "bottom": 572.171875,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 585,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mancala",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "×",
+          "top": 27,
+          "bottom": 71,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "开始播种",
+          "top": 398.953125,
+          "bottom": 442.953125,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "menu-help",
+          "text": "玩法",
+          "top": 458.953125,
+          "bottom": 502.953125,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "返回大厅",
+          "top": 466.25,
+          "bottom": 495.640625,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mancala",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "×",
+          "top": 40,
+          "bottom": 84,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 666,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "Aussaat beginnen",
+          "top": 556.0625,
+          "bottom": 600.0625,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 666,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "menu-help",
+          "text": "Spielregeln",
+          "top": 616.0625,
+          "bottom": 660.0625,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 666,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Zurück zur Spielewelt",
+          "top": 623.359375,
+          "bottom": 652.75,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 666,
+              "clientHeight": 534,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mancala",
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "×",
+          "top": 27,
+          "bottom": 71,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "Aussaat beginnen",
+          "top": 398.953125,
+          "bottom": 442.953125,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "menu-help",
+          "text": "Spielregeln",
+          "top": 458.953125,
+          "bottom": 502.953125,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Zurück zur Spielewelt",
+          "top": 466.25,
+          "bottom": 495.640625,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 508,
+              "clientHeight": 298,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "dialog-close",
+          "text": "×",
+          "top": 41,
+          "bottom": 85,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 872,
+              "clientHeight": 526,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "进入林间",
+          "top": 829.296875,
+          "bottom": 873.296875,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 872,
+              "clientHeight": 526,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "dialog-close",
+          "text": "×",
+          "top": 41,
+          "bottom": 85,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 665,
+              "clientHeight": 278,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "进入林间",
+          "top": 621.9375,
+          "bottom": 665.9375,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 665,
+              "clientHeight": 278,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "dialog-close",
+          "text": "×",
+          "top": 41,
+          "bottom": 85,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 1151,
+              "clientHeight": 526,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "In den Wald",
+          "top": 1108.046875,
+          "bottom": 1152.046875,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 1151,
+              "clientHeight": 526,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "dialog-close",
+          "text": "×",
+          "top": 41,
+          "bottom": 85,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 733,
+              "clientHeight": 278,
+              "scrollTop": 0
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "In den Wald",
+          "top": 689.921875,
+          "bottom": 733.921875,
+          "ancestors": [
+            {
+              "id": "notebook-dialog",
+              "overflow": "auto",
+              "scrollHeight": 733,
+              "clientHeight": 278,
+              "scrollTop": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "chess",
+      "lang": "zh-CN",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 206.453125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 697,
+              "y": 469.546875,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 765,
+              "y": 469.546875,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 118.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 118,
+              "y": 405.09375,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 186,
+              "y": 405.09375,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 349,
+              "y": 247,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 417,
+              "y": 247,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 206.453125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 697,
+              "y": 469.546875,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 765,
+              "y": 469.546875,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\n返回大厅",
+              "x": 92,
+              "y": 10,
+              "width": 74.8125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 1144,
+              "y": 10,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "new",
+              "text": "新棋会",
+              "x": 177.390625,
+              "y": 666,
+              "width": 76,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resign",
+              "text": "认输",
+              "x": 261.390625,
+              "y": 666,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "new match",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 206.453125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 697,
+              "y": 469.546875,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 765,
+              "y": 469.546875,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "new match short landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 349,
+              "y": 247,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 417,
+              "y": 247,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "继续对弈",
+              "x": 417,
+              "y": 247,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\n返回大厅",
+              "x": 10,
+              "y": 7,
+              "width": 74.8125,
+              "height": 36,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "chess",
+      "lang": "zh-CN",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 118.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 118,
+              "y": 405.09375,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 186,
+              "y": 405.09375,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 206.453125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 697,
+              "y": 469.546875,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 765,
+              "y": 469.546875,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 349,
+              "y": 247,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 417,
+              "y": 247,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 118.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 118,
+              "y": 405.09375,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 186,
+              "y": 405.09375,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\n返回大厅",
+              "x": 12,
+              "y": 6,
+              "width": 66.8125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 264,
+              "y": 6,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "new",
+              "text": "新棋会",
+              "x": 112.65625,
+              "y": 499,
+              "width": 94.671875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resign",
+              "text": "认输",
+              "x": 213.328125,
+              "y": 499,
+              "width": 94.671875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "new match",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 118.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 118,
+              "y": 405.09375,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 186,
+              "y": 405.09375,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "new match short landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 349,
+              "y": 247,
+              "width": 60,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始对弈",
+              "x": 417,
+              "y": 247,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "继续对弈",
+              "x": 417,
+              "y": 247,
+              "width": 92,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\n返回大厅",
+              "x": 10,
+              "y": 7,
+              "width": 74.8125,
+              "height": 36,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "chess",
+      "lang": "de",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 194.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 664.609375,
+              "y": 481.09375,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 777.546875,
+              "y": 481.09375,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 107.359375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 85.609375,
+              "y": 416.640625,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 198.546875,
+              "y": 416.640625,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 316.609375,
+              "y": 247,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 429.546875,
+              "y": 247,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 194.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 664.609375,
+              "y": 481.09375,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 777.546875,
+              "y": 481.09375,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 92,
+              "y": 10,
+              "width": 145,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 1144,
+              "y": 10,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "new",
+              "text": "Neues Match",
+              "x": 193.53125,
+              "y": 666,
+              "width": 121.3125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resign",
+              "text": "Aufgeben",
+              "x": 322.84375,
+              "y": 666,
+              "width": 97,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "new match",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 194.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 664.609375,
+              "y": 481.09375,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 777.546875,
+              "y": 481.09375,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "new match short landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 316.609375,
+              "y": 247,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 429.546875,
+              "y": 247,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Weiterspielen",
+              "x": 385.34375,
+              "y": 247,
+              "width": 123.65625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 10,
+              "y": 7,
+              "width": 145,
+              "height": 36,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "chess",
+      "lang": "de",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 107.359375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 85.609375,
+              "y": 416.640625,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 198.546875,
+              "y": 416.640625,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 813,
+              "y": 194.90625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 664.609375,
+              "y": 481.09375,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 777.546875,
+              "y": 481.09375,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 316.609375,
+              "y": 247,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 429.546875,
+              "y": 247,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 107.359375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 85.609375,
+              "y": 416.640625,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 198.546875,
+              "y": 416.640625,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 12,
+              "y": 6,
+              "width": 126.203125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 264,
+              "y": 6,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "new",
+              "text": "Neues Match",
+              "x": 112.65625,
+              "y": 499,
+              "width": 94.671875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resign",
+              "text": "Aufgeben",
+              "x": 213.328125,
+              "y": 499,
+              "width": 94.671875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "new match",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 234,
+              "y": 107.359375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 85.609375,
+              "y": 416.640625,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 198.546875,
+              "y": 416.640625,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "new match short landscape",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 316.609375,
+              "y": 247,
+              "width": 104.9375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Spielen",
+              "x": 429.546875,
+              "y": 247,
+              "width": 79.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "close-modal",
+              "text": "×",
+              "x": 465,
+              "y": 29,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Weiterspielen",
+              "x": 385.34375,
+              "y": 247,
+              "width": 123.65625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 10,
+              "y": 7,
+              "width": 145,
+              "height": 36,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "mancala",
+      "lang": "zh-CN",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 404,
+              "y": 500.96875,
+              "width": 472,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 404,
+              "y": 560.96875,
+              "width": 402,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 816,
+              "y": 568.265625,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 42,
+              "y": 424,
+              "width": 236,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 42,
+              "y": 484,
+              "width": 166,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 218,
+              "y": 491.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 41,
+              "y": 189,
+              "width": 486,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 41,
+              "y": 249,
+              "width": 416,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 404,
+              "y": 500.96875,
+              "width": 472,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 404,
+              "y": 560.96875,
+              "width": 402,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 816,
+              "y": 568.265625,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "返回大厅",
+              "x": 16,
+              "y": 10,
+              "width": 82,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 1167,
+              "y": 10,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 1220,
+              "y": 10,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "提示",
+              "x": 114,
+              "y": 666,
+              "width": 90,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "progress menu",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续比赛",
+              "x": 404,
+              "y": 500.96875,
+              "width": 231,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "新比赛",
+              "x": 645,
+              "y": 500.96875,
+              "width": 231,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "重开本局",
+              "x": 404,
+              "y": 560.96875,
+              "width": 196,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 610,
+              "y": 560.96875,
+              "width": 196,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 816,
+              "y": 568.265625,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "progress menu short landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续比赛",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "新比赛",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "重开本局",
+              "x": 41,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 254,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "cancel",
+              "text": "取消",
+              "x": 41,
+              "y": 187.8125,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "confirm",
+              "text": "确定",
+              "x": 289,
+              "y": 187.8125,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续比赛",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "新比赛",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "重开本局",
+              "x": 41,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 254,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary close-dialog",
+              "text": "关闭",
+              "x": 41,
+              "y": 249,
+              "width": 416,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "返回大厅",
+              "x": 10,
+              "y": 6,
+              "width": 64,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "mancala",
+      "lang": "zh-CN",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 42,
+              "y": 424,
+              "width": 236,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 42,
+              "y": 484,
+              "width": 166,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 218,
+              "y": 491.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 404,
+              "y": 500.96875,
+              "width": 472,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 404,
+              "y": 560.96875,
+              "width": 402,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 816,
+              "y": 568.265625,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 41,
+              "y": 189,
+              "width": 486,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 41,
+              "y": 249,
+              "width": 416,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始播种",
+              "x": 42,
+              "y": 424,
+              "width": 236,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 42,
+              "y": 484,
+              "width": 166,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 218,
+              "y": 491.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "返回大厅",
+              "x": 8,
+              "y": 6,
+              "width": 62,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 218,
+              "y": 6,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 268,
+              "y": 6,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "提示",
+              "x": 81,
+              "y": 518,
+              "width": 65,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "progress menu",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续比赛",
+              "x": 42,
+              "y": 424,
+              "width": 113,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "新比赛",
+              "x": 165,
+              "y": 424,
+              "width": 113,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "重开本局",
+              "x": 42,
+              "y": 484,
+              "width": 78,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 130,
+              "y": 484,
+              "width": 78,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 218,
+              "y": 491.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "progress menu short landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续比赛",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "新比赛",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "重开本局",
+              "x": 41,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 254,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "cancel",
+              "text": "取消",
+              "x": 41,
+              "y": 187.8125,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "confirm",
+              "text": "确定",
+              "x": 289,
+              "y": 187.8125,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续比赛",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "新比赛",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "重开本局",
+              "x": 41,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 254,
+              "y": 249,
+              "width": 203,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary close-dialog",
+              "text": "关闭",
+              "x": 41,
+              "y": 249,
+              "width": 416,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 467,
+              "y": 256.296875,
+              "width": 60,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "返回大厅",
+              "x": 10,
+              "y": 6,
+              "width": 64,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "mancala",
+      "lang": "de",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 404,
+              "y": 500.96875,
+              "width": 472,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 404,
+              "y": 560.96875,
+              "width": 337.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 751.21875,
+              "y": 568.265625,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 42,
+              "y": 424,
+              "width": 236,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 42,
+              "y": 484,
+              "width": 101.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 153.21875,
+              "y": 491.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 41,
+              "y": 189,
+              "width": 486,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 41,
+              "y": 249,
+              "width": 351.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 404,
+              "y": 500.96875,
+              "width": 472,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 404,
+              "y": 560.96875,
+              "width": 337.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 751.21875,
+              "y": 568.265625,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "Zurück zur Spielewelt",
+              "x": 16,
+              "y": 10,
+              "width": 152.1875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 1167,
+              "y": 10,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 1220,
+              "y": 10,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "Tipp",
+              "x": 114,
+              "y": 666,
+              "width": 90,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "progress menu",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Fortsetzen",
+              "x": 404,
+              "y": 500.96875,
+              "width": 231,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Partie",
+              "x": 645,
+              "y": 500.96875,
+              "width": 231,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "Runde neu starten",
+              "x": 404,
+              "y": 560.96875,
+              "width": 163.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 577.609375,
+              "y": 560.96875,
+              "width": 163.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 751.21875,
+              "y": 568.265625,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "progress menu short landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Fortsetzen",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Partie",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "Runde neu starten",
+              "x": 41,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 221.609375,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "cancel",
+              "text": "Abbrechen",
+              "x": 41,
+              "y": 199.4375,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "confirm",
+              "text": "Bestätigen",
+              "x": 289,
+              "y": 199.4375,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Fortsetzen",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Partie",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "Runde neu starten",
+              "x": 41,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 221.609375,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary close-dialog",
+              "text": "Schließen",
+              "x": 41,
+              "y": 249,
+              "width": 351.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "Zurück zur Spielewelt",
+              "x": 10,
+              "y": 6,
+              "width": 123.390625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "mancala",
+      "lang": "de",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 42,
+              "y": 424,
+              "width": 236,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 42,
+              "y": 484,
+              "width": 101.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 153.21875,
+              "y": 491.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 832,
+              "y": 115.015625,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 404,
+              "y": 500.96875,
+              "width": 472,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 404,
+              "y": 560.96875,
+              "width": 337.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 751.21875,
+              "y": 568.265625,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 41,
+              "y": 189,
+              "width": 486,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 41,
+              "y": 249,
+              "width": 351.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Aussaat beginnen",
+              "x": 42,
+              "y": 424,
+              "width": 236,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 42,
+              "y": 484,
+              "width": 101.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 153.21875,
+              "y": 491.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "Zurück zur Spielewelt",
+              "x": 8,
+              "y": 6,
+              "width": 100.3125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 218,
+              "y": 6,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 268,
+              "y": 6,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "Tipp",
+              "x": 81.140625,
+              "y": 518,
+              "width": 65,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "progress menu",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 234,
+              "y": 40,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Fortsetzen",
+              "x": 42,
+              "y": 375.828125,
+              "width": 113,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Partie",
+              "x": 165,
+              "y": 375.828125,
+              "width": 113,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "Runde neu starten",
+              "x": 42,
+              "y": 435.828125,
+              "width": 113,
+              "height": 52.78125,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 165,
+              "y": 440.21875,
+              "width": 113,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 42,
+              "y": 498.609375,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "progress menu short landscape",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Fortsetzen",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Partie",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "Runde neu starten",
+              "x": 41,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 221.609375,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "cancel",
+              "text": "Abbrechen",
+              "x": 41,
+              "y": 199.4375,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "confirm",
+              "text": "Bestätigen",
+              "x": 289,
+              "y": 199.4375,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Fortsetzen",
+              "x": 41,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Partie",
+              "x": 289,
+              "y": 189,
+              "width": 238,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-round",
+              "text": "Runde neu starten",
+              "x": 41,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu-help",
+              "text": "Spielregeln",
+              "x": 221.609375,
+              "y": 249,
+              "width": 170.609375,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "icon-button close-dialog",
+              "text": "×",
+              "x": 483,
+              "y": 27,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary close-dialog",
+              "text": "Schließen",
+              "x": 41,
+              "y": 249,
+              "width": 351.21875,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 402.21875,
+              "y": 256.296875,
+              "width": 124.78125,
+              "height": 29.390625,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "Zurück zur Spielewelt",
+              "x": 10,
+              "y": 6,
+              "width": 123.390625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "zh-CN",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 41.53125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 390,
+              "y": 634.46875,
+              "width": 500,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 37,
+              "y": 483,
+              "width": 246,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 41.53125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 390,
+              "y": 634.46875,
+              "width": 500,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "返回大厅",
+              "x": 16,
+              "y": 18,
+              "width": 77.265625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "rules-button",
+              "text": "玩法",
+              "x": 1216,
+              "y": 18,
+              "width": 48,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint-button",
+              "text": "✧\n提示",
+              "x": 1124.5,
+              "y": 461,
+              "width": 123.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-button",
+              "text": "↻\n重开",
+              "x": 1124.5,
+              "y": 512,
+              "width": 123.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 283.09375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "继续这一局",
+              "x": 390,
+              "y": 392.890625,
+              "width": 245,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "重新开始",
+              "x": 645,
+              "y": 392.890625,
+              "width": 245,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "restart short landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 83.09375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "继续这一局",
+              "x": 37,
+              "y": 192.890625,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "重新开始",
+              "x": 289,
+              "y": 192.890625,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "关闭",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "返回大厅",
+              "x": 12,
+              "y": 9,
+              "width": 69.265625,
+              "height": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "zh-CN",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 37,
+              "y": 483,
+              "width": 246,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 41.53125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 390,
+              "y": 634.46875,
+              "width": 500,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "进入林间",
+              "x": 37,
+              "y": 483,
+              "width": 246,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "返回大厅",
+              "x": 10,
+              "y": 7,
+              "width": 65.265625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "rules-button",
+              "text": "玩法",
+              "x": 274,
+              "y": 7,
+              "width": 36,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint-button",
+              "text": "✧\n提示",
+              "x": 90.5,
+              "y": 502,
+              "width": 67.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-button",
+              "text": "↻\n重开",
+              "x": 233.5,
+              "y": 502,
+              "width": 67.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 195.203125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "继续这一局",
+              "x": 37,
+              "y": 328.796875,
+              "width": 118,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "重新开始",
+              "x": 165,
+              "y": 328.796875,
+              "width": 118,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "restart short landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 83.09375,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "继续这一局",
+              "x": 37,
+              "y": 192.890625,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "重新开始",
+              "x": 289,
+              "y": 192.890625,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "关闭",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "返回大厅",
+              "x": 12,
+              "y": 9,
+              "width": 69.265625,
+              "height": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "de",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 390,
+              "y": 635,
+              "width": 500,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 37,
+              "y": 483,
+              "width": 246,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 390,
+              "y": 635,
+              "width": 500,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "Zurück zur Spielewelt",
+              "x": 16,
+              "y": 18,
+              "width": 147.453125,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "rules-button",
+              "text": "Regeln",
+              "x": 1202.84375,
+              "y": 18,
+              "width": 61.15625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint-button",
+              "text": "✧\nTipp",
+              "x": 1124.5,
+              "y": 462.9375,
+              "width": 123.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-button",
+              "text": "↻\nNeustart",
+              "x": 1124.5,
+              "y": 513.9375,
+              "width": 123.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 271.203125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Weiterspielen",
+              "x": 390,
+              "y": 404.796875,
+              "width": 245,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Neu beginnen",
+              "x": 645,
+              "y": 404.796875,
+              "width": 245,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "restart short landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 71.203125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Weiterspielen",
+              "x": 37,
+              "y": 204.796875,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Neu beginnen",
+              "x": 289,
+              "y": 204.796875,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Schließen",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "Zurück zur Spielewelt",
+              "x": 12,
+              "y": 9,
+              "width": 128.65625,
+              "height": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    {
+      "slug": "tent-camp",
+      "lang": "de",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 37,
+              "y": 483,
+              "width": 246,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 846,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 390,
+              "y": 635,
+              "width": 500,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "In den Wald",
+              "x": 37,
+              "y": 483,
+              "width": 246,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "Zurück zur Spielewelt",
+              "x": 10,
+              "y": 7,
+              "width": 99,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "rules-button",
+              "text": "Regeln",
+              "x": 262.859375,
+              "y": 7,
+              "width": 47.140625,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint-button",
+              "text": "✧\nTipp",
+              "x": 90.5,
+              "y": 502,
+              "width": 67.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart-button",
+              "text": "↻\nNeustart",
+              "x": 233.5,
+              "y": 502,
+              "width": 67.5,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "restart confirm",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 239,
+              "y": 183.296875,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Weiterspielen",
+              "x": 37,
+              "y": 348.578125,
+              "width": 118,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Neu beginnen",
+              "x": 165,
+              "y": 348.578125,
+              "width": 118,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "restart short landscape",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 71.203125,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Weiterspielen",
+              "x": 37,
+              "y": 204.796875,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Neu beginnen",
+              "x": 289,
+              "y": 204.796875,
+              "width": 242,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "rules action",
+          "controls": [
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 41,
+              "width": 44,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Schließen",
+              "x": 37,
+              "y": 235,
+              "width": 494,
+              "height": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "Zurück zur Spielewelt",
+              "x": 12,
+              "y": 9,
+              "width": 128.65625,
+              "height": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby return preserves language"
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "fixes": [
+    {
+      "slug": "chess",
+      "change": "Wrap dynamic dialog notes/settings in a scrollable body; preserve the fixed header and primary/cancel row inside the existing modal-content selector.",
+      "files": [
+        "games/chess/game.js",
+        "games/chess/style.css"
+      ]
+    },
+    {
+      "slug": "mancala",
+      "change": "Wrap menu, rules and result notes in independently scrollable bodies; keep title/close and action/lobby rows visible.",
+      "files": [
+        "games/mancala/index.html",
+        "games/mancala/style.css"
+      ]
+    },
+    {
+      "slug": "tent-camp",
+      "change": "Wrap dynamic instructions/results/level choices in a scrollable body; preserve fixed title/close and begin/cancel/next row. Update two existing browser assertions to use the new scroll container.",
+      "files": [
+        "games/tent-camp/app.js",
+        "games/tent-camp/style.css",
+        "games/tent-camp/browser-test.cjs"
+      ]
+    }
+  ],
+  "limitations": [
+    "Mouse/touch emulation in Chrome, not physical-device testing.",
+    "First visit, rotation and core modal workflows are verified here; engine and full gameplay regressions are recorded separately."
+  ],
+  "finishedAt": "2026-12-01T13:48:42.365Z",
+  "summary": {
+    "passed": 12,
+    "failed": 0,
+    "phaseChecks": 128,
+    "firstVisitViewportChecks": 48
+  },
+  "regressionEvidence": {
+    "recordedAt": "2026-12-01T13:49:51.068Z",
+    "rules": {
+      "command": "node --test --test-concurrency=2 games/chess/engine.test.js games/mancala/engine.test.cjs games/tent-camp/engine.test.cjs",
+      "passed": 99,
+      "failed": 0
+    },
+    "browsers": [
+      {
+        "slug": "chess",
+        "command": "node --test games/chess/browser.test.js",
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "slug": "mancala",
+        "command": "node games/mancala/browser-check.cjs",
+        "passed": true,
+        "viewportChecks": 72,
+        "report": "games/mancala/qa/browser-results.json"
+      },
+      {
+        "slug": "tent-camp",
+        "command": "node games/tent-camp/browser-test.cjs",
+        "passed": 16,
+        "failed": 0,
+        "viewportLanguageCombinations": 72,
+        "report": "games/tent-camp/verification/browser-results.json"
+      }
+    ],
+    "testAdjustments": [
+      "games/tent-camp/browser-test.cjs: two assertions now address #dialog-content .dialog-scroll instead of scrolling the whole dialog. No chess or mancala test selectors required changes."
+    ],
+    "engineChanged": false,
+    "translationsChanged": false,
+    "publicFilesChanged": false
+  },
+  "screenshots": [
+    "chess-first-visit-after.png",
+    "mancala-first-visit-after.png",
+    "tent-camp-first-visit-after.png"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "灯影方格",
+  "description": "把纸灯放进方格，照亮每一片夜色。24 道原创灯光谜题，慢慢推敲，随时续玩。",
+  "path": "./games/akari-lanterns/index.html",
+  "category": "益智",
+  "color": "#eee1b8",
+  "locales": {
+    "en": {
+      "title": "Lantern Squares",
+      "description": "Place paper lanterns and light every square. Explore 24 original light puzzles, with notes, hints and saved progress."
+    },
+    "ja": {
+      "title": "灯りのマス目",
+      "description": "紙の灯りを置いて、すべての白マスを照らそう。全24問のオリジナルパズル。メモとヒントを使って、いつでも続きから。"
+    },
+    "ko": {
+      "title": "등불 격자",
+      "description": "종이 등불을 놓아 모든 흰 칸을 밝혀요. 24개의 창작 퍼즐을 메모와 힌트로 풀고, 언제든 이어 하세요."
+    },
+    "fr": {
+      "title": "Cases lumineuses",
+      "description": "Posez des lanternes de papier pour éclairer chaque case. 24 grilles originales, avec notes, indices et sauvegarde."
+    },
+    "de": {
+      "title": "Laternenraster",
+      "description": "Setze Papierlaternen und erhelle jedes Feld. 24 eigene Lichträtsel mit Notizen, Tipps und gespeichertem Fortschritt."
+    },
+    "es": {
+      "title": "Cuadrícula de faroles",
+      "description": "Coloca faroles de papel e ilumina cada casilla. 24 puzles originales con notas, pistas y progreso guardado."
+    },
+    "pt-BR": {
+      "title": "Grade de lanternas",
+      "description": "Coloque lanternas de papel e ilumine cada casa. 24 desafios originais com notas, dicas e progresso salvo."
+    }
+  },
+  "cover": "./games/akari-lanterns/cover.svg"
+}

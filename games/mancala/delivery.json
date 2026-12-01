@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "mancala",
+  "tests": {
+    "command": "node --test games/mancala/engine.test.cjs",
+    "passed": 21,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

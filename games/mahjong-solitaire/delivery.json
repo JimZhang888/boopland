@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "mahjong-solitaire",
+  "tests": {
+    "command": "node --test games/mahjong-solitaire/engine.test.js games/mahjong-solitaire/content.test.js",
+    "passed": 27,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

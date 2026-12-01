@@ -1,0 +1,38 @@
+{
+  "title": "梯间寻宝",
+  "description": "攀梯渡杆，挖洞绕开守卫，在二十座纸上遗迹中收齐宝物、登上出口。",
+  "path": "./games/ladder-rescue/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Ladder & Loot",
+      "description": "Climb, cross bars and dig past guards. Gather every treasure and reach the exit in twenty paper ruins."
+    },
+    "ja": {
+      "title": "はしごの宝さがし",
+      "description": "はしごと横棒を渡り、穴で番人をかわそう。二十の紙の遺跡で宝を集めて出口へ。"
+    },
+    "ko": {
+      "title": "사다리 보물찾기",
+      "description": "사다리와 가로봉을 건너고 함정으로 경비병을 피하세요. 스무 곳의 종이 유적에서 보물을 모아 출구로 향해요."
+    },
+    "fr": {
+      "title": "Échelles et trésors",
+      "description": "Grimpez, traversez les barres et piégez les gardes. Rassemblez les trésors de vingt ruines de papier pour atteindre la sortie."
+    },
+    "de": {
+      "title": "Leitern & Schätze",
+      "description": "Klettere, überquere Stangen und grabe Fallen für Wächter. Sammle alle Schätze in zwanzig Papierruinen und erreiche den Ausgang."
+    },
+    "es": {
+      "title": "Escaleras y tesoros",
+      "description": "Sube, cruza barras y cava trampas para esquivar guardias. Recoge todos los tesoros de veinte ruinas de papel y llega a la salida."
+    },
+    "pt-BR": {
+      "title": "Escadas e tesouros",
+      "description": "Suba, atravesse barras e cave armadilhas para evitar guardas. Reúna os tesouros de vinte ruínas de papel e alcance a saída."
+    }
+  },
+  "cover": "./games/ladder-rescue/cover.svg"
+}

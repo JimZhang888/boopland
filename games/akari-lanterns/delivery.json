@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "akari-lanterns",
+  "tests": {
+    "command": "node --test games/akari-lanterns/engine.test.js",
+    "passed": 49,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

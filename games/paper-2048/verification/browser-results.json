@@ -1,0 +1,70 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "languageLayouts": 72,
+  "checks": [
+    "direct file launch initializes and preserves lobby language",
+    "real arrow key merges four equal tiles once and updates score",
+    "undo shortcut restores RNG; repeating the same move reproduces the tile",
+    "invalid arrow key does not spawn or change saved state",
+    "mouse direction buttons perform real moves",
+    "touch swipe performs the requested direction",
+    "reload resumes score, board, RNG and undo",
+    "new game confirmation cancels safely and restart keeps best",
+    "2048 win opens outcome, continue retains board and undo crosses victory",
+    "4096 and 8192 outcomes continue into free play",
+    "a blocked saved board shows game over and can restart",
+    "undo from the loss dialog restores a playable authentic previous turn",
+    "victory on a blocked board proceeds to a functional loss dialog",
+    "all eight languages update title, cells, help and dynamic states without resetting",
+    "large desktop to phone resizing preserves the board without intrinsic-width overflow",
+    "all eight languages fit nine portrait and landscape viewports",
+    "large scores and free-play values remain reachable on small screens",
+    "help remains scrollable with reachable close and lobby links on a short viewport",
+    "malformed storage recovers to a playable board",
+    "storage denial still allows keyboard play, undo and restart",
+    "reduced motion keeps moves immediately playable",
+    "HTTP serving and real lobby navigation preserve language",
+    "game runtime has no uncaught exceptions or missing game resources"
+  ],
+  "errors": []
+}

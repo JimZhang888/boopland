@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "rolling-block",
+  "tests": {
+    "command": "node --test games/rolling-block/tests/engine.test.cjs",
+    "passed": 55,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

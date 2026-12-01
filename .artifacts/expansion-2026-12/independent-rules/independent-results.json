@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-01T13:40:28.231Z",
+  "exitCode": 0,
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-timeout=120000",
+    "--test-reporter=tap",
+    "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\independent-rules\\independent.test.cjs"
+  ],
+  "summary": {
+    "tests": 11,
+    "pass": 11,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "duration_ms": 756.7598
+  },
+  "engineSnapshots": {
+    "chess": {
+      "sha256": "6b293ac08c52550e86b88a549a13d8a6a977cf9616b9c2105b169366072aecda",
+      "source": "games/chess/engine.js"
+    },
+    "xiangqi": {
+      "sha256": "fd97f3e1daa8ccbb44c9ef4e75f1faf950798e7fb3a0f26f699b5e2f43a334a9",
+      "source": "games/xiangqi/engine.js"
+    },
+    "backgammon": {
+      "sha256": "0e67dd39de85e0c440b85088c3b3c66f13b18e1759c9d6f2b71c91e84bda3160",
+      "source": "games/backgammon/engine.js"
+    },
+    "freecell": {
+      "sha256": "d3a0c30f70dbe5afe76fedba9ee36847859ac774cf09ccd5f0d47e37aa34e56a",
+      "source": "games/freecell/engine.js"
+    },
+    "mahjong-solitaire": {
+      "sha256": "32edf468b20dfc60aa992a77bc95a78fd6541980de3f73273d6ca37c6a0ee33d",
+      "source": "games/mahjong-solitaire/engine.js"
+    }
+  },
+  "changedDuringRun": [],
+  "metrics": {
+    "chess": {
+      "positions": 1445,
+      "moveListsCompared": 1445,
+      "legalMovesCompared": 45622,
+      "transitions": 1444,
+      "perftPositions": 7
+    },
+    "xiangqi": {
+      "perftDepth3": 79666,
+      "cannonScreenCases": 24,
+      "mirrorPositions": 150
+    },
+    "backgammon": {
+      "turnSetsCompared": 984,
+      "sequencesCompared": 8904
+    },
+    "freecell": {
+      "singleCardSearches": 40,
+      "searchStates": 319
+    },
+    "mahjong": {
+      "deals": 24,
+      "removedPairs": 1728,
+      "accessChecks": 248832
+    }
+  },
+  "limitations": [
+    "Independent rules only: no UI, touch, browser layout or long-session pacing verification.",
+    "Snapshots identify the exact engine revision tested; rerun after engine changes.",
+    "Passing sampled/exhaustive-small-state tests is not a proof that every possible full game is bug-free."
+  ]
+}

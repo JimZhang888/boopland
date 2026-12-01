@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "asteroid-patrol",
+  "tests": {
+    "command": "node --test games/asteroid-patrol/engine.test.cjs",
+    "passed": 33,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="akari">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="akari.pageTitle">灯影方格 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
+      <h1><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M10 8c0-8 10-8 10 0M8 9h14l3 17-6 5h-8l-6-5Zm-1 3 16-1M6 25l18 1M14 11l-2 16m7-16 1 16M11 33h9"/></svg><span data-i18n="akari.title">灯影方格</span></h1>
+      <button id="help" class="help-button" data-i18n-label="akari.help">?</button>
+    </header>
+    <section class="game-area">
+      <div class="notebook">
+        <div class="levelbar">
+          <button id="levels" class="level-button"><span id="level-label"></span><span aria-hidden="true">⌄</span></button>
+          <div class="time"><span class="time-dot" aria-hidden="true"></span><span id="elapsed">0:00</span></div>
+        </div>
+        <div class="board-space" id="board-space">
+          <div id="board" class="board" role="grid" data-i18n-label="akari.boardLabel"></div>
+        </div>
+        <div class="board-bottom"><span id="light-count"></span><span id="move-count"></span></div>
+      </div>
+      <aside class="side-panel">
+        <div class="chapter-note">
+          <div class="chapter-kicker"><span aria-hidden="true">✧</span><span id="chapter-label"></span></div>
+          <p id="chapter-note"></p>
+          <svg class="lantern-drawing" viewBox="0 0 200 116" aria-hidden="true">
+            <path d="M17 20c44 14 111 14 166-1M62 28v13m76-14v13M50 43h24l8 37-13 10H55L43 81Zm-1 5 27-1m-31 31 36 1M58 45l-3 37m12-36 3 38M56 92h13m-7 1v12M127 42h22l6 29-10 9h-14l-10-10Zm-4 25 31 2m-18-25-3 29m9-30 3 30M132 83h12m-6 1v15M25 53l5-2m-3-4 1 11M173 66l5 2m-2-6-2 11"/>
+            <path class="sketch-second" d="M19 23c43 11 109 13 162-1M52 45l-7 35 12 8h10l13-9-9-34M128 44l-5 25 9 9h12l9-8-6-25"/>
+          </svg>
+        </div>
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+        <div class="mode-switch" role="group" data-i18n-label="akari.modeLabel">
+          <button id="mode-lamp" class="selected" aria-pressed="true"><span class="lamp-mini" aria-hidden="true">✦</span><span data-i18n="akari.lamp">放灯</span></button>
+          <button id="mode-note" aria-pressed="false"><span aria-hidden="true">×</span><span data-i18n="akari.note">笔记</span></button>
+        </div>
+        <div class="actions">
+          <button id="undo" disabled><span aria-hidden="true">↶</span><span data-i18n="akari.undo">撤销</span></button>
+          <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="akari.hint">提示</span></button>
+          <button id="check"><span aria-hidden="true">✓</span><span data-i18n="akari.check">检查</span></button>
+          <button id="restart"><span aria-hidden="true">↺</span><span data-i18n="akari.restart">重开</span></button>
+        </div>
+        <div class="journey-progress"><span id="progress-label"></span><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div></div>
+        <p id="storage-notice" class="storage-notice" hidden data-i18n="akari.storageWarning"></p>
+      </aside>
+    </section>
+    <footer class="page-foot" data-i18n="akari.footnote">一盏灯，一小片安静的夜。</footer>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title" data-i18n="akari.helpTitle">点亮这页夜色</h2><button class="close-icon" data-close data-i18n-label="akari.close">×</button></div>
+    <div class="help-example" aria-hidden="true"><span>✦</span><span>·</span><span>·</span><span class="example-wall">1</span><span>×</span></div>
+    <ol class="rules">
+      <li data-i18n="akari.ruleLight">点击白格放灯，灯光沿横竖方向延伸。</li>
+      <li data-i18n="akari.ruleBlock">黑格挡住灯光；让每一个白格都被照亮。</li>
+      <li data-i18n="akari.ruleNoConflict">两盏灯不能在没有黑格阻挡的同行或同列相见。</li>
+      <li data-i18n="akari.ruleNumber">数字等于上下左右相邻的灯数，斜角不计；0 周围不能放灯。</li>
+      <li data-i18n="akari.ruleNotes">切换笔记标记 ×，笔记不挡光。再次点击清除；鼠标右键也可记笔记。</li>
+    </ol>
+    <p class="keyboard-help" data-i18n="akari.keyboardHelp"></p>
+    <p class="journey-copy" data-i18n="akari.journey"></p>
+    <button class="primary full" data-close data-i18n="akari.close">继续</button>
+  </dialog>
+  <dialog id="levels-dialog" aria-labelledby="levels-title">
+    <div class="dialog-heading"><h2 id="levels-title" data-i18n="akari.levelTitle">二十四盏夜色</h2><button class="close-icon" data-close data-i18n-label="akari.close">×</button></div>
+    <p class="journey-copy" data-i18n="akari.journey"></p>
+    <div id="level-list"></div>
+  </dialog>
+  <dialog id="win-dialog" aria-labelledby="win-title">
+    <div class="win-art" aria-hidden="true">✧<span>✦</span>✧</div>
+    <h2 id="win-title"></h2><p id="win-copy"></p><p id="win-stats" class="win-stats"></p>
+    <div class="dialog-actions"><button id="next" class="primary" data-i18n="akari.next">下一页</button><button id="review" data-i18n="akari.review">看看棋盘</button></div>
+  </dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <h2 id="restart-title" data-i18n="akari.restartTitle">重新点亮这一页？</h2>
+    <p data-i18n="akari.restartBody">清空本关的灯、笔记和用时。已通关记录会保留。</p>
+    <div class="dialog-actions"><button id="confirm-restart" class="primary" data-i18n="akari.restartConfirm">重新开始</button><button data-close data-i18n="akari.cancel">取消</button></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

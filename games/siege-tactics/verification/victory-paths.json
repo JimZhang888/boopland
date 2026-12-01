@@ -1,0 +1,3317 @@
+[
+  {
+    "levelId": 0,
+    "difficulty": "normal",
+    "seed": 1000,
+    "attempt": 0,
+    "round": 3,
+    "reason": "headquarters",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      }
+    ]
+  },
+  {
+    "levelId": 1,
+    "difficulty": "normal",
+    "seed": 1440,
+    "attempt": 1,
+    "round": 7,
+    "reason": "eliminated",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p2"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 5,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "supply",
+        "id": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "supply",
+        "id": "p2"
+      },
+      {
+        "type": "supply",
+        "id": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a2"
+      }
+    ]
+  },
+  {
+    "levelId": 2,
+    "difficulty": "normal",
+    "seed": 1818,
+    "attempt": 0,
+    "round": 4,
+    "reason": "headquarters",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 2,
+        "y": 4
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 7,
+        "y": 6
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a2"
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 6,
+        "y": 6
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p2"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      }
+    ]
+  },
+  {
+    "levelId": 3,
+    "difficulty": "normal",
+    "seed": 2227,
+    "attempt": 0,
+    "round": 3,
+    "reason": "control",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p1"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a1"
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a0"
+      },
+      {
+        "type": "end"
+      }
+    ]
+  },
+  {
+    "levelId": 4,
+    "difficulty": "normal",
+    "seed": 2729,
+    "attempt": 3,
+    "round": 4,
+    "reason": "headquarters",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a1"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 7,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 2,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p3"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 8,
+        "y": 2
+      },
+      {
+        "type": "supply",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      }
+    ]
+  },
+  {
+    "levelId": 5,
+    "difficulty": "normal",
+    "seed": 3045,
+    "attempt": 0,
+    "round": 6,
+    "reason": "headquarters",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 3,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 1
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p2"
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 5,
+        "y": 1
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p3"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 7,
+        "y": 1
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 6,
+        "y": 1
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a3"
+      },
+      {
+        "type": "supply",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 3,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 8,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      }
+    ]
+  },
+  {
+    "levelId": 6,
+    "difficulty": "normal",
+    "seed": 3485,
+    "attempt": 1,
+    "round": 3,
+    "reason": "control",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 5
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a2"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p1"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "end"
+      }
+    ]
+  },
+  {
+    "levelId": 7,
+    "difficulty": "normal",
+    "seed": 3863,
+    "attempt": 0,
+    "round": 10,
+    "reason": "eliminated",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 7,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 5
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a1"
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p1"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "supply",
+        "id": "a2"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "supply",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p3"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a3"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 8,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "supply",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p3"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a3"
+      }
+    ]
+  },
+  {
+    "levelId": 8,
+    "difficulty": "normal",
+    "seed": 4272,
+    "attempt": 0,
+    "round": 4,
+    "reason": "headquarters",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 1
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a4"
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a4"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a4"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a1"
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      }
+    ]
+  },
+  {
+    "levelId": 9,
+    "difficulty": "normal",
+    "seed": 4681,
+    "attempt": 0,
+    "round": 4,
+    "reason": "control",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 7,
+        "y": 6
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 1
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a4"
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 6,
+        "y": 6
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p2"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p3"
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 7,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a2"
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p3"
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p3"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a0"
+      },
+      {
+        "type": "end"
+      }
+    ]
+  },
+  {
+    "levelId": 10,
+    "difficulty": "normal",
+    "seed": 5121,
+    "attempt": 1,
+    "round": 6,
+    "reason": "eliminated",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 2,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 1,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a4"
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a3"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "supply",
+        "id": "p2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p3"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 6,
+        "y": 1
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 5,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "p1",
+        "target": "a4"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 6,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p1"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a2"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "a1"
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 1,
+        "y": 4
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 5,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p0"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      }
+    ]
+  },
+  {
+    "levelId": 11,
+    "difficulty": "normal",
+    "seed": 5499,
+    "attempt": 0,
+    "round": 11,
+    "reason": "eliminated",
+    "actions": [
+      {
+        "type": "move",
+        "id": "p2",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p5",
+        "x": 3,
+        "y": 6
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 1,
+        "y": 1
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 1,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p2"
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "p5"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a1",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a5",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 7,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "a1",
+        "target": "p2"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 7,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "a4"
+      },
+      {
+        "type": "wait",
+        "id": "a5"
+      },
+      {
+        "type": "wait",
+        "id": "a0"
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p2",
+        "target": "a1"
+      },
+      {
+        "type": "move",
+        "id": "p1",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "capture",
+        "id": "p1"
+      },
+      {
+        "type": "move",
+        "id": "p5",
+        "x": 3,
+        "y": 5
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 2,
+        "y": 1
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 3,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 2,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p3"
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "wait",
+        "id": "p0"
+      },
+      {
+        "type": "wait",
+        "id": "p5"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p2"
+      },
+      {
+        "type": "attack",
+        "id": "a5",
+        "target": "p2"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p1"
+      },
+      {
+        "type": "move",
+        "id": "a3",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "move",
+        "id": "a0",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a0",
+        "target": "p1"
+      },
+      {
+        "type": "wait",
+        "id": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a0"
+      },
+      {
+        "type": "attack",
+        "id": "p5",
+        "target": "a0"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 3,
+        "y": 2
+      },
+      {
+        "type": "attack",
+        "id": "p0",
+        "target": "a3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a3",
+        "target": "p0"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 4,
+        "y": 5
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p5"
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 6,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "a5",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "type": "wait",
+        "id": "a5"
+      },
+      {
+        "type": "wait",
+        "id": "a4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a3"
+      },
+      {
+        "type": "attack",
+        "id": "p5",
+        "target": "a3"
+      },
+      {
+        "type": "move",
+        "id": "p0",
+        "x": 4,
+        "y": 2
+      },
+      {
+        "type": "capture",
+        "id": "p0"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 3,
+        "y": 1
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a5"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p0"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p5"
+      },
+      {
+        "type": "attack",
+        "id": "a5",
+        "target": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a5"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a5"
+      },
+      {
+        "type": "move",
+        "id": "p5",
+        "x": 3,
+        "y": 4
+      },
+      {
+        "type": "supply",
+        "id": "p5"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p5"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 7,
+        "y": 6
+      },
+      {
+        "type": "wait",
+        "id": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 4,
+        "y": 1
+      },
+      {
+        "type": "supply",
+        "id": "p4"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "attack",
+        "id": "p5",
+        "target": "a4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a4",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "type": "supply",
+        "id": "a4"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "type": "supply",
+        "id": "a2"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 4,
+        "y": 4
+      },
+      {
+        "type": "supply",
+        "id": "p3"
+      },
+      {
+        "type": "supply",
+        "id": "p5"
+      },
+      {
+        "type": "move",
+        "id": "p4",
+        "x": 4,
+        "y": 3
+      },
+      {
+        "type": "wait",
+        "id": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "a2",
+        "x": 5,
+        "y": 3
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p4"
+      },
+      {
+        "type": "attack",
+        "id": "a2",
+        "target": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p5",
+        "target": "a2"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 5,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a2"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p3"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "move",
+        "id": "p3",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a4"
+      },
+      {
+        "type": "supply",
+        "id": "p5"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "supply",
+        "id": "p4"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "supply",
+        "id": "p5"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "a4",
+        "target": "p4"
+      },
+      {
+        "type": "end"
+      },
+      {
+        "type": "attack",
+        "id": "p3",
+        "target": "a4"
+      },
+      {
+        "type": "attack",
+        "id": "p4",
+        "target": "a4"
+      }
+    ]
+  }
+]

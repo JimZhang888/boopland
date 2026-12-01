@@ -1,0 +1,38 @@
+{
+  "title": "口袋停车场",
+  "description": "沿车身方向挪动车辆，解开 30 个停车场，给目标小车让出一条路。",
+  "category": "解谜",
+  "path": "./games/pocket-traffic/index.html",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Pocket Traffic",
+      "description": "Slide cars along their lanes and clear a path to the exit in 30 parking puzzles."
+    },
+    "ja": {
+      "title": "ポケット駐車場",
+      "description": "車を前後に動かして出口までの道を開こう。30の駐車場パズルに挑戦。"
+    },
+    "ko": {
+      "title": "포켓 주차장",
+      "description": "차량을 길이 방향으로 움직여 출구를 열어 보세요. 30개의 주차 퍼즐이 기다려요."
+    },
+    "fr": {
+      "title": "Parking de poche",
+      "description": "Faites glisser les voitures pour dégager la sortie dans 30 petits parkings à résoudre."
+    },
+    "de": {
+      "title": "Taschenparkplatz",
+      "description": "Verschiebe die Autos in ihrer Fahrtrichtung und mache in 30 Parkrätseln den Weg frei."
+    },
+    "es": {
+      "title": "Aparcamiento de bolsillo",
+      "description": "Desliza los coches en su dirección y despeja la salida en 30 rompecabezas de aparcamiento."
+    },
+    "pt-BR": {
+      "title": "Estacionamento de bolso",
+      "description": "Deslize os carros no sentido do comprimento e libere a saída em 30 quebra-cabeças."
+    }
+  },
+  "cover": "./games/pocket-traffic/cover.svg"
+}

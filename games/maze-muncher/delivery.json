@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "slug": "maze-muncher",
+  "tests": {
+    "command": "node --test games/maze-muncher/engine.test.cjs",
+    "passed": 22,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": [
+    "验证范围限制：未进行真实 iOS/Android 设备、Safari/Firefox 或屏幕阅读器人工测试。",
+    "15–35 分钟为设计目标；独立无敌人收集求解为 13.67 分钟模拟时间，真人完整通关时长未实测。"
+  ]
+}

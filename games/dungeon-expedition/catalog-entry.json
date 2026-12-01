@@ -1,0 +1,38 @@
+{
+  "title": "纸城地牢",
+  "description": "提灯深入十五层纸城，在预告攻击间闪避，用装备、药剂与营火战胜折纸之王。",
+  "path": "./games/dungeon-expedition/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Paper City Dungeon",
+      "description": "Explore fifteen paper floors, read enemy attacks, and use gear, potions and campfires to defeat the Origami King."
+    },
+    "ja": {
+      "title": "紙の街の迷宮",
+      "description": "十五階の紙の街を探索。攻撃の予告を読み、装備と薬と焚き火で折り紙の王に挑もう。"
+    },
+    "ko": {
+      "title": "종이 도시 던전",
+      "description": "15층 종이 도시를 탐험하고 공격 예고를 읽어 장비, 물약, 모닥불로 종이접기 왕을 물리치세요."
+    },
+    "fr": {
+      "title": "Le Donjon de papier",
+      "description": "Explorez quinze étages, anticipez les attaques et utilisez armes, potions et feux de camp pour vaincre le Roi Origami."
+    },
+    "de": {
+      "title": "Papierstadt-Verlies",
+      "description": "Erkunde fünfzehn Papierebenen, erkenne Angriffe und besiege den Origami-König mit Ausrüstung, Tränken und Lagerfeuern."
+    },
+    "es": {
+      "title": "Mazmorra de papel",
+      "description": "Explora quince pisos, anticipa ataques y usa equipo, pociones y hogueras para vencer al Rey Origami."
+    },
+    "pt-BR": {
+      "title": "Masmorra de papel",
+      "description": "Explore quinze andares, antecipe ataques e use equipamentos, poções e fogueiras para derrotar o Rei Origami."
+    }
+  },
+  "cover": "./games/dungeon-expedition/cover.svg"
+}

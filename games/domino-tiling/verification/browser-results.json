@@ -1,0 +1,78 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "checks": 15,
+  "failed": 0,
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "cellWidth": 47,
+      "cellHeight": 46.9
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "cellWidth": 53.3,
+      "cellHeight": 53.2
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "cellWidth": 58.3,
+      "cellHeight": 58.2
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "cellWidth": 46.7,
+      "cellHeight": 46.5
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "cellWidth": 61.1,
+      "cellHeight": 61
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "cellWidth": 78,
+      "cellHeight": 77.9
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "cellWidth": 87.3,
+      "cellHeight": 87.2
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "cellWidth": 87.3,
+      "cellHeight": 87.2
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "cellWidth": 87.3,
+      "cellHeight": 87.2
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "screenshots": [
+    "320x568-zh.png",
+    "568x320-zh.png",
+    "1280x720-zh.png",
+    "320x568-de.png"
+  ],
+  "consoleErrors": []
+}

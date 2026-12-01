@@ -1,0 +1,17 @@
+{
+  "title": "袖珍文明",
+  "description": "在纸上岛屿探索、建城与研发，80 回合竞逐星图或五城联盟。",
+  "path": "./games/pocket-civilization/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/pocket-civilization/cover.svg",
+  "locales": {
+    "en": { "title": "Pocket Civilization", "description": "Explore, settle and research on a paper island. Complete a Star Atlas or a five-city union in 80 turns." },
+    "ja": { "title": "ポケット文明", "description": "紙の島を探索し、都市と技術を育てよう。80ターン以内に星図計画か五都市連盟を完成。" },
+    "ko": { "title": "주머니 문명", "description": "종이 섬에서 탐험하고 도시와 기술을 키우세요. 80턴 안에 별 지도나 5개 도시 연합을 완성하세요." },
+    "fr": { "title": "Civilisation de poche", "description": "Explorez une île de papier, fondez des villes et visez l’Atlas stellaire ou une union de cinq villes en 80 tours." },
+    "de": { "title": "Taschenzivilisation", "description": "Erkunde eine Papierinsel, gründe Städte und vollende in 80 Zügen einen Sternenatlas oder einen Fünfstädtebund." },
+    "es": { "title": "Civilización de bolsillo", "description": "Explora una isla de papel, funda ciudades y logra un Atlas estelar o una unión de cinco ciudades en 80 turnos." },
+    "pt-BR": { "title": "Civilização de bolso", "description": "Explore uma ilha de papel, funde cidades e conclua um Atlas estelar ou uma união de cinco cidades em 80 turnos." }
+  }
+}

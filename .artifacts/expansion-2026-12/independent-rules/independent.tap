@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: International chess matches independent python-chess move lists, attacks, and transitions
+ok 1 - International chess matches independent python-chess move lists, attacks, and transitions
+  ---
+  duration_ms: 111.3525
+  type: 'test'
+  ...
+# Subtest: Independent three-ply chess fixtures cover promotions, castling and horizontal en-passant pin
+ok 2 - Independent three-ply chess fixtures cover promotions, castling and horizontal en-passant pin
+  ---
+  duration_ms: 96.493
+  type: 'test'
+  ...
+# Subtest: Xiangqi initial perft depth three matches independent engine authors: 79666
+ok 3 - Xiangqi initial perft depth three matches independent engine authors: 79666
+  ---
+  duration_ms: 137.4542
+  type: 'test'
+  ...
+# Subtest: Xiangqi cannon screen insertion/removal changes self-check correctly at every interior rank
+ok 4 - Xiangqi cannon screen insertion/removal changes self-check correctly at every interior rank
+  ---
+  duration_ms: 1.2205
+  type: 'test'
+  ...
+# Subtest: Xiangqi legal moves retain file-reflection and 180-degree color-swap symmetry over a seeded game
+ok 5 - Xiangqi legal moves retain file-reflection and 180-degree color-swap symmetry over a seeded game
+  ---
+  duration_ms: 40.067
+  type: 'test'
+  ...
+# Subtest: Backgammon: force higher die, then reject a locally legal move that forfeits the second die
+ok 6 - Backgammon: force higher die, then reject a locally legal move that forfeits the second die
+  ---
+  duration_ms: 1.2742
+  type: 'test'
+  ...
+# Subtest: Backgammon all two-checker home distributions, both directions and all 21 dice rolls
+ok 7 - Backgammon all two-checker home distributions, both directions and all 21 dice rolls
+  ---
+  duration_ms: 23.1454
+  type: 'test'
+  ...
+# Subtest: Backgammon reachable mixed positions and doubles agree with independent full-turn enumeration
+ok 8 - Backgammon reachable mixed positions and doubles agree with independent full-turn enumeration
+  ---
+  duration_ms: 25.5431
+  type: 'test'
+  ...
+# Subtest: FreeCell direct supermoves match independent single-card decomposition on small workspaces
+ok 9 - FreeCell direct supermoves match independent single-card decomposition on small workspaces
+  ---
+  duration_ms: 2.643
+  type: 'test'
+  ...
+# Subtest: FreeCell still permits manual rearrangement beyond the standard direct-supermove capacity
+ok 10 - FreeCell still permits manual rearrangement beyond the standard direct-supermove capacity
+  ---
+  duration_ms: 0.3585
+  type: 'test'
+  ...
+# Subtest: All three Mahjong layouts: 144 inventory, occupancy geometry, certificate and restored victory
+ok 11 - All three Mahjong layouts: 144 inventory, occupancy geometry, certificate and restored victory
+  ---
+  duration_ms: 256.3038
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 756.7598

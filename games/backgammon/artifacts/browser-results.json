@@ -1,0 +1,140 @@
+{
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "passed": 33,
+  "failed": 0,
+  "results": [
+    {
+      "name": "file URL loads all resources, translates title and preserves return language",
+      "passed": true
+    },
+    {
+      "name": "mouse opening roll, legal move, keyboard undo and hint",
+      "passed": true
+    },
+    {
+      "name": "reload resumes a partial turn with undo intact",
+      "passed": true
+    },
+    {
+      "name": "touch selection and keyboard activation finish a turn; AI responds",
+      "passed": true
+    },
+    {
+      "name": "pause prevents AI timers and resumes safely",
+      "passed": true
+    },
+    {
+      "name": "restart cancellation preserves state, confirmation resets all scores and checkers",
+      "passed": true
+    },
+    {
+      "name": "real UI can finish human victory, show score and restart",
+      "passed": true
+    },
+    {
+      "name": "real UI handles defeat and next-game continuation",
+      "passed": true
+    },
+    {
+      "name": "Tab and Enter operate source and destination buttons",
+      "passed": true
+    },
+    {
+      "name": "board clicks play four double moves, including the off tray",
+      "passed": true
+    },
+    {
+      "name": "bar entry, blocked points and a hit are enforced by the UI",
+      "passed": true
+    },
+    {
+      "name": "viewport 320x568: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 360x640: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 390x844: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 568x320: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 844x390: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 768x1024: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 1024x768: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 1280x720: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "viewport 1920x1080: board, navigation and controls fit",
+      "passed": true
+    },
+    {
+      "name": "language zh-CN: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language en: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language ja: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language ko: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language fr: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language de: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language es: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "language pt-BR: all text and labels resolve on small portrait and landscape",
+      "passed": true
+    },
+    {
+      "name": "live language change keeps game progress",
+      "passed": true
+    },
+    {
+      "name": "corrupt storage recovers to a playable match",
+      "passed": true
+    },
+    {
+      "name": "blocked storage still permits opening, moves and undo",
+      "passed": true
+    },
+    {
+      "name": "static HTTP serving works without remote requests",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser script exceptions",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

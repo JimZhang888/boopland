@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "backgammon",
+  "tests": {
+    "command": "node --test games/backgammon/engine.test.cjs",
+    "passed": 27,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

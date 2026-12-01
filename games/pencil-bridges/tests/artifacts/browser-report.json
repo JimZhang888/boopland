@@ -1,0 +1,85 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "languages": 8,
+      "result": "no page overflow; islands and primary controls visible"
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "inputChecks": [
+    "mouse pair, undo",
+    "mouse drag, reload resume",
+    "keyboard arrows, Enter, E, Z",
+    "emulated touch pair, touch eraser",
+    "crossing rejected with translated feedback",
+    "24 wins, next progression, final completion, undo after win",
+    "corrupt save recovery, blocked localStorage",
+    "static HTTP under /sandbox/, French return URL"
+  ],
+  "screenshots": [
+    "390x844.png",
+    "568x320.png",
+    "1280x720.png"
+  ],
+  "errors": []
+}

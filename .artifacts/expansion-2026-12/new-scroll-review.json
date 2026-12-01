@@ -1,0 +1,223 @@
+{
+  "startedAt": "2026-12-01T14:06:35.660Z",
+  "cases": [
+    {
+      "slug": "dungeon-expedition",
+      "language": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "control": "#seed-input",
+      "internalScroller": {
+        "className": "dialog-scroll",
+        "height": 339,
+        "scrollHeight": 395
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "dungeon-expedition",
+      "language": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "control": "#seed-input",
+      "internalScroller": {
+        "className": "dialog-scroll",
+        "height": 136,
+        "scrollHeight": 271
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "dungeon-expedition",
+      "language": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "control": "#seed-input",
+      "internalScroller": {
+        "className": "dialog-scroll",
+        "height": 302,
+        "scrollHeight": 435
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "dungeon-expedition",
+      "language": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "control": "#seed-input",
+      "internalScroller": {
+        "className": "dialog-scroll",
+        "height": 136,
+        "scrollHeight": 289
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "corner-polyomino",
+      "language": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "control": "#mode",
+      "internalScroller": {
+        "className": "setup-scroll",
+        "height": 355,
+        "scrollHeight": 509
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "corner-polyomino",
+      "language": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "control": "#mode",
+      "internalScroller": {
+        "className": "setup-scroll",
+        "height": 169,
+        "scrollHeight": 356
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "corner-polyomino",
+      "language": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "control": "#mode",
+      "internalScroller": {
+        "className": "setup-scroll",
+        "height": 355,
+        "scrollHeight": 557
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "corner-polyomino",
+      "language": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "control": "#mode",
+      "internalScroller": {
+        "className": "setup-scroll",
+        "height": 169,
+        "scrollHeight": 404
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "pocket-civilization",
+      "language": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "control": "#setup-seed",
+      "internalScroller": {
+        "className": "intro-scroll",
+        "height": 415,
+        "scrollHeight": 468
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "pocket-civilization",
+      "language": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "control": "#setup-seed",
+      "internalScroller": {
+        "className": "intro-scroll",
+        "height": 181,
+        "scrollHeight": 349
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "pocket-civilization",
+      "language": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "control": "#setup-seed",
+      "internalScroller": {
+        "className": "intro-scroll",
+        "height": 415,
+        "scrollHeight": 569
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    },
+    {
+      "slug": "pocket-civilization",
+      "language": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "control": "#setup-seed",
+      "internalScroller": {
+        "className": "intro-scroll",
+        "height": 181,
+        "scrollHeight": 414
+      },
+      "optionInteractive": true,
+      "startAndBackFixed": true,
+      "realTouchStart": true,
+      "rootScrollY": 0
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-01T14:06:38.564Z"
+}

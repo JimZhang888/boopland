@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="xiangqi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="xiangqi.title">纸上象棋</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <h1 data-i18n="xiangqi.title">纸上象棋</h1>
+      <span class="edition" aria-hidden="true">BOOPLAND / 04</span>
+    </header>
+    <div class="desk">
+      <section class="board-area" id="board-area" data-i18n-label="xiangqi.board">
+        <div class="board" id="board" role="group" data-i18n-label="xiangqi.board">
+          <svg id="board-lines" viewBox="0 0 900 1000" aria-hidden="true"></svg>
+          <div class="squares" id="squares" role="grid" data-i18n-label="xiangqi.board"></div>
+        </div>
+      </section>
+      <aside class="notes">
+        <div class="note-heading"><span class="pencil-rule"></span><span data-i18n="xiangqi.subtitle">一盘棋，一页静时光</span></div>
+        <div class="status-block">
+          <p class="eyebrow" id="mode-label"></p>
+          <h2 id="status" role="status" aria-live="polite"></h2>
+          <p class="message" id="message" aria-live="polite"></p>
+        </div>
+        <div class="ledger">
+          <span id="round-label"></span><span id="ply-label"></span>
+          <span id="difficulty-label"></span><span id="score-label"></span>
+        </div>
+        <div class="players">
+          <div><span class="sample black" aria-hidden="true">將</span><span data-i18n="xiangqi.opponent">电脑 · 黑方</span></div>
+          <div><span class="sample red" aria-hidden="true">帥</span><span data-i18n="xiangqi.player">你 · 红方</span></div>
+        </div>
+        <div class="move-note"><p id="last-move"></p><p id="captured"></p></div>
+        <div class="actions">
+          <button id="undo" data-i18n="xiangqi.undo">悔棋</button>
+          <button id="hint" data-i18n="xiangqi.hint">提示</button>
+          <button id="new-game" class="primary" data-i18n="xiangqi.newGame">新对局</button>
+          <button id="help" data-i18n="xiangqi.rules">走法手册</button>
+          <button id="next-round" class="primary wide" hidden data-i18n="xiangqi.nextRound">下一局</button>
+        </div>
+        <p id="save-status" class="save-note"></p>
+      </aside>
+    </div>
+  </main>
+  <dialog id="settings" aria-labelledby="settings-title">
+    <div class="dialog-heading"><h2 id="settings-title" data-i18n="xiangqi.settingsTitle">翻开新的一页</h2><button class="close" data-close="settings" data-i18n-label="xiangqi.close">×</button></div>
+    <form id="setup-form">
+      <label for="mode" data-i18n="xiangqi.mode">对局内容</label>
+      <select id="mode">
+        <option value="classic" data-i18n="xiangqi.classic">自由对弈</option>
+        <option value="match" data-i18n="xiangqi.match">三局挑战</option>
+        <option value="rook" data-i18n="xiangqi.rook">残局一 · 双车封宫</option>
+        <option value="cannon" data-i18n="xiangqi.cannon">残局二 · 炮借兵架</option>
+        <option value="pawns" data-i18n="xiangqi.pawns">残局三 · 兵临城下</option>
+        <option value="horse" data-i18n="xiangqi.horse">残局四 · 车马协作</option>
+      </select>
+      <p id="mode-description" class="field-note"></p>
+      <label for="difficulty" data-i18n="xiangqi.difficulty">电脑棋力</label>
+      <select id="difficulty"><option value="easy" data-i18n="xiangqi.easy">入门</option><option value="strong" data-i18n="xiangqi.strong">进阶</option></select>
+      <p id="difficulty-description" class="field-note"></p>
+      <p class="goal" data-i18n="xiangqi.goal">三局挑战与残局练习适合玩上 20–60 分钟；随时离开，下次接着下。</p>
+      <div class="dialog-actions"><button type="button" id="restart" data-i18n="xiangqi.restart">重新本局</button><button type="submit" class="primary" data-i18n="xiangqi.start">开始新局</button></div>
+      <button type="button" class="text-button" data-close="settings" data-i18n="xiangqi.resume">继续当前对局</button>
+    </form>
+  </dialog>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <div class="dialog-heading"><h2 id="rules-title" data-i18n="xiangqi.rules">走法手册</h2><button class="close" data-close="rules" data-i18n-label="xiangqi.close">×</button></div>
+    <p data-i18n="xiangqi.instructions"></p>
+    <p class="keyboard" data-i18n="xiangqi.keyboard"></p>
+    <div class="rule-list">
+      <p><b aria-hidden="true">車 · R</b><span data-i18n="xiangqi.rulesR"></span></p>
+      <p><b aria-hidden="true">馬 · N</b><span data-i18n="xiangqi.rulesH"></span></p>
+      <p><b aria-hidden="true">炮 · C</b><span data-i18n="xiangqi.rulesC"></span></p>
+      <p><b aria-hidden="true">相 · E</b><span data-i18n="xiangqi.rulesE"></span></p>
+      <p><b aria-hidden="true">仕 · A</b><span data-i18n="xiangqi.rulesA"></span></p>
+      <p><b aria-hidden="true">帥 · K</b><span data-i18n="xiangqi.rulesK"></span></p>
+      <p><b aria-hidden="true">兵 · P</b><span data-i18n="xiangqi.rulesP"></span></p>
+    </div>
+    <p data-i18n="xiangqi.rulesCheck"></p><p data-i18n="xiangqi.rulesDraw"></p><p data-i18n="xiangqi.notation"></p>
+    <button class="primary" data-close="rules" data-i18n="xiangqi.close">关闭</button>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="session.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

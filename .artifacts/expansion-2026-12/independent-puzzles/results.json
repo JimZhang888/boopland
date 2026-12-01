@@ -1,0 +1,1996 @@
+{
+  "startedAt": "2026-12-01T14:00:02.165Z",
+  "status": "passed",
+  "method": "Independent, read-only pure-engine audit. Solvers below do not import or call production solve functions. Snapshot hashes distinguish in-progress source edits. No author test files are executed.",
+  "games": [
+    {
+      "slug": "pencil-kakuro",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "easy-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 11
+        },
+        {
+          "label": "easy-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 12
+        },
+        {
+          "label": "easy-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "whiteCells": 15
+        },
+        {
+          "label": "easy-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 13
+        },
+        {
+          "label": "easy-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 11
+        },
+        {
+          "label": "easy-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 12
+        },
+        {
+          "label": "easy-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 15
+        },
+        {
+          "label": "easy-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 13
+        },
+        {
+          "label": "medium-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 20
+        },
+        {
+          "label": "medium-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 28
+        },
+        {
+          "label": "medium-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 20
+        },
+        {
+          "label": "medium-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 28
+        },
+        {
+          "label": "medium-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 20
+        },
+        {
+          "label": "medium-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 28
+        },
+        {
+          "label": "medium-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 20
+        },
+        {
+          "label": "medium-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 28
+        },
+        {
+          "label": "hard-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 37
+        },
+        {
+          "label": "hard-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 31
+        },
+        {
+          "label": "hard-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 37
+        },
+        {
+          "label": "hard-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "whiteCells": 31
+        },
+        {
+          "label": "hard-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 37
+        },
+        {
+          "label": "hard-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 31
+        },
+        {
+          "label": "hard-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "whiteCells": 37
+        },
+        {
+          "label": "hard-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "whiteCells": 31
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "2e027b6d35fc51d42b1ce753f35e2857f3999f06279ab13d2e474c9fc191935c",
+        "puzzles.js": "33fee34690c89f8622209902b9b51dd79e2c4f0a83e91c2e8266fbe78b30bc0f"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "pencil-bridges",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "island-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 4,
+          "edges": 3
+        },
+        {
+          "label": "island-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 5,
+          "edges": 4
+        },
+        {
+          "label": "island-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 6,
+          "edges": 6
+        },
+        {
+          "label": "island-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 7,
+          "edges": 8
+        },
+        {
+          "label": "island-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 8,
+          "edges": 10
+        },
+        {
+          "label": "island-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 8,
+          "edges": 10
+        },
+        {
+          "label": "island-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 9,
+          "edges": 10
+        },
+        {
+          "label": "island-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 10,
+          "edges": 12
+        },
+        {
+          "label": "island-09",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 10,
+          "edges": 12
+        },
+        {
+          "label": "island-10",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 11,
+          "edges": 14
+        },
+        {
+          "label": "island-11",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "islands": 12,
+          "edges": 16
+        },
+        {
+          "label": "island-12",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "islands": 12,
+          "edges": 16
+        },
+        {
+          "label": "island-13",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 14,
+          "edges": 18
+        },
+        {
+          "label": "island-14",
+          "status": "passed",
+          "unique": true,
+          "nodes": 9,
+          "islands": 14,
+          "edges": 18
+        },
+        {
+          "label": "island-15",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 15,
+          "edges": 20
+        },
+        {
+          "label": "island-16",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 16,
+          "edges": 22
+        },
+        {
+          "label": "island-17",
+          "status": "passed",
+          "unique": true,
+          "nodes": 19,
+          "islands": 17,
+          "edges": 24
+        },
+        {
+          "label": "island-18",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "islands": 17,
+          "edges": 24
+        },
+        {
+          "label": "island-19",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "islands": 18,
+          "edges": 24
+        },
+        {
+          "label": "island-20",
+          "status": "passed",
+          "unique": true,
+          "nodes": 7,
+          "islands": 19,
+          "edges": 26
+        },
+        {
+          "label": "island-21",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "islands": 20,
+          "edges": 28
+        },
+        {
+          "label": "island-22",
+          "status": "passed",
+          "unique": true,
+          "nodes": 22,
+          "islands": 21,
+          "edges": 30
+        },
+        {
+          "label": "island-23",
+          "status": "passed",
+          "unique": true,
+          "nodes": 11,
+          "islands": 22,
+          "edges": 32
+        },
+        {
+          "label": "island-24",
+          "status": "passed",
+          "unique": true,
+          "nodes": 17,
+          "islands": 22,
+          "edges": 32
+        },
+        {
+          "label": "disconnected satisfied islands and crossing lines do not win",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "472895485d8132742fd48f42ad76e54478add1c0000a3b516bfdd34532b8474d",
+        "levels.js": "1b97d966468ae46d6f6ccde211ea7201e3f1001773587865b2423451e05c98a0"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "akari-lanterns",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "lantern-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 6
+        },
+        {
+          "label": "lantern-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "lamps": 5
+        },
+        {
+          "label": "lantern-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "lamps": 6
+        },
+        {
+          "label": "lantern-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "lamps": 8
+        },
+        {
+          "label": "lantern-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 9,
+          "lamps": 6
+        },
+        {
+          "label": "lantern-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 9,
+          "lamps": 5
+        },
+        {
+          "label": "lantern-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 6
+        },
+        {
+          "label": "lantern-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 8
+        },
+        {
+          "label": "lantern-09",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "lamps": 7
+        },
+        {
+          "label": "lantern-10",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "lamps": 9
+        },
+        {
+          "label": "lantern-11",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "lamps": 7
+        },
+        {
+          "label": "lantern-12",
+          "status": "passed",
+          "unique": true,
+          "nodes": 15,
+          "lamps": 8
+        },
+        {
+          "label": "lantern-13",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 9
+        },
+        {
+          "label": "lantern-14",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 10
+        },
+        {
+          "label": "lantern-15",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 11
+        },
+        {
+          "label": "lantern-16",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 11
+        },
+        {
+          "label": "lantern-17",
+          "status": "passed",
+          "unique": true,
+          "nodes": 29,
+          "lamps": 9
+        },
+        {
+          "label": "lantern-18",
+          "status": "passed",
+          "unique": true,
+          "nodes": 17,
+          "lamps": 10
+        },
+        {
+          "label": "lantern-19",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "lamps": 12
+        },
+        {
+          "label": "lantern-20",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "lamps": 11
+        },
+        {
+          "label": "lantern-21",
+          "status": "passed",
+          "unique": true,
+          "nodes": 7,
+          "lamps": 11
+        },
+        {
+          "label": "lantern-22",
+          "status": "passed",
+          "unique": true,
+          "nodes": 7,
+          "lamps": 15
+        },
+        {
+          "label": "lantern-23",
+          "status": "passed",
+          "unique": true,
+          "nodes": 17,
+          "lamps": 11
+        },
+        {
+          "label": "lantern-24",
+          "status": "passed",
+          "unique": true,
+          "nodes": 21,
+          "lamps": 14
+        },
+        {
+          "label": "lamps see through white cells but never through walls; notes are not lamps",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "db426c6f9ad8478e56078d252639c72c38d0e9bf1f1bea8720780c6e93463f89",
+        "levels.js": "8d3738ebb6ec80641f77e1c71e9ee458a8e771cc57791a4971b7c816121492b0"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "futo-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "futo-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "futo-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-09",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-10",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-11",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "futo-12",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "futo-13",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-14",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-15",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-16",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-17",
+          "status": "passed",
+          "unique": true,
+          "nodes": 13,
+          "size": 6
+        },
+        {
+          "label": "futo-18",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "size": 6
+        },
+        {
+          "label": "futo-19",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-20",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "futo-21",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-22",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "futo-23",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "futo-24",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "d3351cd19c48206d61f447dab3717720fc769e0ea546e3a8e87a104708943fb2",
+        "puzzles.js": "d5ea58206074627ec7bc97b83429024a42b3a08a2edde500d8912c22a406f827"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "skyscraper-garden",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "4-1",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-2",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-3",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-4",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-5",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-6",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-7",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "4-8",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 4
+        },
+        {
+          "label": "5-1",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "5-2",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "5-3",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "5-4",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "5-5",
+          "status": "passed",
+          "unique": true,
+          "nodes": 9,
+          "size": 5
+        },
+        {
+          "label": "5-6",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "5-7",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "5-8",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 5
+        },
+        {
+          "label": "6-1",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "6-2",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "size": 6
+        },
+        {
+          "label": "6-3",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "6-4",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "6-5",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "6-6",
+          "status": "passed",
+          "unique": true,
+          "nodes": 3,
+          "size": 6
+        },
+        {
+          "label": "6-7",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "6-8",
+          "status": "passed",
+          "unique": true,
+          "nodes": 1,
+          "size": 6
+        },
+        {
+          "label": "asymmetric skyline directions count from the correct side",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "78a384ada19eaf4f4586af31d18c06626713aeafeb3e20f613be66a37b94ff0a",
+        "levels.js": "42aa645845a32898e571fa5d681b8e49d4acb95f6bebea5d80fe569e7bb0ca0a"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "tent-camp",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "camp-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "size": 5,
+          "trees": 4
+        },
+        {
+          "label": "camp-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "size": 5,
+          "trees": 4
+        },
+        {
+          "label": "camp-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 5,
+          "size": 5,
+          "trees": 4
+        },
+        {
+          "label": "camp-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 6,
+          "size": 5,
+          "trees": 5
+        },
+        {
+          "label": "camp-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 6,
+          "size": 5,
+          "trees": 5
+        },
+        {
+          "label": "camp-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 6,
+          "size": 5,
+          "trees": 5
+        },
+        {
+          "label": "camp-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 7,
+          "size": 6,
+          "trees": 6
+        },
+        {
+          "label": "camp-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 10,
+          "size": 6,
+          "trees": 6
+        },
+        {
+          "label": "camp-09",
+          "status": "passed",
+          "unique": true,
+          "nodes": 7,
+          "size": 6,
+          "trees": 6
+        },
+        {
+          "label": "camp-10",
+          "status": "passed",
+          "unique": true,
+          "nodes": 8,
+          "size": 6,
+          "trees": 7
+        },
+        {
+          "label": "camp-11",
+          "status": "passed",
+          "unique": true,
+          "nodes": 8,
+          "size": 6,
+          "trees": 7
+        },
+        {
+          "label": "camp-12",
+          "status": "passed",
+          "unique": true,
+          "nodes": 8,
+          "size": 6,
+          "trees": 7
+        },
+        {
+          "label": "camp-13",
+          "status": "passed",
+          "unique": true,
+          "nodes": 9,
+          "size": 7,
+          "trees": 8
+        },
+        {
+          "label": "camp-14",
+          "status": "passed",
+          "unique": true,
+          "nodes": 11,
+          "size": 7,
+          "trees": 8
+        },
+        {
+          "label": "camp-15",
+          "status": "passed",
+          "unique": true,
+          "nodes": 15,
+          "size": 7,
+          "trees": 8
+        },
+        {
+          "label": "camp-16",
+          "status": "passed",
+          "unique": true,
+          "nodes": 10,
+          "size": 7,
+          "trees": 9
+        },
+        {
+          "label": "camp-17",
+          "status": "passed",
+          "unique": true,
+          "nodes": 19,
+          "size": 7,
+          "trees": 9
+        },
+        {
+          "label": "camp-18",
+          "status": "passed",
+          "unique": true,
+          "nodes": 14,
+          "size": 7,
+          "trees": 9
+        },
+        {
+          "label": "camp-19",
+          "status": "passed",
+          "unique": true,
+          "nodes": 17,
+          "size": 8,
+          "trees": 10
+        },
+        {
+          "label": "camp-20",
+          "status": "passed",
+          "unique": true,
+          "nodes": 13,
+          "size": 8,
+          "trees": 10
+        },
+        {
+          "label": "camp-21",
+          "status": "passed",
+          "unique": true,
+          "nodes": 11,
+          "size": 8,
+          "trees": 10
+        },
+        {
+          "label": "camp-22",
+          "status": "passed",
+          "unique": true,
+          "nodes": 17,
+          "size": 8,
+          "trees": 11
+        },
+        {
+          "label": "camp-23",
+          "status": "passed",
+          "unique": true,
+          "nodes": 12,
+          "size": 8,
+          "trees": 11
+        },
+        {
+          "label": "camp-24",
+          "status": "passed",
+          "unique": true,
+          "nodes": 12,
+          "size": 8,
+          "trees": 11
+        },
+        {
+          "label": "Hall-condition counterexample: all trees/tents have neighbors but no one-to-one matching",
+          "status": "passed"
+        },
+        {
+          "label": "matching algorithm agrees with independent bitmask assignment on 500 generated bipartite grids",
+          "status": "passed",
+          "cases": 500
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "0b9938e00bf89aa2d3df9f99e5dd1a0f4d73574ab96d29e8b0727f10de3bc75c",
+        "levels.js": "e4e4ceb2cb8f6a9c77c73a02625c92b0892f2e1d2a78675924d0025ea5e9500f"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "pocket-traffic",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "p01",
+          "status": "passed",
+          "minimumMoves": 3,
+          "nodes": 150,
+          "actionsChecked": 156
+        },
+        {
+          "label": "p02",
+          "status": "passed",
+          "minimumMoves": 4,
+          "nodes": 2681,
+          "actionsChecked": 520
+        },
+        {
+          "label": "p03",
+          "status": "passed",
+          "minimumMoves": 4,
+          "nodes": 3461,
+          "actionsChecked": 572
+        },
+        {
+          "label": "p04",
+          "status": "passed",
+          "minimumMoves": 5,
+          "nodes": 2820,
+          "actionsChecked": 845
+        },
+        {
+          "label": "p05",
+          "status": "passed",
+          "minimumMoves": 5,
+          "nodes": 803,
+          "actionsChecked": 845
+        },
+        {
+          "label": "p06",
+          "status": "passed",
+          "minimumMoves": 6,
+          "nodes": 8804,
+          "actionsChecked": 780
+        },
+        {
+          "label": "p07",
+          "status": "passed",
+          "minimumMoves": 7,
+          "nodes": 934,
+          "actionsChecked": 1274
+        },
+        {
+          "label": "p08",
+          "status": "passed",
+          "minimumMoves": 7,
+          "nodes": 3692,
+          "actionsChecked": 1092
+        },
+        {
+          "label": "p09",
+          "status": "passed",
+          "minimumMoves": 8,
+          "nodes": 7627,
+          "actionsChecked": 1040
+        },
+        {
+          "label": "p10",
+          "status": "passed",
+          "minimumMoves": 8,
+          "nodes": 18757,
+          "actionsChecked": 1144
+        },
+        {
+          "label": "p11",
+          "status": "passed",
+          "minimumMoves": 9,
+          "nodes": 4195,
+          "actionsChecked": 1404
+        },
+        {
+          "label": "p12",
+          "status": "passed",
+          "minimumMoves": 10,
+          "nodes": 14715,
+          "actionsChecked": 1300
+        },
+        {
+          "label": "p13",
+          "status": "passed",
+          "minimumMoves": 10,
+          "nodes": 1972,
+          "actionsChecked": 1430
+        },
+        {
+          "label": "p14",
+          "status": "passed",
+          "minimumMoves": 11,
+          "nodes": 1727,
+          "actionsChecked": 1430
+        },
+        {
+          "label": "p15",
+          "status": "passed",
+          "minimumMoves": 11,
+          "nodes": 2985,
+          "actionsChecked": 1430
+        },
+        {
+          "label": "p16",
+          "status": "passed",
+          "minimumMoves": 12,
+          "nodes": 10235,
+          "actionsChecked": 1560
+        },
+        {
+          "label": "p17",
+          "status": "passed",
+          "minimumMoves": 13,
+          "nodes": 5335,
+          "actionsChecked": 2197
+        },
+        {
+          "label": "p18",
+          "status": "passed",
+          "minimumMoves": 14,
+          "nodes": 23619,
+          "actionsChecked": 2002
+        },
+        {
+          "label": "p19",
+          "status": "passed",
+          "minimumMoves": 14,
+          "nodes": 2162,
+          "actionsChecked": 2366
+        },
+        {
+          "label": "p20",
+          "status": "passed",
+          "minimumMoves": 15,
+          "nodes": 27876,
+          "actionsChecked": 2340
+        },
+        {
+          "label": "p21",
+          "status": "passed",
+          "minimumMoves": 16,
+          "nodes": 4406,
+          "actionsChecked": 2496
+        },
+        {
+          "label": "p22",
+          "status": "passed",
+          "minimumMoves": 17,
+          "nodes": 1609,
+          "actionsChecked": 2873
+        },
+        {
+          "label": "p23",
+          "status": "passed",
+          "minimumMoves": 18,
+          "nodes": 9857,
+          "actionsChecked": 2574
+        },
+        {
+          "label": "p24",
+          "status": "passed",
+          "minimumMoves": 19,
+          "nodes": 23430,
+          "actionsChecked": 2964
+        },
+        {
+          "label": "p25",
+          "status": "passed",
+          "minimumMoves": 20,
+          "nodes": 7224,
+          "actionsChecked": 3380
+        },
+        {
+          "label": "p26",
+          "status": "passed",
+          "minimumMoves": 20,
+          "nodes": 2252,
+          "actionsChecked": 3120
+        },
+        {
+          "label": "p27",
+          "status": "passed",
+          "minimumMoves": 21,
+          "nodes": 6201,
+          "actionsChecked": 3822
+        },
+        {
+          "label": "p28",
+          "status": "passed",
+          "minimumMoves": 22,
+          "nodes": 17679,
+          "actionsChecked": 3146
+        },
+        {
+          "label": "p29",
+          "status": "passed",
+          "minimumMoves": 23,
+          "nodes": 12840,
+          "actionsChecked": 4186
+        },
+        {
+          "label": "p30",
+          "status": "passed",
+          "minimumMoves": 23,
+          "nodes": 994,
+          "actionsChecked": 3887
+        },
+        {
+          "label": "large drag cannot teleport through a vehicle even if destination cells are empty",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "a821eecf503286e097679ab36ba556c1bd492005057c31aa1f1aaf6ddae19233",
+        "levels.js": "c2a9df66acbcfcc110767a4ea895fc66489f4d1903c4f6b5152fc83124a8234c"
+      },
+      "levelCount": 30,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "rolling-block",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "all 12 orientation/direction transitions match physical cuboid rolling, inverses restore pose",
+          "status": "passed",
+          "cases": 12
+        },
+        {
+          "label": "1",
+          "status": "passed",
+          "minimumMoves": 7,
+          "nodes": 20
+        },
+        {
+          "label": "2",
+          "status": "passed",
+          "minimumMoves": 9,
+          "nodes": 53
+        },
+        {
+          "label": "3",
+          "status": "passed",
+          "minimumMoves": 10,
+          "nodes": 62
+        },
+        {
+          "label": "4",
+          "status": "passed",
+          "minimumMoves": 12,
+          "nodes": 40
+        },
+        {
+          "label": "5",
+          "status": "passed",
+          "minimumMoves": 19,
+          "nodes": 34
+        },
+        {
+          "label": "6",
+          "status": "passed",
+          "minimumMoves": 15,
+          "nodes": 58
+        },
+        {
+          "label": "7",
+          "status": "passed",
+          "minimumMoves": 18,
+          "nodes": 55
+        },
+        {
+          "label": "8",
+          "status": "passed",
+          "minimumMoves": 19,
+          "nodes": 67
+        },
+        {
+          "label": "9",
+          "status": "passed",
+          "minimumMoves": 18,
+          "nodes": 112
+        },
+        {
+          "label": "10",
+          "status": "passed",
+          "minimumMoves": 22,
+          "nodes": 114
+        },
+        {
+          "label": "11",
+          "status": "passed",
+          "minimumMoves": 22,
+          "nodes": 122
+        },
+        {
+          "label": "12",
+          "status": "passed",
+          "minimumMoves": 23,
+          "nodes": 134
+        },
+        {
+          "label": "13",
+          "status": "passed",
+          "minimumMoves": 20,
+          "nodes": 115
+        },
+        {
+          "label": "14",
+          "status": "passed",
+          "minimumMoves": 23,
+          "nodes": 113
+        },
+        {
+          "label": "15",
+          "status": "passed",
+          "minimumMoves": 27,
+          "nodes": 118
+        },
+        {
+          "label": "16",
+          "status": "passed",
+          "minimumMoves": 29,
+          "nodes": 93
+        },
+        {
+          "label": "17",
+          "status": "passed",
+          "minimumMoves": 26,
+          "nodes": 256
+        },
+        {
+          "label": "18",
+          "status": "passed",
+          "minimumMoves": 36,
+          "nodes": 118
+        },
+        {
+          "label": "19",
+          "status": "passed",
+          "minimumMoves": 34,
+          "nodes": 190
+        },
+        {
+          "label": "20",
+          "status": "passed",
+          "minimumMoves": 33,
+          "nodes": 240
+        },
+        {
+          "label": "21",
+          "status": "passed",
+          "minimumMoves": 30,
+          "nodes": 296
+        },
+        {
+          "label": "22",
+          "status": "passed",
+          "minimumMoves": 35,
+          "nodes": 129
+        },
+        {
+          "label": "23",
+          "status": "passed",
+          "minimumMoves": 37,
+          "nodes": 173
+        },
+        {
+          "label": "24",
+          "status": "passed",
+          "minimumMoves": 44,
+          "nodes": 155
+        },
+        {
+          "label": "fragile tiles reject upright landings; hard switches ignore a lying block",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "a19ac44c147c9f405f6f26dffde1355c9f882d6bb4c5f887980a145f0a960c21",
+        "levels.js": "234e48cf2dce95254eba365fdc1ba90a82b4378116305b91e5963e27f84c94aa"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "pipe-workshop",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "0",
+          "status": "passed",
+          "size": 3,
+          "cells": 9,
+          "witnessValid": true
+        },
+        {
+          "label": "1",
+          "status": "passed",
+          "size": 3,
+          "cells": 9,
+          "witnessValid": true
+        },
+        {
+          "label": "2",
+          "status": "passed",
+          "size": 3,
+          "cells": 9,
+          "witnessValid": true
+        },
+        {
+          "label": "3",
+          "status": "passed",
+          "size": 3,
+          "cells": 9,
+          "witnessValid": true
+        },
+        {
+          "label": "4",
+          "status": "passed",
+          "size": 3,
+          "cells": 9,
+          "witnessValid": true
+        },
+        {
+          "label": "5",
+          "status": "passed",
+          "size": 3,
+          "cells": 9,
+          "witnessValid": true
+        },
+        {
+          "label": "6",
+          "status": "passed",
+          "size": 4,
+          "cells": 16,
+          "witnessValid": true
+        },
+        {
+          "label": "7",
+          "status": "passed",
+          "size": 4,
+          "cells": 16,
+          "witnessValid": true
+        },
+        {
+          "label": "8",
+          "status": "passed",
+          "size": 4,
+          "cells": 16,
+          "witnessValid": true
+        },
+        {
+          "label": "9",
+          "status": "passed",
+          "size": 4,
+          "cells": 16,
+          "witnessValid": true
+        },
+        {
+          "label": "10",
+          "status": "passed",
+          "size": 4,
+          "cells": 16,
+          "witnessValid": true
+        },
+        {
+          "label": "11",
+          "status": "passed",
+          "size": 4,
+          "cells": 16,
+          "witnessValid": true
+        },
+        {
+          "label": "12",
+          "status": "passed",
+          "size": 5,
+          "cells": 25,
+          "witnessValid": true
+        },
+        {
+          "label": "13",
+          "status": "passed",
+          "size": 5,
+          "cells": 25,
+          "witnessValid": true
+        },
+        {
+          "label": "14",
+          "status": "passed",
+          "size": 5,
+          "cells": 25,
+          "witnessValid": true
+        },
+        {
+          "label": "15",
+          "status": "passed",
+          "size": 5,
+          "cells": 25,
+          "witnessValid": true
+        },
+        {
+          "label": "16",
+          "status": "passed",
+          "size": 5,
+          "cells": 25,
+          "witnessValid": true
+        },
+        {
+          "label": "17",
+          "status": "passed",
+          "size": 5,
+          "cells": 25,
+          "witnessValid": true
+        },
+        {
+          "label": "18",
+          "status": "passed",
+          "size": 6,
+          "cells": 36,
+          "witnessValid": true
+        },
+        {
+          "label": "19",
+          "status": "passed",
+          "size": 6,
+          "cells": 36,
+          "witnessValid": true
+        },
+        {
+          "label": "20",
+          "status": "passed",
+          "size": 6,
+          "cells": 36,
+          "witnessValid": true
+        },
+        {
+          "label": "21",
+          "status": "passed",
+          "size": 6,
+          "cells": 36,
+          "witnessValid": true
+        },
+        {
+          "label": "22",
+          "status": "passed",
+          "size": 6,
+          "cells": 36,
+          "witnessValid": true
+        },
+        {
+          "label": "23",
+          "status": "passed",
+          "size": 6,
+          "cells": 36,
+          "witnessValid": true
+        },
+        {
+          "label": "24",
+          "status": "passed",
+          "size": 7,
+          "cells": 49,
+          "witnessValid": true
+        },
+        {
+          "label": "25",
+          "status": "passed",
+          "size": 7,
+          "cells": 49,
+          "witnessValid": true
+        },
+        {
+          "label": "26",
+          "status": "passed",
+          "size": 7,
+          "cells": 49,
+          "witnessValid": true
+        },
+        {
+          "label": "27",
+          "status": "passed",
+          "size": 7,
+          "cells": 49,
+          "witnessValid": true
+        },
+        {
+          "label": "28",
+          "status": "passed",
+          "size": 7,
+          "cells": 49,
+          "witnessValid": true
+        },
+        {
+          "label": "29",
+          "status": "passed",
+          "size": 7,
+          "cells": 49,
+          "witnessValid": true
+        },
+        {
+          "label": "closed disconnected components are not wins and ports cannot wrap across a row edge",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "caf1cff1084cd8d413f077994e9ef6bbc6a8f020b663a9d8b6b55c98304c28d6"
+      },
+      "levelCount": 30,
+      "uniquenessClaim": "not claimed: independent validation proves a valid orientation witness, not uniqueness",
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "domino-tiling",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "domino-01",
+          "status": "passed",
+          "unique": true,
+          "nodes": 16,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-02",
+          "status": "passed",
+          "unique": true,
+          "nodes": 14,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-03",
+          "status": "passed",
+          "unique": true,
+          "nodes": 34,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-04",
+          "status": "passed",
+          "unique": true,
+          "nodes": 45,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-05",
+          "status": "passed",
+          "unique": true,
+          "nodes": 105,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-06",
+          "status": "passed",
+          "unique": true,
+          "nodes": 124,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-07",
+          "status": "passed",
+          "unique": true,
+          "nodes": 12,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-08",
+          "status": "passed",
+          "unique": true,
+          "nodes": 16,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-09",
+          "status": "passed",
+          "unique": true,
+          "nodes": 44,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-10",
+          "status": "passed",
+          "unique": true,
+          "nodes": 39,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-11",
+          "status": "passed",
+          "unique": true,
+          "nodes": 216,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-12",
+          "status": "passed",
+          "unique": true,
+          "nodes": 131,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-13",
+          "status": "passed",
+          "unique": true,
+          "nodes": 12,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-14",
+          "status": "passed",
+          "unique": true,
+          "nodes": 18,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-15",
+          "status": "passed",
+          "unique": true,
+          "nodes": 45,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-16",
+          "status": "passed",
+          "unique": true,
+          "nodes": 24,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-17",
+          "status": "passed",
+          "unique": true,
+          "nodes": 67,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-18",
+          "status": "passed",
+          "unique": true,
+          "nodes": 142,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-19",
+          "status": "passed",
+          "unique": true,
+          "nodes": 9,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-20",
+          "status": "passed",
+          "unique": true,
+          "nodes": 17,
+          "dominoes": 6
+        },
+        {
+          "label": "domino-21",
+          "status": "passed",
+          "unique": true,
+          "nodes": 36,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-22",
+          "status": "passed",
+          "unique": true,
+          "nodes": 66,
+          "dominoes": 10
+        },
+        {
+          "label": "domino-23",
+          "status": "passed",
+          "unique": true,
+          "nodes": 88,
+          "dominoes": 15
+        },
+        {
+          "label": "domino-24",
+          "status": "passed",
+          "unique": true,
+          "nodes": 157,
+          "dominoes": 15
+        },
+        {
+          "label": "unordered domino pair types are identical under reversal and cannot be duplicated",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "338872636926ab132800c29b00f00cbab2d04a6e424bb892062a1986a48f6b3e",
+        "levels.js": "82f574feb4669e706cc61b91d914cb9a26ecceb3cb347149b1fa8c1d8b1b3e1c"
+      },
+      "levelCount": 24,
+      "changedDuringAudit": []
+    },
+    {
+      "slug": "paper-2048",
+      "status": "passed",
+      "checks": [
+        {
+          "label": "all 1296 four-tile lines × four directions match independent single-merge oracle",
+          "status": "passed",
+          "cases": 5184
+        },
+        {
+          "label": "move spawns exactly once, no-op preserves seed, undo restores reproducible board and score",
+          "status": "passed",
+          "successfulMoves": 791
+        },
+        {
+          "label": "a newly formed tile cannot merge again in the same swipe",
+          "status": "passed"
+        }
+      ],
+      "sourceHashes": {
+        "engine.js": "524470c1ebbc911935fe3a1892ad0d9d49d737e10df0e03760a9d16c9b8bd0fe"
+      },
+      "levelCount": null,
+      "content": "endless seeded board with milestones 2048/4096/8192",
+      "changedDuringAudit": []
+    }
+  ],
+  "limitations": [
+    "This run checks rule engines and authored data, not browser rendering, touch controls, elapsed playtime or full UI completion.",
+    "Uniqueness means exactly one solution before the independent search bound; exceeding a bound is pending, never a uniqueness claim."
+  ],
+  "finishedAt": "2026-12-01T14:00:08.833Z",
+  "summary": {
+    "games": 11,
+    "passedGames": 11,
+    "pendingGames": 0,
+    "failedGames": 0,
+    "checks": 265,
+    "failedChecks": 0
+  }
+}

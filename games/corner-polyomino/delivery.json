@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "corner-polyomino",
+  "tests": {
+    "command": "node --test engine.test.js",
+    "passed": 24,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

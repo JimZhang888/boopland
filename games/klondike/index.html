@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="klondike">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="klondike.pageTitle">纸间接龙 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
+      <h1 data-i18n="klondike.title">纸间接龙</h1>
+      <button id="help" class="help" data-i18n-label="klondike.help" data-i18n-title="klondike.help">?</button>
+    </header>
+    <section class="scorebar" data-i18n-label="klondike.progress">
+      <div class="journey"><span class="stamps" id="stamps" aria-hidden="true">○ ○ ○</span><span id="page-label"></span></div>
+      <div class="stat"><span data-i18n="klondike.moves">步数</span><strong id="moves">0</strong></div>
+      <div class="stat"><span data-i18n="klondike.time">用时</span><strong id="timer">00:00</strong></div>
+      <div class="stat gathered"><span aria-hidden="true">♧</span><strong id="progress">0 / 52</strong></div>
+    </section>
+    <section class="desk" data-i18n-label="klondike.board">
+      <div id="board" class="board"></div>
+    </section>
+    <footer class="controls" data-i18n-label="klondike.controlsLabel">
+      <button id="undo"><span aria-hidden="true">↶</span><span data-i18n="klondike.undo">撤销</span></button>
+      <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="klondike.hint">提示</span></button>
+      <button id="collect"><span aria-hidden="true">♧</span><span data-i18n="klondike.collect">收牌</span></button>
+      <button id="new-game" class="primary"><span aria-hidden="true">＋</span><span data-i18n="klondike.newGame">牌局</span></button>
+    </footer>
+    <div class="message-row"><p id="message" role="status" aria-live="polite" aria-atomic="true"></p><span id="save-state" class="save-state" aria-hidden="true">○</span></div>
+  </main>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title" data-i18n="klondike.helpTitle">在纸间，慢慢理出秩序</h2><button data-close data-i18n-label="klondike.close">×</button></div>
+    <div class="rules-art" aria-hidden="true"><span class="mini red">Q ♥</span><span class="mini">J ♣</span><span class="mini red">10 ♦</span><span class="art-arrow">↘</span><span class="mini">A ♠</span></div>
+    <p data-i18n="klondike.rule1"></p><p data-i18n="klondike.rule2"></p><p data-i18n="klondike.rule3"></p><p data-i18n="klondike.rule4"></p>
+    <hr><p data-i18n="klondike.pointerHelp"></p><p data-i18n="klondike.keyboardHelp"></p><p data-i18n="klondike.peekHelp"></p>
+    <hr><p data-i18n="klondike.journeyHelp"></p><p data-i18n="klondike.hintHelp"></p><p data-i18n="klondike.saveHelp"></p>
+    <button class="primary full" data-close data-i18n="klondike.returnGame">继续这一局</button>
+  </dialog>
+
+  <dialog id="new-dialog" aria-labelledby="new-title">
+    <div class="dialog-head"><h2 id="new-title" data-i18n="klondike.newTitle">翻开一页新的</h2><button data-close data-i18n-label="klondike.close">×</button></div>
+    <p id="deal-id" class="deal-id"></p>
+    <fieldset><legend data-i18n="klondike.modeLabel">新牌局的翻牌方式</legend><div class="mode-options">
+      <label><input type="radio" name="draw" value="1" checked><span data-i18n="klondike.draw1">翻一张</span></label>
+      <label><input type="radio" name="draw" value="3"><span data-i18n="klondike.draw3">翻三张</span></label>
+    </div></fieldset>
+    <p data-i18n="klondike.dealNote"></p>
+    <div class="dialog-actions"><button id="deal" class="primary" data-i18n="klondike.newDeal">重新发牌</button><button id="retry" data-i18n="klondike.retry">重试同一局</button><button id="giveup" class="quiet" data-i18n="klondike.giveup">结束这一局</button><button data-close data-i18n="klondike.returnGame">继续这一局</button></div>
+  </dialog>
+
+  <dialog id="giveup-dialog" aria-labelledby="giveup-title">
+    <div class="dialog-head"><h2 id="giveup-title" data-i18n="klondike.giveupTitle">把这一页先合上？</h2><button data-close data-i18n-label="klondike.close">×</button></div>
+    <p data-i18n="klondike.giveupText"></p>
+    <div class="dialog-actions"><button id="confirm-giveup" data-i18n="klondike.confirmGiveup">结束本局</button><button class="primary" data-close data-i18n="klondike.returnGame">继续这一局</button></div>
+  </dialog>
+
+  <dialog id="result-dialog" aria-labelledby="result-title">
+    <div class="dialog-head"><span class="result-flower" aria-hidden="true">✿</span><button data-close data-i18n-label="klondike.close">×</button></div>
+    <h2 id="result-title"></h2><p id="result-body"></p><p id="result-stats" class="result-stats"></p>
+    <div class="dialog-actions"><button id="next" class="primary"></button><button id="result-undo" data-i18n="klondike.undo">撤销</button><button data-close data-i18n="klondike.review">看看牌面</button></div>
+  </dialog>
+
+  <dialog id="peek-dialog" aria-labelledby="peek-title">
+    <div class="dialog-head"><h2 id="peek-title"></h2><button data-close data-i18n-label="klondike.close">×</button></div>
+    <p id="peek-note"></p><div id="peek-cards" class="peek-cards"></div>
+  </dialog>
+
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="rolling-block">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title>Rolling Block</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../../i18n.js"></script>
+  <script defer src="../../analytics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="storage.js"></script>
+  <script defer src="levels.js"></script>
+  <script defer src="translations.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+      <h1 data-i18n="rolling-block.title">Rolling Block</h1>
+      <button id="help" class="round" data-i18n-label="rolling-block.help" title="?">?</button>
+    </header>
+    <section class="heading" aria-label="Progress" data-i18n-label="rolling-block.progress">
+      <div class="chapter-line"><span id="chapter"></span><button id="levels" class="level-select" data-i18n-label="rolling-block.chooseLevel"></button></div>
+      <div class="stats">
+        <span><small data-i18n="rolling-block.moves">Moves</small><b id="moves">0</b></span>
+        <span><small data-i18n="rolling-block.par">Perfect</small><b id="par">12</b></span>
+        <span><small data-i18n="rolling-block.best">Best</small><b id="best">—</b></span>
+        <span class="completion"><small data-i18n="rolling-block.completed">Completed</small><b id="completed">0 / 24</b></span>
+      </div>
+    </section>
+    <section class="play-area">
+      <div class="board-paper" id="board-wrap">
+        <span class="paper-note" id="paper-note" aria-hidden="true"></span>
+        <canvas id="board" tabindex="0" role="img" data-i18n-label="rolling-block.board"></canvas>
+        <span class="board-corner" aria-hidden="true">↗</span>
+      </div>
+      <aside class="controls">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div id="result" class="result" hidden>
+          <strong id="result-title"></strong><span id="result-detail"></span>
+          <button id="next" class="primary" data-i18n="rolling-block.next">Next page</button>
+        </div>
+        <div class="dpad" role="group" data-i18n-label="rolling-block.directionControls">
+          <button class="direction up" data-direction="up" data-i18n-label="rolling-block.up">↑</button>
+          <button class="direction left" data-direction="left" data-i18n-label="rolling-block.left">←</button>
+          <span id="orientation" class="orientation" aria-hidden="true">▯</span>
+          <button class="direction right" data-direction="right" data-i18n-label="rolling-block.right">→</button>
+          <button class="direction down" data-direction="down" data-i18n-label="rolling-block.down">↓</button>
+        </div>
+        <div class="actions">
+          <button id="undo"><span aria-hidden="true">↶</span><span data-i18n="rolling-block.undo">Undo</span></button>
+          <button id="restart"><span aria-hidden="true">↺</span><span data-i18n="rolling-block.restart">Restart</span></button>
+          <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="rolling-block.hint">Hint</span></button>
+        </div>
+      </aside>
+    </section>
+    <footer class="footer"><span id="tip"></span><span id="save-status"></span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-top"><h2 id="modal-title"></h2><button id="close" class="round" data-i18n-label="rolling-block.close">×</button></div>
+    <div id="help-content" tabindex="0" aria-labelledby="modal-title">
+      <p data-i18n="rolling-block.intro"></p>
+      <div class="rule"><span class="legend-icon stone">▯</span><p data-i18n="rolling-block.ruleGoal"></p></div>
+      <div class="rule"><span class="legend-icon fragile">╳</span><p data-i18n="rolling-block.ruleThin"></p></div>
+      <div class="rule"><span class="legend-icon soft">A</span><p data-i18n="rolling-block.ruleSoft"></p></div>
+      <div class="rule"><span class="legend-icon hard">B</span><p data-i18n="rolling-block.ruleHard"></p></div>
+      <div class="rule"><span class="legend-icon bridge">AB</span><p data-i18n="rolling-block.ruleBridge"></p></div>
+      <p class="help-foot" data-i18n="rolling-block.ruleOrder"></p>
+      <p class="help-foot" data-i18n="rolling-block.ruleControls"></p>
+      <p class="help-foot" data-i18n="rolling-block.ruleStars"></p>
+    </div>
+    <div id="level-content" hidden></div>
+    <div class="help-actions"><a class="dialog-back" href="../../games.html" data-i18n="common.back">Back to the lobby</a><button id="begin" class="primary" data-i18n="rolling-block.begin">Let's roll</button></div>
+  </dialog>
+  <span id="board-description" class="sr-only"></span>
+</body>
+</html>

@@ -1,0 +1,651 @@
+{
+  "browser": "Chrome headless (isolated profile)",
+  "urlMode": "file://",
+  "passed": 16,
+  "failed": 0,
+  "results": [
+    {
+      "name": "file URL loads scripts, translated title, welcome and language-preserving lobby link",
+      "passed": true
+    },
+    {
+      "name": "mouse tent/grass/erase, right-click, duplicate toggle and undo",
+      "passed": true
+    },
+    {
+      "name": "bad grass blocks solution, check explains failure, hint repairs and undo restores",
+      "passed": true
+    },
+    {
+      "name": "keyboard modes, roving focus, arrow movement, space and Z undo work",
+      "passed": true
+    },
+    {
+      "name": "reload restores marks and undo history; restart confirmation resets one level",
+      "passed": true
+    },
+    {
+      "name": "touch input marks grass and tents on a phone viewport",
+      "passed": true
+    },
+    {
+      "name": "victory modal, pairing overlay, undo after victory and next puzzle are functional",
+      "passed": true
+    },
+    {
+      "name": "level picker preserves independent unfinished boards",
+      "passed": true
+    },
+    {
+      "name": "active clock advances and pauses while instructions are open",
+      "passed": true
+    },
+    {
+      "name": "all eight languages fit all nine portrait/landscape viewports on the 8x8 board",
+      "passed": true
+    },
+    {
+      "name": "rules and level picker stay reachable in the shortest landscape viewport",
+      "passed": true
+    },
+    {
+      "name": "live language updates preserve marks and modal text",
+      "passed": true
+    },
+    {
+      "name": "all 24 puzzles are won through real clicks and the final notebook completion is reachable",
+      "passed": true
+    },
+    {
+      "name": "corrupt stored JSON is discarded and game remains playable",
+      "passed": true
+    },
+    {
+      "name": "blocked storage still supports playing, hints, undo and language links",
+      "passed": true
+    },
+    {
+      "name": "no browser script or resource errors occurred",
+      "passed": true
+    }
+  ],
+  "layouts": [
+    {
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "cell": 28.6,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "zh-CN",
+      "width": 360,
+      "height": 640,
+      "cell": 21.8,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "zh-CN",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "zh-CN",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "cell": 28.3,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "height": 640,
+      "cell": 21,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "en",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "en",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "cell": 28.6,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "ja",
+      "width": 360,
+      "height": 640,
+      "cell": 21.8,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "ja",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "ja",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "ja",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "ja",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "ja",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "ja",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "ja",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "cell": 28.6,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "ko",
+      "width": 360,
+      "height": 640,
+      "cell": 21.8,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "ko",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "ko",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "ko",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "ko",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "ko",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.5,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "ko",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.5,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "ko",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "cell": 28.3,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "fr",
+      "width": 360,
+      "height": 640,
+      "cell": 21,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "fr",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "fr",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "fr",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "fr",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "fr",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "cell": 28.6,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "de",
+      "width": 360,
+      "height": 640,
+      "cell": 21.8,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "de",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "de",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "de",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "de",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "de",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "cell": 28.3,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "es",
+      "width": 360,
+      "height": 640,
+      "cell": 21,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "es",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "es",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "es",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "es",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "es",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "cell": 28.3,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "lang": "pt-BR",
+      "width": 360,
+      "height": 640,
+      "cell": 21,
+      "scrollWidth": 360,
+      "scrollHeight": 640
+    },
+    {
+      "lang": "pt-BR",
+      "width": 390,
+      "height": 844,
+      "cell": 39.6,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "cell": 22.6,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "lang": "pt-BR",
+      "width": 844,
+      "height": 390,
+      "cell": 31.4,
+      "scrollWidth": 844,
+      "scrollHeight": 390
+    },
+    {
+      "lang": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "cell": 69.8,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1024,
+      "height": 768,
+      "cell": 66.8,
+      "scrollWidth": 1024,
+      "scrollHeight": 768
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "cell": 60.8,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "cell": 75,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    }
+  ],
+  "errors": []
+}

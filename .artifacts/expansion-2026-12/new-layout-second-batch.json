@@ -1,0 +1,1083 @@
+{
+  "mode": "new",
+  "startedAt": "2026-12-01T13:47:32.412Z",
+  "browser": "Headless Chrome",
+  "games": [
+    {
+      "slug": "klondike",
+      "title": "纸间接龙",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间接龙 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间接龙 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间接龙 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Paper Klondike · Boopland",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "紙のソリティア · Boopland",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "종이 솔리테어 · Boopland",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Solitaire de papier · Boopland",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Papier-Solitär · Boopland",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Solitario de papel · Boopland",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Paciência de papel · Boopland",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "xiangqi",
+      "title": "纸上象棋",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上象棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上象棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上象棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Paper Xiangqi",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "紙のシャンチー",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "종이 샹치",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Xiangqi sur papier",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Papier-Xiangqi",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Xiangqi de papel",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Xiangqi de papel",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "checkers",
+      "title": "纸上西洋跳棋",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上西洋跳棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上西洋跳棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始对弈",
+              "rect": {
+                "x": 51,
+                "y": 307.46875,
+                "w": 466,
+                "h": 44
+              }
+            },
+            {
+              "text": "规则与操作",
+              "rect": {
+                "x": 51,
+                "y": 356.46875,
+                "w": 466,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上西洋跳棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Paper Checkers · Boopland",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "紙のチェッカー · Boopland",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "종이 체커 · Boopland",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Dames sur papier · Boopland",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Dame auf Papier · Boopland",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Damas de papel · Boopland",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Damas de papel · Boopland",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "pencil-bridges",
+      "title": "小岛连桥",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "小岛连桥",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始航行",
+              "rect": {
+                "x": 31,
+                "y": 670.421875,
+                "w": 258,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "小岛连桥",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始航行",
+              "rect": {
+                "x": 50,
+                "y": 511.71875,
+                "w": 468,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "小岛连桥",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Island Bridges",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "小島の橋",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "작은 섬 다리",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Ponts des îles",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Inselbrücken",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Puentes de islas",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Pontes das ilhas",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "title": "不等号谜题",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "不等号谜题 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始这一页",
+              "rect": {
+                "x": 166,
+                "y": 702.875,
+                "w": 114,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "不等号谜题 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始这一页",
+              "rect": {
+                "x": 422,
+                "y": 477.03125,
+                "w": 114,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "不等号谜题 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Futoshiki · Boopland",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "不等号パズル · Boopland",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "부등호 퍼즐 · Boopland",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Futoshiki · Boopland",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Futoshiki · Boopland",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Futoshiki · Boopland",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Futoshiki · Boopland",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "skyscraper-garden",
+      "title": "楼影花园",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "楼影花园 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "楼影花园 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "楼影花园 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Skyscraper Garden · Boopland",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "ビル影の庭 · Boopland",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "빌딩 그림자 정원 · Boopland",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Jardin des tours · Boopland",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Turmgarten · Boopland",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Jardín de torres · Boopland",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Jardim de torres · Boopland",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "rolling-block",
+      "title": "翻滚石块",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "翻滚石块",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始翻滚",
+              "rect": {
+                "x": 42,
+                "y": 899.328125,
+                "w": 236,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "翻滚石块",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始翻滚",
+              "rect": {
+                "x": 38,
+                "y": 598.296875,
+                "w": 492,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "翻滚石块",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Rolling Block",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "ころがる石",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "구르는 돌",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Bloc en balade",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Rollender Stein",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Bloque rodante",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Bloco rolante",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "paper-2048",
+      "title": "纸上 2048",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上 2048",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上 2048",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上 2048",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Paper 2048",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "紙の上の2048",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "종이 위의 2048",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "2048 sur papier",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Papier-2048",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "2048 en papel",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "2048 no papel",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    },
+    {
+      "slug": "corner-polyomino",
+      "title": "角隅拼棋",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "角隅拼棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "开始新对弈",
+              "rect": {
+                "x": 29,
+                "y": 587.71875,
+                "w": 262,
+                "h": 44
+              }
+            },
+            {
+              "text": "继续当前对弈",
+              "rect": {
+                "x": 29,
+                "y": 641.71875,
+                "w": 262,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "角隅拼棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "随手涂鸦 · 轻松\n布局练习 · 标准\n远见棋手 · 进阶",
+              "rect": {
+                "x": 50,
+                "y": 374.0625,
+                "w": 468,
+                "h": 44
+              }
+            },
+            {
+              "text": "三局手记 · 轮换先手\n单局练习",
+              "rect": {
+                "x": 50,
+                "y": 456.453125,
+                "w": 468,
+                "h": 44
+              }
+            },
+            {
+              "text": "开始新对弈",
+              "rect": {
+                "x": 50,
+                "y": 547.890625,
+                "w": 468,
+                "h": 44
+              }
+            },
+            {
+              "text": "继续当前对弈",
+              "rect": {
+                "x": 50,
+                "y": 601.890625,
+                "w": 468,
+                "h": 44
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "角隅拼棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ],
+      "locales": [
+        {
+          "lang": "en",
+          "title": "Corner Polyomino · Boopland",
+          "htmlLang": "en",
+          "back": "file:///D:/boopland/boopland/games.html?lang=en",
+          "untranslated": []
+        },
+        {
+          "lang": "ja",
+          "title": "すみつなぎ · Boopland",
+          "htmlLang": "ja",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+          "untranslated": []
+        },
+        {
+          "lang": "ko",
+          "title": "모서리 조각판 · Boopland",
+          "htmlLang": "ko",
+          "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+          "untranslated": []
+        },
+        {
+          "lang": "fr",
+          "title": "Polyominos en coin · Boopland",
+          "htmlLang": "fr",
+          "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+          "untranslated": []
+        },
+        {
+          "lang": "de",
+          "title": "Eckenpuzzle · Boopland",
+          "htmlLang": "de",
+          "back": "file:///D:/boopland/boopland/games.html?lang=de",
+          "untranslated": []
+        },
+        {
+          "lang": "es",
+          "title": "Poliminós en esquina · Boopland",
+          "htmlLang": "es",
+          "back": "file:///D:/boopland/boopland/games.html?lang=es",
+          "untranslated": []
+        },
+        {
+          "lang": "pt-BR",
+          "title": "Poliminós de canto · Boopland",
+          "htmlLang": "pt-BR",
+          "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+          "untranslated": []
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Browser load, real button/input smoke, layout and locale checks; not a complete play-through of every game or a substitute for rule tests.",
+    "Automated touch uses browser emulation, not physical devices."
+  ],
+  "finishedAt": "2026-12-01T13:47:40.737Z"
+}

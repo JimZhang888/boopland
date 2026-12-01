@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="ink">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="ink.title">圈地小画家</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <h1 data-i18n="ink.title">圈地小画家</h1>
+      <div class="top-actions">
+        <button class="icon-button" id="help" data-i18n-label="ink.help" data-i18n-title="ink.help">?</button>
+        <button class="icon-button" id="pause" data-i18n-label="ink.pause" data-i18n-title="ink.pause">Ⅱ</button>
+      </div>
+    </header>
+
+    <section class="dashboard" data-i18n-label="ink.progressLabel" aria-label="画册进度">
+      <div class="page-info"><span id="page-number"></span><strong id="page-name"></strong></div>
+      <div class="land-info"><div class="meter-caption"><span data-i18n="ink.land">已填色</span><strong id="percent">0.0%</strong><span id="target"></span></div><div class="meter" id="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" data-i18n-label="ink.land"><i id="meter-fill"></i><b id="meter-goal"></b></div></div>
+      <div class="life-info"><span aria-hidden="true" id="hearts">♡♡♡♡</span><span id="lives"></span></div>
+    </section>
+
+    <section class="play-area">
+      <div class="paper-stage" id="stage">
+        <canvas id="board" width="960" height="800" tabindex="0" role="img" data-i18n-label="ink.boardLabel" aria-describedby="live-status"></canvas>
+        <div class="board-caption" aria-hidden="true"><span id="board-page">01 / 12</span><span id="clock">00:00</span></div>
+      </div>
+      <aside class="controls" data-i18n-label="ink.controlsLabel">
+        <div class="tools">
+          <div class="pencil-doodle" aria-hidden="true">✎</div>
+          <button id="draw" class="draw-button" aria-pressed="false"><span class="pencil-icon" aria-hidden="true">✎</span><span id="draw-label" data-i18n="ink.draw">准备画线</span><kbd aria-hidden="true" data-i18n="ink.space">空格</kbd></button>
+          <p id="hint" class="hint"></p>
+          <button id="restart" class="text-button" data-i18n="ink.restart">重画这一页</button>
+        </div>
+        <div class="dpad" role="group" data-i18n-label="ink.controlsLabel">
+          <button data-dir="up" class="dir up" data-i18n-label="ink.up">↑</button>
+          <button data-dir="left" class="dir left" data-i18n-label="ink.left">←</button>
+          <span class="pad-center" aria-hidden="true">✧</span>
+          <button data-dir="right" class="dir right" data-i18n-label="ink.right">→</button>
+          <button data-dir="down" class="dir down" data-i18n-label="ink.down">↓</button>
+        </div>
+        <div class="legend"><span><i class="swatch safe"></i><span data-i18n="ink.safe">安全色块</span></span><span><i class="swatch blot"></i><span data-i18n="ink.enemy">游走墨团</span></span><span><i class="swatch trail"></i><span data-i18n="ink.line">未闭线</span></span></div>
+      </aside>
+    </section>
+    <footer class="footnote"><span id="page-tip"></span><span id="save-notice"></span></footer>
+    <p id="live-status" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  </main>
+
+  <dialog id="modal" aria-labelledby="modal-title" aria-describedby="modal-body">
+    <div class="modal-paper">
+      <span class="eyebrow" id="modal-eyebrow"></span>
+      <h2 id="modal-title"></h2>
+      <div class="modal-scroll">
+      <div class="mini-art" id="mini-art" aria-hidden="true">
+        <svg viewBox="0 0 260 100"><rect x="5" y="5" width="250" height="90" rx="5" fill="#f3f2e7" stroke="#78856e"/><path d="M7 7H92V94H7Z" fill="#cddbc5"/><path d="M92 7V94" stroke="#9b7059" stroke-width="3" stroke-dasharray="4 3"/><path d="M20 23l45 3m-42 11l50 3m-47 13l39 4m-40 12l51 4" stroke="#94aa87" stroke-width="1"/><path d="M171 38l4-6 7 3 7-2 3 7 6 3-3 6 1 6-7 2-3 6-6-4-7 1-2-7-5-4 4-6Z" fill="#6c7d87" stroke="#475a65"/><circle cx="181" cy="44" r="2" fill="#fffef7"/><circle cx="188" cy="44" r="2" fill="#fffef7"/><path d="M85 78l9-3 9 9-3 9-9-3Z" fill="#fffef7" stroke="#515e49"/><path d="M42 52l7 7 15-18" fill="none" stroke="#526e47" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <p id="modal-body"></p>
+      <ol id="rules" class="rules" hidden><li data-i18n="ink.rule1"></li><li data-i18n="ink.rule2"></li><li data-i18n="ink.rule3"></li><li data-i18n="ink.rule4"></li></ol>
+      <p id="keyboard-note" class="keyboard-note" data-i18n="ink.keyboard" hidden></p>
+      <div id="result-stats" class="result-stats" hidden></div>
+      <div class="page-dots" id="page-dots" aria-hidden="true"></div>
+      <p id="modal-note" class="modal-note"></p>
+      </div>
+      <div id="modal-actions" class="modal-actions"></div>
+      <a class="modal-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

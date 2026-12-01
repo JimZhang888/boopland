@@ -1,0 +1,38 @@
+{
+  "title": "纸间接龙",
+  "description": "将红黑纸牌归入同花基础堆，翻一张或三张，写完三页接龙手记。",
+  "path": "./games/klondike/index.html",
+  "category": "棋牌",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Paper Klondike",
+      "description": "Alternate red and black, build each suit from ace to king, and fill a three-page solitaire notebook."
+    },
+    "ja": {
+      "title": "紙のソリティア",
+      "description": "赤と黒を交互に並べ、同じマークをAからKへ。3ページのソリティアノートを完成させよう。"
+    },
+    "ko": {
+      "title": "종이 솔리테어",
+      "description": "빨강과 검정을 번갈아 놓고 같은 무늬를 A부터 K까지 모아 세 쪽 수첩을 완성하세요."
+    },
+    "fr": {
+      "title": "Solitaire de papier",
+      "description": "Alternez rouge et noir, rangez chaque couleur de l’as au roi et complétez trois pages de solitaire."
+    },
+    "de": {
+      "title": "Papier-Solitär",
+      "description": "Wechsle Rot und Schwarz ab, sammle jede Kartenfarbe vom Ass bis zum König und fülle drei Notizbuchseiten."
+    },
+    "es": {
+      "title": "Solitario de papel",
+      "description": "Alterna rojo y negro, reúne cada palo del as al rey y completa tres páginas de solitario."
+    },
+    "pt-BR": {
+      "title": "Paciência de papel",
+      "description": "Alterne vermelho e preto, reúna cada naipe do ás ao rei e complete três páginas de paciência."
+    }
+  },
+  "cover": "./games/klondike/cover.svg"
+}

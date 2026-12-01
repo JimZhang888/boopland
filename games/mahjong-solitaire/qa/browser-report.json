@@ -1,0 +1,140 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "protocols": [
+    "file:",
+    "http: (loopback, subdirectory)"
+  ],
+  "checks": [
+    {
+      "name": "Actual mouse pair, undo, keyboard hint and Escape",
+      "passed": true
+    },
+    {
+      "name": "Keyboard arrows, Enter pairing and U undo",
+      "passed": true
+    },
+    {
+      "name": "Menu pauses the clock without changing progress",
+      "passed": true
+    },
+    {
+      "name": "Viewport 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport 360×640",
+      "passed": true
+    },
+    {
+      "name": "Viewport 390×844",
+      "passed": true
+    },
+    {
+      "name": "Viewport 568×320",
+      "passed": true
+    },
+    {
+      "name": "Viewport 844×390",
+      "passed": true
+    },
+    {
+      "name": "Viewport 768×1024",
+      "passed": true
+    },
+    {
+      "name": "Viewport 1024×768",
+      "passed": true
+    },
+    {
+      "name": "Viewport 1280×720",
+      "passed": true
+    },
+    {
+      "name": "Viewport 1920×1080",
+      "passed": true
+    },
+    {
+      "name": "Emulated touch pair and 44px enlarged tiles",
+      "passed": true
+    },
+    {
+      "name": "Refresh, continue and restart preserve the deal correctly",
+      "passed": true
+    },
+    {
+      "name": "Entire 144-tile board cleared through real clicks; victory undo and next chapter",
+      "passed": true
+    },
+    {
+      "name": "All three 144-tile layouts completed using actual mouse input",
+      "passed": true
+    },
+    {
+      "name": "Completed journey resumes to the final 432-tile result",
+      "passed": true
+    },
+    {
+      "name": "Real dead-end save shows loss and undo restores a legal pair",
+      "passed": true
+    },
+    {
+      "name": "Viewport zh-CN 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport en 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport ja 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport ko 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport fr 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport de 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport es 320×568",
+      "passed": true
+    },
+    {
+      "name": "Viewport pt-BR 320×568",
+      "passed": true
+    },
+    {
+      "name": "Eight languages: title, tile labels, live changes, help dialog, progress and lobby language",
+      "passed": true
+    },
+    {
+      "name": "Damaged storage is rejected and a new game remains playable",
+      "passed": true
+    },
+    {
+      "name": "Static HTTP subdirectory loading with translated lobby URL",
+      "passed": true
+    },
+    {
+      "name": "Denied localStorage still supports pair removal and undo",
+      "passed": true
+    },
+    {
+      "name": "No JavaScript exceptions or missing-resource errors",
+      "passed": true
+    }
+  ],
+  "passed": 31,
+  "failed": 0,
+  "errors": [],
+  "limitations": [
+    "Headless Chrome with emulated touch; physical devices and assistive technologies were not tested.",
+    "The 15–35 minute journey length is a design target, not a measured user-study result."
+  ]
+}

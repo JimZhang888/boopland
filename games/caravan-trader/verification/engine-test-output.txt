@@ -1,0 +1,37 @@
+✔ same seed gives identical initial worlds; create and actions have no shared mutable state (2.4249ms)
+✔ buying and selling conserve coins and every crate between merchant and caravan (2.0124ms)
+✔ batch trades equal an independent sequence of one-crate trades (4.538ms)
+✔ invalid quantities, goods and transaction types never mutate input (0.3548ms)
+✔ cash, capacity, stock, cargo and market cash limits are enforced atomically (0.1527ms)
+✔ maximum trade amount is exactly affordable and fits cargo, including marginal costs (11.6486ms)
+✔ supply and seasons change prices; bid is always below ask (0.2605ms)
+✔ route pricing and time agree with a distance-based calculation for all cities and styles (0.6973ms)
+✔ every journey charges fare, takes one turn and advances actual event-adjusted days (4.1542ms)
+✔ cannot travel to current city or without the fare, and rejected travel consumes no RNG (0.1853ms)
+✔ events never overfill cargo, take nonexistent crates or create debt (36.9556ms)
+✔ seeded event frequencies match the disclosed six-way distribution (47.393ms)
+✔ upgrades have exact costs, bounded levels and no time charge (0.4429ms)
+✔ orders remove the exact goods, pay once, require the correct city and replace safely (0.2007ms)
+✔ the deadline turn is inclusive; expiration creates fresh orders without a fine (0.3429ms)
+✔ zero-cash caravans can recover with work; work costs two days and one turn (0.0579ms)
+✔ turn forty leaves a final market; no extra journeys, but trading and orders remain legal (1.1364ms)
+✔ every charter goal is necessary for victory; wealth equality is sufficient (1.2725ms)
+✔ wealth values cargo by actual sequential sale prices and excludes spent upgrades (0.1666ms)
+✔ early settlement only succeeds after all goals; free mode cannot settle (0.2322ms)
+✔ finished games reject play, both outcomes can continue with all possessions intact (2.279ms)
+✔ hard charter has its own higher goals and free mode passes forty turns (1.1811ms)
+✔ restart with the same seed restores all starting resources, orders and RNG (0.1748ms)
+✔ save round-trip preserves the full world and next random outcome (2.0087ms)
+✔ malformed, oversized and inconsistent saves are rejected without throwing (0.9558ms)
+✔ 100 seeded random action sequences preserve all resource and save invariants (308.3806ms)
+✔ all eight dictionaries have complete text and identical interpolation fields (1.1921ms)
+✔ a quote-only planning player wins the standard charter from five fresh seeds (139.0164ms)
+✔ guild victory is achievable without injected money; a weaker route can fail the higher target (44.8617ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 672.9361

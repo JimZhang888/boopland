@@ -1,0 +1,38 @@
+{
+  "title": "铅笔数和",
+  "description": "用 1–9 接通横纵数和，翻开 24 页铅笔题册，慢慢解出交叉的线索。",
+  "path": "./games/pencil-kakuro/index.html",
+  "category": "益智",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Pencil Kakuro",
+      "description": "Connect crossing sums with 1–9 and work through 24 quiet pages of pencil puzzles."
+    },
+    "ja": {
+      "title": "えんぴつカックロ",
+      "description": "1–9で縦横の合計をつなぐ、24ページのえんぴつ問題帳。交差する手がかりをゆっくり解こう。"
+    },
+    "ko": {
+      "title": "연필 카쿠로",
+      "description": "1–9로 가로세로 합을 맞추고, 24쪽 연필 문제집에서 교차하는 단서를 풀어 보세요."
+    },
+    "fr": {
+      "title": "Kakuro au crayon",
+      "description": "Reliez les sommes croisées avec les chiffres de 1 à 9 dans un carnet de 24 grilles au crayon."
+    },
+    "de": {
+      "title": "Bleistift-Kakuro",
+      "description": "Verbinde kreuzende Summen mit den Zahlen 1–9 und löse 24 ruhige Seiten voller Bleistifträtsel."
+    },
+    "es": {
+      "title": "Kakuro a lápiz",
+      "description": "Une sumas cruzadas con números del 1 al 9 en un tranquilo cuaderno de 24 puzles a lápiz."
+    },
+    "pt-BR": {
+      "title": "Kakuro a lápis",
+      "description": "Ligue somas cruzadas com números de 1 a 9 num tranquilo caderno com 24 desafios a lápis."
+    }
+  },
+  "cover": "./games/pencil-kakuro/cover.svg"
+}

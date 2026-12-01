@@ -1,0 +1,38 @@
+{
+  "title": "多米诺数阵",
+  "description": "把数字矩阵圈成骨牌，每种点数组合恰好一次。24 个唯一解关卡，写满一册铅笔推理。",
+  "path": "./games/domino-tiling/index.html",
+  "category": "益智",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Domino Notebook",
+      "description": "Divide a number grid into dominoes, using every combination exactly once. Explore 24 uniquely solvable pencil puzzles."
+    },
+    "ja": {
+      "title": "ドミノ数のノート",
+      "description": "数字のマスをドミノに分け、すべての組み合わせを一度ずつ使おう。答えが一つに決まる24問の鉛筆パズル。"
+    },
+    "ko": {
+      "title": "도미노 숫자 노트",
+      "description": "숫자 격자를 도미노로 나누고 각 조합을 한 번씩 사용하세요. 정답이 하나인 24개의 연필 퍼즐을 즐겨 보세요."
+    },
+    "fr": {
+      "title": "Carnet de dominos",
+      "description": "Partagez la grille en dominos et utilisez chaque combinaison une seule fois. Découvrez 24 énigmes au crayon à solution unique."
+    },
+    "de": {
+      "title": "Domino-Zahlenfeld",
+      "description": "Teile das Zahlenfeld in Dominos und nutze jede Kombination genau einmal. Entdecke 24 Bleistifträtsel mit eindeutiger Lösung."
+    },
+    "es": {
+      "title": "Cuaderno de dominós",
+      "description": "Divide la cuadrícula en dominós y usa cada combinación una sola vez. Explora 24 puzles a lápiz con solución única."
+    },
+    "pt-BR": {
+      "title": "Caderno de dominós",
+      "description": "Divida a grade em dominós e use cada combinação uma única vez. Explore 24 desafios a lápis com solução única."
+    }
+  },
+  "cover": "./games/domino-tiling/cover.svg"
+}

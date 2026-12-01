@@ -1,0 +1,581 @@
+{
+  "startedAt": "2026-12-01T14:14:43.049Z",
+  "routes": [
+    {
+      "protocol": "file",
+      "slug": "klondike",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "freecell",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "mahjong-solitaire",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "xiangqi",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "chess",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "closed intro with its button"
+    },
+    {
+      "protocol": "file",
+      "slug": "checkers",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "backgammon",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "mancala",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-kakuro",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-bridges",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "akari-lanterns",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-futoshiki",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "skyscraper-garden",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "tent-camp",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "closed intro with its button"
+    },
+    {
+      "protocol": "file",
+      "slug": "pocket-traffic",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "rolling-block",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "pipe-workshop",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "domino-tiling",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-2048",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "brick-breaker",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "maze-muncher",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "asteroid-patrol",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "ladder-rescue",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "ink-territory",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "bubble-orchard",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "dungeon-expedition",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "caravan-trader",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "pocket-civilization",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "siege-tactics",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "closed intro with its button"
+    },
+    {
+      "protocol": "file",
+      "slug": "corner-polyomino",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "klondike",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "freecell",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "mahjong-solitaire",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "xiangqi",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "chess",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "closed intro with its button"
+    },
+    {
+      "protocol": "http",
+      "slug": "checkers",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "backgammon",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "mancala",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-kakuro",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-bridges",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "akari-lanterns",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-futoshiki",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "skyscraper-garden",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "tent-camp",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "closed intro with its button"
+    },
+    {
+      "protocol": "http",
+      "slug": "pocket-traffic",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "rolling-block",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "pipe-workshop",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "domino-tiling",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-2048",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "brick-breaker",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "maze-muncher",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "asteroid-patrol",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "ladder-rescue",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "ink-territory",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "bubble-orchard",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "dungeon-expedition",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "caravan-trader",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "pocket-civilization",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "siege-tactics",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "closed intro with its button"
+    },
+    {
+      "protocol": "http",
+      "slug": "corner-polyomino",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    }
+  ],
+  "locales": [
+    {
+      "language": "zh-CN",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "en",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "ja",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "ko",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "fr",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "de",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "es",
+      "newGamesSearchable": 30
+    },
+    {
+      "language": "pt-BR",
+      "newGamesSearchable": 30
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-01T14:14:57.899Z"
+}

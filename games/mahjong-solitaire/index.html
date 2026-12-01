@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="stackPairs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="stackPairs.pageTitle">叠牌寻对 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back-link" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
+      <h1 data-i18n="stackPairs.title">叠牌寻对</h1>
+      <button id="help" class="quiet-button" data-i18n="stackPairs.help">玩法</button>
+    </header>
+    <section class="notebook" aria-labelledby="round">
+      <div class="hud">
+        <div class="chapter"><span class="chapter-mark" aria-hidden="true">▱</span><strong id="round">1/3 · 纸园</strong><span id="layers" data-i18n="stackPairs.layers">四层纸牌 · 144 张</span></div>
+        <div class="stat"><span data-i18n="stackPairs.remaining">余牌</span><strong id="remaining">144</strong></div>
+        <div class="stat"><span data-i18n="stackPairs.available">可配对</span><strong id="pairs">—</strong></div>
+        <div class="stat time-stat"><span data-i18n="stackPairs.time">用时</span><strong id="time">00:00</strong></div>
+      </div>
+      <progress id="progress" max="72" value="0" data-i18n-label="stackPairs.progress" aria-label="本局消除进度"></progress>
+      <div class="table-region">
+        <div class="corner corner-a" aria-hidden="true"></div><div class="corner corner-b" aria-hidden="true"></div>
+        <div id="viewport" class="board-viewport">
+          <div id="board" class="board" role="group" data-i18n-label="stackPairs.boardLabel" aria-label="叠牌牌桌" tabindex="0"></div>
+        </div>
+      </div>
+      <div class="message-row"><span class="small-leaf" aria-hidden="true">❧</span><p id="message" role="status" aria-live="polite" aria-atomic="true"></p></div>
+      <footer class="controls">
+        <button id="hint" aria-keyshortcuts="h"><span aria-hidden="true">⌁</span><span data-i18n="stackPairs.hint">提示</span></button>
+        <button id="undo" aria-keyshortcuts="u" disabled><span aria-hidden="true">↶</span><span data-i18n="stackPairs.undo">撤销</span></button>
+        <button id="zoom" aria-keyshortcuts="z" aria-pressed="false"><span aria-hidden="true">⊕</span><span id="zoom-label" data-i18n="stackPairs.zoomIn">放大</span></button>
+        <button id="menu"><span aria-hidden="true">☷</span><span data-i18n="stackPairs.menu">菜单</span></button>
+      </footer>
+    </section>
+  </main>
+
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="dialog-paper">
+      <div class="dialog-links dialog-nav"><button id="menu-help" class="text-button" data-i18n="stackPairs.help">玩法</button><a href="../../games.html" data-i18n="common.back">返回大厅</a></div>
+      <h2 id="menu-title" data-i18n="stackPairs.introTitle">把一叠光阴，慢慢配成对。</h2>
+      <div class="dialog-scroll">
+      <div class="intro-art" aria-hidden="true">
+        <svg viewBox="0 0 180 104" fill="none"><path class="wash" d="m28 25 42-9 13 62-43 9zM75 20l44-3 5 66-44 2zM122 15l42 7-10 65-44-7z"/><path d="m26 22 43-9 14 63-44 10zM30 26l37-8 12 55-37 9M75 17l44-3 5 66-44 3zM79 22l36-3 4 57-35 2M123 12l43 7-11 65-44-7zM126 17l35 6-9 56-36-6"/><path class="leaf-art" d="M48 63c-12-27 11-29 14-34 10 19 2 34-14 34Zm0 0 10-24m-8 15 9-3M90 38l21 19-20 9-5-18zM135 39l4-10 4 12 11 3-10 4-5 11-4-11-10-5z"/><path class="pencil" d="m15 91 143 3m-131 1 102 3M12 47l7 2m-3-7-1 10m158 9 5 1m-2-4-1 8"/></svg>
+      </div>
+      <p class="eyebrow" data-i18n="stackPairs.tagline">一层一层，读完这叠纸牌。</p>
+      <p class="intro-copy" data-i18n="stackPairs.introText">从纸牌的顶层与两侧出发，找出相同图案。每张新牌局都藏着一条通往清空的路。</p>
+      <div class="mode-field">
+        <label for="mode" data-i18n="stackPairs.modeLabel">选择行程</label>
+        <select id="mode">
+          <option value="journey" data-i18n="stackPairs.journey">三页之旅</option>
+          <option value="garden" data-i18n="stackPairs.garden">纸园</option>
+          <option value="bridge" data-i18n="stackPairs.bridge">风桥</option>
+          <option value="stairs" data-i18n="stackPairs.stairs">星阶</option>
+        </select>
+      </div>
+      <p id="mode-description" class="mode-description"></p>
+      <p id="save-note" class="save-note"></p>
+      </div>
+      <button id="resume" class="primary wide" data-i18n="stackPairs.resume" hidden>继续游玩</button>
+      <div class="dialog-actions"><button id="start" class="primary" data-i18n="stackPairs.start">开始新旅程</button><button id="restart" data-i18n="stackPairs.restart" hidden>重开本局</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-paper help-paper">
+      <div class="dialog-actions dialog-nav"><button id="close-help" class="text-button" data-i18n="stackPairs.close">返回牌桌</button><a href="../../games.html" data-i18n="common.back">返回大厅</a></div>
+      <h2 id="help-title" data-i18n="stackPairs.helpTitle">读懂叠牌</h2>
+      <div class="rule-sketch" aria-hidden="true"><svg viewBox="0 0 330 90" fill="none"><path class="wash" d="M40 26h42v54H40zm47 0h42v54H87zm47 0h42v54h-42z"/><path d="M40 26h42v54H40zm47 0h42v54H87zm47 0h42v54h-42zM93 7h42v54H93zM23 51H7m9-7-9 7 9 7m174-7h17m-9-7 9 7-9 7"/><path class="wash" d="M234 24h39v52h-39zm48 0h39v52h-39z"/><path d="M234 24h39v52h-39zm48 0h39v52h-39zM244 52l7 7 12-17m28 10 7 7 12-17"/></svg></div>
+      <ol class="rules"><li data-i18n="stackPairs.rule1"></li><li data-i18n="stackPairs.rule2"></li><li data-i18n="stackPairs.rule3"></li><li data-i18n="stackPairs.rule4"></li><li data-i18n="stackPairs.rule5"></li><li data-i18n="stackPairs.rule6"></li></ol>
+      <p class="keyboard-note" data-i18n="stackPairs.keyboard"></p>
+      <p class="keyboard-note" data-i18n="stackPairs.zoomHelp"></p>
+    </div>
+  </dialog>
+
+  <dialog id="result-dialog" aria-labelledby="result-title" aria-describedby="result-text">
+    <div class="dialog-paper result-paper">
+      <div class="dialog-links dialog-nav result-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a></div>
+      <div id="result-mark" class="result-mark" aria-hidden="true">✧</div>
+      <p id="result-chapter" class="eyebrow"></p>
+      <h2 id="result-title"></h2>
+      <p id="result-text"></p>
+      <div class="dialog-actions result-actions"><button id="next" class="primary"></button><button id="result-undo" data-i18n="stackPairs.resultUndo">撤销最后一对</button><button id="result-restart" data-i18n="stackPairs.restart">重开本局</button></div>
+    </div>
+  </dialog>
+
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

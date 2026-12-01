@@ -1,0 +1,38 @@
+{
+  "title": "方格战记",
+  "description": "在纸上指挥步兵、装甲与炮兵，巧用地形、补给和占点，征服十二场回合制战役。",
+  "path": "./games/siege-tactics/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Gridfield Tactics",
+      "description": "Command infantry, armor and artillery across twelve paper battlefields. Master terrain, supplies and outposts in turn-based combat."
+    },
+    "ja": {
+      "title": "方眼の戦記",
+      "description": "歩兵・装甲・砲兵を指揮し、地形と補給、拠点占領を活用して十二の紙上戦役に挑もう。"
+    },
+    "ko": {
+      "title": "격자 전기",
+      "description": "보병, 기갑, 포병을 지휘하세요. 지형과 보급, 거점 점령을 활용하는 열두 번의 종이 위 턴제 전투입니다."
+    },
+    "fr": {
+      "title": "Tactiques quadrillées",
+      "description": "Commandez infanterie, blindés et artillerie dans douze batailles sur papier. Maîtrisez terrain, ravitaillement et avant-postes au tour par tour."
+    },
+    "de": {
+      "title": "Karofeld-Taktik",
+      "description": "Führe Infanterie, Panzer und Artillerie durch zwölf Papier-Schlachtfelder. Nutze Gelände, Versorgung und Außenposten im Rundenkampf."
+    },
+    "es": {
+      "title": "Tácticas de cuadrícula",
+      "description": "Dirige infantería, blindados y artillería en doce batallas de papel. Domina el terreno, los suministros y los puestos por turnos."
+    },
+    "pt-BR": {
+      "title": "Táticas no Quadriculado",
+      "description": "Comande infantaria, blindados e artilharia em doze batalhas de papel. Domine terreno, suprimentos e postos no combate por turnos."
+    }
+  },
+  "cover": "./games/siege-tactics/cover.svg"
+}

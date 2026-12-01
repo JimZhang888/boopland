@@ -7,3 +7,9 @@
 @media(max-width:650px) and (min-height:500px){.topbar{grid-template-columns:65px minmax(0,1fr) auto;gap:4px}.topbar h1{grid-column:2;margin-left:0;min-width:0;font-size:20px;line-height:1.15;text-align:center;letter-spacing:0}.topbar h1>span:last-child{min-width:0;overflow-wrap:anywhere}.back{grid-column:1}.tools{grid-column:3}}
 .dialog-levels{display:flex;margin-top:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Header and actions stay accessible when the device rotates to a short view. */
+dialog{overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog>*{flex-shrink:0}
+.dialog-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}

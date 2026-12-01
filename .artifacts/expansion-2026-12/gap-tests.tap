@@ -1,0 +1,813 @@
+TAP version 13
+# Subtest: code feedback handles repeated colors without double counting, across every secret
+ok 1 - code feedback handles repeated colors without double counting, across every secret
+  ---
+  duration_ms: 12.323
+  type: 'test'
+  ...
+# Subtest: code incomplete attempts, exact win, eight misses, frozen stamps and restart
+ok 2 - code incomplete attempts, exact win, eight misses, frozen stamps and restart
+  ---
+  duration_ms: 1.3715
+  type: 'test'
+  ...
+# Subtest: maze 1: independent path reaches exit and victory freezes movement
+ok 3 - maze 1: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 1.6722
+  type: 'test'
+  ...
+# Subtest: maze 2: independent path reaches exit and victory freezes movement
+ok 4 - maze 2: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1845
+  type: 'test'
+  ...
+# Subtest: maze 3: independent path reaches exit and victory freezes movement
+ok 5 - maze 3: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1131
+  type: 'test'
+  ...
+# Subtest: maze 4: independent path reaches exit and victory freezes movement
+ok 6 - maze 4: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1038
+  type: 'test'
+  ...
+# Subtest: maze 5: independent path reaches exit and victory freezes movement
+ok 7 - maze 5: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1389
+  type: 'test'
+  ...
+# Subtest: maze 6: independent path reaches exit and victory freezes movement
+ok 8 - maze 6: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2143
+  type: 'test'
+  ...
+# Subtest: maze 7: independent path reaches exit and victory freezes movement
+ok 9 - maze 7: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2253
+  type: 'test'
+  ...
+# Subtest: maze 8: independent path reaches exit and victory freezes movement
+ok 10 - maze 8: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1628
+  type: 'test'
+  ...
+# Subtest: maze 9: independent path reaches exit and victory freezes movement
+ok 11 - maze 9: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.244
+  type: 'test'
+  ...
+# Subtest: maze 10: independent path reaches exit and victory freezes movement
+ok 12 - maze 10: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.5035
+  type: 'test'
+  ...
+# Subtest: maze 11: independent path reaches exit and victory freezes movement
+ok 13 - maze 11: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.13
+  type: 'test'
+  ...
+# Subtest: maze 12: independent path reaches exit and victory freezes movement
+ok 14 - maze 12: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.111
+  type: 'test'
+  ...
+# Subtest: maze 13: independent path reaches exit and victory freezes movement
+ok 15 - maze 13: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1186
+  type: 'test'
+  ...
+# Subtest: maze 14: independent path reaches exit and victory freezes movement
+ok 16 - maze 14: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1141
+  type: 'test'
+  ...
+# Subtest: maze 15: independent path reaches exit and victory freezes movement
+ok 17 - maze 15: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1261
+  type: 'test'
+  ...
+# Subtest: maze 16: independent path reaches exit and victory freezes movement
+ok 18 - maze 16: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2713
+  type: 'test'
+  ...
+# Subtest: maze 17: independent path reaches exit and victory freezes movement
+ok 19 - maze 17: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0786
+  type: 'test'
+  ...
+# Subtest: maze 18: independent path reaches exit and victory freezes movement
+ok 20 - maze 18: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0777
+  type: 'test'
+  ...
+# Subtest: maze 19: independent path reaches exit and victory freezes movement
+ok 21 - maze 19: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1454
+  type: 'test'
+  ...
+# Subtest: maze 20: independent path reaches exit and victory freezes movement
+ok 22 - maze 20: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: maze 21: independent path reaches exit and victory freezes movement
+ok 23 - maze 21: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.08
+  type: 'test'
+  ...
+# Subtest: maze 22: independent path reaches exit and victory freezes movement
+ok 24 - maze 22: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2487
+  type: 'test'
+  ...
+# Subtest: maze 23: independent path reaches exit and victory freezes movement
+ok 25 - maze 23: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0831
+  type: 'test'
+  ...
+# Subtest: maze 24: independent path reaches exit and victory freezes movement
+ok 26 - maze 24: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0742
+  type: 'test'
+  ...
+# Subtest: maze 25: independent path reaches exit and victory freezes movement
+ok 27 - maze 25: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0768
+  type: 'test'
+  ...
+# Subtest: maze 26: independent path reaches exit and victory freezes movement
+ok 28 - maze 26: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0892
+  type: 'test'
+  ...
+# Subtest: maze 27: independent path reaches exit and victory freezes movement
+ok 29 - maze 27: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0745
+  type: 'test'
+  ...
+# Subtest: maze 28: independent path reaches exit and victory freezes movement
+ok 30 - maze 28: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1826
+  type: 'test'
+  ...
+# Subtest: maze 29: independent path reaches exit and victory freezes movement
+ok 31 - maze 29: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0778
+  type: 'test'
+  ...
+# Subtest: maze 30: independent path reaches exit and victory freezes movement
+ok 32 - maze 30: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  ...
+# Subtest: maze 31: independent path reaches exit and victory freezes movement
+ok 33 - maze 31: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0837
+  type: 'test'
+  ...
+# Subtest: maze 32: independent path reaches exit and victory freezes movement
+ok 34 - maze 32: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1003
+  type: 'test'
+  ...
+# Subtest: maze 33: independent path reaches exit and victory freezes movement
+ok 35 - maze 33: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2012
+  type: 'test'
+  ...
+# Subtest: maze 34: independent path reaches exit and victory freezes movement
+ok 36 - maze 34: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0827
+  type: 'test'
+  ...
+# Subtest: maze 35: independent path reaches exit and victory freezes movement
+ok 37 - maze 35: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: maze 36: independent path reaches exit and victory freezes movement
+ok 38 - maze 36: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0897
+  type: 'test'
+  ...
+# Subtest: maze 37: independent path reaches exit and victory freezes movement
+ok 39 - maze 37: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2058
+  type: 'test'
+  ...
+# Subtest: maze 38: independent path reaches exit and victory freezes movement
+ok 40 - maze 38: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0838
+  type: 'test'
+  ...
+# Subtest: maze 39: independent path reaches exit and victory freezes movement
+ok 41 - maze 39: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: maze 40: independent path reaches exit and victory freezes movement
+ok 42 - maze 40: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0913
+  type: 'test'
+  ...
+# Subtest: maze 41: independent path reaches exit and victory freezes movement
+ok 43 - maze 41: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1107
+  type: 'test'
+  ...
+# Subtest: maze 42: independent path reaches exit and victory freezes movement
+ok 44 - maze 42: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2729
+  type: 'test'
+  ...
+# Subtest: maze 43: independent path reaches exit and victory freezes movement
+ok 45 - maze 43: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1934
+  type: 'test'
+  ...
+# Subtest: maze 44: independent path reaches exit and victory freezes movement
+ok 46 - maze 44: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1383
+  type: 'test'
+  ...
+# Subtest: maze 45: independent path reaches exit and victory freezes movement
+ok 47 - maze 45: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1016
+  type: 'test'
+  ...
+# Subtest: maze 46: independent path reaches exit and victory freezes movement
+ok 48 - maze 46: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.3655
+  type: 'test'
+  ...
+# Subtest: maze 47: independent path reaches exit and victory freezes movement
+ok 49 - maze 47: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0981
+  type: 'test'
+  ...
+# Subtest: maze 48: independent path reaches exit and victory freezes movement
+ok 50 - maze 48: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0908
+  type: 'test'
+  ...
+# Subtest: maze 49: independent path reaches exit and victory freezes movement
+ok 51 - maze 49: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0871
+  type: 'test'
+  ...
+# Subtest: maze 50: independent path reaches exit and victory freezes movement
+ok 52 - maze 50: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2201
+  type: 'test'
+  ...
+# Subtest: maze 51: independent path reaches exit and victory freezes movement
+ok 53 - maze 51: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0898
+  type: 'test'
+  ...
+# Subtest: maze 52: independent path reaches exit and victory freezes movement
+ok 54 - maze 52: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0805
+  type: 'test'
+  ...
+# Subtest: maze 53: independent path reaches exit and victory freezes movement
+ok 55 - maze 53: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0907
+  type: 'test'
+  ...
+# Subtest: maze 54: independent path reaches exit and victory freezes movement
+ok 56 - maze 54: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.2037
+  type: 'test'
+  ...
+# Subtest: maze 55: independent path reaches exit and victory freezes movement
+ok 57 - maze 55: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0931
+  type: 'test'
+  ...
+# Subtest: maze 56: independent path reaches exit and victory freezes movement
+ok 58 - maze 56: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0895
+  type: 'test'
+  ...
+# Subtest: maze 57: independent path reaches exit and victory freezes movement
+ok 59 - maze 57: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0903
+  type: 'test'
+  ...
+# Subtest: maze 58: independent path reaches exit and victory freezes movement
+ok 60 - maze 58: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.3366
+  type: 'test'
+  ...
+# Subtest: maze 59: independent path reaches exit and victory freezes movement
+ok 61 - maze 59: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.1007
+  type: 'test'
+  ...
+# Subtest: maze 60: independent path reaches exit and victory freezes movement
+ok 62 - maze 60: independent path reaches exit and victory freezes movement
+  ---
+  duration_ms: 0.0925
+  type: 'test'
+  ...
+# Subtest: echo charges, exact cooldown boundary and wall/invalid input do not consume steps
+ok 63 - echo charges, exact cooldown boundary and wall/invalid input do not consume steps
+  ---
+  duration_ms: 0.1193
+  type: 'test'
+  ...
+# Subtest: elevator shift 1: automated dispatch conserves passengers, capacity and final tally
+ok 64 - elevator shift 1: automated dispatch conserves passengers, capacity and final tally
+  ---
+  duration_ms: 4.1391
+  type: 'test'
+  ...
+# Subtest: elevator shift 2: automated dispatch conserves passengers, capacity and final tally
+ok 65 - elevator shift 2: automated dispatch conserves passengers, capacity and final tally
+  ---
+  duration_ms: 2.0148
+  type: 'test'
+  ...
+# Subtest: elevator shift 3: automated dispatch conserves passengers, capacity and final tally
+ok 66 - elevator shift 3: automated dispatch conserves passengers, capacity and final tally
+  ---
+  duration_ms: 2.2543
+  type: 'test'
+  ...
+# Subtest: elevator ready, invalid requests, duplicate destination and cancellation preserve state
+ok 67 - elevator ready, invalid requests, duplicate destination and cancellation preserve state
+  ---
+  duration_ms: 0.1519
+  type: 'test'
+  ...
+# Subtest: elevator event stepping gives the same result across time partitioning
+ok 68 - elevator event stepping gives the same result across time partitioning
+  ---
+  duration_ms: 1.0019
+  type: 'test'
+  ...
+# Subtest: fold page 1: hints yield a legal finish with no folding through the cat
+ok 69 - fold page 1: hints yield a legal finish with no folding through the cat
+  ---
+  duration_ms: 0.6545
+  type: 'test'
+  ...
+# Subtest: fold page 2: hints yield a legal finish with no folding through the cat
+ok 70 - fold page 2: hints yield a legal finish with no folding through the cat
+  ---
+  duration_ms: 0.1285
+  type: 'test'
+  ...
+# Subtest: fold page 3: hints yield a legal finish with no folding through the cat
+ok 71 - fold page 3: hints yield a legal finish with no folding through the cat
+  ---
+  duration_ms: 0.4905
+  type: 'test'
+  ...
+# Subtest: fold page 4: hints yield a legal finish with no folding through the cat
+ok 72 - fold page 4: hints yield a legal finish with no folding through the cat
+  ---
+  duration_ms: 0.1418
+  type: 'test'
+  ...
+# Subtest: fold page 5: hints yield a legal finish with no folding through the cat
+ok 73 - fold page 5: hints yield a legal finish with no folding through the cat
+  ---
+  duration_ms: 0.1723
+  type: 'test'
+  ...
+# Subtest: fold page 6: hints yield a legal finish with no folding through the cat
+ok 74 - fold page 6: hints yield a legal finish with no folding through the cat
+  ---
+  duration_ms: 0.4193
+  type: 'test'
+  ...
+# Subtest: folded strip is skipped only while folded and heading prevents backtracking
+ok 75 - folded strip is skipped only while folded and heading prevents backtracking
+  ---
+  duration_ms: 0.0957
+  type: 'test'
+  ...
+# Subtest: hidden objects enforce prerequisite interactions and collect all eight once
+ok 76 - hidden objects enforce prerequisite interactions and collect all eight once
+  ---
+  duration_ms: 21.6088
+  type: 'test'
+  ...
+# Subtest: hidden cat cannot skip its sailing lock and restart clears the old boat timer
+ok 77 - hidden cat cannot skip its sailing lock and restart clears the old boat timer
+  ---
+  duration_ms: 15.0792
+  type: 'test'
+  ...
+# Subtest: ferry 1: independently solved minimum route replays and fully undoes
+ok 78 - ferry 1: independently solved minimum route replays and fully undoes
+  ---
+  duration_ms: 0.8987
+  type: 'test'
+  ...
+# Subtest: ferry 2: independently solved minimum route replays and fully undoes
+ok 79 - ferry 2: independently solved minimum route replays and fully undoes
+  ---
+  duration_ms: 0.6268
+  type: 'test'
+  ...
+# Subtest: ferry 3: independently solved minimum route replays and fully undoes
+ok 80 - ferry 3: independently solved minimum route replays and fully undoes
+  ---
+  duration_ms: 0.2967
+  type: 'test'
+  ...
+# Subtest: ferry 4: independently solved minimum route replays and fully undoes
+ok 81 - ferry 4: independently solved minimum route replays and fully undoes
+  ---
+  duration_ms: 0.1594
+  type: 'test'
+  ...
+# Subtest: ferry 5: independently solved minimum route replays and fully undoes
+ok 82 - ferry 5: independently solved minimum route replays and fully undoes
+  ---
+  duration_ms: 0.699
+  type: 'test'
+  ...
+# Subtest: ferry 6: independently solved minimum route replays and fully undoes
+ok 83 - ferry 6: independently solved minimum route replays and fully undoes
+  ---
+  duration_ms: 1.0864
+  type: 'test'
+  ...
+# Subtest: ferry invalid manifests leave both banks and history unchanged
+ok 84 - ferry invalid manifests leave both banks and history unchanged
+  ---
+  duration_ms: 0.1908
+  type: 'test'
+  ...
+# Subtest: memory each mode contains exactly two of each card; same-card and busy clicks do not score
+ok 85 - memory each mode contains exactly two of each card; same-card and busy clicks do not score
+  ---
+  duration_ms: 3.6165
+  type: 'test'
+  ...
+# Subtest: memory matching all pairs completes once and old delayed work cannot mutate a restarted board
+ok 86 - memory matching all pairs completes once and old delayed work cannot mutate a restarted board
+  ---
+  duration_ms: 1.4145
+  type: 'test'
+  ...
+# Subtest: music reference tasks require all eight beats including rests and chords
+ok 87 - music reference tasks require all eight beats including rests and chords
+  ---
+  duration_ms: 2.5761
+  type: 'test'
+  ...
+# Subtest: music punch toggles one pitch, preserves other notes and free composition is independent
+ok 88 - music punch toggles one pitch, preserves other notes and free composition is independent
+  ---
+  duration_ms: 0.8871
+  type: 'test'
+  ...
+# Subtest: peg board 1: each legal jump consumes one peg; authored and cached routes finish
+ok 89 - peg board 1: each legal jump consumes one peg; authored and cached routes finish
+  ---
+  duration_ms: 0.7108
+  type: 'test'
+  ...
+# Subtest: peg board 2: each legal jump consumes one peg; authored and cached routes finish
+ok 90 - peg board 2: each legal jump consumes one peg; authored and cached routes finish
+  ---
+  duration_ms: 0.1091
+  type: 'test'
+  ...
+# Subtest: peg board 3: each legal jump consumes one peg; authored and cached routes finish
+ok 91 - peg board 3: each legal jump consumes one peg; authored and cached routes finish
+  ---
+  duration_ms: 0.1308
+  type: 'test'
+  ...
+# Subtest: peg board 4: each legal jump consumes one peg; authored and cached routes finish
+ok 92 - peg board 4: each legal jump consumes one peg; authored and cached routes finish
+  ---
+  duration_ms: 0.1018
+  type: 'test'
+  ...
+# Subtest: peg board 5: each legal jump consumes one peg; authored and cached routes finish
+ok 93 - peg board 5: each legal jump consumes one peg; authored and cached routes finish
+  ---
+  duration_ms: 0.1702
+  type: 'test'
+  ...
+# Subtest: peg legal rule requires occupied source and middle with an empty target
+ok 94 - peg legal rule requires occupied source and middle with an empty target
+  ---
+  duration_ms: 0.0753
+  type: 'test'
+  ...
+# Subtest: post letter 1: independent route satisfies ordered landmarks and exact delivery length
+ok 95 - post letter 1: independent route satisfies ordered landmarks and exact delivery length
+  ---
+  duration_ms: 1.2403
+  type: 'test'
+  ...
+# Subtest: post letter 2: independent route satisfies ordered landmarks and exact delivery length
+ok 96 - post letter 2: independent route satisfies ordered landmarks and exact delivery length
+  ---
+  duration_ms: 0.2262
+  type: 'test'
+  ...
+# Subtest: post letter 3: independent route satisfies ordered landmarks and exact delivery length
+ok 97 - post letter 3: independent route satisfies ordered landmarks and exact delivery length
+  ---
+  duration_ms: 0.1021
+  type: 'test'
+  ...
+# Subtest: post letter 4: independent route satisfies ordered landmarks and exact delivery length
+ok 98 - post letter 4: independent route satisfies ordered landmarks and exact delivery length
+  ---
+  duration_ms: 0.163
+  type: 'test'
+  ...
+# Subtest: post letter 5: independent route satisfies ordered landmarks and exact delivery length
+ok 99 - post letter 5: independent route satisfies ordered landmarks and exact delivery length
+  ---
+  duration_ms: 0.7059
+  type: 'test'
+  ...
+# Subtest: post letter 6: independent route satisfies ordered landmarks and exact delivery length
+ok 100 - post letter 6: independent route satisfies ordered landmarks and exact delivery length
+  ---
+  duration_ms: 0.4157
+  type: 'test'
+  ...
+# Subtest: closed bridges cannot be crossed even when a landmark token points to them
+ok 101 - closed bridges cannot be crossed even when a landmark token points to them
+  ---
+  duration_ms: 0.1536
+  type: 'test'
+  ...
+# Subtest: goalkeeper exact save and graze windows include boundary milliseconds
+ok 102 - goalkeeper exact save and graze windows include boundary milliseconds
+  ---
+  duration_ms: 2.3353
+  type: 'test'
+  ...
+# Subtest: goalkeeper ten completed saves score once, ignores second dives and resets the match
+ok 103 - goalkeeper ten completed saves score once, ignores second dives and resets the match
+  ---
+  duration_ms: 1.494
+  type: 'test'
+  ...
+# Subtest: shadow completion accepts 86% coverage, rejects missing/extra silhouette and counts union pixels
+ok 104 - shadow completion accepts 86% coverage, rejects missing/extra silhouette and counts union pixels
+  ---
+  duration_ms: 0.6435
+  type: 'test'
+  ...
+# Subtest: shadow alpha threshold ignores faint outline pixels and disjoint silhouettes never match
+ok 105 - shadow alpha threshold ignores faint outline pixels and disjoint silhouettes never match
+  ---
+  duration_ms: 0.1005
+  type: 'test'
+  ...
+# Subtest: tightrope 1: feedback controls cross the route and final state freezes
+ok 106 - tightrope 1: feedback controls cross the route and final state freezes
+  ---
+  duration_ms: 5.0683
+  type: 'test'
+  ...
+# Subtest: tightrope 2: feedback controls cross the route and final state freezes
+ok 107 - tightrope 2: feedback controls cross the route and final state freezes
+  ---
+  duration_ms: 4.9438
+  type: 'test'
+  ...
+# Subtest: tightrope 3: feedback controls cross the route and final state freezes
+ok 108 - tightrope 3: feedback controls cross the route and final state freezes
+  ---
+  duration_ms: 5.6838
+  type: 'test'
+  ...
+# Subtest: tightrope sustained extreme lean falls and safe first span has no gust
+ok 109 - tightrope sustained extreme lean falls and safe first span has no gust
+  ---
+  duration_ms: 0.7258
+  type: 'test'
+  ...
+# Subtest: woodblock all four works can score exactly 100 and duplicate finishing print is ignored
+ok 110 - woodblock all four works can score exactly 100 and duplicate finishing print is ignored
+  ---
+  duration_ms: 2.2013
+  type: 'test'
+  ...
+# Subtest: woodblock position/angle limits, ink and print order affect score; restart clears layers
+ok 111 - woodblock position/angle limits, ink and print order affect score; restart clears layers
+  ---
+  duration_ms: 0.97
+  type: 'test'
+  ...
+# PASS: 3 cases, 54 evidence pairs, 54 reconstruction hypotheses, storage validation, 8 complete translations, local resources and lobby entry.
+# Subtest: games\\one-page-detective\\verify.cjs
+ok 15 - games\\one-page-detective\\verify.cjs
+  ---
+  duration_ms: 47.8776
+  type: 'test'
+  ...
+# Subtest: plant, one watering, no early harvest and exactly one payout
+ok 113 - plant, one watering, no early harvest and exactly one payout
+  ---
+  duration_ms: 0.7718
+  type: 'test'
+  ...
+# Subtest: free wheat prevents a zero-money dead end
+ok 114 - free wheat prevents a zero-money dead end
+  ---
+  duration_ms: 0.1169
+  type: 'test'
+  ...
+# Subtest: land costs increase and failed actions do not mutate state
+ok 115 - land costs increase and failed actions do not mutate state
+  ---
+  duration_ms: 0.1197
+  type: 'test'
+  ...
+# Subtest: animal production requires feed, finishes once, and waits indefinitely
+ok 116 - animal production requires feed, finishes once, and waits indefinitely
+  ---
+  duration_ms: 0.1501
+  type: 'test'
+  ...
+# Subtest: all eight orders are achievable from the real starting economy
+ok 117 - all eight orders are achievable from the real starting economy
+  ---
+  duration_ms: 1.2809
+  type: 'test'
+  ...
+# Subtest: invalid production, delivery and purchase preserve resources
+ok 118 - invalid production, delivery and purchase preserve resources
+  ---
+  duration_ms: 0.1173
+  type: 'test'
+  ...
+# Subtest: save roundtrip, invalid saves, no offline catch-up, no aliasing
+ok 119 - save roundtrip, invalid saves, no offline catch-up, no aliasing
+  ---
+  duration_ms: 0.7041
+  type: 'test'
+  ...
+# Subtest: eight complete translations, matching placeholders and all referenced UI keys
+ok 120 - eight complete translations, matching placeholders and all referenced UI keys
+  ---
+  duration_ms: 3.7754
+  type: 'test'
+  ...
+# Subtest: lobby registration, local assets, no build or remote dependencies
+ok 121 - lobby registration, local assets, no build or remote dependencies
+  ---
+  duration_ms: 2.8556
+  type: 'test'
+  ...
+# PASS: 73 items (61 starters), all 12 tasks score 100 with starter pieces, 280 rainy-day solutions, mutually exclusive garments, rewards, score bounds, save sanitation, 213 translated keys × 8 languages, relative resources, analytics and lobby registration.
+# Subtest: games\\paper-wardrobe\\verify.cjs
+ok 17 - games\\paper-wardrobe\\verify.cjs
+  ---
+  duration_ms: 59.5115
+  type: 'test'
+  ...
+# PASS: game rules, full shift, eight complete dictionaries, local assets, classic scripts and lobby registration.
+# Subtest: games\\parcel-sorter\\verify.cjs
+ok 18 - games\\parcel-sorter\\verify.cjs
+  ---
+  duration_ms: 37.7764
+  type: 'test'
+  ...
+# Map 1 (3x3): unique solution, 12 fences, replay passed.
+# Map 2 (4x3): unique solution, 16 fences, replay passed.
+# Map 3 (4x4): unique solution, 18 fences, replay passed.
+# Map 4 (5x4): unique solution, 20 fences, replay passed.
+# Map 5 (5x5): unique solution, 28 fences, replay passed.
+# Map 6 (6x6): unique solution, 38 fences, replay passed.
+# Passed: empty, crosses only, wrong clue, isolated cycles, branching, open paths, and blocked clues/posts.
+# Subtest: games\\pencil-fences\\verify.cjs
+ok 19 - games\\pencil-fences\\verify.cjs
+  ---
+  duration_ms: 42.1615
+  type: 'test'
+  ...
+# intro-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# intro-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# intro-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# easy-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# easy-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# easy-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# medium-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# medium-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# medium-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# hard-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# hard-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# hard-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+# Peer-note cleanup, toggle and compound undo passed.
+# Subtest: games\\pencil-sudoku\\verify.cjs
+ok 20 - games\\pencil-sudoku\\verify.cjs
+  ---
+  duration_ms: 42.7442
+  type: 'test'
+  ...
+# Level 1: 6x5, 8 connected pieces; exact cover + history passed (3 ms)
+# Level 2: 6x6, 9 connected pieces; exact cover + history passed (3 ms)
+# Level 3: 7x6, 11 connected pieces; exact cover + history passed (4 ms)
+# Level 4: 6x6, 10 connected pieces; exact cover + history passed (4 ms)
+# Level 5: 7x6, 10 connected pieces; exact cover + history passed (2 ms)
+# Level 6: 7x7, 12 connected pieces; exact cover + history passed (3 ms)
+# Eight complete dictionaries, local resources, lobby registration: passed.
+# Subtest: games\\suitcase-story\\verify.cjs
+ok 21 - games\\suitcase-story\\verify.cjs
+  ---
+  duration_ms: 77.3547
+  type: 'test'
+  ...
+# PASS All eight orders are reachable, sequential and finish at exactly 96 deliveries
+# PASS Cutter, dye and rotation preserve the exact recipe
+# PASS Wrong colors, shapes and orientations never increase order progress
+# PASS Dead ends retain items and resume after reconnecting
+# PASS Opposing outputs block rather than overwrite items
+# PASS Merging lines never overwrite or duplicate a piece
+# PASS Fixed tiles, bounds and locked machines cannot be overwritten
+# PASS Saved progress resumes, invalid saves safely fall back
+# PASS Every static and dynamic translation exists in all eight languages
+# PASS Lobby entry is unique, localized and all local resources exist
+# Verified 10 factory checks.
+# Subtest: games\\tiny-factory\\verify.cjs
+ok 22 - games\\tiny-factory\\verify.cjs
+  ---
+  duration_ms: 61.8841
+  type: 'test'
+  ...
+1..127
+# tests 127
+# suites 0
+# pass 127
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 599.9359

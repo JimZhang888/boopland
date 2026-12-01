@@ -1,0 +1,813 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "urlScheme": "file:",
+  "results": [
+    {
+      "name": "direct file opening, correct title, board and language-preserving lobby link",
+      "passed": true
+    },
+    {
+      "name": "mouse move, legal destinations and legal AI response",
+      "passed": true
+    },
+    {
+      "name": "undo returns to human decision point after AI reply",
+      "passed": true
+    },
+    {
+      "name": "keyboard selects and moves a pawn, and Escape clears selection",
+      "passed": true
+    },
+    {
+      "name": "reload restores an active game and correct move history",
+      "passed": true
+    },
+    {
+      "name": "one-move mate, no reply after victory, undo and restart after result",
+      "passed": true
+    },
+    {
+      "name": "hint reveals a legal winning move without making it",
+      "passed": true
+    },
+    {
+      "name": "help modal pauses pending AI and closing it resumes exactly one reply",
+      "passed": true
+    },
+    {
+      "name": "new game cancels an old pending AI response",
+      "passed": true
+    },
+    {
+      "name": "touch input solves the cannon lesson",
+      "passed": true
+    },
+    {
+      "name": "resume while AI is to move completes one legal reply",
+      "passed": true
+    },
+    {
+      "name": "three-game setup and prior-round score survive reload",
+      "passed": true
+    },
+    {
+      "name": "corrupt storage starts a playable game with an explanation",
+      "passed": true
+    },
+    {
+      "name": "all 8 languages fit 9 portrait, landscape, tablet and desktop viewports",
+      "passed": true
+    },
+    {
+      "name": "long translated rules remain scrollable with a visible close button",
+      "passed": true
+    },
+    {
+      "name": "storage denied still allows moves, localization and lobby navigation",
+      "passed": true
+    },
+    {
+      "name": "full-game victory advances the match, final score appears, and loss can be undone",
+      "passed": true
+    },
+    {
+      "name": "static HTTP serving loads game assets and preserves Japanese on the lobby link",
+      "passed": true
+    },
+    {
+      "name": "browser reports no uncaught JavaScript errors",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "en",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "ja",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "ko",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "fr",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "de",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "es",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "state": "round-won",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "en",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "en",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "ja",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "ja",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "ko",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "ko",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "fr",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "fr",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "de",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "de",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "es",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "es",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-won",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "en",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "en",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ja",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ja",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ko",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ko",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "fr",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "fr",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "de",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "de",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "es",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "es",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "challenge-won",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "en",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "en",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "ja",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "ja",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "ko",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "ko",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "fr",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "fr",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "de",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "de",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "es",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "es",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "state": "round-lost",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320
+    }
+  ],
+  "errors": [],
+  "passed": 19,
+  "failed": 0
+}

@@ -1,0 +1,5410 @@
+{
+  "mode": "baseline",
+  "startedAt": "2026-12-01T13:31:35.457Z",
+  "browser": "Headless Chrome",
+  "games": [
+    {
+      "slug": "paper-farm",
+      "title": "纸上农场",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上农场 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上农场 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上农场 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "little-kun",
+      "title": "小鱼化鲲",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "小鱼化鲲 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "小鱼化鲲 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "小鱼化鲲 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "one-page-detective",
+      "title": "一页侦探",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "一页侦探 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "莫末插画师\n“我19:10到店时，许舟正在门口收伞。”",
+              "rect": {
+                "x": 25,
+                "y": 531.25,
+                "w": 270,
+                "h": 69.6875
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "一页侦探 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "莫末插画师\n“我19:10到店时，许舟正在门口收伞。”",
+              "rect": {
+                "x": 301,
+                "y": 291.375,
+                "w": 244,
+                "h": 76.6875
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "一页侦探 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-billiards",
+      "title": "纸上台球",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上台球 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上台球 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上台球 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "tiny-factory",
+      "title": "小小流水线",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "小小流水线 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "小小流水线 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "小小流水线 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "dice-jianghu",
+      "title": "骰隐江湖",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "骰隐江湖",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "骰隐江湖",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "骰隐江湖",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "yesterday-me",
+      "title": "昨天的我",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "昨天的我 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "昨天的我 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "昨天的我 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "hex-meadow",
+      "title": "六角小田园",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "六角小田园 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "六角小田园 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "六角小田园 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "gin-rummy",
+      "title": "金拉米",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "金拉米 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "金拉米 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "金拉米 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "tractor",
+      "title": "纸间升级 · 拖拉机",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间升级 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间升级 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间升级 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "doudizhu",
+      "title": "斗地主",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "斗地主 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "斗地主 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "斗地主 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "hearts",
+      "title": "红心大战",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "红心大战 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "红心大战 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "红心大战 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "nantong-changpai",
+      "title": "南通长牌",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "南通长牌",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "南通长牌",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "南通长牌",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-wardrobe",
+      "title": "纸间衣橱",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间衣橱 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "可可针织背心",
+              "rect": {
+                "x": 10,
+                "y": 557.484375,
+                "w": 96,
+                "h": 85
+              }
+            },
+            {
+              "text": "丁香针织衫",
+              "rect": {
+                "x": 112,
+                "y": 557.484375,
+                "w": 96,
+                "h": 85
+              }
+            },
+            {
+              "text": "蕨叶刺绣衫\n◇",
+              "rect": {
+                "x": 214,
+                "y": 557.484375,
+                "w": 96,
+                "h": 85
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间衣橱 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "蓝调条纹衫",
+              "rect": {
+                "x": 225.5,
+                "y": 239.484375,
+                "w": 78.375,
+                "h": 88
+              }
+            },
+            {
+              "text": "亚麻衬衫",
+              "rect": {
+                "x": 308.875,
+                "y": 239.484375,
+                "w": 78.375,
+                "h": 88
+              }
+            },
+            {
+              "text": "可可针织背心",
+              "rect": {
+                "x": 392.25,
+                "y": 239.484375,
+                "w": 78.375,
+                "h": 88
+              }
+            },
+            {
+              "text": "丁香针织衫",
+              "rect": {
+                "x": 475.625,
+                "y": 239.484375,
+                "w": 78.375,
+                "h": 88
+              }
+            },
+            {
+              "text": "蕨叶刺绣衫\n◇",
+              "rect": {
+                "x": 225.5,
+                "y": 332.484375,
+                "w": 78.375,
+                "h": 88
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间衣橱 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [
+            {
+              "text": "可可针织背心\n复古 · 暖意",
+              "rect": {
+                "x": 669.65625,
+                "y": 643.5,
+                "w": 185.78125,
+                "h": 130
+              }
+            },
+            {
+              "text": "丁香针织衫\n温柔 · 浪漫",
+              "rect": {
+                "x": 865.4375,
+                "y": 643.5,
+                "w": 185.78125,
+                "h": 130
+              }
+            },
+            {
+              "text": "蕨叶刺绣衫\n自然 · 优雅\n◇",
+              "rect": {
+                "x": 1061.21875,
+                "y": 643.5,
+                "w": 185.78125,
+                "h": 130
+              }
+            }
+          ],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "clockwork-town",
+      "title": "发条小镇",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "发条小镇 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "发条小镇 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "发条小镇 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "maxtd",
+      "title": "纸上防线 · MaxTD",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上防线 · Paperline TD",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上防线 · Paperline TD",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上防线 · Paperline TD",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "animal-match",
+      "title": "一个消消乐",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "一个消消乐 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "一个消消乐 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "一个消消乐 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "suitcase-story",
+      "title": "行李箱收纳师",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "行李箱收纳师 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "行李箱收纳师 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "行李箱收纳师 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "animal-link",
+      "title": "动物连连看",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "动物连连看 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "动物连连看 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "动物连连看 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "picture-slide",
+      "title": "纸间拼图 · 图片华容道",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间拼图 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间拼图 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间拼图 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "cat-sokoban",
+      "title": "猫咪推箱子",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "猫咪推箱子 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "猫咪推箱子 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "猫咪推箱子 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "cloud-leap",
+      "title": "云间来信 · 跳一跳",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "云间来信 · 跳一跳 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "云间来信 · 跳一跳 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "云间来信 · 跳一跳 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "office-slacker",
+      "title": "上班摸鱼",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "上班摸鱼 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "上班摸鱼 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "上班摸鱼 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "ninefold-quest",
+      "title": "九宫格探险·迷雾篇",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "九宫格探险·迷雾篇",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "九宫格探险·迷雾篇",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "九宫格探险·迷雾篇",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "marble-rush",
+      "title": "弹珠派对",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "弹珠派对 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "弹珠派对 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "弹珠派对 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "mini-mow",
+      "title": "迷你割草",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "迷你割草 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "迷你割草 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "迷你割草 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "tetris",
+      "title": "俄罗斯方块",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "俄罗斯方块 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "俄罗斯方块 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "俄罗斯方块 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "start button",
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "twenty-four",
+      "title": "24 点",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "24 点 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "24 点 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "24 点 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-flight",
+      "title": "纸飞机",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸飞机 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸飞机 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸飞机 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "core-descent",
+      "title": "垂直极限",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "垂直极限 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "垂直极限 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "垂直极限 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-snake",
+      "title": "纸上贪吃蛇",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上贪吃蛇 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上贪吃蛇 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上贪吃蛇 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "steel-tide",
+      "title": "钢铁洪流",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "钢铁洪流 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "钢铁洪流 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "钢铁洪流 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "gomoku",
+      "title": "五子棋",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "五子棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "五子棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "五子棋 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "start button",
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-stack",
+      "title": "叠叠高",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "叠叠高 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "叠叠高 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "叠叠高 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "one-cast",
+      "title": "一键钓鱼",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "一键钓鱼 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "一键钓鱼 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "一键钓鱼 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "old-driver",
+      "title": "我是老司机",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "我是老司机 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "我是老司机 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "我是老司机 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "one-road",
+      "title": "一笔修路",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "一笔修路 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "一笔修路 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "一笔修路 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "nine-grid",
+      "title": "九宫格探险",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "九宫格探险 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "九宫格探险 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "九宫格探险 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "parcel-sorter",
+      "title": "快递分拣局",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "快递分拣局 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "快递分拣局 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "快递分拣局 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "reverse-command",
+      "title": "反着来",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "反着来 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "反着来 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "反着来 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "water-sort",
+      "title": "水彩分类",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "水彩分类 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "水彩分类 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "水彩分类 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "pencil-mines",
+      "title": "铅笔扫雷",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "铅笔扫雷 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "铅笔扫雷 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "铅笔扫雷 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "slingshot-post",
+      "title": "弹弓快递",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "弹弓快递 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "弹弓快递 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "弹弓快递 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "cat-merge",
+      "title": "合成小猫",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "合成小猫 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "合成小猫 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "合成小猫 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "gold-miner",
+      "title": "黄金矿工",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "黄金矿工 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "黄金矿工 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "黄金矿工 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-zuma",
+      "title": "纸间祖玛",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间祖玛 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间祖玛 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间祖玛 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "spider-solitaire",
+      "title": "蜘蛛纸牌",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "蜘蛛纸牌 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "蜘蛛纸牌 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "蜘蛛纸牌 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "start button",
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "cut-the-rope",
+      "title": "割绳子",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "割绳子 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "割绳子 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "割绳子 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-hook",
+      "title": "纸间飞钩",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间飞钩 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间飞钩 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间飞钩 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-golf",
+      "title": "纸上迷你高尔夫",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上迷你高尔夫 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上迷你高尔夫 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上迷你高尔夫 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "chicken-crossing",
+      "title": "小鸡过马路",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "小鸡过马路 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "小鸡过马路 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "小鸡过马路 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "forest-bomber",
+      "title": "森林炸弹人",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "森林炸弹人 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "森林炸弹人 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "森林炸弹人 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "midnight-pancake",
+      "title": "深夜煎饼摊",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "深夜煎饼摊 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "深夜煎饼摊 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "深夜煎饼摊 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "pencil-nonogram",
+      "title": "铅笔数织",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "铅笔数织 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "铅笔数织 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "铅笔数织 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-bridge",
+      "title": "纸桥工程师",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸桥工程师 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸桥工程师 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸桥工程师 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "climb-up",
+      "title": "争上游",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "争上游 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "争上游 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "争上游 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-beat",
+      "title": "纸间节拍",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间节拍 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间节拍 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间节拍 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "yarn-untangle",
+      "title": "毛线解结",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "毛线解结 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "毛线解结 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "毛线解结 · Boopland",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "fold-cat",
+      "title": "折页寻猫",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "折页寻猫",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "折页寻猫",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "折页寻猫",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "desk-curling",
+      "title": "课桌冰壶",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "课桌冰壶",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "课桌冰壶",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "课桌冰壶",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-pinball",
+      "title": "纸上弹珠台",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上弹珠台",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上弹珠台",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上弹珠台",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "one-more-card",
+      "title": "再翻一张",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "再翻一张",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "再翻一张",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "再翻一张",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "title": "姑苏寻物记",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "姑苏寻物记",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "姑苏寻物记",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "姑苏寻物记",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "shadow-theatre",
+      "title": "皮影戏班",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "皮影戏班",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "皮影戏班",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "皮影戏班",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "three-move-duel",
+      "title": "三招定胜负",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "三招定胜负",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "三招定胜负",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "三招定胜负",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "pencil-sudoku",
+      "title": "铅笔数独",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "铅笔数独",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "铅笔数独",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "铅笔数独",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "tangram-landscapes",
+      "title": "七巧山河",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "七巧山河",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "七巧山河",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "七巧山河",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "color-code",
+      "title": "猜色密码",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "猜色密码",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "猜色密码",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "猜色密码",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "memory-album",
+      "title": "相册翻翻",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "相册翻翻",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "相册翻翻",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "相册翻翻",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "lights-out",
+      "title": "熄灯之后",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "熄灯之后 · BOOPLAND",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "熄灯之后 · BOOPLAND",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "熄灯之后 · BOOPLAND",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "pencil-fences",
+      "title": "一笔围栏",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "一笔围栏",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "一笔围栏",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "一笔围栏",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "slalom-sketch",
+      "title": "山道速降",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "山道速降",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "山道速降",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "山道速降",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "school-goalkeeper",
+      "title": "放学守门员",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "放学守门员",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "放学守门员",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "放学守门员",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "title": "追风纸鸢",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "追风纸鸢",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "追风纸鸢",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "追风纸鸢",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-juggler",
+      "title": "纸偶杂耍",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸偶杂耍",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸偶杂耍",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸偶杂耍",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "tightrope-walk",
+      "title": "一根钢丝",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "一根钢丝",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "一根钢丝",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "一根钢丝",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "woodland-shutter",
+      "title": "林间快门",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "林间快门",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "林间快门",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "林间快门",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "mirror-lighthouse",
+      "title": "镜面灯塔",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "镜面灯塔",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "镜面灯塔",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "镜面灯塔",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "elevator-dispatch",
+      "title": "电梯值班员",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "电梯值班员",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "电梯值班员",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "电梯值班员",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "last-ferry",
+      "title": "最后一班渡船",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "最后一班渡船",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "最后一班渡船",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "最后一班渡船",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "clockmakers-bench",
+      "title": "机械钟表铺",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "机械钟表铺",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "机械钟表铺",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "机械钟表铺",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "echo-maze",
+      "title": "回声迷宫",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "回声迷宫",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "回声迷宫",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "回声迷宫",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "woodblock-print",
+      "title": "木版套色",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "木版套色",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "木版套色",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "木版套色",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "grid-fleet",
+      "title": "方格舰队",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "方格舰队",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "方格舰队",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "方格舰队",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-reversi",
+      "title": "纸间黑白棋",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸间黑白棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸间黑白棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸间黑白棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "five-dice-scorebook",
+      "title": "五骰记分簿",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "五骰记分簿",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "五骰记分簿",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "五骰记分簿",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "dots-and-boxes",
+      "title": "点格成方",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "点格成方",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "点格成方",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "点格成方",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "peg-solitaire",
+      "title": "孤子跳棋",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "孤子跳棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "孤子跳棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "孤子跳棋",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "seven-day-island",
+      "title": "荒岛七日",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "荒岛七日",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "荒岛七日",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "荒岛七日",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "weather-florist",
+      "title": "晴雨花铺",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "晴雨花铺",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "晴雨花铺",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "晴雨花铺",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "tidepool-journal",
+      "title": "赶海日记",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "赶海日记",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "赶海日记",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "赶海日记",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "attic-auction",
+      "title": "旧物拍卖会",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "旧物拍卖会",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "旧物拍卖会",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "旧物拍卖会",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "hillside-inn",
+      "title": "山间小旅馆",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "山间小旅馆",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "山间小旅馆",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "山间小旅馆",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "music-box-roll",
+      "title": "手摇八音盒",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "手摇八音盒",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "手摇八音盒",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "手摇八音盒",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "post-office-99",
+      "title": "九十九号邮局",
+      "checks": [
+        {
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "九十九号邮局",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "九十九号邮局",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "九十九号邮局",
+          "language": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "desk-drift",
+      "title": "桌面漂移",
+      "checks": [
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "桌面漂移 · Boopland",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "桌面漂移 · Boopland",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "桌面漂移 · Boopland",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "start button",
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "cat-stealth",
+      "title": "猫咪潜行",
+      "checks": [
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "猫咪潜行 · Boopland",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "猫咪潜行 · Boopland",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "猫咪潜行 · Boopland",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "corner-coffee",
+      "title": "街角咖啡店",
+      "checks": [
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "街角咖啡店 · Boopland",
+          "language": "zh-CN",
+          "modal": null,
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "街角咖啡店 · Boopland",
+          "language": "zh-CN",
+          "modal": null,
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "街角咖啡店 · Boopland",
+          "language": "zh-CN",
+          "modal": null,
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "four arrow keys"
+      ]
+    },
+    {
+      "slug": "paper-metro",
+      "title": "纸上地铁",
+      "checks": [
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "title": "纸上地铁",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "title": "纸上地铁",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        },
+        {
+          "phase": "initial",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "title": "纸上地铁",
+          "language": "zh-CN",
+          "modal": "dialog",
+          "overflowX": 0,
+          "overflowY": 0,
+          "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+          "offscreenControls": [],
+          "emptyCanvases": 0,
+          "untranslatedKeys": []
+        }
+      ],
+      "pageErrors": [],
+      "resourceErrors": [],
+      "inputSmoke": [
+        "start button",
+        "four arrow keys"
+      ]
+    }
+  ],
+  "limitations": [
+    "Browser load, real button/input smoke, layout and locale checks; not a complete play-through of every game or a substitute for rule tests.",
+    "Automated touch uses browser emulation, not physical devices."
+  ],
+  "finishedAt": "2026-12-01T14:03:33.626Z"
+}

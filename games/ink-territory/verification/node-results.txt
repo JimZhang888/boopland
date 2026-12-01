@@ -1,0 +1,36 @@
+✔ all eight languages provide every message and matching dynamic placeholders (3.6391ms)
+✔ static, accessible and direct dynamic bindings exist in the dictionaries (0.3323ms)
+✔ catalogue has the requested identity and all seven localized records (0.2918ms)
+✔ the static entry uses available relative files and exactly one shared language/analytics script (0.5576ms)
+✔ new paper has zero claimed area; its border is excluded from the denominator (2.0085ms)
+✔ drawing requires arming and an open line does not claim any area (0.4523ms)
+✔ a boundary-to-boundary cut fills the enemy-free side and counts the line (0.7584ms)
+✔ all enemy components remain, even when enemies are on both sides (0.2628ms)
+✔ a U-shaped closure captures the enclosed empty pocket (0.7289ms)
+✔ a U-shaped closure preserves an enemy in the pocket and one outside it (0.2037ms)
+✔ owned cells are counted once across successive closures (0.227ms)
+✔ out-of-bounds and invalid directions do not wrap, mutate, or cost lives (0.11ms)
+✔ self-intersection loses one life and clears the whole unfinished line (0.7753ms)
+✔ drawing directly into a blot is an immediate collision (0.1668ms)
+✔ moving enemies cannot tunnel through a one-cell trail (0.4887ms)
+✔ safe paper blocks enemies while the resting pencil remains safe (0.2595ms)
+✔ last life produces loss; no further time or life can be consumed (0.1583ms)
+✔ restart clears claims, trail, damage, clock and random movement (0.4022ms)
+✔ crossing the exact target wins and the next page restores one life (0.2218ms)
+✔ rounding below the target never wins prematurely (0.2019ms)
+✔ all twelve pages have valid goals and the final page has no thirteenth (1.1213ms)
+✔ mid-line saves resume exactly, including enemy randomness (3.1031ms)
+✔ hit, game-over and victory saves preserve their terminal boundaries (0.7656ms)
+✔ corrupt, inconsistent and hostile saves are rejected without throwing (2.9164ms)
+✔ seeded cuts agree with an independent union-find solver (400 boards) (46.8721ms)
+✔ seeded mixed movement preserves invariants and deterministic replay (12,000 steps) (196.216ms)
+✔ seeded bent closures agree with independent components (200 U-shaped paths) (23.2691ms)
+✔ invalid frame deltas and repeated resume cannot mutate the game (0.177ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.9183

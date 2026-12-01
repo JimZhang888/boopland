@@ -1,0 +1,310 @@
+[
+  {
+    "seed": 2201,
+    "phase": "won",
+    "wave": 12,
+    "elapsedSeconds": 536,
+    "score": 120900,
+    "lives": 2,
+    "stats": {
+      "shots": 2411,
+      "rocks": 1260,
+      "saucers": 29,
+      "losses": 6,
+      "shields": 40
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "time": 27,
+        "lives": 4,
+        "score": 3840
+      },
+      {
+        "wave": 2,
+        "time": 54,
+        "lives": 4,
+        "score": 8700
+      },
+      {
+        "wave": 3,
+        "time": 88,
+        "lives": 5,
+        "score": 14800
+      },
+      {
+        "wave": 4,
+        "time": 118,
+        "lives": 5,
+        "score": 21920
+      },
+      {
+        "wave": 5,
+        "time": 156,
+        "lives": 4,
+        "score": 30480
+      },
+      {
+        "wave": 6,
+        "time": 191,
+        "lives": 5,
+        "score": 39560
+      },
+      {
+        "wave": 7,
+        "time": 243,
+        "lives": 5,
+        "score": 50580
+      },
+      {
+        "wave": 8,
+        "time": 300,
+        "lives": 5,
+        "score": 62320
+      },
+      {
+        "wave": 9,
+        "time": 358,
+        "lives": 2,
+        "score": 75300
+      },
+      {
+        "wave": 10,
+        "time": 411,
+        "lives": 2,
+        "score": 89500
+      },
+      {
+        "wave": 11,
+        "time": 473,
+        "lives": 1,
+        "score": 104740
+      }
+    ]
+  },
+  {
+    "seed": 2202,
+    "phase": "lost",
+    "wave": 11,
+    "elapsedSeconds": 448,
+    "score": 98200,
+    "lives": 0,
+    "stats": {
+      "shots": 1990,
+      "rocks": 1063,
+      "saucers": 21,
+      "losses": 7,
+      "shields": 29
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "time": 28,
+        "lives": 4,
+        "score": 3840
+      },
+      {
+        "wave": 2,
+        "time": 51,
+        "lives": 4,
+        "score": 8700
+      },
+      {
+        "wave": 3,
+        "time": 81,
+        "lives": 5,
+        "score": 14800
+      },
+      {
+        "wave": 4,
+        "time": 111,
+        "lives": 5,
+        "score": 21920
+      },
+      {
+        "wave": 5,
+        "time": 159,
+        "lives": 4,
+        "score": 30680
+      },
+      {
+        "wave": 6,
+        "time": 194,
+        "lives": 4,
+        "score": 39960
+      },
+      {
+        "wave": 7,
+        "time": 236,
+        "lives": 4,
+        "score": 50980
+      },
+      {
+        "wave": 8,
+        "time": 284,
+        "lives": 4,
+        "score": 62520
+      },
+      {
+        "wave": 9,
+        "time": 343,
+        "lives": 2,
+        "score": 75700
+      },
+      {
+        "wave": 10,
+        "time": 411,
+        "lives": 1,
+        "score": 89700
+      }
+    ]
+  },
+  {
+    "seed": 2203,
+    "phase": "won",
+    "wave": 12,
+    "elapsedSeconds": 566,
+    "score": 121100,
+    "lives": 5,
+    "stats": {
+      "shots": 2516,
+      "rocks": 1260,
+      "saucers": 29,
+      "losses": 3,
+      "shields": 38
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "time": 26,
+        "lives": 4,
+        "score": 3840
+      },
+      {
+        "wave": 2,
+        "time": 54,
+        "lives": 4,
+        "score": 8700
+      },
+      {
+        "wave": 3,
+        "time": 90,
+        "lives": 5,
+        "score": 14800
+      },
+      {
+        "wave": 4,
+        "time": 128,
+        "lives": 5,
+        "score": 21920
+      },
+      {
+        "wave": 5,
+        "time": 168,
+        "lives": 4,
+        "score": 30480
+      },
+      {
+        "wave": 6,
+        "time": 218,
+        "lives": 5,
+        "score": 39760
+      },
+      {
+        "wave": 7,
+        "time": 261,
+        "lives": 5,
+        "score": 50980
+      },
+      {
+        "wave": 8,
+        "time": 313,
+        "lives": 5,
+        "score": 62920
+      },
+      {
+        "wave": 9,
+        "time": 366,
+        "lives": 4,
+        "score": 75900
+      },
+      {
+        "wave": 10,
+        "time": 428,
+        "lives": 4,
+        "score": 89700
+      },
+      {
+        "wave": 11,
+        "time": 494,
+        "lives": 4,
+        "score": 105140
+      }
+    ]
+  },
+  {
+    "seed": 2204,
+    "phase": "lost",
+    "wave": 9,
+    "elapsedSeconds": 358,
+    "score": 66370,
+    "lives": 0,
+    "stats": {
+      "shots": 1558,
+      "rocks": 727,
+      "saucers": 14,
+      "losses": 6,
+      "shields": 19
+    },
+    "waves": [
+      {
+        "wave": 1,
+        "time": 32,
+        "lives": 4,
+        "score": 3840
+      },
+      {
+        "wave": 2,
+        "time": 75,
+        "lives": 4,
+        "score": 8700
+      },
+      {
+        "wave": 3,
+        "time": 108,
+        "lives": 4,
+        "score": 14800
+      },
+      {
+        "wave": 4,
+        "time": 141,
+        "lives": 2,
+        "score": 21920
+      },
+      {
+        "wave": 5,
+        "time": 184,
+        "lives": 2,
+        "score": 30680
+      },
+      {
+        "wave": 6,
+        "time": 230,
+        "lives": 2,
+        "score": 39960
+      },
+      {
+        "wave": 7,
+        "time": 287,
+        "lives": 2,
+        "score": 50780
+      },
+      {
+        "wave": 8,
+        "time": 341,
+        "lives": 1,
+        "score": 62520
+      }
+    ]
+  }
+]

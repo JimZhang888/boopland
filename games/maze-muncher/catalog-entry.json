@@ -1,0 +1,38 @@
+{
+  "title": "豆豆迷宫",
+  "description": "穿过铅笔迷宫，收集豆子、反追涂鸦，走完十二页冒险。",
+  "path": "./games/maze-muncher/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Bean Maze",
+      "description": "Gather beans, turn the chase on doodle rivals, and explore twelve pages of pencil mazes."
+    },
+    "ja": {
+      "title": "おまめ迷路",
+      "description": "えんぴつの迷路で豆を集め、落書きに反撃。全12ページの冒険へ。"
+    },
+    "ko": {
+      "title": "콩콩 미로",
+      "description": "연필 미로에서 콩을 모으고 낙서 친구에게 반격하며 열두 페이지의 모험을 떠나요."
+    },
+    "fr": {
+      "title": "Le labyrinthe des haricots",
+      "description": "Récoltez les haricots, poursuivez les gribouillis et explorez douze pages de labyrinthes au crayon."
+    },
+    "de": {
+      "title": "Bohnenlabyrinth",
+      "description": "Sammle Bohnen, drehe die Jagd auf Kritzelfiguren um und erkunde zwölf Seiten voller Bleistiftlabyrinthe."
+    },
+    "es": {
+      "title": "Laberinto de frijoles",
+      "description": "Recoge frijoles, persigue a los garabatos y explora doce páginas de laberintos a lápiz."
+    },
+    "pt-BR": {
+      "title": "Labirinto de Feijões",
+      "description": "Recolha feijões, vire o jogo contra os rabiscos e explore doze páginas de labirintos a lápis."
+    }
+  },
+  "cover": "./games/maze-muncher/cover.svg"
+}

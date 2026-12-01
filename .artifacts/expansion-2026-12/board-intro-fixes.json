@@ -1,0 +1,3140 @@
+{
+  "startedAt": "2026-12-01T13:50:06.139Z",
+  "games": [
+    "checkers",
+    "corner-polyomino"
+  ],
+  "languages": [
+    "zh-CN",
+    "de"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 568,
+      "height": 320
+    },
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "cases": [
+    {
+      "slug": "checkers",
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 320,
+        "height": 568
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 41.421875,
+            "w": 290,
+            "h": 485.140625,
+            "right": 305,
+            "bottom": 526.5625
+          },
+          "scroller": {
+            "x": 31,
+            "y": 101.421875,
+            "w": 258,
+            "h": 352.140625,
+            "right": 289,
+            "bottom": 453.5625
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 466.5625,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 510.5625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 57.421875,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 101.421875,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 57.421875,
+              "w": 56,
+              "h": 44,
+              "right": 87,
+              "bottom": 101.421875,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 41.421875,
+            "w": 290,
+            "h": 485.140625,
+            "right": 305,
+            "bottom": 526.5625
+          },
+          "scroller": {
+            "x": 31,
+            "y": 101.421875,
+            "w": 258,
+            "h": 352.140625,
+            "right": 289,
+            "bottom": 453.5625
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 466.5625,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 510.5625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 57.421875,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 101.421875,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 57.421875,
+              "w": 56,
+              "h": 44,
+              "right": 87,
+              "bottom": 101.421875,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 12,
+            "w": 290,
+            "h": 544,
+            "right": 305,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 31,
+            "y": 72,
+            "w": 258,
+            "h": 359,
+            "right": 289,
+            "bottom": 431
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 496,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 540,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 31,
+              "y": 444,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 488,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 28,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 72,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 28,
+              "w": 56,
+              "h": 44,
+              "right": 87,
+              "bottom": 72,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "checkers",
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 568,
+        "height": 320
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 49,
+              "y": 253,
+              "w": 470,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 56,
+              "h": 44,
+              "right": 105,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 59,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 49,
+              "y": 253,
+              "w": 470,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 56,
+              "h": 44,
+              "right": 105,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 59,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 288,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 49,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 280,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 56,
+              "h": 44,
+              "right": 105,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "checkers",
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 390,
+            "y": 102.34375,
+            "w": 500,
+            "h": 515.3125,
+            "right": 890,
+            "bottom": 617.65625
+          },
+          "scroller": {
+            "x": 417,
+            "y": 173.34375,
+            "w": 446,
+            "h": 360.3125,
+            "right": 863,
+            "bottom": 533.65625
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 417,
+              "y": 546.65625,
+              "w": 446,
+              "h": 44,
+              "right": 863,
+              "bottom": 590.65625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 819,
+              "y": 129.34375,
+              "w": 44,
+              "h": 44,
+              "right": 863,
+              "bottom": 173.34375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 417,
+              "y": 129.34375,
+              "w": 56,
+              "h": 44,
+              "right": 473,
+              "bottom": 173.34375,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 390,
+            "y": 102.34375,
+            "w": 500,
+            "h": 515.3125,
+            "right": 890,
+            "bottom": 617.65625
+          },
+          "scroller": {
+            "x": 417,
+            "y": 173.34375,
+            "w": 446,
+            "h": 360.3125,
+            "right": 863,
+            "bottom": 533.65625
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 417,
+              "y": 546.65625,
+              "w": 446,
+              "h": 44,
+              "right": 863,
+              "bottom": 590.65625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 819,
+              "y": 129.34375,
+              "w": 44,
+              "h": 44,
+              "right": 863,
+              "bottom": 173.34375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 417,
+              "y": 129.34375,
+              "w": 56,
+              "h": 44,
+              "right": 473,
+              "bottom": 173.34375,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 390,
+            "y": 86.75,
+            "w": 500,
+            "h": 546.5,
+            "right": 890,
+            "bottom": 633.25
+          },
+          "scroller": {
+            "x": 417,
+            "y": 157.75,
+            "w": 446,
+            "h": 391.5,
+            "right": 863,
+            "bottom": 549.25
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 644,
+              "y": 562.25,
+              "w": 219,
+              "h": 44,
+              "right": 863,
+              "bottom": 606.25,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 417,
+              "y": 562.25,
+              "w": 219,
+              "h": 44,
+              "right": 636,
+              "bottom": 606.25,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 819,
+              "y": 113.75,
+              "w": 44,
+              "h": 44,
+              "right": 863,
+              "bottom": 157.75,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 417,
+              "y": 113.75,
+              "w": 56,
+              "h": 44,
+              "right": 473,
+              "bottom": 157.75,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 12,
+            "w": 290,
+            "h": 544,
+            "right": 305,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 31,
+            "y": 72,
+            "w": 258,
+            "h": 359,
+            "right": 289,
+            "bottom": 431
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 496,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 540,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 31,
+              "y": 444,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 488,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 28,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 72,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 28,
+              "w": 56,
+              "h": 44,
+              "right": 87,
+              "bottom": 72,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 288,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 49,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 280,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 56,
+              "h": 44,
+              "right": 105,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "checkers",
+      "lang": "de",
+      "initialSize": {
+        "width": 320,
+        "height": 568
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 12,
+            "w": 290,
+            "h": 544,
+            "right": 305,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 31,
+            "y": 72,
+            "w": 258,
+            "h": 411,
+            "right": 289,
+            "bottom": 483
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 496,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 540,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 28,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 72,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 28,
+              "w": 131.578125,
+              "h": 44,
+              "right": 162.578125,
+              "bottom": 72,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 12,
+            "w": 290,
+            "h": 544,
+            "right": 305,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 31,
+            "y": 72,
+            "w": 258,
+            "h": 411,
+            "right": 289,
+            "bottom": 483
+          },
+          "scrollTop": 13,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 496,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 540,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 28,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 72,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 28,
+              "w": 131.578125,
+              "h": 44,
+              "right": 162.578125,
+              "bottom": 72,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 12,
+            "w": 290,
+            "h": 544,
+            "right": 305,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 31,
+            "y": 72,
+            "w": 258,
+            "h": 359,
+            "right": 289,
+            "bottom": 431
+          },
+          "scrollTop": 13,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 496,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 540,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 31,
+              "y": 444,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 488,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 28,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 72,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 28,
+              "w": 131.578125,
+              "h": 44,
+              "right": 162.578125,
+              "bottom": 72,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "checkers",
+      "lang": "de",
+      "initialSize": {
+        "width": 568,
+        "height": 320
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 49,
+              "y": 253,
+              "w": 470,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 131.578125,
+              "h": 44,
+              "right": 180.578125,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 80,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 49,
+              "y": 253,
+              "w": 470,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 131.578125,
+              "h": 44,
+              "right": 180.578125,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 80,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 288,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 49,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 280,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 131.578125,
+              "h": 44,
+              "right": 180.578125,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "checkers",
+      "lang": "de",
+      "initialSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 390,
+            "y": 91.140625,
+            "w": 500,
+            "h": 537.703125,
+            "right": 890,
+            "bottom": 628.84375
+          },
+          "scroller": {
+            "x": 417,
+            "y": 162.140625,
+            "w": 446,
+            "h": 382.703125,
+            "right": 863,
+            "bottom": 544.84375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 417,
+              "y": 557.84375,
+              "w": 446,
+              "h": 44,
+              "right": 863,
+              "bottom": 601.84375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 819,
+              "y": 118.140625,
+              "w": 44,
+              "h": 44,
+              "right": 863,
+              "bottom": 162.140625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 417,
+              "y": 118.140625,
+              "w": 131.578125,
+              "h": 44,
+              "right": 548.578125,
+              "bottom": 162.140625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 390,
+            "y": 91.140625,
+            "w": 500,
+            "h": 537.703125,
+            "right": 890,
+            "bottom": 628.84375
+          },
+          "scroller": {
+            "x": 417,
+            "y": 162.140625,
+            "w": 446,
+            "h": 382.703125,
+            "right": 863,
+            "bottom": 544.84375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 417,
+              "y": 557.84375,
+              "w": 446,
+              "h": 44,
+              "right": 863,
+              "bottom": 601.84375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 819,
+              "y": 118.140625,
+              "w": 44,
+              "h": 44,
+              "right": 863,
+              "bottom": 162.140625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 417,
+              "y": 118.140625,
+              "w": 131.578125,
+              "h": 44,
+              "right": 548.578125,
+              "bottom": 162.140625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 390,
+            "y": 75.546875,
+            "w": 500,
+            "h": 568.890625,
+            "right": 890,
+            "bottom": 644.4375
+          },
+          "scroller": {
+            "x": 417,
+            "y": 146.546875,
+            "w": 446,
+            "h": 413.890625,
+            "right": 863,
+            "bottom": 560.4375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 644,
+              "y": 573.4375,
+              "w": 219,
+              "h": 44,
+              "right": 863,
+              "bottom": 617.4375,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 417,
+              "y": 573.4375,
+              "w": 219,
+              "h": 44,
+              "right": 636,
+              "bottom": 617.4375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 819,
+              "y": 102.546875,
+              "w": 44,
+              "h": 44,
+              "right": 863,
+              "bottom": 146.546875,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 417,
+              "y": 102.546875,
+              "w": 131.578125,
+              "h": 44,
+              "right": 548.578125,
+              "bottom": 146.546875,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 15,
+            "y": 12,
+            "w": 290,
+            "h": 544,
+            "right": 305,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 31,
+            "y": 72,
+            "w": 258,
+            "h": 359,
+            "right": 289,
+            "bottom": 431
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 31,
+              "y": 496,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 540,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 31,
+              "y": 444,
+              "w": 258,
+              "h": 44,
+              "right": 289,
+              "bottom": 488,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 245,
+              "y": 28,
+              "w": 44,
+              "h": 44,
+              "right": 289,
+              "bottom": 72,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 31,
+              "y": 28,
+              "w": 131.578125,
+              "h": 44,
+              "right": 162.578125,
+              "bottom": 72,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 34,
+            "y": 12,
+            "w": 500,
+            "h": 296,
+            "right": 534,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 49,
+            "y": 67,
+            "w": 470,
+            "h": 177,
+            "right": 519,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 288,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 519,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#continue",
+              "x": 49,
+              "y": 253,
+              "w": 231,
+              "h": 44,
+              "right": 280,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-close",
+              "x": 475,
+              "y": 23,
+              "w": 44,
+              "h": 44,
+              "right": 519,
+              "bottom": 67,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .setup-back",
+              "x": 49,
+              "y": 23,
+              "w": 131.578125,
+              "h": 44,
+              "right": 180.578125,
+              "bottom": 67,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "corner-polyomino",
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 320,
+        "height": 568
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 81,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 154,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 81,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 154,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 81,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "corner-polyomino",
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 568,
+        "height": 320
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 93,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 187,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 93,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 187,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 93,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "corner-polyomino",
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 380,
+            "y": 52.046875,
+            "w": 520,
+            "h": 615.890625,
+            "right": 900,
+            "bottom": 667.9375
+          },
+          "scroller": {
+            "x": 406,
+            "y": 124.640625,
+            "w": 468,
+            "h": 461.296875,
+            "right": 874,
+            "bottom": 585.9375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 406,
+              "y": 598.9375,
+              "w": 229,
+              "h": 44,
+              "right": 635,
+              "bottom": 642.9375,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 645,
+              "y": 598.9375,
+              "w": 229,
+              "h": 44,
+              "right": 874,
+              "bottom": 642.9375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 830,
+              "y": 73.046875,
+              "w": 44,
+              "h": 51.59375,
+              "right": 874,
+              "bottom": 124.640625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 406,
+              "y": 88.125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 458,
+              "bottom": 109.5625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 380,
+            "y": 52.046875,
+            "w": 520,
+            "h": 615.890625,
+            "right": 900,
+            "bottom": 667.9375
+          },
+          "scroller": {
+            "x": 406,
+            "y": 124.640625,
+            "w": 468,
+            "h": 461.296875,
+            "right": 874,
+            "bottom": 585.9375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 406,
+              "y": 598.9375,
+              "w": 229,
+              "h": 44,
+              "right": 635,
+              "bottom": 642.9375,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 645,
+              "y": 598.9375,
+              "w": 229,
+              "h": 44,
+              "right": 874,
+              "bottom": 642.9375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 830,
+              "y": 73.046875,
+              "w": 44,
+              "h": 51.59375,
+              "right": 874,
+              "bottom": 124.640625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 406,
+              "y": 88.125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 458,
+              "bottom": 109.5625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 380,
+            "y": 34.828125,
+            "w": 520,
+            "h": 650.328125,
+            "right": 900,
+            "bottom": 685.15625
+          },
+          "scroller": {
+            "x": 406,
+            "y": 107.421875,
+            "w": 468,
+            "h": 495.734375,
+            "right": 874,
+            "bottom": 603.15625
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 406,
+              "y": 616.15625,
+              "w": 229,
+              "h": 44,
+              "right": 635,
+              "bottom": 660.15625,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 645,
+              "y": 616.15625,
+              "w": 229,
+              "h": 44,
+              "right": 874,
+              "bottom": 660.15625,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 830,
+              "y": 55.828125,
+              "w": 44,
+              "h": 51.59375,
+              "right": 874,
+              "bottom": 107.421875,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 406,
+              "y": 70.90625,
+              "w": 52,
+              "h": 21.4375,
+              "right": 458,
+              "bottom": 92.34375,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 81,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 52,
+              "h": 21.4375,
+              "right": 93,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "corner-polyomino",
+      "lang": "de",
+      "initialSize": {
+        "width": 320,
+        "height": 568
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 151.1875,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 202,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 151.1875,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 202,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 151.1875,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "corner-polyomino",
+      "lang": "de",
+      "initialSize": {
+        "width": 568,
+        "height": 320
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 163.1875,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 235,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 163.1875,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 235,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 163.1875,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    },
+    {
+      "slug": "corner-polyomino",
+      "lang": "de",
+      "initialSize": {
+        "width": 1280,
+        "height": 720
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 380,
+            "y": 28.140625,
+            "w": 520,
+            "h": 663.71875,
+            "right": 900,
+            "bottom": 691.859375
+          },
+          "scroller": {
+            "x": 406,
+            "y": 100.734375,
+            "w": 468,
+            "h": 509.125,
+            "right": 874,
+            "bottom": 609.859375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 406,
+              "y": 622.859375,
+              "w": 229,
+              "h": 44,
+              "right": 635,
+              "bottom": 666.859375,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 645,
+              "y": 622.859375,
+              "w": 229,
+              "h": 44,
+              "right": 874,
+              "bottom": 666.859375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 830,
+              "y": 49.140625,
+              "w": 44,
+              "h": 51.59375,
+              "right": 874,
+              "bottom": 100.734375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 406,
+              "y": 64.21875,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 528.1875,
+              "bottom": 85.65625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 380,
+            "y": 28.140625,
+            "w": 520,
+            "h": 663.71875,
+            "right": 900,
+            "bottom": 691.859375
+          },
+          "scroller": {
+            "x": 406,
+            "y": 100.734375,
+            "w": 468,
+            "h": 509.125,
+            "right": 874,
+            "bottom": 609.859375
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 406,
+              "y": 622.859375,
+              "w": 229,
+              "h": 44,
+              "right": 635,
+              "bottom": 666.859375,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 645,
+              "y": 622.859375,
+              "w": 229,
+              "h": 44,
+              "right": 874,
+              "bottom": 666.859375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 830,
+              "y": 49.140625,
+              "w": 44,
+              "h": 51.59375,
+              "right": 874,
+              "bottom": 100.734375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 406,
+              "y": 64.21875,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 528.1875,
+              "bottom": 85.65625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "menu reopened",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 380,
+            "y": 12,
+            "w": 520,
+            "h": 696,
+            "right": 900,
+            "bottom": 708
+          },
+          "scroller": {
+            "x": 406,
+            "y": 84.59375,
+            "w": 468,
+            "h": 541.40625,
+            "right": 874,
+            "bottom": 626
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 406,
+              "y": 639,
+              "w": 229,
+              "h": 44,
+              "right": 635,
+              "bottom": 683,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 645,
+              "y": 639,
+              "w": 229,
+              "h": 44,
+              "right": 874,
+              "bottom": 683,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 830,
+              "y": 33,
+              "w": 44,
+              "h": 51.59375,
+              "right": 874,
+              "bottom": 84.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 406,
+              "y": 48.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 528.1875,
+              "bottom": 69.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 12,
+            "y": 12,
+            "w": 296,
+            "h": 544,
+            "right": 308,
+            "bottom": 556
+          },
+          "scroller": {
+            "x": 29,
+            "y": 76.59375,
+            "w": 262,
+            "h": 355.40625,
+            "right": 291,
+            "bottom": 432
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 29,
+              "y": 445,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 489,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 29,
+              "y": 499,
+              "w": 262,
+              "h": 44,
+              "right": 291,
+              "bottom": 543,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 247,
+              "y": 25,
+              "w": 44,
+              "h": 51.59375,
+              "right": 291,
+              "bottom": 76.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 29,
+              "y": 40.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 151.1875,
+              "bottom": 61.515625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "overflowX": 0,
+          "overflowY": 0,
+          "dialog": {
+            "x": 24,
+            "y": 12,
+            "w": 520,
+            "h": 296,
+            "right": 544,
+            "bottom": 308
+          },
+          "scroller": {
+            "x": 41,
+            "y": 74.59375,
+            "w": 486,
+            "h": 169.40625,
+            "right": 527,
+            "bottom": 244
+          },
+          "scrollTop": 0,
+          "controls": [
+            {
+              "selector": "#start",
+              "x": 41,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 279,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#resume",
+              "x": 289,
+              "y": 253,
+              "w": 238,
+              "h": 44,
+              "right": 527,
+              "bottom": 297,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .close",
+              "x": 483,
+              "y": 23,
+              "w": 44,
+              "h": 51.59375,
+              "right": 527,
+              "bottom": 74.59375,
+              "hit": true
+            },
+            {
+              "selector": "#setup-dialog .dialog-nav a",
+              "x": 41,
+              "y": 38.078125,
+              "w": 122.1875,
+              "h": 21.4375,
+              "right": 163.1875,
+              "bottom": 59.515625,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "playedMove": true,
+      "resumeAndCloseWorked": true,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "fixes": [
+    "Setup cards now have fixed header and primary action rows; optional setup content scrolls separately.",
+    "Checkers setup includes the existing common.back link in the fixed header."
+  ],
+  "limitations": [
+    "Headless Chrome with browser touch emulation; no physical device test.",
+    "This is a targeted UI regression check, not a new rule-engine audit."
+  ],
+  "finishedAt": "2026-12-01T13:50:11.587Z",
+  "passed": true,
+  "changedFiles": [
+    "games/checkers/index.html",
+    "games/checkers/style.css",
+    "games/corner-polyomino/index.html",
+    "games/corner-polyomino/style.css"
+  ],
+  "contentRegression": {
+    "command": "node --test games/checkers/content.test.cjs",
+    "passed": 2,
+    "failed": 0
+  },
+  "visualReview": {
+    "screenshots": [
+      "checkers-de-intro-fixed.png",
+      "corner-polyomino-de-intro-fixed.png"
+    ],
+    "result": "Primary controls and close/back links visually inspected at 568x320; notes remain in the independent scroll area."
+  }
+}

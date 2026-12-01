@@ -1,0 +1,38 @@
+{
+  "title": "空当接龙",
+  "description": "借四个空当理顺明牌，在三局纸上挑战中完成接龙。支持种子、提示、撤销与续玩。",
+  "path": "./games/freecell/index.html",
+  "category": "棋牌",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "FreeCell",
+      "description": "Untangle face-up cards with four free cells. Three deals, seeded challenges, hints, undo and saved progress."
+    },
+    "ja": {
+      "title": "フリーセル",
+      "description": "4つの空きセルを使って札を整理。3局のノート、配札番号、ヒント、操作の取り消しと続きからのプレイに対応。"
+    },
+    "ko": {
+      "title": "프리셀",
+      "description": "네 개의 빈 셀로 카드를 정리하세요. 3판 도전, 시드, 힌트, 되돌리기와 이어하기를 제공합니다."
+    },
+    "fr": {
+      "title": "FreeCell",
+      "description": "Rangez les cartes avec quatre cellules libres. Trois parties, numéros de distribution, indices, annulation et sauvegarde."
+    },
+    "de": {
+      "title": "FreeCell",
+      "description": "Ordne offene Karten mit vier freien Zellen. Drei Partien, Spielnummern, Tipps, Zurücknehmen und gespeicherter Fortschritt."
+    },
+    "es": {
+      "title": "Carta blanca",
+      "description": "Ordena las cartas con cuatro celdas libres. Tres partidas, semillas, pistas, deshacer y progreso guardado."
+    },
+    "pt-BR": {
+      "title": "FreeCell",
+      "description": "Organize as cartas com quatro células livres. Três partidas, sementes, dicas, desfazer e progresso salvo."
+    }
+  },
+  "cover": "./games/freecell/cover.svg"
+}

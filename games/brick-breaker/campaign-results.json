@@ -1,0 +1,264 @@
+[
+  {
+    "seed": 20261201,
+    "height": 900,
+    "status": "won",
+    "levelsCompleted": 24,
+    "activeSeconds": 1961.59,
+    "retries": 0,
+    "steps": 235391,
+    "stages": [
+      {
+        "level": 1,
+        "seconds": 64.17,
+        "hits": 32
+      },
+      {
+        "level": 2,
+        "seconds": 78.25,
+        "hits": 24
+      },
+      {
+        "level": 3,
+        "seconds": 84.62,
+        "hits": 28
+      },
+      {
+        "level": 4,
+        "seconds": 111.22,
+        "hits": 26
+      },
+      {
+        "level": 5,
+        "seconds": 82.35,
+        "hits": 24
+      },
+      {
+        "level": 6,
+        "seconds": 59,
+        "hits": 40
+      },
+      {
+        "level": 7,
+        "seconds": 165.56,
+        "hits": 53
+      },
+      {
+        "level": 8,
+        "seconds": 80.02,
+        "hits": 39
+      },
+      {
+        "level": 9,
+        "seconds": 82.42,
+        "hits": 48
+      },
+      {
+        "level": 10,
+        "seconds": 60.86,
+        "hits": 44
+      },
+      {
+        "level": 11,
+        "seconds": 140.88,
+        "hits": 37
+      },
+      {
+        "level": 12,
+        "seconds": 82.33,
+        "hits": 61
+      },
+      {
+        "level": 13,
+        "seconds": 80.75,
+        "hits": 72
+      },
+      {
+        "level": 14,
+        "seconds": 50.32,
+        "hits": 53
+      },
+      {
+        "level": 15,
+        "seconds": 52.71,
+        "hits": 64
+      },
+      {
+        "level": 16,
+        "seconds": 48.49,
+        "hits": 60
+      },
+      {
+        "level": 17,
+        "seconds": 125.26,
+        "hits": 47
+      },
+      {
+        "level": 18,
+        "seconds": 66.39,
+        "hits": 81
+      },
+      {
+        "level": 19,
+        "seconds": 86.28,
+        "hits": 102
+      },
+      {
+        "level": 20,
+        "seconds": 54.13,
+        "hits": 76
+      },
+      {
+        "level": 21,
+        "seconds": 53.33,
+        "hits": 88
+      },
+      {
+        "level": 22,
+        "seconds": 118.43,
+        "hits": 87
+      },
+      {
+        "level": 23,
+        "seconds": 68.18,
+        "hits": 67
+      },
+      {
+        "level": 24,
+        "seconds": 65.63,
+        "hits": 111
+      }
+    ]
+  },
+  {
+    "seed": 7319,
+    "height": 430,
+    "status": "won",
+    "levelsCompleted": 24,
+    "activeSeconds": 1296.24,
+    "retries": 0,
+    "steps": 155549,
+    "stages": [
+      {
+        "level": 1,
+        "seconds": 41.65,
+        "hits": 32
+      },
+      {
+        "level": 2,
+        "seconds": 56.25,
+        "hits": 24
+      },
+      {
+        "level": 3,
+        "seconds": 57.2,
+        "hits": 28
+      },
+      {
+        "level": 4,
+        "seconds": 73.47,
+        "hits": 26
+      },
+      {
+        "level": 5,
+        "seconds": 69.09,
+        "hits": 24
+      },
+      {
+        "level": 6,
+        "seconds": 41.22,
+        "hits": 40
+      },
+      {
+        "level": 7,
+        "seconds": 65.21,
+        "hits": 53
+      },
+      {
+        "level": 8,
+        "seconds": 33.87,
+        "hits": 39
+      },
+      {
+        "level": 9,
+        "seconds": 55.39,
+        "hits": 48
+      },
+      {
+        "level": 10,
+        "seconds": 43.54,
+        "hits": 44
+      },
+      {
+        "level": 11,
+        "seconds": 24.64,
+        "hits": 37
+      },
+      {
+        "level": 12,
+        "seconds": 48.62,
+        "hits": 61
+      },
+      {
+        "level": 13,
+        "seconds": 48.52,
+        "hits": 72
+      },
+      {
+        "level": 14,
+        "seconds": 65.61,
+        "hits": 53
+      },
+      {
+        "level": 15,
+        "seconds": 49.11,
+        "hits": 64
+      },
+      {
+        "level": 16,
+        "seconds": 49.9,
+        "hits": 60
+      },
+      {
+        "level": 17,
+        "seconds": 39.77,
+        "hits": 47
+      },
+      {
+        "level": 18,
+        "seconds": 67.71,
+        "hits": 81
+      },
+      {
+        "level": 19,
+        "seconds": 58.02,
+        "hits": 102
+      },
+      {
+        "level": 20,
+        "seconds": 48.93,
+        "hits": 76
+      },
+      {
+        "level": 21,
+        "seconds": 72.67,
+        "hits": 88
+      },
+      {
+        "level": 22,
+        "seconds": 49.93,
+        "hits": 87
+      },
+      {
+        "level": 23,
+        "seconds": 66.12,
+        "hits": 67
+      },
+      {
+        "level": 24,
+        "seconds": 69.8,
+        "hits": 111
+      }
+    ]
+  }
+]

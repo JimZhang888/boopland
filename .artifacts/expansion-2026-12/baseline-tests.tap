@@ -1,0 +1,5282 @@
+TAP version 13
+# Subtest: straight, one-corner and two-corner paths, including the outside border
+ok 1 - straight, one-corner and two-corner paths, including the outside border
+  ---
+  duration_ms: 1.764
+  type: 'test'
+  ...
+# Subtest: mismatches, self-selection, empty cells and paths needing three turns are rejected
+ok 2 - mismatches, self-selection, empty cells and paths needing three turns are rejected
+  ---
+  duration_ms: 0.1121
+  type: 'test'
+  ...
+# Subtest: directional search agrees with independent route enumeration on random obstacles
+ok 3 - directional search agrees with independent route enumeration on random obstacles
+  ---
+  duration_ms: 44.4288
+  type: 'test'
+  ...
+# Subtest: every generated board has a complete valid solution at all three sizes
+ok 4 - every generated board has a complete valid solution at all three sizes
+  ---
+  duration_ms: 105.0319
+  type: 'test'
+  ...
+# Subtest: shuffling preserves empty spaces and icon counts and restores a full solution
+ok 5 - shuffling preserves empty spaces and icon counts and restores a full solution
+  ---
+  duration_ms: 79.3475
+  type: 'test'
+  ...
+# Subtest: deadlocked boards become solvable and unusual random streams terminate
+ok 6 - deadlocked boards become solvable and unusual random streams terminate
+  ---
+  duration_ms: 0.7905
+  type: 'test'
+  ...
+# Subtest: eight complete translations, extensible themes, static resources and one lobby entry
+ok 7 - eight complete translations, extensible themes, static resources and one lobby entry
+  ---
+  duration_ms: 15.88
+  type: 'test'
+  ...
+# Subtest: 300 generated boards have no initial matches and at least one legal move
+ok 8 - 300 generated boards have no initial matches and at least one legal move
+  ---
+  duration_ms: 33.9448
+  type: 'test'
+  ...
+# Subtest: generation terminates even with constant random input
+ok 9 - generation terminates even with constant random input
+  ---
+  duration_ms: 0.5293
+  type: 'test'
+  ...
+# Subtest: matches include long lines and deduplicate an intersection
+ok 10 - matches include long lines and deduplicate an intersection
+  ---
+  duration_ms: 0.4973
+  type: 'test'
+  ...
+# Subtest: swaps respect row edges, adjacency, empty cells and matching
+ok 11 - swaps respect row edges, adjacency, empty cells and matching
+  ---
+  duration_ms: 0.7458
+  type: 'test'
+  ...
+# Subtest: gravity keeps surviving tile identities and order, and refills every hole
+ok 12 - gravity keeps surviving tile identities and order, and refills every hole
+  ---
+  duration_ms: 0.2485
+  type: 'test'
+  ...
+# Subtest: shuffle preserves tiles while returning a stable and playable board
+ok 13 - shuffle preserves tiles while returning a stable and playable board
+  ---
+  duration_ms: 17.3104
+  type: 'test'
+  ...
+# Subtest: scoring caps chain multipliers and star thresholds are exact
+ok 14 - scoring caps chain multipliers and star thresholds are exact
+  ---
+  duration_ms: 0.1587
+  type: 'test'
+  ...
+# Subtest: 100 full simulated rounds resolve cascades and stay playable
+ok 15 - 100 full simulated rounds resolve cascades and stay playable
+  ---
+  duration_ms: 259.2831
+  type: 'test'
+  ...
+# Subtest: all three pass: no sale, no charge; a lone bidder pays exactly the opening bid
+ok 16 - all three pass: no sale, no charge; a lone bidder pays exactly the opening bid
+  ---
+  duration_ms: 1.0339
+  type: 'test'
+  ...
+# Subtest: withdrawal leaves both computers bidding and only the final buyer pays
+ok 17 - withdrawal leaves both computers bidding and only the final buyer pays
+  ---
+  duration_ms: 0.1312
+  type: 'test'
+  ...
+# Subtest: an exact budget can win, one chip short cannot bid and keeps the turn
+ok 18 - an exact budget can win, one chip short cannot bid and keeps the turn
+  ---
+  duration_ms: 0.1182
+  type: 'test'
+  ...
+# Subtest: each computer accepts its exact next price and passes one chip short
+ok 19 - each computer accepts its exact next price and passes one chip short
+  ---
+  duration_ms: 0.1173
+  type: 'test'
+  ...
+# Subtest: six lots reconcile to cash and appraised value under 256 replayable bidding strategies
+ok 20 - six lots reconcile to cash and appraised value under 256 replayable bidding strategies
+  ---
+  duration_ms: 5.9662
+  type: 'test'
+  ...
+# Subtest: first two drops match, drop cooldown and wall bounds hold
+ok 21 - first two drops match, drop cooldown and wall bounds hold
+  ---
+  duration_ms: 2.5309
+  type: 'test'
+  ...
+# Subtest: one collision consumes two cats and awards one larger cat exactly once
+ok 22 - one collision consumes two cats and awards one larger cat exactly once
+  ---
+  duration_ms: 0.8617
+  type: 'test'
+  ...
+# Subtest: three simultaneous matching contacts cannot reuse the same cat
+ok 23 - three simultaneous matching contacts cannot reuse the same cat
+  ---
+  duration_ms: 0.5733
+  type: 'test'
+  ...
+# Subtest: different levels collide and settle without fusing or crossing walls
+ok 24 - different levels collide and settle without fusing or crossing walls
+  ---
+  duration_ms: 1.0788
+  type: 'test'
+  ...
+# Subtest: a grown cat can trigger another merge with a chain score
+ok 25 - a grown cat can trigger another merge with a chain score
+  ---
+  duration_ms: 0.4055
+  type: 'test'
+  ...
+# Subtest: chain multiplier caps at five and expires between separated merges
+ok 26 - chain multiplier caps at five and expires between separated merges
+  ---
+  duration_ms: 0.4775
+  type: 'test'
+  ...
+# Subtest: two final-level cats clear the box and award a repeatable royal bonus
+ok 27 - two final-level cats clear the box and award a repeatable royal bonus
+  ---
+  duration_ms: 0.2962
+  type: 'test'
+  ...
+# Subtest: new cats passing the danger line do not cause a loss
+ok 28 - new cats passing the danger line do not cause a loss
+  ---
+  duration_ms: 1.0412
+  type: 'test'
+  ...
+# Subtest: sustained overflow ends once, and clearing the line resets its grace timer
+ok 29 - sustained overflow ends once, and clearing the line resets its grace timer
+  ---
+  duration_ms: 2.4584
+  type: 'test'
+  ...
+# Subtest: pause freezes physics, drops, cooldown and warning; restart clears all run state
+ok 30 - pause freezes physics, drops, cooldown and warning; restart clears all run state
+  ---
+  duration_ms: 0.2693
+  type: 'test'
+  ...
+# Subtest: blocked spawn cannot create overlapping cats or consume the preview
+ok 31 - blocked spawn cannot create overlapping cats or consume the preview
+  ---
+  duration_ms: 0.0958
+  type: 'test'
+  ...
+# Subtest: fixed simulation matches 30, 60 and 120 fps and ignores invalid deltas
+ok 32 - fixed simulation matches 30, 60 and 120 fps and ignores invalid deltas
+  ---
+  duration_ms: 0.4328
+  type: 'test'
+  ...
+# Subtest: seeded full games remain finite with bounded crowds and reproducible results
+ok 33 - seeded full games remain finite with bounded crowds and reproducible results
+  ---
+  duration_ms: 629.6964
+  type: 'test'
+  ...
+# Subtest: all eight locales cover every UI key and preserve interpolation tokens
+ok 34 - all eight locales cover every UI key and preserve interpolation tokens
+  ---
+  duration_ms: 12.286
+  type: 'test'
+  ...
+#   \# first-paw: 2 steps, 2 pushes, 10 solver states
+#   \# little-turn: 2 steps, 1 pushes, 2 solver states
+#   \# side-by-side: 8 steps, 2 pushes, 10 solver states
+#   \# around-the-corner: 16 steps, 3 pushes, 57 solver states
+#   \# sunny-window: 9 steps, 5 pushes, 121 solver states
+#   \# narrow-hall: 16 steps, 5 pushes, 232 solver states
+#   \# three-parcels: 24 steps, 7 pushes, 3332 solver states
+#   \# hide-and-seek: 17 steps, 6 pushes, 1693 solver states
+#   \# cozy-attic: 16 steps, 8 pushes, 2767 solver states
+#   \# swap-places: 25 steps, 8 pushes, 52565 solver states
+#   \# box-garden: 45 steps, 12 pushes, 60177 solver states
+#   \# home-sweet-home: 45 steps, 8 pushes, 24683 solver states
+# Subtest: walls and multiple crates block movement without consuming moves
+ok 35 - walls and multiple crates block movement without consuming moves
+  ---
+  duration_ms: 1.3974
+  type: 'test'
+  ...
+# Subtest: a push completes the room, freezes movement, and can be undone exactly
+ok 36 - a push completes the room, freezes movement, and can be undone exactly
+  ---
+  duration_ms: 0.4994
+  type: 'test'
+  ...
+# Subtest: empty walking, pushing and undo preserve crate identity and counters
+ok 37 - empty walking, pushing and undo preserve crate identity and counters
+  ---
+  duration_ms: 0.28
+  type: 'test'
+  ...
+# Subtest: invalid or corrupt saved routes safely restart the room
+ok 38 - invalid or corrupt saved routes safely restart the room
+  ---
+  duration_ms: 0.6883
+  type: 'test'
+  ...
+# Subtest: a crate against an unreachable edge is a deadlock, restored by undo
+ok 39 - a crate against an unreachable edge is a deadlock, restored by undo
+  ---
+  duration_ms: 0.2131
+  type: 'test'
+  ...
+# Subtest: a blocked 2 × 2 crate group is detected even on otherwise safe floor
+ok 40 - a blocked 2 × 2 crate group is detected even on otherwise safe floor
+  ---
+  duration_ms: 0.1325
+  type: 'test'
+  ...
+# Subtest: board boundaries never wrap a row or allow out-of-range moves
+ok 41 - board boundaries never wrap a row or allow out-of-range moves
+  ---
+  duration_ms: 0.0713
+  type: 'test'
+  ...
+# Subtest: invalid map data is rejected
+ok 42 - invalid map data is rejected
+  ---
+  duration_ms: 0.1742
+  type: 'test'
+  ...
+# Subtest: level 1: first-paw is solvable and undoable
+ok 43 - level 1: first-paw is solvable and undoable
+  ---
+  duration_ms: 0.8667
+  type: 'test'
+  ...
+# Subtest: level 2: little-turn is solvable and undoable
+ok 44 - level 2: little-turn is solvable and undoable
+  ---
+  duration_ms: 0.2992
+  type: 'test'
+  ...
+# Subtest: level 3: side-by-side is solvable and undoable
+ok 45 - level 3: side-by-side is solvable and undoable
+  ---
+  duration_ms: 0.7706
+  type: 'test'
+  ...
+# Subtest: level 4: around-the-corner is solvable and undoable
+ok 46 - level 4: around-the-corner is solvable and undoable
+  ---
+  duration_ms: 0.699
+  type: 'test'
+  ...
+# Subtest: level 5: sunny-window is solvable and undoable
+ok 47 - level 5: sunny-window is solvable and undoable
+  ---
+  duration_ms: 1.4617
+  type: 'test'
+  ...
+# Subtest: level 6: narrow-hall is solvable and undoable
+ok 48 - level 6: narrow-hall is solvable and undoable
+  ---
+  duration_ms: 2.2163
+  type: 'test'
+  ...
+# Subtest: level 7: three-parcels is solvable and undoable
+ok 49 - level 7: three-parcels is solvable and undoable
+  ---
+  duration_ms: 18.7511
+  type: 'test'
+  ...
+# Subtest: level 8: hide-and-seek is solvable and undoable
+ok 50 - level 8: hide-and-seek is solvable and undoable
+  ---
+  duration_ms: 10.9702
+  type: 'test'
+  ...
+# Subtest: level 9: cozy-attic is solvable and undoable
+ok 51 - level 9: cozy-attic is solvable and undoable
+  ---
+  duration_ms: 16.245
+  type: 'test'
+  ...
+# Subtest: level 10: swap-places is solvable and undoable
+ok 52 - level 10: swap-places is solvable and undoable
+  ---
+  duration_ms: 348.2232
+  type: 'test'
+  ...
+# Subtest: level 11: box-garden is solvable and undoable
+ok 53 - level 11: box-garden is solvable and undoable
+  ---
+  duration_ms: 400.8839
+  type: 'test'
+  ...
+# Subtest: level 12: home-sweet-home is solvable and undoable
+ok 54 - level 12: home-sweet-home is solvable and undoable
+  ---
+  duration_ms: 194.1191
+  type: 'test'
+  ...
+# Subtest: all three maps connect every fish, box, exit and patrol point
+ok 55 - all three maps connect every fish, box, exit and patrol point
+  ---
+  duration_ms: 5.492
+  type: 'test'
+  ...
+# Subtest: click movement follows every floor destination without clipping or getting stuck
+ok 56 - click movement follows every floor destination without clipping or getting stuck
+  ---
+  duration_ms: 16.3852
+  type: 'test'
+  ...
+# Subtest: movement respects walls and diagonal speed is normalized
+ok 57 - movement respects walls and diagonal speed is normalized
+  ---
+  duration_ms: 0.3909
+  type: 'test'
+  ...
+# Subtest: vision has a cone and range, and cannot pass through shelves
+ok 58 - vision has a cone and range, and cannot pass through shelves
+  ---
+  duration_ms: 0.2466
+  type: 'test'
+  ...
+# Subtest: paper distracts nearby guards, respects cover and range, and is limited
+ok 59 - paper distracts nearby guards, respects cover and range, and is limited
+  ---
+  duration_ms: 0.7113
+  type: 'test'
+  ...
+# Subtest: hiding requires a nearby box, blocks vision and movement, and lets suspicion fall
+ok 60 - hiding requires a nearby box, blocks vision and movement, and lets suspicion fall
+  ---
+  duration_ms: 0.4674
+  type: 'test'
+  ...
+# Subtest: continuous exposure causes capture, while paused and finished states freeze
+ok 61 - continuous exposure causes capture, while paused and finished states freeze
+  ---
+  duration_ms: 0.3794
+  type: 'test'
+  ...
+# Subtest: patrols keep moving around their obstacle-safe loops
+ok 62 - patrols keep moving around their obstacle-safe loops
+  ---
+  duration_ms: 14.3299
+  type: 'test'
+  ...
+# Subtest: all fish must be collected and brought to the exit; replay resets the level
+ok 63 - all fish must be collected and brought to the exit; replay resets the level
+  ---
+  duration_ms: 2.4588
+  type: 'test'
+  ...
+# Subtest: save data is sanitized and only consecutive wins unlock missions
+ok 64 - save data is sanitized and only consecutive wins unlock missions
+  ---
+  duration_ms: 0.6798
+  type: 'test'
+  ...
+# Subtest: each mission can be completed with live patrols and normal movement
+ok 65 - each mission can be completed with live patrols and normal movement
+  ---
+  duration_ms: 17.8453
+  type: 'test'
+  ...
+# Subtest: investigation near a shelf ends at a reachable position
+ok 66 - investigation near a shelf ends at a reachable position
+  ---
+  duration_ms: 0.6266
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every key, placeholder and UI binding
+ok 67 - all eight languages cover every key, placeholder and UI binding
+  ---
+  duration_ms: 3.1949
+  type: 'test'
+  ...
+# Subtest: lobby registration, eight-language card copy and relative assets are valid
+ok 68 - lobby registration, eight-language card copy and relative assets are valid
+  ---
+  duration_ms: 2.7509
+  type: 'test'
+  ...
+# Subtest: starts safely; one hop scores once and backtracking cannot farm points
+ok 69 - starts safely; one hop scores once and backtracking cannot farm points
+  ---
+  duration_ms: 2.9448
+  type: 'test'
+  ...
+# Subtest: only cardinal movement; movement cannot overlap a hop or leave the board
+ok 70 - only cardinal movement; movement cannot overlap a hop or leave the board
+  ---
+  duration_ms: 0.6429
+  type: 'test'
+  ...
+# Subtest: trees and rocks block movement without consuming a step
+ok 71 - trees and rocks block movement without consuming a step
+  ---
+  duration_ms: 0.1454
+  type: 'test'
+  ...
+# Subtest: road collision includes the edges of both car and chicken
+ok 72 - road collision includes the edges of both car and chicken
+  ---
+  duration_ms: 0.1548
+  type: 'test'
+  ...
+# Subtest: fast traffic cannot tunnel through the player on a long frame
+ok 73 - fast traffic cannot tunnel through the player on a long frame
+  ---
+  duration_ms: 0.1588
+  type: 'test'
+  ...
+# Subtest: crossing between lanes does not grant invulnerability
+ok 74 - crossing between lanes does not grant invulnerability
+  ---
+  duration_ms: 0.2168
+  type: 'test'
+  ...
+# Subtest: river landing requires a log underneath the landing position
+ok 75 - river landing requires a log underneath the landing position
+  ---
+  duration_ms: 0.3476
+  type: 'test'
+  ...
+# Subtest: a supported chicken drifts at exactly the log speed
+ok 76 - a supported chicken drifts at exactly the log speed
+  ---
+  duration_ms: 1.1375
+  type: 'test'
+  ...
+# Subtest: jumping off a moving log onto a safe bank is possible
+ok 77 - jumping off a moving log onto a safe bank is possible
+  ---
+  duration_ms: 0.5858
+  type: 'test'
+  ...
+# Subtest: drifting beyond the playable edge ends the run
+ok 78 - drifting beyond the playable edge ends the run
+  ---
+  duration_ms: 0.3565
+  type: 'test'
+  ...
+# Subtest: wrapped vehicles do not falsely collide across the entire screen
+ok 79 - wrapped vehicles do not falsely collide across the entire screen
+  ---
+  duration_ms: 0.2996
+  type: 'test'
+  ...
+# Subtest: rail warning is visible for two seconds before the train begins
+ok 80 - rail warning is visible for two seconds before the train begins
+  ---
+  duration_ms: 2.0111
+  type: 'test'
+  ...
+# Subtest: train collision works for travel in either direction
+ok 81 - train collision works for travel in either direction
+  ---
+  duration_ms: 0.2927
+  type: 'test'
+  ...
+# Subtest: pause freezes hazards, hop progress, score, and idle deadline
+ok 82 - pause freezes hazards, hop progress, score, and idle deadline
+  ---
+  duration_ms: 0.8941
+  type: 'test'
+  ...
+# Subtest: idle deadline requires forward progress, not sideways score farming
+ok 83 - idle deadline requires forward progress, not sideways score farming
+  ---
+  duration_ms: 9.6549
+  type: 'test'
+  ...
+# Subtest: a new furthest row resets the idle clock
+ok 84 - a new furthest row resets the idle clock
+  ---
+  duration_ms: 7.7882
+  type: 'test'
+  ...
+# Subtest: procedural worlds are bounded in density and always have safe intervals
+ok 85 - procedural worlds are bounded in density and always have safe intervals
+  ---
+  duration_ms: 12.444
+  type: 'test'
+  ...
+# Subtest: endless runs discard old rows and keep a complete look-ahead
+ok 86 - endless runs discard old rows and keep a complete look-ahead
+  ---
+  duration_ms: 27.6272
+  type: 'test'
+  ...
+# Subtest: reset removes death, score, stale input state, and time
+ok 87 - reset removes death, score, stale input state, and time
+  ---
+  duration_ms: 0.1704
+  type: 'test'
+  ...
+# Subtest: invalid time input is ignored
+ok 88 - invalid time input is ignored
+  ---
+  duration_ms: 0.089
+  type: 'test'
+  ...
+# Subtest: supported combinations, boundaries, and bomb hierarchy
+ok 89 - supported combinations, boundaries, and bomb hierarchy
+  ---
+  duration_ms: 0.9626
+  type: 'test'
+  ...
+# Subtest: opening restrictions and rejected actions do not mutate the game
+ok 90 - opening restrictions and rejected actions do not mutate the game
+  ---
+  duration_ms: 1.6622
+  type: 'test'
+  ...
+# Subtest: passing resets the trick, including after its leader finishes
+ok 91 - passing resets the trick, including after its leader finishes
+  ---
+  duration_ms: 0.6142
+  type: 'test'
+  ...
+# Subtest: a player can rejoin after passing if another player raises
+ok 92 - a player can rejoin after passing if another player raises
+  ---
+  duration_ms: 0.1624
+  type: 'test'
+  ...
+# Subtest: 250 seeded complete games conserve cards and terminate with three unique places
+ok 93 - 250 seeded complete games conserve cards and terminate with three unique places
+  ---
+  duration_ms: 206.7066
+  type: 'test'
+  ...
+# Subtest: every repair order has a working train from its own parts drawer
+ok 94 - every repair order has a working train from its own parts drawer
+  ---
+  duration_ms: 2.2125
+  type: 'test'
+  ...
+# Subtest: the pin spacing distinguishes a gap, a mesh and an oversized wheel
+ok 95 - the pin spacing distinguishes a gap, a mesh and an oversized wheel
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: the two routes at the station have equal speed and opposite direction
+ok 96 - the two routes at the station have equal speed and opposite direction
+  ---
+  duration_ms: 0.4552
+  type: 'test'
+  ...
+# Subtest: matching distance on different layers cannot transmit power
+ok 97 - matching distance on different layers cannot transmit power
+  ---
+  duration_ms: 0.1822
+  type: 'test'
+  ...
+# Subtest: a fully connected chronometer at ten elevenths is still a failed repair
+ok 98 - a fully connected chronometer at ten elevenths is still a failed repair
+  ---
+  duration_ms: 0.1605
+  type: 'test'
+  ...
+# Subtest: the theatre train uses two shared shafts and returns to the lower layer
+ok 99 - the theatre train uses two shared shafts and returns to the lower layer
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: the original three chapters still complete and now unlock the greenhouse
+ok 100 - the original three chapters still complete and now unlock the greenhouse
+  ---
+  duration_ms: 1.5865
+  type: 'test'
+  ...
+# Subtest: six-chapter journey assembles a crank, waters plants, balances a bridge and sends mail
+ok 101 - six-chapter journey assembles a crank, waters plants, balances a bridge and sends mail
+  ---
+  duration_ms: 0.3971
+  type: 'test'
+  ...
+# Subtest: old version-one completion saves continue without resetting the tower or inventory
+ok 102 - old version-one completion saves continue without resetting the tower or inventory
+  ---
+  duration_ms: 0.5894
+  type: 'test'
+  ...
+# Subtest: new chapter locks and remote puzzle actions cannot bypass prerequisites
+ok 103 - new chapter locks and remote puzzle actions cannot bypass prerequisites
+  ---
+  duration_ms: 0.1825
+  type: 'test'
+  ...
+# Subtest: all reachable water configurations conserve water and retain a route to the target
+ok 104 - all reachable water configurations conserve water and retain a route to the target
+  ---
+  duration_ms: 3.6802
+  type: 'test'
+  ...
+# Subtest: new puzzles reject invalid inputs and preserve unfinished progress across reloads
+ok 105 - new puzzles reject invalid inputs and preserve unfinished progress across reloads
+  ---
+  duration_ms: 0.7499
+  type: 'test'
+  ...
+# Subtest: wrong signal patterns can be retried and the mailcar requires an explicit departure
+ok 106 - wrong signal patterns can be retried and the mailcar requires an explicit departure
+  ---
+  duration_ms: 0.233
+  type: 'test'
+  ...
+# Subtest: return trips recover missed chapter rewards and wrong items are not consumed
+ok 107 - return trips recover missed chapter rewards and wrong items are not consumed
+  ---
+  duration_ms: 0.2183
+  type: 'test'
+  ...
+# Subtest: each chapter has art, translated hotspots and two translated hint levels
+ok 108 - each chapter has art, translated hotspots and two translated hint levels
+  ---
+  duration_ms: 2.859
+  type: 'test'
+  ...
+# Subtest: wrong items, inaccessible rooms and remote actions cannot skip dependencies or consume items
+ok 109 - wrong items, inaccessible rooms and remote actions cannot skip dependencies or consume items
+  ---
+  duration_ms: 0.2423
+  type: 'test'
+  ...
+# Subtest: height matters; earlier scenes remain reachable; missing lens has a recoverable route
+ok 110 - height matters; earlier scenes remain reachable; missing lens has a recoverable route
+  ---
+  duration_ms: 0.1574
+  type: 'test'
+  ...
+# Subtest: drain inspection explains each missing tool and never consumes unfinished items
+ok 111 - drain inspection explains each missing tool and never consumes unfinished items
+  ---
+  duration_ms: 0.1694
+  type: 'test'
+  ...
+# Subtest: a deselected or restored magnetic line still exposes a clear gear pickup action
+ok 112 - a deselected or restored magnetic line still exposes a clear gear pickup action
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: gate inspection distinguishes a missing gear from one already in the pocket
+ok 113 - gate inspection distinguishes a missing gear from one already in the pocket
+  ---
+  duration_ms: 0.0797
+  type: 'test'
+  ...
+# Subtest: a saved unselected gear can be fitted and the gate opened without repeating collection
+ok 114 - a saved unselected gear can be fitted and the gate opened without repeating collection
+  ---
+  duration_ms: 0.1395
+  type: 'test'
+  ...
+# Subtest: pipe connections reject leaks and disconnected outputs; unused isolated pipes are allowed
+ok 115 - pipe connections reject leaks and disconnected outputs; unused isolated pipes are allowed
+  ---
+  duration_ms: 0.0942
+  type: 'test'
+  ...
+# Subtest: all eight mirror configurations produce the intended single optical solution
+ok 116 - all eight mirror configurations produce the intended single optical solution
+  ---
+  duration_ms: 0.0999
+  type: 'test'
+  ...
+# Subtest: replay saves survive checkpoints and selected-item reloads without unintended combinations
+ok 117 - replay saves survive checkpoints and selected-item reloads without unintended combinations
+  ---
+  duration_ms: 0.4954
+  type: 'test'
+  ...
+# Subtest: hints follow durable progress, advance only to tier two and do not solve puzzles
+ok 118 - hints follow durable progress, advance only to tier two and do not solve puzzles
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: all eight languages are complete, placeholders agree, and game resources and lobby entry exist
+ok 119 - all eight languages are complete, placeholders agree, and game resources and lobby entry exist
+  ---
+  duration_ms: 5.7133
+  type: 'test'
+  ...
+# Subtest: charge is capped and supports quick taps
+ok 120 - charge is capped and supports quick taps
+  ---
+  duration_ms: 0.5115
+  type: 'test'
+  ...
+# Subtest: ideal charge reaches both directions across the island distance range
+ok 121 - ideal charge reaches both directions across the island distance range
+  ---
+  duration_ms: 0.1923
+  type: 'test'
+  ...
+# Subtest: elliptical landing rejects overshoots, undershoots and points outside the rim
+ok 122 - elliptical landing rejects overshoots, undershoots and points outside the rim
+  ---
+  duration_ms: 0.0887
+  type: 'test'
+  ...
+# Subtest: the complete visible island rim is landable, just outside it is not
+ok 123 - the complete visible island rim is landable, just outside it is not
+  ---
+  duration_ms: 1.2341
+  type: 'test'
+  ...
+# Subtest: perfect scoring matches the visible 25 by 10 flower ring
+ok 124 - perfect scoring matches the visible 25 by 10 flower ring
+  ---
+  duration_ms: 0.2241
+  type: 'test'
+  ...
+# Subtest: charge interval matches both landing edges from off-centre starts in either direction
+ok 125 - charge interval matches both landing edges from off-centre starts in either direction
+  ---
+  duration_ms: 0.2429
+  type: 'test'
+  ...
+# Subtest: all eight languages contain every UI message and matching placeholders
+ok 126 - all eight languages contain every UI message and matching placeholders
+  ---
+  duration_ms: 4.27
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique, localized and points to local non-module resources
+ok 127 - lobby entry is unique, localized and points to local non-module resources
+  ---
+  duration_ms: 3.715
+  type: 'test'
+  ...
+# Subtest: real loop lands at both indicated edges repeatedly, including direction changes and low frame rates
+ok 128 - real loop lands at both indicated edges repeatedly, including direction changes and low frame rates
+  ---
+  duration_ms: 2371.9847
+  type: 'test'
+  ...
+# Subtest: visible misses stay misses when released between frames
+ok 129 - visible misses stay misses when released between frames
+  ---
+  duration_ms: 115.2297
+  type: 'test'
+  ...
+# Subtest: releasing between frames keeps the last visible landing point and charge
+ok 130 - releasing between frames keeps the last visible landing point and charge
+  ---
+  duration_ms: 475.8064
+  type: 'test'
+  ...
+# Subtest: full charge keeps the soles anchored on the same island at all tested scales and pixel ratios
+ok 131 - full charge keeps the soles anchored on the same island at all tested scales and pixel ratios
+  ---
+  duration_ms: 77.2364
+  type: 'test'
+  ...
+# Subtest: keyboard centre hits, pause, return to same island, overshoot and restart work
+ok 132 - keyboard centre hits, pause, return to same island, overshoot and restart work
+  ---
+  duration_ms: 311.7091
+  type: 'test'
+  ...
+# Subtest: landing catches a fast fall and only restores energy once
+ok 133 - landing catches a fast fall and only restores energy once
+  ---
+  duration_ms: 1.0147
+  type: 'test'
+  ...
+# Subtest: spikes hurt on landing with an invulnerability window
+ok 134 - spikes hurt on landing with an invulnerability window
+  ---
+  duration_ms: 0.8639
+  type: 'test'
+  ...
+# Subtest: crumbling platforms disappear and release their passenger
+ok 135 - crumbling platforms disappear and release their passenger
+  ---
+  duration_ms: 0.2254
+  type: 'test'
+  ...
+# Subtest: spring launches upward; conveyor transports a stationary player
+ok 136 - spring launches upward; conveyor transports a stationary player
+  ---
+  duration_ms: 0.1598
+  type: 'test'
+  ...
+# Subtest: a missed platform can cause a fall despite camera following
+ok 137 - a missed platform can cause a fall despite camera following
+  ---
+  duration_ms: 0.6385
+  type: 'test'
+  ...
+# Subtest: ceiling damages and releases the player, rather than trapping them
+ok 138 - ceiling damages and releases the player, rather than trapping them
+  ---
+  duration_ms: 0.1653
+  type: 'test'
+  ...
+# Subtest: paused model remains unchanged and restarting clears a finished run
+ok 139 - paused model remains unchanged and restarting clears a finished run
+  ---
+  duration_ms: 0.1058
+  type: 'test'
+  ...
+# Subtest: floors 100 and 998 keep playing; only landing on floor 999 wins
+ok 140 - floors 100 and 998 keep playing; only landing on floor 999 wins
+  ---
+  duration_ms: 0.1887
+  type: 'test'
+  ...
+# Subtest: generated routes remain bounded and always provide a non-spike route
+ok 141 - generated routes remain bounded and always provide a non-spike route
+  ---
+  duration_ms: 80.5064
+  type: 'test'
+  ...
+# Subtest: all three drinks pay their exact prices, tips and consumed costs
+ok 142 - all three drinks pay their exact prices, tips and consumed costs
+  ---
+  duration_ms: 1.1223
+  type: 'test'
+  ...
+# Subtest: cannot add before taking an order/cup, duplicate parts or ingredients after sealing
+ok 143 - cannot add before taking an order/cup, duplicate parts or ingredients after sealing
+  ---
+  duration_ms: 0.1803
+  type: 'test'
+  ...
+# Subtest: wrong recipe returns once, charges patience, and waste stays in the ledger
+ok 144 - wrong recipe returns once, charges patience, and waste stays in the ledger
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: extraction has early, good and late results; overrunning stops automatically
+ok 145 - extraction has early, good and late results; overrunning stops automatically
+  ---
+  duration_ms: 0.2019
+  type: 'test'
+  ...
+# Subtest: pause freezes guests, arrivals and extraction, including restored saves
+ok 146 - pause freezes guests, arrivals and extraction, including restored saves
+  ---
+  duration_ms: 0.8206
+  type: 'test'
+  ...
+# Subtest: queue never exceeds three, guests expire and unserved shifts finish
+ok 147 - queue never exceeds three, guests expire and unserved shifts finish
+  ---
+  duration_ms: 0.934
+  type: 'test'
+  ...
+# Subtest: wrong order just before timeout clears the selected customer and closes exactly once
+ok 148 - wrong order just before timeout clears the selected customer and closes exactly once
+  ---
+  duration_ms: 0.1421
+  type: 'test'
+  ...
+# Subtest: stock runs out, paid refill works and negative funds do not softlock the next day
+ok 149 - stock runs out, paid refill works and negative funds do not softlock the next day
+  ---
+  duration_ms: 0.1639
+  type: 'test'
+  ...
+# Subtest: a full day settles once, upgrades have effects, and next day grows
+ok 150 - a full day settles once, upgrades have effects, and next day grows
+  ---
+  duration_ms: 0.266
+  type: 'test'
+  ...
+# Subtest: early closing charges all used ingredients and counts remaining guests
+ok 151 - early closing charges all used ingredients and counts remaining guests
+  ---
+  duration_ms: 0.1531
+  type: 'test'
+  ...
+# Subtest: invalid or stale saves recover safely without trusting malformed values
+ok 152 - invalid or stale saves recover safely without trusting malformed values
+  ---
+  duration_ms: 0.5644
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover the UI, engine feedback and matching placeholders
+ok 153 - all eight dictionaries cover the UI, engine feedback and matching placeholders
+  ---
+  duration_ms: 4.1826
+  type: 'test'
+  ...
+# Subtest: all page resources are relative, exist, and language and analytics follow project conventions
+ok 154 - all page resources are relative, exist, and language and analytics follow project conventions
+  ---
+  duration_ms: 0.6378
+  type: 'test'
+  ...
+# Subtest: lobby registers exactly one localized game with a local cover and preserves all existing entries
+ok 155 - lobby registers exactly one localized game with a local cover and preserves all existing entries
+  ---
+  duration_ms: 2.1665
+  type: 'test'
+  ...
+# Subtest: all twelve levels have a three-star player solution
+ok 156 - all twelve levels have a three-star player solution
+  ---
+  duration_ms: 6.9437
+  type: 'test'
+  ...
+# Subtest: numbered cuts, swipe cuts and taps are single-use and respect pause
+ok 157 - numbered cuts, swipe cuts and taps are single-use and respect pause
+  ---
+  duration_ms: 0.4204
+  type: 'test'
+  ...
+# Subtest: swiping through both ropes cuts both, while missing them does nothing
+ok 158 - swiping through both ropes cuts both, while missing them does nothing
+  ---
+  duration_ms: 0.123
+  type: 'test'
+  ...
+# Subtest: a paused simulation stays still and frame rates share a fixed time step
+ok 159 - a paused simulation stays still and frame rates share a fixed time step
+  ---
+  duration_ms: 0.7774
+  type: 'test'
+  ...
+# Subtest: retained ropes constrain distance and cutting preserves swing momentum
+ok 160 - retained ropes constrain distance and cutting preserves swing momentum
+  ---
+  duration_ms: 0.1607
+  type: 'test'
+  ...
+# Subtest: bubbles rise, must pop before feeding, and popping reverses their flight
+ok 161 - bubbles rise, must pop before feeding, and popping reverses their flight
+  ---
+  duration_ms: 0.1457
+  type: 'test'
+  ...
+# Subtest: spikes and escaping candy fail; settled results reject further actions
+ok 162 - spikes and escaping candy fail; settled results reject further actions
+  ---
+  duration_ms: 1.2035
+  type: 'test'
+  ...
+# Subtest: zero-star wins unlock the next level; malformed saves cannot unlock arbitrary pages
+ok 163 - zero-star wins unlock the next level; malformed saves cannot unlock arbitrary pages
+  ---
+  duration_ms: 0.2303
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have matching keys and interpolation values
+ok 164 - all eight dictionaries have matching keys and interpolation values
+  ---
+  duration_ms: 3.2965
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique and every local page resource exists
+ok 165 - lobby entry is unique and every local page resource exists
+  ---
+  duration_ms: 3.2139
+  type: 'test'
+  ...
+# Subtest: the closest surviving cap counts anywhere on the desk
+ok 166 - the closest surviving cap counts anywhere on the desk
+  ---
+  duration_ms: 1.6217
+  type: 'test'
+  ...
+# Subtest: a strong hit displaces either team and can decide the end
+ok 167 - a strong hit displaces either team and can decide the end
+  ---
+  duration_ms: 1.1338
+  type: 'test'
+  ...
+# Subtest: an empty desk or equal opposing distances award no point
+ok 168 - an empty desk or equal opposing distances award no point
+  ---
+  duration_ms: 0.1825
+  type: 'test'
+  ...
+# Subtest: a blocked launch mark offers a clear start at the same edge
+ok 169 - a blocked launch mark offers a clear start at the same edge
+  ---
+  duration_ms: 0.2907
+  type: 'test'
+  ...
+# Subtest: a complete driven lap takes about 20–30 seconds with all ordered sectors
+ok 170 - a complete driven lap takes about 20–30 seconds with all ordered sectors
+  ---
+  duration_ms: 15.3924
+  type: 'test'
+  ...
+# Subtest: digital steering works at 60, 120 and 144 Hz without material timing drift
+ok 171 - digital steering works at 60, 120 and 144 Hz without material timing drift
+  ---
+  duration_ms: 24.3924
+  type: 'test'
+  ...
+# Subtest: drifting trades speed and lateral grip for a tighter turn
+ok 172 - drifting trades speed and lateral grip for a tighter turn
+  ---
+  duration_ms: 0.3898
+  type: 'test'
+  ...
+# Subtest: hitting the border slows the car, provides impact feedback and limits repeated bump counts
+ok 173 - hitting the border slows the car, provides impact feedback and limits repeated bump counts
+  ---
+  duration_ms: 0.2981
+  type: 'test'
+  ...
+# Subtest: eraser, ruler and pencil cup use their actual rotated or round boundaries
+ok 174 - eraser, ruler and pencil cup use their actual rotated or round boundaries
+  ---
+  duration_ms: 0.1774
+  type: 'test'
+  ...
+# Subtest: driving backwards across the finish cannot award a lap or a sector
+ok 175 - driving backwards across the finish cannot award a lap or a sector
+  ---
+  duration_ms: 0.7871
+  type: 'test'
+  ...
+# Subtest: finished and expired runs cannot continue accumulating time or samples
+ok 176 - finished and expired runs cannot continue accumulating time or samples
+  ---
+  duration_ms: 9.5938
+  type: 'test'
+  ...
+# Subtest: ghost playback and progress deltas reproduce a full driven lap without affecting physics
+ok 177 - ghost playback and progress deltas reproduce a full driven lap without affecting physics
+  ---
+  duration_ms: 8.7437
+  type: 'test'
+  ...
+# Subtest: corrupted, incompatible or nonfinite stored ghosts are rejected
+ok 178 - corrupted, incompatible or nonfinite stored ghosts are rejected
+  ---
+  duration_ms: 7.7485
+  type: 'test'
+  ...
+# Subtest: all eight language dictionaries cover static and dynamic copy and match placeholders
+ok 179 - all eight language dictionaries cover static and dynamic copy and match placeholders
+  ---
+  duration_ms: 4.6886
+  type: 'test'
+  ...
+# Subtest: the lobby entry is unique and every file URL resolves without modules or network dependencies
+ok 180 - the lobby entry is unique and every file URL resolves without modules or network dependencies
+  ---
+  duration_ms: 2.9913
+  type: 'test'
+  ...
+# Subtest: seeded rolls, assignment, returns and one unassigned reroll per turn
+ok 181 - seeded rolls, assignment, returns and one unassigned reroll per turn
+  ---
+  duration_ms: 1.0224
+  type: 'test'
+  ...
+# Subtest: small attack dice trigger once; matching small healing dice cap at max health
+ok 182 - small attack dice trigger once; matching small healing dice cap at max health
+  ---
+  duration_ms: 0.3522
+  type: 'test'
+  ...
+# Subtest: 1 + 2 guard redirects only on a full block; enemy guard reduces player damage
+ok 183 - 1 + 2 guard redirects only on a full block; enemy guard reduces player damage
+  ---
+  duration_ms: 0.5825
+  type: 'test'
+  ...
+# Subtest: three harmonies works across lanes and combines with individual skills
+ok 184 - three harmonies works across lanes and combines with individual skills
+  ---
+  duration_ms: 0.1288
+  type: 'test'
+  ...
+# Subtest: preview matches combat; healing precedes damage; lethal strike prevents counterattack
+ok 185 - preview matches combat; healing precedes damage; lethal strike prevents counterattack
+  ---
+  duration_ms: 0.1532
+  type: 'test'
+  ...
+# Subtest: shields expire, enemy pressure increases, upgrades heal and cannot be claimed twice
+ok 186 - shields expire, enemy pressure increases, upgrades heal and cannot be claimed twice
+  ---
+  duration_ms: 0.1191
+  type: 'test'
+  ...
+# Subtest: six victories yield one final result; restart is a fresh state
+ok 187 - six victories yield one final result; restart is a fresh state
+  ---
+  duration_ms: 0.1409
+  type: 'test'
+  ...
+# Subtest: save validation handles bad data and preserves RNG, placement and reward phases
+ok 188 - save validation handles bad data and preserves RNG, placement and reward phases
+  ---
+  duration_ms: 0.3456
+  type: 'test'
+  ...
+# Subtest: all 1296 rolls and 81 allocations resolve exactly as previewed without invalid HP
+ok 189 - all 1296 rolls and 81 allocations resolve exactly as previewed without invalid HP
+  ---
+  duration_ms: 523.9444
+  type: 'test'
+  ...
+# Subtest: all languages cover every static/dynamic key and interpolation; lobby links stay local
+ok 190 - all languages cover every static/dynamic key and interpolation; lobby links stay local
+  ---
+  duration_ms: 5.9144
+  type: 'test'
+  ...
+# Subtest: both board sizes contain every unit edge exactly once
+ok 191 - both board sizes contain every unit edge exactly once
+  ---
+  duration_ms: 0.7162
+  type: 'test'
+  ...
+# Subtest: duplicate edges and invalid inputs cannot change a turn, score or board
+ok 192 - duplicate edges and invalid inputs cannot change a turn, score or board
+  ---
+  duration_ms: 1.2284
+  type: 'test'
+  ...
+# Subtest: a shared fourth side scores two, keeps the pencil and cannot be scored twice
+ok 193 - a shared fourth side scores two, keeps the pencil and cannot be scored twice
+  ---
+  duration_ms: 0.337
+  type: 'test'
+  ...
+# Subtest: both levels take single boxes; the advanced level always avoids a third side if safe
+ok 194 - both levels take single boxes; the advanced level always avoids a third side if safe
+  ---
+  duration_ms: 0.9606
+  type: 'test'
+  ...
+# Subtest: final legal edge, and only that edge, ends a complete 2–2 draw
+ok 195 - final legal edge, and only that edge, ends a complete 2–2 draw
+  ---
+  duration_ms: 0.1431
+  type: 'test'
+  ...
+# Subtest: 200 seeded full matches conserve scores and select only legal edges
+ok 196 - 200 seeded full matches conserve scores and select only legal edges
+  ---
+  duration_ms: 17.6508
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have the same keys and placeholders as the base, and match the lobby titles
+ok 197 - all eight dictionaries have the same keys and placeholders as the base, and match the lobby titles
+  ---
+  duration_ms: 2.528
+  type: 'test'
+  ...
+# Subtest: 54 unique cards, seeded deals, all first seats and 17/17/17 + 3
+ok 198 - 54 unique cards, seeded deals, all first seats and 17/17/17 + 3
+  ---
+  duration_ms: 5.1481
+  type: 'test'
+  ...
+# Subtest: all fourteen supported combination types
+ok 199 - all fourteen supported combination types
+  ---
+  duration_ms: 0.6281
+  type: 'test'
+  ...
+# Subtest: invalid runs, attachments, duplicate identities and malformed cards rejected
+ok 200 - invalid runs, attachments, duplicate identities and malformed cards rejected
+  ---
+  duration_ms: 0.1621
+  type: 'test'
+  ...
+# Subtest: comparisons enforce size, body rank and bomb/rocket precedence
+ok 201 - comparisons enforce size, body rank and bomb/rocket precedence
+  ---
+  duration_ms: 0.136
+  type: 'test'
+  ...
+# Subtest: bidding validates turn and increasing bids, 3 ends early, all-pass redeal
+ok 202 - bidding validates turn and increasing bids, 3 ends early, all-pass redeal
+  ---
+  duration_ms: 0.2214
+  type: 'test'
+  ...
+# Subtest: illegal plays are transactional and two passes return leadership
+ok 203 - illegal plays are transactional and two passes return leadership
+  ---
+  duration_ms: 0.2138
+  type: 'test'
+  ...
+# Subtest: spring, counter-spring, bombs, ordinary team victory and zero-sum scoring
+ok 204 - spring, counter-spring, bombs, ordinary team victory and zero-sum scoring
+  ---
+  duration_ms: 0.2889
+  type: 'test'
+  ...
+# Subtest: move generator agrees with exhaustive subsets including airplane and four-card wings
+ok 205 - move generator agrees with exhaustive subsets including airplane and four-card wings
+  ---
+  duration_ms: 21.1756
+  type: 'test'
+  ...
+# Subtest: AI lets its farmer partner lead, but goes out when possible
+ok 206 - AI lets its farmer partner lead, but goes out when possible
+  ---
+  duration_ms: 0.4048
+  type: 'test'
+  ...
+# Subtest: 120 complete seeded AI rounds stay legal, conserve cards and replay exactly
+ok 207 - 120 complete seeded AI rounds stay legal, conserve cards and replay exactly
+  ---
+  duration_ms: 140.1812
+  type: 'test'
+  ...
+# Subtest: invalid saves cannot inject ownership, turns, duplicate cards or missing seeds
+ok 208 - invalid saves cannot inject ownership, turns, duplicate cards or missing seeds
+  ---
+  duration_ms: 0.2979
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries, matching variables, bindings and lobby registration
+ok 209 - eight complete dictionaries, matching variables, bindings and lobby registration
+  ---
+  duration_ms: 5.7627
+  type: 'test'
+  ...
+# Subtest: number lines count repeats and chance sums every face
+ok 210 - number lines count repeats and chance sums every face
+  ---
+  duration_ms: 0.816
+  type: 'test'
+  ...
+# Subtest: straights are consecutive distinct faces, in any order
+ok 211 - straights are consecutive distinct faces, in any order
+  ---
+  duration_ms: 0.149
+  type: 'test'
+  ...
+# Subtest: a full house requires exactly a triple and a pair
+ok 212 - a full house requires exactly a triple and a pair
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: all 7,776 ordered rolls give the expected combination counts
+ok 213 - all 7,776 ordered rolls give the expected combination counts
+  ---
+  duration_ms: 6.3738
+  type: 'test'
+  ...
+# Subtest: only free dice consume new draws and only two rerolls are allowed
+ok 214 - only free dice consume new draws and only two rerolls are allowed
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: all held can be released without wasting a reroll
+ok 215 - all held can be released without wasting a reroll
+  ---
+  duration_ms: 0.1591
+  type: 'test'
+  ...
+# Subtest: eight locked entries including a voluntary zero give the final total
+ok 216 - eight locked entries including a voluntary zero give the final total
+  ---
+  duration_ms: 0.1665
+  type: 'test'
+  ...
+# Subtest: all five groves have solid borders, safe starts and an escape from a starting bomb
+ok 217 - all five groves have solid borders, safe starts and an escape from a starting bomb
+  ---
+  duration_ms: 10.3347
+  type: 'test'
+  ...
+# Subtest: same seed recreates the map and drops; different seeds vary it
+ok 218 - same seed recreates the map and drops; different seeds vary it
+  ---
+  duration_ms: 0.6361
+  type: 'test'
+  ...
+# Subtest: one tap walks exactly one tile with smooth interpolation
+ok 219 - one tap walks exactly one tile with smooth interpolation
+  ---
+  duration_ms: 0.4651
+  type: 'test'
+  ...
+# Subtest: walls, crates and planted bombs block movement, but a planter can leave its tile
+ok 220 - walls, crates and planted bombs block movement, but a planter can leave its tile
+  ---
+  duration_ms: 0.361
+  type: 'test'
+  ...
+# Subtest: bomb capacity, duplicate placement and moving placement are enforced
+ok 221 - bomb capacity, duplicate placement and moving placement are enforced
+  ---
+  duration_ms: 0.2129
+  type: 'test'
+  ...
+# Subtest: queued bomb input is consumed once at the next tile, before continuing to move
+ok 222 - queued bomb input is consumed once at the next tile, before continuing to move
+  ---
+  duration_ms: 0.1958
+  type: 'test'
+  ...
+# Subtest: bomb fuse is 2.4 seconds and capacity is freed on explosion
+ok 223 - bomb fuse is 2.4 seconds and capacity is freed on explosion
+  ---
+  duration_ms: 0.8129
+  type: 'test'
+  ...
+# Subtest: blast stops at stone and at its first crate, leaving the crate behind it intact
+ok 224 - blast stops at stone and at its first crate, leaving the crate behind it intact
+  ---
+  duration_ms: 0.2724
+  type: 'test'
+  ...
+# Subtest: chains ignite immediately and propagate through several bombs
+ok 225 - chains ignite immediately and propagate through several bombs
+  ---
+  duration_ms: 0.2698
+  type: 'test'
+  ...
+# Subtest: simultaneous chains cannot see through a crate destroyed in the same batch
+ok 226 - simultaneous chains cannot see through a crate destroyed in the same batch
+  ---
+  duration_ms: 0.2716
+  type: 'test'
+  ...
+# Subtest: unrelated simultaneous bombs and opponent-only chains do not award a player chain bonus
+ok 227 - unrelated simultaneous bombs and opponent-only chains do not award a player chain bonus
+  ---
+  duration_ms: 0.2932
+  type: 'test'
+  ...
+# Subtest: hazard forecast accounts for early chain ignition
+ok 228 - hazard forecast accounts for early chain ignition
+  ---
+  duration_ms: 0.2433
+  type: 'test'
+  ...
+# Subtest: drops appear after the flame, and a later explosion destroys an exposed item
+ok 229 - drops appear after the flame, and a later explosion destroys an exposed item
+  ---
+  duration_ms: 0.3226
+  type: 'test'
+  ...
+# Subtest: all four pickups apply to players and respect upgrade caps
+ok 230 - all four pickups apply to players and respect upgrade caps
+  ---
+  duration_ms: 0.2628
+  type: 'test'
+  ...
+# Subtest: opponents also collect supplies without awarding player pickup points
+ok 231 - opponents also collect supplies without awarding player pickup points
+  ---
+  duration_ms: 0.1175
+  type: 'test'
+  ...
+# Subtest: a shield absorbs one hit; invincibility prevents repeated damage from lingering flames
+ok 232 - a shield absorbs one hit; invincibility prevents repeated damage from lingering flames
+  ---
+  duration_ms: 0.7237
+  type: 'test'
+  ...
+# Subtest: player damage, enemy elimination and defeat use actual interpolated positions
+ok 233 - player damage, enemy elimination and defeat use actual interpolated positions
+  ---
+  duration_ms: 0.2156
+  type: 'test'
+  ...
+# Subtest: loss takes priority if the player and last opponent are hit together
+ok 234 - loss takes priority if the player and last opponent are hit together
+  ---
+  duration_ms: 0.1113
+  type: 'test'
+  ...
+# Subtest: pause freezes bombs, movement and round timer; resume has no time jump
+ok 235 - pause freezes bombs, movement and round timer; resume has no time jump
+  ---
+  duration_ms: 0.2095
+  type: 'test'
+  ...
+# Subtest: time expiry, victory, progression and final completion are distinct
+ok 236 - time expiry, victory, progression and final completion are distinct
+  ---
+  duration_ms: 0.2866
+  type: 'test'
+  ...
+# Subtest: a fresh restart clears bombs, upgrades, score and progression
+ok 237 - a fresh restart clears bombs, upgrades, score and progression
+  ---
+  duration_ms: 0.091
+  type: 'test'
+  ...
+# Subtest: AI will not plant in a trapped dead end
+ok 238 - AI will not plant in a trapped dead end
+  ---
+  duration_ms: 0.8984
+  type: 'test'
+  ...
+# Subtest: AI opens crates and survives its first planned retreats across seeded maps
+ok 239 - AI opens crates and survives its first planned retreats across seeded maps
+  ---
+  duration_ms: 12.4038
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover every key and all static bindings
+ok 240 - all eight dictionaries cover every key and all static bindings
+  ---
+  duration_ms: 3.171
+  type: 'test'
+  ...
+# Subtest: entry has valid local resources, shared i18n, analytics and a unique translated lobby card
+ok 241 - entry has valid local resources, shared i18n, analytics and a unique translated lobby card
+  ---
+  duration_ms: 2.9696
+  type: 'test'
+  ...
+# Subtest: start, keyboard movement, release and bomb repeat suppression run through actual handlers
+ok 242 - start, keyboard movement, release and bomb repeat suppression run through actual handlers
+  ---
+  duration_ms: 6.3151
+  type: 'test'
+  ...
+# Subtest: a quick touch walks one tile, holding repeats, and cancelled touches stop at a tile
+ok 243 - a quick touch walks one tile, holding repeats, and cancelled touches stop at a tile
+  ---
+  duration_ms: 2.4082
+  type: 'test'
+  ...
+# Subtest: two pointers can move and queue a bomb without releasing each other
+ok 244 - two pointers can move and queue a bomb without releasing each other
+  ---
+  duration_ms: 2.6634
+  type: 'test'
+  ...
+# Subtest: pause, help, resume and restart clear held inputs and preserve or reset the right state
+ok 245 - pause, help, resume and restart clear held inputs and preserve or reset the right state
+  ---
+  duration_ms: 2.2361
+  type: 'test'
+  ...
+# Subtest: window blur and hidden tabs pause immediately and stop background frames
+ok 246 - window blur and hidden tabs pause immediately and stop background frames
+  ---
+  duration_ms: 2.2215
+  type: 'test'
+  ...
+# Subtest: all terminal screens, the next grove and replay are wired to the actual state
+ok 247 - all terminal screens, the next grove and replay are wired to the actual state
+  ---
+  duration_ms: 2.4722
+  type: 'test'
+  ...
+# Subtest: language changes and restored pages refresh dynamic text without resetting progress
+ok 248 - language changes and restored pages refresh dynamic text without resetting progress
+  ---
+  duration_ms: 1.8879
+  type: 'test'
+  ...
+# Subtest: best score saves, and blocked storage does not prevent starting or finishing
+ok 249 - best score saves, and blocked storage does not prevent starting or finishing
+  ---
+  duration_ms: 4.0978
+  type: 'test'
+  ...
+# Subtest: 52 unique cards; alternating deal; opening offers and forced stock draw
+ok 250 - 52 unique cards; alternating deal; opening offers and forced stock draw
+  ---
+  duration_ms: 0.9083
+  type: 'test'
+  ...
+# Subtest: a picked-up discard cannot be returned immediately; invalid actions are atomic
+ok 251 - a picked-up discard cannot be returned immediately; invalid actions are atomic
+  ---
+  duration_ms: 0.6692
+  type: 'test'
+  ...
+# Subtest: aces are low, faces count ten, and runs cannot wrap
+ok 252 - aces are low, faces count ten, and runs cannot wrap
+  ---
+  duration_ms: 0.2948
+  type: 'test'
+  ...
+# Subtest: optimal partition handles overlapping runs/sets and four-of-a-kind subsets
+ok 253 - optimal partition handles overlapping runs/sets and four-of-a-kind subsets
+  ---
+  duration_ms: 0.4828
+  type: 'test'
+  ...
+# Subtest: long runs can split around another meld; unmatched cards are never counted twice
+ok 254 - long runs can split around another meld; unmatched cards are never counted twice
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: layoffs extend a run repeatedly in either direction and fill sets
+ok 255 - layoffs extend a run repeatedly in either direction and fill sets
+  ---
+  duration_ms: 0.354
+  type: 'test'
+  ...
+# Subtest: defender reconsiders meld choices to minimize deadwood after layoffs
+ok 256 - defender reconsiders meld choices to minimize deadwood after layoffs
+  ---
+  duration_ms: 0.8286
+  type: 'test'
+  ...
+# Subtest: equal deadwood is an undercut with a 25 point bonus
+ok 257 - equal deadwood is an undercut with a 25 point bonus
+  ---
+  duration_ms: 0.5831
+  type: 'test'
+  ...
+# Subtest: normal knock scores the difference after layoffs, including a last-stock knock
+ok 258 - normal knock scores the difference after layoffs, including a last-stock knock
+  ---
+  duration_ms: 0.6088
+  type: 'test'
+  ...
+# Subtest: gin prohibits layoffs and awards 25 plus opponent deadwood
+ok 259 - gin prohibits layoffs and awards 25 plus opponent deadwood
+  ---
+  duration_ms: 0.1917
+  type: 'test'
+  ...
+# Subtest: stock exhaustion waits until discard, scores nothing, and retains the dealer
+ok 260 - stock exhaustion waits until discard, scores nothing, and retains the dealer
+  ---
+  duration_ms: 0.1584
+  type: 'test'
+  ...
+# Subtest: 100 points ends a match; ordinary scored rounds alternate dealers
+ok 261 - 100 points ends a match; ordinary scored rounds alternate dealers
+  ---
+  duration_ms: 0.6567
+  type: 'test'
+  ...
+# Subtest: AI decisions are independent of hidden opponent cards and stock order
+ok 262 - AI decisions are independent of hidden opponent cards and stock order
+  ---
+  duration_ms: 1.1945
+  type: 'test'
+  ...
+# Subtest: 100 seeded full matches preserve all cards, legal phases and score accounting
+ok 263 - 100 seeded full matches preserve all cards, legal phases and score accounting
+  ---
+  duration_ms: 514.0988
+  type: 'test'
+  ...
+# Subtest: restoring a match preserves the draw, opponent turn, settlement and subsequent deals
+ok 264 - restoring a match preserves the draw, opponent turn, settlement and subsequent deals
+  ---
+  duration_ms: 8.6016
+  type: 'test'
+  ...
+# Subtest: eight languages cover every message and preserve interpolation parameters
+ok 265 - eight languages cover every message and preserve interpolation parameters
+  ---
+  duration_ms: 4.7673
+  type: 'test'
+  ...
+# Subtest: the lobby registers one local entry, a cover and all seven translated cards
+ok 266 - the lobby registers one local entry, a cover and all seven translated cards
+  ---
+  duration_ms: 2.2482
+  type: 'test'
+  ...
+# Subtest: all entry resources exist and are relative; shared scripts load in order
+ok 267 - all entry resources exist and are relative; shared scripts load in order
+  ---
+  duration_ms: 1.0892
+  type: 'test'
+  ...
+# Subtest: a new run waits for start; fire is debounced and the swing stays in range
+ok 268 - a new run waits for start; fire is debounced and the swing stays in range
+  ---
+  duration_ms: 1.8018
+  type: 'test'
+  ...
+# Subtest: generated mines are deterministic, in bounds, reachable and non-overlapping with sufficient gold
+ok 269 - generated mines are deterministic, in bounds, reachable and non-overlapping with sufficient gold
+  ---
+  duration_ms: 27.0178
+  type: 'test'
+  ...
+# Subtest: swept collision detects grazing and fast crossings, and the nearer ore wins
+ok 270 - swept collision detects grazing and fast crossings, and the nearer ore wins
+  ---
+  duration_ms: 0.3905
+  type: 'test'
+  ...
+# Subtest: gold is awarded once, only after the loaded hook returns
+ok 271 - gold is awarded once, only after the loaded hook returns
+  ---
+  duration_ms: 0.3928
+  type: 'test'
+  ...
+# Subtest: heavy cargo returns slower; permanent power upgrades increase its speed
+ok 272 - heavy cargo returns slower; permanent power upgrades increase its speed
+  ---
+  duration_ms: 0.3706
+  type: 'test'
+  ...
+# Subtest: dynamite needs cargo, spends exactly one charge, and forfeits its value
+ok 273 - dynamite needs cargo, spends exactly one charge, and forfeits its value
+  ---
+  duration_ms: 0.1982
+  type: 'test'
+  ...
+# Subtest: pause freezes clock, hook, and actions; invalid and suspended frame deltas are safe
+ok 274 - pause freezes clock, hook, and actions; invalid and suspended frame deltas are safe
+  ---
+  duration_ms: 0.2149
+  type: 'test'
+  ...
+# Subtest: timeouts do not pay for cargo still underground
+ok 275 - timeouts do not pay for cargo still underground
+  ---
+  duration_ms: 0.1892
+  type: 'test'
+  ...
+# Subtest: goal completion opens the shop, purchases affect purse only, and limits are enforced
+ok 276 - goal completion opens the shop, purchases affect purse only, and limits are enforced
+  ---
+  duration_ms: 0.3041
+  type: 'test'
+  ...
+# Subtest: retry restores the starting snapshot including purchased time, without duplicating earnings
+ok 277 - retry restores the starting snapshot including purchased time, without duplicating earnings
+  ---
+  duration_ms: 0.2597
+  type: 'test'
+  ...
+# Subtest: collecting or blasting the last object ends an exhausted mine immediately
+ok 278 - collecting or blasting the last object ends an exhausted mine immediately
+  ---
+  duration_ms: 0.4116
+  type: 'test'
+  ...
+# Subtest: the sixth target ends the run; restart clears all transient state
+ok 279 - the sixth target ends the run; restart clears all transient state
+  ---
+  duration_ms: 0.1498
+  type: 'test'
+  ...
+# Subtest: a full six-mine journey is playable through real swing, collision, timer and shop transitions
+ok 280 - a full six-mine journey is playable through real swing, collision, timer and shop transitions
+  ---
+  duration_ms: 3.1382
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have every key, matching placeholders and no HTML
+ok 281 - all eight dictionaries have every key, matching placeholders and no HTML
+  ---
+  duration_ms: 4.0968
+  type: 'test'
+  ...
+# Subtest: lobby registers one translated entry, and every local HTML resource exists
+ok 282 - lobby registers one translated entry, and every local HTML resource exists
+  ---
+  duration_ms: 2.9587
+  type: 'test'
+  ...
+# Subtest: legal alternating play, occupied positions, invalid input and game-over lock
+ok 283 - legal alternating play, occupied positions, invalid input and game-over lock
+  ---
+  duration_ms: 0.7391
+  type: 'test'
+  ...
+# Subtest: five and overline win in all four directions; rows never wrap
+ok 284 - five and overline win in all four directions; rows never wrap
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: full board without a five is a draw
+ok 285 - full board without a five is a draw
+  ---
+  duration_ms: 1.2981
+  type: 'test'
+  ...
+# Subtest: undo restores a human turn during thinking, after reply, after win and as white
+ok 286 - undo restores a human turn during thinking, after reply, after win and as white
+  ---
+  duration_ms: 0.8952
+  type: 'test'
+  ...
+# Subtest: every level takes a winning move before defending
+ok 287 - every level takes a winning move before defending
+  ---
+  duration_ms: 2.1827
+  type: 'test'
+  ...
+# Subtest: normal and hard block single-ended and broken fours at board edges
+ok 288 - normal and hard block single-ended and broken fours at board edges
+  ---
+  duration_ms: 2.1856
+  type: 'test'
+  ...
+# Subtest: hard creates a forcing fork without mutating the caller board
+ok 289 - hard creates a forcing fork without mutating the caller board
+  ---
+  duration_ms: 37.6884
+  type: 'test'
+  ...
+# Subtest: easy offers varied legal moves; all levels can open
+ok 290 - easy offers varied legal moves; all levels can open
+  ---
+  duration_ms: 0.8405
+  type: 'test'
+  ...
+# Subtest: hard search yields for UI, supports cancellation and respects a short budget
+ok 291 - hard search yields for UI, supports cancellation and respects a short budget
+  ---
+  duration_ms: 45.9851
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries and the lobby entry cover every bound UI key
+ok 292 - eight complete dictionaries and the lobby entry cover every bound UI key
+  ---
+  duration_ms: 5.3734
+  type: 'test'
+  ...
+# Subtest: every bow and direction fits exactly or is rejected; ships never wrap, overlap or leave the map
+ok 293 - every bow and direction fits exactly or is rejected; ships never wrap, overlap or leave the map
+  ---
+  duration_ms: 326.798
+  type: 'test'
+  ...
+# Subtest: repeat and out-of-turn input do not spend a turn; the last hit ends the match before another reply
+ok 294 - repeat and out-of-turn input do not spend a turn; the last hit ends the match before another reply
+  ---
+  duration_ms: 0.9906
+  type: 'test'
+  ...
+# Subtest: search follows orthogonal hits, extends a line and retires only confirmed sunken cells
+ok 295 - search follows orthogonal hits, extends a line and retires only confirmed sunken cells
+  ---
+  duration_ms: 1.4065
+  type: 'test'
+  ...
+# Subtest: identical reports give the same next shot even with different hidden fleets
+ok 296 - identical reports give the same next shot even with different hidden fleets
+  ---
+  duration_ms: 0.2398
+  type: 'test'
+  ...
+# Subtest: computer wins immediately on its final hit, never shoots twice at a cell and never sees an unreported ship
+ok 297 - computer wins immediately on its final hit, never shoots twice at a cell and never sees an unreported ship
+  ---
+  duration_ms: 0.5323
+  type: 'test'
+  ...
+# Subtest: deal contains 52 unique cards, 13 per player, and is reproducible
+ok 298 - deal contains 52 unique cards, 13 per player, and is reproducible
+  ---
+  duration_ms: 6.9687
+  type: 'test'
+  ...
+# Subtest: all four pass directions and simultaneous exchange preserve ownership
+ok 299 - all four pass directions and simultaneous exchange preserve ownership
+  ---
+  duration_ms: 1.4743
+  type: 'test'
+  ...
+# Subtest: invalid passing is atomic; duplicate cards and non-owned cards are rejected
+ok 300 - invalid passing is atomic; duplicate cards and non-owned cards are rejected
+  ---
+  duration_ms: 0.5275
+  type: 'test'
+  ...
+# Subtest: opening club two and following suit are compulsory
+ok 301 - opening club two and following suit are compulsory
+  ---
+  duration_ms: 0.191
+  type: 'test'
+  ...
+# Subtest: first trick excludes penalty discards except a hand with only penalty cards
+ok 302 - first trick excludes penalty discards except a hand with only penalty cards
+  ---
+  duration_ms: 0.1046
+  type: 'test'
+  ...
+# Subtest: hearts cannot lead before breaking, except an all-heart hand; queen does not break hearts
+ok 303 - hearts cannot lead before breaking, except an all-heart hand; queen does not break hearts
+  ---
+  duration_ms: 0.0904
+  type: 'test'
+  ...
+# Subtest: only the led suit can win; collecting scores all penalties and gives winner the lead
+ok 304 - only the led suit can win; collecting scores all penalties and gives winner the lead
+  ---
+  duration_ms: 0.1136
+  type: 'test'
+  ...
+# Subtest: shooting the moon assigns 26 to each opponent; ordinary rounds sum to 26
+ok 305 - shooting the moon assigns 26 to each opponent; ordinary rounds sum to 26
+  ---
+  duration_ms: 0.1392
+  type: 'test'
+  ...
+# Subtest: moon scoring is applied before testing the 100-point threshold
+ok 306 - moon scoring is applied before testing the 100-point threshold
+  ---
+  duration_ms: 0.1427
+  type: 'test'
+  ...
+# Subtest: normal threshold finish and shared winners
+ok 307 - normal threshold finish and shared winners
+  ---
+  duration_ms: 0.2797
+  type: 'test'
+  ...
+# Subtest: computer choices use only the player hand and public information
+ok 308 - computer choices use only the player hand and public information
+  ---
+  duration_ms: 0.276
+  type: 'test'
+  ...
+# Subtest: 60 complete games conserve all cards, choose legal moves, and reproduce saves
+ok 309 - 60 complete games conserve all cards, choose legal moves, and reproduce saves
+  ---
+  duration_ms: 345.4993
+  type: 'test'
+  ...
+# Subtest: corrupted or illegal save events are rejected
+ok 310 - corrupted or illegal save events are rejected
+  ---
+  duration_ms: 0.2394
+  type: 'test'
+  ...
+# Subtest: eight complete translation dictionaries have identical keys and placeholders
+ok 311 - eight complete translation dictionaries have identical keys and placeholders
+  ---
+  duration_ms: 3.2621
+  type: 'test'
+  ...
+# Subtest: HTML language bindings, scripts, styles and local assets resolve
+ok 312 - HTML language bindings, scripts, styles and local assets resolve
+  ---
+  duration_ms: 1.7314
+  type: 'test'
+  ...
+# Subtest: lobby contains one Hearts record with all seven translated cards and valid cover
+ok 313 - lobby contains one Hearts record with all seven translated cards and valid cover
+  ---
+  duration_ms: 2.3412
+  type: 'test'
+  ...
+# Subtest: rotation preserves every terrain edge and completes a six-step cycle
+ok 314 - rotation preserves every terrain edge and completes a six-step cycle
+  ---
+  duration_ms: 1.1769
+  type: 'test'
+  ...
+# Subtest: starting landscape has matching river boundaries and expected connected regions
+ok 315 - starting landscape has matching river boundaries and expected connected regions
+  ---
+  duration_ms: 0.763
+  type: 'test'
+  ...
+# Subtest: river outlets reject land in both directions and accept aligned water
+ok 316 - river outlets reject land in both directions and accept aligned water
+  ---
+  duration_ms: 0.1643
+  type: 'test'
+  ...
+# Subtest: touching terrain only counts when the shared edges connect
+ok 317 - touching terrain only counts when the shared edges connect
+  ---
+  duration_ms: 0.1088
+  type: 'test'
+  ...
+# Subtest: a perfect placement rewards only when at least three neighboring edges match
+ok 318 - a perfect placement rewards only when at least three neighboring edges match
+  ---
+  duration_ms: 0.3032
+  type: 'test'
+  ...
+# Subtest: joining a region completes its goal once and grants tiles and points
+ok 319 - joining a region completes its goal once and grants tiles and points
+  ---
+  duration_ms: 1.4896
+  type: 'test'
+  ...
+# Subtest: save replay and undo exactly restore the queue, bag, rewards and score
+ok 320 - save replay and undo exactly restore the queue, bag, rewards and score
+  ---
+  duration_ms: 7.5603
+  type: 'test'
+  ...
+# Subtest: swap has a fixed budget and invalid moves never mutate state
+ok 321 - swap has a fixed budget and invalid moves never mutate state
+  ---
+  duration_ms: 0.2077
+  type: 'test'
+  ...
+# Subtest: classic run ends on its last tile; free mode keeps its supply
+ok 322 - classic run ends on its last tile; free mode keeps its supply
+  ---
+  duration_ms: 17.4666
+  type: 'test'
+  ...
+# Subtest: corrupt and impossible save data are rejected
+ok 323 - corrupt and impossible save data are rejected
+  ---
+  duration_ms: 0.2341
+  type: 'test'
+  ...
+# Subtest: seeded play offers legal placements and preserves all river joins
+ok 324 - seeded play offers legal placements and preserves all river joins
+  ---
+  duration_ms: 90.4191
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries, placeholders, local assets and unique lobby registration
+ok 325 - eight complete dictionaries, placeholders, local assets and unique lobby registration
+  ---
+  duration_ms: 5.506
+  type: 'test'
+  ...
+# Subtest: day one satisfies every guest and pays exactly once per night
+ok 326 - day one satisfies every guest and pays exactly once per night
+  ---
+  duration_ms: 0.7341
+  type: 'test'
+  ...
+# Subtest: both sides of a pair require the same floor and one door of separation
+ok 327 - both sides of a pair require the same floor and one door of separation
+  ---
+  duration_ms: 0.1589
+  type: 'test'
+  ...
+# Subtest: new guests swap or return to the wait list without duplicating a booking
+ok 328 - new guests swap or return to the wait list without duplicating a booking
+  ---
+  duration_ms: 0.1174
+  type: 'test'
+  ...
+# Subtest: two-night stays lock their original rooms, charge each night, then release
+ok 329 - two-night stays lock their original rooms, charge each night, then release
+  ---
+  duration_ms: 0.7038
+  type: 'test'
+  ...
+# Subtest: zero bookings still settle; advance keeps an empty inn empty
+ok 330 - zero bookings still settle; advance keeps an empty inn empty
+  ---
+  duration_ms: 0.5891
+  type: 'test'
+  ...
+# Subtest: later mornings have conflicting requests even if all rooms are vacant
+ok 331 - later mornings have conflicting requests even if all rooms are vacant
+  ---
+  duration_ms: 2.1684
+  type: 'test'
+  ...
+# snap 5.57 s recovery passed
+# ground 3.55 s recovery passed
+# Full route, all practices, repeatability, recoveries and missed gate passed.
+# Subtest: games\\kite-on-the-wind\\flight.test.cjs
+ok 34 - games\\kite-on-the-wind\\flight.test.cjs
+  ---
+  duration_ms: 60.2119
+  type: 'test'
+  ...
+# Subtest: each press changes exactly the cells within one orthogonal step
+ok 333 - each press changes exactly the cells within one orthogonal step
+  ---
+  duration_ms: 0.7277
+  type: 'test'
+  ...
+# Subtest: all reachable 3×3 and 4×4 states agree with independent breadth-first distances
+ok 334 - all reachable 3×3 and 4×4 states agree with independent breadth-first distances
+  ---
+  duration_ms: 8.677
+  type: 'test'
+  ...
+# Subtest: generated signs are distinct from the last sign and solvable after arbitrary moves
+ok 335 - generated signs are distinct from the last sign and solvable after arbitrary moves
+  ---
+  duration_ms: 10.9222
+  type: 'test'
+  ...
+# Subtest: movement accelerates promptly, brakes promptly and normalizes diagonals
+ok 336 - movement accelerates promptly, brakes promptly and normalizes diagonals
+  ---
+  duration_ms: 2.248
+  type: 'test'
+  ...
+# Subtest: dash spends energy once, protects from contact and recovers
+ok 337 - dash spends energy once, protects from contact and recovers
+  ---
+  duration_ms: 0.4342
+  type: 'test'
+  ...
+# Subtest: only smaller fish can be eaten; similar sized fish are harmless
+ok 338 - only smaller fish can be eaten; similar sized fish are harmless
+  ---
+  duration_ms: 0.2066
+  type: 'test'
+  ...
+# Subtest: damage has grace time, preserves growth and leads to a restartable loss
+ok 339 - damage has grace time, preserves growth and leads to a restartable loss
+  ---
+  duration_ms: 0.6058
+  type: 'test'
+  ...
+# Subtest: all six forms are reachable, heal, and unlock an invulnerable Kun with suction
+ok 340 - all six forms are reachable, heal, and unlock an invulnerable Kun with suction
+  ---
+  duration_ms: 0.5045
+  type: 'test'
+  ...
+# Subtest: pearls restore one heart and pause freezes all timers and positions
+ok 341 - pearls restore one heart and pause freezes all timers and positions
+  ---
+  duration_ms: 0.1878
+  type: 'test'
+  ...
+# Subtest: streak multiplier is capped and missed timing resets the streak
+ok 342 - streak multiplier is capped and missed timing resets the streak
+  ---
+  duration_ms: 0.466
+  type: 'test'
+  ...
+# Subtest: spawn is safe, food stays available, stalls are bounded and the ocean has no hard edge
+ok 343 - spawn is safe, food stays available, stalls are bounded and the ocean has no hard edge
+  ---
+  duration_ms: 0.5475
+  type: 'test'
+  ...
+# Subtest: eight complete translations share placeholders and cover every UI key
+ok 344 - eight complete translations share placeholders and cover every UI key
+  ---
+  duration_ms: 2.3651
+  type: 'test'
+  ...
+# Subtest: lobby contains one valid entry, seven localized cards and existing local assets
+ok 345 - lobby contains one valid entry, seven localized cards and existing local assets
+  ---
+  duration_ms: 3.1789
+  type: 'test'
+  ...
+# Subtest: start focuses the canvas; keyboard, dash, pause and resume operate together
+ok 346 - start focuses the canvas; keyboard, dash, pause and resume operate together
+  ---
+  duration_ms: 31.9224
+  type: 'test'
+  ...
+# Subtest: touch joystick ignores other fingers, handles cancellation and can dash simultaneously
+ok 347 - touch joystick ignores other fingers, handles cancellation and can dash simultaneously
+  ---
+  duration_ms: 2.0757
+  type: 'test'
+  ...
+# Subtest: help freezes the game, focus loss clears input, and language changes preserve progress
+ok 348 - help freezes the game, focus loss clears input, and language changes preserve progress
+  ---
+  duration_ms: 2.8169
+  type: 'test'
+  ...
+# Subtest: win UI, Kun ability, loss, restart and best-record persistence
+ok 349 - win UI, Kun ability, loss, restart and best-record persistence
+  ---
+  duration_ms: 3.3858
+  type: 'test'
+  ...
+# Subtest: blocked storage and damaged saves still allow play
+ok 350 - blocked storage and damaged saves still allow play
+  ---
+  duration_ms: 2.5435
+  type: 'test'
+  ...
+# Subtest: renderer accepts every evolution, resize and full effect lifetimes
+ok 351 - renderer accepts every evolution, resize and full effect lifetimes
+  ---
+  duration_ms: 24.7008
+  type: 'test'
+  ...
+# Subtest: a full volley collides, scores, returns, and advances exactly one wave
+ok 352 - a full volley collides, scores, returns, and advances exactly one wave
+  ---
+  duration_ms: 13.951
+  type: 'test'
+  ...
+# Subtest: adjacent bombs chain once, award energy, and collect nearby +5
+ok 353 - adjacent bombs chain once, award energy, and collect nearby +5
+  ---
+  duration_ms: 0.2809
+  type: 'test'
+  ...
+# Subtest: pause freezes all physics and can resume a volley
+ok 354 - pause freezes all physics and can resume a volley
+  ---
+  duration_ms: 2.0696
+  type: 'test'
+  ...
+# Subtest: a brick face reflects a marble without tunnelling at double speed
+ok 355 - a brick face reflects a marble without tunnelling at double speed
+  ---
+  duration_ms: 0.1628
+  type: 'test'
+  ...
+# Subtest: piercing consumes the charge and passes through multiple rows
+ok 356 - piercing consumes the charge and passes through multiple rows
+  ---
+  duration_ms: 0.2595
+  type: 'test'
+  ...
+# Subtest: recall is gated and brings the volley to the next round
+ok 357 - recall is gated and brings the volley to the next round
+  ---
+  duration_ms: 6.5975
+  type: 'test'
+  ...
+# Subtest: danger-line loss and restart restore a clean game
+ok 358 - danger-line loss and restart restore a clean game
+  ---
+  duration_ms: 0.204
+  type: 'test'
+  ...
+# Subtest: extreme aim angles terminate and never produce invalid coordinates
+ok 359 - extreme aim angles terminate and never produce invalid coordinates
+  ---
+  duration_ms: 44.7196
+  type: 'test'
+  ...
+# Subtest: endless waves remain bounded and all generated rows have bombs
+ok 360 - endless waves remain bounded and all generated rows have bombs
+  ---
+  duration_ms: 0.6145
+  type: 'test'
+  ...
+# Subtest: starter field includes only reachable ground units and a valid entrance-to-home path
+ok 361 - starter field includes only reachable ground units and a valid entrance-to-home path
+  ---
+  duration_ms: 2.5295
+  type: 'test'
+  ...
+# Subtest: walls reroute enemies but completing a solid column is rejected atomically
+ok 362 - walls reroute enemies but completing a solid column is rejected atomically
+  ---
+  duration_ms: 4.5207
+  type: 'test'
+  ...
+# Subtest: entrance, exit, invalid cells and occupied cells reject construction
+ok 363 - entrance, exit, invalid cells and occupied cells reject construction
+  ---
+  duration_ms: 0.5671
+  type: 'test'
+  ...
+# Subtest: building cannot overlap an enemy or the cell it is moving toward
+ok 364 - building cannot overlap an enemy or the cell it is moving toward
+  ---
+  duration_ms: 0.9889
+  type: 'test'
+  ...
+# Subtest: placement also protects stranded enemies away from the entrance route
+ok 365 - placement also protects stranded enemies away from the entrance route
+  ---
+  duration_ms: 0.7614
+  type: 'test'
+  ...
+# Subtest: wall recovery refunds 100%; other units refund 75% of all investments
+ok 366 - wall recovery refunds 100%; other units refund 75% of all investments
+  ---
+  duration_ms: 1.2025
+  type: 'test'
+  ...
+# Subtest: unaffordable actions and maximum upgrades leave money and buildings unchanged
+ok 367 - unaffordable actions and maximum upgrades leave money and buildings unchanged
+  ---
+  duration_ms: 0.628
+  type: 'test'
+  ...
+# Subtest: global buffs stack and attack speed caps at +200%, giving three times the fire rate
+ok 368 - global buffs stack and attack speed caps at +200%, giving three times the fire rate
+  ---
+  duration_ms: 2.0962
+  type: 'test'
+  ...
+# Subtest: damage from multiple upgraded institutes caps at +200% and recalculates after selling
+ok 369 - damage from multiple upgraded institutes caps at +200% and recalculates after selling
+  ---
+  duration_ms: 1.2757
+  type: 'test'
+  ...
+# Subtest: slow strength is multiplied globally and bounded at 70%, leaving 30% movement speed
+ok 370 - slow strength is multiplied globally and bounded at 70%, leaving 30% movement speed
+  ---
+  duration_ms: 2.2206
+  type: 'test'
+  ...
+# Subtest: both enemy types travel at twice their previous base speed on early and later waves
+ok 371 - both enemy types travel at twice their previous base speed on early and later waves
+  ---
+  duration_ms: 0.56
+  type: 'test'
+  ...
+# Subtest: every wave has exactly 10% more HP for both enemy types
+ok 372 - every wave has exactly 10% more HP for both enemy types
+  ---
+  duration_ms: 0.1446
+  type: 'test'
+  ...
+# Subtest: rifle damages one enemy, sniper penetrates aligned enemies but not off-axis enemies
+ok 373 - rifle damages one enemy, sniper penetrates aligned enemies but not off-axis enemies
+  ---
+  duration_ms: 0.5646
+  type: 'test'
+  ...
+# Subtest: rocket deals circular splash; disruptor slows all enemies within its blast
+ok 374 - rocket deals circular splash; disruptor slows all enemies within its blast
+  ---
+  duration_ms: 0.3666
+  type: 'test'
+  ...
+# Subtest: kill reward is granted once despite simultaneous overkill
+ok 375 - kill reward is granted once despite simultaneous overkill
+  ---
+  duration_ms: 0.1269
+  type: 'test'
+  ...
+# Subtest: first wave starts manually, then waves advance automatically and award each clear once
+ok 376 - first wave starts manually, then waves advance automatically and award each clear once
+  ---
+  duration_ms: 5.5062
+  type: 'test'
+  ...
+# Subtest: automatic waves stop on defeat and never count the failed wave
+ok 377 - automatic waves stop on defeat and never count the failed wave
+  ---
+  duration_ms: 2.4437
+  type: 'test'
+  ...
+# Subtest: leaks cost one or three lives, game over freezes actions and does not count the lost wave
+ok 378 - leaks cost one or three lives, game over freezes actions and does not count the lost wave
+  ---
+  duration_ms: 0.303
+  type: 'test'
+  ...
+# Subtest: a constructed maze remains navigable throughout a full wave
+ok 379 - a constructed maze remains navigable throughout a full wave
+  ---
+  duration_ms: 5.2247
+  type: 'test'
+  ...
+# Subtest: construction during combat redirects moving enemies without crossing buildings or stalling
+ok 380 - construction during combat redirects moving enemies without crossing buildings or stalling
+  ---
+  duration_ms: 3.0795
+  type: 'test'
+  ...
+# Subtest: delayed projectiles resolve once and expired disruption restores normal movement
+ok 381 - delayed projectiles resolve once and expired disruption restores normal movement
+  ---
+  duration_ms: 0.4677
+  type: 'test'
+  ...
+# Subtest: all eight catalogues cover every message, unit and interpolation parameter
+ok 382 - all eight catalogues cover every message, unit and interpolation parameter
+  ---
+  duration_ms: 5.7088
+  type: 'test'
+  ...
+# Subtest: HTML bindings resolve and static resources work at the nested file path
+ok 383 - HTML bindings resolve and static resources work at the nested file path
+  ---
+  duration_ms: 1.6915
+  type: 'test'
+  ...
+# Subtest: lobby has one MaxTD entry with an existing cover and seven translated cards
+ok 384 - lobby has one MaxTD entry with an existing cover and seven translated cards
+  ---
+  duration_ms: 2.8141
+  type: 'test'
+  ...
+# Subtest: shared language works without storage and preserves file-link parameters
+ok 385 - shared language works without storage and preserves file-link parameters
+  ---
+  duration_ms: 2.535
+  type: 'test'
+  ...
+# Subtest: a complete order earns coins and frees the pan
+ok 386 - a complete order earns coins and frees the pan
+  ---
+  duration_ms: 0.8778
+  type: 'test'
+  ...
+# Subtest: timing and stage gates cannot be skipped
+ok 387 - timing and stage gates cannot be skipped
+  ---
+  duration_ms: 0.1383
+  type: 'test'
+  ...
+# Subtest: both pans cook independently and can be served in either order
+ok 388 - both pans cook independently and can be served in either order
+  ---
+  duration_ms: 0.1189
+  type: 'test'
+  ...
+# Subtest: wrong recipient preserves the pancake and original order
+ok 389 - wrong recipient preserves the pancake and original order
+  ---
+  duration_ms: 0.5455
+  type: 'test'
+  ...
+# Subtest: overcooking burns exactly once; discarding clears the pan
+ok 390 - overcooking burns exactly once; discarding clears the pan
+  ---
+  duration_ms: 0.1674
+  type: 'test'
+  ...
+# Subtest: a wrong handoff never extends a nearly expired customer wait
+ok 391 - a wrong handoff never extends a nearly expired customer wait
+  ---
+  duration_ms: 0.0995
+  type: 'test'
+  ...
+# Subtest: wrapped food stays safe, even while another pan cooks
+ok 392 - wrapped food stays safe, even while another pan cooks
+  ---
+  duration_ms: 0.091
+  type: 'test'
+  ...
+# Subtest: pause freezes heat, patience, arrivals, and input
+ok 393 - pause freezes heat, patience, arrivals, and input
+  ---
+  duration_ms: 0.4356
+  type: 'test'
+  ...
+# Subtest: customer timeout and combo timeout work without double penalties
+ok 394 - customer timeout and combo timeout work without double penalties
+  ---
+  duration_ms: 0.1233
+  type: 'test'
+  ...
+# Subtest: rush phases increase recipe variety and shorten waits
+ok 395 - rush phases increase recipe variety and shorten waits
+  ---
+  duration_ms: 0.127
+  type: 'test'
+  ...
+# Subtest: closing time is final and restarting fully resets a shift
+ok 396 - closing time is final and restarting fully resets a shift
+  ---
+  duration_ms: 0.1157
+  type: 'test'
+  ...
+# Subtest: invalid time, selections, ingredients, and saved scores are rejected
+ok 397 - invalid time, selections, ingredients, and saved scores are rejected
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: every translated message exists in all eight languages with the same placeholders
+ok 398 - every translated message exists in all eight languages with the same placeholders
+  ---
+  duration_ms: 2.5279
+  type: 'test'
+  ...
+# Subtest: UI translation references resolve, including the cooking states
+ok 399 - UI translation references resolve, including the cooking states
+  ---
+  duration_ms: 2.0225
+  type: 'test'
+  ...
+# Subtest: entry point and relative resources are valid for file URLs and subdirectory hosting
+ok 400 - entry point and relative resources are valid for file URLs and subdirectory hosting
+  ---
+  duration_ms: 0.8725
+  type: 'test'
+  ...
+# Subtest: the lobby has one complete localized entry with an existing cover
+ok 401 - the lobby has one complete localized entry with an existing cover
+  ---
+  duration_ms: 2.2467
+  type: 'test'
+  ...
+# Subtest: a full shift can be completed with two pans, growing recipes, and long combos
+ok 402 - a full shift can be completed with two pans, growing recipes, and long combos
+  ---
+  duration_ms: 1.5691
+  type: 'test'
+  ...
+# Subtest: movement normalizes diagonals, preserves bounds, and clamps long frames
+ok 403 - movement normalizes diagonals, preserves bounds, and clamps long frames
+  ---
+  duration_ms: 1.6808
+  type: 'test'
+  ...
+# Subtest: pause and upgrade freeze all simulation; restart clears a previous run
+ok 404 - pause and upgrade freeze all simulation; restart clears a previous run
+  ---
+  duration_ms: 0.6165
+  type: 'test'
+  ...
+# Subtest: dash grants contact protection, cannot be spammed, and recharges
+ok 405 - dash grants contact protection, cannot be spammed, and recharges
+  ---
+  duration_ms: 0.8097
+  type: 'test'
+  ...
+# Subtest: contact damage has grace time and lethal contact ends the run once
+ok 406 - contact damage has grace time and lethal contact ends the run once
+  ---
+  duration_ms: 0.1929
+  type: 'test'
+  ...
+# Subtest: automatic seeds defeat a target and preserve its experience drop
+ok 407 - automatic seeds defeat a target and preserve its experience drop
+  ---
+  duration_ms: 0.1623
+  type: 'test'
+  ...
+# Subtest: orbiting leaves deal repeated contact damage and pulses damage an area
+ok 408 - orbiting leaves deal repeated contact damage and pulses damage an area
+  ---
+  duration_ms: 0.1337
+  type: 'test'
+  ...
+# Subtest: experience overflow queues levels, offers are unique, invalid choices are ignored
+ok 409 - experience overflow queues levels, offers are unique, invalid choices are ignored
+  ---
+  duration_ms: 0.1527
+  type: 'test'
+  ...
+# Subtest: every upgrade affects gameplay and healing respects max health
+ok 410 - every upgrade affects gameplay and healing respects max health
+  ---
+  duration_ms: 0.2073
+  type: 'test'
+  ...
+# Subtest: sixth wave spawns one boss; three minutes wins and freezes the result
+ok 411 - sixth wave spawns one boss; three minutes wins and freezes the result
+  ---
+  duration_ms: 0.2159
+  type: 'test'
+  ...
+# Subtest: large battles bound gem allocation without losing experience value
+ok 412 - large battles bound gem allocation without losing experience value
+  ---
+  duration_ms: 0.38
+  type: 'test'
+  ...
+# Subtest: full three-minute seeded simulations keep state finite and bounded
+ok 413 - full three-minute seeded simulations keep state finite and bounded
+  ---
+  duration_ms: 386.9994
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries, valid relative resources, and one lobby entry
+ok 414 - eight complete dictionaries, valid relative resources, and one lobby entry
+  ---
+  duration_ms: 13.8101
+  type: 'test'
+  ...
+# Subtest: Chart 1 lights its targets together and offers a valid next turn from every layout
+ok 415 - Chart 1 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 1.2232
+  type: 'test'
+  ...
+# Subtest: Chart 2 lights its targets together and offers a valid next turn from every layout
+ok 416 - Chart 2 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.6895
+  type: 'test'
+  ...
+# Subtest: Chart 3 lights its targets together and offers a valid next turn from every layout
+ok 417 - Chart 3 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.2789
+  type: 'test'
+  ...
+# Subtest: Chart 4 lights its targets together and offers a valid next turn from every layout
+ok 418 - Chart 4 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.1449
+  type: 'test'
+  ...
+# Subtest: Chart 5 lights its targets together and offers a valid next turn from every layout
+ok 419 - Chart 5 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.9757
+  type: 'test'
+  ...
+# Subtest: Chart 6 lights its targets together and offers a valid next turn from every layout
+ok 420 - Chart 6 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 2.1751
+  type: 'test'
+  ...
+# Subtest: The atoll starts with a closed route and draws its returning beam
+ok 421 - The atoll starts with a closed route and draws its returning beam
+  ---
+  duration_ms: 0.1373
+  type: 'test'
+  ...
+# Subtest: 五万的内框是五个清晰白点，三饼是三个完整圆钱
+ok 422 - 五万的内框是五个清晰白点，三饼是三个完整圆钱
+  ---
+  duration_ms: 0.9018
+  type: 'test'
+  ...
+# Subtest: 二至九万的实际圆点数匹配牌值，圆点不重叠且完整落在内框
+ok 423 - 二至九万的实际圆点数匹配牌值，圆点不重叠且完整落在内框
+  ---
+  duration_ms: 0.8946
+  type: 'test'
+  ...
+# Subtest: 二至九条各有对应数量的独立束索，每条完整落在内框
+ok 424 - 二至九条各有对应数量的独立束索，每条完整落在内框
+  ---
+  duration_ms: 0.4419
+  type: 'test'
+  ...
+# Subtest: 条牌按牌样的束索排列区分，不把双束或多束当成一条
+ok 425 - 条牌按牌样的束索排列区分，不把双束或多束当成一条
+  ---
+  duration_ms: 0.5517
+  type: 'test'
+  ...
+# Subtest: 一至八饼的古钱、整圆与半圆数量正确，一饼不再画两个古钱
+ok 426 - 一至八饼的古钱、整圆与半圆数量正确，一饼不再画两个古钱
+  ---
+  duration_ms: 0.7997
+  type: 'test'
+  ...
+# Subtest: 一万、一条、九饼及花牌明确保留特殊纹样，不伪造普通点数
+ok 427 - 一万、一条、九饼及花牌明确保留特殊纹样，不伪造普通点数
+  ---
+  duration_ms: 0.3703
+  type: 'test'
+  ...
+# Subtest: 整副三十种牌均不同，牌面没有文字、数字标签或外部图片
+ok 428 - 整副三十种牌均不同，牌面没有文字、数字标签或外部图片
+  ---
+  duration_ms: 0.2897
+  type: 'test'
+  ...
+# {
+#   won: 197,
+#   drawn: 3,
+#   actions: [
+#     'pass',    'discard',
+#     'draw',    'minggang',
+#     'angang',  'peng',
+#     'jiagang', 'hu',
+#     'dragon'
+#   ]
+# }
+# Subtest: deals 120 unique cards, 23/22/22 and two indicators
+ok 429 - deals 120 unique cards, 23/22/22 and two indicators
+  ---
+  duration_ms: 1.2135
+  type: 'test'
+  ...
+# Subtest: seven groups are required, honors cannot form sequences
+ok 430 - seven groups are required, honors cannot form sequences
+  ---
+  duration_ms: 0.5961
+  type: 'test'
+  ...
+# Subtest: recognizes Qing, Piao, mixed hands and live waits
+ok 431 - recognizes Qing, Piao, mixed hands and live waits
+  ---
+  duration_ms: 1.1058
+  type: 'test'
+  ...
+# Subtest: source examples for exact, related and old generals
+ok 432 - source examples for exact, related and old generals
+  ---
+  duration_ms: 0.1161
+  type: 'test'
+  ...
+# Subtest: invalid action cannot mutate the state
+ok 433 - invalid action cannot mutate the state
+  ---
+  duration_ms: 0.382
+  type: 'test'
+  ...
+# Subtest: two-card starting declaration draws two and consumes no group
+ok 434 - two-card starting declaration draws two and consumes no group
+  ---
+  duration_ms: 13.8256
+  type: 'test'
+  ...
+# Subtest: AI view excludes opponents hands and future deck order
+ok 435 - AI view excludes opponents hands and future deck order
+  ---
+  duration_ms: 0.7797
+  type: 'test'
+  ...
+# Subtest: a farther Hu has priority over a nearer Peng
+ok 436 - a farther Hu has priority over a nearer Peng
+  ---
+  duration_ms: 0.7463
+  type: 'test'
+  ...
+# Subtest: robbing an added Kong moves exactly one tile and keeps the original Peng
+ok 437 - robbing an added Kong moves exactly one tile and keeps the original Peng
+  ---
+  duration_ms: 0.3595
+  type: 'test'
+  ...
+# Subtest: 200 seeded games preserve all cards, finish, and settle to zero
+ok 438 - 200 seeded games preserve all cards, finish, and settle to zero
+  ---
+  duration_ms: 6975.442
+  type: 'test'
+  ...
+# Subtest: four-way movement, edges, locked gate and inactive phases
+ok 439 - four-way movement, edges, locked gate and inactive phases
+  ---
+  duration_ms: 0.7506
+  type: 'test'
+  ...
+# Subtest: supplies and chests are finite; upgrades survive a new floor
+ok 440 - supplies and chests are finite; upgrades survive a new floor
+  ---
+  duration_ms: 0.2206
+  type: 'test'
+  ...
+# Subtest: normal, heavy and guarded counters; lethal strikes stop retaliation
+ok 441 - normal, heavy and guarded counters; lethal strikes stop retaliation
+  ---
+  duration_ms: 0.1978
+  type: 'test'
+  ...
+# Subtest: potions are free turns, clamp healing, cannot be spent at full health
+ok 442 - potions are free turns, clamp healing, cannot be spent at full health
+  ---
+  duration_ms: 0.1241
+  type: 'test'
+  ...
+# Subtest: retreat preserves enemy damage and cannot bypass starvation death
+ok 443 - retreat preserves enemy damage and cannot bypass starvation death
+  ---
+  duration_ms: 0.5934
+  type: 'test'
+  ...
+# Subtest: starvation happens before arrival; unreachable supplies do not resurrect
+ok 444 - starvation happens before arrival; unreachable supplies do not resurrect
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: fifth gate requires guardian victory; terminal state is stable
+ok 445 - fifth gate requires guardian victory; terminal state is stable
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: 1,000 generated stages retain all events, a connected map and reproducible seeds
+ok 446 - 1,000 generated stages retain all events, a connected map and reproducible seeds
+  ---
+  duration_ms: 8.5581
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries share interpolation fields; all static resources and lobby entry exist
+ok 447 - eight complete dictionaries share interpolation fields; all static resources and lobby entry exist
+  ---
+  duration_ms: 6.3014
+  type: 'test'
+  ...
+# Subtest: restores the exact encounter and continued random floor layout from accepted input
+ok 448 - restores the exact encounter and continued random floor layout from accepted input
+  ---
+  duration_ms: 0.6047
+  type: 'test'
+  ...
+# Subtest: 100 seeded maps have one of each encounter, two enemies, and deterministic layouts
+ok 449 - 100 seeded maps have one of each encounter, two enemies, and deterministic layouts
+  ---
+  duration_ms: 3.373
+  type: 'test'
+  ...
+# Subtest: guardian requires four resolved encounters; camp and reveals do not count
+ok 450 - guardian requires four resolved encounters; camp and reveals do not count
+  ---
+  duration_ms: 0.2984
+  type: 'test'
+  ...
+# Subtest: combat matches preview, one-hit victories take no damage, no duplicate rewards
+ok 451 - combat matches preview, one-hit victories take no damage, no duplicate rewards
+  ---
+  duration_ms: 0.2013
+  type: 'test'
+  ...
+# Subtest: power is limited to once per floor; potions cap healing and never resurrect
+ok 452 - power is limited to once per floor; potions cap healing and never resurrect
+  ---
+  duration_ms: 0.1372
+  type: 'test'
+  ...
+# Subtest: shops enforce prices and offer only one purchase
+ok 453 - shops enforce prices and offer only one purchase
+  ---
+  duration_ms: 0.0919
+  type: 'test'
+  ...
+# Subtest: lethal fights stop progression and do not award gold
+ok 454 - lethal fights stop progression and do not award gold
+  ---
+  duration_ms: 0.0687
+  type: 'test'
+  ...
+# Subtest: upgrades, weather, victory and round-trip saves work through all five floors
+ok 455 - upgrades, weather, victory and round-trip saves work through all five floors
+  ---
+  duration_ms: 0.6867
+  type: 'test'
+  ...
+# Subtest: saved RNG state continues identically; corrupt saves recover cleanly
+ok 456 - saved RNG state continues identically; corrupt saves recover cleanly
+  ---
+  duration_ms: 0.217
+  type: 'test'
+  ...
+# Subtest: spring trades 16 immediate health against a portable 12-health potion
+ok 457 - spring trades 16 immediate health against a portable 12-health potion
+  ---
+  duration_ms: 0.146
+  type: 'test'
+  ...
+# Subtest: a resource-conscious strategy can win 200 seeds with ordinary starting stats
+ok 458 - a resource-conscious strategy can win 200 seeds with ordinary starting stats
+  ---
+  duration_ms: 5.022
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries contain every key, parameter and used literal translation
+ok 459 - all eight dictionaries contain every key, parameter and used literal translation
+  ---
+  duration_ms: 4.2017
+  type: 'test'
+  ...
+# Subtest: start, hold, release, score multiplier and fresh rounds
+ok 460 - start, hold, release, score multiplier and fresh rounds
+  ---
+  duration_ms: 0.7718
+  type: 'test'
+  ...
+# Subtest: only watching raises suspicion; releasing can avert a catch
+ok 461 - only watching raises suspicion; releasing can avert a catch
+  ---
+  duration_ms: 0.2023
+  type: 'test'
+  ...
+# Subtest: being caught deducts points once and requires a fresh press after the lecture
+ok 462 - being caught deducts points once and requires a fresh press after the lecture
+  ---
+  duration_ms: 0.2008
+  type: 'test'
+  ...
+# Subtest: the third catch ends the round, freezes score, and never produces a negative score
+ok 463 - the third catch ends the round, freezes score, and never produces a negative score
+  ---
+  duration_ms: 0.2607
+  type: 'test'
+  ...
+# Subtest: pause clears held input and preserves countdown, boss timing, score and suspicion
+ok 464 - pause clears held input and preserves countdown, boss timing, score and suspicion
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: a stalled frame cannot skip the visible warning or consume a whole reaction window
+ok 465 - a stalled frame cannot skip the visible warning or consume a whole reaction window
+  ---
+  duration_ms: 0.2139
+  type: 'test'
+  ...
+# Subtest: each three-visit bag includes a real check, coffee fake and double-back, all telegraphed
+ok 466 - each three-visit bag includes a real check, coffee fake and double-back, all telegraphed
+  ---
+  duration_ms: 0.6833
+  type: 'test'
+  ...
+# Subtest: careful play can beat the goal across 100 varied shifts; idle play cannot win
+ok 467 - careful play can beat the goal across 100 varied shifts; idle play cannot win
+  ---
+  duration_ms: 9.4727
+  type: 'test'
+  ...
+# Subtest: persistent record sanitization rejects damaged and unbounded values
+ok 468 - persistent record sanitization rejects damaged and unbounded values
+  ---
+  duration_ms: 0.1826
+  type: 'test'
+  ...
+# Subtest: all eight translations have the same keys and placeholder contracts
+ok 469 - all eight translations have the same keys and placeholder contracts
+  ---
+  duration_ms: 5.4421
+  type: 'test'
+  ...
+# PASS all eight starts and goal poses are collision-free
+# PASS a real straight drive, brake and hold earns three stars
+# PASS reverse lesson can be completed using reverse and brake
+# PASS every goal accepts correct parking, but not forward entry on reverse lessons
+# PASS goal rejects partial overlap, wrong direction and a moving car
+# PASS steering does not rotate a parked car; reverse steering changes yaw sign
+# PASS collision stops penetration, does not repeat while stuck, and allows reversing out
+# PASS five distinct collisions end a run
+# PASS pause freezes pose and time; timeout ends the run
+# PASS simulation is consistent across 30, 60 and 120 fps
+# PASS eight languages cover every static and dynamic key
+# 11 checks passed.
+# Subtest: games\\old-driver\\engine.test.cjs
+ok 50 - games\\old-driver\\engine.test.cjs
+  ---
+  duration_ms: 72.356
+  type: 'test'
+  ...
+# Subtest: casting debounce, genuine bite, one award per catch
+ok 471 - casting debounce, genuine bite, one award per catch
+  ---
+  duration_ms: 0.9324
+  type: 'test'
+  ...
+# Subtest: early and late reels reset streak without awarding fish
+ok 472 - early and late reels reset streak without awarding fish
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+# Subtest: perfect boundary and ordinary catches have different scores
+ok 473 - perfect boundary and ordinary catches have different scores
+  ---
+  duration_ms: 0.1446
+  type: 'test'
+  ...
+# Subtest: pause freezes waiting and reaction time, resume preserves both
+ok 474 - pause freezes waiting and reaction time, resume preserves both
+  ---
+  duration_ms: 0.1522
+  type: 'test'
+  ...
+# Subtest: frame stalls cannot silently use up a fresh bite window
+ok 475 - frame stalls cannot silently use up a fresh bite window
+  ---
+  duration_ms: 0.5749
+  type: 'test'
+  ...
+# Subtest: streak multiplier rises after three catches and caps at three
+ok 476 - streak multiplier rises after three catches and caps at three
+  ---
+  duration_ms: 0.3863
+  type: 'test'
+  ...
+# Subtest: all species and weight extremes are reachable within bounds
+ok 477 - all species and weight extremes are reachable within bounds
+  ---
+  duration_ms: 0.3202
+  type: 'test'
+  ...
+# Subtest: new trip resets transient progress and remains playable
+ok 478 - new trip resets transient progress and remains playable
+  ---
+  duration_ms: 0.0964
+  type: 'test'
+  ...
+# Subtest: malformed storage cannot corrupt scores or collection
+ok 479 - malformed storage cannot corrupt scores or collection
+  ---
+  duration_ms: 0.563
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover the same keys and placeholders
+ok 480 - all eight dictionaries cover the same keys and placeholders
+  ---
+  duration_ms: 3.288
+  type: 'test'
+  ...
+# Subtest: the ten playable cards come from the same fifteen-card supply each round
+ok 481 - the ten playable cards come from the same fifteen-card supply each round
+  ---
+  duration_ms: 1.1549
+  type: 'test'
+  ...
+# Subtest: rockfall, quicksand and snake can coexist with the full pot intact
+ok 482 - rockfall, quicksand and snake can coexist with the full pot intact
+  ---
+  duration_ms: 0.1191
+  type: 'test'
+  ...
+# Subtest: a second snake forfeits only the current pot
+ok 483 - a second snake forfeits only the current pot
+  ---
+  duration_ms: 0.1598
+  type: 'test'
+  ...
+# Subtest: a second rock forfeits only the current pot
+ok 484 - a second rock forfeits only the current pot
+  ---
+  duration_ms: 0.1184
+  type: 'test'
+  ...
+# Subtest: a second sand forfeits only the current pot
+ok 485 - a second sand forfeits only the current pot
+  ---
+  duration_ms: 0.1037
+  type: 'test'
+  ...
+# Subtest: a safe last card banks automatically while a repeated last trap still busts
+ok 486 - a safe last card banks automatically while a repeated last trap still busts
+  ---
+  duration_ms: 0.123
+  type: 'test'
+  ...
+# Subtest: five settled rounds preserve prior deposits and produce exactly one final total
+ok 487 - five settled rounds preserve prior deposits and produce exactly one final total
+  ---
+  duration_ms: 0.2024
+  type: 'test'
+  ...
+# Subtest: all twelve reference routes are valid, obstacle-free and earn three stars
+ok 488 - all twelve reference routes are valid, obstacle-free and earn three stars
+  ---
+  duration_ms: 1.69
+  type: 'test'
+  ...
+# Subtest: obstacles, diagonal moves, out-of-bounds and early finish leave the road unchanged
+ok 489 - obstacles, diagonal moves, out-of-bounds and early finish leave the road unchanged
+  ---
+  duration_ms: 0.5098
+  type: 'test'
+  ...
+# Subtest: crossing an earlier point is blocked, retracing erases only the last segment
+ok 490 - crossing an earlier point is blocked, retracing erases only the last segment
+  ---
+  duration_ms: 0.1336
+  type: 'test'
+  ...
+# Subtest: undo updates connected homes and can reopen a won level
+ok 491 - undo updates connected homes and can reopen a won level
+  ---
+  duration_ms: 0.1018
+  type: 'test'
+  ...
+# Subtest: star thresholds reward target-length paths without rejecting longer solutions
+ok 492 - star thresholds reward target-length paths without rejecting longer solutions
+  ---
+  duration_ms: 0.0911
+  type: 'test'
+  ...
+# Subtest: all twelve maps award every rating on real routes and their targets are optimal
+ok 493 - all twelve maps award every rating on real routes and their targets are optimal
+  ---
+  duration_ms: 24.8251
+  type: 'test'
+  ...
+# Subtest: all charts introduce holds and alternation gradually, with no overlapping same-lane notes
+ok 494 - all charts introduce holds and alternation gradually, with no overlapping same-lane notes
+  ---
+  duration_ms: 1.6542
+  type: 'test'
+  ...
+# Subtest: an entire perfect playthrough finishes every note including holds, and earns full combo
+ok 495 - an entire perfect playthrough finishes every note including holds, and earns full combo
+  ---
+  duration_ms: 2.6945
+  type: 'test'
+  ...
+# Subtest: good timing scores less, wrong lanes and repeated key holds cannot farm notes
+ok 496 - good timing scores less, wrong lanes and repeated key holds cannot farm notes
+  ---
+  duration_ms: 0.171
+  type: 'test'
+  ...
+# Subtest: early release breaks a hold, misses only once, and resets combo
+ok 497 - early release breaks a hold, misses only once, and resets combo
+  ---
+  duration_ms: 0.1236
+  type: 'test'
+  ...
+# Subtest: pausing a hold gives a re-grip window, re-grip scores once, failure to re-grip misses
+ok 498 - pausing a hold gives a re-grip window, re-grip scores once, failure to re-grip misses
+  ---
+  duration_ms: 0.3161
+  type: 'test'
+  ...
+# Subtest: silence reaches a complete result with zero score and all notes missed
+ok 499 - silence reaches a complete result with zero score and all notes missed
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: a hold ending inside the resume grace period requires an actual re-grip
+ok 500 - a hold ending inside the resume grace period requires an actual re-grip
+  ---
+  duration_ms: 0.4368
+  type: 'test'
+  ...
+# Subtest: tracks have distinct rhythms and lane patterns independent of tempo
+ok 501 - tracks have distinct rhythms and lane patterns independent of tempo
+  ---
+  duration_ms: 0.1678
+  type: 'test'
+  ...
+# Subtest: rack has 16 non-overlapping balls and the 8 centered
+ok 502 - rack has 16 non-overlapping balls and the 8 centered
+  ---
+  duration_ms: 1.296
+  type: 'test'
+  ...
+# Subtest: head-on collision transfers velocity and records first contact
+ok 503 - head-on collision transfers velocity and records first contact
+  ---
+  duration_ms: 0.8814
+  type: 'test'
+  ...
+# Subtest: thin cuts use the tangent-circle normal regardless of which part of a tick contains contact
+ok 504 - thin cuts use the tangent-circle normal regardless of which part of a tick contains contact
+  ---
+  duration_ms: 7.3312
+  type: 'test'
+  ...
+# Subtest: the guide and the actual shot distinguish a tangent, a near miss and a fine cut
+ok 505 - the guide and the actual shot distinguish a tangent, a near miss and a fine cut
+  ---
+  duration_ms: 1.4086
+  type: 'test'
+  ...
+# Subtest: a fast ball strikes the nearer target before a second impact in the same tick
+ok 506 - a fast ball strikes the nearer target before a second impact in the same tick
+  ---
+  duration_ms: 0.1593
+  type: 'test'
+  ...
+# Subtest: two moving object balls still collide when the contact is entirely between samples
+ok 507 - two moving object balls still collide when the contact is entirely between samples
+  ---
+  duration_ms: 0.133
+  type: 'test'
+  ...
+# Subtest: a symmetric double hit splits the impulse evenly
+ok 508 - a symmetric double hit splits the impulse evenly
+  ---
+  duration_ms: 0.2492
+  type: 'test'
+  ...
+# Subtest: close straight shots follow or draw after contact in any aiming direction
+ok 509 - close straight shots follow or draw after contact in any aiming direction
+  ---
+  duration_ms: 2.7007
+  type: 'test'
+  ...
+# Subtest: left and right tips give mirrored cushion rebounds and transfer opposite throw to the target
+ok 510 - left and right tips give mirrored cushion rebounds and transfer opposite throw to the target
+  ---
+  duration_ms: 0.4845
+  type: 'test'
+  ...
+# Subtest: cloth converts sliding into rolling, with rotation tied to distance and spin decaying to rest
+ok 511 - cloth converts sliding into rolling, with rotation tied to distance and spin decaying to rest
+  ---
+  duration_ms: 1.118
+  type: 'test'
+  ...
+# Subtest: a diagonal tip respects the circular limit and the center remains the default
+ok 512 - a diagonal tip respects the circular limit and the center remains the default
+  ---
+  duration_ms: 0.2254
+  type: 'test'
+  ...
+# Subtest: a ball spinning at rest keeps turning until it stops, with no sideways drift
+ok 513 - a ball spinning at rest keeps turning until it stops, with no sideways drift
+  ---
+  duration_ms: 0.5072
+  type: 'test'
+  ...
+# Subtest: cushion reflects a fast shot without tunneling
+ok 514 - cushion reflects a fast shot without tunneling
+  ---
+  duration_ms: 0.1282
+  type: 'test'
+  ...
+# Subtest: all six pockets accept actual rolling object balls
+ok 515 - all six pockets accept actual rolling object balls
+  ---
+  duration_ms: 2.8596
+  type: 'test'
+  ...
+# Subtest: scratch leads to ball in hand and rejects obstructed placements
+ok 516 - scratch leads to ball in hand and rejects obstructed placements
+  ---
+  duration_ms: 0.2261
+  type: 'test'
+  ...
+# Subtest: opening shot breaks the rack and remains finite
+ok 517 - opening shot breaks the rack and remains finite
+  ---
+  duration_ms: 4.307
+  type: 'test'
+  ...
+# Subtest: prediction identifies first target and leaves game unchanged
+ok 518 - prediction identifies first target and leaves game unchanged
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: contact guides follow the shot physics, including draw and insufficient power
+ok 519 - contact guides follow the shot physics, including draw and insufficient power
+  ---
+  duration_ms: 0.3616
+  type: 'test'
+  ...
+# Subtest: first legal pot assigns groups and retains the turn
+ok 520 - first legal pot assigns groups and retains the turn
+  ---
+  duration_ms: 0.1247
+  type: 'test'
+  ...
+# Subtest: a legal miss passes the turn; opponent ball does not retain turn
+ok 521 - a legal miss passes the turn; opponent ball does not retain turn
+  ---
+  duration_ms: 0.1117
+  type: 'test'
+  ...
+# Subtest: all versus fouls award opponent a free cue ball
+ok 522 - all versus fouls award opponent a free cue ball
+  ---
+  duration_ms: 0.3733
+  type: 'test'
+  ...
+# Subtest: a foul on an open table does not assign groups
+ok 523 - a foul on an open table does not assign groups
+  ---
+  duration_ms: 0.0832
+  type: 'test'
+  ...
+# Subtest: early 8 including the break loses; legal last 8 wins
+ok 524 - early 8 including the break loses; legal last 8 wins
+  ---
+  duration_ms: 0.1051
+  type: 'test'
+  ...
+# Subtest: scratch with 8 loses and last group ball plus 8 in same shot loses
+ok 525 - scratch with 8 loses and last group ball plus 8 in same shot loses
+  ---
+  duration_ms: 0.0923
+  type: 'test'
+  ...
+# Subtest: solo allows the 8 early and completes only with an empty table
+ok 526 - solo allows the 8 early and completes only with an empty table
+  ---
+  duration_ms: 0.0447
+  type: 'test'
+  ...
+# Subtest: invalid or repeated inputs cannot consume a shot
+ok 527 - invalid or repeated inputs cannot consume a shot
+  ---
+  duration_ms: 0.0398
+  type: 'test'
+  ...
+# Subtest: many high speed angles settle without escaping or overlapping
+ok 528 - many high speed angles settle without escaping or overlapping
+  ---
+  duration_ms: 33.1331
+  type: 'test'
+  ...
+# Subtest: all eight translations cover the same keys and placeholders
+ok 529 - all eight translations cover the same keys and placeholders
+  ---
+  duration_ms: 3.3506
+  type: 'test'
+  ...
+# Subtest: single lobby registration and all local entry resources exist
+ok 530 - single lobby registration and all local entry resources exist
+  ---
+  duration_ms: 3.343
+  type: 'test'
+  ...
+# Subtest: crossing 1: legal, affordable reference bridge carries the actual vehicle
+ok 531 - crossing 1: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 22.7696
+  type: 'test'
+  ...
+# Subtest: crossing 2: legal, affordable reference bridge carries the actual vehicle
+ok 532 - crossing 2: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 28.3322
+  type: 'test'
+  ...
+# Subtest: crossing 3: legal, affordable reference bridge carries the actual vehicle
+ok 533 - crossing 3: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 13.9543
+  type: 'test'
+  ...
+# Subtest: crossing 4: legal, affordable reference bridge carries the actual vehicle
+ok 534 - crossing 4: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 16.9235
+  type: 'test'
+  ...
+# Subtest: crossing 5: legal, affordable reference bridge carries the actual vehicle
+ok 535 - crossing 5: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 16.8483
+  type: 'test'
+  ...
+# Subtest: crossing 6: legal, affordable reference bridge carries the actual vehicle
+ok 536 - crossing 6: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 8.9114
+  type: 'test'
+  ...
+# Subtest: a connected but unbraced deck collapses; connectivity alone cannot win
+ok 537 - a connected but unbraced deck collapses; connectivity alone cannot win
+  ---
+  duration_ms: 1.5127
+  type: 'test'
+  ...
+# Subtest: every crossing has an achievable three-star design, including the heavy delivery
+ok 538 - every crossing has an achievable three-star design, including the heavy delivery
+  ---
+  duration_ms: 72.195
+  type: 'test'
+  ...
+# Subtest: missing road pieces prevent a continuous crossing even with a complete timber frame
+ok 539 - missing road pieces prevent a continuous crossing even with a complete timber frame
+  ---
+  duration_ms: 4.9984
+  type: 'test'
+  ...
+# Subtest: a vehicle load changes member stress and does not mutate the editor design
+ok 540 - a vehicle load changes member stress and does not mutate the editor design
+  ---
+  duration_ms: 21.2903
+  type: 'test'
+  ...
+# Subtest: ropes are unilateral constraints: a slack rope cannot push its endpoints apart
+ok 541 - ropes are unilateral constraints: a slack rope cannot push its endpoints apart
+  ---
+  duration_ms: 0.222
+  type: 'test'
+  ...
+# Subtest: timber pushes back under compression, unlike a rope
+ok 542 - timber pushes back under compression, unlike a rope
+  ---
+  duration_ms: 0.3599
+  type: 'test'
+  ...
+# Subtest: excessive weight breaks a bridge that can carry the normal car
+ok 543 - excessive weight breaks a bridge that can carry the normal car
+  ---
+  duration_ms: 4.0869
+  type: 'test'
+  ...
+# Subtest: fixed-step outcomes are consistent at 30, 60 and 144 FPS
+ok 544 - fixed-step outcomes are consistent at 30, 60 and 144 FPS
+  ---
+  duration_ms: 36.1789
+  type: 'test'
+  ...
+# Subtest: pause and completed simulations do not advance
+ok 545 - pause and completed simulations do not advance
+  ---
+  duration_ms: 0.214
+  type: 'test'
+  ...
+# Subtest: a long inactive frame is capped rather than skipping the crossing
+ok 546 - a long inactive frame is capped rather than skipping the crossing
+  ---
+  duration_ms: 0.1647
+  type: 'test'
+  ...
+# Subtest: material limits, maximum lengths, slope, bounds and budget are enforced
+ok 547 - material limits, maximum lengths, slope, bounds and budget are enforced
+  ---
+  duration_ms: 0.1132
+  type: 'test'
+  ...
+# Subtest: duplicates and partial overlap are rejected; endpoint joins are allowed
+ok 548 - duplicates and partial overlap are rejected; endpoint joins are allowed
+  ---
+  duration_ms: 0.0895
+  type: 'test'
+  ...
+# Subtest: costs track lengths and removal refunds the full member cost
+ok 549 - costs track lengths and removal refunds the full member cost
+  ---
+  duration_ms: 0.0479
+  type: 'test'
+  ...
+# Subtest: save validation rejects malformed, over-budget, duplicate and non-finite designs
+ok 550 - save validation rejects malformed, over-budget, duplicate and non-finite designs
+  ---
+  duration_ms: 0.8483
+  type: 'test'
+  ...
+# Subtest: star rating independently rewards arrival, intact members and budget savings
+ok 551 - star rating independently rewards arrival, intact members and budget savings
+  ---
+  duration_ms: 0.1674
+  type: 'test'
+  ...
+# Subtest: all UI messages have eight complete nonempty translations and matching interpolation tokens
+ok 552 - all UI messages have eight complete nonempty translations and matching interpolation tokens
+  ---
+  duration_ms: 2.825
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique, localized and points at existing static resources
+ok 553 - lobby entry is unique, localized and points at existing static resources
+  ---
+  duration_ms: 3.5579
+  type: 'test'
+  ...
+# Subtest: automatic fire destroys an enemy once and awards its score
+ok 554 - automatic fire destroys an enemy once and awards its score
+  ---
+  duration_ms: 1.4773
+  type: 'test'
+  ...
+# Subtest: pause freezes movement, enemies, firing, and consumables
+ok 555 - pause freezes movement, enemies, firing, and consumables
+  ---
+  duration_ms: 0.383
+  type: 'test'
+  ...
+# Subtest: diagonal movement is normalized and pointer movement is bounded
+ok 556 - diagonal movement is normalized and pointer movement is bounded
+  ---
+  duration_ms: 1.5386
+  type: 'test'
+  ...
+# Subtest: invulnerability prevents overlapping hits from costing multiple lives
+ok 557 - invulnerability prevents overlapping hits from costing multiple lives
+  ---
+  duration_ms: 0.138
+  type: 'test'
+  ...
+# Subtest: shield absorbs a hit, then zero lives ends the game
+ok 558 - shield absorbs a hit, then zero lives ends the game
+  ---
+  duration_ms: 0.1048
+  type: 'test'
+  ...
+# Subtest: eraser removes visible enemies and bullets, with two charges per flight
+ok 559 - eraser removes visible enemies and bullets, with two charges per flight
+  ---
+  duration_ms: 0.1059
+  type: 'test'
+  ...
+# Subtest: pickups grant triple fire, shield and capped repairs
+ok 560 - pickups grant triple fire, shield and capped repairs
+  ---
+  duration_ms: 0.1753
+  type: 'test'
+  ...
+# Subtest: six kills drop a collectible and a dead enemy cannot score again
+ok 561 - six kills drop a collectible and a dead enemy cannot score again
+  ---
+  duration_ms: 0.1279
+  type: 'test'
+  ...
+# Subtest: a repair in the same step as a fatal hit cannot revive a finished flight
+ok 562 - a repair in the same step as a fatal hit cannot revive a finished flight
+  ---
+  duration_ms: 0.1211
+  type: 'test'
+  ...
+# Subtest: difficulty advances on active time and introduces heavier aircraft
+ok 563 - difficulty advances on active time and introduces heavier aircraft
+  ---
+  duration_ms: 9.0106
+  type: 'test'
+  ...
+# Subtest: resize preserves progress and scales all active positions
+ok 564 - resize preserves progress and scales all active positions
+  ---
+  duration_ms: 0.1716
+  type: 'test'
+  ...
+# Subtest: hostile projectiles hit the player and offscreen entities are discarded
+ok 565 - hostile projectiles hit the player and offscreen entities are discarded
+  ---
+  duration_ms: 0.1221
+  type: 'test'
+  ...
+# Subtest: all eight translations have every key and preserve placeholders
+ok 566 - all eight translations have every key and preserve placeholders
+  ---
+  duration_ms: 2.3492
+  type: 'test'
+  ...
+# Subtest: all nine holes are playable to completion through real strokes
+ok 567 - all nine holes are playable to completion through real strokes
+  ---
+  duration_ms: 8.6992
+  type: 'test'
+  ...
+# Subtest: sub-par, par, bogey and completion scores remain consistent
+ok 568 - sub-par, par, bogey and completion scores remain consistent
+  ---
+  duration_ms: 2.2983
+  type: 'test'
+  ...
+# Subtest: each hole accepts consecutive shots from the actual resting lie
+ok 569 - each hole accepts consecutive shots from the actual resting lie
+  ---
+  duration_ms: 3.0384
+  type: 'test'
+  ...
+# Subtest: sand reduces outgoing speed and strongly brakes a rolling ball
+ok 570 - sand reduces outgoing speed and strongly brakes a rolling ball
+  ---
+  duration_ms: 0.1739
+  type: 'test'
+  ...
+# Subtest: the ball accelerates down a slope and settles on level ground
+ok 571 - the ball accelerates down a slope and settles on level ground
+  ---
+  duration_ms: 0.5763
+  type: 'test'
+  ...
+# Subtest: spring pads give an upward impulse with a cooldown
+ok 572 - spring pads give an upward impulse with a cooldown
+  ---
+  duration_ms: 0.1492
+  type: 'test'
+  ...
+# Subtest: a locked cup cannot complete before the button is touched
+ok 573 - a locked cup cannot complete before the button is touched
+  ---
+  duration_ms: 0.1017
+  type: 'test'
+  ...
+# Subtest: switch activation persists across strokes and resets on replay
+ok 574 - switch activation persists across strokes and resets on replay
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+# Subtest: high-speed shots collide with thin gates without passing through
+ok 575 - high-speed shots collide with thin gates without passing through
+  ---
+  duration_ms: 0.0964
+  type: 'test'
+  ...
+# Subtest: moving panels change position and collide at their current position
+ok 576 - moving panels change position and collide at their current position
+  ---
+  duration_ms: 0.1838
+  type: 'test'
+  ...
+# Subtest: a moving panel wakes a resting ball
+ok 577 - a moving panel wakes a resting ball
+  ---
+  duration_ms: 0.0919
+  type: 'test'
+  ...
+# Subtest: different frame rates produce identical fixed-step outcomes
+ok 578 - different frame rates produce identical fixed-step outcomes
+  ---
+  duration_ms: 0.839
+  type: 'test'
+  ...
+# Subtest: pause freezes the ball, moving mechanisms, accumulator and shots
+ok 579 - pause freezes the ball, moving mechanisms, accumulator and shots
+  ---
+  duration_ms: 0.1865
+  type: 'test'
+  ...
+# Subtest: trajectory preview does not change gameplay or pending events
+ok 580 - trajectory preview does not change gameplay or pending events
+  ---
+  duration_ms: 0.1935
+  type: 'test'
+  ...
+# Subtest: click-sized, repeated and invalid strokes are rejected
+ok 581 - click-sized, repeated and invalid strokes are rejected
+  ---
+  duration_ms: 0.2456
+  type: 'test'
+  ...
+# Subtest: holes remain solvable at several initial mechanism phases
+ok 582 - holes remain solvable at several initial mechanism phases
+  ---
+  duration_ms: 107.0993
+  type: 'test'
+  ...
+# Subtest: extreme and reverse shots stay finite and eventually stop
+ok 583 - extreme and reverse shots stay finite and eventually stop
+  ---
+  duration_ms: 14.3344
+  type: 'test'
+  ...
+# Subtest: corrupt saves cannot fabricate unlocks or invalid records
+ok 584 - corrupt saves cannot fabricate unlocks or invalid records
+  ---
+  duration_ms: 0.7629
+  type: 'test'
+  ...
+# Subtest: all eight languages have matching text keys and placeholders
+ok 585 - all eight languages have matching text keys and placeholders
+  ---
+  duration_ms: 3.6743
+  type: 'test'
+  ...
+# Subtest: lobby registration is unique and all entry resources are local and present
+ok 586 - lobby registration is unique and all entry resources are local and present
+  ---
+  duration_ms: 3.2095
+  type: 'test'
+  ...
+# Subtest: level 1 can finish with all three stars
+ok 587 - level 1 can finish with all three stars
+  ---
+  duration_ms: 2.6226
+  type: 'test'
+  ...
+# Subtest: level 2 can finish with all three stars
+ok 588 - level 2 can finish with all three stars
+  ---
+  duration_ms: 1.0885
+  type: 'test'
+  ...
+# Subtest: level 3 can finish with all three stars
+ok 589 - level 3 can finish with all three stars
+  ---
+  duration_ms: 0.863
+  type: 'test'
+  ...
+# Subtest: level 4 can finish with all three stars
+ok 590 - level 4 can finish with all three stars
+  ---
+  duration_ms: 0.9244
+  type: 'test'
+  ...
+# Subtest: level 5 can finish with all three stars
+ok 591 - level 5 can finish with all three stars
+  ---
+  duration_ms: 0.9299
+  type: 'test'
+  ...
+# Subtest: level 6 can finish with all three stars
+ok 592 - level 6 can finish with all three stars
+  ---
+  duration_ms: 0.8853
+  type: 'test'
+  ...
+# Subtest: level 7 can finish with all three stars
+ok 593 - level 7 can finish with all three stars
+  ---
+  duration_ms: 1.0292
+  type: 'test'
+  ...
+# Subtest: level 8 can finish with all three stars
+ok 594 - level 8 can finish with all three stars
+  ---
+  duration_ms: 0.3418
+  type: 'test'
+  ...
+# Subtest: level 9 can finish with all three stars
+ok 595 - level 9 can finish with all three stars
+  ---
+  duration_ms: 1.0252
+  type: 'test'
+  ...
+# Subtest: level 10 can finish with all three stars
+ok 596 - level 10 can finish with all three stars
+  ---
+  duration_ms: 1.1104
+  type: 'test'
+  ...
+# Subtest: level 11 can finish with all three stars
+ok 597 - level 11 can finish with all three stars
+  ---
+  duration_ms: 0.5518
+  type: 'test'
+  ...
+# Subtest: level 12 can finish with all three stars
+ok 598 - level 12 can finish with all three stars
+  ---
+  duration_ms: 0.5394
+  type: 'test'
+  ...
+# Subtest: attaching does not teleport; releasing preserves velocity and blocks the old ring
+ok 599 - attaching does not teleport; releasing preserves velocity and blocks the old ring
+  ---
+  duration_ms: 0.6248
+  type: 'test'
+  ...
+# Subtest: a held input catches a ring when it enters reach
+ok 600 - a held input catches a ring when it enters reach
+  ---
+  duration_ms: 0.1294
+  type: 'test'
+  ...
+# Subtest: pause freezes the simulation and resume does not add elapsed time
+ok 601 - pause freezes the simulation and resume does not add elapsed time
+  ---
+  duration_ms: 0.1102
+  type: 'test'
+  ...
+# Subtest: bounce pads release the rope and launch the player upward
+ok 602 - bounce pads release the rope and launch the player upward
+  ---
+  duration_ms: 0.0717
+  type: 'test'
+  ...
+# Subtest: stationary and moving wheels cause a hazard loss
+ok 603 - stationary and moving wheels cause a hazard loss
+  ---
+  duration_ms: 0.0994
+  type: 'test'
+  ...
+# Subtest: falling loses and terminal states cannot keep updating or reattach
+ok 604 - falling loses and terminal states cannot keep updating or reattach
+  ---
+  duration_ms: 0.1366
+  type: 'test'
+  ...
+# Subtest: stars can only be collected once
+ok 605 - stars can only be collected once
+  ---
+  duration_ms: 0.0811
+  type: 'test'
+  ...
+# Subtest: damaged storage falls back safely; records keep best stars and best time
+ok 606 - damaged storage falls back safely; records keep best stars and best time
+  ---
+  duration_ms: 0.6979
+  type: 'test'
+  ...
+# Subtest: eight languages have complete UI keys and matching placeholders
+ok 607 - eight languages have complete UI keys and matching placeholders
+  ---
+  duration_ms: 3.3761
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique and all local game resources exist
+ok 608 - lobby entry is unique and all local game resources exist
+  ---
+  duration_ms: 2.7629
+  type: 'test'
+  ...
+# Subtest: the first ball crosses left; early, wrong-side and repeated presses do not score
+ok 609 - the first ball crosses left; early, wrong-side and repeated presses do not score
+  ---
+  duration_ms: 0.6975
+  type: 'test'
+  ...
+# Subtest: both hands can catch the first pair on the same tick in either order
+ok 610 - both hands can catch the first pair on the same tick in either order
+  ---
+  duration_ms: 1.0789
+  type: 'test'
+  ...
+# Subtest: the third prop joins at catch twelve; continuous play reaches full speed
+ok 611 - the third prop joins at catch twelve; continuous play reaches full speed
+  ---
+  duration_ms: 1.223
+  type: 'test'
+  ...
+# Subtest: a missed ball clears the streak, retains score/identity and is served again
+ok 612 - a missed ball clears the streak, retains score/identity and is served again
+  ---
+  duration_ms: 0.2081
+  type: 'test'
+  ...
+# Subtest: three drops end the act exactly once, and a new act restores the initial speed
+ok 613 - three drops end the act exactly once, and a new act restores the initial speed
+  ---
+  duration_ms: 0.4577
+  type: 'test'
+  ...
+# Subtest: a passenger boards and reaches a matching destination
+ok 614 - a passenger boards and reaches a matching destination
+  ---
+  duration_ms: 2.1683
+  type: 'test'
+  ...
+# Subtest: a passenger transfers between lines to a square station
+ok 615 - a passenger transfers between lines to a square station
+  ---
+  duration_ms: 1.5486
+  type: 'test'
+  ...
+# Subtest: unserved lines do not attract passengers into a dead route
+ok 616 - unserved lines do not attract passengers into a dead route
+  ---
+  duration_ms: 0.4239
+  type: 'test'
+  ...
+# Subtest: a train reverses at its terminal and takes passengers back
+ok 617 - a train reverses at its terminal and takes passengers back
+  ---
+  duration_ms: 0.182
+  type: 'test'
+  ...
+# Subtest: redrawing, removing a train and clearing a line preserve every passenger
+ok 618 - redrawing, removing a train and clearing a line preserve every passenger
+  ---
+  duration_ms: 0.2273
+  type: 'test'
+  ...
+# Subtest: fleet limits and invalid routes cannot corrupt assignments
+ok 619 - fleet limits and invalid routes cannot corrupt assignments
+  ---
+  duration_ms: 0.1073
+  type: 'test'
+  ...
+# Subtest: crowding ends service only after a sustained countdown; recovery reduces pressure
+ok 620 - crowding ends service only after a sustained countdown; recovery reduces pressure
+  ---
+  duration_ms: 0.8856
+  type: 'test'
+  ...
+# Subtest: calm mode survives crowding without deleting existing passengers
+ok 621 - calm mode survives crowding without deleting existing passengers
+  ---
+  duration_ms: 0.8914
+  type: 'test'
+  ...
+# Subtest: weekly supplies freeze time and grant exactly the chosen resources
+ok 622 - weekly supplies freeze time and grant exactly the chosen resources
+  ---
+  duration_ms: 0.8393
+  type: 'test'
+  ...
+# Subtest: long simulations grow stations, preserve riders, and respect capacity
+ok 623 - long simulations grow stations, preserve riders, and respect capacity
+  ---
+  duration_ms: 16.4847
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have complete keys and interpolation values
+ok 624 - all eight dictionaries have complete keys and interpolation values
+  ---
+  duration_ms: 3.5395
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique and all referenced local resources exist
+ok 625 - lobby entry is unique and all referenced local resources exist
+  ---
+  duration_ms: 3.1273
+  type: 'test'
+  ...
+# Subtest: route changes during a stop deliver matching riders once and preserve riders continuing onward
+ok 626 - route changes during a stop deliver matching riders once and preserve riders continuing onward
+  ---
+  duration_ms: 0.7036
+  type: 'test'
+  ...
+# Subtest: holding or repeating a press cannot fire or create a second ball
+ok 627 - holding or repeating a press cannot fire or create a second ball
+  ---
+  duration_ms: 1.9185
+  type: 'test'
+  ...
+# Subtest: fast shots rebound on both sides, including the moving face and rounded tip
+ok 628 - fast shots rebound on both sides, including the moving face and rounded tip
+  ---
+  duration_ms: 11.8983
+  type: 'test'
+  ...
+# Subtest: three bells, both inlanes and four rollovers award their printed values
+ok 629 - three bells, both inlanes and four rollovers award their printed values
+  ---
+  duration_ms: 34.9835
+  type: 'test'
+  ...
+# Subtest: three unassisted launches drain naturally, retain the score and permit a fresh game
+ok 630 - three unassisted launches drain naturally, retain the score and permit a fresh game
+  ---
+  duration_ms: 64.1816
+  type: 'test'
+  ...
+# Subtest: standard opening, illegal click and edge boundaries
+ok 631 - standard opening, illegal click and edge boundaries
+  ---
+  duration_ms: 1.7335
+  type: 'test'
+  ...
+# Subtest: one move flips all eight rays, including two discs on each ray
+ok 632 - one move flips all eight rays, including two discs on each ray
+  ---
+  duration_ms: 0.1904
+  type: 'test'
+  ...
+# Subtest: when black must pass, white keeps the turn with exactly two options
+ok 633 - when black must pass, white keeps the turn with exactly two options
+  ---
+  duration_ms: 0.1437
+  type: 'test'
+  ...
+# Subtest: when white must pass, black can immediately place the final disc
+ok 634 - when white must pass, black can immediately place the final disc
+  ---
+  duration_ms: 0.1483
+  type: 'test'
+  ...
+# Subtest: two blocked sides end the game with one empty square and both colours present
+ok 635 - two blocked sides end the game with one empty square and both colours present
+  ---
+  duration_ms: 0.1671
+  type: 'test'
+  ...
+# Subtest: beginner samples legal moves; advanced claims the available corner
+ok 636 - beginner samples legal moves; advanced claims the available corner
+  ---
+  duration_ms: 2.9215
+  type: 'test'
+  ...
+# Subtest: advanced avoids H7 beside the unclaimed H8 corner despite the same capture
+ok 637 - advanced avoids H7 beside the unclaimed H8 corner despite the same capture
+  ---
+  duration_ms: 2.6003
+  type: 'test'
+  ...
+# Subtest: advanced limits the reply when D2 and F4 both flip one disc
+ok 638 - advanced limits the reply when D2 and F4 both flip one disc
+  ---
+  duration_ms: 0.9601
+  type: 'test'
+  ...
+# Subtest: twenty seeded complete games advance one empty square per move and terminate
+ok 639 - twenty seeded complete games advance one empty square per move and terminate
+  ---
+  duration_ms: 629.217
+  type: 'test'
+  ...
+# Subtest: eating grows by one, scores ten, and never places food on the snake
+ok 640 - eating grows by one, scores ten, and never places food on the snake
+  ---
+  duration_ms: 0.76
+  type: 'test'
+  ...
+# Subtest: queued turns prevent reversal, including two keys between ticks
+ok 641 - queued turns prevent reversal, including two keys between ticks
+  ---
+  duration_ms: 0.9544
+  type: 'test'
+  ...
+# Subtest: wall and self collisions end the round without adding invalid cells
+ok 642 - wall and self collisions end the round without adding invalid cells
+  ---
+  duration_ms: 0.2073
+  type: 'test'
+  ...
+# Subtest: moving into the departing tail is legal
+ok 643 - moving into the departing tail is legal
+  ---
+  duration_ms: 0.1318
+  type: 'test'
+  ...
+# Subtest: last free cell yields a win without an endless food search
+ok 644 - last free cell yields a win without an endless food search
+  ---
+  duration_ms: 0.1481
+  type: 'test'
+  ...
+# Subtest: pause freezes state and resume discards accumulated time and turns
+ok 645 - pause freezes state and resume discards accumulated time and turns
+  ---
+  duration_ms: 0.1516
+  type: 'test'
+  ...
+# Subtest: each pace is fixed and a stalled frame moves at most one cell
+ok 646 - each pace is fixed and a stalled frame moves at most one cell
+  ---
+  duration_ms: 0.707
+  type: 'test'
+  ...
+# Subtest: restart clears score, queued input and terminal states
+ok 647 - restart clears score, queued input and terminal states
+  ---
+  duration_ms: 0.1334
+  type: 'test'
+  ...
+# Subtest: alternating axes, one score per placement and input lock between blocks
+ok 648 - alternating axes, one score per placement and input lock between blocks
+  ---
+  duration_ms: 0.6221
+  type: 'test'
+  ...
+# Subtest: positive and negative overhangs are cut exactly on both axes
+ok 649 - positive and negative overhangs are cut exactly on both axes
+  ---
+  duration_ms: 0.1709
+  type: 'test'
+  ...
+# Subtest: a complete miss and exactly touching edges end the round without scoring
+ok 650 - a complete miss and exactly touching edges end the round without scoring
+  ---
+  duration_ms: 0.1266
+  type: 'test'
+  ...
+# Subtest: perfect tolerance shrinks on a very narrow block
+ok 651 - perfect tolerance shrinks on a very narrow block
+  ---
+  duration_ms: 0.1356
+  type: 'test'
+  ...
+# Subtest: three consecutive perfect placements restore width, respect the cap and reset on cuts
+ok 652 - three consecutive perfect placements restore width, respect the cap and reset on cuts
+  ---
+  duration_ms: 0.5515
+  type: 'test'
+  ...
+# Subtest: movement is independent of frame rate and never overshoots its track
+ok 653 - movement is independent of frame rate and never overshoots its track
+  ---
+  duration_ms: 0.2055
+  type: 'test'
+  ...
+# Subtest: a tall tower remains finite and increments once per layer
+ok 654 - a tall tower remains finite and increments once per layer
+  ---
+  duration_ms: 1.2293
+  type: 'test'
+  ...
+# Subtest: eight complete translations, placeholders, HTML bindings, local resources and one lobby card
+ok 655 - eight complete translations, placeholders, HTML bindings, local resources and one lobby card
+  ---
+  duration_ms: 5.0445
+  type: 'test'
+  ...
+# Subtest: real UI loop: perfect placement, repeat guard, pause, backgrounding, failure and restart
+ok 656 - real UI loop: perfect placement, repeat guard, pause, backgrounding, failure and restart
+  ---
+  duration_ms: 12.6078
+  type: 'test'
+  ...
+# Subtest: play and scoring still work when browser storage is unavailable
+ok 657 - play and scoring still work when browser storage is unavailable
+  ---
+  duration_ms: 4.518
+  type: 'test'
+  ...
+# Subtest: all six gardens have bounded continuous paths and a finite incoming chain
+ok 658 - all six gardens have bounded continuous paths and a finite incoming chain
+  ---
+  duration_ms: 9.3164
+  type: 'test'
+  ...
+# Subtest: insertion on either side joins three; a different color splits a run
+ok 659 - insertion on either side joins three; a different color splits a run
+  ---
+  duration_ms: 2.9158
+  type: 'test'
+  ...
+# Subtest: gap closes visibly and a newly connected match earns a ×2 chain
+ok 660 - gap closes visibly and a newly connected match earns a ×2 chain
+  ---
+  duration_ms: 1.2081
+  type: 'test'
+  ...
+# Subtest: unrelated colors never disappear when a gap closes
+ok 661 - unrelated colors never disappear when a gap closes
+  ---
+  duration_ms: 1.131
+  type: 'test'
+  ...
+# Subtest: separated same colors cannot match across an open gap
+ok 662 - separated same colors cannot match across an open gap
+  ---
+  duration_ms: 0.4856
+  type: 'test'
+  ...
+# Subtest: real fired projectiles collide and produce the expected elimination
+ok 663 - real fired projectiles collide and produce the expected elimination
+  ---
+  duration_ms: 0.7227
+  type: 'test'
+  ...
+# Subtest: pausing freezes shots, chain, cooldown and skill timers
+ok 664 - pausing freezes shots, chain, cooldown and skill timers
+  ---
+  duration_ms: 0.7046
+  type: 'test'
+  ...
+# Subtest: slow requires a full charge, lasts seven seconds and cannot stack
+ok 665 - slow requires a full charge, lasts seven seconds and cannot stack
+  ---
+  duration_ms: 2.2134
+  type: 'test'
+  ...
+# Subtest: ammo uses remaining colors; swapping does not consume a marble
+ok 666 - ammo uses remaining colors; swapping does not consume a marble
+  ---
+  duration_ms: 0.5073
+  type: 'test'
+  ...
+# Subtest: hidden incoming marbles prevent a premature win and continue entering
+ok 667 - hidden incoming marbles prevent a premature win and continue entering
+  ---
+  duration_ms: 0.7361
+  type: 'test'
+  ...
+# Subtest: failure and retry preserve earlier points; only a clear advances
+ok 668 - failure and retry preserve earlier points; only a clear advances
+  ---
+  duration_ms: 0.9573
+  type: 'test'
+  ...
+# Subtest: last garden ends in a win and does not create an undefined level
+ok 669 - last garden ends in a win and does not create an undefined level
+  ---
+  duration_ms: 0.5833
+  type: 'test'
+  ...
+# Subtest: sustained shots across every garden keep ordered finite chains and bounded projectiles
+ok 670 - sustained shots across every garden keep ordered finite chains and bounded projectiles
+  ---
+  duration_ms: 136.3724
+  type: 'test'
+  ...
+# Subtest: touch aims using CSS-to-canvas coordinates and fires only on release
+ok 671 - touch aims using CSS-to-canvas coordinates and fires only on release
+  ---
+  duration_ms: 8.7991
+  type: 'test'
+  ...
+# Subtest: cancelled touches, a second pointer and a release after pause never shoot
+ok 672 - cancelled touches, a second pointer and a release after pause never shoot
+  ---
+  duration_ms: 4.1574
+  type: 'test'
+  ...
+# Subtest: keyboard, swap, help, resume and retry controls drive the real game
+ok 673 - keyboard, swap, help, resume and retry controls drive the real game
+  ---
+  duration_ms: 7.6382
+  type: 'test'
+  ...
+# Subtest: language updates keep game progress and page restore refreshes dynamic controls
+ok 674 - language updates keep game progress and page restore refreshes dynamic controls
+  ---
+  duration_ms: 6.0637
+  type: 'test'
+  ...
+# Subtest: hidden pages stop animation and do not advance time; denied storage stays playable
+ok 675 - hidden pages stop animation and do not advance time; denied storage stays playable
+  ---
+  duration_ms: 7.3493
+  type: 'test'
+  ...
+# Subtest: all first positions: correct mine counts, protected opening, independent adjacency counts
+ok 676 - all first positions: correct mine counts, protected opening, independent adjacency counts
+  ---
+  duration_ms: 180.9743
+  type: 'test'
+  ...
+# Subtest: flagging before opening, cap, cancellation, and flood respect flags
+ok 677 - flagging before opening, cap, cancellation, and flood respect flags
+  ---
+  duration_ms: 0.3225
+  type: 'test'
+  ...
+# Subtest: correct chording opens safe neighbors; insufficient flags do nothing
+ok 678 - correct chording opens safe neighbors; insufficient flags do nothing
+  ---
+  duration_ms: 1.1247
+  type: 'test'
+  ...
+# Subtest: incorrect chording detonates a mine instead of granting a free reveal
+ok 679 - incorrect chording detonates a mine instead of granting a free reveal
+  ---
+  duration_ms: 0.1799
+  type: 'test'
+  ...
+# Subtest: all safe cells win without manual flags, terminal actions are locked, reset is clean
+ok 680 - all safe cells win without manual flags, terminal actions are locked, reset is clean
+  ---
+  duration_ms: 0.7488
+  type: 'test'
+  ...
+# Subtest: mine losses freeze state and cannot save a win by continuing
+ok 681 - mine losses freeze state and cannot save a win by continuing
+  ---
+  duration_ms: 0.2378
+  type: 'test'
+  ...
+# Subtest: invalid coordinates and difficulty cannot corrupt a board; seeded layouts reproduce
+ok 682 - invalid coordinates and difficulty cannot corrupt a board; seeded layouts reproduce
+  ---
+  duration_ms: 1.0514
+  type: 'test'
+  ...
+# Subtest: all eight translations have matching keys, interpolation fields and page bindings
+ok 683 - all eight translations have matching keys, interpolation fields and page bindings
+  ---
+  duration_ms: 4.0872
+  type: 'test'
+  ...
+# Subtest: entry assets are local, lobby entry is unique, and all card translations exist
+ok 684 - entry assets are local, lobby entry is unique, and all card translations exist
+  ---
+  duration_ms: 2.7869
+  type: 'test'
+  ...
+# Subtest: clock starts only on first reveal; manual pause, dialogs, and hidden tabs exclude elapsed time
+ok 685 - clock starts only on first reveal; manual pause, dialogs, and hidden tabs exclude elapsed time
+  ---
+  duration_ms: 7.2517
+  type: 'test'
+  ...
+# Subtest: touch long press flags once, suppresses contextmenu and synthetic click, and does not start the clock
+ok 686 - touch long press flags once, suppresses contextmenu and synthetic click, and does not start the clock
+  ---
+  duration_ms: 2.9931
+  type: 'test'
+  ...
+# Subtest: moving or cancelling a touch prevents long-press flags and stale actions after a restart
+ok 687 - moving or cancelling a touch prevents long-press flags and stale actions after a restart
+  ---
+  duration_ms: 2.6469
+  type: 'test'
+  ...
+# Subtest: changing difficulty requires confirmation during play; cancellation and language updates preserve progress
+ok 688 - changing difficulty requires confirmation during play; cancellation and language updates preserve progress
+  ---
+  duration_ms: 3.6706
+  type: 'test'
+  ...
+# Subtest: little-cat has exactly one solution matching its clues, and hints can finish it
+ok 689 - little-cat has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 5.0398
+  type: 'test'
+  ...
+# Subtest: little-heart has exactly one solution matching its clues, and hints can finish it
+ok 690 - little-heart has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 2.3624
+  type: 'test'
+  ...
+# Subtest: little-sprout has exactly one solution matching its clues, and hints can finish it
+ok 691 - little-sprout has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 2.0925
+  type: 'test'
+  ...
+# Subtest: little-house has exactly one solution matching its clues, and hints can finish it
+ok 692 - little-house has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 2.6588
+  type: 'test'
+  ...
+# Subtest: morning-coffee has exactly one solution matching its clues, and hints can finish it
+ok 693 - morning-coffee has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 86.8266
+  type: 'test'
+  ...
+# Subtest: windowsill-plant has exactly one solution matching its clues, and hints can finish it
+ok 694 - windowsill-plant has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 100.1524
+  type: 'test'
+  ...
+# Subtest: forest-mushroom has exactly one solution matching its clues, and hints can finish it
+ok 695 - forest-mushroom has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 75.8639
+  type: 'test'
+  ...
+# Subtest: garden-butterfly has exactly one solution matching its clues, and hints can finish it
+ok 696 - garden-butterfly has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 75.9926
+  type: 'test'
+  ...
+# Subtest: sunday-sailboat has exactly one solution matching its clues, and hints can finish it
+ok 697 - sunday-sailboat has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 706.8524
+  type: 'test'
+  ...
+# Subtest: moonlit-rabbit has exactly one solution matching its clues, and hints can finish it
+ok 698 - moonlit-rabbit has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 698.4285
+  type: 'test'
+  ...
+# Subtest: quiet-tree has exactly one solution matching its clues, and hints can finish it
+ok 699 - quiet-tree has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 717.8708
+  type: 'test'
+  ...
+# Subtest: sleepy-cat has exactly one solution matching its clues, and hints can finish it
+ok 700 - sleepy-cat has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 762.1095
+  type: 'test'
+  ...
+# Subtest: 900 seeded shuffles preserve the puzzle parity and every tile, without solved starts
+ok 701 - 900 seeded shuffles preserve the puzzle parity and every tile, without solved starts
+  ---
+  duration_ms: 17.8749
+  type: 'test'
+  ...
+# Subtest: shuffle always terminates and remains solvable with constant or edge-case random sources
+ok 702 - shuffle always terminates and remains solvable with constant or edge-case random sources
+  ---
+  duration_ms: 2.9723
+  type: 'test'
+  ...
+# Subtest: only orthogonal neighbors move, with no wrapping at row edges
+ok 703 - only orthogonal neighbors move, with no wrapping at row edges
+  ---
+  duration_ms: 1.0949
+  type: 'test'
+  ...
+# Subtest: undo restores the previous board but counts the return slide as another move
+ok 704 - undo restores the previous board but counts the return slide as another move
+  ---
+  duration_ms: 0.1578
+  type: 'test'
+  ...
+# Subtest: arrows move tiles in the indicated direction and never wrap
+ok 705 - arrows move tiles in the indicated direction and never wrap
+  ---
+  duration_ms: 0.1136
+  type: 'test'
+  ...
+# Subtest: restart restores exactly the original shuffle with fresh counters
+ok 706 - restart restores exactly the original shuffle with fresh counters
+  ---
+  duration_ms: 0.1838
+  type: 'test'
+  ...
+# Subtest: a solved board locks input and restart makes the same round playable again
+ok 707 - a solved board locks input and restart makes the same round playable again
+  ---
+  duration_ms: 0.1449
+  type: 'test'
+  ...
+# Subtest: invalid sizes and invalid move indices cannot corrupt state
+ok 708 - invalid sizes and invalid move indices cannot corrupt state
+  ---
+  duration_ms: 0.3084
+  type: 'test'
+  ...
+# Subtest: every instruction has exactly one symmetric opposite
+ok 709 - every instruction has exactly one symmetric opposite
+  ---
+  duration_ms: 0.5577
+  type: 'test'
+  ...
+# Subtest: following the instruction fails; selecting its opposite scores
+ok 710 - following the instruction fails; selecting its opposite scores
+  ---
+  duration_ms: 0.2254
+  type: 'test'
+  ...
+# Subtest: streak boosts score, difficulty increases, and mistakes reset streak
+ok 711 - streak boosts score, difficulty increases, and mistakes reset streak
+  ---
+  duration_ms: 0.2136
+  type: 'test'
+  ...
+# Subtest: timeouts consume exactly three opportunities and end the round
+ok 712 - timeouts consume exactly three opportunities and end the round
+  ---
+  duration_ms: 0.1131
+  type: 'test'
+  ...
+# Subtest: round clock runs during feedback, question clock waits, end wins over timeout
+ok 713 - round clock runs during feedback, question clock waits, end wins over timeout
+  ---
+  duration_ms: 0.5101
+  type: 'test'
+  ...
+# Subtest: mixed mode generates both categories without repeating the last instruction
+ok 714 - mixed mode generates both categories without repeating the last instruction
+  ---
+  duration_ms: 0.143
+  type: 'test'
+  ...
+# Subtest: the route printed in the journal wins at the seventh sunset
+ok 715 - the route printed in the journal wins at the seventh sunset
+  ---
+  duration_ms: 1.1045
+  type: 'test'
+  ...
+# Subtest: each die has one job, reassignment only changes the plan
+ok 716 - each die has one job, reassignment only changes the plan
+  ---
+  duration_ms: 0.1409
+  type: 'test'
+  ...
+# Subtest: gathering happens before construction; building is limited by timber
+ok 717 - gathering happens before construction; building is limited by timber
+  ---
+  duration_ms: 0.1116
+  type: 'test'
+  ...
+# Subtest: running out of water overrides a completed raft on the same day
+ok 718 - running out of water overrides a completed raft on the same day
+  ---
+  duration_ms: 0.1158
+  type: 'test'
+  ...
+# Subtest: food depletion also ends the voyage and only completed days count
+ok 719 - food depletion also ends the voyage and only completed days count
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+# Subtest: after seven surviving days an unfinished raft misses the tide
+ok 720 - after seven surviving days an unfinished raft misses the tide
+  ---
+  duration_ms: 0.0928
+  type: 'test'
+  ...
+# Subtest: replaying a seed restores the dice, weather, stores and day
+ok 721 - replaying a seed restores the dice, weather, stores and day
+  ---
+  duration_ms: 0.2231
+  type: 'test'
+  ...
+# Subtest: meadow can finish cleanly with player inputs and replays deterministically
+ok 722 - meadow can finish cleanly with player inputs and replays deterministically
+  ---
+  duration_ms: 5.457
+  type: 'test'
+  ...
+# Subtest: pines can finish cleanly with player inputs and replays deterministically
+ok 723 - pines can finish cleanly with player inputs and replays deterministically
+  ---
+  duration_ms: 2.8111
+  type: 'test'
+  ...
+# Subtest: pass can finish cleanly with player inputs and replays deterministically
+ok 724 - pass can finish cleanly with player inputs and replays deterministically
+  ---
+  duration_ms: 1.9342
+  type: 'test'
+  ...
+# Subtest: reverse, repeated, out-of-order and on-line starts do not consume gates
+ok 725 - reverse, repeated, out-of-order and on-line starts do not consume gates
+  ---
+  duration_ms: 0.4804
+  type: 'test'
+  ...
+# Subtest: gate uses the interpolated crossing point, including the pole boundary
+ok 726 - gate uses the interpolated crossing point, including the pole boundary
+  ---
+  duration_ms: 0.1452
+  type: 'test'
+  ...
+# Subtest: a segment spanning multiple gates resolves each once and charges each miss once
+ok 727 - a segment spanning multiple gates resolves each once and charges each miss once
+  ---
+  duration_ms: 0.0979
+  type: 'test'
+  ...
+# Subtest: snowdrift slows a run temporarily, then full downhill speed returns
+ok 728 - snowdrift slows a run temporarily, then full downhill speed returns
+  ---
+  duration_ms: 0.1532
+  type: 'test'
+  ...
+# Subtest: steering eases into both edges and returns toward straight when released
+ok 729 - steering eases into both edges and returns toward straight when released
+  ---
+  duration_ms: 0.1221
+  type: 'test'
+  ...
+# Subtest: the last course narrows and every gate remains inside its piste
+ok 730 - the last course narrows and every gate remains inside its piste
+  ---
+  duration_ms: 0.1672
+  type: 'test'
+  ...
+# Subtest: all eight routes have attainable deliveries, including every required mechanism
+ok 731 - all eight routes have attainable deliveries, including every required mechanism
+  ---
+  duration_ms: 103.3569
+  type: 'test'
+  ...
+# Subtest: moving gates and mailboxes stay solvable at four different starting phases
+ok 732 - moving gates and mailboxes stay solvable at four different starting phases
+  ---
+  duration_ms: 72.2854
+  type: 'test'
+  ...
+# Subtest: double launch, invalid input and paused launch do not consume parcels
+ok 733 - double launch, invalid input and paused launch do not consume parcels
+  ---
+  duration_ms: 0.1763
+  type: 'test'
+  ...
+# Subtest: three misses end the stop and a restart restores it
+ok 734 - three misses end the stop and a restart restores it
+  ---
+  duration_ms: 0.1778
+  type: 'test'
+  ...
+# Subtest: delivery stamps depend on attempts, including second and third throw
+ok 735 - delivery stamps depend on attempts, including second and third throw
+  ---
+  duration_ms: 0.5597
+  type: 'test'
+  ...
+# Subtest: pause freezes the parcel and mechanics; fixed steps are independent of frame rate
+ok 736 - pause freezes the parcel and mechanics; fixed steps are independent of frame rate
+  ---
+  duration_ms: 0.2289
+  type: 'test'
+  ...
+# Subtest: wind changes horizontal speed in the stated direction
+ok 737 - wind changes horizontal speed in the stated direction
+  ---
+  duration_ms: 0.1289
+  type: 'test'
+  ...
+# Subtest: switches open gates and reset after a miss; unmet goals reject delivery
+ok 738 - switches open gates and reset after a miss; unmet goals reject delivery
+  ---
+  duration_ms: 0.5792
+  type: 'test'
+  ...
+# Subtest: springboard changes descending velocity upward; thin gates block fast parcels
+ok 739 - springboard changes descending velocity upward; thin gates block fast parcels
+  ---
+  duration_ms: 0.301
+  type: 'test'
+  ...
+# Subtest: aim preview is deterministic and cannot consume or change the live run
+ok 740 - aim preview is deterministic and cannot consume or change the live run
+  ---
+  duration_ms: 0.8221
+  type: 'test'
+  ...
+# Subtest: save validation keeps real best scores without trusting unlock counters
+ok 741 - save validation keeps real best scores without trusting unlock counters
+  ---
+  duration_ms: 0.1655
+  type: 'test'
+  ...
+# Subtest: all eight languages have every UI key and matching placeholders
+ok 742 - all eight languages have every UI key and matching placeholders
+  ---
+  duration_ms: 3.1704
+  type: 'test'
+  ...
+# Subtest: lobby registration is unique, fully localized, and uses existing local assets
+ok 743 - lobby registration is unique, fully localized, and uses existing local assets
+  ---
+  duration_ms: 3.02
+  type: 'test'
+  ...
+# Subtest: all difficulties deal exactly 104 unique cards, 54 on the table and 50 in stock
+ok 744 - all difficulties deal exactly 104 unique cards, 54 on the table and 50 in stock
+  ---
+  duration_ms: 2.1801
+  type: 'test'
+  ...
+# Subtest: only descending same-suit tails move; destinations may have a different suit
+ok 745 - only descending same-suit tails move; destinations may have a different suit
+  ---
+  duration_ms: 0.2327
+  type: 'test'
+  ...
+# Subtest: a completed K–A suit is collected atomically and uncovers the preceding card
+ok 746 - a completed K–A suit is collected atomically and uncovers the preceding card
+  ---
+  duration_ms: 0.145
+  type: 'test'
+  ...
+# Subtest: mixed suits do not collect, and adjacent completed runs resolve in one action
+ok 747 - mixed suits do not collect, and adjacent completed runs resolve in one action
+  ---
+  duration_ms: 0.1135
+  type: 'test'
+  ...
+# Subtest: dealing requires ten occupied columns and deals one face-up card to each
+ok 748 - dealing requires ten occupied columns and deals one face-up card to each
+  ---
+  duration_ms: 0.6241
+  type: 'test'
+  ...
+# Subtest: the eighth collection wins and prevents further play
+ok 749 - the eighth collection wins and prevents further play
+  ---
+  duration_ms: 0.1029
+  type: 'test'
+  ...
+# Subtest: legal action replay restores moves and all undo snapshots; corrupt saves are rejected
+ok 750 - legal action replay restores moves and all undo snapshots; corrupt saves are rejected
+  ---
+  duration_ms: 0.6557
+  type: 'test'
+  ...
+# Subtest: legal hints and deals conserve every card across many generated games
+ok 751 - legal hints and deals conserve every card across many generated games
+  ---
+  duration_ms: 42.5885
+  type: 'test'
+  ...
+# Subtest: all five maps have open spawn points, a protected base and a movable player
+ok 752 - all five maps have open spawn points, a protected base and a movable player
+  ---
+  duration_ms: 2.8122
+  type: 'test'
+  ...
+# Subtest: walls, steel, water, the base, other tanks and outer bounds block movement
+ok 753 - walls, steel, water, the base, other tanks and outer bounds block movement
+  ---
+  duration_ms: 0.165
+  type: 'test'
+  ...
+# Subtest: a quick tap in every direction finishes exactly half a cell after release
+ok 754 - a quick tap in every direction finishes exactly half a cell after release
+  ---
+  duration_ms: 0.7126
+  type: 'test'
+  ...
+# Subtest: holding keeps the original speed and releasing stops on the next half-cell
+ok 755 - holding keeps the original speed and releasing stops on the next half-cell
+  ---
+  duration_ms: 0.4597
+  type: 'test'
+  ...
+# Subtest: turns and reversals wait for the half-cell boundary, including quick queued taps
+ok 756 - turns and reversals wait for the half-cell boundary, including quick queued taps
+  ---
+  duration_ms: 0.5303
+  type: 'test'
+  ...
+# Subtest: blocked half-cell steps do not creep toward walls, water, tanks, base or bounds
+ok 757 - blocked half-cell steps do not creep toward walls, water, tanks, base or bounds
+  ---
+  duration_ms: 0.9678
+  type: 'test'
+  ...
+# Subtest: committed paths prevent opposing tanks colliding between half-cell boundaries
+ok 758 - committed paths prevent opposing tanks colliding between half-cell boundaries
+  ---
+  duration_ms: 0.2421
+  type: 'test'
+  ...
+# Subtest: enemy AI only changes direction at half-cell boundaries
+ok 759 - enemy AI only changes direction at half-cell boundaries
+  ---
+  duration_ms: 2.4291
+  type: 'test'
+  ...
+# Subtest: pause preserves a partial step and respawn discards the old movement
+ok 760 - pause preserves a partial step and respawn discards the old movement
+  ---
+  duration_ms: 0.6615
+  type: 'test'
+  ...
+# Subtest: fire cooldown and per-tank projectile limits respond to upgrades
+ok 761 - fire cooldown and per-tank projectile limits respond to upgrades
+  ---
+  duration_ms: 0.3826
+  type: 'test'
+  ...
+# Subtest: shells break only the impacted row of bricks, leaving a usable two-cell breach
+ok 762 - shells break only the impacted row of bricks, leaving a usable two-cell breach
+  ---
+  duration_ms: 0.1962
+  type: 'test'
+  ...
+# Subtest: steel blocks normal shells; level-three shells destroy steel; water passes shells
+ok 763 - steel blocks normal shells; level-three shells destroy steel; water passes shells
+  ---
+  duration_ms: 0.1232
+  type: 'test'
+  ...
+# Subtest: opposing shells cancel and cannot subsequently hit a tank
+ok 764 - opposing shells cancel and cannot subsequently hit a tank
+  ---
+  duration_ms: 0.0893
+  type: 'test'
+  ...
+# Subtest: max-power shells open a tank-wide gap through steel at a lane boundary
+ok 765 - max-power shells open a tank-wide gap through steel at a lane boundary
+  ---
+  duration_ms: 0.0745
+  type: 'test'
+  ...
+# Subtest: heavy tanks require three hits and score once on destruction
+ok 766 - heavy tanks require three hits and score once on destruction
+  ---
+  duration_ms: 0.1312
+  type: 'test'
+  ...
+# Subtest: spawn shields protect; life loss resets upgrades and safely respawns
+ok 767 - spawn shields protect; life loss resets upgrades and safely respawns
+  ---
+  duration_ms: 0.5704
+  type: 'test'
+  ...
+# Subtest: respawn waits when every entrance is occupied
+ok 768 - respawn waits when every entrance is occupied
+  ---
+  duration_ms: 0.2465
+  type: 'test'
+  ...
+# Subtest: enemy shells destroy home while friendly shells leave it safe
+ok 769 - enemy shells destroy home while friendly shells leave it safe
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: all supplies apply and timed protection expires in game time
+ok 770 - all supplies apply and timed protection expires in game time
+  ---
+  duration_ms: 1.3772
+  type: 'test'
+  ...
+# Subtest: carriers drop collectable supplies and pickups expire
+ok 771 - carriers drop collectable supplies and pickups expire
+  ---
+  duration_ms: 1.3894
+  type: 'test'
+  ...
+# Subtest: pause freezes simulation and long frame deltas are bounded
+ok 772 - pause freezes simulation and long frame deltas are bounded
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: enemy waves enforce active cap, total cap and blocked-spawn checks
+ok 773 - enemy waves enforce active cap, total cap and blocked-spawn checks
+  ---
+  duration_ms: 0.1666
+  type: 'test'
+  ...
+# Subtest: clearing a stage awards a single bonus and retains campaign progress
+ok 774 - clearing a stage awards a single bonus and retains campaign progress
+  ---
+  duration_ms: 0.3787
+  type: 'test'
+  ...
+# Subtest: base loss takes precedence over clearing the wave in the same frame
+ok 775 - base loss takes precedence over clearing the wave in the same frame
+  ---
+  duration_ms: 0.3949
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries translate every static binding and preserve placeholders
+ok 776 - eight complete dictionaries translate every static binding and preserve placeholders
+  ---
+  duration_ms: 3.7839
+  type: 'test'
+  ...
+# Subtest: lobby has one localized record and every local script and style is present
+ok 777 - lobby has one localized record and every local script and style is present
+  ---
+  duration_ms: 2.9313
+  type: 'test'
+  ...
+# Subtest: keyboard mappings and taps between animation frames retain half-cell movement
+ok 778 - keyboard mappings and taps between animation frames retain half-cell movement
+  ---
+  duration_ms: 62.0268
+  type: 'test'
+  ...
+# Subtest: joystick taps move one half-cell in each direction and release centers the handle
+ok 779 - joystick taps move one half-cell in each direction and release centers the handle
+  ---
+  duration_ms: 21.2882
+  type: 'test'
+  ...
+# Subtest: joystick dead zone, diagonal hysteresis, dragging turns and pointer ownership
+ok 780 - joystick dead zone, diagonal hysteresis, dragging turns and pointer ownership
+  ---
+  duration_ms: 7.2779
+  type: 'test'
+  ...
+# Subtest: joystick movement and fire work with separate fingers and release independently
+ok 781 - joystick movement and fire work with separate fingers and release independently
+  ---
+  duration_ms: 5.9294
+  type: 'test'
+  ...
+# Subtest: returning to the dead zone or cancelling capture ends movement at the current half-cell
+ok 782 - returning to the dead zone or cancelling capture ends movement at the current half-cell
+  ---
+  duration_ms: 20.3198
+  type: 'test'
+  ...
+# Subtest: pause and window blur reset joystick and fire without stuck movement on resume
+ok 783 - pause and window blur reset joystick and fire without stuck movement on resume
+  ---
+  duration_ms: 21.1721
+  type: 'test'
+  ...
+# All eight scenes, alternate tiling, mirror requirement, snapping and area checks passed.
+# Subtest: games\\tangram-landscapes\\geometry.test.cjs
+ok 80 - games\\tangram-landscapes\\geometry.test.cjs
+  ---
+  duration_ms: 42.976
+  type: 'test'
+  ...
+# Subtest: every bag contains the seven different pieces
+ok 785 - every bag contains the seven different pieces
+  ---
+  duration_ms: 1.2933
+  type: 'test'
+  ...
+# Subtest: walls, floor, stack collision, and hard-drop landing agree
+ok 786 - walls, floor, stack collision, and hard-drop landing agree
+  ---
+  duration_ms: 0.335
+  type: 'test'
+  ...
+# Subtest: clears one through four rows and applies the score table
+ok 787 - clears one through four rows and applies the score table
+  ---
+  duration_ms: 0.3129
+  type: 'test'
+  ...
+# Subtest: level advances every ten lines and speeds up gravity
+ok 788 - level advances every ten lines and speeds up gravity
+  ---
+  duration_ms: 0.1748
+  type: 'test'
+  ...
+# Subtest: rotation succeeds at a wall and on the floor without overlap
+ok 789 - rotation succeeds at a wall and on the floor without overlap
+  ---
+  duration_ms: 0.262
+  type: 'test'
+  ...
+# Subtest: blocked rotation leaves the original piece unchanged
+ok 790 - blocked rotation leaves the original piece unchanged
+  ---
+  duration_ms: 0.1816
+  type: 'test'
+  ...
+# Subtest: lock delay permits adjustment and eventually locks
+ok 791 - lock delay permits adjustment and eventually locks
+  ---
+  duration_ms: 0.9131
+  type: 'test'
+  ...
+# Subtest: lock resets are capped and cannot stall forever
+ok 792 - lock resets are capped and cannot stall forever
+  ---
+  duration_ms: 0.443
+  type: 'test'
+  ...
+# Subtest: paused game rejects movement, drops, rotation, and elapsed time
+ok 793 - paused game rejects movement, drops, rotation, and elapsed time
+  ---
+  duration_ms: 0.1843
+  type: 'test'
+  ...
+# Subtest: blocked spawn and lock above the ceiling end the game; restart resets it
+ok 794 - blocked spawn and lock above the ceiling end the game; restart resets it
+  ---
+  duration_ms: 0.2197
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover static and dynamic UI keys
+ok 795 - all eight dictionaries cover static and dynamic UI keys
+  ---
+  duration_ms: 2.6285
+  type: 'test'
+  ...
+# Subtest: five spaces × both moves: positions stay ordered, results are symmetric, input is immutable
+ok 796 - five spaces × both moves: positions stay ordered, results are symmetric, input is immutable
+  ---
+  duration_ms: 2.3762
+  type: 'test'
+  ...
+# Subtest: same destination, crossing, occupied square, following and edges
+ok 797 - same destination, crossing, occupied square, following and edges
+  ---
+  duration_ms: 0.1232
+  type: 'test'
+  ...
+# Subtest: distance is checked after movement, guards and retreats work, a trapped retreat takes damage
+ok 798 - distance is checked after movement, guards and retreats work, a trapped retreat takes damage
+  ---
+  duration_ms: 0.0741
+  type: 'test'
+  ...
+# Subtest: double hits, instant KO, double KO and sixth-round decisions
+ok 799 - double hits, instant KO, double KO and sixth-round decisions
+  ---
+  duration_ms: 0.2074
+  type: 'test'
+  ...
+# Subtest: a successful parry gives either fighter one beat to interrupt a thrust, even across rounds
+ok 800 - a successful parry gives either fighter one beat to interrupt a thrust, even across rounds
+  ---
+  duration_ms: 0.1376
+  type: 'test'
+  ...
+# Subtest: a riposte can be parried or dodged, and an unused opening expires
+ok 801 - a riposte can be parried or dodged, and an unused opening expires
+  ---
+  duration_ms: 0.106
+  type: 'test'
+  ...
+# Subtest: all 64 player drafts face the same precommitted script for each style and public snapshot
+ok 802 - all 64 player drafts face the same precommitted script for each style and public snapshot
+  ---
+  duration_ms: 87.6944
+  type: 'test'
+  ...
+# Subtest: every rival defeats repeated triple thrusts from a fresh duel
+ok 803 - every rival defeats repeated triple thrusts from a fresh duel
+  ---
+  duration_ms: 0.2022
+  type: 'test'
+  ...
+# Subtest: each rival can be beaten by mixing moves from the starting board
+ok 804 - each rival can be beaten by mixing moves from the starting board
+  ---
+  duration_ms: 0.1258
+  type: 'test'
+  ...
+# Subtest: integration record and all eight dictionaries match, including substitution fields
+ok 805 - integration record and all eight dictionaries match, including substitution fields
+  ---
+  duration_ms: 3.9495
+  type: 'test'
+  ...
+# Subtest: one harvest per hole and four finds per bucket
+ok 806 - one harvest per hole and four finds per bucket
+  ---
+  duration_ms: 0.559
+  type: 'test'
+  ...
+# Subtest: return at the exact tide deadline banks all finds just once
+ok 807 - return at the exact tide deadline banks all finds just once
+  ---
+  duration_ms: 0.1626
+  type: 'test'
+  ...
+# Subtest: high tide on the beach and late departure both release the catch
+ok 808 - high tide on the beach and late departure both release the catch
+  ---
+  duration_ms: 0.4542
+  type: 'test'
+  ...
+# Subtest: a lesson neither runs down the clock nor banks its specimen
+ok 809 - a lesson neither runs down the clock nor banks its specimen
+  ---
+  duration_ms: 0.0924
+  type: 'test'
+  ...
+# Subtest: all six species can reach shore, with separate holes on each flat
+ok 810 - all six species can reach shore, with separate holes on each flat
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Simulated 3773 tricks and 92 tractor leads.
+# Subtest: two decks contain 108 distinct cards and 200 points; deal leaves eight
+ok 811 - two decks contain 108 distinct cards and 200 points; deal leaves eight
+  ---
+  duration_ms: 1.7453
+  type: 'test'
+  ...
+# Subtest: trump hierarchy, skipped levels, equal vice levels and no-trump tractors
+ok 812 - trump hierarchy, skipped levels, equal vice levels and no-trump tractors
+  ---
+  duration_ms: 0.3076
+  type: 'test'
+  ...
+# Subtest: following enforces card ownership, count, suit, pairs and partial tractors
+ok 813 - following enforces card ownership, count, suit, pairs and partial tractors
+  ---
+  duration_ms: 0.3805
+  type: 'test'
+  ...
+# Subtest: a matching trump structure can ruff, mixed cards cannot, ties keep first
+ok 814 - a matching trump structure can ruff, mixed cards cannot, ties keep first
+  ---
+  duration_ms: 0.2561
+  type: 'test'
+  ...
+# Subtest: auction validates held cards and strength, first winner deals, fallback is deterministic
+ok 815 - auction validates held cards and strength, first winner deals, fallback is deterministic
+  ---
+  duration_ms: 1.2163
+  type: 'test'
+  ...
+# Subtest: score boundaries, next dealer, ace completion and bottom multipliers
+ok 816 - score boundaries, next dealer, ace completion and bottom multipliers
+  ---
+  duration_ms: 0.5336
+  type: 'test'
+  ...
+# Subtest: computer view hides other hands and kitty; rejected actions leave state intact
+ok 817 - computer view hides other hands and kitty; rejected actions leave state intact
+  ---
+  duration_ms: 0.257
+  type: 'test'
+  ...
+# Subtest: 200 seeded full rounds preserve all cards, follow legally, score correctly and resume
+ok 818 - 200 seeded full rounds preserve all cards, follow legally, score correctly and resume
+  ---
+  duration_ms: 630.9777
+  type: 'test'
+  ...
+# Subtest: fractional solutions are exact, including repeated numbers
+ok 819 - fractional solutions are exact, including repeated numbers
+  ---
+  duration_ms: 5.5813
+  type: 'test'
+  ...
+# Subtest: zero, subtraction order, and negative fractions are handled
+ok 820 - zero, subtraction order, and negative fractions are handled
+  ---
+  duration_ms: 0.2699
+  type: 'test'
+  ...
+# Subtest: all 1,820 unique hands agree with an independent solver; every solution uses each card once
+ok 821 - all 1,820 unique hands agree with an independent solver; every solution uses each card once
+  ---
+  duration_ms: 666.17
+  type: 'test'
+  ...
+# Subtest: new puzzles have a solution, change the hand, and have a bounded fallback
+ok 822 - new puzzles have a solution, change the hand, and have a bounded fallback
+  ---
+  duration_ms: 113.0292
+  type: 'test'
+  ...
+# Subtest: all eight translations cover the same keys and interpolation values
+ok 823 - all eight translations cover the same keys and interpolation values
+  ---
+  duration_ms: 2.198
+  type: 'test'
+  ...
+# Subtest: a pour transfers the entire top run, stops at capacity and does not mutate input
+ok 824 - a pour transfers the entire top run, stops at capacity and does not mutate input
+  ---
+  duration_ms: 0.9348
+  type: 'test'
+  ...
+# Subtest: different colors, full targets, empty sources and invalid positions cannot pour
+ok 825 - different colors, full targets, empty sources and invalid positions cannot pour
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: victory requires full, monochrome bottles; split colors do not count
+ok 826 - victory requires full, monochrome bottles; split colors do not count
+  ---
+  duration_ms: 0.5171
+  type: 'test'
+  ...
+# Subtest: all 24 initial puzzles preserve four units of each color and have executable solutions
+ok 827 - all 24 initial puzzles preserve four units of each color and have executable solutions
+  ---
+  duration_ms: 2.3961
+  type: 'test'
+  ...
+# Subtest: incremental hint search returns executable solutions for every level and intermediate positions
+ok 828 - incremental hint search returns executable solutions for every level and intermediate positions
+  ---
+  duration_ms: 4.3182
+  type: 'test'
+  ...
+# Subtest: search distinguishes a dead end from its node limit and handles already solved input
+ok 829 - search distinguishes a dead end from its node limit and handles already solved input
+  ---
+  duration_ms: 0.2731
+  type: 'test'
+  ...
+# Subtest: replay reconstructs saved games and undo without trusting malformed histories
+ok 830 - replay reconstructs saved games and undo without trusting malformed histories
+  ---
+  duration_ms: 0.2179
+  type: 'test'
+  ...
+# Subtest: eight languages cover the same keys and placeholders, including HTML bindings
+ok 831 - eight languages cover the same keys and placeholders, including HTML bindings
+  ---
+  duration_ms: 3.4734
+  type: 'test'
+  ...
+# Subtest: static entry resources, lobby registration and seven card translations are present
+ok 832 - static entry resources, lobby registration and seven card translations are present
+  ---
+  duration_ms: 2.5444
+  type: 'test'
+  ...
+# Subtest: a long legal game restores at 3000, 3001 and 3002 moves and can undo across the boundary
+ok 833 - a long legal game restores at 3000, 3001 and 3002 moves and can undo across the boundary
+  ---
+  duration_ms: 5.2672
+  type: 'test'
+  ...
+# Subtest: a fixed trading week balances each cash drawer and each flower bin
+ok 834 - a fixed trading week balances each cash drawer and each flower bin
+  ---
+  duration_ms: 1.3415
+  type: 'test'
+  ...
+# Subtest: insufficient cash, fourth kind and invalid quantities leave everything untouched
+ok 835 - insufficient cash, fourth kind and invalid quantities leave everything untouched
+  ---
+  duration_ms: 0.1927
+  type: 'test'
+  ...
+# Subtest: short bouquets consume nothing and receipts can be cashed only once
+ok 836 - short bouquets consume nothing and receipts can be cashed only once
+  ---
+  duration_ms: 0.1266
+  type: 'test'
+  ...
+# Subtest: old stems expire at the paid price; new stems of the same kind survive
+ok 837 - old stems expire at the paid price; new stems of the same kind survive
+  ---
+  duration_ms: 0.5126
+  type: 'test'
+  ...
+# Subtest: zero purchases and no sales are legal through all seven days
+ok 838 - zero purchases and no sales are legal through all seven days
+  ---
+  duration_ms: 0.2105
+  type: 'test'
+  ...
+# Subtest: an empty scene, an out-of-frame bird and a fully covered bird all score zero
+ok 839 - an empty scene, an out-of-frame bird and a fully covered bird all score zero
+  ---
+  duration_ms: 1.1443
+  type: 'test'
+  ...
+# Subtest: the actual foreground leaves cover half the arriving robin, scoring 40 of 80
+ok 840 - the actual foreground leaves cover half the arriving robin, scoring 40 of 80
+  ---
+  duration_ms: 0.6609
+  type: 'test'
+  ...
+# Subtest: centering, focus and characteristic motion are independent and bounded
+ok 841 - centering, focus and characteristic motion are independent and bounded
+  ---
+  duration_ms: 0.6424
+  type: 'test'
+  ...
+# Subtest: rapid shutter presses each add one exposure until the roll is exhausted
+ok 842 - rapid shutter presses each add one exposure until the roll is exhausted
+  ---
+  duration_ms: 0.2155
+  type: 'test'
+  ...
+# Subtest: every bird can be seen, focused and photographed in action on a single roll
+ok 843 - every bird can be seen, focused and photographed in action on a single roll
+  ---
+  duration_ms: 1.1714
+  type: 'test'
+  ...
+# Subtest: leaving the subject loses focus, the next bird requires a new focus request
+ok 844 - leaving the subject loses focus, the next bird requires a new focus request
+  ---
+  duration_ms: 0.2799
+  type: 'test'
+  ...
+# Subtest: viewfinder stays inside both landscape and portrait scenes
+ok 845 - viewfinder stays inside both landscape and portrait scenes
+  ---
+  duration_ms: 0.1618
+  type: 'test'
+  ...
+# Subtest: proper crossings, touching endpoints and collinear overlaps stay tangled
+ok 846 - proper crossings, touching endpoints and collinear overlaps stay tangled
+  ---
+  duration_ms: 0.6034
+  type: 'test'
+  ...
+# Subtest: adjacent yarn may bend or straighten, but cannot fold back over itself
+ok 847 - adjacent yarn may bend or straighten, but cannot fold back over itself
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: collapsed and crowded nodes never count as solved
+ok 848 - collapsed and crowded nodes never count as solved
+  ---
+  duration_ms: 0.0845
+  type: 'test'
+  ...
+# Subtest: all twelve levels start tangled and have a valid, separated solution
+ok 849 - all twelve levels start tangled and have a valid, separated solution
+  ---
+  duration_ms: 1.2433
+  type: 'test'
+  ...
+# Subtest: success spread preserves nonintersecting geometry throughout its animation
+ok 850 - success spread preserves nonintersecting geometry throughout its animation
+  ---
+  duration_ms: 2.493
+  type: 'test'
+  ...
+# Subtest: hints reach a real solution in at most one move per node
+ok 851 - hints reach a real solution in at most one move per node
+  ---
+  duration_ms: 19.2062
+  type: 'test'
+  ...
+# Subtest: storage validation rejects malformed, out-of-bounds and non-finite positions
+ok 852 - storage validation rejects malformed, out-of-bounds and non-finite positions
+  ---
+  duration_ms: 0.6502
+  type: 'test'
+  ...
+# Subtest: hints also recover from 480 arbitrary player arrangements without stacking nodes
+ok 853 - hints also recover from 480 arbitrary player arrangements without stacking nodes
+  ---
+  duration_ms: 625.6794
+  type: 'test'
+  ...
+# Subtest: eight dictionaries cover static and dynamic copy with matching placeholders
+ok 854 - eight dictionaries cover static and dynamic copy with matching placeholders
+  ---
+  duration_ms: 12.1422
+  type: 'test'
+  ...
+# Subtest: lobby has exactly one entry with valid assets and all seven other locales
+ok 855 - lobby has exactly one entry with valid assets and all seven other locales
+  ---
+  duration_ms: 2.273
+  type: 'test'
+  ...
+# Subtest: level 1: complete using actual recorded movement, actions and physics
+ok 856 - level 1: complete using actual recorded movement, actions and physics
+  ---
+  duration_ms: 3.1768
+  type: 'test'
+  ...
+# Subtest: level 2: complete using actual recorded movement, actions and physics
+ok 857 - level 2: complete using actual recorded movement, actions and physics
+  ---
+  duration_ms: 0.9399
+  type: 'test'
+  ...
+# Subtest: level 3: complete using actual recorded movement, actions and physics
+ok 858 - level 3: complete using actual recorded movement, actions and physics
+  ---
+  duration_ms: 2.9783
+  type: 'test'
+  ...
+# Subtest: level 4: complete using actual recorded movement, actions and physics
+ok 859 - level 4: complete using actual recorded movement, actions and physics
+  ---
+  duration_ms: 2.3345
+  type: 'test'
+  ...
+# Subtest: level 5: complete using actual recorded movement, actions and physics
+ok 860 - level 5: complete using actual recorded movement, actions and physics
+  ---
+  duration_ms: 1.8762
+  type: 'test'
+  ...
+# Subtest: level 6: complete using actual recorded movement, actions and physics
+ok 861 - level 6: complete using actual recorded movement, actions and physics
+  ---
+  duration_ms: 1.7099
+  type: 'test'
+  ...
+# Subtest: an echo replays movement and jumping at exactly the original frames, then remains in place
+ok 862 - an echo replays movement and jumping at exactly the original frames, then remains in place
+  ---
+  duration_ms: 1.6951
+  type: 'test'
+  ...
+# Subtest: switches require simultaneous pressure; closed doors block travel
+ok 863 - switches require simultaneous pressure; closed doors block travel
+  ---
+  duration_ms: 1.4511
+  type: 'test'
+  ...
+# Subtest: a box-only plate cannot be opened by a person, including an echo
+ok 864 - a box-only plate cannot be opened by a person, including an echo
+  ---
+  duration_ms: 1.7314
+  type: 'test'
+  ...
+# Subtest: carrying a box against a closed gate cannot bypass its switches
+ok 865 - carrying a box against a closed gate cannot bypass its switches
+  ---
+  duration_ms: 0.4768
+  type: 'test'
+  ...
+# Subtest: box pickup and drop are replayed, with exclusive ownership and resets
+ok 866 - box pickup and drop are replayed, with exclusive ownership and resets
+  ---
+  duration_ms: 1.3862
+  type: 'test'
+  ...
+# Subtest: unsupported bridges stay out of reach; both support marks are needed
+ok 867 - unsupported bridges stay out of reach; both support marks are needed
+  ---
+  duration_ms: 0.7246
+  type: 'test'
+  ...
+# Subtest: ready does not consume time, recordings are bounded and timeout can be saved
+ok 868 - ready does not consume time, recordings are bounded and timeout can be saved
+  ---
+  duration_ms: 1.308
+  type: 'test'
+  ...
+# Subtest: retry keeps echoes, undo removes only the latest, and clear resets all
+ok 869 - retry keeps echoes, undo removes only the latest, and clear resets all
+  ---
+  duration_ms: 0.5124
+  type: 'test'
+  ...
+# Subtest: won and timeout states stop simulation
+ok 870 - won and timeout states stop simulation
+  ---
+  duration_ms: 0.3985
+  type: 'test'
+  ...
+# Subtest: all eight languages cover the same keys and valid placeholders
+ok 871 - all eight languages cover the same keys and valid placeholders
+  ---
+  duration_ms: 3.1859
+  type: 'test'
+  ...
+# Subtest: lobby entry and local resources exist, with no build or network requirement
+ok 872 - lobby entry and local resources exist, with no build or network requirement
+  ---
+  duration_ms: 2.9621
+  type: 'test'
+  ...
+1..872
+# tests 872
+# suites 0
+# pass 872
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14339.4533

@@ -1,0 +1,788 @@
+{
+  "snapshotAt": "2026-12-01T13:27:23.320Z",
+  "startedAt": "2026-12-01T13:27:23.325Z",
+  "status": "passed",
+  "gameCount": 99,
+  "categoryCounts": {
+    "休闲": 20,
+    "动作": 16,
+    "解谜": 13,
+    "策略": 16,
+    "棋牌": 11,
+    "益智": 23
+  },
+  "testFiles": 90,
+  "nodeTestFiles": 87,
+  "assertScriptFiles": 3,
+  "gamesWithTestFiles": 77,
+  "gamesWithoutTestFiles": [
+    {
+      "title": "纸上农场",
+      "path": "./games/paper-farm/index.html"
+    },
+    {
+      "title": "一页侦探",
+      "path": "./games/one-page-detective/index.html"
+    },
+    {
+      "title": "小小流水线",
+      "path": "./games/tiny-factory/index.html"
+    },
+    {
+      "title": "纸间衣橱",
+      "path": "./games/paper-wardrobe/index.html"
+    },
+    {
+      "title": "行李箱收纳师",
+      "path": "./games/suitcase-story/index.html"
+    },
+    {
+      "title": "快递分拣局",
+      "path": "./games/parcel-sorter/index.html"
+    },
+    {
+      "title": "折页寻猫",
+      "path": "./games/fold-cat/index.html"
+    },
+    {
+      "title": "姑苏寻物记",
+      "path": "./games/gusu-hidden-objects/index.html"
+    },
+    {
+      "title": "皮影戏班",
+      "path": "./games/shadow-theatre/index.html"
+    },
+    {
+      "title": "铅笔数独",
+      "path": "./games/pencil-sudoku/index.html"
+    },
+    {
+      "title": "猜色密码",
+      "path": "./games/color-code/index.html"
+    },
+    {
+      "title": "相册翻翻",
+      "path": "./games/memory-album/index.html"
+    },
+    {
+      "title": "一笔围栏",
+      "path": "./games/pencil-fences/index.html"
+    },
+    {
+      "title": "放学守门员",
+      "path": "./games/school-goalkeeper/index.html"
+    },
+    {
+      "title": "一根钢丝",
+      "path": "./games/tightrope-walk/index.html"
+    },
+    {
+      "title": "电梯值班员",
+      "path": "./games/elevator-dispatch/index.html"
+    },
+    {
+      "title": "最后一班渡船",
+      "path": "./games/last-ferry/index.html"
+    },
+    {
+      "title": "回声迷宫",
+      "path": "./games/echo-maze/index.html"
+    },
+    {
+      "title": "木版套色",
+      "path": "./games/woodblock-print/index.html"
+    },
+    {
+      "title": "孤子跳棋",
+      "path": "./games/peg-solitaire/index.html"
+    },
+    {
+      "title": "手摇八音盒",
+      "path": "./games/music-box-roll/index.html"
+    },
+    {
+      "title": "九十九号邮局",
+      "path": "./games/post-office-99/index.html"
+    }
+  ],
+  "integrity": {
+    "missingEntries": [],
+    "duplicatePaths": [],
+    "duplicateTitles": [],
+    "invalidPaths": [],
+    "invalidCategories": []
+  },
+  "limitations": [
+    "Existing automated tests only: not exhaustive proofs of bug-free gameplay.",
+    "No browser/visual/touch/device checks are claimed by this baseline run.",
+    "Plain assert scripts are counted separately; Node TAP reports each such file as one subtest, not as a known count of assertions.",
+    "Static resource checks cover literal HTML resource attributes and syntax; they do not simulate generated URLs or browser behavior.",
+    "Eight of the 22 games without matching test filenames had verify.cjs. See gap-results.json for those runs and added gameplay tests."
+  ],
+  "tests": [
+    {
+      "path": "games/little-kun/engine.test.cjs",
+      "title": "小鱼化鲲",
+      "game": "little-kun",
+      "format": "node:test"
+    },
+    {
+      "path": "games/little-kun/runtime.test.cjs",
+      "title": "小鱼化鲲",
+      "game": "little-kun",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-billiards/engine.test.cjs",
+      "title": "纸上台球",
+      "game": "paper-billiards",
+      "format": "node:test"
+    },
+    {
+      "path": "games/dice-jianghu/engine.test.cjs",
+      "title": "骰隐江湖",
+      "game": "dice-jianghu",
+      "format": "node:test"
+    },
+    {
+      "path": "games/yesterday-me/engine.test.cjs",
+      "title": "昨天的我",
+      "game": "yesterday-me",
+      "format": "node:test"
+    },
+    {
+      "path": "games/desk-drift/engine.test.cjs",
+      "title": "桌面漂移",
+      "game": "desk-drift",
+      "format": "node:test"
+    },
+    {
+      "path": "games/cat-stealth/engine.test.cjs",
+      "title": "猫咪潜行",
+      "game": "cat-stealth",
+      "format": "node:test"
+    },
+    {
+      "path": "games/hex-meadow/engine.test.cjs",
+      "title": "六角小田园",
+      "game": "hex-meadow",
+      "format": "node:test"
+    },
+    {
+      "path": "games/gin-rummy/engine.test.cjs",
+      "title": "金拉米",
+      "game": "gin-rummy",
+      "format": "node:test"
+    },
+    {
+      "path": "games/gin-rummy/integration.test.cjs",
+      "title": "金拉米",
+      "game": "gin-rummy",
+      "format": "node:test"
+    },
+    {
+      "path": "games/corner-coffee/engine.test.cjs",
+      "title": "街角咖啡店",
+      "game": "corner-coffee",
+      "format": "node:test"
+    },
+    {
+      "path": "games/corner-coffee/integration.test.cjs",
+      "title": "街角咖啡店",
+      "game": "corner-coffee",
+      "format": "node:test"
+    },
+    {
+      "path": "games/tractor/engine.test.js",
+      "title": "纸间升级 · 拖拉机",
+      "game": "tractor",
+      "format": "node:test"
+    },
+    {
+      "path": "games/doudizhu/engine.test.cjs",
+      "title": "斗地主",
+      "game": "doudizhu",
+      "format": "node:test"
+    },
+    {
+      "path": "games/hearts/engine.test.cjs",
+      "title": "红心大战",
+      "game": "hearts",
+      "format": "node:test"
+    },
+    {
+      "path": "games/hearts/integration.test.cjs",
+      "title": "红心大战",
+      "game": "hearts",
+      "format": "node:test"
+    },
+    {
+      "path": "games/nantong-changpai/art.test.js",
+      "title": "南通长牌",
+      "game": "nantong-changpai",
+      "format": "node:test"
+    },
+    {
+      "path": "games/nantong-changpai/engine.test.js",
+      "title": "南通长牌",
+      "game": "nantong-changpai",
+      "format": "node:test"
+    },
+    {
+      "path": "games/clockwork-town/engine.test.cjs",
+      "title": "发条小镇",
+      "game": "clockwork-town",
+      "format": "node:test"
+    },
+    {
+      "path": "games/maxtd/tests/engine.test.cjs",
+      "title": "纸上防线 · MaxTD",
+      "game": "maxtd",
+      "format": "node:test"
+    },
+    {
+      "path": "games/maxtd/tests/integration.test.cjs",
+      "title": "纸上防线 · MaxTD",
+      "game": "maxtd",
+      "format": "node:test"
+    },
+    {
+      "path": "games/animal-match/engine.test.cjs",
+      "title": "一个消消乐",
+      "game": "animal-match",
+      "format": "node:test"
+    },
+    {
+      "path": "games/animal-link/engine.test.cjs",
+      "title": "动物连连看",
+      "game": "animal-link",
+      "format": "node:test"
+    },
+    {
+      "path": "games/picture-slide/engine.test.js",
+      "title": "纸间拼图 · 图片华容道",
+      "game": "picture-slide",
+      "format": "node:test"
+    },
+    {
+      "path": "games/cat-sokoban/engine.test.cjs",
+      "title": "猫咪推箱子",
+      "game": "cat-sokoban",
+      "format": "node:test"
+    },
+    {
+      "path": "games/cloud-leap/game.test.cjs",
+      "title": "云间来信 · 跳一跳",
+      "game": "cloud-leap",
+      "format": "node:test"
+    },
+    {
+      "path": "games/cloud-leap/runtime.test.cjs",
+      "title": "云间来信 · 跳一跳",
+      "game": "cloud-leap",
+      "format": "node:test"
+    },
+    {
+      "path": "games/office-slacker/engine.test.cjs",
+      "title": "上班摸鱼",
+      "game": "office-slacker",
+      "format": "node:test"
+    },
+    {
+      "path": "games/ninefold-quest/engine.test.cjs",
+      "title": "九宫格探险·迷雾篇",
+      "game": "ninefold-quest",
+      "format": "node:test"
+    },
+    {
+      "path": "games/marble-rush/engine.test.cjs",
+      "title": "弹珠派对",
+      "game": "marble-rush",
+      "format": "node:test"
+    },
+    {
+      "path": "games/mini-mow/engine.test.cjs",
+      "title": "迷你割草",
+      "game": "mini-mow",
+      "format": "node:test"
+    },
+    {
+      "path": "games/tetris/engine.test.cjs",
+      "title": "俄罗斯方块",
+      "game": "tetris",
+      "format": "node:test"
+    },
+    {
+      "path": "games/twenty-four/engine.test.js",
+      "title": "24 点",
+      "game": "twenty-four",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-flight/engine.test.cjs",
+      "title": "纸飞机",
+      "game": "paper-flight",
+      "format": "node:test"
+    },
+    {
+      "path": "games/core-descent/engine.test.cjs",
+      "title": "垂直极限",
+      "game": "core-descent",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-snake/engine.test.cjs",
+      "title": "纸上贪吃蛇",
+      "game": "paper-snake",
+      "format": "node:test"
+    },
+    {
+      "path": "games/steel-tide/engine.test.cjs",
+      "title": "钢铁洪流",
+      "game": "steel-tide",
+      "format": "node:test"
+    },
+    {
+      "path": "games/steel-tide/runtime.test.cjs",
+      "title": "钢铁洪流",
+      "game": "steel-tide",
+      "format": "node:test"
+    },
+    {
+      "path": "games/gomoku/engine.test.cjs",
+      "title": "五子棋",
+      "game": "gomoku",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-stack/engine.test.cjs",
+      "title": "叠叠高",
+      "game": "paper-stack",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-stack/runtime.test.cjs",
+      "title": "叠叠高",
+      "game": "paper-stack",
+      "format": "node:test"
+    },
+    {
+      "path": "games/one-cast/engine.test.cjs",
+      "title": "一键钓鱼",
+      "game": "one-cast",
+      "format": "node:test"
+    },
+    {
+      "path": "games/old-driver/engine.test.cjs",
+      "title": "我是老司机",
+      "game": "old-driver",
+      "format": "assert-script"
+    },
+    {
+      "path": "games/one-road/engine.test.cjs",
+      "title": "一笔修路",
+      "game": "one-road",
+      "format": "node:test"
+    },
+    {
+      "path": "games/nine-grid/engine.test.cjs",
+      "title": "九宫格探险",
+      "game": "nine-grid",
+      "format": "node:test"
+    },
+    {
+      "path": "games/reverse-command/engine.test.js",
+      "title": "反着来",
+      "game": "reverse-command",
+      "format": "node:test"
+    },
+    {
+      "path": "games/water-sort/engine.test.cjs",
+      "title": "水彩分类",
+      "game": "water-sort",
+      "format": "node:test"
+    },
+    {
+      "path": "games/pencil-mines/engine.test.cjs",
+      "title": "铅笔扫雷",
+      "game": "pencil-mines",
+      "format": "node:test"
+    },
+    {
+      "path": "games/pencil-mines/runtime.test.cjs",
+      "title": "铅笔扫雷",
+      "game": "pencil-mines",
+      "format": "node:test"
+    },
+    {
+      "path": "games/slingshot-post/engine.test.cjs",
+      "title": "弹弓快递",
+      "game": "slingshot-post",
+      "format": "node:test"
+    },
+    {
+      "path": "games/cat-merge/engine.test.cjs",
+      "title": "合成小猫",
+      "game": "cat-merge",
+      "format": "node:test"
+    },
+    {
+      "path": "games/gold-miner/engine.test.cjs",
+      "title": "黄金矿工",
+      "game": "gold-miner",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-zuma/engine.test.cjs",
+      "title": "纸间祖玛",
+      "game": "paper-zuma",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-zuma/runtime.test.cjs",
+      "title": "纸间祖玛",
+      "game": "paper-zuma",
+      "format": "node:test"
+    },
+    {
+      "path": "games/spider-solitaire/engine.test.cjs",
+      "title": "蜘蛛纸牌",
+      "game": "spider-solitaire",
+      "format": "node:test"
+    },
+    {
+      "path": "games/cut-the-rope/engine.test.cjs",
+      "title": "割绳子",
+      "game": "cut-the-rope",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-hook/engine.test.cjs",
+      "title": "纸间飞钩",
+      "game": "paper-hook",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-golf/engine.test.cjs",
+      "title": "纸上迷你高尔夫",
+      "game": "paper-golf",
+      "format": "node:test"
+    },
+    {
+      "path": "games/chicken-crossing/engine.test.cjs",
+      "title": "小鸡过马路",
+      "game": "chicken-crossing",
+      "format": "node:test"
+    },
+    {
+      "path": "games/forest-bomber/engine.test.cjs",
+      "title": "森林炸弹人",
+      "game": "forest-bomber",
+      "format": "node:test"
+    },
+    {
+      "path": "games/forest-bomber/runtime.test.cjs",
+      "title": "森林炸弹人",
+      "game": "forest-bomber",
+      "format": "node:test"
+    },
+    {
+      "path": "games/midnight-pancake/engine.test.cjs",
+      "title": "深夜煎饼摊",
+      "game": "midnight-pancake",
+      "format": "node:test"
+    },
+    {
+      "path": "games/midnight-pancake/integration.test.cjs",
+      "title": "深夜煎饼摊",
+      "game": "midnight-pancake",
+      "format": "node:test"
+    },
+    {
+      "path": "games/pencil-nonogram/engine.test.cjs",
+      "title": "铅笔数织",
+      "game": "pencil-nonogram",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-bridge/engine.test.cjs",
+      "title": "纸桥工程师",
+      "game": "paper-bridge",
+      "format": "node:test"
+    },
+    {
+      "path": "games/climb-up/engine.test.cjs",
+      "title": "争上游",
+      "game": "climb-up",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-beat/engine.test.js",
+      "title": "纸间节拍",
+      "game": "paper-beat",
+      "format": "node:test"
+    },
+    {
+      "path": "games/yarn-untangle/engine.test.cjs",
+      "title": "毛线解结",
+      "game": "yarn-untangle",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-metro/engine.test.cjs",
+      "title": "纸上地铁",
+      "game": "paper-metro",
+      "format": "node:test"
+    },
+    {
+      "path": "games/desk-curling/engine.test.cjs",
+      "title": "课桌冰壶",
+      "game": "desk-curling",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-pinball/engine.test.cjs",
+      "title": "纸上弹珠台",
+      "game": "paper-pinball",
+      "format": "node:test"
+    },
+    {
+      "path": "games/one-more-card/engine.test.cjs",
+      "title": "再翻一张",
+      "game": "one-more-card",
+      "format": "node:test"
+    },
+    {
+      "path": "games/three-move-duel/engine.test.cjs",
+      "title": "三招定胜负",
+      "game": "three-move-duel",
+      "format": "node:test"
+    },
+    {
+      "path": "games/tangram-landscapes/geometry.test.cjs",
+      "title": "七巧山河",
+      "game": "tangram-landscapes",
+      "format": "assert-script"
+    },
+    {
+      "path": "games/lights-out/puzzle.test.cjs",
+      "title": "熄灯之后",
+      "game": "lights-out",
+      "format": "node:test"
+    },
+    {
+      "path": "games/slalom-sketch/engine.test.cjs",
+      "title": "山道速降",
+      "game": "slalom-sketch",
+      "format": "node:test"
+    },
+    {
+      "path": "games/kite-on-the-wind/flight.test.cjs",
+      "title": "追风纸鸢",
+      "game": "kite-on-the-wind",
+      "format": "assert-script"
+    },
+    {
+      "path": "games/paper-juggler/engine.test.cjs",
+      "title": "纸偶杂耍",
+      "game": "paper-juggler",
+      "format": "node:test"
+    },
+    {
+      "path": "games/woodland-shutter/field.test.cjs",
+      "title": "林间快门",
+      "game": "woodland-shutter",
+      "format": "node:test"
+    },
+    {
+      "path": "games/mirror-lighthouse/optics.test.cjs",
+      "title": "镜面灯塔",
+      "game": "mirror-lighthouse",
+      "format": "node:test"
+    },
+    {
+      "path": "games/clockmakers-bench/mechanism.test.cjs",
+      "title": "机械钟表铺",
+      "game": "clockmakers-bench",
+      "format": "node:test"
+    },
+    {
+      "path": "games/grid-fleet/fleet.test.cjs",
+      "title": "方格舰队",
+      "game": "grid-fleet",
+      "format": "node:test"
+    },
+    {
+      "path": "games/paper-reversi/rules.test.cjs",
+      "title": "纸间黑白棋",
+      "game": "paper-reversi",
+      "format": "node:test"
+    },
+    {
+      "path": "games/five-dice-scorebook/scorebook.test.cjs",
+      "title": "五骰记分簿",
+      "game": "five-dice-scorebook",
+      "format": "node:test"
+    },
+    {
+      "path": "games/dots-and-boxes/rules.test.cjs",
+      "title": "点格成方",
+      "game": "dots-and-boxes",
+      "format": "node:test"
+    },
+    {
+      "path": "games/seven-day-island/island.test.cjs",
+      "title": "荒岛七日",
+      "game": "seven-day-island",
+      "format": "node:test"
+    },
+    {
+      "path": "games/weather-florist/engine.test.cjs",
+      "title": "晴雨花铺",
+      "game": "weather-florist",
+      "format": "node:test"
+    },
+    {
+      "path": "games/tidepool-journal/shore.test.cjs",
+      "title": "赶海日记",
+      "game": "tidepool-journal",
+      "format": "node:test"
+    },
+    {
+      "path": "games/attic-auction/auction.test.cjs",
+      "title": "旧物拍卖会",
+      "game": "attic-auction",
+      "format": "node:test"
+    },
+    {
+      "path": "games/hillside-inn/inn.test.cjs",
+      "title": "山间小旅馆",
+      "game": "hillside-inn",
+      "format": "node:test"
+    }
+  ],
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=2",
+    "--test-timeout=120000",
+    "--test-reporter=tap",
+    "games/little-kun/engine.test.cjs",
+    "games/little-kun/runtime.test.cjs",
+    "games/paper-billiards/engine.test.cjs",
+    "games/dice-jianghu/engine.test.cjs",
+    "games/yesterday-me/engine.test.cjs",
+    "games/desk-drift/engine.test.cjs",
+    "games/cat-stealth/engine.test.cjs",
+    "games/hex-meadow/engine.test.cjs",
+    "games/gin-rummy/engine.test.cjs",
+    "games/gin-rummy/integration.test.cjs",
+    "games/corner-coffee/engine.test.cjs",
+    "games/corner-coffee/integration.test.cjs",
+    "games/tractor/engine.test.js",
+    "games/doudizhu/engine.test.cjs",
+    "games/hearts/engine.test.cjs",
+    "games/hearts/integration.test.cjs",
+    "games/nantong-changpai/art.test.js",
+    "games/nantong-changpai/engine.test.js",
+    "games/clockwork-town/engine.test.cjs",
+    "games/maxtd/tests/engine.test.cjs",
+    "games/maxtd/tests/integration.test.cjs",
+    "games/animal-match/engine.test.cjs",
+    "games/animal-link/engine.test.cjs",
+    "games/picture-slide/engine.test.js",
+    "games/cat-sokoban/engine.test.cjs",
+    "games/cloud-leap/game.test.cjs",
+    "games/cloud-leap/runtime.test.cjs",
+    "games/office-slacker/engine.test.cjs",
+    "games/ninefold-quest/engine.test.cjs",
+    "games/marble-rush/engine.test.cjs",
+    "games/mini-mow/engine.test.cjs",
+    "games/tetris/engine.test.cjs",
+    "games/twenty-four/engine.test.js",
+    "games/paper-flight/engine.test.cjs",
+    "games/core-descent/engine.test.cjs",
+    "games/paper-snake/engine.test.cjs",
+    "games/steel-tide/engine.test.cjs",
+    "games/steel-tide/runtime.test.cjs",
+    "games/gomoku/engine.test.cjs",
+    "games/paper-stack/engine.test.cjs",
+    "games/paper-stack/runtime.test.cjs",
+    "games/one-cast/engine.test.cjs",
+    "games/old-driver/engine.test.cjs",
+    "games/one-road/engine.test.cjs",
+    "games/nine-grid/engine.test.cjs",
+    "games/reverse-command/engine.test.js",
+    "games/water-sort/engine.test.cjs",
+    "games/pencil-mines/engine.test.cjs",
+    "games/pencil-mines/runtime.test.cjs",
+    "games/slingshot-post/engine.test.cjs",
+    "games/cat-merge/engine.test.cjs",
+    "games/gold-miner/engine.test.cjs",
+    "games/paper-zuma/engine.test.cjs",
+    "games/paper-zuma/runtime.test.cjs",
+    "games/spider-solitaire/engine.test.cjs",
+    "games/cut-the-rope/engine.test.cjs",
+    "games/paper-hook/engine.test.cjs",
+    "games/paper-golf/engine.test.cjs",
+    "games/chicken-crossing/engine.test.cjs",
+    "games/forest-bomber/engine.test.cjs",
+    "games/forest-bomber/runtime.test.cjs",
+    "games/midnight-pancake/engine.test.cjs",
+    "games/midnight-pancake/integration.test.cjs",
+    "games/pencil-nonogram/engine.test.cjs",
+    "games/paper-bridge/engine.test.cjs",
+    "games/climb-up/engine.test.cjs",
+    "games/paper-beat/engine.test.js",
+    "games/yarn-untangle/engine.test.cjs",
+    "games/paper-metro/engine.test.cjs",
+    "games/desk-curling/engine.test.cjs",
+    "games/paper-pinball/engine.test.cjs",
+    "games/one-more-card/engine.test.cjs",
+    "games/three-move-duel/engine.test.cjs",
+    "games/tangram-landscapes/geometry.test.cjs",
+    "games/lights-out/puzzle.test.cjs",
+    "games/slalom-sketch/engine.test.cjs",
+    "games/kite-on-the-wind/flight.test.cjs",
+    "games/paper-juggler/engine.test.cjs",
+    "games/woodland-shutter/field.test.cjs",
+    "games/mirror-lighthouse/optics.test.cjs",
+    "games/clockmakers-bench/mechanism.test.cjs",
+    "games/grid-fleet/fleet.test.cjs",
+    "games/paper-reversi/rules.test.cjs",
+    "games/five-dice-scorebook/scorebook.test.cjs",
+    "games/dots-and-boxes/rules.test.cjs",
+    "games/seven-day-island/island.test.cjs",
+    "games/weather-florist/engine.test.cjs",
+    "games/tidepool-journal/shore.test.cjs",
+    "games/attic-auction/auction.test.cjs",
+    "games/hillside-inn/inn.test.cjs"
+  ],
+  "finishedAt": "2026-12-01T13:27:37.728Z",
+  "exitCode": 0,
+  "signal": null,
+  "tapSummary": {
+    "tests": 872,
+    "suites": 0,
+    "pass": 872,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 14339.4533
+  },
+  "failedTestNames": [],
+  "staticChecks": {
+    "javascriptFilesChecked": 355,
+    "inlineScriptsChecked": 0,
+    "localReferencesChecked": 739,
+    "syntaxErrors": [],
+    "missingResources": [],
+    "externalResources": [],
+    "missingSharedLanguageScript": [],
+    "missingAnalyticsScript": []
+  },
+  "nodeTestSubtests": 869,
+  "testDiscoveryPattern": "**/*.test.cjs and **/*.test.js only",
+  "gamesWithoutTestFilesMeaning": "No matching *.test.* file at baseline snapshot; not a claim of no automated tests. Eight had verify.cjs and are tested by run-gap-tests.cjs."
+}

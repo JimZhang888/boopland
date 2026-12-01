@@ -1,0 +1,143 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "passed": 18,
+  "failed": 0,
+  "viewports": [
+    "320x568",
+    "360x640",
+    "390x844",
+    "568x320",
+    "844x390",
+    "768x1024",
+    "1024x768",
+    "1280x720",
+    "1920x1080"
+  ],
+  "checks": [
+    {
+      "name": "file URL boots the complete 5×5 board",
+      "passed": true
+    },
+    {
+      "name": "mouse lamp, note mode, right click and undo update real UI",
+      "passed": true
+    },
+    {
+      "name": "reload restores board and undo history",
+      "passed": true
+    },
+    {
+      "name": "keyboard focus, lamp, note, delete, arrows and Z work",
+      "passed": true
+    },
+    {
+      "name": "changing language preserves lamps, notes, history and current puzzle",
+      "passed": true
+    },
+    {
+      "name": "check reports incomplete puzzle, conflicts are visible, restart clears",
+      "passed": true
+    },
+    {
+      "name": "a hint makes one undoable move",
+      "passed": true
+    },
+    {
+      "name": "active time advances, pauses in help, and survives reload",
+      "passed": true
+    },
+    {
+      "name": "all 24 puzzles can be won through actual pointer input",
+      "passed": true
+    },
+    {
+      "name": "finished puzzle remains solved on reload; undo and restart preserve journey record",
+      "passed": true
+    },
+    {
+      "name": "eight languages localize title, dynamic UI, help, cells and lobby URL",
+      "passed": true
+    },
+    {
+      "viewport": "320x568",
+      "board": 271,
+      "overflow": false
+    },
+    {
+      "viewport": "360x640",
+      "board": 316,
+      "overflow": false
+    },
+    {
+      "viewport": "390x844",
+      "board": 340,
+      "overflow": false
+    },
+    {
+      "viewport": "568x320",
+      "board": 204,
+      "overflow": false
+    },
+    {
+      "viewport": "844x390",
+      "board": 274,
+      "overflow": false
+    },
+    {
+      "viewport": "768x1024",
+      "board": 374,
+      "overflow": false
+    },
+    {
+      "viewport": "1024x768",
+      "board": 537,
+      "overflow": false
+    },
+    {
+      "viewport": "1280x720",
+      "board": 489,
+      "overflow": false
+    },
+    {
+      "viewport": "1920x1080",
+      "board": 600,
+      "overflow": false
+    },
+    {
+      "name": "all nine viewports fit game controls and the largest board",
+      "passed": true
+    },
+    {
+      "name": "long translations fit small portrait and short landscape",
+      "passed": true
+    },
+    {
+      "name": "touch input places a lamp and note at phone size",
+      "passed": true
+    },
+    {
+      "name": "corrupt JSON and corrupt state recover to a playable puzzle",
+      "passed": true
+    },
+    {
+      "name": "disabled storage still permits lamps, hints and restart",
+      "passed": true
+    },
+    {
+      "name": "loopback static server loads the game and keeps French in the lobby link",
+      "passed": true
+    },
+    {
+      "name": "all game resources load without remote requests or browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "resourceFailures": []
+}

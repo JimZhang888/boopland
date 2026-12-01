@@ -1,0 +1,1634 @@
+{
+  "startedAt": "2026-12-01T14:07:20.531Z",
+  "changedFiles": [
+    "games/pocket-civilization/game.js",
+    "games/pocket-civilization/style.css"
+  ],
+  "fix": "The existing setup form keeps its submit/continue row fixed; artwork, notes and fields use a separate inner scroll area. Header navigation remains fixed. A hidden close button now respects its existing hidden attribute instead of being displayed by icon-button styles.",
+  "cases": [
+    {
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 320,
+        "height": 568
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "invalid seed stays in editable form",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "settings edited and focused",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "reload with continue action",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 164,
+              "y": 501,
+              "w": 126,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 30,
+              "y": 501,
+              "w": 126,
+              "h": 44,
+              "right": 156,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "enlarged menu",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 301,
+            "y": 130.390625,
+            "w": 678,
+            "h": 452.21875,
+            "right": 979,
+            "bottom": 582.609375
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 644,
+              "y": 595.609375,
+              "w": 313,
+              "h": 44,
+              "right": 957,
+              "bottom": 639.609375,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 323,
+              "y": 595.609375,
+              "w": 313,
+              "h": 44,
+              "right": 636,
+              "bottom": 639.609375,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 315,
+              "y": 76.890625,
+              "w": 44,
+              "h": 44,
+              "right": 359,
+              "bottom": 120.890625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 164,
+              "y": 501,
+              "w": 126,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 30,
+              "y": 501,
+              "w": 126,
+              "h": 44,
+              "right": 156,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "new-island menu reopened",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 164,
+              "y": 501,
+              "w": 126,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 30,
+              "y": 501,
+              "w": 126,
+              "h": 44,
+              "right": 156,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#dialog-close",
+              "x": 248,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 292,
+              "bottom": 65.5,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "settingsApplied": true,
+      "realTurnCompleted": true,
+      "resumePreservedState": true,
+      "closePreservedState": true,
+      "passed": true
+    },
+    {
+      "lang": "zh-CN",
+      "initialSize": {
+        "width": 568,
+        "height": 320
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "invalid seed stays in editable form",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "settings edited and focused",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "reload with continue action",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 288,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 34,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 280,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "enlarged menu",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 301,
+            "y": 130.390625,
+            "w": 678,
+            "h": 452.21875,
+            "right": 979,
+            "bottom": 582.609375
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 644,
+              "y": 595.609375,
+              "w": 313,
+              "h": 44,
+              "right": 957,
+              "bottom": 639.609375,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 323,
+              "y": 595.609375,
+              "w": 313,
+              "h": 44,
+              "right": 636,
+              "bottom": 639.609375,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 315,
+              "y": 76.890625,
+              "w": 44,
+              "h": 44,
+              "right": 359,
+              "bottom": 120.890625,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 288,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 34,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 280,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "new-island menu reopened",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 288,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 34,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 280,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#dialog-close",
+              "x": 496,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 540,
+              "bottom": 60.5,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "settingsApplied": true,
+      "realTurnCompleted": true,
+      "resumePreservedState": true,
+      "closePreservedState": true,
+      "passed": true
+    },
+    {
+      "lang": "de",
+      "initialSize": {
+        "width": 320,
+        "height": 568
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "invalid seed stays in editable form",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "settings edited and focused",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 415,
+            "right": 302,
+            "bottom": 490
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 30,
+              "y": 501,
+              "w": 260,
+              "h": 44,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "reload with continue action",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 406,
+            "right": 302,
+            "bottom": 481
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 164,
+              "y": 492,
+              "w": 126,
+              "h": 53,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 30,
+              "y": 492,
+              "w": 126,
+              "h": 53,
+              "right": 156,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "enlarged menu",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 301,
+            "y": 118.84375,
+            "w": 678,
+            "h": 475.3125,
+            "right": 979,
+            "bottom": 594.15625
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 644,
+              "y": 607.15625,
+              "w": 313,
+              "h": 44,
+              "right": 957,
+              "bottom": 651.15625,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 323,
+              "y": 607.15625,
+              "w": 313,
+              "h": 44,
+              "right": 636,
+              "bottom": 651.15625,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 315,
+              "y": 65.34375,
+              "w": 44,
+              "h": 44,
+              "right": 359,
+              "bottom": 109.34375,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 406,
+            "right": 302,
+            "bottom": 481
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 164,
+              "y": 492,
+              "w": 126,
+              "h": 53,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 30,
+              "y": 492,
+              "w": 126,
+              "h": 53,
+              "right": 156,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "new-island menu reopened",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 75,
+            "w": 284,
+            "h": 406,
+            "right": 302,
+            "bottom": 481
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 164,
+              "y": 492,
+              "w": 126,
+              "h": 53,
+              "right": 290,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 30,
+              "y": 492,
+              "w": 126,
+              "h": 53,
+              "right": 156,
+              "bottom": 545,
+              "hit": true
+            },
+            {
+              "selector": "#dialog-close",
+              "x": 248,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 292,
+              "bottom": 65.5,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 21.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 65.5,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "settingsApplied": true,
+      "realTurnCompleted": true,
+      "resumePreservedState": true,
+      "closePreservedState": true,
+      "passed": true
+    },
+    {
+      "lang": "de",
+      "initialSize": {
+        "width": 568,
+        "height": 320
+      },
+      "observations": [
+        {
+          "label": "first visit",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "invalid seed stays in editable form",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "settings edited and focused",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "notes scrolled",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 34,
+              "y": 255,
+              "w": 500,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "reload with continue action",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 288,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 34,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 280,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "enlarged menu",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 301,
+            "y": 118.84375,
+            "w": 678,
+            "h": 475.3125,
+            "right": 979,
+            "bottom": 594.15625
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 644,
+              "y": 607.15625,
+              "w": 313,
+              "h": 44,
+              "right": 957,
+              "bottom": 651.15625,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 323,
+              "y": 607.15625,
+              "w": 313,
+              "h": 44,
+              "right": 636,
+              "bottom": 651.15625,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 315,
+              "y": 65.34375,
+              "w": 44,
+              "h": 44,
+              "right": 359,
+              "bottom": 109.34375,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "large to small rotation",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 288,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 34,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 280,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        },
+        {
+          "label": "new-island menu reopened",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "dialogOpen": true,
+          "pageOverflow": [
+            0,
+            0
+          ],
+          "innerScroll": {
+            "x": 18,
+            "y": 65,
+            "w": 532,
+            "h": 181,
+            "right": 550,
+            "bottom": 246
+          },
+          "controls": [
+            {
+              "selector": "#start-game",
+              "x": 288,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 534,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#continue-game",
+              "x": 34,
+              "y": 255,
+              "w": 246,
+              "h": 44,
+              "right": 280,
+              "bottom": 299,
+              "hit": true
+            },
+            {
+              "selector": "#dialog-close",
+              "x": 496,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 540,
+              "bottom": 60.5,
+              "hit": true
+            },
+            {
+              "selector": ".dialog-head a",
+              "x": 28,
+              "y": 16.5,
+              "w": 44,
+              "h": 44,
+              "right": 72,
+              "bottom": 60.5,
+              "hit": true
+            }
+          ]
+        }
+      ],
+      "pageErrors": [],
+      "settingsApplied": true,
+      "realTurnCompleted": true,
+      "resumePreservedState": true,
+      "closePreservedState": true,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "authorRegression": "Parent owns the final node --test run including the 37 engine tests and author browser regression; not duplicated here.",
+  "limitations": [
+    "Headless Chrome and touch emulation; no physical device, Safari or Firefox verification."
+  ],
+  "finishedAt": "2026-12-01T14:07:23.360Z",
+  "passed": true,
+  "caseCount": 4,
+  "observationCount": 32,
+  "visualReview": {
+    "screenshots": [
+      "civilization-de-320x568-intro-fixed.png",
+      "civilization-de-568x320-intro-fixed.png"
+    ],
+    "notes": "German portrait and short-landscape inspected; fixed start action visible. Portrait rechecked after hiding the inactive close button."
+  },
+  "syntaxCheck": {
+    "command": "node --check games/pocket-civilization/game.js",
+    "passed": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "nodeVersion": "24.15.0",
+  "browserVersion": "Chrome/158.0.8127.37",
+  "command": "node --test games/checkers/engine.test.cjs games/checkers/content.test.cjs games/checkers/browser.test.cjs",
+  "tests": 37,
+  "passed": 37,
+  "failed": 0,
+  "skipped": 0,
+  "durationMs": 11674.9243,
+  "engineTests": 22,
+  "contentTests": 2,
+  "browserSubtests": 12,
+  "browserParentTests": 1
+}

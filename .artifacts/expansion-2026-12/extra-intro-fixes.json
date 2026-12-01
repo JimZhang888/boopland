@@ -1,0 +1,258 @@
+{
+  "checks": [
+    {
+      "slug": "bubble-orchard",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "zh-CN",
+      "action": "real coordinate start and arrow input",
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "lang": "de",
+      "action": "real coordinate start and arrow input",
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "zh-CN",
+      "action": "real coordinate start and arrow input",
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "lang": "de",
+      "action": "real coordinate start and arrow input",
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "zh-CN",
+      "action": "real coordinate start and arrow input",
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "lang": "de",
+      "action": "real coordinate start and arrow input",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-01T13:57:00.184Z"
+}

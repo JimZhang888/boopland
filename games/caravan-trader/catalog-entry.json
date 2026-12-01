@@ -1,0 +1,38 @@
+{
+  "title": "商队远行",
+  "description": "穿行六城低买高卖，规划商路、交付订单，把一辆小车经营成远行商队。",
+  "path": "./games/caravan-trader/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Caravan Trader",
+      "description": "Trade between six cities, plan routes and fulfill orders as your small wagon grows into a thriving caravan."
+    },
+    "ja": {
+      "title": "隊商の旅路",
+      "description": "六つの都市で売買し、街道を選び、依頼を届けて、小さな荷車を立派な隊商に育てよう。"
+    },
+    "ko": {
+      "title": "대상단의 여정",
+      "description": "여섯 도시를 오가며 교역로를 계획하고 주문을 납품해 작은 수레를 번영하는 상단으로 키우세요."
+    },
+    "fr": {
+      "title": "La route des caravanes",
+      "description": "Commercez entre six cités, planifiez vos routes et livrez des commandes pour faire prospérer votre caravane."
+    },
+    "de": {
+      "title": "Karawanenhandel",
+      "description": "Handle zwischen sechs Städten, plane Routen und erfülle Aufträge, bis aus einem kleinen Wagen eine erfolgreiche Karawane wird."
+    },
+    "es": {
+      "title": "La ruta de las caravanas",
+      "description": "Comercia entre seis ciudades, planea rutas y entrega encargos para convertir tu pequeño carro en una próspera caravana."
+    },
+    "pt-BR": {
+      "title": "A rota das caravanas",
+      "description": "Negocie entre seis cidades, planeje rotas e entregue encomendas para transformar sua carroça em uma caravana próspera."
+    }
+  },
+  "cover": "./games/caravan-trader/cover.svg"
+}

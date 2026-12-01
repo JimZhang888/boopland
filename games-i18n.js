@@ -1,6 +1,7 @@
 /* Lobby copy. Game-specific names and descriptions live with GAME_LIST records. */
 window.BooplandI18n.register('lobby', {
   'zh-CN': {
+    pagination: '游戏列表分页', previousPage: '上一页', nextPage: '下一页', pageStatus: '第 {page} / {pages} 页', pageRange: '显示 {start}-{end} / {total} 款', goToPage: '翻到第 {page} 页', selectPage: '选择页码',
     filterCategory: '分类', allCategories: '全部',
     categoryCasual: '休闲', categoryPuzzle: '益智', categoryMystery: '解谜', categoryAction: '动作', categoryStrategy: '策略', categoryBoard: '棋牌',
     title: '噗通手札 · Boopland', description: '收集一些轻轻的小快乐。找个喜欢的小游戏，让时间慢下来。', name: '噗通手札',
@@ -11,6 +12,7 @@ window.BooplandI18n.register('lobby', {
     noResults: '这一页，暂时没有找到。', noGames: '下一份小快乐，还在路上。', missingList: '游戏清单暂时没有翻开。', searchHelp: '换个分类或关键词，或者看看所有的小世界。', emptyHelp: '这里会慢慢收集更多小游戏。', loadHelp: '请刷新页面，再来看看。'
   },
   en: {
+    pagination: 'Game list pages', previousPage: 'Previous', nextPage: 'Next', pageStatus: 'Page {page} of {pages}', pageRange: 'Showing {start}-{end} of {total}', goToPage: 'Go to page {page}', selectPage: 'Choose a page',
     filterCategory: 'Category', allCategories: 'All',
     categoryCasual: 'Casual', categoryPuzzle: 'Puzzle', categoryMystery: 'Mystery', categoryAction: 'Action', categoryStrategy: 'Strategy', categoryBoard: 'Board & Card',
     title: 'Boopland Journal', description: 'A collection of small joys. Find a little game and take your time.', name: 'Boopland Journal',
@@ -21,6 +23,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'Nothing on this page just yet.', noGames: 'The next little joy is on its way.', missingList: 'The game list could not be opened.', searchHelp: 'Try another category or word, or explore all the little worlds.', emptyHelp: 'More little games will find a home here.', loadHelp: 'Refresh the page and try again.'
   },
   ja: {
+    pagination: 'ゲーム一覧のページ切り替え', previousPage: '前へ', nextPage: '次へ', pageStatus: '{page} / {pages} ページ', pageRange: '{total} 件中 {start}-{end} 件', goToPage: '{page} ページへ', selectPage: 'ページを選択',
     filterCategory: 'カテゴリ', allCategories: 'すべて',
     categoryCasual: 'カジュアル', categoryPuzzle: 'パズル', categoryMystery: '謎解き', categoryAction: 'アクション', categoryStrategy: 'ストラテジー', categoryBoard: 'ボード・カード',
     title: 'Boopland 手帖', description: '小さな喜びを集めました。好きなゲームで、ゆっくりひとやすみ。', name: 'Boopland 手帖',
@@ -31,6 +34,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'このページでは見つかりませんでした。', noGames: '次の小さな喜びは、まだ旅の途中。', missingList: 'ゲーム一覧を開けませんでした。', searchHelp: 'カテゴリや言葉を変えるか、すべての世界を見てみよう。', emptyHelp: 'ここに少しずつゲームが集まります。', loadHelp: 'ページを再読み込みしてください。'
   },
   ko: {
+    pagination: '게임 목록 페이지', previousPage: '이전', nextPage: '다음', pageStatus: '{page} / {pages} 페이지', pageRange: '전체 {total}개 중 {start}-{end}개', goToPage: '{page}페이지로 이동', selectPage: '페이지 선택',
     filterCategory: '카테고리', allCategories: '전체',
     categoryCasual: '캐주얼', categoryPuzzle: '퍼즐', categoryMystery: '수수께끼', categoryAction: '액션', categoryStrategy: '전략', categoryBoard: '보드·카드',
     title: 'Boopland 수첩', description: '소소한 기쁨을 모았어요. 마음에 드는 게임으로 잠시 쉬어 가세요.', name: 'Boopland 수첩',
@@ -41,6 +45,7 @@ window.BooplandI18n.register('lobby', {
     noResults: '아직 찾은 게임이 없어요.', noGames: '다음 작은 기쁨이 오고 있어요.', missingList: '게임 목록을 열 수 없어요.', searchHelp: '다른 카테고리나 단어로 찾거나 모든 게임을 둘러보세요.', emptyHelp: '이곳에 작은 게임들이 하나씩 모일 거예요.', loadHelp: '페이지를 새로고침해 주세요.'
   },
   fr: {
+    pagination: 'Pages de jeux', previousPage: 'Précédent', nextPage: 'Suivant', pageStatus: 'Page {page} sur {pages}', pageRange: '{start}-{end} sur {total} jeux', goToPage: 'Aller à la page {page}', selectPage: 'Choisir une page',
     filterCategory: 'Catégorie', allCategories: 'Toutes',
     categoryCasual: 'Détente', categoryPuzzle: 'Réflexion', categoryMystery: 'Énigmes', categoryAction: 'Action', categoryStrategy: 'Stratégie', categoryBoard: 'Plateau et cartes',
     title: 'Carnet Boopland', description: 'Une collection de petits bonheurs. Trouvez un jeu et prenez votre temps.', name: 'Carnet Boopland',
@@ -51,6 +56,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'Aucun résultat sur cette page.', noGames: 'Le prochain petit bonheur arrive.', missingList: 'La liste des jeux est indisponible.', searchHelp: 'Essayez une autre catégorie ou un autre mot, ou explorez tous les jeux.', emptyHelp: 'D’autres petits jeux trouveront leur place ici.', loadHelp: 'Actualisez la page et réessayez.'
   },
   de: {
+    pagination: 'Seiten der Spieleliste', previousPage: 'Zurück', nextPage: 'Weiter', pageStatus: 'Seite {page} von {pages}', pageRange: '{start}-{end} von {total} Spielen', goToPage: 'Zu Seite {page}', selectPage: 'Seite auswählen',
     filterCategory: 'Kategorie', allCategories: 'Alle',
     categoryCasual: 'Gelegenheitsspiele', categoryPuzzle: 'Denkspiele', categoryMystery: 'Rätsel', categoryAction: 'Action', categoryStrategy: 'Strategie', categoryBoard: 'Brett- & Kartenspiele',
     title: 'Boopland Notizbuch', description: 'Eine Sammlung kleiner Freuden. Finde ein Spiel und lass dir Zeit.', name: 'Boopland Notizbuch',
@@ -61,6 +67,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'Hier wurde noch nichts gefunden.', noGames: 'Das nächste kleine Glück ist unterwegs.', missingList: 'Die Spieleliste konnte nicht geöffnet werden.', searchHelp: 'Versuche eine andere Kategorie oder ein anderes Wort, oder entdecke alle Spiele.', emptyHelp: 'Hier werden nach und nach neue Spiele einziehen.', loadHelp: 'Lade die Seite neu und versuche es noch einmal.'
   },
   es: {
+    pagination: 'Páginas de juegos', previousPage: 'Anterior', nextPage: 'Siguiente', pageStatus: 'Página {page} de {pages}', pageRange: '{start}-{end} de {total} juegos', goToPage: 'Ir a la página {page}', selectPage: 'Elegir una página',
     filterCategory: 'Categoría', allCategories: 'Todas',
     categoryCasual: 'Casual', categoryPuzzle: 'Puzles', categoryMystery: 'Enigmas', categoryAction: 'Acción', categoryStrategy: 'Estrategia', categoryBoard: 'Tablero y cartas',
     title: 'Cuaderno Boopland', description: 'Una colección de pequeñas alegrías. Elige un juego y disfruta sin prisa.', name: 'Cuaderno Boopland',
@@ -71,6 +78,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'No hay resultados en esta página.', noGames: 'La próxima pequeña alegría está en camino.', missingList: 'No se pudo abrir la lista de juegos.', searchHelp: 'Prueba otra categoría o palabra, o explora todos los juegos.', emptyHelp: 'Poco a poco llegarán más juegos.', loadHelp: 'Actualiza la página e inténtalo de nuevo.'
   },
   'pt-BR': {
+    pagination: 'Páginas de jogos', previousPage: 'Anterior', nextPage: 'Próxima', pageStatus: 'Página {page} de {pages}', pageRange: '{start}-{end} de {total} jogos', goToPage: 'Ir para a página {page}', selectPage: 'Escolher uma página',
     filterCategory: 'Categoria', allCategories: 'Todas',
     categoryCasual: 'Casual', categoryPuzzle: 'Quebra-cabeças', categoryMystery: 'Enigmas', categoryAction: 'Ação', categoryStrategy: 'Estratégia', categoryBoard: 'Tabuleiro e cartas',
     title: 'Caderno Boopland', description: 'Uma coleção de pequenas alegrias. Escolha um jogo e aproveite sem pressa.', name: 'Caderno Boopland',

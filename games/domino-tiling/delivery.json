@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "domino-tiling",
+  "tests": {
+    "command": "node --test games/domino-tiling/engine.test.cjs",
+    "passed": 17,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

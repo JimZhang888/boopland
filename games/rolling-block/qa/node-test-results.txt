@@ -1,0 +1,340 @@
+TAP version 13
+# Subtest: all twelve rolls match physical cuboid edge rotations
+ok 1 - all twelve rolls match physical cuboid edge rotations
+  ---
+  duration_ms: 2.3918
+  type: 'test'
+  ...
+# Subtest: a roll followed by its inverse returns each of the three poses
+ok 2 - a roll followed by its inverse returns each of the three poses
+  ---
+  duration_ms: 0.1813
+  type: 'test'
+  ...
+# Subtest: two right rolls travel exactly three cells
+ok 3 - two right rolls travel exactly three cells
+  ---
+  duration_ms: 0.0679
+  type: 'test'
+  ...
+# Subtest: both ends of a lying block must have support, including the far end
+ok 4 - both ends of a lying block must have support, including the far end
+  ---
+  duration_ms: 0.2726
+  type: 'test'
+  ...
+# Subtest: vertical support checks the second row too
+ok 5 - vertical support checks the second row too
+  ---
+  duration_ms: 0.0885
+  type: 'test'
+  ...
+# Subtest: fragile tiles support a lying block but reject an upright block
+ok 6 - fragile tiles support a lying block but reject an upright block
+  ---
+  duration_ms: 0.0891
+  type: 'test'
+  ...
+# Subtest: an unsupported landing cannot activate a switch to create its own support
+ok 7 - an unsupported landing cannot activate a switch to create its own support
+  ---
+  duration_ms: 0.1573
+  type: 'test'
+  ...
+# Subtest: thin tile failure takes priority over a switch on the tile
+ok 8 - thin tile failure takes priority over a switch on the tile
+  ---
+  duration_ms: 0.1106
+  type: 'test'
+  ...
+# Subtest: soft switches accept either end of a lying block
+ok 9 - soft switches accept either end of a lying block
+  ---
+  duration_ms: 0.1931
+  type: 'test'
+  ...
+# Subtest: hard switches ignore a lying block and accept an upright block
+ok 10 - hard switches ignore a lying block and accept an upright block
+  ---
+  duration_ms: 0.1657
+  type: 'test'
+  ...
+# Subtest: leaving and returning to a soft switch toggles it again
+ok 11 - leaving and returning to a soft switch toggles it again
+  ---
+  duration_ms: 0.1096
+  type: 'test'
+  ...
+# Subtest: simultaneous switches compose by parity, independently of declaration order
+ok 12 - simultaneous switches compose by parity, independently of declaration order
+  ---
+  duration_ms: 0.0687
+  type: 'test'
+  ...
+# Subtest: closing a bridge under the newly landed block fails immediately
+ok 13 - closing a bridge under the newly landed block fails immediately
+  ---
+  duration_ms: 0.0408
+  type: 'test'
+  ...
+# Subtest: goal accepts only upright blocks; lying on the goal remains playable
+ok 14 - goal accepts only upright blocks; lying on the goal remains playable
+  ---
+  duration_ms: 0.0416
+  type: 'test'
+  ...
+# Subtest: bridge failure takes priority over a goal on that tile
+ok 15 - bridge failure takes priority over a goal on that tile
+  ---
+  duration_ms: 0.0418
+  type: 'test'
+  ...
+# Subtest: failed and won runs are terminal until undone or restarted
+ok 16 - failed and won runs are terminal until undone or restarted
+  ---
+  duration_ms: 0.1041
+  type: 'test'
+  ...
+# Subtest: undo restores switch mask, pose, move count and route, without forgetting hints
+ok 17 - undo restores switch mask, pose, move count and route, without forgetting hints
+  ---
+  duration_ms: 0.0658
+  type: 'test'
+  ...
+# Subtest: restart returns initial pose, initial bridges and unassisted state
+ok 18 - restart returns initial pose, initial bridges and unassisted state
+  ---
+  duration_ms: 0.0512
+  type: 'test'
+  ...
+# Subtest: save/restore reconstructs every undo state by replay, including a loss
+ok 19 - save/restore reconstructs every undo state by replay, including a loss
+  ---
+  duration_ms: 0.1553
+  type: 'test'
+  ...
+# Subtest: save/restore preserves a win and blocks moves after that win
+ok 20 - save/restore preserves a win and blocks moves after that win
+  ---
+  duration_ms: 0.1218
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, unknown and forged resume data are rejected safely
+ok 21 - corrupt, oversized, unknown and forged resume data are rejected safely
+  ---
+  duration_ms: 0.0842
+  type: 'test'
+  ...
+# Subtest: blocked reads and writes leave a playable in-memory run
+ok 22 - blocked reads and writes leave a playable in-memory run
+  ---
+  duration_ms: 0.1533
+  type: 'test'
+  ...
+# Subtest: malformed save JSON and schema fall back without throwing
+ok 23 - malformed save JSON and schema fall back without throwing
+  ---
+  duration_ms: 0.0999
+  type: 'test'
+  ...
+# Subtest: valid progress survives reload; bad best entries are dropped
+ok 24 - valid progress survives reload; bad best entries are dropped
+  ---
+  duration_ms: 0.1206
+  type: 'test'
+  ...
+# Subtest: engine does not mutate its level, state or history inputs
+ok 25 - engine does not mutate its level, state or history inputs
+  ---
+  duration_ms: 2.4483
+  type: 'test'
+  ...
+# Subtest: invalid direction is ignored by transition API and rejected by geometry API
+ok 26 - invalid direction is ignored by transition API and rejected by geometry API
+  ---
+  duration_ms: 0.8441
+  type: 'test'
+  ...
+# Subtest: browser and Node expose the same pure engine
+ok 27 - browser and Node expose the same pure engine
+  ---
+  duration_ms: 2.4074
+  type: 'test'
+  ...
+# Subtest: level 01: independent BFS proves optimal 7-move solution
+ok 28 - level 01: independent BFS proves optimal 7-move solution
+  ---
+  duration_ms: 1.2529
+  type: 'test'
+  ...
+# Subtest: level 02: independent BFS proves optimal 9-move solution
+ok 29 - level 02: independent BFS proves optimal 9-move solution
+  ---
+  duration_ms: 0.5242
+  type: 'test'
+  ...
+# Subtest: level 03: independent BFS proves optimal 10-move solution
+ok 30 - level 03: independent BFS proves optimal 10-move solution
+  ---
+  duration_ms: 0.649
+  type: 'test'
+  ...
+# Subtest: level 04: independent BFS proves optimal 12-move solution
+ok 31 - level 04: independent BFS proves optimal 12-move solution
+  ---
+  duration_ms: 0.4844
+  type: 'test'
+  ...
+# Subtest: level 05: independent BFS proves optimal 19-move solution
+ok 32 - level 05: independent BFS proves optimal 19-move solution
+  ---
+  duration_ms: 0.3567
+  type: 'test'
+  ...
+# Subtest: level 06: independent BFS proves optimal 15-move solution
+ok 33 - level 06: independent BFS proves optimal 15-move solution
+  ---
+  duration_ms: 0.472
+  type: 'test'
+  ...
+# Subtest: level 07: independent BFS proves optimal 18-move solution
+ok 34 - level 07: independent BFS proves optimal 18-move solution
+  ---
+  duration_ms: 0.6049
+  type: 'test'
+  ...
+# Subtest: level 08: independent BFS proves optimal 19-move solution
+ok 35 - level 08: independent BFS proves optimal 19-move solution
+  ---
+  duration_ms: 0.731
+  type: 'test'
+  ...
+# Subtest: level 09: independent BFS proves optimal 18-move solution
+ok 36 - level 09: independent BFS proves optimal 18-move solution
+  ---
+  duration_ms: 2.0151
+  type: 'test'
+  ...
+# Subtest: level 10: independent BFS proves optimal 22-move solution
+ok 37 - level 10: independent BFS proves optimal 22-move solution
+  ---
+  duration_ms: 1.7987
+  type: 'test'
+  ...
+# Subtest: level 11: independent BFS proves optimal 22-move solution
+ok 38 - level 11: independent BFS proves optimal 22-move solution
+  ---
+  duration_ms: 1.204
+  type: 'test'
+  ...
+# Subtest: level 12: independent BFS proves optimal 23-move solution
+ok 39 - level 12: independent BFS proves optimal 23-move solution
+  ---
+  duration_ms: 1.0293
+  type: 'test'
+  ...
+# Subtest: level 13: independent BFS proves optimal 20-move solution
+ok 40 - level 13: independent BFS proves optimal 20-move solution
+  ---
+  duration_ms: 1.0469
+  type: 'test'
+  ...
+# Subtest: level 14: independent BFS proves optimal 23-move solution
+ok 41 - level 14: independent BFS proves optimal 23-move solution
+  ---
+  duration_ms: 1.0064
+  type: 'test'
+  ...
+# Subtest: level 15: independent BFS proves optimal 27-move solution
+ok 42 - level 15: independent BFS proves optimal 27-move solution
+  ---
+  duration_ms: 0.8117
+  type: 'test'
+  ...
+# Subtest: level 16: independent BFS proves optimal 29-move solution
+ok 43 - level 16: independent BFS proves optimal 29-move solution
+  ---
+  duration_ms: 0.6853
+  type: 'test'
+  ...
+# Subtest: level 17: independent BFS proves optimal 26-move solution
+ok 44 - level 17: independent BFS proves optimal 26-move solution
+  ---
+  duration_ms: 2.1923
+  type: 'test'
+  ...
+# Subtest: level 18: independent BFS proves optimal 36-move solution
+ok 45 - level 18: independent BFS proves optimal 36-move solution
+  ---
+  duration_ms: 1.2111
+  type: 'test'
+  ...
+# Subtest: level 19: independent BFS proves optimal 34-move solution
+ok 46 - level 19: independent BFS proves optimal 34-move solution
+  ---
+  duration_ms: 1.4078
+  type: 'test'
+  ...
+# Subtest: level 20: independent BFS proves optimal 33-move solution
+ok 47 - level 20: independent BFS proves optimal 33-move solution
+  ---
+  duration_ms: 1.9382
+  type: 'test'
+  ...
+# Subtest: level 21: independent BFS proves optimal 30-move solution
+ok 48 - level 21: independent BFS proves optimal 30-move solution
+  ---
+  duration_ms: 1.876
+  type: 'test'
+  ...
+# Subtest: level 22: independent BFS proves optimal 35-move solution
+ok 49 - level 22: independent BFS proves optimal 35-move solution
+  ---
+  duration_ms: 1.0423
+  type: 'test'
+  ...
+# Subtest: level 23: independent BFS proves optimal 37-move solution
+ok 50 - level 23: independent BFS proves optimal 37-move solution
+  ---
+  duration_ms: 1.6616
+  type: 'test'
+  ...
+# Subtest: level 24: independent BFS proves optimal 44-move solution
+ok 51 - level 24: independent BFS proves optimal 44-move solution
+  ---
+  duration_ms: 1.5529
+  type: 'test'
+  ...
+# Subtest: 24 distinct puzzles form six chapters of four
+ok 52 - 24 distinct puzzles form six chapters of four
+  ---
+  duration_ms: 0.2383
+  type: 'test'
+  ...
+# Subtest: seeded differential walk: 12,000 transitions on 120 random worlds match the rigid-box oracle
+ok 53 - seeded differential walk: 12,000 transitions on 120 random worlds match the rigid-box oracle
+  ---
+  duration_ms: 21.6745
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries include identical keys and placeholder sets
+ok 54 - eight complete dictionaries include identical keys and placeholder sets
+  ---
+  duration_ms: 0.776
+  type: 'test'
+  ...
+# Subtest: all static translation bindings resolve and local scripts exist
+ok 55 - all static translation bindings resolve and local scripts exist
+  ---
+  duration_ms: 1.0988
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 143.8367

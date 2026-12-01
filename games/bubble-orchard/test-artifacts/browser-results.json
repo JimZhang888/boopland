@@ -1,0 +1,596 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "directFile": true,
+  "staticHttp": true,
+  "results": [
+    {
+      "name": "Direct file launch, menu and level selection",
+      "passed": true
+    },
+    {
+      "name": "Nine portrait, landscape, tablet and desktop viewports have no page overflow",
+      "passed": true,
+      "detail": [
+        "320x568",
+        "360x640",
+        "390x844",
+        "568x320",
+        "844x390",
+        "768x1024",
+        "1024x768",
+        "1280x720",
+        "1920x1080"
+      ]
+    },
+    {
+      "name": "Mid-flight pause freezes animation and resumes the pending shot exactly once",
+      "passed": true
+    },
+    {
+      "name": "Touch drag and release fires one real shot",
+      "passed": true
+    },
+    {
+      "name": "Keyboard pause blocks firing and pause-menu undo restores the previous board",
+      "passed": true
+    },
+    {
+      "name": "Keyboard aiming, swapping, firing, reload and continuation",
+      "passed": true
+    },
+    {
+      "name": "Complete first campaign level through real pointer shots and advance",
+      "passed": true
+    },
+    {
+      "name": "All eight titles, menu text and return-link language propagation",
+      "passed": true
+    },
+    {
+      "name": "Endless mode starts from its real menu",
+      "passed": true
+    },
+    {
+      "name": "Supported danger-line fixture loses and can be rescued by undo",
+      "passed": true
+    },
+    {
+      "name": "Corrupt saved data opens a playable fresh orchard",
+      "passed": true
+    },
+    {
+      "name": "Storage-denied browser still starts and shoots",
+      "passed": true
+    },
+    {
+      "name": "Static HTTP launch, local assets, firing and language-preserving lobby link",
+      "passed": true
+    },
+    {
+      "name": "No browser script or resource errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "w": 320,
+      "h": 568,
+      "sw": 320,
+      "sh": 568,
+      "board": {
+        "x": 26.09375,
+        "y": 91.296875,
+        "w": 267.796875,
+        "h": 401.703125
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 7,
+          "y": 7.140625,
+          "w": 58.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 19,
+          "y": 498,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 68,
+          "y": 498,
+          "w": 48,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 121,
+          "y": 498,
+          "w": 82,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 208,
+          "y": 498,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 257,
+          "y": 498,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 360,
+      "h": 640,
+      "sw": 360,
+      "sh": 640,
+      "board": {
+        "x": 22.09375,
+        "y": 91.296875,
+        "w": 315.796875,
+        "h": 473.703125
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 7,
+          "y": 7.140625,
+          "w": 58.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 39,
+          "y": 570,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 88,
+          "y": 570,
+          "w": 48,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 141,
+          "y": 570,
+          "w": 82,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 228,
+          "y": 570,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 277,
+          "y": 570,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "sw": 390,
+      "sh": 844,
+      "board": {
+        "x": 7,
+        "y": 148.140625,
+        "w": 376,
+        "h": 564
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 7,
+          "y": 7.140625,
+          "w": 58.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 54,
+          "y": 774,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 103,
+          "y": 774,
+          "w": 48,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 156,
+          "y": 774,
+          "w": 82,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 243,
+          "y": 774,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 292,
+          "y": 774,
+          "w": 44,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 568,
+      "h": 320,
+      "sw": 568,
+      "sh": 320,
+      "board": {
+        "x": 194.703125,
+        "y": 8,
+        "w": 202.65625,
+        "h": 304
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 8,
+          "y": 8,
+          "w": 160.59375,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 423.484375,
+          "y": 164,
+          "w": 64.25,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 423.484375,
+          "y": 60,
+          "w": 136.515625,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 423.484375,
+          "y": 112,
+          "w": 136.515625,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 495.734375,
+          "y": 164,
+          "w": 64.265625,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 423.484375,
+          "y": 216,
+          "w": 136.515625,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "sw": 844,
+      "sh": 390,
+      "board": {
+        "x": 315.546875,
+        "y": 8,
+        "w": 249.328125,
+        "h": 374
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 8,
+          "y": 8,
+          "w": 242.984375,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 629.453125,
+          "y": 199,
+          "w": 99.265625,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 629.453125,
+          "y": 95,
+          "w": 206.546875,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 629.453125,
+          "y": 147,
+          "w": 206.546875,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 736.71875,
+          "y": 199,
+          "w": 99.28125,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 629.453125,
+          "y": 251,
+          "w": 206.546875,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "sw": 768,
+      "sh": 1024,
+      "board": {
+        "x": 104.328125,
+        "y": 106.6875,
+        "w": 559.34375,
+        "h": 839.015625
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 10,
+          "y": 12.34375,
+          "w": 66.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 215,
+          "y": 951.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 267,
+          "y": 951.703125,
+          "w": 62,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 337,
+          "y": 951.703125,
+          "w": 110,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 455,
+          "y": 951.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 507,
+          "y": 951.703125,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "sw": 1024,
+      "sh": 768,
+      "board": {
+        "x": 317.65625,
+        "y": 106.6875,
+        "w": 388.671875,
+        "h": 583.015625
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 10,
+          "y": 12.34375,
+          "w": 66.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 343,
+          "y": 695.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 395,
+          "y": 695.703125,
+          "w": 62,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 465,
+          "y": 695.703125,
+          "w": 110,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 583,
+          "y": 695.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 635,
+          "y": 695.703125,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "sw": 1280,
+      "sh": 720,
+      "board": {
+        "x": 461.65625,
+        "y": 106.6875,
+        "w": 356.671875,
+        "h": 535.015625
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 90,
+          "y": 12.34375,
+          "w": 66.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 471,
+          "y": 647.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 523,
+          "y": 647.703125,
+          "w": 62,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 593,
+          "y": 647.703125,
+          "w": 110,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 711,
+          "y": 647.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 763,
+          "y": 647.703125,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "sw": 1920,
+      "sh": 1080,
+      "board": {
+        "x": 661.65625,
+        "y": 106.6875,
+        "w": 596.671875,
+        "h": 895.015625
+      },
+      "controls": [
+        {
+          "text": "返回大厅",
+          "x": 410,
+          "y": 12.34375,
+          "w": 66.53125,
+          "h": 44
+        },
+        {
+          "text": "↶",
+          "x": 791,
+          "y": 1007.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "换泡",
+          "x": 843,
+          "y": 1007.703125,
+          "w": 62,
+          "h": 44
+        },
+        {
+          "text": "发射",
+          "x": 913,
+          "y": 1007.703125,
+          "w": 110,
+          "h": 44
+        },
+        {
+          "text": "↷",
+          "x": 1031,
+          "y": 1007.703125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "text": "Ⅱ",
+          "x": 1083,
+          "y": 1007.703125,
+          "w": 46,
+          "h": 44
+        }
+      ],
+      "untranslated": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "reviewedAt": "2026-12-01T14:30:44.560Z",
+  "reviewer": "Codex independent visual inspection",
+  "status": "complete",
+  "uniqueCovers": 10,
+  "dimensions": "660 x 400; aspect ratio 1.65",
+  "contactSheet": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\contact-sheet.png",
+  "scope": "Only ten assigned games/**/cover.svg files; authoring, render and review artifacts are kept in this directory.",
+  "rows": [
+    {
+      "slug": "pencil-kakuro",
+      "sha256": "0cc4854c94a1173ecaf646b07a62c70eafa1966de738077b362e9da5d54227f6",
+      "visualReview": "passed",
+      "note": "Reviewed at native size: paper, cup, pencil and eraser remain inside the frame. Clues are sums from a valid no-repeat solution; unused clue directions are blank."
+    },
+    {
+      "slug": "pencil-bridges",
+      "sha256": "5c13413a2c6790ab241f440d7445a99497ea64d4b3841da12fab142d79006756",
+      "visualReview": "passed",
+      "note": "Reviewed contact sheet: all six islands and bridges are readable, connection counts agree with bridge multiplicities; compass and boat retain margins."
+    },
+    {
+      "slug": "akari-lanterns",
+      "sha256": "f3698a6bbf384d42e544d7b5bf537fcc70730c479aeb483e28da96f473b4827b",
+      "visualReview": "passed",
+      "note": "Reviewed at native size: lamp, window panel, plant and spare bulb remain distinct. Existing bulbs do not conflict; illumination stops at dark cells; clues have a complete solution witness."
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "sha256": "ff42b078161c7c57c532df8f9c410c981aea729d6e0585d54dca43f67e077b85",
+      "visualReview": "passed",
+      "note": "Reviewed at native size: full triangular ruler, notebook, pencil and eraser are visible; every inequality agrees with the recorded Latin-square solution."
+    },
+    {
+      "slug": "skyscraper-garden",
+      "sha256": "4aeab1b61967c11e97f91f4933d44bc6a55d01fdf963d37dcd4eb0cbeb4c7052",
+      "visualReview": "passed",
+      "note": "Reviewed contact sheet: sixteen varied-height towers, windows, trees, garden paving and clue plaques remain readable; safe margins around the entire garden slab."
+    },
+    {
+      "slug": "tent-camp",
+      "sha256": "43de356ab339783f9ac4f184cd3ffd3e8772dd0a5fffb11adc5e0983cd895851",
+      "visualReview": "passed",
+      "note": "Reviewed at native size: trees were repositioned to leave complete silhouettes inside the image. Both tents, ropes, lantern and bedroll are distinct; only background landscape intentionally bleeds to the edges."
+    },
+    {
+      "slug": "pocket-traffic",
+      "sha256": "579068a6711bdeff15a1bb23f7b04f802b9bcaad77aa8532f484f48ed5afc61f",
+      "visualReview": "passed",
+      "note": "Reviewed contact sheet: seven vehicles occupy separate spaces; the red target car, right exit lane and parking sign are clear; tray and foreground props retain margins."
+    },
+    {
+      "slug": "rolling-block",
+      "sha256": "67e296bc48efcd8e49ae819b77916b53c36ea1191edfd80151a40cec0f8d9a0a",
+      "visualReview": "passed",
+      "note": "Reviewed contact sheet: upright two-unit block, platform edges, target hole and turn cue are distinct; no focal-object clipping or unintended overlaps."
+    },
+    {
+      "slug": "pipe-workshop",
+      "sha256": "098b2ffefa1cdc1d7eeec95a835fc4bb9d8b8d54bd9a67f6148e2bbd1737ed31",
+      "visualReview": "passed",
+      "note": "Reviewed contact sheet: copper network, valve, reservoir, loose fitting, wrench and blueprint form a coherent workbench scene; all focal objects remain within the image."
+    },
+    {
+      "slug": "domino-tiling",
+      "sha256": "2de20b67f0e7c4ea5e09668f2ece7b02ac3a9dfcd27819e0b8778e73205a42a5",
+      "visualReview": "passed",
+      "note": "Reviewed contact sheet: wooden box pieces, numbered puzzle sheet, loose dominoes and pencil are distinct with deliberate depth overlap and clear margins."
+    }
+  ]
+}

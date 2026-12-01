@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "pencil-bridges",
+  "tests": {
+    "command": "node --test tests/*.test.cjs",
+    "passed": 57,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

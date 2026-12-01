@@ -1,0 +1,27 @@
+{
+  "chess": {
+    "positions": 1445,
+    "moveListsCompared": 1445,
+    "legalMovesCompared": 45622,
+    "transitions": 1444,
+    "perftPositions": 7
+  },
+  "xiangqi": {
+    "perftDepth3": 79666,
+    "cannonScreenCases": 24,
+    "mirrorPositions": 150
+  },
+  "backgammon": {
+    "turnSetsCompared": 984,
+    "sequencesCompared": 8904
+  },
+  "freecell": {
+    "singleCardSearches": 40,
+    "searchStates": 319
+  },
+  "mahjong": {
+    "deals": 24,
+    "removedPairs": 1728,
+    "accessChecks": 248832
+  }
+}

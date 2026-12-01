@@ -1,0 +1,38 @@
+{
+  "title": "楼影花园",
+  "description": "沿四面线索种下高楼，在 24 座光影花园里解开摩天楼数谜。",
+  "category": "益智",
+  "path": "./games/skyscraper-garden/index.html",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Skyscraper Garden",
+      "description": "Follow the skyline clues and grow towers through 24 Skyscrapers puzzles."
+    },
+    "ja": {
+      "title": "ビル影の庭",
+      "description": "四方の手がかりからビルを並べ、24 の光と影の庭を完成させよう。"
+    },
+    "ko": {
+      "title": "빌딩 그림자 정원",
+      "description": "사방의 단서에 맞춰 빌딩을 심고 24개의 스카이스크레이퍼 퍼즐을 완성하세요."
+    },
+    "fr": {
+      "title": "Jardin des tours",
+      "description": "Suivez les indices des quatre côtés et cultivez 24 jardins de gratte-ciel."
+    },
+    "de": {
+      "title": "Turmgarten",
+      "description": "Folge den Randhinweisen und gestalte 24 Gärten voller Wolkenkratzer-Rätsel."
+    },
+    "es": {
+      "title": "Jardín de torres",
+      "description": "Sigue las pistas de los bordes y cultiva 24 jardines de puzles de rascacielos."
+    },
+    "pt-BR": {
+      "title": "Jardim de torres",
+      "description": "Siga as pistas das bordas e cultive 24 jardins de quebra-cabeças de arranha-céus."
+    }
+  },
+  "cover": "./games/skyscraper-garden/cover.svg"
+}

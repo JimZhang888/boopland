@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="mancala">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="mancala.title">Kalah · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+      <h1 data-i18n="mancala.name">Kalah</h1>
+      <button id="help" class="icon-button" data-i18n-label="mancala.help">?</button>
+      <button id="menu" class="icon-button" data-i18n-label="mancala.menu">☰</button>
+    </header>
+    <section class="score-strip" data-i18n-label="mancala.matchDetails">
+      <div class="round-mark"><span id="round-label"></span><small id="difficulty-label"></small></div>
+      <div class="match-points"><span data-i18n="mancala.you">You</span><strong id="points-you">0</strong><span class="points-caption" data-i18n="mancala.pointsLabel">points</span><strong id="points-ai">0</strong><span data-i18n="mancala.computer">Computer</span></div>
+    </section>
+    <section class="play-area">
+      <div class="turn-note"><span id="turn-dot" aria-hidden="true"></span><strong id="turn-status" role="status" aria-live="polite"></strong><span id="move-counter"></span></div>
+      <div class="board-stage">
+        <div class="board" id="board" role="group" data-i18n-label="mancala.boardLabel">
+          <div class="store computer-store" id="store-13"><span data-i18n="mancala.computer">Computer</span><strong id="count-13">0</strong><div class="seed-bed" aria-hidden="true"></div></div>
+          <div class="row-caption computer-caption"><span data-i18n="mancala.computer">Computer</span><span class="horizontal-arrow" aria-hidden="true"> ←</span><span class="vertical-arrow" aria-hidden="true"> ↑</span></div>
+          <div class="pits computer-pits" id="computer-pits"></div>
+          <div class="center-line" aria-hidden="true"><span>✧</span></div>
+          <div class="pits human-pits" id="human-pits"></div>
+          <div class="row-caption human-caption"><span data-i18n="mancala.you">You</span><span class="horizontal-arrow" aria-hidden="true"> →</span><span class="vertical-arrow" aria-hidden="true"> ↓</span></div>
+          <div class="store human-store" id="store-6"><span data-i18n="mancala.you">You</span><strong id="count-6">0</strong><div class="seed-bed" aria-hidden="true"></div></div>
+        </div>
+      </div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+    </section>
+    <footer class="controls">
+      <button id="undo" data-i18n="mancala.undo">Undo</button>
+      <button id="hint" data-i18n="mancala.hint">Hint</button>
+      <button id="result" class="primary" hidden data-i18n="mancala.result">Results</button>
+      <p id="save-status" aria-live="polite"></p>
+    </footer>
+  </main>
+
+  <dialog id="menu-dialog" aria-labelledby="menu-title">
+    <div class="dialog-head"><h2 id="menu-title" data-i18n="mancala.name">Kalah</h2><button class="icon-button close-dialog" data-i18n-label="mancala.close">×</button></div>
+    <div class="dialog-scroll">
+    <p class="eyebrow" data-i18n="mancala.kicker">A little garden of strategy</p>
+    <p data-i18n="mancala.intro">Sow one seed at a time. Plan repeat turns and captures to grow your store.</p>
+    <div class="settings">
+      <label><span data-i18n="mancala.modeLabel">Format</span><select id="mode"><option value="series" data-i18n="mancala.modeSeries">Three-round match</option><option value="single" data-i18n="mancala.modeSingle">Single round</option></select></label>
+      <label><span data-i18n="mancala.difficulty">Computer</span><select id="level"><option value="easy" data-i18n="mancala.easy">Learner</option><option value="normal" data-i18n="mancala.normal">Gardener</option><option value="hard" data-i18n="mancala.hard">Expert</option></select></label>
+    </div>
+    <p class="small-note" id="level-hint"></p>
+    <p class="small-note" data-i18n="mancala.formatHint">Three rounds, alternating first move. Win: 2 points; draw: 1 each. Plan about 15–30 minutes; play at your own pace.</p>
+    <p class="save-note" id="menu-save"></p>
+    </div>
+    <div class="dialog-actions"><button id="resume" class="primary" data-i18n="mancala.resume">Continue</button><button id="start" data-i18n="mancala.start">Start</button></div>
+    <div class="dialog-actions secondary-actions"><button id="restart-round" data-i18n="mancala.restartRound">Restart round</button><button id="menu-help" data-i18n="mancala.help">How to play</button><a href="../../games.html" data-i18n="common.back">Back to the lobby</a></div>
+  </dialog>
+
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-head"><h2 id="help-title" data-i18n="mancala.rulesTitle">Sow, capture, collect</h2><button class="icon-button close-dialog" data-i18n-label="mancala.close">×</button></div>
+    <div class="dialog-scroll">
+    <ol class="rules"><li data-i18n="mancala.rule1"></li><li data-i18n="mancala.rule2"></li><li data-i18n="mancala.rule3"></li><li data-i18n="mancala.rule4"></li><li data-i18n="mancala.rule5"></li></ol>
+    <div class="rule-sketch" aria-hidden="true">○ → ○ → ○ → ▯ <span>+1</span></div>
+    <p data-i18n="mancala.keysHelp"></p><p class="small-note" data-i18n="mancala.undoHelp"></p><p class="small-note" data-i18n="mancala.pointsRule"></p>
+    </div>
+    <div class="dialog-actions"><button class="primary close-dialog" data-i18n="mancala.close">Close</button><a href="../../games.html" data-i18n="common.back">Back to the lobby</a></div>
+  </dialog>
+
+  <dialog id="result-dialog" aria-labelledby="result-title">
+    <div class="dialog-head"><h2 id="result-title"></h2><button class="icon-button close-dialog" data-i18n-label="mancala.close">×</button></div>
+    <div class="dialog-scroll">
+    <div class="result-score"><span data-i18n="mancala.you">You</span><strong id="result-score"></strong><span data-i18n="mancala.computer">Computer</span></div>
+    <p id="result-caption"></p><div class="round-results" id="round-results"></div><p id="series-verdict"></p>
+    <p class="small-note" data-i18n="mancala.pointsRule"></p>
+    </div>
+    <div class="dialog-actions"><button id="next" class="primary"></button><button id="result-undo" data-i18n="mancala.undo">Undo</button></div>
+    <div class="dialog-actions"><button class="close-dialog" data-i18n="mancala.viewBoard">View board</button><a href="../../games.html" data-i18n="common.back">Back to the lobby</a></div>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-head"><h2 id="confirm-title"></h2></div><p id="confirm-message"></p>
+    <div class="dialog-actions"><button id="cancel" data-i18n="mancala.cancel">Cancel</button><button id="confirm" class="primary" data-i18n="mancala.confirm">Confirm</button></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="locales.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

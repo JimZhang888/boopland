@@ -1835,6 +1835,1176 @@ window.GAME_LIST = [
       "pt-BR": { title: "Agência Postal Nº 99", description: "Leia seis cartas da vila, marque os caminhos com carimbos de direção e de lugares e complete seu álbum." }
     }
   },
+  {
+    "title": "纸间接龙",
+    "description": "将红黑纸牌归入同花基础堆，翻一张或三张，写完三页接龙手记。",
+    "path": "./games/klondike/index.html",
+    "cover": "./games/klondike/cover.svg",
+    "category": "棋牌",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Paper Klondike",
+        "description": "Alternate red and black, build each suit from ace to king, and fill a three-page solitaire notebook."
+      },
+      "ja": {
+        "title": "紙のソリティア",
+        "description": "赤と黒を交互に並べ、同じマークをAからKへ。3ページのソリティアノートを完成させよう。"
+      },
+      "ko": {
+        "title": "종이 솔리테어",
+        "description": "빨강과 검정을 번갈아 놓고 같은 무늬를 A부터 K까지 모아 세 쪽 수첩을 완성하세요."
+      },
+      "fr": {
+        "title": "Solitaire de papier",
+        "description": "Alternez rouge et noir, rangez chaque couleur de l’as au roi et complétez trois pages de solitaire."
+      },
+      "de": {
+        "title": "Papier-Solitär",
+        "description": "Wechsle Rot und Schwarz ab, sammle jede Kartenfarbe vom Ass bis zum König und fülle drei Notizbuchseiten."
+      },
+      "es": {
+        "title": "Solitario de papel",
+        "description": "Alterna rojo y negro, reúne cada palo del as al rey y completa tres páginas de solitario."
+      },
+      "pt-BR": {
+        "title": "Paciência de papel",
+        "description": "Alterne vermelho e preto, reúna cada naipe do ás ao rei e complete três páginas de paciência."
+      }
+    },
+    "order": 100
+  },
+  {
+    "title": "空当接龙",
+    "description": "借四个空当理顺明牌，在三局纸上挑战中完成接龙。支持种子、提示、撤销与续玩。",
+    "path": "./games/freecell/index.html",
+    "cover": "./games/freecell/cover.svg",
+    "category": "棋牌",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "FreeCell",
+        "description": "Untangle face-up cards with four free cells. Three deals, seeded challenges, hints, undo and saved progress."
+      },
+      "ja": {
+        "title": "フリーセル",
+        "description": "4つの空きセルを使って札を整理。3局のノート、配札番号、ヒント、操作の取り消しと続きからのプレイに対応。"
+      },
+      "ko": {
+        "title": "프리셀",
+        "description": "네 개의 빈 셀로 카드를 정리하세요. 3판 도전, 시드, 힌트, 되돌리기와 이어하기를 제공합니다."
+      },
+      "fr": {
+        "title": "FreeCell",
+        "description": "Rangez les cartes avec quatre cellules libres. Trois parties, numéros de distribution, indices, annulation et sauvegarde."
+      },
+      "de": {
+        "title": "FreeCell",
+        "description": "Ordne offene Karten mit vier freien Zellen. Drei Partien, Spielnummern, Tipps, Zurücknehmen und gespeicherter Fortschritt."
+      },
+      "es": {
+        "title": "Carta blanca",
+        "description": "Ordena las cartas con cuatro celdas libres. Tres partidas, semillas, pistas, deshacer y progreso guardado."
+      },
+      "pt-BR": {
+        "title": "FreeCell",
+        "description": "Organize as cartas com quatro células livres. Três partidas, sementes, dicas, desfazer e progresso salvo."
+      }
+    },
+    "order": 101
+  },
+  {
+    "title": "叠牌寻对",
+    "description": "从层层纸牌间寻找自由的对子，走过三套144张布局，慢慢解开叠放的时光。",
+    "path": "./games/mahjong-solitaire/index.html",
+    "cover": "./games/mahjong-solitaire/cover.svg",
+    "category": "棋牌",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Paper Tile Pairs",
+        "description": "Find free pairs in a layered paper stack. Three full 144-tile layouts, with hints, undo and saved progress."
+      },
+      "ja": {
+        "title": "重ね牌あわせ",
+        "description": "重なる紙の牌から取れる組を探そう。各144枚の三つの配置を、ヒント・手戻し・続きからの再開で楽しめます。"
+      },
+      "ko": {
+        "title": "겹겹이 짝 찾기",
+        "description": "겹친 종이 패에서 열린 짝을 찾으세요. 각 144장인 세 가지 배치와 힌트, 되돌리기, 이어하기를 제공합니다."
+      },
+      "fr": {
+        "title": "Paires de papier",
+        "description": "Trouvez les paires libres dans une pile de papier. Trois plateaux de 144 tuiles, avec indices, annulation et sauvegarde."
+      },
+      "de": {
+        "title": "Papierpaare",
+        "description": "Finde freie Paare im Papierstapel. Drei Muster mit je 144 Steinen, Tipps, Rückgängig-Funktion und gespeichertem Fortschritt."
+      },
+      "es": {
+        "title": "Parejas de papel",
+        "description": "Encuentra parejas libres entre capas de papel. Tres diseños de 144 fichas, con pistas, deshacer y progreso guardado."
+      },
+      "pt-BR": {
+        "title": "Pares de papel",
+        "description": "Encontre pares livres entre camadas de papel. Três formatos de 144 peças, com dicas, desfazer e progresso salvo."
+      }
+    },
+    "order": 102
+  },
+  {
+    "title": "纸上象棋",
+    "description": "在纸纹棋盘上与电脑过招，练习残局，完成三局挑战。",
+    "path": "./games/xiangqi/index.html",
+    "cover": "./games/xiangqi/cover.svg",
+    "category": "棋牌",
+    "color": "#e4dcc5",
+    "locales": {
+      "en": {
+        "title": "Paper Xiangqi",
+        "description": "Challenge the computer on a paper board, solve endgames and play a three-game match."
+      },
+      "ja": {
+        "title": "紙のシャンチー",
+        "description": "紙の盤でコンピューターと対局。残局を練習し、3局チャレンジに挑もう。"
+      },
+      "ko": {
+        "title": "종이 샹치",
+        "description": "종이판에서 컴퓨터와 대국하고, 끝내기를 연습하며 3판 도전에 나서세요."
+      },
+      "fr": {
+        "title": "Xiangqi sur papier",
+        "description": "Affrontez l’ordinateur sur un plateau de papier, pratiquez les finales et relevez le défi en trois parties."
+      },
+      "de": {
+        "title": "Papier-Xiangqi",
+        "description": "Spiele auf Papier gegen den Computer, übe Endspiele und meistere drei Partien."
+      },
+      "es": {
+        "title": "Xiangqi de papel",
+        "description": "Juega contra la computadora en un tablero de papel, practica finales y supera tres partidas."
+      },
+      "pt-BR": {
+        "title": "Xiangqi de papel",
+        "description": "Enfrente o computador num tabuleiro de papel, pratique finais e complete três partidas."
+      }
+    },
+    "order": 103
+  },
+  {
+    "title": "纸上国际象棋",
+    "description": "在手绘棋盘上与电脑对弈，轮换黑白完成三局棋会；两档难度，可悔棋与续玩。",
+    "path": "./games/chess/index.html",
+    "cover": "./games/chess/cover.svg",
+    "category": "棋牌",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Paper Chess",
+        "description": "Play a three-game match against the computer on a hand-drawn board, with two levels, undo and autosave."
+      },
+      "ja": {
+        "title": "紙のチェス",
+        "description": "手描きの盤でコンピューターと3局対戦。白黒交代、2段階の強さ、待ったと自動保存に対応。"
+      },
+      "ko": {
+        "title": "종이 체스",
+        "description": "손그림 보드에서 컴퓨터와 색을 바꾸며 세 판을 즐기세요. 두 가지 난도, 무르기와 자동 저장을 지원합니다."
+      },
+      "fr": {
+        "title": "Échecs sur papier",
+        "description": "Trois parties contre l’ordinateur sur un échiquier dessiné, avec deux niveaux, annulation et sauvegarde automatique."
+      },
+      "de": {
+        "title": "Papierschach",
+        "description": "Drei Partien gegen den Computer auf einem gezeichneten Brett, mit zwei Stärken, Rücknahme und automatischem Speichern."
+      },
+      "es": {
+        "title": "Ajedrez de papel",
+        "description": "Juega tres partidas contra el ordenador en un tablero dibujado, con dos niveles, deshacer y guardado automático."
+      },
+      "pt-BR": {
+        "title": "Xadrez de papel",
+        "description": "Jogue três partidas contra o computador em um tabuleiro desenhado, com dois níveis, desfazer e salvamento automático."
+      }
+    },
+    "order": 104
+  },
+  {
+    "title": "纸上西洋跳棋",
+    "description": "在铅笔棋盘上挑战三档 AI：强制跳吃、底线升王，用三局手记记下每一次进步。",
+    "category": "棋牌",
+    "path": "./games/checkers/index.html",
+    "cover": "./games/checkers/cover.svg",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Paper Checkers",
+        "description": "Challenge three AI levels on a penciled board. Compulsory jumps, crowning and a three-game notebook to chart your progress."
+      },
+      "ja": {
+        "title": "紙のチェッカー",
+        "description": "鉛筆描きの盤で 3 段階の AI に挑戦。必須の連続取りとキング昇格を楽しみ、3 局の手帳で成長を記録。"
+      },
+      "ko": {
+        "title": "종이 체커",
+        "description": "연필 체커판에서 세 단계 AI에 도전하세요. 의무 잡기와 킹 승격을 익히고 세 판 수첩에 성장을 기록해요."
+      },
+      "fr": {
+        "title": "Dames sur papier",
+        "description": "Défiez trois niveaux d’IA aux dames anglaises sur un damier crayonné : prises obligatoires, promotion et carnet de trois parties."
+      },
+      "de": {
+        "title": "Dame auf Papier",
+        "description": "Englische Dame gegen drei KI-Stufen auf einem gezeichneten Brett: Schlagpflicht, Umwandlung und drei Partien im Heft."
+      },
+      "es": {
+        "title": "Damas de papel",
+        "description": "Desafía tres niveles de IA a las damas inglesas: capturas obligatorias, coronación y tres partidas en un cuaderno dibujado a lápiz."
+      },
+      "pt-BR": {
+        "title": "Damas de papel",
+        "description": "Enfrente três níveis de IA nas damas inglesas: capturas obrigatórias, coroação e três partidas num caderno desenhado a lápis."
+      }
+    },
+    "order": 105
+  },
+  {
+    "title": "纸间双陆棋",
+    "description": "掷骰、打吃、回家与收子，在纸上和铅笔对手展开五分赛。",
+    "path": "./games/backgammon/index.html",
+    "cover": "./games/backgammon/cover.svg",
+    "category": "棋牌",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Paper Backgammon",
+        "description": "Roll, hit, race home and bear off against Pencil in a match to five."
+      },
+      "ja": {
+        "title": "紙のバックギャモン",
+        "description": "サイコロを振り、ヒットし、駒をホームへ。えんぴつと5点先取の対局。"
+      },
+      "ko": {
+        "title": "종이 백개먼",
+        "description": "주사위를 굴려 잡고, 홈으로 돌아와 말을 반출하세요. 연필과 5점 매치를 즐겨요."
+      },
+      "fr": {
+        "title": "Backgammon de papier",
+        "description": "Lancez les dés, frappez et sortez vos pions face à Crayon, dans un match en cinq points."
+      },
+      "de": {
+        "title": "Papier-Backgammon",
+        "description": "Würfeln, schlagen, heimziehen und auswürfeln: Spiele gegen Bleistift bis fünf Punkte."
+      },
+      "es": {
+        "title": "Backgammon de papel",
+        "description": "Tira, captura, vuelve a casa y saca tus fichas contra Lápiz en un encuentro a cinco puntos."
+      },
+      "pt-BR": {
+        "title": "Gamão de papel",
+        "description": "Lance, capture, volte para casa e retire as peças contra Lápis em uma disputa até cinco."
+      }
+    },
+    "order": 106
+  },
+  {
+    "title": "播种棋",
+    "description": "沿纸上小坑播下种子，巧用连走与捕获，挑战三档电脑和三局收获赛。",
+    "path": "./games/mancala/index.html",
+    "cover": "./games/mancala/cover.svg",
+    "category": "棋牌",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Kalah",
+        "description": "Sow seeds around a paper board, plan captures and extra turns, and challenge three computer levels in a three-round match."
+      },
+      "ja": {
+        "title": "種まき棋",
+        "description": "紙の盤に種をまき、捕獲と連続手を工夫。3段階の相手と3局マッチに挑戦。"
+      },
+      "ko": {
+        "title": "씨앗 심기",
+        "description": "종이 보드에 씨앗을 뿌리고 잡기와 추가 차례를 계획해 보세요. 세 가지 난이도와 3판 대결에 도전해요."
+      },
+      "fr": {
+        "title": "Kalah",
+        "description": "Semez sur un plateau de papier, combinez captures et tours supplémentaires, et affrontez trois niveaux en trois manches."
+      },
+      "de": {
+        "title": "Kalah",
+        "description": "Säe auf einem Papierbrett, plane Fang- und Zusatzzüge und spiele drei Runden gegen drei Computerstärken."
+      },
+      "es": {
+        "title": "Kalah",
+        "description": "Siembra en un tablero de papel, combina capturas y turnos extra y desafía tres niveles del ordenador en tres rondas."
+      },
+      "pt-BR": {
+        "title": "Kalah",
+        "description": "Semeie num tabuleiro de papel, combine capturas e turnos extras e desafie três níveis do computador em três rodadas."
+      }
+    },
+    "order": 107
+  },
+  {
+    "title": "铅笔数和",
+    "description": "用 1–9 接通横纵数和，翻开 24 页铅笔题册，慢慢解出交叉的线索。",
+    "path": "./games/pencil-kakuro/index.html",
+    "cover": "./games/pencil-kakuro/cover.svg",
+    "category": "益智",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Pencil Kakuro",
+        "description": "Connect crossing sums with 1–9 and work through 24 quiet pages of pencil puzzles."
+      },
+      "ja": {
+        "title": "えんぴつカックロ",
+        "description": "1–9で縦横の合計をつなぐ、24ページのえんぴつ問題帳。交差する手がかりをゆっくり解こう。"
+      },
+      "ko": {
+        "title": "연필 카쿠로",
+        "description": "1–9로 가로세로 합을 맞추고, 24쪽 연필 문제집에서 교차하는 단서를 풀어 보세요."
+      },
+      "fr": {
+        "title": "Kakuro au crayon",
+        "description": "Reliez les sommes croisées avec les chiffres de 1 à 9 dans un carnet de 24 grilles au crayon."
+      },
+      "de": {
+        "title": "Bleistift-Kakuro",
+        "description": "Verbinde kreuzende Summen mit den Zahlen 1–9 und löse 24 ruhige Seiten voller Bleistifträtsel."
+      },
+      "es": {
+        "title": "Kakuro a lápiz",
+        "description": "Une sumas cruzadas con números del 1 al 9 en un tranquilo cuaderno de 24 puzles a lápiz."
+      },
+      "pt-BR": {
+        "title": "Kakuro a lápis",
+        "description": "Ligue somas cruzadas com números de 1 a 9 num tranquilo caderno com 24 desafios a lápis."
+      }
+    },
+    "order": 108
+  },
+  {
+    "title": "小岛连桥",
+    "description": "数清岛上的数字，画出不交叉的单桥与双桥，让二十四片群岛相连。",
+    "path": "./games/pencil-bridges/index.html",
+    "cover": "./games/pencil-bridges/cover.svg",
+    "category": "益智",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Island Bridges",
+        "description": "Follow the island numbers, draw single and double bridges without crossings, and connect 24 archipelagos."
+      },
+      "ja": {
+        "title": "小島の橋",
+        "description": "島の数字に合わせて1本・2本の橋をかけ、交差させずに24の群島をつなごう。"
+      },
+      "ko": {
+        "title": "작은 섬 다리",
+        "description": "섬의 숫자에 맞춰 다리를 하나 또는 두 개 놓고, 교차 없이 24개의 군도를 연결하세요."
+      },
+      "fr": {
+        "title": "Ponts des îles",
+        "description": "Suivez les chiffres, tracez des ponts simples ou doubles sans croisement et reliez 24 archipels."
+      },
+      "de": {
+        "title": "Inselbrücken",
+        "description": "Folge den Inselzahlen, zeichne einfache und doppelte Brücken ohne Kreuzungen und verbinde 24 Inselgruppen."
+      },
+      "es": {
+        "title": "Puentes de islas",
+        "description": "Sigue los números, dibuja puentes simples y dobles sin cruces y conecta 24 archipiélagos."
+      },
+      "pt-BR": {
+        "title": "Pontes das ilhas",
+        "description": "Siga os números, desenhe pontes simples e duplas sem cruzamentos e conecte 24 arquipélagos."
+      }
+    },
+    "order": 109
+  },
+  {
+    "title": "灯影方格",
+    "description": "把纸灯放进方格，照亮每一片夜色。24 道原创灯光谜题，慢慢推敲，随时续玩。",
+    "path": "./games/akari-lanterns/index.html",
+    "cover": "./games/akari-lanterns/cover.svg",
+    "category": "益智",
+    "color": "#eee1b8",
+    "locales": {
+      "en": {
+        "title": "Lantern Squares",
+        "description": "Place paper lanterns and light every square. Explore 24 original light puzzles, with notes, hints and saved progress."
+      },
+      "ja": {
+        "title": "灯りのマス目",
+        "description": "紙の灯りを置いて、すべての白マスを照らそう。全24問のオリジナルパズル。メモとヒントを使って、いつでも続きから。"
+      },
+      "ko": {
+        "title": "등불 격자",
+        "description": "종이 등불을 놓아 모든 흰 칸을 밝혀요. 24개의 창작 퍼즐을 메모와 힌트로 풀고, 언제든 이어 하세요."
+      },
+      "fr": {
+        "title": "Cases lumineuses",
+        "description": "Posez des lanternes de papier pour éclairer chaque case. 24 grilles originales, avec notes, indices et sauvegarde."
+      },
+      "de": {
+        "title": "Laternenraster",
+        "description": "Setze Papierlaternen und erhelle jedes Feld. 24 eigene Lichträtsel mit Notizen, Tipps und gespeichertem Fortschritt."
+      },
+      "es": {
+        "title": "Cuadrícula de faroles",
+        "description": "Coloca faroles de papel e ilumina cada casilla. 24 puzles originales con notas, pistas y progreso guardado."
+      },
+      "pt-BR": {
+        "title": "Grade de lanternas",
+        "description": "Coloque lanternas de papel e ilumine cada casa. 24 desafios originais com notas, dicas e progresso salvo."
+      }
+    },
+    "order": 110
+  },
+  {
+    "title": "不等号谜题",
+    "description": "填好每行每列，顺着不等号找出唯一答案。四册纸上手记，24 道渐进谜题。",
+    "path": "./games/pencil-futoshiki/index.html",
+    "cover": "./games/pencil-futoshiki/cover.svg",
+    "category": "益智",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Futoshiki",
+        "description": "Fill every row and column while following the inequalities. Four paper notebooks, 24 progressive puzzles."
+      },
+      "ja": {
+        "title": "不等号パズル",
+        "description": "行と列に数字を入れ、不等号から唯一の答えを見つけよう。4冊のノートに24問のパズル。"
+      },
+      "ko": {
+        "title": "부등호 퍼즐",
+        "description": "행과 열을 채우고 부등호를 따라 유일한 답을 찾으세요. 네 권의 종이 노트에 담긴 24개 퍼즐."
+      },
+      "fr": {
+        "title": "Futoshiki",
+        "description": "Remplissez chaque ligne et colonne en respectant les inégalités. Quatre carnets de papier, 24 défis progressifs."
+      },
+      "de": {
+        "title": "Futoshiki",
+        "description": "Fülle jede Zeile und Spalte und beachte die Ungleichungen. Vier Papierhefte mit 24 zunehmend kniffligen Rätseln."
+      },
+      "es": {
+        "title": "Futoshiki",
+        "description": "Completa filas y columnas siguiendo las desigualdades. Cuatro cuadernos de papel y 24 retos progresivos."
+      },
+      "pt-BR": {
+        "title": "Futoshiki",
+        "description": "Preencha linhas e colunas respeitando as desigualdades. Quatro cadernos de papel com 24 desafios progressivos."
+      }
+    },
+    "order": 111
+  },
+  {
+    "title": "楼影花园",
+    "description": "沿四面线索种下高楼，在 24 座光影花园里解开摩天楼数谜。",
+    "category": "益智",
+    "path": "./games/skyscraper-garden/index.html",
+    "cover": "./games/skyscraper-garden/cover.svg",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Skyscraper Garden",
+        "description": "Follow the skyline clues and grow towers through 24 Skyscrapers puzzles."
+      },
+      "ja": {
+        "title": "ビル影の庭",
+        "description": "四方の手がかりからビルを並べ、24 の光と影の庭を完成させよう。"
+      },
+      "ko": {
+        "title": "빌딩 그림자 정원",
+        "description": "사방의 단서에 맞춰 빌딩을 심고 24개의 스카이스크레이퍼 퍼즐을 완성하세요."
+      },
+      "fr": {
+        "title": "Jardin des tours",
+        "description": "Suivez les indices des quatre côtés et cultivez 24 jardins de gratte-ciel."
+      },
+      "de": {
+        "title": "Turmgarten",
+        "description": "Folge den Randhinweisen und gestalte 24 Gärten voller Wolkenkratzer-Rätsel."
+      },
+      "es": {
+        "title": "Jardín de torres",
+        "description": "Sigue las pistas de los bordes y cultiva 24 jardines de puzles de rascacielos."
+      },
+      "pt-BR": {
+        "title": "Jardim de torres",
+        "description": "Siga as pistas das bordas e cultive 24 jardins de quebra-cabeças de arranha-céus."
+      }
+    },
+    "order": 112
+  },
+  {
+    "title": "林间帐篷",
+    "description": "一棵树，一顶帐篷。用行列线索走过 24 片林地，享受安静的逻辑露营。",
+    "path": "./games/tent-camp/index.html",
+    "cover": "./games/tent-camp/cover.svg",
+    "category": "益智",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Woodland Tents",
+        "description": "One tree, one tent. Follow row and column clues through 24 clearings of quiet logic."
+      },
+      "ja": {
+        "title": "森のテント",
+        "description": "木にひとつ、テントをひとつ。行と列のヒントを頼りに、24 の広場で静かな論理パズルを。"
+      },
+      "ko": {
+        "title": "숲속 텐트",
+        "description": "나무 하나에 텐트 하나. 행과 열의 단서로 24개 공터를 완성하는 고요한 논리 퍼즐."
+      },
+      "fr": {
+        "title": "Tentes en forêt",
+        "description": "Un arbre, une tente. Suivez les indices des lignes et colonnes dans 24 clairières paisibles."
+      },
+      "de": {
+        "title": "Waldzelte",
+        "description": "Ein Baum, ein Zelt. Löse mit Reihen- und Spaltenhinweisen 24 ruhige Waldlichtungen."
+      },
+      "es": {
+        "title": "Tiendas del bosque",
+        "description": "Un árbol, una tienda. Sigue las pistas de filas y columnas por 24 claros de lógica tranquila."
+      },
+      "pt-BR": {
+        "title": "Barracas na floresta",
+        "description": "Uma árvore, uma barraca. Siga as pistas de linhas e colunas por 24 clareiras de lógica tranquila."
+      }
+    },
+    "order": 113
+  },
+  {
+    "title": "口袋停车场",
+    "description": "沿车身方向挪动车辆，解开 30 个停车场，给目标小车让出一条路。",
+    "category": "解谜",
+    "path": "./games/pocket-traffic/index.html",
+    "cover": "./games/pocket-traffic/cover.svg",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Pocket Traffic",
+        "description": "Slide cars along their lanes and clear a path to the exit in 30 parking puzzles."
+      },
+      "ja": {
+        "title": "ポケット駐車場",
+        "description": "車を前後に動かして出口までの道を開こう。30の駐車場パズルに挑戦。"
+      },
+      "ko": {
+        "title": "포켓 주차장",
+        "description": "차량을 길이 방향으로 움직여 출구를 열어 보세요. 30개의 주차 퍼즐이 기다려요."
+      },
+      "fr": {
+        "title": "Parking de poche",
+        "description": "Faites glisser les voitures pour dégager la sortie dans 30 petits parkings à résoudre."
+      },
+      "de": {
+        "title": "Taschenparkplatz",
+        "description": "Verschiebe die Autos in ihrer Fahrtrichtung und mache in 30 Parkrätseln den Weg frei."
+      },
+      "es": {
+        "title": "Aparcamiento de bolsillo",
+        "description": "Desliza los coches en su dirección y despeja la salida en 30 rompecabezas de aparcamiento."
+      },
+      "pt-BR": {
+        "title": "Estacionamento de bolso",
+        "description": "Deslize os carros no sentido do comprimento e libere a saída em 30 quebra-cabeças."
+      }
+    },
+    "order": 114
+  },
+  {
+    "title": "翻滚石块",
+    "description": "翻过纸上石桥，躺着过薄板，按下开关，在24道空间谜题中直立落穴。",
+    "path": "./games/rolling-block/index.html",
+    "cover": "./games/rolling-block/cover.svg",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Rolling Block",
+        "description": "Roll across paper bridges, lie flat on fragile tiles, and stand in the goal through 24 spatial puzzles."
+      },
+      "ja": {
+        "title": "ころがる石",
+        "description": "紙の上の石橋を転がり、薄い床やスイッチを越えて丸穴へ。24の空間パズル。"
+      },
+      "ko": {
+        "title": "구르는 돌",
+        "description": "종이 위 돌다리와 얇은 바닥, 스위치를 지나 구멍에 똑바로 서는 24개의 공간 퍼즐."
+      },
+      "fr": {
+        "title": "Bloc en balade",
+        "description": "Roulez sur des ponts de papier, franchissez les cases fragiles et entrez debout dans le trou : 24 casse-têtes."
+      },
+      "de": {
+        "title": "Rollender Stein",
+        "description": "Rolle über Papierbrücken und dünne Felder, schalte Wege frei und lande aufrecht im Ziel. 24 Raumrätsel."
+      },
+      "es": {
+        "title": "Bloque rodante",
+        "description": "Cruza puentes de papel y casillas frágiles, activa interruptores y entra de pie en el agujero: 24 puzles."
+      },
+      "pt-BR": {
+        "title": "Bloco rolante",
+        "description": "Role por pontes de papel e pisos frágeis, acione interruptores e entre em pé no buraco em 24 desafios."
+      }
+    },
+    "order": 115
+  },
+  {
+    "title": "管线工坊",
+    "description": "旋转纸上管件，接通中心与每个终端；五种尺寸、三十张图纸等你修通。",
+    "path": "./games/pipe-workshop/index.html",
+    "cover": "./games/pipe-workshop/cover.svg",
+    "category": "益智",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Pipe Workshop",
+        "description": "Turn paper pipes to connect every terminal to the source. Solve thirty blueprints across five board sizes."
+      },
+      "ja": {
+        "title": "パイプ工房",
+        "description": "紙の上のパイプを回して、水源とすべての端末をつなごう。5サイズ、30枚の図面に挑戦。"
+      },
+      "ko": {
+        "title": "파이프 공방",
+        "description": "종이 위 파이프를 돌려 수원과 모든 말단을 연결하세요. 다섯 크기의 도면 30개에 도전하세요."
+      },
+      "fr": {
+        "title": "Atelier de tuyaux",
+        "description": "Tournez les tuyaux dessinés pour relier chaque extrémité à la source. Trente plans, cinq tailles de grille."
+      },
+      "de": {
+        "title": "Rohrwerkstatt",
+        "description": "Drehe gezeichnete Rohre und verbinde alle Endpunkte mit der Quelle. Dreißig Baupläne in fünf Größen."
+      },
+      "es": {
+        "title": "Taller de tuberías",
+        "description": "Gira las tuberías de papel para unir cada terminal a la fuente. Treinta planos en cinco tamaños."
+      },
+      "pt-BR": {
+        "title": "Oficina de Canos",
+        "description": "Gire os canos de papel para ligar cada terminal à fonte. Trinta plantas em cinco tamanhos de tabuleiro."
+      }
+    },
+    "order": 116
+  },
+  {
+    "title": "多米诺数阵",
+    "description": "把数字矩阵圈成骨牌，每种点数组合恰好一次。24 个唯一解关卡，写满一册铅笔推理。",
+    "path": "./games/domino-tiling/index.html",
+    "cover": "./games/domino-tiling/cover.svg",
+    "category": "益智",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Domino Notebook",
+        "description": "Divide a number grid into dominoes, using every combination exactly once. Explore 24 uniquely solvable pencil puzzles."
+      },
+      "ja": {
+        "title": "ドミノ数のノート",
+        "description": "数字のマスをドミノに分け、すべての組み合わせを一度ずつ使おう。答えが一つに決まる24問の鉛筆パズル。"
+      },
+      "ko": {
+        "title": "도미노 숫자 노트",
+        "description": "숫자 격자를 도미노로 나누고 각 조합을 한 번씩 사용하세요. 정답이 하나인 24개의 연필 퍼즐을 즐겨 보세요."
+      },
+      "fr": {
+        "title": "Carnet de dominos",
+        "description": "Partagez la grille en dominos et utilisez chaque combinaison une seule fois. Découvrez 24 énigmes au crayon à solution unique."
+      },
+      "de": {
+        "title": "Domino-Zahlenfeld",
+        "description": "Teile das Zahlenfeld in Dominos und nutze jede Kombination genau einmal. Entdecke 24 Bleistifträtsel mit eindeutiger Lösung."
+      },
+      "es": {
+        "title": "Cuaderno de dominós",
+        "description": "Divide la cuadrícula en dominós y usa cada combinación una sola vez. Explora 24 puzles a lápiz con solución única."
+      },
+      "pt-BR": {
+        "title": "Caderno de dominós",
+        "description": "Divida a grade em dominós e use cada combinação uma única vez. Explore 24 desafios a lápis com solução única."
+      }
+    },
+    "order": 117
+  },
+  {
+    "title": "纸上 2048",
+    "description": "滑动纸片合成 2048，继续挑战 4096 与 8192，支持撤销和自动续局。",
+    "path": "./games/paper-2048/index.html",
+    "category": "益智",
+    "color": "#dce5d8",
+    "cover": "./games/paper-2048/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper 2048",
+        "description": "Slide paper tiles to reach 2048, then aim for 4096 and 8192. Includes undo and saved games."
+      },
+      "ja": {
+        "title": "紙の上の2048",
+        "description": "紙のタイルを滑らせて2048へ。4096、8192にも挑戦。一手戻す機能と自動保存付き。"
+      },
+      "ko": {
+        "title": "종이 위의 2048",
+        "description": "종이 타일을 밀어 2048을 만들고 4096, 8192에 도전하세요. 되돌리기와 자동 저장을 지원합니다."
+      },
+      "fr": {
+        "title": "2048 sur papier",
+        "description": "Glissez les tuiles jusqu’à 2048, puis visez 4096 et 8192. Annulation et sauvegarde incluses."
+      },
+      "de": {
+        "title": "Papier-2048",
+        "description": "Schiebe Papierkacheln bis 2048 und weiter zu 4096 und 8192. Mit Rücknahme und gespeichertem Spielstand."
+      },
+      "es": {
+        "title": "2048 en papel",
+        "description": "Desliza fichas hasta 2048 y sigue hacia 4096 y 8192. Incluye deshacer y guardado automático."
+      },
+      "pt-BR": {
+        "title": "2048 no papel",
+        "description": "Deslize peças até 2048 e continue rumo a 4096 e 8192. Com desfazer e salvamento automático."
+      }
+    },
+    "order": 118
+  },
+  {
+    "title": "铅笔打砖块",
+    "description": "移动铅笔挡板接住小球，收集多球与加长道具，挑战 24 页逐渐加难的砖阵。",
+    "path": "./games/brick-breaker/index.html",
+    "cover": "./games/brick-breaker/cover.svg",
+    "category": "动作",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Pencil Breaker",
+        "description": "Catch the ball with a pencil paddle, collect multiball and wide-paddle bonuses, and clear 24 increasingly tricky pages."
+      },
+      "ja": {
+        "title": "えんぴつブロック崩し",
+        "description": "えんぴつのパドルでボールを受け止め、拡大やマルチボールを集めて、全24ページのブロックを崩そう。"
+      },
+      "ko": {
+        "title": "연필 벽돌깨기",
+        "description": "연필 패들로 공을 받고 멀티볼과 긴 패들 아이템을 모아, 점점 어려워지는 24페이지에 도전하세요."
+      },
+      "fr": {
+        "title": "Casse-briques au crayon",
+        "description": "Rattrapez la balle avec un crayon, attrapez les bonus de raquette et de balles, et terminez 24 pages de plus en plus difficiles."
+      },
+      "de": {
+        "title": "Bleistift-Breaker",
+        "description": "Fange den Ball mit dem Bleistift, sammle breite Schläger und zusätzliche Bälle und schaffe 24 immer kniffligere Seiten."
+      },
+      "es": {
+        "title": "Rompebloques a lápiz",
+        "description": "Atrapa la pelota con un lápiz, recoge bonos de pala y varias pelotas y supera 24 páginas cada vez más difíciles."
+      },
+      "pt-BR": {
+        "title": "Quebra-blocos a lápis",
+        "description": "Rebata com um lápis, pegue bônus de raquete e várias bolas e vença 24 páginas cada vez mais difíceis."
+      }
+    },
+    "order": 119
+  },
+  {
+    "title": "豆豆迷宫",
+    "description": "穿过铅笔迷宫，收集豆子、反追涂鸦，走完十二页冒险。",
+    "path": "./games/maze-muncher/index.html",
+    "cover": "./games/maze-muncher/cover.svg",
+    "category": "动作",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Bean Maze",
+        "description": "Gather beans, turn the chase on doodle rivals, and explore twelve pages of pencil mazes."
+      },
+      "ja": {
+        "title": "おまめ迷路",
+        "description": "えんぴつの迷路で豆を集め、落書きに反撃。全12ページの冒険へ。"
+      },
+      "ko": {
+        "title": "콩콩 미로",
+        "description": "연필 미로에서 콩을 모으고 낙서 친구에게 반격하며 열두 페이지의 모험을 떠나요."
+      },
+      "fr": {
+        "title": "Le labyrinthe des haricots",
+        "description": "Récoltez les haricots, poursuivez les gribouillis et explorez douze pages de labyrinthes au crayon."
+      },
+      "de": {
+        "title": "Bohnenlabyrinth",
+        "description": "Sammle Bohnen, drehe die Jagd auf Kritzelfiguren um und erkunde zwölf Seiten voller Bleistiftlabyrinthe."
+      },
+      "es": {
+        "title": "Laberinto de frijoles",
+        "description": "Recoge frijoles, persigue a los garabatos y explora doce páginas de laberintos a lápiz."
+      },
+      "pt-BR": {
+        "title": "Labirinto de Feijões",
+        "description": "Recolha feijões, vire o jogo contra os rabiscos e explore doze páginas de labirintos a lápis."
+      }
+    },
+    "order": 120
+  },
+  {
+    "title": "星屑巡航",
+    "description": "驾驶惯性飞船穿越纸上星海，击碎分裂陨石、躲避飞碟，完成十二波战役或挑战无尽巡航。",
+    "path": "./games/asteroid-patrol/index.html",
+    "cover": "./games/asteroid-patrol/cover.svg",
+    "category": "动作",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Stardust Patrol",
+        "description": "Pilot an inertial ship through a paper galaxy. Split asteroids, evade saucers, and clear a twelve-wave campaign or patrol endlessly."
+      },
+      "ja": {
+        "title": "星くずパトロール",
+        "description": "慣性で動く宇宙船で紙の銀河へ。分裂する小惑星を砕き、円盤を避け、全12ウェーブの旅やエンドレス巡航に挑戦。"
+      },
+      "ko": {
+        "title": "별가루 순찰",
+        "description": "관성 우주선으로 종이 은하를 항해하세요. 갈라지는 소행성과 비행접시를 상대하며 12웨이브 캠페인이나 무한 순찰에 도전하세요."
+      },
+      "fr": {
+        "title": "Patrouille stellaire",
+        "description": "Pilotez un vaisseau à inertie dans une galaxie de papier. Brisez les astéroïdes, évitez les soucoupes et parcourez douze vagues ou un mode sans fin."
+      },
+      "de": {
+        "title": "Sternenstaub-Patrouille",
+        "description": "Steuere dein träges Schiff durch eine Papiergalaxie. Zerteile Asteroiden, weiche Ufos aus und meistere zwölf Wellen oder fliege endlos weiter."
+      },
+      "es": {
+        "title": "Patrulla estelar",
+        "description": "Pilota una nave con inercia por una galaxia de papel. Divide asteroides, esquiva platillos y supera doce oleadas o patrulla sin fin."
+      },
+      "pt-BR": {
+        "title": "Patrulha estelar",
+        "description": "Pilote uma nave com inércia por uma galáxia de papel. Quebre asteroides, desvie dos discos voadores e vença doze ondas ou patrulhe sem fim."
+      }
+    },
+    "order": 121
+  },
+  {
+    "title": "梯间寻宝",
+    "description": "攀梯渡杆，挖洞绕开守卫，在二十座纸上遗迹中收齐宝物、登上出口。",
+    "path": "./games/ladder-rescue/index.html",
+    "cover": "./games/ladder-rescue/cover.svg",
+    "category": "动作",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Ladder & Loot",
+        "description": "Climb, cross bars and dig past guards. Gather every treasure and reach the exit in twenty paper ruins."
+      },
+      "ja": {
+        "title": "はしごの宝さがし",
+        "description": "はしごと横棒を渡り、穴で番人をかわそう。二十の紙の遺跡で宝を集めて出口へ。"
+      },
+      "ko": {
+        "title": "사다리 보물찾기",
+        "description": "사다리와 가로봉을 건너고 함정으로 경비병을 피하세요. 스무 곳의 종이 유적에서 보물을 모아 출구로 향해요."
+      },
+      "fr": {
+        "title": "Échelles et trésors",
+        "description": "Grimpez, traversez les barres et piégez les gardes. Rassemblez les trésors de vingt ruines de papier pour atteindre la sortie."
+      },
+      "de": {
+        "title": "Leitern & Schätze",
+        "description": "Klettere, überquere Stangen und grabe Fallen für Wächter. Sammle alle Schätze in zwanzig Papierruinen und erreiche den Ausgang."
+      },
+      "es": {
+        "title": "Escaleras y tesoros",
+        "description": "Sube, cruza barras y cava trampas para esquivar guardias. Recoge todos los tesoros de veinte ruinas de papel y llega a la salida."
+      },
+      "pt-BR": {
+        "title": "Escadas e tesouros",
+        "description": "Suba, atravesse barras e cave armadilhas para evitar guardas. Reúna os tesouros de vinte ruínas de papel e alcance a saída."
+      }
+    },
+    "order": 122
+  },
+  {
+    "title": "圈地小画家",
+    "description": "绕开游走墨团，画线圈出纸上花园。挑战十二页渐进画册，随时暂停续画。",
+    "path": "./games/ink-territory/index.html",
+    "cover": "./games/ink-territory/cover.svg",
+    "category": "动作",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Little Land Painter",
+        "description": "Draw around roaming ink blots to claim a paper garden. Twelve progressive pages, with pause and resume."
+      },
+      "ja": {
+        "title": "小さな陣取り画家",
+        "description": "動くインクをよけて線を閉じ、紙の庭に色を塗ろう。全12ページ、いつでも中断と再開。"
+      },
+      "ko": {
+        "title": "꼬마 땅따먹기 화가",
+        "description": "움직이는 잉크를 피해 선을 닫고 종이 정원을 색칠하세요. 12페이지에 도전하고 언제든 이어 할 수 있어요."
+      },
+      "fr": {
+        "title": "Petit peintre de territoires",
+        "description": "Contournez les taches d’encre pour colorier un jardin de papier. Douze pages progressives, avec pause et reprise."
+      },
+      "de": {
+        "title": "Kleiner Flächenmaler",
+        "description": "Ziehe Linien um wandernde Tintenkleckse und male einen Papiergarten aus. Zwölf Seiten, jederzeit pausierbar."
+      },
+      "es": {
+        "title": "Pequeño pintor de territorios",
+        "description": "Rodea las manchas de tinta y conquista un jardín de papel. Doce páginas progresivas para pausar y continuar."
+      },
+      "pt-BR": {
+        "title": "Pequeno pintor de territórios",
+        "description": "Contorne manchas de tinta e pinte um jardim de papel. Doze páginas progressivas para pausar e continuar."
+      }
+    },
+    "order": 123
+  },
+  {
+    "title": "泡泡果园",
+    "description": "瞄准、反弹、三连采收，让悬空果泡成串落下。漫游四季 24 关，或挑战无尽果园。",
+    "path": "./games/bubble-orchard/index.html",
+    "cover": "./games/bubble-orchard/cover.svg",
+    "category": "休闲",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Bubble Orchard",
+        "description": "Aim, bounce and match three to harvest falling fruit. Explore 24 seasonal levels or an endless orchard."
+      },
+      "ja": {
+        "title": "バブル果樹園",
+        "description": "狙って反射、同色を三つつなげて房ごと収穫。四季の全24面とエンドレス果樹園を楽しもう。"
+      },
+      "ko": {
+        "title": "방울 과수원",
+        "description": "조준하고 반사해 같은 색 셋을 연결하고 과일을 떨어뜨리세요. 사계절 24단계와 끝없는 과수원이 기다립니다."
+      },
+      "fr": {
+        "title": "Le verger à bulles",
+        "description": "Visez, faites rebondir et reliez trois fruits pour récolter les grappes. Découvrez 24 niveaux saisonniers ou le verger infini."
+      },
+      "de": {
+        "title": "Blasenobstgarten",
+        "description": "Ziele, nutze Abpraller und verbinde drei Früchte für die Ernte. Spiele 24 Jahreszeiten-Level oder den Endlosgarten."
+      },
+      "es": {
+        "title": "Huerto de burbujas",
+        "description": "Apunta, rebota y une tres frutas para cosechar racimos. Recorre 24 niveles de las estaciones o el huerto infinito."
+      },
+      "pt-BR": {
+        "title": "Pomar de bolhas",
+        "description": "Mire, use ricochetes e junte três frutas para colher cachos. Explore 24 níveis das estações ou o pomar infinito."
+      }
+    },
+    "order": 124
+  },
+  {
+    "title": "纸城地牢",
+    "description": "提灯深入十五层纸城，在预告攻击间闪避，用装备、药剂与营火战胜折纸之王。",
+    "path": "./games/dungeon-expedition/index.html",
+    "cover": "./games/dungeon-expedition/cover.svg",
+    "category": "策略",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Paper City Dungeon",
+        "description": "Explore fifteen paper floors, read enemy attacks, and use gear, potions and campfires to defeat the Origami King."
+      },
+      "ja": {
+        "title": "紙の街の迷宮",
+        "description": "十五階の紙の街を探索。攻撃の予告を読み、装備と薬と焚き火で折り紙の王に挑もう。"
+      },
+      "ko": {
+        "title": "종이 도시 던전",
+        "description": "15층 종이 도시를 탐험하고 공격 예고를 읽어 장비, 물약, 모닥불로 종이접기 왕을 물리치세요."
+      },
+      "fr": {
+        "title": "Le Donjon de papier",
+        "description": "Explorez quinze étages, anticipez les attaques et utilisez armes, potions et feux de camp pour vaincre le Roi Origami."
+      },
+      "de": {
+        "title": "Papierstadt-Verlies",
+        "description": "Erkunde fünfzehn Papierebenen, erkenne Angriffe und besiege den Origami-König mit Ausrüstung, Tränken und Lagerfeuern."
+      },
+      "es": {
+        "title": "Mazmorra de papel",
+        "description": "Explora quince pisos, anticipa ataques y usa equipo, pociones y hogueras para vencer al Rey Origami."
+      },
+      "pt-BR": {
+        "title": "Masmorra de papel",
+        "description": "Explore quinze andares, antecipe ataques e use equipamentos, poções e fogueiras para derrotar o Rei Origami."
+      }
+    },
+    "order": 125
+  },
+  {
+    "title": "商队远行",
+    "description": "穿行六城低买高卖，规划商路、交付订单，把一辆小车经营成远行商队。",
+    "path": "./games/caravan-trader/index.html",
+    "cover": "./games/caravan-trader/cover.svg",
+    "category": "策略",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Caravan Trader",
+        "description": "Trade between six cities, plan routes and fulfill orders as your small wagon grows into a thriving caravan."
+      },
+      "ja": {
+        "title": "隊商の旅路",
+        "description": "六つの都市で売買し、街道を選び、依頼を届けて、小さな荷車を立派な隊商に育てよう。"
+      },
+      "ko": {
+        "title": "대상단의 여정",
+        "description": "여섯 도시를 오가며 교역로를 계획하고 주문을 납품해 작은 수레를 번영하는 상단으로 키우세요."
+      },
+      "fr": {
+        "title": "La route des caravanes",
+        "description": "Commercez entre six cités, planifiez vos routes et livrez des commandes pour faire prospérer votre caravane."
+      },
+      "de": {
+        "title": "Karawanenhandel",
+        "description": "Handle zwischen sechs Städten, plane Routen und erfülle Aufträge, bis aus einem kleinen Wagen eine erfolgreiche Karawane wird."
+      },
+      "es": {
+        "title": "La ruta de las caravanas",
+        "description": "Comercia entre seis ciudades, planea rutas y entrega encargos para convertir tu pequeño carro en una próspera caravana."
+      },
+      "pt-BR": {
+        "title": "A rota das caravanas",
+        "description": "Negocie entre seis cidades, planeje rotas e entregue encomendas para transformar sua carroça em uma caravana próspera."
+      }
+    },
+    "order": 126
+  },
+  {
+    "title": "袖珍文明",
+    "description": "在纸上岛屿探索、建城与研发，80 回合竞逐星图或五城联盟。",
+    "path": "./games/pocket-civilization/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/pocket-civilization/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Pocket Civilization",
+        "description": "Explore, settle and research on a paper island. Complete a Star Atlas or a five-city union in 80 turns."
+      },
+      "ja": {
+        "title": "ポケット文明",
+        "description": "紙の島を探索し、都市と技術を育てよう。80ターン以内に星図計画か五都市連盟を完成。"
+      },
+      "ko": {
+        "title": "주머니 문명",
+        "description": "종이 섬에서 탐험하고 도시와 기술을 키우세요. 80턴 안에 별 지도나 5개 도시 연합을 완성하세요."
+      },
+      "fr": {
+        "title": "Civilisation de poche",
+        "description": "Explorez une île de papier, fondez des villes et visez l’Atlas stellaire ou une union de cinq villes en 80 tours."
+      },
+      "de": {
+        "title": "Taschenzivilisation",
+        "description": "Erkunde eine Papierinsel, gründe Städte und vollende in 80 Zügen einen Sternenatlas oder einen Fünfstädtebund."
+      },
+      "es": {
+        "title": "Civilización de bolsillo",
+        "description": "Explora una isla de papel, funda ciudades y logra un Atlas estelar o una unión de cinco ciudades en 80 turnos."
+      },
+      "pt-BR": {
+        "title": "Civilização de bolso",
+        "description": "Explore uma ilha de papel, funde cidades e conclua um Atlas estelar ou uma união de cinco cidades em 80 turnos."
+      }
+    },
+    "order": 127
+  },
+  {
+    "title": "方格战记",
+    "description": "在纸上指挥步兵、装甲与炮兵，巧用地形、补给和占点，征服十二场回合制战役。",
+    "path": "./games/siege-tactics/index.html",
+    "cover": "./games/siege-tactics/cover.svg",
+    "category": "策略",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Gridfield Tactics",
+        "description": "Command infantry, armor and artillery across twelve paper battlefields. Master terrain, supplies and outposts in turn-based combat."
+      },
+      "ja": {
+        "title": "方眼の戦記",
+        "description": "歩兵・装甲・砲兵を指揮し、地形と補給、拠点占領を活用して十二の紙上戦役に挑もう。"
+      },
+      "ko": {
+        "title": "격자 전기",
+        "description": "보병, 기갑, 포병을 지휘하세요. 지형과 보급, 거점 점령을 활용하는 열두 번의 종이 위 턴제 전투입니다."
+      },
+      "fr": {
+        "title": "Tactiques quadrillées",
+        "description": "Commandez infanterie, blindés et artillerie dans douze batailles sur papier. Maîtrisez terrain, ravitaillement et avant-postes au tour par tour."
+      },
+      "de": {
+        "title": "Karofeld-Taktik",
+        "description": "Führe Infanterie, Panzer und Artillerie durch zwölf Papier-Schlachtfelder. Nutze Gelände, Versorgung und Außenposten im Rundenkampf."
+      },
+      "es": {
+        "title": "Tácticas de cuadrícula",
+        "description": "Dirige infantería, blindados y artillería en doce batallas de papel. Domina el terreno, los suministros y los puestos por turnos."
+      },
+      "pt-BR": {
+        "title": "Táticas no Quadriculado",
+        "description": "Comande infantaria, blindados e artilharia em doze batalhas de papel. Domine terreno, suprimentos e postos no combate por turnos."
+      }
+    },
+    "order": 128
+  },
+  {
+    "title": "角隅拼棋",
+    "description": "让拼板在角隅相遇：用 21 块棋子与三档铅笔 AI 争夺方格，写完三局策略手记。",
+    "path": "./games/corner-polyomino/index.html",
+    "cover": "./games/corner-polyomino/cover.svg",
+    "category": "策略",
+    "color": "#dce5d8",
+    "locales": {
+      "en": {
+        "title": "Corner Polyomino",
+        "description": "Connect 21 pieces at their corners, challenge three AI levels, and fill a three-round strategy notebook."
+      },
+      "ja": {
+        "title": "すみつなぎ",
+        "description": "21 個のピースを角でつなぎ、3 段階の鉛筆 AI と対戦。3 局の戦略手帳を埋めよう。"
+      },
+      "ko": {
+        "title": "모서리 조각판",
+        "description": "21개 조각의 모서리를 이어 세 단계 연필 AI와 겨루고, 세 판의 전략 기록을 완성하세요."
+      },
+      "fr": {
+        "title": "Polyominos en coin",
+        "description": "Reliez 21 pièces par les coins, défiez trois niveaux d’IA et remplissez un carnet de trois manches."
+      },
+      "de": {
+        "title": "Eckenpuzzle",
+        "description": "Verbinde 21 Teile an ihren Ecken, fordere drei KI-Stufen heraus und fülle ein Strategieheft mit drei Runden."
+      },
+      "es": {
+        "title": "Poliminós en esquina",
+        "description": "Une 21 piezas por sus esquinas, desafía tres niveles de IA y completa un cuaderno de tres rondas."
+      },
+      "pt-BR": {
+        "title": "Poliminós de canto",
+        "description": "Conecte 21 peças pelos cantos, enfrente três níveis de IA e complete um caderno de três rodadas."
+      }
+    },
+    "order": 129
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

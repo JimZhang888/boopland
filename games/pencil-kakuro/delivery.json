@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "pencil-kakuro",
+  "tests": {
+    "command": "node --test games/pencil-kakuro/engine.test.cjs",
+    "passed": 46,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

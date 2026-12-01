@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pocketTraffic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="pocketTraffic.pageTitle">口袋停车场 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <h1 data-i18n="pocketTraffic.title">口袋停车场</h1>
+      <nav class="top-actions" data-i18n-label="pocketTraffic.menuLabel">
+        <button id="open-levels" class="icon-button" data-i18n-label="pocketTraffic.levels" data-i18n-title="pocketTraffic.levels"><span aria-hidden="true">▦</span></button>
+        <button id="open-help" class="icon-button" data-i18n-label="pocketTraffic.help" data-i18n-title="pocketTraffic.help"><span aria-hidden="true">?</span></button>
+      </nav>
+    </header>
+    <div class="workspace">
+      <section class="board-section">
+        <div class="stats">
+          <div><span data-i18n="pocketTraffic.level">关卡</span><strong id="level-stat">01 / 30</strong></div>
+          <div><span data-i18n="pocketTraffic.moves">步数</span><strong id="moves">0</strong></div>
+          <div><span data-i18n="pocketTraffic.minimum">最少步</span><strong id="minimum">—</strong></div>
+          <div><span data-i18n="pocketTraffic.best">最佳</span><strong id="best">—</strong></div>
+        </div>
+        <div id="arena" class="arena">
+          <div class="board-wrap" id="board-wrap">
+            <span class="tape tape-one" aria-hidden="true"></span><span class="tape tape-two" aria-hidden="true"></span>
+            <div id="board" class="board" role="group" data-i18n-label="pocketTraffic.boardLabel">
+              <div class="exit-lane" aria-hidden="true"></div>
+              <div id="ghost" class="ghost" hidden aria-hidden="true"></div>
+              <div id="destinations" class="destinations"></div>
+              <div id="vehicles" class="vehicles"></div>
+            </div>
+            <button id="exit" class="exit-button" data-i18n-label="pocketTraffic.exitLabel" data-i18n-title="pocketTraffic.exitLabel" disabled><span aria-hidden="true">⇢</span></button>
+          </div>
+        </div>
+      </section>
+      <aside class="control-panel">
+        <div class="side-note">
+          <p class="eyebrow" id="chapter"></p>
+          <h2 data-i18n="pocketTraffic.tagline">给小车，让一点路。</h2>
+          <svg class="doodle" viewBox="0 0 200 60" aria-hidden="true"><path d="M7 45c25 13 33-29 64-20s-4 29-12 14 42-24 77-19M128 12l12 7-10 8M152 43V22l7-8h22l7 8v21m-35-18 35 1m-29-12 2 12m19-12-1 12M156 43v6h7v-6m17 0v6h6v-6m-34-16 37 1m-32 8 8 1m13 0h7"/></svg>
+          <p id="progress-note"></p>
+        </div>
+        <div class="selection-line"><strong id="selection"></strong><button id="cancel-preview" class="text-button" data-i18n="pocketTraffic.cancelPreview" hidden>取消预览</button></div>
+        <div class="move-controls">
+          <button id="negative" class="direction-button" disabled><span aria-hidden="true">←</span></button>
+          <button id="commit" class="primary" data-i18n="pocketTraffic.slide" disabled>滑动</button>
+          <button id="positive" class="direction-button" disabled><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="actions">
+          <button id="undo" data-i18n="pocketTraffic.undo" disabled>撤销</button>
+          <button id="restart" data-i18n="pocketTraffic.restart">重来</button>
+          <button id="hint" data-i18n="pocketTraffic.hint">提示</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="save-status" class="save-status"></p>
+      </aside>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="pocketTraffic.close"><span aria-hidden="true">×</span></button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+    <footer class="dialog-footer"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="dialog-done" data-i18n="pocketTraffic.continue">继续解题</button></footer>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="levels.js"></script>
+  <script src="persistence.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

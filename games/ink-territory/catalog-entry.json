@@ -1,0 +1,38 @@
+{
+  "title": "圈地小画家",
+  "description": "绕开游走墨团，画线圈出纸上花园。挑战十二页渐进画册，随时暂停续画。",
+  "path": "./games/ink-territory/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Little Land Painter",
+      "description": "Draw around roaming ink blots to claim a paper garden. Twelve progressive pages, with pause and resume."
+    },
+    "ja": {
+      "title": "小さな陣取り画家",
+      "description": "動くインクをよけて線を閉じ、紙の庭に色を塗ろう。全12ページ、いつでも中断と再開。"
+    },
+    "ko": {
+      "title": "꼬마 땅따먹기 화가",
+      "description": "움직이는 잉크를 피해 선을 닫고 종이 정원을 색칠하세요. 12페이지에 도전하고 언제든 이어 할 수 있어요."
+    },
+    "fr": {
+      "title": "Petit peintre de territoires",
+      "description": "Contournez les taches d’encre pour colorier un jardin de papier. Douze pages progressives, avec pause et reprise."
+    },
+    "de": {
+      "title": "Kleiner Flächenmaler",
+      "description": "Ziehe Linien um wandernde Tintenkleckse und male einen Papiergarten aus. Zwölf Seiten, jederzeit pausierbar."
+    },
+    "es": {
+      "title": "Pequeño pintor de territorios",
+      "description": "Rodea las manchas de tinta y conquista un jardín de papel. Doce páginas progresivas para pausar y continuar."
+    },
+    "pt-BR": {
+      "title": "Pequeno pintor de territórios",
+      "description": "Contorne manchas de tinta e pinte um jardim de papel. Doze páginas progressivas para pausar e continuar."
+    }
+  },
+  "cover": "./games/ink-territory/cover.svg"
+}

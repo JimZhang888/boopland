@@ -1,0 +1,7072 @@
+{
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.37",
+    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.31"
+  },
+  "checks": 844,
+  "fullBattle": "won",
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "layouts": [
+    {
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 225,
+          "y": 489,
+          "right": 267,
+          "bottom": 533,
+          "width": 42,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 309.21875,
+          "width": 306,
+          "height": 253.21875
+        },
+        {
+          "id": "#board",
+          "x": 43,
+          "y": 96.109375,
+          "right": 277,
+          "bottom": 278.109375,
+          "width": 234,
+          "height": 182
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 317.21875,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 215.78125
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 205.78125,
+          "y": 489,
+          "right": 260.390625,
+          "bottom": 533,
+          "width": 54.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 181,
+          "y": 489,
+          "right": 247,
+          "bottom": 533,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 184.953125,
+          "y": 489,
+          "right": 254.25,
+          "bottom": 533,
+          "width": 69.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 174.328125,
+          "y": 489,
+          "right": 232.609375,
+          "bottom": 533,
+          "width": 58.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "scrollW": 310,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 298,
+          "bottom": 51,
+          "width": 291,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 298,
+          "bottom": 297.328125,
+          "width": 291,
+          "height": 241.328125
+        },
+        {
+          "id": "#board",
+          "x": 44.5,
+          "y": 97.15625,
+          "right": 260.5,
+          "bottom": 265.15625,
+          "width": 216,
+          "height": 168
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 305.328125,
+          "right": 298,
+          "bottom": 533,
+          "width": 291,
+          "height": 227.671875
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 149.5,
+          "bottom": 533,
+          "width": 142.5,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 155.5,
+          "y": 489,
+          "right": 219.046875,
+          "bottom": 533,
+          "width": 63.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 298,
+          "bottom": 561,
+          "width": 291,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 309.21875,
+          "width": 306,
+          "height": 253.21875
+        },
+        {
+          "id": "#board",
+          "x": 43,
+          "y": 96.109375,
+          "right": 277,
+          "bottom": 278.109375,
+          "width": 234,
+          "height": 182
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 317.21875,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 215.78125
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 163,
+          "y": 489,
+          "right": 225.4375,
+          "bottom": 533,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 302.109375,
+          "width": 306,
+          "height": 246.109375
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 96.046875,
+          "right": 272.5,
+          "bottom": 271.046875,
+          "width": 225,
+          "height": 175
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 310.109375,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 222.890625
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 163,
+          "y": 489,
+          "right": 225.4375,
+          "bottom": 533,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 265,
+          "y": 561,
+          "right": 307,
+          "bottom": 605,
+          "width": 42,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 245.78125,
+          "y": 561,
+          "right": 300.390625,
+          "bottom": 605,
+          "width": 54.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 221,
+          "y": 561,
+          "right": 287,
+          "bottom": 605,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 224.953125,
+          "y": 561,
+          "right": 294.25,
+          "bottom": 605,
+          "width": 69.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 214.328125,
+          "y": 561,
+          "right": 272.609375,
+          "bottom": 605,
+          "width": 58.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 360,
+      "height": 640,
+      "scrollW": 350,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 338,
+          "bottom": 51,
+          "width": 331,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 338,
+          "bottom": 381.21875,
+          "width": 331,
+          "height": 325.21875
+        },
+        {
+          "id": "#board",
+          "x": 15,
+          "y": 100.609375,
+          "right": 330,
+          "bottom": 345.609375,
+          "width": 315,
+          "height": 245
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 389.21875,
+          "right": 338,
+          "bottom": 605,
+          "width": 331,
+          "height": 215.78125
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 169.5,
+          "bottom": 605,
+          "width": 162.5,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 183.453125,
+          "y": 561,
+          "right": 247,
+          "bottom": 605,
+          "width": 63.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 338,
+          "bottom": 633,
+          "width": 331,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 199.5625,
+          "y": 561,
+          "right": 262,
+          "bottom": 605,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 360,
+      "height": 640,
+      "scrollW": 360,
+      "scrollH": 640,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 353,
+          "bottom": 51,
+          "width": 346,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 353,
+          "bottom": 386,
+          "width": 346,
+          "height": 330
+        },
+        {
+          "id": "#board",
+          "x": 18,
+          "y": 99.5,
+          "right": 342,
+          "bottom": 351.5,
+          "width": 324,
+          "height": 252
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 394,
+          "right": 353,
+          "bottom": 605,
+          "width": 346,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 561,
+          "right": 177,
+          "bottom": 605,
+          "width": 170,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 199.5625,
+          "y": 561,
+          "right": 262,
+          "bottom": 605,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 610,
+          "right": 353,
+          "bottom": 633,
+          "width": 346,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 54,
+          "width": 370,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 380,
+          "bottom": 585,
+          "width": 370,
+          "height": 524
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 190,
+          "right": 370.5,
+          "bottom": 463,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 593,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 292,
+          "y": 760,
+          "right": 334,
+          "bottom": 804,
+          "width": 42,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 58,
+          "width": 370,
+          "height": 48
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 65,
+          "right": 380,
+          "bottom": 584.8125,
+          "width": 370,
+          "height": 519.8125
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 191.90625,
+          "right": 370.5,
+          "bottom": 464.90625,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 592.8125,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211.1875
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 272.78125,
+          "y": 760,
+          "right": 327.390625,
+          "bottom": 804,
+          "width": 54.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 54,
+          "width": 370,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 380,
+          "bottom": 585,
+          "width": 370,
+          "height": 524
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 190,
+          "right": 370.5,
+          "bottom": 463,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 593,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 248,
+          "y": 760,
+          "right": 314,
+          "bottom": 804,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 54,
+          "width": 370,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 380,
+          "bottom": 584.8125,
+          "width": 370,
+          "height": 523.8125
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 189.90625,
+          "right": 370.5,
+          "bottom": 462.90625,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 592.8125,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211.1875
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 251.953125,
+          "y": 760,
+          "right": 321.25,
+          "bottom": 804,
+          "width": 69.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 58,
+          "width": 370,
+          "height": 48
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 65,
+          "right": 380,
+          "bottom": 584.8125,
+          "width": 370,
+          "height": 519.8125
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 191.90625,
+          "right": 370.5,
+          "bottom": 464.90625,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 592.8125,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211.1875
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 241.328125,
+          "y": 760,
+          "right": 299.609375,
+          "bottom": 804,
+          "width": 58.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 58,
+          "width": 370,
+          "height": 48
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 65,
+          "right": 380,
+          "bottom": 580.03125,
+          "width": 370,
+          "height": 515.03125
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 189.515625,
+          "right": 370.5,
+          "bottom": 462.515625,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 588.03125,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 215.96875
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 225.453125,
+          "y": 760,
+          "right": 289,
+          "bottom": 804,
+          "width": 63.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 82,
+          "width": 370,
+          "height": 72
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 89,
+          "right": 380,
+          "bottom": 584.8125,
+          "width": 370,
+          "height": 495.8125
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 203.90625,
+          "right": 370.5,
+          "bottom": 476.90625,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 592.8125,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211.1875
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 226.5625,
+          "y": 760,
+          "right": 289,
+          "bottom": 804,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 390,
+      "height": 844,
+      "scrollW": 390,
+      "scrollH": 844,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 380,
+          "bottom": 58,
+          "width": 370,
+          "height": 48
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 65,
+          "right": 380,
+          "bottom": 584.8125,
+          "width": 370,
+          "height": 519.8125
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 191.90625,
+          "right": 370.5,
+          "bottom": 464.90625,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 592.8125,
+          "right": 380,
+          "bottom": 804,
+          "width": 370,
+          "height": 211.1875
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 760,
+          "right": 192,
+          "bottom": 804,
+          "width": 182,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 226.5625,
+          "y": 760,
+          "right": 289,
+          "bottom": 804,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 811,
+          "right": 380,
+          "bottom": 834,
+          "width": 370,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 844,
+      "height": 390,
+      "scrollW": 844,
+      "scrollH": 390,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 838,
+          "bottom": 42,
+          "width": 832,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 626,
+          "bottom": 361,
+          "width": 620,
+          "height": 315
+        },
+        {
+          "id": "#board",
+          "x": 140.5,
+          "y": 78,
+          "right": 491.5,
+          "bottom": 351,
+          "width": 351,
+          "height": 273
+        },
+        {
+          "id": ".orders",
+          "x": 634,
+          "y": 46,
+          "right": 838,
+          "bottom": 361,
+          "width": 204,
+          "height": 315
+        },
+        {
+          "id": "#endButton",
+          "x": 634,
+          "y": 323,
+          "right": 734.5,
+          "bottom": 361,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 737.5,
+          "y": 324,
+          "right": 838,
+          "bottom": 360,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 365,
+          "right": 838,
+          "bottom": 384,
+          "width": 832,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 670,
+          "y": 940,
+          "right": 712,
+          "bottom": 984,
+          "width": 42,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 650.78125,
+          "y": 940,
+          "right": 705.390625,
+          "bottom": 984,
+          "width": 54.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 626,
+          "y": 940,
+          "right": 692,
+          "bottom": 984,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 629.953125,
+          "y": 940,
+          "right": 699.25,
+          "bottom": 984,
+          "width": 69.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 619.328125,
+          "y": 940,
+          "right": 677.609375,
+          "bottom": 984,
+          "width": 58.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 603.453125,
+          "y": 940,
+          "right": 667,
+          "bottom": 984,
+          "width": 63.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 604.5625,
+          "y": 940,
+          "right": 667,
+          "bottom": 984,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 10,
+          "y": 10,
+          "right": 758,
+          "bottom": 54,
+          "width": 748,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 10,
+          "y": 61,
+          "right": 758,
+          "bottom": 765,
+          "width": 748,
+          "height": 704
+        },
+        {
+          "id": "#board",
+          "x": 19.5,
+          "y": 133,
+          "right": 748.5,
+          "bottom": 700,
+          "width": 729,
+          "height": 567
+        },
+        {
+          "id": ".orders",
+          "x": 10,
+          "y": 773,
+          "right": 758,
+          "bottom": 984,
+          "width": 748,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 10,
+          "y": 940,
+          "right": 381,
+          "bottom": 984,
+          "width": 371,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 604.5625,
+          "y": 940,
+          "right": 667,
+          "bottom": 984,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 10,
+          "y": 991,
+          "right": 758,
+          "bottom": 1014,
+          "width": 748,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 532.09375,
+          "right": 1012,
+          "bottom": 580.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 592.09375,
+          "right": 782,
+          "bottom": 636.09375,
+          "width": 50,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 532.09375,
+          "right": 1012,
+          "bottom": 580.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 592.09375,
+          "right": 794.609375,
+          "bottom": 636.09375,
+          "width": 62.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 532.09375,
+          "right": 1012,
+          "bottom": 580.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 592.09375,
+          "right": 806,
+          "bottom": 636.09375,
+          "width": 74,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 66,
+          "width": 1000,
+          "height": 54
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 76,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 649
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 145,
+          "right": 700.5,
+          "bottom": 670,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 76,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 649
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 534.09375,
+          "right": 1012,
+          "bottom": 582.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 594.09375,
+          "right": 809.296875,
+          "bottom": 638.09375,
+          "width": 77.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 534.34375,
+          "right": 1012,
+          "bottom": 582.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 594.34375,
+          "right": 798.28125,
+          "bottom": 638.34375,
+          "width": 66.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 534.34375,
+          "right": 1012,
+          "bottom": 582.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 594.34375,
+          "right": 803.546875,
+          "bottom": 638.34375,
+          "width": 71.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 534.34375,
+          "right": 1012,
+          "bottom": 582.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 594.34375,
+          "right": 802.4375,
+          "bottom": 638.34375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1024,
+      "height": 768,
+      "scrollW": 1024,
+      "scrollH": 768,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1012,
+          "bottom": 62,
+          "width": 1000,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 714,
+          "bottom": 725,
+          "width": 702,
+          "height": 653
+        },
+        {
+          "id": "#board",
+          "x": 25.5,
+          "y": 143,
+          "right": 700.5,
+          "bottom": 668,
+          "width": 675,
+          "height": 525
+        },
+        {
+          "id": ".orders",
+          "x": 732,
+          "y": 72,
+          "right": 1012,
+          "bottom": 725,
+          "width": 280,
+          "height": 653
+        },
+        {
+          "id": "#endButton",
+          "x": 732,
+          "y": 534.34375,
+          "right": 1012,
+          "bottom": 582.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 732,
+          "y": 594.34375,
+          "right": 802.4375,
+          "bottom": 638.34375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 735,
+          "right": 1012,
+          "bottom": 758,
+          "width": 1000,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1038,
+          "bottom": 612.09375,
+          "width": 50,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1050.609375,
+          "bottom": 612.09375,
+          "width": 62.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1062,
+          "bottom": 612.09375,
+          "width": 74,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 66,
+          "width": 1256,
+          "height": 54
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 76,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 601
+        },
+        {
+          "id": "#board",
+          "x": 162.5,
+          "y": 128,
+          "right": 819.5,
+          "bottom": 639,
+          "width": 657,
+          "height": 511
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 76,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 601
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 510.09375,
+          "right": 1268,
+          "bottom": 558.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 570.09375,
+          "right": 1065.296875,
+          "bottom": 614.09375,
+          "width": 77.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 510.34375,
+          "right": 1268,
+          "bottom": 558.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 570.34375,
+          "right": 1054.28125,
+          "bottom": 614.34375,
+          "width": 66.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 510.34375,
+          "right": 1268,
+          "bottom": 558.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 570.34375,
+          "right": 1059.546875,
+          "bottom": 614.34375,
+          "width": 71.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 510.34375,
+          "right": 1268,
+          "bottom": 558.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 570.34375,
+          "right": 1058.4375,
+          "bottom": 614.34375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 510.34375,
+          "right": 1268,
+          "bottom": 558.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 570.34375,
+          "right": 1058.4375,
+          "bottom": 614.34375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 688.09375,
+          "right": 1608,
+          "bottom": 736.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 748.09375,
+          "right": 1378,
+          "bottom": 792.09375,
+          "width": 50,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 688.09375,
+          "right": 1608,
+          "bottom": 736.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 748.09375,
+          "right": 1390.609375,
+          "bottom": 792.09375,
+          "width": 62.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 688.09375,
+          "right": 1608,
+          "bottom": 736.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 748.09375,
+          "right": 1402,
+          "bottom": 792.09375,
+          "width": 74,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 66,
+          "width": 1296,
+          "height": 54
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 76,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 961
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 262.5,
+          "right": 1198,
+          "bottom": 864.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 76,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 961
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 690.09375,
+          "right": 1608,
+          "bottom": 738.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 750.09375,
+          "right": 1405.296875,
+          "bottom": 794.09375,
+          "width": 77.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 690.34375,
+          "right": 1608,
+          "bottom": 738.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 750.34375,
+          "right": 1394.28125,
+          "bottom": 794.34375,
+          "width": 66.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 690.34375,
+          "right": 1608,
+          "bottom": 738.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 750.34375,
+          "right": 1399.546875,
+          "bottom": 794.34375,
+          "width": 71.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 690.34375,
+          "right": 1608,
+          "bottom": 738.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 750.34375,
+          "right": 1398.4375,
+          "bottom": 794.34375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "scrollW": 1920,
+      "scrollH": 1080,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 312,
+          "y": 12,
+          "right": 1608,
+          "bottom": 62,
+          "width": 1296,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 312,
+          "y": 72,
+          "right": 1310,
+          "bottom": 1037,
+          "width": 998,
+          "height": 965
+        },
+        {
+          "id": "#board",
+          "x": 424,
+          "y": 260.5,
+          "right": 1198,
+          "bottom": 862.5,
+          "width": 774,
+          "height": 602
+        },
+        {
+          "id": ".orders",
+          "x": 1328,
+          "y": 72,
+          "right": 1608,
+          "bottom": 1037,
+          "width": 280,
+          "height": 965
+        },
+        {
+          "id": "#endButton",
+          "x": 1328,
+          "y": 690.34375,
+          "right": 1608,
+          "bottom": 738.34375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 1328,
+          "y": 750.34375,
+          "right": 1398.4375,
+          "bottom": 794.34375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 312,
+          "y": 1047,
+          "right": 1608,
+          "bottom": 1070,
+          "width": 1296,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    }
+  ],
+  "finalLayouts": [
+    {
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 225,
+          "y": 489,
+          "right": 267,
+          "bottom": 533,
+          "width": 42,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 301,
+          "width": 306,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 95.5,
+          "right": 272.5,
+          "bottom": 270.5,
+          "width": 225,
+          "height": 175
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 309,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 224
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 205.78125,
+          "y": 489,
+          "right": 260.390625,
+          "bottom": 533,
+          "width": 54.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 181,
+          "y": 489,
+          "right": 247,
+          "bottom": 533,
+          "width": 66,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 184.953125,
+          "y": 489,
+          "right": 254.25,
+          "bottom": 533,
+          "width": 69.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 314,
+          "width": 306,
+          "height": 258
+        },
+        {
+          "id": "#board",
+          "x": 38.5,
+          "y": 95,
+          "right": 281.5,
+          "bottom": 284,
+          "width": 243,
+          "height": 189
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 322,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 211
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 174.328125,
+          "y": 489,
+          "right": 232.609375,
+          "bottom": 533,
+          "width": 58.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "scrollW": 310,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 298,
+          "bottom": 51,
+          "width": 291,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 298,
+          "bottom": 296.21875,
+          "width": 291,
+          "height": 240.21875
+        },
+        {
+          "id": "#board",
+          "x": 44.5,
+          "y": 96.609375,
+          "right": 260.5,
+          "bottom": 264.609375,
+          "width": 216,
+          "height": 168
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 304.21875,
+          "right": 298,
+          "bottom": 533,
+          "width": 291,
+          "height": 228.78125
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 149.5,
+          "bottom": 533,
+          "width": 142.5,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 155.5,
+          "y": 489,
+          "right": 219.046875,
+          "bottom": 533,
+          "width": 63.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 298,
+          "bottom": 561,
+          "width": 291,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 296.21875,
+          "width": 306,
+          "height": 240.21875
+        },
+        {
+          "id": "#board",
+          "x": 52,
+          "y": 96.609375,
+          "right": 268,
+          "bottom": 264.609375,
+          "width": 216,
+          "height": 168
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 304.21875,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 228.78125
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 163,
+          "y": 489,
+          "right": 225.4375,
+          "bottom": 533,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 7,
+          "y": 7,
+          "right": 313,
+          "bottom": 51,
+          "width": 306,
+          "height": 44
+        },
+        {
+          "id": ".battlefield",
+          "x": 7,
+          "y": 56,
+          "right": 313,
+          "bottom": 301,
+          "width": 306,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 95.5,
+          "right": 272.5,
+          "bottom": 270.5,
+          "width": 225,
+          "height": 175
+        },
+        {
+          "id": ".orders",
+          "x": 7,
+          "y": 309,
+          "right": 313,
+          "bottom": 533,
+          "width": 306,
+          "height": 224
+        },
+        {
+          "id": "#endButton",
+          "x": 7,
+          "y": 489,
+          "right": 157,
+          "bottom": 533,
+          "width": 150,
+          "height": 44
+        },
+        {
+          "id": "#restartButton",
+          "x": 163,
+          "y": 489,
+          "right": 225.4375,
+          "bottom": 533,
+          "width": 62.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 7,
+          "y": 538,
+          "right": 313,
+          "bottom": 561,
+          "width": 306,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 6,
+          "y": 6,
+          "right": 562,
+          "bottom": 42,
+          "width": 556,
+          "height": 36
+        },
+        {
+          "id": ".battlefield",
+          "x": 6,
+          "y": 46,
+          "right": 350,
+          "bottom": 291,
+          "width": 344,
+          "height": 245
+        },
+        {
+          "id": "#board",
+          "x": 47.5,
+          "y": 78,
+          "right": 308.5,
+          "bottom": 281,
+          "width": 261,
+          "height": 203
+        },
+        {
+          "id": ".orders",
+          "x": 358,
+          "y": 46,
+          "right": 562,
+          "bottom": 291,
+          "width": 204,
+          "height": 245
+        },
+        {
+          "id": "#endButton",
+          "x": 358,
+          "y": 253,
+          "right": 458.5,
+          "bottom": 291,
+          "width": 100.5,
+          "height": 38
+        },
+        {
+          "id": "#restartButton",
+          "x": 461.5,
+          "y": 254,
+          "right": 562,
+          "bottom": 290,
+          "width": 100.5,
+          "height": 36
+        },
+        {
+          "id": "footer",
+          "x": 6,
+          "y": 295,
+          "right": 562,
+          "bottom": 314,
+          "width": 556,
+          "height": 19
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1038,
+          "bottom": 612.09375,
+          "width": 50,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1050.609375,
+          "bottom": 612.09375,
+          "width": 62.609375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1062,
+          "bottom": 612.09375,
+          "width": 74,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 66,
+          "width": 1256,
+          "height": 54
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 76,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 601
+        },
+        {
+          "id": "#board",
+          "x": 162.5,
+          "y": 128,
+          "right": 819.5,
+          "bottom": 639,
+          "width": 657,
+          "height": 511
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 76,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 601
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 510.09375,
+          "right": 1268,
+          "bottom": 558.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 570.09375,
+          "right": 1065.296875,
+          "bottom": 614.09375,
+          "width": 77.296875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1054.28125,
+          "bottom": 612.09375,
+          "width": 66.28125,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1059.546875,
+          "bottom": 612.09375,
+          "width": 71.546875,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1058.4375,
+          "bottom": 612.09375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "rects": [
+        {
+          "id": ".topbar",
+          "x": 12,
+          "y": 12,
+          "right": 1268,
+          "bottom": 62,
+          "width": 1256,
+          "height": 50
+        },
+        {
+          "id": ".battlefield",
+          "x": 12,
+          "y": 72,
+          "right": 970,
+          "bottom": 677,
+          "width": 958,
+          "height": 605
+        },
+        {
+          "id": "#board",
+          "x": 158,
+          "y": 122.5,
+          "right": 824,
+          "bottom": 640.5,
+          "width": 666,
+          "height": 518
+        },
+        {
+          "id": ".orders",
+          "x": 988,
+          "y": 72,
+          "right": 1268,
+          "bottom": 677,
+          "width": 280,
+          "height": 605
+        },
+        {
+          "id": "#endButton",
+          "x": 988,
+          "y": 508.09375,
+          "right": 1268,
+          "bottom": 556.09375,
+          "width": 280,
+          "height": 48
+        },
+        {
+          "id": "#restartButton",
+          "x": 988,
+          "y": 568.09375,
+          "right": 1058.4375,
+          "bottom": 612.09375,
+          "width": 70.4375,
+          "height": 44
+        },
+        {
+          "id": "footer",
+          "x": 12,
+          "y": 687,
+          "right": 1268,
+          "bottom": 710,
+          "width": 1256,
+          "height": 23
+        }
+      ],
+      "missing": 0
+    }
+  ],
+  "errors": []
+}

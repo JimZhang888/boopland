@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "pencil-futoshiki",
+  "tests": {
+    "command": "node --test tests/engine.test.cjs",
+    "passed": 44,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

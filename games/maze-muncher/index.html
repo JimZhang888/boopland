@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="mazeMuncher">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="mazeMuncher.pageTitle">豆豆迷宫 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
+      <h1 data-i18n="mazeMuncher.title">豆豆迷宫</h1>
+      <button id="help" class="icon" data-i18n-label="mazeMuncher.help" data-i18n-title="mazeMuncher.help">?</button>
+      <button id="pause" class="icon" data-i18n-label="mazeMuncher.pause" data-i18n-title="mazeMuncher.pause" disabled><span aria-hidden="true">Ⅱ</span></button>
+    </header>
+    <section class="workspace">
+      <div class="notebook">
+        <div class="hud" aria-label="" data-i18n-label="mazeMuncher.statusLabel">
+          <div><span data-i18n="mazeMuncher.level">页码</span><strong id="level">01 / 12</strong></div>
+          <div><span data-i18n="mazeMuncher.beans">余豆</span><strong id="beans">0</strong></div>
+          <div><span data-i18n="mazeMuncher.lives">生命</span><strong id="lives">♡ 4</strong></div>
+          <div><span data-i18n="mazeMuncher.score">得分</span><strong id="score">0</strong></div>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="board" tabindex="0" role="img" data-i18n-label="mazeMuncher.canvas" data-i18n="mazeMuncher.canvas">豆豆迷宫棋盘</canvas>
+          <div class="power-strip" id="power-strip" hidden><span id="power-text"></span><progress id="power-meter" max="8600" value="0" data-i18n-label="mazeMuncher.powerMeter"></progress></div>
+        </div>
+        <div class="caption"><span id="caption"></span><span id="save-state"></span></div>
+      </div>
+      <aside class="margin-notes">
+        <div class="page-mark" aria-hidden="true">21 / BOOPLAND</div>
+        <svg class="bean-art" viewBox="0 0 180 130" aria-hidden="true"><path class="trail" d="M13 108c38-25 17-45 2-31s13 31 40 24M123 106l14-6m5-4 11-7"/><path class="bean-fill" d="M109 27c27 8 36 38 17 61-17 20-55 20-64-2-7-17 11-21 10-34-1-20 19-31 37-25Z"/><path d="M109 27c27 8 36 38 17 61-17 20-55 20-64-2-7-17 11-21 10-34-1-20 19-31 37-25ZM104 24c-6-14-20-14-24-10 5 11 14 15 24 10Zm0 0c6-13 19-13 22-8-8 9-14 11-22 8M73 76c13-6 22-14 18-28M92 77c4 4 8 4 12-1M83 97l-5 8m35-9 3 8"/><circle cx="99" cy="61" r="2.5"/><circle cx="114" cy="63" r="2.5"/><path class="hatch" d="m117 35 8 8m-5-3 9 10M64 82l7 5m-5-1 7 5"/></svg>
+        <h2 id="chapter"></h2>
+        <p data-i18n="mazeMuncher.margin">在纸上绕个弯，把勇气装进口袋。</p>
+        <div class="enemy-note"><b class="nib">△</b><span data-i18n="mazeMuncher.chaserShort">尖角：直追</span></div>
+        <div class="enemy-note"><b class="kite">◇</b><span data-i18n="mazeMuncher.ambushShort">风筝：预判</span></div>
+        <div class="enemy-note"><b class="stitch">≋</b><span data-i18n="mazeMuncher.flankShort">条纹：侧切</span></div>
+        <div class="enemy-note"><b class="loop">○</b><span data-i18n="mazeMuncher.shyShort">圆圈：远追近躲</span></div>
+        <p class="pencil-tip" data-i18n="mazeMuncher.tunnelTip">↔ 两侧缺口相通。留一颗能量豆，给自己一条退路。</p>
+      </aside>
+    </section>
+    <footer class="controlbar">
+      <button id="route" class="route-button" aria-pressed="false" data-i18n-label="mazeMuncher.routeLabel" data-i18n-title="mazeMuncher.routeLabel"><span aria-hidden="true">⌁</span><span class="route-text" data-i18n="mazeMuncher.route">路线</span></button>
+      <p class="control-tip" data-i18n="mazeMuncher.controlsShort">方向键 / WASD · 滑动转弯 · P 暂停</p>
+      <div class="dpad" role="group" data-i18n-label="mazeMuncher.directionPad">
+        <button data-dir="left" data-i18n-label="mazeMuncher.left">←</button>
+        <button data-dir="up" data-i18n-label="mazeMuncher.up">↑</button>
+        <button data-dir="down" data-i18n-label="mazeMuncher.down">↓</button>
+        <button data-dir="right" data-i18n-label="mazeMuncher.right">→</button>
+      </div>
+    </footer>
+  </main>
+  <div id="overlay" class="overlay">
+    <section class="paper-card" role="dialog" aria-modal="false" aria-labelledby="dialog-title" aria-describedby="dialog-body">
+      <p class="eyebrow" id="dialog-kicker"></p>
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-body"></p>
+      <div id="dialog-detail"></div>
+      <div class="dialog-actions"><button id="primary" class="primary"></button><button id="secondary"></button><button id="tertiary"></button></div>
+    </section>
+  </div>
+  <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

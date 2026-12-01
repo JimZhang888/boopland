@@ -1,0 +1,217 @@
+{
+  "generatedAt": "2026-12-01T14:30:44.220Z",
+  "browser": "Google Chrome via Playwright; headless; device scale 1",
+  "covers": 10,
+  "passed": 10,
+  "failed": 0,
+  "externalDependencyCount": 0,
+  "contactSheet": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\contact-sheet.png",
+  "rows": [
+    {
+      "slug": "pencil-kakuro",
+      "sourcePath": "D:\\boopland\\boopland\\games\\pencil-kakuro\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\pencil-kakuro.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 30,
+        "y": 17.718923568725586,
+        "width": 592,
+        "height": 349.2249450683594
+      },
+      "elements": 126,
+      "title": "数和题纸、铅笔与一杯茶",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "pencil-bridges",
+      "sourcePath": "D:\\boopland\\boopland\\games\\pencil-bridges\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\pencil-bridges.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 31,
+        "y": 23,
+        "width": 599,
+        "height": 362
+      },
+      "elements": 297,
+      "title": "木桥连接的六座小岛",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "akari-lanterns",
+      "sourcePath": "D:\\boopland\\boopland\\games\\akari-lanterns\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\akari-lanterns.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 660,
+        "height": 400
+      },
+      "elements": 77,
+      "title": "灯匠桌边的明暗窗格",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "sourcePath": "D:\\boopland\\boopland\\games\\pencil-futoshiki\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\pencil-futoshiki.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 0,
+        "y": 12.340102195739746,
+        "width": 660,
+        "height": 387.659912109375
+      },
+      "elements": 94,
+      "title": "不等号方格、三角尺与铅笔",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "skyscraper-garden",
+      "sourcePath": "D:\\boopland\\boopland\\games\\skyscraper-garden\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\skyscraper-garden.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 50,
+        "y": 43,
+        "width": 553,
+        "height": 343
+      },
+      "elements": 228,
+      "title": "方格花园中的微缩楼群",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "tent-camp",
+      "sourcePath": "D:\\boopland\\boopland\\games\\tent-camp\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\tent-camp.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 0,
+        "y": 0,
+        "width": 660,
+        "height": 400
+      },
+      "elements": 67,
+      "title": "林间帐篷与一盏营灯",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "pocket-traffic",
+      "sourcePath": "D:\\boopland\\boopland\\games\\pocket-traffic\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\pocket-traffic.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 32,
+        "y": 33.42857360839844,
+        "width": 592,
+        "height": 331.37628173828125
+      },
+      "elements": 105,
+      "title": "木格停车场与等待出门的小汽车",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "rolling-block",
+      "sourcePath": "D:\\boopland\\boopland\\games\\rolling-block\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\rolling-block.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 12,
+        "y": 97,
+        "width": 636,
+        "height": 269
+      },
+      "elements": 105,
+      "title": "山间石台上的双层滚块",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "pipe-workshop",
+      "sourcePath": "D:\\boopland\\boopland\\games\\pipe-workshop\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\pipe-workshop.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 0,
+        "y": 43,
+        "width": 660,
+        "height": 357
+      },
+      "elements": 125,
+      "title": "旧铜管工坊、阀门与水路草图",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    },
+    {
+      "slug": "domino-tiling",
+      "sourcePath": "D:\\boopland\\boopland\\games\\domino-tiling\\cover.svg",
+      "screenshotPath": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\domino-tiling.png",
+      "viewBox": "0 0 660 400",
+      "width": "660",
+      "height": "400",
+      "sceneBounds": {
+        "x": 29,
+        "y": 23.129987716674805,
+        "width": 576.8871459960938,
+        "height": 352.3798828125
+      },
+      "elements": 196,
+      "title": "骨牌木盒与数字配对题纸",
+      "externalDependencies": [],
+      "errors": [],
+      "failedRequests": [],
+      "passed": true
+    }
+  ],
+  "visualReview": {
+    "status": "complete",
+    "reviewedUniqueCovers": 10,
+    "record": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\visual-review.json",
+    "numericConsistencyEvidence": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\covers-puzzles\\composition-checks.json"
+  }
+}

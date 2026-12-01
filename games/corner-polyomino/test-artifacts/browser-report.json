@@ -1,0 +1,838 @@
+{
+  "checks": [
+    "file:// entry starts without build, network assets or script errors",
+    "real pointer selection, keyboard preview rejection, placement and legal AI reply",
+    "undo restores the whole human decision including the AI reply",
+    "immediate undo cancels the pending AI callback without a stale move",
+    "rotate, mirror and hint controls produce a playable preview",
+    "manual save and file reload preserve the exact position and lobby language",
+    "nine portrait/landscape/tablet/desktop viewports keep the board and controls in one screen",
+    "all eight live languages, titles, help dialogs and lobby links fit a small phone",
+    "live language changes preserve the in-progress board",
+    "touch input updates the preview and accessible row/column feedback",
+    "three whole rounds through real hint/place controls, AI turns, results and alternating starters",
+    "terminal review and undo reopen the last human turn",
+    "legal winning and losing saves show the right result and restart cleanly",
+    "terminal footer and result dialogs remain reachable in all languages on short portrait/landscape screens",
+    "corrupt storage falls back to a playable new match",
+    "blocked storage still permits play, AI response, manual save feedback and undo",
+    "no browser runtime errors"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "controls": [
+        {
+          "id": "board",
+          "x": 57.5,
+          "y": 94,
+          "right": 262.5,
+          "bottom": 299,
+          "width": 205,
+          "height": 205
+        },
+        {
+          "id": "place",
+          "x": 234.25,
+          "y": 434.015625,
+          "right": 304,
+          "bottom": 479,
+          "width": 69.75,
+          "height": 44.984375
+        },
+        {
+          "id": "rotate",
+          "x": 16,
+          "y": 434.015625,
+          "right": 85.75,
+          "bottom": 479,
+          "width": 69.75,
+          "height": 44.984375
+        },
+        {
+          "id": "flip",
+          "x": 88.75,
+          "y": 434.015625,
+          "right": 158.5,
+          "bottom": 479,
+          "width": 69.75,
+          "height": 44.984375
+        },
+        {
+          "id": "hint",
+          "x": 161.5,
+          "y": 434.015625,
+          "right": 231.25,
+          "bottom": 479,
+          "width": 69.75,
+          "height": 44.984375
+        },
+        {
+          "id": "undo",
+          "x": 9,
+          "y": 520,
+          "right": 53,
+          "bottom": 564,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 267,
+          "y": 520,
+          "right": 311,
+          "bottom": 564,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 215,
+          "y": 4,
+          "right": 253,
+          "bottom": 48,
+          "width": 38,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 256,
+          "y": 4,
+          "right": 311,
+          "bottom": 48,
+          "width": 55,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scrollWidth": 360,
+      "scrollHeight": 640,
+      "controls": [
+        {
+          "id": "board",
+          "x": 41.5,
+          "y": 95,
+          "right": 318.5,
+          "bottom": 372,
+          "width": 277,
+          "height": 277
+        },
+        {
+          "id": "place",
+          "x": 264.25,
+          "y": 507,
+          "right": 344,
+          "bottom": 551,
+          "width": 79.75,
+          "height": 44
+        },
+        {
+          "id": "rotate",
+          "x": 16,
+          "y": 507,
+          "right": 95.75,
+          "bottom": 551,
+          "width": 79.75,
+          "height": 44
+        },
+        {
+          "id": "flip",
+          "x": 98.75,
+          "y": 507,
+          "right": 178.5,
+          "bottom": 551,
+          "width": 79.75,
+          "height": 44
+        },
+        {
+          "id": "hint",
+          "x": 181.5,
+          "y": 507,
+          "right": 261.25,
+          "bottom": 551,
+          "width": 79.75,
+          "height": 44
+        },
+        {
+          "id": "undo",
+          "x": 9,
+          "y": 592,
+          "right": 53,
+          "bottom": 636,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 307,
+          "y": 592,
+          "right": 351,
+          "bottom": 636,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 242,
+          "y": 4,
+          "right": 286,
+          "bottom": 48,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 292,
+          "y": 4,
+          "right": 351,
+          "bottom": 48,
+          "width": 59,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "controls": [
+        {
+          "id": "board",
+          "x": 11.5,
+          "y": 107.078125,
+          "right": 378.5,
+          "bottom": 474.078125,
+          "width": 367,
+          "height": 367
+        },
+        {
+          "id": "place",
+          "x": 287.25,
+          "y": 700,
+          "right": 372,
+          "bottom": 744,
+          "width": 84.75,
+          "height": 44
+        },
+        {
+          "id": "rotate",
+          "x": 18,
+          "y": 700,
+          "right": 102.75,
+          "bottom": 744,
+          "width": 84.75,
+          "height": 44
+        },
+        {
+          "id": "flip",
+          "x": 107.75,
+          "y": 700,
+          "right": 192.5,
+          "bottom": 744,
+          "width": 84.75,
+          "height": 44
+        },
+        {
+          "id": "hint",
+          "x": 197.5,
+          "y": 700,
+          "right": 282.25,
+          "bottom": 744,
+          "width": 84.75,
+          "height": 44
+        },
+        {
+          "id": "undo",
+          "x": 9,
+          "y": 792,
+          "right": 53,
+          "bottom": 836,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 337,
+          "y": 792,
+          "right": 381,
+          "bottom": 836,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 272,
+          "y": 8,
+          "right": 316,
+          "bottom": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 322,
+          "y": 8,
+          "right": 381,
+          "bottom": 52,
+          "width": 59,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320,
+      "controls": [
+        {
+          "id": "board",
+          "x": 64.296875,
+          "y": 81,
+          "right": 245.296875,
+          "bottom": 262,
+          "width": 181,
+          "height": 181
+        },
+        {
+          "id": "place",
+          "x": 437.796875,
+          "y": 224,
+          "right": 552,
+          "bottom": 264,
+          "width": 114.203125,
+          "height": 40
+        },
+        {
+          "id": "rotate",
+          "x": 319.609375,
+          "y": 180,
+          "right": 395.0625,
+          "bottom": 220,
+          "width": 75.453125,
+          "height": 40
+        },
+        {
+          "id": "flip",
+          "x": 398.0625,
+          "y": 180,
+          "right": 473.53125,
+          "bottom": 220,
+          "width": 75.46875,
+          "height": 40
+        },
+        {
+          "id": "hint",
+          "x": 476.53125,
+          "y": 180,
+          "right": 551.984375,
+          "bottom": 220,
+          "width": 75.453125,
+          "height": 40
+        },
+        {
+          "id": "undo",
+          "x": 8,
+          "y": 275,
+          "right": 56,
+          "bottom": 315,
+          "width": 48,
+          "height": 40
+        },
+        {
+          "id": "save",
+          "x": 512,
+          "y": 275,
+          "right": 560,
+          "bottom": 315,
+          "width": 48,
+          "height": 40
+        },
+        {
+          "id": "help",
+          "x": 458,
+          "y": 5,
+          "right": 498,
+          "bottom": 45,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "new",
+          "x": 504,
+          "y": 5,
+          "right": 560,
+          "bottom": 45,
+          "width": 56,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 390,
+      "controls": [
+        {
+          "id": "board",
+          "x": 105.203125,
+          "y": 81,
+          "right": 356.203125,
+          "bottom": 332,
+          "width": 251,
+          "height": 251
+        },
+        {
+          "id": "place",
+          "x": 651.703125,
+          "y": 294,
+          "right": 828,
+          "bottom": 334,
+          "width": 176.296875,
+          "height": 40
+        },
+        {
+          "id": "rotate",
+          "x": 471.40625,
+          "y": 250,
+          "right": 588.265625,
+          "bottom": 290,
+          "width": 116.859375,
+          "height": 40
+        },
+        {
+          "id": "flip",
+          "x": 591.265625,
+          "y": 250,
+          "right": 708.125,
+          "bottom": 290,
+          "width": 116.859375,
+          "height": 40
+        },
+        {
+          "id": "hint",
+          "x": 711.125,
+          "y": 250,
+          "right": 828,
+          "bottom": 290,
+          "width": 116.875,
+          "height": 40
+        },
+        {
+          "id": "undo",
+          "x": 8,
+          "y": 345,
+          "right": 56,
+          "bottom": 385,
+          "width": 48,
+          "height": 40
+        },
+        {
+          "id": "save",
+          "x": 788,
+          "y": 345,
+          "right": 836,
+          "bottom": 385,
+          "width": 48,
+          "height": 40
+        },
+        {
+          "id": "help",
+          "x": 734,
+          "y": 5,
+          "right": 774,
+          "bottom": 45,
+          "width": 40,
+          "height": 40
+        },
+        {
+          "id": "new",
+          "x": 780,
+          "y": 5,
+          "right": 836,
+          "bottom": 45,
+          "width": 56,
+          "height": 40
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024,
+      "controls": [
+        {
+          "id": "board",
+          "x": 14,
+          "y": 335.40625,
+          "right": 402,
+          "bottom": 723.40625,
+          "width": 388,
+          "height": 388
+        },
+        {
+          "id": "place",
+          "x": 440,
+          "y": 906,
+          "right": 742,
+          "bottom": 950,
+          "width": 302,
+          "height": 44
+        },
+        {
+          "id": "rotate",
+          "x": 440,
+          "y": 809,
+          "right": 536.65625,
+          "bottom": 853,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "flip",
+          "x": 542.65625,
+          "y": 809,
+          "right": 639.328125,
+          "bottom": 853,
+          "width": 96.671875,
+          "height": 44
+        },
+        {
+          "id": "hint",
+          "x": 645.328125,
+          "y": 809,
+          "right": 741.984375,
+          "bottom": 853,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "undo",
+          "x": 12,
+          "y": 972,
+          "right": 66,
+          "bottom": 1016,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 702,
+          "y": 972,
+          "right": 756,
+          "bottom": 1016,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 630,
+          "y": 8,
+          "right": 674,
+          "bottom": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 680,
+          "y": 8,
+          "right": 756,
+          "bottom": 52,
+          "width": 76,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "controls": [
+        {
+          "id": "board",
+          "x": 55,
+          "y": 120.40625,
+          "right": 617,
+          "bottom": 682.40625,
+          "width": 562,
+          "height": 562
+        },
+        {
+          "id": "place",
+          "x": 696,
+          "y": 650,
+          "right": 998,
+          "bottom": 694,
+          "width": 302,
+          "height": 44
+        },
+        {
+          "id": "rotate",
+          "x": 696,
+          "y": 553,
+          "right": 792.65625,
+          "bottom": 597,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "flip",
+          "x": 798.65625,
+          "y": 553,
+          "right": 895.328125,
+          "bottom": 597,
+          "width": 96.671875,
+          "height": 44
+        },
+        {
+          "id": "hint",
+          "x": 901.328125,
+          "y": 553,
+          "right": 997.984375,
+          "bottom": 597,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "undo",
+          "x": 12,
+          "y": 716,
+          "right": 66,
+          "bottom": 760,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 958,
+          "y": 716,
+          "right": 1012,
+          "bottom": 760,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 886,
+          "y": 8,
+          "right": 930,
+          "bottom": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 936,
+          "y": 8,
+          "right": 1012,
+          "bottom": 52,
+          "width": 76,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720,
+      "controls": [
+        {
+          "id": "board",
+          "x": 207,
+          "y": 120.40625,
+          "right": 721,
+          "bottom": 634.40625,
+          "width": 514,
+          "height": 514
+        },
+        {
+          "id": "place",
+          "x": 942,
+          "y": 602,
+          "right": 1244,
+          "bottom": 646,
+          "width": 302,
+          "height": 44
+        },
+        {
+          "id": "rotate",
+          "x": 942,
+          "y": 505,
+          "right": 1038.65625,
+          "bottom": 549,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "flip",
+          "x": 1044.65625,
+          "y": 505,
+          "right": 1141.328125,
+          "bottom": 549,
+          "width": 96.671875,
+          "height": 44
+        },
+        {
+          "id": "hint",
+          "x": 1147.328125,
+          "y": 505,
+          "right": 1243.984375,
+          "bottom": 549,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "undo",
+          "x": 22,
+          "y": 668,
+          "right": 76,
+          "bottom": 712,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 1204,
+          "y": 668,
+          "right": 1258,
+          "bottom": 712,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 1132,
+          "y": 8,
+          "right": 1176,
+          "bottom": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 1182,
+          "y": 8,
+          "right": 1258,
+          "bottom": 52,
+          "width": 76,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "controls": [
+        {
+          "id": "board",
+          "x": 347,
+          "y": 120.40625,
+          "right": 1221,
+          "bottom": 994.40625,
+          "width": 874,
+          "height": 874
+        },
+        {
+          "id": "place",
+          "x": 1262,
+          "y": 962,
+          "right": 1564,
+          "bottom": 1006,
+          "width": 302,
+          "height": 44
+        },
+        {
+          "id": "rotate",
+          "x": 1262,
+          "y": 865,
+          "right": 1358.65625,
+          "bottom": 909,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "flip",
+          "x": 1364.65625,
+          "y": 865,
+          "right": 1461.328125,
+          "bottom": 909,
+          "width": 96.671875,
+          "height": 44
+        },
+        {
+          "id": "hint",
+          "x": 1467.328125,
+          "y": 865,
+          "right": 1563.984375,
+          "bottom": 909,
+          "width": 96.65625,
+          "height": 44
+        },
+        {
+          "id": "undo",
+          "x": 342,
+          "y": 1028,
+          "right": 396,
+          "bottom": 1072,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "save",
+          "x": 1524,
+          "y": 1028,
+          "right": 1578,
+          "bottom": 1072,
+          "width": 54,
+          "height": 44
+        },
+        {
+          "id": "help",
+          "x": 1452,
+          "y": 8,
+          "right": 1496,
+          "bottom": 52,
+          "width": 44,
+          "height": 44
+        },
+        {
+          "id": "new",
+          "x": 1502,
+          "y": 8,
+          "right": 1578,
+          "bottom": 52,
+          "width": 76,
+          "height": 44
+        }
+      ]
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "passed": 17,
+  "failed": 0,
+  "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "errors": []
+}

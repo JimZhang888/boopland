@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: unordered domino normalization is symmetric, distinct and rejects invalid pips
+ok 1 - unordered domino normalization is symmetric, distinct and rejects invalid pips
+  ---
+  duration_ms: 1.3278
+  type: 'test'
+  ...
+# Subtest: hand-worked victory requires all cells and all combinations exactly once
+ok 2 - hand-worked victory requires all cells and all combinations exactly once
+  ---
+  duration_ms: 0.3067
+  type: 'test'
+  ...
+# Subtest: missing cells, overlapping cells, diagonal and wrapped edges cannot win
+ok 3 - missing cells, overlapping cells, diagonal and wrapped edges cannot win
+  ---
+  duration_ms: 0.1986
+  type: 'test'
+  ...
+# Subtest: joining is immutable, toggles in either order, and refuses occupied cells
+ok 4 - joining is immutable, toggles in either order, and refuses occupied cells
+  ---
+  duration_ms: 0.3254
+  type: 'test'
+  ...
+# Subtest: boundary/connection replacement is one undoable action
+ok 5 - boundary/connection replacement is one undoable action
+  ---
+  duration_ms: 0.1656
+  type: 'test'
+  ...
+# Subtest: a completed board can be undone and completed again; restart resets all run data
+ok 6 - a completed board can be undone and completed again; restart resets all run data
+  ---
+  duration_ms: 0.3179
+  type: 'test'
+  ...
+# Subtest: hints respect existing marks and are undoable without refunding their star cost
+ok 7 - hints respect existing marks and are undoable without refunding their star cost
+  ---
+  duration_ms: 2.0075
+  type: 'test'
+  ...
+# Subtest: incorrect boundaries and duplicate dominoes are recoverable contradictions
+ok 8 - incorrect boundaries and duplicate dominoes are recoverable contradictions
+  ---
+  duration_ms: 0.6896
+  type: 'test'
+  ...
+# Subtest: 24 distinct levels have correct inventory, an independently verified unique solution, and a playable win
+ok 9 - 24 distinct levels have correct inventory, an independently verified unique solution, and a playable win
+  ---
+  duration_ms: 10.3312
+  type: 'test'
+  ...
+# Subtest: seed 0xc0ffee: exact-cover solver agrees with independent search on 120 shuffled balanced grids
+ok 10 - seed 0xc0ffee: exact-cover solver agrees with independent search on 120 shuffled balanced grids
+  ---
+  duration_ms: 14.322
+  type: 'test'
+  ...
+# Subtest: seed 0x182430: 2400 random actions preserve geometry, disjoint coverage and save/undo fidelity
+ok 11 - seed 0x182430: 2400 random actions preserve geometry, disjoint coverage and save/undo fidelity
+  ---
+  duration_ms: 21.1177
+  type: 'test'
+  ...
+# Subtest: save/resume preserves borders, undo history and time without sharing mutable arrays
+ok 12 - save/resume preserves borders, undo history and time without sharing mutable arrays
+  ---
+  duration_ms: 0.1989
+  type: 'test'
+  ...
+# Subtest: malformed, wrong-level, oversized, invalid-geometry and invalid-history saves reset safely
+ok 13 - malformed, wrong-level, oversized, invalid-geometry and invalid-history saves reset safely
+  ---
+  duration_ms: 0.2693
+  type: 'test'
+  ...
+# Subtest: undo is bounded and a no-op at the start; restart has no stale history
+ok 14 - undo is bounded and a no-op at the start; restart has no stale history
+  ---
+  duration_ms: 0.9687
+  type: 'test'
+  ...
+# Subtest: storage disabled, read denied and quota exhaustion never stop play
+ok 15 - storage disabled, read denied and quota exhaustion never stop play
+  ---
+  duration_ms: 0.344
+  type: 'test'
+  ...
+# Subtest: archive safely recovers corruption and preserves separate level progress
+ok 16 - archive safely recovers corruption and preserves separate level progress
+  ---
+  duration_ms: 0.2906
+  type: 'test'
+  ...
+# Subtest: all eight translations have complete keys and matching replacement tokens
+ok 17 - all eight translations have complete keys and matching replacement tokens
+  ---
+  duration_ms: 1.814
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 129.6883

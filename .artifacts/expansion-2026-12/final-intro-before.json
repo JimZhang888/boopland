@@ -1,0 +1,444 @@
+[
+  {
+    "slug": "mahjong-solitaire",
+    "lang": "zh-CN",
+    "size": {
+      "width": 320,
+      "height": 568
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "返回大厅",
+        "top": 68.5625,
+        "bottom": 112.5625,
+        "ancestors": []
+      },
+      {
+        "id": "start",
+        "text": "开始新旅程",
+        "top": 420.921875,
+        "bottom": 464.921875,
+        "ancestors": []
+      }
+    ]
+  },
+  {
+    "slug": "mahjong-solitaire",
+    "lang": "zh-CN",
+    "size": {
+      "width": 568,
+      "height": 320
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "返回大厅",
+        "top": 29,
+        "bottom": 73,
+        "ancestors": [
+          {
+            "id": "menu-dialog",
+            "overflow": "auto",
+            "scrollHeight": 362,
+            "clientHeight": 294
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "text": "开始新旅程",
+        "top": 280.359375,
+        "bottom": 324.359375,
+        "ancestors": [
+          {
+            "id": "menu-dialog",
+            "overflow": "auto",
+            "scrollHeight": 362,
+            "clientHeight": 294
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mahjong-solitaire",
+    "lang": "zh-CN",
+    "size": {
+      "width": 1280,
+      "height": 720
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "返回大厅",
+        "top": 133.765625,
+        "bottom": 177.765625,
+        "ancestors": []
+      },
+      {
+        "id": "start",
+        "text": "开始新旅程",
+        "top": 512.734375,
+        "bottom": 556.734375,
+        "ancestors": []
+      }
+    ]
+  },
+  {
+    "slug": "mahjong-solitaire",
+    "lang": "de",
+    "size": {
+      "width": 320,
+      "height": 568
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "Zurück zur Spielewelt",
+        "top": 35.21875,
+        "bottom": 79.21875,
+        "ancestors": []
+      },
+      {
+        "id": "start",
+        "text": "Neue Reise beginnen",
+        "top": 437.765625,
+        "bottom": 481.765625,
+        "ancestors": []
+      }
+    ]
+  },
+  {
+    "slug": "mahjong-solitaire",
+    "lang": "de",
+    "size": {
+      "width": 568,
+      "height": 320
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "Zurück zur Spielewelt",
+        "top": 29,
+        "bottom": 73,
+        "ancestors": [
+          {
+            "id": "menu-dialog",
+            "overflow": "auto",
+            "scrollHeight": 412,
+            "clientHeight": 294
+          }
+        ]
+      },
+      {
+        "id": "start",
+        "text": "Neue Reise beginnen",
+        "top": 330.34375,
+        "bottom": 374.34375,
+        "ancestors": [
+          {
+            "id": "menu-dialog",
+            "overflow": "auto",
+            "scrollHeight": 412,
+            "clientHeight": 294
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mahjong-solitaire",
+    "lang": "de",
+    "size": {
+      "width": 1280,
+      "height": 720
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "Zurück zur Spielewelt",
+        "top": 106.671875,
+        "bottom": 150.671875,
+        "ancestors": []
+      },
+      {
+        "id": "start",
+        "text": "Neue Reise beginnen",
+        "top": 539.828125,
+        "bottom": 583.828125,
+        "ancestors": []
+      }
+    ]
+  },
+  {
+    "slug": "dungeon-expedition",
+    "lang": "zh-CN",
+    "size": {
+      "width": 320,
+      "height": 568
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "↖",
+        "top": 59,
+        "bottom": 95,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 533,
+            "clientHeight": 486
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "开始远征",
+        "top": 516.265625,
+        "bottom": 560.265625,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 533,
+            "clientHeight": 486
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "玩法手记",
+        "top": 516.265625,
+        "bottom": 560.265625,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 533,
+            "clientHeight": 486
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dungeon-expedition",
+    "lang": "zh-CN",
+    "size": {
+      "width": 568,
+      "height": 320
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "↖",
+        "top": 36.5,
+        "bottom": 72.5,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 410,
+            "clientHeight": 293
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "开始远征",
+        "top": 360.703125,
+        "bottom": 404.703125,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 410,
+            "clientHeight": 293
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "玩法手记",
+        "top": 360.703125,
+        "bottom": 404.703125,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 410,
+            "clientHeight": 293
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dungeon-expedition",
+    "lang": "zh-CN",
+    "size": {
+      "width": 1280,
+      "height": 720
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "↖",
+        "top": 130.890625,
+        "bottom": 166.890625,
+        "ancestors": []
+      },
+      {
+        "id": "",
+        "text": "开始远征",
+        "top": 549.09375,
+        "bottom": 593.09375,
+        "ancestors": []
+      },
+      {
+        "id": "",
+        "text": "玩法手记",
+        "top": 549.09375,
+        "bottom": 593.09375,
+        "ancestors": []
+      }
+    ]
+  },
+  {
+    "slug": "dungeon-expedition",
+    "lang": "de",
+    "size": {
+      "width": 320,
+      "height": 568
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "↖",
+        "top": 73.1875,
+        "bottom": 109.1875,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 610,
+            "clientHeight": 486
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "Expedition beginnen",
+        "top": 584.21875,
+        "bottom": 636.59375,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 610,
+            "clientHeight": 486
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "Reiseführer",
+        "top": 584.21875,
+        "bottom": 636.59375,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 610,
+            "clientHeight": 486
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dungeon-expedition",
+    "lang": "de",
+    "size": {
+      "width": 568,
+      "height": 320
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "↖",
+        "top": 36.5,
+        "bottom": 72.5,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 428,
+            "clientHeight": 293
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "Expedition beginnen",
+        "top": 378.84375,
+        "bottom": 422.84375,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 428,
+            "clientHeight": 293
+          }
+        ]
+      },
+      {
+        "id": "",
+        "text": "Reiseführer",
+        "top": 378.84375,
+        "bottom": 422.84375,
+        "ancestors": [
+          {
+            "id": "dialog",
+            "overflow": "auto",
+            "scrollHeight": 428,
+            "clientHeight": 293
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dungeon-expedition",
+    "lang": "de",
+    "size": {
+      "width": 1280,
+      "height": 720
+    },
+    "controls": [
+      {
+        "id": "",
+        "text": "↖",
+        "top": 121.828125,
+        "bottom": 157.828125,
+        "ancestors": []
+      },
+      {
+        "id": "",
+        "text": "Expedition beginnen",
+        "top": 558.171875,
+        "bottom": 602.171875,
+        "ancestors": []
+      },
+      {
+        "id": "",
+        "text": "Reiseführer",
+        "top": 558.171875,
+        "bottom": 602.171875,
+        "ancestors": []
+      }
+    ]
+  }
+]

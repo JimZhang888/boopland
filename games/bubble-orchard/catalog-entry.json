@@ -1,0 +1,38 @@
+{
+  "title": "泡泡果园",
+  "description": "瞄准、反弹、三连采收，让悬空果泡成串落下。漫游四季 24 关，或挑战无尽果园。",
+  "path": "./games/bubble-orchard/index.html",
+  "category": "休闲",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Bubble Orchard",
+      "description": "Aim, bounce and match three to harvest falling fruit. Explore 24 seasonal levels or an endless orchard."
+    },
+    "ja": {
+      "title": "バブル果樹園",
+      "description": "狙って反射、同色を三つつなげて房ごと収穫。四季の全24面とエンドレス果樹園を楽しもう。"
+    },
+    "ko": {
+      "title": "방울 과수원",
+      "description": "조준하고 반사해 같은 색 셋을 연결하고 과일을 떨어뜨리세요. 사계절 24단계와 끝없는 과수원이 기다립니다."
+    },
+    "fr": {
+      "title": "Le verger à bulles",
+      "description": "Visez, faites rebondir et reliez trois fruits pour récolter les grappes. Découvrez 24 niveaux saisonniers ou le verger infini."
+    },
+    "de": {
+      "title": "Blasenobstgarten",
+      "description": "Ziele, nutze Abpraller und verbinde drei Früchte für die Ernte. Spiele 24 Jahreszeiten-Level oder den Endlosgarten."
+    },
+    "es": {
+      "title": "Huerto de burbujas",
+      "description": "Apunta, rebota y une tres frutas para cosechar racimos. Recorre 24 niveles de las estaciones o el huerto infinito."
+    },
+    "pt-BR": {
+      "title": "Pomar de bolhas",
+      "description": "Mire, use ricochetes e junte três frutas para colher cachos. Explore 24 níveis das estações ou o pomar infinito."
+    }
+  },
+  "cover": "./games/bubble-orchard/cover.svg"
+}

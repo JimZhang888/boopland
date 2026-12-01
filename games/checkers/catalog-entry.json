@@ -1,0 +1,38 @@
+{
+  "title": "纸上西洋跳棋",
+  "description": "在铅笔棋盘上挑战三档 AI：强制跳吃、底线升王，用三局手记记下每一次进步。",
+  "category": "棋牌",
+  "path": "./games/checkers/index.html",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Paper Checkers",
+      "description": "Challenge three AI levels on a penciled board. Compulsory jumps, crowning and a three-game notebook to chart your progress."
+    },
+    "ja": {
+      "title": "紙のチェッカー",
+      "description": "鉛筆描きの盤で 3 段階の AI に挑戦。必須の連続取りとキング昇格を楽しみ、3 局の手帳で成長を記録。"
+    },
+    "ko": {
+      "title": "종이 체커",
+      "description": "연필 체커판에서 세 단계 AI에 도전하세요. 의무 잡기와 킹 승격을 익히고 세 판 수첩에 성장을 기록해요."
+    },
+    "fr": {
+      "title": "Dames sur papier",
+      "description": "Défiez trois niveaux d’IA aux dames anglaises sur un damier crayonné : prises obligatoires, promotion et carnet de trois parties."
+    },
+    "de": {
+      "title": "Dame auf Papier",
+      "description": "Englische Dame gegen drei KI-Stufen auf einem gezeichneten Brett: Schlagpflicht, Umwandlung und drei Partien im Heft."
+    },
+    "es": {
+      "title": "Damas de papel",
+      "description": "Desafía tres niveles de IA a las damas inglesas: capturas obligatorias, coronación y tres partidas en un cuaderno dibujado a lápiz."
+    },
+    "pt-BR": {
+      "title": "Damas de papel",
+      "description": "Enfrente três níveis de IA nas damas inglesas: capturas obrigatórias, coroação e três partidas num caderno desenhado a lápis."
+    }
+  },
+  "cover": "./games/checkers/cover.svg"
+}

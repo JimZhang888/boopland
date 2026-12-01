@@ -1,0 +1,75 @@
+{
+  "browser": "chrome.exe",
+  "version": "Chrome/158.0.8127.37",
+  "headless": true,
+  "protocol": "file://",
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      360,
+      640
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      568,
+      320
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "checks": [
+    "New game via actual mouse input",
+    "Buy, route selection, risk preview, travel and sell",
+    "Paid caravan upgrade",
+    "Reload restores actual autosave",
+    "9 viewports × 8 languages × 4 panels plus upgrades: viewport containment; language changes preserve state",
+    "Touch input selects a good",
+    "Keyboard navigation",
+    "Return link preserves selected language",
+    "Destination delivery button removes cargo and pays the order",
+    "Actual file export and file-input import preserve state",
+    "Invalid import leaves current game untouched",
+    "Rules and goals dialogs keep close/back controls inside both small orientations",
+    "Final settlement, loss and free continuation via UI",
+    "Winning settlement and same-seed restart via UI",
+    "Corrupt autosave recovers to playable start",
+    "Blocked localStorage still permits buying"
+  ],
+  "consoleErrors": [],
+  "layoutFailures": [],
+  "passed": true
+}

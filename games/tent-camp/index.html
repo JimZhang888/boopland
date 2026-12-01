@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="camp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="camp.title">Woodland Tents</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-tree" viewBox="0 0 48 48">
+        <path d="M23 37 23.7 45M27 36 26 44" fill="none" stroke="#68735a" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="m24 4-9 13 4 1-10 12 7 1-7 7 30-1-9-8 6 1-9-13 5 1Z" fill="#afc3a4" stroke="#5c7053" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m24 9-6 9m10 7 4 6m-15 1-3 3m10-12-1 14" fill="none" stroke="#7f9674" stroke-width="1" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-tent" viewBox="0 0 48 48">
+        <path d="m23 7 20 33-38-1Z" fill="#d8ba8f" stroke="#76634e" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m23 7 4 32 16 1M23 7 13 39" fill="none" stroke="#76634e" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="m23 18-9 21 13 .1Z" fill="#fff9e9" stroke="#8b765b" stroke-width="1.1"/>
+        <path d="m8 35-5 8m37-6 5 5M31 29l5 8m-6-4 2 3" fill="none" stroke="#8e7d62" stroke-width="1" stroke-linecap="round"/>
+        <path d="m21 4 4 4" fill="none" stroke="#76634e" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-grass" viewBox="0 0 48 48">
+        <path d="m13 32-4-7m7 7 1-12m1 12 6-6m8 5-3-6m5 6 3-10m-22 15 20-1" fill="none" stroke="#7c956d" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-erase" viewBox="0 0 48 48">
+        <path d="m8 29 18-20 15 13-17 19H19Z" fill="#e2d8cb" stroke="#857869" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="m16 20 15 13m-12 8 22-1" fill="none" stroke="#857869" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back-link" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+      <div class="brand"><h1 data-i18n="camp.title">Woodland Tents</h1><span data-i18n="camp.subtitle">One tree, one little tent.</span></div>
+      <button id="rules-button" class="quiet" data-i18n="camp.rules">How to play</button>
+    </header>
+    <section class="workspace">
+      <div class="board-panel">
+        <div class="board-heading"><span id="chapter-name"></span><span id="level-number"></span></div>
+        <div class="board-space" id="board-space">
+          <div class="board-wrap" id="board-wrap">
+            <div class="corner" aria-hidden="true">✎</div>
+            <div class="column-quotas" id="column-quotas"></div>
+            <div class="row-quotas" id="row-quotas"></div>
+            <div class="grid-wrap">
+              <div id="board" class="board" role="grid" data-i18n-label="camp.boardLabel" aria-label="Tents logic grid"></div>
+              <svg id="pair-links" class="pair-links" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+        <div class="board-caption"><span data-i18n="camp.quotaGuide">placed / needed</span><span id="size-label"></span></div>
+      </div>
+      <aside class="notebook">
+        <div class="journal-heading"><span data-i18n="camp.journal">FIELD NOTES</span><button class="quiet" id="levels-button" data-i18n="camp.levels">Puzzles</button></div>
+        <div class="progress-block"><span id="progress-text"></span><div class="progress-track" aria-hidden="true"><i id="progress-fill"></i></div></div>
+        <div class="stats"><div><span data-i18n="camp.time">Time</span><b id="time">00:00</b></div><div><span data-i18n="camp.moves">Moves</span><b id="moves">0</b></div><div><span data-i18n="camp.hints">Hints</span><b id="hints">0</b></div></div>
+        <div class="tools" role="group" data-i18n-label="camp.tools" aria-label="Choose a pencil">
+          <button id="tool-tent" data-mode="1" class="tool selected" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-tent"/></svg><span data-i18n="camp.tent">Tent</span></button>
+          <button id="tool-grass" data-mode="2" class="tool" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-grass"/></svg><span data-i18n="camp.grass">Grass</span></button>
+          <button id="tool-erase" data-mode="0" class="tool" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-erase"/></svg><span data-i18n="camp.erase">Erase</span></button>
+        </div>
+        <div class="message" id="message" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div class="actions">
+          <button id="undo-button"><span aria-hidden="true">↶</span><span data-i18n="camp.undo">Undo</span></button>
+          <button id="hint-button"><span aria-hidden="true">✧</span><span data-i18n="camp.hint">Hint</span></button>
+          <button id="check-button"><span aria-hidden="true">✓</span><span data-i18n="camp.check">Check</span></button>
+          <button id="restart-button"><span aria-hidden="true">↻</span><span data-i18n="camp.restart">Restart</span></button>
+        </div>
+        <button id="next-button" class="primary" hidden data-i18n="camp.next">Next clearing</button>
+        <div class="save-note" id="save-note"></div>
+      </aside>
+    </section>
+    <footer><span data-i18n="camp.keyboardNote">One mark at a time · Undo freely</span><span class="footer-leaf" aria-hidden="true">⌁</span><span id="footer-progress"></span></footer>
+  </main>
+  <dialog id="notebook-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-top"><h2 id="dialog-title"></h2><button class="close-button" id="dialog-close" data-i18n-label="camp.close" aria-label="Close">×</button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="./i18n.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./levels.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

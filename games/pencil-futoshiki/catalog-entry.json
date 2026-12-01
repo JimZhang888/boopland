@@ -1,0 +1,38 @@
+{
+  "title": "不等号谜题",
+  "description": "填好每行每列，顺着不等号找出唯一答案。四册纸上手记，24 道渐进谜题。",
+  "path": "./games/pencil-futoshiki/index.html",
+  "category": "益智",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Futoshiki",
+      "description": "Fill every row and column while following the inequalities. Four paper notebooks, 24 progressive puzzles."
+    },
+    "ja": {
+      "title": "不等号パズル",
+      "description": "行と列に数字を入れ、不等号から唯一の答えを見つけよう。4冊のノートに24問のパズル。"
+    },
+    "ko": {
+      "title": "부등호 퍼즐",
+      "description": "행과 열을 채우고 부등호를 따라 유일한 답을 찾으세요. 네 권의 종이 노트에 담긴 24개 퍼즐."
+    },
+    "fr": {
+      "title": "Futoshiki",
+      "description": "Remplissez chaque ligne et colonne en respectant les inégalités. Quatre carnets de papier, 24 défis progressifs."
+    },
+    "de": {
+      "title": "Futoshiki",
+      "description": "Fülle jede Zeile und Spalte und beachte die Ungleichungen. Vier Papierhefte mit 24 zunehmend kniffligen Rätseln."
+    },
+    "es": {
+      "title": "Futoshiki",
+      "description": "Completa filas y columnas siguiendo las desigualdades. Cuatro cuadernos de papel y 24 retos progresivos."
+    },
+    "pt-BR": {
+      "title": "Futoshiki",
+      "description": "Preencha linhas e colunas respeitando as desigualdades. Quatro cadernos de papel com 24 desafios progressivos."
+    }
+  },
+  "cover": "./games/pencil-futoshiki/cover.svg"
+}

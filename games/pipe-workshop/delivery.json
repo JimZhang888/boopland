@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "pipe-workshop",
+  "tests": {
+    "command": "node --test games/pipe-workshop/engine.test.cjs",
+    "passed": 25,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

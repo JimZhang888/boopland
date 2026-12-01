@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="bubble-orchard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="bubble-orchard.title">Bubble Orchard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="header">
+      <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+      <div class="brand"><h1 data-i18n="bubble-orchard.title">Bubble Orchard</h1><p id="chapter"></p></div>
+      <button id="menu-button" class="icon-button" data-i18n-label="bubble-orchard.menu" data-i18n-title="bubble-orchard.menu">☰</button>
+    </header>
+    <div class="hud" data-i18n-label="bubble-orchard.gameStatus" role="group">
+      <div><span data-i18n="bubble-orchard.score">Score</span><strong id="score">0</strong></div>
+      <div><span data-i18n="bubble-orchard.remaining">Fruit left</span><strong id="remaining">0</strong></div>
+      <div id="descent-stat"><span data-i18n="bubble-orchard.descent">Row in</span><strong id="descent">10</strong></div>
+    </div>
+    <main class="stage" id="stage">
+      <aside class="margin-note left-note" aria-hidden="true"><b>3 +</b><span data-i18n="bubble-orchard.matchNote">A little color, a lovely harvest.</span><svg viewBox="0 0 100 100"><path d="M65 88Q30 45 65 10M48 60Q10 65 25 35Q50 30 48 60M55 39Q90 47 86 18Q58 12 55 39"/></svg></aside>
+      <canvas id="board" width="360" height="540" tabindex="0" role="img" data-i18n-label="bubble-orchard.canvasLabel"></canvas>
+      <aside class="margin-note right-note" aria-hidden="true"><span data-i18n="bubble-orchard.dropNote">Find the stem. Let the rest fall.</span><svg viewBox="0 0 100 100"><path d="M18 25Q55 5 78 29M52 15L46 40M45 41C8 30 15 85 44 80C75 92 86 39 45 41M46 39Q67 13 80 29Q72 43 46 39"/></svg></aside>
+      <p id="toast" class="toast" aria-live="polite"></p>
+    </main>
+    <footer class="controls">
+      <button id="left-button" data-i18n-label="bubble-orchard.aimLeft">↶</button>
+      <button id="swap-button" data-i18n="bubble-orchard.swap">Swap</button>
+      <button id="fire-button" class="primary" data-i18n="bubble-orchard.fire">Shoot</button>
+      <button id="right-button" data-i18n-label="bubble-orchard.aimRight">↷</button>
+      <button id="pause-button" data-i18n-label="bubble-orchard.pause" data-i18n-title="bubble-orchard.pause">Ⅱ</button>
+    </footer>
+    <p class="hint" id="hint" data-i18n="bubble-orchard.aimHint">Aim, release, and harvest.</p>
+  </div>
+  <div id="overlay" class="overlay" hidden>
+    <section id="dialog" class="paper-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
+      <div class="dialog-heading"><span class="leaf-mark" aria-hidden="true">❧</span><h2 id="dialog-title"></h2></div>
+      <div id="dialog-body"></div>
+      <div id="dialog-actions" class="dialog-actions"></div>
+    </section>
+  </div>
+  <script src="../../i18n.js"></script>
+  <script src="locales.js"></script>
+  <script src="engine.js"></script>
+  <script src="storage.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "freecell",
+  "tests": {
+    "command": "node --test games/freecell/tests/engine.test.js",
+    "passed": 21,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

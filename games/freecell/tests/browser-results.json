@@ -1,0 +1,42 @@
+{
+  "passed": [
+    "file URL loads 52 cards and a language-preserving lobby link",
+    "mouse selection, legal move, illegal move, keyboard undo and reload",
+    "hint selects a legal move and collection can be undone",
+    "seed validation, same-seed restart, daily and notebook choices",
+    "all eight languages change titles, controls, hints and accessible labels without resetting progress",
+    "viewport 320x568",
+    "viewport 360x640",
+    "viewport 390x844",
+    "viewport 568x320",
+    "viewport 844x390",
+    "viewport 768x1024",
+    "viewport 1024x768",
+    "viewport 1280x720",
+    "viewport 1920x1080",
+    "column expansion and keyboard arrow navigation",
+    "complete seed 1 through mouse moves, win, reload, undo, replay and next page",
+    "final notebook page completion and full-course restart",
+    "a legally reached blocked game offers undo and restores its previous position",
+    "double-click foundation move and safe collection each undo correctly",
+    "rules and seed dialogs stay reachable in all languages on short landscape",
+    "corrupt save safely opens a fresh deal",
+    "disabled storage remains playable",
+    "touch tap selection and move on a small portrait screen",
+    "plain static HTTP loads offline assets and preserves the language",
+    "no JavaScript runtime errors"
+  ],
+  "failed": [],
+  "viewports": [
+    "320x568",
+    "360x640",
+    "390x844",
+    "568x320",
+    "844x390",
+    "768x1024",
+    "1024x768",
+    "1280x720",
+    "1920x1080"
+  ],
+  "errors": []
+}

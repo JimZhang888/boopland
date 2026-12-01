@@ -1,0 +1,38 @@
+{
+  "title": "纸上国际象棋",
+  "description": "在手绘棋盘上与电脑对弈，轮换黑白完成三局棋会；两档难度，可悔棋与续玩。",
+  "path": "./games/chess/index.html",
+  "category": "棋牌",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Paper Chess",
+      "description": "Play a three-game match against the computer on a hand-drawn board, with two levels, undo and autosave."
+    },
+    "ja": {
+      "title": "紙のチェス",
+      "description": "手描きの盤でコンピューターと3局対戦。白黒交代、2段階の強さ、待ったと自動保存に対応。"
+    },
+    "ko": {
+      "title": "종이 체스",
+      "description": "손그림 보드에서 컴퓨터와 색을 바꾸며 세 판을 즐기세요. 두 가지 난도, 무르기와 자동 저장을 지원합니다."
+    },
+    "fr": {
+      "title": "Échecs sur papier",
+      "description": "Trois parties contre l’ordinateur sur un échiquier dessiné, avec deux niveaux, annulation et sauvegarde automatique."
+    },
+    "de": {
+      "title": "Papierschach",
+      "description": "Drei Partien gegen den Computer auf einem gezeichneten Brett, mit zwei Stärken, Rücknahme und automatischem Speichern."
+    },
+    "es": {
+      "title": "Ajedrez de papel",
+      "description": "Juega tres partidas contra el ordenador en un tablero dibujado, con dos niveles, deshacer y guardado automático."
+    },
+    "pt-BR": {
+      "title": "Xadrez de papel",
+      "description": "Jogue três partidas contra o computador em um tabuleiro desenhado, com dois níveis, desfazer e salvamento automático."
+    }
+  },
+  "cover": "./games/chess/cover.svg"
+}

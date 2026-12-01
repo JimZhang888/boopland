@@ -1,0 +1,38 @@
+{
+  "title": "播种棋",
+  "description": "沿纸上小坑播下种子，巧用连走与捕获，挑战三档电脑和三局收获赛。",
+  "path": "./games/mancala/index.html",
+  "category": "棋牌",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Kalah",
+      "description": "Sow seeds around a paper board, plan captures and extra turns, and challenge three computer levels in a three-round match."
+    },
+    "ja": {
+      "title": "種まき棋",
+      "description": "紙の盤に種をまき、捕獲と連続手を工夫。3段階の相手と3局マッチに挑戦。"
+    },
+    "ko": {
+      "title": "씨앗 심기",
+      "description": "종이 보드에 씨앗을 뿌리고 잡기와 추가 차례를 계획해 보세요. 세 가지 난이도와 3판 대결에 도전해요."
+    },
+    "fr": {
+      "title": "Kalah",
+      "description": "Semez sur un plateau de papier, combinez captures et tours supplémentaires, et affrontez trois niveaux en trois manches."
+    },
+    "de": {
+      "title": "Kalah",
+      "description": "Säe auf einem Papierbrett, plane Fang- und Zusatzzüge und spiele drei Runden gegen drei Computerstärken."
+    },
+    "es": {
+      "title": "Kalah",
+      "description": "Siembra en un tablero de papel, combina capturas y turnos extra y desafía tres niveles del ordenador en tres rondas."
+    },
+    "pt-BR": {
+      "title": "Kalah",
+      "description": "Semeie num tabuleiro de papel, combine capturas e turnos extras e desafie três níveis do computador em três rodadas."
+    }
+  },
+  "cover": "./games/mancala/cover.svg"
+}

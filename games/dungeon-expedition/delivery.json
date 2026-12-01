@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "dungeon-expedition",
+  "tests": {
+    "command": "node --test games/dungeon-expedition/tests/engine.test.cjs games/dungeon-expedition/tests/progression.test.cjs",
+    "passed": 40,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

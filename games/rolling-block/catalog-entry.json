@@ -1,0 +1,38 @@
+{
+  "title": "翻滚石块",
+  "description": "翻过纸上石桥，躺着过薄板，按下开关，在24道空间谜题中直立落穴。",
+  "path": "./games/rolling-block/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Rolling Block",
+      "description": "Roll across paper bridges, lie flat on fragile tiles, and stand in the goal through 24 spatial puzzles."
+    },
+    "ja": {
+      "title": "ころがる石",
+      "description": "紙の上の石橋を転がり、薄い床やスイッチを越えて丸穴へ。24の空間パズル。"
+    },
+    "ko": {
+      "title": "구르는 돌",
+      "description": "종이 위 돌다리와 얇은 바닥, 스위치를 지나 구멍에 똑바로 서는 24개의 공간 퍼즐."
+    },
+    "fr": {
+      "title": "Bloc en balade",
+      "description": "Roulez sur des ponts de papier, franchissez les cases fragiles et entrez debout dans le trou : 24 casse-têtes."
+    },
+    "de": {
+      "title": "Rollender Stein",
+      "description": "Rolle über Papierbrücken und dünne Felder, schalte Wege frei und lande aufrecht im Ziel. 24 Raumrätsel."
+    },
+    "es": {
+      "title": "Bloque rodante",
+      "description": "Cruza puentes de papel y casillas frágiles, activa interruptores y entra de pie en el agujero: 24 puzles."
+    },
+    "pt-BR": {
+      "title": "Bloco rolante",
+      "description": "Role por pontes de papel e pisos frágeis, acione interruptores e entre em pé no buraco em 24 desafios."
+    }
+  },
+  "cover": "./games/rolling-block/cover.svg"
+}

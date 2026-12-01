@@ -1,0 +1,38 @@
+{
+  "title": "星屑巡航",
+  "description": "驾驶惯性飞船穿越纸上星海，击碎分裂陨石、躲避飞碟，完成十二波战役或挑战无尽巡航。",
+  "path": "./games/asteroid-patrol/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Stardust Patrol",
+      "description": "Pilot an inertial ship through a paper galaxy. Split asteroids, evade saucers, and clear a twelve-wave campaign or patrol endlessly."
+    },
+    "ja": {
+      "title": "星くずパトロール",
+      "description": "慣性で動く宇宙船で紙の銀河へ。分裂する小惑星を砕き、円盤を避け、全12ウェーブの旅やエンドレス巡航に挑戦。"
+    },
+    "ko": {
+      "title": "별가루 순찰",
+      "description": "관성 우주선으로 종이 은하를 항해하세요. 갈라지는 소행성과 비행접시를 상대하며 12웨이브 캠페인이나 무한 순찰에 도전하세요."
+    },
+    "fr": {
+      "title": "Patrouille stellaire",
+      "description": "Pilotez un vaisseau à inertie dans une galaxie de papier. Brisez les astéroïdes, évitez les soucoupes et parcourez douze vagues ou un mode sans fin."
+    },
+    "de": {
+      "title": "Sternenstaub-Patrouille",
+      "description": "Steuere dein träges Schiff durch eine Papiergalaxie. Zerteile Asteroiden, weiche Ufos aus und meistere zwölf Wellen oder fliege endlos weiter."
+    },
+    "es": {
+      "title": "Patrulla estelar",
+      "description": "Pilota una nave con inercia por una galaxia de papel. Divide asteroides, esquiva platillos y supera doce oleadas o patrulla sin fin."
+    },
+    "pt-BR": {
+      "title": "Patrulha estelar",
+      "description": "Pilote uma nave com inércia por uma galáxia de papel. Quebre asteroides, desvie dos discos voadores e vença doze ondas ou patrulhe sem fim."
+    }
+  },
+  "cover": "./games/asteroid-patrol/cover.svg"
+}

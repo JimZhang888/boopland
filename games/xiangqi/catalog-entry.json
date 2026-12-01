@@ -1,0 +1,38 @@
+{
+  "title": "纸上象棋",
+  "description": "在纸纹棋盘上与电脑过招，练习残局，完成三局挑战。",
+  "path": "./games/xiangqi/index.html",
+  "category": "棋牌",
+  "color": "#e4dcc5",
+  "locales": {
+    "en": {
+      "title": "Paper Xiangqi",
+      "description": "Challenge the computer on a paper board, solve endgames and play a three-game match."
+    },
+    "ja": {
+      "title": "紙のシャンチー",
+      "description": "紙の盤でコンピューターと対局。残局を練習し、3局チャレンジに挑もう。"
+    },
+    "ko": {
+      "title": "종이 샹치",
+      "description": "종이판에서 컴퓨터와 대국하고, 끝내기를 연습하며 3판 도전에 나서세요."
+    },
+    "fr": {
+      "title": "Xiangqi sur papier",
+      "description": "Affrontez l’ordinateur sur un plateau de papier, pratiquez les finales et relevez le défi en trois parties."
+    },
+    "de": {
+      "title": "Papier-Xiangqi",
+      "description": "Spiele auf Papier gegen den Computer, übe Endspiele und meistere drei Partien."
+    },
+    "es": {
+      "title": "Xiangqi de papel",
+      "description": "Juega contra la computadora en un tablero de papel, practica finales y supera tres partidas."
+    },
+    "pt-BR": {
+      "title": "Xiangqi de papel",
+      "description": "Enfrente o computador num tabuleiro de papel, pratique finais e complete três partidas."
+    }
+  },
+  "cover": "./games/xiangqi/cover.svg"
+}

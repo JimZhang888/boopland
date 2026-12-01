@@ -1,0 +1,1244 @@
+{
+  "browser": "chrome.exe",
+  "checks": [
+    "mouse turn, right-click lock, locked turn, keyboard selection/turn/reverse, undo and failed check",
+    "touch lock mode and hint, file:// reload restores state and undo history",
+    "restart, complete by touch rotations, win dialog and next-level progression",
+    "72 viewport/language combinations at 7×7 with all main controls visible and no page overflow; localized help and language-preserving lobby link",
+    "eight languages: long check/lock/hint feedback and restart/level dialogs at 320×568 and 568×320",
+    "corrupt save recovery and blocked localStorage remain playable with language propagation",
+    "ordinary static HTTP access and interaction"
+  ],
+  "viewports": [
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "ja",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "ko",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "fr",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "de",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "es",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        262,
+        262
+      ],
+      "tile": 37.140625
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        360,
+        640
+      ],
+      "scroll": [
+        360,
+        640
+      ],
+      "bad": [],
+      "board": [
+        330,
+        330
+      ],
+      "tile": 46.84375
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        360,
+        360
+      ],
+      "tile": 51.140625
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        219,
+        219
+      ],
+      "tile": 31
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        844,
+        390
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "bad": [],
+      "board": [
+        289,
+        289
+      ],
+      "tile": 41
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        402,
+        402
+      ],
+      "tile": 57.140625
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        1024,
+        768
+      ],
+      "scroll": [
+        1024,
+        768
+      ],
+      "bad": [],
+      "board": [
+        572,
+        572
+      ],
+      "tile": 81.421875
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        524,
+        524
+      ],
+      "tile": 74.5625
+    },
+    {
+      "lang": "pt-BR",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll": [
+        1920,
+        1080
+      ],
+      "bad": [],
+      "board": [
+        680,
+        680
+      ],
+      "tile": 96.84375
+    }
+  ],
+  "screenshots": [
+    "zh-CN-320x568.png",
+    "zh-CN-568x320.png",
+    "zh-CN-1280x720.png"
+  ],
+  "errors": []
+}

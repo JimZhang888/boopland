@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "brick-breaker",
+  "tests": {
+    "command": "node --test games/brick-breaker/engine.test.cjs",
+    "passed": 37,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

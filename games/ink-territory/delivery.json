@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "ink-territory",
+  "tests": {
+    "command": "node --test games/ink-territory/engine.test.cjs games/ink-territory/content.test.cjs",
+    "passed": 28,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

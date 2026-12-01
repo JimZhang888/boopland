@@ -1,0 +1,176 @@
+{
+  "browser": "Chrome (isolated headless)",
+  "protocol": "file://",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 304,
+        "h": 392
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 344,
+        "h": 464
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 374,
+        "h": 540
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 381,
+        "h": 302
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 622,
+        "h": 372
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 746,
+        "h": 833
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 966,
+        "h": 577
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 885,
+        "h": 529
+      },
+      "modalScroll": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflowX": false,
+      "overflowY": false,
+      "visible": true,
+      "canvas": {
+        "w": 1178,
+        "h": 889
+      },
+      "modalScroll": false
+    }
+  ],
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "title": "铅笔打砖块 · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+      "missing": 0
+    },
+    {
+      "lang": "en",
+      "title": "Pencil Breaker · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=en",
+      "missing": 0
+    },
+    {
+      "lang": "ja",
+      "title": "えんぴつブロック崩し · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+      "missing": 0
+    },
+    {
+      "lang": "ko",
+      "title": "연필 벽돌깨기 · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+      "missing": 0
+    },
+    {
+      "lang": "fr",
+      "title": "Casse-briques au crayon · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+      "missing": 0
+    },
+    {
+      "lang": "de",
+      "title": "Bleistift-Breaker · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=de",
+      "missing": 0
+    },
+    {
+      "lang": "es",
+      "title": "Rompebloques a lápiz · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=es",
+      "missing": 0
+    },
+    {
+      "lang": "pt-BR",
+      "title": "Quebra-blocos a lápis · Boopland",
+      "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+      "missing": 0
+    }
+  ],
+  "checks": [
+    "help from intro returns to a working serve state",
+    "mouse serve, keyboard P/Escape pause, frozen elapsed time, resume",
+    "restart cancel preserves pause; confirm resets score and ready state",
+    "touch and mouse coordinate mapping, keyboard paddle movement and Space serve",
+    "runtime language change preserves paused game state",
+    "corrupt JSON falls back to a new playable run",
+    "denied storage still permits start, serve and pause",
+    "actual lobby navigation preserves French language"
+  ],
+  "errors": [],
+  "passed": true
+}

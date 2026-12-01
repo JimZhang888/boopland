@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="corner">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="corner.pageTitle">角隅拼棋 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <h1 data-i18n="corner.title">角隅拼棋</h1>
+      <div class="top-actions">
+        <button id="help" class="icon" data-i18n-label="corner.help">?</button>
+        <button id="new" data-i18n="corner.new">新对弈</button>
+      </div>
+    </header>
+    <section class="scorebar" data-i18n-label="corner.scoreboard">
+      <div class="score human"><span class="swatch" aria-hidden="true">●</span><span data-i18n="corner.you">你</span><b id="you-left">89</b><small data-i18n="corner.left">余格</small></div>
+      <div class="round"><strong id="round"></strong><small id="match-score"></small></div>
+      <div class="score computer"><span class="swatch" aria-hidden="true">▨</span><span data-i18n="corner.ai">铅笔 AI</span><b id="ai-left">89</b><small data-i18n="corner.left">余格</small></div>
+    </section>
+    <div class="play-area">
+      <section class="board-panel">
+        <div class="board-frame" id="board-frame">
+          <canvas id="board" tabindex="0" role="application" aria-describedby="board-help" data-i18n-label="corner.board" data-i18n="corner.canvasFallback">14×14 角接拼板棋盘</canvas>
+        </div>
+        <p class="board-note" id="board-help" data-i18n="corner.boardTip">点格子预览，再落子 · 小圆点是可连接的角</p>
+      </section>
+      <section class="workbench" data-i18n-label="corner.inventory">
+        <div class="tray-header"><strong data-i18n="corner.inventory">你的拼板</strong><span id="piece-count"></span></div>
+        <div id="pieces" class="pieces"></div>
+        <div class="selected-row"><span id="selected"></span><span id="orientation"></span></div>
+        <div class="tools">
+          <button id="rotate"><span aria-hidden="true">↻</span> <span data-i18n="corner.rotate">旋转</span></button>
+          <button id="flip"><span aria-hidden="true">⇋</span> <span data-i18n="corner.flip">镜像</span></button>
+          <button id="hint"><span aria-hidden="true">✧</span> <span data-i18n="corner.hint">提示</span></button>
+        </div>
+        <div id="preview-status" class="preview-status" role="status" aria-live="polite"></div>
+        <button id="place" class="primary" data-i18n="corner.place">落下这块</button>
+      </section>
+    </div>
+    <footer class="footer">
+      <button id="undo" data-i18n="corner.undo">撤销</button>
+      <p id="turn-status" role="status" aria-live="polite"></p>
+      <button id="save" data-i18n="corner.save">存档</button>
+      <button id="results" hidden data-i18n="corner.results">结算</button>
+    </footer>
+    <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <dialog id="setup-dialog" aria-labelledby="setup-title">
+    <div class="dialog-card">
+      <div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button class="icon close" data-i18n-label="corner.close">×</button></div>
+      <div class="setup-scroll">
+      <p class="eyebrow" data-i18n="corner.kicker">铅笔、方格与一点远见</p>
+      <h2 id="setup-title" data-i18n="corner.title">角隅拼棋</h2>
+      <svg class="intro-drawing" viewBox="0 0 240 80" aria-hidden="true"><path class="art-green" d="M28 9h24v24h24v24H52V33H28Z"/><path class="art-blue" d="M76 57h24V33h24v24h24v20H76Z"/><path d="M25 11h29v20h24v28H51V35H26M99 55V31h27v24h24v24H74M156 23q19-18 46 2m-7-10 9 10-14 3M32 16l13 12m-9-13 12 11m10 14 13 12m34-11 12 11m-12-7 12 10"/><circle cx="76" cy="57" r="5"/></svg>
+      <p data-i18n="corner.intro">用 21 块拼板向外生长。角可以相遇，边要留白。比对手留下更少方格。</p>
+      <label for="difficulty" data-i18n="corner.difficulty">对手</label>
+      <select id="difficulty"><option value="easy" data-i18n="corner.easy">随手涂鸦 · 轻松</option><option value="normal" selected data-i18n="corner.normal">布局练习 · 标准</option><option value="hard" data-i18n="corner.hard">远见棋手 · 进阶</option></select>
+      <label for="mode" data-i18n="corner.mode">对弈内容</label>
+      <select id="mode"><option value="3" data-i18n="corner.three">三局手记 · 轮换先手</option><option value="1" data-i18n="corner.one">单局练习</option></select>
+      <p class="fine" data-i18n="corner.duration">三局约 15–40 分钟，按自己的节奏。每手自动存档。</p>
+      <p class="fine" id="save-notice"></p>
+      </div>
+      <div class="setup-actions">
+        <button id="start" class="primary" data-i18n="corner.startGame">开始新对弈</button>
+        <button id="resume" data-i18n="corner.resume">继续当前对弈</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-card">
+      <div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button class="icon close" data-i18n-label="corner.close">×</button></div>
+      <h2 id="help-title" data-i18n="corner.help">玩法与操作</h2>
+      <ol class="rules"><li data-i18n="corner.rule1">双方各有 21 种一至五连方，共 89 格。首块必须盖住自己的星形起点；你先手，下一局交换先手。</li><li data-i18n="corner.rule2">之后每块至少角碰一块己方棋子，不能边碰己方。与对方可以边碰或角碰，不能重叠或越界。</li><li data-i18n="corner.rule3">没有任何合法走法会自动跳过。双方都无法落子时结束；剩余方格少者胜，相同则平局，没有额外加分。</li><li data-i18n="corner.rule4">三局手记：每局胜得 1 分，平局各 0.5 分。三局总分高者获胜；同分比较累计剩余格，仍相同则平局。</li></ol>
+      <h3 data-i18n="corner.controls">操作</h3><p data-i18n="corner.controlText">选择拼板，点击棋盘预览，旋转或镜像，再按落子。预览中的实心点是定位格；点击的位置对应这格。</p>
+      <p data-i18n="corner.keyText">棋盘获焦点后：方向键移动定位格，R 旋转，F 镜像，H 提示，Enter / 空格落子，U 撤销，[ / ] 切换拼板。</p>
+      <p data-i18n="corner.undoText">撤销会回到你上次落子前，并撤回此后的 AI 落子。在下一局开始前也可撤销终局。</p>
+      <p data-i18n="corner.saveText">每手自动存档，也可手动存档。刷新自动续玩；无法使用存储时仍可完整游玩，但关闭页面后进度不会保留。</p>
+      <p class="tip" data-i18n="corner.strategy">手记：先让大块向中央展开，多留下可用的角；小块留给后期填缝。提示只显示建议，不会代你落子。</p>
+    </div>
+  </dialog>
+  <dialog id="result-dialog" aria-labelledby="result-title">
+    <div class="dialog-card">
+      <div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button class="icon close" data-i18n-label="corner.close">×</button></div>
+      <p class="eyebrow" id="result-kicker"></p><h2 id="result-title"></h2>
+      <p id="result-detail"></p><div id="round-scores" class="round-scores"></div>
+      <p id="overall"></p><p class="fine" data-i18n="corner.endTip">每一处留白，都是下一局的线索。</p>
+      <button id="next" class="primary" data-i18n="corner.next">下一局</button>
+      <button id="replay" data-i18n="corner.again">再写一页</button>
+      <button id="review" data-i18n="corner.review">查看棋盘 / 撤销</button>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="session.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

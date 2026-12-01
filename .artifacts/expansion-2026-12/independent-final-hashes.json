@@ -1,0 +1,132 @@
+{
+  "checkedAt": "2026-12-01T14:12:13.471Z",
+  "files": 25,
+  "stale": [],
+  "checked": [
+    {
+      "slug": "chess",
+      "file": "games/chess/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "xiangqi",
+      "file": "games/xiangqi/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "backgammon",
+      "file": "games/backgammon/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "freecell",
+      "file": "games/freecell/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "file": "games/mahjong-solitaire/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pencil-kakuro",
+      "file": "games/pencil-kakuro/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pencil-kakuro",
+      "file": "games/pencil-kakuro/puzzles.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pencil-bridges",
+      "file": "games/pencil-bridges/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pencil-bridges",
+      "file": "games/pencil-bridges/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "akari-lanterns",
+      "file": "games/akari-lanterns/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "akari-lanterns",
+      "file": "games/akari-lanterns/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "file": "games/pencil-futoshiki/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "file": "games/pencil-futoshiki/puzzles.js",
+      "unchanged": true
+    },
+    {
+      "slug": "skyscraper-garden",
+      "file": "games/skyscraper-garden/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "skyscraper-garden",
+      "file": "games/skyscraper-garden/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "tent-camp",
+      "file": "games/tent-camp/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "tent-camp",
+      "file": "games/tent-camp/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pocket-traffic",
+      "file": "games/pocket-traffic/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pocket-traffic",
+      "file": "games/pocket-traffic/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "rolling-block",
+      "file": "games/rolling-block/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "rolling-block",
+      "file": "games/rolling-block/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "pipe-workshop",
+      "file": "games/pipe-workshop/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "domino-tiling",
+      "file": "games/domino-tiling/engine.js",
+      "unchanged": true
+    },
+    {
+      "slug": "domino-tiling",
+      "file": "games/domino-tiling/levels.js",
+      "unchanged": true
+    },
+    {
+      "slug": "paper-2048",
+      "file": "games/paper-2048/engine.js",
+      "unchanged": true
+    }
+  ]
+}

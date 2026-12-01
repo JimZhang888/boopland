@@ -1,0 +1,38 @@
+{
+  "title": "铅笔打砖块",
+  "description": "移动铅笔挡板接住小球，收集多球与加长道具，挑战 24 页逐渐加难的砖阵。",
+  "path": "./games/brick-breaker/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Pencil Breaker",
+      "description": "Catch the ball with a pencil paddle, collect multiball and wide-paddle bonuses, and clear 24 increasingly tricky pages."
+    },
+    "ja": {
+      "title": "えんぴつブロック崩し",
+      "description": "えんぴつのパドルでボールを受け止め、拡大やマルチボールを集めて、全24ページのブロックを崩そう。"
+    },
+    "ko": {
+      "title": "연필 벽돌깨기",
+      "description": "연필 패들로 공을 받고 멀티볼과 긴 패들 아이템을 모아, 점점 어려워지는 24페이지에 도전하세요."
+    },
+    "fr": {
+      "title": "Casse-briques au crayon",
+      "description": "Rattrapez la balle avec un crayon, attrapez les bonus de raquette et de balles, et terminez 24 pages de plus en plus difficiles."
+    },
+    "de": {
+      "title": "Bleistift-Breaker",
+      "description": "Fange den Ball mit dem Bleistift, sammle breite Schläger und zusätzliche Bälle und schaffe 24 immer kniffligere Seiten."
+    },
+    "es": {
+      "title": "Rompebloques a lápiz",
+      "description": "Atrapa la pelota con un lápiz, recoge bonos de pala y varias pelotas y supera 24 páginas cada vez más difíciles."
+    },
+    "pt-BR": {
+      "title": "Quebra-blocos a lápis",
+      "description": "Rebata com um lápis, pegue bônus de raquete e várias bolas e vença 24 páginas cada vez mais difíceis."
+    }
+  },
+  "cover": "./games/brick-breaker/cover.svg"
+}

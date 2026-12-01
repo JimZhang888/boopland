@@ -1,0 +1,2088 @@
+{
+  "startedAt": "2026-12-01T14:32:02.203Z",
+  "static": [
+    {
+      "slug": "klondike",
+      "path": "./games/klondike/cover.svg",
+      "bytes": 39942,
+      "sha256": "7a1e8f76f0ca5b95da434a7e70dbec1cbebf523be659e150caf3a1bf899dfd42"
+    },
+    {
+      "slug": "freecell",
+      "path": "./games/freecell/cover.svg",
+      "bytes": 53230,
+      "sha256": "069a3aaf847781aa56e04958bf034a364be7c225307925802c19624a3379c1b8"
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "path": "./games/mahjong-solitaire/cover.svg",
+      "bytes": 41020,
+      "sha256": "28bc14c43eafd91e01881c232dbf05ad60e740b504c566e65cf7d2651842b455"
+    },
+    {
+      "slug": "xiangqi",
+      "path": "./games/xiangqi/cover.svg",
+      "bytes": 20303,
+      "sha256": "8f8f42ce04424ff475b492d020bc7ca8e3cea8dae839c8abf98cd0f712cb9452"
+    },
+    {
+      "slug": "chess",
+      "path": "./games/chess/cover.svg",
+      "bytes": 20815,
+      "sha256": "96f6ec854f62d981f91bb4feac34966c60f925976724c5ec0833b5653f93dc12"
+    },
+    {
+      "slug": "checkers",
+      "path": "./games/checkers/cover.svg",
+      "bytes": 30654,
+      "sha256": "9159ec12c73e471efdecaad4b67043219c45793d3324666ec92b002cf1ccb9b6"
+    },
+    {
+      "slug": "backgammon",
+      "path": "./games/backgammon/cover.svg",
+      "bytes": 24898,
+      "sha256": "371bf04395cb0ba0208e12a1a3bfae182b0747874b3c3ce5af16165ceb559b6a"
+    },
+    {
+      "slug": "mancala",
+      "path": "./games/mancala/cover.svg",
+      "bytes": 34943,
+      "sha256": "bfc33ca487c93cd8d5405b9bde52d5d1875f0381156f4507e2742d455f473145"
+    },
+    {
+      "slug": "pencil-kakuro",
+      "path": "./games/pencil-kakuro/cover.svg",
+      "bytes": 11403,
+      "sha256": "0cc4854c94a1173ecaf646b07a62c70eafa1966de738077b362e9da5d54227f6"
+    },
+    {
+      "slug": "pencil-bridges",
+      "path": "./games/pencil-bridges/cover.svg",
+      "bytes": 20309,
+      "sha256": "5c13413a2c6790ab241f440d7445a99497ea64d4b3841da12fab142d79006756"
+    },
+    {
+      "slug": "akari-lanterns",
+      "path": "./games/akari-lanterns/cover.svg",
+      "bytes": 6446,
+      "sha256": "f3698a6bbf384d42e544d7b5bf537fcc70730c479aeb483e28da96f473b4827b"
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "path": "./games/pencil-futoshiki/cover.svg",
+      "bytes": 7576,
+      "sha256": "ff42b078161c7c57c532df8f9c410c981aea729d6e0585d54dca43f67e077b85"
+    },
+    {
+      "slug": "skyscraper-garden",
+      "path": "./games/skyscraper-garden/cover.svg",
+      "bytes": 17199,
+      "sha256": "4aeab1b61967c11e97f91f4933d44bc6a55d01fdf963d37dcd4eb0cbeb4c7052"
+    },
+    {
+      "slug": "tent-camp",
+      "path": "./games/tent-camp/cover.svg",
+      "bytes": 5705,
+      "sha256": "43de356ab339783f9ac4f184cd3ffd3e8772dd0a5fffb11adc5e0983cd895851"
+    },
+    {
+      "slug": "pocket-traffic",
+      "path": "./games/pocket-traffic/cover.svg",
+      "bytes": 8510,
+      "sha256": "579068a6711bdeff15a1bb23f7b04f802b9bcaad77aa8532f484f48ed5afc61f"
+    },
+    {
+      "slug": "rolling-block",
+      "path": "./games/rolling-block/cover.svg",
+      "bytes": 8630,
+      "sha256": "67e296bc48efcd8e49ae819b77916b53c36ea1191edfd80151a40cec0f8d9a0a"
+    },
+    {
+      "slug": "pipe-workshop",
+      "path": "./games/pipe-workshop/cover.svg",
+      "bytes": 7952,
+      "sha256": "098b2ffefa1cdc1d7eeec95a835fc4bb9d8b8d54bd9a67f6148e2bbd1737ed31"
+    },
+    {
+      "slug": "domino-tiling",
+      "path": "./games/domino-tiling/cover.svg",
+      "bytes": 17081,
+      "sha256": "2de20b67f0e7c4ea5e09668f2ece7b02ac3a9dfcd27819e0b8778e73205a42a5"
+    },
+    {
+      "slug": "paper-2048",
+      "path": "./games/paper-2048/cover.svg",
+      "bytes": 2139,
+      "sha256": "0ce8dd3493a445aa0a6113a742dea36c81214ae209b5f6272655434f009fee46"
+    },
+    {
+      "slug": "brick-breaker",
+      "path": "./games/brick-breaker/cover.svg",
+      "bytes": 9124,
+      "sha256": "574b526799409218b15cb03e79141652f5d8a4a6ea2cdcfffce6b1ed05bedc61"
+    },
+    {
+      "slug": "maze-muncher",
+      "path": "./games/maze-muncher/cover.svg",
+      "bytes": 6386,
+      "sha256": "f9aea5058bc50ba6fa63ba88687adefc2d9da11011d77e550d13f59e4b4f019d"
+    },
+    {
+      "slug": "asteroid-patrol",
+      "path": "./games/asteroid-patrol/cover.svg",
+      "bytes": 4639,
+      "sha256": "b2753791ba05ce1d221efd51dd7b3b9201c677f8327da224063c00870275e5bb"
+    },
+    {
+      "slug": "ladder-rescue",
+      "path": "./games/ladder-rescue/cover.svg",
+      "bytes": 9907,
+      "sha256": "908c319f0f2f0b680f10f6514bc81081162cdfc1a7da5b1f04e71baefa49c00f"
+    },
+    {
+      "slug": "ink-territory",
+      "path": "./games/ink-territory/cover.svg",
+      "bytes": 5553,
+      "sha256": "e9a0219bd10c8caf1644d794130916376987807f9a229c24ce7a79ffd39c07a6"
+    },
+    {
+      "slug": "bubble-orchard",
+      "path": "./games/bubble-orchard/cover.svg",
+      "bytes": 12270,
+      "sha256": "59ba86764e75fd7159a36f0a63b521d8971c17cb39e2f3e010ca9180e671a014"
+    },
+    {
+      "slug": "dungeon-expedition",
+      "path": "./games/dungeon-expedition/cover.svg",
+      "bytes": 5802,
+      "sha256": "c5f314dce409a2727a683282b0339df3e8847ac7dbcc35b2e59226fbe4015915"
+    },
+    {
+      "slug": "caravan-trader",
+      "path": "./games/caravan-trader/cover.svg",
+      "bytes": 7165,
+      "sha256": "7dd9227e17913bf3611ddd0a7a48754dea9ad5a259f5ad636fcdd4248ae17421"
+    },
+    {
+      "slug": "pocket-civilization",
+      "path": "./games/pocket-civilization/cover.svg",
+      "bytes": 2630,
+      "sha256": "d571738a2db65373df4c831b8b35a6546a0a94668e1848720dbb047ae547feef"
+    },
+    {
+      "slug": "siege-tactics",
+      "path": "./games/siege-tactics/cover.svg",
+      "bytes": 6948,
+      "sha256": "43d6799e6a09ba1feb0f4b43d62105278cfa44eb1e2c0e68476fc766f2b69f02"
+    },
+    {
+      "slug": "corner-polyomino",
+      "path": "./games/corner-polyomino/cover.svg",
+      "bytes": 16468,
+      "sha256": "761575b54ae43d37792e18b29ea908c0045be64b8782cab86bd7343a0100b1c9"
+    }
+  ],
+  "renders": [
+    {
+      "slug": "klondike",
+      "errors": 0,
+      "svg": true,
+      "shapes": 339,
+      "external": 0
+    },
+    {
+      "slug": "freecell",
+      "errors": 0,
+      "svg": true,
+      "shapes": 414,
+      "external": 0
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "errors": 0,
+      "svg": true,
+      "shapes": 392,
+      "external": 0
+    },
+    {
+      "slug": "xiangqi",
+      "errors": 0,
+      "svg": true,
+      "shapes": 171,
+      "external": 0
+    },
+    {
+      "slug": "chess",
+      "errors": 0,
+      "svg": true,
+      "shapes": 175,
+      "external": 0
+    },
+    {
+      "slug": "checkers",
+      "errors": 0,
+      "svg": true,
+      "shapes": 257,
+      "external": 0
+    },
+    {
+      "slug": "backgammon",
+      "errors": 0,
+      "svg": true,
+      "shapes": 231,
+      "external": 0
+    },
+    {
+      "slug": "mancala",
+      "errors": 0,
+      "svg": true,
+      "shapes": 301,
+      "external": 0
+    },
+    {
+      "slug": "pencil-kakuro",
+      "errors": 0,
+      "svg": true,
+      "shapes": 85,
+      "external": 0
+    },
+    {
+      "slug": "pencil-bridges",
+      "errors": 0,
+      "svg": true,
+      "shapes": 272,
+      "external": 0
+    },
+    {
+      "slug": "akari-lanterns",
+      "errors": 0,
+      "svg": true,
+      "shapes": 63,
+      "external": 0
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "errors": 0,
+      "svg": true,
+      "shapes": 71,
+      "external": 0
+    },
+    {
+      "slug": "skyscraper-garden",
+      "errors": 0,
+      "svg": true,
+      "shapes": 211,
+      "external": 0
+    },
+    {
+      "slug": "tent-camp",
+      "errors": 0,
+      "svg": true,
+      "shapes": 58,
+      "external": 0
+    },
+    {
+      "slug": "pocket-traffic",
+      "errors": 0,
+      "svg": true,
+      "shapes": 88,
+      "external": 0
+    },
+    {
+      "slug": "rolling-block",
+      "errors": 0,
+      "svg": true,
+      "shapes": 97,
+      "external": 0
+    },
+    {
+      "slug": "pipe-workshop",
+      "errors": 0,
+      "svg": true,
+      "shapes": 101,
+      "external": 0
+    },
+    {
+      "slug": "domino-tiling",
+      "errors": 0,
+      "svg": true,
+      "shapes": 144,
+      "external": 0
+    },
+    {
+      "slug": "paper-2048",
+      "errors": 0,
+      "svg": true,
+      "shapes": 16,
+      "external": 0
+    },
+    {
+      "slug": "brick-breaker",
+      "errors": 0,
+      "svg": true,
+      "shapes": 124,
+      "external": 0
+    },
+    {
+      "slug": "maze-muncher",
+      "errors": 0,
+      "svg": true,
+      "shapes": 88,
+      "external": 0
+    },
+    {
+      "slug": "asteroid-patrol",
+      "errors": 0,
+      "svg": true,
+      "shapes": 49,
+      "external": 0
+    },
+    {
+      "slug": "ladder-rescue",
+      "errors": 0,
+      "svg": true,
+      "shapes": 144,
+      "external": 0
+    },
+    {
+      "slug": "ink-territory",
+      "errors": 0,
+      "svg": true,
+      "shapes": 86,
+      "external": 0
+    },
+    {
+      "slug": "bubble-orchard",
+      "errors": 0,
+      "svg": true,
+      "shapes": 151,
+      "external": 0
+    },
+    {
+      "slug": "dungeon-expedition",
+      "errors": 0,
+      "svg": true,
+      "shapes": 66,
+      "external": 0
+    },
+    {
+      "slug": "caravan-trader",
+      "errors": 0,
+      "svg": true,
+      "shapes": 78,
+      "external": 0
+    },
+    {
+      "slug": "pocket-civilization",
+      "errors": 0,
+      "svg": true,
+      "shapes": 16,
+      "external": 0
+    },
+    {
+      "slug": "siege-tactics",
+      "errors": 0,
+      "svg": true,
+      "shapes": 100,
+      "external": 0
+    },
+    {
+      "slug": "corner-polyomino",
+      "errors": 0,
+      "svg": true,
+      "shapes": 225,
+      "external": 0
+    }
+  ],
+  "lobby": [
+    {
+      "protocol": "file",
+      "slug": "klondike",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/klondike/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "freecell",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/freecell/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "mahjong-solitaire",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/mahjong-solitaire/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "xiangqi",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/xiangqi/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "chess",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/chess/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "checkers",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/checkers/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "backgammon",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/backgammon/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "mancala",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/mancala/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-kakuro",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pencil-kakuro/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-bridges",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pencil-bridges/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "akari-lanterns",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/akari-lanterns/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-futoshiki",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pencil-futoshiki/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "skyscraper-garden",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/skyscraper-garden/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "tent-camp",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/tent-camp/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pocket-traffic",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pocket-traffic/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "rolling-block",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/rolling-block/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pipe-workshop",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pipe-workshop/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "domino-tiling",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/domino-tiling/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-2048",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 600,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/paper-2048/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "brick-breaker",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/brick-breaker/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "maze-muncher",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/maze-muncher/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "asteroid-patrol",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/asteroid-patrol/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "ladder-rescue",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/ladder-rescue/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "ink-territory",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/ink-territory/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "bubble-orchard",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/bubble-orchard/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "dungeon-expedition",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/dungeon-expedition/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "caravan-trader",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/caravan-trader/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pocket-civilization",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 640,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pocket-civilization/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "siege-tactics",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/siege-tactics/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "corner-polyomino",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/corner-polyomino/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "klondike",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/klondike/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "freecell",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/freecell/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "mahjong-solitaire",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/mahjong-solitaire/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "xiangqi",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/xiangqi/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "chess",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/chess/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "checkers",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/checkers/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "backgammon",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/backgammon/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "mancala",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/mancala/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-kakuro",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pencil-kakuro/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-bridges",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pencil-bridges/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "akari-lanterns",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/akari-lanterns/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pencil-futoshiki",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pencil-futoshiki/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "skyscraper-garden",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/skyscraper-garden/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "tent-camp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/tent-camp/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pocket-traffic",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pocket-traffic/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "rolling-block",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/rolling-block/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pipe-workshop",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pipe-workshop/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "domino-tiling",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/domino-tiling/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-2048",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 600,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/paper-2048/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "brick-breaker",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/brick-breaker/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "maze-muncher",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/maze-muncher/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "asteroid-patrol",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/asteroid-patrol/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "ladder-rescue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/ladder-rescue/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "ink-territory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/ink-territory/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "bubble-orchard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/bubble-orchard/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "dungeon-expedition",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/dungeon-expedition/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "caravan-trader",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/caravan-trader/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "pocket-civilization",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 640,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/pocket-civilization/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "siege-tactics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/siege-tactics/cover.svg"
+    },
+    {
+      "protocol": "file",
+      "slug": "corner-polyomino",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "file:///D:/boopland/boopland/games/corner-polyomino/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "klondike",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/klondike/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "freecell",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/freecell/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "mahjong-solitaire",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/mahjong-solitaire/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "xiangqi",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/xiangqi/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "chess",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/chess/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "checkers",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/checkers/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "backgammon",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/backgammon/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "mancala",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/mancala/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-kakuro",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pencil-kakuro/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-bridges",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pencil-bridges/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "akari-lanterns",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/akari-lanterns/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-futoshiki",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pencil-futoshiki/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "skyscraper-garden",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/skyscraper-garden/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "tent-camp",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/tent-camp/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pocket-traffic",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pocket-traffic/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "rolling-block",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/rolling-block/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pipe-workshop",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pipe-workshop/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "domino-tiling",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/domino-tiling/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-2048",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 600,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/paper-2048/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "brick-breaker",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/brick-breaker/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "maze-muncher",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/maze-muncher/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "asteroid-patrol",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/asteroid-patrol/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "ladder-rescue",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/ladder-rescue/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "ink-territory",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/ink-territory/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "bubble-orchard",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/bubble-orchard/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "dungeon-expedition",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/dungeon-expedition/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "caravan-trader",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/caravan-trader/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pocket-civilization",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 640,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pocket-civilization/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "siege-tactics",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/siege-tactics/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "corner-polyomino",
+      "viewport": {
+        "width": 1536,
+        "height": 1080
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/corner-polyomino/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "klondike",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/klondike/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "freecell",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/freecell/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "mahjong-solitaire",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/mahjong-solitaire/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "xiangqi",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/xiangqi/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "chess",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/chess/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "checkers",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/checkers/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "backgammon",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/backgammon/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "mancala",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/mancala/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-kakuro",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pencil-kakuro/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-bridges",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pencil-bridges/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "akari-lanterns",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/akari-lanterns/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pencil-futoshiki",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pencil-futoshiki/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "skyscraper-garden",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/skyscraper-garden/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "tent-camp",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/tent-camp/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pocket-traffic",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pocket-traffic/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "rolling-block",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/rolling-block/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pipe-workshop",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pipe-workshop/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "domino-tiling",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/domino-tiling/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-2048",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 600,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/paper-2048/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "brick-breaker",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/brick-breaker/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "maze-muncher",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/maze-muncher/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "asteroid-patrol",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/asteroid-patrol/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "ladder-rescue",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/ladder-rescue/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "ink-territory",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/ink-territory/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "bubble-orchard",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/bubble-orchard/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "dungeon-expedition",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/dungeon-expedition/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "caravan-trader",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/caravan-trader/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "pocket-civilization",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 640,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/pocket-civilization/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "siege-tactics",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/siege-tactics/cover.svg"
+    },
+    {
+      "protocol": "http",
+      "slug": "corner-polyomino",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 660,
+      "height": 400,
+      "shown": true,
+      "fills": true,
+      "src": "http://127.0.0.1:8765/games/corner-polyomino/cover.svg"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "lobby-new-six.png",
+    "lobby-page-9.png",
+    "lobby-page-10.png",
+    "lobby-page-11.png"
+  ],
+  "status": "passed",
+  "finishedAt": "2026-12-01T14:32:08.907Z"
+}

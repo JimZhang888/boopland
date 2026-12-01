@@ -1,0 +1,964 @@
+{
+  "checks": [
+    "Touch entry, incorrect-answer check and undo",
+    "Notes, reload continuation, keyboard shortcuts and arrow navigation",
+    "Three-stage hint, correct application and undo",
+    "Pause and confirmed restart clear only the active attempt",
+    "Victory, solved-save resume, undo victory and next puzzle",
+    "Surrender gives no completion credit and can restart after reload",
+    "Full easy → medium → hard route, including mid-route reload",
+    "Eight locale titles, dynamic messages, return links and short-screen dialogs",
+    "Entering a trail preserves an unfinished puzzle",
+    "55 viewport layouts: no page overflow, square cells and reachable controls",
+    "Selected-square candidate fill and undo through real menu controls",
+    "Live language change preserves play",
+    "Denied localStorage still allows play and language-preserving return",
+    "Corrupt save recovers to a playable new puzzle",
+    "Direct file:// and local HTTP both work without data fetch or CDN",
+    "No JavaScript exceptions or failed game resource requests"
+  ],
+  "viewports": [
+    {
+      "label": "hard zh-CN 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "hard zh-CN 360x640",
+      "viewport": [
+        360,
+        640
+      ],
+      "page": [
+        360,
+        640
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        36,
+        36
+      ]
+    },
+    {
+      "label": "hard zh-CN 390x844",
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.125,
+        43.125
+      ]
+    },
+    {
+      "label": "hard zh-CN 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "hard zh-CN 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "hard zh-CN 768x1024",
+      "viewport": [
+        768,
+        1024
+      ],
+      "page": [
+        768,
+        1024
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        50.375,
+        50.375
+      ]
+    },
+    {
+      "label": "hard zh-CN 1024x768",
+      "viewport": [
+        1024,
+        768
+      ],
+      "page": [
+        1024,
+        768
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        70.125,
+        70.125
+      ]
+    },
+    {
+      "label": "hard zh-CN 1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "page": [
+        1280,
+        720
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        65.125,
+        65.125
+      ]
+    },
+    {
+      "label": "hard zh-CN 1920x1080",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "page": [
+        1920,
+        1080
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        70.125,
+        70.125
+      ]
+    },
+    {
+      "label": "zh-CN 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "zh-CN 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "zh-CN 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "en 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "en 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "en 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "ja 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "ja 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "ja 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "ko 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "ko 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "ko 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "fr 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "fr 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "fr 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "de 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "de 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "de 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "es 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "es 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "es 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "pt-BR 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        27,
+        27
+      ]
+    },
+    {
+      "label": "pt-BR 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "pt-BR 844x390",
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        40,
+        40
+      ]
+    },
+    {
+      "label": "capture desktop",
+      "viewport": [
+        1280,
+        720
+      ],
+      "page": [
+        1280,
+        720
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        65.125,
+        65.125
+      ]
+    },
+    {
+      "label": "capture portrait",
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.125,
+        43.125
+      ]
+    },
+    {
+      "label": "capture landscape",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        31.25,
+        31.25
+      ]
+    },
+    {
+      "label": "rectangular 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "rectangular 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "rectangular 1280x720",
+      "viewport": [
+        1280,
+        720
+      ],
+      "page": [
+        1280,
+        720
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        93.828125,
+        93.796875
+      ]
+    },
+    {
+      "label": "active route zh-CN 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route zh-CN 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route en 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route en 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route ja 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route ja 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route ko 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route ko 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route fr 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route fr 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route de 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route de 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route es 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route es 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    },
+    {
+      "label": "active route pt-BR 320x568",
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        43.828125,
+        43.796875
+      ]
+    },
+    {
+      "label": "active route pt-BR 568x320",
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "outside": [],
+      "covered": [],
+      "cell": [
+        45.671875,
+        45.625
+      ]
+    }
+  ],
+  "screenshots": [
+    "desktop.png",
+    "portrait.png",
+    "landscape.png"
+  ],
+  "errors": [],
+  "status": "passed"
+}

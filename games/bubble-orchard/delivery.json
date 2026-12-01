@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "bubble-orchard",
+  "tests": {
+    "command": "node --test games/bubble-orchard/engine.test.js",
+    "passed": 31,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

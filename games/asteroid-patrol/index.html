@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="asteroidPatrol">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="asteroidPatrol.pageTitle">星屑巡航 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a href="../../games.html" class="back"><span aria-hidden="true">↶</span> <span data-i18n="common.back">返回大厅</span></a>
+      <h1 data-i18n="asteroidPatrol.name">星屑巡航</h1>
+      <div class="tools">
+        <button id="help" class="icon" data-i18n-label="asteroidPatrol.help" data-i18n-title="asteroidPatrol.help">?</button>
+        <button id="pause" class="icon" data-i18n-label="asteroidPatrol.pause" data-i18n-title="asteroidPatrol.pause" disabled>Ⅱ</button>
+      </div>
+    </header>
+    <section class="notebook" data-i18n-label="asteroidPatrol.arena">
+      <div class="hud">
+        <div class="stat"><span data-i18n="asteroidPatrol.sector">航区</span><strong id="wave">01 / 12</strong></div>
+        <div class="stat"><span data-i18n="asteroidPatrol.score">得分</span><strong id="score">000000</strong></div>
+        <div class="stat"><span data-i18n="asteroidPatrol.hulls">船体</span><strong id="lives">4</strong></div>
+        <div class="stat remaining"><span data-i18n="asteroidPatrol.targets">目标</span><strong id="targets">7</strong></div>
+        <div class="stat time"><span data-i18n="asteroidPatrol.flightTime">航时</span><strong id="time">00:00</strong></div>
+      </div>
+      <div id="stage" class="stage">
+        <canvas id="game" tabindex="0" role="img" data-i18n-label="asteroidPatrol.canvas" data-i18n="asteroidPatrol.canvas">星屑巡航游戏画面</canvas>
+        <div class="edge-note" aria-hidden="true"><span>✦</span><span data-i18n="asteroidPatrol.edgeNote">星图手记 / 边界相连</span></div>
+        <div id="toast" class="toast" role="status" hidden></div>
+        <div id="shield-status" class="shield-status" hidden></div>
+        <div id="overlay" class="overlay">
+          <section id="card" class="card" aria-labelledby="panel-title" tabindex="-1">
+            <svg id="intro-art" class="intro-art" aria-hidden="true" viewBox="0 0 240 120">
+              <path class="orbit" d="M28 84c-34-39 114-94 181-55s-49 87-128 60"/>
+              <path class="ship-fill" d="m127 17 24 71-29-16-26 9Z"/>
+              <path d="m127 17 24 71-29-16-26 9 31-64-5 55m-17-12 17 12 14-6m-21 19-7 19m16-18-4 26"/>
+              <path class="rock-fill" d="m43 27 16-8 17 10 3 18-13 12-23-7-6-14Z"/>
+              <path d="m43 27 16-8 17 10 3 18-13 12-23-7-6-14Zm5 7 14-7m-17 14 22-12m-17 20 14-9m120 25 10-6 14 6 3 15-12 8-13-7Z"/>
+              <path d="m183 17 2 12m-8-6 14 1M38 87l2 12m-8-7 13 1m129 8 2 6m-5-3 8-1"/>
+            </svg>
+            <p class="eyebrow" id="panel-kicker"></p>
+            <h2 id="panel-title"></h2>
+            <p class="description" id="panel-body"></p>
+            <div id="panel-stats" class="panel-stats" hidden></div>
+            <div id="panel-actions" class="panel-actions"></div>
+            <p id="panel-foot" class="panel-foot"></p>
+          </section>
+        </div>
+      </div>
+      <div class="flight-strip"><span id="objective"></span><span id="upgrade-status"></span></div>
+    </section>
+    <footer class="controls" data-i18n-label="asteroidPatrol.controls">
+      <div class="steering">
+        <button class="control" data-control="left" data-i18n-label="asteroidPatrol.left"><b aria-hidden="true">↶</b><span data-i18n="asteroidPatrol.turnLeft">左转</span></button>
+        <button class="control" data-control="right" data-i18n-label="asteroidPatrol.right"><b aria-hidden="true">↷</b><span data-i18n="asteroidPatrol.turnRight">右转</span></button>
+        <button class="control thrust" data-control="thrust" data-i18n-label="asteroidPatrol.thrustLabel"><b aria-hidden="true">↑</b><span data-i18n="asteroidPatrol.thrust">推力</span></button>
+      </div>
+      <div class="control-note" data-i18n="asteroidPatrol.keysShort">方向键驾驶 · 空格射击 · Shift 护盾</div>
+      <div class="actions">
+        <button class="control brake" data-control="brake" data-i18n-label="asteroidPatrol.brakeLabel"><b aria-hidden="true">≋</b><span data-i18n="asteroidPatrol.brake">制动</span></button>
+        <button class="control shield" data-control="shield" data-i18n-label="asteroidPatrol.shieldLabel"><b id="shield-clock" aria-hidden="true">◇</b><span data-i18n="asteroidPatrol.shield">护盾</span></button>
+        <button class="control fire" data-control="fire" data-i18n-label="asteroidPatrol.fireLabel"><b aria-hidden="true">✦</b><span data-i18n="asteroidPatrol.fire">射击</span></button>
+      </div>
+    </footer>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

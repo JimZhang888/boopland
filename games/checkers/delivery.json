@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "checkers",
+  "tests": {
+    "command": "node --test games/checkers/engine.test.cjs games/checkers/content.test.cjs games/checkers/browser.test.cjs",
+    "passed": 37,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

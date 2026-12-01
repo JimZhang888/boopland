@@ -1,0 +1,38 @@
+{
+  "title": "小岛连桥",
+  "description": "数清岛上的数字，画出不交叉的单桥与双桥，让二十四片群岛相连。",
+  "path": "./games/pencil-bridges/index.html",
+  "category": "益智",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Island Bridges",
+      "description": "Follow the island numbers, draw single and double bridges without crossings, and connect 24 archipelagos."
+    },
+    "ja": {
+      "title": "小島の橋",
+      "description": "島の数字に合わせて1本・2本の橋をかけ、交差させずに24の群島をつなごう。"
+    },
+    "ko": {
+      "title": "작은 섬 다리",
+      "description": "섬의 숫자에 맞춰 다리를 하나 또는 두 개 놓고, 교차 없이 24개의 군도를 연결하세요."
+    },
+    "fr": {
+      "title": "Ponts des îles",
+      "description": "Suivez les chiffres, tracez des ponts simples ou doubles sans croisement et reliez 24 archipels."
+    },
+    "de": {
+      "title": "Inselbrücken",
+      "description": "Folge den Inselzahlen, zeichne einfache und doppelte Brücken ohne Kreuzungen und verbinde 24 Inselgruppen."
+    },
+    "es": {
+      "title": "Puentes de islas",
+      "description": "Sigue los números, dibuja puentes simples y dobles sin cruces y conecta 24 archipiélagos."
+    },
+    "pt-BR": {
+      "title": "Pontes das ilhas",
+      "description": "Siga os números, desenhe pontes simples e duplas sem cruzamentos e conecte 24 arquipélagos."
+    }
+  },
+  "cover": "./games/pencil-bridges/cover.svg"
+}

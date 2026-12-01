@@ -1,0 +1,728 @@
+{
+  "checkedAt": "2026-12-01T14:04:44.927Z",
+  "results": [
+    {
+      "slug": "klondike",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "klondike",
+          "keys": 87,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "freecell",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "freecell",
+          "keys": 93,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "stackPairs",
+          "keys": 85,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "xiangqi",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "xiangqi",
+          "keys": 88,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "chess",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "chess",
+          "keys": 81,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "checkers",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "checkers",
+          "keys": 88,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "backgammon",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "backgammon",
+          "keys": 86,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "mancala",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "mancala",
+          "keys": 81,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "pencil-kakuro",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "pencilKakuro",
+          "keys": 97,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "pencil-bridges",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "pencil-bridges",
+          "keys": 76,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "akari-lanterns",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "akari",
+          "keys": 72,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "futoshiki",
+          "keys": 73,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "skyscraper-garden",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "garden",
+          "keys": 83,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "tent-camp",
+      "files": [
+        "i18n.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "camp",
+          "keys": 82,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "pocket-traffic",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "pocketTraffic",
+          "keys": 83,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "rolling-block",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "rolling-block",
+          "keys": 77,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "pipe-workshop",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "pipeWorkshop",
+          "keys": 78,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "domino-tiling",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "domino",
+          "keys": 71,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "paper-2048",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "paper2048",
+          "keys": 51,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "brick-breaker",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "brickBreaker",
+          "keys": 60,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "maze-muncher",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "mazeMuncher",
+          "keys": 82,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "asteroid-patrol",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "asteroidPatrol",
+          "keys": 80,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "ladder-rescue",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "ladder",
+          "keys": 74,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "ink-territory",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "ink",
+          "keys": 83,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "bubble-orchard",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "bubble-orchard",
+          "keys": 78,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "dungeon-expedition",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "dungeon",
+          "keys": 124,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "caravan-trader",
+      "files": [
+        "locales.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "caravan",
+          "keys": 150,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "pocket-civilization",
+      "files": [
+        "locales.js",
+        "locales-west.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "pocketCiv",
+          "keys": 199,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "siege-tactics",
+      "files": [
+        "strings.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "siege",
+          "keys": 122,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    },
+    {
+      "slug": "corner-polyomino",
+      "files": [
+        "translations.js"
+      ],
+      "dictionaries": [
+        {
+          "scope": "corner",
+          "keys": 86,
+          "languages": [
+            "zh-CN",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "pt-BR"
+          ]
+        }
+      ],
+      "errors": [],
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "unverified": []
+}

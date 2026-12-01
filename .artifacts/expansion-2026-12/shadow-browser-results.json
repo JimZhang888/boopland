@@ -1,0 +1,312 @@
+{
+  "startedAt": "2026-12-01T13:37:31.031Z",
+  "status": "passed",
+  "engine": "real headless Google Chrome Canvas 2D",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "productionFilesChanged": false,
+  "method": "The served game.js response receives a transient test hook exposing closure state. Original Canvas drawing, Path2D, hit testing, scoring and UI event handlers are unchanged. State injection is explicitly distinguished from Playwright mouse/keyboard input.",
+  "scenes": [
+    {
+      "act": 1,
+      "pieces": 2,
+      "targetOpaquePixels": 5218,
+      "initialScore": {
+        "coverage": 0,
+        "spill": 1,
+        "matched": false
+      },
+      "steps": [
+        {
+          "type": "real Playwright mouse",
+          "action": "Select actor, drag original Canvas hit point by 12/8 world units, release pointer capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright mouse",
+          "action": "Complete act 1 entirely through two original Canvas drags",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "test-injected legal actor positions + original keyup handler",
+          "action": "Offset target poses by -120 world units; original Canvas raster scoring rejects incorrect silhouettes",
+          "passed": true,
+          "score": {
+            "coverage": 0,
+            "spill": 1,
+            "matched": false
+          }
+        },
+        {
+          "type": "test-injected target poses + original keyup handler",
+          "action": "All authored goal poses rasterize to 100% coverage / 0% spill and show victory",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "real Playwright keyboard/button clicks",
+          "action": "Victory ignores movement; reset restores every initial actor and clears victory/capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright button click",
+          "action": "Next button advances exactly one act",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "act": 2,
+      "pieces": 2,
+      "targetOpaquePixels": 5806,
+      "initialScore": {
+        "coverage": 0.0843954529796762,
+        "spill": 0.9087183308494784,
+        "matched": false
+      },
+      "steps": [
+        {
+          "type": "real Playwright mouse",
+          "action": "Select actor, drag original Canvas hit point by 12/8 world units, release pointer capture",
+          "passed": true
+        },
+        {
+          "type": "test-injected legal actor positions + original keyup handler",
+          "action": "Offset target poses by -120 world units; original Canvas raster scoring rejects incorrect silhouettes",
+          "passed": true,
+          "score": {
+            "coverage": 0.06252152945229074,
+            "spill": 0.9374784705477093,
+            "matched": false
+          }
+        },
+        {
+          "type": "test-injected target poses + original keyup handler",
+          "action": "All authored goal poses rasterize to 100% coverage / 0% spill and show victory",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "real Playwright keyboard/button clicks",
+          "action": "Victory ignores movement; reset restores every initial actor and clears victory/capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright button click",
+          "action": "Next button advances exactly one act",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "act": 3,
+      "pieces": 3,
+      "targetOpaquePixels": 5203,
+      "initialScore": {
+        "coverage": 0.0376705746684605,
+        "spill": 0.9522766009252496,
+        "matched": false
+      },
+      "steps": [
+        {
+          "type": "real Playwright mouse",
+          "action": "Select actor, drag original Canvas hit point by 12/8 world units, release pointer capture",
+          "passed": true
+        },
+        {
+          "type": "test-injected legal actor positions + original keyup handler",
+          "action": "Offset target poses by -120 world units; original Canvas raster scoring rejects incorrect silhouettes",
+          "passed": true,
+          "score": {
+            "coverage": 0.10666922929079377,
+            "spill": 0.8933307707092062,
+            "matched": false
+          }
+        },
+        {
+          "type": "test-injected target poses + original keyup handler",
+          "action": "All authored goal poses rasterize to 100% coverage / 0% spill and show victory",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "real Playwright keyboard/button clicks",
+          "action": "Victory ignores movement; reset restores every initial actor and clears victory/capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright button click",
+          "action": "Next button advances exactly one act",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "act": 4,
+      "pieces": 3,
+      "targetOpaquePixels": 6403,
+      "initialScore": {
+        "coverage": 0.41824144932063095,
+        "spill": 0.6024936915541041,
+        "matched": false
+      },
+      "steps": [
+        {
+          "type": "real Playwright mouse",
+          "action": "Select actor, drag original Canvas hit point by 12/8 world units, release pointer capture",
+          "passed": true
+        },
+        {
+          "type": "test-injected legal actor positions + original keyup handler",
+          "action": "Offset target poses by -120 world units; original Canvas raster scoring rejects incorrect silhouettes",
+          "passed": true,
+          "score": {
+            "coverage": 0.12369201936592222,
+            "spill": 0.8763079806340778,
+            "matched": false
+          }
+        },
+        {
+          "type": "test-injected target poses + original keyup handler",
+          "action": "All authored goal poses rasterize to 100% coverage / 0% spill and show victory",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "real Playwright keyboard/button clicks",
+          "action": "Victory ignores movement; reset restores every initial actor and clears victory/capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright button click",
+          "action": "Next button advances exactly one act",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "act": 5,
+      "pieces": 3,
+      "targetOpaquePixels": 7149,
+      "initialScore": {
+        "coverage": 0,
+        "spill": 1,
+        "matched": false
+      },
+      "steps": [
+        {
+          "type": "real Playwright mouse",
+          "action": "Select actor, drag original Canvas hit point by 12/8 world units, release pointer capture",
+          "passed": true
+        },
+        {
+          "type": "test-injected legal actor positions + original keyup handler",
+          "action": "Offset target poses by -120 world units; original Canvas raster scoring rejects incorrect silhouettes",
+          "passed": true,
+          "score": {
+            "coverage": 0.07231780668624982,
+            "spill": 0.9276821933137501,
+            "matched": false
+          }
+        },
+        {
+          "type": "test-injected target poses + original keyup handler",
+          "action": "All authored goal poses rasterize to 100% coverage / 0% spill and show victory",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "real Playwright keyboard/button clicks",
+          "action": "Victory ignores movement; reset restores every initial actor and clears victory/capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright button click",
+          "action": "Next button advances exactly one act",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "act": 6,
+      "pieces": 3,
+      "targetOpaquePixels": 9861,
+      "initialScore": {
+        "coverage": 0.07362336477030727,
+        "spill": 0.8736072423398329,
+        "matched": false
+      },
+      "steps": [
+        {
+          "type": "real Playwright mouse",
+          "action": "Select actor, drag original Canvas hit point by 12/8 world units, release pointer capture",
+          "passed": true
+        },
+        {
+          "type": "test-injected legal actor positions + original keyup handler",
+          "action": "Offset target poses by -120 world units; original Canvas raster scoring rejects incorrect silhouettes",
+          "passed": true,
+          "score": {
+            "coverage": 0.09066017645269242,
+            "spill": 0.9093398235473076,
+            "matched": false
+          }
+        },
+        {
+          "type": "test-injected target poses + original keyup handler",
+          "action": "All authored goal poses rasterize to 100% coverage / 0% spill and show victory",
+          "passed": true,
+          "score": {
+            "coverage": 1,
+            "spill": 0,
+            "matched": true
+          }
+        },
+        {
+          "type": "real Playwright keyboard/button clicks",
+          "action": "Victory ignores movement; reset restores every initial actor and clears victory/capture",
+          "passed": true
+        },
+        {
+          "type": "real Playwright button click",
+          "action": "Finale restarts act 1",
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Desktop mouse/keyboard only; no physical touch device verification.",
+    "Goals for acts 2–6 are injected into the original actor state; those acts are not claimed to be manually solved with pointers."
+  ],
+  "screenshot": "D:\\boopland\\boopland\\.artifacts\\expansion-2026-12\\shadow-theatre-act6-verified.png",
+  "finishedAt": "2026-12-01T13:37:38.529Z"
+}

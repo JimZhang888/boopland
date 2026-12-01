@@ -1,0 +1,4188 @@
+{
+  "startedAt": "2026-12-01T13:55:01.130Z",
+  "browser": "Headless Chrome via Playwright",
+  "languages": [
+    "zh-CN",
+    "de"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 568,
+      "height": 320
+    },
+    {
+      "width": 1280,
+      "height": 720
+    }
+  ],
+  "before": [
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "zh-CN",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "返回大厅",
+          "top": 68.5625,
+          "bottom": 112.5625,
+          "ancestors": []
+        },
+        {
+          "id": "start",
+          "text": "开始新旅程",
+          "top": 420.921875,
+          "bottom": 464.921875,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "zh-CN",
+      "size": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "返回大厅",
+          "top": 29,
+          "bottom": 73,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 362,
+              "clientHeight": 294
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "开始新旅程",
+          "top": 280.359375,
+          "bottom": 324.359375,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 362,
+              "clientHeight": 294
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "zh-CN",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "返回大厅",
+          "top": 133.765625,
+          "bottom": 177.765625,
+          "ancestors": []
+        },
+        {
+          "id": "start",
+          "text": "开始新旅程",
+          "top": 512.734375,
+          "bottom": 556.734375,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "de",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "Zurück zur Spielewelt",
+          "top": 35.21875,
+          "bottom": 79.21875,
+          "ancestors": []
+        },
+        {
+          "id": "start",
+          "text": "Neue Reise beginnen",
+          "top": 437.765625,
+          "bottom": 481.765625,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "de",
+      "size": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "Zurück zur Spielewelt",
+          "top": 29,
+          "bottom": 73,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 412,
+              "clientHeight": 294
+            }
+          ]
+        },
+        {
+          "id": "start",
+          "text": "Neue Reise beginnen",
+          "top": 330.34375,
+          "bottom": 374.34375,
+          "ancestors": [
+            {
+              "id": "menu-dialog",
+              "overflow": "auto",
+              "scrollHeight": 412,
+              "clientHeight": 294
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "de",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "Zurück zur Spielewelt",
+          "top": 106.671875,
+          "bottom": 150.671875,
+          "ancestors": []
+        },
+        {
+          "id": "start",
+          "text": "Neue Reise beginnen",
+          "top": 539.828125,
+          "bottom": 583.828125,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "zh-CN",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "↖",
+          "top": 59,
+          "bottom": 95,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 533,
+              "clientHeight": 486
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "开始远征",
+          "top": 516.265625,
+          "bottom": 560.265625,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 533,
+              "clientHeight": 486
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "玩法手记",
+          "top": 516.265625,
+          "bottom": 560.265625,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 533,
+              "clientHeight": 486
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "zh-CN",
+      "size": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "↖",
+          "top": 36.5,
+          "bottom": 72.5,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 410,
+              "clientHeight": 293
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "开始远征",
+          "top": 360.703125,
+          "bottom": 404.703125,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 410,
+              "clientHeight": 293
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "玩法手记",
+          "top": 360.703125,
+          "bottom": 404.703125,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 410,
+              "clientHeight": 293
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "zh-CN",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "↖",
+          "top": 130.890625,
+          "bottom": 166.890625,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "开始远征",
+          "top": 549.09375,
+          "bottom": 593.09375,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "玩法手记",
+          "top": 549.09375,
+          "bottom": 593.09375,
+          "ancestors": []
+        }
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "de",
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "↖",
+          "top": 73.1875,
+          "bottom": 109.1875,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 610,
+              "clientHeight": 486
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Expedition beginnen",
+          "top": 584.21875,
+          "bottom": 636.59375,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 610,
+              "clientHeight": 486
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Reiseführer",
+          "top": 584.21875,
+          "bottom": 636.59375,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 610,
+              "clientHeight": 486
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "de",
+      "size": {
+        "width": 568,
+        "height": 320
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "↖",
+          "top": 36.5,
+          "bottom": 72.5,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 428,
+              "clientHeight": 293
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Expedition beginnen",
+          "top": 378.84375,
+          "bottom": 422.84375,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 428,
+              "clientHeight": 293
+            }
+          ]
+        },
+        {
+          "id": "",
+          "text": "Reiseführer",
+          "top": 378.84375,
+          "bottom": 422.84375,
+          "ancestors": [
+            {
+              "id": "dialog",
+              "overflow": "auto",
+              "scrollHeight": 428,
+              "clientHeight": 293
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "de",
+      "size": {
+        "width": 1280,
+        "height": 720
+      },
+      "controls": [
+        {
+          "id": "",
+          "text": "↖",
+          "top": 121.828125,
+          "bottom": 157.828125,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "Expedition beginnen",
+          "top": 558.171875,
+          "bottom": 602.171875,
+          "ancestors": []
+        },
+        {
+          "id": "",
+          "text": "Reiseführer",
+          "top": 558.171875,
+          "bottom": 602.171875,
+          "ancestors": []
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "zh-CN",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 426,
+              "y": 134.765625,
+              "w": 358,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 800,
+              "y": 134.765625,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 426,
+              "y": 546.234375,
+              "w": 428,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 29,
+              "y": 69.5625,
+              "w": 192,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 237,
+              "y": 69.5625,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 29,
+              "y": 454.421875,
+              "w": 262,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 64,
+              "y": 29,
+              "w": 370,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 450,
+              "y": 29,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 64,
+              "y": 247,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 426,
+              "y": 134.765625,
+              "w": 358,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 800,
+              "y": 134.765625,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 426,
+              "y": 546.234375,
+              "w": 428,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\n返回大厅",
+              "x": 62,
+              "y": 10,
+              "w": 80.046875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "玩法",
+              "x": 1168,
+              "y": 10,
+              "w": 50,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "⌁\n提示",
+              "x": 83,
+              "y": 653,
+              "w": 271,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☷\n菜单",
+              "x": 926,
+              "y": 653,
+              "w": 271,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 64,
+              "y": 29,
+              "w": 370,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 450,
+              "y": 29,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续游玩",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "重开本局",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "close-help",
+              "text": "返回牌桌",
+              "x": 64,
+              "y": 29,
+              "w": 375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 446,
+              "y": 29,
+              "w": 58,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart menu",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 64,
+              "y": 29,
+              "w": 370,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 450,
+              "y": 29,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续游玩",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "重开本局",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\n返回大厅",
+              "x": 8,
+              "y": 4,
+              "w": 64,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real hint and two tile clicks removed one valid pair",
+      "passed": true
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "zh-CN",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 29,
+              "y": 69.5625,
+              "w": 192,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 237,
+              "y": 69.5625,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 29,
+              "y": 454.421875,
+              "w": 262,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 426,
+              "y": 134.765625,
+              "w": 358,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 800,
+              "y": 134.765625,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 426,
+              "y": 546.234375,
+              "w": 428,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 64,
+              "y": 29,
+              "w": 370,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 450,
+              "y": 29,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 64,
+              "y": 247,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 29,
+              "y": 69.5625,
+              "w": 192,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 237,
+              "y": 69.5625,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 29,
+              "y": 454.421875,
+              "w": 262,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\n返回大厅",
+              "x": 8,
+              "y": 6,
+              "w": 60,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "玩法",
+              "x": 274,
+              "y": 6,
+              "w": 38,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "提示",
+              "x": 17,
+              "y": 506,
+              "w": 67,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "菜单",
+              "x": 236,
+              "y": 506,
+              "w": 67,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 64,
+              "y": 29,
+              "w": 370,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 450,
+              "y": 29,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续游玩",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "重开本局",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "close-help",
+              "text": "返回牌桌",
+              "x": 64,
+              "y": 29,
+              "w": 375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 446,
+              "y": 29,
+              "w": 58,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart menu",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "玩法",
+              "x": 64,
+              "y": 29,
+              "w": 370,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "返回大厅",
+              "x": 450,
+              "y": 29,
+              "w": 54,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "继续游玩",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "开始新旅程",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "重开本局",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\n返回大厅",
+              "x": 8,
+              "y": 4,
+              "w": 64,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real hint and two tile clicks removed one valid pair",
+      "passed": true
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "de",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 426,
+              "y": 107.671875,
+              "w": 293.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 735.21875,
+              "y": 107.671875,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 426,
+              "y": 573.328125,
+              "w": 428,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 29,
+              "y": 36.21875,
+              "w": 127.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 172.21875,
+              "y": 36.21875,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 29,
+              "y": 487.765625,
+              "w": 262,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 64,
+              "y": 29,
+              "w": 305.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 385.21875,
+              "y": 29,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 64,
+              "y": 247,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 426,
+              "y": 107.671875,
+              "w": 293.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 735.21875,
+              "y": 107.671875,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 426,
+              "y": 573.328125,
+              "w": 428,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 62,
+              "y": 10,
+              "w": 150.234375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "Regeln",
+              "x": 1153.828125,
+              "y": 10,
+              "w": 64.171875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "⌁\nTipp",
+              "x": 83,
+              "y": 653,
+              "w": 271,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☷\nMenü",
+              "x": 926,
+              "y": 653,
+              "w": 271,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 64,
+              "y": 29,
+              "w": 305.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 385.21875,
+              "y": 29,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Weiterspielen",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "Diese Verteilung neu starten",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "close-help",
+              "text": "Zurück zum Brett",
+              "x": 64,
+              "y": 29,
+              "w": 304.8125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 375.8125,
+              "y": 29,
+              "w": 128.1875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart menu",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 64,
+              "y": 29,
+              "w": 305.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 385.21875,
+              "y": 29,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Weiterspielen",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "Diese Verteilung neu starten",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 8,
+              "y": 4,
+              "w": 123.390625,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real hint and two tile clicks removed one valid pair",
+      "passed": true
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "lang": "de",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 29,
+              "y": 36.21875,
+              "w": 127.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 172.21875,
+              "y": 36.21875,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 29,
+              "y": 487.765625,
+              "w": 262,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 426,
+              "y": 107.671875,
+              "w": 293.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 735.21875,
+              "y": 107.671875,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 426,
+              "y": 573.328125,
+              "w": 428,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 64,
+              "y": 29,
+              "w": 305.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 385.21875,
+              "y": 29,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 64,
+              "y": 247,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 29,
+              "y": 36.21875,
+              "w": 127.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 172.21875,
+              "y": 36.21875,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 29,
+              "y": 487.765625,
+              "w": 262,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 8,
+              "y": 6,
+              "w": 100.25,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "Regeln",
+              "x": 261.859375,
+              "y": 6,
+              "w": 50.140625,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "hint",
+              "text": "Tipp",
+              "x": 17,
+              "y": 506,
+              "w": 67,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "Menü",
+              "x": 236,
+              "y": 506,
+              "w": 67,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 64,
+              "y": 29,
+              "w": 305.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 385.21875,
+              "y": 29,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Weiterspielen",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "Diese Verteilung neu starten",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "close-help",
+              "text": "Zurück zum Brett",
+              "x": 64,
+              "y": 29,
+              "w": 304.8125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 375.8125,
+              "y": 29,
+              "w": 128.1875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart menu",
+          "controls": [
+            {
+              "id": "menu-help",
+              "text": "Regeln",
+              "x": 64,
+              "y": 29,
+              "w": 305.21875,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Zurück zur Spielewelt",
+              "x": 385.21875,
+              "y": 29,
+              "w": 118.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "resume",
+              "text": "Weiterspielen",
+              "x": 64,
+              "y": 191,
+              "w": 440,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "start",
+              "text": "Neue Reise beginnen",
+              "x": 64,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "restart",
+              "text": "Diese Verteilung neu starten",
+              "x": 287.5,
+              "y": 247,
+              "w": 216.5,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back-link",
+              "text": "↶\nZurück zur Spielewelt",
+              "x": 8,
+              "y": 4,
+              "w": 123.390625,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real hint and two tile clicks removed one valid pair",
+      "passed": true
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "zh-CN",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 854,
+              "y": 126.390625,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 390,
+              "y": 553.59375,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 644,
+              "y": 553.59375,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 252,
+              "y": 59,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 32,
+              "y": 469,
+              "w": 124,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 164,
+              "y": 469,
+              "w": 124,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 495,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 854,
+              "y": 126.390625,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 390,
+              "y": 553.59375,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 644,
+              "y": 553.59375,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖\n返回大厅",
+              "x": 10,
+              "y": 10,
+              "w": 79,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 1177,
+              "y": 10,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 1226,
+              "y": 10,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "up",
+              "text": "↑",
+              "x": 333.5,
+              "y": 619,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "left",
+              "text": "←",
+              "x": 286.5,
+              "y": 666,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "down",
+              "text": "↓",
+              "x": 333.5,
+              "y": 666,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "right",
+              "text": "→",
+              "x": 380.5,
+              "y": 666,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "继续远征",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "新远征",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "关闭",
+              "x": 37,
+              "y": 243.5,
+              "w": 494,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart setup",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "继续远征",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "新远征",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖",
+              "x": 8,
+              "y": 3,
+              "w": 24,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real direction-button click moved one tile and advanced exactly one turn",
+      "passed": true
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "zh-CN",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 252,
+              "y": 59,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 32,
+              "y": 469,
+              "w": 124,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 164,
+              "y": 469,
+              "w": 124,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 854,
+              "y": 126.390625,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 390,
+              "y": 553.59375,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 644,
+              "y": 553.59375,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 495,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 252,
+              "y": 59,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 32,
+              "y": 469,
+              "w": 124,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 164,
+              "y": 469,
+              "w": 124,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖\n返回大厅",
+              "x": 8,
+              "y": 8,
+              "w": 24,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 231,
+              "y": 10,
+              "w": 39,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 273,
+              "y": 10,
+              "w": 39,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "up",
+              "text": "↑",
+              "x": 52,
+              "y": 445,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "left",
+              "text": "←",
+              "x": 8,
+              "y": 491,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "down",
+              "text": "↓",
+              "x": 52,
+              "y": 491,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "right",
+              "text": "→",
+              "x": 96,
+              "y": 491,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "继续远征",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "新远征",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "关闭",
+              "x": 37,
+              "y": 243.5,
+              "w": 494,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart setup",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "开始远征",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "取消",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "继续远征",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "新远征",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "玩法手记",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖",
+              "x": 8,
+              "y": 3,
+              "w": 24,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real direction-button click moved one tile and advanced exactly one turn",
+      "passed": true
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "de",
+      "rotation": [
+        "desktop",
+        "portrait",
+        "landscape",
+        "desktop"
+      ],
+      "phases": [
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 854,
+              "y": 117.328125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 390,
+              "y": 562.671875,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 644,
+              "y": 562.671875,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 252,
+              "y": 73.1875,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 32,
+              "y": 460.625,
+              "w": 124,
+              "h": 52.375,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 164,
+              "y": 460.625,
+              "w": 124,
+              "h": 52.375,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 495,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 854,
+              "y": 117.328125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 390,
+              "y": 562.671875,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 644,
+              "y": 562.671875,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖\nZurück zur Spielewelt",
+              "x": 10,
+              "y": 10,
+              "w": 143.78125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 1177,
+              "y": 10,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 1226,
+              "y": 10,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "up",
+              "text": "↑",
+              "x": 333.5,
+              "y": 619,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "left",
+              "text": "←",
+              "x": 286.5,
+              "y": 666,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "down",
+              "text": "↓",
+              "x": 333.5,
+              "y": 666,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "right",
+              "text": "→",
+              "x": 380.5,
+              "y": 666,
+              "w": 44,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Fortsetzen",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Neue Expedition",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Schließen",
+              "x": 37,
+              "y": 243.5,
+              "w": 494,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart setup",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Fortsetzen",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Neue Expedition",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖",
+              "x": 8,
+              "y": 3,
+              "w": 24,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real direction-button click moved one tile and advanced exactly one turn",
+      "passed": true
+    },
+    {
+      "slug": "dungeon-expedition",
+      "lang": "de",
+      "rotation": [
+        "portrait",
+        "desktop",
+        "landscape",
+        "portrait"
+      ],
+      "phases": [
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 252,
+              "y": 73.1875,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 32,
+              "y": 460.625,
+              "w": 124,
+              "h": 52.375,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 164,
+              "y": 460.625,
+              "w": 124,
+              "h": 52.375,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "first visit desktop",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 854,
+              "y": 117.328125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 390,
+              "y": 562.671875,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 644,
+              "y": 562.671875,
+              "w": 246,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 1280,
+            "height": 720,
+            "scrollWidth": 1280,
+            "scrollHeight": 720
+          }
+        },
+        {
+          "phase": "first visit landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 495,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "first visit portrait",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 252,
+              "y": 73.1875,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 32,
+              "y": 460.625,
+              "w": 124,
+              "h": 52.375,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 164,
+              "y": 460.625,
+              "w": 124,
+              "h": 52.375,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖\nZurück zur Spielewelt",
+              "x": 8,
+              "y": 8,
+              "w": 24,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "help",
+              "text": "?",
+              "x": 231,
+              "y": 10,
+              "w": 39,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "menu",
+              "text": "☰",
+              "x": 273,
+              "y": 10,
+              "w": 39,
+              "h": 40,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "up",
+              "text": "↑",
+              "x": 52,
+              "y": 445,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "left",
+              "text": "←",
+              "x": 8,
+              "y": 491,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "down",
+              "text": "↓",
+              "x": 52,
+              "y": 491,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "right",
+              "text": "→",
+              "x": 96,
+              "y": 491,
+              "w": 42,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 320,
+            "height": 568,
+            "scrollWidth": 320,
+            "scrollHeight": 568
+          }
+        },
+        {
+          "phase": "in-game menu short landscape",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Fortsetzen",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Neue Expedition",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "help exits",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Schließen",
+              "x": 37,
+              "y": 243.5,
+              "w": 494,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart setup",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 36.5,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 36.5,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Expedition beginnen",
+              "x": 37,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Abbrechen",
+              "x": 288,
+              "y": 243.5,
+              "w": 243,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "restart cancelled",
+          "controls": [
+            {
+              "id": "",
+              "text": "↖",
+              "x": 448,
+              "y": 39.125,
+              "w": 36,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "dialog-close",
+              "text": "×",
+              "x": 487,
+              "y": 39.125,
+              "w": 44,
+              "h": 36,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "primary",
+              "text": "Fortsetzen",
+              "x": 37,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Neue Expedition",
+              "x": 204.328125,
+              "y": 240.875,
+              "w": 159.34375,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            },
+            {
+              "id": "",
+              "text": "Reiseführer",
+              "x": 371.671875,
+              "y": 240.875,
+              "w": 159.328125,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "returned to playing",
+          "controls": [
+            {
+              "id": "back",
+              "text": "↖",
+              "x": 8,
+              "y": 3,
+              "w": 24,
+              "h": 44,
+              "inside": true,
+              "hit": true
+            }
+          ],
+          "dimensions": {
+            "width": 568,
+            "height": 320,
+            "scrollWidth": 568,
+            "scrollHeight": 320
+          }
+        },
+        {
+          "phase": "lobby language retained"
+        }
+      ],
+      "errors": [],
+      "interaction": "Real direction-button click moved one tile and advanced exactly one turn",
+      "passed": true
+    }
+  ],
+  "fixes": [
+    {
+      "slug": "mahjong-solitaire",
+      "change": "Keep the existing lobby/help navigation, title, resume and start/restart actions outside a bounded menu scroll area.",
+      "files": [
+        "games/mahjong-solitaire/index.html",
+        "games/mahjong-solitaire/style.css"
+      ]
+    },
+    {
+      "slug": "dungeon-expedition",
+      "change": "Wrap generated notes/settings in a scrollable body and retain the fixed exit/close heading and action row. Update two scroll targets in the author browser check.",
+      "files": [
+        "games/dungeon-expedition/game.js",
+        "games/dungeon-expedition/style.css",
+        "games/dungeon-expedition/tests/browser-check.cjs"
+      ]
+    }
+  ],
+  "limitations": [
+    "Mouse/keyboard tests and emulated touch capability in Chrome, not physical devices.",
+    "This first-visit check starts real sessions and selects/removes a pair or moves a dungeon step; full author gameplay suites are recorded separately."
+  ],
+  "finishedAt": "2026-12-01T13:55:13.500Z",
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "phaseChecks": 84,
+    "firstVisitViewportChecks": 32
+  },
+  "regressionEvidence": {
+    "checkedAt": "2026-12-01T13:57:31.459Z",
+    "ruleAndContentTests": {
+      "command": "node --test --test-concurrency=2 games/mahjong-solitaire/engine.test.js games/mahjong-solitaire/content.test.js games/dungeon-expedition/tests/engine.test.cjs games/dungeon-expedition/tests/progression.test.cjs",
+      "passed": 67,
+      "failed": 0
+    },
+    "mahjongAuthorBrowser": {
+      "command": "node games/mahjong-solitaire/browser-check.js",
+      "report": "games/mahjong-solitaire/qa/browser-report.json",
+      "passed": 31,
+      "failed": 0,
+      "realPlay": "Actual mouse input cleared all three 144-tile layouts, checked 432-tile journey completion, undo/restart/resume, keyboard and emulated touch.",
+      "protocols": [
+        "file:",
+        "http: (loopback, subdirectory)"
+      ]
+    },
+    "dungeonAuthorBrowser": {
+      "command": "node games/dungeon-expedition/tests/browser-check.cjs",
+      "report": "games/dungeon-expedition/test-results/browser-report.json",
+      "layoutChecks": 72,
+      "checks": [
+        "start",
+        "move",
+        "guard",
+        "combat and pickups",
+        "camp forge",
+        "keeper seal and stairs",
+        "pause in help",
+        "reload/continue",
+        "language propagation",
+        "corrupt save recovery",
+        "death (valid fixture)",
+        "victory (valid fixture)",
+        "restart",
+        "disabled storage"
+      ],
+      "naturalPlayFloorsCompleted": 2,
+      "naturalActions": [
+        "move",
+        "sweep",
+        "guard",
+        "bomb",
+        "forge",
+        "descend"
+      ],
+      "exceptions": 0,
+      "failedRequests": 0
+    },
+    "syntaxCheck": {
+      "command": "node --check games/dungeon-expedition/game.js",
+      "passed": true
+    },
+    "whitespaceCheck": {
+      "command": "git diff --check -- games/mahjong-solitaire games/dungeon-expedition",
+      "passed": true
+    },
+    "visualInspection": [
+      ".artifacts/expansion-2026-12/mahjong-solitaire-intro-after.png",
+      ".artifacts/expansion-2026-12/dungeon-expedition-intro-after.png"
+    ]
+  },
+  "testAdjustments": [
+    {
+      "file": "games/dungeon-expedition/tests/browser-check.cjs",
+      "change": "Two existing help scrolling targets changed from dialog to #dialog-body .dialog-scroll for overflow and scrollTop. Existing action IDs and selectors remain unchanged."
+    }
+  ],
+  "scope": "Only UI files in mahjong-solitaire and dungeon-expedition plus one affected author browser assertion target; no rule-engine, translation, public-file, commit, or deployment changes."
+}

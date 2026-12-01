@@ -1,0 +1,38 @@
+{
+  "title": "角隅拼棋",
+  "description": "让拼板在角隅相遇：用 21 块棋子与三档铅笔 AI 争夺方格，写完三局策略手记。",
+  "path": "./games/corner-polyomino/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Corner Polyomino",
+      "description": "Connect 21 pieces at their corners, challenge three AI levels, and fill a three-round strategy notebook."
+    },
+    "ja": {
+      "title": "すみつなぎ",
+      "description": "21 個のピースを角でつなぎ、3 段階の鉛筆 AI と対戦。3 局の戦略手帳を埋めよう。"
+    },
+    "ko": {
+      "title": "모서리 조각판",
+      "description": "21개 조각의 모서리를 이어 세 단계 연필 AI와 겨루고, 세 판의 전략 기록을 완성하세요."
+    },
+    "fr": {
+      "title": "Polyominos en coin",
+      "description": "Reliez 21 pièces par les coins, défiez trois niveaux d’IA et remplissez un carnet de trois manches."
+    },
+    "de": {
+      "title": "Eckenpuzzle",
+      "description": "Verbinde 21 Teile an ihren Ecken, fordere drei KI-Stufen heraus und fülle ein Strategieheft mit drei Runden."
+    },
+    "es": {
+      "title": "Poliminós en esquina",
+      "description": "Une 21 piezas por sus esquinas, desafía tres niveles de IA y completa un cuaderno de tres rondas."
+    },
+    "pt-BR": {
+      "title": "Poliminós de canto",
+      "description": "Conecte 21 peças pelos cantos, enfrente três níveis de IA e complete um caderno de três rodadas."
+    }
+  },
+  "cover": "./games/corner-polyomino/cover.svg"
+}

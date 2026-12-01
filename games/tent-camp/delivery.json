@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "tent-camp",
+  "tests": {
+    "command": "node --test games/tent-camp/engine.test.cjs",
+    "passed": 47,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

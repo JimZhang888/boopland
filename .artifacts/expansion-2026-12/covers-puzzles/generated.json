@@ -1,0 +1,52 @@
+{
+  "pencil-kakuro": {
+    "path": "games/pencil-kakuro/cover.svg",
+    "bytes": 11403,
+    "sha256": "0cc4854c94a1173ecaf646b07a62c70eafa1966de738077b362e9da5d54227f6"
+  },
+  "pencil-bridges": {
+    "path": "games/pencil-bridges/cover.svg",
+    "bytes": 20309,
+    "sha256": "5c13413a2c6790ab241f440d7445a99497ea64d4b3841da12fab142d79006756"
+  },
+  "akari-lanterns": {
+    "path": "games/akari-lanterns/cover.svg",
+    "bytes": 6446,
+    "sha256": "f3698a6bbf384d42e544d7b5bf537fcc70730c479aeb483e28da96f473b4827b"
+  },
+  "pencil-futoshiki": {
+    "path": "games/pencil-futoshiki/cover.svg",
+    "bytes": 7576,
+    "sha256": "ff42b078161c7c57c532df8f9c410c981aea729d6e0585d54dca43f67e077b85"
+  },
+  "skyscraper-garden": {
+    "path": "games/skyscraper-garden/cover.svg",
+    "bytes": 17199,
+    "sha256": "4aeab1b61967c11e97f91f4933d44bc6a55d01fdf963d37dcd4eb0cbeb4c7052"
+  },
+  "tent-camp": {
+    "path": "games/tent-camp/cover.svg",
+    "bytes": 5705,
+    "sha256": "43de356ab339783f9ac4f184cd3ffd3e8772dd0a5fffb11adc5e0983cd895851"
+  },
+  "pocket-traffic": {
+    "path": "games/pocket-traffic/cover.svg",
+    "bytes": 8510,
+    "sha256": "579068a6711bdeff15a1bb23f7b04f802b9bcaad77aa8532f484f48ed5afc61f"
+  },
+  "rolling-block": {
+    "path": "games/rolling-block/cover.svg",
+    "bytes": 8630,
+    "sha256": "67e296bc48efcd8e49ae819b77916b53c36ea1191edfd80151a40cec0f8d9a0a"
+  },
+  "pipe-workshop": {
+    "path": "games/pipe-workshop/cover.svg",
+    "bytes": 7952,
+    "sha256": "098b2ffefa1cdc1d7eeec95a835fc4bb9d8b8d54bd9a67f6148e2bbd1737ed31"
+  },
+  "domino-tiling": {
+    "path": "games/domino-tiling/cover.svg",
+    "bytes": 17081,
+    "sha256": "2de20b67f0e7c4ea5e09668f2ece7b02ac3a9dfcd27819e0b8778e73205a42a5"
+  }
+}

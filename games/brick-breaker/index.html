@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="brickBreaker">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="brickBreaker.pageTitle">铅笔打砖块 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <div class="heading"><h1 data-i18n="brickBreaker.title">铅笔打砖块</h1><span class="edition" aria-hidden="true">BOOPLAND / 20</span></div>
+    </header>
+    <section class="hud" data-i18n-label="brickBreaker.stats">
+      <div class="stat level-stat"><span id="chapter">1 / 4</span><strong id="level">01 / 24</strong></div>
+      <div class="stat"><span data-i18n="brickBreaker.score">得分</span><strong id="score">0</strong></div>
+      <div class="stat"><span data-i18n="brickBreaker.lives">生命</span><strong id="lives">5</strong></div>
+      <div class="hud-buttons">
+        <button id="pause" class="icon" data-i18n-label="brickBreaker.pause" data-i18n-title="brickBreaker.pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+        <button id="help" class="icon" data-i18n-label="brickBreaker.help" data-i18n-title="brickBreaker.help"><span aria-hidden="true">?</span></button>
+      </div>
+    </section>
+    <section class="stage" id="stage" data-i18n-label="brickBreaker.playfield">
+      <canvas id="board" tabindex="0" role="img" data-i18n-label="brickBreaker.canvas" data-i18n="brickBreaker.canvas">用挡板接球，击碎全部砖块。</canvas>
+      <div class="power-status" id="power-status" aria-live="off"></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <div class="serve-hint" id="serve-hint" hidden data-i18n="brickBreaker.serveHint">移动挡板瞄准，点击「发球」</div>
+      <section class="overlay" id="overlay" aria-labelledby="overlay-title">
+        <div class="paper-card" id="card">
+          <svg class="intro-art" viewBox="0 0 240 100" aria-hidden="true"><g class="art-bricks"><path d="m32 12 48-1 1 23-49 1zM96 11l48 1-1 23-48-1zM159 13l48-1 1 23-48 1z"/></g><path class="art-line" d="m33 16 43-1M99 16h39m24 1 39-1M78 61l33-20m28 12 30 18"/><circle cx="125" cy="49" r="6"/><path class="art-pencil" d="m73 80 94-2 15 7-15 7-94 2-7-7z"/><path class="art-line" d="m75 85 90-2m-89 6 88-2M167 79l-1 12M175 82l-1 7"/></svg>
+          <p class="eyebrow" id="overlay-kicker"></p>
+          <h2 id="overlay-title"></h2>
+          <p class="description" id="overlay-text"></p>
+          <div class="result-strip" id="result-strip" hidden></div>
+          <div class="help-content" id="help-content" hidden>
+            <p data-i18n="brickBreaker.ruleGoal"></p>
+            <p data-i18n="brickBreaker.ruleAim"></p>
+            <p data-i18n="brickBreaker.ruleLives"></p>
+            <p data-i18n="brickBreaker.rulePower"></p>
+            <p data-i18n="brickBreaker.ruleSave"></p>
+            <p data-i18n="brickBreaker.ruleKeys"></p>
+          </div>
+          <div class="card-actions"><button id="primary" class="primary"></button><button id="secondary" class="secondary" hidden></button></div>
+          <p class="card-note" id="overlay-note"></p>
+        </div>
+      </section>
+    </section>
+    <footer class="controls">
+      <div class="direction-pad"><button id="left" class="icon" data-i18n-label="brickBreaker.left"><span aria-hidden="true">←</span></button><button id="right" class="icon" data-i18n-label="brickBreaker.right"><span aria-hidden="true">→</span></button></div>
+      <p id="hint" data-i18n="brickBreaker.controlHint">鼠标 / 拖动 / ← →</p>
+      <button id="launch" class="primary" disabled data-i18n="brickBreaker.launch">发球</button>
+      <button id="restart" class="icon" data-i18n-label="brickBreaker.restart" data-i18n-title="brickBreaker.restart"><span aria-hidden="true">↻</span></button>
+    </footer>
+    <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  </main>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

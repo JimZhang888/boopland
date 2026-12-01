@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pocketCiv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="pocketCiv.pageTitle">袖珍文明 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
+      <h1 data-i18n="pocketCiv.title">袖珍文明</h1>
+      <button id="help" class="icon-button" data-i18n-label="pocketCiv.help" data-i18n-title="pocketCiv.help">?</button>
+      <button id="menu" class="icon-button" data-i18n-label="pocketCiv.menu" data-i18n-title="pocketCiv.menu">☰</button>
+    </header>
+    <section class="hud" data-i18n-label="pocketCiv.empire">
+      <div class="stats">
+        <strong id="round"></strong>
+        <span id="gold"></span>
+        <span id="science"></span>
+        <button id="empire" class="stat-button"></button>
+      </div>
+      <button id="research" class="research-strip"><span aria-hidden="true">✧</span><span id="research-name"></span><span class="meter" aria-hidden="true"><span id="research-fill"></span></span><span aria-hidden="true">↗</span></button>
+    </section>
+    <section class="workspace">
+      <div class="map-wrap">
+        <div class="tip-strip"><span aria-hidden="true">✎</span><p id="tip"></p></div>
+        <div class="map-stage" id="map-stage">
+          <canvas id="map" tabindex="0" role="application" data-i18n-label="pocketCiv.mapLabel" aria-describedby="map-keys"></canvas>
+          <button id="zoom" class="icon-button zoom-button" data-i18n-label="pocketCiv.zoom" data-i18n-title="pocketCiv.zoom">＋</button>
+          <span class="map-stamp" aria-hidden="true">✦ — ✦</span>
+        </div>
+      </div>
+      <aside class="inspector" data-i18n-label="pocketCiv.inspect">
+        <div id="selection-head" class="selection-head"></div>
+        <p id="selection-meta" class="selection-meta"></p>
+        <p id="selection-info" class="selection-info"></p>
+        <div id="selection-actions" class="actions"></div>
+        <p id="selection-hint" class="selection-hint"></p>
+        <div class="goal-note"><span aria-hidden="true">⚑</span><p id="goal-note"></p></div>
+      </aside>
+    </section>
+    <footer class="controls">
+      <button id="undo" class="icon-button" data-i18n-label="pocketCiv.undo" data-i18n-title="pocketCiv.undo">↶</button>
+      <button id="next-unit" class="next-button"><span aria-hidden="true">♙</span><span data-i18n="pocketCiv.nextUnit">下个单位</span></button>
+      <span id="save-status" class="save-status"></span>
+      <button id="end-turn" class="primary"><span data-i18n="pocketCiv.endTurn">结束回合</span><span aria-hidden="true"> →</span></button>
+    </footer>
+    <p id="map-keys" class="sr-only" data-i18n="pocketCiv.mapKeys"></p>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <div id="screen-status" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <header class="dialog-head">
+      <a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a>
+      <h2 id="dialog-title"></h2>
+      <button id="dialog-close" class="icon-button" data-i18n-label="pocketCiv.close">×</button>
+    </header>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <script src="../../i18n.js"></script>
+  <script src="locales.js"></script>
+  <script src="locales-west.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

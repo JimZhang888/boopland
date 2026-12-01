@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="dungeon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="dungeon.title">Paper City Dungeon</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↖</span><span data-i18n="common.back">Back to the lobby</span></a>
+      <h1 data-i18n="dungeon.title">Paper City Dungeon</h1>
+      <div class="header-actions"><button id="help" data-i18n-label="dungeon.help">?</button><button id="menu" data-i18n-label="dungeon.menu">☰</button></div>
+    </header>
+    <section class="status" data-i18n-label="dungeon.status" aria-label="Expedition status">
+      <div class="floor-badge"><span id="floor">1 / 15</span><small id="key-state"></small></div>
+      <div class="health"><div class="health-text"><span data-i18n="dungeon.hp">Health</span><strong id="hp"></strong><span id="level"></span></div><div class="health-track"><div id="health-fill"></div></div></div>
+      <div class="numbers"><span id="attack"></span><span id="defense"></span><span id="gold"></span><span id="focus"></span></div>
+    </section>
+    <div class="play-area">
+      <section class="board-wrap">
+        <div class="board-top"><span id="turn"></span><button id="overview" data-i18n="dungeon.map">Map</button></div>
+        <div class="canvas-wrap"><canvas id="board" tabindex="0" data-i18n-label="dungeon.boardLabel"></canvas></div>
+        <div class="board-foot"><span id="nearby"></span><span id="position"></span></div>
+      </section>
+      <aside class="notebook">
+        <h2 data-i18n="dungeon.journal">Field notes</h2><ol id="journal"></ol>
+        <div class="equipment"><h2 data-i18n="dungeon.equipment">Equipment</h2><p id="gear"></p><p id="experience"></p></div>
+        <div class="legend"><h2 data-i18n="dungeon.legend">Map marks</h2><p><b>♜</b><span data-i18n="dungeon.warden">Seal keeper</span></p><p><b>♧</b><span data-i18n="dungeon.camp">Campfire</span></p><p><b>≋</b><span data-i18n="dungeon.stairs">Stairs</span></p><p><b>▧</b><span data-i18n="dungeon.danger">Attack next turn</span></p></div>
+        <p class="tiny" data-i18n="dungeon.shortHint">Read the red hatching. Every accepted action advances one turn.</p>
+      </aside>
+    </div>
+    <footer class="controls">
+      <div id="live" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="control-row">
+        <div class="dpad" data-i18n-label="dungeon.movement"><button class="up" data-move="0,-1" data-i18n-label="dungeon.up">↑</button><button class="left" data-move="-1,0" data-i18n-label="dungeon.left">←</button><button class="down" data-move="0,1" data-i18n-label="dungeon.down">↓</button><button class="right" data-move="1,0" data-i18n-label="dungeon.right">→</button></div>
+        <div class="action-buttons"><button id="guard"><span data-i18n="dungeon.guard">Guard</span><small>G</small></button><button id="sweep"><span data-i18n="dungeon.sweep">Sweep</span><small>2 ◆ · X</small></button><button id="potion"><span data-i18n="dungeon.potion">Potion</span><small id="potion-count"></small></button><button id="bomb"><span data-i18n="dungeon.bomb">Bomb</span><small id="bomb-count"></small></button><button id="interact" class="interact"></button></div>
+      </div>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><div class="dialog-tools"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↖</a><button id="dialog-close" data-i18n-label="dungeon.close">×</button></div></div><div id="dialog-body"></div></dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

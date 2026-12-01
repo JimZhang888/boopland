@@ -1,0 +1,38 @@
+{
+  "title": "叠牌寻对",
+  "description": "从层层纸牌间寻找自由的对子，走过三套144张布局，慢慢解开叠放的时光。",
+  "path": "./games/mahjong-solitaire/index.html",
+  "category": "棋牌",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Paper Tile Pairs",
+      "description": "Find free pairs in a layered paper stack. Three full 144-tile layouts, with hints, undo and saved progress."
+    },
+    "ja": {
+      "title": "重ね牌あわせ",
+      "description": "重なる紙の牌から取れる組を探そう。各144枚の三つの配置を、ヒント・手戻し・続きからの再開で楽しめます。"
+    },
+    "ko": {
+      "title": "겹겹이 짝 찾기",
+      "description": "겹친 종이 패에서 열린 짝을 찾으세요. 각 144장인 세 가지 배치와 힌트, 되돌리기, 이어하기를 제공합니다."
+    },
+    "fr": {
+      "title": "Paires de papier",
+      "description": "Trouvez les paires libres dans une pile de papier. Trois plateaux de 144 tuiles, avec indices, annulation et sauvegarde."
+    },
+    "de": {
+      "title": "Papierpaare",
+      "description": "Finde freie Paare im Papierstapel. Drei Muster mit je 144 Steinen, Tipps, Rückgängig-Funktion und gespeichertem Fortschritt."
+    },
+    "es": {
+      "title": "Parejas de papel",
+      "description": "Encuentra parejas libres entre capas de papel. Tres diseños de 144 fichas, con pistas, deshacer y progreso guardado."
+    },
+    "pt-BR": {
+      "title": "Pares de papel",
+      "description": "Encontre pares livres entre camadas de papel. Três formatos de 144 peças, com dicas, desfazer e progresso salvo."
+    }
+  },
+  "cover": "./games/mahjong-solitaire/cover.svg"
+}

@@ -1,0 +1,35 @@
+✔ All eight languages cover every message and preserve interpolation fields (3.4563ms)
+✔ Every static binding, dynamic literal and tile face has translations (1.655ms)
+✔ Catalog has the requested path, category and seven translated entries (0.6309ms)
+✔ The entry uses existing local resources, one analytics loader and shared i18n before the game (0.6134ms)
+✔ An exposed row permits both endpoints but not its middle tile (1.6186ms)
+✔ Any positive upper overlap blocks; edge contact alone does not (0.1427ms)
+✔ Offset neighbors block sides only at the same level; vertical neighbors do not (0.0939ms)
+✔ Removed, missing and invalid tile IDs cannot be selected (0.0848ms)
+✔ Pair removal is atomic, counts exactly two, and leaves the input unchanged (0.1841ms)
+✔ Self-pairs, different faces and blocked pairs are rejected without mutation (0.0938ms)
+✔ Flowers match any flower and seasons any season, never each other (0.1192ms)
+✔ No legal pair with tiles remaining is a loss; removing all tiles is a win (0.123ms)
+✔ Undo restores both tiles, selection eligibility, and the previous terminal state (0.1754ms)
+✔ garden: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory (3.255ms)
+✔ garden: independent oracle verifies all 72 solution steps for 80 seeds (446.9488ms)
+✔ bridge: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory (0.7769ms)
+✔ bridge: independent oracle verifies all 72 solution steps for 80 seeds (410.3302ms)
+✔ stairs: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory (0.7948ms)
+✔ stairs: independent oracle verifies all 72 solution steps for 80 seeds (399.451ms)
+✔ Seeded dealing is repeatable; restart restores the same board and empty history (3.0596ms)
+✔ Random player paths agree with the independent oracle and can be completely undone (459.4485ms)
+✔ Hints solve a fresh certified deal and never suggest a blocked or unequal pair after deviation (9.8073ms)
+✔ Snapshot replay preserves a partial deal, victory, undo and restart (5.4881ms)
+✔ Corrupt, repeated, forged and oversized move histories are rejected (2.9154ms)
+✔ A three-board journey advances only after wins and stops after its final board (5.9183ms)
+✔ Session validation rejects wrong round, layout, seed, counters and mode (2.0882ms)
+✔ Unavailable storage and damaged JSON never stop new gameplay; valid saves continue (1.6636ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1828.649

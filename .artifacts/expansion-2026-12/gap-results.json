@@ -1,0 +1,266 @@
+{
+  "startedAt": "2026-12-01T13:35:13.804Z",
+  "finishedAt": "2026-12-01T13:35:14.447Z",
+  "status": "passed",
+  "exitCode": 0,
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=2",
+    "--test-timeout=120000",
+    "--test-reporter=tap",
+    "games/paper-farm/verify.cjs",
+    "games/one-page-detective/verify.cjs",
+    "games/tiny-factory/verify.cjs",
+    "games/paper-wardrobe/verify.cjs",
+    "games/suitcase-story/verify.cjs",
+    "games/parcel-sorter/verify.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/fold-cat.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/gusu-hidden-objects.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/shadow-theatre.test.cjs",
+    "games/pencil-sudoku/verify.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/color-code.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/memory-album.test.cjs",
+    "games/pencil-fences/verify.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/school-goalkeeper.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/tightrope-walk.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/elevator-dispatch.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/last-ferry.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/echo-maze.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/woodblock-print.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/peg-solitaire.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/music-box-roll.test.cjs",
+    ".artifacts/expansion-2026-12/gap-tests/post-office-99.test.cjs"
+  ],
+  "gamesCoverage": [
+    {
+      "slug": "paper-farm",
+      "title": "纸上农场",
+      "testFile": "games/paper-farm/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "node:test",
+      "scope": "种植/浇水/收获、资源守恒、免费作物防软锁、完整订单链与存档恢复",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "one-page-detective",
+      "title": "一页侦探",
+      "testFile": "games/one-page-detective/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "3 案件、54 个证据组合及 54 个重构假设、唯一结论、边界与存档",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "tiny-factory",
+      "title": "小小流水线",
+      "testFile": "games/tiny-factory/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "8 张订单全部达成、96 件交付、配方/合流守恒、死路恢复与保存",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "paper-wardrobe",
+      "title": "纸间衣橱",
+      "testFile": "games/paper-wardrobe/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "12 个任务可获满分、衣物互斥/解锁/分数边界、24 格相册与存档",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "suitcase-story",
+      "title": "行李箱收纳师",
+      "testFile": "games/suitcase-story/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "6 关精确覆盖求解、物件连通/旋转、碰撞/越界、撤销/重开",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "parcel-sorter",
+      "title": "快递分拣局",
+      "testFile": "games/parcel-sorter/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "暂停、奖励倍率、错误/漏件扣血、计时结束、完整班次",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "fold-cat",
+      "title": "折页寻猫",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/fold-cat.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "6 页合法折叠提示可完成、不能折过猫位置、路线/回头边界",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "title": "姑苏寻物记",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/gusu-hidden-objects.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "8 个物件前置交互、命中选取、重复领取防护、航船锁与重开",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "shadow-theatre",
+      "title": "皮影戏班",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/shadow-theatre.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "像素并集计分、86% 覆盖与14% 溢出阈值、透明度边界",
+      "coverage": "rules-and-real-canvas-targets; actual mouse complete act 1"
+    },
+    {
+      "slug": "pencil-sudoku",
+      "title": "铅笔数独",
+      "testFile": "games/pencil-sudoku/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "12 题唯一解、给定值锁定、笔记/擦除/撤回、冲突与完成",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "color-code",
+      "title": "猜色密码",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/color-code.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "全部 1296 种密码的重复颜色反馈样例、未填满/胜负/8 次上限与重开",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "memory-album",
+      "title": "相册翻翻",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/memory-album.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "4 档牌组配对守恒、重复点击/忙碌锁、全配对胜利与重开旧定时器隔离",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "pencil-fences",
+      "title": "一笔围栏",
+      "testFile": "games/pencil-fences/verify.cjs",
+      "source": "existing verify.cjs newly included",
+      "format": "assert-script",
+      "scope": "6 题唯一环解、逐边回放、错误数字/分离环/分叉/断路",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "school-goalkeeper",
+      "title": "放学守门员",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/school-goalkeeper.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "扑救/擦球毫秒边界、十脚分布、10 次结算、重复输入/暂停/重开",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "tightrope-walk",
+      "title": "一根钢丝",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/tightrope-walk.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "3 段独立反馈控制均可通过、持续偏向失败、风与得分范围、终局冻结",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "elevator-dispatch",
+      "title": "电梯值班员",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/elevator-dispatch.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "3 班自动调度乘客守恒、4 人容量、最终结算、无效请求/撤销/时间步长",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "last-ferry",
+      "title": "最后一班渡船",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/last-ferry.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "6 关独立 BFS 最短路径回放、容量/掌舵/岸边约束、撤回与非法出航",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "echo-maze",
+      "title": "回声迷宫",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/echo-maze.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "60 关独立 BFS 通关、墙/无效方向、回声次数与冷却、胜利冻结/重开",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "woodblock-print",
+      "title": "木版套色",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/woodblock-print.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "4 幅满分可达、顺序/颜料/位置/角度计分、位移边界、撤回/重开",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "peg-solitaire",
+      "title": "孤子跳棋",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/peg-solitaire.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "5 盘合法路线和提示完成、每步减一、跳跃占位边界",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "music-box-roll",
+      "title": "手摇八音盒",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/music-box-roll.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "4 首逐拍核对含休止/和弦、逐位打孔/修正、完成状态及自由创作隔离",
+      "coverage": "rules-and-boundaries"
+    },
+    {
+      "slug": "post-office-99",
+      "title": "九十九号邮局",
+      "testFile": ".artifacts/expansion-2026-12/gap-tests/post-office-99.test.cjs",
+      "source": "new gameplay regression tests",
+      "format": "node:test",
+      "scope": "6 封独立路线搜索、路标替代、顺序地标/精确步数/封桥与非法印章",
+      "coverage": "rules-and-boundaries"
+    }
+  ],
+  "testSummary": {
+    "tests": 127,
+    "suites": 0,
+    "pass": 127,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 599.9359,
+    "assertScriptFiles": 7,
+    "nodeTestSubtests": 120
+  },
+  "fixedBugs": [],
+  "existingVerifyScripts": 8,
+  "newTestFiles": 14,
+  "failedTestNames": [],
+  "remainingGaps": [],
+  "limitations": [
+    "新增 Node VM 逻辑测试隔离绘图/音频/布局函数，使用原始玩法函数；不将其视为真实浏览器或触屏验证。",
+    "八音盒声音输出、皮影 Canvas 光栅、物理视觉效果均不在本次 Node 测试范围。",
+    "通过既有及新增测试不构成所有玩法无 bug 的证明。",
+    "此前“22 款无测试”仅指未命中 *.test.cjs/*.test.js 扫描；其中 8 款实际已有 verify.cjs，本次已纳入。",
+    "皮影另经真实 Chrome Canvas 验证六幕目标与错误轮廓、实际拖动、重开及下一幕；第 1 幕用鼠标拖动完成，第 2–6 幕完成使用测试注入目标姿态，未声称全流程手动拼合。"
+  ],
+  "browserVerification": {
+    "game": "shadow-theatre",
+    "report": "./.artifacts/expansion-2026-12/shadow-browser-results.json",
+    "status": "passed",
+    "acts": 6,
+    "checkedAt": "2026-12-01T13:37:38.529Z"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "caravan-trader",
+  "tests": {
+    "command": "node --test games/caravan-trader/engine.test.cjs",
+    "passed": 29,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

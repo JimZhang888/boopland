@@ -1,0 +1,592 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: corrupt save recovers to a playable first puzzle",
+  "debug": {
+    "dialog": false,
+    "title": "",
+    "board": [
+      "1",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "4",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  "checks": [
+    "file:// loads all local scripts and the 4×4 board",
+    "return link preserves explicit language",
+    "mouse selection and keyboard pencil notes work",
+    "number entry replaces pencil notes",
+    "Ctrl+Z restores pencil notes",
+    "hint reveals one correct height",
+    "reload resumes entries, hints and undo history",
+    "undo after reload restores notes",
+    "cancel restart preserves progress",
+    "confirmed restart clears notes, history, hints and time",
+    "failed check marks conflicts and remains editable",
+    "keyboard erase repairs a checked mistake",
+    "arrow navigation follows grid coordinates",
+    "rules dialog pauses the play clock and includes a lobby exit",
+    "Escape closes the rules dialog",
+    "real input completes a puzzle and opens the victory dialog",
+    "completion badge is saved exactly once",
+    "next puzzle starts immediately",
+    "returning to a solved puzzle keeps a working translated victory dialog",
+    "touch input works on the 6×6 board",
+    "locale zh-CN: title, aria labels, text and progress remain intact",
+    "locale zh-CN: help dialog is translated",
+    "locale en: title, aria labels, text and progress remain intact",
+    "locale en: help dialog is translated",
+    "locale ja: title, aria labels, text and progress remain intact",
+    "locale ja: help dialog is translated",
+    "locale ko: title, aria labels, text and progress remain intact",
+    "locale ko: help dialog is translated",
+    "locale fr: title, aria labels, text and progress remain intact",
+    "locale fr: help dialog is translated",
+    "locale de: title, aria labels, text and progress remain intact",
+    "locale de: help dialog is translated",
+    "locale es: title, aria labels, text and progress remain intact",
+    "locale es: help dialog is translated",
+    "locale pt-BR: title, aria labels, text and progress remain intact",
+    "locale pt-BR: help dialog is translated",
+    "72 language/viewport combinations fit without page scrolling or clipped controls"
+  ],
+  "viewports": [
+    {
+      "language": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 29.9,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 38.9,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 28.6,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 37.6,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "en",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 29.6,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 38.6,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 28.6,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 37.9,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 28.6,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 37.6,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 27.8,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 38.6,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "de",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 28.6,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 37.6,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "es",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "cellPixels": 27.8,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 360,
+      "height": 640,
+      "cellPixels": 37.6,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 390,
+      "height": 844,
+      "cellPixels": 45.8,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "cellPixels": 27.9,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 844,
+      "height": 390,
+      "cellPixels": 36.6,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "cellPixels": 51.5,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 1024,
+      "height": 768,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "cellPixels": 73.3,
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "cellPixels": 73.3,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "failures": []
+}

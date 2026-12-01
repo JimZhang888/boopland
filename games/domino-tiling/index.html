@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="domino">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="domino.title">Domino Notebook</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="icon-button back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">←</span></a>
+      <h1 data-i18n="domino.title">Domino Notebook</h1>
+      <button id="restart" class="icon-button" data-i18n-label="domino.restart" data-i18n-title="domino.restart"><span aria-hidden="true">↻</span></button>
+      <button id="help" class="icon-button" data-i18n-label="domino.help" data-i18n-title="domino.help"><span aria-hidden="true">?</span></button>
+    </header>
+    <section class="progress-row" aria-label="Progress" data-i18n-label="domino.progressLabel">
+      <button id="choose-level" class="level-button" aria-haspopup="dialog"></button>
+      <span id="journey-progress"></span>
+    </section>
+    <section id="stage" class="stage" data-i18n-label="domino.boardLabel" aria-label="Number grid">
+      <div id="board" class="board" role="group" aria-describedby="status">
+        <div id="tile-layer" class="tile-layer" aria-hidden="true"></div>
+        <div id="cells" class="cells"></div>
+        <div id="wall-layer" class="wall-layer" aria-hidden="true"></div>
+      </div>
+    </section>
+    <aside class="ledger" aria-labelledby="ledger-title">
+      <div class="ledger-heading"><h2 id="ledger-title" data-i18n="domino.ledger">Domino collection</h2><span id="pair-count"></span></div>
+      <div id="inventory" class="inventory" role="list"></div>
+      <p class="ledger-note" data-i18n="domino.ledgerNote">Each combination, exactly once.</p>
+    </aside>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <nav class="tools" data-i18n-label="domino.toolsLabel" aria-label="Drawing tools">
+      <button id="mode-join" class="tool active" aria-pressed="true" data-i18n-label="domino.joinMode" data-i18n-title="domino.joinMode"><span class="domino-icon" aria-hidden="true">•│•</span><span class="tool-label" data-i18n="domino.join">Pair</span></button>
+      <button id="mode-wall" class="tool" aria-pressed="false" data-i18n-label="domino.wallMode" data-i18n-title="domino.wallMode"><span aria-hidden="true">╱</span><span class="tool-label" data-i18n="domino.wall">Boundary</span></button>
+      <button id="undo" class="tool" data-i18n-label="domino.undo" data-i18n-title="domino.undo"><span aria-hidden="true">↶</span><span class="tool-label" data-i18n="domino.undo">Undo</span></button>
+      <button id="hint" class="tool" data-i18n-label="domino.hint" data-i18n-title="domino.hint"><span aria-hidden="true">✧</span><span class="tool-label" data-i18n="domino.hint">Hint</span></button>
+      <button id="check" class="tool" data-i18n-label="domino.check" data-i18n-title="domino.check"><span aria-hidden="true">✓</span><span class="tool-label" data-i18n="domino.check">Check</span></button>
+    </nav>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title" data-i18n="domino.helpTitle">A little pencil puzzle</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <div class="rule-example" aria-hidden="true"><span>0</span><span>1</span><b> = </b><span>1</span><span>0</span></div>
+    <ol class="rules"><li data-i18n="domino.rule1"></li><li data-i18n="domino.rule2"></li><li data-i18n="domino.rule3"></li><li data-i18n="domino.rule4"></li><li data-i18n="domino.rule5"></li></ol>
+    <p data-i18n="domino.keyboard"></p><p class="soft-note" data-i18n="domino.sessionNote"></p><p class="soft-note" data-i18n="domino.starsNote"></p>
+    <button class="primary close-dialog" data-i18n="domino.play">Let's draw</button>
+  </dialog>
+  <dialog id="levels-dialog" aria-labelledby="levels-title">
+    <div class="dialog-heading"><h2 id="levels-title" data-i18n="domino.levelsTitle">24 pages to explore</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <p data-i18n="domino.sessionNote"></p><div id="level-list"></div>
+    <p id="save-status" class="soft-note"></p>
+  </dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <div class="dialog-heading"><h2 id="restart-title" data-i18n="domino.restartTitle">A fresh page?</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <p data-i18n="domino.restartBody"></p><div class="dialog-actions"><button class="secondary close-dialog" data-i18n="domino.cancel">Keep drawing</button><button id="confirm-restart" class="primary" data-i18n="domino.restart">Restart</button></div>
+  </dialog>
+  <dialog id="win-dialog" aria-labelledby="win-title">
+    <div class="dialog-heading"><h2 id="win-title" data-i18n="domino.winTitle">Every domino found!</h2><button class="icon-button close-dialog" data-i18n-label="domino.close">×</button></div>
+    <div id="win-stars" class="win-stars" aria-hidden="true"></div><p id="win-details"></p><p id="win-journey"></p>
+    <div class="dialog-actions"><button id="replay" class="secondary" data-i18n="domino.replay">Play again</button><button id="next" class="primary" data-i18n="domino.next">Next page</button></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="levels.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

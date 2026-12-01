@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "slug": "ladder-rescue",
+  "tests": {
+    "command": "node --test games/ladder-rescue/engine.test.js games/ladder-rescue/storage.test.js",
+    "passed": 62,
+    "failed": 0
+  },
+  "browserVerified": true,
+  "knownIssues": []
+}

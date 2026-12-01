@@ -1,0 +1,38 @@
+{
+  "title": "林间帐篷",
+  "description": "一棵树，一顶帐篷。用行列线索走过 24 片林地，享受安静的逻辑露营。",
+  "path": "./games/tent-camp/index.html",
+  "category": "益智",
+  "color": "#dce5d8",
+  "locales": {
+    "en": {
+      "title": "Woodland Tents",
+      "description": "One tree, one tent. Follow row and column clues through 24 clearings of quiet logic."
+    },
+    "ja": {
+      "title": "森のテント",
+      "description": "木にひとつ、テントをひとつ。行と列のヒントを頼りに、24 の広場で静かな論理パズルを。"
+    },
+    "ko": {
+      "title": "숲속 텐트",
+      "description": "나무 하나에 텐트 하나. 행과 열의 단서로 24개 공터를 완성하는 고요한 논리 퍼즐."
+    },
+    "fr": {
+      "title": "Tentes en forêt",
+      "description": "Un arbre, une tente. Suivez les indices des lignes et colonnes dans 24 clairières paisibles."
+    },
+    "de": {
+      "title": "Waldzelte",
+      "description": "Ein Baum, ein Zelt. Löse mit Reihen- und Spaltenhinweisen 24 ruhige Waldlichtungen."
+    },
+    "es": {
+      "title": "Tiendas del bosque",
+      "description": "Un árbol, una tienda. Sigue las pistas de filas y columnas por 24 claros de lógica tranquila."
+    },
+    "pt-BR": {
+      "title": "Barracas na floresta",
+      "description": "Uma árvore, uma barraca. Siga as pistas de linhas e colunas por 24 clareiras de lógica tranquila."
+    }
+  },
+  "cover": "./games/tent-camp/cover.svg"
+}

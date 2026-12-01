@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pipeWorkshop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="pipeWorkshop.pageTitle">管线工坊 · Boopland</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a id="back" class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      <h1 data-i18n="pipeWorkshop.title">管线工坊</h1>
+      <button id="help" class="help-button" data-i18n-label="pipeWorkshop.help" data-i18n-title="pipeWorkshop.help">?</button>
+    </header>
+    <section class="workspace" data-i18n-label="pipeWorkshop.workspace">
+      <section class="blueprint">
+        <div class="board-heading"><span id="level-caption"></span><span id="size-caption"></span></div>
+        <div id="board-stage" class="board-stage">
+          <div id="board" class="board" role="group" data-i18n-label="pipeWorkshop.board"></div>
+        </div>
+        <div class="legend" aria-hidden="true"><span class="source-key"></span><span data-i18n="pipeWorkshop.source">中心水源</span><span class="terminal-key"></span><span data-i18n="pipeWorkshop.terminal">终端</span><span class="flow-key"></span><span data-i18n="pipeWorkshop.connected">已连通</span></div>
+      </section>
+      <aside class="tools">
+        <div class="work-note"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div>
+        <div class="meters">
+          <div><span data-i18n="pipeWorkshop.network">连通</span><strong id="connected-value">0/9</strong></div>
+          <div><span data-i18n="pipeWorkshop.turns">转动</span><strong id="moves-value">0</strong></div>
+          <div><span data-i18n="pipeWorkshop.time">用时</span><strong id="time-value">0:00</strong></div>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button id="undo"><span aria-hidden="true" class="tool-icon">↶</span><span data-i18n="pipeWorkshop.undo">撤销</span></button>
+          <button id="hint"><span aria-hidden="true" class="tool-icon">✧</span><span data-i18n="pipeWorkshop.hint">提示</span></button>
+          <button id="lock-mode" aria-pressed="false"><span aria-hidden="true" class="tool-icon">⌑</span><span data-i18n="pipeWorkshop.mark">锁定</span></button>
+          <button id="check" class="primary"><span aria-hidden="true" class="tool-icon">✓</span><span data-i18n="pipeWorkshop.check">检查</span></button>
+        </div>
+        <div class="secondary-actions"><button id="levels" data-i18n="pipeWorkshop.levels">关卡</button><button id="restart" data-i18n="pipeWorkshop.restart">重开</button></div>
+        <p class="input-note" data-i18n="pipeWorkshop.quickHelp">点击旋转 · 右键锁定 · 方向键移动</p>
+        <p id="save-note" class="save-note"></p>
+      </aside>
+    </section>
+  </main>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <div class="dialog-heading"><h2 id="help-title" data-i18n="pipeWorkshop.help">玩法与操作</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
+    <div class="dialog-body">
+      <div class="help-sketch" aria-hidden="true"><svg viewBox="0 0 220 82"><path d="M15 40h72V17h48v46h64M15 42h74V19h44v46h66"/><circle cx="15" cy="41" r="10"/><circle cx="199" cy="64" r="7"/><path d="m161 16 6 6 12-14M161 32l22-3"/></svg></div>
+      <p data-i18n="pipeWorkshop.ruleGoal"></p><p data-i18n="pipeWorkshop.ruleWin"></p>
+      <ul><li data-i18n="pipeWorkshop.ruleRotate"></li><li data-i18n="pipeWorkshop.ruleLock"></li><li data-i18n="pipeWorkshop.ruleHint"></li><li data-i18n="pipeWorkshop.ruleCheck"></li><li data-i18n="pipeWorkshop.ruleSave"></li><li data-i18n="pipeWorkshop.ruleKeys"></li></ul>
+      <p class="quiet" data-i18n="pipeWorkshop.ruleJourney"></p>
+    </div>
+    <div class="dialog-footer"><button class="primary" data-close data-i18n="pipeWorkshop.continue">继续铺设</button></div>
+  </dialog>
+  <dialog id="levels-dialog" aria-labelledby="levels-title">
+    <div class="dialog-heading"><h2 id="levels-title" data-i18n="pipeWorkshop.levels">关卡</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
+    <div class="dialog-body"><p id="progress-caption"></p><p class="quiet" data-i18n="pipeWorkshop.levelHelp"></p><div id="level-list"></div></div>
+  </dialog>
+  <dialog id="restart-dialog" aria-labelledby="restart-title">
+    <div class="dialog-heading"><h2 id="restart-title" data-i18n="pipeWorkshop.restart">重开</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
+    <div class="dialog-body"><p data-i18n="pipeWorkshop.restartText"></p></div>
+    <div class="dialog-footer"><button data-close data-i18n="pipeWorkshop.cancel">取消</button><button id="confirm-restart" class="primary" data-i18n="pipeWorkshop.restart">重开</button></div>
+  </dialog>
+  <dialog id="win-dialog" aria-labelledby="win-title">
+    <div class="dialog-heading"><h2 id="win-title" data-i18n="pipeWorkshop.winTitle">管网通水了！</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
+    <div class="dialog-body"><div class="stamp" aria-hidden="true">✓</div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
+    <div class="dialog-footer"><button id="win-replay" data-i18n="pipeWorkshop.replay">再铺一次</button><button id="next-level" class="primary" data-i18n="pipeWorkshop.next">下一关</button></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="engine.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-01",
+  "runtime": "Node.js v24.15.0",
+  "command": "node --test games/backgammon/engine.test.cjs",
+  "passed": 27,
+  "failed": 0,
+  "cancelled": 0,
+  "skipped": 0,
+  "durationMs": 471.2895,
+  "independentSolverPositions": 256,
+  "seededCompleteGames": 8,
+  "seededCompleteMatchesToFive": 3
+}

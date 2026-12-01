@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="siege">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f3eb">
+  <title data-i18n="siege.title">Gridfield Tactics</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <div class="game-shell">
+    <header class="topbar">
+      <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
+      <div class="brand"><h1 data-i18n="siege.title">Gridfield Tactics</h1><small data-i18n="siege.subtitle">A paper campaign · twelve battles</small></div>
+      <button id="campaignButton" data-i18n="siege.campaigns">Campaigns</button>
+      <button id="helpButton" data-i18n="siege.help">Field guide</button>
+    </header>
+    <main class="battle-layout">
+      <section class="battlefield" aria-labelledby="battleName">
+        <div class="battle-heading"><h2 id="battleName"></h2><span id="round"></span></div>
+        <div class="board-space"><div id="board" role="group" data-i18n-label="siege.title"></div></div>
+        <p class="legend" data-i18n="siege.legend"></p>
+      </section>
+      <aside class="orders">
+        <div class="turn-line"><strong id="turn"></strong><span id="ready"></span></div>
+        <button id="objectiveButton" class="objective" aria-haspopup="dialog"><span data-i18n="siege.mission"></span><strong id="objectiveShort"></strong></button>
+        <section class="unit-card" aria-live="polite"><div id="selectionName"></div><div id="selectionStats"></div><p id="hint"></p></section>
+        <div class="minor-actions">
+          <button id="undoButton" data-i18n="siege.undo">Undo move</button>
+          <button id="captureButton" data-i18n="siege.capture">Capture</button>
+          <button id="supplyButton" data-i18n="siege.supply">Resupply</button>
+          <button id="waitButton" data-i18n="siege.wait">Wait</button>
+        </div>
+        <button id="endButton" class="primary" data-i18n="siege.end">End turn</button>
+        <div class="bottom-line"><button id="restartButton" data-i18n="siege.restart">Restart</button><span id="saveStatus"></span></div>
+      </aside>
+    </main>
+    <footer><p id="eventLog" role="status" aria-live="polite"></p></footer>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-heading"><h2 id="dialogTitle"></h2><button id="closeDialog" data-i18n="siege.close">Close</button></div>
+    <div id="dialogContent"></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="./levels.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./storage.js"></script>
+  <script src="./strings.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
