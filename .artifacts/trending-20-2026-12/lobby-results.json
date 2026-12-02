@@ -1,0 +1,401 @@
+{
+  "startedAt": "2026-12-02T13:52:55.886Z",
+  "routes": [
+    {
+      "protocol": "file",
+      "slug": "ink-poker",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-spire",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "started game with its button"
+    },
+    {
+      "protocol": "file",
+      "slug": "backpack-frontier",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "charm-reels",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "peg-expedition",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "ricochet-delvers",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "started game with its button"
+    },
+    {
+      "protocol": "file",
+      "slug": "salvage-shift",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "started game with its button"
+    },
+    {
+      "protocol": "file",
+      "slug": "summit-journal",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "room-drafts",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "corridor-anomalies",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "night-guestbook",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "rescue-dispatch",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "stack-village",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "sky-traffic",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "card-shop-notebook",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "deep-dig-notebook",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-beast-lineage",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "relic-cabinet",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-blast-path",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "file",
+      "slug": "seat-harmony",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "ink-poker",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-spire",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "started game with its button"
+    },
+    {
+      "protocol": "http",
+      "slug": "backpack-frontier",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "charm-reels",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "peg-expedition",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "ricochet-delvers",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "started game with its button"
+    },
+    {
+      "protocol": "http",
+      "slug": "salvage-shift",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "started game with its button"
+    },
+    {
+      "protocol": "http",
+      "slug": "summit-journal",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "room-drafts",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "corridor-anomalies",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "night-guestbook",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "rescue-dispatch",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "stack-village",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "sky-traffic",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "card-shop-notebook",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "deep-dig-notebook",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-beast-lineage",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "relic-cabinet",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-blast-path",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    },
+    {
+      "protocol": "http",
+      "slug": "seat-harmony",
+      "search": true,
+      "enter": true,
+      "back": true,
+      "language": true,
+      "preparation": "direct return"
+    }
+  ],
+  "locales": [
+    {
+      "language": "zh-CN",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "en",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "ja",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "ko",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "fr",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "de",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "es",
+      "newGamesSearchable": 20
+    },
+    {
+      "language": "pt-BR",
+      "newGamesSearchable": 20
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-02T13:53:07.606Z"
+}

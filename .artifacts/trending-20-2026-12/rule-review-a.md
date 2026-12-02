@@ -1,6 +1,6 @@
 # 独立规则审查 A：第 1–10 款
 
-更新：2026-12-01T15:33:25.456Z。状态：in-progress。已完成 9/10，未解决缺陷 1。
+更新：2026-12-02T13:51:54.926Z。状态：complete。已完成 10/10，未解决缺陷 0。
 
 ## 通过条目与当前版本
 
@@ -10,7 +10,7 @@
 | paper-spire | complete-fixed-and-retested | 480 伤害/防御对照；24 节点、3 首领、273 合法操作；24 坏档/原子失败；旧档兼容 | 70fb3db3bd5b |
 | backpack-frontier | complete-fixed-and-retested | 120 旋转、20,160 放置、12,800 星格、6 配方、40 战斗；3×16 轮；原 2 条 Chrome 故障复验 | f908857884e6 |
 | charm-reels | complete-fixed-and-retested | 7 手算计分；10,800 权重抽取；12 次完整通关、9,344 操作；8 坏档拒绝 | 55c85bcd38ad |
-| peg-expedition | in-progress-minor-fix-requested | 120 伤害与 7 解析物理对照；94 次发射、24 节点、18 战斗；94 途中续算 | 1fa32e6d07d3 |
+| peg-expedition | complete-fixed-and-retested | 120 伤害与 7 解析物理对照；94 次发射、24 节点、18 战斗；94 途中续算 | a3127ef40918 |
 | ricochet-delvers | complete-no-major-findings | 2,000 碰撞、576 合成、112 伤害；132,704 步进、20 波和 4 首领；66 续档/暂停 | 091fad8af207 |
 | salvage-shift | complete-fixed-and-retested | 15 地图、420 货物可达；27,103 连续步进、96 拾取、23 交付；五夜通关和 124 次保存检查 | f94dc1f0077d |
 | summit-journal | complete-fixed-and-retested-by-support | B 组辅助：20 路段、280 次攀移；11,898 断言；5 原始坏档拒绝、3 种包救援续玩 | 5248291d0642 |
@@ -100,7 +100,7 @@
 2. `分别设置 raw.items[0].type=-1、weight=-100、value=1e9；E.restore(JSON.stringify(raw)) 均接受。`
 3. `对 type 夹具 start + hitCargo(120) 抛 fragile 错误；对 weight 夹具 E.weight=-100；对 value 夹具 start + interact 后 delivered=1e9。`
 
-修复复验：{"revision":"f94dc1f0077d","verifiedAt":"2026-12-01T15:33:25.456Z","originalThreeBadFieldsNeutralized":true,"nestedExtraFieldsIgnored":7,"legacySaveAnd120ContinuationStepsIdentical":true,"normalFiveNightsPassed":true,"evidence":["salvage-corruption-a.json","salvage-rules-a.json"]}
+修复复验：{"revision":"f94dc1f0077d","verifiedAt":"2026-12-02T13:51:54.926Z","originalThreeBadFieldsNeutralized":true,"nestedExtraFieldsIgnored":7,"legacySaveAnd120ContinuationStepsIdentical":true,"normalFiveNightsPassed":true,"evidence":["salvage-corruption-a.json","salvage-rules-a.json"]}
 证据：salvage-corruption-a.json、salvage-rules-a.json
 
 ### room-save-inherited-or-array-room-id · room-drafts · P2 · resolved
@@ -125,7 +125,7 @@ Constructed malformed local save; not observed during legitimate UI play
 修复复验：{"slug":"summit-journal","status":"passed","engineSha256":"6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a","deliveryStatus":"complete","checks":12,"cases":[{"name":"checkpoint.pack \"toString\"","file":"D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-4.json","rejected":true},{"name":"checkpoint.pack \"constructor\"","file":"D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-5.json","rejected":true},{"name":"checkpoint.pack \"__proto__\"","file":"D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-6.json","rejected":true},{"name":"checkpoint.pack [\"balanced\"]","file":"D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-7.json","rejected":true},{"name":"checkpoint.pack [[\"balanced\"]]","file":"D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\support-save-repros\\summit-journal-8.json","rejected":true}],"verifiedAt":"2026-12-01T15:28:20.296Z"}
 证据：review-support.json、support-save-repros/summit-journal-7.json、support-save-repros/summit-journal-8.json
 
-### A-PE-01 · peg-expedition · P3 · open
+### A-PE-01 · peg-expedition · P3 · resolved
 
 购买类型使用原型链 in 判断，非法命令能污染金币，已购买字段允许嵌套数组
 
@@ -135,7 +135,7 @@ Constructed malformed local save; not observed during legitimate UI play
 1. `在 valid 的 shop 夹具中 E.buy(s,'toString') 返回 true；Number.isFinite(s.gold) 为 false。`
 2. `把 shop.bought 改成 [['heal']] 后，E.restore(E.serialize(s)) 接受并保留数组元素。`
 
-修复待交付；不计最终通过。
+修复复验：{"revision":"a3127ef40918","verifiedAt":"2026-12-02T13:51:54.926Z","originalBothReproductionsFixed":true,"rejectedSemanticBoughtSaves":9,"invalidBuyCommandsAtomic":9,"validLegacyShopAndHealRestorePassed":true,"unchangedCoreFunctions":["newRun","routeOptions","chooseRoute","orbFor","orbPower","launch","hitPeg","shotDamage","advance","intent","takeReward","rest","leaveShop","eventChoice"],"changedCoreFunctions":[],"freshFullCampaign":true,"evidence":["peg-shop-hardening-retest-a.json","peg-rules-a.json"]}
 证据：peg-shop-hardening-a.json
 
 ## 范围与限制

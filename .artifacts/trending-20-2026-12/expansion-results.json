@@ -1,22 +1,131 @@
 {
-  "checkedAt": "2026-12-01T15:24:34.554Z",
-  "completed": 17,
-  "pending": [
-    "ink-poker",
-    "paper-spire",
-    "room-drafts"
-  ],
+  "checkedAt": "2026-12-01T15:36:29.050Z",
+  "completed": 20,
+  "pending": [],
   "errors": [],
   "games": [
     {
       "slug": "ink-poker",
       "errors": [],
-      "status": "pending"
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/ink-poker/engine.test.cjs games/ink-poker/browser.test.cjs",
+        "passed": 49,
+        "failed": 0,
+        "engineTests": 30,
+        "browserTests": 19,
+        "corruptionAndCompatibilityRegressions": 13,
+        "legacySaveFixture": "fixtures/shop-v1.json",
+        "legacySaveVersionPreserved": 1,
+        "enumeratedPokerHands": 2598960,
+        "completeSimulationSeeds": [
+          "PAPER",
+          "INK",
+          "WORKSHOP",
+          "2026"
+        ],
+        "realUICampaign": {
+          "seed": "PAPER",
+          "locale": "de",
+          "viewport": "320x568",
+          "trialsCleared": 24
+        }
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未进行真实手机、Safari 或 Firefox 实测；移动端验证使用 Chrome 视口与触摸模拟。"
+      ],
+      "testFiles": [
+        "games/ink-poker/browser.test.cjs",
+        "games/ink-poker/engine.test.cjs"
+      ]
     },
     {
       "slug": "paper-spire",
       "errors": [],
-      "status": "pending"
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/paper-spire/engine.test.cjs games/paper-spire/browser.test.cjs",
+        "passed": 31,
+        "failed": 0,
+        "enginePassed": 23,
+        "browserPassed": 8,
+        "completeRunSeeds": [
+          "PAPER",
+          "CLOUD",
+          "FOLD",
+          "MAP",
+          "THREAD",
+          "INK",
+          "LANTERN",
+          "BOOK",
+          "PAGES",
+          "RIBBON",
+          "SPIRE",
+          "WAX"
+        ],
+        "browserFullRun": {
+          "seed": "PAPER",
+          "language": "de",
+          "viewport": "568x320",
+          "actions": 273,
+          "bosses": 3,
+          "nodes": 24
+        },
+        "viewports": [
+          "320x568",
+          "568x320",
+          "1280x720",
+          "768x1024",
+          "1024x768"
+        ],
+        "layoutLanguages": [
+          "zh-CN",
+          "de"
+        ],
+        "localeCoverage": [
+          "zh-CN",
+          "en",
+          "ja",
+          "ko",
+          "fr",
+          "de",
+          "es",
+          "pt-BR"
+        ],
+        "protocols": [
+          "file:",
+          "http:"
+        ],
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "corruptionRegression": {
+          "prototypeKeysRejected": true,
+          "nestedArrayIdsRejected": true,
+          "locations": [
+            "deck",
+            "reward.cards",
+            "shop.cards",
+            "relics",
+            "enemy",
+            "route",
+            "phase"
+          ],
+          "invalidPlayLeavesStateUnchanged": true,
+          "browserRecoveryCases": 15,
+          "legacySaveVersion": 1,
+          "legacyFixture": "fixtures/legacy-v1-save.json",
+          "legacyNextActionChecksumPreserved": true
+        }
+      },
+      "browserVerified": true,
+      "knownIssues": [
+        "未在实体 iOS/Android 设备或非 Chromium 浏览器实测；移动端使用 Chrome 触摸视口模拟。"
+      ],
+      "testFiles": [
+        "games/paper-spire/browser.test.cjs",
+        "games/paper-spire/engine.test.cjs"
+      ]
     },
     {
       "slug": "backpack-frontier",
@@ -71,9 +180,9 @@
       "status": "complete",
       "declaredTests": {
         "command": "node --test games/peg-expedition/engine.test.cjs games/peg-expedition/browser.test.cjs",
-        "passed": 38,
+        "passed": 41,
         "failed": 0,
-        "enginePassed": 20,
+        "enginePassed": 23,
         "browserPassed": 18,
         "cancelled": 0,
         "fullCampaignSeeds": [
@@ -122,10 +231,10 @@
       "status": "complete",
       "declaredTests": {
         "command": "node --test games/salvage-shift/engine.test.cjs; node games/salvage-shift/browser-check.cjs",
-        "passed": 38,
+        "passed": 45,
         "failed": 0,
-        "enginePassed": 13,
-        "browserPassed": 25,
+        "enginePassed": 16,
+        "browserPassed": 29,
         "fullCampaignSeeds": [
           7,
           31,
@@ -165,7 +274,26 @@
     {
       "slug": "room-drafts",
       "errors": [],
-      "status": "pending"
+      "status": "complete",
+      "declaredTests": {
+        "command": "node --test games/room-drafts/engine.test.cjs games/room-drafts/save-regression.test.cjs games/room-drafts/browser.test.cjs",
+        "passed": 32,
+        "failed": 0,
+        "enginePassed": 19,
+        "coreRulesPassed": 13,
+        "saveRegressionPassed": 6,
+        "browserPassed": 13,
+        "fullCampaignSeeds": 30,
+        "resumedLegacyCampaigns": 1,
+        "originalInvalidSaveFixturesRejected": 4
+      },
+      "browserVerified": true,
+      "knownIssues": [],
+      "testFiles": [
+        "games/room-drafts/browser.test.cjs",
+        "games/room-drafts/engine.test.cjs",
+        "games/room-drafts/save-regression.test.cjs"
+      ]
     },
     {
       "slug": "corridor-anomalies",
@@ -399,6 +527,626 @@
         "games/seat-harmony/browser.test.cjs",
         "games/seat-harmony/engine.test.cjs"
       ]
+    }
+  ],
+  "testedSources": {
+    "ink-poker": {
+      "games/ink-poker/app.js": "cc6b91262dc171a5730652810b8cff18a34168a9fd9b0f5fea64e2f55fec51c3",
+      "games/ink-poker/browser.test.cjs": "4777983ddbbfc0b58ce86d0c1d284c931a33e87b8dd2fd49b8e6d6be86974c24",
+      "games/ink-poker/cover.svg": "2a489d39ba196e9e67287ff72c414cd3a3ff5d895c2669db0b989e7f541cf92e",
+      "games/ink-poker/engine.js": "f8bc176fa6ee8ca0c5a0b12b9a47de0de1ec0aab1f3b7087db9aa49435c8ae1a",
+      "games/ink-poker/engine.test.cjs": "a3d4b39964d98d7a3667e8bc4e45041898d787d95c954bb4222d7eabe96dad33",
+      "games/ink-poker/icon.svg": "8376fbbed0922087669e8d1dbe98ef9785f6c0841ba522ea2680da149b7d3cfd",
+      "games/ink-poker/index.html": "3026d7b1cb296435519e6413de16ee0879ed992a159ab0c5f46f4dd2fc7a81e8",
+      "games/ink-poker/paper.svg": "6f587997043a9a15c4133abb82d5add61bcbc98017c507df80f2677459c57c3b",
+      "games/ink-poker/simulation.cjs": "9e66fed51037cf6a42c2f5a23271044230773620a16131142c4df2b94f1e6cf1",
+      "games/ink-poker/style.css": "5a12767894f4ef23e386efa156003619ad1b1fe7a0e21c837e7d68cb10e504b5",
+      "games/ink-poker/translations.js": "cfc4b603c53a613a12388018dcf9447cecb6c3f181c0a1846a5a1fd3bc16b594"
+    },
+    "paper-spire": {
+      "games/paper-spire/app.js": "5d24566697b6129622c9efc55c6b9226f4f1b4f97fa22ebd6de653673caf4306",
+      "games/paper-spire/art.js": "b99dd503437f279d9fa4a3a40ca63a3324ad6c629476f37178b4949380096cf0",
+      "games/paper-spire/browser.test.cjs": "f4d16251506615e3ff1a705ee6a856059d5f9c027dfd1c6c0651ef11a317cb1a",
+      "games/paper-spire/cover.svg": "bfb3dccf4974749bd5d968b6460e8a007082f4a0c9553f35800a6f08dd9eac10",
+      "games/paper-spire/engine.js": "70018f09039bccb5c4803cb584eca5c083723d9939b686c558ae848c8b4bf623",
+      "games/paper-spire/engine.test.cjs": "d0390b629c548050e4d05b733ab39a47f5ef07327f7830da90115c18e1c131ce",
+      "games/paper-spire/index.html": "2a3b5da073abbf61fa95341597dcb8b28b251859ef3b8e5a521c14b2ecdb5000",
+      "games/paper-spire/locales.js": "fafa2becc038ada79b8dbee72f8f90d6f4b944443e211759a157507b4fdaecf9",
+      "games/paper-spire/solver.cjs": "73bdaff4f802a51e6531fe6dee5b011b988e39c22efa3a22ef8fb0d747ee68e2",
+      "games/paper-spire/style.css": "d404dc48c74c88424470439f8bfa99de734caf78b05434058eae0da88031c309"
+    },
+    "backpack-frontier": {
+      "games/backpack-frontier/app.js": "f0d1e20d101b1c538143c2f279e759eeed609363a3b01bfb0516f3d5c0072df8",
+      "games/backpack-frontier/art.js": "200804ed590410f29f5fa358fa80036168ce4a9ad14454ab4d441580018d0856",
+      "games/backpack-frontier/browser-check.cjs": "854dd3b197af82152f3c63ae5fbca396d9ba77886c6241df3bc6fc17c9844f54",
+      "games/backpack-frontier/cover.svg": "855d08f9375b7efee66522133838f7bfc1af6c2435ce7d58013f6034b98f76d5",
+      "games/backpack-frontier/engine.js": "4a542bea95f3de6c567b0046d24fd722eaaccababfc00f99e461474ef45c0930",
+      "games/backpack-frontier/engine.test.cjs": "6d77386644883f75f0f7e54063ca3961629f904a40ce8565bd24f0a3f1769a1a",
+      "games/backpack-frontier/index.html": "0c81ba551b45957d3b0a5fa55dfe1003f2ab1ed4841782187038cfb7b5e181a1",
+      "games/backpack-frontier/solver.cjs": "ae55915e6abf7031fcbb4fdeb1ad318d0138931dba797a0e4030690b260546c4",
+      "games/backpack-frontier/style.css": "bad5b6849e06058a267af56699418f02944f19d6674568c4fd429bbae1596682",
+      "games/backpack-frontier/texts.js": "4fd07c15ea576a7a41ab7f92de64a31bcb47b5b602885dcf15dd2a7e2e304ec6"
+    },
+    "charm-reels": {
+      "games/charm-reels/app.js": "eb9092cf02fa0e01d78887fa1f033779d1aeaeb3aac9e4ffa91cce152407f3ec",
+      "games/charm-reels/art.js": "ac019e26f539014973244aa09673f27503bfbb79ac76dba52cb9dcac1a9612b3",
+      "games/charm-reels/browser.test.cjs": "111f70d28a55fea4f8d98e746887d0578cfa70947a7427fdbe23ae3f441a9f67",
+      "games/charm-reels/cover.svg": "e673505e74805df4a4bb7acc119c48e8be1c0a73026449add47ce5f429d44432",
+      "games/charm-reels/engine.js": "7c22b47493f84058fd28d84c4591f4f94c091477c824be735496de450a28b3b6",
+      "games/charm-reels/engine.test.cjs": "e09ca0f37d744155e9e546a7d0850976f42263698f9da5ada851b91e90823793",
+      "games/charm-reels/index.html": "fe990f18fa057d96e674837fde8366f69b7072cd37065af61156d0666d622cda",
+      "games/charm-reels/locale.js": "9e516fb9fed0fb6f8bf1687c7dc1b19147e64a78b461b2ebd8c77ed0dd077d0d",
+      "games/charm-reels/simulate.cjs": "2340c1205e708a8a0aa81fa1ac5434c3d7909b3cf9bec74c98e1454ecb52d182",
+      "games/charm-reels/style.css": "081b042a5adfd54f4456ddda443176860ff84de8982a5806c015bbf607299b0d"
+    },
+    "peg-expedition": {
+      "games/peg-expedition/browser.test.cjs": "de12bfdab04e6002551d614b8a454c5783265338db66c8b458aba0cb384664af",
+      "games/peg-expedition/cover.svg": "0d9178056cff5b005817a3e9ff4f61d9d017cd029912e3bd6aee215f573c77a2",
+      "games/peg-expedition/engine.js": "fee2370f2d1ffaec9689961ca1718acb696a61ac197cfab3d977211463f5a5d5",
+      "games/peg-expedition/engine.test.cjs": "22e63f945fb1ed66e9ae8f2af2bce8a573a71afe72c8c71a7200d8c7cd9c5597",
+      "games/peg-expedition/game.js": "9d28babed5b3430de040332a27292c2b988f762a8701bbbd7f4d3f9961baecf0",
+      "games/peg-expedition/index.html": "51e5a0dc4f018f281b942404c917de6c5252dd9ccb5ad412ba0de56cee99b72c",
+      "games/peg-expedition/locales.js": "20eb9dd356a1fb2fddbb6c9c29ed6a6185eb3b57794b61f351ff3a9194edf8ac",
+      "games/peg-expedition/style.css": "41fa9d66730e6f0929deb7f5c63c0f32e09f7a356a83609d0e48925e44d79624"
+    },
+    "ricochet-delvers": {
+      "games/ricochet-delvers/app.js": "b45e4e2f74f966f4ffbb10a619a4920feb34ac37ddc973846067c52e3345a199",
+      "games/ricochet-delvers/browser.test.cjs": "c8eca22d086a248d18845ae7c602b3cbc106a0cafd7959d4b9f4d3318427793b",
+      "games/ricochet-delvers/cover.svg": "823cb90f660f41272f5adf9e1b53df10fb79bb90aec8c8fa1cb4f3677e1ca14c",
+      "games/ricochet-delvers/engine.js": "9f36b6b76328067ccdc6b3be964d6907958a883fc819e9f4b80680d0b9212f91",
+      "games/ricochet-delvers/engine.test.cjs": "ae3e9c0d146116682aae52d942a246844d58f6acddb88b6852f350950d21779f",
+      "games/ricochet-delvers/index.html": "89ce4d22d397e6a49969690fe98c7d1dae1b2439efb4b13962c0bc17fc187746",
+      "games/ricochet-delvers/simulation.cjs": "06f4a2301e58364b8ec1d01399f266eeabeb3cea3d927b88421e7c4190c270df",
+      "games/ricochet-delvers/strings.js": "c97e8c6706fd39b32aedfaf7036d1a9dff8d98c15d6cc01f6ffa7a343e4e7296",
+      "games/ricochet-delvers/style.css": "4e748a647940be8543296ae60d78dd79792d8da03d8c3619d3fb0583459226ff"
+    },
+    "salvage-shift": {
+      "games/salvage-shift/browser-check.cjs": "cdab6f29ffaa32d6c6265904010035050a162932ca966708c5d6296f16534cdd",
+      "games/salvage-shift/cover.svg": "42096376f75841563ea49282bdc2fe118a16e9660b9f4c733724bcf7bca9ca9a",
+      "games/salvage-shift/engine.js": "512b79ecb547c890621a4ad1e77bfc929c04602093423f43c5dca006e65a73dc",
+      "games/salvage-shift/engine.test.cjs": "093d02e464e956597b5d64c34ee39720a87f369de11ee0b7f93c2ef92418c8a8",
+      "games/salvage-shift/game.js": "d8c3dcaea3d619f2938793d1a6a7409e3f58ea7619c9625258fd3e62f5bbea86",
+      "games/salvage-shift/index.html": "a14af4c2151d647645d153d4052cdb01352139350a6b25906405cb2f5c6c7bcb",
+      "games/salvage-shift/locales.js": "af3e2acf654a7be695e1ce2c9a40e5f3d9a3fd75aa95d01b1a07d5e88fc14873",
+      "games/salvage-shift/simulator.cjs": "b7d0f243533dad2a872b0693f1c9fcba7ee6fb4047cd1fe009a6e80dba45826e",
+      "games/salvage-shift/style.css": "8f0bf113e1fe0b488576ad6b13ee0059f653296f6307b5446a8fc291c8b6b7c4"
+    },
+    "summit-journal": {
+      "games/summit-journal/browser.test.cjs": "d25094de10826ac2c5ce6e9b0b8e6502997e1afe1d01af9da7b514e143b250e7",
+      "games/summit-journal/cover.svg": "0fffda53fd73cf30f25a432340fb1ced086e83477eec0c3b0f609152f02b5bbf",
+      "games/summit-journal/engine.js": "6c87af357380f6f2808ea5822fd43b1a7e194485aff7b2a2cf38f707225d104a",
+      "games/summit-journal/engine.test.cjs": "09bb1eff761d3f224d2fe814fbb1ac2ff4d64dc5c52a702410d012a90892f0cb",
+      "games/summit-journal/game.js": "8c2d81ea13583e1931c1d2ff2b2465fc814f0192d519282a3883f2e39bc77a1b",
+      "games/summit-journal/index.html": "00a35d7deae195d468e715a09771ad2c35d9fac249f52711e2ce8a532a1d4bf3",
+      "games/summit-journal/locales.js": "bf9a90808495d0da97ba734e8aec14e2f1e1ef3cd42f573b63b568a98dea95f0",
+      "games/summit-journal/locales.test.cjs": "f5265d2f2bbbbda3ace233adab7bd427844f5be680b18884a01aba1809b6294f",
+      "games/summit-journal/style.css": "dc1aff0de4f8a08daa302b2610f3a008706af4ab5e4b3e520f52169f0c024f2f"
+    },
+    "room-drafts": {
+      "games/room-drafts/app.js": "c63dcd0de6c944520f81eeacad5216761a5908849c6c1560d9f3ad205cc404b9",
+      "games/room-drafts/browser.test.cjs": "63c37bc5cd92755df861640f186bab4f7a8621dbea654211666378957a316fb8",
+      "games/room-drafts/cover.svg": "2a50229d21ba35c59a7b55dd96855ad9963ecd32e5f66b7d1cee687ed7d2c19b",
+      "games/room-drafts/engine.js": "517da0b8e5de7983de045bfc5970b8911f8150e4d3e963e16448f2065fe2f3c5",
+      "games/room-drafts/engine.test.cjs": "9876f089202d739bcc4ce07f98b13b7457a17296e315f27947ff77282d7d6675",
+      "games/room-drafts/index.html": "0094df9204b97fded9c636e4143ca53c3c93a8ebb9c43031a9a33e073525e2b5",
+      "games/room-drafts/locales.js": "bebd2dceeb711998918b1964463da477f59958038c07eb1c06d3e6d4c57f7acf",
+      "games/room-drafts/save-regression.test.cjs": "84889df27b40eb241aed9e4fc8cb757d0d54a5cf7b1352f514bb3a80974a9ffd",
+      "games/room-drafts/solver.cjs": "39050e627ac1345f363ef9ddf412d3a184cad1bc9292841c190161228b065d18",
+      "games/room-drafts/style.css": "f19783ae9c17f33cbea491359dacefcd660d10974fa820440b3ab5b3b8abfa89"
+    },
+    "corridor-anomalies": {
+      "games/corridor-anomalies/app.js": "4855c52f846d9bed39daac12b246d6164f0f98b598dbb5ab2a38136e1c8583fa",
+      "games/corridor-anomalies/browser.test.cjs": "43bd92ca15a9109e93451258ac746602e213161e1c728fb92a1eca6c054bc6de",
+      "games/corridor-anomalies/build-artifacts.cjs": "805fd5f3ace3e442cb8950032221eb347eded12644046635628b7f0dec1c5eae",
+      "games/corridor-anomalies/cover.svg": "e66caf2eaa88df5295b0676fa48330263df2fcfcc213f9a3b941c9f763918c90",
+      "games/corridor-anomalies/engine.js": "15234c7ebb592909f7be9def1a4637c69083f6f1e1b8afae9732e3e443d0e823",
+      "games/corridor-anomalies/engine.test.cjs": "fb1598b423747f882e55abba87dde801b6024a0758a2123c83e90af79287e395",
+      "games/corridor-anomalies/index.html": "14aac888501ab7290a13be97c55a4a392081951b8ba15e889fd874a14a8c7f17",
+      "games/corridor-anomalies/locales.js": "01e42e54b6fa9bb16b45750c484aa329f6cdcf5b267106075a08bf8e909e3860",
+      "games/corridor-anomalies/scene.js": "9bd290bdf933875fd35796ff8e3296f02d225d99f360479016c7bb3bf9e49d79",
+      "games/corridor-anomalies/style.css": "c889b313d3cce55e74135313e3dd91f4afee04a70990f9787e9714c85017122e"
+    },
+    "night-guestbook": {
+      "games/night-guestbook/app.js": "9defdd715e5e957ad22dfa06cb64e6f2201d9956ecd3c974de1081b46922b77b",
+      "games/night-guestbook/art.js": "16edaa1d7ac525f0c40da02261fab283e8bcfef181ae1bdfacc1fcccfe124251",
+      "games/night-guestbook/browser.test.cjs": "2df2b0496821a6fb6e89d2f301162aa95c1b338a348f6bb1abd2c861ad927a6b",
+      "games/night-guestbook/cover.svg": "eb8866d9c4017aed0f9ed38d85e503b8caa3181728f8852ff03e64d11015a7ea",
+      "games/night-guestbook/engine.js": "c32215d3ddaa170c00ef08f79be4c13e7c0d91aebac77cb77207b5dfeee5c615",
+      "games/night-guestbook/engine.test.cjs": "cd9b54cf6fdaec012c25aefab1769e0f17b4420bc8d7a76ce3b06f53eaf7a8f2",
+      "games/night-guestbook/index.html": "675bfad37ba3a94d666d311a89d0bca28cb4af4caf730f07ac577b73f4516609",
+      "games/night-guestbook/locales.js": "218bd55a0846c6ffeb67838e00171087d78c3dc44176aec179b507cf27b4e317",
+      "games/night-guestbook/save-fixtures.cjs": "2c889d99fde6689ee4695f05adae46262c08f8ae9b82c912919862b93fc40cd9",
+      "games/night-guestbook/style.css": "bf2e8c91a6981ecb7d96cd45eb944112720f355173e37a2f1f23a70a18347311"
+    },
+    "rescue-dispatch": {
+      "games/rescue-dispatch/app.js": "642b02562f85c761a83154fe5ecf307d2ae78372d99c44b6444021e489408ffa",
+      "games/rescue-dispatch/browser-check.cjs": "a0ae52a50295a94d3a7db8e781b084e16df9f11e689ecb7bdd0dfcbeecf4c1e4",
+      "games/rescue-dispatch/content.test.cjs": "730db8d33e04b54436719b5adaa8f17176eef93a6b2d7c465d076945a3ad563a",
+      "games/rescue-dispatch/cover.svg": "f6def58087373a67af4ea73ab79913f5d0db4d0dbc2949feddff77f0ce7a2769",
+      "games/rescue-dispatch/engine.js": "ea75eda76d99ce1824cd7d8320f79c4dc54a4068d3467be1c133bf8510858d60",
+      "games/rescue-dispatch/engine.test.cjs": "4fc1ccfab91e6fa005ca16a30bf3c93438ec3e77e3c4dae7e803de5464cce038",
+      "games/rescue-dispatch/index.html": "396a158b3d657579309f163b7377d96f31780dee65504e09052ec16648d16760",
+      "games/rescue-dispatch/neighborhood.svg": "e30770b7ca7cfa2b71eb17e718cdf4f9262753362f0b17c4b52d054fb1450fe2",
+      "games/rescue-dispatch/strings.js": "0653c48c9cf729ce9ee8e838f00590ff58dc0628efd536e3624cbd006ece5f99",
+      "games/rescue-dispatch/style.css": "ea8ed2a6dc836bcc166e09fd76a898420f6b835adef879a6ccfbaabd74e5f771"
+    },
+    "stack-village": {
+      "games/stack-village/app.js": "caad785858a43912d1b67fc39b4ecc1bbb67b1be96fccc29a4cd1adbf42a122b",
+      "games/stack-village/art.js": "62b2c6918394d68453e7acc70a42cebf5da4bcf447411349a85a0d3450431c99",
+      "games/stack-village/browser.test.cjs": "4c88e475e7c94a5f0b50177df8cbb6fc52940c4a97e73d8cfa355fc25a4bd03b",
+      "games/stack-village/campaign-solver.cjs": "e49f47a55b353bb1279fa10a895ad22d31158fc056de87bb85037ebcb1c454b6",
+      "games/stack-village/cover.svg": "143b72e5c7e3513b397f15de1b456a528aee9995b8e174a8693ef51f5f129920",
+      "games/stack-village/engine.js": "00a4168082628a242e38064a64a11cf15d3bfa90060bd09a69bb072eccf37fa5",
+      "games/stack-village/engine.test.cjs": "42dbf9bb03abdcb1b463020232189577f6b510d3588b210febc1f45790ac66e2",
+      "games/stack-village/i18n.js": "1e7d1280abcd6d132294f5f133683da17ef48181e65132c2ef1e9b362063fffb",
+      "games/stack-village/index.html": "af7da0d9992d0dde23433377e7e62c219eeb6cf37ef70e58ed3400b221f760c3",
+      "games/stack-village/style.css": "26ba5431a65cfb8d10341032bfdb51abc3599ffa3987f9640828ee2f2a571241"
+    },
+    "sky-traffic": {
+      "games/sky-traffic/browser.test.cjs": "2b252d11340b4499e8b0e4fff886fe9b21f76b9cab08138a4ffb1c225baa2b54",
+      "games/sky-traffic/cover.svg": "f25443d069b20e7e7bd222ac1f11430de11987a19e67e36fb6e4d73a7805525b",
+      "games/sky-traffic/engine.js": "b1c4396ac97aa1421b4e759b35acc8b726f960480633449337e2453179a5d805",
+      "games/sky-traffic/engine.test.cjs": "88ded827a58d1d6c9c7ef2f7651ad6f97ff2ca6df00e31622f444edbb1bbb913",
+      "games/sky-traffic/game.js": "c1a0007f0f9c0b5df86cc64e784639c1dd1d22aac33d39f08df4d2e3dc2e787d",
+      "games/sky-traffic/index.html": "4d805aefa96ba2f385b2c5b9cf479ed060786cd8e40c526dd9bc9a89bb886480",
+      "games/sky-traffic/locales.js": "e56722b8277d2e5ab1e728513a354cac480cc856d3c65d163fc7bf2464a3a37d",
+      "games/sky-traffic/map.svg": "bc4971f442dc04e31c754eadf47522aae205a4ebf246ba48d1a032edae831c33",
+      "games/sky-traffic/style.css": "53256189a267a5735bc0958a5dbce9881c8c4c5307c2bc8be0522e1bd3ea1528"
+    },
+    "card-shop-notebook": {
+      "games/card-shop-notebook/app.js": "32fb8b4464b39a38a9193605278a14973a2d037137d76bc92863ccbcdeaeccc3",
+      "games/card-shop-notebook/art.js": "d0fbbdc0bfa57c581ca348f9ae6951a53e880fef8879f4f0b87aa51c638ff0bf",
+      "games/card-shop-notebook/browser.test.cjs": "8123c7ad665108a21554f12d9c7657df6accb530f84fb75974794a9a5498d456",
+      "games/card-shop-notebook/cover.svg": "1388acb6ee57bdad766003b5fe469e3f2e5721d907ce13d608f521d2f469d60a",
+      "games/card-shop-notebook/engine.js": "4faa460111f1e742d191b3224da850efa79d5d6e835a0f8e35419021b46cf44a",
+      "games/card-shop-notebook/engine.test.cjs": "90b8c373366bc2be99133349f321d90189466359f8767edaf8a593be12ed17e9",
+      "games/card-shop-notebook/index.html": "9883bbab4cd2c434fbd6143a8580db1780df0cf72e85bbabdb16049a3ad9778f",
+      "games/card-shop-notebook/style.css": "2f4962d64fe60f34b41dac5d6c45f4d0e059c7a644b53ed958c1a6077601b81f",
+      "games/card-shop-notebook/texts.js": "66f0c0d9db4afce932fa121fcc91aa6d1df48c85367041ef9abfa6ff7791a4e8"
+    },
+    "deep-dig-notebook": {
+      "games/deep-dig-notebook/browser.test.cjs": "eb3d12432d8afbe0ac869de61319f11bd0ecfb8cc41f8a9768ceeb38eb1faaf1",
+      "games/deep-dig-notebook/cover.svg": "595f66a9e3478a550609d326ace820583d36be65107c861eb61265cc06bcefa9",
+      "games/deep-dig-notebook/engine.js": "13e2b4990a313f5952daa3873005c268c21ed39f580c5d5ef94fd3177d1bc7e6",
+      "games/deep-dig-notebook/engine.test.cjs": "f65dd0d8bedc6c5b1380e3383db8f00cbd1d0161f8ff6ea5de9bc6e67187db91",
+      "games/deep-dig-notebook/game.js": "bd847c5caa1e2c18c83566a10dd2dcbeae1a44a169dcb4a12fe59ec21b300e97",
+      "games/deep-dig-notebook/index.html": "a61f9e8b026ebcf2e0385ad2ed680926513bd0d47d1e7200dc44d6c47d4164ca",
+      "games/deep-dig-notebook/solver.cjs": "b85b75424ddc88c0fa0cb54bdbad766e82ddbf3e0a696192cba4897c14160a22",
+      "games/deep-dig-notebook/style.css": "32558b5350bcef3cb93ee57b99a197764007bf21a468b3c11dad6116684f45e6",
+      "games/deep-dig-notebook/text.js": "b96f723f33f5fcf2f3e2eed68c66a20b7f4134485ba1d77618fc204ed289f110"
+    },
+    "paper-beast-lineage": {
+      "games/paper-beast-lineage/art.js": "b6abfd812a31f7fbd3d42e0b87d0310a769ab3d6f071c415bb6e44e0869958b7",
+      "games/paper-beast-lineage/browser.test.cjs": "e48b6d2f3779886fdefba50d44033dcd70f82f23a8d699e9ef1d1e4afa35d0bf",
+      "games/paper-beast-lineage/cover.svg": "97680a722f3ed381438fa46299fea2e35fb122b546f785791c5ae5c4c1885b7a",
+      "games/paper-beast-lineage/engine.js": "14f38e292a6a6df64cb20b80105f60f8bb9ed8e36468b91a7c0bbf1b469922cf",
+      "games/paper-beast-lineage/engine.test.cjs": "30625de2730ea912e7400e5a64bf873d419448caad4ab6ed4d11474a2c92bf11",
+      "games/paper-beast-lineage/game.js": "d956f115e73bfe336c2c983edbff4768cdb4d41501309843b974cfbe13ace269",
+      "games/paper-beast-lineage/index.html": "9213c25ed22cdf6c6ba2b33681798d693022a7ba7bd8d1414381125ea874f61a",
+      "games/paper-beast-lineage/solver.cjs": "51e90bf76665709f8817607bd3e76bc5d8cfb4fbdaf11436ce585721b447f1d2",
+      "games/paper-beast-lineage/strings.js": "dce1b7fc76882451fefb0d600d8cb7c2e807b9dbfb6c33f79f108d9a83d35270",
+      "games/paper-beast-lineage/style.css": "fe898f0253154e8028fc6aa607aac4f23c677bef0652098d3b0ca240cf7a1455"
+    },
+    "relic-cabinet": {
+      "games/relic-cabinet/app.js": "d6559f08a96ce921ab5e150c6c37348b2a85b9152c7aaba943855ecdeab6e957",
+      "games/relic-cabinet/art.js": "911bee9eae3d64f946e9c99ec64cd218ae1d987960870b855fff596867dee6cb",
+      "games/relic-cabinet/browser.test.cjs": "d91c2bd5a32ba54080d14f80071fa12a5d72a7f8289b7c0886b123cc37b084bd",
+      "games/relic-cabinet/cover.svg": "4c1ac6bcabe121799234787e1f5473c3f83b8f51f11f53247533851c788a085e",
+      "games/relic-cabinet/data.js": "00bdbb5c0493a37c6e4e5c2dd440a2ea715cfafe99ebb8885ba68aaafe2d862f",
+      "games/relic-cabinet/engine.js": "5fa3122b3d4561a0c6bc2e19f5af7af823dfd20aa5336c13f64e995b0fb600da",
+      "games/relic-cabinet/engine.test.cjs": "9363d94037b306248ef2c2c10183c52b57340c40f6a94d97000a864f3b2faca3",
+      "games/relic-cabinet/index.html": "bf40a957e14539374741c16bdd36f17a1e2ba24669b4652bdfce2a30f016b85e",
+      "games/relic-cabinet/locales.js": "f2e5a0f08d1e7bb2bcb020ba151825872b3e1f478da4312e890d967dcbff31dd",
+      "games/relic-cabinet/style.css": "9cecd79f1c97aab4396f042a6d28b04b63ea5feb57e89045d503ed28e806e6f8"
+    },
+    "paper-blast-path": {
+      "games/paper-blast-path/browser.test.cjs": "f27f4feae4293ec219438f6d19e81ef214ac90afe73a9abff96fc95cd115cb43",
+      "games/paper-blast-path/cover.svg": "e0501687ef623a28d8a367ff10c8844d059bb1a54e3b6160f7e6e23e95f803c6",
+      "games/paper-blast-path/engine.js": "96ee591291f234422f7ea25fff498035117b69faaf17f63bdb811d49d496cbc8",
+      "games/paper-blast-path/engine.test.cjs": "90fd97a361dd342285a75eca2a7ba172dbd9b9bfb28a0da4b3dda1378b97bd5e",
+      "games/paper-blast-path/game.js": "6c02b3a37019f8fc6e357a3e7eddb249085b21c82ee7158dacb32af631e8a389",
+      "games/paper-blast-path/index.html": "f4751fa2c68b519efbd6b69d005516131e3a6d3b2fc254a8146c579f8308f605",
+      "games/paper-blast-path/locales.js": "232154debbb9a4719c827400fb1fe56da46bee402cb828703c5bcd5f055c888b",
+      "games/paper-blast-path/replay.cjs": "5627b734934e25c29c9a48a3252b440f68f144bf5598c87ac2e4f869253ff31b",
+      "games/paper-blast-path/style.css": "8639194f93d5eacc6ad857a6c7b29610f3ebe960ec3dd911a49fcafd2ecc1010"
+    },
+    "seat-harmony": {
+      "games/seat-harmony/app.js": "aa0671c13e34c98119804d1d8a275a0e397c01bd05ff9efcbef07feae9137d07",
+      "games/seat-harmony/art.js": "fa6d801f00619650af7d9c14847d5f25451d8dc527fe5492e8e0f80bf0a0dc37",
+      "games/seat-harmony/author-levels.cjs": "6874bdff87a7df10d07a1e5a44fd5abc6fee217f1f8b2d29fdcc6e6c699500eb",
+      "games/seat-harmony/browser.test.cjs": "b279ab92c75f8e4e8a1f73a853520239d352f6db633366cccbc8375841af97fa",
+      "games/seat-harmony/cover.svg": "12c132860e6bbb866b1d649f58c6a29bfbf19b2fd94fd1e1562d6d2905570cd9",
+      "games/seat-harmony/engine.js": "387c5cd58d7b129253ea724451f294155a95199a50ca93b386f32f25ee8b929b",
+      "games/seat-harmony/engine.test.cjs": "08846be22198ea8ab1da5e2130cd74c8de4493be919a7eccca021766aa512f98",
+      "games/seat-harmony/index.html": "bd46bcfd9a307164c412851acb6e1bb3d2aa126b9739317e6b5ae17a1db89ac7",
+      "games/seat-harmony/levels.js": "d9615062030b1cccfb9c8652466a1814253dda00b185fa0e4ff923acbbd30a2d",
+      "games/seat-harmony/locales.js": "74272b0faa64ca56eb3c5636e49abde128eedcb45e85d9c9894505c09b65a026",
+      "games/seat-harmony/paper.svg": "1d1ffb82025aa0393aaf2676aec97b254e2ed66349e7df8724ae4d568de2a530",
+      "games/seat-harmony/solver-oracle.cjs": "e878ab402d5bf4bec738b96b872d2a70c9164f20303af45d5f367a6e09a068fd",
+      "games/seat-harmony/style.css": "edbd217a5501b4027641a09bbb21c53dc7d690edde9ffb99e76c090dbb2540b3"
+    }
+  },
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=2",
+    "--test-timeout=120000",
+    "--test-reporter=tap",
+    "games\\ink-poker\\browser.test.cjs",
+    "games\\ink-poker\\engine.test.cjs",
+    "games\\paper-spire\\browser.test.cjs",
+    "games\\paper-spire\\engine.test.cjs",
+    "games\\backpack-frontier\\engine.test.cjs",
+    "games\\charm-reels\\browser.test.cjs",
+    "games\\charm-reels\\engine.test.cjs",
+    "games\\peg-expedition\\browser.test.cjs",
+    "games\\peg-expedition\\engine.test.cjs",
+    "games\\ricochet-delvers\\browser.test.cjs",
+    "games\\ricochet-delvers\\engine.test.cjs",
+    "games\\salvage-shift\\engine.test.cjs",
+    "games\\summit-journal\\browser.test.cjs",
+    "games\\summit-journal\\engine.test.cjs",
+    "games\\summit-journal\\locales.test.cjs",
+    "games\\room-drafts\\browser.test.cjs",
+    "games\\room-drafts\\engine.test.cjs",
+    "games\\room-drafts\\save-regression.test.cjs",
+    "games\\corridor-anomalies\\browser.test.cjs",
+    "games\\corridor-anomalies\\engine.test.cjs",
+    "games\\night-guestbook\\browser.test.cjs",
+    "games\\night-guestbook\\engine.test.cjs",
+    "games\\rescue-dispatch\\content.test.cjs",
+    "games\\rescue-dispatch\\engine.test.cjs",
+    "games\\stack-village\\browser.test.cjs",
+    "games\\stack-village\\engine.test.cjs",
+    "games\\sky-traffic\\browser.test.cjs",
+    "games\\sky-traffic\\engine.test.cjs",
+    "games\\card-shop-notebook\\browser.test.cjs",
+    "games\\card-shop-notebook\\engine.test.cjs",
+    "games\\deep-dig-notebook\\browser.test.cjs",
+    "games\\deep-dig-notebook\\engine.test.cjs",
+    "games\\paper-beast-lineage\\browser.test.cjs",
+    "games\\paper-beast-lineage\\engine.test.cjs",
+    "games\\relic-cabinet\\browser.test.cjs",
+    "games\\relic-cabinet\\engine.test.cjs",
+    "games\\paper-blast-path\\browser.test.cjs",
+    "games\\paper-blast-path\\engine.test.cjs",
+    "games\\seat-harmony\\browser.test.cjs",
+    "games\\seat-harmony\\engine.test.cjs"
+  ],
+  "exitCode": 0,
+  "testFiles": 40,
+  "summary": {
+    "tests": 731,
+    "suites": 0,
+    "pass": 731,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 203106.2408
+  },
+  "standaloneBrowser": [
+    {
+      "slug": "backpack-frontier",
+      "command": [
+        "node",
+        "games\\backpack-frontier\\browser-check.cjs"
+      ],
+      "exitCode": 0,
+      "log": "backpack-frontier-browser-check.log",
+      "evidence": {
+        "passed": 29,
+        "failed": 0,
+        "errors": [],
+        "network": [],
+        "output": "C:\\Users\\86137\\AppData\\Local\\Temp\\backpack-frontier-EiN7uq",
+        "results": [
+          {
+            "lang": "zh-CN",
+            "size": "320x568",
+            "intro": true,
+            "play": true,
+            "transactions": true,
+            "touch": true,
+            "pause": true,
+            "save": true,
+            "report": true
+          },
+          {
+            "lang": "zh-CN",
+            "size": "568x320",
+            "intro": true,
+            "play": true,
+            "transactions": true,
+            "touch": true,
+            "pause": true,
+            "save": true,
+            "report": true
+          },
+          {
+            "lang": "zh-CN",
+            "size": "1280x720",
+            "intro": true,
+            "play": true,
+            "transactions": true,
+            "touch": true,
+            "pause": true,
+            "save": true,
+            "report": true
+          },
+          {
+            "lang": "de",
+            "size": "320x568",
+            "intro": true,
+            "play": true,
+            "transactions": true,
+            "touch": true,
+            "pause": true,
+            "save": true,
+            "report": true
+          },
+          {
+            "lang": "de",
+            "size": "568x320",
+            "intro": true,
+            "play": true,
+            "transactions": true,
+            "touch": true,
+            "pause": true,
+            "save": true,
+            "report": true
+          },
+          {
+            "lang": "de",
+            "size": "1280x720",
+            "intro": true,
+            "play": true,
+            "transactions": true,
+            "touch": true,
+            "pause": true,
+            "save": true,
+            "report": true
+          },
+          {
+            "lang": "en",
+            "size": "768x1024",
+            "dictionary": true
+          },
+          {
+            "lang": "ja",
+            "size": "768x1024",
+            "dictionary": true
+          },
+          {
+            "lang": "ko",
+            "size": "768x1024",
+            "dictionary": true
+          },
+          {
+            "lang": "fr",
+            "size": "768x1024",
+            "dictionary": true
+          },
+          {
+            "lang": "es",
+            "size": "768x1024",
+            "dictionary": true
+          },
+          {
+            "lang": "pt-BR",
+            "size": "768x1024",
+            "dictionary": true
+          },
+          {
+            "crafting": true,
+            "invalidPlacement": true,
+            "reportRestore": true,
+            "restart": true,
+            "corruptSave": true
+          },
+          {
+            "fullBrowserCampaign": 16,
+            "lossEnd": true,
+            "restart": true
+          },
+          {
+            "earnedVictoryRestore": true,
+            "languageChangePreservesState": true
+          },
+          {
+            "corruptItemId": "toString",
+            "location": "offer",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "toString",
+            "location": "stash",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "toString",
+            "location": "event",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "constructor",
+            "location": "offer",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "constructor",
+            "location": "stash",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "constructor",
+            "location": "event",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "__proto__",
+            "location": "offer",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "__proto__",
+            "location": "stash",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": "__proto__",
+            "location": "event",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": [
+              "knife"
+            ],
+            "location": "offer",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": [
+              "knife"
+            ],
+            "location": "stash",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "corruptItemId": [
+              "knife"
+            ],
+            "location": "event",
+            "rejected": true,
+            "offerClick": true,
+            "stashSale": true,
+            "goldAfter": 10,
+            "saveResume": true,
+            "report": true
+          },
+          {
+            "blockedStorage": true
+          },
+          {
+            "http": true,
+            "size": "1024x768"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "salvage-shift",
+      "command": [
+        "node",
+        "games\\salvage-shift\\browser-check.cjs"
+      ],
+      "exitCode": 0,
+      "log": "salvage-shift-browser-check.log",
+      "evidence": {
+        "passed": 29,
+        "failed": 0,
+        "browser": "Chrome headless",
+        "artifacts": "C:\\Users\\86137\\AppData\\Local\\Temp\\salvage-shift-qa",
+        "summaries": [
+          "320x568 zh-CN: welcome, controls, pause/resume, layout",
+          "320x568 de: welcome, controls, pause/resume, layout",
+          "568x320 zh-CN: welcome, controls, pause/resume, layout",
+          "568x320 de: welcome, controls, pause/resume, layout",
+          "1280x720 zh-CN: welcome, controls, pause/resume, layout",
+          "1280x720 de: welcome, controls, pause/resume, layout",
+          "768x1024 zh-CN: welcome, controls, pause/resume, layout",
+          "768x1024 de: welcome, controls, pause/resume, layout",
+          "Real browser map travel, load/drop/reload, dock delivery, no double credit, saved resume and restart",
+          "Corrupt item type/weight/value and guard runtime extensions are ignored; real UI unloads only seeded value and re-saves cleanly"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "slug": "rescue-dispatch",
+      "command": [
+        "node",
+        "games\\rescue-dispatch\\browser-check.cjs"
+      ],
+      "exitCode": 0,
+      "log": "rescue-dispatch-browser-check.log",
+      "evidence": {
+        "checked": 8,
+        "allLocales": 8,
+        "campaignUiActions": 214,
+        "fullTeamChecked": true,
+        "touchInputVerified": true,
+        "lossUiVerified": true,
+        "storageDeniedVerified": true,
+        "httpVerified": true,
+        "browserErrors": [],
+        "requestErrors": [],
+        "screenshots": "C:\\Users\\86137\\AppData\\Local\\Temp\\rescue-dispatch-qa-23X7vl"
+      }
+    }
+  ],
+  "sourcesUnchanged": true,
+  "harnessCorrections": [
+    {
+      "checkedAt": "2026-12-02T13:51:47.947Z",
+      "slug": "rescue-dispatch",
+      "issue": "The script emits nine PASS lines followed by its JSON result; the aggregator incorrectly attempted to parse the entire stdout as one JSON value.",
+      "resolution": "Parsed and asserted the final JSON line against the preserved zero-exit log; verified every tested source remains byte-identical. No game test failure was suppressed and no test count was invented."
     }
   ]
 }

@@ -617,176 +617,6 @@
       "errors": []
     },
     {
-      "slug": "peg-expedition",
-      "sourceFingerprint": "199203f51ab512b5e5910b6934c7bc3afcfef48c629fc9e48ee45fc66edbca13",
-      "keys": [
-        "boopland-peg-expedition-v1"
-      ],
-      "checks": [
-        {
-          "payload": "{not-json",
-          "state": {
-            "title": "钉阵旅人 · Boopland",
-            "text": 484,
-            "back": true,
-            "canvases": [
-              {
-                "w": 413,
-                "h": 596
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "null",
-          "state": {
-            "title": "钉阵旅人 · Boopland",
-            "text": 492,
-            "back": true,
-            "canvases": [
-              {
-                "w": 413,
-                "h": 596
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "{}",
-          "state": {
-            "title": "钉阵旅人 · Boopland",
-            "text": 492,
-            "back": true,
-            "canvases": [
-              {
-                "w": 413,
-                "h": 596
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "{\"version\":1,\"state\":null}",
-          "state": {
-            "title": "钉阵旅人 · Boopland",
-            "text": 492,
-            "back": true,
-            "canvases": [
-              {
-                "w": 413,
-                "h": 596
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
-          "state": {
-            "title": "钉阵旅人 · Boopland",
-            "text": 492,
-            "back": true,
-            "canvases": [
-              {
-                "w": 413,
-                "h": 596
-              }
-            ],
-            "brokenKeys": []
-          }
-        }
-      ],
-      "errors": []
-    },
-    {
-      "slug": "salvage-shift",
-      "sourceFingerprint": "711c225b70d4a5ff6c5073bab2831c3bab738cce31f5de1c8570f2e2937f3984",
-      "keys": [
-        "boopland-salvage-shift-v1"
-      ],
-      "checks": [
-        {
-          "payload": "{not-json",
-          "state": {
-            "title": "夜班回收队 · Boopland",
-            "text": 267,
-            "back": true,
-            "canvases": [
-              {
-                "w": 1260,
-                "h": 515
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "null",
-          "state": {
-            "title": "夜班回收队 · Boopland",
-            "text": 267,
-            "back": true,
-            "canvases": [
-              {
-                "w": 1260,
-                "h": 515
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "{}",
-          "state": {
-            "title": "夜班回收队 · Boopland",
-            "text": 267,
-            "back": true,
-            "canvases": [
-              {
-                "w": 1260,
-                "h": 515
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "{\"version\":1,\"state\":null}",
-          "state": {
-            "title": "夜班回收队 · Boopland",
-            "text": 267,
-            "back": true,
-            "canvases": [
-              {
-                "w": 1260,
-                "h": 515
-              }
-            ],
-            "brokenKeys": []
-          }
-        },
-        {
-          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
-          "state": {
-            "title": "夜班回收队 · Boopland",
-            "text": 267,
-            "back": true,
-            "canvases": [
-              {
-                "w": 1260,
-                "h": 515
-              }
-            ],
-            "brokenKeys": []
-          }
-        }
-      ],
-      "errors": []
-    },
-    {
       "slug": "backpack-frontier",
       "sourceFingerprint": "02fdb3a0627314424416495ea50d846bdfcbc9ab91d0e0cc6f14c75563cbb542",
       "keys": [
@@ -1376,6 +1206,176 @@
         }
       ],
       "errors": []
+    },
+    {
+      "slug": "peg-expedition",
+      "sourceFingerprint": "602b8532c6d9dab16a542bb3f6a72a6fe9564560d931c51ef49c7ced28886627",
+      "keys": [
+        "boopland-peg-expedition-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 484,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "钉阵旅人 · Boopland",
+            "text": 492,
+            "back": true,
+            "canvases": [
+              {
+                "w": 413,
+                "h": 596
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "salvage-shift",
+      "sourceFingerprint": "2c6a020c9a754ff503cc4fda391276974cfb0040b29aaa71fc5d366a01119a74",
+      "keys": [
+        "boopland-salvage-shift-v1"
+      ],
+      "checks": [
+        {
+          "payload": "{not-json",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "null",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{}",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"state\":null}",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        },
+        {
+          "payload": "{\"version\":1,\"seed\":-1,\"phase\":\"playing\",\"day\":-999,\"money\":-999,\"cards\":[],\"map\":null,\"inventory\":null}",
+          "state": {
+            "title": "夜班回收队 · Boopland",
+            "text": 267,
+            "back": true,
+            "canvases": [
+              {
+                "w": 1260,
+                "h": 515
+              }
+            ],
+            "brokenKeys": []
+          }
+        }
+      ],
+      "errors": []
     }
   ],
   "errors": [],
@@ -1383,9 +1383,7 @@
   "limitations": [
     "Corruption recovery smoke checks identify crashes and unusable entry screens; rule-level state validation is covered by the game suites and independent reviews."
   ],
-  "pending": [
-    "salvage-shift"
-  ],
-  "status": "partial",
-  "finishedAt": "2026-12-01T15:29:18.030Z"
+  "pending": [],
+  "status": "passed",
+  "finishedAt": "2026-12-02T13:52:45.294Z"
 }

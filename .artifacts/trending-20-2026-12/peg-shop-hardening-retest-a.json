@@ -1,0 +1,33 @@
+{
+  "slug": "peg-expedition",
+  "revision": "a3127ef40918",
+  "sourceUnchanged": true,
+  "originalBothReproductionsFixed": true,
+  "rejectedSemanticBoughtSaves": 9,
+  "invalidBuyCommandsAtomic": 9,
+  "validLegacyShopAndHealRestorePassed": true,
+  "unchangedCoreFunctions": [
+    "newRun",
+    "routeOptions",
+    "chooseRoute",
+    "orbFor",
+    "orbPower",
+    "launch",
+    "hitPeg",
+    "shotDamage",
+    "advance",
+    "intent",
+    "takeReward",
+    "rest",
+    "leaveShop",
+    "eventChoice"
+  ],
+  "changedCoreFunctions": [],
+  "scope": "This is an input/save hardening fix; original full three-act physics campaign remains valid only for unchanged core. A fresh normal campaign is also run separately.",
+  "originalFixtures": [
+    {
+      "name": "nested bought kind",
+      "raw": "{\"version\":1,\"checksum\":974055874,\"data\":{\"version\":1,\"seed\":\"SHOP-BOUNDARY\",\"rng\":2809525126,\"phase\":\"shop\",\"act\":0,\"node\":2,\"hp\":110,\"maxHp\":110,\"gold\":30,\"deck\":[{\"id\":1,\"type\":\"stone\",\"level\":1},{\"id\":2,\"type\":\"needle\",\"level\":1},{\"id\":3,\"type\":\"ward\",\"level\":1},{\"id\":4,\"type\":\"stone\",\"level\":1}],\"nextId\":5,\"relics\":[],\"hand\":[],\"draw\":[],\"discard\":[],\"enemies\":[],\"pegs\":[],\"shot\":null,\"accumulator\":0,\"enemyTime\":0,\"turn\":0,\"block\":0,\"encounter\":{\"kind\":\"shop\",\"path\":\"market\"},\"rewards\":[],\"shop\":{\"type\":\"needle\",\"relic\":\"bell\",\"bought\":[[\"heal\"]]},\"last\":null,\"stats\":{\"shots\":0,\"hits\":0,\"damage\":0,\"refreshes\":0,\"wins\":2,\"nodes\":2},\"history\":[{\"act\":0,\"node\":0,\"kind\":\"battle\",\"path\":\"grove\"},{\"act\":0,\"node\":1,\"kind\":\"battle\",\"path\":\"grove\"}]}}"
+    }
+  ]
+}

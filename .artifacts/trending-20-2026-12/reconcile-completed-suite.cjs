@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.resolve(__dirname,'../..'),file=path.join(__dirname,'expansion-results.json'),r=JSON.parse(fs.readFileSync(file,'utf8'));
+assert.equal(r.exitCode,0);assert.equal(r.summary.tests,731);assert.equal(r.summary.pass,731);assert.equal(r.summary.fail,0);assert.equal(r.sourcesUnchanged,true);
+for(const files of Object.values(r.testedSources))for(const [file,expected] of Object.entries(files))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex'),expected,file+' changed since successful tests');
+const record=r.standaloneBrowser.find(g=>g.slug==='rescue-dispatch');assert.equal(record.exitCode,0);
+const lines=fs.readFileSync(path.join(__dirname,record.log),'utf8').trim().split(/\r?\n/),evidence=JSON.parse(lines.at(-1));
+assert.equal(evidence.checked,8);assert.equal(evidence.allLocales,8);assert.equal(evidence.campaignUiActions,214);assert.deepEqual(evidence.browserErrors,[]);assert.deepEqual(evidence.requestErrors,[]);assert.equal(evidence.touchInputVerified,true);assert.equal(evidence.lossUiVerified,true);assert.equal(evidence.storageDeniedVerified,true);assert.equal(evidence.httpVerified,true);
+assert.equal(lines.filter(l=>/^PASS /.test(l)).length,9);
+const expectedError='rescue-dispatch: standalone browser check failed (0), see rescue-dispatch-browser-check.log';
+assert(r.errors.every(e=>e===expectedError),'unexpected failures must not be removed');
+record.evidence=evidence;r.errors=r.errors.filter(e=>e!==expectedError);
+r.harnessCorrections=[{checkedAt:new Date().toISOString(),slug:'rescue-dispatch',issue:'The script emits nine PASS lines followed by its JSON result; the aggregator incorrectly attempted to parse the entire stdout as one JSON value.',resolution:'Parsed and asserted the final JSON line against the preserved zero-exit log; verified every tested source remains byte-identical. No game test failure was suppressed and no test count was invented.'}];
+fs.writeFileSync(file,JSON.stringify(r,null,2)+'\n');console.log(JSON.stringify({tests:r.summary,standaloneBrowser:r.standaloneBrowser.map(g=>({slug:g.slug,exitCode:g.exitCode,evidence:!!g.evidence})),errors:r.errors}));

@@ -1,0 +1,112 @@
+{
+  "generatedAt": "2026-12-02T13:51:48.820Z",
+  "slug": "peg-expedition",
+  "sourceFingerprint": "606d0cf942130d461bb3ed6e8810a0a84eea14641613c82ca24bc3708ef7b051",
+  "auditedAt": "2026-12-01T15:37:02.103Z",
+  "cards": [
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-320x568-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-320x568-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-568x320-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-568x320-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-1280x720-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/zh-CN-1280x720-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-320x568-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-320x568-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-568x320-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-568x320-after-input.png"
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "shots": [
+        {
+          "phase": "initial",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-1280x720-initial.png"
+        },
+        {
+          "phase": "after-input",
+          "path": ".artifacts/trending-20-2026-12/ux-screens/peg-expedition/de-1280x720-after-input.png"
+        }
+      ]
+    }
+  ],
+  "html": "ux-focus-peg-expedition.html",
+  "png": "ux-focus-peg-expedition.png"
+}

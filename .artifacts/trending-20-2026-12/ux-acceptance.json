@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-01T15:34:26.386Z",
-  "complete": false,
+  "checkedAt": "2026-12-02T13:52:19.567Z",
+  "complete": true,
   "auditorVersion": 3,
   "browser": "Isolated headless Chrome / Playwright",
   "languages": [
@@ -24,8 +24,8 @@
   "summary": {
     "games": 20,
     "audited": 20,
-    "completeDeliveries": 19,
-    "passedGames": 19,
+    "completeDeliveries": 20,
+    "passedGames": 20,
     "scenarios": 120,
     "verifiedGameplayScenarios": 120,
     "phaseChecks": 1212,
@@ -83,12 +83,10 @@
     {
       "slug": "peg-expedition",
       "title": "钉阵旅人",
-      "delivery": "in_progress",
-      "passed": false,
-      "issues": [
-        "delivery-not-complete"
-      ],
-      "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50",
+      "delivery": "complete",
+      "passed": true,
+      "issues": [],
+      "sourceFingerprint": "606d0cf942130d461bb3ed6e8810a0a84eea14641613c82ca24bc3708ef7b051",
       "scenarios": 6,
       "verifiedGameplayScenarios": 6
     },
@@ -243,12 +241,7 @@
       "verifiedGameplayScenarios": 6
     }
   ],
-  "issues": [
-    {
-      "slug": "peg-expedition",
-      "reason": "delivery-not-complete"
-    }
-  ],
+  "issues": [],
   "limitations": [
     "Independent UI smoke and layout evidence, not a full campaign proof or a replacement for the author rule suites.",
     "Mouse and Chromium-emulated touchscreen input; no physical-device, Safari, Firefox or assistive-technology testing.",

@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-01T15:37:04.263Z",
+  "checkedAt": "2026-12-01T16:10:45.285Z",
   "activeSlug": null,
-  "watching": true,
+  "watching": false,
   "completedDeliveries": 20,
   "total": 20,
   "states": [
@@ -287,5 +287,7 @@
       "sourceFingerprint": "606d0cf942130d461bb3ed6e8810a0a84eea14641613c82ca24bc3708ef7b051",
       "reviewCandidates": 0
     }
-  ]
+  ],
+  "stoppedObservedAt": "2026-12-02T13:54:00.061Z",
+  "cleanupNote": "Previous watcher PID 7356 is no longer present. No unrelated processes were stopped."
 }

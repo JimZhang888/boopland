@@ -1,6 +1,6 @@
 {
   "scope": "Independent rules review of trending games 1–10; game sources are read-only.",
-  "status": "in-progress",
+  "status": "complete",
   "findings": [
     {
       "id": "A-CR-01",
@@ -161,7 +161,7 @@
       ],
       "resolution": {
         "revision": "f94dc1f0077d",
-        "verifiedAt": "2026-12-01T15:33:25.456Z",
+        "verifiedAt": "2026-12-02T13:51:54.926Z",
         "originalThreeBadFieldsNeutralized": true,
         "nestedExtraFieldsIgnored": 7,
         "legacySaveAnd120ContinuationStepsIdentical": true,
@@ -273,7 +273,7 @@
       "id": "A-PE-01",
       "severity": "P3",
       "slug": "peg-expedition",
-      "status": "open",
+      "status": "resolved",
       "revision": "27885539af6d",
       "title": "购买类型使用原型链 in 判断，非法命令能污染金币，已购买字段允许嵌套数组",
       "source": "games/peg-expedition/engine.js: buy / valid shop.bought",
@@ -286,7 +286,37 @@
       "suggestion": "buy 与 bought 校验统一要求字符串和 PRICES 自有键；非法动作原子失败。",
       "evidence": [
         "peg-shop-hardening-a.json"
-      ]
+      ],
+      "resolution": {
+        "revision": "a3127ef40918",
+        "verifiedAt": "2026-12-02T13:51:54.926Z",
+        "originalBothReproductionsFixed": true,
+        "rejectedSemanticBoughtSaves": 9,
+        "invalidBuyCommandsAtomic": 9,
+        "validLegacyShopAndHealRestorePassed": true,
+        "unchangedCoreFunctions": [
+          "newRun",
+          "routeOptions",
+          "chooseRoute",
+          "orbFor",
+          "orbPower",
+          "launch",
+          "hitPeg",
+          "shotDamage",
+          "advance",
+          "intent",
+          "takeReward",
+          "rest",
+          "leaveShop",
+          "eventChoice"
+        ],
+        "changedCoreFunctions": [],
+        "freshFullCampaign": true,
+        "evidence": [
+          "peg-shop-hardening-retest-a.json",
+          "peg-rules-a.json"
+        ]
+      }
     }
   ],
   "validations": [],
@@ -488,16 +518,16 @@
       ]
     },
     "peg-expedition": {
-      "status": "in-progress-minor-fix-requested",
-      "revision": "27885539af6d",
-      "reviewedAt": "2026-12-01T15:26:04.344Z",
+      "status": "complete-fixed-and-retested",
+      "revision": "a3127ef40918",
+      "reviewedAt": "2026-12-02T13:51:54.926Z",
       "productionSourceUnchanged": true,
       "findings": [
         "A-PE-01"
       ],
       "independentValidation": {
         "slug": "peg-expedition",
-        "revision": "27885539af6d",
+        "revision": "a3127ef40918",
         "sourceUnchanged": true,
         "scoreChecks": 120,
         "physicsChecks": 7,
@@ -517,12 +547,48 @@
         "corruptSavesRejected": 8,
         "authorTestReview": "Full engine/browser tests inspected. Campaigns launch actual shots and advance fixed-step physics; HP/progress mutations exist only in explicitly named isolated boundary fixtures. UI frame loop gates advancement on started, overlay hidden and document visible."
       },
+      "fixValidation": {
+        "slug": "peg-expedition",
+        "revision": "a3127ef40918",
+        "sourceUnchanged": true,
+        "originalBothReproductionsFixed": true,
+        "rejectedSemanticBoughtSaves": 9,
+        "invalidBuyCommandsAtomic": 9,
+        "validLegacyShopAndHealRestorePassed": true,
+        "unchangedCoreFunctions": [
+          "newRun",
+          "routeOptions",
+          "chooseRoute",
+          "orbFor",
+          "orbPower",
+          "launch",
+          "hitPeg",
+          "shotDamage",
+          "advance",
+          "intent",
+          "takeReward",
+          "rest",
+          "leaveShop",
+          "eventChoice"
+        ],
+        "changedCoreFunctions": [],
+        "scope": "This is an input/save hardening fix; original full three-act physics campaign remains valid only for unchanged core. A fresh normal campaign is also run separately.",
+        "originalFixtures": [
+          {
+            "name": "nested bought kind",
+            "raw": "{\"version\":1,\"checksum\":974055874,\"data\":{\"version\":1,\"seed\":\"SHOP-BOUNDARY\",\"rng\":2809525126,\"phase\":\"shop\",\"act\":0,\"node\":2,\"hp\":110,\"maxHp\":110,\"gold\":30,\"deck\":[{\"id\":1,\"type\":\"stone\",\"level\":1},{\"id\":2,\"type\":\"needle\",\"level\":1},{\"id\":3,\"type\":\"ward\",\"level\":1},{\"id\":4,\"type\":\"stone\",\"level\":1}],\"nextId\":5,\"relics\":[],\"hand\":[],\"draw\":[],\"discard\":[],\"enemies\":[],\"pegs\":[],\"shot\":null,\"accumulator\":0,\"enemyTime\":0,\"turn\":0,\"block\":0,\"encounter\":{\"kind\":\"shop\",\"path\":\"market\"},\"rewards\":[],\"shop\":{\"type\":\"needle\",\"relic\":\"bell\",\"bought\":[[\"heal\"]]},\"last\":null,\"stats\":{\"shots\":0,\"hits\":0,\"damage\":0,\"refreshes\":0,\"wins\":2,\"nodes\":2},\"history\":[{\"act\":0,\"node\":0,\"kind\":\"battle\",\"path\":\"grove\"},{\"act\":0,\"node\":1,\"kind\":\"battle\",\"path\":\"grove\"}]}}"
+          }
+        ]
+      },
       "evidence": [
-        "peg-rules-a.json"
+        "peg-rules-a.json",
+        "peg-shop-hardening-a.json",
+        "peg-shop-hardening-retest-a.json"
       ],
       "limits": [
-        "Analytic free-flight/restitution/scoring oracles cover selected mechanics, not a second full physics engine.",
-        "Human session duration was not measured."
+        "Low-severity defensive input/save issue had no unmodified-UI path observed.",
+        "Original physics campaign retained; the final fixed source also completed the same fresh legal campaign.",
+        "Analytic oracles cover selected physics/scoring; human play duration was not measured."
       ]
     },
     "ricochet-delvers": {
@@ -567,7 +633,7 @@
     "salvage-shift": {
       "status": "complete-fixed-and-retested",
       "revision": "f94dc1f0077d",
-      "reviewedAt": "2026-12-01T15:33:25.456Z",
+      "reviewedAt": "2026-12-02T13:51:54.926Z",
       "productionSourceUnchanged": true,
       "findings": [
         "A-SS-01"
@@ -871,7 +937,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-01T15:33:25.456Z",
+  "updatedAt": "2026-12-02T13:51:54.926Z",
   "deliveries": [
     {
       "number": 1,
@@ -1744,15 +1810,13 @@
     },
     {
       "slug": "peg-expedition",
-      "deliveryStatus": "in_progress",
-      "revision": "1fa32e6d07d3",
-      "engineSha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27",
-      "reviewedRevision": "27885539af6d",
-      "reviewedEngineSha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27",
+      "deliveryStatus": "complete",
+      "revision": "a3127ef40918",
+      "engineSha256": "fee2370f2d1ffaec9689961ca1718acb696a61ac197cfab3d977211463f5a5d5",
+      "reviewedRevision": "a3127ef40918",
+      "reviewedEngineSha256": "fee2370f2d1ffaec9689961ca1718acb696a61ac197cfab3d977211463f5a5d5",
       "rulesSourceMatches": true,
-      "changedFilesSinceReview": [
-        "delivery.json"
-      ],
+      "changedFilesSinceReview": [],
       "manifest": [
         {
           "name": "browser.test.cjs",
@@ -1764,15 +1828,15 @@
         },
         {
           "name": "delivery.json",
-          "sha256": "c2560526f9406a22c23a902a871faf9a9ed52b657f8439dc4a6a819f2238c290"
+          "sha256": "91d7ba2854e85a254d86cf2be886c06d96d4995b567bf256f1598415084341e5"
         },
         {
           "name": "engine.js",
-          "sha256": "263058569d74c68c2abf7c9aedb61d459f6fc6fb500493080fcb5d0b315c8d27"
+          "sha256": "fee2370f2d1ffaec9689961ca1718acb696a61ac197cfab3d977211463f5a5d5"
         },
         {
           "name": "engine.test.cjs",
-          "sha256": "d326c81060239957afa8130d7c19018ac2edd772194d79d8c99f4653630a16d0"
+          "sha256": "22e63f945fb1ed66e9ae8f2af2bce8a573a71afe72c8c71a7200d8c7cd9c5597"
         },
         {
           "name": "game.js",
@@ -2074,19 +2138,12 @@
   },
   "summary": {
     "games": 10,
-    "complete": 9,
-    "pending": [
-      "peg-expedition"
-    ],
+    "complete": 10,
+    "pending": [],
     "historicalFindings": 9,
-    "resolvedFindings": 8,
-    "unresolvedFindings": [
-      {
-        "id": "A-PE-01",
-        "slug": "peg-expedition",
-        "severity": "P3"
-      }
-    ],
+    "resolvedFindings": 9,
+    "unresolvedFindings": [],
     "gamesWithCompleteLegalFlow": 10
-  }
+  },
+  "completedAt": "2026-12-02T13:51:54.926Z"
 }

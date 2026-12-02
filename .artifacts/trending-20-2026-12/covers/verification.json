@@ -1,0 +1,1292 @@
+{
+  "startedAt": "2026-12-02T13:52:55.894Z",
+  "static": [
+    {
+      "slug": "ink-poker",
+      "path": "./games/ink-poker/cover.svg",
+      "bytes": 11421,
+      "sha256": "2a489d39ba196e9e67287ff72c414cd3a3ff5d895c2669db0b989e7f541cf92e"
+    },
+    {
+      "slug": "paper-spire",
+      "path": "./games/paper-spire/cover.svg",
+      "bytes": 6956,
+      "sha256": "bfb3dccf4974749bd5d968b6460e8a007082f4a0c9553f35800a6f08dd9eac10"
+    },
+    {
+      "slug": "backpack-frontier",
+      "path": "./games/backpack-frontier/cover.svg",
+      "bytes": 7680,
+      "sha256": "855d08f9375b7efee66522133838f7bfc1af6c2435ce7d58013f6034b98f76d5"
+    },
+    {
+      "slug": "charm-reels",
+      "path": "./games/charm-reels/cover.svg",
+      "bytes": 9029,
+      "sha256": "e673505e74805df4a4bb7acc119c48e8be1c0a73026449add47ce5f429d44432"
+    },
+    {
+      "slug": "peg-expedition",
+      "path": "./games/peg-expedition/cover.svg",
+      "bytes": 9213,
+      "sha256": "0d9178056cff5b005817a3e9ff4f61d9d017cd029912e3bd6aee215f573c77a2"
+    },
+    {
+      "slug": "ricochet-delvers",
+      "path": "./games/ricochet-delvers/cover.svg",
+      "bytes": 10504,
+      "sha256": "823cb90f660f41272f5adf9e1b53df10fb79bb90aec8c8fa1cb4f3677e1ca14c"
+    },
+    {
+      "slug": "salvage-shift",
+      "path": "./games/salvage-shift/cover.svg",
+      "bytes": 8823,
+      "sha256": "42096376f75841563ea49282bdc2fe118a16e9660b9f4c733724bcf7bca9ca9a"
+    },
+    {
+      "slug": "summit-journal",
+      "path": "./games/summit-journal/cover.svg",
+      "bytes": 6656,
+      "sha256": "0fffda53fd73cf30f25a432340fb1ced086e83477eec0c3b0f609152f02b5bbf"
+    },
+    {
+      "slug": "room-drafts",
+      "path": "./games/room-drafts/cover.svg",
+      "bytes": 10208,
+      "sha256": "2a50229d21ba35c59a7b55dd96855ad9963ecd32e5f66b7d1cee687ed7d2c19b"
+    },
+    {
+      "slug": "corridor-anomalies",
+      "path": "./games/corridor-anomalies/cover.svg",
+      "bytes": 14954,
+      "sha256": "e66caf2eaa88df5295b0676fa48330263df2fcfcc213f9a3b941c9f763918c90"
+    },
+    {
+      "slug": "night-guestbook",
+      "path": "./games/night-guestbook/cover.svg",
+      "bytes": 9761,
+      "sha256": "eb8866d9c4017aed0f9ed38d85e503b8caa3181728f8852ff03e64d11015a7ea"
+    },
+    {
+      "slug": "rescue-dispatch",
+      "path": "./games/rescue-dispatch/cover.svg",
+      "bytes": 6054,
+      "sha256": "f6def58087373a67af4ea73ab79913f5d0db4d0dbc2949feddff77f0ce7a2769"
+    },
+    {
+      "slug": "stack-village",
+      "path": "./games/stack-village/cover.svg",
+      "bytes": 7855,
+      "sha256": "143b72e5c7e3513b397f15de1b456a528aee9995b8e174a8693ef51f5f129920"
+    },
+    {
+      "slug": "sky-traffic",
+      "path": "./games/sky-traffic/cover.svg",
+      "bytes": 8917,
+      "sha256": "f25443d069b20e7e7bd222ac1f11430de11987a19e67e36fb6e4d73a7805525b"
+    },
+    {
+      "slug": "card-shop-notebook",
+      "path": "./games/card-shop-notebook/cover.svg",
+      "bytes": 9001,
+      "sha256": "1388acb6ee57bdad766003b5fe469e3f2e5721d907ce13d608f521d2f469d60a"
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "path": "./games/deep-dig-notebook/cover.svg",
+      "bytes": 7740,
+      "sha256": "595f66a9e3478a550609d326ace820583d36be65107c861eb61265cc06bcefa9"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "path": "./games/paper-beast-lineage/cover.svg",
+      "bytes": 8594,
+      "sha256": "97680a722f3ed381438fa46299fea2e35fb122b546f785791c5ae5c4c1885b7a"
+    },
+    {
+      "slug": "relic-cabinet",
+      "path": "./games/relic-cabinet/cover.svg",
+      "bytes": 9686,
+      "sha256": "4c1ac6bcabe121799234787e1f5473c3f83b8f51f11f53247533851c788a085e"
+    },
+    {
+      "slug": "paper-blast-path",
+      "path": "./games/paper-blast-path/cover.svg",
+      "bytes": 9204,
+      "sha256": "e0501687ef623a28d8a367ff10c8844d059bb1a54e3b6160f7e6e23e95f803c6"
+    },
+    {
+      "slug": "seat-harmony",
+      "path": "./games/seat-harmony/cover.svg",
+      "bytes": 7788,
+      "sha256": "12c132860e6bbb866b1d649f58c6a29bfbf19b2fd94fd1e1562d6d2905570cd9"
+    }
+  ],
+  "renders": [
+    {
+      "slug": "ink-poker",
+      "errors": 0,
+      "svg": true,
+      "shapes": 138
+    },
+    {
+      "slug": "paper-spire",
+      "errors": 0,
+      "svg": true,
+      "shapes": 97
+    },
+    {
+      "slug": "backpack-frontier",
+      "errors": 0,
+      "svg": true,
+      "shapes": 97
+    },
+    {
+      "slug": "charm-reels",
+      "errors": 0,
+      "svg": true,
+      "shapes": 126
+    },
+    {
+      "slug": "peg-expedition",
+      "errors": 0,
+      "svg": true,
+      "shapes": 130
+    },
+    {
+      "slug": "ricochet-delvers",
+      "errors": 0,
+      "svg": true,
+      "shapes": 134
+    },
+    {
+      "slug": "salvage-shift",
+      "errors": 0,
+      "svg": true,
+      "shapes": 104
+    },
+    {
+      "slug": "summit-journal",
+      "errors": 0,
+      "svg": true,
+      "shapes": 67
+    },
+    {
+      "slug": "room-drafts",
+      "errors": 0,
+      "svg": true,
+      "shapes": 120
+    },
+    {
+      "slug": "corridor-anomalies",
+      "errors": 0,
+      "svg": true,
+      "shapes": 200
+    },
+    {
+      "slug": "night-guestbook",
+      "errors": 0,
+      "svg": true,
+      "shapes": 116
+    },
+    {
+      "slug": "rescue-dispatch",
+      "errors": 0,
+      "svg": true,
+      "shapes": 88
+    },
+    {
+      "slug": "stack-village",
+      "errors": 0,
+      "svg": true,
+      "shapes": 93
+    },
+    {
+      "slug": "sky-traffic",
+      "errors": 0,
+      "svg": true,
+      "shapes": 102
+    },
+    {
+      "slug": "card-shop-notebook",
+      "errors": 0,
+      "svg": true,
+      "shapes": 102
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "errors": 0,
+      "svg": true,
+      "shapes": 90
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "errors": 0,
+      "svg": true,
+      "shapes": 114
+    },
+    {
+      "slug": "relic-cabinet",
+      "errors": 0,
+      "svg": true,
+      "shapes": 109
+    },
+    {
+      "slug": "paper-blast-path",
+      "errors": 0,
+      "svg": true,
+      "shapes": 109
+    },
+    {
+      "slug": "seat-harmony",
+      "errors": 0,
+      "svg": true,
+      "shapes": 105
+    }
+  ],
+  "lobby": [
+    {
+      "protocol": "file",
+      "slug": "ink-poker",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-spire",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "backpack-frontier",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "charm-reels",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "peg-expedition",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "ricochet-delvers",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "salvage-shift",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "summit-journal",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "room-drafts",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "corridor-anomalies",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "night-guestbook",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "rescue-dispatch",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "stack-village",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "sky-traffic",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "card-shop-notebook",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "deep-dig-notebook",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-beast-lineage",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "relic-cabinet",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-blast-path",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "seat-harmony",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "ink-poker",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-spire",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "backpack-frontier",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "charm-reels",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "peg-expedition",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "ricochet-delvers",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "salvage-shift",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "summit-journal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "room-drafts",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "corridor-anomalies",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "night-guestbook",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "rescue-dispatch",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "stack-village",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "sky-traffic",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "card-shop-notebook",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "deep-dig-notebook",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-beast-lineage",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "relic-cabinet",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "paper-blast-path",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "file",
+      "slug": "seat-harmony",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "ink-poker",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-spire",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "backpack-frontier",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "charm-reels",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "peg-expedition",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "ricochet-delvers",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "salvage-shift",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "summit-journal",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "room-drafts",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "corridor-anomalies",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "night-guestbook",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "rescue-dispatch",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "stack-village",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "sky-traffic",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "card-shop-notebook",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "deep-dig-notebook",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-beast-lineage",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "relic-cabinet",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-blast-path",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "seat-harmony",
+      "viewport": {
+        "width": 1536,
+        "height": 1000
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "ink-poker",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-spire",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "backpack-frontier",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "charm-reels",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "peg-expedition",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "ricochet-delvers",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "salvage-shift",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "summit-journal",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "room-drafts",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "corridor-anomalies",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "night-guestbook",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "rescue-dispatch",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "stack-village",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "sky-traffic",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "card-shop-notebook",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "deep-dig-notebook",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-beast-lineage",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "relic-cabinet",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "paper-blast-path",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    },
+    {
+      "protocol": "http",
+      "slug": "seat-harmony",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "complete": true,
+      "width": 248,
+      "height": 150,
+      "shown": true,
+      "fills": true
+    }
+  ],
+  "errors": [],
+  "status": "passed",
+  "finishedAt": "2026-12-02T13:53:01.770Z"
+}

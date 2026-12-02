@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-02T13:53:13.544Z",
+  "status": "passed",
+  "games": 149,
+  "newGames": 20,
+  "categories": {
+    "休闲": 22,
+    "益智": 33,
+    "解谜": 19,
+    "动作": 25,
+    "策略": 31,
+    "棋牌": 19
+  },
+  "checks": [
+    {
+      "label": "149 unique registered games and no orphan entry pages",
+      "status": "passed"
+    },
+    {
+      "label": "20 completed deliveries integrated in assigned order",
+      "status": "passed"
+    },
+    {
+      "label": "combined game test suites pass on unchanged sources",
+      "status": "passed"
+    },
+    {
+      "label": "20 language dictionaries and all eight locale keys verified",
+      "status": "passed"
+    },
+    {
+      "label": "100 browser malformed-storage entry checks pass on current sources",
+      "status": "passed"
+    },
+    {
+      "label": "independent rule reviews cover all 20 games and resolve every confirmed finding",
+      "status": "passed"
+    },
+    {
+      "label": "120 independent browser scenarios, rotations, real inputs and visual review pass",
+      "status": "passed"
+    },
+    {
+      "label": "40 lobby round trips and eight-language searches pass",
+      "status": "passed"
+    },
+    {
+      "label": "font subsets contain all source-supported lobby text",
+      "status": "passed"
+    },
+    {
+      "label": "all 149 covers exist and 20 original illustrations render in the lobby",
+      "status": "passed"
+    },
+    {
+      "label": "existing catalogue and unrelated files preserved, with concurrent work recorded",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "Only the 20 added games receive this combined test run; independent work in two old games is preserved and tracked separately.",
+    "Automated legal campaigns do not measure human session duration or exhaust every possible action sequence.",
+    "Browser evidence uses installed Chrome with desktop and touch/viewport emulation, not physical phones or every browser."
+  ]
+}

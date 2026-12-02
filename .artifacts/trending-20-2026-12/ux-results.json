@@ -10163,9 +10163,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "ricochet-delvers",
+        "sourceFingerprint": "8dd6fa120bc1232b67eb4a5d7806de2797fc2c454a707080642d22a3d4c0be00",
+        "reviewedAt": "2026-12-01T15:30:34.9703398Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:13:44.009Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "corridor-anomalies",
@@ -20554,9 +20575,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "corridor-anomalies",
+        "sourceFingerprint": "2c1ecd719cabff516785a4f5b8b40480d7633395c2a222b6e754ed57f06f90d8",
+        "reviewedAt": "2026-12-01T15:30:34.9775398Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:14:22.552Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "rescue-dispatch",
@@ -40788,9 +40830,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "rescue-dispatch",
+        "sourceFingerprint": "f49a7e70691d771aa213336b0a3e5e02214511f642b1268b0bea9344b806ed88",
+        "reviewedAt": "2026-12-01T15:30:34.9776097Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:14:55.460Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "deep-dig-notebook",
@@ -53044,9 +53107,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "deep-dig-notebook",
+        "sourceFingerprint": "724469259e0e5d09806e8dbdbf1ecd67ceeffe6516d1e95b553ff507609f47d6",
+        "reviewedAt": "2026-12-01T15:30:34.9776369Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:15:21.754Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "relic-cabinet",
@@ -73523,9 +73607,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "relic-cabinet",
+        "sourceFingerprint": "b295f9f1f7b2d0c4b9472758e32aed23d624c176e01e8ca6abcac2acd7fb2fc4",
+        "reviewedAt": "2026-12-01T15:30:34.9776616Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:15:51.663Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "paper-blast-path",
@@ -85203,9 +85308,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "paper-blast-path",
+        "sourceFingerprint": "915ec53a86b6f6850b79ec213d4b04066429ef648d19b78d542c0e134984c001",
+        "reviewedAt": "2026-12-01T15:30:34.9776984Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:16:08.330Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "seat-harmony",
@@ -102740,9 +102866,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "seat-harmony",
+        "sourceFingerprint": "3d50d25d3491e3178933c94bce28582ae66e270d850f72c7ca437111b2835476",
+        "reviewedAt": "2026-12-01T15:30:34.977723Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:16:22.602Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "charm-reels",
@@ -113281,9 +113428,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "charm-reels",
+        "sourceFingerprint": "7ab3e6ef260460bda86b21a1946c65933c8bc12278b2f3e80ec1a92fd8984f56",
+        "reviewedAt": "2026-12-01T15:30:34.9777465Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:17:33.505Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "card-shop-notebook",
@@ -135142,9 +135310,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "card-shop-notebook",
+        "sourceFingerprint": "10965ad3bd4471f04c54e34d57714a2698c6d40a01fabd919c10852fe9b1fab3",
+        "reviewedAt": "2026-12-01T15:30:34.9777911Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:19:02.115Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "backpack-frontier",
@@ -178943,9 +179132,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "backpack-frontier",
+        "sourceFingerprint": "9d1c81eb7738a0fd4ef9eb8b2c49b7245bd08fb90eaaaf9df41571b216162619",
+        "reviewedAt": "2026-12-01T15:30:34.9778106Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:20:07.987Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "night-guestbook",
@@ -193054,9 +193264,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "night-guestbook",
+        "sourceFingerprint": "507f1ea5c6096e860cac3666d0c97e2bc345f6ca073db328809a30674d6af5b5",
+        "reviewedAt": "2026-12-01T15:30:34.9778519Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:21:53.256Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "sky-traffic",
@@ -205616,7 +205847,34 @@
           }
         }
       ],
-      "reviewCandidates": [
+      "reviewCandidates": [],
+      "confirmedDefects": [],
+      "pageErrors": [],
+      "resourceFailures": [],
+      "manualReview": {
+        "slug": "sky-traffic",
+        "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+        "reviewedAt": "2026-12-01T15:30:34.9778757Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
+      "finishedAt": "2026-12-01T15:23:27.034Z",
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": [
         {
           "lang": "zh-CN",
           "initialViewport": {
@@ -205667,6 +205925,16 @@
                 "canScroll": true
               }
             ]
+          },
+          "assessment": {
+            "slug": "sky-traffic",
+            "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+            "phase": "help",
+            "element": "#restart",
+            "kind": "primary-requires-scroll-or-covered",
+            "evidence": "ux-sky-scroll-check.json",
+            "classification": "reachable-secondary-internal-scroll",
+            "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
           }
         },
         {
@@ -205719,6 +205987,16 @@
                 "canScroll": true
               }
             ]
+          },
+          "assessment": {
+            "slug": "sky-traffic",
+            "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+            "phase": "help",
+            "element": "#restart",
+            "kind": "primary-requires-scroll-or-covered",
+            "evidence": "ux-sky-scroll-check.json",
+            "classification": "reachable-secondary-internal-scroll",
+            "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
           }
         },
         {
@@ -205771,6 +206049,16 @@
                 "canScroll": true
               }
             ]
+          },
+          "assessment": {
+            "slug": "sky-traffic",
+            "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+            "phase": "help",
+            "element": "#restart",
+            "kind": "primary-requires-scroll-or-covered",
+            "evidence": "ux-sky-scroll-check.json",
+            "classification": "reachable-secondary-internal-scroll",
+            "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
           }
         },
         {
@@ -205823,6 +206111,16 @@
                 "canScroll": true
               }
             ]
+          },
+          "assessment": {
+            "slug": "sky-traffic",
+            "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+            "phase": "help",
+            "element": "#restart",
+            "kind": "primary-requires-scroll-or-covered",
+            "evidence": "ux-sky-scroll-check.json",
+            "classification": "reachable-secondary-internal-scroll",
+            "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
           }
         },
         {
@@ -205875,6 +206173,16 @@
                 "canScroll": true
               }
             ]
+          },
+          "assessment": {
+            "slug": "sky-traffic",
+            "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+            "phase": "help",
+            "element": "#restart",
+            "kind": "primary-requires-scroll-or-covered",
+            "evidence": "ux-sky-scroll-check.json",
+            "classification": "reachable-secondary-internal-scroll",
+            "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
           }
         },
         {
@@ -205927,15 +206235,19 @@
                 "canScroll": true
               }
             ]
+          },
+          "assessment": {
+            "slug": "sky-traffic",
+            "sourceFingerprint": "b4b17e914cb73e00a350a892675844981ed84fa80128ed20ad16f4b6e75fe49b",
+            "phase": "help",
+            "element": "#restart",
+            "kind": "primary-requires-scroll-or-covered",
+            "evidence": "ux-sky-scroll-check.json",
+            "classification": "reachable-secondary-internal-scroll",
+            "reason": "The secondary restart action is in the scrollable help content. All 6 real-input cases exposed it, opened restart confirmation and cancelled it; fixed close and lobby actions remained visible."
           }
         }
-      ],
-      "confirmedDefects": [],
-      "pageErrors": [],
-      "resourceFailures": [],
-      "manualReview": null,
-      "finishedAt": "2026-12-01T15:23:27.034Z",
-      "sourceChangedDuringAudit": false
+      ]
     },
     {
       "slug": "paper-beast-lineage",
@@ -255333,9 +255645,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "paper-beast-lineage",
+        "sourceFingerprint": "51b5360078ef8155b299523692f6dc306070a90a5f20f0eb92e839fa4eaa041e",
+        "reviewedAt": "2026-12-01T15:30:34.9778955Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:23:40.537Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "summit-journal",
@@ -270262,9 +270595,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "summit-journal",
+        "sourceFingerprint": "18ddc06261c445a9ff83b7c590b543863f40d1ad822d9025a04891e6cd91e912",
+        "reviewedAt": "2026-12-01T15:30:34.9779179Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:24:16.412Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "stack-village",
@@ -288488,9 +288842,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "stack-village",
+        "sourceFingerprint": "c712069177aed4ce84c421b9ddf8ae8b7759571879d9d88575f24c5edde9d655",
+        "reviewedAt": "2026-12-01T15:30:34.9779908Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:25:55.466Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "ink-poker",
@@ -305155,9 +305530,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "ink-poker",
+        "sourceFingerprint": "9cef0aa25879d47b49c6bccd26f1002831faed2106b9d637122d3340780964e6",
+        "reviewedAt": "2026-12-01T15:30:34.9780278Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:26:11.136Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "room-drafts",
@@ -320276,9 +320672,30 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "room-drafts",
+        "sourceFingerprint": "dd7b5e64bddea3d02227c878cfa0a8ce0f1de642dccc4e67994dcab56c445f9f",
+        "reviewedAt": "2026-12-01T15:30:34.9780509Z",
+        "result": "No visible clipping or primary-control overlap in the twelve inspected contact sheets.",
+        "screens": [
+          "ux-contact-initial-320x568.png",
+          "ux-contact-initial-568x320.png",
+          "ux-contact-initial-1280x720.png",
+          "ux-contact-after-input-320x568.png",
+          "ux-contact-after-input-568x320.png",
+          "ux-contact-after-input-1280x720.png",
+          "ux-contact-de-initial-320x568.png",
+          "ux-contact-de-initial-568x320.png",
+          "ux-contact-de-initial-1280x720.png",
+          "ux-contact-de-after-input-320x568.png",
+          "ux-contact-de-after-input-568x320.png",
+          "ux-contact-de-after-input-1280x720.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:27:12.524Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "paper-spire",
@@ -337352,9 +337769,20 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "paper-spire",
+        "sourceFingerprint": "c9efde4d40c051f055b72da24edcde46b8aa4ab56a979a221b1936140432e617",
+        "reviewedAt": "2026-12-01T15:31:15.3043011Z",
+        "result": "No visible clipping or primary-control overlap across the twelve latest-source initial and after-input screenshots.",
+        "screens": [
+          "ux-focus-paper-spire.png"
+        ],
+        "evidence": "ux-focus-paper-spire.json",
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:28:35.442Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "salvage-shift",
@@ -348056,9 +348484,20 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "salvage-shift",
+        "sourceFingerprint": "f3cdd173cde3b4960d562be19fb6acfdf992d068ea27571716a45432248efe7d",
+        "reviewedAt": "2026-12-01T15:33:09.2069886Z",
+        "result": "No visible clipping or primary-control overlap across the twelve latest-source initial and after-input screenshots.",
+        "screens": [
+          "ux-focus-salvage-shift.png"
+        ],
+        "evidence": "ux-focus-salvage-shift.json",
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Full campaign and accessibility review are outside this independent UI smoke."
+      },
       "finishedAt": "2026-12-01T15:32:12.261Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     },
     {
       "slug": "peg-expedition",
@@ -358058,9 +358497,39 @@
       "confirmedDefects": [],
       "pageErrors": [],
       "resourceFailures": [],
-      "manualReview": null,
+      "manualReview": {
+        "slug": "peg-expedition",
+        "sourceFingerprint": "606d0cf942130d461bb3ed6e8810a0a84eea14641613c82ca24bc3708ef7b051",
+        "reviewedAt": "2026-12-02T13:52:19.222Z",
+        "result": "Inspected all twelve current-source initial and after-input views in the six-column focus sheet. Start, return and fire controls remain visible; portrait/landscape scene and translated text fit without primary-control overlap. Long intro text scrolls inside a fixed-action dialog.",
+        "screens": [
+          "ux-focus-peg-expedition.png"
+        ],
+        "limits": "Contact-sheet inspection complements exact bounds and real-input assertions. Long instructions and secondary choices may use internal scroll. Full campaign and accessibility review are outside this independent UI smoke.",
+        "previousReview": {
+          "sourceFingerprint": "509a5c7a60d7dcb94a41550219a9625b70d6156e36faadbceee0edb5f72ddf50",
+          "reviewedAt": "2026-12-01T15:30:34.9777673Z",
+          "screens": [
+            "ux-contact-initial-320x568.png",
+            "ux-contact-initial-568x320.png",
+            "ux-contact-initial-1280x720.png",
+            "ux-contact-after-input-320x568.png",
+            "ux-contact-after-input-568x320.png",
+            "ux-contact-after-input-1280x720.png",
+            "ux-contact-de-initial-320x568.png",
+            "ux-contact-de-initial-568x320.png",
+            "ux-contact-de-initial-1280x720.png",
+            "ux-contact-de-after-input-320x568.png",
+            "ux-contact-de-after-input-568x320.png",
+            "ux-contact-de-after-input-1280x720.png"
+          ]
+        },
+        "reviewer": "/root",
+        "evidence": "ux-focus-peg-expedition.json"
+      },
       "finishedAt": "2026-12-01T15:37:02.103Z",
-      "sourceChangedDuringAudit": false
+      "sourceChangedDuringAudit": false,
+      "acceptedObservations": []
     }
   ],
   "limitations": [
@@ -358074,9 +358543,18 @@
     "total": 20,
     "scenarios": 120,
     "confirmedDefects": 0,
-    "reviewCandidates": 6,
+    "reviewCandidates": 0,
     "pageErrors": 0,
-    "resourceFailures": 0
+    "resourceFailures": 0,
+    "acceptedScrollableObservations": 6
   },
-  "error": "browser.newContext: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Program Files/Google/Chrome/Application/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-background-networking --user-data-dir=C:\\Users\\86137\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-EsVVUe --remote-debugging-pipe --no-startup-window\n<launched> pid=41260\n[pid=41260][err] [41260:17312:1201/231011.143:ERROR:mojo\\public\\cpp\\bindings\\lib\\interface_endpoint_client.cc:647] Message 6 rejected by interface blink.mojom.WidgetHost\n[pid=41260][err] [41260:17312:1201/231011.143:ERROR:mojo\\public\\cpp\\bindings\\lib\\interface_endpoint_client.cc:647] Message 7 rejected by interface blink.mojom.WidgetHost\n[pid=41260][err] [41260:17312:1201/231011.143:ERROR:mojo\\public\\cpp\\bindings\\lib\\interface_endpoint_client.cc:647] Message 2 rejected by interface blink.mojom.Widget\n[pid=41260] <gracefully close start>\n    at async audit (D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\ux-audit.cjs:48:17)\n    at async scan (D:\\boopland\\boopland\\.artifacts\\trending-20-2026-12\\ux-audit.cjs:96:656)"
+  "harnessMaintenance": {
+    "reason": "Own browser was closed intentionally when upgrading the independent auditor.",
+    "previousInterruption": "browser.newContext: Target page, context or browser has been closed"
+  },
+  "acceptance": {
+    "complete": true,
+    "checkedAt": "2026-12-02T13:52:19.567Z",
+    "report": "ux-acceptance.json"
+  }
 }

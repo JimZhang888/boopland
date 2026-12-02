@@ -58,7 +58,7 @@ if(process.argv.includes('--test')&&tests.length){
   const script=path.join(root,'games',g.slug,'browser-check.cjs');if(!fs.existsSync(script))continue;
   const browserRun=spawnSync(process.execPath,[script],{cwd:root,env,encoding:'utf8',maxBuffer:8*1024*1024,timeout:180000});
   const log=`${g.slug}-browser-check.log`;fs.writeFileSync(path.join(__dirname,log),(browserRun.stdout||'')+(browserRun.stderr||''));
-  let evidence=null;try{evidence=JSON.parse(browserRun.stdout);}catch{}
+  let evidence=null;try{evidence=JSON.parse(browserRun.stdout);}catch{for(const line of (browserRun.stdout||'').trim().split(/\r?\n/).reverse()){try{evidence=JSON.parse(line);break;}catch{}}}
   report.standaloneBrowser.push({slug:g.slug,command:['node',path.relative(root,script)],exitCode:browserRun.status,log,evidence});
   if(browserRun.status!==0||!evidence)errors.push(`${g.slug}: standalone browser check failed (${browserRun.status}), see ${log}`);
  }

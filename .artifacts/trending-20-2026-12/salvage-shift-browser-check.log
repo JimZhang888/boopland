@@ -1,0 +1,19 @@
+{
+  "passed": 29,
+  "failed": 0,
+  "browser": "Chrome headless",
+  "artifacts": "C:\\Users\\86137\\AppData\\Local\\Temp\\salvage-shift-qa",
+  "summaries": [
+    "320x568 zh-CN: welcome, controls, pause/resume, layout",
+    "320x568 de: welcome, controls, pause/resume, layout",
+    "568x320 zh-CN: welcome, controls, pause/resume, layout",
+    "568x320 de: welcome, controls, pause/resume, layout",
+    "1280x720 zh-CN: welcome, controls, pause/resume, layout",
+    "1280x720 de: welcome, controls, pause/resume, layout",
+    "768x1024 zh-CN: welcome, controls, pause/resume, layout",
+    "768x1024 de: welcome, controls, pause/resume, layout",
+    "Real browser map travel, load/drop/reload, dock delivery, no double credit, saved resume and restart",
+    "Corrupt item type/weight/value and guard runtime extensions are ignored; real UI unloads only seeded value and re-saves cleanly"
+  ],
+  "errors": []
+}

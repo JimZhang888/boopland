@@ -3005,6 +3005,786 @@ window.GAME_LIST = [
     },
     "order": 129
   },
+  {
+    "title": "墨牌工坊",
+    "description": "挑选牌型、叠加印章、改造牌组，完成八个阶段的二十四份印制委托。",
+    "path": "./games/ink-poker/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/ink-poker/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Ink & Cards",
+        "description": "Craft poker hands, combine stamps and reshape your deck through 24 printing commissions across eight stages."
+      },
+      "ja": {
+        "title": "インクとカードの工房",
+        "description": "役を組み、印章を重ね、デッキを加工。8章にわたる24の印刷依頼を完成させよう。"
+      },
+      "ko": {
+        "title": "잉크 카드 공방",
+        "description": "포커 패와 인장을 조합하고 덱을 개조하며 8단계의 인쇄 의뢰 24개를 완성하세요."
+      },
+      "fr": {
+        "title": "Cartes & Encre",
+        "description": "Composez des mains, combinez des tampons et façonnez votre jeu dans 24 commandes réparties sur huit étapes."
+      },
+      "de": {
+        "title": "Karten & Tinte",
+        "description": "Bilde Kartenkombinationen, kombiniere Stempel und verändere dein Deck für 24 Druckaufträge in acht Etappen."
+      },
+      "es": {
+        "title": "Taller de tinta",
+        "description": "Forma manos de póquer, combina sellos y transforma tu mazo en 24 encargos de impresión a lo largo de ocho etapas."
+      },
+      "pt-BR": {
+        "title": "Ateliê de tinta",
+        "description": "Monte mãos de pôquer, combine selos e transforme seu baralho em 24 encomendas de impressão por oito etapas."
+      }
+    },
+    "order": 130
+  },
+  {
+    "title": "纸塔牌途",
+    "description": "踏上三幕云上书塔，在分岔路线中构筑牌组、预读敌意，用能量与纸艺点亮天穹。",
+    "path": "./games/paper-spire/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/paper-spire/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Spire",
+        "description": "Build a deck across three cloudborne book towers. Read enemy intentions, choose branching paths, and spend your energy wisely."
+      },
+      "ja": {
+        "title": "紙塔のカード旅",
+        "description": "雲の上の三つの書塔へ。分かれ道でデッキを育て、敵の予告を読み、エネルギーを使いこなそう。"
+      },
+      "ko": {
+        "title": "종이탑 카드 여행",
+        "description": "구름 위 세 개의 책 탑을 여행하세요. 갈림길에서 덱을 만들고 적의 의도를 읽으며 에너지를 현명하게 사용하세요."
+      },
+      "fr": {
+        "title": "La Tour de papier",
+        "description": "Composez votre paquet dans trois tours de livres au-dessus des nuages. Lisez les intentions ennemies et choisissez vos chemins et vos dépenses d’énergie."
+      },
+      "de": {
+        "title": "Papierpfad zum Himmel",
+        "description": "Baue deinen Kartensatz in drei Büchertürmen über den Wolken. Lies gegnerische Absichten, wähle verzweigte Pfade und teile deine Energie ein."
+      },
+      "es": {
+        "title": "La Torre de papel",
+        "description": "Construye tu mazo en tres torres de libros sobre las nubes. Lee las intenciones enemigas, elige rutas y administra tu energía."
+      },
+      "pt-BR": {
+        "title": "A Torre de Papel",
+        "description": "Monte seu baralho em três torres de livros acima das nuvens. Leia as intenções dos inimigos, escolha caminhos e use bem sua energia."
+      }
+    },
+    "order": 131
+  },
+  {
+    "title": "背包远征",
+    "description": "旋转装备、连接星格、合成山野奇物，走完十六站单机背包远征。",
+    "path": "./games/backpack-frontier/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/backpack-frontier/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Backpack Frontier",
+        "description": "Rotate gear, connect star bonuses and craft trail treasures across sixteen offline battles."
+      },
+      "ja": {
+        "title": "リュックの遠征",
+        "description": "道具を回し、星をつなぎ、山の装備を合成。16駅のオフライン遠征へ。"
+      },
+      "ko": {
+        "title": "배낭 원정",
+        "description": "장비를 회전하고 별 효과를 연결하며 합성하세요. 열여섯 정거장을 떠나는 오프라인 원정."
+      },
+      "fr": {
+        "title": "Sac en expédition",
+        "description": "Tournez vos objets, reliez les étoiles et fabriquez votre équipement pour seize combats hors ligne."
+      },
+      "de": {
+        "title": "Rucksack-Expedition",
+        "description": "Drehe Ausrüstung, verbinde Sternboni und stelle Wegschätze für sechzehn Offlinekämpfe her."
+      },
+      "es": {
+        "title": "Expedición de mochila",
+        "description": "Gira equipo, conecta estrellas y crea tesoros del sendero en dieciséis combates sin conexión."
+      },
+      "pt-BR": {
+        "title": "Expedição de mochila",
+        "description": "Gire equipamentos, conecte estrelas e crie tesouros da trilha em dezesseis batalhas offline."
+      }
+    },
+    "order": 132
+  },
+  {
+    "title": "符号奇匣",
+    "description": "保留纸符、改变抽取概率，用二十种符号与十八件饰物织出连锁，完成十二段墨点配额。",
+    "path": "./games/charm-reels/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/charm-reels/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Charm Reels",
+        "description": "Hold paper symbols and reshape the odds. Combine twenty symbols and eighteen charms to complete twelve ink quotas."
+      },
+      "ja": {
+        "title": "紙符のからくり箱",
+        "description": "紙符を固定し、抽選確率を変えよう。20種の紙符と18種の飾りを組み合わせ、12章の墨点目標を達成。"
+      },
+      "ko": {
+        "title": "종이 부적 상자",
+        "description": "종이 부적을 고정하고 추첨 확률을 바꾸세요. 부적 20종과 장식 18종을 연결해 열두 먹물 목표를 달성하세요."
+      },
+      "fr": {
+        "title": "La boîte aux charmes",
+        "description": "Gardez vos symboles et façonnez les probabilités. Combinez vingt symboles et dix-huit charmes pour atteindre douze quotas d’encre."
+      },
+      "de": {
+        "title": "Die Zeichenkiste",
+        "description": "Halte Papiersymbole und verändere die Chancen. Verbinde zwanzig Symbole und achtzehn Talismane für zwölf Tintenziele."
+      },
+      "es": {
+        "title": "La caja de amuletos",
+        "description": "Conserva símbolos de papel y cambia las probabilidades. Combina veinte símbolos y dieciocho amuletos para cumplir doce cuotas de tinta."
+      },
+      "pt-BR": {
+        "title": "A caixa de amuletos",
+        "description": "Segure símbolos de papel e mude as chances. Combine vinte símbolos e dezoito amuletos para cumprir doze metas de tinta."
+      }
+    },
+    "order": 133
+  },
+  {
+    "title": "钉阵旅人",
+    "description": "瞄准星光钉阵，用弹珠的每次碰撞结算战斗，构筑邮袋并穿过三幕山野。",
+    "path": "./games/peg-expedition/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/peg-expedition/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Peg Expedition",
+        "description": "Aim into a starlit peg board, turn each marble hit into battle damage, and build your bag across three wild regions."
+      },
+      "ja": {
+        "title": "ペグの旅人",
+        "description": "星のピン盤を狙い、ビー玉の命中を戦闘の力に。玉袋を育てて三つの野山を旅しよう。"
+      },
+      "ko": {
+        "title": "페그 여행자",
+        "description": "별빛 핀 보드를 조준하고 구슬의 명중을 전투 피해로 바꾸세요. 구슬 주머니를 꾸려 세 지역을 여행하세요."
+      },
+      "fr": {
+        "title": "Voyage à billes",
+        "description": "Visez les chevilles étoilées, transformez chaque touche en dégâts et composez votre sac à travers trois contrées."
+      },
+      "de": {
+        "title": "Reise der Murmeln",
+        "description": "Ziele auf leuchtende Stifte, verwandle Murmeltreffer in Kampfschaden und stelle deinen Beutel für drei Landschaften zusammen."
+      },
+      "es": {
+        "title": "Viaje de canicas",
+        "description": "Apunta a clavijas estelares, convierte cada impacto en daño y construye tu bolsa a través de tres regiones."
+      },
+      "pt-BR": {
+        "title": "Jornada de bolinhas",
+        "description": "Mire nos pinos estelares, transforme cada acerto em dano e monte sua bolsa por três regiões."
+      }
+    },
+    "order": 134
+  },
+  {
+    "title": "弹球小堡",
+    "description": "沿城墙走位弹射，融合八种魔法球，守住四章敌阵并建造自己的纸上小堡。",
+    "path": "./games/ricochet-delvers/index.html",
+    "category": "动作",
+    "color": "#dce5d8",
+    "cover": "./games/ricochet-delvers/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Ricochet Keep",
+        "description": "Strafe the rampart, fuse eight magic orb types, repel four chapters of foes and grow your paper keep."
+      },
+      "ja": {
+        "title": "こだまの小砦",
+        "description": "城壁を動きながら魔球を反射。8種の球を融合し、4章の敵陣から紙の小砦を守り育てよう。"
+      },
+      "ko": {
+        "title": "통통 작은 성",
+        "description": "성벽을 따라 이동하고 8종 마법 구슬을 융합해 4장의 적을 막으며 종이 성을 키우세요."
+      },
+      "fr": {
+        "title": "Le Fort des ricochets",
+        "description": "Longez le rempart, fusionnez huit types d’orbes et repoussez quatre chapitres d’ennemis pour bâtir votre fort de papier."
+      },
+      "de": {
+        "title": "Die Murmelburg",
+        "description": "Bewege dich an der Mauer, fusioniere acht Kugelarten und verteidige deine wachsende Papierburg durch vier Kapitel."
+      },
+      "es": {
+        "title": "Fortín de rebotes",
+        "description": "Muévete por la muralla, fusiona ocho tipos de esferas y supera cuatro capítulos de enemigos para ampliar tu fortín de papel."
+      },
+      "pt-BR": {
+        "title": "Forte dos ricochetes",
+        "description": "Mova-se pela muralha, funda oito tipos de esferas e vença quatro capítulos de inimigos para ampliar seu forte de papel."
+      }
+    },
+    "order": 135
+  },
+  {
+    "title": "夜班回收队",
+    "description": "轻推满载珍物的小车，穿过五座夜间旧仓；保住易碎价值，完成配额，升级工具平安归来。",
+    "path": "./games/salvage-shift/index.html",
+    "category": "动作",
+    "color": "#dce5d8",
+    "cover": "./games/salvage-shift/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Salvage Shift",
+        "description": "Guide a loaded handcart through five night locations. Protect fragile treasures, meet delivery quotas and improve your tools."
+      },
+      "ja": {
+        "title": "夜の回収便",
+        "description": "五つの夜の建物で手押し車を押そう。こわれものを守り、回収ノルマを満たして道具を強化。"
+      },
+      "ko": {
+        "title": "밤의 회수대",
+        "description": "다섯 야간 장소에서 손수레를 끌고, 깨지기 쉬운 보물을 지키며 회수 할당량과 도구 강화를 완성하세요."
+      },
+      "fr": {
+        "title": "La tournée de nuit",
+        "description": "Guidez un chariot dans cinq lieux nocturnes. Préservez les trésors fragiles, livrez votre quota et améliorez vos outils."
+      },
+      "de": {
+        "title": "Die Nachtschicht-Sammler",
+        "description": "Führe deinen Handwagen durch fünf nächtliche Orte. Schütze zerbrechliche Schätze, erreiche Lieferziele und verbessere deine Werkzeuge."
+      },
+      "es": {
+        "title": "La cuadrilla nocturna",
+        "description": "Guía un carrito por cinco lugares nocturnos. Protege tesoros frágiles, cumple cuotas de entrega y mejora tus herramientas."
+      },
+      "pt-BR": {
+        "title": "A equipe da madrugada",
+        "description": "Guie um carrinho por cinco locais noturnos. Proteja tesouros frágeis, cumpra metas de entrega e melhore suas ferramentas."
+      }
+    },
+    "order": 136
+  },
+  {
+    "title": "攀峰手记",
+    "description": "选好手脚支点，安排体力、补给和绳索保护，翻过四片山景，把云海写进手记。",
+    "path": "./games/summit-journal/index.html",
+    "category": "动作",
+    "color": "#cbd5be",
+    "cover": "./games/summit-journal/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Summit Journal",
+        "description": "Choose handholds and footholds, manage stamina, supplies and rope protection, and climb through four mountain regions."
+      },
+      "ja": {
+        "title": "山頂の手帳",
+        "description": "手がかりと足場を選び、体力・補給・ロープを管理。4つの山域を越え、雲海を手帳に記そう。"
+      },
+      "ko": {
+        "title": "정상 일지",
+        "description": "손잡이와 발판을 고르고 체력, 보급품, 로프를 관리하며 네 산악 지대를 넘어 구름바다를 기록하세요."
+      },
+      "fr": {
+        "title": "Carnet des cimes",
+        "description": "Choisissez prises et appuis, gérez énergie, réserves et assurage, puis traversez quatre massifs jusqu’aux nuages."
+      },
+      "de": {
+        "title": "Gipfeltagebuch",
+        "description": "Wähle Handgriffe und Tritte, plane Ausdauer, Vorräte und Seilsicherung und durchquere vier Berggebiete."
+      },
+      "es": {
+        "title": "Diario de cumbres",
+        "description": "Elige presas y apoyos, administra energía, suministros y cuerda, y atraviesa cuatro regiones de montaña."
+      },
+      "pt-BR": {
+        "title": "Diário do cume",
+        "description": "Escolha agarras e apoios, cuide da energia, dos suprimentos e da corda e atravesse quatro regiões de montanha."
+      }
+    },
+    "order": 137
+  },
+  {
+    "title": "移门庄园",
+    "description": "从三张可旋转草图中逐间建造庄园，管理钥匙与脚步，用跨房线索修复三翼的机关。",
+    "path": "./games/room-drafts/index.html",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "cover": "./games/room-drafts/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Moving-door Manor",
+        "description": "Build a manor one room at a time from three rotating plans. Manage keys and steps, and restore three wings with clues found across rooms."
+      },
+      "ja": {
+        "title": "移ろう扉の屋敷",
+        "description": "回転できる3枚の設計図から部屋を選び、屋敷を建てよう。鍵と歩数を管理し、部屋をまたぐ手掛かりで3つの棟を修復。"
+      },
+      "ko": {
+        "title": "움직이는 문 저택",
+        "description": "회전 가능한 설계도 세 장에서 방을 골라 저택을 만드세요. 열쇠와 걸음을 관리하고 여러 방의 단서로 세 구역을 복원하세요."
+      },
+      "fr": {
+        "title": "Le Manoir mobile",
+        "description": "Bâtissez un manoir pièce par pièce parmi trois plans orientables. Gérez clés et pas, puis restaurez trois ailes grâce aux indices dispersés."
+      },
+      "de": {
+        "title": "Wandelndes Herrenhaus",
+        "description": "Baue Raum für Raum mit drei drehbaren Entwürfen. Verwalte Schlüssel und Schritte und restauriere drei Flügel mit verteilten Hinweisen."
+      },
+      "es": {
+        "title": "La mansión móvil",
+        "description": "Construye una mansión sala por sala eligiendo entre tres planos giratorios. Administra llaves y pasos y restaura tres alas con pistas dispersas."
+      },
+      "pt-BR": {
+        "title": "Mansão das portas",
+        "description": "Construa uma mansão sala por sala entre três plantas giratórias. Gerencie chaves e passos e restaure três alas com pistas espalhadas pelos quartos."
+      }
+    },
+    "order": 138
+  },
+  {
+    "title": "异样回廊",
+    "description": "穿过四座手绘回廊，记住寻常细节，辨认三十二种悄然变化。",
+    "path": "./games/corridor-anomalies/index.html",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "cover": "./games/corridor-anomalies/cover.svg",
+    "locales": {
+      "en": {
+        "title": "The Odd Passage",
+        "description": "Explore four hand-drawn corridors, remember ordinary details and spot thirty-two quiet changes."
+      },
+      "ja": {
+        "title": "異変の回廊",
+        "description": "手描きの四つの回廊を巡り、いつもの景色に潜む三十二の変化を見つけよう。"
+      },
+      "ko": {
+        "title": "이상한 회랑",
+        "description": "손으로 그린 네 회랑을 살피며 익숙한 풍경 속 서른두 가지 변화를 찾아보세요."
+      },
+      "fr": {
+        "title": "Le Passage insolite",
+        "description": "Explorez quatre couloirs dessinés à la main et repérez trente-deux changements dans leurs détails familiers."
+      },
+      "de": {
+        "title": "Der seltsame Gang",
+        "description": "Erkunde vier handgezeichnete Gänge und entdecke zweiunddreißig Veränderungen in vertrauten Details."
+      },
+      "es": {
+        "title": "El pasaje extraño",
+        "description": "Explora cuatro pasillos dibujados a mano y descubre treinta y dos cambios en sus detalles cotidianos."
+      },
+      "pt-BR": {
+        "title": "O corredor estranho",
+        "description": "Explore quatro corredores desenhados à mão e perceba trinta e duas mudanças em detalhes familiares."
+      }
+    },
+    "order": 139
+  },
+  {
+    "title": "夜访登记簿",
+    "description": "守候十夜，核对五十位雨客的路章、口令与票号，在有限炉火和床位之间作出取舍。",
+    "path": "./games/night-guestbook/index.html",
+    "category": "解谜",
+    "color": "#d8e2db",
+    "cover": "./games/night-guestbook/cover.svg",
+    "locales": {
+      "en": {
+        "title": "The Night Guestbook",
+        "description": "Keep watch for ten nights. Check fifty visitors’ seals, passwords and tickets while balancing beds and hearth warmth."
+      },
+      "ja": {
+        "title": "夜の来客帳",
+        "description": "十夜の宿守になり、五十人の印・合言葉・券番号を照合。限られた炉火と寝床を配ろう。"
+      },
+      "ko": {
+        "title": "밤손님 방명록",
+        "description": "열 밤 동안 손님 쉰 명의 도장, 암호, 표를 대조하며 한정된 온기와 침대를 나누세요."
+      },
+      "fr": {
+        "title": "Le registre des nuits",
+        "description": "Veillez dix nuits et vérifiez les sceaux, mots de passe et billets de cinquante visiteurs en ménageant lits et chaleur."
+      },
+      "de": {
+        "title": "Das Nachtgästebuch",
+        "description": "Hüte die Herberge zehn Nächte. Prüfe Siegel, Kennwörter und Scheine von fünfzig Gästen und teile Betten und Wärme ein."
+      },
+      "es": {
+        "title": "El registro nocturno",
+        "description": "Vigila diez noches, comprueba sellos, contraseñas y billetes de cincuenta visitantes y administra camas y calor."
+      },
+      "pt-BR": {
+        "title": "O livro dos visitantes",
+        "description": "Cuide da pousada por dez noites, confira selos, senhas e bilhetes de cinquenta visitantes e distribua camas e calor."
+      }
+    },
+    "order": 140
+  },
+  {
+    "title": "街区调度局",
+    "description": "在手绘街区中组建志愿小队，搭配技能、安排出勤与休息，经营八天并完成最终协同救援。",
+    "path": "./games/rescue-dispatch/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/rescue-dispatch/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Block Dispatch",
+        "description": "Build a volunteer team in a hand-drawn neighborhood, balance skills and rest, and lead an eight-day rescue campaign."
+      },
+      "ja": {
+        "title": "まちの救援局",
+        "description": "手描きの街でボランティア隊を結成。技能、出動、休息を組み合わせ、8日間の最終連携救援を目指そう。"
+      },
+      "ko": {
+        "title": "우리 동네 구조국",
+        "description": "손으로 그린 마을에서 자원봉사팀을 꾸리고 능력과 휴식을 조율해 8일간의 협동 구조를 완수하세요."
+      },
+      "fr": {
+        "title": "Le Bureau du quartier",
+        "description": "Formez une équipe de volontaires, combinez talents et repos et menez huit jours de secours dans un quartier dessiné à la main."
+      },
+      "de": {
+        "title": "Die Nachbarschaftszentrale",
+        "description": "Stelle ein Helferteam zusammen, kombiniere Talente und Ruhepausen und leite acht Tage lang Einsätze im handgezeichneten Viertel."
+      },
+      "es": {
+        "title": "La central del barrio",
+        "description": "Forma un equipo de voluntarios, combina habilidades y descanso y dirige ocho días de rescates en un barrio dibujado a mano."
+      },
+      "pt-BR": {
+        "title": "Central do bairro",
+        "description": "Forme uma equipe de voluntários, combine habilidades e descanso e comande oito dias de resgates em um bairro desenhado à mão."
+      }
+    },
+    "order": 141
+  },
+  {
+    "title": "卡片聚落",
+    "description": "拖叠人物、资源与设施，在十二天的河谷手记里生产口粮、抵御敌袭并修复信标。",
+    "path": "./games/stack-village/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/stack-village/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Card Valley",
+        "description": "Stack people, resources and facilities to feed a village, repel raids and restore its beacon over twelve days."
+      },
+      "ja": {
+        "title": "カードの集落",
+        "description": "人物・資源・施設を重ねて食料を作り、敵を退け、十二日間で谷の灯台を修復しよう。"
+      },
+      "ko": {
+        "title": "카드 마을",
+        "description": "인물, 자원, 시설을 겹쳐 식량을 만들고 습격을 막으며 열두 날 동안 계곡의 봉화탑을 복구하세요."
+      },
+      "fr": {
+        "title": "La vallée des cartes",
+        "description": "Empilez habitants, ressources et installations pour nourrir le village, repousser les raids et restaurer son phare en douze jours."
+      },
+      "de": {
+        "title": "Kartensiedlung",
+        "description": "Staple Menschen, Ressourcen und Anlagen, versorge das Dorf und erneuere in zwölf Tagen sein Leuchtfeuer."
+      },
+      "es": {
+        "title": "Aldea de cartas",
+        "description": "Apila personas, recursos e instalaciones para alimentar la aldea, repeler ataques y restaurar su faro en doce días."
+      },
+      "pt-BR": {
+        "title": "Aldeia de cartas",
+        "description": "Empilhe pessoas, recursos e instalações para alimentar a aldeia, repelir ataques e restaurar o farol em doze dias."
+      }
+    },
+    "order": 142
+  },
+  {
+    "title": "云港指挥台",
+    "description": "在海岛上空画航线、调速度、安排起降，让 78 架航班安全穿过六个风向与禁飞区交织的班次。",
+    "path": "./games/sky-traffic/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/sky-traffic/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Cloud Harbour",
+        "description": "Draw routes, adjust speeds and share two island runways as 78 flights cross six shifts of changing winds and restricted skies."
+      },
+      "ja": {
+        "title": "雲港管制室",
+        "description": "海島の上空に経路を描き、速度と離着陸を調整。風と飛行禁止区域が変わる6つの勤務で78便を安全に誘導しよう。"
+      },
+      "ko": {
+        "title": "구름항 관제실",
+        "description": "섬 위에 경로를 그리고 속도와 이착륙을 조절하세요. 바람과 금지 구역이 달라지는 6개 근무에서 78편을 안전하게 유도하세요."
+      },
+      "fr": {
+        "title": "La tour des nuages",
+        "description": "Tracez des routes, réglez les vitesses et partagez deux pistes insulaires pour guider 78 vols au fil de six services entre vents et zones interdites."
+      },
+      "de": {
+        "title": "Wolkenhafen-Tower",
+        "description": "Zeichne Routen, regle das Tempo und teile zwei Inselbahnen: Leite 78 Flüge durch sechs Schichten mit wechselnden Winden und Sperrgebieten."
+      },
+      "es": {
+        "title": "Torre del puerto nuboso",
+        "description": "Dibuja rutas, ajusta velocidades y comparte dos pistas isleñas para guiar 78 vuelos en seis turnos de vientos cambiantes y zonas prohibidas."
+      },
+      "pt-BR": {
+        "title": "Torre do porto das nuvens",
+        "description": "Desenhe rotas, ajuste velocidades e compartilhe duas pistas em ilhas para guiar 78 voos em seis turnos de ventos variáveis e zonas proibidas."
+      }
+    },
+    "order": 143
+  },
+  {
+    "title": "街角卡牌店",
+    "description": "经营十四天的街角小店：跟随趋势进货定价，在库存周转与48张原创卡牌收藏之间找到平衡。",
+    "path": "./games/card-shop-notebook/index.html",
+    "category": "策略",
+    "color": "#cbd7bd",
+    "cover": "./games/card-shop-notebook/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Corner Card Shop",
+        "description": "Run a card shop for fourteen days: follow trends, price your stock, and balance trading with collecting 48 original cards."
+      },
+      "ja": {
+        "title": "街角カード店",
+        "description": "14日間の小さなカード店。流行に合わせて仕入れと価格を決め、経営と48種のオリジナルカード収集を両立しよう。"
+      },
+      "ko": {
+        "title": "골목 카드 가게",
+        "description": "14일간 카드 가게를 운영하세요. 유행에 맞춰 매입하고 가격을 정하며 재고 회전과 창작 카드 48종 수집의 균형을 잡아 보세요."
+      },
+      "fr": {
+        "title": "Cartes du coin",
+        "description": "Gérez une boutique pendant quatorze jours : suivez les tendances, fixez vos prix et équilibrez ventes et collection de 48 cartes originales."
+      },
+      "de": {
+        "title": "Kartenladen ums Eck",
+        "description": "Führe vierzehn Tage lang einen Kartenladen. Folge Trends, bestimme Preise und verbinde gute Geschäfte mit 48 eigenen Sammelkarten."
+      },
+      "es": {
+        "title": "Cartas de la esquina",
+        "description": "Lleva una tienda durante catorce días: sigue tendencias, fija precios y equilibra las ventas con una colección de 48 cartas originales."
+      },
+      "pt-BR": {
+        "title": "Cartas da esquina",
+        "description": "Cuide de uma loja por catorze dias: siga tendências, defina preços e equilibre as vendas com uma coleção de 48 cartas originais."
+      }
+    },
+    "order": 144
+  },
+  {
+    "title": "地底手记",
+    "description": "亲手凿通四层矿井，规划电量与返程，出售矿物升级装备，带回温室遗落的四件珍物。",
+    "path": "./games/deep-dig-notebook/index.html",
+    "category": "休闲",
+    "color": "#d9c9a8",
+    "cover": "./games/deep-dig-notebook/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Underfoot Notebook",
+        "description": "Carve connected tunnels through four layers, manage power and cargo, upgrade your gear and bring four forgotten greenhouse relics home."
+      },
+      "ja": {
+        "title": "地底の手帖",
+        "description": "4つの地層に道を掘り、電力と荷物を管理。鉱物を売って装備を強化し、忘れられた温室の4つの遺物を持ち帰ろう。"
+      },
+      "ko": {
+        "title": "땅속 수첩",
+        "description": "네 지층에 터널을 내고 전력과 짐을 관리하세요. 광물을 팔아 장비를 강화하고 잊힌 온실의 유물 네 개를 가져오세요."
+      },
+      "fr": {
+        "title": "Carnet souterrain",
+        "description": "Creusez des galeries dans quatre couches, gérez énergie et minerais, améliorez votre équipement et rapportez quatre reliques d’une serre oubliée."
+      },
+      "de": {
+        "title": "Unter Tage",
+        "description": "Grabe verbundene Tunnel durch vier Schichten, plane Energie und Gepäck, verbessere deine Ausrüstung und berge vier Relikte eines vergessenen Gewächshauses."
+      },
+      "es": {
+        "title": "Cuaderno del subsuelo",
+        "description": "Abre túneles por cuatro capas, administra energía y carga, mejora tu equipo y recupera cuatro reliquias de un invernadero olvidado."
+      },
+      "pt-BR": {
+        "title": "Caderno do subsolo",
+        "description": "Abra túneis por quatro camadas, planeje energia e carga, melhore o equipamento e traga quatro relíquias de uma estufa esquecida."
+      }
+    },
+    "order": 145
+  },
+  {
+    "title": "纸兽家谱",
+    "description": "带四只纸兽走过三代战术远征，读懂敌意、学习技能，再配对传承下一代的构筑。",
+    "path": "./games/paper-beast-lineage/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/paper-beast-lineage/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Beast Lineage",
+        "description": "Lead four paper beasts through three generations of tactical expeditions, then pair them to pass skills and traits to their children."
+      },
+      "ja": {
+        "title": "紙獣の系譜",
+        "description": "4匹の紙獣で三世代の戦術遠征へ。敵の予告を読み、技を学び、組み合わせて子孫へ受け継ごう。"
+      },
+      "ko": {
+        "title": "종이짐승 가계도",
+        "description": "종이짐승 넷과 세 세대의 전술 원정을 떠나세요. 적의 의도를 읽고 기술을 배워 자손에게 물려주세요."
+      },
+      "fr": {
+        "title": "Lignées de papier",
+        "description": "Guidez quatre créatures à travers trois générations tactiques, puis formez des couples pour transmettre talents et traits."
+      },
+      "de": {
+        "title": "Papierwesen-Stammbaum",
+        "description": "Führe vier Papierwesen durch drei Generationen taktischer Expeditionen und vererbe Fähigkeiten und Merkmale an ihre Kinder."
+      },
+      "es": {
+        "title": "Linaje de papel",
+        "description": "Guía a cuatro criaturas en tres generaciones de expediciones tácticas y forma parejas para heredar habilidades y rasgos."
+      },
+      "pt-BR": {
+        "title": "Linhagem de papel",
+        "description": "Guie quatro criaturas em três gerações de expedições táticas e forme pares para transmitir habilidades e traços aos filhos."
+      }
+    },
+    "order": 146
+  },
+  {
+    "title": "奇物鉴定室",
+    "description": "用工具观察三十件原创奇物，翻查图鉴与旧案，解开雾湾六天二十四份委托中的灯塔往事。",
+    "path": "./games/relic-cabinet/index.html",
+    "category": "解谜",
+    "color": "#c6d4c3",
+    "cover": "./games/relic-cabinet/cover.svg",
+    "locales": {
+      "en": {
+        "title": "The Relic Cabinet",
+        "description": "Examine thirty curious relics, consult an illustrated atlas and solve twenty-four requests across six days in Mistbay."
+      },
+      "ja": {
+        "title": "奇物鑑定室",
+        "description": "三十の奇物を道具で調べ、図鑑と記録を照合。六日間、二十四件の依頼から灯台の秘密を解き明かそう。"
+      },
+      "ko": {
+        "title": "기묘한 물건 감정실",
+        "description": "서른 가지 기묘한 물건을 조사하고 도감과 기록을 대조하며 엿새 동안 스물네 의뢰를 해결하세요."
+      },
+      "fr": {
+        "title": "Le Cabinet des curiosités",
+        "description": "Examinez trente curiosités, consultez un atlas illustré et résolvez vingt-quatre demandes en six jours dans la baie des brumes."
+      },
+      "de": {
+        "title": "Das Kuriositätenkabinett",
+        "description": "Untersuche dreißig Relikte, vergleiche Atlas und Archiv und löse in sechs Tagen vierundzwanzig Aufträge in der Nebelbucht."
+      },
+      "es": {
+        "title": "El Gabinete de reliquias",
+        "description": "Examina treinta reliquias, consulta el atlas y resuelve veinticuatro encargos en seis días en la bahía de niebla."
+      },
+      "pt-BR": {
+        "title": "O Gabinete de relíquias",
+        "description": "Examine trinta relíquias, consulte o atlas e resolva vinte e quatro pedidos em seis dias na baía da névoa."
+      }
+    },
+    "order": 147
+  },
+  {
+    "title": "爆米花小径",
+    "description": "用三种爆风跳过纸页、撕开折痕，走遍 24 间相连纸景，把春天送到灯塔。",
+    "path": "./games/paper-blast-path/index.html",
+    "category": "动作",
+    "color": "#dce5d8",
+    "cover": "./games/paper-blast-path/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Popcorn Path",
+        "description": "Ride three kinds of blast, tear paper folds and explore 24 connected rooms to carry spring to a lighthouse."
+      },
+      "ja": {
+        "title": "ポップコーンの小径",
+        "description": "3種類の爆風で紙を跳び、折り目を開き、24の部屋を巡って灯台へ春を届けよう。"
+      },
+      "ko": {
+        "title": "팝콘 오솔길",
+        "description": "세 가지 폭풍으로 종이를 뛰어넘고 접힌 길을 열며 이어진 방 24곳을 지나 등대에 봄을 전하세요."
+      },
+      "fr": {
+        "title": "Le sentier pop-corn",
+        "description": "Voyagez grâce à trois souffles, ouvrez les plis et explorez 24 salles reliées pour apporter le printemps au phare."
+      },
+      "de": {
+        "title": "Der Popcornpfad",
+        "description": "Reite auf drei Druckwellen, öffne Papierfalten und erkunde 24 verbundene Räume, um den Frühling zum Leuchtturm zu bringen."
+      },
+      "es": {
+        "title": "El sendero de palomitas",
+        "description": "Viaja con tres tipos de onda, abre pliegues de papel y explora 24 salas conectadas para llevar la primavera al faro."
+      },
+      "pt-BR": {
+        "title": "Trilha de Pipoca",
+        "description": "Viaje com três tipos de onda, abra dobras de papel e explore 24 salas conectadas para levar a primavera ao farol."
+      }
+    },
+    "order": 148
+  },
+  {
+    "title": "邻座小心愿",
+    "description": "在四段小旅行中安排邻座、窗边与同桌关系，解开 32 张各有心愿的座位图。",
+    "path": "./games/seat-harmony/index.html",
+    "category": "益智",
+    "color": "#dce5d8",
+    "cover": "./games/seat-harmony/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Little Seat Wishes",
+        "description": "Arrange neighbours, window seats and tablemates across four little journeys and 32 thoughtful seating puzzles."
+      },
+      "ja": {
+        "title": "となりの小さな願い",
+        "description": "隣席、窓側、同じ卓。4つの小さな旅で、32の座席図にみんなの願いを叶えよう。"
+      },
+      "ko": {
+        "title": "옆자리 작은 소원",
+        "description": "네 번의 작은 여행에서 옆자리와 창가, 같은 탁자를 정하며 32개의 좌석 퍼즐을 풀어 보세요."
+      },
+      "fr": {
+        "title": "Petits souhaits de voisins",
+        "description": "Voisins, fenêtres et tables partagées : réalisez les souhaits de chacun dans 32 énigmes et quatre petits voyages."
+      },
+      "de": {
+        "title": "Kleine Sitzplatzwünsche",
+        "description": "Plane Nachbarn, Fensterplätze und Tischgruppen auf vier kleinen Reisen mit 32 durchdachten Sitzrätseln."
+      },
+      "es": {
+        "title": "Pequeños deseos de asiento",
+        "description": "Organiza vecinos, ventanas y mesas compartidas en cuatro pequeños viajes con 32 retos de asientos."
+      },
+      "pt-BR": {
+        "title": "Pequenos desejos de lugar",
+        "description": "Organize vizinhos, janelas e mesas compartilhadas em quatro pequenas jornadas com 32 desafios de lugares."
+      }
+    },
+    "order": 149
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

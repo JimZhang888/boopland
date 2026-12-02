@@ -1,0 +1,4413 @@
+TAP version 13
+# Subtest: 30 differentiated items and six unique craft outputs
+ok 1 - 30 differentiated items and six unique craft outputs
+  ---
+  duration_ms: 0.7476
+  type: 'test'
+  ...
+# Subtest: seed reproduces initial stock and local rivals; different seed differs
+ok 2 - seed reproduces initial stock and local rivals; different seed differs
+  ---
+  duration_ms: 5.6715
+  type: 'test'
+  ...
+# Subtest: initial state and sequential item identity are valid
+ok 3 - initial state and sequential item identity are valid
+  ---
+  duration_ms: 1.0115
+  type: 'test'
+  ...
+# Subtest: all rotations preserve occupied area, normalize origin and reject overflow
+ok 4 - all rotations preserve occupied area, normalize origin and reject overflow
+  ---
+  duration_ms: 0.7456
+  type: 'test'
+  ...
+# Subtest: overlap and out-of-bounds moves are atomic; own cells may be reused
+ok 5 - overlap and out-of-bounds moves are atomic; own cells may be reused
+  ---
+  duration_ms: 1.1902
+  type: 'test'
+  ...
+# Subtest: rotation turns directional star slots and creates/removes a real bonus
+ok 6 - rotation turns directional star slots and creates/removes a real bonus
+  ---
+  duration_ms: 0.8154
+  type: 'test'
+  ...
+# Subtest: two stars on the same item count once; wrong item tags do not activate
+ok 7 - two stars on the same item count once; wrong item tags do not activate
+  ---
+  duration_ms: 0.1401
+  type: 'test'
+  ...
+# Subtest: moving the same stone changes an actual battle outcome
+ok 8 - moving the same stone changes an actual battle outcome
+  ---
+  duration_ms: 0.966
+  type: 'test'
+  ...
+# Subtest: all eight star effects modify their designated combat attributes
+ok 9 - all eight star effects modify their designated combat attributes
+  ---
+  duration_ms: 0.2243
+  type: 'test'
+  ...
+# Subtest: stowing and repacking conserve objects and remove combat effects
+ok 10 - stowing and repacking conserve objects and remove combat effects
+  ---
+  duration_ms: 0.8332
+  type: 'test'
+  ...
+# Subtest: buying, selling and failed repeated purchase conserve coins and identities
+ok 11 - buying, selling and failed repeated purchase conserve coins and identities
+  ---
+  duration_ms: 0.9573
+  type: 'test'
+  ...
+# Subtest: insufficient funds and stash overflow cannot lose coins or offers
+ok 12 - insufficient funds and stash overflow cannot lose coins or offers
+  ---
+  duration_ms: 0.791
+  type: 'test'
+  ...
+# Subtest: locks survive refresh and advancing a round; locked-all refresh is free
+ok 13 - locks survive refresh and advancing a round; locked-all refresh is free
+  ---
+  duration_ms: 2.5794
+  type: 'test'
+  ...
+# Subtest: diagonal contact cannot craft and unplaced materials cannot craft
+ok 14 - diagonal contact cannot craft and unplaced materials cannot craft
+  ---
+  duration_ms: 0.8062
+  type: 'test'
+  ...
+# Subtest: all recipes consume exactly two ingredients and repeated crafting is idempotent
+ok 15 - all recipes consume exactly two ingredients and repeated crafting is idempotent
+  ---
+  duration_ms: 3.4636
+  type: 'test'
+  ...
+# Subtest: cooldown delays first attack and stamina budget causes measurable waits
+ok 16 - cooldown delays first attack and stamina budget causes measurable waits
+  ---
+  duration_ms: 0.6581
+  type: 'test'
+  ...
+# Subtest: poison, shield penetration, reflection and healing produce combat events
+ok 17 - poison, shield penetration, reflection and healing produce combat events
+  ---
+  duration_ms: 0.4366
+  type: 'test'
+  ...
+# Subtest: simultaneous knockouts and passive-only packs terminate as draws
+ok 18 - simultaneous knockouts and passive-only packs terminate as draws
+  ---
+  duration_ms: 0.5712
+  type: 'test'
+  ...
+# Subtest: damage report includes poison and excludes shield absorption and overkill
+ok 19 - damage report includes poison and excludes shield absorption and overkill
+  ---
+  duration_ms: 0.2359
+  type: 'test'
+  ...
+# Subtest: combat terminates and deterministic output holds across 64 generated packs
+ok 20 - combat terminates and deterministic output holds across 64 generated packs
+  ---
+  duration_ms: 285.8711
+  type: 'test'
+  ...
+# Subtest: combat state blocks trading and rewards apply only once
+ok 21 - combat state blocks trading and rewards apply only once
+  ---
+  duration_ms: 1.6859
+  type: 'test'
+  ...
+# Subtest: no packed weapon prevents departure without advancing RNG or state
+ok 22 - no packed weapon prevents departure without advancing RNG or state
+  ---
+  duration_ms: 0.6399
+  type: 'test'
+  ...
+# Subtest: shop and report saves resume exactly, preserving the next random sequence
+ok 23 - shop and report saves resume exactly, preserving the next random sequence
+  ---
+  duration_ms: 3.2696
+  type: 'test'
+  ...
+# Subtest: malformed, incompatible and structurally corrupt saves safely reset
+ok 24 - malformed, incompatible and structurally corrupt saves safely reset
+  ---
+  duration_ms: 11.4937
+  type: 'test'
+  ...
+# Subtest: restarting with the same seed resets progress and reproduces the route
+ok 25 - restarting with the same seed resets progress and reproduces the route
+  ---
+  duration_ms: 3.2289
+  type: 'test'
+  ...
+# Subtest: save IDs reject inherited keys and non-string coercions at every persisted item lookup
+ok 26 - save IDs reject inherited keys and non-string coercions at every persisted item lookup
+  ---
+  duration_ms: 107.0887
+  type: 'test'
+  ...
+# Subtest: report events require item IDs for hits and heals and rebuild derived item lookups
+ok 27 - report events require item IDs for hits and heals and rebuild derived item lookups
+  ---
+  duration_ms: 2.9591
+  type: 'test'
+  ...
+# Subtest: invalid item lookups and transaction indices cannot alter inventory or introduce NaN coins
+ok 28 - invalid item lookups and transaction indices cannot alter inventory or introduce NaN coins
+  ---
+  duration_ms: 16.774
+  type: 'test'
+  ...
+# Subtest: money mutations reject non-finite, coerced and out-of-range balances atomically
+ok 29 - money mutations reject non-finite, coerced and out-of-range balances atomically
+  ---
+  duration_ms: 34.0696
+  type: 'test'
+  ...
+# Subtest: sales and next-round rewards cannot overflow the validated coin range
+ok 30 - sales and next-round rewards cannot overflow the validated coin range
+  ---
+  duration_ms: 0.8175
+  type: 'test'
+  ...
+# Subtest: complete losing expedition still reaches all sixteen distinct shop/battle rounds
+ok 31 - complete losing expedition still reaches all sixteen distinct shop/battle rounds
+  ---
+  duration_ms: 62.6487
+  type: 'test'
+  ...
+# Subtest: independent buyer/packer wins three full campaigns through public rules and saves
+ok 32 - independent buyer/packer wins three full campaigns through public rules and saves
+  ---
+  duration_ms: 3895.3629
+  type: 'test'
+  ...
+# Subtest: all eight languages provide every UI key and all 30 item names
+ok 33 - all eight languages provide every UI key and all 30 item names
+  ---
+  duration_ms: 2.459
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 320×568: welcome, touch controls, pack, upgrade and resume
+ok 34 - file:// zh-CN 320×568: welcome, touch controls, pack, upgrade and resume
+  ---
+  duration_ms: 1108.252
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 568×320: welcome, touch controls, pack, upgrade and resume
+ok 35 - file:// zh-CN 568×320: welcome, touch controls, pack, upgrade and resume
+  ---
+  duration_ms: 729.239
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 1280×720: welcome, touch controls, pack, upgrade and resume
+ok 36 - file:// zh-CN 1280×720: welcome, touch controls, pack, upgrade and resume
+  ---
+  duration_ms: 693.9587
+  type: 'test'
+  ...
+# Subtest: file:// de 320×568: welcome, touch controls, pack, upgrade and resume
+ok 37 - file:// de 320×568: welcome, touch controls, pack, upgrade and resume
+  ---
+  duration_ms: 673.7824
+  type: 'test'
+  ...
+# Subtest: file:// de 568×320: welcome, touch controls, pack, upgrade and resume
+ok 38 - file:// de 568×320: welcome, touch controls, pack, upgrade and resume
+  ---
+  duration_ms: 647.7044
+  type: 'test'
+  ...
+# Subtest: file:// de 1280×720: welcome, touch controls, pack, upgrade and resume
+ok 39 - file:// de 1280×720: welcome, touch controls, pack, upgrade and resume
+  ---
+  duration_ms: 690.2542
+  type: 'test'
+  ...
+# Subtest: all locales translate dynamic screens, titles and links without resetting a run
+ok 40 - all locales translate dynamic screens, titles and links without resetting a run
+  ---
+  duration_ms: 363.4026
+  type: 'test'
+  ...
+# Subtest: corrupt storage starts safely; blocked storage remains playable and warns clearly
+ok 41 - corrupt storage starts safely; blocked storage remains playable and warns clearly
+  ---
+  duration_ms: 445.9978
+  type: 'test'
+  ...
+# Subtest: actual UI actions complete all 14 days and display a business victory
+ok 42 - actual UI actions complete all 14 days and display a business victory
+  ---
+  duration_ms: 2048.4393
+  type: 'test'
+  ...
+# Subtest: UI failure and debt recovery terminate cleanly after skipped customers
+ok 43 - UI failure and debt recovery terminate cleanly after skipped customers
+  ---
+  duration_ms: 408.4648
+  type: 'test'
+  ...
+# Subtest: tablet portrait and landscape retain all primary controls
+ok 44 - tablet portrait and landscape retain all primary controls
+  ---
+  duration_ms: 518.7436
+  type: 'test'
+  ...
+# Subtest: static HTTP serving under a subdirectory keeps all resources local
+ok 45 - static HTTP serving under a subdirectory keeps all resources local
+  ---
+  duration_ms: 304.1818
+  type: 'test'
+  ...
+# Subtest: active touch play survives portrait/landscape rotation without state changes
+ok 46 - active touch play survives portrait/landscape rotation without state changes
+  ---
+  duration_ms: 304.9719
+  type: 'test'
+  ...
+# Subtest: initial state, 48 original cards, unlocks and pure deterministic restart
+ok 47 - initial state, 48 original cards, unlocks and pure deterministic restart
+  ---
+  duration_ms: 2.0328
+  type: 'test'
+  ...
+# Subtest: cash, stock and shelf conservation through buys, filling, sales, opening and returns
+ok 48 - cash, stock and shelf conservation through buys, filling, sales, opening and returns
+  ---
+  duration_ms: 0.5185
+  type: 'test'
+  ...
+# Subtest: invalid transactions are atomic and cannot mint stock, money or cards
+ok 49 - invalid transactions are atomic and cannot mint stock, money or cards
+  ---
+  duration_ms: 0.5724
+  type: 'test'
+  ...
+# Subtest: prices monotonically reduce demand; preferences, budget and display affect demand
+ok 50 - prices monotonically reduce demand; preferences, budget and display affect demand
+  ---
+  duration_ms: 0.2825
+  type: 'test'
+  ...
+# Subtest: seeded packs are reproducible, stay in the chosen pool and obey rarity slots
+ok 51 - seeded packs are reproducible, stay in the chosen pool and obey rarity slots
+  ---
+  duration_ms: 4.7384
+  type: 'test'
+  ...
+# Subtest: duplicate sell/recycle preserves first copies, crafting consumes exact ink
+ok 52 - duplicate sell/recycle preserves first copies, crafting consumes exact ink
+  ---
+  duration_ms: 1.2962
+  type: 'test'
+  ...
+# Subtest: upgrades charge once per level, increase capacity/visitors, obey timing and caps
+ok 53 - upgrades charge once per level, increase capacity/visitors, obey timing and caps
+  ---
+  duration_ms: 5.2574
+  type: 'test'
+  ...
+# Subtest: day closing is idempotent, respects all three rounds, and reports exact fees
+ok 54 - day closing is idempotent, respects all three rounds, and reports exact fees
+  ---
+  duration_ms: 0.271
+  type: 'test'
+  ...
+# Subtest: bankruptcy has two automatic advances and then an explicit terminal loss, no soft lock
+ok 55 - bankruptcy has two automatic advances and then an explicit terminal loss, no soft lock
+  ---
+  duration_ms: 1.458
+  type: 'test'
+  ...
+# Subtest: emergency advance is actionable with an empty shop and cannot be farmed
+ok 56 - emergency advance is actionable with an empty shop and cannot be farmed
+  ---
+  duration_ms: 0.3763
+  type: 'test'
+  ...
+# Subtest: save/resume preserves next customer and next pack with robust corruption fallback
+ok 57 - save/resume preserves next customer and next pack with robust corruption fallback
+  ---
+  duration_ms: 0.8139
+  type: 'test'
+  ...
+# Subtest: full 14-day business strategy wins across 20 seeds using only legal actions
+ok 58 - full 14-day business strategy wins across 20 seeds using only legal actions
+  ---
+  duration_ms: 47.0944
+  type: 'test'
+  ...
+# Subtest: full collector strategy wins across 20 seeds with genuine sales, opening and crafting
+ok 59 - full collector strategy wins across 20 seeds with genuine sales, opening and crafting
+  ---
+  duration_ms: 56.1736
+  type: 'test'
+  ...
+# Subtest: 14-day solvent but missed-goal campaign ends in a clear result
+ok 60 - 14-day solvent but missed-goal campaign ends in a clear result
+  ---
+  duration_ms: 2.0428
+  type: 'test'
+  ...
+# Subtest: all eight locales contain every interface key and all 48 distinct card names
+ok 61 - all eight locales contain every interface key and all 48 distinct card names
+  ---
+  duration_ms: 2.2957
+  type: 'test'
+  ...
+# Subtest: all facility levels are reachable through earned income, capped and saved
+ok 62 - all facility levels are reachable through earned income, capped and saved
+  ---
+  duration_ms: 2.8802
+  type: 'test'
+  ...
+# Subtest: random legal and rejected actions preserve every accounting invariant
+ok 63 - random legal and rejected actions preserve every accounting invariant
+  ---
+  duration_ms: 55.301
+  type: 'test'
+  ...
+# Subtest: file browser: Chinese and German intro, active board, shop and help fit phone, landscape, tablet and desktop
+ok 64 - file browser: Chinese and German intro, active board, shop and help fit phone, landscape, tablet and desktop
+  ---
+  duration_ms: 7271.8607
+  type: 'test'
+  ...
+# Subtest: browser: an actual losing run remains readable in short German landscape and can restart
+ok 65 - browser: an actual losing run remains readable in short German landscape and can restart
+  ---
+  duration_ms: 1745.8031
+  type: 'test'
+  ...
+# Subtest: browser: static HTTP serving loads relative assets, skips local analytics and keeps language
+ok 66 - browser: static HTTP serving loads relative assets, skips local analytics and keeps language
+  ---
+  duration_ms: 769.9055
+  type: 'test'
+  ...
+# Subtest: browser: all eight languages, save reload, damaged-save fallback and blocked storage
+ok 67 - browser: all eight languages, save reload, damaged-save fallback and blocked storage
+  ---
+  duration_ms: 3961.361
+  type: 'test'
+  ...
+# Subtest: browser: checksum-valid impossible balances and nested IDs fall back to a playable fresh save
+ok 68 - browser: checksum-valid impossible balances and nested IDs fall back to a playable fresh save
+  ---
+  duration_ms: 1821.7937
+  type: 'test'
+  ...
+# Subtest: browser: full 12-chapter strategy clicks real controls, reaches victory, replays cleanly and returns with language
+ok 69 - browser: full 12-chapter strategy clicks real controls, reaches victory, replays cleanly and returns with language
+  ---
+  duration_ms: 14592.5896
+  type: 'test'
+  ...
+# Subtest: content: exactly twenty unique symbols, eighteen charms and twelve rising quotas
+ok 70 - content: exactly twenty unique symbols, eighteen charms and twelve rising quotas
+  ---
+  duration_ms: 0.6167
+  type: 'test'
+  ...
+# Subtest: mirror transformations read original row neighbors and never recurse or wrap
+ok 71 - mirror transformations read original row neighbors and never recurse or wrap
+  ---
+  duration_ms: 0.7361
+  type: 'test'
+  ...
+# Subtest: trigger phases are ordered; spirals count ordinary triggers; echo runs exactly once
+ok 72 - trigger phases are ordered; spirals count ordinary triggers; echo runs exactly once
+  ---
+  duration_ms: 0.3268
+  type: 'test'
+  ...
+# Subtest: all twenty symbol effects are exercised with their real partners
+ok 73 - all twenty symbol effects are exercised with their real partners
+  ---
+  duration_ms: 0.425
+  type: 'test'
+  ...
+# Subtest: group and horizontal family bonuses use exact boundaries
+ok 74 - group and horizontal family bonuses use exact boundaries
+  ---
+  duration_ms: 0.1477
+  type: 'test'
+  ...
+# Subtest: settlement awards once; duplicate actions cannot charge or award twice
+ok 75 - settlement awards once; duplicate actions cannot charge or award twice
+  ---
+  duration_ms: 0.8077
+  type: 'test'
+  ...
+# Subtest: holding is capped, redraw preserves held tiles and consumes only unlocked RNG draws
+ok 76 - holding is capped, redraw preserves held tiles and consumes only unlocked RNG draws
+  ---
+  duration_ms: 0.2768
+  type: 'test'
+  ...
+# Subtest: zero opportunities: last spin may meet quota exactly, otherwise it loses
+ok 77 - zero opportunities: last spin may meet quota exactly, otherwise it loses
+  ---
+  duration_ms: 0.2026
+  type: 'test'
+  ...
+# Subtest: shop purchase boundaries, duplicate purchases, discounts and pool caps
+ok 78 - shop purchase boundaries, duplicate purchases, discounts and pool caps
+  ---
+  duration_ms: 0.4737
+  type: 'test'
+  ...
+# Subtest: removal costs, free first removal, minimum bag size, two refresh limit
+ok 79 - removal costs, free first removal, minimum bag size, two refresh limit
+  ---
+  duration_ms: 0.5106
+  type: 'test'
+  ...
+# Subtest: magnet changes actual weighted ticket probabilities and no other family
+ok 80 - magnet changes actual weighted ticket probabilities and no other family
+  ---
+  duration_ms: 0.1485
+  type: 'test'
+  ...
+# Subtest: family charms, mirror lens, inkwell and compass award only their defined bonuses
+ok 81 - family charms, mirror lens, inkwell and compass award only their defined bonuses
+  ---
+  duration_ms: 0.1933
+  type: 'test'
+  ...
+# Subtest: seed replay and save continuation preserve board, shop and RNG exactly
+ok 82 - seed replay and save continuation preserve board, shop and RNG exactly
+  ---
+  duration_ms: 1.1722
+  type: 'test'
+  ...
+# Subtest: bad storage, invalid phases, unknown IDs, malformed traces and impossible fields fall back safely
+ok 83 - bad storage, invalid phases, unknown IDs, malformed traces and impossible fields fall back safely
+  ---
+  duration_ms: 0.3859
+  type: 'test'
+  ...
+# Subtest: unpaid chapter ink cannot fall below earned ink in ready, select or lost saves
+ok 84 - unpaid chapter ink cannot fall below earned ink in ready, select or lost saves
+  ---
+  duration_ms: 0.8541
+  type: 'test'
+  ...
+# Subtest: paid shop and victory saves use phase-correct ink bounds and keep valid continuations
+ok 85 - paid shop and victory saves use phase-correct ink bounds and keep valid continuations
+  ---
+  duration_ms: 78.4333
+  type: 'test'
+  ...
+# Subtest: every saved symbol or charm ID rejects coercible nested arrays and non-string values
+ok 86 - every saved symbol or charm ID rejects coercible nested arrays and non-string values
+  ---
+  duration_ms: 2.2149
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every UI, symbol and charm key with real localized values
+ok 87 - all eight languages cover every UI, symbol and charm key with real localized values
+  ---
+  duration_ms: 0.458
+  type: 'test'
+  ...
+# Subtest: independent strategy completes twelve real chapters across twenty-four seeds with legal moves
+ok 88 - independent strategy completes twelve real chapters across twenty-four seeds with legal moves
+  ---
+  duration_ms: 1394.8518
+  type: 'test'
+  ...
+# Subtest: an unmodified starter bag eventually fails: later quotas require real construction
+ok 89 - an unmodified starter bag eventually fails: later quotas require real construction
+  ---
+  duration_ms: 1.2381
+  type: 'test'
+  ...
+# Subtest: real Chrome: layouts, rendering, complete UI playthrough and safe recovery
+    # Subtest: zh-CN 320×568: tutorial and playable screen fit
+    ok 1 - zh-CN 320×568: tutorial and playable screen fit
+      ---
+      duration_ms: 611.5873
+      type: 'test'
+      ...
+    # Subtest: de 320×568: tutorial and playable screen fit
+    ok 2 - de 320×568: tutorial and playable screen fit
+      ---
+      duration_ms: 332.2794
+      type: 'test'
+      ...
+    # Subtest: zh-CN 568×320: tutorial and playable screen fit
+    ok 3 - zh-CN 568×320: tutorial and playable screen fit
+      ---
+      duration_ms: 311.3752
+      type: 'test'
+      ...
+    # Subtest: de 568×320: tutorial and playable screen fit
+    ok 4 - de 568×320: tutorial and playable screen fit
+      ---
+      duration_ms: 305.2254
+      type: 'test'
+      ...
+    # Subtest: zh-CN 1280×720: tutorial and playable screen fit
+    ok 5 - zh-CN 1280×720: tutorial and playable screen fit
+      ---
+      duration_ms: 340.4349
+      type: 'test'
+      ...
+    # Subtest: de 1280×720: tutorial and playable screen fit
+    ok 6 - de 1280×720: tutorial and playable screen fit
+      ---
+      duration_ms: 312.0199
+      type: 'test'
+      ...
+    # Subtest: zh-CN 768×1024: tutorial and playable screen fit
+    ok 7 - zh-CN 768×1024: tutorial and playable screen fit
+      ---
+      duration_ms: 298.5919
+      type: 'test'
+      ...
+    # Subtest: de 768×1024: tutorial and playable screen fit
+    ok 8 - de 768×1024: tutorial and playable screen fit
+      ---
+      duration_ms: 304.9301
+      type: 'test'
+      ...
+    # Subtest: zh-CN 1024×768: tutorial and playable screen fit
+    ok 9 - zh-CN 1024×768: tutorial and playable screen fit
+      ---
+      duration_ms: 333.718
+      type: 'test'
+      ...
+    # Subtest: de 1024×768: tutorial and playable screen fit
+    ok 10 - de 1024×768: tutorial and playable screen fit
+      ---
+      duration_ms: 314.2095
+      type: 'test'
+      ...
+    # Subtest: all 32 mutations change actual rasterized scene pixels
+    ok 11 - all 32 mutations change actual rasterized scene pixels
+      ---
+      duration_ms: 513.1625
+      type: 'test'
+      ...
+    # Subtest: 80 actual decisions solve all chapters by comparing rendered SVG to reference
+    ok 12 - 80 actual decisions solve all chapters by comparing rendered SVG to reference
+      ---
+      duration_ms: 3816.8883
+      type: 'test'
+      ...
+    # Subtest: wrong UI decision resets streak; reload retains unresolved scene without a spoiler
+    ok 13 - wrong UI decision resets streak; reload retains unresolved scene without a spoiler
+      ---
+      duration_ms: 295.2315
+      type: 'test'
+      ...
+    # Subtest: touch zoom and drag pan expose details without changing the answer
+    ok 14 - touch zoom and drag pan expose details without changing the answer
+      ---
+      duration_ms: 257.4859
+      type: 'test'
+      ...
+    # Subtest: all eight UI languages localize titles, dialogue, actions and return links
+    ok 15 - all eight UI languages localize titles, dialogue, actions and return links
+      ---
+      duration_ms: 1549.6757
+      type: 'test'
+      ...
+    # Subtest: corrupt and unavailable storage safely fall back to a playable new game
+    ok 16 - corrupt and unavailable storage safely fall back to a playable new game
+      ---
+      duration_ms: 395.5823
+      type: 'test'
+      ...
+    # Subtest: original SVG cover renders and catalog metadata contains seven localized entries
+    ok 17 - original SVG cover renders and catalog metadata contains seven localized entries
+      ---
+      duration_ms: 127.8243
+      type: 'test'
+      ...
+# Screenshots and raster comparison: C:\\Users\\86137\\AppData\\Local\\Temp\\boopland-corridor-verification
+    # Subtest: a plain static HTTP server loads relative assets and preserves language on return
+    ok 18 - a plain static HTTP server loads relative assets and preserves language on return
+      ---
+      duration_ms: 216.8514
+      type: 'test'
+      ...
+    # Subtest: no page errors, console errors or remote requests
+    ok 19 - no page errors, console errors or remote requests
+      ---
+      duration_ms: 0.0979
+      type: 'test'
+      ...
+    1..19
+ok 90 - real Chrome: layouts, rendering, complete UI playthrough and safe recovery
+  ---
+  duration_ms: 10871.1448
+  type: 'test'
+  ...
+# Subtest: four original chapters each have eight unique scene mutations
+ok 91 - four original chapters each have eight unique scene mutations
+  ---
+  duration_ms: 0.7139
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-1 / clockLeft
+ok 92 - visible mutation: post-1 / clockLeft
+  ---
+  duration_ms: 1.246
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-2 / missingSlot
+ok 93 - visible mutation: post-2 / missingSlot
+  ---
+  duration_ms: 0.1379
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-3 / invertedBird
+ok 94 - visible mutation: post-3 / invertedBird
+  ---
+  duration_ms: 0.1078
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-4 / floatingParcel
+ok 95 - visible mutation: post-4 / floatingParcel
+  ---
+  duration_ms: 0.1246
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-5 / stripedUmbrella
+ok 96 - visible mutation: post-5 / stripedUmbrella
+  ---
+  duration_ms: 0.1558
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-6 / openBox
+ok 97 - visible mutation: post-6 / openBox
+  ---
+  duration_ms: 0.0827
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-7 / ceilingTracks
+ok 98 - visible mutation: post-7 / ceilingTracks
+  ---
+  duration_ms: 0.0969
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-8 / doubleHandle
+ok 99 - visible mutation: post-8 / doubleHandle
+  ---
+  duration_ms: 0.0973
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-1 / eyeFlower
+ok 100 - visible mutation: glass-1 / eyeFlower
+  ---
+  duration_ms: 0.3803
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-2 / doubleSpout
+ok 101 - visible mutation: glass-2 / doubleSpout
+  ---
+  duration_ms: 0.1338
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-3 / dryVine
+ok 102 - visible mutation: glass-3 / dryVine
+  ---
+  duration_ms: 0.0804
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-4 / invertedPot
+ok 103 - visible mutation: glass-4 / invertedPot
+  ---
+  duration_ms: 0.0646
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-5 / pondFish
+ok 104 - visible mutation: glass-5 / pondFish
+  ---
+  duration_ms: 0.1252
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-6 / nightWindow
+ok 105 - visible mutation: glass-6 / nightWindow
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-7 / mushroomCactus
+ok 106 - visible mutation: glass-7 / mushroomCactus
+  ---
+  duration_ms: 0.0643
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-8 / floatingBench
+ok 107 - visible mutation: glass-8 / floatingBench
+  ---
+  duration_ms: 0.0722
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-1 / boneFish
+ok 108 - visible mutation: tide-1 / boneFish
+  ---
+  duration_ms: 0.259
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-2 / strayBubbles
+ok 109 - visible mutation: tide-2 / strayBubbles
+  ---
+  duration_ms: 0.084
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-3 / invertedAnchor
+ok 110 - visible mutation: tide-3 / invertedAnchor
+  ---
+  duration_ms: 0.0852
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-4 / giantShell
+ok 111 - visible mutation: tide-4 / giantShell
+  ---
+  duration_ms: 0.0827
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-5 / southCompass
+ok 112 - visible mutation: tide-5 / southCompass
+  ---
+  duration_ms: 0.0633
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-6 / invertedWave
+ok 113 - visible mutation: tide-6 / invertedWave
+  ---
+  duration_ms: 0.0595
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-7 / floorPuddle
+ok 114 - visible mutation: tide-7 / floorPuddle
+  ---
+  duration_ms: 0.3847
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-8 / snakeRope
+ok 115 - visible mutation: tide-8 / snakeRope
+  ---
+  duration_ms: 0.0892
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-1 / paperSnail
+ok 116 - visible mutation: paper-1 / paperSnail
+  ---
+  duration_ms: 0.1717
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-2 / tiltedArt
+ok 117 - visible mutation: paper-2 / tiltedArt
+  ---
+  duration_ms: 0.0495
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-3 / risingThread
+ok 118 - visible mutation: paper-3 / risingThread
+  ---
+  duration_ms: 0.0438
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-4 / watchingBust
+ok 119 - visible mutation: paper-4 / watchingBust
+  ---
+  duration_ms: 0.0511
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-5 / giantScissors
+ok 120 - visible mutation: paper-5 / giantScissors
+  ---
+  duration_ms: 0.0529
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-6 / starLantern
+ok 121 - visible mutation: paper-6 / starLantern
+  ---
+  duration_ms: 0.0399
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-7 / inkSpill
+ok 122 - visible mutation: paper-7 / inkSpill
+  ---
+  duration_ms: 0.0338
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-8 / floatingStool
+ok 123 - visible mutation: paper-8 / floatingStool
+  ---
+  duration_ms: 0.0343
+  type: 'test'
+  ...
+# Subtest: normal corridors have no enabled anomalies or feedback leakage
+ok 124 - normal corridors have no enabled anomalies or feedback leakage
+  ---
+  duration_ms: 0.3242
+  type: 'test'
+  ...
+# Subtest: each initial chapter deck has every anomaly and exactly eight clean scenes
+ok 125 - each initial chapter deck has every anomaly and exactly eight clean scenes
+  ---
+  duration_ms: 1.4831
+  type: 'test'
+  ...
+# Subtest: visual observer completes 40 seeded full games through real decisions
+ok 126 - visual observer completes 40 seeded full games through real decisions
+  ---
+  duration_ms: 42.3522
+  type: 'test'
+  ...
+# Subtest: both correct actions exactly match visual differences across 100 seeds
+ok 127 - both correct actions exactly match visual differences across 100 seeds
+  ---
+  duration_ms: 10.6099
+  type: 'test'
+  ...
+# Subtest: wrong decisions reset streak, retain earned correct totals and do not unlock early
+ok 128 - wrong decisions reset streak, retain earned correct totals and do not unlock early
+  ---
+  duration_ms: 0.2833
+  type: 'test'
+  ...
+# Subtest: twenty correct alone is insufficient without the ending streak
+ok 129 - twenty correct alone is insufficient without the ending streak
+  ---
+  duration_ms: 0.5092
+  type: 'test'
+  ...
+# Subtest: error-heavy multi-round game still completes and covers all journal entries
+ok 130 - error-heavy multi-round game still completes and covers all journal entries
+  ---
+  duration_ms: 1.2905
+  type: 'test'
+  ...
+# Subtest: journal records resolved anomalies once, including mistakes, never clean scenes
+ok 131 - journal records resolved anomalies once, including mistakes, never clean scenes
+  ---
+  duration_ms: 0.4299
+  type: 'test'
+  ...
+# Subtest: every phase and checkpoint restores exactly by deterministic replay
+ok 132 - every phase and checkpoint restores exactly by deterministic replay
+  ---
+  duration_ms: 63.5641
+  type: 'test'
+  ...
+# Subtest: restoring an unresolved loop does not leak an earlier result or create a journal entry
+ok 133 - restoring an unresolved loop does not leak an earlier result or create a journal entry
+  ---
+  duration_ms: 0.1299
+  type: 'test'
+  ...
+# Subtest: invalid, oversized, unsupported and impossible save histories recover safely
+ok 134 - invalid, oversized, unsupported and impossible save histories recover safely
+  ---
+  duration_ms: 0.4574
+  type: 'test'
+  ...
+# Subtest: restarts clear progress and equal seeds give exactly reproducible routes
+ok 135 - restarts clear progress and equal seeds give exactly reproducible routes
+  ---
+  duration_ms: 0.5728
+  type: 'test'
+  ...
+# Subtest: invalid actions and cross-chapter anomaly models are rejected immutably
+ok 136 - invalid actions and cross-chapter anomaly models are rejected immutably
+  ---
+  duration_ms: 0.1813
+  type: 'test'
+  ...
+# Subtest: all eight complete dictionaries include all 32 truthful anomaly descriptions
+ok 137 - all eight complete dictionaries include all 32 truthful anomaly descriptions
+  ---
+  duration_ms: 0.9965
+  type: 'test'
+  ...
+# Subtest: Chinese and German first-run/play layouts fit mobile portrait, short landscape, tablet and desktop
+ok 138 - Chinese and German first-run/play layouts fit mobile portrait, short landscape, tablet and desktop
+  ---
+  duration_ms: 4307.3186
+  type: 'test'
+  ...
+# Subtest: all language titles, modal labels and lobby links are localized
+ok 139 - all language titles, modal labels and lobby links are localized
+  ---
+  duration_ms: 1502.4783
+  type: 'test'
+  ...
+# Subtest: actual touch, keyboard, pause, reload, restart and storage fallback work
+ok 140 - actual touch, keyboard, pause, reload, restart and storage fallback work
+  ---
+  duration_ms: 752.6279
+  type: 'test'
+  ...
+# Subtest: real browser completes the entire campaign by replaying legal controls and purchases
+ok 141 - real browser completes the entire campaign by replaying legal controls and purchases
+  ---
+  duration_ms: 3937.4052
+  type: 'test'
+  ...
+# Subtest: a genuinely exhausted expedition shows rescue and returns safely on small screens
+ok 142 - a genuinely exhausted expedition shows rescue and returns safely on small screens
+  ---
+  duration_ms: 607.0631
+  type: 'test'
+  ...
+# Screenshots: C:\\Users\\86137\\AppData\\Local\\Temp\\boopland-deep-dig-browser
+# Subtest: static HTTP serves the same game without missing files or console errors
+ok 143 - static HTTP serves the same game without missing files or console errors
+  ---
+  duration_ms: 162.3554
+  type: 'test'
+  ...
+# Subtest: fixed seeds reproduce terrain and four distinct regions
+ok 144 - fixed seeds reproduce terrain and four distinct regions
+  ---
+  duration_ms: 3.7769
+  type: 'test'
+  ...
+# Subtest: only orthogonally adjacent tiles can be mined and empty tiles cannot yield again
+ok 145 - only orthogonally adjacent tiles can be mined and empty tiles cannot yield again
+  ---
+  duration_ms: 5.4975
+  type: 'test'
+  ...
+# Subtest: every dug tile stays surface-connected and walking has no power cost
+ok 146 - every dug tile stays surface-connected and walking has no power cost
+  ---
+  duration_ms: 29.167
+  type: 'test'
+  ...
+# Subtest: full packs reject ore before consuming power or changing rock damage
+ok 147 - full packs reject ore before consuming power or changing rock damage
+  ---
+  duration_ms: 5.6565
+  type: 'test'
+  ...
+# Subtest: cell restores bounded power, is single-use, and restocks at camp
+ok 148 - cell restores bounded power, is single-use, and restocks at camp
+  ---
+  duration_ms: 1.4709
+  type: 'test'
+  ...
+# Subtest: empty power ends a trip; rescue preserves relics, terrain, upgrades and half the cargo
+ok 149 - empty power ends a trip; rescue preserves relics, terrain, upgrades and half the cargo
+  ---
+  duration_ms: 6.8895
+  type: 'test'
+  ...
+# Subtest: upgrades require camp and honest money; deep layers require the proper drill
+ok 150 - upgrades require camp and honest money; deep layers require the proper drill
+  ---
+  duration_ms: 145.8391
+  type: 'test'
+  ...
+# Subtest: partial rock damage, position, cargo and random seed survive save and reload
+ok 151 - partial rock damage, position, cargo and random seed survive save and reload
+  ---
+  duration_ms: 2.0125
+  type: 'test'
+  ...
+# Subtest: tier limits keep optional spending below available ore, even after rescue losses
+ok 152 - tier limits keep optional spending below available ore, even after rescue losses
+  ---
+  duration_ms: 7.7181
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, unsupported, disconnected and forged saves reset safely
+ok 153 - corrupt, oversized, unsupported, disconnected and forged saves reset safely
+  ---
+  duration_ms: 5.1469
+  type: 'test'
+  ...
+# Subtest: restarting reconstructs the same untouched map and clears the ledger
+ok 154 - restarting reconstructs the same untouched map and clears the ledger
+  ---
+  duration_ms: 2.2155
+  type: 'test'
+  ...
+# Subtest: complete campaign through legal actions, with reloads at milestones: seed 1642026
+ok 155 - complete campaign through legal actions, with reloads at milestones: seed 1642026
+  ---
+  duration_ms: 543.0799
+  type: 'test'
+  ...
+# Subtest: complete campaign through legal actions, with reloads at milestones: seed 42
+ok 156 - complete campaign through legal actions, with reloads at milestones: seed 42
+  ---
+  duration_ms: 556.9518
+  type: 'test'
+  ...
+# Subtest: complete campaign through legal actions, with reloads at milestones: seed 20261201
+ok 157 - complete campaign through legal actions, with reloads at milestones: seed 20261201
+  ---
+  duration_ms: 534.4
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every static and dynamic message
+ok 158 - all eight languages cover every static and dynamic message
+  ---
+  duration_ms: 0.4277
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 320×568 intro, touch cards, preview, shop and responsive controls
+ok 159 - file:// zh-CN 320×568 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 875.3581
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 568×320 intro, touch cards, preview, shop and responsive controls
+ok 160 - file:// zh-CN 568×320 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 478.0221
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 1280×720 intro, touch cards, preview, shop and responsive controls
+ok 161 - file:// zh-CN 1280×720 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 565.2206
+  type: 'test'
+  ...
+# Subtest: file:// zh-CN 768×1024 intro, touch cards, preview, shop and responsive controls
+ok 162 - file:// zh-CN 768×1024 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 579.896
+  type: 'test'
+  ...
+# Subtest: file:// de 320×568 intro, touch cards, preview, shop and responsive controls
+ok 163 - file:// de 320×568 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 498.6664
+  type: 'test'
+  ...
+# Subtest: file:// de 568×320 intro, touch cards, preview, shop and responsive controls
+ok 164 - file:// de 568×320 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 481.4016
+  type: 'test'
+  ...
+# Subtest: file:// de 1280×720 intro, touch cards, preview, shop and responsive controls
+ok 165 - file:// de 1280×720 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 560.1165
+  type: 'test'
+  ...
+# Subtest: file:// de 768×1024 intro, touch cards, preview, shop and responsive controls
+ok 166 - file:// de 768×1024 intro, touch cards, preview, shop and responsive controls
+  ---
+  duration_ms: 594.6346
+  type: 'test'
+  ...
+# Subtest: real shop clicks debit coins, raise a hand level, edit a card, save and continue
+ok 167 - real shop clicks debit coins, raise a hand level, edit a card, save and continue
+  ---
+  duration_ms: 720.2726
+  type: 'test'
+  ...
+# Subtest: loss is reached through legal UI play, result remains reachable, and restart resets it
+ok 168 - loss is reached through legal UI play, result remains reachable, and restart resets it
+  ---
+  duration_ms: 988.8364
+  type: 'test'
+  ...
+# Subtest: all eight languages localize title, dynamic guide and catalogue without replacing the run
+ok 169 - all eight languages localize title, dynamic guide and catalogue without replacing the run
+  ---
+  duration_ms: 556.5629
+  type: 'test'
+  ...
+# Subtest: corrupted save and disabled browser storage both fall back safely
+ok 170 - corrupted save and disabled browser storage both fall back safely
+  ---
+  duration_ms: 396.0893
+  type: 'test'
+  ...
+# Subtest: original offer toString save falls back, then real purchases and sales recover finite coins
+ok 171 - original offer toString save falls back, then real purchases and sales recover finite coins
+  ---
+  duration_ms: 493.7998
+  type: 'test'
+  ...
+# Subtest: original owned toString save falls back, then real purchases and sales recover finite coins
+ok 172 - original owned toString save falls back, then real purchases and sales recover finite coins
+  ---
+  duration_ms: 492.7375
+  type: 'test'
+  ...
+# Subtest: nested-array stamp IDs fall back in the browser and allow clean shop transactions
+ok 173 - nested-array stamp IDs fall back in the browser and allow clean shop transactions
+  ---
+  duration_ms: 1692.8891
+  type: 'test'
+  ...
+# Subtest: pre-fix v1 browser save resumes purchases, sales, lessons, edits, restocks and the same seeded next round
+ok 174 - pre-fix v1 browser save resumes purchases, sales, lessons, edits, restocks and the same seeded next round
+  ---
+  duration_ms: 564.2596
+  type: 'test'
+  ...
+# Subtest: entire 24-trial campaign wins through real mobile UI actions including all shop decisions
+ok 175 - entire 24-trial campaign wins through real mobile UI actions including all shop decisions
+  ---
+  duration_ms: 8132.57
+  type: 'test'
+  ...
+# Subtest: static HTTP subdirectory and language-preserving return link work without network services
+ok 176 - static HTTP subdirectory and language-preserving return link work without network services
+  ---
+  duration_ms: 238.5875
+  type: 'test'
+  ...
+# Subtest: original SVG cover renders without external assets or script errors
+ok 177 - original SVG cover renders without external assets or script errors
+  ---
+  duration_ms: 132.97
+  type: 'test'
+  ...
+# Subtest: recognizes every standard and modified-deck hand; only combination cards score
+ok 178 - recognizes every standard and modified-deck hand; only combination cards score
+  ---
+  duration_ms: 1.2901
+  type: 'test'
+  ...
+# Subtest: Ace can end either straight, but cannot wrap through king and two
+ok 179 - Ace can end either straight, but cannot wrap through king and two
+  ---
+  duration_ms: 0.1454
+  type: 'test'
+  ...
+# Subtest: exhaustive enumeration of all 2,598,960 five-card hands matches independent poker frequencies
+ok 180 - exhaustive enumeration of all 2,598,960 five-card hands matches independent poker frequencies
+  ---
+  duration_ms: 1554.3344
+  type: 'test'
+  ...
+# Subtest: preview is pure, uses actual selected cards, and play commits exactly that score and trace
+ok 181 - preview is pure, uses actual selected cards, and play commits exactly that score and trace
+  ---
+  duration_ms: 3.064
+  type: 'test'
+  ...
+# Subtest: addition and multiplication fire left to right; card foil precedes vellum
+ok 182 - addition and multiplication fire left to right; card foil precedes vellum
+  ---
+  duration_ms: 0.3484
+  type: 'test'
+  ...
+# Subtest: all 24 scoring stamps implement their described numeric effects
+ok 183 - all 24 scoring stamps implement their described numeric effects
+  ---
+  duration_ms: 0.7421
+  type: 'test'
+  ...
+# Subtest: conditional stamps are inactive when their stated conditions are absent
+ok 184 - conditional stamps are inactive when their stated conditions are absent
+  ---
+  duration_ms: 0.1665
+  type: 'test'
+  ...
+# Subtest: tip pays on wins and pocket grants its exchange only when the next round starts
+ok 185 - tip pays on wins and pocket grants its exchange only when the next round starts
+  ---
+  duration_ms: 1.7498
+  type: 'test'
+  ...
+# Subtest: invalid plays, duplicate selections and oversize selections leave state untouched
+ok 186 - invalid plays, duplicate selections and oversize selections leave state untouched
+  ---
+  duration_ms: 0.3331
+  type: 'test'
+  ...
+# Subtest: exchange limits, draw exhaustion and card conservation
+ok 187 - exchange limits, draw exhaustion and card conservation
+  ---
+  duration_ms: 0.7053
+  type: 'test'
+  ...
+# Subtest: shop charges exactly once, rejects insufficient money and cannot be used during a trial
+ok 188 - shop charges exactly once, rejects insufficient money and cannot be used during a trial
+  ---
+  duration_ms: 2.7576
+  type: 'test'
+  ...
+# Subtest: lessons upgrade true base values; rerolls cost progressively and preserve edit limits
+ok 189 - lessons upgrade true base values; rerolls cost progressively and preserve edit limits
+  ---
+  duration_ms: 2.0027
+  type: 'test'
+  ...
+# Subtest: deck edits have unique identities, preserve all zones, replace finishes and enforce four edits
+ok 190 - deck edits have unique identities, preserve all zones, replace finishes and enforce four edits
+  ---
+  duration_ms: 1.0841
+  type: 'test'
+  ...
+# Subtest: deck min/max and duplicate finishes reject before taking money
+ok 191 - deck min/max and duplicate finishes reject before taking money
+  ---
+  duration_ms: 2.4802
+  type: 'test'
+  ...
+# Subtest: all eight third-trial rules affect limits or exact scoring
+ok 192 - all eight third-trial rules affect limits or exact scoring
+  ---
+  duration_ms: 0.2314
+  type: 'test'
+  ...
+# Subtest: a depleted five-card-only trial loses instead of trapping the player with fewer than five cards
+ok 193 - a depleted five-card-only trial loses instead of trapping the player with fewer than five cards
+  ---
+  duration_ms: 0.36
+  type: 'test'
+  ...
+# Subtest: 24 real trials clear without injecting money, levels, score or victory
+ok 194 - 24 real trials clear without injecting money, levels, score or victory
+  ---
+  duration_ms: 89.6813
+  type: 'test'
+  ...
+# Subtest: poor legal play eventually loses; replaying the original seed resets all progression
+ok 195 - poor legal play eventually loses; replaying the original seed resets all progression
+  ---
+  duration_ms: 0.2997
+  type: 'test'
+  ...
+# Subtest: saved RNG resumes the same discard, stock, restock and next-shuffle stream
+ok 196 - saved RNG resumes the same discard, stock, restock and next-shuffle stream
+  ---
+  duration_ms: 3.15
+  type: 'test'
+  ...
+# Subtest: bad JSON, damaged checksums and internally impossible save data safely fail closed
+ok 197 - bad JSON, damaged checksums and internally impossible save data safely fail closed
+  ---
+  duration_ms: 2.0371
+  type: 'test'
+  ...
+# Subtest: original offer toString corruption is rejected at save, load and purchase without changing resources
+ok 198 - original offer toString corruption is rejected at save, load and purchase without changing resources
+  ---
+  duration_ms: 1.5661
+  type: 'test'
+  ...
+# Subtest: original owned toString corruption is rejected at save, load and sale without changing resources
+ok 199 - original owned toString corruption is rejected at save, load and sale without changing resources
+  ---
+  duration_ms: 0.7537
+  type: 'test'
+  ...
+# Subtest: inherited keys and nested or non-string stamp IDs cannot be coerced into accepted catalogue keys
+ok 200 - inherited keys and nested or non-string stamp IDs cannot be coerced into accepted catalogue keys
+  ---
+  duration_ms: 9.1412
+  type: 'test'
+  ...
+# Subtest: nested card, zone and scoring-trace identifiers are rejected without throwing or coercion
+ok 201 - nested card, zone and scoring-trace identifiers are rejected without throwing or coercion
+  ---
+  duration_ms: 1.5529
+  type: 'test'
+  ...
+# Subtest: transaction arguments require primitive strings and own action keys; every rejected call is atomic
+ok 202 - transaction arguments require primitive strings and own action keys; every rejected call is atomic
+  ---
+  duration_ms: 4.6819
+  type: 'test'
+  ...
+# Subtest: malformed transaction state and numeric boundaries leave coins, inventory, edit counts and RNG unchanged
+ok 203 - malformed transaction state and numeric boundaries leave coins, inventory, edit counts and RNG unchanged
+  ---
+  duration_ms: 3.6699
+  type: 'test'
+  ...
+# Subtest: stamp and edit price catalogues have no inherited keys and cannot acquire mutated prices
+ok 204 - stamp and edit price catalogues have no inherited keys and cannot acquire mutated prices
+  ---
+  duration_ms: 0.15
+  type: 'test'
+  ...
+# Subtest: all seven primitive-string edit actions remain legal and charge their exact immutable prices
+ok 205 - all seven primitive-string edit actions remain legal and charge their exact immutable prices
+  ---
+  duration_ms: 0.7323
+  type: 'test'
+  ...
+# Subtest: pre-fix v1 save remains byte-compatible and resumes all legal shop transactions and seeded draws
+ok 206 - pre-fix v1 save remains byte-compatible and resumes all legal shop transactions and seeded draws
+  ---
+  duration_ms: 2.9458
+  type: 'test'
+  ...
+# Subtest: all eight locales cover the same keys, hands, bosses and 26 stamp rules
+ok 207 - all eight locales cover the same keys, hands, bosses and 26 stamp rules
+  ---
+  duration_ms: 0.9571
+  type: 'test'
+  ...
+# Screenshots: C:\\Users\\86137\\AppData\\Local\\Temp\\night-guestbook-browser-QK6Su0
+# Subtest: zh-CN 320x568: intro, preparation, play, taps and reload
+ok 208 - zh-CN 320x568: intro, preparation, play, taps and reload
+  ---
+  duration_ms: 896.1282
+  type: 'test'
+  ...
+# Subtest: zh-CN 568x320: intro, preparation, play, taps and reload
+ok 209 - zh-CN 568x320: intro, preparation, play, taps and reload
+  ---
+  duration_ms: 513.4234
+  type: 'test'
+  ...
+# Subtest: zh-CN 1280x720: intro, preparation, play, taps and reload
+ok 210 - zh-CN 1280x720: intro, preparation, play, taps and reload
+  ---
+  duration_ms: 574.9917
+  type: 'test'
+  ...
+# Subtest: de 320x568: intro, preparation, play, taps and reload
+ok 211 - de 320x568: intro, preparation, play, taps and reload
+  ---
+  duration_ms: 521.8278
+  type: 'test'
+  ...
+# Subtest: de 568x320: intro, preparation, play, taps and reload
+ok 212 - de 568x320: intro, preparation, play, taps and reload
+  ---
+  duration_ms: 481.3392
+  type: 'test'
+  ...
+# Subtest: de 1280x720: intro, preparation, play, taps and reload
+ok 213 - de 1280x720: intro, preparation, play, taps and reload
+  ---
+  duration_ms: 537.1127
+  type: 'test'
+  ...
+# Subtest: real UI public-clue solver plays all ten nights and resumes during night four
+ok 214 - real UI public-clue solver plays all ten nights and resumes during night four
+  ---
+  duration_ms: 5133.4884
+  type: 'test'
+  ...
+# Subtest: all eight languages cover titles, dynamic evidence, guides and language changes without progress loss
+ok 215 - all eight languages cover titles, dynamic evidence, guides and language changes without progress loss
+  ---
+  duration_ms: 620.4319
+  type: 'test'
+  ...
+# Subtest: resource plan, oil, full beds, closure and restart are bound to real UI state
+ok 216 - resource plan, oil, full beds, closure and restart are bound to real UI state
+  ---
+  duration_ms: 843.872
+  type: 'test'
+  ...
+# Subtest: damaged saves safely reset, while unavailable storage still allows actual play
+ok 217 - damaged saves safely reset, while unavailable storage still allows actual play
+  ---
+  duration_ms: 506.1599
+  type: 'test'
+  ...
+# Subtest: all four original checksummed malformed-ID saves reset safely and then save real UI progress
+ok 218 - all four original checksummed malformed-ID saves reset safely and then save real UI progress
+  ---
+  duration_ms: 1286.3233
+  type: 'test'
+  ...
+# Subtest: a pre-fix legal v1 save restores exact resources and evidence and continues through the UI
+ok 219 - a pre-fix legal v1 save restores exact resources and evidence and continues through the UI
+  ---
+  duration_ms: 456.8489
+  type: 'test'
+  ...
+# Subtest: static HTTP entry works with only relative local resources and preserves the lobby language
+ok 220 - static HTTP entry works with only relative local resources and preserves the lobby language
+  ---
+  duration_ms: 193.677
+  type: 'test'
+  ...
+# Subtest: seeded roster: ten nights, fifty distinct visitors, all clue faults agree with identity
+ok 221 - seeded roster: ten nights, fifty distinct visitors, all clue faults agree with identity
+  ---
+  duration_ms: 4.0744
+  type: 'test'
+  ...
+# Subtest: private identity and unpaid answers never appear in the public guest
+ok 222 - private identity and unpaid answers never appear in the public guest
+  ---
+  duration_ms: 0.4174
+  type: 'test'
+  ...
+# Subtest: each visitor can be deduced from public clues within the balanced budget
+ok 223 - each visitor can be deduced from public clues within the balanced budget
+  ---
+  duration_ms: 3.4274
+  type: 'test'
+  ...
+# Subtest: paid checks are budgeted, repeated checks free, invalid requests do not mutate
+ok 224 - paid checks are budgeted, repeated checks free, invalid requests do not mutate
+  ---
+  duration_ms: 0.2775
+  type: 'test'
+  ...
+# Subtest: beds are finite; duplicate admissions and settlements are idempotent
+ok 225 - beds are finite; duplicate admissions and settlements are idempotent
+  ---
+  duration_ms: 0.2949
+  type: 'test'
+  ...
+# Subtest: gifts, echoes, cold-night heating and carried checks use the documented arithmetic
+ok 226 - gifts, echoes, cold-night heating and carried checks use the documented arithmetic
+  ---
+  duration_ms: 0.7258
+  type: 'test'
+  ...
+# Subtest: independent public-evidence solver completes 100 ten-night campaigns
+ok 227 - independent public-evidence solver completes 100 ten-night campaigns
+  ---
+  duration_ms: 13.8513
+  type: 'test'
+  ...
+# Subtest: full campaigns reach shelter and quiet endings without altering state
+ok 228 - full campaigns reach shelter and quiet endings without altering state
+  ---
+  duration_ms: 0.4611
+  type: 'test'
+  ...
+# Subtest: careless intake can close the station, followed by a genuine clean restart
+ok 229 - careless intake can close the station, followed by a genuine clean restart
+  ---
+  duration_ms: 0.2208
+  type: 'test'
+  ...
+# Subtest: saves replay the actual commands at every phase and mid-investigation
+ok 230 - saves replay the actual commands at every phase and mid-investigation
+  ---
+  duration_ms: 3.6356
+  type: 'test'
+  ...
+# Subtest: truncated, tampered, oversized and incompatible saves safely return null
+ok 231 - truncated, tampered, oversized and incompatible saves safely return null
+  ---
+  duration_ms: 0.8863
+  type: 'test'
+  ...
+# Subtest: original checksummed array-ID audit saves are rejected
+ok 232 - original checksummed array-ID audit saves are rejected
+  ---
+  duration_ms: 0.1776
+  type: 'test'
+  ...
+# Subtest: live actions reject non-string enum IDs before coercion and without state changes
+ok 233 - live actions reject non-string enum IDs before coercion and without state changes
+  ---
+  duration_ms: 2.6335
+  type: 'test'
+  ...
+# Subtest: checksummed logs validate all enum fields and numeric visitor indexes
+ok 234 - checksummed logs validate all enum fields and numeric visitor indexes
+  ---
+  duration_ms: 2.4328
+  type: 'test'
+  ...
+# Subtest: pre-fix v1 saves and all permitted string enums still restore and continue
+ok 235 - pre-fix v1 saves and all permitted string enums still restore and continue
+  ---
+  duration_ms: 0.3865
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries contain the same complete set of translated keys
+ok 236 - all eight dictionaries contain the same complete set of translated keys
+  ---
+  duration_ms: 1.8318
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 320x568 zh-CN
+ok 237 - file UI, intro, movement, turns and overlays: 320x568 zh-CN
+  ---
+  duration_ms: 822.9413
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 320x568 de
+ok 238 - file UI, intro, movement, turns and overlays: 320x568 de
+  ---
+  duration_ms: 415.0817
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 568x320 zh-CN
+ok 239 - file UI, intro, movement, turns and overlays: 568x320 zh-CN
+  ---
+  duration_ms: 418.0719
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 568x320 de
+ok 240 - file UI, intro, movement, turns and overlays: 568x320 de
+  ---
+  duration_ms: 416.7201
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 1280x720 zh-CN
+ok 241 - file UI, intro, movement, turns and overlays: 1280x720 zh-CN
+  ---
+  duration_ms: 470.136
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 1280x720 de
+ok 242 - file UI, intro, movement, turns and overlays: 1280x720 de
+  ---
+  duration_ms: 473.5723
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 768x1024 zh-CN
+ok 243 - file UI, intro, movement, turns and overlays: 768x1024 zh-CN
+  ---
+  duration_ms: 501.5229
+  type: 'test'
+  ...
+# Subtest: file UI, intro, movement, turns and overlays: 768x1024 de
+ok 244 - file UI, intro, movement, turns and overlays: 768x1024 de
+  ---
+  duration_ms: 503.5729
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries are complete, localized and title-linked
+ok 245 - all eight dictionaries are complete, localized and title-linked
+  ---
+  duration_ms: 274.9516
+  type: 'test'
+  ...
+# Subtest: reward, breeding previews, lineage, victory and retry bind to earned engine states
+ok 246 - reward, breeding previews, lineage, victory and retry bind to earned engine states
+  ---
+  duration_ms: 1648.1863
+  type: 'test'
+  ...
+# Subtest: reload preserves live battle; corrupted save safely recovers
+ok 247 - reload preserves live battle; corrupted save safely recovers
+  ---
+  duration_ms: 314.1085
+  type: 'test'
+  ...
+# Subtest: original invalid skill saves show recovery and produce a reloadable new battle
+ok 248 - original invalid skill saves show recovery and produce a reloadable new battle
+  ---
+  duration_ms: 546.6022
+  type: 'test'
+  ...
+# Subtest: valid learned skill remains selectable after camp, battle and reload
+ok 249 - valid learned skill remains selectable after camp, battle and reload
+  ---
+  duration_ms: 312.8211
+  type: 'test'
+  ...
+# Subtest: real touch attacks win a battle, teach a reward and advance the campaign
+ok 250 - real touch attacks win a battle, teach a reward and advance the campaign
+  ---
+  duration_ms: 1512.0983
+  type: 'test'
+  ...
+# Subtest: defeat and retry preserve lineage; unavailable storage stays playable
+ok 251 - defeat and retry preserve lineage; unavailable storage stays playable
+  ---
+  duration_ms: 373.9044
+  type: 'test'
+  ...
+# Subtest: static HTTP entry loads relative assets without external requests
+ok 252 - static HTTP entry loads relative assets without external requests
+  ---
+  duration_ms: 193.1088
+  type: 'test'
+  ...
+# Subtest: initial seed, four unique units, content count and deterministic restart
+ok 253 - initial seed, four unique units, content count and deterministic restart
+  ---
+  duration_ms: 5.4822
+  type: 'test'
+  ...
+# Subtest: AP costs, occupied cells, impassable folds, movement range and ink path cost
+ok 254 - AP costs, occupied cells, impassable folds, movement range and ink path cost
+  ---
+  duration_ms: 1.2938
+  type: 'test'
+  ...
+# Subtest: skill range, supercover line of sight, AP, learned skills and correct target team
+ok 255 - skill range, supercover line of sight, AP, learned skills and correct target team
+  ---
+  duration_ms: 1.0138
+  type: 'test'
+  ...
+# Subtest: paths are orthogonal, avoid occupied intermediate tiles and respect weighted detours
+ok 256 - paths are orthogonal, avoid occupied intermediate tiles and respect weighted detours
+  ---
+  duration_ms: 0.8283
+  type: 'test'
+  ...
+# Subtest: turn ending replenishes AP, exposes fixed intent and ends at round 30
+ok 257 - turn ending replenishes AP, exposes fixed intent and ends at round 30
+  ---
+  duration_ms: 2.4824
+  type: 'test'
+  ...
+# Subtest: enemy intents strike marked cells, not a unit that dodged away
+ok 258 - enemy intents strike marked cells, not a unit that dodged away
+  ---
+  duration_ms: 1.2093
+  type: 'test'
+  ...
+# Subtest: healing, shields, root and stun use actual target rules
+ok 259 - healing, shields, root and stun use actual target rules
+  ---
+  duration_ms: 0.7543
+  type: 'test'
+  ...
+# Subtest: root cancels planned enemy movement and stun cancels a marked attack
+ok 260 - root cancels planned enemy movement and stun cancels a marked attack
+  ---
+  duration_ms: 1.257
+  type: 'test'
+  ...
+# Subtest: all sixteen skills resolve legal effects, AP costs, area targets and jumps
+ok 261 - all sixteen skills resolve legal effects, AP costs, area targets and jumps
+  ---
+  duration_ms: 8.3536
+  type: 'test'
+  ...
+# Subtest: save envelopes reject malformed, tampered, out-of-range and duplicate data
+ok 262 - save envelopes reject malformed, tampered, out-of-range and duplicate data
+  ---
+  duration_ms: 1.9667
+  type: 'test'
+  ...
+# Subtest: reject original independent-review save: invalid-skill-array.json
+ok 263 - reject original independent-review save: invalid-skill-array.json
+  ---
+  duration_ms: 0.8625
+  type: 'test'
+  ...
+# Subtest: reject original independent-review save: invalid-skill-nested-array.json
+ok 264 - reject original independent-review save: invalid-skill-nested-array.json
+  ---
+  duration_ms: 0.5352
+  type: 'test'
+  ...
+# Subtest: every campaign phase rejects non-string and unknown archive skill, trait and job IDs
+ok 265 - every campaign phase rejects non-string and unknown archive skill, trait and job IDs
+  ---
+  duration_ms: 45.6468
+  type: 'test'
+  ...
+# Subtest: battle copies, enemies, terrain and log IDs are validated without coercion
+ok 266 - battle copies, enemies, terrain and log IDs are validated without coercion
+  ---
+  duration_ms: 9.6393
+  type: 'test'
+  ...
+# Subtest: reward IDs reject nested values while a legitimately learned sunrise survives camp and battle restore
+ok 267 - reward IDs reject nested values while a legitimately learned sunrise survives camp and battle restore
+  ---
+  duration_ms: 5.2797
+  type: 'test'
+  ...
+# Subtest: genetics stay bounded, retain provenance and reproduce for the same seed and pairing
+ok 268 - genetics stay bounded, retain provenance and reproduce for the same seed and pairing
+  ---
+  duration_ms: 20.2924
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 1
+ok 269 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 1
+  ---
+  duration_ms: 69.9602
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 17
+ok 270 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 17
+  ---
+  duration_ms: 53.519
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 42
+ok 271 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 42
+  ---
+  duration_ms: 51.0213
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 20261201
+ok 272 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 20261201
+  ---
+  duration_ms: 86.2356
+  type: 'test'
+  ...
+# Subtest: zh-CN 320×568: first-run dialog, running room and help fit
+ok 273 - zh-CN 320×568: first-run dialog, running room and help fit
+  ---
+  duration_ms: 858.5077
+  type: 'test'
+  ...
+# Subtest: zh-CN 568×320: first-run dialog, running room and help fit
+ok 274 - zh-CN 568×320: first-run dialog, running room and help fit
+  ---
+  duration_ms: 408.6486
+  type: 'test'
+  ...
+# Subtest: zh-CN 1280×720: first-run dialog, running room and help fit
+ok 275 - zh-CN 1280×720: first-run dialog, running room and help fit
+  ---
+  duration_ms: 485.8639
+  type: 'test'
+  ...
+# Subtest: de 320×568: first-run dialog, running room and help fit
+ok 276 - de 320×568: first-run dialog, running room and help fit
+  ---
+  duration_ms: 421.7268
+  type: 'test'
+  ...
+# Subtest: de 568×320: first-run dialog, running room and help fit
+ok 277 - de 568×320: first-run dialog, running room and help fit
+  ---
+  duration_ms: 403.456
+  type: 'test'
+  ...
+# Subtest: de 1280×720: first-run dialog, running room and help fit
+ok 278 - de 1280×720: first-run dialog, running room and help fit
+  ---
+  duration_ms: 450.3594
+  type: 'test'
+  ...
+# Subtest: tablet and additional phone orientations keep canvas and all controls visible
+ok 279 - tablet and additional phone orientations keep canvas and all controls visible
+  ---
+  duration_ms: 413.1276
+  type: 'test'
+  ...
+# Subtest: all remaining locales render translated UI, title and help without errors
+ok 280 - all remaining locales render translated UI, title and help without errors
+  ---
+  duration_ms: 1374.8917
+  type: 'test'
+  ...
+# Subtest: keyboard controls place, detonate, steer, pause, reset and restart real physics
+ok 281 - keyboard controls place, detonate, steer, pause, reset and restart real physics
+  ---
+  duration_ms: 1212.6001
+  type: 'test'
+  ...
+# Subtest: real touch hold and tap move and launch on 320px; rotation preserves the journey
+ok 282 - real touch hold and tap move and launch on 320px; rotation preserves the journey
+  ---
+  duration_ms: 1179.3833
+  type: 'test'
+  ...
+# Subtest: saved progress resumes, map revisits work, and corrupt storage safely recovers
+ok 283 - saved progress resumes, map revisits work, and corrupt storage safely recovers
+  ---
+  duration_ms: 485.6623
+  type: 'test'
+  ...
+# Subtest: finished saves show the real ending and permit revisiting and a new journey
+ok 284 - finished saves show the real ending and permit revisiting and a new journey
+  ---
+  duration_ms: 239.9718
+  type: 'test'
+  ...
+# Subtest: cover SVG renders as a complete local illustration
+ok 285 - cover SVG renders as a complete local illustration
+  ---
+  duration_ms: 106.4417
+  type: 'test'
+  ...
+# Subtest: a full room is completed via browser buttons and keyboard; UI and saved checkpoint agree
+ok 286 - a full room is completed via browser buttons and keyboard; UI and saved checkpoint agree
+  ---
+  duration_ms: 913.2815
+  type: 'test'
+  ...
+# Subtest: blocked localStorage still starts and plays without an uncaught error
+ok 287 - blocked localStorage still starts and plays without an uncaught error
+  ---
+  duration_ms: 272.0869
+  type: 'test'
+  ...
+# Subtest: ordinary static HTTP serving resolves local assets and preserves the return language
+ok 288 - ordinary static HTTP serving resolves local assets and preserves the return language
+  ---
+  duration_ms: 270.5264
+  type: 'test'
+  ...
+# Subtest: 24 authored, connected rooms have distinct geometry and bounded content
+ok 289 - 24 authored, connected rooms have distinct geometry and bounded content
+  ---
+  duration_ms: 1.6202
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover every static and dynamic key without Chinese fallback
+ok 290 - all eight dictionaries cover every static and dynamic key without Chinese fallback
+  ---
+  duration_ms: 1.0856
+  type: 'test'
+  ...
+# Subtest: ground is stable for a full minute and input speed is bounded
+ok 291 - ground is stable for a full minute and input speed is bounded
+  ---
+  duration_ms: 6.2985
+  type: 'test'
+  ...
+# Subtest: one grounded kernel at a time; no air placement; remote detonation
+ok 292 - one grounded kernel at a time; no air placement; remote detonation
+  ---
+  duration_ms: 1.2746
+  type: 'test'
+  ...
+# Subtest: Puff imparts an upward arc and allows an actual platform landing
+ok 293 - Puff imparts an upward arc and allows an actual platform landing
+  ---
+  duration_ms: 0.8132
+  type: 'test'
+  ...
+# Subtest: ray intersection handles edges, parallel rays and intervening solid rectangles
+ok 294 - ray intersection handles edges, parallel rays and intervening solid rectangles
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: solid book spine occludes an explosion impulse
+ok 295 - solid book spine occludes an explosion impulse
+  ---
+  duration_ms: 0.1616
+  type: 'test'
+  ...
+# Subtest: a tearing wall shields its far side for this wave, then opens for the next
+ok 296 - a tearing wall shields its far side for this wave, then opens for the next
+  ---
+  duration_ms: 0.1506
+  type: 'test'
+  ...
+# Subtest: Puff cannot tear thick paper, Echo can; Gust cannot tear either paper
+ok 297 - Puff cannot tear thick paper, Echo can; Gust cannot tear either paper
+  ---
+  duration_ms: 0.2099
+  type: 'test'
+  ...
+# Subtest: Gust is directional and gives lateral momentum only inside its cone
+ok 298 - Gust is directional and gives lateral momentum only inside its cone
+  ---
+  duration_ms: 0.2379
+  type: 'test'
+  ...
+# Subtest: only the matching wind activates a pinwheel, and obstacles still occlude it
+ok 299 - only the matching wind activates a pinwheel, and obstacles still occlude it
+  ---
+  duration_ms: 0.1572
+  type: 'test'
+  ...
+# Subtest: Echo pods relay beyond the original radius and do not loop forever
+ok 300 - Echo pods relay beyond the original radius and do not loop forever
+  ---
+  duration_ms: 0.1554
+  type: 'test'
+  ...
+# Subtest: locked types cannot be selected and type discovery follows visited rooms
+ok 301 - locked types cannot be selected and type discovery follows visited rooms
+  ---
+  duration_ms: 0.098
+  type: 'test'
+  ...
+# Subtest: doors reject missing petals and switches; a locked room cannot be map-warped
+ok 302 - doors reject missing petals and switches; a locked room cannot be map-warped
+  ---
+  duration_ms: 1.4595
+  type: 'test'
+  ...
+# Subtest: falling and manual reset return to the reached flag and preserve discoveries
+ok 303 - falling and manual reset return to the reached flag and preserve discoveries
+  ---
+  duration_ms: 1.1027
+  type: 'test'
+  ...
+# Subtest: pause freezes all simulation state and resume does not consume missed time
+ok 304 - pause freezes all simulation state and resume does not consume missed time
+  ---
+  duration_ms: 0.1153
+  type: 'test'
+  ...
+# Subtest: fixed-step contract rejects variable dt
+ok 305 - fixed-step contract rejects variable dt
+  ---
+  duration_ms: 0.3114
+  type: 'test'
+  ...
+# Subtest: high-speed collision cannot tunnel through a solid spine or the floor
+ok 306 - high-speed collision cannot tunnel through a solid spine or the floor
+  ---
+  duration_ms: 0.1479
+  type: 'test'
+  ...
+# Subtest: seeded repeated stress inputs remain finite and bounded for 100,000 ticks
+ok 307 - seeded repeated stress inputs remain finite and bounded for 100,000 ticks
+  ---
+  duration_ms: 50.6284
+  type: 'test'
+  ...
+# Subtest: every room is solved through actual input; every optional stamp is reachable
+    # Subtest: room 1
+    ok 1 - room 1
+      ---
+      duration_ms: 1.2807
+      type: 'test'
+      ...
+    # Subtest: room 2
+    ok 2 - room 2
+      ---
+      duration_ms: 1.1153
+      type: 'test'
+      ...
+    # Subtest: room 3
+    ok 3 - room 3
+      ---
+      duration_ms: 0.6787
+      type: 'test'
+      ...
+    # Subtest: room 4
+    ok 4 - room 4
+      ---
+      duration_ms: 0.5733
+      type: 'test'
+      ...
+    # Subtest: room 5
+    ok 5 - room 5
+      ---
+      duration_ms: 0.619
+      type: 'test'
+      ...
+    # Subtest: room 6
+    ok 6 - room 6
+      ---
+      duration_ms: 0.4981
+      type: 'test'
+      ...
+    # Subtest: room 7
+    ok 7 - room 7
+      ---
+      duration_ms: 0.4361
+      type: 'test'
+      ...
+    # Subtest: room 8
+    ok 8 - room 8
+      ---
+      duration_ms: 0.4126
+      type: 'test'
+      ...
+    # Subtest: room 9
+    ok 9 - room 9
+      ---
+      duration_ms: 0.5519
+      type: 'test'
+      ...
+    # Subtest: room 10
+    ok 10 - room 10
+      ---
+      duration_ms: 0.4981
+      type: 'test'
+      ...
+    # Subtest: room 11
+    ok 11 - room 11
+      ---
+      duration_ms: 0.4379
+      type: 'test'
+      ...
+    # Subtest: room 12
+    ok 12 - room 12
+      ---
+      duration_ms: 0.3992
+      type: 'test'
+      ...
+    # Subtest: room 13
+    ok 13 - room 13
+      ---
+      duration_ms: 0.71
+      type: 'test'
+      ...
+    # Subtest: room 14
+    ok 14 - room 14
+      ---
+      duration_ms: 0.5034
+      type: 'test'
+      ...
+    # Subtest: room 15
+    ok 15 - room 15
+      ---
+      duration_ms: 0.5847
+      type: 'test'
+      ...
+    # Subtest: room 16
+    ok 16 - room 16
+      ---
+      duration_ms: 1.04
+      type: 'test'
+      ...
+    # Subtest: room 17
+    ok 17 - room 17
+      ---
+      duration_ms: 0.8308
+      type: 'test'
+      ...
+    # Subtest: room 18
+    ok 18 - room 18
+      ---
+      duration_ms: 0.9397
+      type: 'test'
+      ...
+    # Subtest: room 19
+    ok 19 - room 19
+      ---
+      duration_ms: 0.9677
+      type: 'test'
+      ...
+    # Subtest: room 20
+    ok 20 - room 20
+      ---
+      duration_ms: 0.5746
+      type: 'test'
+      ...
+    # Subtest: room 21
+    ok 21 - room 21
+      ---
+      duration_ms: 0.7835
+      type: 'test'
+      ...
+    # Subtest: room 22
+    ok 22 - room 22
+      ---
+      duration_ms: 0.4178
+      type: 'test'
+      ...
+    # Subtest: room 23
+    ok 23 - room 23
+      ---
+      duration_ms: 0.442
+      type: 'test'
+      ...
+    # Subtest: room 24
+    ok 24 - room 24
+      ---
+      duration_ms: 0.5411
+      type: 'test'
+      ...
+    1..24
+ok 308 - every room is solved through actual input; every optional stamp is reachable
+  ---
+  duration_ms: 16.8919
+  type: 'test'
+  ...
+# Subtest: full journey is reproducible with the same inputs and seed
+ok 309 - full journey is reproducible with the same inputs and seed
+  ---
+  duration_ms: 12.2631
+  type: 'test'
+  ...
+# Subtest: round-trip save resumes at a flag and supports continued full victory
+ok 310 - round-trip save resumes at a flag and supports continued full victory
+  ---
+  duration_ms: 14.9624
+  type: 'test'
+  ...
+# Subtest: checkpoint save drops an airborne bomb safely and retains earned collectibles
+ok 311 - checkpoint save drops an airborne bomb safely and retains earned collectibles
+  ---
+  duration_ms: 0.4747
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and semantically corrupt saves safely start fresh
+ok 312 - malformed, oversized and semantically corrupt saves safely start fresh
+  ---
+  duration_ms: 1.4513
+  type: 'test'
+  ...
+# Subtest: file protocol: Chinese and German welcome/map/battle at 320×568, 568×320 and 1280×720
+ok 313 - file protocol: Chinese and German welcome/map/battle at 320×568, 568×320 and 1280×720
+  ---
+  duration_ms: 3561.9203
+  type: 'test'
+  ...
+# Subtest: full real browser journey uses only UI actions and equals the pure engine after every action
+ok 314 - full real browser journey uses only UI actions and equals the pure engine after every action
+  ---
+  duration_ms: 2316.0257
+  type: 'test'
+  ...
+# Subtest: damaged browser save falls back safely, title is localized, and in-session language change keeps state
+ok 315 - damaged browser save falls back safely, title is localized, and in-session language change keeps state
+  ---
+  duration_ms: 713.137
+  type: 'test'
+  ...
+# Subtest: checksummed inherited-key and nested-array saves fall back safely and allow real UI card play
+ok 316 - checksummed inherited-key and nested-array saves fall back safely and allow real UI card play
+  ---
+  duration_ms: 3244.0985
+  type: 'test'
+  ...
+# Subtest: the pre-fix version-one save resumes in Chrome and the next UI play keeps its original result
+ok 317 - the pre-fix version-one save resumes in Chrome and the next UI play keeps its original result
+  ---
+  duration_ms: 366.7336
+  type: 'test'
+  ...
+# Subtest: all saved game phases fit portrait, landscape, desktop and tablet, including long card descriptions
+ok 318 - all saved game phases fit portrait, landscape, desktop and tablet, including long card descriptions
+  ---
+  duration_ms: 4128.7653
+  type: 'test'
+  ...
+# Subtest: unavailable local storage does not block playing or the real defeat and restart flow
+ok 319 - unavailable local storage does not block playing or the real defeat and restart flow
+  ---
+  duration_ms: 1280.8028
+  type: 'test'
+  ...
+# Subtest: ordinary HTTP hosting uses relative resources and returns to the lobby with the chosen language
+ok 320 - ordinary HTTP hosting uses relative resources and returns to the lobby with the chosen language
+  ---
+  duration_ms: 722.1337
+  type: 'test'
+  ...
+# Subtest: card definitions use strict own string keys and cannot be changed through the public registry
+ok 321 - card definitions use strict own string keys and cannot be changed through the public registry
+  ---
+  duration_ms: 0.6903
+  type: 'test'
+  ...
+# Subtest: inherited and nested-array card IDs are rejected in deck, rewards and shop even with a matching checksum
+ok 322 - inherited and nested-array card IDs are rejected in deck, rewards and shop even with a matching checksum
+  ---
+  duration_ms: 178.675
+  type: 'test'
+  ...
+# Subtest: invalid card IDs fail before playing, with no exception, energy charge or other mutation
+ok 323 - invalid card IDs fail before playing, with no exception, energy charge or other mutation
+  ---
+  duration_ms: 4.5452
+  type: 'test'
+  ...
+# Subtest: invalid reward and shop definitions are rejected before consuming choices, gold or inventory
+ok 324 - invalid reward and shop definitions are rejected before consuming choices, gold or inventory
+  ---
+  duration_ms: 168.0139
+  type: 'test'
+  ...
+# Subtest: all saved enum fields and nested record shapes reject coercion and inherited names
+ok 325 - all saved enum fields and nested record shapes reject coercion and inherited names
+  ---
+  duration_ms: 160.454
+  type: 'test'
+  ...
+# Subtest: a pre-fix version-one save resumes and produces the original next-action checksum
+ok 326 - a pre-fix version-one save resumes and produces the original next-action checksum
+  ---
+  duration_ms: 1.1122
+  type: 'test'
+  ...
+# Subtest: content includes 36 original cards, 12 relics, and three branching seven-stop acts plus bosses
+ok 327 - content includes 36 original cards, 12 relics, and three branching seven-stop acts plus bosses
+  ---
+  duration_ms: 0.2494
+  type: 'test'
+  ...
+# Subtest: legal cards spend exact energy; illegal energy, target, card and phase leave state untouched
+ok 328 - legal cards spend exact energy; illegal energy, target, card and phase leave state untouched
+  ---
+  duration_ms: 0.4046
+  type: 'test'
+  ...
+# Subtest: deck conservation through hand cap, draw, discard, reshuffle and exhaustion
+ok 329 - deck conservation through hand cap, draw, discard, reshuffle and exhaustion
+  ---
+  duration_ms: 0.2447
+  type: 'test'
+  ...
+# Subtest: all 36 cards and their upgrades execute their real effects without losing cards
+ok 330 - all 36 cards and their upgrades execute their real effects without losing cards
+  ---
+  duration_ms: 1.2834
+  type: 'test'
+  ...
+# Subtest: ordered status resolution: poison kills before enemy acts, bypasses guard, then victory
+ok 331 - ordered status resolution: poison kills before enemy acts, bypasses guard, then victory
+  ---
+  duration_ms: 0.1122
+  type: 'test'
+  ...
+# Subtest: regeneration resolves before player poison; block expires unless warded
+ok 332 - regeneration resolves before player poison; block expires unless warded
+  ---
+  duration_ms: 0.1354
+  type: 'test'
+  ...
+# Subtest: weak, vulnerability, strength and per-hit rounding are applied consistently
+ok 333 - weak, vulnerability, strength and per-hit rounding are applied consistently
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: hand previews use actual strength, dexterity, weakness, vulnerable targets and first-hit relic
+ok 334 - hand previews use actual strength, dexterity, weakness, vulnerable targets and first-hit relic
+  ---
+  duration_ms: 0.1542
+  type: 'test'
+  ...
+# Subtest: displayed enemy attack matches actual health loss, including expiring vulnerability
+ok 335 - displayed enemy attack matches actual health loss, including expiring vulnerability
+  ---
+  duration_ms: 0.6916
+  type: 'test'
+  ...
+# Subtest: save wrapper rejects truncated, changed, duplicate, missing and contradictory data
+ok 336 - save wrapper rejects truncated, changed, duplicate, missing and contradictory data
+  ---
+  duration_ms: 1.2231
+  type: 'test'
+  ...
+# Subtest: camp upgrades and rests, shop buys and removal, event choices are phase guarded
+ok 337 - camp upgrades and rests, shop buys and removal, event choices are phase guarded
+  ---
+  duration_ms: 0.2247
+  type: 'test'
+  ...
+# Subtest: loss is real, post-loss moves are rejected, and restart recreates the seed without old progress
+ok 338 - loss is real, post-loss moves are rejected, and restart recreates the seed without old progress
+  ---
+  duration_ms: 0.2858
+  type: 'test'
+  ...
+# Subtest: all twelve relics apply their advertised timing and amounts
+ok 339 - all twelve relics apply their advertised timing and amounts
+  ---
+  duration_ms: 0.3886
+  type: 'test'
+  ...
+# Subtest: disconnected route choices cannot teleport, and simultaneous self-damage takes priority over victory
+ok 340 - disconnected route choices cannot teleport, and simultaneous self-damage takes priority over victory
+  ---
+  duration_ms: 1.8525
+  type: 'test'
+  ...
+# Subtest: independent legal-action solver completes every boss and all 24 stops on twelve seeds
+ok 341 - independent legal-action solver completes every boss and all 24 stops on twelve seeds
+  ---
+  duration_ms: 1495.5602
+  type: 'test'
+  ...
+# Subtest: mid-battle resume replays every remaining action identically, including RNG rewards and shuffles
+ok 342 - mid-battle resume replays every remaining action identically, including RNG rewards and shuffles
+  ---
+  duration_ms: 107.8522
+  type: 'test'
+  ...
+# Subtest: all eight locale dictionaries cover every UI key, card, relic and effect without fallback
+ok 343 - all eight locale dictionaries cover every UI key, card, relic and effect without fallback
+  ---
+  duration_ms: 2.2903
+  type: 'test'
+  ...
+# Subtest: file:// 320×568 zh-CN: tutorial, map, aim, shot, pause and battle UI
+ok 344 - file:// 320×568 zh-CN: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 7417.3933
+  type: 'test'
+  ...
+# Subtest: file:// 320×568 de: tutorial, map, aim, shot, pause and battle UI
+ok 345 - file:// 320×568 de: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 5507.0102
+  type: 'test'
+  ...
+# Subtest: file:// 568×320 zh-CN: tutorial, map, aim, shot, pause and battle UI
+ok 346 - file:// 568×320 zh-CN: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 5715.5611
+  type: 'test'
+  ...
+# Subtest: file:// 568×320 de: tutorial, map, aim, shot, pause and battle UI
+ok 347 - file:// 568×320 de: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 6125.6228
+  type: 'test'
+  ...
+# Subtest: file:// 1280×720 zh-CN: tutorial, map, aim, shot, pause and battle UI
+ok 348 - file:// 1280×720 zh-CN: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 5874.1705
+  type: 'test'
+  ...
+# Subtest: file:// 1280×720 de: tutorial, map, aim, shot, pause and battle UI
+ok 349 - file:// 1280×720 de: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 3371.3877
+  type: 'test'
+  ...
+# Subtest: file:// 768×1024 zh-CN: tutorial, map, aim, shot, pause and battle UI
+ok 350 - file:// 768×1024 zh-CN: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 5068.6431
+  type: 'test'
+  ...
+# Subtest: file:// 768×1024 de: tutorial, map, aim, shot, pause and battle UI
+ok 351 - file:// 768×1024 de: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 4679.8581
+  type: 'test'
+  ...
+# Subtest: file:// 1024×768 zh-CN: tutorial, map, aim, shot, pause and battle UI
+ok 352 - file:// 1024×768 zh-CN: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 6107.2233
+  type: 'test'
+  ...
+# Subtest: file:// 1024×768 de: tutorial, map, aim, shot, pause and battle UI
+ok 353 - file:// 1024×768 de: tutorial, map, aim, shot, pause and battle UI
+  ---
+  duration_ms: 3845.1789
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover every key, titles, tutorial and item descriptions
+ok 354 - all eight dictionaries cover every key, titles, tutorial and item descriptions
+  ---
+  duration_ms: 291.0193
+  type: 'test'
+  ...
+# Subtest: mid-flight reload, invalid save recovery, inventory, restart and language preserve state
+ok 355 - mid-flight reload, invalid save recovery, inventory, restart and language preserve state
+  ---
+  duration_ms: 2492.0433
+  type: 'test'
+  ...
+# Subtest: storage denied still starts, runs and reports non-persistence
+ok 356 - storage denied still starts, runs and reports non-persistence
+  ---
+  duration_ms: 224.2999
+  type: 'test'
+  ...
+# Subtest: shop, camp, ruins, rewards and upgrade dialog are reachable on small screens
+ok 357 - shop, camp, ruins, rewards and upgrade dialog are reachable on small screens
+  ---
+  duration_ms: 5412.3488
+  type: 'test'
+  ...
+# Subtest: victory and defeat screens from genuinely played runs fit all required viewports
+ok 358 - victory and defeat screens from genuinely played runs fit all required viewports
+  ---
+  duration_ms: 2782.3264
+  type: 'test'
+  ...
+# Subtest: item details preview, cancel and take bind to real purchases and rewards
+ok 359 - item details preview, cancel and take bind to real purchases and rewards
+  ---
+  duration_ms: 508.7354
+  type: 'test'
+  ...
+# Subtest: keyboard firing and orientation changes keep live state and accessible controls
+ok 360 - keyboard firing and orientation changes keep live state and accessible controls
+  ---
+  duration_ms: 351.1702
+  type: 'test'
+  ...
+# Subtest: HTTP static serving, cover, and returning to lobby keep language
+ok 361 - HTTP static serving, cover, and returning to lobby keep language
+  ---
+  duration_ms: 292.6009
+  type: 'test'
+  ...
+# Campaign post-2026: 71 shots, 360 hits, 18 battles, HP 110, 24 nodes.
+# Campaign moss-42: 81 shots, 381 hits, 18 battles, HP 130, 24 nodes.
+# Campaign amber-77: 90 shots, 425 hits, 18 battles, HP 130, 24 nodes.
+# Subtest: same seed reproduces boards, draw order and random state
+ok 362 - same seed reproduces boards, draw order and random state
+  ---
+  duration_ms: 1.8461
+  type: 'test'
+  ...
+# Subtest: launch guards phases, invalid angles and absent hand slots
+ok 363 - launch guards phases, invalid angles and absent hand slots
+  ---
+  duration_ms: 0.82
+  type: 'test'
+  ...
+# Subtest: fixed 120 Hz steps are independent of frame chunk size
+ok 364 - fixed 120 Hz steps are independent of frame chunk size
+  ---
+  duration_ms: 4.9343
+  type: 'test'
+  ...
+# Subtest: each ordinary peg triggers once until a refresh; refresh itself is one-use
+ok 365 - each ordinary peg triggers once until a refresh; refresh itself is one-use
+  ---
+  duration_ms: 0.2077
+  type: 'test'
+  ...
+# Subtest: critical damage applies retroactively and needle/lens have real multipliers
+ok 366 - critical damage applies retroactively and needle/lens have real multipliers
+  ---
+  duration_ms: 0.2043
+  type: 'test'
+  ...
+# Subtest: physics cannot repeatedly score a stationary contact
+ok 367 - physics cannot repeatedly score a stationary contact
+  ---
+  duration_ms: 0.1262
+  type: 'test'
+  ...
+# Subtest: all sampled angles leave the board and finish the enemy turn
+ok 368 - all sampled angles leave the board and finish the enemy turn
+  ---
+  duration_ms: 49.5852
+  type: 'test'
+  ...
+# Subtest: an exactly centered, near-zero-speed marble is expelled
+ok 369 - an exactly centered, near-zero-speed marble is expelled
+  ---
+  duration_ms: 0.264
+  type: 'test'
+  ...
+# Subtest: enemy intention and ward block match combat damage
+ok 370 - enemy intention and ward block match combat damage
+  ---
+  duration_ms: 0.3972
+  type: 'test'
+  ...
+# Subtest: defeated enemies never counterattack; living enemies can end the run
+ok 371 - defeated enemies never counterattack; living enemies can end the run
+  ---
+  duration_ms: 0.4541
+  type: 'test'
+  ...
+# Subtest: draw, hand and discard stay a duplicate-free deck partition over many turns
+ok 372 - draw, hand and discard stay a duplicate-free deck partition over many turns
+  ---
+  duration_ms: 1.3794
+  type: 'test'
+  ...
+# Subtest: rest/shop costs, max upgrades, removal floor and no double purchase
+ok 373 - rest/shop costs, max upgrades, removal floor and no double purchase
+  ---
+  duration_ms: 0.3131
+  type: 'test'
+  ...
+# Subtest: shop rejects inherited and non-string purchase IDs atomically without coercion
+ok 374 - shop rejects inherited and non-string purchase IDs atomically without coercion
+  ---
+  duration_ms: 8.9058
+  type: 'test'
+  ...
+# Subtest: shop save validation rejects inherited keys and nested bought entries with correct checksums
+ok 375 - shop save validation rejects inherited keys and nested bought entries with correct checksums
+  ---
+  duration_ms: 5.7966
+  type: 'test'
+  ...
+# Subtest: legacy shop saves and all five legal purchases restore and continue deterministically
+ok 376 - legacy shop saves and all five legal purchases restore and continue deterministically
+  ---
+  duration_ms: 4.5419
+  type: 'test'
+  ...
+# Subtest: ruin health cost cannot kill and the reward is seed reproducible
+ok 377 - ruin health cost cannot kill and the reward is seed reproducible
+  ---
+  duration_ms: 0.1453
+  type: 'test'
+  ...
+# Subtest: comet splash, bloom healing and enemy shields resolve from actual hits
+ok 378 - comet splash, bloom healing and enemy shields resolve from actual hits
+  ---
+  duration_ms: 0.6388
+  type: 'test'
+  ...
+# Subtest: empty bag reshuffle, full bag cap and collected relic shop are safe
+ok 379 - empty bag reshuffle, full bag cap and collected relic shop are safe
+  ---
+  duration_ms: 0.1176
+  type: 'test'
+  ...
+# Subtest: refresh pegs recharge and a sparse board resets before the next turn
+ok 380 - refresh pegs recharge and a sparse board resets before the next turn
+  ---
+  duration_ms: 0.3843
+  type: 'test'
+  ...
+# Subtest: mid-flight save restores exact later physics, combat and RNG
+ok 381 - mid-flight save restores exact later physics, combat and RNG
+  ---
+  duration_ms: 0.7625
+  type: 'test'
+  ...
+# Subtest: corrupt, truncated, foreign and malformed snapshots safely return null
+ok 382 - corrupt, truncated, foreign and malformed snapshots safely return null
+  ---
+  duration_ms: 0.4254
+  type: 'test'
+  ...
+# Subtest: restart uses a clean run and replaying its seed returns the same first battle
+ok 383 - restart uses a clean run and replaying its seed returns the same first battle
+  ---
+  duration_ms: 0.5728
+  type: 'test'
+  ...
+# Subtest: complete three-act campaign through real shots, rewards and saved decisions (three seeds)
+ok 384 - complete three-act campaign through real shots, rewards and saved decisions (three seeds)
+  ---
+  duration_ms: 4189.1213
+  type: 'test'
+  ...
+# Subtest: first-run and play layout zh-CN 320x568
+ok 385 - first-run and play layout zh-CN 320x568
+  ---
+  duration_ms: 774.3139
+  type: 'test'
+  ...
+# Subtest: first-run and play layout zh-CN 568x320
+ok 386 - first-run and play layout zh-CN 568x320
+  ---
+  duration_ms: 406.6922
+  type: 'test'
+  ...
+# Subtest: first-run and play layout zh-CN 1280x720
+ok 387 - first-run and play layout zh-CN 1280x720
+  ---
+  duration_ms: 458.1321
+  type: 'test'
+  ...
+# Subtest: first-run and play layout de 320x568
+ok 388 - first-run and play layout de 320x568
+  ---
+  duration_ms: 381.9783
+  type: 'test'
+  ...
+# Subtest: first-run and play layout de 568x320
+ok 389 - first-run and play layout de 568x320
+  ---
+  duration_ms: 339.6695
+  type: 'test'
+  ...
+# Subtest: first-run and play layout de 1280x720
+ok 390 - first-run and play layout de 1280x720
+  ---
+  duration_ms: 383.2472
+  type: 'test'
+  ...
+# Subtest: actual browser solves all 24 cases, persists notes and progress, then chooses a complete ending
+ok 391 - actual browser solves all 24 cases, persists notes and progress, then chooses a complete ending
+  ---
+  duration_ms: 4683.5554
+  type: 'test'
+  ...
+# Subtest: touch workflow, hints, wrong submission, loss, retry, restart cancellation and reset
+ok 392 - touch workflow, hints, wrong submission, loss, retry, restart cancellation and reset
+  ---
+  duration_ms: 1064.0348
+  type: 'test'
+  ...
+# Subtest: eight languages translate dynamic states; language changes retain progress
+ok 393 - eight languages translate dynamic states; language changes retain progress
+  ---
+  duration_ms: 742.9149
+  type: 'test'
+  ...
+# Subtest: damaged save falls back to playable introduction; blocked storage remains playable
+ok 394 - damaged save falls back to playable introduction; blocked storage remains playable
+  ---
+  duration_ms: 426.5776
+  type: 'test'
+  ...
+# Subtest: static HTTP access loads without external requests and the back link keeps its language
+ok 395 - static HTTP access loads without external requests and the back link keeps its language
+  ---
+  duration_ms: 184.332
+  type: 'test'
+  ...
+# Subtest: 30 unique illustrated objects, 24 cases, six four-case days
+ok 396 - 30 unique illustrated objects, 24 cases, six four-case days
+  ---
+  duration_ms: 0.6636
+  type: 'test'
+  ...
+# Subtest: every case is independently uniquely solvable; all cross references point backward
+ok 397 - every case is independently uniquely solvable; all cross references point backward
+  ---
+  duration_ms: 1.3216
+  type: 'test'
+  ...
+# Subtest: 32 seeded full legal campaigns complete; every candidate tray contains the solution
+ok 398 - 32 seeded full legal campaigns complete; every candidate tray contains the solution
+  ---
+  duration_ms: 78.8032
+  type: 'test'
+  ...
+# Subtest: candidate order is reproducible, varies by seed and survives saving
+ok 399 - candidate order is reproducible, varies by seed and survives saving
+  ---
+  duration_ms: 0.3801
+  type: 'test'
+  ...
+# Subtest: tools record consistent attributes without changing the item; observation is idempotent
+ok 400 - tools record consistent attributes without changing the item; observation is idempotent
+  ---
+  duration_ms: 6.1978
+  type: 'test'
+  ...
+# Subtest: all required tools and an atlas name are needed before a submission can succeed
+ok 401 - all required tools and an atlas name are needed before a submission can succeed
+  ---
+  duration_ms: 0.23
+  type: 'test'
+  ...
+# Subtest: resonance becomes mandatory from day four, with no trust lost for missing checks
+ok 402 - resonance becomes mandatory from day four, with no trust lost for missing checks
+  ---
+  duration_ms: 0.7608
+  type: 'test'
+  ...
+# Subtest: wrong identity and wrong request have distinct explanatory errors and do not advance
+ok 403 - wrong identity and wrong request have distinct explanatory errors and do not advance
+  ---
+  duration_ms: 0.2217
+  type: 'test'
+  ...
+# Subtest: six errors lose; retry rolls back only this day and preserves notes, evidence and earlier files
+ok 404 - six errors lose; retry rolls back only this day and preserves notes, evidence and earlier files
+  ---
+  duration_ms: 2.0956
+  type: 'test'
+  ...
+# Subtest: all three hints agree with independent solutions, never cost trust and cap at three
+ok 405 - all three hints agree with independent solutions, never cost trust and cap at three
+  ---
+  duration_ms: 3.4095
+  type: 'test'
+  ...
+# Subtest: restart clears progress, evidence, notes and hints but preserves the seed
+ok 406 - restart clears progress, evidence, notes and hints but preserves the seed
+  ---
+  duration_ms: 0.1986
+  type: 'test'
+  ...
+# Subtest: state transitions are pure; invalid items/actions cannot advance or finish
+ok 407 - state transitions are pure; invalid items/actions cannot advance or finish
+  ---
+  duration_ms: 0.1503
+  type: 'test'
+  ...
+# Subtest: valid saves round-trip at receipt, day boundary, loss, and both ending choices
+ok 408 - valid saves round-trip at receipt, day boundary, loss, and both ending choices
+  ---
+  duration_ms: 1.9898
+  type: 'test'
+  ...
+# Subtest: renaming an old loan does not invalidate its historical archive on reload
+ok 409 - renaming an old loan does not invalidate its historical archive on reload
+  ---
+  duration_ms: 0.364
+  type: 'test'
+  ...
+# Subtest: damaged saves reset safely; impossible progress, foreign IDs and unsafe fields are rejected
+ok 410 - damaged saves reset safely; impossible progress, foreign IDs and unsafe fields are rejected
+  ---
+  duration_ms: 0.4742
+  type: 'test'
+  ...
+# Subtest: notes are bounded; plain text survives save; malicious feedback cannot be restored
+ok 411 - notes are bounded; plain text survives save; malicious feedback cannot be restored
+  ---
+  duration_ms: 0.1224
+  type: 'test'
+  ...
+# Subtest: all eight locales cover every key, content item and template placeholder
+ok 412 - all eight locales cover every key, content item and template placeholder
+  ---
+  duration_ms: 1.5843
+  type: 'test'
+  ...
+# Subtest: static package has local resources, both shared scripts and a complete integration record
+ok 413 - static package has local resources, both shared scripts and a complete integration record
+  ---
+  duration_ms: 2.0162
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every message and preserve interpolation placeholders
+ok 414 - all eight languages cover every message and preserve interpolation placeholders
+  ---
+  duration_ms: 3.5367
+  type: 'test'
+  ...
+# Subtest: all static scripts, stylesheet and illustrations are local and exist
+ok 415 - all static scripts, stylesheet and illustrations are local and exist
+  ---
+  duration_ms: 1.5395
+  type: 'test'
+  ...
+# Subtest: catalog entry uses the assigned paths and all seven non-Chinese localizations
+ok 416 - catalog entry uses the assigned paths and all seven non-Chinese localizations
+  ---
+  duration_ms: 0.548
+  type: 'test'
+  ...
+# Subtest: dispatch locks each volunteer until return, and duplicate team entries are rejected
+ok 417 - dispatch locks each volunteer until return, and duplicate team entries are rejected
+  ---
+  duration_ms: 1.7524
+  type: 'test'
+  ...
+# Subtest: finish deadline is inclusive; unopened and late calls reject without mutations
+ok 418 - finish deadline is inclusive; unopened and late calls reject without mutations
+  ---
+  duration_ms: 0.703
+  type: 'test'
+  ...
+# Subtest: visible skill ratios and specialities determine success chance
+ok 419 - visible skill ratios and specialities determine success chance
+  ---
+  duration_ms: 0.2695
+  type: 'test'
+  ...
+# Subtest: missions finish by arrival time, including simultaneous outcomes in task order
+ok 420 - missions finish by arrival time, including simultaneous outcomes in task order
+  ---
+  duration_ms: 0.2647
+  type: 'test'
+  ...
+# Subtest: fatigue is charged once, no recovery during travel, beds improve idle recovery
+ok 421 - fatigue is charged once, no recovery during travel, beds improve idle recovery
+  ---
+  duration_ms: 0.2661
+  type: 'test'
+  ...
+# Subtest: exhausted volunteers cannot leave; idle recovery removes skill penalties
+ok 422 - exhausted volunteers cannot leave; idle recovery removes skill penalties
+  ---
+  duration_ms: 0.6871
+  type: 'test'
+  ...
+# Subtest: recruiting, funds, training caps and one-time upgrades have consequences
+ok 423 - recruiting, funds, training caps and one-time upgrades have consequences
+  ---
+  duration_ms: 16.8781
+  type: 'test'
+  ...
+# Subtest: training respects per-skill and lifetime caps, upgrades and recruitment are one-time
+ok 424 - training respects per-skill and lifetime caps, upgrades and recruitment are one-time
+  ---
+  duration_ms: 7.8323
+  type: 'test'
+  ...
+# Subtest: commands are immutable and idempotent across reloads; stale UI clicks reject
+ok 425 - commands are immutable and idempotent across reloads; stale UI clicks reject
+  ---
+  duration_ms: 0.5331
+  type: 'test'
+  ...
+# Subtest: save round trip, structural corruption, malformed data and independent restart
+ok 426 - save round trip, structural corruption, malformed data and independent restart
+  ---
+  duration_ms: 1.2496
+  type: 'test'
+  ...
+# Subtest: overnight recovery and supplies apply exactly once; extra next-day submissions reject
+ok 427 - overnight recovery and supplies apply exactly once; extra next-day submissions reject
+  ---
+  duration_ms: 1.2823
+  type: 'test'
+  ...
+# Subtest: seeded risky results are preserved exactly through saving and repeated simulations
+ok 428 - seeded risky results are preserved exactly through saving and repeated simulations
+  ---
+  duration_ms: 18.5024
+  type: 'test'
+  ...
+# Subtest: neglect reaches a real loss and terminal states reject further commands
+ok 429 - neglect reaches a real loss and terminal states reject further commands
+  ---
+  duration_ms: 0.7882
+  type: 'test'
+  ...
+# Subtest: final cooperation needs all three preparations and at least three volunteers
+ok 430 - final cooperation needs all three preparations and at least three volunteers
+  ---
+  duration_ms: 12.3372
+  type: 'test'
+  ...
+# Subtest: 32 seeded eight-day campaigns win using only legal actions; checkpointed play matches
+ok 431 - 32 seeded eight-day campaigns win using only legal actions; checkpointed play matches
+  ---
+  duration_ms: 375.6586
+  type: 'test'
+  ...
+# Subtest: real Chromium verifies file URLs, inputs, layouts, saves and campaign UI
+    # Subtest: zh-CN 320x568: welcome, live play, pause and resume
+    ok 1 - zh-CN 320x568: welcome, live play, pause and resume
+      ---
+      duration_ms: 1626.1826
+      type: 'test'
+      ...
+    # Subtest: zh-CN 568x320: welcome, live play, pause and resume
+    ok 2 - zh-CN 568x320: welcome, live play, pause and resume
+      ---
+      duration_ms: 1331.4923
+      type: 'test'
+      ...
+    # Subtest: zh-CN 1280x720: welcome, live play, pause and resume
+    ok 3 - zh-CN 1280x720: welcome, live play, pause and resume
+      ---
+      duration_ms: 1270.3961
+      type: 'test'
+      ...
+    # Subtest: zh-CN 768x1024: welcome, live play, pause and resume
+    ok 4 - zh-CN 768x1024: welcome, live play, pause and resume
+      ---
+      duration_ms: 1292.6103
+      type: 'test'
+      ...
+    # Subtest: de 320x568: welcome, live play, pause and resume
+    ok 5 - de 320x568: welcome, live play, pause and resume
+      ---
+      duration_ms: 1338.9546
+      type: 'test'
+      ...
+    # Subtest: de 568x320: welcome, live play, pause and resume
+    ok 6 - de 568x320: welcome, live play, pause and resume
+      ---
+      duration_ms: 1312.4571
+      type: 'test'
+      ...
+    # Subtest: de 1280x720: welcome, live play, pause and resume
+    ok 7 - de 1280x720: welcome, live play, pause and resume
+      ---
+      duration_ms: 1243.5594
+      type: 'test'
+      ...
+    # Subtest: de 768x1024: welcome, live play, pause and resume
+    ok 8 - de 768x1024: welcome, live play, pause and resume
+      ---
+      duration_ms: 1312.0316
+      type: 'test'
+      ...
+    # Subtest: legal campaign checkpoints bind reward, fusion, buildings, victory and restart
+    ok 9 - legal campaign checkpoints bind reward, fusion, buildings, victory and restart
+      ---
+      duration_ms: 465.8705
+      type: 'test'
+      ...
+    # Subtest: natural defeat and corrupted save both have working recovery
+    ok 10 - natural defeat and corrupted save both have working recovery
+      ---
+      duration_ms: 243.6207
+      type: 'test'
+      ...
+    # Subtest: all eight locales translate title, guide, dynamic controls, orb names and back link
+    ok 11 - all eight locales translate title, guide, dynamic controls, orb names and back link
+      ---
+      duration_ms: 1445.9818
+      type: 'test'
+      ...
+    # Subtest: nested guide preserves pause state and language refresh keeps real progress
+    ok 12 - nested guide preserves pause state and language refresh keeps real progress
+      ---
+      duration_ms: 317.2682
+      type: 'test'
+      ...
+    # Subtest: blocked browser storage reports failure while leaving play and restart usable
+    ok 13 - blocked browser storage reports failure while leaving play and restart usable
+      ---
+      duration_ms: 311.102
+      type: 'test'
+      ...
+    # Subtest: plain static HTTP hosting under a path prefix uses only relative local resources
+    ok 14 - plain static HTTP hosting under a path prefix uses only relative local resources
+      ---
+      duration_ms: 273.9856
+      type: 'test'
+      ...
+    1..14
+ok 432 - real Chromium verifies file URLs, inputs, layouts, saves and campaign UI
+  ---
+  duration_ms: 13981.0858
+  type: 'test'
+  ...
+# Subtest: swept collision detects fast crossings, tangent, overlap, and misses
+ok 433 - swept collision detects fast crossings, tangent, overlap, and misses
+  ---
+  duration_ms: 0.8519
+  type: 'test'
+  ...
+# Subtest: side and far wall reflections preserve speed, including corners
+ok 434 - side and far wall reflections preserve speed, including corners
+  ---
+  duration_ms: 0.8645
+  type: 'test'
+  ...
+# Subtest: enemy impact reflects an ordinary orb away from its surface
+ok 435 - enemy impact reflects an ordinary orb away from its surface
+  ---
+  duration_ms: 0.469
+  type: 'test'
+  ...
+# Subtest: bottom edge removes orbs; there is no returning paddle
+ok 436 - bottom edge removes orbs; there is no returning paddle
+  ---
+  duration_ms: 0.0971
+  type: 'test'
+  ...
+# Subtest: piercing crosses two targets once each without reversing velocity
+ok 437 - piercing crosses two targets once each without reversing velocity
+  ---
+  duration_ms: 0.1415
+  type: 'test'
+  ...
+# Subtest: explosion damages only neighbours inside its real radius
+ok 438 - explosion damages only neighbours inside its real radius
+  ---
+  duration_ms: 0.1427
+  type: 'test'
+  ...
+# Subtest: evolution increases blast reach and direct damage
+ok 439 - evolution increases blast reach and direct damage
+  ---
+  duration_ms: 0.115
+  type: 'test'
+  ...
+# Subtest: freezing halts advance and casting, then expires; bosses resist duration
+ok 440 - freezing halts advance and casting, then expires; bosses resist duration
+  ---
+  duration_ms: 0.5653
+  type: 'test'
+  ...
+# Subtest: evolved lightning chains to four distinct nearby targets
+ok 441 - evolved lightning chains to four distinct nearby targets
+  ---
+  duration_ms: 0.2017
+  type: 'test'
+  ...
+# Subtest: poison ticks through freeze and knockback keeps targets within the field
+ok 442 - poison ticks through freeze and knockback keeps targets within the field
+  ---
+  duration_ms: 0.3977
+  type: 'test'
+  ...
+# Subtest: echo splits once and children cannot recursively multiply
+ok 443 - echo splits once and children cannot recursively multiply
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: bloom marks kills and repairs exactly once without exceeding maximum
+ok 444 - bloom marks kills and repairs exactly once without exceeding maximum
+  ---
+  duration_ms: 0.0824
+  type: 'test'
+  ...
+# Subtest: each of six fusion recipes consumes only its inputs and conserves all essence
+ok 445 - each of six fusion recipes consumes only its inputs and conserves all essence
+  ---
+  duration_ms: 0.8755
+  type: 'test'
+  ...
+# Subtest: fusion is unavailable during combat and invalid indexes do nothing
+ok 446 - fusion is unavailable during combat and invalid indexes do nothing
+  ---
+  duration_ms: 0.0962
+  type: 'test'
+  ...
+# Subtest: fused orbs combine the material effects, not just their label
+ok 447 - fused orbs combine the material effects, not just their label
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: duplicate reward automatically evolves an orb at three essence
+ok 448 - duplicate reward automatically evolves an orb at three essence
+  ---
+  duration_ms: 0.1012
+  type: 'test'
+  ...
+# Subtest: equipment has one to four slots and cannot change during combat
+ok 449 - equipment has one to four slots and cannot change during combat
+  ---
+  duration_ms: 0.1463
+  type: 'test'
+  ...
+# Subtest: base choices apply concrete repairs and combat upgrades once
+ok 450 - base choices apply concrete repairs and combat upgrades once
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: the horn damages, freezes, pushes and clears projectiles with a real cooldown
+ok 451 - the horn damages, freezes, pushes and clears projectiles with a real cooldown
+  ---
+  duration_ms: 0.1494
+  type: 'test'
+  ...
+# Subtest: ordinary enemies and bosses repeatedly attack the actual front line
+ok 452 - ordinary enemies and bosses repeatedly attack the actual front line
+  ---
+  duration_ms: 0.4335
+  type: 'test'
+  ...
+# Subtest: pause stops ticks, particles, projectiles, cooldowns, RNG and accumulator
+ok 453 - pause stops ticks, particles, projectiles, cooldowns, RNG and accumulator
+  ---
+  duration_ms: 0.302
+  type: 'test'
+  ...
+# Subtest: movement stays inside the guard walkway and diagonals are normalized
+ok 454 - movement stays inside the guard walkway and diagonals are normalized
+  ---
+  duration_ms: 0.96
+  type: 'test'
+  ...
+# Subtest: 15, 30, 60 and 144 fps produce exactly the same combat state
+ok 455 - 15, 30, 60 and 144 fps produce exactly the same combat state
+  ---
+  duration_ms: 31.1553
+  type: 'test'
+  ...
+# Subtest: save and restore preserve RNG, live collisions and exact future outcomes
+ok 456 - save and restore preserve RNG, live collisions and exact future outcomes
+  ---
+  duration_ms: 10.6288
+  type: 'test'
+  ...
+# Subtest: corrupted JSON, missing fields, invalid entities and forged completion fail safely
+ok 457 - corrupted JSON, missing fields, invalid entities and forged completion fail safely
+  ---
+  duration_ms: 0.691
+  type: 'test'
+  ...
+# Subtest: idle defense naturally loses and fresh runs reset all progression
+ok 458 - idle defense naturally loses and fresh runs reset all progression
+  ---
+  duration_ms: 6.1043
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every interface key and every real orb description
+ok 459 - all eight languages cover every interface key and every real orb description
+  ---
+  duration_ms: 0.5466
+  type: 'test'
+  ...
+# Subtest: legal automated campaign clears all 20 waves and 4 bosses — seed 726031
+ok 460 - legal automated campaign clears all 20 waves and 4 bosses — seed 726031
+  ---
+  duration_ms: 141.6352
+  type: 'test'
+  ...
+# Actual simulation: 1105.9 combat seconds, 1658 defeats. Decision time is not simulated.
+# Subtest: legal automated campaign clears all 20 waves and 4 bosses — seed 42
+ok 461 - legal automated campaign clears all 20 waves and 4 bosses — seed 42
+  ---
+  duration_ms: 81.5194
+  type: 'test'
+  ...
+# Actual simulation: 1090.9 combat seconds, 1660 defeats. Decision time is not simulated.
+# Subtest: legal automated campaign clears all 20 waves and 4 bosses — seed 1337
+ok 462 - legal automated campaign clears all 20 waves and 4 bosses — seed 1337
+  ---
+  duration_ms: 68.3383
+  type: 'test'
+  ...
+# Actual simulation: 1089.8 combat seconds, 1656 defeats. Decision time is not simulated.
+# Subtest: file:// 320x568 zh-CN: welcome, draft, rotate, choose, reload, notebook
+ok 463 - file:// 320x568 zh-CN: welcome, draft, rotate, choose, reload, notebook
+  ---
+  duration_ms: 841.3608
+  type: 'test'
+  ...
+# Subtest: file:// 320x568 de: welcome, draft, rotate, choose, reload, notebook
+ok 464 - file:// 320x568 de: welcome, draft, rotate, choose, reload, notebook
+  ---
+  duration_ms: 469.764
+  type: 'test'
+  ...
+# Subtest: file:// 568x320 zh-CN: welcome, draft, rotate, choose, reload, notebook
+ok 465 - file:// 568x320 zh-CN: welcome, draft, rotate, choose, reload, notebook
+  ---
+  duration_ms: 437.1077
+  type: 'test'
+  ...
+# Subtest: file:// 568x320 de: welcome, draft, rotate, choose, reload, notebook
+ok 466 - file:// 568x320 de: welcome, draft, rotate, choose, reload, notebook
+  ---
+  duration_ms: 416.6027
+  type: 'test'
+  ...
+# Subtest: file:// 1280x720 zh-CN: welcome, draft, rotate, choose, reload, notebook
+ok 467 - file:// 1280x720 zh-CN: welcome, draft, rotate, choose, reload, notebook
+  ---
+  duration_ms: 465.9704
+  type: 'test'
+  ...
+# Subtest: file:// 1280x720 de: welcome, draft, rotate, choose, reload, notebook
+ok 468 - file:// 1280x720 de: welcome, draft, rotate, choose, reload, notebook
+  ---
+  duration_ms: 507.9062
+  type: 'test'
+  ...
+# Subtest: all eight locale titles, translated controls and locale-preserving return links
+ok 469 - all eight locale titles, translated controls and locale-preserving return links
+  ---
+  duration_ms: 1290.1596
+  type: 'test'
+  ...
+# Subtest: full three-chapter game through real browser controls on 320x568 German
+ok 470 - full three-chapter game through real browser controls on 320x568 German
+  ---
+  duration_ms: 5360.6656
+  type: 'test'
+  ...
+# Subtest: step exhaustion, loss dialog and retry are bound to actual map taps
+ok 471 - step exhaustion, loss dialog and retry are bound to actual map taps
+  ---
+  duration_ms: 1464.7594
+  type: 'test'
+  ...
+# Subtest: damaged save recovery and blocked localStorage both keep the game playable
+ok 472 - damaged save recovery and blocked localStorage both keep the game playable
+  ---
+  duration_ms: 293.5873
+  type: 'test'
+  ...
+# Subtest: all four original invalid room-ID saves recover in the browser and accept real draft controls
+ok 473 - all four original invalid room-ID saves recover in the browser and accept real draft controls
+  ---
+  duration_ms: 783.2992
+  type: 'test'
+  ...
+# Subtest: a legitimate pre-fix pending save resumes, builds, walks and reloads through browser controls
+ok 474 - a legitimate pre-fix pending save resumes, builds, walks and reloads through browser controls
+  ---
+  duration_ms: 326.6391
+  type: 'test'
+  ...
+# Subtest: HTTP relative resources work and do not request remote assets
+ok 475 - HTTP relative resources work and do not request remote assets
+  ---
+  duration_ms: 224.2054
+  type: 'test'
+  ...
+# Subtest: 28 distinct room identities with resources, nine notes and three devices
+ok 476 - 28 distinct room identities with resources, nine notes and three devices
+  ---
+  duration_ms: 0.7148
+  type: 'test'
+  ...
+# Subtest: all eight languages have every key, without Chinese fallbacks
+ok 477 - all eight languages have every key, without Chinese fallbacks
+  ---
+  duration_ms: 0.853
+  type: 'test'
+  ...
+# Subtest: rotation cycles and cardinal opposites are correct
+ok 478 - rotation cycles and cardinal opposites are correct
+  ---
+  duration_ms: 0.1403
+  type: 'test'
+  ...
+# Subtest: invalid directions, mismatched doors and off-board doors cannot mutate a run
+ok 479 - invalid directions, mismatched doors and off-board doors cannot mutate a run
+  ---
+  duration_ms: 13.8536
+  type: 'test'
+  ...
+# Subtest: three affordable, extendable offers; cancellation cannot reroll
+ok 480 - three affordable, extendable offers; cancellation cannot reroll
+  ---
+  duration_ms: 333.9849
+  type: 'test'
+  ...
+# Subtest: build costs exactly two steps, key fees and one-time entry rewards
+ok 481 - build costs exactly two steps, key fees and one-time entry rewards
+  ---
+  duration_ms: 214.5346
+  type: 'test'
+  ...
+# Subtest: insufficient keys and steps reject atomically; a zero-step walk loses
+ok 482 - insufficient keys and steps reject atomically; a zero-step walk loses
+  ---
+  duration_ms: 11.995
+  type: 'test'
+  ...
+# Subtest: independent enumerators prove each printed puzzle has exactly one solution
+ok 483 - independent enumerators prove each printed puzzle has exactly one solution
+  ---
+  duration_ms: 46.3264
+  type: 'test'
+  ...
+# Subtest: puzzle rules require clues, wrong answers are free, hints cap and solved inputs persist
+ok 484 - puzzle rules require clues, wrong answers are free, hints cap and solved inputs persist
+  ---
+  duration_ms: 218.5905
+  type: 'test'
+  ...
+# Subtest: seed reproduces a whole run and every draft; autosave round trips pending rotation
+ok 485 - seed reproduces a whole run and every draft; autosave round trips pending rotation
+  ---
+  duration_ms: 1573.0317
+  type: 'test'
+  ...
+# Subtest: corrupt, truncated, oversized and structurally invalid saves fall back safely
+ok 486 - corrupt, truncated, oversized and structurally invalid saves fall back safely
+  ---
+  duration_ms: 0.4615
+  type: 'test'
+  ...
+# Subtest: notes persist across chapter retries, complete journeys and separate notebook recovery
+ok 487 - notes persist across chapter retries, complete journeys and separate notebook recovery
+  ---
+  duration_ms: 845.8916
+  type: 'test'
+  ...
+# Subtest: 30 full three-chapter expeditions via actual walking, drafting, rotating and puzzle actions
+ok 488 - 30 full three-chapter expeditions via actual walking, drafting, rotating and puzzle actions
+  ---
+  duration_ms: 26030.9265
+  type: 'test'
+  ...
+# Subtest: the four original checksum-valid review saves are rejected and choose cannot corrupt resources
+ok 489 - the four original checksum-valid review saves are rejected and choose cannot corrupt resources
+  ---
+  duration_ms: 2.4225
+  type: 'test'
+  ...
+# Subtest: map, cached deals and pending cards reject prototype names and non-string room IDs
+ok 490 - map, cached deals and pending cards reject prototype names and non-string room IDs
+  ---
+  duration_ms: 15.497
+  type: 'test'
+  ...
+# Subtest: placement rejects invalid room IDs without coercion; all 28 real rooms still work
+ok 491 - placement rejects invalid room IDs without coercion; all 28 real rooms still work
+  ---
+  duration_ms: 19.0542
+  type: 'test'
+  ...
+# Subtest: invalid actions and inherited or coerced state IDs are rejected atomically
+ok 492 - invalid actions and inherited or coerced state IDs are rejected atomically
+  ---
+  duration_ms: 12.6834
+  type: 'test'
+  ...
+# Subtest: a legitimate pre-fix pending save preserves rotation, resources, notes and deterministic next actions
+ok 493 - a legitimate pre-fix pending save preserves rotation, resources, notes and deterministic next actions
+  ---
+  duration_ms: 0.8073
+  type: 'test'
+  ...
+# Subtest: a restored pre-fix game finishes all three chapters with a save/load after every real action
+ok 494 - a restored pre-fix game finishes all three chapters with a save/load after every real action
+  ---
+  duration_ms: 796.2664
+  type: 'test'
+  ...
+# campaign 7 {"steps":25898,"loads":96,"deliveries":21,"warnings":3,"nights":[{"seconds":155,"delivered":1625,"quota":1580},{"seconds":189,"delivered":1705,"quota":1640},{"seconds":158,"delivered":1980,"quota":1900},{"seconds":165,"delivered":2003,"quota":1950},{"seconds":195,"delivered":2324,"quota":2310}]}
+# campaign 31 {"steps":28023,"loads":97,"deliveries":24,"warnings":5,"nights":[{"seconds":181,"delivered":1670,"quota":1610},{"seconds":156,"delivered":1740,"quota":1740},{"seconds":224,"delivered":2124,"quota":2000},{"seconds":178,"delivered":2075,"quota":2000},{"seconds":195,"delivered":2407,"quota":2350}]}
+# campaign 20261201 {"steps":24784,"loads":96,"deliveries":21,"warnings":4,"nights":[{"seconds":174,"delivered":1735,"quota":1700},{"seconds":180,"delivered":1706,"quota":1680},{"seconds":159,"delivered":1805,"quota":1780},{"seconds":160,"delivered":1975,"quota":1960},{"seconds":154,"delivered":2225,"quota":2180}]}
+# Subtest: seeded maps: all floor tiles and all items reachable; sufficient quota stock
+ok 495 - seeded maps: all floor tiles and all items reachable; sufficient quota stock
+  ---
+  duration_ms: 448.5252
+  type: 'test'
+  ...
+# Subtest: collision damage capped per hit, contact cooldown, padding and zero floor
+ok 496 - collision damage capped per hit, contact cooldown, padding and zero floor
+  ---
+  duration_ms: 4.6375
+  type: 'test'
+  ...
+# Subtest: each object is credited once; dropping does not mint money; extraction requires quota and dock
+ok 497 - each object is credited once; dropping does not mint money; extraction requires quota and dock
+  ---
+  duration_ms: 10.2095
+  type: 'test'
+  ...
+# Subtest: weight, inertia, actual wall collisions and capped frame interval
+ok 498 - weight, inertia, actual wall collisions and capped frame interval
+  ---
+  duration_ms: 24.9484
+  type: 'test'
+  ...
+# Subtest: noise draws a caretaker, Hush spends one use and cooldown prevents reuse
+ok 499 - noise draws a caretaker, Hush spends one use and cooldown prevents reuse
+  ---
+  duration_ms: 11.902
+  type: 'test'
+  ...
+# Subtest: pause freezes physics, patrols, time and tools; resume has no time jump
+ok 500 - pause freezes physics, patrols, time and tools; resume has no time jump
+  ---
+  duration_ms: 5.6264
+  type: 'test'
+  ...
+# Subtest: time, warnings and insufficient value fail cleanly; restart restores the same reachable night
+ok 501 - time, warnings and insufficient value fail cleanly; restart restores the same reachable night
+  ---
+  duration_ms: 36.831
+  type: 'test'
+  ...
+# Subtest: storage roundtrip restores safely paused and rejects damaged or forged structure
+ok 502 - storage roundtrip restores safely paused and rejects damaged or forged structure
+  ---
+  duration_ms: 65.2196
+  type: 'test'
+  ...
+# Subtest: save extensions cannot replace seeded item definitions or inflate a delivery
+ok 503 - save extensions cannot replace seeded item definitions or inflate a delivery
+  ---
+  duration_ms: 22.2207
+  type: 'test'
+  ...
+# Subtest: save extensions cannot inject guard routes, replanning timers or prototypes
+ok 504 - save extensions cannot inject guard routes, replanning timers or prototypes
+  ---
+  duration_ms: 24.6023
+  type: 'test'
+  ...
+# Subtest: legacy v1 progress survives allowlisted restore across every nested save object
+ok 505 - legacy v1 progress survives allowlisted restore across every nested save object
+  ---
+  duration_ms: 150.5403
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries have matching placeholders and translated text
+ok 506 - eight complete dictionaries have matching placeholders and translated text
+  ---
+  duration_ms: 0.9023
+  type: 'test'
+  ...
+# Subtest: workshop spending is bounded, upgrades persist, and active shifts cannot buy
+ok 507 - workshop spending is bounded, upgrades persist, and active shifts cannot buy
+  ---
+  duration_ms: 9.6095
+  type: 'test'
+  ...
+# Subtest: complete five-night rule simulation, seed 7
+ok 508 - complete five-night rule simulation, seed 7
+  ---
+  duration_ms: 110.3781
+  type: 'test'
+  ...
+# Subtest: complete five-night rule simulation, seed 31
+ok 509 - complete five-night rule simulation, seed 31
+  ---
+  duration_ms: 116.3484
+  type: 'test'
+  ...
+# Subtest: complete five-night rule simulation, seed 20261201
+ok 510 - complete five-night rule simulation, seed 20261201
+  ---
+  duration_ms: 113.2064
+  type: 'test'
+  ...
+# Subtest: file:// initial guide and active board fit 320×568 zh-CN
+ok 511 - file:// initial guide and active board fit 320×568 zh-CN
+  ---
+  duration_ms: 547.3251
+  type: 'test'
+  ...
+# Subtest: file:// initial guide and active board fit 320×568 de
+ok 512 - file:// initial guide and active board fit 320×568 de
+  ---
+  duration_ms: 304.5374
+  type: 'test'
+  ...
+# Subtest: file:// initial guide and active board fit 568×320 zh-CN
+ok 513 - file:// initial guide and active board fit 568×320 zh-CN
+  ---
+  duration_ms: 263.335
+  type: 'test'
+  ...
+# Subtest: file:// initial guide and active board fit 568×320 de
+ok 514 - file:// initial guide and active board fit 568×320 de
+  ---
+  duration_ms: 264.0624
+  type: 'test'
+  ...
+# Subtest: file:// initial guide and active board fit 1280×720 zh-CN
+ok 515 - file:// initial guide and active board fit 1280×720 zh-CN
+  ---
+  duration_ms: 250.2702
+  type: 'test'
+  ...
+# Subtest: file:// initial guide and active board fit 1280×720 de
+ok 516 - file:// initial guide and active board fit 1280×720 de
+  ---
+  duration_ms: 271.536
+  type: 'test'
+  ...
+# Subtest: real touch: seat uniqueness, swap, removal, undo, three hints, restart and progress reload
+ok 517 - real touch: seat uniqueness, swap, removal, undo, three hints, restart and progress reload
+  ---
+  duration_ms: 578.3726
+  type: 'test'
+  ...
+# Subtest: mouse drag from waiting to seat, seated swap, and drag back to waiting
+ok 518 - mouse drag from waiting to seat, seated swap, and drag back to waiting
+  ---
+  duration_ms: 540.102
+  type: 'test'
+  ...
+# Subtest: touch drag uses pointer events on a 320×568 phone viewport
+ok 519 - touch drag uses pointer events on a 320×568 phone viewport
+  ---
+  duration_ms: 255.1827
+  type: 'test'
+  ...
+# Subtest: real Chrome completes all 32 levels using independent answers and actual UI; all scenes resize
+ok 520 - real Chrome completes all 32 levels using independent answers and actual UI; all scenes resize
+  ---
+  duration_ms: 12127.6304
+  type: 'test'
+  ...
+# Subtest: all eight locales update the live game and its title without resetting moves
+ok 521 - all eight locales update the live game and its title without resetting moves
+  ---
+  duration_ms: 574.3292
+  type: 'test'
+  ...
+# Subtest: ordinary HTTP hosting, unavailable storage fallback, and returning to the language-preserving lobby
+ok 522 - ordinary HTTP hosting, unavailable storage fallback, and returning to the language-preserving lobby
+  ---
+  duration_ms: 268.6178
+  type: 'test'
+  ...
+# Subtest: original illustrated SVG cover renders without missing assets
+ok 523 - original illustrated SVG cover renders without missing assets
+  ---
+  duration_ms: 102.867
+  type: 'test'
+  ...
+# Subtest: all 32 original levels: exhaustive independent permutations equal the production solver
+ok 524 - all 32 original levels: exhaustive independent permutations equal the production solver
+  ---
+  duration_ms: 27.0797
+  type: 'test'
+  ...
+# Subtest: complete 32-level campaign only through legal moves, award stars, reopen and restore
+ok 525 - complete 32-level campaign only through legal moves, award stars, reopen and restore
+  ---
+  duration_ms: 1.5865
+  type: 'test'
+  ...
+# Subtest: seats stay unique during waiting swaps, seated swaps, removal, invalid actions and undo
+ok 526 - seats stay unique during waiting swaps, seated swaps, removal, invalid actions and undo
+  ---
+  duration_ms: 1.8232
+  type: 'test'
+  ...
+# Subtest: boundary rules: aisle distance, pending relations, table identity, sound and scent propagation
+ok 527 - boundary rules: aisle distance, pending relations, table identity, sound and scent propagation
+  ---
+  duration_ms: 0.2089
+  type: 'test'
+  ...
+# Subtest: hints at every tier are globally legal for all levels, never mutate placements
+ok 528 - hints at every tier are globally legal for all levels, never mutate placements
+  ---
+  duration_ms: 65.4289
+  type: 'test'
+  ...
+# Subtest: stars reflect hints and move count, restart resets attempts and unsolved cannot score
+ok 529 - stars reflect hints and move count, restart resets attempts and unsolved cannot score
+  ---
+  duration_ms: 0.1695
+  type: 'test'
+  ...
+# Subtest: restores mid-puzzle history and safely resets malformed or incompatible saves
+ok 530 - restores mid-puzzle history and safely resets malformed or incompatible saves
+  ---
+  duration_ms: 0.28
+  type: 'test'
+  ...
+# Subtest: eight language dictionaries have complete keys, placeholders and no Chinese fallbacks
+ok 531 - eight language dictionaries have complete keys, placeholders and no Chinese fallbacks
+  ---
+  duration_ms: 0.7889
+  type: 'test'
+  ...
+# Subtest: real Chrome: Chinese/German tutorials and touch controls at five viewport sizes
+ok 532 - real Chrome: Chinese/German tutorials and touch controls at five viewport sizes
+  ---
+  duration_ms: 9539.8167
+  type: 'test'
+  ...
+# Subtest: real Chrome: localization, help, restart and damaged-save fallback
+ok 533 - real Chrome: localization, help, restart and damaged-save fallback
+  ---
+  duration_ms: 2320.7147
+  type: 'test'
+  ...
+# Subtest: real Chrome: audit ID fixtures safely reset while a valid reserved approach restores and lands
+ok 534 - real Chrome: audit ID fixtures safely reset while a valid reserved approach restores and lands
+  ---
+  duration_ms: 2604.2044
+  type: 'test'
+  ...
+# Subtest: real Chrome: earned victory, actual fuel loss and four-flight layouts fit small screens
+ok 535 - real Chrome: earned victory, actual fuel loss and four-flight layouts fit small screens
+  ---
+  duration_ms: 2752.9545
+  type: 'test'
+  ...
+# Subtest: real Chrome over HTTP: UI commands complete landings and an outbound handoff
+ok 536 - real Chrome over HTTP: UI commands complete landings and an outbound handoff
+  ---
+  duration_ms: 7950.7299
+  type: 'test'
+  ...
+# Subtest: swept relative collision catches tunnelling, parallel motion and stationary endpoints
+ok 537 - swept relative collision catches tunnelling, parallel motion and stationary endpoints
+  ---
+  duration_ms: 0.623
+  type: 'test'
+  ...
+# Subtest: large frame updates still detect intersecting aircraft
+ok 538 - large frame updates still detect intersecting aircraft
+  ---
+  duration_ms: 1.4075
+  type: 'test'
+  ...
+# Subtest: a long frame cannot skip across a restricted zone
+ok 539 - a long frame cannot skip across a restricted zone
+  ---
+  duration_ms: 0.2019
+  type: 'test'
+  ...
+# Subtest: turning and acceleration obey aircraft limits, including wrapped angles
+ok 540 - turning and acceleration obey aircraft limits, including wrapped angles
+  ---
+  duration_ms: 0.3356
+  type: 'test'
+  ...
+# Subtest: waypoints are consumed in order, including several inside one sweep
+ok 541 - waypoints are consumed in order, including several inside one sweep
+  ---
+  duration_ms: 1.4597
+  type: 'test'
+  ...
+# Subtest: route editing retains previous plan, releases reservations and clamps map coordinates
+ok 542 - route editing retains previous plan, releases reservations and clamps map coordinates
+  ---
+  duration_ms: 0.5985
+  type: 'test'
+  ...
+# Subtest: runway mutex rejects a second takeoff and wake cooldown survives release
+ok 543 - runway mutex rejects a second takeoff and wake cooldown survives release
+  ---
+  duration_ms: 1.1837
+  type: 'test'
+  ...
+# Subtest: final approach reserves a runway and refuses conflicting departure
+ok 544 - final approach reserves a runway and refuses conflicting departure
+  ---
+  duration_ms: 1.0261
+  type: 'test'
+  ...
+# Subtest: occupied final approach goes around without stealing its runway
+ok 545 - occupied final approach goes around without stealing its runway
+  ---
+  duration_ms: 0.2277
+  type: 'test'
+  ...
+# Subtest: bad alignment or excessive speed causes a go-around
+ok 546 - bad alignment or excessive speed causes a go-around
+  ---
+  duration_ms: 0.2218
+  type: 'test'
+  ...
+# Subtest: a collision during runway completion is atomic and the failed save stays valid
+ok 547 - a collision during runway completion is atomic and the failed save stays valid
+  ---
+  duration_ms: 0.6449
+  type: 'test'
+  ...
+# Subtest: wind chooses opposite runway ends and changes ground movement
+ok 548 - wind chooses opposite runway ends and changes ground movement
+  ---
+  duration_ms: 0.1458
+  type: 'test'
+  ...
+# Subtest: pause freezes physics, fuel, spawns and runway cooldown but permits planning
+ok 549 - pause freezes physics, fuel, spawns and runway cooldown but permits planning
+  ---
+  duration_ms: 0.1844
+  type: 'test'
+  ...
+# Subtest: fuel and boundary failures stop time and cannot be overwritten by commands
+ok 550 - fuel and boundary failures stop time and cannot be overwritten by commands
+  ---
+  duration_ms: 0.1336
+  type: 'test'
+  ...
+# Subtest: future conflict warning catches converging routes without declaring a crash
+ok 551 - future conflict warning catches converging routes without declaring a crash
+  ---
+  duration_ms: 0.0949
+  type: 'test'
+  ...
+# Subtest: seeded rosters and restart are deterministic; restarting retains completed shifts
+ok 552 - seeded rosters and restart are deterministic; restarting retains completed shifts
+  ---
+  duration_ms: 82.6254
+  type: 'test'
+  ...
+# Subtest: safe save round trip and damaged, oversized or incoherent records are rejected
+ok 553 - safe save round trip and damaged, oversized or incoherent records are rejected
+  ---
+  duration_ms: 0.6357
+  type: 'test'
+  ...
+# Subtest: all eight languages have complete, nonempty translations and consistent placeholders
+ok 554 - all eight languages have complete, nonempty translations and consistent placeholders
+  ---
+  duration_ms: 0.955
+  type: 'test'
+  ...
+# Subtest: original audit fixtures reject single and double nested aircraft-type arrays
+ok 555 - original audit fixtures reject single and double nested aircraft-type arrays
+  ---
+  duration_ms: 0.5951
+  type: 'test'
+  ...
+# Subtest: all saved text identifiers reject coercible containers and inherited names
+ok 556 - all saved text identifiers reject coercible containers and inherited names
+  ---
+  duration_ms: 38.2902
+  type: 'test'
+  ...
+# Subtest: numeric shift and holding identifiers remain strict numbers; valid nullable and optional identifiers survive
+ok 557 - numeric shift and holding identifiers remain strict numbers; valid nullable and optional identifiers survive
+  ---
+  duration_ms: 1.1702
+  type: 'test'
+  ...
+# Subtest: six shifts complete through public commands for ten independent seeds
+ok 558 - six shifts complete through public commands for ten independent seeds
+  ---
+  duration_ms: 571.7763
+  type: 'test'
+  ...
+# Subtest: a full campaign still completes after repeated save/restore mid-flight
+ok 559 - a full campaign still completes after repeated save/restore mid-flight
+  ---
+  duration_ms: 67.6938
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 320x568 zh-CN
+ok 560 - file layout, tutorial and tap stacking 320x568 zh-CN
+  ---
+  duration_ms: 1158.6036
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 320x568 de
+ok 561 - file layout, tutorial and tap stacking 320x568 de
+  ---
+  duration_ms: 734.4334
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 568x320 zh-CN
+ok 562 - file layout, tutorial and tap stacking 568x320 zh-CN
+  ---
+  duration_ms: 793.0494
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 568x320 de
+ok 563 - file layout, tutorial and tap stacking 568x320 de
+  ---
+  duration_ms: 741.4134
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 1280x720 zh-CN
+ok 564 - file layout, tutorial and tap stacking 1280x720 zh-CN
+  ---
+  duration_ms: 806.9018
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 1280x720 de
+ok 565 - file layout, tutorial and tap stacking 1280x720 de
+  ---
+  duration_ms: 785.7245
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 768x1024 zh-CN
+ok 566 - file layout, tutorial and tap stacking 768x1024 zh-CN
+  ---
+  duration_ms: 818.0163
+  type: 'test'
+  ...
+# Subtest: file layout, tutorial and tap stacking 768x1024 de
+ok 567 - file layout, tutorial and tap stacking 768x1024 de
+  ---
+  duration_ms: 798.0565
+  type: 'test'
+  ...
+# Subtest: mouse drag, illegal drop, fast production, save, reload and restart use live UI
+ok 568 - mouse drag, illegal drop, fast production, save, reload and restart use live UI
+  ---
+  duration_ms: 4165.1417
+  type: 'test'
+  ...
+# Subtest: all eight languages render without fallback keys or page errors
+ok 569 - all eight languages render without fallback keys or page errors
+  ---
+  duration_ms: 1749.1989
+  type: 'test'
+  ...
+# Subtest: damaged storage recovers with an explanation and a playable new game
+ok 570 - damaged storage recovers with an explanation and a playable new game
+  ---
+  duration_ms: 185.2523
+  type: 'test'
+  ...
+# Subtest: original malformed ID fixture safely recovers, saves and resumes in Chrome: stack-village-4.json
+ok 571 - original malformed ID fixture safely recovers, saves and resumes in Chrome: stack-village-4.json
+  ---
+  duration_ms: 4922.9109
+  type: 'test'
+  ...
+# Subtest: original malformed ID fixture safely recovers, saves and resumes in Chrome: stack-village-5.json
+ok 572 - original malformed ID fixture safely recovers, saves and resumes in Chrome: stack-village-5.json
+  ---
+  duration_ms: 4896.165
+  type: 'test'
+  ...
+# Subtest: live final night keeps the victory dialog visible and free play starts from it
+ok 573 - live final night keeps the victory dialog visible and free play starts from it
+  ---
+  duration_ms: 3179.4355
+  type: 'test'
+  ...
+# Subtest: live defeat and night summaries retain reachable actions on a small phone
+ok 574 - live defeat and night summaries retain reachable actions on a small phone
+  ---
+  duration_ms: 2945.0524
+  type: 'test'
+  ...
+# Subtest: static HTTP entry, language refresh, inspector, cancellation and blocked storage
+ok 575 - static HTTP entry, language refresh, inspector, cancellation and blocked storage
+  ---
+  duration_ms: 568.1008
+  type: 'test'
+  ...
+# Screenshots: C:\\Users\\86137\\AppData\\Local\\Temp\\stack-village-browser-38vdkF
+# Subtest: save boundary regression: original reviewer fixture stack-village-4.json
+ok 576 - save boundary regression: original reviewer fixture stack-village-4.json
+  ---
+  duration_ms: 2.4829
+  type: 'test'
+  ...
+# Subtest: save boundary regression: original reviewer fixture stack-village-5.json
+ok 577 - save boundary regression: original reviewer fixture stack-village-5.json
+  ---
+  duration_ms: 0.4646
+  type: 'test'
+  ...
+# Subtest: save card type identifiers require primitive strings and own type keys for all 45 cards
+ok 578 - save card type identifiers require primitive strings and own type keys for all 45 cards
+  ---
+  duration_ms: 17.1839
+  type: 'test'
+  ...
+# Subtest: save job identifiers require primitive strings and own recipe keys, including combat
+ok 579 - save job identifiers require primitive strings and own recipe keys, including combat
+  ---
+  duration_ms: 14.0319
+  type: 'test'
+  ...
+# Subtest: saved log keys and card/recipe references reject coerced or inherited identifiers
+ok 580 - saved log keys and card/recipe references reject coerced or inherited identifiers
+  ---
+  duration_ms: 1.8173
+  type: 'test'
+  ...
+# Subtest: saved state enums remain string IDs rather than coercible values
+ok 581 - saved state enums remain string IDs rather than coercible values
+  ---
+  duration_ms: 1.095
+  type: 'test'
+  ...
+# Subtest: card counters and rewards require object maps with own card keys
+ok 582 - card counters and rewards require object maps with own card keys
+  ---
+  duration_ms: 2.2324
+  type: 'test'
+  ...
+# Subtest: card and stack instance IDs keep their existing integer format
+ok 583 - card and stack instance IDs keep their existing integer format
+  ---
+  duration_ms: 1.4913
+  type: 'test'
+  ...
+# Subtest: all 33 valid in-progress recipes round-trip without changing inputs, timing or outputs
+ok 584 - all 33 valid in-progress recipes round-trip without changing inputs, timing or outputs
+  ---
+  duration_ms: 4.1795
+  type: 'test'
+  ...
+# Subtest: content: 45 original cards, 33 recipes, every reference is valid
+ok 585 - content: 45 original cards, 33 recipes, every reference is valid
+  ---
+  duration_ms: 0.4979
+  type: 'test'
+  ...
+# Subtest: recipe conservation: forage
+ok 586 - recipe conservation: forage
+  ---
+  duration_ms: 0.4843
+  type: 'test'
+  ...
+# Subtest: recipe conservation: logging
+ok 587 - recipe conservation: logging
+  ---
+  duration_ms: 0.1756
+  type: 'test'
+  ...
+# Subtest: recipe conservation: quarrying
+ok 588 - recipe conservation: quarrying
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: recipe conservation: fishing
+ok 589 - recipe conservation: fishing
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: recipe conservation: explore
+ok 590 - recipe conservation: explore
+  ---
+  duration_ms: 0.1297
+  type: 'test'
+  ...
+# Subtest: recipe conservation: mining
+ok 591 - recipe conservation: mining
+  ---
+  duration_ms: 0.113
+  type: 'test'
+  ...
+# Subtest: recipe conservation: expedition
+ok 592 - recipe conservation: expedition
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: recipe conservation: workbench
+ok 593 - recipe conservation: workbench
+  ---
+  duration_ms: 0.1251
+  type: 'test'
+  ...
+# Subtest: recipe conservation: planks
+ok 594 - recipe conservation: planks
+  ---
+  duration_ms: 0.1233
+  type: 'test'
+  ...
+# Subtest: recipe conservation: rope
+ok 595 - recipe conservation: rope
+  ---
+  duration_ms: 0.1234
+  type: 'test'
+  ...
+# Subtest: recipe conservation: garden
+ok 596 - recipe conservation: garden
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: recipe conservation: grow
+ok 597 - recipe conservation: grow
+  ---
+  duration_ms: 0.1211
+  type: 'test'
+  ...
+# Subtest: recipe conservation: mill
+ok 598 - recipe conservation: mill
+  ---
+  duration_ms: 0.3334
+  type: 'test'
+  ...
+# Subtest: recipe conservation: flour
+ok 599 - recipe conservation: flour
+  ---
+  duration_ms: 0.155
+  type: 'test'
+  ...
+# Subtest: recipe conservation: oven
+ok 600 - recipe conservation: oven
+  ---
+  duration_ms: 0.1585
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bread
+ok 601 - recipe conservation: bread
+  ---
+  duration_ms: 0.1642
+  type: 'test'
+  ...
+# Subtest: recipe conservation: stew
+ok 602 - recipe conservation: stew
+  ---
+  duration_ms: 0.143
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bricks
+ok 603 - recipe conservation: bricks
+  ---
+  duration_ms: 0.1492
+  type: 'test'
+  ...
+# Subtest: recipe conservation: charcoal
+ok 604 - recipe conservation: charcoal
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: recipe conservation: smelter
+ok 605 - recipe conservation: smelter
+  ---
+  duration_ms: 0.1573
+  type: 'test'
+  ...
+# Subtest: recipe conservation: iron
+ok 606 - recipe conservation: iron
+  ---
+  duration_ms: 0.1473
+  type: 'test'
+  ...
+# Subtest: recipe conservation: hut
+ok 607 - recipe conservation: hut
+  ---
+  duration_ms: 0.1317
+  type: 'test'
+  ...
+# Subtest: recipe conservation: recruit
+ok 608 - recipe conservation: recruit
+  ---
+  duration_ms: 0.2848
+  type: 'test'
+  ...
+# Subtest: recipe conservation: spear
+ok 609 - recipe conservation: spear
+  ---
+  duration_ms: 0.1498
+  type: 'test'
+  ...
+# Subtest: recipe conservation: train
+ok 610 - recipe conservation: train
+  ---
+  duration_ms: 0.1215
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bow
+ok 611 - recipe conservation: bow
+  ---
+  duration_ms: 0.1348
+  type: 'test'
+  ...
+# Subtest: recipe conservation: ranger
+ok 612 - recipe conservation: ranger
+  ---
+  duration_ms: 0.1101
+  type: 'test'
+  ...
+# Subtest: recipe conservation: palisade
+ok 613 - recipe conservation: palisade
+  ---
+  duration_ms: 0.1488
+  type: 'test'
+  ...
+# Subtest: recipe conservation: tower
+ok 614 - recipe conservation: tower
+  ---
+  duration_ms: 0.143
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bandages
+ok 615 - recipe conservation: bandages
+  ---
+  duration_ms: 0.1246
+  type: 'test'
+  ...
+# Subtest: recipe conservation: heal
+ok 616 - recipe conservation: heal
+  ---
+  duration_ms: 0.0955
+  type: 'test'
+  ...
+# Subtest: recipe conservation: lens
+ok 617 - recipe conservation: lens
+  ---
+  duration_ms: 0.1439
+  type: 'test'
+  ...
+# Subtest: recipe conservation: beacon
+ok 618 - recipe conservation: beacon
+  ---
+  duration_ms: 0.1788
+  type: 'test'
+  ...
+# Subtest: one card cannot occupy two stacks; busy input cannot be reused or fed
+ok 619 - one card cannot occupy two stacks; busy input cannot be reused or fed
+  ---
+  duration_ms: 0.4106
+  type: 'test'
+  ...
+# Subtest: illegal combinations and missing IDs leave the state unchanged
+ok 620 - illegal combinations and missing IDs leave the state unchanged
+  ---
+  duration_ms: 0.1139
+  type: 'test'
+  ...
+# Subtest: pause, speed, cancellation and repeat preserve the production clock
+ok 621 - pause, speed, cancellation and repeat preserve the production clock
+  ---
+  duration_ms: 0.226
+  type: 'test'
+  ...
+# Subtest: food accounting: full food is consumed once; cold nights, starvation and healing
+ok 622 - food accounting: full food is consumed once; cold nights, starvation and healing
+  ---
+  duration_ms: 0.4728
+  type: 'test'
+  ...
+# Subtest: combat: reinforcement, simultaneous damage, loot, protection and defeat
+ok 623 - combat: reinforcement, simultaneous damage, loot, protection and defeat
+  ---
+  duration_ms: 0.4352
+  type: 'test'
+  ...
+# Subtest: population cap, exploration milestone, heal and seeded expedition outcomes
+ok 624 - population cap, exploration milestone, heal and seeded expedition outcomes
+  ---
+  duration_ms: 0.551
+  type: 'test'
+  ...
+# Subtest: save resumes a reserved job deterministically; damaged and inconsistent saves fall back safely
+ok 625 - save resumes a reserved job deterministically; damaged and inconsistent saves fall back safely
+  ---
+  duration_ms: 0.6594
+  type: 'test'
+  ...
+# Subtest: full legal 12-day campaign solver survives multiple seeds, then enters free play
+ok 626 - full legal 12-day campaign solver survives multiple seeds, then enters free play
+  ---
+  duration_ms: 187.3774
+  type: 'test'
+  ...
+# Subtest: day 12 failure conditions are explicit; terminal state blocks mutations
+ok 627 - day 12 failure conditions are explicit; terminal state blocks mutations
+  ---
+  duration_ms: 0.2559
+  type: 'test'
+  ...
+# Subtest: starvation releases a dead combatant without leaving an invalid reserved job
+ok 628 - starvation releases a dead combatant without leaving an invalid reserved job
+  ---
+  duration_ms: 0.109
+  type: 'test'
+  ...
+# Subtest: fractional ticks cannot shorten or lose time from repeated jobs
+ok 629 - fractional ticks cannot shorten or lose time from repeated jobs
+  ---
+  duration_ms: 0.2961
+  type: 'test'
+  ...
+# Subtest: all eight locales have complete, non-placeholder dictionaries and catalog metadata
+ok 630 - all eight locales have complete, non-placeholder dictionaries and catalog metadata
+  ---
+  duration_ms: 2.4967
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: zh-CN 320×568
+ok 631 - layout and actual touch/mouse moves: zh-CN 320×568
+  ---
+  duration_ms: 1098.7241
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: zh-CN 568×320
+ok 632 - layout and actual touch/mouse moves: zh-CN 568×320
+  ---
+  duration_ms: 665.8954
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: zh-CN 1280×720
+ok 633 - layout and actual touch/mouse moves: zh-CN 1280×720
+  ---
+  duration_ms: 707.8087
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: zh-CN 768×1024
+ok 634 - layout and actual touch/mouse moves: zh-CN 768×1024
+  ---
+  duration_ms: 705.3161
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: zh-CN 1024×768
+ok 635 - layout and actual touch/mouse moves: zh-CN 1024×768
+  ---
+  duration_ms: 709.891
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: de 320×568
+ok 636 - layout and actual touch/mouse moves: de 320×568
+  ---
+  duration_ms: 645.2284
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: de 568×320
+ok 637 - layout and actual touch/mouse moves: de 568×320
+  ---
+  duration_ms: 623.613
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: de 1280×720
+ok 638 - layout and actual touch/mouse moves: de 1280×720
+  ---
+  duration_ms: 710.0835
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: de 768×1024
+ok 639 - layout and actual touch/mouse moves: de 768×1024
+  ---
+  duration_ms: 694.3013
+  type: 'test'
+  ...
+# Subtest: layout and actual touch/mouse moves: de 1024×768
+ok 640 - layout and actual touch/mouse moves: de 1024×768
+  ---
+  duration_ms: 680.9936
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries, translated document titles, and language changes preserve progress
+ok 641 - all eight dictionaries, translated document titles, and language changes preserve progress
+  ---
+  duration_ms: 671.4114
+  type: 'test'
+  ...
+# Subtest: saved grip, language, camp and supplies survive reload; corrupt saves safely recover
+ok 642 - saved grip, language, camp and supplies survive reload; corrupt saves safely recover
+  ---
+  duration_ms: 426.0972
+  type: 'test'
+  ...
+# Subtest: blocked local storage remains playable and explains the persistence limit
+ok 643 - blocked local storage remains playable and explains the persistence limit
+  ---
+  duration_ms: 216.1665
+  type: 'test'
+  ...
+# Subtest: original bad-pack review saves fall back safely and can start a playable new journey
+ok 644 - original bad-pack review saves fall back safely and can start a playable new journey
+  ---
+  duration_ms: 1132.8397
+  type: 'test'
+  ...
+# Subtest: every legitimate pack restores camp selection, rescue, reload and visible climbing
+ok 645 - every legitimate pack restores camp selection, rescue, reload and visible climbing
+  ---
+  duration_ms: 2210.3528
+  type: 'test'
+  ...
+# Subtest: actual visible controls complete all twenty pitches, camps, victory and restart
+ok 646 - actual visible controls complete all twenty pitches, camps, victory and restart
+  ---
+  duration_ms: 15145.4765
+  type: 'test'
+  ...
+# Subtest: real engine defeat and rope catch fixtures bind correctly to browser recovery UI
+ok 647 - real engine defeat and rope catch fixtures bind correctly to browser recovery UI
+  ---
+  duration_ms: 307.4151
+  type: 'test'
+  ...
+# Subtest: static HTTP in a subdirectory resolves scripts, styles, cover and language-preserving return link
+ok 648 - static HTTP in a subdirectory resolves scripts, styles, cover and language-preserving return link
+  ---
+  duration_ms: 228.0425
+  type: 'test'
+  ...
+# Visual evidence: C:\\Users\\86137\\AppData\\Local\\Temp\\summit-journal-qa-hyXRU0
+# Subtest: four regions contain five full pitches, with deterministic scenery and supplies
+ok 649 - four regions contain five full pitches, with deterministic scenery and supplies
+  ---
+  duration_ms: 3.4339
+  type: 'test'
+  ...
+# Subtest: grip range rejects impossible jumps without changing resources or position
+ok 650 - grip range rejects impossible jumps without changing resources or position
+  ---
+  duration_ms: 0.3656
+  type: 'test'
+  ...
+# Subtest: hand placement and foot placement are separate, physically constrained actions
+ok 651 - hand placement and foot placement are separate, physically constrained actions
+  ---
+  duration_ms: 0.5356
+  type: 'test'
+  ...
+# Subtest: cancelling a grip does not refund stamina
+ok 652 - cancelling a grip does not refund stamina
+  ---
+  duration_ms: 0.4245
+  type: 'test'
+  ...
+# Subtest: weight affects real reach and costs; consuming supplies lightens the pack
+ok 653 - weight affects real reach and costs; consuming supplies lightens the pack
+  ---
+  duration_ms: 1.2049
+  type: 'test'
+  ...
+# Subtest: rest is instant on ledges, disallowed while hanging, and available at an anchor
+ok 654 - rest is instant on ledges, disallowed while hanging, and available at an anchor
+  ---
+  duration_ms: 2.3678
+  type: 'test'
+  ...
+# Subtest: time drains hanging stamina but ledges and pause freeze stamina safely
+ok 655 - time drains hanging stamina but ledges and pause freeze stamina safely
+  ---
+  duration_ms: 0.8582
+  type: 'test'
+  ...
+# Subtest: weather changes deterministically and tea reduces weather expenditure
+ok 656 - weather changes deterministically and tea reduces weather expenditure
+  ---
+  duration_ms: 0.5389
+  type: 'test'
+  ...
+# Subtest: unprotected exhaustion produces a real defeat, with camp recovery
+ok 657 - unprotected exhaustion produces a real defeat, with camp recovery
+  ---
+  duration_ms: 1.2542
+  type: 'test'
+  ...
+# Subtest: rope catches a fall within range and consumes its shock-loaded anchor
+ok 658 - rope catches a fall within range and consumes its shock-loaded anchor
+  ---
+  duration_ms: 1.793
+  type: 'test'
+  ...
+# Subtest: rope length is finite, and an old anchor cannot protect an entire wall
+ok 659 - rope length is finite, and an old anchor cannot protect an entire wall
+  ---
+  duration_ms: 2.8544
+  type: 'test'
+  ...
+# Subtest: side-route caches are collected exactly once, with a viable return route
+ok 660 - side-route caches are collected exactly once, with a viable return route
+  ---
+  duration_ms: 2.2996
+  type: 'test'
+  ...
+# Subtest: loose rock risk is seeded and survives a save/load without rerolling
+ok 661 - loose rock risk is seeded and survives a save/load without rerolling
+  ---
+  duration_ms: 70.4608
+  type: 'test'
+  ...
+# Subtest: camp checkpoint advances only after all five pitches and restores that mountain
+ok 662 - camp checkpoint advances only after all five pitches and restores that mountain
+  ---
+  duration_ms: 34.3752
+  type: 'test'
+  ...
+# Subtest: twenty seeded, timed expeditions complete through 4 camps and 280 genuine moves
+ok 663 - twenty seeded, timed expeditions complete through 4 camps and 280 genuine moves
+  ---
+  duration_ms: 2643.6123
+  type: 'test'
+  ...
+# Subtest: every safe main grip and matching foot is reachable in all weather, including heavy packs
+ok 664 - every safe main grip and matching foot is reachable in all weather, including heavy packs
+  ---
+  duration_ms: 307.2729
+  type: 'test'
+  ...
+# Subtest: save round trips a pending grip, resources, anchor, and checkpoint
+ok 665 - save round trips a pending grip, resources, anchor, and checkpoint
+  ---
+  duration_ms: 0.4745
+  type: 'test'
+  ...
+# Subtest: malformed, forged, oversized, and out-of-bounds saves safely return null
+ok 666 - malformed, forged, oversized, and out-of-bounds saves safely return null
+  ---
+  duration_ms: 0.7242
+  type: 'test'
+  ...
+# Subtest: restart with the same seed resets all progression and preserves the route
+ok 667 - restart with the same seed resets all progression and preserves the route
+  ---
+  duration_ms: 0.5721
+  type: 'test'
+  ...
+# Subtest: camp pack IDs reject coercible values and inherited keys before changing state
+ok 668 - camp pack IDs reject coercible values and inherited keys before changing state
+  ---
+  duration_ms: 0.1676
+  type: 'test'
+  ...
+# Subtest: original review saves reject inherited, array, and nested-array checkpoint pack IDs
+ok 669 - original review saves reject inherited, array, and nested-array checkpoint pack IDs
+  ---
+  duration_ms: 0.4668
+  type: 'test'
+  ...
+# Subtest: saved checkpoint pack IDs require primitive strings for every loadout
+ok 670 - saved checkpoint pack IDs require primitive strings for every loadout
+  ---
+  duration_ms: 0.4804
+  type: 'test'
+  ...
+# Subtest: rescue rejects invalid in-memory checkpoint pack IDs without partial mutation
+ok 671 - rescue rejects invalid in-memory checkpoint pack IDs without partial mutation
+  ---
+  duration_ms: 2.0801
+  type: 'test'
+  ...
+# Subtest: all legitimate pack saves preserve rescue, camp selection, and continued climbing
+ok 672 - all legitimate pack saves preserve rescue, camp selection, and continued climbing
+  ---
+  duration_ms: 6.3676
+  type: 'test'
+  ...
+# Subtest: all interface messages have eight real translations and matching interpolation variables
+ok 673 - all interface messages have eight real translations and matching interpolation variables
+  ---
+  duration_ms: 2.5999
+  type: 'test'
+  ...
+# Subtest: every static translation binding is registered, with local shared scripts and no language selector
+ok 674 - every static translation binding is registered, with local shared scripts and no language selector
+  ---
+  duration_ms: 0.3737
+  type: 'test'
+  ...
+1..674
+# tests 731
+# suites 0
+# pass 731
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 203106.2408

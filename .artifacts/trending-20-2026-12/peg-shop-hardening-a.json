@@ -1,19 +1,14 @@
 {
   "slug": "peg-expedition",
-  "revision": "27885539af6d",
+  "revision": "a3127ef40918",
   "sourceUnchanged": true,
   "validBaseFixture": true,
-  "nonStringBoughtRestored": true,
-  "nonStringBoughtPreserved": [
-    [
-      "heal"
-    ]
-  ],
+  "nonStringBoughtRestored": false,
   "invalidCommand": {
     "command": "buy(state,'toString')",
-    "result": true,
-    "finiteGold": false,
-    "stateUnchanged": false
+    "result": false,
+    "finiteGold": true,
+    "stateUnchanged": true
   },
   "qualification": "Low-severity defensive boundary issue. Current UI calls only fixed valid shop kinds; no normal-play or unmodified-UI path to NaN was found. The complete normal campaign remains valid."
 }

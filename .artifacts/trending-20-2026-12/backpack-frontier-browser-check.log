@@ -1,0 +1,254 @@
+{
+  "passed": 29,
+  "failed": 0,
+  "errors": [],
+  "network": [],
+  "output": "C:\\Users\\86137\\AppData\\Local\\Temp\\backpack-frontier-EiN7uq",
+  "results": [
+    {
+      "lang": "zh-CN",
+      "size": "320x568",
+      "intro": true,
+      "play": true,
+      "transactions": true,
+      "touch": true,
+      "pause": true,
+      "save": true,
+      "report": true
+    },
+    {
+      "lang": "zh-CN",
+      "size": "568x320",
+      "intro": true,
+      "play": true,
+      "transactions": true,
+      "touch": true,
+      "pause": true,
+      "save": true,
+      "report": true
+    },
+    {
+      "lang": "zh-CN",
+      "size": "1280x720",
+      "intro": true,
+      "play": true,
+      "transactions": true,
+      "touch": true,
+      "pause": true,
+      "save": true,
+      "report": true
+    },
+    {
+      "lang": "de",
+      "size": "320x568",
+      "intro": true,
+      "play": true,
+      "transactions": true,
+      "touch": true,
+      "pause": true,
+      "save": true,
+      "report": true
+    },
+    {
+      "lang": "de",
+      "size": "568x320",
+      "intro": true,
+      "play": true,
+      "transactions": true,
+      "touch": true,
+      "pause": true,
+      "save": true,
+      "report": true
+    },
+    {
+      "lang": "de",
+      "size": "1280x720",
+      "intro": true,
+      "play": true,
+      "transactions": true,
+      "touch": true,
+      "pause": true,
+      "save": true,
+      "report": true
+    },
+    {
+      "lang": "en",
+      "size": "768x1024",
+      "dictionary": true
+    },
+    {
+      "lang": "ja",
+      "size": "768x1024",
+      "dictionary": true
+    },
+    {
+      "lang": "ko",
+      "size": "768x1024",
+      "dictionary": true
+    },
+    {
+      "lang": "fr",
+      "size": "768x1024",
+      "dictionary": true
+    },
+    {
+      "lang": "es",
+      "size": "768x1024",
+      "dictionary": true
+    },
+    {
+      "lang": "pt-BR",
+      "size": "768x1024",
+      "dictionary": true
+    },
+    {
+      "crafting": true,
+      "invalidPlacement": true,
+      "reportRestore": true,
+      "restart": true,
+      "corruptSave": true
+    },
+    {
+      "fullBrowserCampaign": 16,
+      "lossEnd": true,
+      "restart": true
+    },
+    {
+      "earnedVictoryRestore": true,
+      "languageChangePreservesState": true
+    },
+    {
+      "corruptItemId": "toString",
+      "location": "offer",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "toString",
+      "location": "stash",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "toString",
+      "location": "event",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "constructor",
+      "location": "offer",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "constructor",
+      "location": "stash",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "constructor",
+      "location": "event",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "__proto__",
+      "location": "offer",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "__proto__",
+      "location": "stash",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": "__proto__",
+      "location": "event",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": [
+        "knife"
+      ],
+      "location": "offer",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": [
+        "knife"
+      ],
+      "location": "stash",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "corruptItemId": [
+        "knife"
+      ],
+      "location": "event",
+      "rejected": true,
+      "offerClick": true,
+      "stashSale": true,
+      "goldAfter": 10,
+      "saveResume": true,
+      "report": true
+    },
+    {
+      "blockedStorage": true
+    },
+    {
+      "http": true,
+      "size": "1024x768"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+PASS zh-CN 320x568: modal, dispatch, return, save, upgrades, restart
+PASS zh-CN 568x320: modal, dispatch, return, save, upgrades, restart
+PASS zh-CN 1280x720: modal, dispatch, return, save, upgrades, restart
+PASS zh-CN 768x1024: modal, dispatch, return, save, upgrades, restart
+PASS de 320x568: modal, dispatch, return, save, upgrades, restart
+PASS de 568x320: modal, dispatch, return, save, upgrades, restart
+PASS de 1280x720: modal, dispatch, return, save, upgrades, restart
+PASS de 768x1024: modal, dispatch, return, save, upgrades, restart
+PASS full campaign via 214 UI actions: 47/48 calls, trust 100
+{"checked":8,"allLocales":8,"campaignUiActions":214,"fullTeamChecked":true,"touchInputVerified":true,"lossUiVerified":true,"storageDeniedVerified":true,"httpVerified":true,"browserErrors":[],"requestErrors":[],"screenshots":"C:\\Users\\86137\\AppData\\Local\\Temp\\rescue-dispatch-qa-23X7vl"}
