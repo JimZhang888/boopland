@@ -7,6 +7,23 @@
 // locales 按全局语言提供 title、description；缺少翻译时回退到基础字段。
 window.GAME_LIST = [
   {
+    title: "云岫问心",
+    description: "五章仙侠远行，探索分岔路线，搭配仙术与装备，挑战首领和无尽幻境，走向四种终章结局。",
+    path: "./games/cloud-vow/index.html",
+    category: "策略",
+    color: "#cbded3",
+    cover: "./games/cloud-vow/assets/landscape.png",
+    locales: {
+      en: { title: "A Vow Among Clouds", description: "Five fantasy chapters, branching routes, tactical skills and equipment. Challenge bosses and an endless trial, with four final endings." },
+      ja: { title: "雲の誓い", description: "全五章の仙侠RPG。分岐探索、仙術と装備、強敵と無限幻境。四つの終章結末へ。" },
+      ko: { title: "구름 속 서약", description: "5개 장의 선협 RPG. 분기 탐험, 기술과 장비 조합, 우두머리와 무한 환영에 도전하고 네 결말을 만나세요." },
+      fr: { title: "Le Serment des nuages", description: "Cinq chapitres, routes variées, techniques et équipement. Affrontez les chefs et le mirage infini, avec quatre fins." },
+      de: { title: "Schwur in den Wolken", description: "Fünf Kapitel, verzweigte Wege, Techniken und Ausrüstung. Bosse, endlose Prüfungen und vier finale Enden." },
+      es: { title: "Juramento entre nubes", description: "Cinco capítulos, rutas ramificadas, técnicas y equipo. Jefes, pruebas infinitas y cuatro desenlaces." },
+      'pt-BR': { title: "Juramento entre nuvens", description: "Cinco capítulos, rotas variadas, técnicas e equipamento. Chefes, provas infinitas e quatro finais." }
+    }
+  },
+  {
     title: "纸上农场",
     description: "开垦播种、养鸡养牛，把收获做成面包与果酱，慢慢经营自己的治愈农场。",
     path: "./games/paper-farm/index.html",
