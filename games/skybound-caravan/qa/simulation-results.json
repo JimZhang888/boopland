@@ -1,0 +1,5594 @@
+{
+  "simulationMs": 21005,
+  "results": [
+    {
+      "seed": "PAPER",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 283,
+      "stats": {
+        "cards": 176,
+        "turns": 31,
+        "battles": 11,
+        "damage": 25,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 57,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 65,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 62,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 67,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 57,
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "seed": "PAPER",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 285,
+      "stats": {
+        "cards": 174,
+        "turns": 27,
+        "battles": 11,
+        "damage": 17,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 80,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 83,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 83,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 85,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 80,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "PAPER",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 292,
+      "stats": {
+        "cards": 175,
+        "turns": 38,
+        "battles": 11,
+        "damage": 16,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 84,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 1
+        },
+        {
+          "id": "cannon",
+          "level": 1
+        },
+        {
+          "id": "hull",
+          "level": 1
+        },
+        {
+          "id": "ward",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 7
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 80,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 84,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "PAPER",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 301,
+      "stats": {
+        "cards": 179,
+        "turns": 39,
+        "battles": 11,
+        "damage": 32,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 82,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 101,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 101,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 99,
+          "turns": 2
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 97,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 96,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 82,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "PAPER",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 253,
+      "stats": {
+        "cards": 147,
+        "turns": 26,
+        "battles": 11,
+        "damage": 144,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 20,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 1
+        },
+        {
+          "id": "scope",
+          "level": 1
+        },
+        {
+          "id": "sail",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 67,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 67,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 69,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 41,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 42,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 62,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 31,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 44,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 63,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 54,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 20,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "PAPER",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 254,
+      "stats": {
+        "cards": 145,
+        "turns": 26,
+        "battles": 11,
+        "damage": 112,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 55,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 1
+        },
+        {
+          "id": "sail",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 63,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 71,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 87,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 64,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 75,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 82,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 55,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 315,
+      "stats": {
+        "cards": 197,
+        "turns": 32,
+        "battles": 10,
+        "damage": 45,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 38,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 1
+        },
+        {
+          "id": "ward",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 66,
+          "turns": 4
+        },
+        {
+          "enemy": "boss0",
+          "hp": 68,
+          "turns": 7
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 64,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 67,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 38,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 287,
+      "stats": {
+        "cards": 173,
+        "turns": 27,
+        "battles": 10,
+        "damage": 16,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 82,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 0
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 83,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 82,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 329,
+      "stats": {
+        "cards": 198,
+        "turns": 49,
+        "battles": 10,
+        "damage": 35,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 70,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 1
+        },
+        {
+          "id": "cannon",
+          "level": 1
+        },
+        {
+          "id": "ward",
+          "level": 1
+        },
+        {
+          "id": "anchor",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "boss0",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 8
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "boss1",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 7
+        },
+        {
+          "enemy": "boss2",
+          "hp": 70,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 364,
+      "stats": {
+        "cards": 225,
+        "turns": 56,
+        "battles": 10,
+        "damage": 32,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 1
+        },
+        {
+          "id": "ward",
+          "level": 1
+        },
+        {
+          "id": "anchor",
+          "level": 1
+        },
+        {
+          "id": "cannon",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "raider",
+          "hp": 101,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 101,
+          "turns": 9
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "raider",
+          "hp": 94,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 271,
+      "stats": {
+        "cards": 157,
+        "turns": 30,
+        "battles": 10,
+        "damage": 152,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 28,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 1
+        },
+        {
+          "id": "shield",
+          "level": 1
+        },
+        {
+          "id": "turbine",
+          "level": 1
+        },
+        {
+          "id": "scope",
+          "level": 1
+        },
+        {
+          "id": "sail",
+          "level": 1
+        },
+        {
+          "id": "mortar",
+          "level": 1
+        },
+        {
+          "id": "flak",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 69,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 65,
+          "turns": 4
+        },
+        {
+          "enemy": "boss0",
+          "hp": 65,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 64,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 45,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 65,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 14,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 28,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 71,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 28,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 263,
+      "stats": {
+        "cards": 148,
+        "turns": 27,
+        "battles": 10,
+        "damage": 123,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 60,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 1
+        },
+        {
+          "id": "turbine",
+          "level": 1
+        },
+        {
+          "id": "scope",
+          "level": 1
+        },
+        {
+          "id": "sail",
+          "level": 1
+        },
+        {
+          "id": "mortar",
+          "level": 1
+        },
+        {
+          "id": "flak",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 87,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 87,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 75,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 80,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 69,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 46,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 64,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 90,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 60,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 394,
+      "stats": {
+        "cards": 264,
+        "turns": 38,
+        "battles": 16,
+        "damage": 42,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 45,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 66,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 64,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 45,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 405,
+      "stats": {
+        "cards": 278,
+        "turns": 41,
+        "battles": 16,
+        "damage": 43,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 80,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 64,
+          "turns": 5
+        },
+        {
+          "enemy": "corsair",
+          "hp": 80,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 76,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 83,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 83,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 83,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 80,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 396,
+      "stats": {
+        "cards": 256,
+        "turns": 48,
+        "battles": 16,
+        "damage": 16,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 84,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 80,
+          "turns": 6
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 84,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 409,
+      "stats": {
+        "cards": 263,
+        "turns": 52,
+        "battles": 16,
+        "damage": 4,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 303,
+      "stats": {
+        "cards": 183,
+        "turns": 33,
+        "battles": 15,
+        "damage": 183,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 38,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 72,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 72,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 57,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 65,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 69,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 63,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 57,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 37,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 50,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 22,
+          "turns": 6
+        },
+        {
+          "enemy": "beetle",
+          "hp": 30,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 71,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 71,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 62,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 38,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 296,
+      "stats": {
+        "cards": 171,
+        "turns": 34,
+        "battles": 15,
+        "damage": 182,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 36,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 90,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 90,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 82,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "corsair",
+          "hp": 63,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 83,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 22,
+          "turns": 6
+        },
+        {
+          "enemy": "beetle",
+          "hp": 38,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 75,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 74,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 69,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 36,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "STAR",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 361,
+      "stats": {
+        "cards": 247,
+        "turns": 32,
+        "battles": 15,
+        "damage": 29,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 66,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 0
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 66,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 66,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 63,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 63,
+          "turns": 2
+        },
+        {
+          "enemy": "boss1",
+          "hp": 63,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 59,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 58,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 62,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 66,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "STAR",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 379,
+      "stats": {
+        "cards": 251,
+        "turns": 32,
+        "battles": 15,
+        "damage": 32,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 81,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "boss1",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 85,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 78,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 81,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "STAR",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 359,
+      "stats": {
+        "cards": 221,
+        "turns": 54,
+        "battles": 15,
+        "damage": 43,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 70,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 0
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss0",
+          "hp": 79,
+          "turns": 6
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 70,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "STAR",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 430,
+      "stats": {
+        "cards": 270,
+        "turns": 65,
+        "battles": 15,
+        "damage": 22,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 10
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "wasp",
+          "hp": 96,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "STAR",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 288,
+      "stats": {
+        "cards": 170,
+        "turns": 34,
+        "battles": 14,
+        "damage": 140,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 31,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 69,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 66,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 59,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 61,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 58,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 66,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 72,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 64,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 36,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 43,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 56,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 55,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 72,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 31,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "STAR",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 294,
+      "stats": {
+        "cards": 174,
+        "turns": 30,
+        "battles": 15,
+        "damage": 99,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 54,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 87,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 82,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 87,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 88,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 88,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 76,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 85,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 73,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 72,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 90,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 54,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "seed": "CARAVAN",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 371,
+      "stats": {
+        "cards": 254,
+        "turns": 30,
+        "battles": 14,
+        "damage": 36,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 44,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 65,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 63,
+          "turns": 5
+        },
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 65,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 65,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 44,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "CARAVAN",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 373,
+      "stats": {
+        "cards": 249,
+        "turns": 30,
+        "battles": 14,
+        "damage": 57,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 67,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 57,
+          "turns": 5
+        },
+        {
+          "enemy": "corsair",
+          "hp": 76,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 80,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 67,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "CARAVAN",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 424,
+      "stats": {
+        "cards": 271,
+        "turns": 62,
+        "battles": 14,
+        "damage": 78,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 78,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "boss0",
+          "hp": 65,
+          "turns": 7
+        },
+        {
+          "enemy": "raider",
+          "hp": 81,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 8
+        },
+        {
+          "enemy": "boss1",
+          "hp": 81,
+          "turns": 6
+        },
+        {
+          "enemy": "corsair",
+          "hp": 64,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 75,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 78,
+          "turns": 10
+        }
+      ]
+    },
+    {
+      "seed": "CARAVAN",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 378,
+      "stats": {
+        "cards": 237,
+        "turns": 53,
+        "battles": 14,
+        "damage": 8,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "boss1",
+          "hp": 95,
+          "turns": 7
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "CARAVAN",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 284,
+      "stats": {
+        "cards": 165,
+        "turns": 28,
+        "battles": 14,
+        "damage": 94,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 18,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 72,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 64,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 61,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 61,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 72,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 72,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 63,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 72,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 52,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 69,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 66,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 66,
+          "turns": 2
+        },
+        {
+          "enemy": "boss2",
+          "hp": 18,
+          "turns": 5
+        }
+      ]
+    },
+    {
+      "seed": "CARAVAN",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 328,
+      "stats": {
+        "cards": 195,
+        "turns": 37,
+        "battles": 14,
+        "damage": 72,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 66,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "raider",
+          "hp": 89,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "boss0",
+          "hp": 83,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 90,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 90,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 80,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 81,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 85,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 80,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 80,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 85,
+          "turns": 3
+        },
+        {
+          "enemy": "boss2",
+          "hp": 66,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "WIND",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 375,
+      "stats": {
+        "cards": 255,
+        "turns": 32,
+        "battles": 15,
+        "damage": 41,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 68,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 65,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 60,
+          "turns": 4
+        },
+        {
+          "enemy": "boss1",
+          "hp": 53,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 49,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 68,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "WIND",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 366,
+      "stats": {
+        "cards": 246,
+        "turns": 29,
+        "battles": 15,
+        "damage": 6,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 86,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 85,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 86,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "WIND",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 421,
+      "stats": {
+        "cards": 276,
+        "turns": 56,
+        "battles": 15,
+        "damage": 30,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 69,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss0",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 8
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 84,
+          "turns": 7
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 69,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "WIND",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 408,
+      "stats": {
+        "cards": 260,
+        "turns": 54,
+        "battles": 15,
+        "damage": 13,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss0",
+          "hp": 94,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "WIND",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 316,
+      "stats": {
+        "cards": 194,
+        "turns": 37,
+        "battles": 14,
+        "damage": 98,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 20,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 69,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 57,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 65,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 54,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 54,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 67,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 72,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 67,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 69,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 69,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 59,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 58,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 47,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 20,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "WIND",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 278,
+      "stats": {
+        "cards": 163,
+        "turns": 32,
+        "battles": 14,
+        "damage": 93,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 65,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 77,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 82,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 79,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 56,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 69,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 81,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 71,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 81,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 81,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 90,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 90,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 65,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "12345",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 352,
+      "stats": {
+        "cards": 232,
+        "turns": 33,
+        "battles": 13,
+        "damage": 38,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 68,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 67,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 67,
+          "turns": 1
+        },
+        {
+          "enemy": "beetle",
+          "hp": 67,
+          "turns": 2
+        },
+        {
+          "enemy": "corsair",
+          "hp": 67,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 67,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 62,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 62,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "boss1",
+          "hp": 47,
+          "turns": 7
+        },
+        {
+          "enemy": "beetle",
+          "hp": 67,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 65,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 68,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "12345",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 346,
+      "stats": {
+        "cards": 226,
+        "turns": 34,
+        "battles": 13,
+        "damage": 56,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 77,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "corsair",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 83,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "boss1",
+          "hp": 50,
+          "turns": 7
+        },
+        {
+          "enemy": "beetle",
+          "hp": 66,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 82,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 77,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "12345",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 355,
+      "stats": {
+        "cards": 220,
+        "turns": 50,
+        "battles": 13,
+        "damage": 47,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 84,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 7
+        },
+        {
+          "enemy": "raider",
+          "hp": 72,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 76,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 7
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 8
+        },
+        {
+          "enemy": "boss2",
+          "hp": 84,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "12345",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 379,
+      "stats": {
+        "cards": 239,
+        "turns": 60,
+        "battles": 13,
+        "damage": 7,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 101,
+          "turns": 3
+        },
+        {
+          "enemy": "raider",
+          "hp": 101,
+          "turns": 3
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "corsair",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "beetle",
+          "hp": 102,
+          "turns": 8
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 9
+        }
+      ]
+    },
+    {
+      "seed": "12345",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 274,
+      "stats": {
+        "cards": 161,
+        "turns": 34,
+        "battles": 12,
+        "damage": 145,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 21,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 1
+        },
+        {
+          "id": "flak",
+          "level": 1
+        },
+        {
+          "id": "mortar",
+          "level": 1
+        },
+        {
+          "id": "scope",
+          "level": 1
+        },
+        {
+          "id": "sail",
+          "level": 1
+        },
+        {
+          "id": "turbine",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 67,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 67,
+          "turns": 1
+        },
+        {
+          "enemy": "beetle",
+          "hp": 67,
+          "turns": 3
+        },
+        {
+          "enemy": "corsair",
+          "hp": 67,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 40,
+          "turns": 4
+        },
+        {
+          "enemy": "beetle",
+          "hp": 53,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 50,
+          "turns": 3
+        },
+        {
+          "enemy": "wasp",
+          "hp": 72,
+          "turns": 2
+        },
+        {
+          "enemy": "boss1",
+          "hp": 38,
+          "turns": 5
+        },
+        {
+          "enemy": "beetle",
+          "hp": 35,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 61,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 21,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "12345",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 263,
+      "stats": {
+        "cards": 148,
+        "turns": 30,
+        "battles": 12,
+        "damage": 177,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 60,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 1
+        },
+        {
+          "id": "mortar",
+          "level": 1
+        },
+        {
+          "id": "turbine",
+          "level": 1
+        },
+        {
+          "id": "sail",
+          "level": 1
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "corsair",
+          "hp": 87,
+          "turns": 2
+        },
+        {
+          "enemy": "raider",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "beetle",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "corsair",
+          "hp": 84,
+          "turns": 1
+        },
+        {
+          "enemy": "boss0",
+          "hp": 60,
+          "turns": 6
+        },
+        {
+          "enemy": "beetle",
+          "hp": 70,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 63,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 23,
+          "turns": 7
+        },
+        {
+          "enemy": "beetle",
+          "hp": 30,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 60,
+          "turns": 6
+        }
+      ]
+    },
+    {
+      "seed": "TWILIGHT",
+      "ship": "swift",
+      "difficulty": "standard",
+      "actions": 339,
+      "stats": {
+        "cards": 217,
+        "turns": 33,
+        "battles": 12,
+        "damage": 2,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 68,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 68,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 68,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 68,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "TWILIGHT",
+      "ship": "swift",
+      "difficulty": "casual",
+      "actions": 329,
+      "stats": {
+        "cards": 215,
+        "turns": 32,
+        "battles": 12,
+        "damage": 32,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 74,
+      "modules": [
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "compass",
+          "level": 2
+        },
+        {
+          "id": "dynamo",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "ballast",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 86,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 86,
+          "turns": 5
+        },
+        {
+          "enemy": "wasp",
+          "hp": 86,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 86,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 74,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 78,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 86,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 74,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "TWILIGHT",
+      "ship": "bastion",
+      "difficulty": "standard",
+      "actions": 368,
+      "stats": {
+        "cards": 226,
+        "turns": 48,
+        "battles": 12,
+        "damage": 39,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 57,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 84,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 82,
+          "turns": 8
+        },
+        {
+          "enemy": "wasp",
+          "hp": 83,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 83,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 84,
+          "turns": 7
+        },
+        {
+          "enemy": "raider",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 57,
+          "turns": 8
+        }
+      ]
+    },
+    {
+      "seed": "TWILIGHT",
+      "ship": "bastion",
+      "difficulty": "casual",
+      "actions": 338,
+      "stats": {
+        "cards": 206,
+        "turns": 43,
+        "battles": 12,
+        "damage": 3,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 102,
+      "modules": [
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "mirror",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "hull",
+          "level": 2
+        },
+        {
+          "id": "ward",
+          "level": 2
+        },
+        {
+          "id": "anchor",
+          "level": 2
+        },
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 3
+        },
+        {
+          "enemy": "boss0",
+          "hp": 102,
+          "turns": 7
+        },
+        {
+          "enemy": "wasp",
+          "hp": 102,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 5
+        },
+        {
+          "enemy": "boss1",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "raider",
+          "hp": 102,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 102,
+          "turns": 6
+        },
+        {
+          "enemy": "boss2",
+          "hp": 102,
+          "turns": 7
+        }
+      ]
+    },
+    {
+      "seed": "TWILIGHT",
+      "ship": "ember",
+      "difficulty": "standard",
+      "actions": 249,
+      "stats": {
+        "cards": 147,
+        "turns": 22,
+        "battles": 12,
+        "damage": 72,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 53,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 69,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 66,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 63,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 63,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 63,
+          "turns": 4
+        },
+        {
+          "enemy": "wasp",
+          "hp": 61,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 58,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 48,
+          "turns": 4
+        },
+        {
+          "enemy": "raider",
+          "hp": 65,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 56,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 54,
+          "turns": 5
+        },
+        {
+          "enemy": "boss2",
+          "hp": 53,
+          "turns": 4
+        }
+      ]
+    },
+    {
+      "seed": "TWILIGHT",
+      "ship": "ember",
+      "difficulty": "casual",
+      "actions": 245,
+      "stats": {
+        "cards": 136,
+        "turns": 23,
+        "battles": 12,
+        "damage": 112,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "hull": 70,
+      "modules": [
+        {
+          "id": "cannon",
+          "level": 2
+        },
+        {
+          "id": "magazine",
+          "level": 2
+        },
+        {
+          "id": "shield",
+          "level": 2
+        },
+        {
+          "id": "sail",
+          "level": 2
+        },
+        {
+          "id": "turbine",
+          "level": 2
+        },
+        {
+          "id": "scope",
+          "level": 2
+        },
+        {
+          "id": "mortar",
+          "level": 2
+        },
+        {
+          "id": "flak",
+          "level": 2
+        }
+      ],
+      "battles": [
+        {
+          "enemy": "wasp",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "raider",
+          "hp": 87,
+          "turns": 1
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 84,
+          "turns": 2
+        },
+        {
+          "enemy": "boss0",
+          "hp": 82,
+          "turns": 2
+        },
+        {
+          "enemy": "wasp",
+          "hp": 71,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 77,
+          "turns": 3
+        },
+        {
+          "enemy": "boss1",
+          "hp": 42,
+          "turns": 5
+        },
+        {
+          "enemy": "raider",
+          "hp": 62,
+          "turns": 3
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 68,
+          "turns": 4
+        },
+        {
+          "enemy": "sentinel",
+          "hp": 69,
+          "turns": 4
+        },
+        {
+          "enemy": "boss2",
+          "hp": 70,
+          "turns": 5
+        }
+      ]
+    }
+  ]
+}

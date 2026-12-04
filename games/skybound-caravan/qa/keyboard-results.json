@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "Enter starts focused controls",
+    "R rotates and confirmed placement persists",
+    "1 + Enter plays card",
+    "E ends turn",
+    "Escape pauses and blocks gameplay input",
+    "save export/import preserves active time"
+  ],
+  "errors": []
+}

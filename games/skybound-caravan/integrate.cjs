@@ -1,0 +1,13 @@
+'use strict';
+// Manual registry maintenance for this delivery. Runtime never scans directories.
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),base=path.resolve(__dirname,'../..');
+const file=path.join(base,'gamelist.js'),record=JSON.parse(fs.readFileSync(path.join(__dirname,'listing.json'),'utf8'));record.compositeScore=94.3;
+let src=fs.readFileSync(file,'utf8'),ctx={window:{}};vm.runInNewContext(src,ctx);if(ctx.window.GAME_LIST.some(g=>g.path===record.path))throw Error('Already registered; do not duplicate');
+if(ctx.window.GAME_LIST.some((g,i)=>(g.order??i+1)===record.order))throw Error('Number already used');
+const marker='  // 新增示例（删除每行开头的 //，修改内容即可）：';if(!src.includes(marker))throw Error('Registry marker changed');src=src.replace(marker,JSON.stringify(record,null,2).split('\n').map(l=>'  '+l).join('\n')+',\n'+marker);fs.writeFileSync(file,src);
+ctx={window:{}};vm.runInNewContext(src,ctx);const sorted=[...ctx.window.GAME_LIST].sort((a,b)=>b.compositeScore-a.compositeScore);const rank=sorted.findIndex(g=>g.path===record.path)+1;
+const docFile=path.join(base,'docs/game-ratings.md');let doc=fs.readFileSync(docFile,'utf8'),lines=doc.split(/\r?\n/),rows=lines.filter(l=>/^\| \d+ \|/.test(l)),map=new Map(rows.map(l=>[l.match(/\]\(\.\.\/games\/([^/]+)\//)[1],l]));
+map.set('skybound-caravan','| 0 | 0 | [纸上远征：浮岛商旅](../games/skybound-caravan/index.html) | 94.3 | 9.5 | 9.5 | 9.5 | 9.0 | 货舱邻接、卡牌顺序、双敌目标与地区交易形成三种可通关构筑；三幕 27 航段、确定性续局和求援完整。小屏信息较密，真人时长与长期平衡待验证。 |');
+const newRows=sorted.map((g,i)=>{const slug=g.path.match(/games\/([^/]+)\//)[1],line=map.get(slug);if(!line)throw Error('Missing rating '+slug);return line.replace(/^\| \d+ \| \d+ \|/,`| ${i+1} | ${Math.floor(i/12)+1} |`);});let written=false;lines=lines.flatMap(l=>{if(!/^\| \d+ \|/.test(l))return[l];if(written)return[];written=true;return newRows;});doc=lines.join('\n').replace('评估日期：2026-12-03。范围：大厅登记的全部 150 款游戏。','原评估日期：2026-12-03；新增评估：2026-12-04。当前范围：大厅登记的全部 151 款游戏。');
+const note='\n2026-12-04 新增《纸上远征：浮岛商旅》（编号 151）：沿用四项权重与 0.5 分档，四项为 9.5 / 9.5 / 9.5 / 9.0，综合 94.3。八个固定种子、三船体、双难度的 48 次规则旅程及三条真实浏览器输入旅程完成；九种视口、八语言覆盖主要状态。该分数是编辑评价，非玩家评分；45–75 分钟仍是设计目标，没有真人时长证据。详细证据、修复记录与取舍见 [游戏验收记录](../games/skybound-caravan/VERIFICATION.md)。原 150 款的分数与评价保持不变，序位及页码按 151 款重算。\n';doc=doc.replace('## 全部评分',note+'\n## 全部评分');fs.writeFileSync(docFile,doc);
+const page=path.join(base,'games.html'),hash=crypto.createHash('sha256').update(src).digest('hex').slice(0,12);fs.writeFileSync(page,fs.readFileSync(page,'utf8').replace(/gamelist\.js\?v=[a-z0-9]+/,`gamelist.js?v=${hash}`));console.log(JSON.stringify({total:sorted.length,number:record.order,rank,pages:Math.ceil(sorted.length/12),score:record.compositeScore,registryVersion:hash}));

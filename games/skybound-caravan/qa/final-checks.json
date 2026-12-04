@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-04",
+  "ms": 96204,
+  "results": [
+    {
+      "command": "node --test engine.test.cjs",
+      "ms": 21174,
+      "exitCode": 0
+    },
+    {
+      "command": "node browser.test.cjs",
+      "ms": 58214,
+      "exitCode": 0
+    },
+    {
+      "command": "node keyboard.test.cjs",
+      "ms": 1268,
+      "exitCode": 0
+    },
+    {
+      "command": "node integration.test.cjs",
+      "ms": 7072,
+      "exitCode": 0
+    },
+    {
+      "command": "node final-screens.cjs",
+      "ms": 8476,
+      "exitCode": 0
+    }
+  ]
+}

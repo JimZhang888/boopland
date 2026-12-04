@@ -3949,6 +3949,46 @@ window.GAME_LIST = [
     },
     "order": 149
   },
+  {
+    "title": "纸上远征：浮岛商旅",
+    "description": "在浮岛之间规划航线、交易货物、拼装货舱，用模块组成卡牌，挑战三幕天空与风暴舰队。",
+    "path": "./games/skybound-caravan/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/skybound-caravan/assets/cover.svg",
+    "order": 151,
+    "locales": {
+      "en": {
+        "title": "Skybound Caravan",
+        "description": "Chart three skies, trade cargo and fit your airship. Every module shapes your deck for tactical fleet encounters."
+      },
+      "ja": {
+        "title": "紙の遠征：浮島商旅",
+        "description": "浮島の航路を選び、交易と船倉の配置でカードを組もう。三つの空と嵐の艦隊を越える旅。"
+      },
+      "ko": {
+        "title": "종이 원정: 하늘 상단",
+        "description": "떠다니는 섬의 항로를 정하고 거래하며 선창을 꾸미세요. 모듈로 덱을 구성해 세 하늘과 폭풍 함대에 도전하세요."
+      },
+      "fr": {
+        "title": "La Caravane des îles",
+        "description": "Tracez votre route, échangez et agencez votre aéronef. Chaque module façonne vos cartes pour traverser trois ciels."
+      },
+      "de": {
+        "title": "Karawane der Himmelsinseln",
+        "description": "Plane Routen, handle mit Fracht und baue dein Luftschiff um. Module formen dein Kartendeck auf der Reise durch drei Himmel."
+      },
+      "es": {
+        "title": "Caravana entre islas",
+        "description": "Traza rutas, comercia y equipa tu aeronave. Cada módulo forma tu mazo para superar tres cielos y flotas de tormenta."
+      },
+      "pt-BR": {
+        "title": "Caravana das ilhas",
+        "description": "Trace rotas, negocie e equipe sua aeronave. Cada módulo forma seu baralho para atravessar três céus e frotas da tempestade."
+      }
+    },
+    "compositeScore": 94.3
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

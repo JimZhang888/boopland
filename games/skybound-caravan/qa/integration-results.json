@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "original 150 registry entries unchanged; one new entry; number 151",
+    "all old rating scores and rationales preserved; 151 sequential ranks / 13 pages",
+    "file: all 13 pages sorted globally, 12 per page, no duplicates",
+    "file: rest, trade, sold-out guard, storm victory via real UI",
+    "file: rescue is visible and clickable at 568x320",
+    "file: lobby → gameplay → lobby language-preserving roundtrip",
+    "http: all 13 pages sorted globally, 12 per page, no duplicates",
+    "http: rest, trade, sold-out guard, storm victory via real UI",
+    "http: rescue is visible and clickable at 568x320",
+    "http: lobby → gameplay → lobby language-preserving roundtrip"
+  ],
+  "errors": [],
+  "requests": [],
+  "titleFonts": [
+    {
+      "familyName": "Huiwen-mincho",
+      "postScriptName": "Huiwen-mincho",
+      "isCustomFont": true,
+      "glyphCount": 9
+    }
+  ]
+}
