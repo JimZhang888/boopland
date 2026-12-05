@@ -1,0 +1,53 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "id": "cui",
+      "file": "cui.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Cui Heng, an adult 26-year-old aristocratic male scholar with a proud reserved expression, sharp eyebrows, immaculate ink plum silk hanfu, narrow gold trim, refined guan hair crown, holding a closed ivory folding fan. Distinct handsome male face, slightly raised chin. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-04305ed6-a856-4a88-9d61-8f69e0d2ec9b.png"
+    },
+    {
+      "id": "master",
+      "file": "master.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Gu Wenzhou, a retired academy teacher aged 58, thoughtful warm scholarly face, short salt-and-pepper beard, simple muted brown and slate blue scholar robes, plain cloth scholar cap, holding a weathered handwritten poetry scroll in both hands. Humble yet authoritative. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-22ea43a9-077f-448f-92a0-f026864966ec.png"
+    },
+    {
+      "id": "teacher",
+      "file": "teacher.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Pei Zhiyuan, the imperial tutor aged 72, tall lean face with long silver white beard, deeply observant serious eyes, understated dark pine green robes and a black scholar cap, one hand behind his back, other holding a slim closed bamboo book. Dignified incognito scholar. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-228e8d5b-2c29-40bf-93da-deac1b21b12b.png"
+    },
+    {
+      "id": "empress",
+      "file": "empress.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Xiao Lingyi, a Chinese female emperor aged 30 traveling incognito, dignified adult woman with composed cool eyes, restrained elegant dark peacock teal and midnight blue hanfu with subtle gold seams, hair in a formal high bun with a small jade hairpin (no imperial crown), a small jade phoenix pendant on belt. Quiet authority, fully clothed modest attire. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-12c4a075-eb01-4808-8530-ed104fbeeda8.png"
+    },
+    {
+      "id": "afu",
+      "file": "afu.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: A Fu, a cheerful adult male teahouse server aged 23, round friendly face with dimples, dark hair in plain cloth head wrap, rolled-up sleeves on muted ochre linen tunic with faded blue apron, white service towel over one shoulder, holding an unadorned ceramic teapot. Approachable working man, slightly leaning forward politely. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-7835fcae-1d1c-4ca9-a1e5-0e58b6b0b80d.png"
+    },
+    {
+      "id": "xu",
+      "file": "xu.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Xu Yan, a poor adult Chinese male student aged 25, slender earnest face, a little tired but bright eyes, worn pale gray blue scholar hanfu with a visible neatly mended elbow, dark hair in simple small topknot, cradling a small stitched notebook and writing brush, ink stain on finger. Not aristocratic, humble and absorbed in poetry. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-23b2d811-bcc0-4701-a067-57450e69be85.png"
+    },
+    {
+      "id": "yinxing",
+      "file": "yinxing.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Yin Xing, an adult Chinese lady's maid aged 22, alert kind eyes, practical simple hairstyle with a small yellow ribbon, muted sage and warm pale apricot hanfu without jewelry, holding a small wooden serving tray with one tea cup, reserved knowing smile, clearly a working attendant not a noblewoman. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-c9a07508-1528-4071-b4d0-c68c7507c46d.png"
+    },
+    {
+      "id": "gui",
+      "file": "gui.png",
+      "prompt": "Use case: historical-scene. Asset type: one finished transparent character sprite for a Chinese historical visual novel. Subject: Aunt Gui, a Chinese wonton stall owner aged 55, warm weathered face, smile lines, sturdy build, gray streaks in hair gathered in a simple bun under a folded cloth headscarf, rust brown linen jacket over muted indigo skirt and off-white apron, holding a round ceramic bowl with both hands. Capable everyday older working woman. Style: finely hand-painted Chinese gongbi with cinematic watercolor shading, rich muted jade, ink, antique gold, refined fabric brushwork, coherent premium Chinese visual novel character art, not photograph or 3D. Composition: ONE single person, standing three-quarter view facing slightly toward viewer's left, shown from complete hair/head to mid calf, centered in a vertical 2:3 canvas with generous transparent margin above head and on both sides; hands and props completely inside frame. Soft warm lantern light from upper left. True transparent alpha background, no scenery, no ground, no text, no lettering, no borders, no second person, no collage. Non-chibi natural adult anatomy.",
+      "generatedFile": "exec-b64c8a24-3c99-46ea-bf6d-fe4641e3b5cc.png"
+    }
+  ]
+}

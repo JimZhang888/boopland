@@ -3990,6 +3990,23 @@ window.GAME_LIST = [
     },
     "compositeScore": 94.3
   },
+  {
+    title: "我穿越到大乾当诗圣",
+    description: "带着唐宋诗词闯入大乾，以一首名篇惊艳诗宴。结识两位知己，迎接女帝与帝师的微服考校。",
+    path: "./games/daqian-poet/index.html",
+    category: "休闲",
+    color: "#dce5d8",
+    cover: "./games/daqian-poet/assets/courtyard.png",
+    locales: {
+      en: { title: "Reborn as Daqian's Poet Sage", description: "Bring ancient Chinese verse to another dynasty. Astonish a poetry banquet, meet two companions and face the empress's incognito test." },
+      ja: { title: "大乾に転生して詩聖になる", description: "唐宋の詩とともに大乾へ。詩宴を驚かせ、二人の知己と出会い、女帝と帝師の忍びの考査に挑もう。" },
+      ko: { title: "대건으로 넘어가 시성이 되다", description: "당송 시를 품고 대건으로. 시회를 놀라게 하고 두 인연을 만나 여제와 스승의 미복 시험에 도전하세요." },
+      fr: { title: "Réincarné en sage poète de Daqian", description: "Emportez les vers anciens dans une autre dynastie. Éblouissez le banquet, rencontrez deux alliées et affrontez l’impératrice incognito." },
+      de: { title: "Als Dichterweiser in Daqian", description: "Bringe alte chinesische Verse in eine andere Dynastie. Verblüffe das Fest, finde zwei Gefährtinnen und bestehe die geheime Prüfung der Kaiserin." },
+      es: { title: "Renací como poeta sabio de Daqian", description: "Lleva versos antiguos a otra dinastía. Asombra al banquete, conoce a dos compañeras y afronta la prueba de la emperatriz de incógnito." },
+      'pt-BR': { title: "Renasci como poeta sábio de Daqian", description: "Leve versos antigos a outra dinastia. Surpreenda o banquete, conheça duas companheiras e enfrente a prova da imperatriz incógnita." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

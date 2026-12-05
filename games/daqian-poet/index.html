@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="daqian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#123c3c">
+  <title>我穿越到大乾当诗圣</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="game-shell">
+  <header class="topbar">
+    <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+    <span class="brand" data-i18n="daqian.title">我穿越到大乾当诗圣</span>
+    <nav aria-label="游戏菜单" data-i18n-label="daqian.navigation">
+      <button id="book" data-i18n-label="daqian.library" title="诗笺"><span aria-hidden="true">卷</span></button>
+      <button id="sound" aria-pressed="false" data-i18n-label="daqian.soundOff"><span aria-hidden="true">♫</span></button>
+      <button id="menu" data-i18n-label="daqian.menu"><span aria-hidden="true">☰</span></button>
+    </nav>
+  </header>
+  <section class="stage" id="stage" data-view="title" data-scene="courtyard">
+    <img class="scenery" id="scenery" src="assets/courtyard.png" alt="">
+    <div class="scene-shade" aria-hidden="true"></div>
+    <img class="portrait listener" id="listener" src="assets/wan.png" alt="" hidden>
+    <img class="portrait" id="portrait" src="assets/wan.png" alt="" hidden>
+    <div class="chapter-strip" id="chapter-strip" hidden><span id="chapter-label"></span><span id="reputation"></span></div>
+    <section class="title-view" id="title-view">
+      <div class="title-copy">
+        <p class="eyebrow" data-i18n="daqian.genre">国风穿越 · 诗词奇缘</p>
+        <h1 data-i18n="daqian.title">我穿越到大乾当诗圣</h1>
+        <div class="ink-rule" aria-hidden="true"></div>
+        <p class="title-poem" data-i18n="daqian.tagline">一卷唐宋诗词，一场盛世惊梦。</p>
+        <p class="intro" data-i18n="daqian.intro">从一介布衣，到满堂倾服。以你记得的诗句，写下一段不属于史书的相逢。</p>
+        <div class="title-actions"><button class="primary" id="start" data-i18n="daqian.start">初入大乾 →</button><button id="continue" data-i18n="daqian.continue" hidden>续写前缘</button></div>
+        <p class="edition" data-i18n="daqian.edition">第一卷 · 中秋夜宴</p>
+      </div>
+      <div class="title-seal" aria-hidden="true">诗<br>圣</div>
+    </section>
+    <section class="story-view" id="story-view" hidden>
+      <div class="choice-area" id="choices"></div>
+      <article class="dialogue" id="dialogue">
+        <div class="dialogue-top"><div class="speaker-info"><span class="speaker" id="speaker"></span><span id="speaker-role" class="speaker-role"></span></div><span class="page-mark" id="page-mark"></span></div>
+        <div class="dialogue-scroll"><p id="dialogue-text" aria-live="polite"></p></div>
+        <div class="dialogue-footer"><button id="history" class="quiet" data-i18n="daqian.history">旧事回响</button><button id="next" class="next" data-i18n="daqian.next">继续 →</button></div>
+      </article>
+    </section>
+    <section class="compose-view" id="compose-view" hidden>
+      <header class="compose-head"><p class="eyebrow" id="round-name"></p><h2 id="round-topic"></h2><p id="round-hint"></p></header>
+      <div class="compose-grid">
+        <div class="writing-area"><label class="sr-only" for="poem-input" data-i18n="daqian.poemLabel">诗词正文</label><textarea id="poem-input" maxlength="1800" spellcheck="false" data-i18n-placeholder="daqian.placeholder"></textarea><span id="char-count" class="char-count"></span></div>
+        <aside class="memory-panel"><h3 data-i18n="daqian.library">前世诗笺</h3><p data-i18n="daqian.memoryIntro">记忆里的诗句，正等你唤醒。</p><div id="suggestions"></div><small data-i18n="daqian.noPenalty">使用诗笺不减分。</small></aside>
+      </div>
+      <footer class="compose-actions"><button class="primary" id="submit" data-i18n="daqian.submit">落笔呈卷 →</button><button id="choose-poem" data-i18n="daqian.choosePoem">从诗笺选一篇</button><button class="quiet" id="clear" data-i18n="daqian.clear">重写</button></footer>
+    </section>
+    <section class="result-view" id="result-view" hidden aria-live="polite"><p class="eyebrow" data-i18n="daqian.judgement">席间品评</p><h2 id="grade"></h2><p class="score" id="score"></p><p id="poem-title"></p><p class="review" id="review"></p><button class="primary" id="result-next" data-i18n="daqian.hearReactions">听听席间的声音 →</button></section>
+    <section class="ending-view" id="ending-view" hidden><p class="eyebrow" data-i18n="daqian.volumeEnd">第一卷 · 卷末</p><h2 id="ending-title"></h2><div class="ending-scroll"><p id="ending-note"></p><div class="ending-stats" id="ending-stats"></div><p class="ending-teaser" data-i18n="daqian.teaser">青衣贵客留下的新题，只写人间，不问风月。</p><p class="edition" data-i18n="daqian.endNote">首章至此。重游可赴另一位知己之约。</p></div><div class="ending-actions"><button class="primary" id="replay" data-i18n="daqian.replay">再入大乾</button><button id="end-home" data-i18n="daqian.home">回到题页</button></div></section>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button id="close-modal" data-i18n-label="daqian.close">×</button></div><div class="modal-body" id="modal-body"></div><div class="modal-foot" id="modal-foot"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="locales.js"></script>
+<script src="story-locales.js"></script>
+<script src="cast-locales.js"></script>
+<script src="characters.js"></script>
+<script src="poems.js"></script>
+<script src="story.js"></script>
+<script src="engine.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "tool": "Built-in image_gen",
+  "assets": [
+    {
+      "key": "courtyard",
+      "transparent": false,
+      "prompt": "Use case: historical-scene. Asset type: finished 16:9 background illustration for a Chinese historical romance visual novel. A moonlit Jiangnan mansion waterside courtyard during Mid-Autumn, full moon reflected in a still lotus pond, elegant wooden covered walkway and carved windows at right, warm amber lanterns, distant layered blue roofs and mist, a branch of osmanthus at upper edge. NO people. Hand-painted Chinese gongbi and cinematic watercolor, intricate architectural details, rich muted jade teal, midnight indigo, antique gold. Painterly, atmospheric, luminous, premium Chinese otome visual novel environment, not a photo or 3D render. Wide landscape composition, empty foreground for character sprites, unobstructed dark quiet lower quarter for dialogue UI. No text, calligraphy, logos, labels, frames or watermark. 1536x864 landscape."
+    },
+    {
+      "key": "banquet",
+      "transparent": false,
+      "prompt": "Use case: historical-scene. Asset type: finished 16:9 Chinese historical visual novel game background. Interior of an elegant ancient Chinese poetry banquet hall at Mid-Autumn night, symmetrical tall dark wooden beams, red-gold hanging lanterns, banquet low tables with porcelain cups and scrolls to both sides, open central floor, distant central open terrace looking onto a bright full moon over a blue river. No people. Rich hand-painted gongbi illustration blended with cinematic watercolor, intricate but tasteful architectural details, jade, muted red, antique gold, blue moonlight. Strong foreground depth, warm lantern glow, premium romantic historical game environment. Empty foreground space to overlay characters; quiet lower quarter suitable for dialogue overlay. No text, logos, labels, frames, watermark. Landscape 1536x864."
+    },
+    {
+      "key": "palace",
+      "transparent": false,
+      "prompt": "Use case: historical-scene. Asset type: finished 16:9 Chinese historical visual novel background. Intimate imperial study at night in a fictional Chinese dynasty, dark rosewood desk with a blank silk scroll and brushes, a small gilded phoenix ornament, gauzy curtains, carved lattice window revealing a full moon, a single glowing palace lantern. No people. Chinese gongbi fine-line painting and layered watercolor, elegant quiet mysterious cinematic atmosphere, midnight teal shadows, warm gold accents, sophisticated premium romance game background. Wide composition, desk on right, quiet darker space on left and lower quarter for dialogue. No writing, characters, text, logos or watermarks. Landscape 1536x864."
+    },
+    {
+      "key": "qinglan",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG character sprite for a Chinese historical romance visual novel. One adult Chinese noblewoman aged 24, Shen Qinglan, refined scholar's daughter, intelligent calm slightly warm expression, oval face, elegant long black hair half-up with a small jade hairpin, flowing ivory and pale jade green Hanfu with finely embroidered orchid motifs, holding a closed pale silk folding fan near her waist. Full body from hair ornament to hem, both hands anatomically natural, looking slightly toward viewer's left, three-quarter pose. Fine detailed Chinese gongbi illustration, premium painterly visual novel style, delicate clean linework, soft watercolor shading, graceful realistic adult proportions, not chibi, not photorealistic. Full isolated figure fully visible with margin around head and sleeves, true transparent background. No floor, no environment, no text, no watermark, no border, no extra figures. Portrait 1024x1536."
+    },
+    {
+      "key": "wan",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: transparent PNG character sprite for a Chinese historical romance visual novel. One adult Chinese woman aged 25, Lu Wan, a confident and lively merchant family's daughter, warm clever eyes, subtle friendly smile, black hair elegantly tied up with a small gold ornament and long loose strands, flowing muted coral-red and warm ivory Hanfu with understated gold embroidery, carrying a small rolled paper invitation in one hand. Full body from hair ornament to hem, anatomically natural hands, three-quarter pose looking slightly toward viewer's right. Fine detailed Chinese gongbi illustration, premium painterly visual novel style, delicate clean linework, soft watercolor shading, graceful realistic adult proportions, not chibi, not photorealistic. Full isolated figure fully visible with generous margin around head and sleeves, true transparent background. No floor or environment, no text, watermark or border, no extra figures. Portrait 1024x1536."
+    }
+  ]
+}
