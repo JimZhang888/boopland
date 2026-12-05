@@ -1,0 +1,18 @@
+{
+  "createdOn": "2026-12-05",
+  "style": "带压纹肌理的层叠纸雕插画",
+  "generator": "Built-in image_gen tool",
+  "styleReference": "D:/boopland/boopland宣传图/引流宣传图/噗通_引流宣传图_右下两行.png",
+  "originalOutput": "C:/Users/86137/.codex/generated_images/01a244ea-32bd-7e63-98a8-1bbb6e93054c/exec-20ec29fc-5267-4627-a2b1-0e599f907f68.png",
+  "asset": "embossed-paper.png",
+  "transparentBackground": false,
+  "processing": "The generated material was copied unchanged into this game. CSS multiply backgrounds and clipped SVG patterns tint it for live paper shapes; no external assets are requested at runtime.",
+  "prompt": "Use case: stylized-concept / production game material texture. Input image is a STYLE REFERENCE ONLY: the Boopland embossed handmade paper-collage poster. Derive a new material sample matching the delicate shallow swirling fiber embossing on its cream envelope and green paper hills. Output one square 1024 by 1024 flat seamless tile of warm off-white handmade cotton paper, filling the entire image edge to edge. Orthographic top-down material swatch, no perspective. The material must show crisp tactile bas-relief pressed fibers: organic curving leaf-like wisps and irregular interlocking flowing fiber impressions, small fine cotton fibers, very gentle pigment mottling, shallow fine creases, soft top-left raking light giving every impression a minute light edge and shadow. Medium-small texture features, visible when tiled at 220 CSS pixels, refined and calm. Nearly white ivory monochrome, predominantly light values suitable for multiply-tinting sage green and gray-blue paper. Uniform brightness across the frame, seamless tiling on all four edges, no vignette, no border, no large folds, no objects, no text, no glyphs, no drawing, no foliage silhouettes, no collage composition. This is a close-up of the MATERIAL the poster is made from, not a new poster. Avoid smooth flat digital fill, generic random speckle, canvas weave, gravel, cracked plaster, busy veins, or deep crumpled foil. Opaque background.",
+  "cover": {
+    "asset": "cover-paper.png",
+    "method": "Chromium rendering of ClockworkArt.scene(ClockworkTown.fresh(),395), using the same live SVG paper shapes and this local material.",
+    "dimensions": [1000, 620],
+    "wrapper": "../cover.svg",
+    "reproduce": "node games/clockwork-town/paper-visual-check.cjs"
+  }
+}

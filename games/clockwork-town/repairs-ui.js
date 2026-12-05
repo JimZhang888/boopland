@@ -13,7 +13,7 @@ window.mountClockworkRepairs = function(getFlags) {
   const unlocked=l=>!!getFlags()[l.unlock];
   const button=(action,label,disabled=false)=>`<button type="button" data-repair-action="${action}" ${disabled?'disabled':''}>${esc(t(label))}</button>`;
   function save(){try{localStorage.setItem(key,R.serialize(book));saved=true;}catch{saved=false;}}
-  function pipeArt(mask){return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${[[1,50,0],[2,100,50],[4,50,100],[8,0,50]].filter(([bit])=>mask&bit).map(([,x,y])=>`M50 50L${x} ${y}`).join(' ')}" fill="none" stroke="#93a786" stroke-width="18"/><circle cx="50" cy="50" r="5" fill="#e2e9d8"/></svg>`;}
+  function pipeArt(mask){return window.ClockworkPaper.pipe(mask);}
   function renderBoard(s,l){
     const done=R.solved(l,s.board);
     if(l.type==='pipe') {

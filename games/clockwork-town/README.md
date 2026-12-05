@@ -1,6 +1,6 @@
 # 发条小镇 / Clockwork Town
 
-一款原创、轻量的点击式机械解谜小游戏。借鉴场景探索、组合道具和修复机关的玩法，沿用 Boopland 的纸张、铅笔线稿与低饱和色彩；角色、场景和素材均在本目录内原创绘制。
+一款原创、轻量的点击式机械解谜小游戏。借鉴场景探索、组合道具和修复机关的玩法，美术采用与宣传图一致的「带压纹肌理的层叠纸雕插画」：暖奶油纸底、鼠尾草绿与灰蓝纸片、浅压纹纤维和柔和接触投影。角色与场景由本目录内的 SVG 绘制，纸张材质使用专门生成的本地图片。
 
 ## 运行与入口
 
@@ -64,13 +64,17 @@
 
 - `engine.js`：独立规则、管道连通、光路追踪、水量转移、配重力矩、图案序列、渐进提示和存档回放。
 - `art.js`：原创 SVG 场景、角色、道具和可交互物件的位置。
+- `paper-surface.js`：共享的纸张纹理、纸片轮廓、分层投影和纸质管件；图形仍随机关与主线进度实时变化。
+- `paper-style.css`：场景外框、手记、背包、按钮、主线机关和委托面板的压纹纸材质。
+- `assets/embossed-paper.png` / `assets/paper-source.json`：本地纸张材质与生成来源、完整提示词。
 - `game.js`：界面、键盘焦点、音效、存档与场景尺寸适配。
 - `translations.js`：八国语言的静态文案、动态反馈、提示和无障碍标签。
 - `chapters-i18n.js`：续章的八国语言文案，由 `translations.js` 合并到同一命名空间。
 - `repairs.js` / `repairs.test.cjs`：18 份委托、最短路求解、星章、撤销、存档及独立图搜索验证。
 - `repairs-ui.js` / `repairs.css` / `repairs-i18n.js`：委托界面、多屏适配和八语言文案。
 - `browser.test.cjs`：无 npm 依赖的本地 Chrome/Edge 验证，使用临时浏览器配置，不访问用户浏览器存档。
-- `cover.svg`：由庭院场景绘制的大厅封面。
+- `cover.svg`：从同一庭院纸雕场景导出的自包含大厅封面，内嵌 `assets/cover-paper.png`，支持 SVG 作为图片加载时的资源限制。
+- `paper-visual-check.cjs`：六场景与完成状态的浏览器截图、18 项补充布局检查，以及封面和六章预览导出；复用完整流程的 `verification/checkpoints.json`。
 - `engine.test.cjs`：六章通关、前置条件、错误道具、返回取物、管道/光路、水量可解性、旧存档续玩、谜题中途恢复、提示、语言与集成资源检查。
 
 ## 验证
@@ -80,6 +84,7 @@
 ```sh
 node --test games/clockwork-town/engine.test.cjs games/clockwork-town/repairs.test.cjs
 node games/clockwork-town/browser.test.cjs
+node games/clockwork-town/paper-visual-check.cjs
 ```
 
 已通过 27 项自动测试及 JavaScript 语法检查。主线测试遍历所有可达水量配置，确认总水量守恒且均能解开；覆盖三章旧存档延续、各章前置条件、错用道具不消耗、遗漏奖励补取、错误信号重试，以及新谜题的刷新恢复。浏览器中原三章已实际完成收集、组合、密码锁、取油、管道、透镜与反射镜；此前还验证了重开/取消重开、大厅搜索与往返、欢迎页跨标签页语言同步且道具保留。
@@ -99,3 +104,5 @@ node games/clockwork-town/browser.test.cjs
 2026-12-05 委托更新复验：18 份委托均用浏览器触摸事件完成，并验证全部最少步与 54 星；三类题的切换、刷新续局、重试、最佳成绩保留，以及拒绝存储时的提示均已覆盖。委托列表和三类玩法检查了上述九种视口，八语言在 `320×568`、`568×320` 检查场景、列表、谜题与下一步提示。主线管道和信号另测中德文短横屏，结局也检查短横屏。完整记录见 [browser-results.json](./verification/browser-results.json)，分数和排序依据见 [版本复评](../../docs/game-rating-reports/clockwork-town-2026-12-05.md)。
 
 验证限制：没有进行 iOS / Android 真机、Safari 或 Firefox 测试。本次通过独立 Chrome 的 CDP 完成本地 `file://` 运行和 HTTP 子目录访问，补齐了此前浏览器工具无法检查本地文件的边界。自动化输入不等同于真人时长或用户满意度测量。
+
+2026-12-05 纸雕美术更新复验：保留六章与 18 份委托的规则和存档格式，统一六个场景的纸雕外框、彩色纸片边缘、压纹表面、角色、道具、近景和机关界面。场景取景同时调整了热点坐标映射。完整浏览器流程通过 188 项布局检查、六章通关、18 份委托触摸操作及八语言复查；另检查六个场景初次进入和修复完成的画面，并在桌面、手机竖屏、短横屏补充 18 项布局检查，无页面溢出或脚本错误。结果见 [美术验证记录](./verification/paper-style/visual-results.json)，预览见 [六章纸雕场景](./verification/paper-style/six-chapters.png)。封面从游戏的同一套美术生成，不依赖其他游戏或欢迎页的素材。

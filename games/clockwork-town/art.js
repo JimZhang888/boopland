@@ -1,10 +1,11 @@
-/* Original pencil-and-wash scenery. No image requests or external assets. */
+/* Live layered paper dioramas, with local embossed fiber material. */
 (function (root) {
   'use strict';
+  const P=typeof module==='object'&&module.exports?require('./paper-surface.js'):root.ClockworkPaper;
   const ink = '#69705c';
   const gear = (x, y, r, fill = '#c7b58d', spinning = false) => `<g transform="translate(${x} ${y})"><g ${spinning ? 'class="gear-spin"' : ''}><path d="${Array.from({length:48},(_,i)=>{const a=i*Math.PI/24,rr=r*(i%4<2?1:.82);return `${i?'L':'M'}${(Math.cos(a)*rr).toFixed(2)} ${(Math.sin(a)*rr).toFixed(2)}`;}).join('')}Z" fill="${fill}" stroke="${ink}" stroke-width="1.6"/><circle r="${r*.56}" fill="#eee8d5" stroke="${ink}" stroke-width="1.4"/><circle r="${r*.18}" fill="#9caa8b" stroke="${ink}" stroke-width="1.3"/><path d="M${-r*.48} 0H${r*.48}M0 ${-r*.48}V${r*.48}" stroke="${ink}" stroke-width="1.3"/></g></g>`;
   const rivets = (x,y,w,h) => `<g fill="#9da48e" stroke="none">${[[x+8,y+8],[x+w-8,y+8],[x+8,y+h-8],[x+w-8,y+h-8]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2"/>`).join('')}</g>`;
-  const leaf = (x,y,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="#879773" stroke-width="1.6" fill="#c7d1ad"><path d="M0 0q-9-39 8-75" fill="none"/><path d="M2-31q-26-2-24-22Q0-56 2-31M5-48q24 0 25-23Q7-72 5-48"/><path d="m-15-47 17 16M24-65 5-48" fill="none"/></g>`;
+  const leaf = (x,y,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="#879773" stroke-width="1.6" fill="#c7d1ad"><path d="M0 0q-9-39 8-75" fill="none"/><path d="M2-31q-26-2-24-22Q0-56 2-31M5-48q24 0 25-23Q7-72 5-48" fill="#a5b780"/><path d="m-15-47 17 16M24-65 5-48" fill="none"/></g>`;
   const cloud = (x,y,s=1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 21q-4-18 15-17 7-25 27-11 17-16 30 8 21-3 25 20Z" fill="#f8f6eb" stroke="#c6ccba" stroke-width="1.2"/>`;
   const defs = `<defs>
     <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><path d="M0 0v8" stroke="#7f856c" stroke-width=".6" opacity=".18"/></pattern>
@@ -15,7 +16,7 @@
     <filter id="pencilShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#657155" flood-opacity=".12"/></filter>
   </defs>`;
   function skyline(lit=false) {
-    return `<g stroke="#abb39a" stroke-width="1.3" fill="#dce2cf" opacity=".72"><path d="M36 334V218l24-24 25 25v89h18V156l37-25 38 24v150h18V195h43v106h20V97h16V63h18v34h16v214h30V179l28-18 29 18v136h35V233l35-24 36 24v84h32V132l29-22 29 22v185h22V203h50v107h31V175l35-27 36 27v139h36V223h57v93h25V135l35-25 35 25v194h34v-88l25-19 29 19v93Z"/><path d="M95 158h92M251 103h63M815 138h75" fill="none"/><g fill="${lit?'#e5cb83':'#c5cfb7'}" stroke="none">${[115,145,211,272,351,430,524,603,682,753,842,869,937].map((x,i)=>`<path d="M${x} ${i%3*29+202}h9v16h-9zM${x} ${i%3*29+238}h9v16h-9z"/>`).join('')}</g></g>`;
+    return `<g stroke="#abb39a" stroke-width="1.3" fill="#dce2cf" opacity=".72"><path fill="#b9c9b5" d="M36 334V218l24-24 25 25v89h18V156l37-25 38 24v150h18V195h43v106h20V97h16V63h18v34h16v214h30V179l28-18 29 18v136h35V233l35-24 36 24v84h32V132l29-22 29 22v185h22V203h50v107h31V175l35-27 36 27v139h36V223h57v93h25V135l35-25 35 25v194h34v-88l25-19 29 19v93Z"/><path d="M95 158h92M251 103h63M815 138h75" fill="none"/><g fill="${lit?'#e5cb83':'#c5cfb7'}" stroke="none">${[115,145,211,272,351,430,524,603,682,753,842,869,937].map((x,i)=>`<path d="M${x} ${i%3*29+202}h9v16h-9zM${x} ${i%3*29+238}h9v16h-9z"/>`).join('')}</g></g>`;
   }
   function robot(x=410, tall=false) {
     const lift=tall?42:0;
@@ -48,7 +49,7 @@
     bridgeKey:'<circle cx="21" cy="20" r="12" fill="#e8d7a7" stroke="#94805a" stroke-width="3"/><circle cx="21" cy="20" r="5" stroke="#b09c70"/><path d="m30 29 23 23m-8-8-6 6m0-12-6 6" stroke="#b09a68" stroke-width="6"/>',
     mainspring:'<path d="M53 31c0-29-45-30-45 0s41 30 41 2-34-25-34-1 27 23 27 1-20-16-20-1 13 14 13 0" stroke="#9b8c6a" stroke-width="3" fill="none"/><path d="M53 31v20h-9" fill="none" stroke="#9b8c6a" stroke-width="3"/>'
   });
-  function icon(id) { return `<svg viewBox="0 0 64 64" fill="none" stroke-width="1.5" aria-hidden="true">${iconParts[id]||''}</svg>`; }
+  function icon(id) { return P.svg(iconParts[id]||'','0 0 64 64'); }
   function placed(id,x,y,size=64) { return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 64 64" stroke-width="1.5">${iconParts[id]}</svg>`; }
   function yard(s) {
     const f=s.flags;
@@ -165,7 +166,7 @@
     '<path d="m32 9 7 15 17 2-12 12 3 17-15-8-15 8 3-17L8 26l17-2Z"/>',
     '<path d="M42 11a23 23 0 1 0 12 33A24 24 0 0 1 42 11Z"/>'
   ];
-  const symbol = index => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="#d6dec5" stroke="#7d9370" stroke-width="2.2">${symbols[index]||''}</svg>`;
+  const symbol = index => P.svg((symbols[index]||'').replace('<path ','<path fill="#d6dec5" stroke="#7d9370" '),'0 0 64 64');
   const spots = {
     yard:[['cord',217,437,88,85],['magnet',165,281,80,80],['drain',554,510,205,90],['mural',452,272,125,90],['gate',793,310,190,340]],
     workshop:[['oil',283,174,80,82],['generator',214,360,140,170],['pipes',496,289,170,176],['drawer',724,432,112,95],['stairs',861,332,105,190]],
@@ -174,10 +175,13 @@
     bridge:[['cabinet',170,355,117,185],['balance',396,279,208,171],['bridgeLever',521,439,76,85],['toolbox',847,432,83,75],['bridgeExit',904,338,76,120]],
     station:[['timetable',190,323,103,118],['clockDrive',329,388,124,172],['signal',488,347,115,143],['mailcar',752,395,252,173]]
   };
-  function scene(s, x) { return defs+`<rect width="1000" height="620" fill="#fffdf5"/><g stroke-linecap="round" stroke-linejoin="round">${({yard,workshop,tower,greenhouse,bridge,station})[s.room](s)}${robot(x??(s.room==='yard'?395:s.room==='workshop'?551:430),s.tall)}<rect x="40" y="55" width="920" height="515" fill="url(#paperDots)" pointer-events="none"/></g>`; }
-  function sketch() { return `<svg viewBox="0 0 220 170" fill="none" stroke="${ink}"><path d="M24 147q84 11 172-4" stroke="#bdc5ad"/>${gear(91,98,39,'#d9d2ad')}${gear(145,69,26,'#cad4b9')}<path d="m41 41 5-12m10 17 8-3m92 74 12 5" stroke="#acb69b"/>${leaf(177,146,.6)}</svg>`; }
+  function scene(s, x) {
+    const scenery=({yard,workshop,tower,greenhouse,bridge,station})[s.room](s);
+    return defs+P.defs()+`<rect width="1000" height="620" fill="#f7ecd5"/><rect width="1000" height="620" fill="url(#paper-fiber)" opacity=".48" style="mix-blend-mode:multiply"/>${P.backdrop()}<g class="paper-scenery" stroke-linecap="round" stroke-linejoin="round">${P.cut(scenery)}${P.cut(robot(x??(s.room==='yard'?395:s.room==='workshop'?551:430),s.tall))}</g>`;
+  }
+  function sketch() { return P.decorate(`<svg viewBox="0 0 220 170" fill="none" stroke="${ink}"><path d="M24 147q84 11 172-4" stroke="#bdc5ad"/>${gear(91,98,39,'#d9d2ad')}${gear(145,69,26,'#cad4b9')}<path d="m41 41 5-12m10 17 8-3m92 74 12 5" stroke="#acb69b"/>${leaf(177,146,.6)}</svg>`); }
   function drainSketch() {
-    return `<svg class="drain-sketch" viewBox="0 0 440 230" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M67 62v115q150 66 306-1V62" fill="#e0e6d4" stroke="#9ba98a" stroke-width="2"/><path d="M91 83v79q136 49 258 0V83" fill="#c4d0b6" stroke="#a2b294"/><path d="M95 183q131 39 248-1" fill="none" stroke="#98b3a5" stroke-width="3"/><ellipse cx="220" cy="61" rx="153" ry="31" fill="#d2d9c1" stroke="#8c9c7a" stroke-width="2"/><ellipse cx="220" cy="61" rx="130" ry="20" fill="#9ead8d"/><path d="M104 53h231M91 65h259M117 77h209" stroke="#dce3cd" stroke-width="8"/>${gear(228,155,38,'#cfb77f')}<path d="M219 148h18M228 139v32" stroke="#687b66" stroke-width="3"/><path d="M275 128l10-8M281 143l13 1M174 157l-12 3" stroke="#a3b48f" stroke-width="2"/></g></svg>`;
+    return P.decorate(`<svg class="drain-sketch" viewBox="0 0 440 230" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M67 62v115q150 66 306-1V62" fill="#e0e6d4" stroke="#9ba98a" stroke-width="2"/><path d="M91 83v79q136 49 258 0V83" fill="#c4d0b6" stroke="#a2b294"/><path d="M95 183q131 39 248-1" fill="none" stroke="#98b3a5" stroke-width="3"/><ellipse cx="220" cy="61" rx="153" ry="31" fill="#d2d9c1" stroke="#8c9c7a" stroke-width="2"/><ellipse cx="220" cy="61" rx="130" ry="20" fill="#9ead8d"/><path d="M104 53h231M91 65h259M117 77h209" stroke="#dce3cd" stroke-width="8"/>${gear(228,155,38,'#cfb77f')}<path d="M219 148h18M228 139v32" stroke="#687b66" stroke-width="3"/><path d="M275 128l10-8M281 143l13 1M174 157l-12 3" stroke="#a3b48f" stroke-width="2"/></g></svg>`);
   }
   const api={scene,spots,icon,sketch,gear,robot,drainSketch,symbol};
   if(typeof module==='object'&&module.exports) module.exports=api; else root.ClockworkArt=api;

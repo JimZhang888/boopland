@@ -228,10 +228,10 @@
       .cover::after { inset: 5px; }
       .cover-mark { font-size: 22px; letter-spacing: 3px; padding-left: 3px; }
       .cover-note, .card-number, .card-description, .play, .margin-note { display: none; }
-      .card-body { display: block; flex: none; min-width: 0; padding: 8px 2px; }
+      .card-body { display: block; flex: none; min-width: 0; padding: 6px 2px 8px; }
       .card-top { display: block; }
-      .card-title { display: -webkit-box; min-height: 2.7em; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 15px; line-height: 1.35; letter-spacing: 0; }
-      .card-bottom { display: block; padding-top: 0; margin-top: 3px; border: 0; }
+      .card-title { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 1.35; letter-spacing: 0; }
+      .card-bottom { display: block; padding-top: 0; margin-top: 2px; border: 0; }
       .category { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; line-height: 1.5; letter-spacing: 0; }
     }
     @media (prefers-reduced-motion: reduce) {

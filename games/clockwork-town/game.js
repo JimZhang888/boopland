@@ -1,13 +1,13 @@
 (() => {
   'use strict';
-  const E = window.ClockworkTown, A = window.ClockworkArt, I = window.BooplandI18n;
+  const E = window.ClockworkTown, A = window.ClockworkArt, I = window.BooplandI18n, P = window.ClockworkPaper;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('clockwork.' + key, values);
   const esc = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const storageKey = 'boopland-clockwork-town-v1', rooms = E.rooms;
   const roomStarts = {yard:395,workshop:551,tower:430,greenhouse:340,bridge:265,station:570};
   const continuationGoals={garden:'goalGarden',water:'waterPrompt',key:'keyHelp',balance:'goalBridge',lower:'bridgeBalanced',spring:'springHelp',signal:'signalPrompt',depart:'routeSet',done:'journeyDone'};
-  // Trim only decorative sky/outer paper; every interactive object stays visible.
-  const sceneBounds = {yard:[60,100,880,480],workshop:[65,80,870,490],tower:[40,35,920,545],greenhouse:[55,80,890,500],bridge:[40,90,920,485],station:[45,100,915,475]};
+  // Include the full layered paper rim, keeping hotspot coordinates in scene units.
+  const sceneBounds = Object.fromEntries(rooms.map(room=>[room,[40,35,920,560]]));
   const dialog = $('dialog'), content = $('dialog-content');
   let state = E.fresh(), statusKey = 'arrive_yard', modal = '', returnFocus = null;
   let soundEnabled = false, audio = null, saved = true, robotX = 395;
@@ -129,14 +129,11 @@
   const puzzleReset = id => `<div class="dialog-actions puzzle-tools"><button type="button" class="secondary" data-dialog-action="undo-${id}" ${state.undo[id]?.length?'':'disabled'}>${esc(t('undo'))}</button>${actionButton('reset-'+id,'resetPuzzle',false)}${actionButton('close','close')}</div>`;
   const symbolNames = ['symbolLeaf','symbolBell','symbolStar','symbolMoon'];
   const symbolClue = () => `<div class="symbol-clue">${E.signalCode.map((value,index)=>`<span>${A.symbol(value)}<small>${index+1} · ${esc(t(symbolNames[value]))}</small></span>`).join('')}</div>`;
-  function pipeSvg(mask) {
-    const ends = [[1,50,0],[2,100,50],[4,50,100],[8,0,50]], d = ends.filter(([bit])=>mask&bit).map(([,x,y])=>`M50 50L${x} ${y}`).join(' ');
-    return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" fill="none" stroke="#7e9270" stroke-width="23" stroke-linecap="butt"/><path d="${d}" fill="none" stroke="#c7d6b7" stroke-width="15" stroke-linecap="butt"/><circle cx="50" cy="50" r="5" fill="#a3b690" stroke="#7e9270" stroke-width="1"/></svg>`;
-  }
+  function pipeSvg(mask) { return P.pipe(mask); }
   function mirrorSvg(chart=false) {
     const mirrorValues = chart ? [0,0,1] : state.mirrors;
     const path = E.lightPath(mirrorValues).points.map((p,index)=>`${index?'L':'M'}${p.join(' ')}`).join(' ');
-    return `<svg viewBox="0 0 440 330" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M8 220h30m-9-7 9 7-9 7" fill="none" stroke="#8c9d74" stroke-width="3"/><rect x="26" y="204" width="22" height="32" rx="4" fill="#a9b99a" stroke="#829571"/><path d="${path}" stroke="#b79d62" stroke-width="7" fill="none" opacity=".18"/><path d="${path}" stroke="#c5a663" stroke-width="3" fill="none"/>${[[160,220],[160,100],[360,100]].map(([x,y],index)=>`<circle cx="${x}" cy="${y}" r="29" fill="#e0e8d7" stroke="#b2c2a5" stroke-dasharray="2 4"/><path d="${mirrorValues[index]===0?`M${x-16} ${y+16}l32-32`:`M${x-16} ${y-16}l32 32`}" stroke="#e8f1ea" stroke-width="10"/><path d="${mirrorValues[index]===0?`M${x-16} ${y+16}l32-32`:`M${x-16} ${y-16}l32 32`}" stroke="#8baba0" stroke-width="4"/>`).join('')}<circle cx="360" cy="282" r="27" fill="${E.lightPath(mirrorValues).solved?'#e5d49c':'#dae4d2'}" stroke="#95aa84" stroke-width="3"/><circle cx="360" cy="282" r="20" fill="none" stroke="#f7f4dc" stroke-width="2"/><path d="M333 315h54" stroke="#afbb9d" stroke-width="5"/></g></svg>`;
+    return P.decorate(`<svg viewBox="0 0 440 330" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M8 220h30m-9-7 9 7-9 7" fill="none" stroke="#8c9d74" stroke-width="3"/><rect x="26" y="204" width="22" height="32" rx="4" fill="#a9b99a" stroke="#829571"/><path d="${path}" stroke="#b79d62" stroke-width="7" fill="none" opacity=".18"/><path d="${path}" stroke="#c5a663" stroke-width="3" fill="none"/>${[[160,220],[160,100],[360,100]].map(([x,y],index)=>`<circle cx="${x}" cy="${y}" r="29" fill="#e0e8d7" stroke="#b2c2a5" stroke-dasharray="2 4"/><path d="${mirrorValues[index]===0?`M${x-16} ${y+16}l32-32`:`M${x-16} ${y-16}l32 32`}" stroke="#e8f1ea" stroke-width="10"/><path d="${mirrorValues[index]===0?`M${x-16} ${y+16}l32-32`:`M${x-16} ${y-16}l32 32`}" stroke="#8baba0" stroke-width="4"/>`).join('')}<circle cx="360" cy="282" r="27" fill="${E.lightPath(mirrorValues).solved?'#e5d49c':'#dae4d2'}" stroke="#95aa84" stroke-width="3"/><circle cx="360" cy="282" r="20" fill="none" stroke="#f7f4dc" stroke-width="2"/><path d="M333 315h54" stroke="#afbb9d" stroke-width="5"/></g></svg>`);
   }
   function renderDialog() {
     const focus = document.activeElement?.dataset;
