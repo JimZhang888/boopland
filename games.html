@@ -147,7 +147,7 @@
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .card-title { margin: 0; font: 23px/1.4 var(--hand); letter-spacing: 1px; overflow-wrap: anywhere; }
     .card-number { font: italic 12px var(--serif); color: var(--kraft-muted); }
-    .card-description { font-size: 11px; line-height: 1.8; color: var(--kraft-muted); margin: 8px 0 18px; overflow-wrap: anywhere; }
+    .card-description { font-size: 12px; line-height: 1.8; color: var(--kraft-muted); margin: 8px 0 18px; overflow-wrap: anywhere; }
     .game-card[data-deferred] {
       --hand: var(--system-hand);
       --body: var(--system-body);
@@ -155,7 +155,8 @@
       font-family: var(--body);
     }
     .card-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--kraft-edge); }
-    .category { color: var(--kraft-muted); font-size: 10px; letter-spacing: .6px; }
+    .category { color: var(--kraft-muted); font-size: 11px; letter-spacing: .6px; }
+    .cover-note, .card-number, .card-description, .category { font-family: var(--system-body); }
     .play { display: flex; align-items: center; gap: 7px; font: 16px var(--hand); color: var(--kraft-accent); white-space: nowrap; }
     .play svg { width: 25px; height: 17px; transition: transform .2s; }
     .game-card:hover .play svg { transform: translateX(3px); }
