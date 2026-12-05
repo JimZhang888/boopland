@@ -1,0 +1,7 @@
+{
+  "asset": "promo-clockwork-town-20-chapters-v2.png",
+  "tool": "built-in image_gen",
+  "source": "promo-clockwork-town-20-chapters-v1.png",
+  "change": "Bottom signature BOOPLAND replaced with www.boopland.com",
+  "prompt": "Edit the supplied finished poster with exactly one localized text replacement. At the very bottom, below the feature line \"20 关微光旅程 · 18 份机关委托\", replace the small centered publisher signature \"BOOPLAND\" with the exact lowercase website text \"www.boopland.com\". Render the text exactly as w w w . b o o p l a n d . c o m, with normal word spacing (no spaces actually between letters), and no backslash, protocol prefix, or extra punctuation. Keep the website centered on the same bottom baseline, in a clean small dark forest-green sans-serif, comfortably readable and with the same generous bottom margin. Remove every trace of the original BOOPLAND letters and preserve the surrounding cream paper texture seamlessly. Strictly preserve all other pixels and composition as closely as possible: all Chinese wording, main title, English subtitle, tagline, feature line, robot identity and colors, buildings, trees, embossed layered paper sculpture texture, borders, light and shadows. Do not redesign, reframe, crop, change the dimensions/aspect ratio, or modify any other content. The sole intended change is the bottom signature text."
+}
