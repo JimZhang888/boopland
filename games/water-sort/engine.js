@@ -92,7 +92,27 @@
     return board;
   }
 
-  const api = Object.freeze({ CAPACITY, clone, uniform, complete, won, inspect, pour, moves, createSolver, replay });
+  // Version 2 changes levels 4–24. Keep unlocks, but never replay old moves
+  // against a different puzzle or compare its best score with the new one.
+  function restoreProgress(saved, levels) {
+    const valid = saved && (saved.version === 1 || saved.version === 2);
+    const records = levels.map((_, i) => valid && Number.isSafeInteger(saved.best?.[i]) && saved.best[i] > 0 ? saved.best[i] : null);
+    const earned = records.reduce((n, value, i) => value ? Math.max(n, i + 2) : n, 1);
+    const storedUnlock = valid && saved.version === 2 && Number.isInteger(saved.unlocked) ? saved.unlocked : 1;
+    const unlocked = Math.min(levels.length, Math.max(1, earned, storedUnlock));
+    const level = valid && Number.isInteger(saved.level) && saved.level >= 0 && saved.level < unlocked ? saved.level : 0;
+    const samePuzzle = valid && (saved.version === 2 || level < 3);
+    const restored = samePuzzle ? replay(levels[level].board, saved.history) : null;
+    return {
+      level, unlocked,
+      best: records.map((value, i) => saved?.version === 1 && i >= 3 ? null : value),
+      history: restored ? saved.history.map(move => move.slice()) : [],
+      board: restored || clone(levels[level].board),
+      marks: !valid || saved.marks !== false
+    };
+  }
+
+  const api = Object.freeze({ CAPACITY, clone, uniform, complete, won, inspect, pour, moves, createSolver, replay, restoreProgress });
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.WaterSortEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

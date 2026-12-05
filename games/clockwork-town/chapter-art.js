@@ -17,7 +17,7 @@
     const colors={workshop:'#e8e5d7',tower:'#e1e9df',greenhouse:'#e1ece3',bridge:'#dfeae5',station:'#e6ebe1'};
     return `<path d="M57 536V192Q57 91 181 91H811Q944 91 944 192V536Q510 593 57 536Z" fill="#d6c6a6"/>
       <path data-paper="cotton" d="M66 528V194Q66 104 183 104H809Q931 104 931 194V528Q510 579 66 528Z" fill="#fff4dd"/>
-      <path data-paper="sky" d="M82 510V198Q82 119 187 119H805Q915 119 915 198V510Z" fill="${colors[s.room]}"/>`;
+      <path data-paper="sky" d="M82 510V198Q82 119 187 119H805Q915 119 915 198V510Z" fill="${colors[s.room]||'#e1e9df'}"/>`;
   }
   function floor(color='#b5c5a1'){
     return `<path d="M67 484Q488 452 937 484l-23 73q-431 40-840-2Z" fill="#8fa78c"/>
@@ -228,10 +228,13 @@
   }
   function scene(s,x,helpers){
     const scenery=({workshop,tower,greenhouse,bridge,station})[s.room](s,helpers);
+    return compose(s,x,helpers,scenery);
+  }
+  function compose(s,x,helpers,scenery){
     const start={workshop:551,tower:430,greenhouse:340,bridge:265,station:570};
     return helpers.defs+P.defs(prefix,paper)+`<defs><clipPath id="chapter-window"><path d="M82 510V198Q82 119 187 119H805Q915 119 915 198V510Z"/></clipPath><filter id="chapter-ground-soft" x="-25%" y="-80%" width="150%" height="260%"><feGaussianBlur stdDeviation="1.5"/></filter></defs><rect width="1000" height="620" fill="#f8ecd5"/><rect width="1000" height="620" fill="url(#chapter-cotton-fiber)" opacity=".2" style="mix-blend-mode:multiply"/>`+
-      '<g class="chapter-illustration" stroke-linecap="round" stroke-linejoin="round">'+P.cut(frame(s)+scenery,prefix,{...paper,keepStroke:true})+P.cut(helpers.hero(s,x??start[s.room],helpers.robot,prefix),prefix,{...paper,keepStroke:true,stock:'hero'})+'</g>';
+      '<g class="chapter-illustration" stroke-linecap="round" stroke-linejoin="round">'+P.cut(frame(s)+scenery,prefix,{...paper,keepStroke:true})+P.cut(helpers.hero(s,x??start[s.room]??330,helpers.robot,prefix),prefix,{...paper,keepStroke:true,stock:'hero'})+'</g>';
   }
-  const api={scene};
+  const api={scene,compose,floor,plant,cloud,skyline,tag,tube};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ClockworkChapters=api;
 })(typeof window!=='undefined'?window:globalThis);

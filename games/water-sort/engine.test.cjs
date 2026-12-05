@@ -35,7 +35,9 @@ test('all 24 initial puzzles preserve four units of each color and have executab
   assert.equal(levels.length, 24);
   for (const [index, level] of levels.entries()) {
     const expected = Array.from({ length: level.colors * 4 }, (_, i) => Math.floor(i / 4));
-    assert.equal(level.board.length, level.colors + 2);
+    const spareBottles = index < 9 ? 2 : 1;
+    assert.equal(level.board.length, level.colors + spareBottles);
+    assert.equal(level.board.filter(bottle => !bottle.length).length, spareBottles);
     assert.deepEqual(counts(level.board), expected);
     assert.equal(E.won(level.board), false);
     let board = E.clone(level.board);
@@ -50,9 +52,44 @@ test('all 24 initial puzzles preserve four units of each color and have executab
   }
 });
 
+test('the first three puzzles and their hints remain unchanged', () => {
+  assert.deepEqual(levels.slice(0, 3), [
+    { colors: 3, board: [[0,0,1,1],[1,1,2,2],[2,2,0,0],[],[]], solution: [[0,3],[2,0],[1,2],[1,3]] },
+    { colors: 3, board: [[0,0,1,2],[2,1,2,1],[0,0,2,1],[],[]], solution: [[0,3],[1,0],[3,1],[0,3],[2,3],[1,2],[2,4],[0,2],[4,1],[1,4],[3,1],[1,3],[4,1]] },
+    { colors: 3, board: [[1,0,2,0],[0,2,2,2],[0,1,1,1],[],[]], solution: [[1,3],[0,1],[0,3],[1,0],[0,1],[2,0],[1,2]] }
+  ]);
+});
+
+test('levels 4–24 require progressively longer shortest solutions, not padded hint paths', () => {
+  // Independent breadth-first search over all legal pours verifies the actual
+  // minimum. Bottle permutations are equivalent; no hint-search pruning is used.
+  const minimumMoves = initial => {
+    const key = board => board.map(bottle => bottle.join(',')).sort().join('|');
+    const queue = [[initial, 0]], seen = new Set([key(initial)]);
+    for (let index = 0; index < queue.length; index++) {
+      const [board, depth] = queue[index];
+      if (E.won(board)) return depth;
+      for (const move of E.moves(board)) {
+        const next = E.pour(board, move.from, move.to).board, signature = key(next);
+        if (!seen.has(signature)) { seen.add(signature); queue.push([next, depth + 1]); }
+      }
+    }
+    return Infinity;
+  };
+  const expected = [12,13,14,15,16,17,18,19,19,20,20,21,21,22,22,24,25,25,25,26,26];
+  const oldMinimums = [9,10,13,12,13,14,17,14,17,18,18,19,17,18,18,20,24,20,20,21,20];
+  levels.slice(3).forEach((level, i) => {
+    const minimum = minimumMoves(level.board);
+    assert.equal(minimum, expected[i], `level ${i + 4}`);
+    assert.equal(level.solution.length, minimum);
+    assert.ok(minimum > oldMinimums[i], `level ${i + 4}: harder than the original`);
+    assert.ok(level.board.every(bottle => !bottle.length || new Set(bottle).size >= (i < 6 ? 3 : 2)));
+  });
+});
+
 test('incremental hint search returns executable solutions for every level and intermediate positions', () => {
   for (const level of levels) {
-    for (const prefix of [0, Math.floor(level.solution.length / 2)]) {
+    for (let prefix = 0; prefix < level.solution.length; prefix++) {
       const initial = E.replay(level.board, level.solution.slice(0, prefix));
       const solver = E.createSolver(initial);
       let result;
@@ -73,6 +110,50 @@ test('replay reconstructs saved games and undo without trusting malformed histor
   const level = levels[0], moves = level.solution;
   assert.deepEqual(E.replay(level.board, moves.slice(0, 2)), E.pour(E.pour(level.board, ...moves[0]).board, ...moves[1]).board);
   for (const history of [null, {}, [[-1, 0]], [['0', 3]], [[0, 0]], [[0, 1]], [[0, 3, 1]], Array(3001).fill([0, 3]), [...moves, [0, 1]]]) assert.equal(E.replay(level.board, history), null);
+});
+
+test('legacy saves retain early puzzles and unlocks while discarding changed puzzles and scores', () => {
+  const best = [4, 10, 7, 9, 10, 13];
+  for (let level = 0; level < 3; level++) {
+    const history = levels[level].solution.slice(0, 2);
+    const restored = E.restoreProgress({ version: 1, level, best, history, marks: false }, levels);
+    assert.equal(restored.level, level);
+    assert.equal(restored.unlocked, 7);
+    assert.deepEqual(restored.history, history);
+    assert.deepEqual(restored.board, E.replay(levels[level].board, history));
+    assert.deepEqual(restored.best.slice(0, 3), best.slice(0, 3));
+    assert.ok(restored.best.slice(3).every(value => value === null));
+    assert.equal(restored.marks, false);
+  }
+  // These indices could still be legal in the new puzzle; they must not replay.
+  const restored = E.restoreProgress({ version: 1, level: 3, best, history: [[0, 4]] }, levels);
+  assert.equal(restored.level, 3);
+  assert.equal(restored.unlocked, 7);
+  assert.deepEqual(restored.history, []);
+  assert.deepEqual(restored.board, levels[3].board);
+  const again = E.restoreProgress({ version: 2, ...restored }, levels);
+  assert.deepEqual(again, restored, 'migration stays stable after another refresh');
+});
+
+test('new saves preserve one-spare-bottle games and reject invalid saved histories', () => {
+  const level = 23, history = levels[level].solution.slice(0, 9);
+  const saved = { version: 2, level, unlocked: 24, best: [4, 10, 7], history, marks: false };
+  const restored = E.restoreProgress(saved, levels);
+  assert.equal(restored.level, level);
+  assert.equal(restored.unlocked, 24);
+  assert.deepEqual(restored.board, E.replay(levels[level].board, history));
+  assert.deepEqual(restored.history, history);
+  assert.equal(restored.marks, false);
+  const corrupted = E.restoreProgress({ ...saved, history: [[0, 0]] }, levels);
+  assert.deepEqual(corrupted.board, levels[level].board);
+  assert.deepEqual(corrupted.history, []);
+  assert.equal(corrupted.unlocked, 24);
+  for (const invalid of [null, {}, { version: 3 }, { version: 2, level: -1, unlocked: -10, best: ['4', -1], history: {} }]) {
+    const fresh = E.restoreProgress(invalid, levels);
+    assert.equal(fresh.level, 0);
+    assert.equal(fresh.unlocked, 1);
+    assert.deepEqual(fresh.board, levels[0].board);
+  }
 });
 
 test('eight languages cover the same keys and placeholders, including HTML bindings', () => {

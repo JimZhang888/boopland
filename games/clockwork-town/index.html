@@ -4,12 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
-  <meta name="description" content="六章手绘机械解谜，陪阿铜从废料庭院走到星邮车站。" data-i18n-content="description">
+  <meta name="description" content="二十章纸雕机械解谜，陪阿铜从废料庭院走到镇心广场。" data-i18n-content="description">
   <title data-i18n="pageTitle">发条小镇 · Boopland</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./repairs.css">
   <link rel="stylesheet" href="./paper-style.css">
   <link rel="stylesheet" href="./type-layout.css">
+  <link rel="stylesheet" href="./journey-style.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
           <div><span id="chapter" class="eyebrow"></span><h2 id="room-title"></h2></div>
           <div class="room-actions">
             <button id="notebook" type="button" class="notebook-toggle" data-i18n-label="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM3 7h4M3 12h4M3 17h4M10 8h5M10 12h5"/></svg></button>
-            <span class="room-number" id="room-number" aria-hidden="true">01 — 06</span>
+            <span class="room-number" id="room-number" aria-hidden="true">01 — 20</span>
           </div>
         </div>
         <div class="stage" id="stage">
@@ -61,6 +62,7 @@
     <footer class="inventory-bar">
       <div class="inventory-heading"><span class="eyebrow" data-i18n="pocket">口袋里的发现</span><span id="inventory-instruction"></span></div>
       <div id="inventory" class="inventory" role="group" data-i18n-label="inventory"></div>
+      <button id="mobile-notebook" class="mobile-notebook icon-button" type="button" data-i18n-label="notebook" data-i18n-title="notebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM3 7h4M3 12h4M3 17h4M10 8h5M10 12h5"/></svg></button>
       <button id="mobile-hint" class="mobile-hint icon-button" type="button" data-i18n-label="hint">✧</button>
     </footer>
     <div class="bottom-line"><span id="save-status" data-i18n="saved">旅程会自动记下</span><span data-i18n="footer">旧零件，也藏着新的可能。</span><span aria-hidden="true">BOOPLAND · A SMALL ADVENTURE</span></div>
@@ -74,14 +76,18 @@
   <script src="../../i18n.js"></script>
   <script src="./chapters-i18n.js"></script>
   <script src="./repairs-i18n.js"></script>
+  <script src="./journey-i18n.js"></script>
   <script src="./translations.js"></script>
+  <script src="./journey.js"></script>
   <script src="./engine.js"></script>
   <script src="./paper-surface.js"></script>
   <script src="./yard-art.js"></script>
   <script src="./chapter-art.js"></script>
+  <script src="./journey-art.js"></script>
   <script src="./art.js"></script>
   <script src="./repairs.js"></script>
   <script src="./repairs-ui.js"></script>
+  <script src="./journey-ui.js"></script>
   <script src="./game.js"></script>
 </body>
 </html>

@@ -334,20 +334,20 @@ window.GAME_LIST = [
   },
   {
     title: "发条小镇",
-    description: "六章手绘冒险，十八份机关委托。连接管网、调配水量、交换砝码，挑战更少步数，让小镇重新运转。",
+    description: "20章手绘冒险，十八份机关委托。连接管网、调配水量、交换砝码，挑战更少步数，让小镇重新运转。",
     path: "./games/clockwork-town/index.html",
     compositeScore: 90.0,
     category: "解谜",
     color: "#e4e7d7",
     cover: "./games/clockwork-town/cover.svg",
     locales: {
-      en: { title: "Clockwork Town", description: "Six hand-drawn chapters and 18 repair commissions. Connect pipes, share water and swap weights. Keep the town running in fewer moves." },
-      ja: { title: "ぜんまいの街", description: "六章の手描き冒険と18件の修理依頼。配管をつなぎ、水を分け、重りを交換。少ない手数で街を動かそう。" },
-      ko: { title: "태엽 마을", description: "손그림 모험 여섯 장과 수리 의뢰 18개. 배관을 잇고 물과 추를 옮겨 더 적은 수로 마을을 움직여요." },
-      fr: { title: "La ville mécanique", description: "Six chapitres dessinés et 18 réparations. Reliez les tuyaux, répartissez l’eau et échangez les poids en moins de coups." },
-      de: { title: "Uhrwerkstädtchen", description: "Sechs gezeichnete Kapitel und 18 Reparaturen. Verbinde Rohre, verteile Wasser und tausche Gewichte mit möglichst wenigen Zügen." },
-      es: { title: "Pueblo de cuerda", description: "Seis capítulos dibujados y 18 reparaciones. Conecta tuberías, reparte agua e intercambia pesas en menos pasos." },
-      'pt-BR': { title: "Vila de corda", description: "Seis capítulos desenhados e 18 consertos. Ligue canos, distribua água e troque pesos com menos passos." }
+      en: { title: "Clockwork Town", description: "20 papercut chapters and 18 repair commissions. Connect pipes, share water and swap weights. Keep the town running in fewer moves." },
+      ja: { title: "ぜんまいの街", description: "20章の切り絵冒険と18件の修理依頼。配管をつなぎ、水を分け、重りを交換。少ない手数で街を動かそう。" },
+      ko: { title: "태엽 마을", description: "종이 공예 모험 20장과 수리 의뢰 18개. 배관을 잇고 물과 추를 옮겨 더 적은 수로 마을을 움직여요." },
+      fr: { title: "La ville mécanique", description: "20 chapitres en papier découpé et 18 réparations. Reliez les tuyaux, répartissez l’eau et échangez les poids en moins de coups." },
+      de: { title: "Uhrwerkstädtchen", description: "20 Scherenschnitt-Kapitel und 18 Reparaturen. Verbinde Rohre, verteile Wasser und tausche Gewichte mit möglichst wenigen Zügen." },
+      es: { title: "Pueblo de cuerda", description: "20 capítulos de papel recortado y 18 reparaciones. Conecta tuberías, reparte agua e intercambia pesas en menos pasos." },
+      'pt-BR': { title: "Vila de corda", description: "20 capítulos de papel recortado e 18 consertos. Ligue canos, distribua água e troque pesos com menos passos." }
     }
   },
   {

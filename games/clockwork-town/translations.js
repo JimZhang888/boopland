@@ -168,7 +168,8 @@
   };
   const chapters = typeof module === 'object' && module.exports ? require('./chapters-i18n.js') : root.ClockworkChapterRows;
   const repairs = typeof module === 'object' && module.exports ? require('./repairs-i18n.js') : root.ClockworkRepairRows;
-  Object.assign(rows, extra, chapters, repairs);
+  const journey = typeof module === 'object' && module.exports ? require('./journey-i18n.js') : root.ClockworkJourneyRows;
+  Object.assign(rows, extra, chapters, repairs, journey);
   const messages = Object.fromEntries(languages.map((lang, index) => [lang, Object.fromEntries(Object.entries(rows).map(([key, row]) => [key, row.split('|')[index]]))]));
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else { root.ClockworkTranslations = messages; root.BooplandI18n.register('clockwork', messages); }

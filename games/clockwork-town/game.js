@@ -1,18 +1,20 @@
 (() => {
   'use strict';
   const E = window.ClockworkTown, A = window.ClockworkArt, I = window.BooplandI18n, P = window.ClockworkPaper;
+  const J=window.ClockworkJourney,JU=window.ClockworkJourneyUI;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('clockwork.' + key, values);
   const esc = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const storageKey = 'boopland-clockwork-town-v1', rooms = E.rooms;
   const roomStarts = {yard:395,workshop:551,tower:430,greenhouse:340,bridge:265,station:570};
+  J.levels.forEach(l=>roomStarts[l.id]=330);
   const continuationGoals={garden:'goalGarden',water:'waterPrompt',key:'keyHelp',balance:'goalBridge',lower:'bridgeBalanced',spring:'springHelp',signal:'signalPrompt',depart:'routeSet',done:'journeyDone'};
   // Include the full layered paper rim, keeping hotspot coordinates in scene units.
   const sceneBounds = Object.fromEntries(rooms.map(room=>[room,[40,78,920,505]]));
   const dialog = $('dialog'), content = $('dialog-content');
   let state = E.fresh(), statusKey = 'arrive_yard', modal = '', returnFocus = null;
-  let soundEnabled = false, audio = null, saved = true, robotX = 395;
+  let soundEnabled = false, audio = null, saved = true, robotX = 395, mapPage=0;
   try { state = E.restore(localStorage.getItem(storageKey)); } catch { saved = false; }
-  statusKey = state.flags.finished ? 'journeyDone' : state.room==='tower'&&state.flags.won ? 'lightContinues' : rooms.indexOf(state.room)>=3 ? continuationGoals[E.stage(state)] : 'arrive_' + state.room;
+  statusKey = state.flags.journeyFinished ? 'journeyDone' : J.get(state.room)?'arrive_'+state.room:state.flags.finished?'chapterSixDone':state.room==='tower'&&state.flags.won ? 'lightContinues' : rooms.indexOf(state.room)>=3 ? continuationGoals[E.stage(state)] : 'arrive_' + state.room;
   robotX = roomStarts[state.room];
   const repairs = window.mountClockworkRepairs(()=>state.flags);
 
@@ -40,13 +42,17 @@
     } catch { /* Audio is optional, including browsers with autoplay restrictions. */ }
   }
   function milestones() {
-    return ['stepGate','stepPower','stepLight','stepWater','stepBridge','stepTrain'].map((key, index) => `<li class="${state.flags[E.milestones[index]] ? 'done' : ''}"><span class="mark" aria-hidden="true">${state.flags[E.milestones[index]] ? '✓' : String(index+1).padStart(2,'0')}</span><span>${esc(t(key))}</span></li>`).join('');
+    const start=Math.floor(rooms.indexOf(state.room)/5)*5;
+    return rooms.slice(start,start+5).map((key,i)=>{const index=start+i;return `<li class="${state.flags[E.milestones[index]]?'done':''}" ${state.room===key?'aria-current="step"':''}><span class="mark" aria-hidden="true">${state.flags[E.milestones[index]]?'✓':String(index+1).padStart(2,'0')}</span><span>${esc(t(key))}</span></li>`;}).join('');
   }
   function chapterMap() {
-    return `<p class="small-label">${esc(t('chapterMap'))}</p><div class="chapter-map">${rooms.map((room,index)=>`<button type="button" data-room="${room}" ${E.canVisit(state,room)?'':'disabled'} ${state.room===room?'aria-current="step"':''}><span>${state.flags[E.milestones[index]]?'✓':String(index+1).padStart(2,'0')}</span>${esc(t(room))}</button>`).join('')}</div>`;
+    return `<p class="small-label">${esc(t('jProgress',{done:E.progress(state),total:rooms.length}))}</p><div class="map-pages">${[0,1,2,3].map(i=>`<button type="button" data-map-page="${i}" aria-pressed="${mapPage===i}" aria-label="${esc(t('jMapRange',{from:i*5+1,to:i*5+5}))}">${i*5+1}–${i*5+5}</button>`).join('')}</div><div class="chapter-map">${rooms.slice(mapPage*5,mapPage*5+5).map((room,i)=>{const index=mapPage*5+i;return `<button type="button" data-room="${room}" ${E.canVisit(state,room)?'':'disabled'} ${state.room===room?'aria-current="step"':''}><span>${state.flags[E.milestones[index]]?'✓':String(index+1).padStart(2,'0')}</span>${esc(t(room))}</button>`;}).join('')}</div>`;
   }
   function objective() {
     const stage = E.stage(state);
+    if(state.flags.journeyFinished)return t('journeyDone');
+    if(J.get(state.room))return t(state.flags[J.flag(state.room)]?'jRestored':'arrive_'+state.room);
+    if(state.flags.finished)return t('chapterSixDone');
     return t(continuationGoals[stage] || (stage === 'fit' ? 'h_fit2' : stage === 'lock' ? 'lockPrompt' : ['goalGate','goalPower','goalLight'][E.progress(state)]));
   }
   function sizeScene() {
@@ -71,6 +77,7 @@
     }
     $('hotspots').replaceChildren();
     A.spots[state.room].forEach(([id,x,y,w,h]) => {
+      if(id==='jPart'&&J.run(state).taken)return;
       if (['cord','magnet','oil','arm','grip'].includes(id) && state.flags[id]) return;
       const button = document.createElement('button');
       button.className = 'hotspot'; button.type = 'button'; button.dataset.object = id;
@@ -115,7 +122,7 @@
     $('next-room').style.visibility = index === rooms.length-1 ? 'hidden' : '';
     $('next-label').textContent = index < rooms.length-1 ? t(rooms[index+1]) : '';
     $('posture').setAttribute('aria-pressed',String(state.tall));
-    $('posture').disabled = !!state.flags.finished;
+    $('posture').disabled = !!state.flags.journeyFinished;
     $('posture-label').textContent = t(state.tall?'shrink':'stretch');
     $('sound').setAttribute('aria-label',t(soundEnabled?'soundOn':'soundOff'));
     $('sound').setAttribute('title',t(soundEnabled?'soundOn':'soundOff'));
@@ -187,13 +194,16 @@
       const stage = E.stage(state), level = state.hints[stage] || 1;
       html = `<div class="hint-illustration">${A.icon({find:'magnet',combine:'hook',fish:'hook',fit:'gear',lock:'gear',enter:'gear',reach:'oil',grease:'oil',pipe:'gear',collect:'lens',climb:'lens',lens:'lens',reflect:'lens',garden:'crank',water:'crank',key:'bridgeKey',balance:'bridgeKey',lower:'gear',spring:'mainspring',signal:'mainspring',depart:'gear',done:'gear'}[stage])}</div><p class="hint-stage">${esc(t('hintLevel',{level}))}</p><p class="dialog-copy">${esc(t('h_'+stage+level))}</p><div class="dialog-actions">${actionButton('close','continue',level>=2)}${level<2?actionButton('hint','moreHint'):''}</div>`;
     }
-    if (modal === 'notebook') html = `<div class="notebook-modal"><div class="objective"><span class="small-label">${esc(t('currentGoal'))}</span><p>${esc(objective())}</p></div>${chapterMap()}${state.flags.timetable?symbolClue():''}${state.flags.clue?'<div class="clue-art"><span>Ⅱ</span><span>Ⅳ</span><span>Ⅰ</span></div>':''}<div class="dialog-actions">${actionButton('hint','hint')}</div></div>`;
+    if (modal === 'notebook') html = `<div class="notebook-modal"><div class="objective"><span class="small-label">${esc(t('currentGoal'))}</span><p>${esc(objective())}</p></div>${chapterMap()}<div class="dialog-actions">${actionButton('hint','hint')}</div></div>`;
     if (modal === 'gateDone' || modal === 'powerDone') html = `<div class="hint-illustration">${A.icon('gear')}</div>`+paragraph(modal==='gateDone'?'gateOpened':'powerOn')+continueButton();
-    if (modal === 'win') html = `<svg class="win-art" viewBox="0 0 1000 620" aria-hidden="true">${A.scene({...state,room:'station'},570).replaceAll('id="','id="win-').replaceAll('url(#','url(#win-')}</svg>`+paragraph('journeyWinCopy')+`<div class="dialog-actions">${actionButton('close','continue',false)}${actionButton('reset','replay')}</div>`;
+    if (modal === 'win') html = `<svg class="win-art" viewBox="40 78 920 505" aria-hidden="true">${A.scene({...state,room:'heart'},330).replaceAll('id="','id="win-').replaceAll('url(#','url(#win-')}</svg>`+paragraph('journeyWinCopy')+`<div class="dialog-actions">${actionButton('close','continue',false)}${actionButton('reset','replay')}</div>`;
+    if(modal==='stationDone'){ $('dialog-title').textContent=t('station');html=paragraph('chapterSixDone')+`<div class="dialog-actions">${actionButton('go-windmill','windmill')}${actionButton('close','continue',false)}</div>`;}
     if(modal==='pipes')html+=`<p class="puzzle-tip">${esc(t('pipeFlow'))}</p>`;
     if(['lock','pipes','mirrors'].includes(modal))html+=puzzleReset(modal);
     if(modal==='signal')html=html.replace('<div class="dialog-actions">',`<div class="dialog-actions puzzle-tools"><button type="button" class="secondary" data-dialog-action="undo-signal" ${state.undo.signal?.length?'':'disabled'}>${esc(t('undo'))}</button>`);
     if(modal==='win')html=html.replace(actionButton('reset','replay'),actionButton('repairs','repairs'));
+    const extended=JU.render(state,modal,{t,A,P,statusKey});
+    if(extended){html=extended.html;$('dialog-title').textContent=extended.title;if(extended.phase)$('dialog-kicker').textContent=extended.phase;}
     content.innerHTML = html;
     if(modal==='pipes'){
       const flow=E.pipeTrace(state.pipes);
@@ -208,6 +218,7 @@
     I.apply(dialog);
   }
   function openDialog(mode) {
+    if(mode==='notebook')mapPage=Math.floor(rooms.indexOf(state.room)/5);
     if (!dialog.open) returnFocus = document.activeElement;
     modal = mode; renderDialog();
     if (!dialog.open) dialog.showModal();
@@ -215,7 +226,7 @@
   function perform(action) {
     const priorRoom = state.room, oldX = robotX;
     const result = E.apply(state,action);
-    if (result.message) statusKey = result.message.startsWith('arrive_') && rooms.indexOf(state.room)>=3 ? continuationGoals[E.stage(state)] : result.message;
+    if (result.message) statusKey = result.message.startsWith('arrive_') && rooms.indexOf(state.room)>=3 && !J.get(state.room)&&!state.flags.finished ? continuationGoals[E.stage(state)] : result.message;
     if (state.room !== priorRoom) robotX = roomStarts[state.room];
     else if (action.type === 'interact') {
       const spot = A.spots[state.room].find(([id])=>id===action.id);
@@ -268,13 +279,18 @@
   $('posture').addEventListener('click',()=>perform({type:'posture'}));
   $('help').addEventListener('click',()=>openDialog('help'));
   $('restart').addEventListener('click',()=>openDialog('reset'));
-  $('notebook').addEventListener('click',()=>openDialog('notebook'));
+  for(const id of ['notebook','mobile-notebook'])$(id).addEventListener('click',()=>openDialog('notebook'));
   $('repairs').addEventListener('click',()=>repairs.open());
   $('clue-note').addEventListener('click',()=>openDialog('clue'));
   for(const id of ['hint','mobile-hint']) $(id).addEventListener('click',()=>perform({type:'hint'}));
   $('close-dialog').addEventListener('click',()=>dialog.close());
-  dialog.addEventListener('close',()=>{modal='';if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});returnFocus=null;});
+  dialog.addEventListener('close',()=>{
+    modal='';
+    const target=returnFocus?.isConnected?returnFocus:returnFocus?.dataset.object?$('hotspots').querySelector(`[data-object="${returnFocus.dataset.object}"]`):returnFocus?.dataset.item?$('inventory').querySelector(`[data-item="${returnFocus.dataset.item}"]`):null;
+    target?.focus({preventScroll:true});returnFocus=null;
+  });
   content.addEventListener('click',event=>{
+    const page=event.target.closest('[data-map-page]');if(page){mapPage=Number(page.dataset.mapPage);renderDialog();content.querySelector(`[data-map-page="${mapPage}"]`)?.focus({preventScroll:true});return;}
     const destination=event.target.closest('[data-room]');
     if(destination){dialog.close();perform({type:'go',room:destination.dataset.room});return;}
     const puzzle=event.target.closest('[data-puzzle]');
@@ -298,6 +314,10 @@
       perform({type:'interact',id:'gate'});
     }
     const action=button.dataset.dialogAction;
+    if(action==='journeyInstall'&&J.get(state.room)){const item=J.part(state.room);if(state.items.includes(item)){if(state.selected!==item)perform({type:'select',id:item});perform({type:'interact',id:'jMachine'});}}
+    if(action==='journeyOpen')perform({type:'interact',id:'jMachine'});
+    if(action==='journeyNote')perform({type:'interact',id:'jClue'});
+    if(['journeyUndo','journeyReset'].includes(action))perform({type:action});
     if(action==='repairs'){dialog.close();repairs.open();}
     if(action.startsWith('undo-'))perform({type:'undoPuzzle',id:action.slice(5)});
     if(action.startsWith('go-')){dialog.close();perform({type:'go',room:action.slice(3)});}

@@ -97,7 +97,7 @@ async function paperMain(){
       const computed=await c.val(s=>{const e=document.querySelector(s),c=getComputedStyle(e);return {text:e.textContent,size:c.fontSize,family:c.fontFamily};},selector);
       return {selector,...computed,fonts:details};
     };
-    for(const room of E.rooms){
+    for(const room of E.rooms.slice(0,6)){
       await c.val((key,value)=>localStorage.setItem(key,value),storage,first[room]);await c.nav(url+'?lang=zh-CN');await layout(room+'-first');await shot(room+'-desktop');
       if(typography){
         const title=await fonts('#room-title');

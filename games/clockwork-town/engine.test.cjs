@@ -58,8 +58,9 @@ test('six-chapter journey assembles a crank, waters plants, balances a bridge an
   const s=oldEnding();
   waterGarden(s);assert.equal(E.progress(s),4);assert.deepEqual(s.items,['bridgeKey']);
   lowerBridge(s);assert.equal(E.progress(s),5);assert.deepEqual(s.items,['mainspring']);
-  sendMail(s);assert.equal(E.progress(s),6);assert.ok(s.flags.finished);assert.equal(E.stage(s),'done');assert.deepEqual(s.items,[]);
-  for(const room of E.rooms){act(s,'go',{room});assert.equal(s.room,room);assert.equal(E.progress(s),6);}
+  sendMail(s);assert.equal(E.progress(s),6);assert.ok(s.flags.finished);assert.equal(E.stage(s),'beyond');assert.deepEqual(s.items,[]);
+  for(const room of E.rooms.slice(0,6)){act(s,'go',{room});assert.equal(s.room,room);assert.equal(E.progress(s),6);}
+  assert.ok(E.canVisit(s,'windmill'));assert.equal(E.canVisit(s,'bakery'),false);
 });
 
 test('old version-one completion saves continue without resetting the tower or inventory',()=>{

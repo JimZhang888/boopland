@@ -1,8 +1,9 @@
 /* Deterministic, DOM-free adventure rules. Plain script for file:// play. */
 (function (root) {
   'use strict';
-  const rooms = ['yard', 'workshop', 'tower', 'greenhouse', 'bridge', 'station'];
-  const milestones = ['gate', 'power', 'won', 'watered', 'bridgeOpen', 'finished'];
+  const J=typeof module==='object'&&module.exports?require('./journey.js'):root.ClockworkJourney;
+  const rooms = ['yard', 'workshop', 'tower', 'greenhouse', 'bridge', 'station',...J.levels.map(l=>l.id)];
+  const milestones = ['gate', 'power', 'won', 'watered', 'bridgeOpen', 'finished',...J.levels.map(l=>J.flag(l.id))];
   const objects = { yard: ['cord', 'magnet', 'drain', 'mural', 'gate'], workshop: ['oil', 'generator', 'pipes', 'drawer', 'stairs'], tower: ['beacon', 'chart', 'town'], greenhouse: ['arm', 'grip', 'pump', 'planter', 'gardenExit'], bridge: ['cabinet', 'balance', 'bridgeLever', 'toolbox', 'bridgeExit'], station: ['timetable', 'clockDrive', 'signal', 'mailcar'] };
   const waterTarget = [2, 4, 3], signalCode = [0, 2, 1, 0, 3];
   const canVisit = (s,room) => rooms.includes(room) && (rooms.indexOf(room) === 0 || !!s.flags[milestones[rooms.indexOf(room)-1]]);
@@ -60,6 +61,7 @@
   }
   function stage(s) {
     const f = s.flags;
+    if(f.finished)return J.stage(s);
     if (!f.cord || !f.magnet) return 'find';
     if (!f.hook) return 'combine';
     if (!f.gear) return 'fish';
@@ -94,6 +96,10 @@
       return { changed, message, modal, sound };
     };
     if (!action || typeof action.type !== 'string') return result();
+    if(J.get(s.room)){
+      const continuation=J.apply(s,action);
+      if(continuation){if(record&&continuation.changed)s.history.push({...action});return continuation;}
+    }
     if (action.type === 'select' && s.items.includes(action.id)) {
       const id = action.id;
       const pair = [s.selected,id].sort().join(','), recipe = {'cord,magnet':['cord','magnet','hook','madeHook'],'arm,grip':['arm','grip','crank','madeCrank']}[pair];
@@ -102,15 +108,15 @@
       } else { s.selected = s.selected === id ? null : id; changed = true; message = s.selected ? 'selectedItem' : 'deselected'; }
     } else if (action.type === 'clear') {
       changed = s.selected !== null; s.selected = null; message = 'deselected';
-    } else if (action.type === 'posture' && !s.flags.finished) {
+    } else if (action.type === 'posture' && !s.flags.journeyFinished) {
       s.tall = !s.tall; changed = true; message = s.tall ? 'stretched' : 'shortened';
     } else if (action.type === 'go' && rooms.includes(action.room)) {
       if (action.room === 'workshop' && !s.flags.gate) message = 'lockedGate';
       else if (action.room === 'tower' && !s.flags.power) message = 'noPower';
       else if (!canVisit(s,action.room)) message = 'pathClosed';
-      else if (action.room !== s.room) { s.room = action.room; s.tall = false; s.selected = null; s.weightChoice = null; changed = true; message = s.flags.finished ? 'journeyDone' : 'arrive_' + s.room; }
+      else if (action.room !== s.room) { s.room = action.room; s.tall = false; s.selected = null; s.weightChoice = null; changed = true; message = s.flags.journeyFinished ? 'journeyDone' : 'arrive_' + s.room; }
     } else if (action.type === 'hint') {
-      const key = stage(s); s.hints[key] = Math.min(2, (s.hints[key] || 0) + 1); changed = true; modal = 'hint';
+      const key = J.get(s.room)?s.room+':'+J.run(s).phase+':'+stage(s):stage(s); s.hints[key] = Math.min(2, (s.hints[key] || 0) + 1); changed = true; modal = 'hint';
     } else if (action.type === 'dial' && s.room === 'yard' && s.flags.fitted && !s.flags.gate && Number.isInteger(action.index) && action.index >= 0 && action.index < 3) {
       remember('lock');
       s.dials[action.index] = (s.dials[action.index] + 1) % 5; changed = true;
@@ -154,7 +160,7 @@
       const [field,,,,initial]=puzzles[action.id];
       if(s[field].join(',')!==initial.join(',')){remember(action.id);s[field]=initial.slice();changed=true;message='puzzleResetDone';}
       if(s.weightChoice!==null){s.weightChoice=null;changed=true;}
-    } else if (action.type === 'interact' && objects[s.room].includes(action.id)) {
+    } else if (action.type === 'interact' && objects[s.room]?.includes(action.id)) {
       switch (action.id) {
         case 'cord': case 'magnet': case 'arm': case 'grip':
           if (!s.flags[action.id]) { take(action.id); message = 'found_' + action.id; }
@@ -251,9 +257,9 @@
           else { message=s.flags.routeReady?'routeSet':'signalPrompt'; modal=s.flags.routeReady?'routeDone':'signal'; }
           break;
         case 'mailcar':
-          if (s.flags.finished) modal='win';
+          if (s.flags.finished) modal=s.flags.journeyFinished?'win':'stationDone';
           else if (!s.flags.routeReady) message='trainWaits';
-          else { set('finished'); message='journeyDone'; sound='win'; modal='win'; }
+          else { set('finished'); message='chapterSixDone'; sound='success'; modal='stationDone'; }
           break;
       }
     }
@@ -267,7 +273,7 @@
       if (data?.version !== 1 || !Array.isArray(data.actions) || data.actions.length > 12000) return s;
       for (const action of data.actions) {
         // Replaying through the rules prevents impossible inventory or locked-room saves.
-        if (action && ['select', 'clear', 'posture', 'go', 'hint', 'dial', 'pipe', 'mirror', 'interact', 'transfer', 'weight', 'stamp', 'resetPuzzle', 'undoPuzzle'].includes(action.type)) {
+        if (action && ['select', 'clear', 'posture', 'go', 'hint', 'dial', 'pipe', 'mirror', 'interact', 'transfer', 'weight', 'stamp', 'resetPuzzle', 'undoPuzzle','journeyMove','journeyUndo','journeyReset'].includes(action.type)) {
           const clean = { type: action.type };
           if (typeof action.id === 'string') clean.id = action.id;
           if (typeof action.room === 'string') clean.room = action.room;

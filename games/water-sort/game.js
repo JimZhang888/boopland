@@ -6,26 +6,18 @@
   const storageKey = 'boopland-water-sort-v1';
   const colors = ['#c98e87', '#84a7bb', '#8fa98a', '#d7b56d', '#a996b5', '#c39470', '#76aaa4'];
   const symbols = ['●', '▲', '✳', '◆', '★', '■', '✚'];
-  let level = 0, unlocked = 1, best = [], history = [], board, selected = -1;
-  let busy = false, thinking = false, hintTarget = -1, showMarks = true, dialogMode = '';
+  let saved;
+  try {
+    saved = JSON.parse(localStorage.getItem(storageKey));
+  } catch { /* Private browsing and invalid saved data never prevent play. */ }
+  const progress = E.restoreProgress(saved, levels);
+  let { level, unlocked, best, history, board } = progress;
+  let selected = -1, busy = false, thinking = false, hintTarget = -1, showMarks = progress.marks, dialogMode = '';
   let statusKey = 'ready', statusValues = {}, isError = false, hintToken = 0, columns = 5;
   let plannedSolution = [], animations = [];
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved && saved.version === 1) {
-      best = levels.map((_, i) => Number.isSafeInteger(saved.best?.[i]) && saved.best[i] > 0 ? saved.best[i] : null);
-      unlocked = Math.min(levels.length, Math.max(1, best.reduce((n, value, i) => value ? Math.max(n, i + 2) : n, 1)));
-      level = Number.isInteger(saved.level) && saved.level >= 0 && saved.level < unlocked ? saved.level : 0;
-      const restored = E.replay(levels[level].board, saved.history);
-      if (restored) { board = restored; history = saved.history; }
-      showMarks = saved.marks !== false;
-    }
-  } catch { /* Private browsing and invalid saved data never prevent play. */ }
-  board ||= E.clone(levels[level].board);
-
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ version: 1, level, best, history, marks: showMarks })); }
+    try { localStorage.setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks })); }
     catch { /* The current game remains playable without storage. */ }
   }
 
@@ -277,6 +269,7 @@
   });
   if (window.ResizeObserver) new ResizeObserver(fitBoard).observe($('board-slot'));
   if (E.won(board)) setStatus('winTitle');
+  save();
   render();
   if (E.won(board)) showDialog('win');
 })();
