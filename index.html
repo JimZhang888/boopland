@@ -8,6 +8,7 @@
   <title>Boopland · 噗通是快乐落进心里的声音</title>
   <link rel="preload" href="./assets/fonts/huiwen-mincho-welcome.woff2?v=6d76883b7c42" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/fonts/welcome-type.css">
+  <link rel="preload" href="./assets/welcome/paper-world-textured.webp" as="image" type="image/webp">
   <style>
     :root { --paper: #f4f1e8; --ink: #344b3e; --green: #657d53; --muted: #7b8172; --line: #d6d9c9; }
     * { box-sizing: border-box; }
@@ -87,20 +88,10 @@
     .hero-heading { animation-delay: .05s; }
     .entry-row.reveal { animation-delay: .2s; }
     .parallax { transform: translate(calc(var(--mx, 0) * var(--depth, 8) * 1px), calc(var(--my, 0) * var(--depth, 8) * 1px)); transition: transform .55s cubic-bezier(.2,.6,.3,1); }
-    .float-slow { animation: float-slow 7s ease-in-out infinite; }
-    .float-plane { animation: float-plane 7s ease-in-out infinite; transform-origin: 548px 108px; }
-    .float-leaf { animation: float-leaf 8s ease-in-out infinite; transform-origin: 88px 366px; }
-    .float-star { animation: float-star 9s ease-in-out infinite; transform-origin: 105px 166px; }
-    .cloud-a { animation: cloud-drift 16s ease-in-out infinite; }
-    .cloud-b { animation: cloud-drift 21s ease-in-out -8s infinite reverse; }
-    .boat { animation: boat-rock 5s ease-in-out infinite; transform-origin: 362px 368px; }
-    .flower-sway { animation: flower-sway 5s ease-in-out infinite; transform-origin: 170px 465px; }
-    .flower-sway-right { animation: flower-sway 6s ease-in-out -2s infinite reverse; transform-origin: 480px 484px; }
-    .sun-rays { animation: sun-turn 80s linear infinite; transform-origin: 394px 188px; }
-    .wind-line { stroke-dasharray: 8 7; animation: wind-travel 5s linear infinite; }
-    .orbit-dot { animation: orbit 36s linear infinite; transform-origin: 330px 300px; }
-    .spark { animation: twinkle 4s ease-in-out infinite; }
-    .spark-late { animation-delay: -2s; }
+    .kite { animation: kite-float 8s ease-in-out infinite; transform-origin: 422px 180px; }
+    .boat { animation: boat-rock 6s ease-in-out infinite; transform-origin: 266px 412px; }
+    .river-ripple { animation: ripple-breathe 6s ease-in-out infinite; }
+    .river-ripple-late { animation-delay: -3s; }
     .page-wipe { position: fixed; inset: 0; z-index: 100; background: #e3e9d7; pointer-events: none; clip-path: circle(0 at var(--wipe-x, 30%) var(--wipe-y, 60%)); transition: clip-path .6s cubic-bezier(.65,0,.2,1); }
     .leaving .page-wipe { clip-path: circle(150vmax at var(--wipe-x, 30%) var(--wipe-y, 60%)); }
     .leaving .page { transition: opacity .4s, transform .5s; opacity: .35; transform: translateY(-8px); }
@@ -111,17 +102,9 @@
     .background-paused * { animation-play-state: paused !important; }
     @keyframes reveal-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes menu-in { from { opacity: 0; transform: translateY(-7px) rotate(-1deg); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes float-slow { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    @keyframes float-plane { 0%,100% { transform: translate(0,0) rotate(-3deg); } 50% { transform: translate(10px,-13px) rotate(3deg); } }
-    @keyframes float-leaf { 0%,100% { transform: translateY(0) rotate(-7deg); } 50% { transform: translate(5px,-13px) rotate(8deg); } }
-    @keyframes float-star { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(15deg); } }
-    @keyframes cloud-drift { 0%,100% { transform: translateX(-9px); } 50% { transform: translateX(12px); } }
-    @keyframes boat-rock { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-5px) rotate(2deg); } }
-    @keyframes flower-sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
-    @keyframes sun-turn { to { transform: rotate(360deg); } }
-    @keyframes wind-travel { to { stroke-dashoffset: -90; } }
-    @keyframes orbit { to { transform: rotate(360deg); } }
-    @keyframes twinkle { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+    @keyframes kite-float { 0%,100% { transform: translate(0,0) rotate(-3deg); } 50% { transform: translate(5px,-7px) rotate(3deg); } }
+    @keyframes boat-rock { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translate(3px,-3px) rotate(1.5deg); } }
+    @keyframes ripple-breathe { 0%,100% { opacity: .4; } 50% { opacity: .85; } }
     @media (max-width: 760px) {
       .site-header { min-height: 64px; gap: 12px; }
       .hero-copy { display: contents; }
@@ -218,55 +201,26 @@
       </div>
       <div class="artwork" id="artwork">
         <svg class="paper-world" width="660" height="590" viewBox="0 0 660 590" role="img" aria-labelledby="world-title world-desc">
-          <title id="world-title">风里的纸上小世界</title><desc id="world-desc">层叠的纸雕山丘环抱一条小河，纸船轻轻摇晃。太阳、云朵、雏菊与纸飞机，在微风里慢慢浮动。</desc>
+          <title id="world-title">一封装着小快乐的信</title>
+          <desc id="world-desc">展开的纸信封里，山丘与树木环抱蓝色溪流，纸船轻轻摇晃。橙色风筝随风飘动，两枚棋子停在河岸的方格上。</desc>
           <defs>
-            <filter id="paper-shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="2" dy="8" stdDeviation="8" flood-color="#596144" flood-opacity=".14"/></filter>
-            <filter id="layer-shadow" x="-25%" y="-25%" width="160%" height="165%"><feDropShadow dx="1" dy="4" stdDeviation="4" flood-color="#45563c" flood-opacity=".17"/></filter>
-            <filter id="soft-shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#586044" flood-opacity=".13"/></filter>
-            <clipPath id="world-clip"><circle cx="330" cy="295" r="222"/></clipPath>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e1e8d7"/><stop offset="1" stop-color="#f4edcf"/></linearGradient>
-            <linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4d9cb"/><stop offset="1" stop-color="#e0e8d5"/></linearGradient>
-            <pattern id="paper-specks" width="45" height="40" patternUnits="userSpaceOnUse"><circle cx="3" cy="10" r=".6" fill="#555f42" opacity=".12"/><circle cx="32" cy="27" r=".5" fill="#fffef5" opacity=".55"/><path d="m18 21 2-1m20-14 1 2" stroke="#65704b" stroke-width=".5" opacity=".1"/></pattern>
-            <g id="daisy"><g fill="#fffdf0" stroke="#e2dfc9" stroke-width=".6"><ellipse cy="-10" rx="4.8" ry="9"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(45)"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(90)"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(135)"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(180)"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(225)"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(270)"/><ellipse cy="-10" rx="4.8" ry="9" transform="rotate(315)"/></g><circle r="6.1" fill="#d8b56e"/><circle cx="-1.5" cy="-1.5" r="1.3" fill="#edcf8b"/></g>
+            <!-- The atlas shares one download; each layer retains its original alpha and paper texture. -->
+            <image id="paper-atlas" href="./assets/welcome/paper-world-textured.webp" width="1448" height="1086"/>
+            <clipPath id="paper-scene-clip" clipPathUnits="userSpaceOnUse"><path d="M0 0h1116v430h-41v656H0Z"/></clipPath>
           </defs>
-          <ellipse cx="335" cy="545" rx="196" ry="13" fill="#879773" opacity=".07"/>
-          <circle cx="330" cy="295" r="261" fill="none" stroke="#c7cfb9" stroke-width=".8" stroke-dasharray="2 7"/>
-          <path d="M85 263A252 252 0 0 1 429 60M576 345A252 252 0 0 1 262 539" fill="none" stroke="#d3d8c7" stroke-width=".8"/>
-          <g class="orbit-dot"><circle cx="132" cy="117" r="4" fill="#b2bf9b"/><circle cx="529" cy="478" r="3" fill="#c5a475"/></g>
-          <g class="parallax" style="--depth: -4"><circle cx="330" cy="295" r="239" fill="#f9f7ee" filter="url(#paper-shadow)"/><circle cx="330" cy="295" r="230" fill="#eeefdf" stroke="#e4e6d6" stroke-width=".8"/></g>
-          <g clip-path="url(#world-clip)">
-            <circle cx="330" cy="295" r="222" fill="url(#sky)"/>
-            <g class="parallax" style="--depth: 5">
-              <g class="sun-rays" stroke="#ccb875" stroke-width="1.4" opacity=".55"><path d="M394 129v8m0 102v8M335 188h8m102 0h8M352 146l6 6m72 72 6 6M352 230l6-6m72-72 6-6"/></g>
-              <circle cx="394" cy="188" r="42" fill="#e7c882" filter="url(#soft-shadow)"/><circle cx="394" cy="188" r="35" fill="none" stroke="#f4dfaa" stroke-width=".7" opacity=".6"/>
-              <g class="cloud-a" fill="#faf8ed" filter="url(#soft-shadow)"><path d="M158 187c-5-11 5-20 15-18 1-17 23-24 34-10 11-9 27-3 27 10 15-3 24 6 22 17Z"/></g>
-              <g class="cloud-b" fill="#f8f7e9" filter="url(#soft-shadow)"><path d="M421 253c-2-9 5-16 14-15 3-15 22-19 31-5 12-5 23 2 23 11 13-2 20 5 19 10Z"/></g>
-              <path d="m292 174 7 4 7-5m-33 28 5 3 6-4" fill="none" stroke="#8c9d7c" stroke-width="1.5" stroke-linecap="round"/>
-            </g>
-            <g class="parallax" style="--depth: 8">
-              <path d="M71 333Q142 216 231 278T392 287Q474 234 580 306V541H71Z" fill="#bdcaa3" filter="url(#layer-shadow)"/>
-              <path d="M63 353Q157 288 252 323T417 306Q508 277 600 362V545H63Z" fill="#a0b18b" filter="url(#layer-shadow)"/>
-              <path d="M80 386Q160 317 279 352T451 343Q510 328 583 369V550H80Z" fill="#829d78" filter="url(#layer-shadow)"/>
-              <path d="M323 320c-21 20-45 22-22 39 34 23 113 30 103 59-6 20-60 23-57 50 2 18 43 30 57 70h112c-15-53-40-58-57-81-36-49 11-48 3-78-7-28-135-31-119-59Z" fill="url(#river)"/>
-              <path d="M331 331c-20 16-13 19 21 30m59 39 11 7m-42 41-6 10m52 29 19 17" fill="none" stroke="#f4f4e5" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
-              <path d="M68 404c75-44 142-39 213 8 39 27 43 70 100 128H61Z" fill="#6d8966" filter="url(#layer-shadow)"/>
-              <path d="M438 490c54-74 101-96 166-80v151H353Z" fill="#a9ba8c" filter="url(#layer-shadow)"/>
-              <path d="M93 465c84-29 162 9 219 68H93Z" fill="#b9c39b" filter="url(#layer-shadow)"/>
-              <path d="m128 367 4-8 4 8m88-15 3-7 3 7m228-30 4-8 4 8m37 40 3-8 4 8m-18 93 4-8 4 8m-283-13 4-8 4 8" fill="none" stroke="#e2e6c3" stroke-width="1.2" opacity=".6"/>
-              <g fill="#e9e8bf" opacity=".8"><circle cx="202" cy="384" r="1.8"/><circle cx="216" cy="391" r="1.4"/><circle cx="183" cy="389" r="1.3"/><circle cx="463" cy="333" r="1.5"/><circle cx="471" cy="336" r="1.2"/><circle cx="510" cy="453" r="1.6"/><circle cx="518" cy="443" r="1.3"/></g>
-            </g>
-            <g class="parallax" style="--depth: 12"><g class="boat" filter="url(#soft-shadow)"><path d="m327 362 71 1-19 20-37-3Z" fill="#f8f3dd"/><path d="m327 362 32 6 20 15-37-3Z" fill="#e5ddc0"/><path d="m359 368 4-50 35 45Z" fill="#fffbee"/><path d="m359 368 4-50-23 36Z" fill="#ede5ce"/><path d="m359 368 4-50" stroke="#d7d0b8" stroke-width=".8"/></g></g>
-            <circle cx="330" cy="295" r="222" fill="url(#paper-specks)"/>
+          <g class="parallax" style="--depth: 2">
+            <g transform="translate(35 20) scale(.53)"><use href="#paper-atlas" clip-path="url(#paper-scene-clip)"/></g>
           </g>
-          <circle cx="330" cy="295" r="222" fill="none" stroke="#b8c2a2" stroke-opacity=".28" stroke-width="1"/>
-          <g class="parallax" style="--depth: 15"><g class="flower-sway" filter="url(#soft-shadow)"><path d="M170 465c0-39-12-57-4-93m2 67c-24-2-32-15-33-27 19-1 33 12 33 27m0-19c20-4 29-17 26-29-18 3-27 13-26 29" fill="#71895d" stroke="#667e54" stroke-width="1.5" stroke-linejoin="round"/><use href="#daisy" transform="translate(167 371) rotate(-9) scale(1.05)"/><path d="M171 465c-4-27 20-31 26-50" fill="none" stroke="#71895d" stroke-width="1.7"/><use href="#daisy" transform="translate(198 413) rotate(16) scale(.66)"/></g></g>
-          <g class="parallax" style="--depth: 18"><g class="flower-sway-right" filter="url(#soft-shadow)"><path d="M480 484c4-26 16-49 13-76m-6 45c-19-8-24-22-20-33 16 4 22 16 20 33m-5 15c21-1 33-12 35-24-18-2-31 10-35 24" fill="#798f61" stroke="#728758" stroke-width="1.5"/><use href="#daisy" transform="translate(493 406) rotate(12) scale(.9)"/></g></g>
-          <g class="parallax" style="--depth: 20"><g class="float-plane" filter="url(#soft-shadow)"><path d="m495 112 105-39-41 83-17-29Z" fill="#fbf8e9" stroke="#d7dac7" stroke-width=".7" stroke-linejoin="round"/><path d="m542 127 58-54-48 64 7 19Z" fill="#d8dfc6"/><path d="m552 137 7 19-17-29 58-54Z" fill="#e9ecd9"/><path d="m495 112 47 15 58-54Z" fill="#fffcef"/></g><path class="wind-line" d="M526 173c-7 36 18 58 45 48s28-45 6-43c-25 2-21 52 16 72" fill="none" stroke="#b0bca0" stroke-width="1" opacity=".8"/></g>
-          <g class="parallax" style="--depth: 14"><g class="float-star" filter="url(#soft-shadow)"><path d="m105 137 8 20 22 8-22 9-8 21-9-21-21-9 21-8Z" fill="#e1c58c"/><path d="m105 137 0 29 30-1-22 9-8 21v-29l-30-1 21-8Z" fill="#d0b57c" opacity=".6"/></g></g>
-          <g class="parallax" style="--depth: 22"><g class="float-leaf" filter="url(#soft-shadow)"><path d="M72 389c-13-28 1-52 30-61 6 25-2 51-30 61Z" fill="#a1b187"/><path d="m72 389 23-49m-16 34-3-15m9 3 12-5" fill="none" stroke="#e1e6ce" stroke-width="1"/></g></g>
-          <g class="float-slow"><path d="M552 365c7-15 17-17 23-12-3 14-10 20-23 12Z" fill="#c9cda7"/><path d="m551 369 18-12" fill="none" stroke="#8f9e77" stroke-width="1"/></g>
-          <g fill="none" stroke="#aeb996" stroke-width="1.2" stroke-linecap="round"><path class="spark" d="M173 79v11m-5.5-5.5h11"/><path class="spark spark-late" d="M591 310v10m-5-5h10"/><path class="spark" d="M101 454v9m-4.5-4.5h9"/></g>
-          <g fill="#b4bd9c"><circle class="spark" cx="466" cy="65" r="2.5"/><circle class="spark spark-late" cx="66" cy="266" r="2"/><circle class="spark" cx="555" cy="476" r="2.5"/></g>
+          <g fill="none" stroke="#f5eed6" stroke-linecap="round">
+            <path class="river-ripple" d="M219 415c-29 9-9 22 35 25 45 3 76-5 60-15" stroke-width="1.1"/>
+            <path class="river-ripple river-ripple-late" d="M208 424c-15 13 38 26 84 21" stroke-width=".8"/>
+          </g>
+          <g class="parallax" style="--depth: 4">
+            <g class="boat"><svg x="208" y="350" width="125" height="90" viewBox="1118 120 330 240" overflow="hidden"><use href="#paper-atlas"/></svg></g>
+          </g>
+          <g class="parallax" style="--depth: 5">
+            <g class="kite"><svg x="330" y="110" width="145" height="236" viewBox="1080 400 368 600" overflow="hidden"><use href="#paper-atlas"/></svg></g>
+          </g>
         </svg>
       </div>
     </main>
@@ -284,14 +238,14 @@
       const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
       const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ } } };
       const translations = {
-        'zh-CN': { name: '简体中文', contact: '联系我们', title: '噗通是快乐落进心里的声音', description: '噗通是快乐落进心里的声音。翻开 Boopland 这个装着小游戏与小快乐的纸上世界。', chooseLanguage: '用熟悉的语言，遇见小美好', languageLabel: '选择语言，当前为', heading1: '噗通', heading2: '是快乐落进心里的声音', enter: '进入', pause: '让风歇一会', resume: '让微风继续', reduced: '已跟随系统减少动态', home: 'Boopland 首页', artTitle: '风里的纸上小世界', artDescription: '层叠的纸雕山丘环抱一条小河，纸船轻轻摇晃。太阳、云朵、雏菊与纸飞机，在微风里慢慢浮动。', changed: '语言已切换为简体中文' },
-        en: { name: 'English', contact: 'Contact us', title: 'A little room for wonder', description: 'A paper world of little games and simple joys. Take a breath, follow your curiosity, and step into Boopland.', chooseLanguage: 'A little joy, in your language', languageLabel: 'Choose language. Current language:', heading1: 'A moment for', heading2: 'little wonders.', enter: 'Enter', pause: 'Pause the breeze', resume: 'Let the breeze in', reduced: 'Reduced motion · system setting', home: 'Boopland home', artTitle: 'A little paper world in the breeze', artDescription: 'Layered paper hills surround a winding river and a rocking paper boat. Clouds, daisies, and a paper plane drift softly in the breeze.', changed: 'Language changed to English' },
-        ja: { name: '日本語', contact: 'お問い合わせ', title: '小さな幸せに、ひとやすみ', description: '小さなゲームと喜びがつまった紙の世界。Booplandで、ひとやすみ。', chooseLanguage: 'いつもの言葉で、小さな幸せを', languageLabel: '言語を選択。現在：', heading1: 'ひとときを、', heading2: '小さな幸せに。', enter: '入る', pause: '風をひとやすみ', resume: 'もう一度、そよ風を', reduced: 'システム設定で動きを抑制中', home: 'Boopland ホーム', artTitle: 'そよ風の中の紙の世界', artDescription: '重なる紙の丘と曲がりくねった川。紙の舟、雲、ひなぎく、紙飛行機がそよ風に揺れています。', changed: '日本語に切り替えました' },
-        ko: { name: '한국어', contact: '문의하기', title: '작은 행복에 머무는 순간', description: '작은 게임과 소소한 기쁨이 담긴 종이 세상. Boopland에서 잠시 쉬어 가세요.', chooseLanguage: '익숙한 언어로 만나는 작은 기쁨', languageLabel: '언어 선택. 현재 언어:', heading1: '잠깐의 여유,', heading2: '작은 행복으로.', enter: '들어가기', pause: '바람 잠시 멈추기', resume: '다시 산들바람', reduced: '시스템 설정에 따라 동작 줄임', home: 'Boopland 홈', artTitle: '바람 속 작은 종이 세상', artDescription: '겹겹의 종이 언덕 사이로 흐르는 강과 흔들리는 종이배. 구름, 데이지, 종이비행기가 바람에 부드럽게 움직입니다.', changed: '한국어로 변경했어요' },
-        fr: { name: 'Français', contact: 'Nous contacter', title: 'Un instant pour les petits bonheurs', description: 'Un monde de papier, de petits jeux et de joies simples. Prenez le temps de découvrir Boopland.', chooseLanguage: 'Les petits bonheurs dans votre langue', languageLabel: 'Choisir la langue. Langue actuelle :', heading1: 'Un instant de', heading2: 'douceur.', enter: 'Entrer', pause: 'Suspendre la brise', resume: 'Retrouver la brise', reduced: 'Animations réduites · système', home: 'Accueil Boopland', artTitle: 'Un petit monde de papier dans la brise', artDescription: 'Des collines de papier entourent une rivière et un petit bateau. Nuages, marguerites et avion de papier dansent dans la brise.', changed: 'La langue est maintenant le français' },
-        de: { name: 'Deutsch', contact: 'Kontakt', title: 'Ein Moment für kleine Wunder', description: 'Eine Papierwelt voller kleiner Spiele und stiller Freuden. Entdecke Boopland in deinem Tempo.', chooseLanguage: 'Kleine Freuden in deiner Sprache', languageLabel: 'Sprache auswählen. Aktuelle Sprache:', heading1: 'Zeit für', heading2: 'kleine Wunder.', enter: 'Eintreten', pause: 'Wind anhalten', resume: 'Wind wehen lassen', reduced: 'Weniger Bewegung · System', home: 'Boopland Startseite', artTitle: 'Eine kleine Papierwelt im Wind', artDescription: 'Geschichtete Papierhügel umgeben einen Fluss mit einem schaukelnden Papierboot. Wolken, Blumen und ein Papierflieger bewegen sich sanft im Wind.', changed: 'Sprache auf Deutsch geändert' },
-        es: { name: 'Español', contact: 'Contacto', title: 'Un momento para las pequeñas alegrías', description: 'Un mundo de papel, pequeños juegos y alegrías sencillas. Respira y descubre Boopland.', chooseLanguage: 'Pequeñas alegrías en tu idioma', languageLabel: 'Elegir idioma. Idioma actual:', heading1: 'Un momento', heading2: 'para sonreír.', enter: 'Entrar', pause: 'Pausar la brisa', resume: 'Dejar pasar la brisa', reduced: 'Movimiento reducido · sistema', home: 'Inicio de Boopland', artTitle: 'Un pequeño mundo de papel en la brisa', artDescription: 'Colinas de papel rodean un río y un barquito que se mece suavemente. Nubes, margaritas y un avión de papel flotan en la brisa.', changed: 'Idioma cambiado a español' },
-        'pt-BR': { name: 'Português', contact: 'Fale conosco', title: 'Um instante para pequenas alegrias', description: 'Um mundo de papel, pequenos jogos e alegrias simples. Respire e descubra Boopland.', chooseLanguage: 'Pequenas alegrias no seu idioma', languageLabel: 'Escolher idioma. Idioma atual:', heading1: 'Um instante', heading2: 'de leveza.', enter: 'Entrar', pause: 'Pausar a brisa', resume: 'Deixar a brisa entrar', reduced: 'Movimento reduzido · sistema', home: 'Página inicial do Boopland', artTitle: 'Um pequeno mundo de papel ao vento', artDescription: 'Colinas de papel cercam um rio e um barquinho que balança suavemente. Nuvens, margaridas e um avião de papel flutuam na brisa.', changed: 'Idioma alterado para português' }
+        'zh-CN': { name: '简体中文', contact: '联系我们', title: '噗通是快乐落进心里的声音', description: '噗通是快乐落进心里的声音。翻开 Boopland 这个装着小游戏与小快乐的纸上世界。', chooseLanguage: '用熟悉的语言，遇见小美好', languageLabel: '选择语言，当前为', heading1: '噗通', heading2: '是快乐落进心里的声音', enter: '进入', pause: '让风歇一会', resume: '让微风继续', reduced: '已跟随系统减少动态', home: 'Boopland 首页', artTitle: '一封装着小快乐的信', artDescription: '展开的纸信封里，山丘与树木环抱蓝色溪流，纸船轻轻摇晃。橙色风筝随风飘动，两枚棋子停在河岸的方格上。', changed: '语言已切换为简体中文' },
+        en: { name: 'English', contact: 'Contact us', title: 'A little room for wonder', description: 'A paper world of little games and simple joys. Take a breath, follow your curiosity, and step into Boopland.', chooseLanguage: 'A little joy, in your language', languageLabel: 'Choose language. Current language:', heading1: 'A moment for', heading2: 'little wonders.', enter: 'Enter', pause: 'Pause the breeze', resume: 'Let the breeze in', reduced: 'Reduced motion · system setting', home: 'Boopland home', artTitle: 'A letter full of little joys', artDescription: 'An open paper envelope holds hills, trees, and a blue stream with a gently rocking paper boat. An orange kite drifts above two playing pieces on the riverbank.', changed: 'Language changed to English' },
+        ja: { name: '日本語', contact: 'お問い合わせ', title: '小さな幸せに、ひとやすみ', description: '小さなゲームと喜びがつまった紙の世界。Booplandで、ひとやすみ。', chooseLanguage: 'いつもの言葉で、小さな幸せを', languageLabel: '言語を選択。現在：', heading1: 'ひとときを、', heading2: '小さな幸せに。', enter: '入る', pause: '風をひとやすみ', resume: 'もう一度、そよ風を', reduced: 'システム設定で動きを抑制中', home: 'Boopland ホーム', artTitle: '小さな幸せを詰めた手紙', artDescription: '開いた紙の封筒の中に、丘と木々、青い小川と揺れる紙の舟。オレンジ色の凧が風に揺れ、川岸のマス目には二つの駒が並んでいます。', changed: '日本語に切り替えました' },
+        ko: { name: '한국어', contact: '문의하기', title: '작은 행복에 머무는 순간', description: '작은 게임과 소소한 기쁨이 담긴 종이 세상. Boopland에서 잠시 쉬어 가세요.', chooseLanguage: '익숙한 언어로 만나는 작은 기쁨', languageLabel: '언어 선택. 현재 언어:', heading1: '잠깐의 여유,', heading2: '작은 행복으로.', enter: '들어가기', pause: '바람 잠시 멈추기', resume: '다시 산들바람', reduced: '시스템 설정에 따라 동작 줄임', home: 'Boopland 홈', artTitle: '작은 행복을 담은 편지', artDescription: '펼쳐진 종이 봉투 안에서 언덕과 나무가 푸른 시냇물을 감싸고 종이배가 살랑입니다. 주황색 연이 바람에 흔들리고 강가의 칸 위에 말 두 개가 놓여 있습니다.', changed: '한국어로 변경했어요' },
+        fr: { name: 'Français', contact: 'Nous contacter', title: 'Un instant pour les petits bonheurs', description: 'Un monde de papier, de petits jeux et de joies simples. Prenez le temps de découvrir Boopland.', chooseLanguage: 'Les petits bonheurs dans votre langue', languageLabel: 'Choisir la langue. Langue actuelle :', heading1: 'Un instant de', heading2: 'douceur.', enter: 'Entrer', pause: 'Suspendre la brise', resume: 'Retrouver la brise', reduced: 'Animations réduites · système', home: 'Accueil Boopland', artTitle: 'Une lettre pleine de petits bonheurs', artDescription: 'Une enveloppe ouverte abrite des collines, des arbres et un ruisseau bleu où se balance un bateau en papier. Un cerf-volant orange flotte au-dessus de deux pions sur la rive.', changed: 'La langue est maintenant le français' },
+        de: { name: 'Deutsch', contact: 'Kontakt', title: 'Ein Moment für kleine Wunder', description: 'Eine Papierwelt voller kleiner Spiele und stiller Freuden. Entdecke Boopland in deinem Tempo.', chooseLanguage: 'Kleine Freuden in deiner Sprache', languageLabel: 'Sprache auswählen. Aktuelle Sprache:', heading1: 'Zeit für', heading2: 'kleine Wunder.', enter: 'Eintreten', pause: 'Wind anhalten', resume: 'Wind wehen lassen', reduced: 'Weniger Bewegung · System', home: 'Boopland Startseite', artTitle: 'Ein Brief voller kleiner Freuden', artDescription: 'Ein offener Papierumschlag birgt Hügel, Bäume und einen blauen Bach mit einem sanft schaukelnden Papierboot. Ein orangefarbener Drachen schwebt über zwei Spielfiguren am Ufer.', changed: 'Sprache auf Deutsch geändert' },
+        es: { name: 'Español', contact: 'Contacto', title: 'Un momento para las pequeñas alegrías', description: 'Un mundo de papel, pequeños juegos y alegrías sencillas. Respira y descubre Boopland.', chooseLanguage: 'Pequeñas alegrías en tu idioma', languageLabel: 'Elegir idioma. Idioma actual:', heading1: 'Un momento', heading2: 'para sonreír.', enter: 'Entrar', pause: 'Pausar la brisa', resume: 'Dejar pasar la brisa', reduced: 'Movimiento reducido · sistema', home: 'Inicio de Boopland', artTitle: 'Una carta llena de pequeñas alegrías', artDescription: 'Un sobre de papel abierto guarda colinas, árboles y un arroyo azul donde se mece un barquito de papel. Una cometa naranja flota sobre dos fichas en la orilla.', changed: 'Idioma cambiado a español' },
+        'pt-BR': { name: 'Português', contact: 'Fale conosco', title: 'Um instante para pequenas alegrias', description: 'Um mundo de papel, pequenos jogos e alegrias simples. Respire e descubra Boopland.', chooseLanguage: 'Pequenas alegrias no seu idioma', languageLabel: 'Escolher idioma. Idioma atual:', heading1: 'Um instante', heading2: 'de leveza.', enter: 'Entrar', pause: 'Pausar a brisa', resume: 'Deixar a brisa entrar', reduced: 'Movimento reduzido · sistema', home: 'Página inicial do Boopland', artTitle: 'Uma carta cheia de pequenas alegrias', artDescription: 'Um envelope de papel aberto abriga colinas, árvores e um riacho azul com um barquinho de papel que balança suavemente. Uma pipa laranja flutua sobre duas peças de jogo na margem.', changed: 'Idioma alterado para português' }
       };
       const i18n = window.BooplandI18n;
       i18n.register('welcome', translations);

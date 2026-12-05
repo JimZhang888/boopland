@@ -334,20 +334,20 @@ window.GAME_LIST = [
   },
   {
     title: "发条小镇",
-    description: "陪小机器人走过六章手绘冒险：点亮钟楼、唤醒温室、平衡吊桥，让星邮列车重新出发。",
+    description: "六章手绘冒险，十八份机关委托。连接管网、调配水量、交换砝码，挑战更少步数，让小镇重新运转。",
     path: "./games/clockwork-town/index.html",
-    compositeScore: 86.3,
+    compositeScore: 90.0,
     category: "解谜",
     color: "#e4e7d7",
     cover: "./games/clockwork-town/cover.svg",
     locales: {
-      en: { title: "Clockwork Town", description: "Six hand-drawn chapters with a little robot. Light the tower, revive a greenhouse, balance a bridge and restart the mail train." },
-      ja: { title: "ぜんまいの街", description: "小さなロボットと六章の手描き冒険へ。塔を照らし、温室を育て、橋を直し、星便を出発させよう。" },
-      ko: { title: "태엽 마을", description: "작은 로봇과 손그림 모험 여섯 장을 떠나요. 탑과 온실을 깨우고 다리를 고쳐 우편차를 출발시켜요." },
-      fr: { title: "La ville mécanique", description: "Six chapitres dessinés avec un petit robot. Rallumez la tour, réveillez la serre, équilibrez le pont et relancez le courrier." },
-      de: { title: "Uhrwerkstädtchen", description: "Sechs gezeichnete Kapitel mit einem kleinen Roboter. Erhelle den Turm, belebe das Gewächshaus, repariere die Brücke und starte die Postbahn." },
-      es: { title: "Pueblo de cuerda", description: "Seis capítulos dibujados con un pequeño robot. Ilumina la torre, revive el invernadero, equilibra el puente y reactiva el tren postal." },
-      'pt-BR': { title: "Vila de corda", description: "Seis capítulos desenhados com um pequeno robô. Ilumine a torre, reviva a estufa, equilibre a ponte e reative o trem postal." }
+      en: { title: "Clockwork Town", description: "Six hand-drawn chapters and 18 repair commissions. Connect pipes, share water and swap weights. Keep the town running in fewer moves." },
+      ja: { title: "ぜんまいの街", description: "六章の手描き冒険と18件の修理依頼。配管をつなぎ、水を分け、重りを交換。少ない手数で街を動かそう。" },
+      ko: { title: "태엽 마을", description: "손그림 모험 여섯 장과 수리 의뢰 18개. 배관을 잇고 물과 추를 옮겨 더 적은 수로 마을을 움직여요." },
+      fr: { title: "La ville mécanique", description: "Six chapitres dessinés et 18 réparations. Reliez les tuyaux, répartissez l’eau et échangez les poids en moins de coups." },
+      de: { title: "Uhrwerkstädtchen", description: "Sechs gezeichnete Kapitel und 18 Reparaturen. Verbinde Rohre, verteile Wasser und tausche Gewichte mit möglichst wenigen Zügen." },
+      es: { title: "Pueblo de cuerda", description: "Seis capítulos dibujados y 18 reparaciones. Conecta tuberías, reparte agua e intercambia pesas en menos pasos." },
+      'pt-BR': { title: "Vila de corda", description: "Seis capítulos desenhados e 18 consertos. Ligue canos, distribua água e troque pesos com menos passos." }
     }
   },
   {

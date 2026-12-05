@@ -8,7 +8,13 @@
   const canVisit = (s,room) => rooms.includes(room) && (rooms.indexOf(room) === 0 || !!s.flags[milestones[rooms.indexOf(room)-1]]);
   const balanceValue = weights => ({left:weights[0]*3+weights[1],right:weights[2]+weights[3]*2});
   const initialPipes = [5, 3, 12, 12, 6, 10, 9, 5, 5];
-  const fresh = () => ({ version: 1, room: 'yard', items: [], selected: null, tall: false, flags: {}, dials: [0, 0, 0], pipes: [...initialPipes], mirrors: [1, 1, 0], water: [0,3,6], weights: [4,3,2,1], weightChoice: null, signals: [], hints: {}, history: [] });
+  const fresh = () => ({ version: 1, room: 'yard', items: [], selected: null, tall: false, flags: {}, dials: [0, 0, 0], pipes: [...initialPipes], mirrors: [1, 1, 0], water: [0,3,6], weights: [4,3,2,1], weightChoice: null, signals: [], hints: {}, undo: {}, history: [] });
+  const puzzles = {
+    lock:['dials','yard','fitted','gate',[0,0,0]], pipes:['pipes','workshop','oiled','power',initialPipes],
+    mirrors:['mirrors','tower','lensFitted','won',[1,1,0]], water:['water','greenhouse','pumpFitted','watered',[0,3,6]],
+    balance:['weights','bridge','cabinetOpen','balanced',[4,3,2,1]], signal:['signals','station','springFitted','routeReady',[]]
+  };
+  const activePuzzle=(s,id)=>puzzles[id]&&s.room===puzzles[id][1]&&s.flags[puzzles[id][2]]&&!s.flags[puzzles[id][3]];
   const rotate = mask => ((mask << 1) & 15) | (mask >> 3);
   function connected(pipes) {
     if (!(pipes[0] & 8) || !(pipes[8] & 2)) return false;
@@ -25,6 +31,21 @@
       }
     }
     return seen.has(8);
+  }
+  function pipeTrace(pipes) {
+    const reached=[],leaks=[];
+    if(!(pipes[0]&8))return {reached,leaks:[0]};
+    const queue=[0],seen=new Set(queue);
+    for(let q=0;q<queue.length;q++) {
+      const cell=queue[q];reached.push(cell);
+      for(const [bit,delta,opposite] of [[1,-3,4],[2,1,8],[4,3,1],[8,-1,2]]) {
+        if(!(pipes[cell]&bit)||cell===0&&bit===8||cell===8&&bit===2)continue;
+        const next=cell+delta;
+        if(next<0||next>8||bit===2&&cell%3===2||bit===8&&cell%3===0||!(pipes[next]&opposite)){if(!leaks.includes(cell))leaks.push(cell);}
+        else if(!seen.has(next)){seen.add(next);queue.push(next);}
+      }
+    }
+    return {reached,leaks};
   }
   // Light starts eastward. 0 = /, 1 = \\. Every mirror must send it onward.
   function lightPath(mirrors) {
@@ -67,6 +88,7 @@
     const take = id => { s.items.push(id); set(id); changed = true; sound = 'pick'; };
     const consume = id => { s.items = s.items.filter(item => item !== id); s.selected = null; changed = true; };
     const needs = id => s.selected === id && s.items.includes(id);
+    const remember = id => { (s.undo[id] ||= []).push(s[puzzles[id][0]].slice()); };
     const result = () => {
       if (record && changed) s.history.push({ ...action });
       return { changed, message, modal, sound };
@@ -90,39 +112,48 @@
     } else if (action.type === 'hint') {
       const key = stage(s); s.hints[key] = Math.min(2, (s.hints[key] || 0) + 1); changed = true; modal = 'hint';
     } else if (action.type === 'dial' && s.room === 'yard' && s.flags.fitted && !s.flags.gate && Number.isInteger(action.index) && action.index >= 0 && action.index < 3) {
+      remember('lock');
       s.dials[action.index] = (s.dials[action.index] + 1) % 5; changed = true;
       if (s.dials.join('') === '241') { set('gate'); message = 'gateOpened'; sound = 'success'; modal = 'solved'; }
     } else if (action.type === 'pipe' && s.room === 'workshop' && s.flags.oiled && !s.flags.power && Number.isInteger(action.index) && action.index >= 0 && action.index < 9) {
+      remember('pipes');
       s.pipes[action.index] = rotate(s.pipes[action.index]); changed = true;
       if (connected(s.pipes)) { set('power'); message = 'powerOn'; sound = 'success'; modal = 'solved'; }
     } else if (action.type === 'mirror' && s.room === 'tower' && s.flags.lensFitted && !s.flags.won && Number.isInteger(action.index) && action.index >= 0 && action.index < 3) {
+      remember('mirrors');
       s.mirrors[action.index] = 1 - s.mirrors[action.index]; changed = true;
       if (lightPath(s.mirrors).solved) { set('won'); message = 'lightContinues'; sound = 'success'; modal = 'lightDone'; }
     } else if (action.type === 'transfer' && s.room === 'greenhouse' && s.flags.pumpFitted && !s.flags.watered && Number.isInteger(action.index) && action.index >= 0 && action.index < 3) {
       const from=action.index,to=(from+1)%3;
       if (!s.water[from] || s.water[to] === 6) message = 'flowBlocked';
       else {
+        remember('water');
         s.water[from]--; s.water[to]++; changed=true; message='waterPrompt';
         if (s.water.every((value,index)=>value===waterTarget[index])) { set('watered'); message='gardenAwake'; sound='success'; modal='waterDone'; }
       }
     } else if (action.type === 'weight' && s.room === 'bridge' && s.flags.cabinetOpen && !s.flags.balanced && Number.isInteger(action.index) && action.index >= 0 && action.index < 4) {
       if (s.weightChoice === null) s.weightChoice=action.index;
       else {
+        if(s.weightChoice!==action.index)remember('balance');
         const first=s.weightChoice; [s.weights[first],s.weights[action.index]]=[s.weights[action.index],s.weights[first]]; s.weightChoice=null;
         const torque=balanceValue(s.weights);
         if (torque.left===torque.right) { set('balanced'); message='bridgeBalanced'; sound='success'; modal='balanceDone'; }
       }
       changed=true;
     } else if (action.type === 'stamp' && s.room === 'station' && s.flags.springFitted && !s.flags.routeReady && Number.isInteger(action.index) && action.index >= 0 && action.index < 4) {
+      remember('signal');
       s.signals.push(action.index); changed=true; message='signalPrompt';
       if (s.signals.length===signalCode.length) {
         if (s.signals.every((value,index)=>value===signalCode[index])) { set('routeReady'); message='routeSet'; sound='success'; modal='routeDone'; }
         else { s.signals=[]; message='signalWrong'; }
       }
-    } else if (action.type === 'resetPuzzle') {
-      if (action.id==='water' && s.room==='greenhouse' && s.flags.pumpFitted && !s.flags.watered) { s.water=[0,3,6]; changed=true; message='waterPrompt'; }
-      if (action.id==='balance' && s.room==='bridge' && s.flags.cabinetOpen && !s.flags.balanced) { s.weights=[4,3,2,1]; s.weightChoice=null; changed=true; message='balancePrompt'; }
-      if (action.id==='signal' && s.room==='station' && s.flags.springFitted && !s.flags.routeReady) { s.signals=[]; changed=true; message='signalPrompt'; }
+    } else if (action.type === 'undoPuzzle' && activePuzzle(s,action.id)) {
+      const prior=s.undo[action.id]?.pop();
+      if(prior){s[puzzles[action.id][0]]=prior;s.weightChoice=null;changed=true;message='undoDone';}
+    } else if (action.type === 'resetPuzzle' && activePuzzle(s,action.id)) {
+      const [field,,,,initial]=puzzles[action.id];
+      if(s[field].join(',')!==initial.join(',')){remember(action.id);s[field]=initial.slice();changed=true;message='puzzleResetDone';}
+      if(s.weightChoice!==null){s.weightChoice=null;changed=true;}
     } else if (action.type === 'interact' && objects[s.room].includes(action.id)) {
       switch (action.id) {
         case 'cord': case 'magnet': case 'arm': case 'grip':
@@ -236,7 +267,7 @@
       if (data?.version !== 1 || !Array.isArray(data.actions) || data.actions.length > 12000) return s;
       for (const action of data.actions) {
         // Replaying through the rules prevents impossible inventory or locked-room saves.
-        if (action && ['select', 'clear', 'posture', 'go', 'hint', 'dial', 'pipe', 'mirror', 'interact', 'transfer', 'weight', 'stamp', 'resetPuzzle'].includes(action.type)) {
+        if (action && ['select', 'clear', 'posture', 'go', 'hint', 'dial', 'pipe', 'mirror', 'interact', 'transfer', 'weight', 'stamp', 'resetPuzzle', 'undoPuzzle'].includes(action.type)) {
           const clean = { type: action.type };
           if (typeof action.id === 'string') clean.id = action.id;
           if (typeof action.room === 'string') clean.room = action.room;
@@ -248,7 +279,7 @@
     if (s.selected) apply(s, { type: 'clear' });
     return s;
   }
-  const api = { rooms, milestones, canVisit, waterTarget, signalCode, balanceValue, fresh, apply, stage, progress, rotate, connected, lightPath, serialize, restore };
+  const api = { rooms, milestones, canVisit, waterTarget, signalCode, balanceValue, fresh, apply, stage, progress, rotate, connected, pipeTrace, lightPath, serialize, restore };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.ClockworkTown = api;
 })(typeof window !== 'undefined' ? window : globalThis);

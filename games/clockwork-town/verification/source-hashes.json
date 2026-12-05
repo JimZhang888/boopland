@@ -1,0 +1,22 @@
+{
+  "baseCommit": "7a87067ba6d2",
+  "date": "2026-12-05",
+  "files": {
+    "gamelist.js": "9aeeaf461ca86902c3a8fdbcc9b25131107315b57c50030e3d70ae9095368240",
+    "games/clockwork-town/art.js": "16ec4f200287b956b3c0c724303f1fdcb69066aff84244d1f3c6e6d3b96ac1b8",
+    "games/clockwork-town/browser.test.cjs": "da4da37d118cd4d60f64fb7744bdd7af41accb35c9b004ebd6e1d888291582db",
+    "games/clockwork-town/chapters-i18n.js": "be7bf16cf7a0121bdb6d1049bb5e8cf0c7d044071053b3c42971fa238ffb7065",
+    "games/clockwork-town/engine.js": "48660d4efc2548ed763ecf82a65ee3d4c7c7a1e3c8c202940012af324206d091",
+    "games/clockwork-town/engine.test.cjs": "cbd89020e53c1231bf331da9d728d7fc0398f0bd18d40f0df6125336f1e7d78e",
+    "games/clockwork-town/game.js": "c4ed75d638ffc000081eb3a5a64a5d6b740e5994a6d912261e989ddbcaa294ab",
+    "games/clockwork-town/index.html": "f9d88f4508d13a044bc8bcc939866adc0543d498388ed10c9c7cdf967d6638a0",
+    "games/clockwork-town/repairs-i18n.js": "cf6a15d5511f37f21f4199381fdef44d85850bf3e0d092373beead39d517c308",
+    "games/clockwork-town/repairs-ui.js": "56cd2e6eb22e811f95d26fd5399e6741f1c2e71d0b61de44862d82809054f291",
+    "games/clockwork-town/repairs.css": "0e3e066f75e74354e1915f8565961a7c5e4b3c8b2b51601cd29150b70c70bf12",
+    "games/clockwork-town/repairs.js": "9c98e9bc208738a19f2a2d3258f7284261ab68ff55e16e5be07e1985762a8cfd",
+    "games/clockwork-town/repairs.test.cjs": "4b3c759714d1842894b9d4d4d4597af6f7bba5667c9d2c9847b55ff4fee64c41",
+    "games/clockwork-town/style.css": "9818ecc5c78d6f44e06646e05fe13f45f2aa3c191ba50dccbb9e6b142bf1b5d9",
+    "games/clockwork-town/translations.js": "ab2d39d045481d9b57b08b0e401e9a97729e3efac186422ea4dce2de4a6cae72",
+    "games.html": "8e48b3376e57f6217d9200fc9a03d9842e3a95eb86d95cea5cd09bfdf010dfd2"
+  }
+}

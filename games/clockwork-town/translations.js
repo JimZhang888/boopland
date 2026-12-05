@@ -167,7 +167,8 @@
     h_done2: '所有机关都修好了。谢谢你，耐心的小小修理师。|Every mechanism is repaired. Thank you, patient little tinkerer.|すべて直った。ありがとう、小さな修理屋さん。|모든 장치를 고쳤어요. 고마워요, 작은 수리공.|Tout est réparé. Merci, petit artisan patient.|Alles ist repariert. Danke, geduldiger kleiner Tüftler.|Todo está reparado. Gracias, pequeño artesano paciente.|Tudo consertado. Obrigado, pequeno artesão paciente.'
   };
   const chapters = typeof module === 'object' && module.exports ? require('./chapters-i18n.js') : root.ClockworkChapterRows;
-  Object.assign(rows, extra, chapters);
+  const repairs = typeof module === 'object' && module.exports ? require('./repairs-i18n.js') : root.ClockworkRepairRows;
+  Object.assign(rows, extra, chapters, repairs);
   const messages = Object.fromEntries(languages.map((lang, index) => [lang, Object.fromEntries(Object.entries(rows).map(([key, row]) => [key, row.split('|')[index]]))]));
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else { root.ClockworkTranslations = messages; root.BooplandI18n.register('clockwork', messages); }

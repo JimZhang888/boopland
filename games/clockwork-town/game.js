@@ -14,6 +14,7 @@
   try { state = E.restore(localStorage.getItem(storageKey)); } catch { saved = false; }
   statusKey = state.flags.finished ? 'journeyDone' : state.room==='tower'&&state.flags.won ? 'lightContinues' : rooms.indexOf(state.room)>=3 ? continuationGoals[E.stage(state)] : 'arrive_' + state.room;
   robotX = roomStarts[state.room];
+  const repairs = window.mountClockworkRepairs(()=>state.flags);
 
   function save() {
     try { localStorage.setItem(storageKey, E.serialize(state)); saved = true; }
@@ -125,7 +126,7 @@
   const paragraph = key => `<p class="dialog-copy">${esc(t(key))}</p>`;
   const actionButton = (id,key,primary=true) => `<button type="button" data-dialog-action="${id}" class="${primary?'primary':'secondary'}">${esc(t(key))}</button>`;
   const continueButton = () => `<div class="dialog-actions">${actionButton('close','continue')}</div>`;
-  const puzzleReset = id => `<div class="dialog-actions">${actionButton('reset-'+id,'resetPuzzle',false)}${actionButton('close','close')}</div>`;
+  const puzzleReset = id => `<div class="dialog-actions puzzle-tools"><button type="button" class="secondary" data-dialog-action="undo-${id}" ${state.undo[id]?.length?'':'disabled'}>${esc(t('undo'))}</button>${actionButton('reset-'+id,'resetPuzzle',false)}${actionButton('close','close')}</div>`;
   const symbolNames = ['symbolLeaf','symbolBell','symbolStar','symbolMoon'];
   const symbolClue = () => `<div class="symbol-clue">${E.signalCode.map((value,index)=>`<span>${A.symbol(value)}<small>${index+1} · ${esc(t(symbolNames[value]))}</small></span>`).join('')}</div>`;
   function pipeSvg(mask) {
@@ -191,7 +192,15 @@
     if (modal === 'notebook') html = `<div class="notebook-modal"><div class="objective"><span class="small-label">${esc(t('currentGoal'))}</span><p>${esc(objective())}</p></div>${chapterMap()}${state.flags.timetable?symbolClue():''}${state.flags.clue?'<div class="clue-art"><span>Ⅱ</span><span>Ⅳ</span><span>Ⅰ</span></div>':''}<div class="dialog-actions">${actionButton('hint','hint')}</div></div>`;
     if (modal === 'gateDone' || modal === 'powerDone') html = `<div class="hint-illustration">${A.icon('gear')}</div>`+paragraph(modal==='gateDone'?'gateOpened':'powerOn')+continueButton();
     if (modal === 'win') html = `<svg class="win-art" viewBox="0 0 1000 620" aria-hidden="true">${A.scene({...state,room:'station'},570).replaceAll('id="','id="win-').replaceAll('url(#','url(#win-')}</svg>`+paragraph('journeyWinCopy')+`<div class="dialog-actions">${actionButton('close','continue',false)}${actionButton('reset','replay')}</div>`;
+    if(modal==='pipes')html+=`<p class="puzzle-tip">${esc(t('pipeFlow'))}</p>`;
+    if(['lock','pipes','mirrors'].includes(modal))html+=puzzleReset(modal);
+    if(modal==='signal')html=html.replace('<div class="dialog-actions">',`<div class="dialog-actions puzzle-tools"><button type="button" class="secondary" data-dialog-action="undo-signal" ${state.undo.signal?.length?'':'disabled'}>${esc(t('undo'))}</button>`);
+    if(modal==='win')html=html.replace(actionButton('reset','replay'),actionButton('repairs','repairs'));
     content.innerHTML = html;
+    if(modal==='pipes'){
+      const flow=E.pipeTrace(state.pipes);
+      content.querySelectorAll('[data-puzzle="pipe"]').forEach((button,i)=>{button.classList.toggle('flow-reached',flow.reached.includes(i));button.classList.toggle('flow-leak',flow.leaks.includes(i));});
+    }
     if (focusKey) {
       const nextFocus = content.querySelector(`[data-puzzle="${focusKey[0]}"][data-index="${focusKey[1]}"]:not(:disabled)`) || content.querySelector('button:not(:disabled)') || $('close-dialog');
       nextFocus.focus({preventScroll:true});
@@ -262,6 +271,7 @@
   $('help').addEventListener('click',()=>openDialog('help'));
   $('restart').addEventListener('click',()=>openDialog('reset'));
   $('notebook').addEventListener('click',()=>openDialog('notebook'));
+  $('repairs').addEventListener('click',()=>repairs.open());
   $('clue-note').addEventListener('click',()=>openDialog('clue'));
   for(const id of ['hint','mobile-hint']) $(id).addEventListener('click',()=>perform({type:'hint'}));
   $('close-dialog').addEventListener('click',()=>dialog.close());
@@ -275,7 +285,7 @@
     if(!button)return;
     if(button.dataset.dialogAction==='close')dialog.close();
     if(button.dataset.dialogAction==='hint')perform({type:'hint'});
-    if(button.dataset.dialogAction==='reset')reset();
+    if(button.dataset.dialogAction==='reset'){if(modal==='reset')reset();else openDialog('reset');}
     if(button.dataset.dialogAction==='tieLine'&&state.room==='yard'&&state.items.includes('magnet')&&state.items.includes('cord')){
       perform({type:'clear'});
       perform({type:'select',id:'magnet'});
@@ -290,6 +300,8 @@
       perform({type:'interact',id:'gate'});
     }
     const action=button.dataset.dialogAction;
+    if(action==='repairs'){dialog.close();repairs.open();}
+    if(action.startsWith('undo-'))perform({type:'undoPuzzle',id:action.slice(5)});
     if(action.startsWith('go-')){dialog.close();perform({type:'go',room:action.slice(3)});}
     if(action.startsWith('reset-'))perform({type:'resetPuzzle',id:action.slice(6)});
     if(action==='makeCrank'&&state.room==='greenhouse'&&state.items.includes('arm')&&state.items.includes('grip')){

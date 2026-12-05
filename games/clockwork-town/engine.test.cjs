@@ -260,8 +260,8 @@ test('all eight languages are complete, placeholders agree, and game resources a
   const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
   for(const [,ref] of html.matchAll(/(?:src|href)="(\.\.?\/[^"?]+)"/g))assert.ok(fs.existsSync(path.resolve(__dirname,ref)),ref);
   for(const [,key] of html.matchAll(/data-i18n(?:-label|-title|-content)?="([^"]+)"/g))if(!key.startsWith('common.'))assert.ok(keys.includes(key),key);
-  const code=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
-  for(const [,key] of code.matchAll(/\bt\('([^']+)'(?:\)|,)/g))assert.ok(keys.includes(key),key);
+  const code=['game.js','repairs-ui.js'].map(file=>fs.readFileSync(path.join(__dirname,file),'utf8')).join('\n');
+  for(const [,key] of code.matchAll(/\bt\('([^']+)'(?:\)|,)/g))if(!key.startsWith('common.'))assert.ok(keys.includes(key),key);
   const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),context);
   const entries=context.window.GAME_LIST.filter(item=>item.path==='./games/clockwork-town/index.html');
   assert.equal(entries.length,1);assert.equal(entries[0].category,'解谜');
