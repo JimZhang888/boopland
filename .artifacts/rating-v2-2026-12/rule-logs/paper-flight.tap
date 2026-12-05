@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: automatic fire destroys an enemy once and awards its score
+ok 1 - automatic fire destroys an enemy once and awards its score
+  ---
+  duration_ms: 1.4444
+  type: 'test'
+  ...
+# Subtest: pause freezes movement, enemies, firing, and consumables
+ok 2 - pause freezes movement, enemies, firing, and consumables
+  ---
+  duration_ms: 0.3813
+  type: 'test'
+  ...
+# Subtest: diagonal movement is normalized and pointer movement is bounded
+ok 3 - diagonal movement is normalized and pointer movement is bounded
+  ---
+  duration_ms: 1.4242
+  type: 'test'
+  ...
+# Subtest: invulnerability prevents overlapping hits from costing multiple lives
+ok 4 - invulnerability prevents overlapping hits from costing multiple lives
+  ---
+  duration_ms: 0.1329
+  type: 'test'
+  ...
+# Subtest: shield absorbs a hit, then zero lives ends the game
+ok 5 - shield absorbs a hit, then zero lives ends the game
+  ---
+  duration_ms: 0.1014
+  type: 'test'
+  ...
+# Subtest: eraser removes visible enemies and bullets, with two charges per flight
+ok 6 - eraser removes visible enemies and bullets, with two charges per flight
+  ---
+  duration_ms: 0.1063
+  type: 'test'
+  ...
+# Subtest: pickups grant triple fire, shield and capped repairs
+ok 7 - pickups grant triple fire, shield and capped repairs
+  ---
+  duration_ms: 0.1701
+  type: 'test'
+  ...
+# Subtest: six kills drop a collectible and a dead enemy cannot score again
+ok 8 - six kills drop a collectible and a dead enemy cannot score again
+  ---
+  duration_ms: 0.1466
+  type: 'test'
+  ...
+# Subtest: a repair in the same step as a fatal hit cannot revive a finished flight
+ok 9 - a repair in the same step as a fatal hit cannot revive a finished flight
+  ---
+  duration_ms: 0.1268
+  type: 'test'
+  ...
+# Subtest: difficulty advances on active time and introduces heavier aircraft
+ok 10 - difficulty advances on active time and introduces heavier aircraft
+  ---
+  duration_ms: 8.87
+  type: 'test'
+  ...
+# Subtest: resize preserves progress and scales all active positions
+ok 11 - resize preserves progress and scales all active positions
+  ---
+  duration_ms: 0.1712
+  type: 'test'
+  ...
+# Subtest: hostile projectiles hit the player and offscreen entities are discarded
+ok 12 - hostile projectiles hit the player and offscreen entities are discarded
+  ---
+  duration_ms: 0.1035
+  type: 'test'
+  ...
+# Subtest: all eight translations have every key and preserve placeholders
+ok 13 - all eight translations have every key and preserve placeholders
+  ---
+  duration_ms: 2.0425
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.8076

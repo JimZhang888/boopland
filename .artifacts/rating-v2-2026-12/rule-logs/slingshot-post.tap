@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: all eight routes have attainable deliveries, including every required mechanism
+ok 1 - all eight routes have attainable deliveries, including every required mechanism
+  ---
+  duration_ms: 101.739
+  type: 'test'
+  ...
+# Subtest: moving gates and mailboxes stay solvable at four different starting phases
+ok 2 - moving gates and mailboxes stay solvable at four different starting phases
+  ---
+  duration_ms: 73.6057
+  type: 'test'
+  ...
+# Subtest: double launch, invalid input and paused launch do not consume parcels
+ok 3 - double launch, invalid input and paused launch do not consume parcels
+  ---
+  duration_ms: 0.1556
+  type: 'test'
+  ...
+# Subtest: three misses end the stop and a restart restores it
+ok 4 - three misses end the stop and a restart restores it
+  ---
+  duration_ms: 0.1973
+  type: 'test'
+  ...
+# Subtest: delivery stamps depend on attempts, including second and third throw
+ok 5 - delivery stamps depend on attempts, including second and third throw
+  ---
+  duration_ms: 0.5098
+  type: 'test'
+  ...
+# Subtest: pause freezes the parcel and mechanics; fixed steps are independent of frame rate
+ok 6 - pause freezes the parcel and mechanics; fixed steps are independent of frame rate
+  ---
+  duration_ms: 0.3575
+  type: 'test'
+  ...
+# Subtest: wind changes horizontal speed in the stated direction
+ok 7 - wind changes horizontal speed in the stated direction
+  ---
+  duration_ms: 0.3563
+  type: 'test'
+  ...
+# Subtest: switches open gates and reset after a miss; unmet goals reject delivery
+ok 8 - switches open gates and reset after a miss; unmet goals reject delivery
+  ---
+  duration_ms: 0.2299
+  type: 'test'
+  ...
+# Subtest: springboard changes descending velocity upward; thin gates block fast parcels
+ok 9 - springboard changes descending velocity upward; thin gates block fast parcels
+  ---
+  duration_ms: 0.1856
+  type: 'test'
+  ...
+# Subtest: aim preview is deterministic and cannot consume or change the live run
+ok 10 - aim preview is deterministic and cannot consume or change the live run
+  ---
+  duration_ms: 0.8321
+  type: 'test'
+  ...
+# Subtest: save validation keeps real best scores without trusting unlock counters
+ok 11 - save validation keeps real best scores without trusting unlock counters
+  ---
+  duration_ms: 0.1451
+  type: 'test'
+  ...
+# Subtest: all eight languages have every UI key and matching placeholders
+ok 12 - all eight languages have every UI key and matching placeholders
+  ---
+  duration_ms: 2.4175
+  type: 'test'
+  ...
+# Subtest: lobby registration is unique, fully localized, and uses existing local assets
+ok 13 - lobby registration is unique, fully localized, and uses existing local assets
+  ---
+  duration_ms: 4.0818
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234.5904

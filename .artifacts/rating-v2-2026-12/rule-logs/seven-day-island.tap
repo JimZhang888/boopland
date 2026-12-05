@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the route printed in the journal wins at the seventh sunset
+ok 1 - the route printed in the journal wins at the seventh sunset
+  ---
+  duration_ms: 1.0905
+  type: 'test'
+  ...
+# Subtest: each die has one job, reassignment only changes the plan
+ok 2 - each die has one job, reassignment only changes the plan
+  ---
+  duration_ms: 0.1423
+  type: 'test'
+  ...
+# Subtest: gathering happens before construction; building is limited by timber
+ok 3 - gathering happens before construction; building is limited by timber
+  ---
+  duration_ms: 0.1093
+  type: 'test'
+  ...
+# Subtest: running out of water overrides a completed raft on the same day
+ok 4 - running out of water overrides a completed raft on the same day
+  ---
+  duration_ms: 0.1095
+  type: 'test'
+  ...
+# Subtest: food depletion also ends the voyage and only completed days count
+ok 5 - food depletion also ends the voyage and only completed days count
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: after seven surviving days an unfinished raft misses the tide
+ok 6 - after seven surviving days an unfinished raft misses the tide
+  ---
+  duration_ms: 0.0935
+  type: 'test'
+  ...
+# Subtest: replaying a seed restores the dice, weather, stores and day
+ok 7 - replaying a seed restores the dice, weather, stores and day
+  ---
+  duration_ms: 0.2192
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.0384

@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: rack has 16 non-overlapping balls and the 8 centered
+ok 1 - rack has 16 non-overlapping balls and the 8 centered
+  ---
+  duration_ms: 1.4826
+  type: 'test'
+  ...
+# Subtest: head-on collision transfers velocity and records first contact
+ok 2 - head-on collision transfers velocity and records first contact
+  ---
+  duration_ms: 0.7779
+  type: 'test'
+  ...
+# Subtest: thin cuts use the tangent-circle normal regardless of which part of a tick contains contact
+ok 3 - thin cuts use the tangent-circle normal regardless of which part of a tick contains contact
+  ---
+  duration_ms: 7.9004
+  type: 'test'
+  ...
+# Subtest: the guide and the actual shot distinguish a tangent, a near miss and a fine cut
+ok 4 - the guide and the actual shot distinguish a tangent, a near miss and a fine cut
+  ---
+  duration_ms: 1.5096
+  type: 'test'
+  ...
+# Subtest: a fast ball strikes the nearer target before a second impact in the same tick
+ok 5 - a fast ball strikes the nearer target before a second impact in the same tick
+  ---
+  duration_ms: 0.1591
+  type: 'test'
+  ...
+# Subtest: two moving object balls still collide when the contact is entirely between samples
+ok 6 - two moving object balls still collide when the contact is entirely between samples
+  ---
+  duration_ms: 0.1528
+  type: 'test'
+  ...
+# Subtest: a symmetric double hit splits the impulse evenly
+ok 7 - a symmetric double hit splits the impulse evenly
+  ---
+  duration_ms: 0.2019
+  type: 'test'
+  ...
+# Subtest: close straight shots follow or draw after contact in any aiming direction
+ok 8 - close straight shots follow or draw after contact in any aiming direction
+  ---
+  duration_ms: 2.8026
+  type: 'test'
+  ...
+# Subtest: left and right tips give mirrored cushion rebounds and transfer opposite throw to the target
+ok 9 - left and right tips give mirrored cushion rebounds and transfer opposite throw to the target
+  ---
+  duration_ms: 0.4448
+  type: 'test'
+  ...
+# Subtest: cloth converts sliding into rolling, with rotation tied to distance and spin decaying to rest
+ok 10 - cloth converts sliding into rolling, with rotation tied to distance and spin decaying to rest
+  ---
+  duration_ms: 1.1387
+  type: 'test'
+  ...
+# Subtest: a diagonal tip respects the circular limit and the center remains the default
+ok 11 - a diagonal tip respects the circular limit and the center remains the default
+  ---
+  duration_ms: 0.233
+  type: 'test'
+  ...
+# Subtest: a ball spinning at rest keeps turning until it stops, with no sideways drift
+ok 12 - a ball spinning at rest keeps turning until it stops, with no sideways drift
+  ---
+  duration_ms: 0.4867
+  type: 'test'
+  ...
+# Subtest: cushion reflects a fast shot without tunneling
+ok 13 - cushion reflects a fast shot without tunneling
+  ---
+  duration_ms: 0.1266
+  type: 'test'
+  ...
+# Subtest: all six pockets accept actual rolling object balls
+ok 14 - all six pockets accept actual rolling object balls
+  ---
+  duration_ms: 2.7906
+  type: 'test'
+  ...
+# Subtest: scratch leads to ball in hand and rejects obstructed placements
+ok 15 - scratch leads to ball in hand and rejects obstructed placements
+  ---
+  duration_ms: 0.2277
+  type: 'test'
+  ...
+# Subtest: opening shot breaks the rack and remains finite
+ok 16 - opening shot breaks the rack and remains finite
+  ---
+  duration_ms: 4.2851
+  type: 'test'
+  ...
+# Subtest: prediction identifies first target and leaves game unchanged
+ok 17 - prediction identifies first target and leaves game unchanged
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: contact guides follow the shot physics, including draw and insufficient power
+ok 18 - contact guides follow the shot physics, including draw and insufficient power
+  ---
+  duration_ms: 0.3741
+  type: 'test'
+  ...
+# Subtest: first legal pot assigns groups and retains the turn
+ok 19 - first legal pot assigns groups and retains the turn
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+# Subtest: a legal miss passes the turn; opponent ball does not retain turn
+ok 20 - a legal miss passes the turn; opponent ball does not retain turn
+  ---
+  duration_ms: 0.1127
+  type: 'test'
+  ...
+# Subtest: all versus fouls award opponent a free cue ball
+ok 21 - all versus fouls award opponent a free cue ball
+  ---
+  duration_ms: 0.1475
+  type: 'test'
+  ...
+# Subtest: a foul on an open table does not assign groups
+ok 22 - a foul on an open table does not assign groups
+  ---
+  duration_ms: 0.0812
+  type: 'test'
+  ...
+# Subtest: early 8 including the break loses; legal last 8 wins
+ok 23 - early 8 including the break loses; legal last 8 wins
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: scratch with 8 loses and last group ball plus 8 in same shot loses
+ok 24 - scratch with 8 loses and last group ball plus 8 in same shot loses
+  ---
+  duration_ms: 0.0507
+  type: 'test'
+  ...
+# Subtest: solo allows the 8 early and completes only with an empty table
+ok 25 - solo allows the 8 early and completes only with an empty table
+  ---
+  duration_ms: 0.0408
+  type: 'test'
+  ...
+# Subtest: invalid or repeated inputs cannot consume a shot
+ok 26 - invalid or repeated inputs cannot consume a shot
+  ---
+  duration_ms: 0.0401
+  type: 'test'
+  ...
+# Subtest: many high speed angles settle without escaping or overlapping
+ok 27 - many high speed angles settle without escaping or overlapping
+  ---
+  duration_ms: 32.763
+  type: 'test'
+  ...
+# Subtest: all eight translations cover the same keys and placeholders
+ok 28 - all eight translations cover the same keys and placeholders
+  ---
+  duration_ms: 2.5453
+  type: 'test'
+  ...
+# Subtest: single lobby registration and all local entry resources exist
+ok 29 - single lobby registration and all local entry resources exist
+  ---
+  duration_ms: 5.0295
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 120.8451

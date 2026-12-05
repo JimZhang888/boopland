@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: all three pass: no sale, no charge; a lone bidder pays exactly the opening bid
+ok 1 - all three pass: no sale, no charge; a lone bidder pays exactly the opening bid
+  ---
+  duration_ms: 0.9595
+  type: 'test'
+  ...
+# Subtest: withdrawal leaves both computers bidding and only the final buyer pays
+ok 2 - withdrawal leaves both computers bidding and only the final buyer pays
+  ---
+  duration_ms: 0.1255
+  type: 'test'
+  ...
+# Subtest: an exact budget can win, one chip short cannot bid and keeps the turn
+ok 3 - an exact budget can win, one chip short cannot bid and keeps the turn
+  ---
+  duration_ms: 0.1097
+  type: 'test'
+  ...
+# Subtest: each computer accepts its exact next price and passes one chip short
+ok 4 - each computer accepts its exact next price and passes one chip short
+  ---
+  duration_ms: 0.1192
+  type: 'test'
+  ...
+# Subtest: six lots reconcile to cash and appraised value under 256 replayable bidding strategies
+ok 5 - six lots reconcile to cash and appraised value under 256 replayable bidding strategies
+  ---
+  duration_ms: 5.8223
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.1989

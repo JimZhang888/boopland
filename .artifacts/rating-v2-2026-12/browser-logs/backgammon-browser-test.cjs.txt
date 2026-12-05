@@ -1,0 +1,34 @@
+PASS file URL loads all resources, translates title and preserves return language
+PASS mouse opening roll, legal move, keyboard undo and hint
+PASS reload resumes a partial turn with undo intact
+PASS touch selection and keyboard activation finish a turn; AI responds
+PASS pause prevents AI timers and resumes safely
+PASS restart cancellation preserves state, confirmation resets all scores and checkers
+PASS real UI can finish human victory, show score and restart
+PASS real UI handles defeat and next-game continuation
+PASS Tab and Enter operate source and destination buttons
+PASS board clicks play four double moves, including the off tray
+PASS bar entry, blocked points and a hit are enforced by the UI
+PASS viewport 320x568: board, navigation and controls fit
+PASS viewport 360x640: board, navigation and controls fit
+PASS viewport 390x844: board, navigation and controls fit
+PASS viewport 568x320: board, navigation and controls fit
+PASS viewport 844x390: board, navigation and controls fit
+PASS viewport 768x1024: board, navigation and controls fit
+PASS viewport 1024x768: board, navigation and controls fit
+PASS viewport 1280x720: board, navigation and controls fit
+PASS viewport 1920x1080: board, navigation and controls fit
+PASS language zh-CN: all text and labels resolve on small portrait and landscape
+PASS language en: all text and labels resolve on small portrait and landscape
+PASS language ja: all text and labels resolve on small portrait and landscape
+PASS language ko: all text and labels resolve on small portrait and landscape
+PASS language fr: all text and labels resolve on small portrait and landscape
+PASS language de: all text and labels resolve on small portrait and landscape
+PASS language es: all text and labels resolve on small portrait and landscape
+PASS language pt-BR: all text and labels resolve on small portrait and landscape
+PASS live language change keeps game progress
+PASS corrupt storage recovers to a playable match
+PASS blocked storage still permits opening, moves and undo
+PASS static HTTP serving works without remote requests
+PASS no uncaught browser script exceptions
+Browser checks: 33 passed, 0 failed

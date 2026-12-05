@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: one harvest per hole and four finds per bucket
+ok 1 - one harvest per hole and four finds per bucket
+  ---
+  duration_ms: 0.5676
+  type: 'test'
+  ...
+# Subtest: return at the exact tide deadline banks all finds just once
+ok 2 - return at the exact tide deadline banks all finds just once
+  ---
+  duration_ms: 0.1537
+  type: 'test'
+  ...
+# Subtest: high tide on the beach and late departure both release the catch
+ok 3 - high tide on the beach and late departure both release the catch
+  ---
+  duration_ms: 0.5029
+  type: 'test'
+  ...
+# Subtest: a lesson neither runs down the clock nor banks its specimen
+ok 4 - a lesson neither runs down the clock nor banks its specimen
+  ---
+  duration_ms: 0.1005
+  type: 'test'
+  ...
+# Subtest: all six species can reach shore, with separate holes on each flat
+ok 5 - all six species can reach shore, with separate holes on each flat
+  ---
+  duration_ms: 0.1369
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.2917

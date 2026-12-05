@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: charge is capped and supports quick taps
+ok 1 - charge is capped and supports quick taps
+  ---
+  duration_ms: 0.5019
+  type: 'test'
+  ...
+# Subtest: ideal charge reaches both directions across the island distance range
+ok 2 - ideal charge reaches both directions across the island distance range
+  ---
+  duration_ms: 0.1964
+  type: 'test'
+  ...
+# Subtest: elliptical landing rejects overshoots, undershoots and points outside the rim
+ok 3 - elliptical landing rejects overshoots, undershoots and points outside the rim
+  ---
+  duration_ms: 0.0825
+  type: 'test'
+  ...
+# Subtest: the complete visible island rim is landable, just outside it is not
+ok 4 - the complete visible island rim is landable, just outside it is not
+  ---
+  duration_ms: 0.9202
+  type: 'test'
+  ...
+# Subtest: perfect scoring matches the visible 25 by 10 flower ring
+ok 5 - perfect scoring matches the visible 25 by 10 flower ring
+  ---
+  duration_ms: 0.4895
+  type: 'test'
+  ...
+# Subtest: charge interval matches both landing edges from off-centre starts in either direction
+ok 6 - charge interval matches both landing edges from off-centre starts in either direction
+  ---
+  duration_ms: 0.2355
+  type: 'test'
+  ...
+# Subtest: all eight languages contain every UI message and matching placeholders
+ok 7 - all eight languages contain every UI message and matching placeholders
+  ---
+  duration_ms: 2.9882
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique, localized and points to local non-module resources
+ok 8 - lobby entry is unique, localized and points to local non-module resources
+  ---
+  duration_ms: 4.2654
+  type: 'test'
+  ...
+# Subtest: real loop lands at both indicated edges repeatedly, including direction changes and low frame rates
+ok 9 - real loop lands at both indicated edges repeatedly, including direction changes and low frame rates
+  ---
+  duration_ms: 2338.8327
+  type: 'test'
+  ...
+# Subtest: visible misses stay misses when released between frames
+ok 10 - visible misses stay misses when released between frames
+  ---
+  duration_ms: 115.0807
+  type: 'test'
+  ...
+# Subtest: releasing between frames keeps the last visible landing point and charge
+ok 11 - releasing between frames keeps the last visible landing point and charge
+  ---
+  duration_ms: 473.4122
+  type: 'test'
+  ...
+# Subtest: full charge keeps the soles anchored on the same island at all tested scales and pixel ratios
+ok 12 - full charge keeps the soles anchored on the same island at all tested scales and pixel ratios
+  ---
+  duration_ms: 76.3948
+  type: 'test'
+  ...
+# Subtest: keyboard centre hits, pause, return to same island, overshoot and restart work
+ok 13 - keyboard centre hits, pause, return to same island, overshoot and restart work
+  ---
+  duration_ms: 241.7836
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3354.0425

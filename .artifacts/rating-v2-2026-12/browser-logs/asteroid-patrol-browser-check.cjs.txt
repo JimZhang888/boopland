@@ -1,0 +1,69 @@
+{
+  "browser": "158.0.4370.45",
+  "scenarios": [
+    "file:// startup, real keyboard thrust/fire, pause and language-preserving lobby link",
+    "HTTP startup, steering/thrust/fire, frozen pause, exact-time resume and saved reload",
+    "restart confirmation, cancel and clean restart",
+    "help pauses and resumes; focus loss pauses safely",
+    "new endless run and real mouse shield control",
+    "saved fixtures: upgrade selection, victory, carryover to endless wave 13, defeat and replay",
+    "8 languages × 9 viewports: menu, live play and pause fit with visible lobby and controls",
+    "real simultaneous multitouch thrust + fire; orientation change retains flight",
+    "live language changes preserve flight",
+    "corrupt local save falls back to playable new flight",
+    "storage denied on file:// remains playable and preserves URL language",
+    "no page script errors or failed resource requests"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568
+    },
+    {
+      "width": 360,
+      "height": 640
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 568,
+      "height": 320
+    },
+    {
+      "width": 844,
+      "height": 390
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "victory-desktop.png",
+    "menu-320x568.png",
+    "flight-320x568.png",
+    "flight-390x844.png",
+    "flight-568x320.png",
+    "flight-768x1024.png",
+    "menu-1280x720.png",
+    "flight-1280x720.png",
+    "menu-de-568x320.png",
+    "help-320x568.png"
+  ],
+  "status": "passed"
+}

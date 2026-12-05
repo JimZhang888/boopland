@@ -1,0 +1,20 @@
+PASS direct file opening, correct title, board and language-preserving lobby link
+PASS mouse move, legal destinations and legal AI response
+PASS undo returns to human decision point after AI reply
+PASS keyboard selects and moves a pawn, and Escape clears selection
+PASS reload restores an active game and correct move history
+PASS one-move mate, no reply after victory, undo and restart after result
+PASS hint reveals a legal winning move without making it
+PASS help modal pauses pending AI and closing it resumes exactly one reply
+PASS new game cancels an old pending AI response
+PASS touch input solves the cannon lesson
+PASS resume while AI is to move completes one legal reply
+PASS three-game setup and prior-round score survive reload
+PASS corrupt storage starts a playable game with an explanation
+PASS all 8 languages fit 9 portrait, landscape, tablet and desktop viewports
+PASS long translated rules remain scrollable with a visible close button
+PASS storage denied still allows moves, localization and lobby navigation
+PASS full-game victory advances the match, final score appears, and loss can be undone
+PASS static HTTP serving loads game assets and preserves Japanese on the lobby link
+PASS browser reports no uncaught JavaScript errors
+Browser checks: 19 passed, 0 failed; 120 language/viewport combinations.

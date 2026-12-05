@@ -1,0 +1,193 @@
+TAP version 13
+# Subtest: swept collision detects fast crossings, tangent, overlap, and misses
+ok 1 - swept collision detects fast crossings, tangent, overlap, and misses
+  ---
+  duration_ms: 1.0479
+  type: 'test'
+  ...
+# Subtest: side and far wall reflections preserve speed, including corners
+ok 2 - side and far wall reflections preserve speed, including corners
+  ---
+  duration_ms: 0.3509
+  type: 'test'
+  ...
+# Subtest: enemy impact reflects an ordinary orb away from its surface
+ok 3 - enemy impact reflects an ordinary orb away from its surface
+  ---
+  duration_ms: 0.3933
+  type: 'test'
+  ...
+# Subtest: bottom edge removes orbs; there is no returning paddle
+ok 4 - bottom edge removes orbs; there is no returning paddle
+  ---
+  duration_ms: 0.0831
+  type: 'test'
+  ...
+# Subtest: piercing crosses two targets once each without reversing velocity
+ok 5 - piercing crosses two targets once each without reversing velocity
+  ---
+  duration_ms: 0.1424
+  type: 'test'
+  ...
+# Subtest: explosion damages only neighbours inside its real radius
+ok 6 - explosion damages only neighbours inside its real radius
+  ---
+  duration_ms: 0.1357
+  type: 'test'
+  ...
+# Subtest: evolution increases blast reach and direct damage
+ok 7 - evolution increases blast reach and direct damage
+  ---
+  duration_ms: 0.1031
+  type: 'test'
+  ...
+# Subtest: freezing halts advance and casting, then expires; bosses resist duration
+ok 8 - freezing halts advance and casting, then expires; bosses resist duration
+  ---
+  duration_ms: 0.544
+  type: 'test'
+  ...
+# Subtest: evolved lightning chains to four distinct nearby targets
+ok 9 - evolved lightning chains to four distinct nearby targets
+  ---
+  duration_ms: 0.1816
+  type: 'test'
+  ...
+# Subtest: poison ticks through freeze and knockback keeps targets within the field
+ok 10 - poison ticks through freeze and knockback keeps targets within the field
+  ---
+  duration_ms: 0.3928
+  type: 'test'
+  ...
+# Subtest: echo splits once and children cannot recursively multiply
+ok 11 - echo splits once and children cannot recursively multiply
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: bloom marks kills and repairs exactly once without exceeding maximum
+ok 12 - bloom marks kills and repairs exactly once without exceeding maximum
+  ---
+  duration_ms: 0.0788
+  type: 'test'
+  ...
+# Subtest: each of six fusion recipes consumes only its inputs and conserves all essence
+ok 13 - each of six fusion recipes consumes only its inputs and conserves all essence
+  ---
+  duration_ms: 0.6823
+  type: 'test'
+  ...
+# Subtest: fusion is unavailable during combat and invalid indexes do nothing
+ok 14 - fusion is unavailable during combat and invalid indexes do nothing
+  ---
+  duration_ms: 0.0906
+  type: 'test'
+  ...
+# Subtest: fused orbs combine the material effects, not just their label
+ok 15 - fused orbs combine the material effects, not just their label
+  ---
+  duration_ms: 0.1099
+  type: 'test'
+  ...
+# Subtest: duplicate reward automatically evolves an orb at three essence
+ok 16 - duplicate reward automatically evolves an orb at three essence
+  ---
+  duration_ms: 0.0938
+  type: 'test'
+  ...
+# Subtest: equipment has one to four slots and cannot change during combat
+ok 17 - equipment has one to four slots and cannot change during combat
+  ---
+  duration_ms: 0.0901
+  type: 'test'
+  ...
+# Subtest: base choices apply concrete repairs and combat upgrades once
+ok 18 - base choices apply concrete repairs and combat upgrades once
+  ---
+  duration_ms: 0.0726
+  type: 'test'
+  ...
+# Subtest: the horn damages, freezes, pushes and clears projectiles with a real cooldown
+ok 19 - the horn damages, freezes, pushes and clears projectiles with a real cooldown
+  ---
+  duration_ms: 0.0883
+  type: 'test'
+  ...
+# Subtest: ordinary enemies and bosses repeatedly attack the actual front line
+ok 20 - ordinary enemies and bosses repeatedly attack the actual front line
+  ---
+  duration_ms: 0.4007
+  type: 'test'
+  ...
+# Subtest: pause stops ticks, particles, projectiles, cooldowns, RNG and accumulator
+ok 21 - pause stops ticks, particles, projectiles, cooldowns, RNG and accumulator
+  ---
+  duration_ms: 0.256
+  type: 'test'
+  ...
+# Subtest: movement stays inside the guard walkway and diagonals are normalized
+ok 22 - movement stays inside the guard walkway and diagonals are normalized
+  ---
+  duration_ms: 0.8951
+  type: 'test'
+  ...
+# Subtest: 15, 30, 60 and 144 fps produce exactly the same combat state
+ok 23 - 15, 30, 60 and 144 fps produce exactly the same combat state
+  ---
+  duration_ms: 30.3598
+  type: 'test'
+  ...
+# Subtest: save and restore preserve RNG, live collisions and exact future outcomes
+ok 24 - save and restore preserve RNG, live collisions and exact future outcomes
+  ---
+  duration_ms: 10.3575
+  type: 'test'
+  ...
+# Subtest: corrupted JSON, missing fields, invalid entities and forged completion fail safely
+ok 25 - corrupted JSON, missing fields, invalid entities and forged completion fail safely
+  ---
+  duration_ms: 0.6782
+  type: 'test'
+  ...
+# Subtest: idle defense naturally loses and fresh runs reset all progression
+ok 26 - idle defense naturally loses and fresh runs reset all progression
+  ---
+  duration_ms: 5.9979
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every interface key and every real orb description
+ok 27 - all eight languages cover every interface key and every real orb description
+  ---
+  duration_ms: 0.5743
+  type: 'test'
+  ...
+# Subtest: legal automated campaign clears all 20 waves and 4 bosses — seed 726031
+ok 28 - legal automated campaign clears all 20 waves and 4 bosses — seed 726031
+  ---
+  duration_ms: 138.8052
+  type: 'test'
+  ...
+# Actual simulation: 1105.9 combat seconds, 1658 defeats. Decision time is not simulated.
+# Subtest: legal automated campaign clears all 20 waves and 4 bosses — seed 42
+ok 29 - legal automated campaign clears all 20 waves and 4 bosses — seed 42
+  ---
+  duration_ms: 81.5341
+  type: 'test'
+  ...
+# Actual simulation: 1090.9 combat seconds, 1660 defeats. Decision time is not simulated.
+# Subtest: legal automated campaign clears all 20 waves and 4 bosses — seed 1337
+ok 30 - legal automated campaign clears all 20 waves and 4 bosses — seed 1337
+  ---
+  duration_ms: 68.5529
+  type: 'test'
+  ...
+# Actual simulation: 1089.8 combat seconds, 1656 defeats. Decision time is not simulated.
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 401.3564

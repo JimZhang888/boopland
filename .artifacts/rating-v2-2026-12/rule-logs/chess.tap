@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: Initial position independent published perft counts, depths 1–4
+ok 1 - Initial position independent published perft counts, depths 1–4
+  ---
+  duration_ms: 127.0658
+  type: 'test'
+  ...
+# Subtest: Kiwipete castling, pins and captures: perft 48, 2039, 97862
+ok 2 - Kiwipete castling, pins and captures: perft 48, 2039, 97862
+  ---
+  duration_ms: 60.6159
+  type: 'test'
+  ...
+# Subtest: Rook/pawn endgame perft exposes en-passant and discovered checks
+ok 3 - Rook/pawn endgame perft exposes en-passant and discovered checks
+  ---
+  duration_ms: 22.0979
+  type: 'test'
+  ...
+# Subtest: Promotion/castling tactical perft regression
+ok 4 - Promotion/castling tactical perft regression
+  ---
+  duration_ms: 7.1265
+  type: 'test'
+  ...
+# Subtest: Both white castlings relocate rook and clear rights; undo restores exact state
+ok 5 - Both white castlings relocate rook and clear rights; undo restores exact state
+  ---
+  duration_ms: 0.6644
+  type: 'test'
+  ...
+# Subtest: Both black castlings and queenside attacked b-file exception
+ok 6 - Both black castlings and queenside attacked b-file exception
+  ---
+  duration_ms: 1.0488
+  type: 'test'
+  ...
+# Subtest: Castling is forbidden while checked, through check, onto check, or with b-file obstruction
+ok 7 - Castling is forbidden while checked, through check, onto check, or with b-file obstruction
+  ---
+  duration_ms: 0.1854
+  type: 'test'
+  ...
+# Subtest: Rook movement and capture irrevocably remove the corresponding castling right
+ok 8 - Rook movement and capture irrevocably remove the corresponding castling right
+  ---
+  duration_ms: 0.4402
+  type: 'test'
+  ...
+# Subtest: White and black en-passant remove the bypassed pawn and reset the counter
+ok 9 - White and black en-passant remove the bypassed pawn and reset the counter
+  ---
+  duration_ms: 0.2612
+  type: 'test'
+  ...
+# Subtest: En-passant expires after one ply and cannot expose a rook line against own king
+ok 10 - En-passant expires after one ply and cannot expose a rook line against own king
+  ---
+  duration_ms: 0.255
+  type: 'test'
+  ...
+# Subtest: Pinned en-passant rights do not change repetition key; legal en-passant does
+ok 11 - Pinned en-passant rights do not change repetition key; legal en-passant does
+  ---
+  duration_ms: 0.1447
+  type: 'test'
+  ...
+# Subtest: All four promotions and capture-promotions are explicit; missing choice is illegal
+ok 12 - All four promotions and capture-promotions are explicit; missing choice is illegal
+  ---
+  duration_ms: 0.4207
+  type: 'test'
+  ...
+# Subtest: Pinned pieces, adjacent kings, and protected capture preserve king safety
+ok 13 - Pinned pieces, adjacent kings, and protected capture preserve king safety
+  ---
+  duration_ms: 0.2272
+  type: 'test'
+  ...
+# Subtest: Fools mate: loss, SAN, no further play, undo and restart
+ok 14 - Fools mate: loss, SAN, no further play, undo and restart
+  ---
+  duration_ms: 0.975
+  type: 'test'
+  ...
+# Subtest: Scholars mate: white win
+ok 15 - Scholars mate: white win
+  ---
+  duration_ms: 0.4191
+  type: 'test'
+  ...
+# Subtest: Stalemate differs from checkmate
+ok 16 - Stalemate differs from checkmate
+  ---
+  duration_ms: 0.0648
+  type: 'test'
+  ...
+# Subtest: Threefold counts side, rights and usable en-passant; undo removes occurrence
+ok 17 - Threefold counts side, rights and usable en-passant; undo removes occurrence
+  ---
+  duration_ms: 0.3575
+  type: 'test'
+  ...
+# Subtest: 50 moves means 100 halfmoves; pawn/capture resets, mate has priority
+ok 18 - 50 moves means 100 halfmoves; pawn/capture resets, mate has priority
+  ---
+  duration_ms: 0.1642
+  type: 'test'
+  ...
+# Subtest: Dead basic endings: lone kings, minor, same-color bishops; not two knights or opposite bishops
+ok 19 - Dead basic endings: lone kings, minor, same-color bishops; not two knights or opposite bishops
+  ---
+  duration_ms: 0.264
+  type: 'test'
+  ...
+# Subtest: Both AIs return legal moves, deterministic with seed and find mate in one
+ok 20 - Both AIs return legal moves, deterministic with seed and find mate in one
+  ---
+  duration_ms: 57.0402
+  type: 'test'
+  ...
+# Subtest: Seeded random legal games preserve FEN, king safety, replay and undo invariants
+ok 21 - Seeded random legal games preserve FEN, king safety, replay and undo invariants
+  ---
+  duration_ms: 166.6138
+  type: 'test'
+  ...
+# Subtest: Save replay preserves special moves and promotion choice
+ok 22 - Save replay preserves special moves and promotion choice
+  ---
+  duration_ms: 0.3594
+  type: 'test'
+  ...
+# Subtest: Malformed FEN and corrupted/illegal saved moves are rejected
+ok 23 - Malformed FEN and corrupted/illegal saved moves are rejected
+  ---
+  duration_ms: 0.2802
+  type: 'test'
+  ...
+# Subtest: Match undo handles pending AI, completed reply, and black opening boundary
+ok 24 - Match undo handles pending AI, completed reply, and black opening boundary
+  ---
+  duration_ms: 0.452
+  type: 'test'
+  ...
+# Subtest: Three-round match alternates sides, scores once, resumes and ends cleanly
+ok 25 - Three-round match alternates sides, scores once, resumes and ends cleanly
+  ---
+  duration_ms: 2.2755
+  type: 'test'
+  ...
+# Subtest: Disabled storage, corrupt saves and invalid match metadata leave a playable fresh game
+ok 26 - Disabled storage, corrupt saves and invalid match metadata leave a playable fresh game
+  ---
+  duration_ms: 0.6425
+  type: 'test'
+  ...
+# Subtest: Eight locale dictionaries have identical keys, placeholders and translated game rules
+ok 27 - Eight locale dictionaries have identical keys, placeholders and translated game rules
+  ---
+  duration_ms: 1.8666
+  type: 'test'
+  ...
+# Subtest: King movement removes both rights even after returning home
+ok 28 - King movement removes both rights even after returning home
+  ---
+  duration_ms: 0.2538
+  type: 'test'
+  ...
+# Subtest: A king cannot capture a defended piece or move into pawn or knight attacks
+ok 29 - A king cannot capture a defended piece or move into pawn or knight attacks
+  ---
+  duration_ms: 0.0966
+  type: 'test'
+  ...
+# Subtest: An en-passant capture can be the legal answer to pawn check
+ok 30 - An en-passant capture can be the legal answer to pawn check
+  ---
+  duration_ms: 0.0759
+  type: 'test'
+  ...
+# Subtest: Seeded computer-vs-computer sample always supplies legal moves and survives resume
+ok 31 - Seeded computer-vs-computer sample always supplies legal moves and survives resume
+  ---
+  duration_ms: 1684.4848
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2195.4063

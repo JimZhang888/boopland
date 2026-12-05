@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: first two drops match, drop cooldown and wall bounds hold
+ok 1 - first two drops match, drop cooldown and wall bounds hold
+  ---
+  duration_ms: 2.544
+  type: 'test'
+  ...
+# Subtest: one collision consumes two cats and awards one larger cat exactly once
+ok 2 - one collision consumes two cats and awards one larger cat exactly once
+  ---
+  duration_ms: 0.9362
+  type: 'test'
+  ...
+# Subtest: three simultaneous matching contacts cannot reuse the same cat
+ok 3 - three simultaneous matching contacts cannot reuse the same cat
+  ---
+  duration_ms: 0.5745
+  type: 'test'
+  ...
+# Subtest: different levels collide and settle without fusing or crossing walls
+ok 4 - different levels collide and settle without fusing or crossing walls
+  ---
+  duration_ms: 1.0927
+  type: 'test'
+  ...
+# Subtest: a grown cat can trigger another merge with a chain score
+ok 5 - a grown cat can trigger another merge with a chain score
+  ---
+  duration_ms: 0.4321
+  type: 'test'
+  ...
+# Subtest: chain multiplier caps at five and expires between separated merges
+ok 6 - chain multiplier caps at five and expires between separated merges
+  ---
+  duration_ms: 0.383
+  type: 'test'
+  ...
+# Subtest: two final-level cats clear the box and award a repeatable royal bonus
+ok 7 - two final-level cats clear the box and award a repeatable royal bonus
+  ---
+  duration_ms: 0.1642
+  type: 'test'
+  ...
+# Subtest: new cats passing the danger line do not cause a loss
+ok 8 - new cats passing the danger line do not cause a loss
+  ---
+  duration_ms: 0.3744
+  type: 'test'
+  ...
+# Subtest: sustained overflow ends once, and clearing the line resets its grace timer
+ok 9 - sustained overflow ends once, and clearing the line resets its grace timer
+  ---
+  duration_ms: 2.3845
+  type: 'test'
+  ...
+# Subtest: pause freezes physics, drops, cooldown and warning; restart clears all run state
+ok 10 - pause freezes physics, drops, cooldown and warning; restart clears all run state
+  ---
+  duration_ms: 0.2206
+  type: 'test'
+  ...
+# Subtest: blocked spawn cannot create overlapping cats or consume the preview
+ok 11 - blocked spawn cannot create overlapping cats or consume the preview
+  ---
+  duration_ms: 0.0906
+  type: 'test'
+  ...
+# Subtest: fixed simulation matches 30, 60 and 120 fps and ignores invalid deltas
+ok 12 - fixed simulation matches 30, 60 and 120 fps and ignores invalid deltas
+  ---
+  duration_ms: 0.4231
+  type: 'test'
+  ...
+# Subtest: seeded full games remain finite with bounded crowds and reproducible results
+ok 13 - seeded full games remain finite with bounded crowds and reproducible results
+  ---
+  duration_ms: 607.9195
+  type: 'test'
+  ...
+# Subtest: all eight locales cover every UI key and preserve interpolation tokens
+ok 14 - all eight locales cover every UI key and preserve interpolation tokens
+  ---
+  duration_ms: 2.2438
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 669.5398

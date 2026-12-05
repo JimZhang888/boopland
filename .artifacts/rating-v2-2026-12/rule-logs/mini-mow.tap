@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: movement normalizes diagonals, preserves bounds, and clamps long frames
+ok 1 - movement normalizes diagonals, preserves bounds, and clamps long frames
+  ---
+  duration_ms: 1.6151
+  type: 'test'
+  ...
+# Subtest: pause and upgrade freeze all simulation; restart clears a previous run
+ok 2 - pause and upgrade freeze all simulation; restart clears a previous run
+  ---
+  duration_ms: 0.6169
+  type: 'test'
+  ...
+# Subtest: dash grants contact protection, cannot be spammed, and recharges
+ok 3 - dash grants contact protection, cannot be spammed, and recharges
+  ---
+  duration_ms: 0.8638
+  type: 'test'
+  ...
+# Subtest: contact damage has grace time and lethal contact ends the run once
+ok 4 - contact damage has grace time and lethal contact ends the run once
+  ---
+  duration_ms: 0.1916
+  type: 'test'
+  ...
+# Subtest: automatic seeds defeat a target and preserve its experience drop
+ok 5 - automatic seeds defeat a target and preserve its experience drop
+  ---
+  duration_ms: 0.1675
+  type: 'test'
+  ...
+# Subtest: orbiting leaves deal repeated contact damage and pulses damage an area
+ok 6 - orbiting leaves deal repeated contact damage and pulses damage an area
+  ---
+  duration_ms: 0.1432
+  type: 'test'
+  ...
+# Subtest: experience overflow queues levels, offers are unique, invalid choices are ignored
+ok 7 - experience overflow queues levels, offers are unique, invalid choices are ignored
+  ---
+  duration_ms: 0.1553
+  type: 'test'
+  ...
+# Subtest: every upgrade affects gameplay and healing respects max health
+ok 8 - every upgrade affects gameplay and healing respects max health
+  ---
+  duration_ms: 0.1376
+  type: 'test'
+  ...
+# Subtest: sixth wave spawns one boss; three minutes wins and freezes the result
+ok 9 - sixth wave spawns one boss; three minutes wins and freezes the result
+  ---
+  duration_ms: 0.549
+  type: 'test'
+  ...
+# Subtest: large battles bound gem allocation without losing experience value
+ok 10 - large battles bound gem allocation without losing experience value
+  ---
+  duration_ms: 0.3807
+  type: 'test'
+  ...
+# Subtest: full three-minute seeded simulations keep state finite and bounded
+ok 11 - full three-minute seeded simulations keep state finite and bounded
+  ---
+  duration_ms: 378.9928
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries, valid relative resources, and one lobby entry
+ok 12 - eight complete dictionaries, valid relative resources, and one lobby entry
+  ---
+  duration_ms: 4.919
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 439.8702

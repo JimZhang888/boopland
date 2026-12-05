@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: deal contains 52 unique cards, 13 per player, and is reproducible
+ok 1 - deal contains 52 unique cards, 13 per player, and is reproducible
+  ---
+  duration_ms: 6.41
+  type: 'test'
+  ...
+# Subtest: all four pass directions and simultaneous exchange preserve ownership
+ok 2 - all four pass directions and simultaneous exchange preserve ownership
+  ---
+  duration_ms: 1.534
+  type: 'test'
+  ...
+# Subtest: invalid passing is atomic; duplicate cards and non-owned cards are rejected
+ok 3 - invalid passing is atomic; duplicate cards and non-owned cards are rejected
+  ---
+  duration_ms: 0.551
+  type: 'test'
+  ...
+# Subtest: opening club two and following suit are compulsory
+ok 4 - opening club two and following suit are compulsory
+  ---
+  duration_ms: 0.1962
+  type: 'test'
+  ...
+# Subtest: first trick excludes penalty discards except a hand with only penalty cards
+ok 5 - first trick excludes penalty discards except a hand with only penalty cards
+  ---
+  duration_ms: 0.117
+  type: 'test'
+  ...
+# Subtest: hearts cannot lead before breaking, except an all-heart hand; queen does not break hearts
+ok 6 - hearts cannot lead before breaking, except an all-heart hand; queen does not break hearts
+  ---
+  duration_ms: 0.0927
+  type: 'test'
+  ...
+# Subtest: only the led suit can win; collecting scores all penalties and gives winner the lead
+ok 7 - only the led suit can win; collecting scores all penalties and gives winner the lead
+  ---
+  duration_ms: 0.1168
+  type: 'test'
+  ...
+# Subtest: shooting the moon assigns 26 to each opponent; ordinary rounds sum to 26
+ok 8 - shooting the moon assigns 26 to each opponent; ordinary rounds sum to 26
+  ---
+  duration_ms: 0.1438
+  type: 'test'
+  ...
+# Subtest: moon scoring is applied before testing the 100-point threshold
+ok 9 - moon scoring is applied before testing the 100-point threshold
+  ---
+  duration_ms: 0.1369
+  type: 'test'
+  ...
+# Subtest: normal threshold finish and shared winners
+ok 10 - normal threshold finish and shared winners
+  ---
+  duration_ms: 0.2225
+  type: 'test'
+  ...
+# Subtest: computer choices use only the player hand and public information
+ok 11 - computer choices use only the player hand and public information
+  ---
+  duration_ms: 0.2562
+  type: 'test'
+  ...
+# Subtest: 60 complete games conserve all cards, choose legal moves, and reproduce saves
+ok 12 - 60 complete games conserve all cards, choose legal moves, and reproduce saves
+  ---
+  duration_ms: 336.8524
+  type: 'test'
+  ...
+# Subtest: corrupted or illegal save events are rejected
+ok 13 - corrupted or illegal save events are rejected
+  ---
+  duration_ms: 0.2505
+  type: 'test'
+  ...
+# Subtest: eight complete translation dictionaries have identical keys and placeholders
+ok 14 - eight complete translation dictionaries have identical keys and placeholders
+  ---
+  duration_ms: 2.9432
+  type: 'test'
+  ...
+# Subtest: HTML language bindings, scripts, styles and local assets resolve
+ok 15 - HTML language bindings, scripts, styles and local assets resolve
+  ---
+  duration_ms: 1.6097
+  type: 'test'
+  ...
+# Subtest: lobby contains one Hearts record with all seven translated cards and valid cover
+ok 16 - lobby contains one Hearts record with all seven translated cards and valid cover
+  ---
+  duration_ms: 3.4786
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 459.6235

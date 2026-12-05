@@ -1,0 +1,26 @@
+PASS file URL loads 52 cards and a language-preserving lobby link
+PASS mouse selection, legal move, illegal move, keyboard undo and reload
+PASS hint selects a legal move and collection can be undone
+PASS seed validation, same-seed restart, daily and notebook choices
+PASS all eight languages change titles, controls, hints and accessible labels without resetting progress
+PASS viewport 320x568
+PASS viewport 360x640
+PASS viewport 390x844
+PASS viewport 568x320
+PASS viewport 844x390
+PASS viewport 768x1024
+PASS viewport 1024x768
+PASS viewport 1280x720
+PASS viewport 1920x1080
+PASS column expansion and keyboard arrow navigation
+PASS complete seed 1 through mouse moves, win, reload, undo, replay and next page
+PASS final notebook page completion and full-course restart
+PASS a legally reached blocked game offers undo and restores its previous position
+PASS double-click foundation move and safe collection each undo correctly
+PASS rules and seed dialogs stay reachable in all languages on short landscape
+PASS corrupt save safely opens a fresh deal
+PASS disabled storage remains playable
+PASS touch tap selection and move on a small portrait screen
+PASS plain static HTTP loads offline assets and preserves the language
+PASS no JavaScript runtime errors
+25 passed, 0 failed

@@ -1,0 +1,304 @@
+TAP version 13
+# Subtest: plain and numbered walls stop light in both axes
+ok 1 - plain and numbered walls stop light in both axes
+  ---
+  duration_ms: 2.1054
+  type: 'test'
+  ...
+# Subtest: light travels orthogonally, never diagonally
+ok 2 - light travels orthogonally, never diagonally
+  ---
+  duration_ms: 0.1424
+  type: 'test'
+  ...
+# Subtest: lamps see through empty squares and pencil notes
+ok 3 - lamps see through empty squares and pencil notes
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+# Subtest: crossing beams are legal when their lamps cannot see each other
+ok 4 - crossing beams are legal when their lamps cannot see each other
+  ---
+  duration_ms: 0.1073
+  type: 'test'
+  ...
+# Subtest: numbers count only immediate orthogonal lamps
+ok 5 - numbers count only immediate orthogonal lamps
+  ---
+  duration_ms: 0.1593
+  type: 'test'
+  ...
+# Subtest: zero clues forbid adjacent lamps but not diagonally placed lamps
+ok 6 - zero clues forbid adjacent lamps but not diagonally placed lamps
+  ---
+  duration_ms: 0.0924
+  type: 'test'
+  ...
+# Subtest: illuminating every white square does not bypass an unmet number
+ok 7 - illuminating every white square does not bypass an unmet number
+  ---
+  duration_ms: 0.0891
+  type: 'test'
+  ...
+# Subtest: a dark isolated region prevents completion
+ok 8 - a dark isolated region prevents completion
+  ---
+  duration_ms: 0.1204
+  type: 'test'
+  ...
+# Subtest: notes can remain on a solved board and do not obstruct light
+ok 9 - notes can remain on a solved board and do not obstruct light
+  ---
+  duration_ms: 0.0795
+  type: 'test'
+  ...
+# Subtest: solution validator rejects duplicates, walls, non-integers and conflicts
+ok 10 - solution validator rejects duplicates, walls, non-integers and conflicts
+  ---
+  duration_ms: 0.1853
+  type: 'test'
+  ...
+# Subtest: invalid layouts and board values are rejected
+ok 11 - invalid layouts and board values are rejected
+  ---
+  duration_ms: 0.2217
+  type: 'test'
+  ...
+# Subtest: lamp/note actions replace each other and toggling twice clears
+ok 12 - lamp/note actions replace each other and toggling twice clears
+  ---
+  duration_ms: 0.1089
+  type: 'test'
+  ...
+# Subtest: walls and out-of-range inputs leave state untouched
+ok 13 - walls and out-of-range inputs leave state untouched
+  ---
+  duration_ms: 0.0706
+  type: 'test'
+  ...
+# Subtest: undo reverses lamps and notes, with a stable empty-history boundary
+ok 14 - undo reverses lamps and notes, with a stable empty-history boundary
+  ---
+  duration_ms: 0.0844
+  type: 'test'
+  ...
+# Subtest: restart clears lamps, notes, history, moves, hints and time
+ok 15 - restart clears lamps, notes, history, moves, hints and time
+  ---
+  duration_ms: 0.1015
+  type: 'test'
+  ...
+# Subtest: resume round trip preserves history, notes, hints and elapsed time
+ok 16 - resume round trip preserves history, notes, hints and elapsed time
+  ---
+  duration_ms: 0.2136
+  type: 'test'
+  ...
+# Subtest: damaged saves recover and invalid history never enters the board
+ok 17 - damaged saves recover and invalid history never enters the board
+  ---
+  duration_ms: 0.1668
+  type: 'test'
+  ...
+# Subtest: hint repairs a wrong lamp, is undoable, and retains its usage count
+ok 18 - hint repairs a wrong lamp, is undoable, and retains its usage count
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: hints replace blocking notes, reach victory and stop on solved boards
+ok 19 - hints replace blocking notes, reach victory and stop on solved boards
+  ---
+  duration_ms: 0.0838
+  type: 'test'
+  ...
+# Subtest: undo history stays bounded after long play and restores after save
+ok 20 - undo history stays bounded after long play and restores after save
+  ---
+  duration_ms: 0.6819
+  type: 'test'
+  ...
+# Subtest: 300 reproducible random states agree with an independent coordinate oracle
+ok 21 - 300 reproducible random states agree with an independent coordinate oracle
+  ---
+  duration_ms: 6.9845
+  type: 'test'
+  ...
+# Subtest: independent solver matches exhaustive enumeration of 80 tiny random puzzles
+ok 22 - independent solver matches exhaustive enumeration of 80 tiny random puzzles
+  ---
+  duration_ms: 6.404
+  type: 'test'
+  ...
+# Subtest: catalogue contains 24 distinct originals in four chapters
+ok 23 - catalogue contains 24 distinct originals in four chapters
+  ---
+  duration_ms: 0.1351
+  type: 'test'
+  ...
+# Subtest: puzzle 01 has exactly one independently verified solution
+ok 24 - puzzle 01 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1913
+  type: 'test'
+  ...
+# Subtest: puzzle 02 has exactly one independently verified solution
+ok 25 - puzzle 02 has exactly one independently verified solution
+  ---
+  duration_ms: 0.2294
+  type: 'test'
+  ...
+# Subtest: puzzle 03 has exactly one independently verified solution
+ok 26 - puzzle 03 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1322
+  type: 'test'
+  ...
+# Subtest: puzzle 04 has exactly one independently verified solution
+ok 27 - puzzle 04 has exactly one independently verified solution
+  ---
+  duration_ms: 0.139
+  type: 'test'
+  ...
+# Subtest: puzzle 05 has exactly one independently verified solution
+ok 28 - puzzle 05 has exactly one independently verified solution
+  ---
+  duration_ms: 0.3219
+  type: 'test'
+  ...
+# Subtest: puzzle 06 has exactly one independently verified solution
+ok 29 - puzzle 06 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1981
+  type: 'test'
+  ...
+# Subtest: puzzle 07 has exactly one independently verified solution
+ok 30 - puzzle 07 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1307
+  type: 'test'
+  ...
+# Subtest: puzzle 08 has exactly one independently verified solution
+ok 31 - puzzle 08 has exactly one independently verified solution
+  ---
+  duration_ms: 0.2195
+  type: 'test'
+  ...
+# Subtest: puzzle 09 has exactly one independently verified solution
+ok 32 - puzzle 09 has exactly one independently verified solution
+  ---
+  duration_ms: 0.2895
+  type: 'test'
+  ...
+# Subtest: puzzle 10 has exactly one independently verified solution
+ok 33 - puzzle 10 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1381
+  type: 'test'
+  ...
+# Subtest: puzzle 11 has exactly one independently verified solution
+ok 34 - puzzle 11 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1662
+  type: 'test'
+  ...
+# Subtest: puzzle 12 has exactly one independently verified solution
+ok 35 - puzzle 12 has exactly one independently verified solution
+  ---
+  duration_ms: 0.2375
+  type: 'test'
+  ...
+# Subtest: puzzle 13 has exactly one independently verified solution
+ok 36 - puzzle 13 has exactly one independently verified solution
+  ---
+  duration_ms: 0.3288
+  type: 'test'
+  ...
+# Subtest: puzzle 14 has exactly one independently verified solution
+ok 37 - puzzle 14 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1727
+  type: 'test'
+  ...
+# Subtest: puzzle 15 has exactly one independently verified solution
+ok 38 - puzzle 15 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1561
+  type: 'test'
+  ...
+# Subtest: puzzle 16 has exactly one independently verified solution
+ok 39 - puzzle 16 has exactly one independently verified solution
+  ---
+  duration_ms: 0.1603
+  type: 'test'
+  ...
+# Subtest: puzzle 17 has exactly one independently verified solution
+ok 40 - puzzle 17 has exactly one independently verified solution
+  ---
+  duration_ms: 0.4979
+  type: 'test'
+  ...
+# Subtest: puzzle 18 has exactly one independently verified solution
+ok 41 - puzzle 18 has exactly one independently verified solution
+  ---
+  duration_ms: 0.9592
+  type: 'test'
+  ...
+# Subtest: puzzle 19 has exactly one independently verified solution
+ok 42 - puzzle 19 has exactly one independently verified solution
+  ---
+  duration_ms: 0.4309
+  type: 'test'
+  ...
+# Subtest: puzzle 20 has exactly one independently verified solution
+ok 43 - puzzle 20 has exactly one independently verified solution
+  ---
+  duration_ms: 0.2552
+  type: 'test'
+  ...
+# Subtest: puzzle 21 has exactly one independently verified solution
+ok 44 - puzzle 21 has exactly one independently verified solution
+  ---
+  duration_ms: 0.5168
+  type: 'test'
+  ...
+# Subtest: puzzle 22 has exactly one independently verified solution
+ok 45 - puzzle 22 has exactly one independently verified solution
+  ---
+  duration_ms: 0.7555
+  type: 'test'
+  ...
+# Subtest: puzzle 23 has exactly one independently verified solution
+ok 46 - puzzle 23 has exactly one independently verified solution
+  ---
+  duration_ms: 0.5078
+  type: 'test'
+  ...
+# Subtest: puzzle 24 has exactly one independently verified solution
+ok 47 - puzzle 24 has exactly one independently verified solution
+  ---
+  duration_ms: 0.5869
+  type: 'test'
+  ...
+# Subtest: eight full dictionaries have identical keys and interpolation variables
+ok 48 - eight full dictionaries have identical keys and interpolation variables
+  ---
+  duration_ms: 1.036
+  type: 'test'
+  ...
+# Subtest: static localization bindings, offline scripts and required shared scripts resolve
+ok 49 - static localization bindings, offline scripts and required shared scripts resolve
+  ---
+  duration_ms: 1.0905
+  type: 'test'
+  ...
+1..49
+# tests 49
+# suites 0
+# pass 49
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 85.5961

@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: four original chapters each have eight unique scene mutations
+ok 1 - four original chapters each have eight unique scene mutations
+  ---
+  duration_ms: 1.1436
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-1 / clockLeft
+ok 2 - visible mutation: post-1 / clockLeft
+  ---
+  duration_ms: 0.7713
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-2 / missingSlot
+ok 3 - visible mutation: post-2 / missingSlot
+  ---
+  duration_ms: 0.1368
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-3 / invertedBird
+ok 4 - visible mutation: post-3 / invertedBird
+  ---
+  duration_ms: 0.1116
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-4 / floatingParcel
+ok 5 - visible mutation: post-4 / floatingParcel
+  ---
+  duration_ms: 0.1239
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-5 / stripedUmbrella
+ok 6 - visible mutation: post-5 / stripedUmbrella
+  ---
+  duration_ms: 0.156
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-6 / openBox
+ok 7 - visible mutation: post-6 / openBox
+  ---
+  duration_ms: 0.0939
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-7 / ceilingTracks
+ok 8 - visible mutation: post-7 / ceilingTracks
+  ---
+  duration_ms: 0.1022
+  type: 'test'
+  ...
+# Subtest: visible mutation: post-8 / doubleHandle
+ok 9 - visible mutation: post-8 / doubleHandle
+  ---
+  duration_ms: 0.1145
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-1 / eyeFlower
+ok 10 - visible mutation: glass-1 / eyeFlower
+  ---
+  duration_ms: 0.3508
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-2 / doubleSpout
+ok 11 - visible mutation: glass-2 / doubleSpout
+  ---
+  duration_ms: 0.1398
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-3 / dryVine
+ok 12 - visible mutation: glass-3 / dryVine
+  ---
+  duration_ms: 0.0876
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-4 / invertedPot
+ok 13 - visible mutation: glass-4 / invertedPot
+  ---
+  duration_ms: 0.061
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-5 / pondFish
+ok 14 - visible mutation: glass-5 / pondFish
+  ---
+  duration_ms: 0.129
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-6 / nightWindow
+ok 15 - visible mutation: glass-6 / nightWindow
+  ---
+  duration_ms: 0.0739
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-7 / mushroomCactus
+ok 16 - visible mutation: glass-7 / mushroomCactus
+  ---
+  duration_ms: 0.0664
+  type: 'test'
+  ...
+# Subtest: visible mutation: glass-8 / floatingBench
+ok 17 - visible mutation: glass-8 / floatingBench
+  ---
+  duration_ms: 0.0651
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-1 / boneFish
+ok 18 - visible mutation: tide-1 / boneFish
+  ---
+  duration_ms: 0.1801
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-2 / strayBubbles
+ok 19 - visible mutation: tide-2 / strayBubbles
+  ---
+  duration_ms: 0.0577
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-3 / invertedAnchor
+ok 20 - visible mutation: tide-3 / invertedAnchor
+  ---
+  duration_ms: 0.0804
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-4 / giantShell
+ok 21 - visible mutation: tide-4 / giantShell
+  ---
+  duration_ms: 0.0586
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-5 / southCompass
+ok 22 - visible mutation: tide-5 / southCompass
+  ---
+  duration_ms: 0.0637
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-6 / invertedWave
+ok 23 - visible mutation: tide-6 / invertedWave
+  ---
+  duration_ms: 0.2821
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-7 / floorPuddle
+ok 24 - visible mutation: tide-7 / floorPuddle
+  ---
+  duration_ms: 0.0794
+  type: 'test'
+  ...
+# Subtest: visible mutation: tide-8 / snakeRope
+ok 25 - visible mutation: tide-8 / snakeRope
+  ---
+  duration_ms: 0.0574
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-1 / paperSnail
+ok 26 - visible mutation: paper-1 / paperSnail
+  ---
+  duration_ms: 0.156
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-2 / tiltedArt
+ok 27 - visible mutation: paper-2 / tiltedArt
+  ---
+  duration_ms: 0.0459
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-3 / risingThread
+ok 28 - visible mutation: paper-3 / risingThread
+  ---
+  duration_ms: 0.0445
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-4 / watchingBust
+ok 29 - visible mutation: paper-4 / watchingBust
+  ---
+  duration_ms: 0.0478
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-5 / giantScissors
+ok 30 - visible mutation: paper-5 / giantScissors
+  ---
+  duration_ms: 0.0549
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-6 / starLantern
+ok 31 - visible mutation: paper-6 / starLantern
+  ---
+  duration_ms: 0.0369
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-7 / inkSpill
+ok 32 - visible mutation: paper-7 / inkSpill
+  ---
+  duration_ms: 0.0332
+  type: 'test'
+  ...
+# Subtest: visible mutation: paper-8 / floatingStool
+ok 33 - visible mutation: paper-8 / floatingStool
+  ---
+  duration_ms: 0.0319
+  type: 'test'
+  ...
+# Subtest: normal corridors have no enabled anomalies or feedback leakage
+ok 34 - normal corridors have no enabled anomalies or feedback leakage
+  ---
+  duration_ms: 0.3137
+  type: 'test'
+  ...
+# Subtest: each initial chapter deck has every anomaly and exactly eight clean scenes
+ok 35 - each initial chapter deck has every anomaly and exactly eight clean scenes
+  ---
+  duration_ms: 1.5192
+  type: 'test'
+  ...
+# Subtest: visual observer completes 40 seeded full games through real decisions
+ok 36 - visual observer completes 40 seeded full games through real decisions
+  ---
+  duration_ms: 41.2473
+  type: 'test'
+  ...
+# Subtest: both correct actions exactly match visual differences across 100 seeds
+ok 37 - both correct actions exactly match visual differences across 100 seeds
+  ---
+  duration_ms: 10.3853
+  type: 'test'
+  ...
+# Subtest: wrong decisions reset streak, retain earned correct totals and do not unlock early
+ok 38 - wrong decisions reset streak, retain earned correct totals and do not unlock early
+  ---
+  duration_ms: 0.3466
+  type: 'test'
+  ...
+# Subtest: twenty correct alone is insufficient without the ending streak
+ok 39 - twenty correct alone is insufficient without the ending streak
+  ---
+  duration_ms: 0.3152
+  type: 'test'
+  ...
+# Subtest: error-heavy multi-round game still completes and covers all journal entries
+ok 40 - error-heavy multi-round game still completes and covers all journal entries
+  ---
+  duration_ms: 1.26
+  type: 'test'
+  ...
+# Subtest: journal records resolved anomalies once, including mistakes, never clean scenes
+ok 41 - journal records resolved anomalies once, including mistakes, never clean scenes
+  ---
+  duration_ms: 0.3982
+  type: 'test'
+  ...
+# Subtest: every phase and checkpoint restores exactly by deterministic replay
+ok 42 - every phase and checkpoint restores exactly by deterministic replay
+  ---
+  duration_ms: 61.1644
+  type: 'test'
+  ...
+# Subtest: restoring an unresolved loop does not leak an earlier result or create a journal entry
+ok 43 - restoring an unresolved loop does not leak an earlier result or create a journal entry
+  ---
+  duration_ms: 0.1279
+  type: 'test'
+  ...
+# Subtest: invalid, oversized, unsupported and impossible save histories recover safely
+ok 44 - invalid, oversized, unsupported and impossible save histories recover safely
+  ---
+  duration_ms: 0.4277
+  type: 'test'
+  ...
+# Subtest: restarts clear progress and equal seeds give exactly reproducible routes
+ok 45 - restarts clear progress and equal seeds give exactly reproducible routes
+  ---
+  duration_ms: 0.5763
+  type: 'test'
+  ...
+# Subtest: invalid actions and cross-chapter anomaly models are rejected immutably
+ok 46 - invalid actions and cross-chapter anomaly models are rejected immutably
+  ---
+  duration_ms: 0.1733
+  type: 'test'
+  ...
+# Subtest: all eight complete dictionaries include all 32 truthful anomaly descriptions
+ok 47 - all eight complete dictionaries include all 32 truthful anomaly descriptions
+  ---
+  duration_ms: 0.8683
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 184.6613

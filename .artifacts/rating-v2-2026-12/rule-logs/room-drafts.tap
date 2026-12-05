@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: 28 distinct room identities with resources, nine notes and three devices
+ok 1 - 28 distinct room identities with resources, nine notes and three devices
+  ---
+  duration_ms: 0.7724
+  type: 'test'
+  ...
+# Subtest: all eight languages have every key, without Chinese fallbacks
+ok 2 - all eight languages have every key, without Chinese fallbacks
+  ---
+  duration_ms: 0.8934
+  type: 'test'
+  ...
+# Subtest: rotation cycles and cardinal opposites are correct
+ok 3 - rotation cycles and cardinal opposites are correct
+  ---
+  duration_ms: 0.1861
+  type: 'test'
+  ...
+# Subtest: invalid directions, mismatched doors and off-board doors cannot mutate a run
+ok 4 - invalid directions, mismatched doors and off-board doors cannot mutate a run
+  ---
+  duration_ms: 13.1843
+  type: 'test'
+  ...
+# Subtest: three affordable, extendable offers; cancellation cannot reroll
+ok 5 - three affordable, extendable offers; cancellation cannot reroll
+  ---
+  duration_ms: 330.9784
+  type: 'test'
+  ...
+# Subtest: build costs exactly two steps, key fees and one-time entry rewards
+ok 6 - build costs exactly two steps, key fees and one-time entry rewards
+  ---
+  duration_ms: 212.3746
+  type: 'test'
+  ...
+# Subtest: insufficient keys and steps reject atomically; a zero-step walk loses
+ok 7 - insufficient keys and steps reject atomically; a zero-step walk loses
+  ---
+  duration_ms: 11.5335
+  type: 'test'
+  ...
+# Subtest: independent enumerators prove each printed puzzle has exactly one solution
+ok 8 - independent enumerators prove each printed puzzle has exactly one solution
+  ---
+  duration_ms: 45.3372
+  type: 'test'
+  ...
+# Subtest: puzzle rules require clues, wrong answers are free, hints cap and solved inputs persist
+ok 9 - puzzle rules require clues, wrong answers are free, hints cap and solved inputs persist
+  ---
+  duration_ms: 212.8123
+  type: 'test'
+  ...
+# Subtest: seed reproduces a whole run and every draft; autosave round trips pending rotation
+ok 10 - seed reproduces a whole run and every draft; autosave round trips pending rotation
+  ---
+  duration_ms: 1513.9322
+  type: 'test'
+  ...
+# Subtest: corrupt, truncated, oversized and structurally invalid saves fall back safely
+ok 11 - corrupt, truncated, oversized and structurally invalid saves fall back safely
+  ---
+  duration_ms: 0.4589
+  type: 'test'
+  ...
+# Subtest: notes persist across chapter retries, complete journeys and separate notebook recovery
+ok 12 - notes persist across chapter retries, complete journeys and separate notebook recovery
+  ---
+  duration_ms: 832.7331
+  type: 'test'
+  ...
+# Subtest: 30 full three-chapter expeditions via actual walking, drafting, rotating and puzzle actions
+ok 13 - 30 full three-chapter expeditions via actual walking, drafting, rotating and puzzle actions
+  ---
+  duration_ms: 24015.5848
+  type: 'test'
+  ...
+# Subtest: the four original checksum-valid review saves are rejected and choose cannot corrupt resources
+ok 14 - the four original checksum-valid review saves are rejected and choose cannot corrupt resources
+  ---
+  duration_ms: 5.1803
+  type: 'test'
+  ...
+# Subtest: map, cached deals and pending cards reject prototype names and non-string room IDs
+ok 15 - map, cached deals and pending cards reject prototype names and non-string room IDs
+  ---
+  duration_ms: 15.5223
+  type: 'test'
+  ...
+# Subtest: placement rejects invalid room IDs without coercion; all 28 real rooms still work
+ok 16 - placement rejects invalid room IDs without coercion; all 28 real rooms still work
+  ---
+  duration_ms: 19.7682
+  type: 'test'
+  ...
+# Subtest: invalid actions and inherited or coerced state IDs are rejected atomically
+ok 17 - invalid actions and inherited or coerced state IDs are rejected atomically
+  ---
+  duration_ms: 12.9149
+  type: 'test'
+  ...
+# Subtest: a legitimate pre-fix pending save preserves rotation, resources, notes and deterministic next actions
+ok 18 - a legitimate pre-fix pending save preserves rotation, resources, notes and deterministic next actions
+  ---
+  duration_ms: 1.5512
+  type: 'test'
+  ...
+# Subtest: a restored pre-fix game finishes all three chapters with a save/load after every real action
+ok 19 - a restored pre-fix game finishes all three chapters with a save/load after every real action
+  ---
+  duration_ms: 833.1841
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28286.3976

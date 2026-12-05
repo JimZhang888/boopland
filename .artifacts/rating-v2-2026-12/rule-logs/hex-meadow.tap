@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: rotation preserves every terrain edge and completes a six-step cycle
+ok 1 - rotation preserves every terrain edge and completes a six-step cycle
+  ---
+  duration_ms: 1.1674
+  type: 'test'
+  ...
+# Subtest: starting landscape has matching river boundaries and expected connected regions
+ok 2 - starting landscape has matching river boundaries and expected connected regions
+  ---
+  duration_ms: 1.145
+  type: 'test'
+  ...
+# Subtest: river outlets reject land in both directions and accept aligned water
+ok 3 - river outlets reject land in both directions and accept aligned water
+  ---
+  duration_ms: 0.2637
+  type: 'test'
+  ...
+# Subtest: touching terrain only counts when the shared edges connect
+ok 4 - touching terrain only counts when the shared edges connect
+  ---
+  duration_ms: 0.1747
+  type: 'test'
+  ...
+# Subtest: a perfect placement rewards only when at least three neighboring edges match
+ok 5 - a perfect placement rewards only when at least three neighboring edges match
+  ---
+  duration_ms: 0.4561
+  type: 'test'
+  ...
+# Subtest: joining a region completes its goal once and grants tiles and points
+ok 6 - joining a region completes its goal once and grants tiles and points
+  ---
+  duration_ms: 2.2172
+  type: 'test'
+  ...
+# Subtest: save replay and undo exactly restore the queue, bag, rewards and score
+ok 7 - save replay and undo exactly restore the queue, bag, rewards and score
+  ---
+  duration_ms: 7.3207
+  type: 'test'
+  ...
+# Subtest: swap has a fixed budget and invalid moves never mutate state
+ok 8 - swap has a fixed budget and invalid moves never mutate state
+  ---
+  duration_ms: 0.2003
+  type: 'test'
+  ...
+# Subtest: classic run ends on its last tile; free mode keeps its supply
+ok 9 - classic run ends on its last tile; free mode keeps its supply
+  ---
+  duration_ms: 17.0828
+  type: 'test'
+  ...
+# Subtest: corrupt and impossible save data are rejected
+ok 10 - corrupt and impossible save data are rejected
+  ---
+  duration_ms: 0.2167
+  type: 'test'
+  ...
+# Subtest: seeded play offers legal placements and preserves all river joins
+ok 11 - seeded play offers legal placements and preserves all river joins
+  ---
+  duration_ms: 86.3484
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries, placeholders, local assets and unique lobby registration
+ok 12 - eight complete dictionaries, placeholders, local assets and unique lobby registration
+  ---
+  duration_ms: 5.8507
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 173.8515

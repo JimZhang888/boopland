@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: supported combinations, boundaries, and bomb hierarchy
+ok 1 - supported combinations, boundaries, and bomb hierarchy
+  ---
+  duration_ms: 0.8677
+  type: 'test'
+  ...
+# Subtest: opening restrictions and rejected actions do not mutate the game
+ok 2 - opening restrictions and rejected actions do not mutate the game
+  ---
+  duration_ms: 2.0499
+  type: 'test'
+  ...
+# Subtest: passing resets the trick, including after its leader finishes
+ok 3 - passing resets the trick, including after its leader finishes
+  ---
+  duration_ms: 0.6106
+  type: 'test'
+  ...
+# Subtest: a player can rejoin after passing if another player raises
+ok 4 - a player can rejoin after passing if another player raises
+  ---
+  duration_ms: 0.1271
+  type: 'test'
+  ...
+# Subtest: 250 seeded complete games conserve cards and terminate with three unique places
+ok 5 - 250 seeded complete games conserve cards and terminate with three unique places
+  ---
+  duration_ms: 200.4347
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 257.9014

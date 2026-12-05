@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: the closest surviving cap counts anywhere on the desk
+ok 1 - the closest surviving cap counts anywhere on the desk
+  ---
+  duration_ms: 1.4008
+  type: 'test'
+  ...
+# Subtest: a strong hit displaces either team and can decide the end
+ok 2 - a strong hit displaces either team and can decide the end
+  ---
+  duration_ms: 1.1015
+  type: 'test'
+  ...
+# Subtest: an empty desk or equal opposing distances award no point
+ok 3 - an empty desk or equal opposing distances award no point
+  ---
+  duration_ms: 0.171
+  type: 'test'
+  ...
+# Subtest: a blocked launch mark offers a clear start at the same edge
+ok 4 - a blocked launch mark offers a clear start at the same edge
+  ---
+  duration_ms: 0.0915
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.815

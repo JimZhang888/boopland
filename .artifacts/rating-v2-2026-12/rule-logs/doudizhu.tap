@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 54 unique cards, seeded deals, all first seats and 17/17/17 + 3
+ok 1 - 54 unique cards, seeded deals, all first seats and 17/17/17 + 3
+  ---
+  duration_ms: 4.9597
+  type: 'test'
+  ...
+# Subtest: all fourteen supported combination types
+ok 2 - all fourteen supported combination types
+  ---
+  duration_ms: 0.5535
+  type: 'test'
+  ...
+# Subtest: invalid runs, attachments, duplicate identities and malformed cards rejected
+ok 3 - invalid runs, attachments, duplicate identities and malformed cards rejected
+  ---
+  duration_ms: 0.1613
+  type: 'test'
+  ...
+# Subtest: comparisons enforce size, body rank and bomb/rocket precedence
+ok 4 - comparisons enforce size, body rank and bomb/rocket precedence
+  ---
+  duration_ms: 0.1414
+  type: 'test'
+  ...
+# Subtest: bidding validates turn and increasing bids, 3 ends early, all-pass redeal
+ok 5 - bidding validates turn and increasing bids, 3 ends early, all-pass redeal
+  ---
+  duration_ms: 0.232
+  type: 'test'
+  ...
+# Subtest: illegal plays are transactional and two passes return leadership
+ok 6 - illegal plays are transactional and two passes return leadership
+  ---
+  duration_ms: 0.2228
+  type: 'test'
+  ...
+# Subtest: spring, counter-spring, bombs, ordinary team victory and zero-sum scoring
+ok 7 - spring, counter-spring, bombs, ordinary team victory and zero-sum scoring
+  ---
+  duration_ms: 0.2945
+  type: 'test'
+  ...
+# Subtest: move generator agrees with exhaustive subsets including airplane and four-card wings
+ok 8 - move generator agrees with exhaustive subsets including airplane and four-card wings
+  ---
+  duration_ms: 20.2458
+  type: 'test'
+  ...
+# Subtest: AI lets its farmer partner lead, but goes out when possible
+ok 9 - AI lets its farmer partner lead, but goes out when possible
+  ---
+  duration_ms: 0.4398
+  type: 'test'
+  ...
+# Subtest: 120 complete seeded AI rounds stay legal, conserve cards and replay exactly
+ok 10 - 120 complete seeded AI rounds stay legal, conserve cards and replay exactly
+  ---
+  duration_ms: 145.8265
+  type: 'test'
+  ...
+# Subtest: invalid saves cannot inject ownership, turns, duplicate cards or missing seeds
+ok 11 - invalid saves cannot inject ownership, turns, duplicate cards or missing seeds
+  ---
+  duration_ms: 0.3058
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries, matching variables, bindings and lobby registration
+ok 12 - eight complete dictionaries, matching variables, bindings and lobby registration
+  ---
+  duration_ms: 7.1662
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 237.3592

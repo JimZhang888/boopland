@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: meadow can finish cleanly with player inputs and replays deterministically
+ok 1 - meadow can finish cleanly with player inputs and replays deterministically
+  ---
+  duration_ms: 5.4668
+  type: 'test'
+  ...
+# Subtest: pines can finish cleanly with player inputs and replays deterministically
+ok 2 - pines can finish cleanly with player inputs and replays deterministically
+  ---
+  duration_ms: 3.0257
+  type: 'test'
+  ...
+# Subtest: pass can finish cleanly with player inputs and replays deterministically
+ok 3 - pass can finish cleanly with player inputs and replays deterministically
+  ---
+  duration_ms: 1.8748
+  type: 'test'
+  ...
+# Subtest: reverse, repeated, out-of-order and on-line starts do not consume gates
+ok 4 - reverse, repeated, out-of-order and on-line starts do not consume gates
+  ---
+  duration_ms: 0.2651
+  type: 'test'
+  ...
+# Subtest: gate uses the interpolated crossing point, including the pole boundary
+ok 5 - gate uses the interpolated crossing point, including the pole boundary
+  ---
+  duration_ms: 0.1144
+  type: 'test'
+  ...
+# Subtest: a segment spanning multiple gates resolves each once and charges each miss once
+ok 6 - a segment spanning multiple gates resolves each once and charges each miss once
+  ---
+  duration_ms: 0.0839
+  type: 'test'
+  ...
+# Subtest: snowdrift slows a run temporarily, then full downhill speed returns
+ok 7 - snowdrift slows a run temporarily, then full downhill speed returns
+  ---
+  duration_ms: 0.1337
+  type: 'test'
+  ...
+# Subtest: steering eases into both edges and returns toward straight when released
+ok 8 - steering eases into both edges and returns toward straight when released
+  ---
+  duration_ms: 0.1193
+  type: 'test'
+  ...
+# Subtest: the last course narrows and every gate remains inside its piste
+ok 9 - the last course narrows and every gate remains inside its piste
+  ---
+  duration_ms: 0.1511
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 61.1413

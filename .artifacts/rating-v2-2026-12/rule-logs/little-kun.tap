@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: movement accelerates promptly, brakes promptly and normalizes diagonals
+ok 1 - movement accelerates promptly, brakes promptly and normalizes diagonals
+  ---
+  duration_ms: 2.1409
+  type: 'test'
+  ...
+# Subtest: dash spends energy once, protects from contact and recovers
+ok 2 - dash spends energy once, protects from contact and recovers
+  ---
+  duration_ms: 0.4252
+  type: 'test'
+  ...
+# Subtest: only smaller fish can be eaten; similar sized fish are harmless
+ok 3 - only smaller fish can be eaten; similar sized fish are harmless
+  ---
+  duration_ms: 0.2026
+  type: 'test'
+  ...
+# Subtest: damage has grace time, preserves growth and leads to a restartable loss
+ok 4 - damage has grace time, preserves growth and leads to a restartable loss
+  ---
+  duration_ms: 0.5992
+  type: 'test'
+  ...
+# Subtest: all six forms are reachable, heal, and unlock an invulnerable Kun with suction
+ok 5 - all six forms are reachable, heal, and unlock an invulnerable Kun with suction
+  ---
+  duration_ms: 0.5231
+  type: 'test'
+  ...
+# Subtest: pearls restore one heart and pause freezes all timers and positions
+ok 6 - pearls restore one heart and pause freezes all timers and positions
+  ---
+  duration_ms: 0.1856
+  type: 'test'
+  ...
+# Subtest: streak multiplier is capped and missed timing resets the streak
+ok 7 - streak multiplier is capped and missed timing resets the streak
+  ---
+  duration_ms: 0.4652
+  type: 'test'
+  ...
+# Subtest: spawn is safe, food stays available, stalls are bounded and the ocean has no hard edge
+ok 8 - spawn is safe, food stays available, stalls are bounded and the ocean has no hard edge
+  ---
+  duration_ms: 0.5298
+  type: 'test'
+  ...
+# Subtest: eight complete translations share placeholders and cover every UI key
+ok 9 - eight complete translations share placeholders and cover every UI key
+  ---
+  duration_ms: 2.7596
+  type: 'test'
+  ...
+# Subtest: lobby contains one valid entry, seven localized cards and existing local assets
+ok 10 - lobby contains one valid entry, seven localized cards and existing local assets
+  ---
+  duration_ms: 4.2884
+  type: 'test'
+  ...
+# Subtest: start focuses the canvas; keyboard, dash, pause and resume operate together
+ok 11 - start focuses the canvas; keyboard, dash, pause and resume operate together
+  ---
+  duration_ms: 35.222
+  type: 'test'
+  ...
+# Subtest: touch joystick ignores other fingers, handles cancellation and can dash simultaneously
+ok 12 - touch joystick ignores other fingers, handles cancellation and can dash simultaneously
+  ---
+  duration_ms: 1.9786
+  type: 'test'
+  ...
+# Subtest: help freezes the game, focus loss clears input, and language changes preserve progress
+ok 13 - help freezes the game, focus loss clears input, and language changes preserve progress
+  ---
+  duration_ms: 2.8522
+  type: 'test'
+  ...
+# Subtest: win UI, Kun ability, loss, restart and best-record persistence
+ok 14 - win UI, Kun ability, loss, restart and best-record persistence
+  ---
+  duration_ms: 3.3507
+  type: 'test'
+  ...
+# Subtest: blocked storage and damaged saves still allow play
+ok 15 - blocked storage and damaged saves still allow play
+  ---
+  duration_ms: 2.4347
+  type: 'test'
+  ...
+# Subtest: renderer accepts every evolution, resize and full effect lifetimes
+ok 16 - renderer accepts every evolution, resize and full effect lifetimes
+  ---
+  duration_ms: 24.3844
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 181.4891

@@ -1,0 +1,13 @@
+intro-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+intro-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+intro-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+easy-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+easy-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+easy-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+medium-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+medium-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+medium-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+hard-1: unique solution; givens, notes, erase, undo, conflicts and completion passed
+hard-2: unique solution; givens, notes, erase, undo, conflicts and completion passed
+hard-3: unique solution; givens, notes, erase, undo, conflicts and completion passed
+Peer-note cleanup, toggle and compound undo passed.

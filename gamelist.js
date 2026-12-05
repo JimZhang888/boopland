@@ -4,7 +4,8 @@
 // 可选：cover: "./games/游戏目录/cover.png"，作为卡片封面。
 // category 只选：休闲、益智、解谜、动作、策略、棋牌；分类译名由大厅统一提供。
 // compositeScore：综合评分（数字）；大厅按分数降序分页，同分保持清单顺序，未评分的排最后。
-// 本次编辑评估的维度、权重与逐款依据见 docs/game-ratings.md。
+// 当前排序口径：v1 历史基础分 + 传统牌棋偏好减 2 分（20 款），九维 v2.2 复评仍待完成。
+// 基础分、扣分与当前榜单分见 docs/game-ratings.md；勿对已扣分的 compositeScore 再次扣分。
 // locales 按全局语言提供 title、description；缺少翻译时回退到基础字段。
 window.GAME_LIST = [
   {
@@ -209,7 +210,7 @@ window.GAME_LIST = [
     title: "金拉米",
     description: "十张纸牌，一位牌友。收集顺子与同点数组，巧妙敲牌，向 100 分慢慢靠近。",
     path: "./games/gin-rummy/index.html",
-    compositeScore: 87.5,
+    compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e5e9dc",
     cover: "./games/gin-rummy/cover.svg",
@@ -245,7 +246,7 @@ window.GAME_LIST = [
     title: "纸间升级 · 拖拉机",
     description: "与电脑队友搭档，亮主、扣底、连对争分。双副牌的一桌默契，从 2 打到 A。",
     path: "./games/tractor/index.html",
-    compositeScore: 86.8,
+    compositeScore: 84.8, // v1 基础分 86.8；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e4e9dc",
     cover: "./games/tractor/cover.svg",
@@ -263,7 +264,7 @@ window.GAME_LIST = [
     title: "斗地主",
     description: "一副纸牌，两位牌友。叫分、出牌、巧配飞机，慢慢打完这一手。",
     path: "./games/doudizhu/index.html",
-    compositeScore: 89.3,
+    compositeScore: 87.3, // v1 基础分 89.3；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e4e9da",
     cover: "./games/doudizhu/cover.svg",
@@ -281,7 +282,7 @@ window.GAME_LIST = [
     title: "红心大战",
     description: "一桌纸牌，三个牌友。避开红心与黑桃 Q，让分数轻一点。",
     path: "./games/hearts/index.html",
-    compositeScore: 87.5,
+    compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e9e8dc",
     cover: "./games/hearts/cover.svg",
@@ -299,7 +300,7 @@ window.GAME_LIST = [
     title: "南通长牌",
     description: "一盏茶，一副长牌。与两位电脑牌友玩双将，碰杠听胡，慢慢过招。",
     path: "./games/nantong-changpai/index.html",
-    compositeScore: 82.5,
+    compositeScore: 80.5, // v1 基础分 82.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e6ebdc",
     cover: "./games/nantong-changpai/cover.svg",
@@ -569,7 +570,7 @@ window.GAME_LIST = [
     title: "24 点",
     description: "四张数字牌，加减乘除，拼出刚刚好的 24。",
     path: "./games/twenty-four/index.html",
-    compositeScore: 82.8,
+    compositeScore: 80.8, // v1 基础分 82.8；传统牌棋偏好 -2。
     category: "益智",
     color: "#e5e9d9",
     cover: "./games/twenty-four/cover.svg",
@@ -659,7 +660,7 @@ window.GAME_LIST = [
     title: "五子棋",
     description: "在纸上落一颗棋子，和三档 AI 慢慢过招。",
     path: "./games/gomoku/index.html",
-    compositeScore: 91.3,
+    compositeScore: 89.3, // v1 基础分 91.3；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e9e8da",
     cover: "./games/gomoku/cover.svg",
@@ -911,7 +912,7 @@ window.GAME_LIST = [
     title: "蜘蛛纸牌",
     description: "一张张理顺纸牌，把八组同花色从 K 排到 A，享受一局安静的经典纸牌。",
     path: "./games/spider-solitaire/index.html",
-    compositeScore: 90.5,
+    compositeScore: 88.5, // v1 基础分 90.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e4eadb",
     cover: "./games/spider-solitaire/cover.svg",
@@ -1073,7 +1074,7 @@ window.GAME_LIST = [
     title: "争上游",
     description: "和两位纸上牌友轻松过招，组合手牌，抢先出完。",
     path: "./games/climb-up/index.html",
-    compositeScore: 87.5,
+    compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e6eadc",
     cover: "./games/climb-up/cover.svg",
@@ -1735,7 +1736,7 @@ window.GAME_LIST = [
     "description": "在铅笔点上落下黑子，翻转两枚黑子之间的白子。选好难度，和电脑争一争棋盘四角。",
     "category": "棋牌",
     "path": "./games/paper-reversi/index.html",
-    compositeScore: 88.3,
+    compositeScore: 86.3, // v1 基础分 88.3；传统牌棋偏好 -2。
     "cover": "./games/paper-reversi/cover.svg",
     "color": "#ced8bd",
     "locales": {
@@ -1795,7 +1796,7 @@ window.GAME_LIST = [
     "description": "在铅笔画的棋盘上，让青豆一颗跳过一颗。从四道小残局到经典十字盘，试着留下最后一颗。",
     "category": "益智",
     "path": "./games/peg-solitaire/index.html",
-    compositeScore: 80.3,
+    compositeScore: 78.3, // v1 基础分 80.3；传统牌棋偏好 -2。
     "cover": "./games/peg-solitaire/cover.svg",
     "color": "#dce4d0",
     "locales": {
@@ -1953,7 +1954,7 @@ window.GAME_LIST = [
     "title": "纸间接龙",
     "description": "将红黑纸牌归入同花基础堆，翻一张或三张，写完三页接龙手记。",
     "path": "./games/klondike/index.html",
-    compositeScore: 89.5,
+    compositeScore: 87.5, // v1 基础分 89.5；传统牌棋偏好 -2。
     "cover": "./games/klondike/cover.svg",
     "category": "棋牌",
     "color": "#dce5d8",
@@ -1993,7 +1994,7 @@ window.GAME_LIST = [
     "title": "空当接龙",
     "description": "借四个空当理顺明牌，在三局纸上挑战中完成接龙。支持种子、提示、撤销与续玩。",
     "path": "./games/freecell/index.html",
-    compositeScore: 92.5,
+    compositeScore: 90.5, // v1 基础分 92.5；传统牌棋偏好 -2。
     "cover": "./games/freecell/cover.svg",
     "category": "棋牌",
     "color": "#dce5d8",
@@ -2033,7 +2034,7 @@ window.GAME_LIST = [
     "title": "叠牌寻对",
     "description": "从层层纸牌间寻找自由的对子，走过三套144张布局，慢慢解开叠放的时光。",
     "path": "./games/mahjong-solitaire/index.html",
-    compositeScore: 87,
+    compositeScore: 85, // v1 基础分 87；传统牌棋偏好 -2。
     "cover": "./games/mahjong-solitaire/cover.svg",
     "category": "棋牌",
     "color": "#dce5d8",
@@ -2073,7 +2074,7 @@ window.GAME_LIST = [
     "title": "纸上象棋",
     "description": "在纸纹棋盘上与电脑过招，练习残局，完成三局挑战。",
     "path": "./games/xiangqi/index.html",
-    compositeScore: 90.5,
+    compositeScore: 88.5, // v1 基础分 90.5；传统牌棋偏好 -2。
     "cover": "./games/xiangqi/cover.svg",
     "category": "棋牌",
     "color": "#e4dcc5",
@@ -2113,7 +2114,7 @@ window.GAME_LIST = [
     "title": "纸上国际象棋",
     "description": "在手绘棋盘上与电脑对弈，轮换黑白完成三局棋会；两档难度，可悔棋与续玩。",
     "path": "./games/chess/index.html",
-    compositeScore: 90.5,
+    compositeScore: 88.5, // v1 基础分 90.5；传统牌棋偏好 -2。
     "cover": "./games/chess/cover.svg",
     "category": "棋牌",
     "color": "#dce5d8",
@@ -2154,7 +2155,7 @@ window.GAME_LIST = [
     "description": "在铅笔棋盘上挑战三档 AI：强制跳吃、底线升王，用三局手记记下每一次进步。",
     "category": "棋牌",
     "path": "./games/checkers/index.html",
-    compositeScore: 88.3,
+    compositeScore: 86.3, // v1 基础分 88.3；传统牌棋偏好 -2。
     "cover": "./games/checkers/cover.svg",
     "color": "#dce5d8",
     "locales": {
@@ -2193,7 +2194,7 @@ window.GAME_LIST = [
     "title": "纸间双陆棋",
     "description": "掷骰、打吃、回家与收子，在纸上和铅笔对手展开五分赛。",
     "path": "./games/backgammon/index.html",
-    compositeScore: 87.5,
+    compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     "cover": "./games/backgammon/cover.svg",
     "category": "棋牌",
     "color": "#dce5d8",
@@ -2233,7 +2234,7 @@ window.GAME_LIST = [
     "title": "播种棋",
     "description": "沿纸上小坑播下种子，巧用连走与捕获，挑战三档电脑和三局收获赛。",
     "path": "./games/mancala/index.html",
-    compositeScore: 88.3,
+    compositeScore: 86.3, // v1 基础分 88.3；传统牌棋偏好 -2。
     "cover": "./games/mancala/cover.svg",
     "category": "棋牌",
     "color": "#dce5d8",
@@ -3113,7 +3114,7 @@ window.GAME_LIST = [
     "title": "角隅拼棋",
     "description": "让拼板在角隅相遇：用 21 块棋子与三档铅笔 AI 争夺方格，写完三局策略手记。",
     "path": "./games/corner-polyomino/index.html",
-    compositeScore: 87.5,
+    compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     "cover": "./games/corner-polyomino/cover.svg",
     "category": "策略",
     "color": "#dce5d8",

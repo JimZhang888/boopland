@@ -1,0 +1,202 @@
+TAP version 13
+# Subtest: all five maps have open spawn points, a protected base and a movable player
+ok 1 - all five maps have open spawn points, a protected base and a movable player
+  ---
+  duration_ms: 2.8249
+  type: 'test'
+  ...
+# Subtest: walls, steel, water, the base, other tanks and outer bounds block movement
+ok 2 - walls, steel, water, the base, other tanks and outer bounds block movement
+  ---
+  duration_ms: 0.1684
+  type: 'test'
+  ...
+# Subtest: a quick tap in every direction finishes exactly half a cell after release
+ok 3 - a quick tap in every direction finishes exactly half a cell after release
+  ---
+  duration_ms: 0.7198
+  type: 'test'
+  ...
+# Subtest: holding keeps the original speed and releasing stops on the next half-cell
+ok 4 - holding keeps the original speed and releasing stops on the next half-cell
+  ---
+  duration_ms: 0.4642
+  type: 'test'
+  ...
+# Subtest: turns and reversals wait for the half-cell boundary, including quick queued taps
+ok 5 - turns and reversals wait for the half-cell boundary, including quick queued taps
+  ---
+  duration_ms: 0.4702
+  type: 'test'
+  ...
+# Subtest: blocked half-cell steps do not creep toward walls, water, tanks, base or bounds
+ok 6 - blocked half-cell steps do not creep toward walls, water, tanks, base or bounds
+  ---
+  duration_ms: 1.0168
+  type: 'test'
+  ...
+# Subtest: committed paths prevent opposing tanks colliding between half-cell boundaries
+ok 7 - committed paths prevent opposing tanks colliding between half-cell boundaries
+  ---
+  duration_ms: 0.2461
+  type: 'test'
+  ...
+# Subtest: enemy AI only changes direction at half-cell boundaries
+ok 8 - enemy AI only changes direction at half-cell boundaries
+  ---
+  duration_ms: 2.2198
+  type: 'test'
+  ...
+# Subtest: pause preserves a partial step and respawn discards the old movement
+ok 9 - pause preserves a partial step and respawn discards the old movement
+  ---
+  duration_ms: 0.5634
+  type: 'test'
+  ...
+# Subtest: fire cooldown and per-tank projectile limits respond to upgrades
+ok 10 - fire cooldown and per-tank projectile limits respond to upgrades
+  ---
+  duration_ms: 0.2582
+  type: 'test'
+  ...
+# Subtest: shells break only the impacted row of bricks, leaving a usable two-cell breach
+ok 11 - shells break only the impacted row of bricks, leaving a usable two-cell breach
+  ---
+  duration_ms: 0.2257
+  type: 'test'
+  ...
+# Subtest: steel blocks normal shells; level-three shells destroy steel; water passes shells
+ok 12 - steel blocks normal shells; level-three shells destroy steel; water passes shells
+  ---
+  duration_ms: 0.1975
+  type: 'test'
+  ...
+# Subtest: opposing shells cancel and cannot subsequently hit a tank
+ok 13 - opposing shells cancel and cannot subsequently hit a tank
+  ---
+  duration_ms: 0.0888
+  type: 'test'
+  ...
+# Subtest: max-power shells open a tank-wide gap through steel at a lane boundary
+ok 14 - max-power shells open a tank-wide gap through steel at a lane boundary
+  ---
+  duration_ms: 0.0747
+  type: 'test'
+  ...
+# Subtest: heavy tanks require three hits and score once on destruction
+ok 15 - heavy tanks require three hits and score once on destruction
+  ---
+  duration_ms: 0.183
+  type: 'test'
+  ...
+# Subtest: spawn shields protect; life loss resets upgrades and safely respawns
+ok 16 - spawn shields protect; life loss resets upgrades and safely respawns
+  ---
+  duration_ms: 0.5853
+  type: 'test'
+  ...
+# Subtest: respawn waits when every entrance is occupied
+ok 17 - respawn waits when every entrance is occupied
+  ---
+  duration_ms: 0.2387
+  type: 'test'
+  ...
+# Subtest: enemy shells destroy home while friendly shells leave it safe
+ok 18 - enemy shells destroy home while friendly shells leave it safe
+  ---
+  duration_ms: 0.0956
+  type: 'test'
+  ...
+# Subtest: all supplies apply and timed protection expires in game time
+ok 19 - all supplies apply and timed protection expires in game time
+  ---
+  duration_ms: 1.3637
+  type: 'test'
+  ...
+# Subtest: carriers drop collectable supplies and pickups expire
+ok 20 - carriers drop collectable supplies and pickups expire
+  ---
+  duration_ms: 1.6406
+  type: 'test'
+  ...
+# Subtest: pause freezes simulation and long frame deltas are bounded
+ok 21 - pause freezes simulation and long frame deltas are bounded
+  ---
+  duration_ms: 0.1254
+  type: 'test'
+  ...
+# Subtest: enemy waves enforce active cap, total cap and blocked-spawn checks
+ok 22 - enemy waves enforce active cap, total cap and blocked-spawn checks
+  ---
+  duration_ms: 0.1585
+  type: 'test'
+  ...
+# Subtest: clearing a stage awards a single bonus and retains campaign progress
+ok 23 - clearing a stage awards a single bonus and retains campaign progress
+  ---
+  duration_ms: 0.3057
+  type: 'test'
+  ...
+# Subtest: base loss takes precedence over clearing the wave in the same frame
+ok 24 - base loss takes precedence over clearing the wave in the same frame
+  ---
+  duration_ms: 0.1694
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries translate every static binding and preserve placeholders
+ok 25 - eight complete dictionaries translate every static binding and preserve placeholders
+  ---
+  duration_ms: 3.6933
+  type: 'test'
+  ...
+# Subtest: lobby has one localized record and every local script and style is present
+ok 26 - lobby has one localized record and every local script and style is present
+  ---
+  duration_ms: 3.9442
+  type: 'test'
+  ...
+# Subtest: keyboard mappings and taps between animation frames retain half-cell movement
+ok 27 - keyboard mappings and taps between animation frames retain half-cell movement
+  ---
+  duration_ms: 59.7195
+  type: 'test'
+  ...
+# Subtest: joystick taps move one half-cell in each direction and release centers the handle
+ok 28 - joystick taps move one half-cell in each direction and release centers the handle
+  ---
+  duration_ms: 21.8998
+  type: 'test'
+  ...
+# Subtest: joystick dead zone, diagonal hysteresis, dragging turns and pointer ownership
+ok 29 - joystick dead zone, diagonal hysteresis, dragging turns and pointer ownership
+  ---
+  duration_ms: 6.9334
+  type: 'test'
+  ...
+# Subtest: joystick movement and fire work with separate fingers and release independently
+ok 30 - joystick movement and fire work with separate fingers and release independently
+  ---
+  duration_ms: 5.5943
+  type: 'test'
+  ...
+# Subtest: returning to the dead zone or cancelling capture ends movement at the current half-cell
+ok 31 - returning to the dead zone or cancelling capture ends movement at the current half-cell
+  ---
+  duration_ms: 22.2299
+  type: 'test'
+  ...
+# Subtest: pause and window blur reset joystick and fire without stuck movement on resume
+ok 32 - pause and window blur reset joystick and fire without stuck movement on resume
+  ---
+  duration_ms: 21.7129
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 262.2459

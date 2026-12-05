@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: all eight languages contain every message and matching interpolation fields
+ok 1 - all eight languages contain every message and matching interpolation fields
+  ---
+  duration_ms: 2.7836
+  type: 'test'
+  ...
+# Subtest: static entry uses existing relative files, shared i18n and analytics exactly once
+ok 2 - static entry uses existing relative files, shared i18n and analytics exactly once
+  ---
+  duration_ms: 0.4298
+  type: 'test'
+  ...
+# Subtest: initial board has twelve pieces per side, black first, seven opening moves
+ok 3 - initial board has twelve pieces per side, black first, seven opening moves
+  ---
+  duration_ms: 1.309
+  type: 'test'
+  ...
+# Subtest: men may move and capture forwards only, for both colors
+ok 4 - men may move and capture forwards only, for both colors
+  ---
+  duration_ms: 0.5465
+  type: 'test'
+  ...
+# Subtest: capture anywhere forbids every quiet move and incomplete jump
+ok 5 - capture anywhere forbids every quiet move and incomplete jump
+  ---
+  duration_ms: 0.3204
+  type: 'test'
+  ...
+# Subtest: multi-jump branches remain choices; longest capture is not compulsory
+ok 6 - multi-jump branches remain choices; longest capture is not compulsory
+  ---
+  duration_ms: 0.2301
+  type: 'test'
+  ...
+# Subtest: black and red stop on crowning even when a backward king jump exists
+ok 7 - black and red stop on crowning even when a backward king jump exists
+  ---
+  duration_ms: 0.2309
+  type: 'test'
+  ...
+# Subtest: quiet move crowns exactly at the far row
+ok 8 - quiet move crowns exactly at the far row
+  ---
+  duration_ms: 0.1091
+  type: 'test'
+  ...
+# Subtest: kings step one square, jump both ways, never fly
+ok 9 - kings step one square, jump both ways, never fly
+  ---
+  duration_ms: 0.1457
+  type: 'test'
+  ...
+# Subtest: a king can complete a capture circuit back to its vacated starting square
+ok 10 - a king can complete a capture circuit back to its vacated starting square
+  ---
+  duration_ms: 0.188
+  type: 'test'
+  ...
+# Subtest: applying a move is immutable and removes exactly jumped enemies
+ok 11 - applying a move is immutable and removes exactly jumped enemies
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: no legal moves is a loss even with pieces remaining; empty side also loses
+ok 12 - no legal moves is a loss even with pieces remaining; empty side also loses
+  ---
+  duration_ms: 0.2702
+  type: 'test'
+  ...
+# Subtest: winning capture and losing reply are both terminal
+ok 13 - winning capture and losing reply are both terminal
+  ---
+  duration_ms: 0.2758
+  type: 'test'
+  ...
+# Subtest: no-progress draw at 80 plies; man moves and captures reset the clock
+ok 14 - no-progress draw at 80 plies; man moves and captures reset the clock
+  ---
+  duration_ms: 0.5599
+  type: 'test'
+  ...
+# Subtest: third identical position with same side to move is a draw
+ok 15 - third identical position with same side to move is a draw
+  ---
+  duration_ms: 0.1777
+  type: 'test'
+  ...
+# Subtest: partial capture locks its piece, previews victims, and supports undo
+ok 16 - partial capture locks its piece, previews victims, and supports undo
+  ---
+  duration_ms: 0.2959
+  type: 'test'
+  ...
+# Subtest: undo rolls back one human decision before or after the AI response
+ok 17 - undo rolls back one human decision before or after the AI response
+  ---
+  duration_ms: 0.2751
+  type: 'test'
+  ...
+# Subtest: restart resets board, counters, result, selection; keeps series settings
+ok 18 - restart resets board, counters, result, selection; keeps series settings
+  ---
+  duration_ms: 0.2569
+  type: 'test'
+  ...
+# Subtest: next round requires completion, progresses AI and preserves scored pages
+ok 19 - next round requires completion, progresses AI and preserves scored pages
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: corrupt, impossible, oversize and version-mismatched saves are rejected
+ok 20 - corrupt, impossible, oversize and version-mismatched saves are rejected
+  ---
+  duration_ms: 0.2999
+  type: 'test'
+  ...
+# Subtest: seeded games agree with independent oracle; AI is legal at all levels
+ok 21 - seeded games agree with independent oracle; AI is legal at all levels
+  ---
+  duration_ms: 265.2426
+  type: 'test'
+  ...
+# Subtest: AI is reproducible, handles forced wins, and never mutates the position
+ok 22 - AI is reproducible, handles forced wins, and never mutates the position
+  ---
+  duration_ms: 0.4375
+  type: 'test'
+  ...
+# Subtest: 600 seeded sparse positions, including kings and forced branches, match the oracle
+ok 23 - 600 seeded sparse positions, including kings and forced branches, match the oracle
+  ---
+  duration_ms: 11.9176
+  type: 'test'
+  ...
+# Subtest: replay restores pending capture and terminal games, undo reopens a result
+ok 24 - replay restores pending capture and terminal games, undo reopens a result
+  ---
+  duration_ms: 12.5621
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 396.038

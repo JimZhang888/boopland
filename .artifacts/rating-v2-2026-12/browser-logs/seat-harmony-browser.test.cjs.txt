@@ -1,0 +1,21 @@
+✔ file:// initial guide and active board fit 320×568 zh-CN (674.8121ms)
+✔ file:// initial guide and active board fit 320×568 de (325.7558ms)
+✔ file:// initial guide and active board fit 568×320 zh-CN (290.7227ms)
+✔ file:// initial guide and active board fit 568×320 de (256.9565ms)
+✔ file:// initial guide and active board fit 1280×720 zh-CN (250.6439ms)
+✔ file:// initial guide and active board fit 1280×720 de (277.1314ms)
+✔ real touch: seat uniqueness, swap, removal, undo, three hints, restart and progress reload (615.9852ms)
+✔ mouse drag from waiting to seat, seated swap, and drag back to waiting (572.602ms)
+✔ touch drag uses pointer events on a 320×568 phone viewport (255.7639ms)
+✔ real Chrome completes all 32 levels using independent answers and actual UI; all scenes resize (12282.0432ms)
+✔ all eight locales update the live game and its title without resetting moves (523.7862ms)
+✔ ordinary HTTP hosting, unavailable storage fallback, and returning to the language-preserving lobby (298.8485ms)
+✔ original illustrated SVG cover renders without missing assets (86.4703ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16832.5637

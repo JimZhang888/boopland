@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: 3000 maps: entry reaches stairs, camp, every enemy and loot without crossing walls
+ok 1 - 3000 maps: entry reaches stairs, camp, every enemy and loot without crossing walls
+  ---
+  duration_ms: 762.9619
+  type: 'test'
+  ...
+# Subtest: same seeds and decisions reproduce an entire state; a different seed changes the map
+ok 2 - same seeds and decisions reproduce an entire state; a different seed changes the map
+  ---
+  duration_ms: 3.4053
+  type: 'test'
+  ...
+# Subtest: ordinary movement is pure and costs exactly one turn
+ok 3 - ordinary movement is pure and costs exactly one turn
+  ---
+  duration_ms: 1.0174
+  type: 'test'
+  ...
+# Subtest: invalid input, walls and premature stairs spend neither turns nor resources
+ok 4 - invalid input, walls and premature stairs spend neither turns nor resources
+  ---
+  duration_ms: 0.5884
+  type: 'test'
+  ...
+# Subtest: bump attack: equipment damage is applied once, and player does not enter a living foe
+ok 5 - bump attack: equipment damage is applied once, and player does not enter a living foe
+  ---
+  duration_ms: 0.6839
+  type: 'test'
+  ...
+# Subtest: announced attacks allow a dodge; a stationary player takes one hit
+ok 6 - announced attacks allow a dodge; a stationary player takes one hit
+  ---
+  duration_ms: 0.5933
+  type: 'test'
+  ...
+# Subtest: guard reduces incoming damage to 35% rounded up and recovers only one focus
+ok 7 - guard reduces incoming damage to 35% rounded up and recovers only one focus
+  ---
+  duration_ms: 0.3744
+  type: 'test'
+  ...
+# Subtest: sweep consumes exactly two focus and ignores armor on all four neighbors
+ok 8 - sweep consumes exactly two focus and ignores armor on all four neighbors
+  ---
+  duration_ms: 0.5825
+  type: 'test'
+  ...
+# Subtest: potion consumes one item, clamps healing and still gives enemies their turn
+ok 9 - potion consumes one item, clamps healing and still gives enemies their turn
+  ---
+  duration_ms: 0.4381
+  type: 'test'
+  ...
+# Subtest: alchemist healing bonus and inventory apply once on a new run
+ok 10 - alchemist healing bonus and inventory apply once on a new run
+  ---
+  duration_ms: 0.6093
+  type: 'test'
+  ...
+# Subtest: firebomb damages its target and cardinal splash once, ignores armor and consumes one bomb
+ok 11 - firebomb damages its target and cardinal splash once, ignores armor and consumes one bomb
+  ---
+  duration_ms: 0.5089
+  type: 'test'
+  ...
+# Subtest: bombs cannot hit unseen or out-of-range targets; empty consumables do nothing
+ok 12 - bombs cannot hit unseen or out-of-range targets; empty consumables do nothing
+  ---
+  duration_ms: 0.3745
+  type: 'test'
+  ...
+# Subtest: one kill pays gold and experience once; death removes enemy before its attack
+ok 13 - one kill pays gold and experience once; death removes enemy before its attack
+  ---
+  duration_ms: 0.4784
+  type: 'test'
+  ...
+# Subtest: experience threshold raises stats and heals once; leftover experience remains
+ok 14 - experience threshold raises stats and heals once; leftover experience remains
+  ---
+  duration_ms: 0.3556
+  type: 'test'
+  ...
+# Subtest: equipment pickup upgrades once; duplicate gear becomes gold, never downgrades
+ok 15 - equipment pickup upgrades once; duplicate gear becomes gold, never downgrades
+  ---
+  duration_ms: 0.4628
+  type: 'test'
+  ...
+# Subtest: chest grants one potion and exact gold without an extra pickup turn
+ok 16 - chest grants one potion and exact gold without an extra pickup turn
+  ---
+  duration_ms: 0.3957
+  type: 'test'
+  ...
+# Subtest: camp rest is single-use; forge spends the advertised price and prevents another use
+ok 17 - camp rest is single-use; forge spends the advertised price and prevents another use
+  ---
+  duration_ms: 0.5769
+  type: 'test'
+  ...
+# Subtest: stairs require the seal, increment floor once, heal 12 and preserve inventory
+ok 18 - stairs require the seal, increment floor once, heal 12 and preserve inventory
+  ---
+  duration_ms: 0.5574
+  type: 'test'
+  ...
+# Subtest: defeating a keeper opens the seal without descending automatically
+ok 19 - defeating a keeper opens the seal without descending automatically
+  ---
+  duration_ms: 0.4433
+  type: 'test'
+  ...
+# Subtest: zero health ends play; no action mutates a terminal state
+ok 20 - zero health ends play; no action mutates a terminal state
+  ---
+  duration_ms: 10.196
+  type: 'test'
+  ...
+# Subtest: last boss death wins before remaining enemy attacks; victory round-trip and restart work
+ok 21 - last boss death wins before remaining enemy attacks; victory round-trip and restart work
+  ---
+  duration_ms: 0.8727
+  type: 'test'
+  ...
+# Subtest: boss has three damage phases and multiple readable attack patterns
+ok 22 - boss has three damage phases and multiple readable attack patterns
+  ---
+  duration_ms: 0.598
+  type: 'test'
+  ...
+# Subtest: exploration persists and opaque walls block vision
+ok 23 - exploration persists and opaque walls block vision
+  ---
+  duration_ms: 0.3806
+  type: 'test'
+  ...
+# Subtest: save validation rejects corruption, impossible stats, wrong versions and invalid map topology
+ok 24 - save validation rejects corruption, impossible stats, wrong versions and invalid map topology
+  ---
+  duration_ms: 1.2403
+  type: 'test'
+  ...
+# Subtest: resuming preserves turns, fog, pending attacks and future random generation exactly
+ok 25 - resuming preserves turns, fog, pending attacks and future random generation exactly
+  ---
+  duration_ms: 0.9596
+  type: 'test'
+  ...
+# Subtest: seeded mixed valid/invalid action fuzz preserves invariants and immutable inputs
+ok 26 - seeded mixed valid/invalid action fuzz preserves invariants and immutable inputs
+  ---
+  duration_ms: 936.2043
+  type: 'test'
+  ...
+# Subtest: all 8 language dictionaries cover all keys with identical placeholders
+ok 27 - all 8 language dictionaries cover all keys with identical placeholders
+  ---
+  duration_ms: 1.1974
+  type: 'test'
+  ...
+# Subtest: boss targeted pattern expands distinctly at two health thresholds
+ok 28 - boss targeted pattern expands distinctly at two health thresholds
+  ---
+  duration_ms: 0.8211
+  type: 'test'
+  ...
+# Subtest: invalid future equipment values and over-capacity supplies cannot enter a resumed game
+ok 29 - invalid future equipment values and over-capacity supplies cannot enter a resumed game
+  ---
+  duration_ms: 0.5186
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: guardian / gentle
+ok 30 - independent player completes all 15 floors: guardian / gentle
+  ---
+  duration_ms: 82.0287
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: scout / gentle
+ok 31 - independent player completes all 15 floors: scout / gentle
+  ---
+  duration_ms: 66.3024
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: alchemist / gentle
+ok 32 - independent player completes all 15 floors: alchemist / gentle
+  ---
+  duration_ms: 63.5493
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: guardian / normal
+ok 33 - independent player completes all 15 floors: guardian / normal
+  ---
+  duration_ms: 67.8965
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: scout / normal
+ok 34 - independent player completes all 15 floors: scout / normal
+  ---
+  duration_ms: 64.1983
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: alchemist / normal
+ok 35 - independent player completes all 15 floors: alchemist / normal
+  ---
+  duration_ms: 65.6345
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: guardian / severe
+ok 36 - independent player completes all 15 floors: guardian / severe
+  ---
+  duration_ms: 70.4509
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: scout / severe
+ok 37 - independent player completes all 15 floors: scout / severe
+  ---
+  duration_ms: 69.62
+  type: 'test'
+  ...
+# Subtest: independent player completes all 15 floors: alchemist / severe
+ok 38 - independent player completes all 15 floors: alchemist / severe
+  ---
+  duration_ms: 66.6512
+  type: 'test'
+  ...
+# Subtest: full backpacks convert excess supplies to exactly 6 gold without duplicating items
+ok 39 - full backpacks convert excess supplies to exactly 6 gold without duplicating items
+  ---
+  duration_ms: 0.5618
+  type: 'test'
+  ...
+# Subtest: restarting changes role and resets all progression; undo is an invalid action
+ok 40 - restarting changes role and resets all progression; undo is an invalid action
+  ---
+  duration_ms: 64.3394
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2515.5844

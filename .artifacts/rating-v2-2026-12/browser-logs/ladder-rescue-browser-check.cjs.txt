@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "mode": "isolated headless Chrome via CDP",
+  "entry": "file://",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "controlsVisible": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "controlsVisible": true
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "checks": [
+    "real keyboard movement",
+    "treasure pickup",
+    "pause clock freeze",
+    "restart single animation loop",
+    "reload resume",
+    "hint dialog",
+    "real touch hold",
+    "real keyboard dig, fall into pit, climb and move to safety",
+    "complete level 1 via real keyboard events",
+    "next level unlock",
+    "all eight languages and return-link language",
+    "death and loot-preserving continue UI from engine snapshot",
+    "level 20 campaign completion UI from engine snapshot",
+    "corrupt save fallback",
+    "blocked storage fallback"
+  ],
+  "consoleErrors": 0
+}

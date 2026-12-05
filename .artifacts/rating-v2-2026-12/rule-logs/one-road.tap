@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: all twelve reference routes are valid, obstacle-free and earn three stars
+ok 1 - all twelve reference routes are valid, obstacle-free and earn three stars
+  ---
+  duration_ms: 1.6285
+  type: 'test'
+  ...
+# Subtest: obstacles, diagonal moves, out-of-bounds and early finish leave the road unchanged
+ok 2 - obstacles, diagonal moves, out-of-bounds and early finish leave the road unchanged
+  ---
+  duration_ms: 0.483
+  type: 'test'
+  ...
+# Subtest: crossing an earlier point is blocked, retracing erases only the last segment
+ok 3 - crossing an earlier point is blocked, retracing erases only the last segment
+  ---
+  duration_ms: 0.1272
+  type: 'test'
+  ...
+# Subtest: undo updates connected homes and can reopen a won level
+ok 4 - undo updates connected homes and can reopen a won level
+  ---
+  duration_ms: 0.1008
+  type: 'test'
+  ...
+# Subtest: star thresholds reward target-length paths without rejecting longer solutions
+ok 5 - star thresholds reward target-length paths without rejecting longer solutions
+  ---
+  duration_ms: 0.0898
+  type: 'test'
+  ...
+# Subtest: all twelve maps award every rating on real routes and their targets are optimal
+ok 6 - all twelve maps award every rating on real routes and their targets are optimal
+  ---
+  duration_ms: 24.7719
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 74.1297

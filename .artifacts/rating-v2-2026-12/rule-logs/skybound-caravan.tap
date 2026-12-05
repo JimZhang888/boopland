@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: deterministic routes, shuffles and exact save continuation
+ok 1 - deterministic routes, shuffles and exact save continuation
+  ---
+  duration_ms: 19.2625
+  type: 'test'
+  ...
+# Subtest: 500 generated maps connect every lane, have reachable harbors and diverse branches
+ok 2 - 500 generated maps connect every lane, have reachable harbors and diverse branches
+  ---
+  duration_ms: 17.0403
+  type: 'test'
+  ...
+# Subtest: cargo shapes rotate legally, overlap is rejected, stashed modules leave deck
+ok 3 - cargo shapes rotate legally, overlap is rejected, stashed modules leave deck
+  ---
+  duration_ms: 0.7191
+  type: 'test'
+  ...
+# Subtest: neighbors improve actual attack and moving apart removes the benefit
+ok 4 - neighbors improve actual attack and moving apart removes the benefit
+  ---
+  duration_ms: 0.2283
+  type: 'test'
+  ...
+# Subtest: invalid inputs never mutate resources, RNG, cards or phases
+ok 5 - invalid inputs never mutate resources, RNG, cards or phases
+  ---
+  duration_ms: 1.887
+  type: 'test'
+  ...
+# Subtest: all 40 cards: preview matches resolved damage with armor/shield on either target
+ok 6 - all 40 cards: preview matches resolved damage with armor/shield on either target
+  ---
+  duration_ms: 6.1128
+  type: 'test'
+  ...
+# Subtest: draw cannot draw the resolving card, and zero-cost attack draw exhausts
+ok 7 - draw cannot draw the resolving card, and zero-cost attack draw exhausts
+  ---
+  duration_ms: 0.3006
+  type: 'test'
+  ...
+# Subtest: enemy shield expires, breach halves player shield, forecast includes both enemies
+ok 8 - enemy shield expires, breach halves player shield, forecast includes both enemies
+  ---
+  duration_ms: 0.5698
+  type: 'test'
+  ...
+# Subtest: reflection interrupts a dead attacker and awards only once when all foes are defeated
+ok 9 - reflection interrupts a dead attacker and awards only once when all foes are defeated
+  ---
+  duration_ms: 0.3495
+  type: 'test'
+  ...
+# Subtest: fleet targets have independent marks, dead targets cannot be selected
+ok 10 - fleet targets have independent marks, dead targets cannot be selected
+  ---
+  duration_ms: 0.4285
+  type: 'test'
+  ...
+# Subtest: finite shop stock, no duplicate purchases or resale arbitrage
+ok 11 - finite shop stock, no duplicate purchases or resale arbitrage
+  ---
+  duration_ms: 2.5049
+  type: 'test'
+  ...
+# Subtest: cross-region trade is profitable and goods consume real hold cells
+ok 12 - cross-region trade is profitable and goods consume real hold cells
+  ---
+  duration_ms: 0.3733
+  type: 'test'
+  ...
+# Subtest: service limits, upgrade cap, out-of-fuel travel and low-cost retry
+ok 13 - service limits, upgrade cap, out-of-fuel travel and low-cost retry
+  ---
+  duration_ms: 0.9048
+  type: 'test'
+  ...
+# Subtest: empty fuel and money have a transparent rescue option without a navigation softlock
+ok 14 - empty fuel and money have a transparent rescue option without a navigation softlock
+  ---
+  duration_ms: 0.3084
+  type: 'test'
+  ...
+# Subtest: 24 events have deterministic affordable fallback, and cannot be claimed twice
+ok 15 - 24 events have deterministic affordable fallback, and cannot be claimed twice
+  ---
+  duration_ms: 2.5811
+  type: 'test'
+  ...
+# Subtest: save corruption, forged schemas, prototype names and nested checkpoints reject safely
+ok 16 - save corruption, forged schemas, prototype names and nested checkpoints reject safely
+  ---
+  duration_ms: 4.318
+  type: 'test'
+  ...
+# Subtest: all language keys match and every content object has eight translations
+ok 17 - all language keys match and every content object has eight translations
+  ---
+  duration_ms: 3.4452
+  type: 'test'
+  ...
+# Subtest: fixed seeds, all three ships and both difficulties complete through legal actions
+ok 18 - fixed seeds, all three ships and both difficulties complete through legal actions
+  ---
+  duration_ms: 21362.7187
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21488.7851

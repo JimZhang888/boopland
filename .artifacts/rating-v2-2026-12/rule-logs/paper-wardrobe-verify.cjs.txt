@@ -1,0 +1,1 @@
+PASS: 73 items (61 starters), all 12 tasks score 100 with starter pieces, 280 rainy-day solutions, mutually exclusive garments, rewards, score bounds, save sanitation, 213 translated keys × 8 languages, relative resources, analytics and lobby registration.

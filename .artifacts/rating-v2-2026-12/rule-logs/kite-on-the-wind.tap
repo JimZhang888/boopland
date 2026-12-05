@@ -1,0 +1,19 @@
+TAP version 13
+# snap 5.57 s recovery passed
+# ground 3.55 s recovery passed
+# Full route, all practices, repeatability, recoveries and missed gate passed.
+# Subtest: games\\kite-on-the-wind\\flight.test.cjs
+ok 1 - games\\kite-on-the-wind\\flight.test.cjs
+  ---
+  duration_ms: 63.3656
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 67.9675

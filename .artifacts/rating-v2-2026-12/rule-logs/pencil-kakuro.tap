@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: catalogue contains 24 distinct clue sets, eight per difficulty
+ok 1 - catalogue contains 24 distinct clue sets, eight per difficulty
+  ---
+  duration_ms: 0.7839
+  type: 'test'
+  ...
+# Subtest: easy-01: independently unique, with valid sums and no repetitions
+ok 2 - easy-01: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.4833
+  type: 'test'
+  ...
+# Subtest: easy-02: independently unique, with valid sums and no repetitions
+ok 3 - easy-02: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 1.2428
+  type: 'test'
+  ...
+# Subtest: easy-03: independently unique, with valid sums and no repetitions
+ok 4 - easy-03: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.0551
+  type: 'test'
+  ...
+# Subtest: easy-04: independently unique, with valid sums and no repetitions
+ok 5 - easy-04: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 0.7348
+  type: 'test'
+  ...
+# Subtest: easy-05: independently unique, with valid sums and no repetitions
+ok 6 - easy-05: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 0.2548
+  type: 'test'
+  ...
+# Subtest: easy-06: independently unique, with valid sums and no repetitions
+ok 7 - easy-06: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 0.2451
+  type: 'test'
+  ...
+# Subtest: easy-07: independently unique, with valid sums and no repetitions
+ok 8 - easy-07: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 0.3208
+  type: 'test'
+  ...
+# Subtest: easy-08: independently unique, with valid sums and no repetitions
+ok 9 - easy-08: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 0.6887
+  type: 'test'
+  ...
+# Subtest: medium-01: independently unique, with valid sums and no repetitions
+ok 10 - medium-01: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.8194
+  type: 'test'
+  ...
+# Subtest: medium-02: independently unique, with valid sums and no repetitions
+ok 11 - medium-02: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 12.6806
+  type: 'test'
+  ...
+# Subtest: medium-03: independently unique, with valid sums and no repetitions
+ok 12 - medium-03: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 1.977
+  type: 'test'
+  ...
+# Subtest: medium-04: independently unique, with valid sums and no repetitions
+ok 13 - medium-04: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 10.3039
+  type: 'test'
+  ...
+# Subtest: medium-05: independently unique, with valid sums and no repetitions
+ok 14 - medium-05: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.3265
+  type: 'test'
+  ...
+# Subtest: medium-06: independently unique, with valid sums and no repetitions
+ok 15 - medium-06: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 8.0144
+  type: 'test'
+  ...
+# Subtest: medium-07: independently unique, with valid sums and no repetitions
+ok 16 - medium-07: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 0.5552
+  type: 'test'
+  ...
+# Subtest: medium-08: independently unique, with valid sums and no repetitions
+ok 17 - medium-08: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 1.4003
+  type: 'test'
+  ...
+# Subtest: hard-01: independently unique, with valid sums and no repetitions
+ok 18 - hard-01: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 23.4555
+  type: 'test'
+  ...
+# Subtest: hard-02: independently unique, with valid sums and no repetitions
+ok 19 - hard-02: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 5.936
+  type: 'test'
+  ...
+# Subtest: hard-03: independently unique, with valid sums and no repetitions
+ok 20 - hard-03: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.728
+  type: 'test'
+  ...
+# Subtest: hard-04: independently unique, with valid sums and no repetitions
+ok 21 - hard-04: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.0593
+  type: 'test'
+  ...
+# Subtest: hard-05: independently unique, with valid sums and no repetitions
+ok 22 - hard-05: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 1.8334
+  type: 'test'
+  ...
+# Subtest: hard-06: independently unique, with valid sums and no repetitions
+ok 23 - hard-06: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.1922
+  type: 'test'
+  ...
+# Subtest: hard-07: independently unique, with valid sums and no repetitions
+ok 24 - hard-07: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 10.9907
+  type: 'test'
+  ...
+# Subtest: hard-08: independently unique, with valid sums and no repetitions
+ok 25 - hard-08: independently unique, with valid sums and no repetitions
+  ---
+  duration_ms: 2.1475
+  type: 'test'
+  ...
+# Subtest: combination arithmetic agrees with exhaustive independent subset enumeration
+ok 26 - combination arithmetic agrees with exhaustive independent subset enumeration
+  ---
+  duration_ms: 67.4885
+  type: 'test'
+  ...
+# Subtest: invalid layouts and repeated source digits are rejected
+ok 27 - invalid layouts and repeated source digits are rejected
+  ---
+  duration_ms: 0.3222
+  type: 'test'
+  ...
+# Subtest: a repeated number fails even when its total equals the clue
+ok 28 - a repeated number fails even when its total equals the clue
+  ---
+  duration_ms: 0.0772
+  type: 'test'
+  ...
+# Subtest: incomplete runs reject oversized, undersized and unavailable remainder sums
+ok 29 - incomplete runs reject oversized, undersized and unavailable remainder sums
+  ---
+  duration_ms: 0.0675
+  type: 'test'
+  ...
+# Subtest: solver distinguishes impossible, ambiguous and unique puzzles without an answer key
+ok 30 - solver distinguishes impossible, ambiguous and unique puzzles without an answer key
+  ---
+  duration_ms: 0.1316
+  type: 'test'
+  ...
+# Subtest: conflicts flag both duplicate digits and impossible intersecting runs
+ok 31 - conflicts flag both duplicate digits and impossible intersecting runs
+  ---
+  duration_ms: 0.159
+  type: 'test'
+  ...
+# Subtest: completion requires every cell, all sums and no duplicate digits
+ok 32 - completion requires every cell, all sums and no duplicate digits
+  ---
+  duration_ms: 0.0581
+  type: 'test'
+  ...
+# Subtest: number entry and notes are immutable, bounded and mutually exclusive
+ok 33 - number entry and notes are immutable, bounded and mutually exclusive
+  ---
+  duration_ms: 0.1624
+  type: 'test'
+  ...
+# Subtest: candidate notes are legal local choices and can be undone
+ok 34 - candidate notes are legal local choices and can be undone
+  ---
+  duration_ms: 0.1044
+  type: 'test'
+  ...
+# Subtest: winning, undoing the last move, and replaying the move preserve rules
+ok 35 - winning, undoing the last move, and replaying the move preserve rules
+  ---
+  duration_ms: 0.1177
+  type: 'test'
+  ...
+# Subtest: surrender is a distinct terminal state, does not permit undo, and restart is clean
+ok 36 - surrender is a distinct terminal state, does not permit undo, and restart is clean
+  ---
+  duration_ms: 0.1445
+  type: 'test'
+  ...
+# Subtest: hints correct mistakes and cannot inject a wrong answer
+ok 37 - hints correct mistakes and cannot inject a wrong answer
+  ---
+  duration_ms: 0.1174
+  type: 'test'
+  ...
+# Subtest: seeded partial solutions keep the correct digit as a candidate; hints never damage known answers
+ok 38 - seeded partial solutions keep the correct digit as a candidate; hints never damage known answers
+  ---
+  duration_ms: 30.3099
+  type: 'test'
+  ...
+# Subtest: repeated hints finish all 24 puzzles and remain reversible
+ok 39 - repeated hints finish all 24 puzzles and remain reversible
+  ---
+  duration_ms: 6.9489
+  type: 'test'
+  ...
+# Subtest: save round-trip preserves notes, history, selected cell, mode and timing
+ok 40 - save round-trip preserves notes, history, selected cell, mode and timing
+  ---
+  duration_ms: 0.3745
+  type: 'test'
+  ...
+# Subtest: corrupt or malicious save fields are rejected or safely repaired
+ok 41 - corrupt or malicious save fields are rejected or safely repaired
+  ---
+  duration_ms: 0.1555
+  type: 'test'
+  ...
+# Subtest: won and surrendered games resume without changing their outcome
+ok 42 - won and surrendered games resume without changing their outcome
+  ---
+  duration_ms: 0.1363
+  type: 'test'
+  ...
+# Subtest: seeded input/undo/save fuzzing preserves state invariants
+ok 43 - seeded input/undo/save fuzzing preserves state invariants
+  ---
+  duration_ms: 719.3354
+  type: 'test'
+  ...
+# Subtest: browser UMD exports work without CommonJS, DOM, storage or network
+ok 44 - browser UMD exports work without CommonJS, DOM, storage or network
+  ---
+  duration_ms: 1.5322
+  type: 'test'
+  ...
+# Subtest: all eight locales contain every key and identical interpolation parameters
+ok 45 - all eight locales contain every key and identical interpolation parameters
+  ---
+  duration_ms: 1.0159
+  type: 'test'
+  ...
+# Subtest: entry point uses local scripts, all paths resolve, and static translations exist
+ok 46 - entry point uses local scripts, all paths resolve, and static translations exist
+  ---
+  duration_ms: 1.1455
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 993.6425

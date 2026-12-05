@@ -1,0 +1,8 @@
+{
+  "browser": "Chrome/158.0.8127.37",
+  "passed": 822,
+  "failed": 0,
+  "viewports": 9,
+  "languages": 8,
+  "errors": []
+}

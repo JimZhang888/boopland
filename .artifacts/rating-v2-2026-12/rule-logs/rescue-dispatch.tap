@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: all eight languages cover every message and preserve interpolation placeholders
+ok 1 - all eight languages cover every message and preserve interpolation placeholders
+  ---
+  duration_ms: 3.2142
+  type: 'test'
+  ...
+# Subtest: all static scripts, stylesheet and illustrations are local and exist
+ok 2 - all static scripts, stylesheet and illustrations are local and exist
+  ---
+  duration_ms: 1.5656
+  type: 'test'
+  ...
+# Subtest: catalog entry uses the assigned paths and all seven non-Chinese localizations
+ok 3 - catalog entry uses the assigned paths and all seven non-Chinese localizations
+  ---
+  duration_ms: 0.8069
+  type: 'test'
+  ...
+# Subtest: dispatch locks each volunteer until return, and duplicate team entries are rejected
+ok 4 - dispatch locks each volunteer until return, and duplicate team entries are rejected
+  ---
+  duration_ms: 1.7548
+  type: 'test'
+  ...
+# Subtest: finish deadline is inclusive; unopened and late calls reject without mutations
+ok 5 - finish deadline is inclusive; unopened and late calls reject without mutations
+  ---
+  duration_ms: 0.711
+  type: 'test'
+  ...
+# Subtest: visible skill ratios and specialities determine success chance
+ok 6 - visible skill ratios and specialities determine success chance
+  ---
+  duration_ms: 0.267
+  type: 'test'
+  ...
+# Subtest: missions finish by arrival time, including simultaneous outcomes in task order
+ok 7 - missions finish by arrival time, including simultaneous outcomes in task order
+  ---
+  duration_ms: 0.2669
+  type: 'test'
+  ...
+# Subtest: fatigue is charged once, no recovery during travel, beds improve idle recovery
+ok 8 - fatigue is charged once, no recovery during travel, beds improve idle recovery
+  ---
+  duration_ms: 0.2576
+  type: 'test'
+  ...
+# Subtest: exhausted volunteers cannot leave; idle recovery removes skill penalties
+ok 9 - exhausted volunteers cannot leave; idle recovery removes skill penalties
+  ---
+  duration_ms: 0.7151
+  type: 'test'
+  ...
+# Subtest: recruiting, funds, training caps and one-time upgrades have consequences
+ok 10 - recruiting, funds, training caps and one-time upgrades have consequences
+  ---
+  duration_ms: 16.1801
+  type: 'test'
+  ...
+# Subtest: training respects per-skill and lifetime caps, upgrades and recruitment are one-time
+ok 11 - training respects per-skill and lifetime caps, upgrades and recruitment are one-time
+  ---
+  duration_ms: 7.57
+  type: 'test'
+  ...
+# Subtest: commands are immutable and idempotent across reloads; stale UI clicks reject
+ok 12 - commands are immutable and idempotent across reloads; stale UI clicks reject
+  ---
+  duration_ms: 0.5124
+  type: 'test'
+  ...
+# Subtest: save round trip, structural corruption, malformed data and independent restart
+ok 13 - save round trip, structural corruption, malformed data and independent restart
+  ---
+  duration_ms: 0.8003
+  type: 'test'
+  ...
+# Subtest: overnight recovery and supplies apply exactly once; extra next-day submissions reject
+ok 14 - overnight recovery and supplies apply exactly once; extra next-day submissions reject
+  ---
+  duration_ms: 1.305
+  type: 'test'
+  ...
+# Subtest: seeded risky results are preserved exactly through saving and repeated simulations
+ok 15 - seeded risky results are preserved exactly through saving and repeated simulations
+  ---
+  duration_ms: 17.5661
+  type: 'test'
+  ...
+# Subtest: neglect reaches a real loss and terminal states reject further commands
+ok 16 - neglect reaches a real loss and terminal states reject further commands
+  ---
+  duration_ms: 0.7827
+  type: 'test'
+  ...
+# Subtest: final cooperation needs all three preparations and at least three volunteers
+ok 17 - final cooperation needs all three preparations and at least three volunteers
+  ---
+  duration_ms: 12.0414
+  type: 'test'
+  ...
+# Subtest: 32 seeded eight-day campaigns win using only legal actions; checkpointed play matches
+ok 18 - 32 seeded eight-day campaigns win using only legal actions; checkpointed play matches
+  ---
+  duration_ms: 367.762
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 528.4073

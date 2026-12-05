@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: 24 legal stages, patterned layouts and increasing endurance
+ok 1 - 24 legal stages, patterned layouts and increasing endurance
+  ---
+  duration_ms: 2.1053
+  type: 'test'
+  ...
+# Subtest: serve only once and initial velocity points upward
+ok 2 - serve only once and initial velocity points upward
+  ---
+  duration_ms: 0.4826
+  type: 'test'
+  ...
+# Subtest: continuous collision catches a thin brick crossed at 20,000 units/s
+ok 3 - continuous collision catches a thin brick crossed at 20,000 units/s
+  ---
+  duration_ms: 0.5123
+  type: 'test'
+  ...
+# Subtest: continuous paddle collision catches a ball that crosses the whole paddle in one frame
+ok 4 - continuous paddle collision catches a ball that crosses the whole paddle in one frame
+  ---
+  duration_ms: 0.1741
+  type: 'test'
+  ...
+# Subtest: high-speed horizontal wall reflections preserve speed and stay in bounds
+ok 5 - high-speed horizontal wall reflections preserve speed and stay in bounds
+  ---
+  duration_ms: 0.2104
+  type: 'test'
+  ...
+# Subtest: flat brick impact obeys independent mirror reflection
+ok 6 - flat brick impact obeys independent mirror reflection
+  ---
+  duration_ms: 0.1282
+  type: 'test'
+  ...
+# Subtest: round corner hit is not mistaken for a square expanded corner
+ok 7 - round corner hit is not mistaken for a square expanded corner
+  ---
+  duration_ms: 0.0976
+  type: 'test'
+  ...
+# Subtest: a tangential near-miss outside a rounded brick corner remains a miss
+ok 8 - a tangential near-miss outside a rounded brick corner remains a miss
+  ---
+  duration_ms: 0.0956
+  type: 'test'
+  ...
+# Subtest: adjacent bricks sharing a contact plane do not reflect the ball twice
+ok 9 - adjacent bricks sharing a contact plane do not reflect the ball twice
+  ---
+  duration_ms: 0.1817
+  type: 'test'
+  ...
+# Subtest: paddle center and edges produce controllable mirrored outgoing angles
+ok 10 - paddle center and edges produce controllable mirrored outgoing angles
+  ---
+  duration_ms: 0.3097
+  type: 'test'
+  ...
+# Subtest: wall-edge paddle bounce escapes instead of being trapped
+ok 11 - wall-edge paddle bounce escapes instead of being trapped
+  ---
+  duration_ms: 0.7418
+  type: 'test'
+  ...
+# Subtest: ball at a wall moving inward never bounces back outward
+ok 12 - ball at a wall moving inward never bounces back outward
+  ---
+  duration_ms: 0.0871
+  type: 'test'
+  ...
+# Subtest: five simultaneous falls cost exactly one life, even after repeated updates
+ok 13 - five simultaneous falls cost exactly one life, even after repeated updates
+  ---
+  duration_ms: 0.1434
+  type: 'test'
+  ...
+# Subtest: a surviving second ball protects the life count
+ok 14 - a surviving second ball protects the life count
+  ---
+  duration_ms: 0.0695
+  type: 'test'
+  ...
+# Subtest: all balls lost at the final life produces one stable failure
+ok 15 - all balls lost at the final life produces one stable failure
+  ---
+  duration_ms: 0.0493
+  type: 'test'
+  ...
+# Subtest: last brick clear takes precedence over another ball draining in the same update
+ok 16 - last brick clear takes precedence over another ball draining in the same update
+  ---
+  duration_ms: 0.0874
+  type: 'test'
+  ...
+# Subtest: two balls hitting the final brick award destruction and completion once
+ok 17 - two balls hitting the final brick award destruction and completion once
+  ---
+  duration_ms: 0.0835
+  type: 'test'
+  ...
+# Subtest: level 24 clear is victory, never a level 25
+ok 18 - level 24 clear is victory, never a level 25
+  ---
+  duration_ms: 0.0571
+  type: 'test'
+  ...
+# Subtest: next level resets effects and balls, preserves score and adds chapter life
+ok 19 - next level resets effects and balls, preserves score and adds chapter life
+  ---
+  duration_ms: 0.053
+  type: 'test'
+  ...
+# Subtest: multiball spreads both ways and is capped at five
+ok 20 - multiball spreads both ways and is capped at five
+  ---
+  duration_ms: 0.1935
+  type: 'test'
+  ...
+# Subtest: timed powers refresh, expire and restore normal dimensions and speed
+ok 21 - timed powers refresh, expire and restore normal dimensions and speed
+  ---
+  duration_ms: 0.1048
+  type: 'test'
+  ...
+# Subtest: falling power crossing paddle is caught and only once
+ok 22 - falling power crossing paddle is caught and only once
+  ---
+  duration_ms: 0.1031
+  type: 'test'
+  ...
+# Subtest: pause freezes ball positions, elapsed time and power timers
+ok 23 - pause freezes ball positions, elapsed time and power timers
+  ---
+  duration_ms: 0.1017
+  type: 'test'
+  ...
+# Subtest: resume clock discards pause interval and clock jumps
+ok 24 - resume clock discards pause interval and clock jumps
+  ---
+  duration_ms: 0.1618
+  type: 'test'
+  ...
+# Subtest: paused ready mode resumes ready without launching
+ok 25 - paused ready mode resumes ready without launching
+  ---
+  duration_ms: 0.063
+  type: 'test'
+  ...
+# Subtest: restart clears clock, lives, current score, balls and effects while keeping records
+ok 26 - restart clears clock, lives, current score, balls and effects while keeping records
+  ---
+  duration_ms: 0.1037
+  type: 'test'
+  ...
+# Subtest: retry restores the level checkpoint and refreshes lives, not partial-level score
+ok 27 - retry restores the level checkpoint and refreshes lives, not partial-level score
+  ---
+  duration_ms: 0.0569
+  type: 'test'
+  ...
+# Subtest: serialization resumes cleared next level even before the next button
+ok 28 - serialization resumes cleared next level even before the next button
+  ---
+  duration_ms: 0.1341
+  type: 'test'
+  ...
+# Subtest: corrupt and malicious checkpoints fall back cleanly
+ok 29 - corrupt and malicious checkpoints fall back cleanly
+  ---
+  duration_ms: 0.1914
+  type: 'test'
+  ...
+# Subtest: resize keeps progress and ready ball attached across portrait and landscape
+ok 30 - resize keeps progress and ready ball attached across portrait and landscape
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: resizing near an approaching paddle does not embed the ball or lose a life
+ok 31 - resizing near an approaching paddle does not embed the ball or lose a life
+  ---
+  duration_ms: 0.0987
+  type: 'test'
+  ...
+# Subtest: shrinking the field preserves a ball’s separation from brick faces
+ok 32 - shrinking the field preserves a ball’s separation from brick faces
+  ---
+  duration_ms: 0.0922
+  type: 'test'
+  ...
+# Subtest: negative and invalid elapsed values never mutate gameplay
+ok 33 - negative and invalid elapsed values never mutate gameplay
+  ---
+  duration_ms: 0.0633
+  type: 'test'
+  ...
+# Subtest: eight dictionaries have identical keys and placeholder contracts
+ok 34 - eight dictionaries have identical keys and placeholder contracts
+  ---
+  duration_ms: 0.7293
+  type: 'test'
+  ...
+# Subtest: seeded 800-case independent wall oracle detects tunneling and wrong reflection parity
+ok 35 - seeded 800-case independent wall oracle detects tunneling and wrong reflection parity
+  ---
+  duration_ms: 6.1003
+  type: 'test'
+  ...
+# Subtest: seeded 500-case planar brick oracle at a wide range of speeds
+ok 36 - seeded 500-case planar brick oracle at a wide range of speeds
+  ---
+  duration_ms: 1.8947
+  type: 'test'
+  ...
+# Subtest: identical seeds and inputs yield identical drops and simulation
+ok 37 - identical seeds and inputs yield identical drops and simulation
+  ---
+  duration_ms: 32.8559
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.6928

@@ -1,0 +1,21 @@
+✔ file:// 320x568 zh-CN: welcome, draft, rotate, choose, reload, notebook (899.9492ms)
+✔ file:// 320x568 de: welcome, draft, rotate, choose, reload, notebook (496.8437ms)
+✔ file:// 568x320 zh-CN: welcome, draft, rotate, choose, reload, notebook (458.5619ms)
+✔ file:// 568x320 de: welcome, draft, rotate, choose, reload, notebook (430.0305ms)
+✔ file:// 1280x720 zh-CN: welcome, draft, rotate, choose, reload, notebook (506.9593ms)
+✔ file:// 1280x720 de: welcome, draft, rotate, choose, reload, notebook (520.9104ms)
+✔ all eight locale titles, translated controls and locale-preserving return links (1178.8498ms)
+✔ full three-chapter game through real browser controls on 320x568 German (5593.8617ms)
+✔ step exhaustion, loss dialog and retry are bound to actual map taps (1393.0327ms)
+✔ damaged save recovery and blocked localStorage both keep the game playable (285.2455ms)
+✔ all four original invalid room-ID saves recover in the browser and accept real draft controls (776.114ms)
+✔ a legitimate pre-fix pending save resumes, builds, walks and reloads through browser controls (308.3287ms)
+✔ HTTP relative resources work and do not request remote assets (208.1151ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13203.954

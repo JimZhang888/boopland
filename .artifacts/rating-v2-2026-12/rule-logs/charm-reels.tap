@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: content: exactly twenty unique symbols, eighteen charms and twelve rising quotas
+ok 1 - content: exactly twenty unique symbols, eighteen charms and twelve rising quotas
+  ---
+  duration_ms: 0.6143
+  type: 'test'
+  ...
+# Subtest: mirror transformations read original row neighbors and never recurse or wrap
+ok 2 - mirror transformations read original row neighbors and never recurse or wrap
+  ---
+  duration_ms: 0.7525
+  type: 'test'
+  ...
+# Subtest: trigger phases are ordered; spirals count ordinary triggers; echo runs exactly once
+ok 3 - trigger phases are ordered; spirals count ordinary triggers; echo runs exactly once
+  ---
+  duration_ms: 0.3299
+  type: 'test'
+  ...
+# Subtest: all twenty symbol effects are exercised with their real partners
+ok 4 - all twenty symbol effects are exercised with their real partners
+  ---
+  duration_ms: 0.415
+  type: 'test'
+  ...
+# Subtest: group and horizontal family bonuses use exact boundaries
+ok 5 - group and horizontal family bonuses use exact boundaries
+  ---
+  duration_ms: 0.1449
+  type: 'test'
+  ...
+# Subtest: settlement awards once; duplicate actions cannot charge or award twice
+ok 6 - settlement awards once; duplicate actions cannot charge or award twice
+  ---
+  duration_ms: 0.7768
+  type: 'test'
+  ...
+# Subtest: holding is capped, redraw preserves held tiles and consumes only unlocked RNG draws
+ok 7 - holding is capped, redraw preserves held tiles and consumes only unlocked RNG draws
+  ---
+  duration_ms: 0.2092
+  type: 'test'
+  ...
+# Subtest: zero opportunities: last spin may meet quota exactly, otherwise it loses
+ok 8 - zero opportunities: last spin may meet quota exactly, otherwise it loses
+  ---
+  duration_ms: 0.1875
+  type: 'test'
+  ...
+# Subtest: shop purchase boundaries, duplicate purchases, discounts and pool caps
+ok 9 - shop purchase boundaries, duplicate purchases, discounts and pool caps
+  ---
+  duration_ms: 0.4632
+  type: 'test'
+  ...
+# Subtest: removal costs, free first removal, minimum bag size, two refresh limit
+ok 10 - removal costs, free first removal, minimum bag size, two refresh limit
+  ---
+  duration_ms: 0.4727
+  type: 'test'
+  ...
+# Subtest: magnet changes actual weighted ticket probabilities and no other family
+ok 11 - magnet changes actual weighted ticket probabilities and no other family
+  ---
+  duration_ms: 0.128
+  type: 'test'
+  ...
+# Subtest: family charms, mirror lens, inkwell and compass award only their defined bonuses
+ok 12 - family charms, mirror lens, inkwell and compass award only their defined bonuses
+  ---
+  duration_ms: 0.1958
+  type: 'test'
+  ...
+# Subtest: seed replay and save continuation preserve board, shop and RNG exactly
+ok 13 - seed replay and save continuation preserve board, shop and RNG exactly
+  ---
+  duration_ms: 1.1408
+  type: 'test'
+  ...
+# Subtest: bad storage, invalid phases, unknown IDs, malformed traces and impossible fields fall back safely
+ok 14 - bad storage, invalid phases, unknown IDs, malformed traces and impossible fields fall back safely
+  ---
+  duration_ms: 0.449
+  type: 'test'
+  ...
+# Subtest: unpaid chapter ink cannot fall below earned ink in ready, select or lost saves
+ok 15 - unpaid chapter ink cannot fall below earned ink in ready, select or lost saves
+  ---
+  duration_ms: 0.8051
+  type: 'test'
+  ...
+# Subtest: paid shop and victory saves use phase-correct ink bounds and keep valid continuations
+ok 16 - paid shop and victory saves use phase-correct ink bounds and keep valid continuations
+  ---
+  duration_ms: 72.4341
+  type: 'test'
+  ...
+# Subtest: every saved symbol or charm ID rejects coercible nested arrays and non-string values
+ok 17 - every saved symbol or charm ID rejects coercible nested arrays and non-string values
+  ---
+  duration_ms: 2.1412
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every UI, symbol and charm key with real localized values
+ok 18 - all eight languages cover every UI, symbol and charm key with real localized values
+  ---
+  duration_ms: 0.5828
+  type: 'test'
+  ...
+# Subtest: independent strategy completes twelve real chapters across twenty-four seeds with legal moves
+ok 19 - independent strategy completes twelve real chapters across twenty-four seeds with legal moves
+  ---
+  duration_ms: 1294.0475
+  type: 'test'
+  ...
+# Subtest: an unmodified starter bag eventually fails: later quotas require real construction
+ok 20 - an unmodified starter bag eventually fails: later quotas require real construction
+  ---
+  duration_ms: 0.6968
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1436.0155

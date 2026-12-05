@@ -1,0 +1,197 @@
+TAP version 13
+# 24-level solver shots: 7, 8, 9, 4, 3, 8, 10, 16, 14, 8, 29, 9, 12, 13, 23, 19, 15, 13, 42, 23, 14, 37, 25, 44
+# Subtest: all cells in both row phases have exactly their Euclidean six-neighbor graph
+ok 1 - all cells in both row phases have exactly their Euclidean six-neighbor graph
+  ---
+  duration_ms: 3.7889
+  type: 'test'
+  ...
+# Subtest: top, side and bottom neighbors never wrap across boundaries
+ok 2 - top, side and bottom neighbors never wrap across boundaries
+  ---
+  duration_ms: 0.2799
+  type: 'test'
+  ...
+# Subtest: matching follows paths, not straight lines or diagonal corner contact
+ok 3 - matching follows paths, not straight lines or diagonal corner contact
+  ---
+  duration_ms: 0.5623
+  type: 'test'
+  ...
+# Subtest: two touching fruits remain, but a branching three-fruit group clears
+ok 4 - two touching fruits remain, but a branching three-fruit group clears
+  ---
+  duration_ms: 0.3754
+  type: 'test'
+  ...
+# Subtest: mixed-color fruit loses support only after every path to the ceiling is cut
+ok 5 - mixed-color fruit loses support only after every path to the ceiling is cut
+  ---
+  duration_ms: 0.2416
+  type: 'test'
+  ...
+# Subtest: bridge removal drops a multicolor bunch and preserves a separate anchored branch
+ok 6 - bridge removal drops a multicolor bunch and preserves a separate anchored branch
+  ---
+  duration_ms: 0.1573
+  type: 'test'
+  ...
+# Subtest: placement rejects overwrites, invalid columns and unconnected floating shots
+ok 7 - placement rejects overwrites, invalid columns and unconnected floating shots
+  ---
+  duration_ms: 0.1496
+  type: 'test'
+  ...
+# Subtest: seeded cluster and floating results agree with an independent geometric flood fill
+ok 8 - seeded cluster and floating results agree with an independent geometric flood fill
+  ---
+  duration_ms: 10.8383
+  type: 'test'
+  ...
+# Subtest: empty-ceiling shots reflect exactly according to the unfolded-wall solution
+ok 9 - empty-ceiling shots reflect exactly according to the unfolded-wall solution
+  ---
+  duration_ms: 1.4413
+  type: 'test'
+  ...
+# Subtest: vertical shots hit the near surface and attach to a true neighbor
+ok 10 - vertical shots hit the near surface and attach to a true neighbor
+  ---
+  duration_ms: 0.2416
+  type: 'test'
+  ...
+# Subtest: seeded trajectories never pass through a bubble, leave a wall or snap to occupied cells
+ok 11 - seeded trajectories never pass through a bubble, leave a wall or snap to occupied cells
+  ---
+  duration_ms: 15.2097
+  type: 'test'
+  ...
+# Subtest: invalid angle input is rejected without mutating game state
+ok 12 - invalid angle input is rejected without mutating game state
+  ---
+  duration_ms: 0.2493
+  type: 'test'
+  ...
+# Subtest: last harvest wins before a scheduled row growth
+ok 13 - last harvest wins before a scheduled row growth
+  ---
+  duration_ms: 0.1641
+  type: 'test'
+  ...
+# Subtest: a shot attaching at the danger row loses, but matching there can rescue it
+ok 14 - a shot attaching at the danger row loses, but matching there can rescue it
+  ---
+  duration_ms: 0.2108
+  type: 'test'
+  ...
+# Subtest: row growth toggles parity, preserves every old x coordinate and adds a supported top row
+ok 15 - row growth toggles parity, preserves every old x coordinate and adds a supported top row
+  ---
+  duration_ms: 0.3454
+  type: 'test'
+  ...
+# Subtest: scheduled row growth can end a game even when the fired bubble is above danger
+ok 16 - scheduled row growth can end a game even when the fired bubble is above danger
+  ---
+  duration_ms: 2.3066
+  type: 'test'
+  ...
+# Subtest: pause freezes all rule actions and resumes the exact state
+ok 17 - pause freezes all rule actions and resumes the exact state
+  ---
+  duration_ms: 0.1658
+  type: 'test'
+  ...
+# Subtest: won and lost states cannot shoot or advance except from a win
+ok 18 - won and lost states cannot shoot or advance except from a win
+  ---
+  duration_ms: 0.4724
+  type: 'test'
+  ...
+# Subtest: restart reproduces the original seed and clears score, shots and history
+ok 19 - restart reproduces the original seed and clears score, shots and history
+  ---
+  duration_ms: 0.2215
+  type: 'test'
+  ...
+# Subtest: undo restores geometry, ammo and randomness and spends exactly one nonrefundable token
+ok 20 - undo restores geometry, ammo and randomness and spends exactly one nonrefundable token
+  ---
+  duration_ms: 0.1566
+  type: 'test'
+  ...
+# Subtest: undo after loss revives the exact previous board
+ok 21 - undo after loss revives the exact previous board
+  ---
+  duration_ms: 0.1123
+  type: 'test'
+  ...
+# Subtest: endless clear advances the basket, preserves score and increases challenge over time
+ok 22 - endless clear advances the basket, preserves score and increases challenge over time
+  ---
+  duration_ms: 0.1697
+  type: 'test'
+  ...
+# Subtest: final campaign level stays complete instead of making a nonexistent level 25
+ok 23 - final campaign level stays complete instead of making a nonexistent level 25
+  ---
+  duration_ms: 0.1219
+  type: 'test'
+  ...
+# Subtest: saved continuation produces exactly the same future shots and random rows
+ok 24 - saved continuation produces exactly the same future shots and random rows
+  ---
+  duration_ms: 8.3301
+  type: 'test'
+  ...
+# Subtest: malformed, unsupported and inconsistent save states are rejected safely
+ok 25 - malformed, unsupported and inconsistent save states are rejected safely
+  ---
+  duration_ms: 0.3108
+  type: 'test'
+  ...
+# Subtest: storage denial and corrupted JSON preserve a playable fresh game
+ok 26 - storage denial and corrupted JSON preserve a playable fresh game
+  ---
+  duration_ms: 0.303
+  type: 'test'
+  ...
+# Subtest: best stars never decrease and unlocking follows completed levels
+ok 27 - best stars never decrease and unlocking follows completed levels
+  ---
+  duration_ms: 0.1993
+  type: 'test'
+  ...
+# Subtest: seeded random play preserves support, legal cells, terminal states and recoverable snapshots
+ok 28 - seeded random play preserves support, legal cells, terminal states and recoverable snapshots
+  ---
+  duration_ms: 113.3995
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have complete keys and identical dynamic placeholders
+ok 29 - all eight dictionaries have complete keys and identical dynamic placeholders
+  ---
+  duration_ms: 0.8724
+  type: 'test'
+  ...
+# Subtest: static entry loads local rules, shared language and analytics without a build or fetch
+ok 30 - static entry loads local rules, shared language and analytics without a build or fetch
+  ---
+  duration_ms: 1.6487
+  type: 'test'
+  ...
+# Subtest: deterministic angle-sampling player clears all 24 authored campaign seeds
+ok 31 - deterministic angle-sampling player clears all 24 authored campaign seeds
+  ---
+  duration_ms: 1327.4284
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1567.6128

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: start, hold, release, score multiplier and fresh rounds
+ok 1 - start, hold, release, score multiplier and fresh rounds
+  ---
+  duration_ms: 0.7572
+  type: 'test'
+  ...
+# Subtest: only watching raises suspicion; releasing can avert a catch
+ok 2 - only watching raises suspicion; releasing can avert a catch
+  ---
+  duration_ms: 0.1979
+  type: 'test'
+  ...
+# Subtest: being caught deducts points once and requires a fresh press after the lecture
+ok 3 - being caught deducts points once and requires a fresh press after the lecture
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: the third catch ends the round, freezes score, and never produces a negative score
+ok 4 - the third catch ends the round, freezes score, and never produces a negative score
+  ---
+  duration_ms: 0.2603
+  type: 'test'
+  ...
+# Subtest: pause clears held input and preserves countdown, boss timing, score and suspicion
+ok 5 - pause clears held input and preserves countdown, boss timing, score and suspicion
+  ---
+  duration_ms: 0.1398
+  type: 'test'
+  ...
+# Subtest: a stalled frame cannot skip the visible warning or consume a whole reaction window
+ok 6 - a stalled frame cannot skip the visible warning or consume a whole reaction window
+  ---
+  duration_ms: 0.2081
+  type: 'test'
+  ...
+# Subtest: each three-visit bag includes a real check, coffee fake and double-back, all telegraphed
+ok 7 - each three-visit bag includes a real check, coffee fake and double-back, all telegraphed
+  ---
+  duration_ms: 0.686
+  type: 'test'
+  ...
+# Subtest: careful play can beat the goal across 100 varied shifts; idle play cannot win
+ok 8 - careful play can beat the goal across 100 varied shifts; idle play cannot win
+  ---
+  duration_ms: 8.45
+  type: 'test'
+  ...
+# Subtest: persistent record sanitization rejects damaged and unbounded values
+ok 9 - persistent record sanitization rejects damaged and unbounded values
+  ---
+  duration_ms: 0.1608
+  type: 'test'
+  ...
+# Subtest: all eight translations have the same keys and placeholder contracts
+ok 10 - all eight translations have the same keys and placeholder contracts
+  ---
+  duration_ms: 5.8863
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.0175

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: straight, one-corner and two-corner paths, including the outside border
+ok 1 - straight, one-corner and two-corner paths, including the outside border
+  ---
+  duration_ms: 1.1706
+  type: 'test'
+  ...
+# Subtest: mismatches, self-selection, empty cells and paths needing three turns are rejected
+ok 2 - mismatches, self-selection, empty cells and paths needing three turns are rejected
+  ---
+  duration_ms: 0.1052
+  type: 'test'
+  ...
+# Subtest: directional search agrees with independent route enumeration on random obstacles
+ok 3 - directional search agrees with independent route enumeration on random obstacles
+  ---
+  duration_ms: 42.3984
+  type: 'test'
+  ...
+# Subtest: every generated board has a complete valid solution at all three sizes
+ok 4 - every generated board has a complete valid solution at all three sizes
+  ---
+  duration_ms: 105.307
+  type: 'test'
+  ...
+# Subtest: shuffling preserves empty spaces and icon counts and restores a full solution
+ok 5 - shuffling preserves empty spaces and icon counts and restores a full solution
+  ---
+  duration_ms: 79.5446
+  type: 'test'
+  ...
+# Subtest: deadlocked boards become solvable and unusual random streams terminate
+ok 6 - deadlocked boards become solvable and unusual random streams terminate
+  ---
+  duration_ms: 0.6379
+  type: 'test'
+  ...
+# Subtest: eight complete translations, extensible themes, static resources and one lobby entry
+ok 7 - eight complete translations, extensible themes, static resources and one lobby entry
+  ---
+  duration_ms: 6.3861
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.201

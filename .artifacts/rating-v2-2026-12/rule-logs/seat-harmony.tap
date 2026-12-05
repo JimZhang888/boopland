@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all 32 original levels: exhaustive independent permutations equal the production solver
+ok 1 - all 32 original levels: exhaustive independent permutations equal the production solver
+  ---
+  duration_ms: 26.0862
+  type: 'test'
+  ...
+# Subtest: complete 32-level campaign only through legal moves, award stars, reopen and restore
+ok 2 - complete 32-level campaign only through legal moves, award stars, reopen and restore
+  ---
+  duration_ms: 1.6549
+  type: 'test'
+  ...
+# Subtest: seats stay unique during waiting swaps, seated swaps, removal, invalid actions and undo
+ok 3 - seats stay unique during waiting swaps, seated swaps, removal, invalid actions and undo
+  ---
+  duration_ms: 1.9943
+  type: 'test'
+  ...
+# Subtest: boundary rules: aisle distance, pending relations, table identity, sound and scent propagation
+ok 4 - boundary rules: aisle distance, pending relations, table identity, sound and scent propagation
+  ---
+  duration_ms: 0.2554
+  type: 'test'
+  ...
+# Subtest: hints at every tier are globally legal for all levels, never mutate placements
+ok 5 - hints at every tier are globally legal for all levels, never mutate placements
+  ---
+  duration_ms: 62.7915
+  type: 'test'
+  ...
+# Subtest: stars reflect hints and move count, restart resets attempts and unsolved cannot score
+ok 6 - stars reflect hints and move count, restart resets attempts and unsolved cannot score
+  ---
+  duration_ms: 0.164
+  type: 'test'
+  ...
+# Subtest: restores mid-puzzle history and safely resets malformed or incompatible saves
+ok 7 - restores mid-puzzle history and safely resets malformed or incompatible saves
+  ---
+  duration_ms: 0.2891
+  type: 'test'
+  ...
+# Subtest: eight language dictionaries have complete keys, placeholders and no Chinese fallbacks
+ok 8 - eight language dictionaries have complete keys, placeholders and no Chinese fallbacks
+  ---
+  duration_ms: 0.7979
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 234.9839

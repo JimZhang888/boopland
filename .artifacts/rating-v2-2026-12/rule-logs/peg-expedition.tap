@@ -1,0 +1,151 @@
+TAP version 13
+# Campaign post-2026: 71 shots, 360 hits, 18 battles, HP 110, 24 nodes.
+# Campaign moss-42: 81 shots, 381 hits, 18 battles, HP 130, 24 nodes.
+# Campaign amber-77: 90 shots, 425 hits, 18 battles, HP 130, 24 nodes.
+# Subtest: same seed reproduces boards, draw order and random state
+ok 1 - same seed reproduces boards, draw order and random state
+  ---
+  duration_ms: 1.9444
+  type: 'test'
+  ...
+# Subtest: launch guards phases, invalid angles and absent hand slots
+ok 2 - launch guards phases, invalid angles and absent hand slots
+  ---
+  duration_ms: 0.6111
+  type: 'test'
+  ...
+# Subtest: fixed 120 Hz steps are independent of frame chunk size
+ok 3 - fixed 120 Hz steps are independent of frame chunk size
+  ---
+  duration_ms: 4.8258
+  type: 'test'
+  ...
+# Subtest: each ordinary peg triggers once until a refresh; refresh itself is one-use
+ok 4 - each ordinary peg triggers once until a refresh; refresh itself is one-use
+  ---
+  duration_ms: 0.2757
+  type: 'test'
+  ...
+# Subtest: critical damage applies retroactively and needle/lens have real multipliers
+ok 5 - critical damage applies retroactively and needle/lens have real multipliers
+  ---
+  duration_ms: 0.248
+  type: 'test'
+  ...
+# Subtest: physics cannot repeatedly score a stationary contact
+ok 6 - physics cannot repeatedly score a stationary contact
+  ---
+  duration_ms: 0.1374
+  type: 'test'
+  ...
+# Subtest: all sampled angles leave the board and finish the enemy turn
+ok 7 - all sampled angles leave the board and finish the enemy turn
+  ---
+  duration_ms: 50.0849
+  type: 'test'
+  ...
+# Subtest: an exactly centered, near-zero-speed marble is expelled
+ok 8 - an exactly centered, near-zero-speed marble is expelled
+  ---
+  duration_ms: 0.2709
+  type: 'test'
+  ...
+# Subtest: enemy intention and ward block match combat damage
+ok 9 - enemy intention and ward block match combat damage
+  ---
+  duration_ms: 0.3085
+  type: 'test'
+  ...
+# Subtest: defeated enemies never counterattack; living enemies can end the run
+ok 10 - defeated enemies never counterattack; living enemies can end the run
+  ---
+  duration_ms: 0.6127
+  type: 'test'
+  ...
+# Subtest: draw, hand and discard stay a duplicate-free deck partition over many turns
+ok 11 - draw, hand and discard stay a duplicate-free deck partition over many turns
+  ---
+  duration_ms: 1.3295
+  type: 'test'
+  ...
+# Subtest: rest/shop costs, max upgrades, removal floor and no double purchase
+ok 12 - rest/shop costs, max upgrades, removal floor and no double purchase
+  ---
+  duration_ms: 0.2543
+  type: 'test'
+  ...
+# Subtest: shop rejects inherited and non-string purchase IDs atomically without coercion
+ok 13 - shop rejects inherited and non-string purchase IDs atomically without coercion
+  ---
+  duration_ms: 9.2008
+  type: 'test'
+  ...
+# Subtest: shop save validation rejects inherited keys and nested bought entries with correct checksums
+ok 14 - shop save validation rejects inherited keys and nested bought entries with correct checksums
+  ---
+  duration_ms: 5.4583
+  type: 'test'
+  ...
+# Subtest: legacy shop saves and all five legal purchases restore and continue deterministically
+ok 15 - legacy shop saves and all five legal purchases restore and continue deterministically
+  ---
+  duration_ms: 4.6095
+  type: 'test'
+  ...
+# Subtest: ruin health cost cannot kill and the reward is seed reproducible
+ok 16 - ruin health cost cannot kill and the reward is seed reproducible
+  ---
+  duration_ms: 0.1621
+  type: 'test'
+  ...
+# Subtest: comet splash, bloom healing and enemy shields resolve from actual hits
+ok 17 - comet splash, bloom healing and enemy shields resolve from actual hits
+  ---
+  duration_ms: 0.4492
+  type: 'test'
+  ...
+# Subtest: empty bag reshuffle, full bag cap and collected relic shop are safe
+ok 18 - empty bag reshuffle, full bag cap and collected relic shop are safe
+  ---
+  duration_ms: 0.1013
+  type: 'test'
+  ...
+# Subtest: refresh pegs recharge and a sparse board resets before the next turn
+ok 19 - refresh pegs recharge and a sparse board resets before the next turn
+  ---
+  duration_ms: 0.4741
+  type: 'test'
+  ...
+# Subtest: mid-flight save restores exact later physics, combat and RNG
+ok 20 - mid-flight save restores exact later physics, combat and RNG
+  ---
+  duration_ms: 0.6502
+  type: 'test'
+  ...
+# Subtest: corrupt, truncated, foreign and malformed snapshots safely return null
+ok 21 - corrupt, truncated, foreign and malformed snapshots safely return null
+  ---
+  duration_ms: 0.4388
+  type: 'test'
+  ...
+# Subtest: restart uses a clean run and replaying its seed returns the same first battle
+ok 22 - restart uses a clean run and replaying its seed returns the same first battle
+  ---
+  duration_ms: 0.5801
+  type: 'test'
+  ...
+# Subtest: complete three-act campaign through real shots, rewards and saved decisions (three seeds)
+ok 23 - complete three-act campaign through real shots, rewards and saved decisions (three seeds)
+  ---
+  duration_ms: 4130.5524
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4271.9254

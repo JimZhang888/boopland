@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: every instruction has exactly one symmetric opposite
+ok 1 - every instruction has exactly one symmetric opposite
+  ---
+  duration_ms: 0.5216
+  type: 'test'
+  ...
+# Subtest: following the instruction fails; selecting its opposite scores
+ok 2 - following the instruction fails; selecting its opposite scores
+  ---
+  duration_ms: 0.1959
+  type: 'test'
+  ...
+# Subtest: streak boosts score, difficulty increases, and mistakes reset streak
+ok 3 - streak boosts score, difficulty increases, and mistakes reset streak
+  ---
+  duration_ms: 0.2031
+  type: 'test'
+  ...
+# Subtest: timeouts consume exactly three opportunities and end the round
+ok 4 - timeouts consume exactly three opportunities and end the round
+  ---
+  duration_ms: 0.1096
+  type: 'test'
+  ...
+# Subtest: round clock runs during feedback, question clock waits, end wins over timeout
+ok 5 - round clock runs during feedback, question clock waits, end wins over timeout
+  ---
+  duration_ms: 0.5013
+  type: 'test'
+  ...
+# Subtest: mixed mode generates both categories without repeating the last instruction
+ok 6 - mixed mode generates both categories without repeating the last instruction
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.5506

@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: standard setup has 15 each, 30 total and 167 pips each
+ok 1 - standard setup has 15 each, 30 total and 167 pips each
+  ---
+  duration_ms: 1.0739
+  type: 'test'
+  ...
+# Subtest: opening ties reroll, higher player starts using the two original dice
+ok 2 - opening ties reroll, higher player starts using the two original dice
+  ---
+  duration_ms: 0.2333
+  type: 'test'
+  ...
+# Subtest: two opposing checkers block landing; one is hit and total remains 30
+ok 3 - two opposing checkers block landing; one is hit and total remains 30
+  ---
+  duration_ms: 0.4008
+  type: 'test'
+  ...
+# Subtest: bar entry is compulsory; blocked entry is impossible; entry can hit
+ok 4 - bar entry is compulsory; blocked entry is impossible; entry can hit
+  ---
+  duration_ms: 0.1758
+  type: 'test'
+  ...
+# Subtest: multiple bar checkers must enter before a checker on the board moves
+ok 5 - multiple bar checkers must enter before a checker on the board moves
+  ---
+  duration_ms: 0.2531
+  type: 'test'
+  ...
+# Subtest: a completely closed entry makes a legal zero-move pass
+ok 6 - a completely closed entry makes a legal zero-move pass
+  ---
+  duration_ms: 0.266
+  type: 'test'
+  ...
+# Subtest: double is four individual moves, not two or a single combined jump
+ok 7 - double is four individual moves, not two or a single combined jump
+  ---
+  duration_ms: 0.1783
+  type: 'test'
+  ...
+# Subtest: maximum dice rule rejects a tempting early bear-off
+ok 8 - maximum dice rule rejects a tempting early bear-off
+  ---
+  duration_ms: 0.262
+  type: 'test'
+  ...
+# Subtest: if only one die can be used, it must be the higher playable die
+ok 9 - if only one die can be used, it must be the higher playable die
+  ---
+  duration_ms: 0.6798
+  type: 'test'
+  ...
+# Subtest: the low die remains allowed when the high die is impossible
+ok 10 - the low die remains allowed when the high die is impossible
+  ---
+  duration_ms: 0.1804
+  type: 'test'
+  ...
+# Subtest: bearing off requires every remaining checker home and an empty bar
+ok 11 - bearing off requires every remaining checker home and an empty bar
+  ---
+  duration_ms: 0.135
+  type: 'test'
+  ...
+# Subtest: exact bearing off is allowed even with a checker farther away
+ok 12 - exact bearing off is allowed even with a checker farther away
+  ---
+  duration_ms: 0.0744
+  type: 'test'
+  ...
+# Subtest: oversized die bears off only from the farthest occupied point
+ok 13 - oversized die bears off only from the farthest occupied point
+  ---
+  duration_ms: 0.0703
+  type: 'test'
+  ...
+# Subtest: entry, blocking and bear-off are symmetric for the AI
+ok 14 - entry, blocking and bear-off are symmetric for the AI
+  ---
+  duration_ms: 0.3208
+  type: 'test'
+  ...
+# Subtest: single, gammon and backgammon scores are distinguished, for either player
+ok 15 - single, gammon and backgammon scores are distinguished, for either player
+  ---
+  duration_ms: 0.1365
+  type: 'test'
+  ...
+# Subtest: undo restores a hit, dice and exact start; ending the turn closes undo
+ok 16 - undo restores a hit, dice and exact start; ending the turn closes undo
+  ---
+  duration_ms: 0.3296
+  type: 'test'
+  ...
+# Subtest: winning move remains undoable until confirmation, then awards score once
+ok 17 - winning move remains undoable until confirmation, then awards score once
+  ---
+  duration_ms: 0.1761
+  type: 'test'
+  ...
+# Subtest: human defeat and score overshoot also end the match
+ok 18 - human defeat and score overshoot also end the match
+  ---
+  duration_ms: 0.2164
+  type: 'test'
+  ...
+# Subtest: next game preserves the score; new match fully resets the lifecycle
+ok 19 - next game preserves the score; new match fully resets the lifecycle
+  ---
+  duration_ms: 0.1548
+  type: 'test'
+  ...
+# Subtest: save roundtrip retains partial turn, undo and result without duplicate points
+ok 20 - save roundtrip retains partial turn, undo and result without duplicate points
+  ---
+  duration_ms: 0.3616
+  type: 'test'
+  ...
+# Subtest: damaged, impossible and forged partial saves are rejected safely
+ok 21 - damaged, impossible and forged partial saves are rejected safely
+  ---
+  duration_ms: 0.2744
+  type: 'test'
+  ...
+# Subtest: invalid dice and forbidden lifecycle transitions do not mutate a match
+ok 22 - invalid dice and forbidden lifecycle transitions do not mutate a match
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+# Subtest: 96 seeded reachable positions match an independent exhaustive solver
+ok 23 - 96 seeded reachable positions match an independent exhaustive solver
+  ---
+  duration_ms: 26.0882
+  type: 'test'
+  ...
+# Subtest: 160 seeded home/bar fixtures match the independent solver in both directions
+ok 24 - 160 seeded home/bar fixtures match the independent solver in both directions
+  ---
+  duration_ms: 4.3396
+  type: 'test'
+  ...
+# Subtest: 8 seeded complete games preserve 30 checkers, terminate, and AI uses legal paths
+ok 25 - 8 seeded complete games preserve 30 checkers, terminate, and AI uses legal paths
+  ---
+  duration_ms: 44.5111
+  type: 'test'
+  ...
+# Subtest: all eight languages have full keys and matching interpolation placeholders
+ok 26 - all eight languages have full keys and matching interpolation placeholders
+  ---
+  duration_ms: 1.1421
+  type: 'test'
+  ...
+# Subtest: three seeded full matches survive mid-turn restores and finish at five points
+ok 27 - three seeded full matches survive mid-turn restores and finish at five points
+  ---
+  duration_ms: 257.8467
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 401.3499

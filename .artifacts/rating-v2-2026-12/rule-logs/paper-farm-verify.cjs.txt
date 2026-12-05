@@ -1,0 +1,17 @@
+✔ plant, one watering, no early harvest and exactly one payout (0.6694ms)
+✔ free wheat prevents a zero-money dead end (0.1032ms)
+✔ land costs increase and failed actions do not mutate state (0.1185ms)
+✔ animal production requires feed, finishes once, and waits indefinitely (0.1448ms)
+✔ all eight orders are achievable from the real starting economy (1.2083ms)
+✔ invalid production, delivery and purchase preserve resources (0.113ms)
+✔ save roundtrip, invalid saves, no offline catch-up, no aliasing (0.6937ms)
+✔ eight complete translations, matching placeholders and all referenced UI keys (3.5283ms)
+✔ lobby registration, local assets, no build or remote dependencies (3.7902ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13.7552

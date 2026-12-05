@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: a passenger boards and reaches a matching destination
+ok 1 - a passenger boards and reaches a matching destination
+  ---
+  duration_ms: 1.8948
+  type: 'test'
+  ...
+# Subtest: a passenger transfers between lines to a square station
+ok 2 - a passenger transfers between lines to a square station
+  ---
+  duration_ms: 1.4581
+  type: 'test'
+  ...
+# Subtest: unserved lines do not attract passengers into a dead route
+ok 3 - unserved lines do not attract passengers into a dead route
+  ---
+  duration_ms: 0.4339
+  type: 'test'
+  ...
+# Subtest: a train reverses at its terminal and takes passengers back
+ok 4 - a train reverses at its terminal and takes passengers back
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: redrawing, removing a train and clearing a line preserve every passenger
+ok 5 - redrawing, removing a train and clearing a line preserve every passenger
+  ---
+  duration_ms: 0.2376
+  type: 'test'
+  ...
+# Subtest: fleet limits and invalid routes cannot corrupt assignments
+ok 6 - fleet limits and invalid routes cannot corrupt assignments
+  ---
+  duration_ms: 0.1156
+  type: 'test'
+  ...
+# Subtest: crowding ends service only after a sustained countdown; recovery reduces pressure
+ok 7 - crowding ends service only after a sustained countdown; recovery reduces pressure
+  ---
+  duration_ms: 0.811
+  type: 'test'
+  ...
+# Subtest: calm mode survives crowding without deleting existing passengers
+ok 8 - calm mode survives crowding without deleting existing passengers
+  ---
+  duration_ms: 0.8275
+  type: 'test'
+  ...
+# Subtest: weekly supplies freeze time and grant exactly the chosen resources
+ok 9 - weekly supplies freeze time and grant exactly the chosen resources
+  ---
+  duration_ms: 0.8063
+  type: 'test'
+  ...
+# Subtest: long simulations grow stations, preserve riders, and respect capacity
+ok 10 - long simulations grow stations, preserve riders, and respect capacity
+  ---
+  duration_ms: 16.9928
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have complete keys and interpolation values
+ok 11 - all eight dictionaries have complete keys and interpolation values
+  ---
+  duration_ms: 3.1351
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique and all referenced local resources exist
+ok 12 - lobby entry is unique and all referenced local resources exist
+  ---
+  duration_ms: 3.8534
+  type: 'test'
+  ...
+# Subtest: route changes during a stop deliver matching riders once and preserve riders continuing onward
+ok 13 - route changes during a stop deliver matching riders once and preserve riders continuing onward
+  ---
+  duration_ms: 0.4525
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.9999

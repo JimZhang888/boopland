@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all difficulties deal exactly 104 unique cards, 54 on the table and 50 in stock
+ok 1 - all difficulties deal exactly 104 unique cards, 54 on the table and 50 in stock
+  ---
+  duration_ms: 2.131
+  type: 'test'
+  ...
+# Subtest: only descending same-suit tails move; destinations may have a different suit
+ok 2 - only descending same-suit tails move; destinations may have a different suit
+  ---
+  duration_ms: 0.2352
+  type: 'test'
+  ...
+# Subtest: a completed K–A suit is collected atomically and uncovers the preceding card
+ok 3 - a completed K–A suit is collected atomically and uncovers the preceding card
+  ---
+  duration_ms: 0.1472
+  type: 'test'
+  ...
+# Subtest: mixed suits do not collect, and adjacent completed runs resolve in one action
+ok 4 - mixed suits do not collect, and adjacent completed runs resolve in one action
+  ---
+  duration_ms: 0.1233
+  type: 'test'
+  ...
+# Subtest: dealing requires ten occupied columns and deals one face-up card to each
+ok 5 - dealing requires ten occupied columns and deals one face-up card to each
+  ---
+  duration_ms: 0.8984
+  type: 'test'
+  ...
+# Subtest: the eighth collection wins and prevents further play
+ok 6 - the eighth collection wins and prevents further play
+  ---
+  duration_ms: 0.1047
+  type: 'test'
+  ...
+# Subtest: legal action replay restores moves and all undo snapshots; corrupt saves are rejected
+ok 7 - legal action replay restores moves and all undo snapshots; corrupt saves are rejected
+  ---
+  duration_ms: 0.6709
+  type: 'test'
+  ...
+# Subtest: legal hints and deals conserve every card across many generated games
+ok 8 - legal hints and deals conserve every card across many generated games
+  ---
+  duration_ms: 43.0838
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 103.8989

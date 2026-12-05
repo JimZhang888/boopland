@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: toroidal coordinates wrap both directions and preserve corner distance
+ok 1 - toroidal coordinates wrap both directions and preserve corner distance
+  ---
+  duration_ms: 0.6894
+  type: 'test'
+  ...
+# Subtest: swept collisions detect x, y, corner seams and choose earliest contact
+ok 2 - swept collisions detect x, y, corner seams and choose earliest contact
+  ---
+  duration_ms: 0.1557
+  type: 'test'
+  ...
+# Subtest: ship contact sees hazards on the opposite edge and charges one hull
+ok 3 - ship contact sees hazards on the opposite edge and charges one hull
+  ---
+  duration_ms: 1.9979
+  type: 'test'
+  ...
+# Subtest: bullets wrap into rocks and high-speed shots cannot tunnel
+ok 4 - bullets wrap into rocks and high-speed shots cannot tunnel
+  ---
+  duration_ms: 0.515
+  type: 'test'
+  ...
+# Subtest: the first rock on a projectile path intercepts it
+ok 5 - the first rock on a projectile path intercepts it
+  ---
+  duration_ms: 0.3158
+  type: 'test'
+  ...
+# Subtest: player and hostile shots expire; expired overlapping shots score nothing
+ok 6 - player and hostile shots expire; expired overlapping shots score nothing
+  ---
+  duration_ms: 0.378
+  type: 'test'
+  ...
+# Subtest: asteroids persist for minutes and cannot be cleared by waiting
+ok 7 - asteroids persist for minutes and cannot be cleared by waiting
+  ---
+  duration_ms: 7.6516
+  type: 'test'
+  ...
+# Subtest: one large rock produces exactly seven kills and 520 rock points
+ok 8 - one large rock produces exactly seven kills and 520 rock points
+  ---
+  duration_ms: 0.7895
+  type: 'test'
+  ...
+# Subtest: simultaneous hits never double-count the same asteroid or wave bonus
+ok 9 - simultaneous hits never double-count the same asteroid or wave bonus
+  ---
+  duration_ms: 0.4575
+  type: 'test'
+  ...
+# Subtest: saucer damage, destruction score and hostile fire are functional
+ok 10 - saucer damage, destruction score and hostile fire are functional
+  ---
+  duration_ms: 0.5786
+  type: 'test'
+  ...
+# Subtest: saucers retreat after their lifetime without granting a kill reward
+ok 11 - saucers retreat after their lifetime without granting a kill reward
+  ---
+  duration_ms: 7.1332
+  type: 'test'
+  ...
+# Subtest: safe spawn maximizes independently calculated toroidal clearance
+ok 12 - safe spawn maximizes independently calculated toroidal clearance
+  ---
+  duration_ms: 0.5879
+  type: 'test'
+  ...
+# Subtest: respawn grants safety, resets velocity and cannot chain hull losses
+ok 13 - respawn grants safety, resets velocity and cannot chain hull losses
+  ---
+  duration_ms: 0.7745
+  type: 'test'
+  ...
+# Subtest: active shield protects, recharges and is not retriggered every frame
+ok 14 - active shield protects, recharges and is not retriggered every frame
+  ---
+  duration_ms: 3.3441
+  type: 'test'
+  ...
+# Subtest: wave cannot end while reserve rocks or a pending saucer remain
+ok 15 - wave cannot end while reserve rocks or a pending saucer remain
+  ---
+  duration_ms: 0.6127
+  type: 'test'
+  ...
+# Subtest: upgrade choice is mandatory, bounded, and starts exactly one next wave
+ok 16 - upgrade choice is mandatory, bounded, and starts exactly one next wave
+  ---
+  duration_ms: 0.6102
+  type: 'test'
+  ...
+# Subtest: every third cleared wave repairs one hull up to the cap
+ok 17 - every third cleared wave repairs one hull up to the cap
+  ---
+  duration_ms: 0.44
+  type: 'test'
+  ...
+# Subtest: 12-wave campaign wins, freezes, then carries score into endless wave 13
+ok 18 - 12-wave campaign wins, freezes, then carries score into endless wave 13
+  ---
+  duration_ms: 0.7424
+  type: 'test'
+  ...
+# Subtest: endless mode passes wave 12 and scales enemy counts
+ok 19 - endless mode passes wave 12 and scales enemy counts
+  ---
+  duration_ms: 0.1306
+  type: 'test'
+  ...
+# Subtest: last hull causes defeat once; deterministic restart resets the whole run
+ok 20 - last hull causes defeat once; deterministic restart resets the whole run
+  ---
+  duration_ms: 0.2972
+  type: 'test'
+  ...
+# Subtest: pause freezes movement, projectile life, shields, score and spawn timers
+ok 21 - pause freezes movement, projectile life, shields, score and spawn timers
+  ---
+  duration_ms: 1.3615
+  type: 'test'
+  ...
+# Subtest: momentum persists without thrust, brakes dissipate it and speed is bounded
+ok 22 - momentum persists without thrust, brakes dissipate it and speed is bounded
+  ---
+  duration_ms: 3.0659
+  type: 'test'
+  ...
+# Subtest: upgrades change actual fire rate, thrust and shield recharge
+ok 23 - upgrades change actual fire rate, thrust and shield recharge
+  ---
+  duration_ms: 0.7284
+  type: 'test'
+  ...
+# Subtest: resize preserves normalized positions and never resets progress
+ok 24 - resize preserves normalized positions and never resets progress
+  ---
+  duration_ms: 0.5519
+  type: 'test'
+  ...
+# Subtest: valid saves restore paused and reproduce the uninterrupted seeded future
+ok 25 - valid saves restore paused and reproduce the uninterrupted seeded future
+  ---
+  duration_ms: 5.4629
+  type: 'test'
+  ...
+# Subtest: corrupt saves fail safely including malformed nested entities and inconsistent phases
+ok 26 - corrupt saves fail safely including malformed nested entities and inconsistent phases
+  ---
+  duration_ms: 1.0366
+  type: 'test'
+  ...
+# Subtest: win, intermission and defeat saves keep terminal boundaries
+ok 27 - win, intermission and defeat saves keep terminal boundaries
+  ---
+  duration_ms: 0.8508
+  type: 'test'
+  ...
+# Subtest: an input-only pilot completes all 12 waves and their 1260 asteroid fragments
+ok 28 - an input-only pilot completes all 12 waves and their 1260 asteroid fragments
+  ---
+  duration_ms: 298.2043
+  type: 'test'
+  ...
+# Subtest: an input-only pilot also reaches genuine defeat without bypassing damage
+ok 29 - an input-only pilot also reaches genuine defeat without bypassing damage
+  ---
+  duration_ms: 147.1478
+  type: 'test'
+  ...
+# Subtest: independent geometry oracle checks 5000 seeded toroidal sweeps
+ok 30 - independent geometry oracle checks 5000 seeded toroidal sweeps
+  ---
+  duration_ms: 3.6467
+  type: 'test'
+  ...
+# Subtest: 80 seeds × 600 input frames preserve combat and serialization invariants
+ok 31 - 80 seeds × 600 input frames preserve combat and serialization invariants
+  ---
+  duration_ms: 646.9831
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have complete matching keys and placeholders
+ok 32 - all eight dictionaries have complete matching keys and placeholders
+  ---
+  duration_ms: 1.9272
+  type: 'test'
+  ...
+# Subtest: entry is static, resource paths exist, shared scripts appear exactly once
+ok 33 - entry is static, resource paths exist, shared scripts appear exactly once
+  ---
+  duration_ms: 1.0064
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1201.8202

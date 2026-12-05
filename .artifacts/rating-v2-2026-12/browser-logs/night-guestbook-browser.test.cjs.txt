@@ -1,0 +1,22 @@
+Screenshots: C:\Users\86137\AppData\Local\Temp\night-guestbook-browser-WEdvzY
+✔ zh-CN 320x568: intro, preparation, play, taps and reload (877.7594ms)
+✔ zh-CN 568x320: intro, preparation, play, taps and reload (540.4344ms)
+✔ zh-CN 1280x720: intro, preparation, play, taps and reload (582.5245ms)
+✔ de 320x568: intro, preparation, play, taps and reload (535.5103ms)
+✔ de 568x320: intro, preparation, play, taps and reload (503.82ms)
+✔ de 1280x720: intro, preparation, play, taps and reload (557.6531ms)
+✔ real UI public-clue solver plays all ten nights and resumes during night four (5009.3165ms)
+✔ all eight languages cover titles, dynamic evidence, guides and language changes without progress loss (635.1684ms)
+✔ resource plan, oil, full beds, closure and restart are bound to real UI state (819.7469ms)
+✔ damaged saves safely reset, while unavailable storage still allows actual play (490.0163ms)
+✔ all four original checksummed malformed-ID saves reset safely and then save real UI progress (1271.0296ms)
+✔ a pre-fix legal v1 save restores exact resources and evidence and continues through the UI (439.5315ms)
+✔ static HTTP entry works with only relative local resources and preserves the lobby language (183.9856ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12587.0825

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: a pour transfers the entire top run, stops at capacity and does not mutate input
+ok 1 - a pour transfers the entire top run, stops at capacity and does not mutate input
+  ---
+  duration_ms: 0.9315
+  type: 'test'
+  ...
+# Subtest: different colors, full targets, empty sources and invalid positions cannot pour
+ok 2 - different colors, full targets, empty sources and invalid positions cannot pour
+  ---
+  duration_ms: 0.1126
+  type: 'test'
+  ...
+# Subtest: victory requires full, monochrome bottles; split colors do not count
+ok 3 - victory requires full, monochrome bottles; split colors do not count
+  ---
+  duration_ms: 0.5122
+  type: 'test'
+  ...
+# Subtest: all 24 initial puzzles preserve four units of each color and have executable solutions
+ok 4 - all 24 initial puzzles preserve four units of each color and have executable solutions
+  ---
+  duration_ms: 2.3347
+  type: 'test'
+  ...
+# Subtest: incremental hint search returns executable solutions for every level and intermediate positions
+ok 5 - incremental hint search returns executable solutions for every level and intermediate positions
+  ---
+  duration_ms: 4.1041
+  type: 'test'
+  ...
+# Subtest: search distinguishes a dead end from its node limit and handles already solved input
+ok 6 - search distinguishes a dead end from its node limit and handles already solved input
+  ---
+  duration_ms: 0.1803
+  type: 'test'
+  ...
+# Subtest: replay reconstructs saved games and undo without trusting malformed histories
+ok 7 - replay reconstructs saved games and undo without trusting malformed histories
+  ---
+  duration_ms: 0.2463
+  type: 'test'
+  ...
+# Subtest: eight languages cover the same keys and placeholders, including HTML bindings
+ok 8 - eight languages cover the same keys and placeholders, including HTML bindings
+  ---
+  duration_ms: 3.0561
+  type: 'test'
+  ...
+# Subtest: static entry resources, lobby registration and seven card translations are present
+ok 9 - static entry resources, lobby registration and seven card translations are present
+  ---
+  duration_ms: 4.1475
+  type: 'test'
+  ...
+# Subtest: a long legal game restores at 3000, 3001 and 3002 moves and can undo across the boundary
+ok 10 - a long legal game restores at 3000, 3001 and 3002 moves and can undo across the boundary
+  ---
+  duration_ms: 5.5227
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.7351

@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: all six gardens have bounded continuous paths and a finite incoming chain
+ok 1 - all six gardens have bounded continuous paths and a finite incoming chain
+  ---
+  duration_ms: 8.8806
+  type: 'test'
+  ...
+# Subtest: insertion on either side joins three; a different color splits a run
+ok 2 - insertion on either side joins three; a different color splits a run
+  ---
+  duration_ms: 2.7096
+  type: 'test'
+  ...
+# Subtest: gap closes visibly and a newly connected match earns a ×2 chain
+ok 3 - gap closes visibly and a newly connected match earns a ×2 chain
+  ---
+  duration_ms: 1.1879
+  type: 'test'
+  ...
+# Subtest: unrelated colors never disappear when a gap closes
+ok 4 - unrelated colors never disappear when a gap closes
+  ---
+  duration_ms: 1.0165
+  type: 'test'
+  ...
+# Subtest: separated same colors cannot match across an open gap
+ok 5 - separated same colors cannot match across an open gap
+  ---
+  duration_ms: 0.4798
+  type: 'test'
+  ...
+# Subtest: real fired projectiles collide and produce the expected elimination
+ok 6 - real fired projectiles collide and produce the expected elimination
+  ---
+  duration_ms: 0.657
+  type: 'test'
+  ...
+# Subtest: pausing freezes shots, chain, cooldown and skill timers
+ok 7 - pausing freezes shots, chain, cooldown and skill timers
+  ---
+  duration_ms: 0.6979
+  type: 'test'
+  ...
+# Subtest: slow requires a full charge, lasts seven seconds and cannot stack
+ok 8 - slow requires a full charge, lasts seven seconds and cannot stack
+  ---
+  duration_ms: 2.517
+  type: 'test'
+  ...
+# Subtest: ammo uses remaining colors; swapping does not consume a marble
+ok 9 - ammo uses remaining colors; swapping does not consume a marble
+  ---
+  duration_ms: 0.5107
+  type: 'test'
+  ...
+# Subtest: hidden incoming marbles prevent a premature win and continue entering
+ok 10 - hidden incoming marbles prevent a premature win and continue entering
+  ---
+  duration_ms: 0.6872
+  type: 'test'
+  ...
+# Subtest: failure and retry preserve earlier points; only a clear advances
+ok 11 - failure and retry preserve earlier points; only a clear advances
+  ---
+  duration_ms: 1.1306
+  type: 'test'
+  ...
+# Subtest: last garden ends in a win and does not create an undefined level
+ok 12 - last garden ends in a win and does not create an undefined level
+  ---
+  duration_ms: 0.4692
+  type: 'test'
+  ...
+# Subtest: sustained shots across every garden keep ordered finite chains and bounded projectiles
+ok 13 - sustained shots across every garden keep ordered finite chains and bounded projectiles
+  ---
+  duration_ms: 132.7601
+  type: 'test'
+  ...
+# Subtest: touch aims using CSS-to-canvas coordinates and fires only on release
+ok 14 - touch aims using CSS-to-canvas coordinates and fires only on release
+  ---
+  duration_ms: 7.3745
+  type: 'test'
+  ...
+# Subtest: cancelled touches, a second pointer and a release after pause never shoot
+ok 15 - cancelled touches, a second pointer and a release after pause never shoot
+  ---
+  duration_ms: 4.1657
+  type: 'test'
+  ...
+# Subtest: keyboard, swap, help, resume and retry controls drive the real game
+ok 16 - keyboard, swap, help, resume and retry controls drive the real game
+  ---
+  duration_ms: 7.7106
+  type: 'test'
+  ...
+# Subtest: language updates keep game progress and page restore refreshes dynamic controls
+ok 17 - language updates keep game progress and page restore refreshes dynamic controls
+  ---
+  duration_ms: 5.5927
+  type: 'test'
+  ...
+# Subtest: hidden pages stop animation and do not advance time; denied storage stays playable
+ok 18 - hidden pages stop animation and do not advance time; denied storage stays playable
+  ---
+  duration_ms: 7.8438
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 285.6379

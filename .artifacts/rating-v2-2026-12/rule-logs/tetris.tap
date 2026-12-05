@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: every bag contains the seven different pieces
+ok 1 - every bag contains the seven different pieces
+  ---
+  duration_ms: 1.3312
+  type: 'test'
+  ...
+# Subtest: walls, floor, stack collision, and hard-drop landing agree
+ok 2 - walls, floor, stack collision, and hard-drop landing agree
+  ---
+  duration_ms: 0.3395
+  type: 'test'
+  ...
+# Subtest: clears one through four rows and applies the score table
+ok 3 - clears one through four rows and applies the score table
+  ---
+  duration_ms: 0.3061
+  type: 'test'
+  ...
+# Subtest: level advances every ten lines and speeds up gravity
+ok 4 - level advances every ten lines and speeds up gravity
+  ---
+  duration_ms: 0.1768
+  type: 'test'
+  ...
+# Subtest: rotation succeeds at a wall and on the floor without overlap
+ok 5 - rotation succeeds at a wall and on the floor without overlap
+  ---
+  duration_ms: 0.2592
+  type: 'test'
+  ...
+# Subtest: blocked rotation leaves the original piece unchanged
+ok 6 - blocked rotation leaves the original piece unchanged
+  ---
+  duration_ms: 0.1836
+  type: 'test'
+  ...
+# Subtest: lock delay permits adjustment and eventually locks
+ok 7 - lock delay permits adjustment and eventually locks
+  ---
+  duration_ms: 0.6777
+  type: 'test'
+  ...
+# Subtest: lock resets are capped and cannot stall forever
+ok 8 - lock resets are capped and cannot stall forever
+  ---
+  duration_ms: 0.404
+  type: 'test'
+  ...
+# Subtest: paused game rejects movement, drops, rotation, and elapsed time
+ok 9 - paused game rejects movement, drops, rotation, and elapsed time
+  ---
+  duration_ms: 0.1659
+  type: 'test'
+  ...
+# Subtest: blocked spawn and lock above the ceiling end the game; restart resets it
+ok 10 - blocked spawn and lock above the ceiling end the game; restart resets it
+  ---
+  duration_ms: 0.2184
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover static and dynamic UI keys
+ok 11 - all eight dictionaries cover static and dynamic UI keys
+  ---
+  duration_ms: 1.943
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 63.2365

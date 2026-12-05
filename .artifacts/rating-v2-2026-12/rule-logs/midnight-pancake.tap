@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: a complete order earns coins and frees the pan
+ok 1 - a complete order earns coins and frees the pan
+  ---
+  duration_ms: 0.877
+  type: 'test'
+  ...
+# Subtest: timing and stage gates cannot be skipped
+ok 2 - timing and stage gates cannot be skipped
+  ---
+  duration_ms: 0.1335
+  type: 'test'
+  ...
+# Subtest: both pans cook independently and can be served in either order
+ok 3 - both pans cook independently and can be served in either order
+  ---
+  duration_ms: 0.1186
+  type: 'test'
+  ...
+# Subtest: wrong recipient preserves the pancake and original order
+ok 4 - wrong recipient preserves the pancake and original order
+  ---
+  duration_ms: 0.4686
+  type: 'test'
+  ...
+# Subtest: overcooking burns exactly once; discarding clears the pan
+ok 5 - overcooking burns exactly once; discarding clears the pan
+  ---
+  duration_ms: 0.1634
+  type: 'test'
+  ...
+# Subtest: a wrong handoff never extends a nearly expired customer wait
+ok 6 - a wrong handoff never extends a nearly expired customer wait
+  ---
+  duration_ms: 0.0938
+  type: 'test'
+  ...
+# Subtest: wrapped food stays safe, even while another pan cooks
+ok 7 - wrapped food stays safe, even while another pan cooks
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: pause freezes heat, patience, arrivals, and input
+ok 8 - pause freezes heat, patience, arrivals, and input
+  ---
+  duration_ms: 0.4318
+  type: 'test'
+  ...
+# Subtest: customer timeout and combo timeout work without double penalties
+ok 9 - customer timeout and combo timeout work without double penalties
+  ---
+  duration_ms: 0.1387
+  type: 'test'
+  ...
+# Subtest: rush phases increase recipe variety and shorten waits
+ok 10 - rush phases increase recipe variety and shorten waits
+  ---
+  duration_ms: 0.1448
+  type: 'test'
+  ...
+# Subtest: closing time is final and restarting fully resets a shift
+ok 11 - closing time is final and restarting fully resets a shift
+  ---
+  duration_ms: 0.1121
+  type: 'test'
+  ...
+# Subtest: invalid time, selections, ingredients, and saved scores are rejected
+ok 12 - invalid time, selections, ingredients, and saved scores are rejected
+  ---
+  duration_ms: 0.0964
+  type: 'test'
+  ...
+# Subtest: every translated message exists in all eight languages with the same placeholders
+ok 13 - every translated message exists in all eight languages with the same placeholders
+  ---
+  duration_ms: 2.465
+  type: 'test'
+  ...
+# Subtest: UI translation references resolve, including the cooking states
+ok 14 - UI translation references resolve, including the cooking states
+  ---
+  duration_ms: 0.9888
+  type: 'test'
+  ...
+# Subtest: entry point and relative resources are valid for file URLs and subdirectory hosting
+ok 15 - entry point and relative resources are valid for file URLs and subdirectory hosting
+  ---
+  duration_ms: 0.8144
+  type: 'test'
+  ...
+# Subtest: the lobby has one complete localized entry with an existing cover
+ok 16 - the lobby has one complete localized entry with an existing cover
+  ---
+  duration_ms: 3.9358
+  type: 'test'
+  ...
+# Subtest: a full shift can be completed with two pans, growing recipes, and long combos
+ok 17 - a full shift can be completed with two pans, growing recipes, and long combos
+  ---
+  duration_ms: 1.4067
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.172

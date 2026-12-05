@@ -1,0 +1,24 @@
+▶ real Chromium verifies file URLs, inputs, layouts, saves and campaign UI
+  ✔ zh-CN 320x568: welcome, live play, pause and resume (1622.8609ms)
+  ✔ zh-CN 568x320: welcome, live play, pause and resume (1324.6126ms)
+  ✔ zh-CN 1280x720: welcome, live play, pause and resume (1290.8106ms)
+  ✔ zh-CN 768x1024: welcome, live play, pause and resume (1305.6913ms)
+  ✔ de 320x568: welcome, live play, pause and resume (1332.5029ms)
+  ✔ de 568x320: welcome, live play, pause and resume (1332.9834ms)
+  ✔ de 1280x720: welcome, live play, pause and resume (1306.7049ms)
+  ✔ de 768x1024: welcome, live play, pause and resume (1283.6908ms)
+  ✔ legal campaign checkpoints bind reward, fusion, buildings, victory and restart (487.2764ms)
+  ✔ natural defeat and corrupted save both have working recovery (257.1837ms)
+  ✔ all eight locales translate title, guide, dynamic controls, orb names and back link (1510.0104ms)
+  ✔ nested guide preserves pause state and language refresh keeps real progress (323.3353ms)
+  ✔ blocked browser storage reports failure while leaving play and restart usable (317.3514ms)
+  ✔ plain static HTTP hosting under a path prefix uses only relative local resources (270.7429ms)
+✔ real Chromium verifies file URLs, inputs, layouts, saves and campaign UI (14170.0979ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14172.1241

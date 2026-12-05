@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: initial state, 48 original cards, unlocks and pure deterministic restart
+ok 1 - initial state, 48 original cards, unlocks and pure deterministic restart
+  ---
+  duration_ms: 1.9822
+  type: 'test'
+  ...
+# Subtest: cash, stock and shelf conservation through buys, filling, sales, opening and returns
+ok 2 - cash, stock and shelf conservation through buys, filling, sales, opening and returns
+  ---
+  duration_ms: 0.5005
+  type: 'test'
+  ...
+# Subtest: invalid transactions are atomic and cannot mint stock, money or cards
+ok 3 - invalid transactions are atomic and cannot mint stock, money or cards
+  ---
+  duration_ms: 0.5804
+  type: 'test'
+  ...
+# Subtest: prices monotonically reduce demand; preferences, budget and display affect demand
+ok 4 - prices monotonically reduce demand; preferences, budget and display affect demand
+  ---
+  duration_ms: 0.2691
+  type: 'test'
+  ...
+# Subtest: seeded packs are reproducible, stay in the chosen pool and obey rarity slots
+ok 5 - seeded packs are reproducible, stay in the chosen pool and obey rarity slots
+  ---
+  duration_ms: 4.3917
+  type: 'test'
+  ...
+# Subtest: duplicate sell/recycle preserves first copies, crafting consumes exact ink
+ok 6 - duplicate sell/recycle preserves first copies, crafting consumes exact ink
+  ---
+  duration_ms: 0.665
+  type: 'test'
+  ...
+# Subtest: upgrades charge once per level, increase capacity/visitors, obey timing and caps
+ok 7 - upgrades charge once per level, increase capacity/visitors, obey timing and caps
+  ---
+  duration_ms: 4.6235
+  type: 'test'
+  ...
+# Subtest: day closing is idempotent, respects all three rounds, and reports exact fees
+ok 8 - day closing is idempotent, respects all three rounds, and reports exact fees
+  ---
+  duration_ms: 0.2419
+  type: 'test'
+  ...
+# Subtest: bankruptcy has two automatic advances and then an explicit terminal loss, no soft lock
+ok 9 - bankruptcy has two automatic advances and then an explicit terminal loss, no soft lock
+  ---
+  duration_ms: 1.9177
+  type: 'test'
+  ...
+# Subtest: emergency advance is actionable with an empty shop and cannot be farmed
+ok 10 - emergency advance is actionable with an empty shop and cannot be farmed
+  ---
+  duration_ms: 0.3491
+  type: 'test'
+  ...
+# Subtest: save/resume preserves next customer and next pack with robust corruption fallback
+ok 11 - save/resume preserves next customer and next pack with robust corruption fallback
+  ---
+  duration_ms: 0.7847
+  type: 'test'
+  ...
+# Subtest: full 14-day business strategy wins across 20 seeds using only legal actions
+ok 12 - full 14-day business strategy wins across 20 seeds using only legal actions
+  ---
+  duration_ms: 43.8841
+  type: 'test'
+  ...
+# Subtest: full collector strategy wins across 20 seeds with genuine sales, opening and crafting
+ok 13 - full collector strategy wins across 20 seeds with genuine sales, opening and crafting
+  ---
+  duration_ms: 51.122
+  type: 'test'
+  ...
+# Subtest: 14-day solvent but missed-goal campaign ends in a clear result
+ok 14 - 14-day solvent but missed-goal campaign ends in a clear result
+  ---
+  duration_ms: 2.1271
+  type: 'test'
+  ...
+# Subtest: all eight locales contain every interface key and all 48 distinct card names
+ok 15 - all eight locales contain every interface key and all 48 distinct card names
+  ---
+  duration_ms: 2.2033
+  type: 'test'
+  ...
+# Subtest: all facility levels are reachable through earned income, capped and saved
+ok 16 - all facility levels are reachable through earned income, capped and saved
+  ---
+  duration_ms: 2.7522
+  type: 'test'
+  ...
+# Subtest: random legal and rejected actions preserve every accounting invariant
+ok 17 - random legal and rejected actions preserve every accounting invariant
+  ---
+  duration_ms: 48.6946
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 232.0158

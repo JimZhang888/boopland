@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: every supplied level has a valid schema and a unique identity
+ok 1 - every supplied level has a valid schema and a unique identity
+  ---
+  duration_ms: 1.1739
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 1 has exactly one layout
+ok 2 - independent tree-assignment solver proves level 1 has exactly one layout
+  ---
+  duration_ms: 1.3455
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 2 has exactly one layout
+ok 3 - independent tree-assignment solver proves level 2 has exactly one layout
+  ---
+  duration_ms: 0.2577
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 3 has exactly one layout
+ok 4 - independent tree-assignment solver proves level 3 has exactly one layout
+  ---
+  duration_ms: 0.2073
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 4 has exactly one layout
+ok 5 - independent tree-assignment solver proves level 4 has exactly one layout
+  ---
+  duration_ms: 0.1754
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 5 has exactly one layout
+ok 6 - independent tree-assignment solver proves level 5 has exactly one layout
+  ---
+  duration_ms: 0.1936
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 6 has exactly one layout
+ok 7 - independent tree-assignment solver proves level 6 has exactly one layout
+  ---
+  duration_ms: 0.1197
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 7 has exactly one layout
+ok 8 - independent tree-assignment solver proves level 7 has exactly one layout
+  ---
+  duration_ms: 0.2374
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 8 has exactly one layout
+ok 9 - independent tree-assignment solver proves level 8 has exactly one layout
+  ---
+  duration_ms: 0.2072
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 9 has exactly one layout
+ok 10 - independent tree-assignment solver proves level 9 has exactly one layout
+  ---
+  duration_ms: 0.2637
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 10 has exactly one layout
+ok 11 - independent tree-assignment solver proves level 10 has exactly one layout
+  ---
+  duration_ms: 0.195
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 11 has exactly one layout
+ok 12 - independent tree-assignment solver proves level 11 has exactly one layout
+  ---
+  duration_ms: 0.1366
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 12 has exactly one layout
+ok 13 - independent tree-assignment solver proves level 12 has exactly one layout
+  ---
+  duration_ms: 0.1573
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 13 has exactly one layout
+ok 14 - independent tree-assignment solver proves level 13 has exactly one layout
+  ---
+  duration_ms: 0.1981
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 14 has exactly one layout
+ok 15 - independent tree-assignment solver proves level 14 has exactly one layout
+  ---
+  duration_ms: 0.4317
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 15 has exactly one layout
+ok 16 - independent tree-assignment solver proves level 15 has exactly one layout
+  ---
+  duration_ms: 0.3292
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 16 has exactly one layout
+ok 17 - independent tree-assignment solver proves level 16 has exactly one layout
+  ---
+  duration_ms: 0.2222
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 17 has exactly one layout
+ok 18 - independent tree-assignment solver proves level 17 has exactly one layout
+  ---
+  duration_ms: 0.1681
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 18 has exactly one layout
+ok 19 - independent tree-assignment solver proves level 18 has exactly one layout
+  ---
+  duration_ms: 0.2207
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 19 has exactly one layout
+ok 20 - independent tree-assignment solver proves level 19 has exactly one layout
+  ---
+  duration_ms: 0.4134
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 20 has exactly one layout
+ok 21 - independent tree-assignment solver proves level 20 has exactly one layout
+  ---
+  duration_ms: 0.462
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 21 has exactly one layout
+ok 22 - independent tree-assignment solver proves level 21 has exactly one layout
+  ---
+  duration_ms: 0.2219
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 22 has exactly one layout
+ok 23 - independent tree-assignment solver proves level 22 has exactly one layout
+  ---
+  duration_ms: 0.2463
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 23 has exactly one layout
+ok 24 - independent tree-assignment solver proves level 23 has exactly one layout
+  ---
+  duration_ms: 0.2334
+  type: 'test'
+  ...
+# Subtest: independent tree-assignment solver proves level 24 has exactly one layout
+ok 25 - independent tree-assignment solver proves level 24 has exactly one layout
+  ---
+  duration_ms: 0.361
+  type: 'test'
+  ...
+# Subtest: mere adjacency cannot substitute for a one-to-one tree/tent matching
+ok 26 - mere adjacency cannot substitute for a one-to-one tree/tent matching
+  ---
+  duration_ms: 0.2149
+  type: 'test'
+  ...
+# Subtest: matching reassigns an earlier tent rather than using a greedy tree choice
+ok 27 - matching reassigns an earlier tent rather than using a greedy tree choice
+  ---
+  duration_ms: 0.0757
+  type: 'test'
+  ...
+# Subtest: diagonally touching tents fail even with correct quotas and matching
+ok 28 - diagonally touching tents fail even with correct quotas and matching
+  ---
+  duration_ms: 0.057
+  type: 'test'
+  ...
+# Subtest: horizontal contact, row wrapping, and boundary adjacency are handled
+ok 29 - horizontal contact, row wrapping, and boundary adjacency are handled
+  ---
+  duration_ms: 0.1087
+  type: 'test'
+  ...
+# Subtest: column quotas are mandatory even when tents pair and do not touch
+ok 30 - column quotas are mandatory even when tents pair and do not touch
+  ---
+  duration_ms: 0.0851
+  type: 'test'
+  ...
+# Subtest: row quotas reject an otherwise valid arrangement
+ok 31 - row quotas reject an otherwise valid arrangement
+  ---
+  duration_ms: 0.0505
+  type: 'test'
+  ...
+# Subtest: a tent without an orthogonal tree is rejected
+ok 32 - a tent without an orthogonal tree is rejected
+  ---
+  duration_ms: 0.0439
+  type: 'test'
+  ...
+# Subtest: zero quota, missing tent, and grass are not completion
+ok 33 - zero quota, missing tent, and grass are not completion
+  ---
+  duration_ms: 0.0818
+  type: 'test'
+  ...
+# Subtest: marking a solution square as grass removes all solutions; clearing it restores one
+ok 34 - marking a solution square as grass removes all solutions; clearing it restores one
+  ---
+  duration_ms: 0.1296
+  type: 'test'
+  ...
+# Subtest: invalid puzzle schemas and invalid cell values cannot silently pass
+ok 35 - invalid puzzle schemas and invalid cell values cannot silently pass
+  ---
+  duration_ms: 0.2079
+  type: 'test'
+  ...
+# Subtest: seeded random oracle comparison covers solvable and impossible boards plus partial marks
+ok 36 - seeded random oracle comparison covers solvable and impossible boards plus partial marks
+  ---
+  duration_ms: 4.2272
+  type: 'test'
+  ...
+# Subtest: seeded edits to known solutions agree with an independent full-board validator
+ok 37 - seeded edits to known solutions agree with an independent full-board validator
+  ---
+  duration_ms: 8.3539
+  type: 'test'
+  ...
+# Subtest: moves are immutable, duplicate marks are no-ops, and trees cannot be changed
+ok 38 - moves are immutable, duplicate marks are no-ops, and trees cannot be changed
+  ---
+  duration_ms: 0.152
+  type: 'test'
+  ...
+# Subtest: win is immediate; further marks stop; undo leaves victory and permits solving again
+ok 39 - win is immediate; further marks stop; undo leaves victory and permits solving again
+  ---
+  duration_ms: 0.1036
+  type: 'test'
+  ...
+# Subtest: undo on empty history is safe and a restart clears marks, history, time and hints
+ok 40 - undo on empty history is safe and a restart clears marks, history, time and hints
+  ---
+  duration_ms: 0.2371
+  type: 'test'
+  ...
+# Subtest: hints repair incorrect grass, are undoable, and eventually win all 24 puzzles
+ok 41 - hints repair incorrect grass, are undoable, and eventually win all 24 puzzles
+  ---
+  duration_ms: 33.4904
+  type: 'test'
+  ...
+# Subtest: undo history is bounded without corrupting newer moves
+ok 42 - undo history is bounded without corrupting newer moves
+  ---
+  duration_ms: 0.6742
+  type: 'test'
+  ...
+# Subtest: save and restore preserve each level, marks, elapsed time, history and completion
+ok 43 - save and restore preserve each level, marks, elapsed time, history and completion
+  ---
+  duration_ms: 0.3632
+  type: 'test'
+  ...
+# Subtest: restart and undo do not erase a previously earned completion record
+ok 44 - restart and undo do not erase a previously earned completion record
+  ---
+  duration_ms: 0.0911
+  type: 'test'
+  ...
+# Subtest: corrupt, incompatible and hostile saved values recover without exceptions
+ok 45 - corrupt, incompatible and hostile saved values recover without exceptions
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+# Subtest: restoration recomputes victory instead of trusting a saved boolean
+ok 46 - restoration recomputes victory instead of trusting a saved boolean
+  ---
+  duration_ms: 0.1295
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have every key and the same placeholder contracts
+ok 47 - all eight dictionaries have every key and the same placeholder contracts
+  ---
+  duration_ms: 1.6868
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 115.4571

@@ -1,0 +1,137 @@
+TAP version 13
+# Subtest: seeded deal has 52 unique cards, correct column sizes, and a fixed known first row
+ok 1 - seeded deal has 52 unique cards, correct column sizes, and a fixed known first row
+  ---
+  duration_ms: 1.4125
+  type: 'test'
+  ...
+# Subtest: invalid seeds are rejected instead of silently producing another deal
+ok 2 - invalid seeds are rejected instead of silently producing another deal
+  ---
+  duration_ms: 0.2769
+  type: 'test'
+  ...
+# Subtest: tableau accepts only descending opposite colors
+ok 3 - tableau accepts only descending opposite colors
+  ---
+  duration_ms: 0.4122
+  type: 'test'
+  ...
+# Subtest: only the ordered alternating tail may move as a group
+ok 4 - only the ordered alternating tail may move as a group
+  ---
+  duration_ms: 0.1621
+  type: 'test'
+  ...
+# Subtest: cells accept one exposed card, and only when empty
+ok 5 - cells accept one exposed card, and only when empty
+  ---
+  duration_ms: 0.1607
+  type: 'test'
+  ...
+# Subtest: foundations require the matching suit and next rank, with no move back
+ok 6 - foundations require the matching suit and next rank, with no move back
+  ---
+  duration_ms: 0.173
+  type: 'test'
+  ...
+# Subtest: all four empty cells permit five cards with no empty column
+ok 7 - all four empty cells permit five cards with no empty column
+  ---
+  duration_ms: 0.5006
+  type: 'test'
+  ...
+# Subtest: an empty destination is excluded and a newly emptied source is never counted
+ok 8 - an empty destination is excluded and a newly emptied source is never counted
+  ---
+  duration_ms: 0.1318
+  type: 'test'
+  ...
+# Subtest: two other empty columns double twice, but targeting one subtracts it
+ok 9 - two other empty columns double twice, but targeting one subtracts it
+  ---
+  duration_ms: 0.1082
+  type: 'test'
+  ...
+# Subtest: capacity boundary agrees with exhaustive single-card transfer searches
+ok 10 - capacity boundary agrees with exhaustive single-card transfer searches
+  ---
+  duration_ms: 2.1314
+  type: 'test'
+  ...
+# Subtest: illegal moves leave their exact input unchanged and valid moves are immutable
+ok 11 - illegal moves leave their exact input unchanged and valid moves are immutable
+  ---
+  duration_ms: 0.2475
+  type: 'test'
+  ...
+# Subtest: multi-move turns are atomic and undo restores the entire group
+ok 12 - multi-move turns are atomic and undo restores the entire group
+  ---
+  duration_ms: 0.2709
+  type: 'test'
+  ...
+# Subtest: safe collection does not remove a card still needed by lower opposite colors
+ok 13 - safe collection does not remove a card still needed by lower opposite colors
+  ---
+  duration_ms: 0.6145
+  type: 'test'
+  ...
+# Subtest: victory requires all 52 foundation cards; collect, undo and restart boundaries
+ok 14 - victory requires all 52 foundation cards; collect, undo and restart boundaries
+  ---
+  duration_ms: 0.5492
+  type: 'test'
+  ...
+# Subtest: a blocked full board is detected without pretending a timeout is a loss
+ok 15 - a blocked full board is detected without pretending a timeout is a loss
+  ---
+  duration_ms: 0.3998
+  type: 'test'
+  ...
+# Subtest: save roundtrip replays legal actions and preserves grouped undo history
+ok 16 - save roundtrip replays legal actions and preserves grouped undo history
+  ---
+  duration_ms: 0.3345
+  type: 'test'
+  ...
+# Subtest: all three notebook deals have complete replayable wins, saved victory, and reversible final moves
+ok 17 - all three notebook deals have complete replayable wins, saved victory, and reversible final moves
+  ---
+  duration_ms: 5.8502
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized and tampered saves are rejected without throwing
+ok 18 - corrupt, oversized and tampered saves are rejected without throwing
+  ---
+  duration_ms: 0.6293
+  type: 'test'
+  ...
+# Subtest: 200 deterministic random walks preserve 52 cards, legal hints, undo and continuation
+ok 19 - 200 deterministic random walks preserve 52 cards, legal hints, undo and continuation
+  ---
+  duration_ms: 782.9895
+  type: 'test'
+  ...
+# 10576 successful moves across 200 seeded walks
+# Subtest: browser and Node use the identical pure rules engine
+ok 20 - browser and Node use the identical pure rules engine
+  ---
+  duration_ms: 1.8028
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries have identical keys and interpolation contracts
+ok 21 - eight complete dictionaries have identical keys and interpolation contracts
+  ---
+  duration_ms: 1.7884
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 861.1725

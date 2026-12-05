@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: all five groves have solid borders, safe starts and an escape from a starting bomb
+ok 1 - all five groves have solid borders, safe starts and an escape from a starting bomb
+  ---
+  duration_ms: 10.0741
+  type: 'test'
+  ...
+# Subtest: same seed recreates the map and drops; different seeds vary it
+ok 2 - same seed recreates the map and drops; different seeds vary it
+  ---
+  duration_ms: 0.6337
+  type: 'test'
+  ...
+# Subtest: one tap walks exactly one tile with smooth interpolation
+ok 3 - one tap walks exactly one tile with smooth interpolation
+  ---
+  duration_ms: 0.4564
+  type: 'test'
+  ...
+# Subtest: walls, crates and planted bombs block movement, but a planter can leave its tile
+ok 4 - walls, crates and planted bombs block movement, but a planter can leave its tile
+  ---
+  duration_ms: 0.366
+  type: 'test'
+  ...
+# Subtest: bomb capacity, duplicate placement and moving placement are enforced
+ok 5 - bomb capacity, duplicate placement and moving placement are enforced
+  ---
+  duration_ms: 0.2413
+  type: 'test'
+  ...
+# Subtest: queued bomb input is consumed once at the next tile, before continuing to move
+ok 6 - queued bomb input is consumed once at the next tile, before continuing to move
+  ---
+  duration_ms: 0.3312
+  type: 'test'
+  ...
+# Subtest: bomb fuse is 2.4 seconds and capacity is freed on explosion
+ok 7 - bomb fuse is 2.4 seconds and capacity is freed on explosion
+  ---
+  duration_ms: 0.7133
+  type: 'test'
+  ...
+# Subtest: blast stops at stone and at its first crate, leaving the crate behind it intact
+ok 8 - blast stops at stone and at its first crate, leaving the crate behind it intact
+  ---
+  duration_ms: 0.2723
+  type: 'test'
+  ...
+# Subtest: chains ignite immediately and propagate through several bombs
+ok 9 - chains ignite immediately and propagate through several bombs
+  ---
+  duration_ms: 0.2853
+  type: 'test'
+  ...
+# Subtest: simultaneous chains cannot see through a crate destroyed in the same batch
+ok 10 - simultaneous chains cannot see through a crate destroyed in the same batch
+  ---
+  duration_ms: 0.2643
+  type: 'test'
+  ...
+# Subtest: unrelated simultaneous bombs and opponent-only chains do not award a player chain bonus
+ok 11 - unrelated simultaneous bombs and opponent-only chains do not award a player chain bonus
+  ---
+  duration_ms: 0.2599
+  type: 'test'
+  ...
+# Subtest: hazard forecast accounts for early chain ignition
+ok 12 - hazard forecast accounts for early chain ignition
+  ---
+  duration_ms: 0.2069
+  type: 'test'
+  ...
+# Subtest: drops appear after the flame, and a later explosion destroys an exposed item
+ok 13 - drops appear after the flame, and a later explosion destroys an exposed item
+  ---
+  duration_ms: 0.2892
+  type: 'test'
+  ...
+# Subtest: all four pickups apply to players and respect upgrade caps
+ok 14 - all four pickups apply to players and respect upgrade caps
+  ---
+  duration_ms: 0.293
+  type: 'test'
+  ...
+# Subtest: opponents also collect supplies without awarding player pickup points
+ok 15 - opponents also collect supplies without awarding player pickup points
+  ---
+  duration_ms: 0.2932
+  type: 'test'
+  ...
+# Subtest: a shield absorbs one hit; invincibility prevents repeated damage from lingering flames
+ok 16 - a shield absorbs one hit; invincibility prevents repeated damage from lingering flames
+  ---
+  duration_ms: 0.5103
+  type: 'test'
+  ...
+# Subtest: player damage, enemy elimination and defeat use actual interpolated positions
+ok 17 - player damage, enemy elimination and defeat use actual interpolated positions
+  ---
+  duration_ms: 0.2665
+  type: 'test'
+  ...
+# Subtest: loss takes priority if the player and last opponent are hit together
+ok 18 - loss takes priority if the player and last opponent are hit together
+  ---
+  duration_ms: 0.1361
+  type: 'test'
+  ...
+# Subtest: pause freezes bombs, movement and round timer; resume has no time jump
+ok 19 - pause freezes bombs, movement and round timer; resume has no time jump
+  ---
+  duration_ms: 0.1353
+  type: 'test'
+  ...
+# Subtest: time expiry, victory, progression and final completion are distinct
+ok 20 - time expiry, victory, progression and final completion are distinct
+  ---
+  duration_ms: 0.1747
+  type: 'test'
+  ...
+# Subtest: a fresh restart clears bombs, upgrades, score and progression
+ok 21 - a fresh restart clears bombs, upgrades, score and progression
+  ---
+  duration_ms: 0.0534
+  type: 'test'
+  ...
+# Subtest: AI will not plant in a trapped dead end
+ok 22 - AI will not plant in a trapped dead end
+  ---
+  duration_ms: 0.828
+  type: 'test'
+  ...
+# Subtest: AI opens crates and survives its first planned retreats across seeded maps
+ok 23 - AI opens crates and survives its first planned retreats across seeded maps
+  ---
+  duration_ms: 12.5118
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover every key and all static bindings
+ok 24 - all eight dictionaries cover every key and all static bindings
+  ---
+  duration_ms: 2.3228
+  type: 'test'
+  ...
+# Subtest: entry has valid local resources, shared i18n, analytics and a unique translated lobby card
+ok 25 - entry has valid local resources, shared i18n, analytics and a unique translated lobby card
+  ---
+  duration_ms: 3.9979
+  type: 'test'
+  ...
+# Subtest: start, keyboard movement, release and bomb repeat suppression run through actual handlers
+ok 26 - start, keyboard movement, release and bomb repeat suppression run through actual handlers
+  ---
+  duration_ms: 5.7353
+  type: 'test'
+  ...
+# Subtest: a quick touch walks one tile, holding repeats, and cancelled touches stop at a tile
+ok 27 - a quick touch walks one tile, holding repeats, and cancelled touches stop at a tile
+  ---
+  duration_ms: 2.5999
+  type: 'test'
+  ...
+# Subtest: two pointers can move and queue a bomb without releasing each other
+ok 28 - two pointers can move and queue a bomb without releasing each other
+  ---
+  duration_ms: 2.9205
+  type: 'test'
+  ...
+# Subtest: pause, help, resume and restart clear held inputs and preserve or reset the right state
+ok 29 - pause, help, resume and restart clear held inputs and preserve or reset the right state
+  ---
+  duration_ms: 2.5416
+  type: 'test'
+  ...
+# Subtest: window blur and hidden tabs pause immediately and stop background frames
+ok 30 - window blur and hidden tabs pause immediately and stop background frames
+  ---
+  duration_ms: 2.3088
+  type: 'test'
+  ...
+# Subtest: all terminal screens, the next grove and replay are wired to the actual state
+ok 31 - all terminal screens, the next grove and replay are wired to the actual state
+  ---
+  duration_ms: 2.636
+  type: 'test'
+  ...
+# Subtest: language changes and restored pages refresh dynamic text without resetting progress
+ok 32 - language changes and restored pages refresh dynamic text without resetting progress
+  ---
+  duration_ms: 1.962
+  type: 'test'
+  ...
+# Subtest: best score saves, and blocked storage does not prevent starting or finishing
+ok 33 - best score saves, and blocked storage does not prevent starting or finishing
+  ---
+  duration_ms: 4.1711
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 154.5077

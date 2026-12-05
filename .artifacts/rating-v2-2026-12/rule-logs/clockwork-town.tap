@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: the original three chapters still complete and now unlock the greenhouse
+ok 1 - the original three chapters still complete and now unlock the greenhouse
+  ---
+  duration_ms: 1.8238
+  type: 'test'
+  ...
+# Subtest: six-chapter journey assembles a crank, waters plants, balances a bridge and sends mail
+ok 2 - six-chapter journey assembles a crank, waters plants, balances a bridge and sends mail
+  ---
+  duration_ms: 0.4065
+  type: 'test'
+  ...
+# Subtest: old version-one completion saves continue without resetting the tower or inventory
+ok 3 - old version-one completion saves continue without resetting the tower or inventory
+  ---
+  duration_ms: 0.557
+  type: 'test'
+  ...
+# Subtest: new chapter locks and remote puzzle actions cannot bypass prerequisites
+ok 4 - new chapter locks and remote puzzle actions cannot bypass prerequisites
+  ---
+  duration_ms: 0.1819
+  type: 'test'
+  ...
+# Subtest: all reachable water configurations conserve water and retain a route to the target
+ok 5 - all reachable water configurations conserve water and retain a route to the target
+  ---
+  duration_ms: 3.5738
+  type: 'test'
+  ...
+# Subtest: new puzzles reject invalid inputs and preserve unfinished progress across reloads
+ok 6 - new puzzles reject invalid inputs and preserve unfinished progress across reloads
+  ---
+  duration_ms: 0.5233
+  type: 'test'
+  ...
+# Subtest: wrong signal patterns can be retried and the mailcar requires an explicit departure
+ok 7 - wrong signal patterns can be retried and the mailcar requires an explicit departure
+  ---
+  duration_ms: 0.2073
+  type: 'test'
+  ...
+# Subtest: return trips recover missed chapter rewards and wrong items are not consumed
+ok 8 - return trips recover missed chapter rewards and wrong items are not consumed
+  ---
+  duration_ms: 0.2228
+  type: 'test'
+  ...
+# Subtest: each chapter has art, translated hotspots and two translated hint levels
+ok 9 - each chapter has art, translated hotspots and two translated hint levels
+  ---
+  duration_ms: 2.0878
+  type: 'test'
+  ...
+# Subtest: wrong items, inaccessible rooms and remote actions cannot skip dependencies or consume items
+ok 10 - wrong items, inaccessible rooms and remote actions cannot skip dependencies or consume items
+  ---
+  duration_ms: 0.2317
+  type: 'test'
+  ...
+# Subtest: height matters; earlier scenes remain reachable; missing lens has a recoverable route
+ok 11 - height matters; earlier scenes remain reachable; missing lens has a recoverable route
+  ---
+  duration_ms: 0.1497
+  type: 'test'
+  ...
+# Subtest: drain inspection explains each missing tool and never consumes unfinished items
+ok 12 - drain inspection explains each missing tool and never consumes unfinished items
+  ---
+  duration_ms: 0.1113
+  type: 'test'
+  ...
+# Subtest: a deselected or restored magnetic line still exposes a clear gear pickup action
+ok 13 - a deselected or restored magnetic line still exposes a clear gear pickup action
+  ---
+  duration_ms: 0.1541
+  type: 'test'
+  ...
+# Subtest: gate inspection distinguishes a missing gear from one already in the pocket
+ok 14 - gate inspection distinguishes a missing gear from one already in the pocket
+  ---
+  duration_ms: 0.0785
+  type: 'test'
+  ...
+# Subtest: a saved unselected gear can be fitted and the gate opened without repeating collection
+ok 15 - a saved unselected gear can be fitted and the gate opened without repeating collection
+  ---
+  duration_ms: 0.1455
+  type: 'test'
+  ...
+# Subtest: pipe connections reject leaks and disconnected outputs; unused isolated pipes are allowed
+ok 16 - pipe connections reject leaks and disconnected outputs; unused isolated pipes are allowed
+  ---
+  duration_ms: 0.0921
+  type: 'test'
+  ...
+# Subtest: all eight mirror configurations produce the intended single optical solution
+ok 17 - all eight mirror configurations produce the intended single optical solution
+  ---
+  duration_ms: 0.1038
+  type: 'test'
+  ...
+# Subtest: replay saves survive checkpoints and selected-item reloads without unintended combinations
+ok 18 - replay saves survive checkpoints and selected-item reloads without unintended combinations
+  ---
+  duration_ms: 0.4436
+  type: 'test'
+  ...
+# Subtest: hints follow durable progress, advance only to tier two and do not solve puzzles
+ok 19 - hints follow durable progress, advance only to tier two and do not solve puzzles
+  ---
+  duration_ms: 0.0792
+  type: 'test'
+  ...
+# Subtest: all eight languages are complete, placeholders agree, and game resources and lobby entry exist
+ok 20 - all eight languages are complete, placeholders agree, and game resources and lobby entry exist
+  ---
+  duration_ms: 6.2057
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 79.8323

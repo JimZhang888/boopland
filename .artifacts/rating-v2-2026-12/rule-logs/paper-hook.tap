@@ -1,0 +1,142 @@
+TAP version 13
+# Subtest: level 1 can finish with all three stars
+ok 1 - level 1 can finish with all three stars
+  ---
+  duration_ms: 2.4704
+  type: 'test'
+  ...
+# Subtest: level 2 can finish with all three stars
+ok 2 - level 2 can finish with all three stars
+  ---
+  duration_ms: 1.0785
+  type: 'test'
+  ...
+# Subtest: level 3 can finish with all three stars
+ok 3 - level 3 can finish with all three stars
+  ---
+  duration_ms: 0.726
+  type: 'test'
+  ...
+# Subtest: level 4 can finish with all three stars
+ok 4 - level 4 can finish with all three stars
+  ---
+  duration_ms: 1.118
+  type: 'test'
+  ...
+# Subtest: level 5 can finish with all three stars
+ok 5 - level 5 can finish with all three stars
+  ---
+  duration_ms: 1.049
+  type: 'test'
+  ...
+# Subtest: level 6 can finish with all three stars
+ok 6 - level 6 can finish with all three stars
+  ---
+  duration_ms: 0.856
+  type: 'test'
+  ...
+# Subtest: level 7 can finish with all three stars
+ok 7 - level 7 can finish with all three stars
+  ---
+  duration_ms: 0.8853
+  type: 'test'
+  ...
+# Subtest: level 8 can finish with all three stars
+ok 8 - level 8 can finish with all three stars
+  ---
+  duration_ms: 0.5969
+  type: 'test'
+  ...
+# Subtest: level 9 can finish with all three stars
+ok 9 - level 9 can finish with all three stars
+  ---
+  duration_ms: 0.9209
+  type: 'test'
+  ...
+# Subtest: level 10 can finish with all three stars
+ok 10 - level 10 can finish with all three stars
+  ---
+  duration_ms: 1.1227
+  type: 'test'
+  ...
+# Subtest: level 11 can finish with all three stars
+ok 11 - level 11 can finish with all three stars
+  ---
+  duration_ms: 0.4094
+  type: 'test'
+  ...
+# Subtest: level 12 can finish with all three stars
+ok 12 - level 12 can finish with all three stars
+  ---
+  duration_ms: 0.4887
+  type: 'test'
+  ...
+# Subtest: attaching does not teleport; releasing preserves velocity and blocks the old ring
+ok 13 - attaching does not teleport; releasing preserves velocity and blocks the old ring
+  ---
+  duration_ms: 0.5839
+  type: 'test'
+  ...
+# Subtest: a held input catches a ring when it enters reach
+ok 14 - a held input catches a ring when it enters reach
+  ---
+  duration_ms: 0.1164
+  type: 'test'
+  ...
+# Subtest: pause freezes the simulation and resume does not add elapsed time
+ok 15 - pause freezes the simulation and resume does not add elapsed time
+  ---
+  duration_ms: 0.1109
+  type: 'test'
+  ...
+# Subtest: bounce pads release the rope and launch the player upward
+ok 16 - bounce pads release the rope and launch the player upward
+  ---
+  duration_ms: 0.0656
+  type: 'test'
+  ...
+# Subtest: stationary and moving wheels cause a hazard loss
+ok 17 - stationary and moving wheels cause a hazard loss
+  ---
+  duration_ms: 0.1181
+  type: 'test'
+  ...
+# Subtest: falling loses and terminal states cannot keep updating or reattach
+ok 18 - falling loses and terminal states cannot keep updating or reattach
+  ---
+  duration_ms: 0.1476
+  type: 'test'
+  ...
+# Subtest: stars can only be collected once
+ok 19 - stars can only be collected once
+  ---
+  duration_ms: 0.0523
+  type: 'test'
+  ...
+# Subtest: damaged storage falls back safely; records keep best stars and best time
+ok 20 - damaged storage falls back safely; records keep best stars and best time
+  ---
+  duration_ms: 0.8052
+  type: 'test'
+  ...
+# Subtest: eight languages have complete UI keys and matching placeholders
+ok 21 - eight languages have complete UI keys and matching placeholders
+  ---
+  duration_ms: 2.7161
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique and all local game resources exist
+ok 22 - lobby entry is unique and all local game resources exist
+  ---
+  duration_ms: 3.9827
+  type: 'test'
+  ...
+1..22
+# tests 22
+# suites 0
+# pass 22
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 70.9638

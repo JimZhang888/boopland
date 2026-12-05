@@ -1,0 +1,13 @@
+✔ real Chrome: Chinese/German tutorials and touch controls at five viewport sizes (9389.2947ms)
+✔ real Chrome: localization, help, restart and damaged-save fallback (2261.0662ms)
+✔ real Chrome: audit ID fixtures safely reset while a valid reserved approach restores and lands (2618.0965ms)
+✔ real Chrome: earned victory, actual fuel loss and four-flight layouts fit small screens (2771.1995ms)
+✔ real Chrome over HTTP: UI commands complete landings and an outbound handoff (8075.0475ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25117.7987

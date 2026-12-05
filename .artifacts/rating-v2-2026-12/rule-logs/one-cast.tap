@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: casting debounce, genuine bite, one award per catch
+ok 1 - casting debounce, genuine bite, one award per catch
+  ---
+  duration_ms: 0.7242
+  type: 'test'
+  ...
+# Subtest: early and late reels reset streak without awarding fish
+ok 2 - early and late reels reset streak without awarding fish
+  ---
+  duration_ms: 0.1747
+  type: 'test'
+  ...
+# Subtest: perfect boundary and ordinary catches have different scores
+ok 3 - perfect boundary and ordinary catches have different scores
+  ---
+  duration_ms: 0.1368
+  type: 'test'
+  ...
+# Subtest: pause freezes waiting and reaction time, resume preserves both
+ok 4 - pause freezes waiting and reaction time, resume preserves both
+  ---
+  duration_ms: 0.1528
+  type: 'test'
+  ...
+# Subtest: frame stalls cannot silently use up a fresh bite window
+ok 5 - frame stalls cannot silently use up a fresh bite window
+  ---
+  duration_ms: 0.5611
+  type: 'test'
+  ...
+# Subtest: streak multiplier rises after three catches and caps at three
+ok 6 - streak multiplier rises after three catches and caps at three
+  ---
+  duration_ms: 0.3829
+  type: 'test'
+  ...
+# Subtest: all species and weight extremes are reachable within bounds
+ok 7 - all species and weight extremes are reachable within bounds
+  ---
+  duration_ms: 0.3196
+  type: 'test'
+  ...
+# Subtest: new trip resets transient progress and remains playable
+ok 8 - new trip resets transient progress and remains playable
+  ---
+  duration_ms: 0.0963
+  type: 'test'
+  ...
+# Subtest: malformed storage cannot corrupt scores or collection
+ok 9 - malformed storage cannot corrupt scores or collection
+  ---
+  duration_ms: 0.5642
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover the same keys and placeholders
+ok 10 - all eight dictionaries cover the same keys and placeholders
+  ---
+  duration_ms: 2.5695
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.4702

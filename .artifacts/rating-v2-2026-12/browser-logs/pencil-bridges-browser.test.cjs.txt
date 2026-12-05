@@ -1,0 +1,25 @@
+▶ isolated headless Chrome: local file, real inputs, save boundaries and responsive layouts
+  ✔ file:// loads all assets and localized onboarding (29.052ms)
+  ✔ mouse selection draws; undo restores an empty chart (149.1885ms)
+  ✔ drag draws and reload preserves both bridges and undo history (90.839ms)
+  ✔ arrow keys and Enter draw a double; E erases; Z undoes (157.294ms)
+  ✔ restart cancel preserves state; confirmation resets this chart (201.0387ms)
+  ✔ touch selection and eraser work at 390×844 (465.0842ms)
+  ✔ illegal crossing gives readable feedback without changing bridges or history (616.8901ms)
+  ✔ all 24 charts can finish through the actual hint and next controls (1952.3298ms)
+  ✔ language changes preserve the chart and localize accessible names and back link (106.2318ms)
+  ✔ 72 viewport/language combinations keep the chart and primary controls inside one screen (2219.334ms)
+  ✔ rules, level picker and restart dialogs remain within small viewport bounds (338.8027ms)
+  ✔ corrupt storage recovers to a playable new game (199.7698ms)
+  ✔ blocked localStorage leaves mouse input, hints and undo playable (316.138ms)
+  ✔ plain static HTTP hosting under a subdirectory keeps assets and language links working (251.1525ms)
+  ✔ no page exceptions or external network dependencies (0.1577ms)
+✔ isolated headless Chrome: local file, real inputs, save boundaries and responsive layouts (7739.2937ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7741.6707

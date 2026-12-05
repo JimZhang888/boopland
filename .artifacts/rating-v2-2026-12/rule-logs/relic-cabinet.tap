@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: 30 unique illustrated objects, 24 cases, six four-case days
+ok 1 - 30 unique illustrated objects, 24 cases, six four-case days
+  ---
+  duration_ms: 0.6107
+  type: 'test'
+  ...
+# Subtest: every case is independently uniquely solvable; all cross references point backward
+ok 2 - every case is independently uniquely solvable; all cross references point backward
+  ---
+  duration_ms: 1.2384
+  type: 'test'
+  ...
+# Subtest: 32 seeded full legal campaigns complete; every candidate tray contains the solution
+ok 3 - 32 seeded full legal campaigns complete; every candidate tray contains the solution
+  ---
+  duration_ms: 78.0898
+  type: 'test'
+  ...
+# Subtest: candidate order is reproducible, varies by seed and survives saving
+ok 4 - candidate order is reproducible, varies by seed and survives saving
+  ---
+  duration_ms: 0.4217
+  type: 'test'
+  ...
+# Subtest: tools record consistent attributes without changing the item; observation is idempotent
+ok 5 - tools record consistent attributes without changing the item; observation is idempotent
+  ---
+  duration_ms: 5.9297
+  type: 'test'
+  ...
+# Subtest: all required tools and an atlas name are needed before a submission can succeed
+ok 6 - all required tools and an atlas name are needed before a submission can succeed
+  ---
+  duration_ms: 0.2956
+  type: 'test'
+  ...
+# Subtest: resonance becomes mandatory from day four, with no trust lost for missing checks
+ok 7 - resonance becomes mandatory from day four, with no trust lost for missing checks
+  ---
+  duration_ms: 0.7878
+  type: 'test'
+  ...
+# Subtest: wrong identity and wrong request have distinct explanatory errors and do not advance
+ok 8 - wrong identity and wrong request have distinct explanatory errors and do not advance
+  ---
+  duration_ms: 0.2245
+  type: 'test'
+  ...
+# Subtest: six errors lose; retry rolls back only this day and preserves notes, evidence and earlier files
+ok 9 - six errors lose; retry rolls back only this day and preserves notes, evidence and earlier files
+  ---
+  duration_ms: 2.1078
+  type: 'test'
+  ...
+# Subtest: all three hints agree with independent solutions, never cost trust and cap at three
+ok 10 - all three hints agree with independent solutions, never cost trust and cap at three
+  ---
+  duration_ms: 3.1105
+  type: 'test'
+  ...
+# Subtest: restart clears progress, evidence, notes and hints but preserves the seed
+ok 11 - restart clears progress, evidence, notes and hints but preserves the seed
+  ---
+  duration_ms: 0.1889
+  type: 'test'
+  ...
+# Subtest: state transitions are pure; invalid items/actions cannot advance or finish
+ok 12 - state transitions are pure; invalid items/actions cannot advance or finish
+  ---
+  duration_ms: 0.1381
+  type: 'test'
+  ...
+# Subtest: valid saves round-trip at receipt, day boundary, loss, and both ending choices
+ok 13 - valid saves round-trip at receipt, day boundary, loss, and both ending choices
+  ---
+  duration_ms: 1.9933
+  type: 'test'
+  ...
+# Subtest: renaming an old loan does not invalidate its historical archive on reload
+ok 14 - renaming an old loan does not invalidate its historical archive on reload
+  ---
+  duration_ms: 0.3616
+  type: 'test'
+  ...
+# Subtest: damaged saves reset safely; impossible progress, foreign IDs and unsafe fields are rejected
+ok 15 - damaged saves reset safely; impossible progress, foreign IDs and unsafe fields are rejected
+  ---
+  duration_ms: 0.4626
+  type: 'test'
+  ...
+# Subtest: notes are bounded; plain text survives save; malicious feedback cannot be restored
+ok 16 - notes are bounded; plain text survives save; malicious feedback cannot be restored
+  ---
+  duration_ms: 0.1122
+  type: 'test'
+  ...
+# Subtest: all eight locales cover every key, content item and template placeholder
+ok 17 - all eight locales cover every key, content item and template placeholder
+  ---
+  duration_ms: 1.5747
+  type: 'test'
+  ...
+# Subtest: static package has local resources, both shared scripts and a complete integration record
+ok 18 - static package has local resources, both shared scripts and a complete integration record
+  ---
+  duration_ms: 3.3556
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 153.9798

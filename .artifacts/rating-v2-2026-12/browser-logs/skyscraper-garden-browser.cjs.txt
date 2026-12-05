@@ -1,0 +1,43 @@
+PASS file:// loads all local scripts and the 4×4 board
+PASS return link preserves explicit language
+PASS mouse selection and keyboard pencil notes work
+PASS number entry replaces pencil notes
+PASS Ctrl+Z restores pencil notes
+PASS hint reveals one correct height
+PASS reload resumes entries, hints and undo history
+PASS undo after reload restores notes
+PASS cancel restart preserves progress
+PASS confirmed restart clears notes, history, hints and time
+PASS failed check marks conflicts and remains editable
+PASS keyboard erase repairs a checked mistake
+PASS arrow navigation follows grid coordinates
+PASS rules dialog pauses the play clock and includes a lobby exit
+PASS Escape closes the rules dialog
+PASS real input completes a puzzle and opens the victory dialog
+PASS completion badge is saved exactly once
+PASS next puzzle starts immediately
+PASS returning to a solved puzzle keeps a working translated victory dialog
+PASS touch input works on the 6×6 board
+PASS locale zh-CN: title, aria labels, text and progress remain intact
+PASS locale zh-CN: help dialog is translated
+PASS locale en: title, aria labels, text and progress remain intact
+PASS locale en: help dialog is translated
+PASS locale ja: title, aria labels, text and progress remain intact
+PASS locale ja: help dialog is translated
+PASS locale ko: title, aria labels, text and progress remain intact
+PASS locale ko: help dialog is translated
+PASS locale fr: title, aria labels, text and progress remain intact
+PASS locale fr: help dialog is translated
+PASS locale de: title, aria labels, text and progress remain intact
+PASS locale de: help dialog is translated
+PASS locale es: title, aria labels, text and progress remain intact
+PASS locale es: help dialog is translated
+PASS locale pt-BR: title, aria labels, text and progress remain intact
+PASS locale pt-BR: help dialog is translated
+PASS 72 language/viewport combinations fit without page scrolling or clipped controls
+PASS corrupt save recovers to a playable first puzzle
+PASS blocked storage is handled with a translated notice
+PASS blocked storage still allows hints and game input
+PASS static HTTP subdirectory loads and preserves language in relative lobby URL
+PASS no runtime exceptions or failed resource loads
+Browser verification passed: 42 checks and 72 layouts.

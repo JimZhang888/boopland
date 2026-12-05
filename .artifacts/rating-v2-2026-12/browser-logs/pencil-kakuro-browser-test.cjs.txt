@@ -1,0 +1,16 @@
+PASS Touch entry, incorrect-answer check and undo
+PASS Notes, reload continuation, keyboard shortcuts and arrow navigation
+PASS Three-stage hint, correct application and undo
+PASS Pause and confirmed restart clear only the active attempt
+PASS Victory, solved-save resume, undo victory and next puzzle
+PASS Surrender gives no completion credit and can restart after reload
+PASS Full easy → medium → hard route, including mid-route reload
+PASS Eight locale titles, dynamic messages, return links and short-screen dialogs
+PASS Entering a trail preserves an unfinished puzzle
+PASS 55 viewport layouts: no page overflow, square cells and reachable controls
+PASS Selected-square candidate fill and undo through real menu controls
+PASS Live language change preserves play
+PASS Denied localStorage still allows play and language-preserving return
+PASS Corrupt save recovers to a playable new puzzle
+PASS Direct file:// and local HTTP both work without data fetch or CDN
+PASS No JavaScript exceptions or failed game resource requests

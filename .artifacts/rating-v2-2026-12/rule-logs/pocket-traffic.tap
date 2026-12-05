@@ -1,0 +1,712 @@
+TAP version 13
+# Subtest: rejects jumping over an occupied cell even when the destination is empty
+ok 1 - rejects jumping over an occupied cell even when the destination is empty
+  ---
+  duration_ms: 1.4602
+  type: 'test'
+  ...
+# Subtest: checks the entire vertical sweep in both directions
+ok 2 - checks the entire vertical sweep in both directions
+  ---
+  duration_ms: 0.1007
+  type: 'test'
+  ...
+# Subtest: rejects turns, diagonal moves, zero moves, fractional input and out of bounds
+ok 3 - rejects turns, diagonal moves, zero moves, fractional input and out of bounds
+  ---
+  duration_ms: 0.0963
+  type: 'test'
+  ...
+# Subtest: only X can exit, the border position is not a win, partial exit is illegal
+ok 4 - only X can exit, the border position is not a win, partial exit is illegal
+  ---
+  duration_ms: 0.3074
+  type: 'test'
+  ...
+# Subtest: one slide of any distance costs one move, and undo restores an exit
+ok 5 - one slide of any distance costs one move, and undo restores an exit
+  ---
+  duration_ms: 0.1837
+  type: 'test'
+  ...
+# Subtest: invalid attempts cannot change counts or history
+ok 6 - invalid attempts cannot change counts or history
+  ---
+  duration_ms: 0.1432
+  type: 'test'
+  ...
+# Subtest: validation rejects overlaps, malformed target, lanes, lengths, IDs and coordinates
+ok 7 - validation rejects overlaps, malformed target, lanes, lengths, IDs and coordinates
+  ---
+  duration_ms: 0.6709
+  type: 'test'
+  ...
+# Subtest: a sealed traffic jam is unsolvable and capped search is distinguished from failure
+ok 8 - a sealed traffic jam is unsolvable and capped search is distinguished from failure
+  ---
+  duration_ms: 0.4092
+  type: 'test'
+  ...
+# Subtest: incremental hint search agrees with complete search and is idempotent once done
+ok 9 - incremental hint search agrees with complete search and is idempotent once done
+  ---
+  duration_ms: 33.5563
+  type: 'test'
+  ...
+# Subtest: 99 distinct puzzles rise in difficulty across eleven chapters, with no relabeled layouts
+ok 10 - 99 distinct puzzles rise in difficulty across eleven chapters, with no relabeled layouts
+  ---
+  duration_ms: 0.6456
+  type: 'test'
+  ...
+# Subtest: the original 30 boards and all saved positions, undo histories and best results remain compatible
+ok 11 - the original 30 boards and all saved positions, undo histories and best results remain compatible
+  ---
+  duration_ms: 4.455
+  type: 'test'
+  ...
+# Subtest: level 1: independent BFS proves optimal 3, stored and live solutions win
+ok 12 - level 1: independent BFS proves optimal 3, stored and live solutions win
+  ---
+  duration_ms: 0.8414
+  type: 'test'
+  ...
+# Subtest: level 2: independent BFS proves optimal 4, stored and live solutions win
+ok 13 - level 2: independent BFS proves optimal 4, stored and live solutions win
+  ---
+  duration_ms: 9.913
+  type: 'test'
+  ...
+# Subtest: level 3: independent BFS proves optimal 4, stored and live solutions win
+ok 14 - level 3: independent BFS proves optimal 4, stored and live solutions win
+  ---
+  duration_ms: 3.2533
+  type: 'test'
+  ...
+# Subtest: level 4: independent BFS proves optimal 5, stored and live solutions win
+ok 15 - level 4: independent BFS proves optimal 5, stored and live solutions win
+  ---
+  duration_ms: 9.8454
+  type: 'test'
+  ...
+# Subtest: level 5: independent BFS proves optimal 5, stored and live solutions win
+ok 16 - level 5: independent BFS proves optimal 5, stored and live solutions win
+  ---
+  duration_ms: 2.7095
+  type: 'test'
+  ...
+# Subtest: level 6: independent BFS proves optimal 6, stored and live solutions win
+ok 17 - level 6: independent BFS proves optimal 6, stored and live solutions win
+  ---
+  duration_ms: 24.3655
+  type: 'test'
+  ...
+# Subtest: level 7: independent BFS proves optimal 7, stored and live solutions win
+ok 18 - level 7: independent BFS proves optimal 7, stored and live solutions win
+  ---
+  duration_ms: 5.5505
+  type: 'test'
+  ...
+# Subtest: level 8: independent BFS proves optimal 7, stored and live solutions win
+ok 19 - level 8: independent BFS proves optimal 7, stored and live solutions win
+  ---
+  duration_ms: 16.5497
+  type: 'test'
+  ...
+# Subtest: level 9: independent BFS proves optimal 8, stored and live solutions win
+ok 20 - level 9: independent BFS proves optimal 8, stored and live solutions win
+  ---
+  duration_ms: 19.8359
+  type: 'test'
+  ...
+# Subtest: level 10: independent BFS proves optimal 8, stored and live solutions win
+ok 21 - level 10: independent BFS proves optimal 8, stored and live solutions win
+  ---
+  duration_ms: 85.6132
+  type: 'test'
+  ...
+# Subtest: level 11: independent BFS proves optimal 9, stored and live solutions win
+ok 22 - level 11: independent BFS proves optimal 9, stored and live solutions win
+  ---
+  duration_ms: 17.9465
+  type: 'test'
+  ...
+# Subtest: level 12: independent BFS proves optimal 10, stored and live solutions win
+ok 23 - level 12: independent BFS proves optimal 10, stored and live solutions win
+  ---
+  duration_ms: 115.1862
+  type: 'test'
+  ...
+# Subtest: level 13: independent BFS proves optimal 10, stored and live solutions win
+ok 24 - level 13: independent BFS proves optimal 10, stored and live solutions win
+  ---
+  duration_ms: 12.1086
+  type: 'test'
+  ...
+# Subtest: level 14: independent BFS proves optimal 11, stored and live solutions win
+ok 25 - level 14: independent BFS proves optimal 11, stored and live solutions win
+  ---
+  duration_ms: 5.9942
+  type: 'test'
+  ...
+# Subtest: level 15: independent BFS proves optimal 11, stored and live solutions win
+ok 26 - level 15: independent BFS proves optimal 11, stored and live solutions win
+  ---
+  duration_ms: 15.7128
+  type: 'test'
+  ...
+# Subtest: level 16: independent BFS proves optimal 12, stored and live solutions win
+ok 27 - level 16: independent BFS proves optimal 12, stored and live solutions win
+  ---
+  duration_ms: 70.3138
+  type: 'test'
+  ...
+# Subtest: level 17: independent BFS proves optimal 13, stored and live solutions win
+ok 28 - level 17: independent BFS proves optimal 13, stored and live solutions win
+  ---
+  duration_ms: 48.7735
+  type: 'test'
+  ...
+# Subtest: level 18: independent BFS proves optimal 14, stored and live solutions win
+ok 29 - level 18: independent BFS proves optimal 14, stored and live solutions win
+  ---
+  duration_ms: 184.7603
+  type: 'test'
+  ...
+# Subtest: level 19: independent BFS proves optimal 14, stored and live solutions win
+ok 30 - level 19: independent BFS proves optimal 14, stored and live solutions win
+  ---
+  duration_ms: 21.0406
+  type: 'test'
+  ...
+# Subtest: level 20: independent BFS proves optimal 15, stored and live solutions win
+ok 31 - level 20: independent BFS proves optimal 15, stored and live solutions win
+  ---
+  duration_ms: 150.8
+  type: 'test'
+  ...
+# Subtest: level 21: independent BFS proves optimal 16, stored and live solutions win
+ok 32 - level 21: independent BFS proves optimal 16, stored and live solutions win
+  ---
+  duration_ms: 35.2498
+  type: 'test'
+  ...
+# Subtest: level 22: independent BFS proves optimal 17, stored and live solutions win
+ok 33 - level 22: independent BFS proves optimal 17, stored and live solutions win
+  ---
+  duration_ms: 12.2978
+  type: 'test'
+  ...
+# Subtest: level 23: independent BFS proves optimal 18, stored and live solutions win
+ok 34 - level 23: independent BFS proves optimal 18, stored and live solutions win
+  ---
+  duration_ms: 69.409
+  type: 'test'
+  ...
+# Subtest: level 24: independent BFS proves optimal 19, stored and live solutions win
+ok 35 - level 24: independent BFS proves optimal 19, stored and live solutions win
+  ---
+  duration_ms: 189.1302
+  type: 'test'
+  ...
+# Subtest: level 25: independent BFS proves optimal 20, stored and live solutions win
+ok 36 - level 25: independent BFS proves optimal 20, stored and live solutions win
+  ---
+  duration_ms: 56.0023
+  type: 'test'
+  ...
+# Subtest: level 26: independent BFS proves optimal 20, stored and live solutions win
+ok 37 - level 26: independent BFS proves optimal 20, stored and live solutions win
+  ---
+  duration_ms: 16.9979
+  type: 'test'
+  ...
+# Subtest: level 27: independent BFS proves optimal 21, stored and live solutions win
+ok 38 - level 27: independent BFS proves optimal 21, stored and live solutions win
+  ---
+  duration_ms: 52.2622
+  type: 'test'
+  ...
+# Subtest: level 28: independent BFS proves optimal 22, stored and live solutions win
+ok 39 - level 28: independent BFS proves optimal 22, stored and live solutions win
+  ---
+  duration_ms: 160.6239
+  type: 'test'
+  ...
+# Subtest: level 29: independent BFS proves optimal 23, stored and live solutions win
+ok 40 - level 29: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 109.4175
+  type: 'test'
+  ...
+# Subtest: level 30: independent BFS proves optimal 23, stored and live solutions win
+ok 41 - level 30: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 7.2223
+  type: 'test'
+  ...
+# Subtest: level 31: independent BFS proves optimal 23, stored and live solutions win
+ok 42 - level 31: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 55.4666
+  type: 'test'
+  ...
+# Subtest: level 32: independent BFS proves optimal 23, stored and live solutions win
+ok 43 - level 32: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 171.6564
+  type: 'test'
+  ...
+# Subtest: level 33: independent BFS proves optimal 23, stored and live solutions win
+ok 44 - level 33: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 107.7579
+  type: 'test'
+  ...
+# Subtest: level 34: independent BFS proves optimal 23, stored and live solutions win
+ok 45 - level 34: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 188.0054
+  type: 'test'
+  ...
+# Subtest: level 35: independent BFS proves optimal 23, stored and live solutions win
+ok 46 - level 35: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 19.7963
+  type: 'test'
+  ...
+# Subtest: level 36: independent BFS proves optimal 23, stored and live solutions win
+ok 47 - level 36: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 49.6633
+  type: 'test'
+  ...
+# Subtest: level 37: independent BFS proves optimal 23, stored and live solutions win
+ok 48 - level 37: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 17.2283
+  type: 'test'
+  ...
+# Subtest: level 38: independent BFS proves optimal 23, stored and live solutions win
+ok 49 - level 38: independent BFS proves optimal 23, stored and live solutions win
+  ---
+  duration_ms: 7.6472
+  type: 'test'
+  ...
+# Subtest: level 39: independent BFS proves optimal 24, stored and live solutions win
+ok 50 - level 39: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 26.6669
+  type: 'test'
+  ...
+# Subtest: level 40: independent BFS proves optimal 24, stored and live solutions win
+ok 51 - level 40: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 26.2801
+  type: 'test'
+  ...
+# Subtest: level 41: independent BFS proves optimal 24, stored and live solutions win
+ok 52 - level 41: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 89.1715
+  type: 'test'
+  ...
+# Subtest: level 42: independent BFS proves optimal 24, stored and live solutions win
+ok 53 - level 42: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 161.8395
+  type: 'test'
+  ...
+# Subtest: level 43: independent BFS proves optimal 24, stored and live solutions win
+ok 54 - level 43: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 43.7592
+  type: 'test'
+  ...
+# Subtest: level 44: independent BFS proves optimal 24, stored and live solutions win
+ok 55 - level 44: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 131.4039
+  type: 'test'
+  ...
+# Subtest: level 45: independent BFS proves optimal 24, stored and live solutions win
+ok 56 - level 45: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 41.3682
+  type: 'test'
+  ...
+# Subtest: level 46: independent BFS proves optimal 24, stored and live solutions win
+ok 57 - level 46: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 30.4855
+  type: 'test'
+  ...
+# Subtest: level 47: independent BFS proves optimal 24, stored and live solutions win
+ok 58 - level 47: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 101.3887
+  type: 'test'
+  ...
+# Subtest: level 48: independent BFS proves optimal 24, stored and live solutions win
+ok 59 - level 48: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 121.8367
+  type: 'test'
+  ...
+# Subtest: level 49: independent BFS proves optimal 24, stored and live solutions win
+ok 60 - level 49: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 38.6235
+  type: 'test'
+  ...
+# Subtest: level 50: independent BFS proves optimal 24, stored and live solutions win
+ok 61 - level 50: independent BFS proves optimal 24, stored and live solutions win
+  ---
+  duration_ms: 90.7884
+  type: 'test'
+  ...
+# Subtest: level 51: independent BFS proves optimal 25, stored and live solutions win
+ok 62 - level 51: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 47.1744
+  type: 'test'
+  ...
+# Subtest: level 52: independent BFS proves optimal 25, stored and live solutions win
+ok 63 - level 52: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 103.1828
+  type: 'test'
+  ...
+# Subtest: level 53: independent BFS proves optimal 25, stored and live solutions win
+ok 64 - level 53: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 90.8996
+  type: 'test'
+  ...
+# Subtest: level 54: independent BFS proves optimal 25, stored and live solutions win
+ok 65 - level 54: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 80.6424
+  type: 'test'
+  ...
+# Subtest: level 55: independent BFS proves optimal 25, stored and live solutions win
+ok 66 - level 55: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 42.8231
+  type: 'test'
+  ...
+# Subtest: level 56: independent BFS proves optimal 25, stored and live solutions win
+ok 67 - level 56: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 52.0212
+  type: 'test'
+  ...
+# Subtest: level 57: independent BFS proves optimal 25, stored and live solutions win
+ok 68 - level 57: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 8.8945
+  type: 'test'
+  ...
+# Subtest: level 58: independent BFS proves optimal 25, stored and live solutions win
+ok 69 - level 58: independent BFS proves optimal 25, stored and live solutions win
+  ---
+  duration_ms: 81.1151
+  type: 'test'
+  ...
+# Subtest: level 59: independent BFS proves optimal 26, stored and live solutions win
+ok 70 - level 59: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 27.2977
+  type: 'test'
+  ...
+# Subtest: level 60: independent BFS proves optimal 26, stored and live solutions win
+ok 71 - level 60: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 57.2366
+  type: 'test'
+  ...
+# Subtest: level 61: independent BFS proves optimal 26, stored and live solutions win
+ok 72 - level 61: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 35.7592
+  type: 'test'
+  ...
+# Subtest: level 62: independent BFS proves optimal 26, stored and live solutions win
+ok 73 - level 62: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 35.9081
+  type: 'test'
+  ...
+# Subtest: level 63: independent BFS proves optimal 26, stored and live solutions win
+ok 74 - level 63: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 36.6966
+  type: 'test'
+  ...
+# Subtest: level 64: independent BFS proves optimal 26, stored and live solutions win
+ok 75 - level 64: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 50.2309
+  type: 'test'
+  ...
+# Subtest: level 65: independent BFS proves optimal 26, stored and live solutions win
+ok 76 - level 65: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 84.0048
+  type: 'test'
+  ...
+# Subtest: level 66: independent BFS proves optimal 26, stored and live solutions win
+ok 77 - level 66: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 69.1322
+  type: 'test'
+  ...
+# Subtest: level 67: independent BFS proves optimal 26, stored and live solutions win
+ok 78 - level 67: independent BFS proves optimal 26, stored and live solutions win
+  ---
+  duration_ms: 79.1056
+  type: 'test'
+  ...
+# Subtest: level 68: independent BFS proves optimal 27, stored and live solutions win
+ok 79 - level 68: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 7.1858
+  type: 'test'
+  ...
+# Subtest: level 69: independent BFS proves optimal 27, stored and live solutions win
+ok 80 - level 69: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 39.2865
+  type: 'test'
+  ...
+# Subtest: level 70: independent BFS proves optimal 27, stored and live solutions win
+ok 81 - level 70: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 4.623
+  type: 'test'
+  ...
+# Subtest: level 71: independent BFS proves optimal 27, stored and live solutions win
+ok 82 - level 71: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 136.1521
+  type: 'test'
+  ...
+# Subtest: level 72: independent BFS proves optimal 27, stored and live solutions win
+ok 83 - level 72: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 47.6661
+  type: 'test'
+  ...
+# Subtest: level 73: independent BFS proves optimal 27, stored and live solutions win
+ok 84 - level 73: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 13.7357
+  type: 'test'
+  ...
+# Subtest: level 74: independent BFS proves optimal 27, stored and live solutions win
+ok 85 - level 74: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 3.5071
+  type: 'test'
+  ...
+# Subtest: level 75: independent BFS proves optimal 27, stored and live solutions win
+ok 86 - level 75: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 21.2121
+  type: 'test'
+  ...
+# Subtest: level 76: independent BFS proves optimal 27, stored and live solutions win
+ok 87 - level 76: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 107.2189
+  type: 'test'
+  ...
+# Subtest: level 77: independent BFS proves optimal 27, stored and live solutions win
+ok 88 - level 77: independent BFS proves optimal 27, stored and live solutions win
+  ---
+  duration_ms: 206.3784
+  type: 'test'
+  ...
+# Subtest: level 78: independent BFS proves optimal 28, stored and live solutions win
+ok 89 - level 78: independent BFS proves optimal 28, stored and live solutions win
+  ---
+  duration_ms: 90.7557
+  type: 'test'
+  ...
+# Subtest: level 79: independent BFS proves optimal 28, stored and live solutions win
+ok 90 - level 79: independent BFS proves optimal 28, stored and live solutions win
+  ---
+  duration_ms: 10.8232
+  type: 'test'
+  ...
+# Subtest: level 80: independent BFS proves optimal 28, stored and live solutions win
+ok 91 - level 80: independent BFS proves optimal 28, stored and live solutions win
+  ---
+  duration_ms: 38.0451
+  type: 'test'
+  ...
+# Subtest: level 81: independent BFS proves optimal 28, stored and live solutions win
+ok 92 - level 81: independent BFS proves optimal 28, stored and live solutions win
+  ---
+  duration_ms: 77.4614
+  type: 'test'
+  ...
+# Subtest: level 82: independent BFS proves optimal 29, stored and live solutions win
+ok 93 - level 82: independent BFS proves optimal 29, stored and live solutions win
+  ---
+  duration_ms: 108.0894
+  type: 'test'
+  ...
+# Subtest: level 83: independent BFS proves optimal 29, stored and live solutions win
+ok 94 - level 83: independent BFS proves optimal 29, stored and live solutions win
+  ---
+  duration_ms: 28.3261
+  type: 'test'
+  ...
+# Subtest: level 84: independent BFS proves optimal 29, stored and live solutions win
+ok 95 - level 84: independent BFS proves optimal 29, stored and live solutions win
+  ---
+  duration_ms: 19.5271
+  type: 'test'
+  ...
+# Subtest: level 85: independent BFS proves optimal 29, stored and live solutions win
+ok 96 - level 85: independent BFS proves optimal 29, stored and live solutions win
+  ---
+  duration_ms: 20.1471
+  type: 'test'
+  ...
+# Subtest: level 86: independent BFS proves optimal 30, stored and live solutions win
+ok 97 - level 86: independent BFS proves optimal 30, stored and live solutions win
+  ---
+  duration_ms: 75.7496
+  type: 'test'
+  ...
+# Subtest: level 87: independent BFS proves optimal 30, stored and live solutions win
+ok 98 - level 87: independent BFS proves optimal 30, stored and live solutions win
+  ---
+  duration_ms: 47.7584
+  type: 'test'
+  ...
+# Subtest: level 88: independent BFS proves optimal 30, stored and live solutions win
+ok 99 - level 88: independent BFS proves optimal 30, stored and live solutions win
+  ---
+  duration_ms: 5.6397
+  type: 'test'
+  ...
+# Subtest: level 89: independent BFS proves optimal 30, stored and live solutions win
+ok 100 - level 89: independent BFS proves optimal 30, stored and live solutions win
+  ---
+  duration_ms: 31.5303
+  type: 'test'
+  ...
+# Subtest: level 90: independent BFS proves optimal 31, stored and live solutions win
+ok 101 - level 90: independent BFS proves optimal 31, stored and live solutions win
+  ---
+  duration_ms: 24.0016
+  type: 'test'
+  ...
+# Subtest: level 91: independent BFS proves optimal 31, stored and live solutions win
+ok 102 - level 91: independent BFS proves optimal 31, stored and live solutions win
+  ---
+  duration_ms: 160.3134
+  type: 'test'
+  ...
+# Subtest: level 92: independent BFS proves optimal 31, stored and live solutions win
+ok 103 - level 92: independent BFS proves optimal 31, stored and live solutions win
+  ---
+  duration_ms: 41.767
+  type: 'test'
+  ...
+# Subtest: level 93: independent BFS proves optimal 31, stored and live solutions win
+ok 104 - level 93: independent BFS proves optimal 31, stored and live solutions win
+  ---
+  duration_ms: 36.8677
+  type: 'test'
+  ...
+# Subtest: level 94: independent BFS proves optimal 32, stored and live solutions win
+ok 105 - level 94: independent BFS proves optimal 32, stored and live solutions win
+  ---
+  duration_ms: 156.7217
+  type: 'test'
+  ...
+# Subtest: level 95: independent BFS proves optimal 33, stored and live solutions win
+ok 106 - level 95: independent BFS proves optimal 33, stored and live solutions win
+  ---
+  duration_ms: 35.5144
+  type: 'test'
+  ...
+# Subtest: level 96: independent BFS proves optimal 34, stored and live solutions win
+ok 107 - level 96: independent BFS proves optimal 34, stored and live solutions win
+  ---
+  duration_ms: 44.907
+  type: 'test'
+  ...
+# Subtest: level 97: independent BFS proves optimal 35, stored and live solutions win
+ok 108 - level 97: independent BFS proves optimal 35, stored and live solutions win
+  ---
+  duration_ms: 183.6737
+  type: 'test'
+  ...
+# Subtest: level 98: independent BFS proves optimal 36, stored and live solutions win
+ok 109 - level 98: independent BFS proves optimal 36, stored and live solutions win
+  ---
+  duration_ms: 27.7964
+  type: 'test'
+  ...
+# Subtest: level 99: independent BFS proves optimal 46, stored and live solutions win
+ok 110 - level 99: independent BFS proves optimal 46, stored and live solutions win
+  ---
+  duration_ms: 7.1922
+  type: 'test'
+  ...
+# Subtest: seed 0xcafebabe: 7920 random reachable states agree with independent geometry and undo
+ok 111 - seed 0xcafebabe: 7920 random reachable states agree with independent geometry and undo
+  ---
+  duration_ms: 123.1782
+  type: 'test'
+  ...
+# Subtest: saved games resume exact positions, move count, undo history and completed result
+ok 112 - saved games resume exact positions, move count, undo history and completed result
+  ---
+  duration_ms: 0.1779
+  type: 'test'
+  ...
+# Subtest: broken, stale, malicious and impossible save data safely reset the attempt
+ok 113 - broken, stale, malicious and impossible save data safely reset the attempt
+  ---
+  duration_ms: 0.2189
+  type: 'test'
+  ...
+# Subtest: blocked or full storage never prevents playing, and successful writes round-trip
+ok 114 - blocked or full storage never prevents playing, and successful writes round-trip
+  ---
+  duration_ms: 0.1599
+  type: 'test'
+  ...
+# Subtest: star thresholds reward the optimum, not a hidden timer or hint counter
+ok 115 - star thresholds reward the optimum, not a hidden timer or hint counter
+  ---
+  duration_ms: 0.0444
+  type: 'test'
+  ...
+# Subtest: eight complete translations use matching placeholders and cover every static binding
+ok 116 - eight complete translations use matching placeholders and cover every static binding
+  ---
+  duration_ms: 1.6462
+  type: 'test'
+  ...
+# Subtest: catalog handoff has the requested path, category and seven translated titles and descriptions
+ok 117 - catalog handoff has the requested path, category and seven translated titles and descriptions
+  ---
+  duration_ms: 0.9508
+  type: 'test'
+  ...
+1..117
+# tests 117
+# suites 0
+# pass 117
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6147.8765

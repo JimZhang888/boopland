@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: every bow and direction fits exactly or is rejected; ships never wrap, overlap or leave the map
+ok 1 - every bow and direction fits exactly or is rejected; ships never wrap, overlap or leave the map
+  ---
+  duration_ms: 322.0308
+  type: 'test'
+  ...
+# Subtest: repeat and out-of-turn input do not spend a turn; the last hit ends the match before another reply
+ok 2 - repeat and out-of-turn input do not spend a turn; the last hit ends the match before another reply
+  ---
+  duration_ms: 0.82
+  type: 'test'
+  ...
+# Subtest: search follows orthogonal hits, extends a line and retires only confirmed sunken cells
+ok 3 - search follows orthogonal hits, extends a line and retires only confirmed sunken cells
+  ---
+  duration_ms: 1.3573
+  type: 'test'
+  ...
+# Subtest: identical reports give the same next shot even with different hidden fleets
+ok 4 - identical reports give the same next shot even with different hidden fleets
+  ---
+  duration_ms: 0.23
+  type: 'test'
+  ...
+# Subtest: computer wins immediately on its final hit, never shoots twice at a cell and never sees an unreported ship
+ok 5 - computer wins immediately on its final hit, never shoots twice at a cell and never sees an unreported ship
+  ---
+  duration_ms: 0.5518
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 375.6855

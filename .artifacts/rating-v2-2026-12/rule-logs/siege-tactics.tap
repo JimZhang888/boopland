@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: 12 original maps have legal unique deployments, reachable headquarters and objective tiles
+ok 1 - 12 original maps have legal unique deployments, reachable headquarters and objective tiles
+  ---
+  duration_ms: 2.2992
+  type: 'test'
+  ...
+# Subtest: movement equals independent Bellman-Ford costs on every map and unit type
+ok 2 - movement equals independent Bellman-Ford costs on every map and unit type
+  ---
+  duration_ms: 26.3862
+  type: 'test'
+  ...
+# Subtest: movement paths pay terrain costs, never cross occupied or impassable tiles
+ok 3 - movement paths pay terrain costs, never cross occupied or impassable tiles
+  ---
+  duration_ms: 1.3311
+  type: 'test'
+  ...
+# Subtest: illegal moves, occupied cells, out-of-turn and unknown commands are rejected without mutation
+ok 4 - illegal moves, occupied cells, out-of-turn and unknown commands are rejected without mutation
+  ---
+  duration_ms: 0.637
+  type: 'test'
+  ...
+# Subtest: command object key order is irrelevant and source state remains pure
+ok 5 - command object key order is irrelevant and source state remains pure
+  ---
+  duration_ms: 0.3327
+  type: 'test'
+  ...
+# Subtest: one move and one attack; attack before movement ends both allowances
+ok 6 - one move and one attack; attack before movement ends both allowances
+  ---
+  duration_ms: 0.5785
+  type: 'test'
+  ...
+# Subtest: undo restores exact position and allowance; battle / other orders / turn end lock it
+ok 7 - undo restores exact position and allowance; battle / other orders / turn end lock it
+  ---
+  duration_ms: 0.5516
+  type: 'test'
+  ...
+# Subtest: a second movement replaces the undo slot, leaving the first committed
+ok 8 - a second movement replaces the undo slot, leaving the first committed
+  ---
+  duration_ms: 0.1879
+  type: 'test'
+  ...
+# Subtest: artillery has minimum range, cannot shoot after moving and cannot counterattack
+ok 9 - artillery has minimum range, cannot shoot after moving and cannot counterattack
+  ---
+  duration_ms: 0.3528
+  type: 'test'
+  ...
+# Subtest: direct sight is blocked by forest, hills, units and exact diagonal corners
+ok 10 - direct sight is blocked by forest, hills, units and exact diagonal corners
+  ---
+  duration_ms: 0.1895
+  type: 'test'
+  ...
+# Subtest: counterfire is once per enemy turn, spends ammo and uses surviving health
+ok 11 - counterfire is once per enemy turn, spends ammo and uses surviving health
+  ---
+  duration_ms: 0.2574
+  type: 'test'
+  ...
+# Subtest: a lethal hit cannot trigger counterfire; empty ammunition prevents firing
+ok 12 - a lethal hit cannot trigger counterfire; empty ammunition prevents firing
+  ---
+  duration_ms: 0.1888
+  type: 'test'
+  ...
+# Subtest: armor > infantry, artillery > armor, infantry > artillery; cover and wounded penalties apply
+ok 13 - armor > infantry, artillery > armor, infantry > artillery; cover and wounded penalties apply
+  ---
+  duration_ms: 0.0808
+  type: 'test'
+  ...
+# Subtest: difficulty damage is explicit; hard keeps normal rules
+ok 14 - difficulty damage is explicit; hard keeps normal rules
+  ---
+  duration_ms: 0.0484
+  type: 'test'
+  ...
+# Subtest: only infantry captures; capture consumes action and cannot be undone
+ok 15 - only infantry captures; capture consumes action and cannot be undone
+  ---
+  duration_ms: 0.3484
+  type: 'test'
+  ...
+# Subtest: adjacent supply restores health and ammo, spends action; neutral positions do not supply
+ok 16 - adjacent supply restores health and ammo, spends action; neutral positions do not supply
+  ---
+  duration_ms: 0.1644
+  type: 'test'
+  ...
+# Subtest: automatic supply occurs only on owned positions at own turn start
+ok 17 - automatic supply occurs only on owned positions at own turn start
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: control counts consecutive friendly endings and resets immediately when a required post is lost
+ok 18 - control counts consecutive friendly endings and resets immediately when a required post is lost
+  ---
+  duration_ms: 0.3704
+  type: 'test'
+  ...
+# Subtest: battle 1: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 19 - battle 1: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4606
+  type: 'test'
+  ...
+# Subtest: battle 2: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 20 - battle 2: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4145
+  type: 'test'
+  ...
+# Subtest: battle 3: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 21 - battle 3: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.3201
+  type: 'test'
+  ...
+# Subtest: battle 4: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 22 - battle 4: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4374
+  type: 'test'
+  ...
+# Subtest: battle 5: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 23 - battle 5: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4611
+  type: 'test'
+  ...
+# Subtest: battle 6: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 24 - battle 6: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.3166
+  type: 'test'
+  ...
+# Subtest: battle 7: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 25 - battle 7: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4728
+  type: 'test'
+  ...
+# Subtest: battle 8: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 26 - battle 8: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.3391
+  type: 'test'
+  ...
+# Subtest: battle 9: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 27 - battle 9: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.5302
+  type: 'test'
+  ...
+# Subtest: battle 10: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 28 - battle 10: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4043
+  type: 'test'
+  ...
+# Subtest: battle 11: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 29 - battle 11: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.3757
+  type: 'test'
+  ...
+# Subtest: battle 12: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+ok 30 - battle 12: HQ victory, HQ defeat, annihilation and deadline have correct outcomes
+  ---
+  duration_ms: 0.4641
+  type: 'test'
+  ...
+# Subtest: save/resume retains legal actions, undo and AI phase; restart is fresh
+ok 31 - save/resume retains legal actions, undo and AI phase; restart is fresh
+  ---
+  duration_ms: 13.7681
+  type: 'test'
+  ...
+# Subtest: corrupt saves fail closed: shape, duplicate cells, wrong terrain, ids, ammo, terminal claims, undo
+ok 32 - corrupt saves fail closed: shape, duplicate cells, wrong terrain, ids, ammo, terminal claims, undo
+  ---
+  duration_ms: 0.7568
+  type: 'test'
+  ...
+# Subtest: disabled storage and malformed envelopes remain playable and preserve session memory
+ok 33 - disabled storage and malformed envelopes remain playable and preserve session memory
+  ---
+  duration_ms: 0.517
+  type: 'test'
+  ...
+# Subtest: all eight locales cover every static and dynamic key with matching placeholders
+ok 34 - all eight locales cover every static and dynamic key with matching placeholders
+  ---
+  duration_ms: 1.7406
+  type: 'test'
+  ...
+# Subtest: seeded randomized play: every AI choice is legal, movement agrees with oracle, saves round-trip
+ok 35 - seeded randomized play: every AI choice is legal, movement agrees with oracle, saves round-trip
+  ---
+  duration_ms: 3940.0964
+  type: 'test'
+  ...
+# Subtest: complete seeded AI-versus-AI campaigns always terminate legally on all three difficulties
+ok 36 - complete seeded AI-versus-AI campaigns always terminate legally on all three difficulties
+  ---
+  duration_ms: 3070.7902
+  type: 'test'
+  ...
+# Subtest: independent victory witness 1: full Standard battle beats the actual opponent
+ok 37 - independent victory witness 1: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 11.5823
+  type: 'test'
+  ...
+# Subtest: independent victory witness 2: full Standard battle beats the actual opponent
+ok 38 - independent victory witness 2: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 15.6841
+  type: 'test'
+  ...
+# Subtest: independent victory witness 3: full Standard battle beats the actual opponent
+ok 39 - independent victory witness 3: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 20.2343
+  type: 'test'
+  ...
+# Subtest: independent victory witness 4: full Standard battle beats the actual opponent
+ok 40 - independent victory witness 4: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 21.2267
+  type: 'test'
+  ...
+# Subtest: independent victory witness 5: full Standard battle beats the actual opponent
+ok 41 - independent victory witness 5: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 34.5466
+  type: 'test'
+  ...
+# Subtest: independent victory witness 6: full Standard battle beats the actual opponent
+ok 42 - independent victory witness 6: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 19.3742
+  type: 'test'
+  ...
+# Subtest: independent victory witness 7: full Standard battle beats the actual opponent
+ok 43 - independent victory witness 7: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 37.9358
+  type: 'test'
+  ...
+# Subtest: independent victory witness 8: full Standard battle beats the actual opponent
+ok 44 - independent victory witness 8: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 32.1865
+  type: 'test'
+  ...
+# Subtest: independent victory witness 9: full Standard battle beats the actual opponent
+ok 45 - independent victory witness 9: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 53.2456
+  type: 'test'
+  ...
+# Subtest: independent victory witness 10: full Standard battle beats the actual opponent
+ok 46 - independent victory witness 10: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 46.45
+  type: 'test'
+  ...
+# Subtest: independent victory witness 11: full Standard battle beats the actual opponent
+ok 47 - independent victory witness 11: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 48.5679
+  type: 'test'
+  ...
+# Subtest: independent victory witness 12: full Standard battle beats the actual opponent
+ok 48 - independent victory witness 12: full Standard battle beats the actual opponent
+  ---
+  duration_ms: 91.797
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 7565.5681

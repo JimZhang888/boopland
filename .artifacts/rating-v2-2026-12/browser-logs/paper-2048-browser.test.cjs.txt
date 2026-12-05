@@ -1,0 +1,24 @@
+PASS direct file launch initializes and preserves lobby language
+PASS real arrow key merges four equal tiles once and updates score
+PASS undo shortcut restores RNG; repeating the same move reproduces the tile
+PASS invalid arrow key does not spawn or change saved state
+PASS mouse direction buttons perform real moves
+PASS touch swipe performs the requested direction
+PASS reload resumes score, board, RNG and undo
+PASS new game confirmation cancels safely and restart keeps best
+PASS 2048 win opens outcome, continue retains board and undo crosses victory
+PASS 4096 and 8192 outcomes continue into free play
+PASS a blocked saved board shows game over and can restart
+PASS undo from the loss dialog restores a playable authentic previous turn
+PASS victory on a blocked board proceeds to a functional loss dialog
+PASS all eight languages update title, cells, help and dynamic states without resetting
+PASS large desktop to phone resizing preserves the board without intrinsic-width overflow
+PASS all eight languages fit nine portrait and landscape viewports
+PASS large scores and free-play values remain reachable on small screens
+PASS help remains scrollable with reachable close and lobby links on a short viewport
+PASS malformed storage recovers to a playable board
+PASS storage denial still allows keyboard play, undo and restart
+PASS reduced motion keeps moves immediately playable
+PASS HTTP serving and real lobby navigation preserve language
+PASS game runtime has no uncaught exceptions or missing game resources
+Browser checks: 23 passed, 0 failed.

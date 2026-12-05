@@ -1,0 +1,100 @@
+TAP version 13
+# Subtest: fixed seeds reproduce terrain and four distinct regions
+ok 1 - fixed seeds reproduce terrain and four distinct regions
+  ---
+  duration_ms: 3.7621
+  type: 'test'
+  ...
+# Subtest: only orthogonally adjacent tiles can be mined and empty tiles cannot yield again
+ok 2 - only orthogonally adjacent tiles can be mined and empty tiles cannot yield again
+  ---
+  duration_ms: 5.104
+  type: 'test'
+  ...
+# Subtest: every dug tile stays surface-connected and walking has no power cost
+ok 3 - every dug tile stays surface-connected and walking has no power cost
+  ---
+  duration_ms: 28.1643
+  type: 'test'
+  ...
+# Subtest: full packs reject ore before consuming power or changing rock damage
+ok 4 - full packs reject ore before consuming power or changing rock damage
+  ---
+  duration_ms: 5.8357
+  type: 'test'
+  ...
+# Subtest: cell restores bounded power, is single-use, and restocks at camp
+ok 5 - cell restores bounded power, is single-use, and restocks at camp
+  ---
+  duration_ms: 1.6105
+  type: 'test'
+  ...
+# Subtest: empty power ends a trip; rescue preserves relics, terrain, upgrades and half the cargo
+ok 6 - empty power ends a trip; rescue preserves relics, terrain, upgrades and half the cargo
+  ---
+  duration_ms: 6.5607
+  type: 'test'
+  ...
+# Subtest: upgrades require camp and honest money; deep layers require the proper drill
+ok 7 - upgrades require camp and honest money; deep layers require the proper drill
+  ---
+  duration_ms: 142.3294
+  type: 'test'
+  ...
+# Subtest: partial rock damage, position, cargo and random seed survive save and reload
+ok 8 - partial rock damage, position, cargo and random seed survive save and reload
+  ---
+  duration_ms: 1.9842
+  type: 'test'
+  ...
+# Subtest: tier limits keep optional spending below available ore, even after rescue losses
+ok 9 - tier limits keep optional spending below available ore, even after rescue losses
+  ---
+  duration_ms: 7.5102
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, unsupported, disconnected and forged saves reset safely
+ok 10 - corrupt, oversized, unsupported, disconnected and forged saves reset safely
+  ---
+  duration_ms: 4.943
+  type: 'test'
+  ...
+# Subtest: restarting reconstructs the same untouched map and clears the ledger
+ok 11 - restarting reconstructs the same untouched map and clears the ledger
+  ---
+  duration_ms: 2.1097
+  type: 'test'
+  ...
+# Subtest: complete campaign through legal actions, with reloads at milestones: seed 1642026
+ok 12 - complete campaign through legal actions, with reloads at milestones: seed 1642026
+  ---
+  duration_ms: 525.4317
+  type: 'test'
+  ...
+# Subtest: complete campaign through legal actions, with reloads at milestones: seed 42
+ok 13 - complete campaign through legal actions, with reloads at milestones: seed 42
+  ---
+  duration_ms: 544.0984
+  type: 'test'
+  ...
+# Subtest: complete campaign through legal actions, with reloads at milestones: seed 20261201
+ok 14 - complete campaign through legal actions, with reloads at milestones: seed 20261201
+  ---
+  duration_ms: 525.7633
+  type: 'test'
+  ...
+# Subtest: all eight languages cover every static and dynamic message
+ok 15 - all eight languages cover every static and dynamic message
+  ---
+  duration_ms: 0.42
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1863.9805

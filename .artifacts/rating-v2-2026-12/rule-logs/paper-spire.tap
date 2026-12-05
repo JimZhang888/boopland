@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: card definitions use strict own string keys and cannot be changed through the public registry
+ok 1 - card definitions use strict own string keys and cannot be changed through the public registry
+  ---
+  duration_ms: 0.7576
+  type: 'test'
+  ...
+# Subtest: inherited and nested-array card IDs are rejected in deck, rewards and shop even with a matching checksum
+ok 2 - inherited and nested-array card IDs are rejected in deck, rewards and shop even with a matching checksum
+  ---
+  duration_ms: 177.8979
+  type: 'test'
+  ...
+# Subtest: invalid card IDs fail before playing, with no exception, energy charge or other mutation
+ok 3 - invalid card IDs fail before playing, with no exception, energy charge or other mutation
+  ---
+  duration_ms: 4.1737
+  type: 'test'
+  ...
+# Subtest: invalid reward and shop definitions are rejected before consuming choices, gold or inventory
+ok 4 - invalid reward and shop definitions are rejected before consuming choices, gold or inventory
+  ---
+  duration_ms: 165.6861
+  type: 'test'
+  ...
+# Subtest: all saved enum fields and nested record shapes reject coercion and inherited names
+ok 5 - all saved enum fields and nested record shapes reject coercion and inherited names
+  ---
+  duration_ms: 159.4261
+  type: 'test'
+  ...
+# Subtest: a pre-fix version-one save resumes and produces the original next-action checksum
+ok 6 - a pre-fix version-one save resumes and produces the original next-action checksum
+  ---
+  duration_ms: 10.6081
+  type: 'test'
+  ...
+# Subtest: content includes 36 original cards, 12 relics, and three branching seven-stop acts plus bosses
+ok 7 - content includes 36 original cards, 12 relics, and three branching seven-stop acts plus bosses
+  ---
+  duration_ms: 0.3237
+  type: 'test'
+  ...
+# Subtest: legal cards spend exact energy; illegal energy, target, card and phase leave state untouched
+ok 8 - legal cards spend exact energy; illegal energy, target, card and phase leave state untouched
+  ---
+  duration_ms: 0.4091
+  type: 'test'
+  ...
+# Subtest: deck conservation through hand cap, draw, discard, reshuffle and exhaustion
+ok 9 - deck conservation through hand cap, draw, discard, reshuffle and exhaustion
+  ---
+  duration_ms: 0.2438
+  type: 'test'
+  ...
+# Subtest: all 36 cards and their upgrades execute their real effects without losing cards
+ok 10 - all 36 cards and their upgrades execute their real effects without losing cards
+  ---
+  duration_ms: 1.4618
+  type: 'test'
+  ...
+# Subtest: ordered status resolution: poison kills before enemy acts, bypasses guard, then victory
+ok 11 - ordered status resolution: poison kills before enemy acts, bypasses guard, then victory
+  ---
+  duration_ms: 0.1161
+  type: 'test'
+  ...
+# Subtest: regeneration resolves before player poison; block expires unless warded
+ok 12 - regeneration resolves before player poison; block expires unless warded
+  ---
+  duration_ms: 0.113
+  type: 'test'
+  ...
+# Subtest: weak, vulnerability, strength and per-hit rounding are applied consistently
+ok 13 - weak, vulnerability, strength and per-hit rounding are applied consistently
+  ---
+  duration_ms: 0.0803
+  type: 'test'
+  ...
+# Subtest: hand previews use actual strength, dexterity, weakness, vulnerable targets and first-hit relic
+ok 14 - hand previews use actual strength, dexterity, weakness, vulnerable targets and first-hit relic
+  ---
+  duration_ms: 0.1613
+  type: 'test'
+  ...
+# Subtest: displayed enemy attack matches actual health loss, including expiring vulnerability
+ok 15 - displayed enemy attack matches actual health loss, including expiring vulnerability
+  ---
+  duration_ms: 0.324
+  type: 'test'
+  ...
+# Subtest: save wrapper rejects truncated, changed, duplicate, missing and contradictory data
+ok 16 - save wrapper rejects truncated, changed, duplicate, missing and contradictory data
+  ---
+  duration_ms: 1.2741
+  type: 'test'
+  ...
+# Subtest: camp upgrades and rests, shop buys and removal, event choices are phase guarded
+ok 17 - camp upgrades and rests, shop buys and removal, event choices are phase guarded
+  ---
+  duration_ms: 0.2095
+  type: 'test'
+  ...
+# Subtest: loss is real, post-loss moves are rejected, and restart recreates the seed without old progress
+ok 18 - loss is real, post-loss moves are rejected, and restart recreates the seed without old progress
+  ---
+  duration_ms: 0.2842
+  type: 'test'
+  ...
+# Subtest: all twelve relics apply their advertised timing and amounts
+ok 19 - all twelve relics apply their advertised timing and amounts
+  ---
+  duration_ms: 0.3666
+  type: 'test'
+  ...
+# Subtest: disconnected route choices cannot teleport, and simultaneous self-damage takes priority over victory
+ok 20 - disconnected route choices cannot teleport, and simultaneous self-damage takes priority over victory
+  ---
+  duration_ms: 1.9335
+  type: 'test'
+  ...
+# Subtest: independent legal-action solver completes every boss and all 24 stops on twelve seeds
+ok 21 - independent legal-action solver completes every boss and all 24 stops on twelve seeds
+  ---
+  duration_ms: 1438.8979
+  type: 'test'
+  ...
+# Subtest: mid-battle resume replays every remaining action identically, including RNG rewards and shuffles
+ok 22 - mid-battle resume replays every remaining action identically, including RNG rewards and shuffles
+  ---
+  duration_ms: 105.7979
+  type: 'test'
+  ...
+# Subtest: all eight locale dictionaries cover every UI key, card, relic and effect without fallback
+ok 23 - all eight locale dictionaries cover every UI key, card, relic and effect without fallback
+  ---
+  duration_ms: 3.0498
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2136.6527

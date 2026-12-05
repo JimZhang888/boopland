@@ -1,0 +1,184 @@
+TAP version 13
+# Subtest: same seed gives identical initial worlds; create and actions have no shared mutable state
+ok 1 - same seed gives identical initial worlds; create and actions have no shared mutable state
+  ---
+  duration_ms: 1.8383
+  type: 'test'
+  ...
+# Subtest: buying and selling conserve coins and every crate between merchant and caravan
+ok 2 - buying and selling conserve coins and every crate between merchant and caravan
+  ---
+  duration_ms: 1.9138
+  type: 'test'
+  ...
+# Subtest: batch trades equal an independent sequence of one-crate trades
+ok 3 - batch trades equal an independent sequence of one-crate trades
+  ---
+  duration_ms: 4.5823
+  type: 'test'
+  ...
+# Subtest: invalid quantities, goods and transaction types never mutate input
+ok 4 - invalid quantities, goods and transaction types never mutate input
+  ---
+  duration_ms: 0.3938
+  type: 'test'
+  ...
+# Subtest: cash, capacity, stock, cargo and market cash limits are enforced atomically
+ok 5 - cash, capacity, stock, cargo and market cash limits are enforced atomically
+  ---
+  duration_ms: 0.1789
+  type: 'test'
+  ...
+# Subtest: maximum trade amount is exactly affordable and fits cargo, including marginal costs
+ok 6 - maximum trade amount is exactly affordable and fits cargo, including marginal costs
+  ---
+  duration_ms: 11.7203
+  type: 'test'
+  ...
+# Subtest: supply and seasons change prices; bid is always below ask
+ok 7 - supply and seasons change prices; bid is always below ask
+  ---
+  duration_ms: 0.2149
+  type: 'test'
+  ...
+# Subtest: route pricing and time agree with a distance-based calculation for all cities and styles
+ok 8 - route pricing and time agree with a distance-based calculation for all cities and styles
+  ---
+  duration_ms: 0.8553
+  type: 'test'
+  ...
+# Subtest: every journey charges fare, takes one turn and advances actual event-adjusted days
+ok 9 - every journey charges fare, takes one turn and advances actual event-adjusted days
+  ---
+  duration_ms: 3.6273
+  type: 'test'
+  ...
+# Subtest: cannot travel to current city or without the fare, and rejected travel consumes no RNG
+ok 10 - cannot travel to current city or without the fare, and rejected travel consumes no RNG
+  ---
+  duration_ms: 0.1956
+  type: 'test'
+  ...
+# Subtest: events never overfill cargo, take nonexistent crates or create debt
+ok 11 - events never overfill cargo, take nonexistent crates or create debt
+  ---
+  duration_ms: 35.3299
+  type: 'test'
+  ...
+# Subtest: seeded event frequencies match the disclosed six-way distribution
+ok 12 - seeded event frequencies match the disclosed six-way distribution
+  ---
+  duration_ms: 43.5894
+  type: 'test'
+  ...
+# Subtest: upgrades have exact costs, bounded levels and no time charge
+ok 13 - upgrades have exact costs, bounded levels and no time charge
+  ---
+  duration_ms: 0.4503
+  type: 'test'
+  ...
+# Subtest: orders remove the exact goods, pay once, require the correct city and replace safely
+ok 14 - orders remove the exact goods, pay once, require the correct city and replace safely
+  ---
+  duration_ms: 0.1796
+  type: 'test'
+  ...
+# Subtest: the deadline turn is inclusive; expiration creates fresh orders without a fine
+ok 15 - the deadline turn is inclusive; expiration creates fresh orders without a fine
+  ---
+  duration_ms: 0.3521
+  type: 'test'
+  ...
+# Subtest: zero-cash caravans can recover with work; work costs two days and one turn
+ok 16 - zero-cash caravans can recover with work; work costs two days and one turn
+  ---
+  duration_ms: 0.0947
+  type: 'test'
+  ...
+# Subtest: turn forty leaves a final market; no extra journeys, but trading and orders remain legal
+ok 17 - turn forty leaves a final market; no extra journeys, but trading and orders remain legal
+  ---
+  duration_ms: 0.9594
+  type: 'test'
+  ...
+# Subtest: every charter goal is necessary for victory; wealth equality is sufficient
+ok 18 - every charter goal is necessary for victory; wealth equality is sufficient
+  ---
+  duration_ms: 1.0853
+  type: 'test'
+  ...
+# Subtest: wealth values cargo by actual sequential sale prices and excludes spent upgrades
+ok 19 - wealth values cargo by actual sequential sale prices and excludes spent upgrades
+  ---
+  duration_ms: 0.1205
+  type: 'test'
+  ...
+# Subtest: early settlement only succeeds after all goals; free mode cannot settle
+ok 20 - early settlement only succeeds after all goals; free mode cannot settle
+  ---
+  duration_ms: 0.0872
+  type: 'test'
+  ...
+# Subtest: finished games reject play, both outcomes can continue with all possessions intact
+ok 21 - finished games reject play, both outcomes can continue with all possessions intact
+  ---
+  duration_ms: 2.118
+  type: 'test'
+  ...
+# Subtest: hard charter has its own higher goals and free mode passes forty turns
+ok 22 - hard charter has its own higher goals and free mode passes forty turns
+  ---
+  duration_ms: 1.1334
+  type: 'test'
+  ...
+# Subtest: restart with the same seed restores all starting resources, orders and RNG
+ok 23 - restart with the same seed restores all starting resources, orders and RNG
+  ---
+  duration_ms: 0.1098
+  type: 'test'
+  ...
+# Subtest: save round-trip preserves the full world and next random outcome
+ok 24 - save round-trip preserves the full world and next random outcome
+  ---
+  duration_ms: 1.9077
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and inconsistent saves are rejected without throwing
+ok 25 - malformed, oversized and inconsistent saves are rejected without throwing
+  ---
+  duration_ms: 0.8155
+  type: 'test'
+  ...
+# Subtest: 100 seeded random action sequences preserve all resource and save invariants
+ok 26 - 100 seeded random action sequences preserve all resource and save invariants
+  ---
+  duration_ms: 294.9904
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have complete text and identical interpolation fields
+ok 27 - all eight dictionaries have complete text and identical interpolation fields
+  ---
+  duration_ms: 1.2
+  type: 'test'
+  ...
+# Subtest: a quote-only planning player wins the standard charter from five fresh seeds
+ok 28 - a quote-only planning player wins the standard charter from five fresh seeds
+  ---
+  duration_ms: 141.1971
+  type: 'test'
+  ...
+# Subtest: guild victory is achievable without injected money; a weaker route can fail the higher target
+ok 29 - guild victory is achievable without injected money; a weaker route can fail the higher target
+  ---
+  duration_ms: 42.9519
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 649.1314

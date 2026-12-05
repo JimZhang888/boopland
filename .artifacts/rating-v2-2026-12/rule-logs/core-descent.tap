@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: landing catches a fast fall and only restores energy once
+ok 1 - landing catches a fast fall and only restores energy once
+  ---
+  duration_ms: 0.9484
+  type: 'test'
+  ...
+# Subtest: spikes hurt on landing with an invulnerability window
+ok 2 - spikes hurt on landing with an invulnerability window
+  ---
+  duration_ms: 0.769
+  type: 'test'
+  ...
+# Subtest: crumbling platforms disappear and release their passenger
+ok 3 - crumbling platforms disappear and release their passenger
+  ---
+  duration_ms: 0.206
+  type: 'test'
+  ...
+# Subtest: spring launches upward; conveyor transports a stationary player
+ok 4 - spring launches upward; conveyor transports a stationary player
+  ---
+  duration_ms: 0.1604
+  type: 'test'
+  ...
+# Subtest: a missed platform can cause a fall despite camera following
+ok 5 - a missed platform can cause a fall despite camera following
+  ---
+  duration_ms: 0.6668
+  type: 'test'
+  ...
+# Subtest: ceiling damages and releases the player, rather than trapping them
+ok 6 - ceiling damages and releases the player, rather than trapping them
+  ---
+  duration_ms: 0.1406
+  type: 'test'
+  ...
+# Subtest: paused model remains unchanged and restarting clears a finished run
+ok 7 - paused model remains unchanged and restarting clears a finished run
+  ---
+  duration_ms: 0.1036
+  type: 'test'
+  ...
+# Subtest: floors 100 and 998 keep playing; only landing on floor 999 wins
+ok 8 - floors 100 and 998 keep playing; only landing on floor 999 wins
+  ---
+  duration_ms: 0.1743
+  type: 'test'
+  ...
+# Subtest: generated routes remain bounded and always provide a non-spike route
+ok 9 - generated routes remain bounded and always provide a non-spike route
+  ---
+  duration_ms: 80.9986
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 134.1255

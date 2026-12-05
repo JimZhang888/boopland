@@ -1,0 +1,19 @@
+✔ first-run and play layout zh-CN 320x568 (1011.0319ms)
+✔ first-run and play layout zh-CN 568x320 (406.2575ms)
+✔ first-run and play layout zh-CN 1280x720 (500.166ms)
+✔ first-run and play layout de 320x568 (433.8875ms)
+✔ first-run and play layout de 568x320 (392.5419ms)
+✔ first-run and play layout de 1280x720 (404.3825ms)
+✔ actual browser solves all 24 cases, persists notes and progress, then chooses a complete ending (4765.9469ms)
+✔ touch workflow, hints, wrong submission, loss, retry, restart cancellation and reset (1071.1052ms)
+✔ eight languages translate dynamic states; language changes retain progress (766.3126ms)
+✔ damaged save falls back to playable introduction; blocked storage remains playable (471.4634ms)
+✔ static HTTP access loads without external requests and the back link keeps its language (202.6691ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10541.4854

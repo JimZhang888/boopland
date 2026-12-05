@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: initial seed, four unique units, content count and deterministic restart
+ok 1 - initial seed, four unique units, content count and deterministic restart
+  ---
+  duration_ms: 5.059
+  type: 'test'
+  ...
+# Subtest: AP costs, occupied cells, impassable folds, movement range and ink path cost
+ok 2 - AP costs, occupied cells, impassable folds, movement range and ink path cost
+  ---
+  duration_ms: 0.9395
+  type: 'test'
+  ...
+# Subtest: skill range, supercover line of sight, AP, learned skills and correct target team
+ok 3 - skill range, supercover line of sight, AP, learned skills and correct target team
+  ---
+  duration_ms: 1.1617
+  type: 'test'
+  ...
+# Subtest: paths are orthogonal, avoid occupied intermediate tiles and respect weighted detours
+ok 4 - paths are orthogonal, avoid occupied intermediate tiles and respect weighted detours
+  ---
+  duration_ms: 0.8027
+  type: 'test'
+  ...
+# Subtest: turn ending replenishes AP, exposes fixed intent and ends at round 30
+ok 5 - turn ending replenishes AP, exposes fixed intent and ends at round 30
+  ---
+  duration_ms: 1.7026
+  type: 'test'
+  ...
+# Subtest: enemy intents strike marked cells, not a unit that dodged away
+ok 6 - enemy intents strike marked cells, not a unit that dodged away
+  ---
+  duration_ms: 1.1664
+  type: 'test'
+  ...
+# Subtest: healing, shields, root and stun use actual target rules
+ok 7 - healing, shields, root and stun use actual target rules
+  ---
+  duration_ms: 0.7674
+  type: 'test'
+  ...
+# Subtest: root cancels planned enemy movement and stun cancels a marked attack
+ok 8 - root cancels planned enemy movement and stun cancels a marked attack
+  ---
+  duration_ms: 1.2245
+  type: 'test'
+  ...
+# Subtest: all sixteen skills resolve legal effects, AP costs, area targets and jumps
+ok 9 - all sixteen skills resolve legal effects, AP costs, area targets and jumps
+  ---
+  duration_ms: 7.6671
+  type: 'test'
+  ...
+# Subtest: save envelopes reject malformed, tampered, out-of-range and duplicate data
+ok 10 - save envelopes reject malformed, tampered, out-of-range and duplicate data
+  ---
+  duration_ms: 1.8002
+  type: 'test'
+  ...
+# Subtest: reject original independent-review save: invalid-skill-array.json
+ok 11 - reject original independent-review save: invalid-skill-array.json
+  ---
+  duration_ms: 1.0493
+  type: 'test'
+  ...
+# Subtest: reject original independent-review save: invalid-skill-nested-array.json
+ok 12 - reject original independent-review save: invalid-skill-nested-array.json
+  ---
+  duration_ms: 0.6805
+  type: 'test'
+  ...
+# Subtest: every campaign phase rejects non-string and unknown archive skill, trait and job IDs
+ok 13 - every campaign phase rejects non-string and unknown archive skill, trait and job IDs
+  ---
+  duration_ms: 42.3651
+  type: 'test'
+  ...
+# Subtest: battle copies, enemies, terrain and log IDs are validated without coercion
+ok 14 - battle copies, enemies, terrain and log IDs are validated without coercion
+  ---
+  duration_ms: 8.775
+  type: 'test'
+  ...
+# Subtest: reward IDs reject nested values while a legitimately learned sunrise survives camp and battle restore
+ok 15 - reward IDs reject nested values while a legitimately learned sunrise survives camp and battle restore
+  ---
+  duration_ms: 4.161
+  type: 'test'
+  ...
+# Subtest: genetics stay bounded, retain provenance and reproduce for the same seed and pairing
+ok 16 - genetics stay bounded, retain provenance and reproduce for the same seed and pairing
+  ---
+  duration_ms: 18.4449
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 1
+ok 17 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 1
+  ---
+  duration_ms: 61.095
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 17
+ok 18 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 17
+  ---
+  duration_ms: 51.7239
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 42
+ok 19 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 42
+  ---
+  duration_ms: 48.1576
+  type: 'test'
+  ...
+# Subtest: complete 12-battle, 3-generation legal campaign and every-step restoration, seed 20261201
+ok 20 - complete 12-battle, 3-generation legal campaign and every-step restoration, seed 20261201
+  ---
+  duration_ms: 77.919
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 393.7261

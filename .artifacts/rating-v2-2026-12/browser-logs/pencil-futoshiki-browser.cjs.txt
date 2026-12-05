@@ -1,0 +1,20 @@
+PASS file:// opens all static resources and localized first-play rules
+PASS fixed clue rejects mouse and keyboard editing
+PASS mouse pencil toggle, note entry and undo work
+PASS refresh resumes notes and undo history
+PASS duplicate entry yields visible error and failed check, then undo repairs it
+PASS a conflict-free wrong branch is detected by Check
+PASS hint fills one square and keyboard undo restores it
+PASS switching among sizes preserves per-page notes
+PASS restart cancellation preserves progress; confirmation resets it
+PASS actual keypad inputs win, persist through reload, undo, and advance
+PASS arrow keys move selected square and touch enters a number
+PASS all eight languages and nine viewports keep the 6×6 board and controls in view
+PASS language updates preserve the current puzzle and candidates
+PASS small-screen help and page picker keep Close reachable in all languages
+PASS book and final-page victory boundaries work with validated saved progress
+PASS help pauses the elapsed clock and closing it resumes play
+PASS corrupted storage restarts safely and remains playable
+PASS blocked storage still allows play and undo, with readable small-screen notices
+PASS HTTP static serving works and return-to-lobby keeps the selected language
+Browser checks: 19 passed, 0 failed

@@ -1,0 +1,15 @@
+✔ Chinese and German first-run/play layouts fit mobile portrait, short landscape, tablet and desktop (4713.136ms)
+✔ all language titles, modal labels and lobby links are localized (1612.0028ms)
+✔ actual touch, keyboard, pause, reload, restart and storage fallback work (824.5116ms)
+✔ real browser completes the entire campaign by replaying legal controls and purchases (4136.8962ms)
+✔ a genuinely exhausted expedition shows rescue and returns safely on small screens (605.9519ms)
+Screenshots: C:\Users\86137\AppData\Local\Temp\boopland-deep-dig-browser
+✔ static HTTP serves the same game without missing files or console errors (163.3849ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12156.9763

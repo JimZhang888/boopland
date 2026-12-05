@@ -1,0 +1,26 @@
+✔ file:// 320×568 zh-CN: tutorial, map, aim, shot, pause and battle UI (3046.7134ms)
+✔ file:// 320×568 de: tutorial, map, aim, shot, pause and battle UI (7004.5343ms)
+✔ file:// 568×320 zh-CN: tutorial, map, aim, shot, pause and battle UI (2541.7142ms)
+✔ file:// 568×320 de: tutorial, map, aim, shot, pause and battle UI (2801.6622ms)
+✔ file:// 1280×720 zh-CN: tutorial, map, aim, shot, pause and battle UI (7093.9717ms)
+✔ file:// 1280×720 de: tutorial, map, aim, shot, pause and battle UI (6395.0008ms)
+✔ file:// 768×1024 zh-CN: tutorial, map, aim, shot, pause and battle UI (5464.4545ms)
+✔ file:// 768×1024 de: tutorial, map, aim, shot, pause and battle UI (3883.089ms)
+✔ file:// 1024×768 zh-CN: tutorial, map, aim, shot, pause and battle UI (5939.506ms)
+✔ file:// 1024×768 de: tutorial, map, aim, shot, pause and battle UI (3533.9267ms)
+✔ all eight dictionaries cover every key, titles, tutorial and item descriptions (296.1701ms)
+✔ mid-flight reload, invalid save recovery, inventory, restart and language preserve state (6426.3156ms)
+✔ storage denied still starts, runs and reports non-persistence (218.6541ms)
+✔ shop, camp, ruins, rewards and upgrade dialog are reachable on small screens (5585.6896ms)
+✔ victory and defeat screens from genuinely played runs fit all required viewports (3006.5822ms)
+✔ item details preview, cancel and take bind to real purchases and rewards (533.5393ms)
+✔ keyboard firing and orientation changes keep live state and accessible controls (385.9105ms)
+✔ HTTP static serving, cover, and returning to lobby keep language (325.2503ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64600.6041

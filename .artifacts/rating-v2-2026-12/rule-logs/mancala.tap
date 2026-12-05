@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: 48 seeds, six playable pits, either first player, independent new games
+ok 1 - 48 seeds, six playable pits, either first player, independent new games
+  ---
+  duration_ms: 1.2243
+  type: 'test'
+  ...
+# Subtest: opening move has known distribution and does not mutate the input
+ok 2 - opening move has known distribution and does not mutate the input
+  ---
+  duration_ms: 0.2542
+  type: 'test'
+  ...
+# Subtest: multiple laps skip opponent store for both players
+ok 3 - multiple laps skip opponent store for both players
+  ---
+  duration_ms: 0.2996
+  type: 'test'
+  ...
+# Subtest: last seed in own store keeps the turn for each player
+ok 4 - last seed in own store keeps the turn for each player
+  ---
+  duration_ms: 0.1057
+  type: 'test'
+  ...
+# Subtest: capture takes the last seed and the physically opposite pit for both sides
+ok 5 - capture takes the last seed and the physically opposite pit for both sides
+  ---
+  duration_ms: 0.1433
+  type: 'test'
+  ...
+# Subtest: empty opposite pit and occupied landing pit do not capture
+ok 6 - empty opposite pit and occupied landing pit do not capture
+  ---
+  duration_ms: 0.1077
+  type: 'test'
+  ...
+# Subtest: a formerly emptied source can capture after a complete lap
+ok 7 - a formerly emptied source can capture after a complete lap
+  ---
+  duration_ms: 0.1141
+  type: 'test'
+  ...
+# Subtest: ending on own store sweeps remaining seeds instead of granting an extra move
+ok 8 - ending on own store sweeps remaining seeds instead of granting an extra move
+  ---
+  duration_ms: 0.0958
+  type: 'test'
+  ...
+# Subtest: capture can empty the opponent side and sweep the mover side
+ok 9 - capture can empty the opponent side and sweep the mover side
+  ---
+  duration_ms: 0.0935
+  type: 'test'
+  ...
+# Subtest: victory, loss and exact draw depend on final stores
+ok 10 - victory, loss and exact draw depend on final stores
+  ---
+  duration_ms: 0.1664
+  type: 'test'
+  ...
+# Subtest: illegal moves, terminal moves and malformed game state are rejected
+ok 11 - illegal moves, terminal moves and malformed game state are rejected
+  ---
+  duration_ms: 0.2309
+  type: 'test'
+  ...
+# Subtest: 160 reproducible full games agree with independent bulk-distribution oracle
+ok 12 - 160 reproducible full games agree with independent bulk-distribution oracle
+  ---
+  duration_ms: 22.7897
+  type: 'test'
+  ...
+# Subtest: 1000 independently constructed positions also match the oracle
+ok 13 - 1000 independently constructed positions also match the oracle
+  ---
+  duration_ms: 7.9765
+  type: 'test'
+  ...
+# Subtest: all AI levels select legal moves without mutation, including late positions
+ok 14 - all AI levels select legal moves without mutation, including late positions
+  ---
+  duration_ms: 225.061
+  type: 'test'
+  ...
+# Subtest: strong AI takes a forced winning capture and is deterministic
+ok 15 - strong AI takes a forced winning capture and is deterministic
+  ---
+  duration_ms: 0.641
+  type: 'test'
+  ...
+# Subtest: undo removes all following computer turns and preserves earlier human choice
+ok 16 - undo removes all following computer turns and preserves earlier human choice
+  ---
+  duration_ms: 0.2984
+  type: 'test'
+  ...
+# Subtest: three rounds always play, alternate first player, and score win/loss/draw
+ok 17 - three rounds always play, alternate first player, and score win/loss/draw
+  ---
+  duration_ms: 0.2281
+  type: 'test'
+  ...
+# Subtest: restart preserves earlier points, clears undo; next round cannot undo backwards
+ok 18 - restart preserves earlier points, clears undo; next round cannot undo backwards
+  ---
+  duration_ms: 0.1997
+  type: 'test'
+  ...
+# Subtest: save/restore preserves pending AI, human repeat turn, undo, results and rematch
+ok 19 - save/restore preserves pending AI, human repeat turn, undo, results and rematch
+  ---
+  duration_ms: 0.5191
+  type: 'test'
+  ...
+# Subtest: invalid JSON, damaged saves, impossible results, and corrupt undo are rejected
+ok 20 - invalid JSON, damaged saves, impossible results, and corrupt undo are rejected
+  ---
+  duration_ms: 0.2413
+  type: 'test'
+  ...
+# Subtest: all eight locales have complete keys, matching variables and no empty strings
+ok 21 - all eight locales have complete keys, matching variables and no empty strings
+  ---
+  duration_ms: 2.126
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 326.0821

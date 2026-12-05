@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: four equal tiles merge into two pairs, not one chained tile
+ok 1 - four equal tiles merge into two pairs, not one chained tile
+  ---
+  duration_ms: 1.0199
+  type: 'test'
+  ...
+# Subtest: merge order follows the chosen edge for three equal tiles
+ok 2 - merge order follows the chosen edge for three equal tiles
+  ---
+  duration_ms: 0.1337
+  type: 'test'
+  ...
+# Subtest: newly created tiles cannot merge again in the same turn
+ok 3 - newly created tiles cannot merge again in the same turn
+  ---
+  duration_ms: 0.0906
+  type: 'test'
+  ...
+# Subtest: gaps close before merging and independent pairs award their values
+ok 4 - gaps close before merging and independent pairs award their values
+  ---
+  duration_ms: 0.0998
+  type: 'test'
+  ...
+# Subtest: vertical movement uses columns and the correct edge
+ok 5 - vertical movement uses columns and the correct edge
+  ---
+  duration_ms: 0.1083
+  type: 'test'
+  ...
+# Subtest: all 256 small rows agree with an independent cell-motion model
+ok 6 - all 256 small rows agree with an independent cell-motion model
+  ---
+  duration_ms: 3.2204
+  type: 'test'
+  ...
+# Subtest: 20,000 seeded directional boards agree with the independent model
+ok 7 - 20,000 seeded directional boards agree with the independent model
+  ---
+  duration_ms: 57.6856
+  type: 'test'
+  ...
+# Subtest: new games contain two tiles and are reproducible for a seed
+ok 8 - new games contain two tiles and are reproducible for a seed
+  ---
+  duration_ms: 0.4409
+  type: 'test'
+  ...
+# Subtest: invalid moves neither spawn nor advance RNG, score, count or history
+ok 9 - invalid moves neither spawn nor advance RNG, score, count or history
+  ---
+  duration_ms: 0.4239
+  type: 'test'
+  ...
+# Subtest: a valid move adds exactly one 2 or 4 to the shifted board
+ok 10 - a valid move adds exactly one 2 or 4 to the shifted board
+  ---
+  duration_ms: 0.213
+  type: 'test'
+  ...
+# Subtest: 10,000 seeds spawn only into empty cells, visit all holes and approximate 90/10
+ok 11 - 10,000 seeds spawn only into empty cells, visit all holes and approximate 90/10
+  ---
+  duration_ms: 4.4251
+  type: 'test'
+  ...
+# Subtest: full-board spawning is a no-op, including RNG
+ok 12 - full-board spawning is a no-op, including RNG
+  ---
+  duration_ms: 0.0934
+  type: 'test'
+  ...
+# Subtest: public transitions do not mutate even deeply frozen input
+ok 13 - public transitions do not mutate even deeply frozen input
+  ---
+  duration_ms: 0.2189
+  type: 'test'
+  ...
+# Subtest: loss detection checks both axes without wrapping row edges
+ok 14 - loss detection checks both axes without wrapping row edges
+  ---
+  duration_ms: 0.0884
+  type: 'test'
+  ...
+# Subtest: a 2048 win pauses moves and continuing retains score, board and history
+ok 15 - a 2048 win pauses moves and continuing retains score, board and history
+  ---
+  duration_ms: 0.1223
+  type: 'test'
+  ...
+# Subtest: 4096 and 8192 each win, then free play remains available
+ok 16 - 4096 and 8192 each win, then free play remains available
+  ---
+  duration_ms: 0.1557
+  type: 'test'
+  ...
+# Subtest: a victory on a blocked board is shown before the final loss
+ok 17 - a victory on a blocked board is shown before the final loss
+  ---
+  duration_ms: 0.0638
+  type: 'test'
+  ...
+# Subtest: undo restores the previous board, score, move count and RNG exactly once
+ok 18 - undo restores the previous board, score, move count and RNG exactly once
+  ---
+  duration_ms: 0.0932
+  type: 'test'
+  ...
+# Subtest: invalid moves preserve available undo and a new valid move unlocks it
+ok 19 - invalid moves preserve available undo and a new valid move unlocks it
+  ---
+  duration_ms: 0.0948
+  type: 'test'
+  ...
+# Subtest: undo can leave a victory, including after continuing it
+ok 20 - undo can leave a victory, including after continuing it
+  ---
+  duration_ms: 0.0713
+  type: 'test'
+  ...
+# Subtest: restart resets score, milestones and undo; persisted best survives
+ok 21 - restart resets score, milestones and undo; persisted best survives
+  ---
+  duration_ms: 0.1708
+  type: 'test'
+  ...
+# Subtest: save round trips preserve playable state and authentic one-level history
+ok 22 - save round trips preserve playable state and authentic one-level history
+  ---
+  duration_ms: 0.1295
+  type: 'test'
+  ...
+# Subtest: corrupted JSON, versions, board values and counters cannot create broken games
+ok 23 - corrupted JSON, versions, board values and counters cannot create broken games
+  ---
+  duration_ms: 0.2989
+  type: 'test'
+  ...
+# Subtest: bad best scores are repaired and corrupt undo is discarded independently
+ok 24 - bad best scores are repaired and corrupt undo is discarded independently
+  ---
+  duration_ms: 0.1336
+  type: 'test'
+  ...
+# Subtest: 64 deterministic full games verify transitions, reloads, undo and terminal states
+ok 25 - 64 deterministic full games verify transitions, reloads, undo and terminal states
+  ---
+  duration_ms: 155.8929
+  type: 'test'
+  ...
+# Subtest: all eight languages have complete matching keys and placeholders
+ok 26 - all eight languages have complete matching keys and placeholders
+  ---
+  duration_ms: 0.622
+  type: 'test'
+  ...
+# Subtest: HTML bindings and local assets resolve, with the shared scripts exactly once
+ok 27 - HTML bindings and local assets resolve, with the shared scripts exactly once
+  ---
+  duration_ms: 1.1113
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.7124

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: eating grows by one, scores ten, and never places food on the snake
+ok 1 - eating grows by one, scores ten, and never places food on the snake
+  ---
+  duration_ms: 0.7355
+  type: 'test'
+  ...
+# Subtest: queued turns prevent reversal, including two keys between ticks
+ok 2 - queued turns prevent reversal, including two keys between ticks
+  ---
+  duration_ms: 0.9566
+  type: 'test'
+  ...
+# Subtest: wall and self collisions end the round without adding invalid cells
+ok 3 - wall and self collisions end the round without adding invalid cells
+  ---
+  duration_ms: 0.2164
+  type: 'test'
+  ...
+# Subtest: moving into the departing tail is legal
+ok 4 - moving into the departing tail is legal
+  ---
+  duration_ms: 0.1453
+  type: 'test'
+  ...
+# Subtest: last free cell yields a win without an endless food search
+ok 5 - last free cell yields a win without an endless food search
+  ---
+  duration_ms: 0.1434
+  type: 'test'
+  ...
+# Subtest: pause freezes state and resume discards accumulated time and turns
+ok 6 - pause freezes state and resume discards accumulated time and turns
+  ---
+  duration_ms: 0.154
+  type: 'test'
+  ...
+# Subtest: each pace is fixed and a stalled frame moves at most one cell
+ok 7 - each pace is fixed and a stalled frame moves at most one cell
+  ---
+  duration_ms: 0.5126
+  type: 'test'
+  ...
+# Subtest: restart clears score, queued input and terminal states
+ok 8 - restart clears score, queued input and terminal states
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.2956

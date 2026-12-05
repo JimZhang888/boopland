@@ -1,0 +1,27 @@
+✔ layout and actual touch/mouse moves: zh-CN 320×568 (1152.2675ms)
+✔ layout and actual touch/mouse moves: zh-CN 568×320 (691.5011ms)
+✔ layout and actual touch/mouse moves: zh-CN 1280×720 (725.6205ms)
+✔ layout and actual touch/mouse moves: zh-CN 768×1024 (711.3745ms)
+✔ layout and actual touch/mouse moves: zh-CN 1024×768 (694.3813ms)
+✔ layout and actual touch/mouse moves: de 320×568 (687.4647ms)
+✔ layout and actual touch/mouse moves: de 568×320 (655.8417ms)
+✔ layout and actual touch/mouse moves: de 1280×720 (744.261ms)
+✔ layout and actual touch/mouse moves: de 768×1024 (699.3645ms)
+✔ layout and actual touch/mouse moves: de 1024×768 (720.0721ms)
+✔ all eight dictionaries, translated document titles, and language changes preserve progress (670.476ms)
+✔ saved grip, language, camp and supplies survive reload; corrupt saves safely recover (448.0543ms)
+✔ blocked local storage remains playable and explains the persistence limit (230.9899ms)
+✔ original bad-pack review saves fall back safely and can start a playable new journey (1138.4986ms)
+✔ every legitimate pack restores camp selection, rescue, reload and visible climbing (2316.2187ms)
+✔ actual visible controls complete all twenty pitches, camps, victory and restart (15610.3941ms)
+✔ real engine defeat and rope catch fixtures bind correctly to browser recovery UI (330.5841ms)
+✔ static HTTP in a subdirectory resolves scripts, styles, cover and language-preserving return link (252.841ms)
+Visual evidence: C:\Users\86137\AppData\Local\Temp\summit-journal-qa-UBi5GW
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28585.7393

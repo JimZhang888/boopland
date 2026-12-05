@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: standard opening, illegal click and edge boundaries
+ok 1 - standard opening, illegal click and edge boundaries
+  ---
+  duration_ms: 1.7122
+  type: 'test'
+  ...
+# Subtest: one move flips all eight rays, including two discs on each ray
+ok 2 - one move flips all eight rays, including two discs on each ray
+  ---
+  duration_ms: 0.1875
+  type: 'test'
+  ...
+# Subtest: when black must pass, white keeps the turn with exactly two options
+ok 3 - when black must pass, white keeps the turn with exactly two options
+  ---
+  duration_ms: 0.147
+  type: 'test'
+  ...
+# Subtest: when white must pass, black can immediately place the final disc
+ok 4 - when white must pass, black can immediately place the final disc
+  ---
+  duration_ms: 0.1387
+  type: 'test'
+  ...
+# Subtest: two blocked sides end the game with one empty square and both colours present
+ok 5 - two blocked sides end the game with one empty square and both colours present
+  ---
+  duration_ms: 0.1568
+  type: 'test'
+  ...
+# Subtest: beginner samples legal moves; advanced claims the available corner
+ok 6 - beginner samples legal moves; advanced claims the available corner
+  ---
+  duration_ms: 2.7171
+  type: 'test'
+  ...
+# Subtest: advanced avoids H7 beside the unclaimed H8 corner despite the same capture
+ok 7 - advanced avoids H7 beside the unclaimed H8 corner despite the same capture
+  ---
+  duration_ms: 2.7655
+  type: 'test'
+  ...
+# Subtest: advanced limits the reply when D2 and F4 both flip one disc
+ok 8 - advanced limits the reply when D2 and F4 both flip one disc
+  ---
+  duration_ms: 0.9057
+  type: 'test'
+  ...
+# Subtest: twenty seeded complete games advance one empty square per move and terminate
+ok 9 - twenty seeded complete games advance one empty square per move and terminate
+  ---
+  duration_ms: 613.3918
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 671.5482

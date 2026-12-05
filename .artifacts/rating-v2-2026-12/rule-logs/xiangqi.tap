@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: initial position has 32 pieces, red first, and independently known 44 legal moves
+ok 1 - initial position has 32 pieces, red first, and independently known 44 legal moves
+  ---
+  duration_ms: 2.8435
+  type: 'test'
+  ...
+# Subtest: initial depth-two perft is 1920
+ok 2 - initial depth-two perft is 1920
+  ---
+  duration_ms: 13.1665
+  type: 'test'
+  ...
+# Subtest: rook respects board edge, friendly blockers and first enemy capture
+ok 3 - rook respects board edge, friendly blockers and first enemy capture
+  ---
+  duration_ms: 0.5569
+  type: 'test'
+  ...
+# Subtest: cannon cannot capture with zero screens or land on an empty square beyond a screen
+ok 4 - cannon cannot capture with zero screens or land on an empty square beyond a screen
+  ---
+  duration_ms: 0.1713
+  type: 'test'
+  ...
+# Subtest: cannon captures over exactly one screen, never two, including friendly screens
+ok 5 - cannon captures over exactly one screen, never two, including friendly screens
+  ---
+  duration_ms: 0.4236
+  type: 'test'
+  ...
+# Subtest: all eight horse jumps use the correct orthogonal leg
+ok 6 - all eight horse jumps use the correct orthogonal leg
+  ---
+  duration_ms: 0.1322
+  type: 'test'
+  ...
+# Subtest: elephant eye blocks both colours and neither colour may cross river
+ok 7 - elephant eye blocks both colours and neither colour may cross river
+  ---
+  duration_ms: 0.119
+  type: 'test'
+  ...
+# Subtest: advisors stay diagonal inside their own palace
+ok 8 - advisors stay diagonal inside their own palace
+  ---
+  duration_ms: 0.4969
+  type: 'test'
+  ...
+# Subtest: general takes one orthogonal palace step, never diagonal
+ok 9 - general takes one orthogonal palace step, never diagonal
+  ---
+  duration_ms: 0.1596
+  type: 'test'
+  ...
+# Subtest: soldiers move forward, gain sideways only after crossing and never move backward
+ok 10 - soldiers move forward, gain sideways only after crossing and never move backward
+  ---
+  duration_ms: 0.2253
+  type: 'test'
+  ...
+# Subtest: soldier at the last rank can still move sideways, and cannot wrap the edge
+ok 11 - soldier at the last rank can still move sideways, and cannot wrap the edge
+  ---
+  duration_ms: 0.0744
+  type: 'test'
+  ...
+# Subtest: generals facing attack each other; removing their only blocker is illegal
+ok 12 - generals facing attack each other; removing their only blocker is illegal
+  ---
+  duration_ms: 0.1331
+  type: 'test'
+  ...
+# Subtest: a pinned piece cannot expose its own general to a rook
+ok 13 - a pinned piece cannot expose its own general to a rook
+  ---
+  duration_ms: 0.1781
+  type: 'test'
+  ...
+# Subtest: moving a cannon screen away is legal, adding a screen against own general is not
+ok 14 - moving a cannon screen away is legal, adding a screen against own general is not
+  ---
+  duration_ms: 0.1922
+  type: 'test'
+  ...
+# Subtest: check must be answered; unrelated moves are rejected without mutating state
+ok 15 - check must be answered; unrelated moves are rejected without mutating state
+  ---
+  duration_ms: 0.6164
+  type: 'test'
+  ...
+# Subtest: rook, cannon and pawn lessons each have a real one-move mate
+ok 16 - rook, cannon and pawn lessons each have a real one-move mate
+  ---
+  duration_ms: 0.3764
+  type: 'test'
+  ...
+# Subtest: stalemate is a loss for the side without moves, not a draw
+ok 17 - stalemate is a loss for the side without moves, not a draw
+  ---
+  duration_ms: 0.0606
+  type: 'test'
+  ...
+# Subtest: black can win by mate; a finished position accepts no further move
+ok 18 - black can win by mate; a finished position accepts no further move
+  ---
+  duration_ms: 0.2274
+  type: 'test'
+  ...
+# Subtest: threefold non-checking repetition is a draw
+ok 19 - threefold non-checking repetition is a draw
+  ---
+  duration_ms: 1.413
+  type: 'test'
+  ...
+# Subtest: one-sided perpetual check loses at the third repeated position
+ok 20 - one-sided perpetual check loses at the third repeated position
+  ---
+  duration_ms: 0.225
+  type: 'test'
+  ...
+# Subtest: 120 quiet plies draw; capture and pawn move reset quiet counter
+ok 21 - 120 quiet plies draw; capture and pawn move reset quiet counter
+  ---
+  duration_ms: 0.4233
+  type: 'test'
+  ...
+# Subtest: geometric oracle checks all 90 origins, both colours and every piece type with seeded blockers
+ok 22 - geometric oracle checks all 90 origins, both colours and every piece type with seeded blockers
+  ---
+  duration_ms: 11.9477
+  type: 'test'
+  ...
+# Subtest: seeded random play matches an independent self-check oracle and preserves invariants
+ok 23 - seeded random play matches an independent self-check oracle and preserves invariants
+  ---
+  duration_ms: 103.2217
+  type: 'test'
+  ...
+# Subtest: easy AI returns only legal moves, deterministic for a fixed seed, and finds mate
+ok 24 - easy AI returns only legal moves, deterministic for a fixed seed, and finds mate
+  ---
+  duration_ms: 16.2674
+  type: 'test'
+  ...
+# Subtest: strong AI returns only legal moves, deterministic for a fixed seed, and finds mate
+ok 25 - strong AI returns only legal moves, deterministic for a fixed seed, and finds mate
+  ---
+  duration_ms: 694.3316
+  type: 'test'
+  ...
+# Subtest: save restoration replays every move, including whose turn and repetition history
+ok 26 - save restoration replays every move, including whose turn and repetition history
+  ---
+  duration_ms: 0.7668
+  type: 'test'
+  ...
+# Subtest: corrupt, unsupported, impossible and oversized saves are rejected
+ok 27 - corrupt, unsupported, impossible and oversized saves are rejected
+  ---
+  duration_ms: 0.3859
+  type: 'test'
+  ...
+# Subtest: unavailable storage never prevents play
+ok 28 - unavailable storage never prevents play
+  ---
+  duration_ms: 0.1936
+  type: 'test'
+  ...
+# Subtest: undo before and after AI reply returns to the previous human turn
+ok 29 - undo before and after AI reply returns to the previous human turn
+  ---
+  duration_ms: 0.3038
+  type: 'test'
+  ...
+# Subtest: undo and restart work after victory, and reject replay beyond game over
+ok 30 - undo and restart work after victory, and reject replay beyond game over
+  ---
+  duration_ms: 0.2025
+  type: 'test'
+  ...
+# Subtest: three-game match progression, scoring, final boundary and restart preserve completed rounds
+ok 31 - three-game match progression, scoring, final boundary and restart preserve completed rounds
+  ---
+  duration_ms: 0.2617
+  type: 'test'
+  ...
+# Subtest: full standard-start win game replays, finishes correctly, and can be undone
+ok 32 - full standard-start win game replays, finishes correctly, and can be undone
+  ---
+  duration_ms: 12.5804
+  type: 'test'
+  ...
+# Subtest: full standard-start loss game replays, finishes correctly, and can be undone
+ok 33 - full standard-start loss game replays, finishes correctly, and can be undone
+  ---
+  duration_ms: 3.8927
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for zh-CN
+ok 34 - all 88 strings and interpolation fields are translated for zh-CN
+  ---
+  duration_ms: 1.5235
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for en
+ok 35 - all 88 strings and interpolation fields are translated for en
+  ---
+  duration_ms: 0.1766
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for ja
+ok 36 - all 88 strings and interpolation fields are translated for ja
+  ---
+  duration_ms: 0.1563
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for ko
+ok 37 - all 88 strings and interpolation fields are translated for ko
+  ---
+  duration_ms: 0.1726
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for fr
+ok 38 - all 88 strings and interpolation fields are translated for fr
+  ---
+  duration_ms: 0.1645
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for de
+ok 39 - all 88 strings and interpolation fields are translated for de
+  ---
+  duration_ms: 0.2344
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for es
+ok 40 - all 88 strings and interpolation fields are translated for es
+  ---
+  duration_ms: 0.5241
+  type: 'test'
+  ...
+# Subtest: all 88 strings and interpolation fields are translated for pt-BR
+ok 41 - all 88 strings and interpolation fields are translated for pt-BR
+  ---
+  duration_ms: 0.1279
+  type: 'test'
+  ...
+# Subtest: static entry loads its local assets, shared i18n and analytics exactly once
+ok 42 - static entry loads its local assets, shared i18n and analytics exactly once
+  ---
+  duration_ms: 0.8221
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 971.7117

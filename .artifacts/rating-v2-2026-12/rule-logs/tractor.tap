@@ -1,0 +1,59 @@
+TAP version 13
+# Simulated 3773 tricks and 92 tractor leads.
+# Subtest: two decks contain 108 distinct cards and 200 points; deal leaves eight
+ok 1 - two decks contain 108 distinct cards and 200 points; deal leaves eight
+  ---
+  duration_ms: 1.7036
+  type: 'test'
+  ...
+# Subtest: trump hierarchy, skipped levels, equal vice levels and no-trump tractors
+ok 2 - trump hierarchy, skipped levels, equal vice levels and no-trump tractors
+  ---
+  duration_ms: 0.3069
+  type: 'test'
+  ...
+# Subtest: following enforces card ownership, count, suit, pairs and partial tractors
+ok 3 - following enforces card ownership, count, suit, pairs and partial tractors
+  ---
+  duration_ms: 0.4083
+  type: 'test'
+  ...
+# Subtest: a matching trump structure can ruff, mixed cards cannot, ties keep first
+ok 4 - a matching trump structure can ruff, mixed cards cannot, ties keep first
+  ---
+  duration_ms: 0.2247
+  type: 'test'
+  ...
+# Subtest: auction validates held cards and strength, first winner deals, fallback is deterministic
+ok 5 - auction validates held cards and strength, first winner deals, fallback is deterministic
+  ---
+  duration_ms: 7.0284
+  type: 'test'
+  ...
+# Subtest: score boundaries, next dealer, ace completion and bottom multipliers
+ok 6 - score boundaries, next dealer, ace completion and bottom multipliers
+  ---
+  duration_ms: 0.5991
+  type: 'test'
+  ...
+# Subtest: computer view hides other hands and kitty; rejected actions leave state intact
+ok 7 - computer view hides other hands and kitty; rejected actions leave state intact
+  ---
+  duration_ms: 0.2671
+  type: 'test'
+  ...
+# Subtest: 200 seeded full rounds preserve all cards, follow legally, score correctly and resume
+ok 8 - 200 seeded full rounds preserve all cards, follow legally, score correctly and resume
+  ---
+  duration_ms: 621.3061
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 685.2608

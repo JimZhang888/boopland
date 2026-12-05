@@ -1,0 +1,187 @@
+{
+  "browser": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "checks": [
+    "direct file launch, real mouse move, legal AI reply and undo",
+    "keyboard selection and reload continue preserve the exact game",
+    "AI timer is canceled by undo, help and confirmed restart",
+    "all languages translate title, controls, live text, accessibility and return link",
+    "eight languages fit nine common portrait and landscape viewports",
+    "touch move, hint and language-preserving menu help work on a phone",
+    "unfinished capture resumes, locks the same piece, and can be undone",
+    "win, loss, draw, result undo, next page and final score are playable",
+    "translated results and scrollable dialogs fit short and small screens",
+    "corrupt and unavailable storage still allow a full human and AI turn",
+    "subdirectory HTTP serving preserves local resources and lobby language",
+    "no JavaScript errors or missing game resources"
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "states": [
+        "playing"
+      ],
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja",
+        "ko",
+        "fr",
+        "de",
+        "es",
+        "pt-BR"
+      ]
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "pageErrors": [],
+  "resourceErrors": [],
+  "version": "Chrome/158.0.8127.37",
+  "httpVerified": true,
+  "finished": "2026-12-05T04:03:10.248Z"
+}

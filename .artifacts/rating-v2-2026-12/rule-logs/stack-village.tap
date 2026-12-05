@@ -1,0 +1,340 @@
+TAP version 13
+# Subtest: save boundary regression: original reviewer fixture stack-village-4.json
+ok 1 - save boundary regression: original reviewer fixture stack-village-4.json
+  ---
+  duration_ms: 2.8822
+  type: 'test'
+  ...
+# Subtest: save boundary regression: original reviewer fixture stack-village-5.json
+ok 2 - save boundary regression: original reviewer fixture stack-village-5.json
+  ---
+  duration_ms: 1.0214
+  type: 'test'
+  ...
+# Subtest: save card type identifiers require primitive strings and own type keys for all 45 cards
+ok 3 - save card type identifiers require primitive strings and own type keys for all 45 cards
+  ---
+  duration_ms: 16.5137
+  type: 'test'
+  ...
+# Subtest: save job identifiers require primitive strings and own recipe keys, including combat
+ok 4 - save job identifiers require primitive strings and own recipe keys, including combat
+  ---
+  duration_ms: 13.8404
+  type: 'test'
+  ...
+# Subtest: saved log keys and card/recipe references reject coerced or inherited identifiers
+ok 5 - saved log keys and card/recipe references reject coerced or inherited identifiers
+  ---
+  duration_ms: 1.7315
+  type: 'test'
+  ...
+# Subtest: saved state enums remain string IDs rather than coercible values
+ok 6 - saved state enums remain string IDs rather than coercible values
+  ---
+  duration_ms: 1.0765
+  type: 'test'
+  ...
+# Subtest: card counters and rewards require object maps with own card keys
+ok 7 - card counters and rewards require object maps with own card keys
+  ---
+  duration_ms: 2.4481
+  type: 'test'
+  ...
+# Subtest: card and stack instance IDs keep their existing integer format
+ok 8 - card and stack instance IDs keep their existing integer format
+  ---
+  duration_ms: 1.4953
+  type: 'test'
+  ...
+# Subtest: all 33 valid in-progress recipes round-trip without changing inputs, timing or outputs
+ok 9 - all 33 valid in-progress recipes round-trip without changing inputs, timing or outputs
+  ---
+  duration_ms: 4.0514
+  type: 'test'
+  ...
+# Subtest: content: 45 original cards, 33 recipes, every reference is valid
+ok 10 - content: 45 original cards, 33 recipes, every reference is valid
+  ---
+  duration_ms: 0.3059
+  type: 'test'
+  ...
+# Subtest: recipe conservation: forage
+ok 11 - recipe conservation: forage
+  ---
+  duration_ms: 0.3525
+  type: 'test'
+  ...
+# Subtest: recipe conservation: logging
+ok 12 - recipe conservation: logging
+  ---
+  duration_ms: 0.1763
+  type: 'test'
+  ...
+# Subtest: recipe conservation: quarrying
+ok 13 - recipe conservation: quarrying
+  ---
+  duration_ms: 0.1558
+  type: 'test'
+  ...
+# Subtest: recipe conservation: fishing
+ok 14 - recipe conservation: fishing
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+# Subtest: recipe conservation: explore
+ok 15 - recipe conservation: explore
+  ---
+  duration_ms: 0.1291
+  type: 'test'
+  ...
+# Subtest: recipe conservation: mining
+ok 16 - recipe conservation: mining
+  ---
+  duration_ms: 0.1217
+  type: 'test'
+  ...
+# Subtest: recipe conservation: expedition
+ok 17 - recipe conservation: expedition
+  ---
+  duration_ms: 0.1138
+  type: 'test'
+  ...
+# Subtest: recipe conservation: workbench
+ok 18 - recipe conservation: workbench
+  ---
+  duration_ms: 0.1295
+  type: 'test'
+  ...
+# Subtest: recipe conservation: planks
+ok 19 - recipe conservation: planks
+  ---
+  duration_ms: 0.1283
+  type: 'test'
+  ...
+# Subtest: recipe conservation: rope
+ok 20 - recipe conservation: rope
+  ---
+  duration_ms: 0.2685
+  type: 'test'
+  ...
+# Subtest: recipe conservation: garden
+ok 21 - recipe conservation: garden
+  ---
+  duration_ms: 0.1414
+  type: 'test'
+  ...
+# Subtest: recipe conservation: grow
+ok 22 - recipe conservation: grow
+  ---
+  duration_ms: 0.1218
+  type: 'test'
+  ...
+# Subtest: recipe conservation: mill
+ok 23 - recipe conservation: mill
+  ---
+  duration_ms: 0.1352
+  type: 'test'
+  ...
+# Subtest: recipe conservation: flour
+ok 24 - recipe conservation: flour
+  ---
+  duration_ms: 0.1259
+  type: 'test'
+  ...
+# Subtest: recipe conservation: oven
+ok 25 - recipe conservation: oven
+  ---
+  duration_ms: 0.1423
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bread
+ok 26 - recipe conservation: bread
+  ---
+  duration_ms: 0.1535
+  type: 'test'
+  ...
+# Subtest: recipe conservation: stew
+ok 27 - recipe conservation: stew
+  ---
+  duration_ms: 0.1369
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bricks
+ok 28 - recipe conservation: bricks
+  ---
+  duration_ms: 0.149
+  type: 'test'
+  ...
+# Subtest: recipe conservation: charcoal
+ok 29 - recipe conservation: charcoal
+  ---
+  duration_ms: 0.1423
+  type: 'test'
+  ...
+# Subtest: recipe conservation: smelter
+ok 30 - recipe conservation: smelter
+  ---
+  duration_ms: 0.3043
+  type: 'test'
+  ...
+# Subtest: recipe conservation: iron
+ok 31 - recipe conservation: iron
+  ---
+  duration_ms: 0.1707
+  type: 'test'
+  ...
+# Subtest: recipe conservation: hut
+ok 32 - recipe conservation: hut
+  ---
+  duration_ms: 0.1346
+  type: 'test'
+  ...
+# Subtest: recipe conservation: recruit
+ok 33 - recipe conservation: recruit
+  ---
+  duration_ms: 0.1476
+  type: 'test'
+  ...
+# Subtest: recipe conservation: spear
+ok 34 - recipe conservation: spear
+  ---
+  duration_ms: 0.1404
+  type: 'test'
+  ...
+# Subtest: recipe conservation: train
+ok 35 - recipe conservation: train
+  ---
+  duration_ms: 0.1257
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bow
+ok 36 - recipe conservation: bow
+  ---
+  duration_ms: 0.1365
+  type: 'test'
+  ...
+# Subtest: recipe conservation: ranger
+ok 37 - recipe conservation: ranger
+  ---
+  duration_ms: 0.1086
+  type: 'test'
+  ...
+# Subtest: recipe conservation: palisade
+ok 38 - recipe conservation: palisade
+  ---
+  duration_ms: 0.1415
+  type: 'test'
+  ...
+# Subtest: recipe conservation: tower
+ok 39 - recipe conservation: tower
+  ---
+  duration_ms: 0.1383
+  type: 'test'
+  ...
+# Subtest: recipe conservation: bandages
+ok 40 - recipe conservation: bandages
+  ---
+  duration_ms: 0.1272
+  type: 'test'
+  ...
+# Subtest: recipe conservation: heal
+ok 41 - recipe conservation: heal
+  ---
+  duration_ms: 0.2516
+  type: 'test'
+  ...
+# Subtest: recipe conservation: lens
+ok 42 - recipe conservation: lens
+  ---
+  duration_ms: 0.1666
+  type: 'test'
+  ...
+# Subtest: recipe conservation: beacon
+ok 43 - recipe conservation: beacon
+  ---
+  duration_ms: 0.1814
+  type: 'test'
+  ...
+# Subtest: one card cannot occupy two stacks; busy input cannot be reused or fed
+ok 44 - one card cannot occupy two stacks; busy input cannot be reused or fed
+  ---
+  duration_ms: 0.1938
+  type: 'test'
+  ...
+# Subtest: illegal combinations and missing IDs leave the state unchanged
+ok 45 - illegal combinations and missing IDs leave the state unchanged
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: pause, speed, cancellation and repeat preserve the production clock
+ok 46 - pause, speed, cancellation and repeat preserve the production clock
+  ---
+  duration_ms: 0.2053
+  type: 'test'
+  ...
+# Subtest: food accounting: full food is consumed once; cold nights, starvation and healing
+ok 47 - food accounting: full food is consumed once; cold nights, starvation and healing
+  ---
+  duration_ms: 0.4176
+  type: 'test'
+  ...
+# Subtest: combat: reinforcement, simultaneous damage, loot, protection and defeat
+ok 48 - combat: reinforcement, simultaneous damage, loot, protection and defeat
+  ---
+  duration_ms: 0.4476
+  type: 'test'
+  ...
+# Subtest: population cap, exploration milestone, heal and seeded expedition outcomes
+ok 49 - population cap, exploration milestone, heal and seeded expedition outcomes
+  ---
+  duration_ms: 0.4978
+  type: 'test'
+  ...
+# Subtest: save resumes a reserved job deterministically; damaged and inconsistent saves fall back safely
+ok 50 - save resumes a reserved job deterministically; damaged and inconsistent saves fall back safely
+  ---
+  duration_ms: 0.7994
+  type: 'test'
+  ...
+# Subtest: full legal 12-day campaign solver survives multiple seeds, then enters free play
+ok 51 - full legal 12-day campaign solver survives multiple seeds, then enters free play
+  ---
+  duration_ms: 178.2873
+  type: 'test'
+  ...
+# Subtest: day 12 failure conditions are explicit; terminal state blocks mutations
+ok 52 - day 12 failure conditions are explicit; terminal state blocks mutations
+  ---
+  duration_ms: 0.2452
+  type: 'test'
+  ...
+# Subtest: starvation releases a dead combatant without leaving an invalid reserved job
+ok 53 - starvation releases a dead combatant without leaving an invalid reserved job
+  ---
+  duration_ms: 0.1064
+  type: 'test'
+  ...
+# Subtest: fractional ticks cannot shorten or lose time from repeated jobs
+ok 54 - fractional ticks cannot shorten or lose time from repeated jobs
+  ---
+  duration_ms: 0.2709
+  type: 'test'
+  ...
+# Subtest: all eight locales have complete, non-placeholder dictionaries and catalog metadata
+ok 55 - all eight locales have complete, non-placeholder dictionaries and catalog metadata
+  ---
+  duration_ms: 3.5791
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 292.2206

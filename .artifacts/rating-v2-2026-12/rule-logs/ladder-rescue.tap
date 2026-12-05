@@ -1,0 +1,382 @@
+TAP version 13
+# Subtest: gravity is compulsory and does not permit air steering
+ok 1 - gravity is compulsory and does not permit air steering
+  ---
+  duration_ms: 1.8351
+  type: 'test'
+  ...
+# Subtest: ladders support a stationary player and allow both directions
+ok 2 - ladders support a stationary player and allow both directions
+  ---
+  duration_ms: 0.1893
+  type: 'test'
+  ...
+# Subtest: bars suspend horizontally; down releases into gravity
+ok 3 - bars suspend horizontally; down releases into gravity
+  ---
+  duration_ms: 0.1209
+  type: 'test'
+  ...
+# Subtest: digging is diagonal, requires support and cannot break bedrock or a ladder
+ok 4 - digging is diagonal, requires support and cannot break bedrock or a ladder
+  ---
+  duration_ms: 0.1892
+  type: 'test'
+  ...
+# Subtest: holes refill at the exact lifetime and restart resets every counter
+ok 5 - holes refill at the exact lifetime and restart resets every counter
+  ---
+  duration_ms: 0.2826
+  type: 'test'
+  ...
+# Subtest: a player can climb out of a hole, or be buried if they wait
+ok 6 - a player can climb out of a hole, or be buried if they wait
+  ---
+  duration_ms: 0.1126
+  type: 'test'
+  ...
+# Subtest: guard falls into a pit, is harmless when trapped, then escapes before refill
+ok 7 - guard falls into a pit, is harmless when trapped, then escapes before refill
+  ---
+  duration_ms: 0.3211
+  type: 'test'
+  ...
+# Subtest: a trapped guard supports the player crossing overhead
+ok 8 - a trapped guard supports the player crossing overhead
+  ---
+  duration_ms: 0.0863
+  type: 'test'
+  ...
+# Subtest: a buried guard respawns at its own home after a visible delay
+ok 9 - a buried guard respawns at its own home after a visible delay
+  ---
+  duration_ms: 0.0907
+  type: 'test'
+  ...
+# Subtest: each treasure counts once; the exit only wins after all treasure is collected
+ok 10 - each treasure counts once; the exit only wins after all treasure is collected
+  ---
+  duration_ms: 0.1807
+  type: 'test'
+  ...
+# Subtest: guard contact loses, retries reset gold and rescue retains it with a finite shield
+ok 11 - guard contact loses, retries reset gold and rescue retains it with a finite shield
+  ---
+  duration_ms: 0.1746
+  type: 'test'
+  ...
+# Subtest: snapshots resume exactly and reject corrupt coordinates, gold and counters
+ok 12 - snapshots resume exactly and reject corrupt coordinates, gold and counters
+  ---
+  duration_ms: 0.4884
+  type: 'test'
+  ...
+# Subtest: buried and won snapshots survive reload; rescue is only available after a loss
+ok 13 - buried and won snapshots survive reload; rescue is only available after a loss
+  ---
+  duration_ms: 0.1243
+  type: 'test'
+  ...
+# Subtest: guard contact wins precedence over an open exit; crossing into a guard cannot skip collision
+ok 14 - guard contact wins precedence over an open exit; crossing into a guard cannot skip collision
+  ---
+  duration_ms: 0.0711
+  type: 'test'
+  ...
+# Subtest: bottom-floor traps stay inside the board, can be escaped and serialize correctly
+ok 15 - bottom-floor traps stay inside the board, can be escaped and serialize correctly
+  ---
+  duration_ms: 0.1345
+  type: 'test'
+  ...
+# Subtest: the witness file covers all twenty levels exactly once
+ok 16 - the witness file covers all twenty levels exactly once
+  ---
+  duration_ms: 0.1027
+  type: 'test'
+  ...
+# Subtest: level 1: real guards enabled, witness wins without death or rescue
+ok 17 - level 1: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 3.9105
+  type: 'test'
+  ...
+# Subtest: level 2: real guards enabled, witness wins without death or rescue
+ok 18 - level 2: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 2.3439
+  type: 'test'
+  ...
+# Subtest: level 3: real guards enabled, witness wins without death or rescue
+ok 19 - level 3: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 3.0002
+  type: 'test'
+  ...
+# Subtest: level 4: real guards enabled, witness wins without death or rescue
+ok 20 - level 4: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 4.0819
+  type: 'test'
+  ...
+# Subtest: level 5: real guards enabled, witness wins without death or rescue
+ok 21 - level 5: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 5.4655
+  type: 'test'
+  ...
+# Subtest: level 6: real guards enabled, witness wins without death or rescue
+ok 22 - level 6: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 6.4314
+  type: 'test'
+  ...
+# Subtest: level 7: real guards enabled, witness wins without death or rescue
+ok 23 - level 7: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 4.0492
+  type: 'test'
+  ...
+# Subtest: level 8: real guards enabled, witness wins without death or rescue
+ok 24 - level 8: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 3.5431
+  type: 'test'
+  ...
+# Subtest: level 9: real guards enabled, witness wins without death or rescue
+ok 25 - level 9: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 3.2049
+  type: 'test'
+  ...
+# Subtest: level 10: real guards enabled, witness wins without death or rescue
+ok 26 - level 10: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 6.7112
+  type: 'test'
+  ...
+# Subtest: level 11: real guards enabled, witness wins without death or rescue
+ok 27 - level 11: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 4.5161
+  type: 'test'
+  ...
+# Subtest: level 12: real guards enabled, witness wins without death or rescue
+ok 28 - level 12: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 9.5064
+  type: 'test'
+  ...
+# Subtest: level 13: real guards enabled, witness wins without death or rescue
+ok 29 - level 13: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 6.727
+  type: 'test'
+  ...
+# Subtest: level 14: real guards enabled, witness wins without death or rescue
+ok 30 - level 14: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 5.5624
+  type: 'test'
+  ...
+# Subtest: level 15: real guards enabled, witness wins without death or rescue
+ok 31 - level 15: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 4.4715
+  type: 'test'
+  ...
+# Subtest: level 16: real guards enabled, witness wins without death or rescue
+ok 32 - level 16: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 12.8805
+  type: 'test'
+  ...
+# Subtest: level 17: real guards enabled, witness wins without death or rescue
+ok 33 - level 17: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 8.2447
+  type: 'test'
+  ...
+# Subtest: level 18: real guards enabled, witness wins without death or rescue
+ok 34 - level 18: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 10.0464
+  type: 'test'
+  ...
+# Subtest: level 19: real guards enabled, witness wins without death or rescue
+ok 35 - level 19: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 8.8429
+  type: 'test'
+  ...
+# Subtest: level 20: real guards enabled, witness wins without death or rescue
+ok 36 - level 20: real guards enabled, witness wins without death or rescue
+  ---
+  duration_ms: 6.5643
+  type: 'test'
+  ...
+# Subtest: level 1: every treasure and exit are mutually reachable; oracle trace wins
+ok 37 - level 1: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 4.4193
+  type: 'test'
+  ...
+# Subtest: level 2: every treasure and exit are mutually reachable; oracle trace wins
+ok 38 - level 2: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.9862
+  type: 'test'
+  ...
+# Subtest: level 3: every treasure and exit are mutually reachable; oracle trace wins
+ok 39 - level 3: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.3201
+  type: 'test'
+  ...
+# Subtest: level 4: every treasure and exit are mutually reachable; oracle trace wins
+ok 40 - level 4: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.3797
+  type: 'test'
+  ...
+# Subtest: level 5: every treasure and exit are mutually reachable; oracle trace wins
+ok 41 - level 5: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.2225
+  type: 'test'
+  ...
+# Subtest: level 6: every treasure and exit are mutually reachable; oracle trace wins
+ok 42 - level 6: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.5049
+  type: 'test'
+  ...
+# Subtest: level 7: every treasure and exit are mutually reachable; oracle trace wins
+ok 43 - level 7: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.9827
+  type: 'test'
+  ...
+# Subtest: level 8: every treasure and exit are mutually reachable; oracle trace wins
+ok 44 - level 8: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.0078
+  type: 'test'
+  ...
+# Subtest: level 9: every treasure and exit are mutually reachable; oracle trace wins
+ok 45 - level 9: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.9776
+  type: 'test'
+  ...
+# Subtest: level 10: every treasure and exit are mutually reachable; oracle trace wins
+ok 46 - level 10: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.9597
+  type: 'test'
+  ...
+# Subtest: level 11: every treasure and exit are mutually reachable; oracle trace wins
+ok 47 - level 11: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.1395
+  type: 'test'
+  ...
+# Subtest: level 12: every treasure and exit are mutually reachable; oracle trace wins
+ok 48 - level 12: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.8677
+  type: 'test'
+  ...
+# Subtest: level 13: every treasure and exit are mutually reachable; oracle trace wins
+ok 49 - level 13: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.8256
+  type: 'test'
+  ...
+# Subtest: level 14: every treasure and exit are mutually reachable; oracle trace wins
+ok 50 - level 14: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.0592
+  type: 'test'
+  ...
+# Subtest: level 15: every treasure and exit are mutually reachable; oracle trace wins
+ok 51 - level 15: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.8884
+  type: 'test'
+  ...
+# Subtest: level 16: every treasure and exit are mutually reachable; oracle trace wins
+ok 52 - level 16: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.9415
+  type: 'test'
+  ...
+# Subtest: level 17: every treasure and exit are mutually reachable; oracle trace wins
+ok 53 - level 17: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.8385
+  type: 'test'
+  ...
+# Subtest: level 18: every treasure and exit are mutually reachable; oracle trace wins
+ok 54 - level 18: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.1036
+  type: 'test'
+  ...
+# Subtest: level 19: every treasure and exit are mutually reachable; oracle trace wins
+ok 55 - level 19: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 1.8374
+  type: 'test'
+  ...
+# Subtest: level 20: every treasure and exit are mutually reachable; oracle trace wins
+ok 56 - level 20: every treasure and exit are mutually reachable; oracle trace wins
+  ---
+  duration_ms: 2.6915
+  type: 'test'
+  ...
+# Subtest: seeded random play is deterministic, preserves invariants, and never leaks old restart state
+ok 57 - seeded random play is deterministic, preserves invariants, and never leaks old restart state
+  ---
+  duration_ms: 870.4811
+  type: 'test'
+  ...
+# Subtest: blocked storage keeps a playable blank campaign and never throws
+ok 58 - blocked storage keeps a playable blank campaign and never throws
+  ---
+  duration_ms: 0.9914
+  type: 'test'
+  ...
+# Subtest: malformed progress and run recover independently without trusting corrupt data
+ok 59 - malformed progress and run recover independently without trusting corrupt data
+  ---
+  duration_ms: 0.3981
+  type: 'test'
+  ...
+# Subtest: saved game round-trips a live trap and continues deterministically
+ok 60 - saved game round-trips a live trap and continues deterministically
+  ---
+  duration_ms: 0.5808
+  type: 'test'
+  ...
+# Subtest: all eight languages have every static, dynamic and accessibility message
+ok 61 - all eight languages have every static, dynamic and accessibility message
+  ---
+  duration_ms: 1.1877
+  type: 'test'
+  ...
+# Subtest: a corrupt run cannot bypass campaign unlocks, while a completed run can resume
+ok 62 - a corrupt run cannot bypass campaign unlocks, while a completed run can resume
+  ---
+  duration_ms: 0.2765
+  type: 'test'
+  ...
+1..62
+# tests 62
+# suites 0
+# pass 62
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1160.8445

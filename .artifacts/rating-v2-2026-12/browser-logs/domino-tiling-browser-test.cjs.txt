@@ -1,0 +1,16 @@
+PASS file:// startup, title and language-preserving lobby link
+PASS mouse pairing, undo, hint and hint cost
+PASS boundary contradiction, check failure, refused hint and recovery
+PASS duplicate visual feedback and confirmed restart
+PASS mouse drag across neighboring cells
+PASS real browser touch taps and drag pair cells
+PASS keyboard focus, selection, arrows, undo and tool shortcuts
+PASS reload/resume, restored undo history and separate page saves
+PASS victory, three stars, undo from victory and next page
+PASS hardest board completion and final-page boundary
+PASS 8 languages × 9 viewports: no page overflow, visible controls, 44px tools and readable cells
+PASS small-screen dialogs scroll internally, reach their final button, and close with Escape
+PASS HTTP static serving and blocked localStorage still allow hints and play
+PASS corrupt save recovers to a playable fresh page
+PASS no JavaScript exceptions or failed game resources
+Browser checks: 15 passed, 0 failed

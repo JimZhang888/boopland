@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: proper crossings, touching endpoints and collinear overlaps stay tangled
+ok 1 - proper crossings, touching endpoints and collinear overlaps stay tangled
+  ---
+  duration_ms: 0.6105
+  type: 'test'
+  ...
+# Subtest: adjacent yarn may bend or straighten, but cannot fold back over itself
+ok 2 - adjacent yarn may bend or straighten, but cannot fold back over itself
+  ---
+  duration_ms: 0.1005
+  type: 'test'
+  ...
+# Subtest: collapsed and crowded nodes never count as solved
+ok 3 - collapsed and crowded nodes never count as solved
+  ---
+  duration_ms: 0.0814
+  type: 'test'
+  ...
+# Subtest: all twelve levels start tangled and have a valid, separated solution
+ok 4 - all twelve levels start tangled and have a valid, separated solution
+  ---
+  duration_ms: 1.2545
+  type: 'test'
+  ...
+# Subtest: success spread preserves nonintersecting geometry throughout its animation
+ok 5 - success spread preserves nonintersecting geometry throughout its animation
+  ---
+  duration_ms: 2.4039
+  type: 'test'
+  ...
+# Subtest: hints reach a real solution in at most one move per node
+ok 6 - hints reach a real solution in at most one move per node
+  ---
+  duration_ms: 19.3053
+  type: 'test'
+  ...
+# Subtest: storage validation rejects malformed, out-of-bounds and non-finite positions
+ok 7 - storage validation rejects malformed, out-of-bounds and non-finite positions
+  ---
+  duration_ms: 0.54
+  type: 'test'
+  ...
+# Subtest: hints also recover from 480 arbitrary player arrangements without stacking nodes
+ok 8 - hints also recover from 480 arbitrary player arrangements without stacking nodes
+  ---
+  duration_ms: 604.5956
+  type: 'test'
+  ...
+# Subtest: eight dictionaries cover static and dynamic copy with matching placeholders
+ok 9 - eight dictionaries cover static and dynamic copy with matching placeholders
+  ---
+  duration_ms: 3.0838
+  type: 'test'
+  ...
+# Subtest: lobby has exactly one entry with valid assets and all seven other locales
+ok 10 - lobby has exactly one entry with valid assets and all seven other locales
+  ---
+  duration_ms: 3.6981
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 696.9757

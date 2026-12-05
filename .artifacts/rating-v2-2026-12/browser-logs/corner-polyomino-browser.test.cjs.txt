@@ -1,0 +1,18 @@
+PASS file:// entry starts without build, network assets or script errors
+PASS real pointer selection, keyboard preview rejection, placement and legal AI reply
+PASS undo restores the whole human decision including the AI reply
+PASS immediate undo cancels the pending AI callback without a stale move
+PASS rotate, mirror and hint controls produce a playable preview
+PASS manual save and file reload preserve the exact position and lobby language
+PASS nine portrait/landscape/tablet/desktop viewports keep the board and controls in one screen
+PASS all eight live languages, titles, help dialogs and lobby links fit a small phone
+PASS live language changes preserve the in-progress board
+PASS touch input updates the preview and accessible row/column feedback
+PASS three whole rounds through real hint/place controls, AI turns, results and alternating starters
+PASS terminal review and undo reopen the last human turn
+PASS legal winning and losing saves show the right result and restart cleanly
+PASS terminal footer and result dialogs remain reachable in all languages on short portrait/landscape screens
+PASS corrupt storage falls back to a playable new match
+PASS blocked storage still permits play, AI response, manual save feedback and undo
+PASS no browser runtime errors
+Browser checks: 17 passed, 0 failed

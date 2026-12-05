@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: visibility: ascending, descending, blocked towers and empty sightline
+ok 1 - visibility: ascending, descending, blocked towers and empty sightline
+  ---
+  duration_ms: 0.7006
+  type: 'test'
+  ...
+# Subtest: all four edge directions use the documented indexing
+ok 2 - all four edge directions use the documented indexing
+  ---
+  duration_ms: 0.913
+  type: 'test'
+  ...
+# Subtest: reports all repeated cells, including both axes
+ok 3 - reports all repeated cells, including both axes
+  ---
+  duration_ms: 0.3728
+  type: 'test'
+  ...
+# Subtest: a wrong top clue rejects a complete Latin square
+ok 4 - a wrong top clue rejects a complete Latin square
+  ---
+  duration_ms: 0.1444
+  type: 'test'
+  ...
+# Subtest: a wrong right clue rejects a complete Latin square
+ok 5 - a wrong right clue rejects a complete Latin square
+  ---
+  duration_ms: 0.0988
+  type: 'test'
+  ...
+# Subtest: a wrong bottom clue rejects a complete Latin square
+ok 6 - a wrong bottom clue rejects a complete Latin square
+  ---
+  duration_ms: 0.1109
+  type: 'test'
+  ...
+# Subtest: a wrong left clue rejects a complete Latin square
+ok 7 - a wrong left clue rejects a complete Latin square
+  ---
+  duration_ms: 0.0776
+  type: 'test'
+  ...
+# Subtest: missing clues impose no condition and partial lines are not marked wrong
+ok 8 - missing clues impose no condition and partial lines are not marked wrong
+  ---
+  duration_ms: 0.1693
+  type: 'test'
+  ...
+# Subtest: fixed heights and invalid values cannot produce a completion
+ok 9 - fixed heights and invalid values cannot produce a completion
+  ---
+  duration_ms: 0.2718
+  type: 'test'
+  ...
+# Subtest: solver detects impossible and deliberately ambiguous puzzles
+ok 10 - solver detects impossible and deliberately ambiguous puzzles
+  ---
+  duration_ms: 1.2867
+  type: 'test'
+  ...
+# Subtest: catalogue has three sizes with eight distinct, nontrivial puzzles each
+ok 11 - catalogue has three sizes with eight distinct, nontrivial puzzles each
+  ---
+  duration_ms: 0.5707
+  type: 'test'
+  ...
+# Subtest: level 4-1: both solvers independently prove one exact solution
+ok 12 - level 4-1: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.2977
+  type: 'test'
+  ...
+# Subtest: level 4-2: both solvers independently prove one exact solution
+ok 13 - level 4-2: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.183
+  type: 'test'
+  ...
+# Subtest: level 4-3: both solvers independently prove one exact solution
+ok 14 - level 4-3: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.4567
+  type: 'test'
+  ...
+# Subtest: level 4-4: both solvers independently prove one exact solution
+ok 15 - level 4-4: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.1834
+  type: 'test'
+  ...
+# Subtest: level 4-5: both solvers independently prove one exact solution
+ok 16 - level 4-5: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.1479
+  type: 'test'
+  ...
+# Subtest: level 4-6: both solvers independently prove one exact solution
+ok 17 - level 4-6: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.2558
+  type: 'test'
+  ...
+# Subtest: level 4-7: both solvers independently prove one exact solution
+ok 18 - level 4-7: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.2804
+  type: 'test'
+  ...
+# Subtest: level 4-8: both solvers independently prove one exact solution
+ok 19 - level 4-8: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.2409
+  type: 'test'
+  ...
+# Subtest: level 5-1: both solvers independently prove one exact solution
+ok 20 - level 5-1: both solvers independently prove one exact solution
+  ---
+  duration_ms: 1.0589
+  type: 'test'
+  ...
+# Subtest: level 5-2: both solvers independently prove one exact solution
+ok 21 - level 5-2: both solvers independently prove one exact solution
+  ---
+  duration_ms: 1.1746
+  type: 'test'
+  ...
+# Subtest: level 5-3: both solvers independently prove one exact solution
+ok 22 - level 5-3: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.7498
+  type: 'test'
+  ...
+# Subtest: level 5-4: both solvers independently prove one exact solution
+ok 23 - level 5-4: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.5701
+  type: 'test'
+  ...
+# Subtest: level 5-5: both solvers independently prove one exact solution
+ok 24 - level 5-5: both solvers independently prove one exact solution
+  ---
+  duration_ms: 2.2642
+  type: 'test'
+  ...
+# Subtest: level 5-6: both solvers independently prove one exact solution
+ok 25 - level 5-6: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.6834
+  type: 'test'
+  ...
+# Subtest: level 5-7: both solvers independently prove one exact solution
+ok 26 - level 5-7: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.8714
+  type: 'test'
+  ...
+# Subtest: level 5-8: both solvers independently prove one exact solution
+ok 27 - level 5-8: both solvers independently prove one exact solution
+  ---
+  duration_ms: 0.7045
+  type: 'test'
+  ...
+# Subtest: level 6-1: both solvers independently prove one exact solution
+ok 28 - level 6-1: both solvers independently prove one exact solution
+  ---
+  duration_ms: 4.3493
+  type: 'test'
+  ...
+# Subtest: level 6-2: both solvers independently prove one exact solution
+ok 29 - level 6-2: both solvers independently prove one exact solution
+  ---
+  duration_ms: 3.5453
+  type: 'test'
+  ...
+# Subtest: level 6-3: both solvers independently prove one exact solution
+ok 30 - level 6-3: both solvers independently prove one exact solution
+  ---
+  duration_ms: 3.7124
+  type: 'test'
+  ...
+# Subtest: level 6-4: both solvers independently prove one exact solution
+ok 31 - level 6-4: both solvers independently prove one exact solution
+  ---
+  duration_ms: 15.6367
+  type: 'test'
+  ...
+# Subtest: level 6-5: both solvers independently prove one exact solution
+ok 32 - level 6-5: both solvers independently prove one exact solution
+  ---
+  duration_ms: 5.1952
+  type: 'test'
+  ...
+# Subtest: level 6-6: both solvers independently prove one exact solution
+ok 33 - level 6-6: both solvers independently prove one exact solution
+  ---
+  duration_ms: 68.595
+  type: 'test'
+  ...
+# Subtest: level 6-7: both solvers independently prove one exact solution
+ok 34 - level 6-7: both solvers independently prove one exact solution
+  ---
+  duration_ms: 4.5809
+  type: 'test'
+  ...
+# Subtest: level 6-8: both solvers independently prove one exact solution
+ok 35 - level 6-8: both solvers independently prove one exact solution
+  ---
+  duration_ms: 5.4382
+  type: 'test'
+  ...
+# Subtest: seeded 240 Latin squares: independent sight counts and deliberate mutations
+ok 36 - seeded 240 Latin squares: independent sight counts and deliberate mutations
+  ---
+  duration_ms: 15.0697
+  type: 'test'
+  ...
+# Subtest: notes toggle only on empty editable cells; erase and undo restore exact notes
+ok 37 - notes toggle only on empty editable cells; erase and undo restore exact notes
+  ---
+  duration_ms: 0.3891
+  type: 'test'
+  ...
+# Subtest: fixed cells, out-of-range input and empty undo are safe no-ops
+ok 38 - fixed cells, out-of-range input and empty undo are safe no-ops
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: failed check stays editable, a hint fixes a wrong selected cell and can be undone
+ok 39 - failed check stays editable, a hint fixes a wrong selected cell and can be undone
+  ---
+  duration_ms: 0.2127
+  type: 'test'
+  ...
+# Subtest: hint skips a correct or fixed selected cell without replacing it
+ok 40 - hint skips a correct or fixed selected cell without replacing it
+  ---
+  duration_ms: 0.1403
+  type: 'test'
+  ...
+# Subtest: completion requires all cells, freezes input/time, supports undo and restart
+ok 41 - completion requires all cells, freezes input/time, supports undo and restart
+  ---
+  duration_ms: 0.2423
+  type: 'test'
+  ...
+# Subtest: tick rejects invalid deltas and never fast-forwards after suspension
+ok 42 - tick rejects invalid deltas and never fast-forwards after suspension
+  ---
+  duration_ms: 0.071
+  type: 'test'
+  ...
+# Subtest: undo snapshots are immutable and history is bounded
+ok 43 - undo snapshots are immutable and history is bounded
+  ---
+  duration_ms: 3.0373
+  type: 'test'
+  ...
+# Subtest: save/restore retains notes, hints, elapsed, selection and undo
+ok 44 - save/restore retains notes, hints, elapsed, selection and undo
+  ---
+  duration_ms: 0.4261
+  type: 'test'
+  ...
+# Subtest: malformed saves recover safely and forged victory is recomputed
+ok 45 - malformed saves recover safely and forged victory is recomputed
+  ---
+  duration_ms: 0.3704
+  type: 'test'
+  ...
+# Subtest: archive preserves different puzzles and filters foreign progress IDs
+ok 46 - archive preserves different puzzles and filters foreign progress IDs
+  ---
+  duration_ms: 1.1277
+  type: 'test'
+  ...
+# Subtest: all eight translations have identical keys, placeholders and nonempty values
+ok 47 - all eight translations have identical keys, placeholders and nonempty values
+  ---
+  duration_ms: 1.1944
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 209.573

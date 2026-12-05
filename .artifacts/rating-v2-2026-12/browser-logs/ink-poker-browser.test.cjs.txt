@@ -1,0 +1,27 @@
+✔ file:// zh-CN 320×568 intro, touch cards, preview, shop and responsive controls (837.6793ms)
+✔ file:// zh-CN 568×320 intro, touch cards, preview, shop and responsive controls (487.1436ms)
+✔ file:// zh-CN 1280×720 intro, touch cards, preview, shop and responsive controls (572.8332ms)
+✔ file:// zh-CN 768×1024 intro, touch cards, preview, shop and responsive controls (583.8886ms)
+✔ file:// de 320×568 intro, touch cards, preview, shop and responsive controls (492.3617ms)
+✔ file:// de 568×320 intro, touch cards, preview, shop and responsive controls (453.8678ms)
+✔ file:// de 1280×720 intro, touch cards, preview, shop and responsive controls (603.597ms)
+✔ file:// de 768×1024 intro, touch cards, preview, shop and responsive controls (568.6229ms)
+✔ real shop clicks debit coins, raise a hand level, edit a card, save and continue (589.1683ms)
+✔ loss is reached through legal UI play, result remains reachable, and restart resets it (943.6498ms)
+✔ all eight languages localize title, dynamic guide and catalogue without replacing the run (572.7496ms)
+✔ corrupted save and disabled browser storage both fall back safely (407.4188ms)
+✔ original offer toString save falls back, then real purchases and sales recover finite coins (397.9169ms)
+✔ original owned toString save falls back, then real purchases and sales recover finite coins (402.6314ms)
+✔ nested-array stamp IDs fall back in the browser and allow clean shop transactions (1363.2764ms)
+✔ pre-fix v1 browser save resumes purchases, sales, lessons, edits, restocks and the same seeded next round (601.1591ms)
+✔ entire 24-trial campaign wins through real mobile UI actions including all shop decisions (8118.8822ms)
+✔ static HTTP subdirectory and language-preserving return link work without network services (232.1144ms)
+✔ original SVG cover renders without external assets or script errors (119.0623ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18443.0833

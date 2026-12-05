@@ -1,0 +1,106 @@
+TAP version 13
+# Subtest: seeded roster: ten nights, fifty distinct visitors, all clue faults agree with identity
+ok 1 - seeded roster: ten nights, fifty distinct visitors, all clue faults agree with identity
+  ---
+  duration_ms: 3.8726
+  type: 'test'
+  ...
+# Subtest: private identity and unpaid answers never appear in the public guest
+ok 2 - private identity and unpaid answers never appear in the public guest
+  ---
+  duration_ms: 0.4
+  type: 'test'
+  ...
+# Subtest: each visitor can be deduced from public clues within the balanced budget
+ok 3 - each visitor can be deduced from public clues within the balanced budget
+  ---
+  duration_ms: 3.276
+  type: 'test'
+  ...
+# Subtest: paid checks are budgeted, repeated checks free, invalid requests do not mutate
+ok 4 - paid checks are budgeted, repeated checks free, invalid requests do not mutate
+  ---
+  duration_ms: 0.3082
+  type: 'test'
+  ...
+# Subtest: beds are finite; duplicate admissions and settlements are idempotent
+ok 5 - beds are finite; duplicate admissions and settlements are idempotent
+  ---
+  duration_ms: 0.2983
+  type: 'test'
+  ...
+# Subtest: gifts, echoes, cold-night heating and carried checks use the documented arithmetic
+ok 6 - gifts, echoes, cold-night heating and carried checks use the documented arithmetic
+  ---
+  duration_ms: 0.6896
+  type: 'test'
+  ...
+# Subtest: independent public-evidence solver completes 100 ten-night campaigns
+ok 7 - independent public-evidence solver completes 100 ten-night campaigns
+  ---
+  duration_ms: 13.3805
+  type: 'test'
+  ...
+# Subtest: full campaigns reach shelter and quiet endings without altering state
+ok 8 - full campaigns reach shelter and quiet endings without altering state
+  ---
+  duration_ms: 0.4092
+  type: 'test'
+  ...
+# Subtest: careless intake can close the station, followed by a genuine clean restart
+ok 9 - careless intake can close the station, followed by a genuine clean restart
+  ---
+  duration_ms: 0.2141
+  type: 'test'
+  ...
+# Subtest: saves replay the actual commands at every phase and mid-investigation
+ok 10 - saves replay the actual commands at every phase and mid-investigation
+  ---
+  duration_ms: 3.0736
+  type: 'test'
+  ...
+# Subtest: truncated, tampered, oversized and incompatible saves safely return null
+ok 11 - truncated, tampered, oversized and incompatible saves safely return null
+  ---
+  duration_ms: 0.9178
+  type: 'test'
+  ...
+# Subtest: original checksummed array-ID audit saves are rejected
+ok 12 - original checksummed array-ID audit saves are rejected
+  ---
+  duration_ms: 0.1744
+  type: 'test'
+  ...
+# Subtest: live actions reject non-string enum IDs before coercion and without state changes
+ok 13 - live actions reject non-string enum IDs before coercion and without state changes
+  ---
+  duration_ms: 2.4317
+  type: 'test'
+  ...
+# Subtest: checksummed logs validate all enum fields and numeric visitor indexes
+ok 14 - checksummed logs validate all enum fields and numeric visitor indexes
+  ---
+  duration_ms: 1.8921
+  type: 'test'
+  ...
+# Subtest: pre-fix v1 saves and all permitted string enums still restore and continue
+ok 15 - pre-fix v1 saves and all permitted string enums still restore and continue
+  ---
+  duration_ms: 0.4359
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries contain the same complete set of translated keys
+ok 16 - all eight dictionaries contain the same complete set of translated keys
+  ---
+  duration_ms: 1.8849
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 90.7998

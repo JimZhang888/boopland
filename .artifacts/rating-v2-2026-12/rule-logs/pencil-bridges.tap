@@ -1,0 +1,257 @@
+TAP version 13
+# Subtest: nearest orthogonal neighbors only; islands cannot be passed through
+ok 1 - nearest orthogonal neighbors only; islands cannot be passed through
+  ---
+  duration_ms: 1.1769
+  type: 'test'
+  ...
+# Subtest: horizontal and vertical crossings are rejected, in both drawing orders
+ok 2 - horizontal and vertical crossings are rejected, in both drawing orders
+  ---
+  duration_ms: 0.4131
+  type: 'test'
+  ...
+# Subtest: bridges meeting at a shared island are not crossings
+ok 3 - bridges meeting at a shared island are not crossings
+  ---
+  duration_ms: 0.1294
+  type: 'test'
+  ...
+# Subtest: bridge multiplicities cycle 0 → 1 → 2 → 0 and erase removes one
+ok 4 - bridge multiplicities cycle 0 → 1 → 2 → 0 and erase removes one
+  ---
+  duration_ms: 0.1531
+  type: 'test'
+  ...
+# Subtest: degree counts doubles at both ends and rejects overfilling either endpoint
+ok 5 - degree counts doubles at both ends and rejects overfilling either endpoint
+  ---
+  duration_ms: 0.1131
+  type: 'test'
+  ...
+# Subtest: all degree clues satisfied in disconnected components is not a win
+ok 6 - all degree clues satisfied in disconnected components is not a win
+  ---
+  duration_ms: 0.1372
+  type: 'test'
+  ...
+# Subtest: connectivity without exact degrees is not enough
+ok 7 - connectivity without exact degrees is not enough
+  ---
+  duration_ms: 0.4992
+  type: 'test'
+  ...
+# Subtest: winning move, immutable undo, rejected moves and restart boundaries
+ok 8 - winning move, immutable undo, rejected moves and restart boundaries
+  ---
+  duration_ms: 0.1604
+  type: 'test'
+  ...
+# Subtest: invalid definitions and malformed boards fail safely
+ok 9 - invalid definitions and malformed boards fail safely
+  ---
+  duration_ms: 0.2495
+  type: 'test'
+  ...
+# Subtest: restore preserves pending moves, undo and completed state without shared arrays
+ok 10 - restore preserves pending moves, undo and completed state without shared arrays
+  ---
+  duration_ms: 0.455
+  type: 'test'
+  ...
+# Subtest: corrupt saves, versions, histories, elapsed values and indices are contained
+ok 11 - corrupt saves, versions, histories, elapsed values and indices are contained
+  ---
+  duration_ms: 1.52
+  type: 'test'
+  ...
+# Subtest: campaign resume retains separate levels and infers a saved win
+ok 12 - campaign resume retains separate levels and infers a saved win
+  ---
+  duration_ms: 1.3528
+  type: 'test'
+  ...
+# Subtest: independent exhaustive rule oracle agrees on 2,187 board assignments
+ok 13 - independent exhaustive rule oracle agrees on 2,187 board assignments
+  ---
+  duration_ms: 11.0525
+  type: 'test'
+  ...
+# Subtest: seed 0x5eed1234: 2,400 random edits agree with independent geometry and degree rules
+ok 14 - seed 0x5eed1234: 2,400 random edits agree with independent geometry and degree rules
+  ---
+  duration_ms: 48.8232
+  type: 'test'
+  ...
+# Subtest: hint repairs wrong bridges first and always reaches a valid victory
+ok 15 - hint repairs wrong bridges first and always reaches a valid victory
+  ---
+  duration_ms: 2.7869
+  type: 'test'
+  ...
+# Subtest: all 24 published puzzles are independently solvable and unique
+    # Subtest: chart 1: 4 islands, exactly one solution
+    ok 1 - chart 1: 4 islands, exactly one solution
+      ---
+      duration_ms: 0.1238
+      type: 'test'
+      ...
+    # Subtest: chart 2: 5 islands, exactly one solution
+    ok 2 - chart 2: 5 islands, exactly one solution
+      ---
+      duration_ms: 0.0703
+      type: 'test'
+      ...
+    # Subtest: chart 3: 6 islands, exactly one solution
+    ok 3 - chart 3: 6 islands, exactly one solution
+      ---
+      duration_ms: 0.0709
+      type: 'test'
+      ...
+    # Subtest: chart 4: 7 islands, exactly one solution
+    ok 4 - chart 4: 7 islands, exactly one solution
+      ---
+      duration_ms: 0.0472
+      type: 'test'
+      ...
+    # Subtest: chart 5: 8 islands, exactly one solution
+    ok 5 - chart 5: 8 islands, exactly one solution
+      ---
+      duration_ms: 0.0528
+      type: 'test'
+      ...
+    # Subtest: chart 6: 8 islands, exactly one solution
+    ok 6 - chart 6: 8 islands, exactly one solution
+      ---
+      duration_ms: 0.0561
+      type: 'test'
+      ...
+    # Subtest: chart 7: 9 islands, exactly one solution
+    ok 7 - chart 7: 9 islands, exactly one solution
+      ---
+      duration_ms: 0.0546
+      type: 'test'
+      ...
+    # Subtest: chart 8: 10 islands, exactly one solution
+    ok 8 - chart 8: 10 islands, exactly one solution
+      ---
+      duration_ms: 0.0761
+      type: 'test'
+      ...
+    # Subtest: chart 9: 10 islands, exactly one solution
+    ok 9 - chart 9: 10 islands, exactly one solution
+      ---
+      duration_ms: 0.0756
+      type: 'test'
+      ...
+    # Subtest: chart 10: 11 islands, exactly one solution
+    ok 10 - chart 10: 11 islands, exactly one solution
+      ---
+      duration_ms: 0.2279
+      type: 'test'
+      ...
+    # Subtest: chart 11: 12 islands, exactly one solution
+    ok 11 - chart 11: 12 islands, exactly one solution
+      ---
+      duration_ms: 0.1289
+      type: 'test'
+      ...
+    # Subtest: chart 12: 12 islands, exactly one solution
+    ok 12 - chart 12: 12 islands, exactly one solution
+      ---
+      duration_ms: 0.1037
+      type: 'test'
+      ...
+    # Subtest: chart 13: 14 islands, exactly one solution
+    ok 13 - chart 13: 14 islands, exactly one solution
+      ---
+      duration_ms: 0.1004
+      type: 'test'
+      ...
+    # Subtest: chart 14: 14 islands, exactly one solution
+    ok 14 - chart 14: 14 islands, exactly one solution
+      ---
+      duration_ms: 0.1514
+      type: 'test'
+      ...
+    # Subtest: chart 15: 15 islands, exactly one solution
+    ok 15 - chart 15: 15 islands, exactly one solution
+      ---
+      duration_ms: 0.2986
+      type: 'test'
+      ...
+    # Subtest: chart 16: 16 islands, exactly one solution
+    ok 16 - chart 16: 16 islands, exactly one solution
+      ---
+      duration_ms: 0.1906
+      type: 'test'
+      ...
+    # Subtest: chart 17: 17 islands, exactly one solution
+    ok 17 - chart 17: 17 islands, exactly one solution
+      ---
+      duration_ms: 0.4365
+      type: 'test'
+      ...
+    # Subtest: chart 18: 17 islands, exactly one solution
+    ok 18 - chart 18: 17 islands, exactly one solution
+      ---
+      duration_ms: 0.2603
+      type: 'test'
+      ...
+    # Subtest: chart 19: 18 islands, exactly one solution
+    ok 19 - chart 19: 18 islands, exactly one solution
+      ---
+      duration_ms: 0.3959
+      type: 'test'
+      ...
+    # Subtest: chart 20: 19 islands, exactly one solution
+    ok 20 - chart 20: 19 islands, exactly one solution
+      ---
+      duration_ms: 0.2112
+      type: 'test'
+      ...
+    # Subtest: chart 21: 20 islands, exactly one solution
+    ok 21 - chart 21: 20 islands, exactly one solution
+      ---
+      duration_ms: 0.369
+      type: 'test'
+      ...
+    # Subtest: chart 22: 21 islands, exactly one solution
+    ok 22 - chart 22: 21 islands, exactly one solution
+      ---
+      duration_ms: 0.4573
+      type: 'test'
+      ...
+    # Subtest: chart 23: 22 islands, exactly one solution
+    ok 23 - chart 23: 22 islands, exactly one solution
+      ---
+      duration_ms: 0.5566
+      type: 'test'
+      ...
+    # Subtest: chart 24: 22 islands, exactly one solution
+    ok 24 - chart 24: 22 islands, exactly one solution
+      ---
+      duration_ms: 0.6234
+      type: 'test'
+      ...
+    1..24
+ok 16 - all 24 published puzzles are independently solvable and unique
+  ---
+  duration_ms: 5.9075
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries preserve every interpolation and static binding
+ok 17 - eight complete dictionaries preserve every interpolation and static binding
+  ---
+  duration_ms: 1.8806
+  type: 'test'
+  ...
+1..17
+# tests 41
+# suites 0
+# pass 41
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 140.0449

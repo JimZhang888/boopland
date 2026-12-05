@@ -1,0 +1,123 @@
+TAP version 13
+# Subtest: 五万的内框是五个清晰白点，三饼是三个完整圆钱
+ok 1 - 五万的内框是五个清晰白点，三饼是三个完整圆钱
+  ---
+  duration_ms: 0.8629
+  type: 'test'
+  ...
+# Subtest: 二至九万的实际圆点数匹配牌值，圆点不重叠且完整落在内框
+ok 2 - 二至九万的实际圆点数匹配牌值，圆点不重叠且完整落在内框
+  ---
+  duration_ms: 0.9038
+  type: 'test'
+  ...
+# Subtest: 二至九条各有对应数量的独立束索，每条完整落在内框
+ok 3 - 二至九条各有对应数量的独立束索，每条完整落在内框
+  ---
+  duration_ms: 0.514
+  type: 'test'
+  ...
+# Subtest: 条牌按牌样的束索排列区分，不把双束或多束当成一条
+ok 4 - 条牌按牌样的束索排列区分，不把双束或多束当成一条
+  ---
+  duration_ms: 0.5575
+  type: 'test'
+  ...
+# Subtest: 一至八饼的古钱、整圆与半圆数量正确，一饼不再画两个古钱
+ok 5 - 一至八饼的古钱、整圆与半圆数量正确，一饼不再画两个古钱
+  ---
+  duration_ms: 0.7249
+  type: 'test'
+  ...
+# Subtest: 一万、一条、九饼及花牌明确保留特殊纹样，不伪造普通点数
+ok 6 - 一万、一条、九饼及花牌明确保留特殊纹样，不伪造普通点数
+  ---
+  duration_ms: 0.2748
+  type: 'test'
+  ...
+# Subtest: 整副三十种牌均不同，牌面没有文字、数字标签或外部图片
+ok 7 - 整副三十种牌均不同，牌面没有文字、数字标签或外部图片
+  ---
+  duration_ms: 0.2756
+  type: 'test'
+  ...
+# {
+#   won: 197,
+#   drawn: 3,
+#   actions: [
+#     'pass',    'discard',
+#     'draw',    'minggang',
+#     'angang',  'peng',
+#     'jiagang', 'hu',
+#     'dragon'
+#   ]
+# }
+# Subtest: deals 120 unique cards, 23/22/22 and two indicators
+ok 8 - deals 120 unique cards, 23/22/22 and two indicators
+  ---
+  duration_ms: 1.2079
+  type: 'test'
+  ...
+# Subtest: seven groups are required, honors cannot form sequences
+ok 9 - seven groups are required, honors cannot form sequences
+  ---
+  duration_ms: 0.6096
+  type: 'test'
+  ...
+# Subtest: recognizes Qing, Piao, mixed hands and live waits
+ok 10 - recognizes Qing, Piao, mixed hands and live waits
+  ---
+  duration_ms: 1.0267
+  type: 'test'
+  ...
+# Subtest: source examples for exact, related and old generals
+ok 11 - source examples for exact, related and old generals
+  ---
+  duration_ms: 0.1168
+  type: 'test'
+  ...
+# Subtest: invalid action cannot mutate the state
+ok 12 - invalid action cannot mutate the state
+  ---
+  duration_ms: 0.3659
+  type: 'test'
+  ...
+# Subtest: two-card starting declaration draws two and consumes no group
+ok 13 - two-card starting declaration draws two and consumes no group
+  ---
+  duration_ms: 13.3757
+  type: 'test'
+  ...
+# Subtest: AI view excludes opponents hands and future deck order
+ok 14 - AI view excludes opponents hands and future deck order
+  ---
+  duration_ms: 0.521
+  type: 'test'
+  ...
+# Subtest: a farther Hu has priority over a nearer Peng
+ok 15 - a farther Hu has priority over a nearer Peng
+  ---
+  duration_ms: 0.882
+  type: 'test'
+  ...
+# Subtest: robbing an added Kong moves exactly one tile and keeps the original Peng
+ok 16 - robbing an added Kong moves exactly one tile and keeps the original Peng
+  ---
+  duration_ms: 0.3319
+  type: 'test'
+  ...
+# Subtest: 200 seeded games preserve all cards, finish, and settle to zero
+ok 17 - 200 seeded games preserve all cards, finish, and settle to zero
+  ---
+  duration_ms: 6648.5424
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6774.96

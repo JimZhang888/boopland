@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: starter field includes only reachable ground units and a valid entrance-to-home path
+ok 1 - starter field includes only reachable ground units and a valid entrance-to-home path
+  ---
+  duration_ms: 2.4018
+  type: 'test'
+  ...
+# Subtest: walls reroute enemies but completing a solid column is rejected atomically
+ok 2 - walls reroute enemies but completing a solid column is rejected atomically
+  ---
+  duration_ms: 4.7503
+  type: 'test'
+  ...
+# Subtest: entrance, exit, invalid cells and occupied cells reject construction
+ok 3 - entrance, exit, invalid cells and occupied cells reject construction
+  ---
+  duration_ms: 0.5723
+  type: 'test'
+  ...
+# Subtest: building cannot overlap an enemy or the cell it is moving toward
+ok 4 - building cannot overlap an enemy or the cell it is moving toward
+  ---
+  duration_ms: 0.7791
+  type: 'test'
+  ...
+# Subtest: placement also protects stranded enemies away from the entrance route
+ok 5 - placement also protects stranded enemies away from the entrance route
+  ---
+  duration_ms: 1.2117
+  type: 'test'
+  ...
+# Subtest: wall recovery refunds 100%; other units refund 75% of all investments
+ok 6 - wall recovery refunds 100%; other units refund 75% of all investments
+  ---
+  duration_ms: 1.2319
+  type: 'test'
+  ...
+# Subtest: unaffordable actions and maximum upgrades leave money and buildings unchanged
+ok 7 - unaffordable actions and maximum upgrades leave money and buildings unchanged
+  ---
+  duration_ms: 0.641
+  type: 'test'
+  ...
+# Subtest: global buffs stack and attack speed caps at +200%, giving three times the fire rate
+ok 8 - global buffs stack and attack speed caps at +200%, giving three times the fire rate
+  ---
+  duration_ms: 2.1027
+  type: 'test'
+  ...
+# Subtest: damage from multiple upgraded institutes caps at +200% and recalculates after selling
+ok 9 - damage from multiple upgraded institutes caps at +200% and recalculates after selling
+  ---
+  duration_ms: 1.144
+  type: 'test'
+  ...
+# Subtest: slow strength is multiplied globally and bounded at 70%, leaving 30% movement speed
+ok 10 - slow strength is multiplied globally and bounded at 70%, leaving 30% movement speed
+  ---
+  duration_ms: 2.5932
+  type: 'test'
+  ...
+# Subtest: both enemy types travel at twice their previous base speed on early and later waves
+ok 11 - both enemy types travel at twice their previous base speed on early and later waves
+  ---
+  duration_ms: 0.5663
+  type: 'test'
+  ...
+# Subtest: every wave has exactly 10% more HP for both enemy types
+ok 12 - every wave has exactly 10% more HP for both enemy types
+  ---
+  duration_ms: 0.2192
+  type: 'test'
+  ...
+# Subtest: rifle damages one enemy, sniper penetrates aligned enemies but not off-axis enemies
+ok 13 - rifle damages one enemy, sniper penetrates aligned enemies but not off-axis enemies
+  ---
+  duration_ms: 0.5524
+  type: 'test'
+  ...
+# Subtest: rocket deals circular splash; disruptor slows all enemies within its blast
+ok 14 - rocket deals circular splash; disruptor slows all enemies within its blast
+  ---
+  duration_ms: 0.364
+  type: 'test'
+  ...
+# Subtest: kill reward is granted once despite simultaneous overkill
+ok 15 - kill reward is granted once despite simultaneous overkill
+  ---
+  duration_ms: 0.124
+  type: 'test'
+  ...
+# Subtest: first wave starts manually, then waves advance automatically and award each clear once
+ok 16 - first wave starts manually, then waves advance automatically and award each clear once
+  ---
+  duration_ms: 5.551
+  type: 'test'
+  ...
+# Subtest: automatic waves stop on defeat and never count the failed wave
+ok 17 - automatic waves stop on defeat and never count the failed wave
+  ---
+  duration_ms: 2.275
+  type: 'test'
+  ...
+# Subtest: leaks cost one or three lives, game over freezes actions and does not count the lost wave
+ok 18 - leaks cost one or three lives, game over freezes actions and does not count the lost wave
+  ---
+  duration_ms: 0.1802
+  type: 'test'
+  ...
+# Subtest: a constructed maze remains navigable throughout a full wave
+ok 19 - a constructed maze remains navigable throughout a full wave
+  ---
+  duration_ms: 5.0368
+  type: 'test'
+  ...
+# Subtest: construction during combat redirects moving enemies without crossing buildings or stalling
+ok 20 - construction during combat redirects moving enemies without crossing buildings or stalling
+  ---
+  duration_ms: 3.082
+  type: 'test'
+  ...
+# Subtest: delayed projectiles resolve once and expired disruption restores normal movement
+ok 21 - delayed projectiles resolve once and expired disruption restores normal movement
+  ---
+  duration_ms: 0.3058
+  type: 'test'
+  ...
+# Subtest: all eight catalogues cover every message, unit and interpolation parameter
+ok 22 - all eight catalogues cover every message, unit and interpolation parameter
+  ---
+  duration_ms: 5.84
+  type: 'test'
+  ...
+# Subtest: HTML bindings resolve and static resources work at the nested file path
+ok 23 - HTML bindings resolve and static resources work at the nested file path
+  ---
+  duration_ms: 1.3015
+  type: 'test'
+  ...
+# Subtest: lobby has one MaxTD entry with an existing cover and seven translated cards
+ok 24 - lobby has one MaxTD entry with an existing cover and seven translated cards
+  ---
+  duration_ms: 4.5169
+  type: 'test'
+  ...
+# Subtest: shared language works without storage and preserves file-link parameters
+ok 25 - shared language works without storage and preserves file-link parameters
+  ---
+  duration_ms: 3.0023
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 158.9169

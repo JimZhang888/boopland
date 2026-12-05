@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: all eight languages have the same complete message keys and interpolation fields
+ok 1 - all eight languages have the same complete message keys and interpolation fields
+  ---
+  duration_ms: 2.9581
+  type: 'test'
+  ...
+# Subtest: static translated text and all local entry resources exist without modules or fetch
+ok 2 - static translated text and all local entry resources exist without modules or fetch
+  ---
+  duration_ms: 1.907
+  type: 'test'
+  ...
+# Subtest: catalog record uses the assigned path, category and seven complete locale pairs
+ok 3 - catalog record uses the assigned path, category and seven complete locale pairs
+  ---
+  duration_ms: 0.7838
+  type: 'test'
+  ...
+# Subtest: 1,000 seeded shuffles preserve all 52 unique cards and reproduce a deal
+ok 4 - 1,000 seeded shuffles preserve all 52 unique cards and reproduce a deal
+  ---
+  duration_ms: 24.6634
+  type: 'test'
+  ...
+# Subtest: tableau accepts only opposite colors exactly one rank below; only a king fills a gap
+ok 5 - tableau accepts only opposite colors exactly one rank below; only a king fills a gap
+  ---
+  duration_ms: 0.2992
+  type: 'test'
+  ...
+# Subtest: moves preserve a complete descending run and reveal exactly the next hidden card
+ok 6 - moves preserve a complete descending run and reveal exactly the next hidden card
+  ---
+  duration_ms: 0.4929
+  type: 'test'
+  ...
+# Subtest: foundations require same-suit A through K, single top cards, and allow taking a card back
+ok 7 - foundations require same-suit A through K, single top cards, and allow taking a card back
+  ---
+  duration_ms: 0.3077
+  type: 'test'
+  ...
+# Subtest: only the top waste card is playable and empty/hidden/malformed sources cannot move
+ok 8 - only the top waste card is playable and empty/hidden/malformed sources cannot move
+  ---
+  duration_ms: 0.3034
+  type: 'test'
+  ...
+# Subtest: draw-1 preserves ordering across repeated stock cycles, with no hidden shuffle
+ok 9 - draw-1 preserves ordering across repeated stock cycles, with no hidden shuffle
+  ---
+  duration_ms: 0.437
+  type: 'test'
+  ...
+# Subtest: draw-3 preserves ordering across repeated stock cycles, with no hidden shuffle
+ok 10 - draw-3 preserves ordering across repeated stock cycles, with no hidden shuffle
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: draw-three uses the remaining one or two cards; recycling excludes cards already played
+ok 11 - draw-three uses the remaining one or two cards; recycling excludes cards already played
+  ---
+  duration_ms: 0.2514
+  type: 'test'
+  ...
+# Subtest: winning requires all four complete foundations; the final king ends play
+ok 12 - winning requires all four complete foundations; the final king ends play
+  ---
+  duration_ms: 0.2618
+  type: 'test'
+  ...
+# Subtest: automatic collection solves all exposed valid runs atomically and can be undone
+ok 13 - automatic collection solves all exposed valid runs atomically and can be undone
+  ---
+  duration_ms: 0.3663
+  type: 'test'
+  ...
+# Subtest: undo restores stock, recycle order, exposure, counters, and win/loss status
+ok 14 - undo restores stock, recycle order, exposure, counters, and win/loss status
+  ---
+  duration_ms: 0.2781
+  type: 'test'
+  ...
+# Subtest: restart replays the same seed and mode with empty history; a new seed changes the deal
+ok 15 - restart replays the same seed and mode with empty history; a new seed changes the deal
+  ---
+  duration_ms: 0.1139
+  type: 'test'
+  ...
+# Subtest: serialization resumes the exact game and undo history without sharing mutable data
+ok 16 - serialization resumes the exact game and undo history without sharing mutable data
+  ---
+  duration_ms: 1.4541
+  type: 'test'
+  ...
+# Subtest: corrupt, partial, duplicate, impossible and oversized saves are safely rejected
+ok 17 - corrupt, partial, duplicate, impossible and oversized saves are safely rejected
+  ---
+  duration_ms: 0.451
+  type: 'test'
+  ...
+# Subtest: history remains bounded after long games while every retained undo remains valid
+ok 18 - history remains bounded after long games while every retained undo remains valid
+  ---
+  duration_ms: 5.2152
+  type: 'test'
+  ...
+# Subtest: 80 deterministic random walks × 140 turns agree with an independent rule oracle
+ok 19 - 80 deterministic random walks × 140 turns agree with an independent rule oracle
+  ---
+  duration_ms: 1218.9243
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1351.095

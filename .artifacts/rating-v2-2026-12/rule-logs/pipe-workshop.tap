@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: clockwise rotation maps physical ports, inverse and symmetric pieces correctly
+ok 1 - clockwise rotation maps physical ports, inverse and symmetric pieces correctly
+  ---
+  duration_ms: 1.4455
+  type: 'test'
+  ...
+# Subtest: matching ports must face each other; touching a closed side cannot conduct
+ok 2 - matching ports must face each other; touching a closed side cannot conduct
+  ---
+  duration_ms: 0.2959
+  type: 'test'
+  ...
+# Subtest: east and west edges never wrap to the next row
+ok 3 - east and west edges never wrap to the next row
+  ---
+  duration_ms: 0.1243
+  type: 'test'
+  ...
+# Subtest: each of the four outer borders must be closed
+ok 4 - each of the four outer borders must be closed
+  ---
+  duration_ms: 0.1649
+  type: 'test'
+  ...
+# Subtest: closed disconnected networks are not a win
+ok 5 - closed disconnected networks are not a win
+  ---
+  duration_ms: 0.0761
+  type: 'test'
+  ...
+# Subtest: a closed fully connected network wins, even if it contains a cycle
+ok 6 - a closed fully connected network wins, even if it contains a cycle
+  ---
+  duration_ms: 0.0673
+  type: 'test'
+  ...
+# Subtest: invalid boards and out-of-range level identifiers are rejected
+ok 7 - invalid boards and out-of-range level identifiers are rejected
+  ---
+  duration_ms: 0.2452
+  type: 'test'
+  ...
+# Subtest: 99 levels provide five sizes with distinct deterministic puzzles
+ok 8 - 99 levels provide five sizes with distinct deterministic puzzles
+  ---
+  duration_ms: 9.1488
+  type: 'test'
+  ...
+# Subtest: independent constraint solver finds a closed connected solution for all 99 shipped puzzles
+ok 9 - independent constraint solver finds a closed connected solution for all 99 shipped puzzles
+  ---
+  duration_ms: 12.8208
+  type: 'test'
+  ...
+# Subtest: 1,200 reproducible seeds generate solvable, non-solved initial boards without missing pipes
+ok 10 - 1,200 reproducible seeds generate solvable, non-solved initial boards without missing pipes
+  ---
+  duration_ms: 52.4002
+  type: 'test'
+  ...
+# Subtest: 400 random rotations agree with the independent physical adjacency oracle
+ok 11 - 400 random rotations agree with the independent physical adjacency oracle
+  ---
+  duration_ms: 16.1337
+  type: 'test'
+  ...
+# Subtest: rotating is immutable, counts genuine moves, and ignores invalid or invariant turns
+ok 12 - rotating is immutable, counts genuine moves, and ignores invalid or invariant turns
+  ---
+  duration_ms: 0.3573
+  type: 'test'
+  ...
+# Subtest: locking prevents rotation and undo restores both lock and rotation state
+ok 13 - locking prevents rotation and undo restores both lock and rotation state
+  ---
+  duration_ms: 0.1797
+  type: 'test'
+  ...
+# Subtest: hints repair wrong locks and undo restores the full pre-hint position
+ok 14 - hints repair wrong locks and undo restores the full pre-hint position
+  ---
+  duration_ms: 0.3406
+  type: 'test'
+  ...
+# Subtest: repeated hints finish every level within the number of tiles
+ok 15 - repeated hints finish every level within the number of tiles
+  ---
+  duration_ms: 45.7872
+  type: 'test'
+  ...
+# Subtest: failed checks preserve tiles, locks and undo history and can be followed by a win
+ok 16 - failed checks preserve tiles, locks and undo history and can be followed by a win
+  ---
+  duration_ms: 0.2875
+  type: 'test'
+  ...
+# Subtest: completion freezes moves and hints; undo can reopen a solved board
+ok 17 - completion freezes moves and hints; undo can reopen a solved board
+  ---
+  duration_ms: 0.1356
+  type: 'test'
+  ...
+# Subtest: restart after win restores the exact initial unsolved puzzle and clears local counters
+ok 18 - restart after win restores the exact initial unsolved puzzle and clears local counters
+  ---
+  duration_ms: 0.8636
+  type: 'test'
+  ...
+# Subtest: clock accepts only finite positive time and does not run on a solved board
+ok 19 - clock accepts only finite positive time and does not run on a solved board
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+# Subtest: resume round-trips tiles, marks, elapsed time, checks, history and completion records
+ok 20 - resume round-trips tiles, marks, elapsed time, checks, history and completion records
+  ---
+  duration_ms: 0.5835
+  type: 'test'
+  ...
+# Subtest: saved status is recomputed: a forged win cannot complete an unsolved board
+ok 21 - saved status is recomputed: a forged win cannot complete an unsolved board
+  ---
+  duration_ms: 0.2269
+  type: 'test'
+  ...
+# Subtest: damaged, incompatible, oversized or structurally invalid saves are rejected safely
+ok 22 - damaged, incompatible, oversized or structurally invalid saves are rejected safely
+  ---
+  duration_ms: 0.3119
+  type: 'test'
+  ...
+# Subtest: history stays bounded and survives repeated resume/undo at the boundary
+ok 23 - history stays bounded and survives repeated resume/undo at the boundary
+  ---
+  duration_ms: 2.6755
+  type: 'test'
+  ...
+# Subtest: eight languages have full matching keys and placeholder sets
+ok 24 - eight languages have full matching keys and placeholder sets
+  ---
+  duration_ms: 2.1538
+  type: 'test'
+  ...
+# Subtest: static entry uses local resources and includes shared language and analytics exactly once
+ok 25 - static entry uses local resources and includes shared language and analytics exactly once
+  ---
+  duration_ms: 0.7099
+  type: 'test'
+  ...
+# Subtest: 11 chapter menus cover all 99 levels once, with selectable groups of at most 12
+ok 26 - 11 chapter menus cover all 99 levels once, with selectable groups of at most 12
+  ---
+  duration_ms: 0.202
+  type: 'test'
+  ...
+# Subtest: the original 30 puzzle solutions and shuffles remain byte-for-byte compatible
+ok 27 - the original 30 puzzle solutions and shuffles remain byte-for-byte compatible
+  ---
+  duration_ms: 1.0575
+  type: 'test'
+  ...
+# Subtest: a genuine 30-level v1 save restores its current puzzle, history and completed stamps
+ok 28 - a genuine 30-level v1 save restores its current puzzle, history and completed stamps
+  ---
+  duration_ms: 1.6944
+  type: 'test'
+  ...
+# Subtest: all 99 puzzles support legal play, failed checks, hints, undo, resume, completion and restart
+ok 29 - all 99 puzzles support legal play, failed checks, hints, undo, resume, completion and restart
+  ---
+  duration_ms: 73.5553
+  type: 'test'
+  ...
+# Subtest: progression crosses every chapter boundary and handles level 99 and all-complete correctly
+ok 30 - progression crosses every chapter boundary and handles level 99 and all-complete correctly
+  ---
+  duration_ms: 0.2423
+  type: 'test'
+  ...
+# Subtest: 99 real completion records and the final solved/restarted level survive save round trips
+ok 31 - 99 real completion records and the final solved/restarted level survive save round trips
+  ---
+  duration_ms: 34.9026
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 320.7438

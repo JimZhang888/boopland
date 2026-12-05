@@ -1,0 +1,7 @@
+Level 1: 6x5, 8 connected pieces; exact cover + history passed (2 ms)
+Level 2: 6x6, 9 connected pieces; exact cover + history passed (3 ms)
+Level 3: 7x6, 11 connected pieces; exact cover + history passed (4 ms)
+Level 4: 6x6, 10 connected pieces; exact cover + history passed (4 ms)
+Level 5: 7x6, 10 connected pieces; exact cover + history passed (2 ms)
+Level 6: 7x7, 12 connected pieces; exact cover + history passed (3 ms)
+Eight complete dictionaries, local resources, lobby registration: passed.

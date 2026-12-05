@@ -1,0 +1,255 @@
+{
+  "journeys": [
+    {
+      "seed": "PAPER",
+      "ship": "swift",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "lang": "zh-CN",
+      "engineActions": 283,
+      "realPointerActions": 508,
+      "browserMs": 12654,
+      "stats": {
+        "cards": 176,
+        "turns": 31,
+        "battles": 11,
+        "damage": 25,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "seen": [
+        "battle_0_solo",
+        "reward",
+        "map",
+        "port",
+        "event",
+        "battle_0_boss",
+        "battle_1_fleet",
+        "battle_1_boss",
+        "battle_2_fleet",
+        "battle_2_boss",
+        "won"
+      ]
+    },
+    {
+      "seed": "MOSS",
+      "ship": "bastion",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "lang": "de",
+      "engineActions": 329,
+      "realPointerActions": 576,
+      "browserMs": 16001,
+      "stats": {
+        "cards": 198,
+        "turns": 49,
+        "battles": 10,
+        "damage": 35,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "seen": [
+        "battle_0_solo",
+        "reward",
+        "map",
+        "event",
+        "port",
+        "battle_0_boss",
+        "battle_1_fleet",
+        "battle_1_boss",
+        "battle_2_fleet",
+        "battle_2_boss",
+        "won"
+      ]
+    },
+    {
+      "seed": "GLASS",
+      "ship": "ember",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "lang": "en",
+      "engineActions": 303,
+      "realPointerActions": 547,
+      "browserMs": 14694,
+      "stats": {
+        "cards": 183,
+        "turns": 33,
+        "battles": 15,
+        "damage": 183,
+        "trades": 0,
+        "nodes": 27,
+        "retries": 0,
+        "rescues": 0
+      },
+      "seen": [
+        "battle_0_solo",
+        "reward",
+        "map",
+        "port",
+        "event",
+        "battle_0_boss",
+        "battle_1_fleet",
+        "battle_1_boss",
+        "battle_2_fleet",
+        "rest",
+        "battle_2_boss",
+        "won"
+      ]
+    }
+  ],
+  "layout": [
+    {
+      "width": 320,
+      "height": 568,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "languages": 8,
+      "phases": [
+        "map",
+        "battle",
+        "port",
+        "reward",
+        "event",
+        "rest",
+        "won",
+        "fleet"
+      ]
+    }
+  ],
+  "checks": [
+    "touch cargo: rotate, conflict preview, confirmation, stash, reinstall",
+    "pause and resize preserve game; sound and reduced motion controls operate",
+    "real-input defeat, cause, checkpoint retry",
+    "corrupt primary backup recovery; bad/valid import and exported file roundtrip",
+    "storage-denied play remains usable with manual export"
+  ],
+  "errors": []
+}

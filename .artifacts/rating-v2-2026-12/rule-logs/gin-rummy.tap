@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: 52 unique cards; alternating deal; opening offers and forced stock draw
+ok 1 - 52 unique cards; alternating deal; opening offers and forced stock draw
+  ---
+  duration_ms: 0.9381
+  type: 'test'
+  ...
+# Subtest: a picked-up discard cannot be returned immediately; invalid actions are atomic
+ok 2 - a picked-up discard cannot be returned immediately; invalid actions are atomic
+  ---
+  duration_ms: 0.652
+  type: 'test'
+  ...
+# Subtest: aces are low, faces count ten, and runs cannot wrap
+ok 3 - aces are low, faces count ten, and runs cannot wrap
+  ---
+  duration_ms: 0.2921
+  type: 'test'
+  ...
+# Subtest: optimal partition handles overlapping runs/sets and four-of-a-kind subsets
+ok 4 - optimal partition handles overlapping runs/sets and four-of-a-kind subsets
+  ---
+  duration_ms: 0.4962
+  type: 'test'
+  ...
+# Subtest: long runs can split around another meld; unmatched cards are never counted twice
+ok 5 - long runs can split around another meld; unmatched cards are never counted twice
+  ---
+  duration_ms: 0.176
+  type: 'test'
+  ...
+# Subtest: layoffs extend a run repeatedly in either direction and fill sets
+ok 6 - layoffs extend a run repeatedly in either direction and fill sets
+  ---
+  duration_ms: 0.3615
+  type: 'test'
+  ...
+# Subtest: defender reconsiders meld choices to minimize deadwood after layoffs
+ok 7 - defender reconsiders meld choices to minimize deadwood after layoffs
+  ---
+  duration_ms: 0.8256
+  type: 'test'
+  ...
+# Subtest: equal deadwood is an undercut with a 25 point bonus
+ok 8 - equal deadwood is an undercut with a 25 point bonus
+  ---
+  duration_ms: 0.6055
+  type: 'test'
+  ...
+# Subtest: normal knock scores the difference after layoffs, including a last-stock knock
+ok 9 - normal knock scores the difference after layoffs, including a last-stock knock
+  ---
+  duration_ms: 0.6722
+  type: 'test'
+  ...
+# Subtest: gin prohibits layoffs and awards 25 plus opponent deadwood
+ok 10 - gin prohibits layoffs and awards 25 plus opponent deadwood
+  ---
+  duration_ms: 0.1818
+  type: 'test'
+  ...
+# Subtest: stock exhaustion waits until discard, scores nothing, and retains the dealer
+ok 11 - stock exhaustion waits until discard, scores nothing, and retains the dealer
+  ---
+  duration_ms: 0.1629
+  type: 'test'
+  ...
+# Subtest: 100 points ends a match; ordinary scored rounds alternate dealers
+ok 12 - 100 points ends a match; ordinary scored rounds alternate dealers
+  ---
+  duration_ms: 0.6991
+  type: 'test'
+  ...
+# Subtest: AI decisions are independent of hidden opponent cards and stock order
+ok 13 - AI decisions are independent of hidden opponent cards and stock order
+  ---
+  duration_ms: 1.2843
+  type: 'test'
+  ...
+# Subtest: 100 seeded full matches preserve all cards, legal phases and score accounting
+ok 14 - 100 seeded full matches preserve all cards, legal phases and score accounting
+  ---
+  duration_ms: 496.9197
+  type: 'test'
+  ...
+# Subtest: restoring a match preserves the draw, opponent turn, settlement and subsequent deals
+ok 15 - restoring a match preserves the draw, opponent turn, settlement and subsequent deals
+  ---
+  duration_ms: 8.6969
+  type: 'test'
+  ...
+# Subtest: eight languages cover every message and preserve interpolation parameters
+ok 16 - eight languages cover every message and preserve interpolation parameters
+  ---
+  duration_ms: 3.9668
+  type: 'test'
+  ...
+# Subtest: the lobby registers one local entry, a cover and all seven translated cards
+ok 17 - the lobby registers one local entry, a cover and all seven translated cards
+  ---
+  duration_ms: 3.3577
+  type: 'test'
+  ...
+# Subtest: all entry resources exist and are relative; shared scripts load in order
+ok 18 - all entry resources exist and are relative; shared scripts load in order
+  ---
+  duration_ms: 1.1162
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 620.8645

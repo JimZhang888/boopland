@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: 300 generated boards have no initial matches and at least one legal move
+ok 1 - 300 generated boards have no initial matches and at least one legal move
+  ---
+  duration_ms: 33.3155
+  type: 'test'
+  ...
+# Subtest: generation terminates even with constant random input
+ok 2 - generation terminates even with constant random input
+  ---
+  duration_ms: 0.5369
+  type: 'test'
+  ...
+# Subtest: matches include long lines and deduplicate an intersection
+ok 3 - matches include long lines and deduplicate an intersection
+  ---
+  duration_ms: 0.4945
+  type: 'test'
+  ...
+# Subtest: swaps respect row edges, adjacency, empty cells and matching
+ok 4 - swaps respect row edges, adjacency, empty cells and matching
+  ---
+  duration_ms: 0.681
+  type: 'test'
+  ...
+# Subtest: gravity keeps surviving tile identities and order, and refills every hole
+ok 5 - gravity keeps surviving tile identities and order, and refills every hole
+  ---
+  duration_ms: 0.2298
+  type: 'test'
+  ...
+# Subtest: shuffle preserves tiles while returning a stable and playable board
+ok 6 - shuffle preserves tiles while returning a stable and playable board
+  ---
+  duration_ms: 17.4204
+  type: 'test'
+  ...
+# Subtest: scoring caps chain multipliers and star thresholds are exact
+ok 7 - scoring caps chain multipliers and star thresholds are exact
+  ---
+  duration_ms: 0.1851
+  type: 'test'
+  ...
+# Subtest: 100 full simulated rounds resolve cascades and stay playable
+ok 8 - 100 full simulated rounds resolve cascades and stay playable
+  ---
+  duration_ms: 258.0415
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 368.5575

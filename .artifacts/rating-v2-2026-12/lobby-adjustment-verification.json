@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-05",
+  "rankingVersion": "v1+traditional-2",
+  "adjusted": 20,
+  "pages": [
+    {
+      "mode": "file",
+      "page": 1,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 2,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 3,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 4,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 5,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 6,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 7,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 8,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 9,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 10,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 11,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 12,
+      "count": 12
+    },
+    {
+      "mode": "file",
+      "page": 13,
+      "count": 7
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 1,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 2,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 3,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 4,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 5,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 6,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 7,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 8,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 9,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 10,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 11,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 12,
+      "count": 12
+    },
+    {
+      "mode": "http-subdirectory",
+      "page": 13,
+      "count": 7
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "checks": [
+    "151 records: exactly 20 deductions, other fields unchanged; Markdown and JSON match",
+    "All 13 pages: file and HTTP subdirectory; 151 unique games",
+    "Category, search, refresh, stable ties; v2.2 pending scores remain null"
+  ],
+  "errors": [],
+  "browser": "158.0.8127.37",
+  "firstPage": [
+    {
+      "title": "墨牌工坊",
+      "score": 94.3
+    },
+    {
+      "title": "纸塔牌途",
+      "score": 94.3
+    },
+    {
+      "title": "纸上远征：浮岛商旅",
+      "score": 94.3
+    },
+    {
+      "title": "纸上 2048",
+      "score": 93.3
+    },
+    {
+      "title": "口袋停车场",
+      "score": 92
+    },
+    {
+      "title": "袖珍文明",
+      "score": 91.5
+    },
+    {
+      "title": "六角小田园",
+      "score": 91.3
+    },
+    {
+      "title": "管线工坊",
+      "score": 91.3
+    },
+    {
+      "title": "云岫问心",
+      "score": 91
+    },
+    {
+      "title": "背包远征",
+      "score": 91
+    },
+    {
+      "title": "纸上防线 · MaxTD",
+      "score": 90.5
+    },
+    {
+      "title": "俄罗斯方块",
+      "score": 90.5
+    }
+  ],
+  "status": "passed"
+}

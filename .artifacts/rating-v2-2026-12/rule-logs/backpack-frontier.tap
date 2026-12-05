@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: 30 differentiated items and six unique craft outputs
+ok 1 - 30 differentiated items and six unique craft outputs
+  ---
+  duration_ms: 0.7214
+  type: 'test'
+  ...
+# Subtest: seed reproduces initial stock and local rivals; different seed differs
+ok 2 - seed reproduces initial stock and local rivals; different seed differs
+  ---
+  duration_ms: 5.517
+  type: 'test'
+  ...
+# Subtest: initial state and sequential item identity are valid
+ok 3 - initial state and sequential item identity are valid
+  ---
+  duration_ms: 0.9625
+  type: 'test'
+  ...
+# Subtest: all rotations preserve occupied area, normalize origin and reject overflow
+ok 4 - all rotations preserve occupied area, normalize origin and reject overflow
+  ---
+  duration_ms: 0.6326
+  type: 'test'
+  ...
+# Subtest: overlap and out-of-bounds moves are atomic; own cells may be reused
+ok 5 - overlap and out-of-bounds moves are atomic; own cells may be reused
+  ---
+  duration_ms: 1.0863
+  type: 'test'
+  ...
+# Subtest: rotation turns directional star slots and creates/removes a real bonus
+ok 6 - rotation turns directional star slots and creates/removes a real bonus
+  ---
+  duration_ms: 0.9577
+  type: 'test'
+  ...
+# Subtest: two stars on the same item count once; wrong item tags do not activate
+ok 7 - two stars on the same item count once; wrong item tags do not activate
+  ---
+  duration_ms: 0.1142
+  type: 'test'
+  ...
+# Subtest: moving the same stone changes an actual battle outcome
+ok 8 - moving the same stone changes an actual battle outcome
+  ---
+  duration_ms: 0.8525
+  type: 'test'
+  ...
+# Subtest: all eight star effects modify their designated combat attributes
+ok 9 - all eight star effects modify their designated combat attributes
+  ---
+  duration_ms: 0.2092
+  type: 'test'
+  ...
+# Subtest: stowing and repacking conserve objects and remove combat effects
+ok 10 - stowing and repacking conserve objects and remove combat effects
+  ---
+  duration_ms: 0.8214
+  type: 'test'
+  ...
+# Subtest: buying, selling and failed repeated purchase conserve coins and identities
+ok 11 - buying, selling and failed repeated purchase conserve coins and identities
+  ---
+  duration_ms: 0.9908
+  type: 'test'
+  ...
+# Subtest: insufficient funds and stash overflow cannot lose coins or offers
+ok 12 - insufficient funds and stash overflow cannot lose coins or offers
+  ---
+  duration_ms: 0.7401
+  type: 'test'
+  ...
+# Subtest: locks survive refresh and advancing a round; locked-all refresh is free
+ok 13 - locks survive refresh and advancing a round; locked-all refresh is free
+  ---
+  duration_ms: 2.3072
+  type: 'test'
+  ...
+# Subtest: diagonal contact cannot craft and unplaced materials cannot craft
+ok 14 - diagonal contact cannot craft and unplaced materials cannot craft
+  ---
+  duration_ms: 0.7811
+  type: 'test'
+  ...
+# Subtest: all recipes consume exactly two ingredients and repeated crafting is idempotent
+ok 15 - all recipes consume exactly two ingredients and repeated crafting is idempotent
+  ---
+  duration_ms: 2.9509
+  type: 'test'
+  ...
+# Subtest: cooldown delays first attack and stamina budget causes measurable waits
+ok 16 - cooldown delays first attack and stamina budget causes measurable waits
+  ---
+  duration_ms: 0.441
+  type: 'test'
+  ...
+# Subtest: poison, shield penetration, reflection and healing produce combat events
+ok 17 - poison, shield penetration, reflection and healing produce combat events
+  ---
+  duration_ms: 0.3587
+  type: 'test'
+  ...
+# Subtest: simultaneous knockouts and passive-only packs terminate as draws
+ok 18 - simultaneous knockouts and passive-only packs terminate as draws
+  ---
+  duration_ms: 0.468
+  type: 'test'
+  ...
+# Subtest: damage report includes poison and excludes shield absorption and overkill
+ok 19 - damage report includes poison and excludes shield absorption and overkill
+  ---
+  duration_ms: 0.2142
+  type: 'test'
+  ...
+# Subtest: combat terminates and deterministic output holds across 64 generated packs
+ok 20 - combat terminates and deterministic output holds across 64 generated packs
+  ---
+  duration_ms: 238.2527
+  type: 'test'
+  ...
+# Subtest: combat state blocks trading and rewards apply only once
+ok 21 - combat state blocks trading and rewards apply only once
+  ---
+  duration_ms: 1.4782
+  type: 'test'
+  ...
+# Subtest: no packed weapon prevents departure without advancing RNG or state
+ok 22 - no packed weapon prevents departure without advancing RNG or state
+  ---
+  duration_ms: 0.3707
+  type: 'test'
+  ...
+# Subtest: shop and report saves resume exactly, preserving the next random sequence
+ok 23 - shop and report saves resume exactly, preserving the next random sequence
+  ---
+  duration_ms: 2.7631
+  type: 'test'
+  ...
+# Subtest: malformed, incompatible and structurally corrupt saves safely reset
+ok 24 - malformed, incompatible and structurally corrupt saves safely reset
+  ---
+  duration_ms: 9.8631
+  type: 'test'
+  ...
+# Subtest: restarting with the same seed resets progress and reproduces the route
+ok 25 - restarting with the same seed resets progress and reproduces the route
+  ---
+  duration_ms: 2.1093
+  type: 'test'
+  ...
+# Subtest: save IDs reject inherited keys and non-string coercions at every persisted item lookup
+ok 26 - save IDs reject inherited keys and non-string coercions at every persisted item lookup
+  ---
+  duration_ms: 93.9335
+  type: 'test'
+  ...
+# Subtest: report events require item IDs for hits and heals and rebuild derived item lookups
+ok 27 - report events require item IDs for hits and heals and rebuild derived item lookups
+  ---
+  duration_ms: 2.8525
+  type: 'test'
+  ...
+# Subtest: invalid item lookups and transaction indices cannot alter inventory or introduce NaN coins
+ok 28 - invalid item lookups and transaction indices cannot alter inventory or introduce NaN coins
+  ---
+  duration_ms: 14.9218
+  type: 'test'
+  ...
+# Subtest: money mutations reject non-finite, coerced and out-of-range balances atomically
+ok 29 - money mutations reject non-finite, coerced and out-of-range balances atomically
+  ---
+  duration_ms: 27.2337
+  type: 'test'
+  ...
+# Subtest: sales and next-round rewards cannot overflow the validated coin range
+ok 30 - sales and next-round rewards cannot overflow the validated coin range
+  ---
+  duration_ms: 0.9076
+  type: 'test'
+  ...
+# Subtest: complete losing expedition still reaches all sixteen distinct shop/battle rounds
+ok 31 - complete losing expedition still reaches all sixteen distinct shop/battle rounds
+  ---
+  duration_ms: 49.9548
+  type: 'test'
+  ...
+# Subtest: independent buyer/packer wins three full campaigns through public rules and saves
+ok 32 - independent buyer/packer wins three full campaigns through public rules and saves
+  ---
+  duration_ms: 3345.2959
+  type: 'test'
+  ...
+# Subtest: all eight languages provide every UI key and all 30 item names
+ok 33 - all eight languages provide every UI key and all 30 item names
+  ---
+  duration_ms: 2.4406
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3875.3804

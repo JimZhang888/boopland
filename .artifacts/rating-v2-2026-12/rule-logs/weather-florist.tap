@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: a fixed trading week balances each cash drawer and each flower bin
+ok 1 - a fixed trading week balances each cash drawer and each flower bin
+  ---
+  duration_ms: 1.3418
+  type: 'test'
+  ...
+# Subtest: insufficient cash, fourth kind and invalid quantities leave everything untouched
+ok 2 - insufficient cash, fourth kind and invalid quantities leave everything untouched
+  ---
+  duration_ms: 0.1856
+  type: 'test'
+  ...
+# Subtest: short bouquets consume nothing and receipts can be cashed only once
+ok 3 - short bouquets consume nothing and receipts can be cashed only once
+  ---
+  duration_ms: 0.1278
+  type: 'test'
+  ...
+# Subtest: old stems expire at the paid price; new stems of the same kind survive
+ok 4 - old stems expire at the paid price; new stems of the same kind survive
+  ---
+  duration_ms: 0.5417
+  type: 'test'
+  ...
+# Subtest: zero purchases and no sales are legal through all seven days
+ok 5 - zero purchases and no sales are legal through all seven days
+  ---
+  duration_ms: 0.2076
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50.5719

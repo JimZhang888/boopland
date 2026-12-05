@@ -1,0 +1,20 @@
+✔ file:// mouse moves, legal AI worker reply, round undo and refresh resume (766.9786ms)
+✔ keyboard navigation, flip, black opening and undo boundary (394.1321ms)
+✔ viewport fit: small portrait, short landscape, tablet and desktop (1753.1301ms)
+✔ all eight locales, long text layouts, labels, language-preserving return (1590.1689ms)
+✔ touch input and resizing preserve the current game (383.8165ms)
+✔ resign, undo result, next games, completed match and restart (520.7622ms)
+✔ saved checkmate wins and losses render, undo reopens play (388.2475ms)
+✔ corrupt storage, denied storage and unavailable Worker still allow play (841.1293ms)
+✔ undo and new-match cancel a pending computer calculation (1222.4252ms)
+✔ real clicks complete castling, en-passant and all four promotion choices (1610.0801ms)
+✔ draw result, half-point scoring, result layout and promotion cancel (999.7129ms)
+✔ HTTP static hosting loads the same files without requests to remote services (294.8863ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10859.5051

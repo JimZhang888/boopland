@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: All eight languages cover every message and preserve interpolation fields
+ok 1 - All eight languages cover every message and preserve interpolation fields
+  ---
+  duration_ms: 2.8834
+  type: 'test'
+  ...
+# Subtest: Every static binding, dynamic literal and tile face has translations
+ok 2 - Every static binding, dynamic literal and tile face has translations
+  ---
+  duration_ms: 1.1343
+  type: 'test'
+  ...
+# Subtest: Catalog has the requested path, category and seven translated entries
+ok 3 - Catalog has the requested path, category and seven translated entries
+  ---
+  duration_ms: 0.8274
+  type: 'test'
+  ...
+# Subtest: The entry uses existing local resources, one analytics loader and shared i18n before the game
+ok 4 - The entry uses existing local resources, one analytics loader and shared i18n before the game
+  ---
+  duration_ms: 0.5938
+  type: 'test'
+  ...
+# Subtest: An exposed row permits both endpoints but not its middle tile
+ok 5 - An exposed row permits both endpoints but not its middle tile
+  ---
+  duration_ms: 2.7149
+  type: 'test'
+  ...
+# Subtest: Any positive upper overlap blocks; edge contact alone does not
+ok 6 - Any positive upper overlap blocks; edge contact alone does not
+  ---
+  duration_ms: 0.1381
+  type: 'test'
+  ...
+# Subtest: Offset neighbors block sides only at the same level; vertical neighbors do not
+ok 7 - Offset neighbors block sides only at the same level; vertical neighbors do not
+  ---
+  duration_ms: 0.0944
+  type: 'test'
+  ...
+# Subtest: Removed, missing and invalid tile IDs cannot be selected
+ok 8 - Removed, missing and invalid tile IDs cannot be selected
+  ---
+  duration_ms: 0.0845
+  type: 'test'
+  ...
+# Subtest: Pair removal is atomic, counts exactly two, and leaves the input unchanged
+ok 9 - Pair removal is atomic, counts exactly two, and leaves the input unchanged
+  ---
+  duration_ms: 0.1694
+  type: 'test'
+  ...
+# Subtest: Self-pairs, different faces and blocked pairs are rejected without mutation
+ok 10 - Self-pairs, different faces and blocked pairs are rejected without mutation
+  ---
+  duration_ms: 0.1
+  type: 'test'
+  ...
+# Subtest: Flowers match any flower and seasons any season, never each other
+ok 11 - Flowers match any flower and seasons any season, never each other
+  ---
+  duration_ms: 0.1305
+  type: 'test'
+  ...
+# Subtest: No legal pair with tiles remaining is a loss; removing all tiles is a win
+ok 12 - No legal pair with tiles remaining is a loss; removing all tiles is a win
+  ---
+  duration_ms: 0.1301
+  type: 'test'
+  ...
+# Subtest: Undo restores both tiles, selection eligibility, and the previous terminal state
+ok 13 - Undo restores both tiles, selection eligibility, and the previous terminal state
+  ---
+  duration_ms: 0.2011
+  type: 'test'
+  ...
+# Subtest: garden: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory
+ok 14 - garden: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory
+  ---
+  duration_ms: 3.0854
+  type: 'test'
+  ...
+# Subtest: garden: independent oracle verifies all 72 solution steps for 80 seeds
+ok 15 - garden: independent oracle verifies all 72 solution steps for 80 seeds
+  ---
+  duration_ms: 439.4968
+  type: 'test'
+  ...
+# Subtest: bridge: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory
+ok 16 - bridge: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory
+  ---
+  duration_ms: 0.7482
+  type: 'test'
+  ...
+# Subtest: bridge: independent oracle verifies all 72 solution steps for 80 seeds
+ok 17 - bridge: independent oracle verifies all 72 solution steps for 80 seeds
+  ---
+  duration_ms: 400.4253
+  type: 'test'
+  ...
+# Subtest: stairs: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory
+ok 18 - stairs: 144 tiles have the classic 136 + 4 flowers + 4 seasons inventory
+  ---
+  duration_ms: 0.7747
+  type: 'test'
+  ...
+# Subtest: stairs: independent oracle verifies all 72 solution steps for 80 seeds
+ok 19 - stairs: independent oracle verifies all 72 solution steps for 80 seeds
+  ---
+  duration_ms: 393.9452
+  type: 'test'
+  ...
+# Subtest: Seeded dealing is repeatable; restart restores the same board and empty history
+ok 20 - Seeded dealing is repeatable; restart restores the same board and empty history
+  ---
+  duration_ms: 3.297
+  type: 'test'
+  ...
+# Subtest: Random player paths agree with the independent oracle and can be completely undone
+ok 21 - Random player paths agree with the independent oracle and can be completely undone
+  ---
+  duration_ms: 449.6231
+  type: 'test'
+  ...
+# Subtest: Hints solve a fresh certified deal and never suggest a blocked or unequal pair after deviation
+ok 22 - Hints solve a fresh certified deal and never suggest a blocked or unequal pair after deviation
+  ---
+  duration_ms: 8.5999
+  type: 'test'
+  ...
+# Subtest: Snapshot replay preserves a partial deal, victory, undo and restart
+ok 23 - Snapshot replay preserves a partial deal, victory, undo and restart
+  ---
+  duration_ms: 5.5208
+  type: 'test'
+  ...
+# Subtest: Corrupt, repeated, forged and oversized move histories are rejected
+ok 24 - Corrupt, repeated, forged and oversized move histories are rejected
+  ---
+  duration_ms: 2.5826
+  type: 'test'
+  ...
+# Subtest: A three-board journey advances only after wins and stops after its final board
+ok 25 - A three-board journey advances only after wins and stops after its final board
+  ---
+  duration_ms: 3.9435
+  type: 'test'
+  ...
+# Subtest: Session validation rejects wrong round, layout, seed, counters and mode
+ok 26 - Session validation rejects wrong round, layout, seed, counters and mode
+  ---
+  duration_ms: 2.1419
+  type: 'test'
+  ...
+# Subtest: Unavailable storage and damaged JSON never stop new gameplay; valid saves continue
+ok 27 - Unavailable storage and damaged JSON never stop new gameplay; valid saves continue
+  ---
+  duration_ms: 1.6159
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1828.7693

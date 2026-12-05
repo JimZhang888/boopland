@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: a full volley collides, scores, returns, and advances exactly one wave
+ok 1 - a full volley collides, scores, returns, and advances exactly one wave
+  ---
+  duration_ms: 13.9745
+  type: 'test'
+  ...
+# Subtest: adjacent bombs chain once, award energy, and collect nearby +5
+ok 2 - adjacent bombs chain once, award energy, and collect nearby +5
+  ---
+  duration_ms: 0.207
+  type: 'test'
+  ...
+# Subtest: pause freezes all physics and can resume a volley
+ok 3 - pause freezes all physics and can resume a volley
+  ---
+  duration_ms: 1.8665
+  type: 'test'
+  ...
+# Subtest: a brick face reflects a marble without tunnelling at double speed
+ok 4 - a brick face reflects a marble without tunnelling at double speed
+  ---
+  duration_ms: 0.1706
+  type: 'test'
+  ...
+# Subtest: piercing consumes the charge and passes through multiple rows
+ok 5 - piercing consumes the charge and passes through multiple rows
+  ---
+  duration_ms: 0.256
+  type: 'test'
+  ...
+# Subtest: recall is gated and brings the volley to the next round
+ok 6 - recall is gated and brings the volley to the next round
+  ---
+  duration_ms: 6.4819
+  type: 'test'
+  ...
+# Subtest: danger-line loss and restart restore a clean game
+ok 7 - danger-line loss and restart restore a clean game
+  ---
+  duration_ms: 0.1625
+  type: 'test'
+  ...
+# Subtest: extreme aim angles terminate and never produce invalid coordinates
+ok 8 - extreme aim angles terminate and never produce invalid coordinates
+  ---
+  duration_ms: 44.3811
+  type: 'test'
+  ...
+# Subtest: endless waves remain bounded and all generated rows have bombs
+ok 9 - endless waves remain bounded and all generated rows have bombs
+  ---
+  duration_ms: 0.7359
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 117.887

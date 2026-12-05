@@ -1,0 +1,2968 @@
+{
+  "startedAt": "2026-12-05T03:58:18.936Z",
+  "commit": "f1a9d3521453cb3db5ce4593cf36938ab46cc7ff",
+  "method": "Existing Node rule/runtime test suites; not browser or manual playthrough evidence.",
+  "games": [
+    {
+      "slug": "cloud-vow",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "paper-farm",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "one-page-detective",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "paper-billiards",
+      "status": "passed",
+      "tests": [
+        "games/paper-billiards/engine.test.cjs"
+      ],
+      "elapsedMs": 156,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 120.8451
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-billiards.tap"
+    },
+    {
+      "slug": "tiny-factory",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "little-kun",
+      "status": "passed",
+      "tests": [
+        "games/little-kun/engine.test.cjs",
+        "games/little-kun/runtime.test.cjs"
+      ],
+      "elapsedMs": 220,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 181.4891
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/little-kun.tap"
+    },
+    {
+      "slug": "yesterday-me",
+      "status": "passed",
+      "tests": [
+        "games/yesterday-me/engine.test.cjs"
+      ],
+      "elapsedMs": 125,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 91.893
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/yesterday-me.tap"
+    },
+    {
+      "slug": "desk-drift",
+      "status": "passed",
+      "tests": [
+        "games/desk-drift/engine.test.cjs"
+      ],
+      "elapsedMs": 156,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 120.5082
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/desk-drift.tap"
+    },
+    {
+      "slug": "cat-stealth",
+      "status": "passed",
+      "tests": [
+        "games/cat-stealth/engine.test.cjs"
+      ],
+      "elapsedMs": 149,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 114.8328
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/cat-stealth.tap"
+    },
+    {
+      "slug": "dice-jianghu",
+      "status": "passed",
+      "tests": [
+        "games/dice-jianghu/engine.test.cjs"
+      ],
+      "elapsedMs": 606,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 571.5792
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/dice-jianghu.tap"
+    },
+    {
+      "slug": "hex-meadow",
+      "status": "passed",
+      "tests": [
+        "games/hex-meadow/engine.test.cjs"
+      ],
+      "elapsedMs": 209,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 173.8515
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/hex-meadow.tap"
+    },
+    {
+      "slug": "corner-coffee",
+      "status": "passed",
+      "tests": [
+        "games/corner-coffee/engine.test.cjs",
+        "games/corner-coffee/integration.test.cjs"
+      ],
+      "elapsedMs": 142,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 107.1186
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/corner-coffee.tap"
+    },
+    {
+      "slug": "gin-rummy",
+      "status": "passed",
+      "tests": [
+        "games/gin-rummy/engine.test.cjs",
+        "games/gin-rummy/integration.test.cjs"
+      ],
+      "elapsedMs": 656,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 620.8645
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/gin-rummy.tap"
+    },
+    {
+      "slug": "doudizhu",
+      "status": "passed",
+      "tests": [
+        "games/doudizhu/engine.test.cjs"
+      ],
+      "elapsedMs": 273,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 237.3592
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/doudizhu.tap"
+    },
+    {
+      "slug": "tractor",
+      "status": "passed",
+      "tests": [
+        "games/tractor/engine.test.js"
+      ],
+      "elapsedMs": 719,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 685.2608
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/tractor.tap"
+    },
+    {
+      "slug": "hearts",
+      "status": "passed",
+      "tests": [
+        "games/hearts/engine.test.cjs",
+        "games/hearts/integration.test.cjs"
+      ],
+      "elapsedMs": 497,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 459.6235
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/hearts.tap"
+    },
+    {
+      "slug": "paper-wardrobe",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "clockwork-town",
+      "status": "passed",
+      "tests": [
+        "games/clockwork-town/engine.test.cjs"
+      ],
+      "elapsedMs": 114,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 79.8323
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/clockwork-town.tap"
+    },
+    {
+      "slug": "maxtd",
+      "status": "passed",
+      "tests": [
+        "games/maxtd/tests/engine.test.cjs",
+        "games/maxtd/tests/integration.test.cjs"
+      ],
+      "elapsedMs": 197,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 25,
+        "pass": 25,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 158.9169
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/maxtd.tap"
+    },
+    {
+      "slug": "animal-match",
+      "status": "passed",
+      "tests": [
+        "games/animal-match/engine.test.cjs"
+      ],
+      "elapsedMs": 403,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 368.5575
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/animal-match.tap"
+    },
+    {
+      "slug": "suitcase-story",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "animal-link",
+      "status": "passed",
+      "tests": [
+        "games/animal-link/engine.test.cjs"
+      ],
+      "elapsedMs": 329,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 292.201
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/animal-link.tap"
+    },
+    {
+      "slug": "picture-slide",
+      "status": "passed",
+      "tests": [
+        "games/picture-slide/engine.test.js"
+      ],
+      "elapsedMs": 104,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 70.5178
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/picture-slide.tap"
+    },
+    {
+      "slug": "cat-sokoban",
+      "status": "passed",
+      "tests": [
+        "games/cat-sokoban/engine.test.cjs"
+      ],
+      "elapsedMs": 1096,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1060.3299
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/cat-sokoban.tap"
+    },
+    {
+      "slug": "cloud-leap",
+      "status": "passed",
+      "tests": [
+        "games/cloud-leap/game.test.cjs",
+        "games/cloud-leap/runtime.test.cjs"
+      ],
+      "elapsedMs": 3389,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3354.0425
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/cloud-leap.tap"
+    },
+    {
+      "slug": "office-slacker",
+      "status": "passed",
+      "tests": [
+        "games/office-slacker/engine.test.cjs"
+      ],
+      "elapsedMs": 110,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 72.0175
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/office-slacker.tap"
+    },
+    {
+      "slug": "ninefold-quest",
+      "status": "passed",
+      "tests": [
+        "games/ninefold-quest/engine.test.cjs"
+      ],
+      "elapsedMs": 102,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 65.3697
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/ninefold-quest.tap"
+    },
+    {
+      "slug": "marble-rush",
+      "status": "passed",
+      "tests": [
+        "games/marble-rush/engine.test.cjs"
+      ],
+      "elapsedMs": 152,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 117.887
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/marble-rush.tap"
+    },
+    {
+      "slug": "nantong-changpai",
+      "status": "passed",
+      "tests": [
+        "games/nantong-changpai/art.test.js",
+        "games/nantong-changpai/engine.test.js"
+      ],
+      "elapsedMs": 6809,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 6774.96
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/nantong-changpai.tap"
+    },
+    {
+      "slug": "tetris",
+      "status": "passed",
+      "tests": [
+        "games/tetris/engine.test.cjs"
+      ],
+      "elapsedMs": 99,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 63.2365
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/tetris.tap"
+    },
+    {
+      "slug": "mini-mow",
+      "status": "passed",
+      "tests": [
+        "games/mini-mow/engine.test.cjs"
+      ],
+      "elapsedMs": 475,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 439.8702
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/mini-mow.tap"
+    },
+    {
+      "slug": "paper-flight",
+      "status": "passed",
+      "tests": [
+        "games/paper-flight/engine.test.cjs"
+      ],
+      "elapsedMs": 97,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 63.8076
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-flight.tap"
+    },
+    {
+      "slug": "core-descent",
+      "status": "passed",
+      "tests": [
+        "games/core-descent/engine.test.cjs"
+      ],
+      "elapsedMs": 169,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 134.1255
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/core-descent.tap"
+    },
+    {
+      "slug": "paper-snake",
+      "status": "passed",
+      "tests": [
+        "games/paper-snake/engine.test.cjs"
+      ],
+      "elapsedMs": 84,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 50.2956
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-snake.tap"
+    },
+    {
+      "slug": "steel-tide",
+      "status": "passed",
+      "tests": [
+        "games/steel-tide/engine.test.cjs",
+        "games/steel-tide/runtime.test.cjs"
+      ],
+      "elapsedMs": 298,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 262.2459
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/steel-tide.tap"
+    },
+    {
+      "slug": "twenty-four",
+      "status": "passed",
+      "tests": [
+        "games/twenty-four/engine.test.js"
+      ],
+      "elapsedMs": 839,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 806.4554
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/twenty-four.tap"
+    },
+    {
+      "slug": "gomoku",
+      "status": "passed",
+      "tests": [
+        "games/gomoku/engine.test.cjs"
+      ],
+      "elapsedMs": 188,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 149.7039
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/gomoku.tap"
+    },
+    {
+      "slug": "one-cast",
+      "status": "passed",
+      "tests": [
+        "games/one-cast/engine.test.cjs"
+      ],
+      "elapsedMs": 89,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 53.4702
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/one-cast.tap"
+    },
+    {
+      "slug": "paper-stack",
+      "status": "passed",
+      "tests": [
+        "games/paper-stack/engine.test.cjs",
+        "games/paper-stack/runtime.test.cjs"
+      ],
+      "elapsedMs": 149,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 115.5738
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-stack.tap"
+    },
+    {
+      "slug": "old-driver",
+      "status": "passed",
+      "tests": [
+        "games/old-driver/engine.test.cjs"
+      ],
+      "elapsedMs": 108,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 72.0158
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/old-driver.tap"
+    },
+    {
+      "slug": "one-road",
+      "status": "passed",
+      "tests": [
+        "games/one-road/engine.test.cjs"
+      ],
+      "elapsedMs": 108,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 74.1297
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/one-road.tap"
+    },
+    {
+      "slug": "parcel-sorter",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "nine-grid",
+      "status": "passed",
+      "tests": [
+        "games/nine-grid/engine.test.cjs"
+      ],
+      "elapsedMs": 101,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 65.5686
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/nine-grid.tap"
+    },
+    {
+      "slug": "reverse-command",
+      "status": "passed",
+      "tests": [
+        "games/reverse-command/engine.test.js"
+      ],
+      "elapsedMs": 86,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 51.5506
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/reverse-command.tap"
+    },
+    {
+      "slug": "water-sort",
+      "status": "passed",
+      "tests": [
+        "games/water-sort/engine.test.cjs"
+      ],
+      "elapsedMs": 103,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 69.7351
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/water-sort.tap"
+    },
+    {
+      "slug": "pencil-mines",
+      "status": "passed",
+      "tests": [
+        "games/pencil-mines/engine.test.cjs",
+        "games/pencil-mines/runtime.test.cjs"
+      ],
+      "elapsedMs": 329,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 291.5615
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-mines.tap"
+    },
+    {
+      "slug": "slingshot-post",
+      "status": "passed",
+      "tests": [
+        "games/slingshot-post/engine.test.cjs"
+      ],
+      "elapsedMs": 269,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 234.5904
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/slingshot-post.tap"
+    },
+    {
+      "slug": "gold-miner",
+      "status": "passed",
+      "tests": [
+        "games/gold-miner/engine.test.cjs"
+      ],
+      "elapsedMs": 127,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 94.5272
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/gold-miner.tap"
+    },
+    {
+      "slug": "paper-zuma",
+      "status": "passed",
+      "tests": [
+        "games/paper-zuma/engine.test.cjs",
+        "games/paper-zuma/runtime.test.cjs"
+      ],
+      "elapsedMs": 324,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 285.6379
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-zuma.tap"
+    },
+    {
+      "slug": "spider-solitaire",
+      "status": "passed",
+      "tests": [
+        "games/spider-solitaire/engine.test.cjs"
+      ],
+      "elapsedMs": 137,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 103.8989
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/spider-solitaire.tap"
+    },
+    {
+      "slug": "cat-merge",
+      "status": "passed",
+      "tests": [
+        "games/cat-merge/engine.test.cjs"
+      ],
+      "elapsedMs": 709,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 14,
+        "pass": 14,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 669.5398
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/cat-merge.tap"
+    },
+    {
+      "slug": "cut-the-rope",
+      "status": "passed",
+      "tests": [
+        "games/cut-the-rope/engine.test.cjs"
+      ],
+      "elapsedMs": 102,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 66.2669
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/cut-the-rope.tap"
+    },
+    {
+      "slug": "paper-hook",
+      "status": "passed",
+      "tests": [
+        "games/paper-hook/engine.test.cjs"
+      ],
+      "elapsedMs": 106,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 70.9638
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-hook.tap"
+    },
+    {
+      "slug": "paper-golf",
+      "status": "passed",
+      "tests": [
+        "games/paper-golf/engine.test.cjs"
+      ],
+      "elapsedMs": 231,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 197.0336
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-golf.tap"
+    },
+    {
+      "slug": "chicken-crossing",
+      "status": "passed",
+      "tests": [
+        "games/chicken-crossing/engine.test.cjs"
+      ],
+      "elapsedMs": 154,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 118.9172
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/chicken-crossing.tap"
+    },
+    {
+      "slug": "midnight-pancake",
+      "status": "passed",
+      "tests": [
+        "games/midnight-pancake/engine.test.cjs",
+        "games/midnight-pancake/integration.test.cjs"
+      ],
+      "elapsedMs": 140,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 105.172
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/midnight-pancake.tap"
+    },
+    {
+      "slug": "forest-bomber",
+      "status": "passed",
+      "tests": [
+        "games/forest-bomber/engine.test.cjs",
+        "games/forest-bomber/runtime.test.cjs"
+      ],
+      "elapsedMs": 190,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 154.5077
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/forest-bomber.tap"
+    },
+    {
+      "slug": "paper-bridge",
+      "status": "passed",
+      "tests": [
+        "games/paper-bridge/engine.test.cjs"
+      ],
+      "elapsedMs": 347,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 314.3037
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-bridge.tap"
+    },
+    {
+      "slug": "climb-up",
+      "status": "passed",
+      "tests": [
+        "games/climb-up/engine.test.cjs"
+      ],
+      "elapsedMs": 292,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 257.9014
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/climb-up.tap"
+    },
+    {
+      "slug": "paper-beat",
+      "status": "passed",
+      "tests": [
+        "games/paper-beat/engine.test.js"
+      ],
+      "elapsedMs": 89,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 56.1975
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-beat.tap"
+    },
+    {
+      "slug": "yarn-untangle",
+      "status": "passed",
+      "tests": [
+        "games/yarn-untangle/engine.test.cjs"
+      ],
+      "elapsedMs": 732,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 696.9757
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/yarn-untangle.tap"
+    },
+    {
+      "slug": "paper-metro",
+      "status": "passed",
+      "tests": [
+        "games/paper-metro/engine.test.cjs"
+      ],
+      "elapsedMs": 114,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 79.9999
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-metro.tap"
+    },
+    {
+      "slug": "fold-cat",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "desk-curling",
+      "status": "passed",
+      "tests": [
+        "games/desk-curling/engine.test.cjs"
+      ],
+      "elapsedMs": 91,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 54.815
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/desk-curling.tap"
+    },
+    {
+      "slug": "paper-pinball",
+      "status": "passed",
+      "tests": [
+        "games/paper-pinball/engine.test.cjs"
+      ],
+      "elapsedMs": 198,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 4,
+        "pass": 4,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 159.2861
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-pinball.tap"
+    },
+    {
+      "slug": "one-more-card",
+      "status": "passed",
+      "tests": [
+        "games/one-more-card/engine.test.cjs"
+      ],
+      "elapsedMs": 85,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 51.4395
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/one-more-card.tap"
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "shadow-theatre",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "three-move-duel",
+      "status": "passed",
+      "tests": [
+        "games/three-move-duel/engine.test.cjs"
+      ],
+      "elapsedMs": 177,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 139.0452
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/three-move-duel.tap"
+    },
+    {
+      "slug": "pencil-sudoku",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "tangram-landscapes",
+      "status": "passed",
+      "tests": [
+        "games/tangram-landscapes/geometry.test.cjs"
+      ],
+      "elapsedMs": 86,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 49.7371
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/tangram-landscapes.tap"
+    },
+    {
+      "slug": "color-code",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "memory-album",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "lights-out",
+      "status": "passed",
+      "tests": [
+        "games/lights-out/puzzle.test.cjs"
+      ],
+      "elapsedMs": 108,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 3,
+        "pass": 3,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 73.4902
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/lights-out.tap"
+    },
+    {
+      "slug": "pencil-fences",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "slalom-sketch",
+      "status": "passed",
+      "tests": [
+        "games/slalom-sketch/engine.test.cjs"
+      ],
+      "elapsedMs": 95,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 61.1413
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/slalom-sketch.tap"
+    },
+    {
+      "slug": "school-goalkeeper",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "status": "passed",
+      "tests": [
+        "games/kite-on-the-wind/flight.test.cjs"
+      ],
+      "elapsedMs": 102,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 67.9675
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/kite-on-the-wind.tap"
+    },
+    {
+      "slug": "paper-juggler",
+      "status": "passed",
+      "tests": [
+        "games/paper-juggler/engine.test.cjs"
+      ],
+      "elapsedMs": 88,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 53.4037
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-juggler.tap"
+    },
+    {
+      "slug": "tightrope-walk",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "woodland-shutter",
+      "status": "passed",
+      "tests": [
+        "games/woodland-shutter/field.test.cjs"
+      ],
+      "elapsedMs": 91,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 55.1091
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/woodland-shutter.tap"
+    },
+    {
+      "slug": "mirror-lighthouse",
+      "status": "passed",
+      "tests": [
+        "games/mirror-lighthouse/optics.test.cjs"
+      ],
+      "elapsedMs": 91,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 55.3077
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/mirror-lighthouse.tap"
+    },
+    {
+      "slug": "elevator-dispatch",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "last-ferry",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "clockmakers-bench",
+      "status": "passed",
+      "tests": [
+        "games/clockmakers-bench/mechanism.test.cjs"
+      ],
+      "elapsedMs": 88,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 53.7658
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/clockmakers-bench.tap"
+    },
+    {
+      "slug": "echo-maze",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "woodblock-print",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "pencil-nonogram",
+      "status": "passed",
+      "tests": [
+        "games/pencil-nonogram/engine.test.cjs"
+      ],
+      "elapsedMs": 3224,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 12,
+        "pass": 12,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3190.4152
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-nonogram.tap"
+    },
+    {
+      "slug": "grid-fleet",
+      "status": "passed",
+      "tests": [
+        "games/grid-fleet/fleet.test.cjs"
+      ],
+      "elapsedMs": 409,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 375.6855
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/grid-fleet.tap"
+    },
+    {
+      "slug": "five-dice-scorebook",
+      "status": "passed",
+      "tests": [
+        "games/five-dice-scorebook/scorebook.test.cjs"
+      ],
+      "elapsedMs": 93,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 59.1856
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/five-dice-scorebook.tap"
+    },
+    {
+      "slug": "dots-and-boxes",
+      "status": "passed",
+      "tests": [
+        "games/dots-and-boxes/rules.test.cjs"
+      ],
+      "elapsedMs": 105,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 71.5981
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/dots-and-boxes.tap"
+    },
+    {
+      "slug": "peg-solitaire",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "seven-day-island",
+      "status": "passed",
+      "tests": [
+        "games/seven-day-island/island.test.cjs"
+      ],
+      "elapsedMs": 98,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 51.0384
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/seven-day-island.tap"
+    },
+    {
+      "slug": "weather-florist",
+      "status": "passed",
+      "tests": [
+        "games/weather-florist/engine.test.cjs"
+      ],
+      "elapsedMs": 87,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 50.5719
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/weather-florist.tap"
+    },
+    {
+      "slug": "tidepool-journal",
+      "status": "passed",
+      "tests": [
+        "games/tidepool-journal/shore.test.cjs"
+      ],
+      "elapsedMs": 85,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 51.2917
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/tidepool-journal.tap"
+    },
+    {
+      "slug": "attic-auction",
+      "status": "passed",
+      "tests": [
+        "games/attic-auction/auction.test.cjs"
+      ],
+      "elapsedMs": 90,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 56.1989
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/attic-auction.tap"
+    },
+    {
+      "slug": "paper-reversi",
+      "status": "passed",
+      "tests": [
+        "games/paper-reversi/rules.test.cjs"
+      ],
+      "elapsedMs": 707,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 9,
+        "pass": 9,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 671.5482
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-reversi.tap"
+    },
+    {
+      "slug": "music-box-roll",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "post-office-99",
+      "status": "no-test-files",
+      "tests": []
+    },
+    {
+      "slug": "hillside-inn",
+      "status": "passed",
+      "tests": [
+        "games/hillside-inn/inn.test.cjs"
+      ],
+      "elapsedMs": 85,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 6,
+        "pass": 6,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 50.5584
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/hillside-inn.tap"
+    },
+    {
+      "slug": "freecell",
+      "status": "passed",
+      "tests": [
+        "games/freecell/tests/engine.test.js"
+      ],
+      "elapsedMs": 897,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 861.1725
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/freecell.tap"
+    },
+    {
+      "slug": "klondike",
+      "status": "passed",
+      "tests": [
+        "games/klondike/content.test.js",
+        "games/klondike/engine.test.js"
+      ],
+      "elapsedMs": 1386,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1351.095
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/klondike.tap"
+    },
+    {
+      "slug": "xiangqi",
+      "status": "passed",
+      "tests": [
+        "games/xiangqi/engine.test.js",
+        "games/xiangqi/ui.test.js"
+      ],
+      "elapsedMs": 1007,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 42,
+        "pass": 42,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 971.7117
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/xiangqi.tap"
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "status": "passed",
+      "tests": [
+        "games/mahjong-solitaire/content.test.js",
+        "games/mahjong-solitaire/engine.test.js"
+      ],
+      "elapsedMs": 1863,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1828.7693
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/mahjong-solitaire.tap"
+    },
+    {
+      "slug": "checkers",
+      "status": "passed",
+      "tests": [
+        "games/checkers/content.test.cjs",
+        "games/checkers/engine.test.cjs"
+      ],
+      "elapsedMs": 439,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 396.038
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/checkers.tap"
+    },
+    {
+      "slug": "backgammon",
+      "status": "passed",
+      "tests": [
+        "games/backgammon/engine.test.cjs"
+      ],
+      "elapsedMs": 437,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 401.3499
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/backgammon.tap"
+    },
+    {
+      "slug": "mancala",
+      "status": "passed",
+      "tests": [
+        "games/mancala/engine.test.cjs"
+      ],
+      "elapsedMs": 361,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 326.0821
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/mancala.tap"
+    },
+    {
+      "slug": "chess",
+      "status": "passed",
+      "tests": [
+        "games/chess/engine.test.js"
+      ],
+      "elapsedMs": 2228,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2195.4063
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/chess.tap"
+    },
+    {
+      "slug": "pencil-bridges",
+      "status": "passed",
+      "tests": [
+        "games/pencil-bridges/tests/engine.test.cjs"
+      ],
+      "elapsedMs": 174,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 41,
+        "pass": 41,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 140.0449
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-bridges.tap"
+    },
+    {
+      "slug": "akari-lanterns",
+      "status": "passed",
+      "tests": [
+        "games/akari-lanterns/engine.test.js"
+      ],
+      "elapsedMs": 120,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 49,
+        "pass": 49,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 85.5961
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/akari-lanterns.tap"
+    },
+    {
+      "slug": "pencil-kakuro",
+      "status": "passed",
+      "tests": [
+        "games/pencil-kakuro/engine.test.cjs"
+      ],
+      "elapsedMs": 1029,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 46,
+        "pass": 46,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 993.6425
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-kakuro.tap"
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "status": "passed",
+      "tests": [
+        "games/pencil-futoshiki/tests/engine.test.cjs"
+      ],
+      "elapsedMs": 217,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 44,
+        "pass": 44,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 183.969
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-futoshiki.tap"
+    },
+    {
+      "slug": "tent-camp",
+      "status": "passed",
+      "tests": [
+        "games/tent-camp/engine.test.cjs"
+      ],
+      "elapsedMs": 149,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 115.4571
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/tent-camp.tap"
+    },
+    {
+      "slug": "skyscraper-garden",
+      "status": "passed",
+      "tests": [
+        "games/skyscraper-garden/tests/engine.test.cjs"
+      ],
+      "elapsedMs": 244,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 209.573
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/skyscraper-garden.tap"
+    },
+    {
+      "slug": "rolling-block",
+      "status": "passed",
+      "tests": [
+        "games/rolling-block/tests/engine.test.cjs"
+      ],
+      "elapsedMs": 142,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 106.3177
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/rolling-block.tap"
+    },
+    {
+      "slug": "pipe-workshop",
+      "status": "passed",
+      "tests": [
+        "games/pipe-workshop/engine.test.cjs"
+      ],
+      "elapsedMs": 356,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 320.7438
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pipe-workshop.tap"
+    },
+    {
+      "slug": "domino-tiling",
+      "status": "passed",
+      "tests": [
+        "games/domino-tiling/engine.test.cjs"
+      ],
+      "elapsedMs": 133,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 96.1976
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/domino-tiling.tap"
+    },
+    {
+      "slug": "paper-2048",
+      "status": "passed",
+      "tests": [
+        "games/paper-2048/engine.test.cjs"
+      ],
+      "elapsedMs": 327,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 27,
+        "pass": 27,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 287.7124
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-2048.tap"
+    },
+    {
+      "slug": "brick-breaker",
+      "status": "passed",
+      "tests": [
+        "games/brick-breaker/engine.test.cjs"
+      ],
+      "elapsedMs": 141,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 104.6928
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/brick-breaker.tap"
+    },
+    {
+      "slug": "maze-muncher",
+      "status": "passed",
+      "tests": [
+        "games/maze-muncher/engine.test.cjs"
+      ],
+      "elapsedMs": 424,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 22,
+        "pass": 22,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 387.9182
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/maze-muncher.tap"
+    },
+    {
+      "slug": "asteroid-patrol",
+      "status": "passed",
+      "tests": [
+        "games/asteroid-patrol/engine.test.cjs"
+      ],
+      "elapsedMs": 1238,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1201.8202
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/asteroid-patrol.tap"
+    },
+    {
+      "slug": "ladder-rescue",
+      "status": "passed",
+      "tests": [
+        "games/ladder-rescue/engine.test.js",
+        "games/ladder-rescue/storage.test.js"
+      ],
+      "elapsedMs": 1194,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 62,
+        "pass": 62,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1160.8445
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/ladder-rescue.tap"
+    },
+    {
+      "slug": "ink-territory",
+      "status": "passed",
+      "tests": [
+        "games/ink-territory/content.test.cjs",
+        "games/ink-territory/engine.test.cjs"
+      ],
+      "elapsedMs": 400,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 28,
+        "pass": 28,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 366.7728
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/ink-territory.tap"
+    },
+    {
+      "slug": "bubble-orchard",
+      "status": "passed",
+      "tests": [
+        "games/bubble-orchard/engine.test.js"
+      ],
+      "elapsedMs": 1604,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 31,
+        "pass": 31,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1567.6128
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/bubble-orchard.tap"
+    },
+    {
+      "slug": "pocket-traffic",
+      "status": "passed",
+      "tests": [
+        "games/pocket-traffic/tests/engine.test.cjs"
+      ],
+      "elapsedMs": 6181,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 117,
+        "pass": 117,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 6147.8765
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pocket-traffic.tap"
+    },
+    {
+      "slug": "caravan-trader",
+      "status": "passed",
+      "tests": [
+        "games/caravan-trader/engine.test.cjs"
+      ],
+      "elapsedMs": 683,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 29,
+        "pass": 29,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 649.1314
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/caravan-trader.tap"
+    },
+    {
+      "slug": "dungeon-expedition",
+      "status": "passed",
+      "tests": [
+        "games/dungeon-expedition/tests/engine.test.cjs",
+        "games/dungeon-expedition/tests/progression.test.cjs"
+      ],
+      "elapsedMs": 2552,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 40,
+        "pass": 40,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2515.5844
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/dungeon-expedition.tap"
+    },
+    {
+      "slug": "pocket-civilization",
+      "status": "passed",
+      "tests": [
+        "games/pocket-civilization/engine.test.cjs"
+      ],
+      "elapsedMs": 1758,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1725.0423
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/pocket-civilization.tap"
+    },
+    {
+      "slug": "corner-polyomino",
+      "status": "passed",
+      "tests": [
+        "games/corner-polyomino/engine.test.js"
+      ],
+      "elapsedMs": 1492,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 24,
+        "pass": 24,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1457.5653
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/corner-polyomino.tap"
+    },
+    {
+      "slug": "ink-poker",
+      "status": "passed",
+      "tests": [
+        "games/ink-poker/engine.test.cjs"
+      ],
+      "elapsedMs": 1748,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 30,
+        "pass": 30,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1713.9452
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/ink-poker.tap"
+    },
+    {
+      "slug": "paper-spire",
+      "status": "passed",
+      "tests": [
+        "games/paper-spire/engine.test.cjs"
+      ],
+      "elapsedMs": 2172,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2136.6527
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-spire.tap"
+    },
+    {
+      "slug": "siege-tactics",
+      "status": "passed",
+      "tests": [
+        "games/siege-tactics/engine.test.js"
+      ],
+      "elapsedMs": 7604,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 48,
+        "pass": 48,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 7565.5681
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/siege-tactics.tap"
+    },
+    {
+      "slug": "charm-reels",
+      "status": "passed",
+      "tests": [
+        "games/charm-reels/engine.test.cjs"
+      ],
+      "elapsedMs": 1471,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1436.0155
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/charm-reels.tap"
+    },
+    {
+      "slug": "backpack-frontier",
+      "status": "passed",
+      "tests": [
+        "games/backpack-frontier/engine.test.cjs"
+      ],
+      "elapsedMs": 3911,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 33,
+        "pass": 33,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 3875.3804
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/backpack-frontier.tap"
+    },
+    {
+      "slug": "ricochet-delvers",
+      "status": "passed",
+      "tests": [
+        "games/ricochet-delvers/engine.test.cjs"
+      ],
+      "elapsedMs": 437,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 30,
+        "pass": 30,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 401.3564
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/ricochet-delvers.tap"
+    },
+    {
+      "slug": "salvage-shift",
+      "status": "passed",
+      "tests": [
+        "games/salvage-shift/engine.test.cjs"
+      ],
+      "elapsedMs": 1242,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1206.0014
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/salvage-shift.tap"
+    },
+    {
+      "slug": "peg-expedition",
+      "status": "passed",
+      "tests": [
+        "games/peg-expedition/engine.test.cjs"
+      ],
+      "elapsedMs": 4309,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 4271.9254
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/peg-expedition.tap"
+    },
+    {
+      "slug": "summit-journal",
+      "status": "passed",
+      "tests": [
+        "games/summit-journal/engine.test.cjs",
+        "games/summit-journal/locales.test.cjs"
+      ],
+      "elapsedMs": 2940,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 26,
+        "pass": 26,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 2904.3952
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/summit-journal.tap"
+    },
+    {
+      "slug": "corridor-anomalies",
+      "status": "passed",
+      "tests": [
+        "games/corridor-anomalies/engine.test.cjs"
+      ],
+      "elapsedMs": 218,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 47,
+        "pass": 47,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 184.6613
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/corridor-anomalies.tap"
+    },
+    {
+      "slug": "night-guestbook",
+      "status": "passed",
+      "tests": [
+        "games/night-guestbook/engine.test.cjs"
+      ],
+      "elapsedMs": 126,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 16,
+        "pass": 16,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 90.7998
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/night-guestbook.tap"
+    },
+    {
+      "slug": "rescue-dispatch",
+      "status": "passed",
+      "tests": [
+        "games/rescue-dispatch/content.test.cjs",
+        "games/rescue-dispatch/engine.test.cjs"
+      ],
+      "elapsedMs": 564,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 528.4073
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/rescue-dispatch.tap"
+    },
+    {
+      "slug": "stack-village",
+      "status": "passed",
+      "tests": [
+        "games/stack-village/engine.test.cjs"
+      ],
+      "elapsedMs": 326,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 55,
+        "pass": 55,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 292.2206
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/stack-village.tap"
+    },
+    {
+      "slug": "sky-traffic",
+      "status": "passed",
+      "tests": [
+        "games/sky-traffic/engine.test.cjs"
+      ],
+      "elapsedMs": 823,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 790.0966
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/sky-traffic.tap"
+    },
+    {
+      "slug": "card-shop-notebook",
+      "status": "passed",
+      "tests": [
+        "games/card-shop-notebook/engine.test.cjs"
+      ],
+      "elapsedMs": 266,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 232.0158
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/card-shop-notebook.tap"
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "status": "passed",
+      "tests": [
+        "games/deep-dig-notebook/engine.test.cjs"
+      ],
+      "elapsedMs": 1898,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 15,
+        "pass": 15,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1863.9805
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/deep-dig-notebook.tap"
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "status": "passed",
+      "tests": [
+        "games/paper-beast-lineage/engine.test.cjs"
+      ],
+      "elapsedMs": 429,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 393.7261
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-beast-lineage.tap"
+    },
+    {
+      "slug": "relic-cabinet",
+      "status": "passed",
+      "tests": [
+        "games/relic-cabinet/engine.test.cjs"
+      ],
+      "elapsedMs": 188,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 153.9798
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/relic-cabinet.tap"
+    },
+    {
+      "slug": "paper-blast-path",
+      "status": "passed",
+      "tests": [
+        "games/paper-blast-path/engine.test.cjs"
+      ],
+      "elapsedMs": 198,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 48,
+        "pass": 48,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 164.1771
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-blast-path.tap"
+    },
+    {
+      "slug": "seat-harmony",
+      "status": "passed",
+      "tests": [
+        "games/seat-harmony/engine.test.cjs"
+      ],
+      "elapsedMs": 268,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 234.9839
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/seat-harmony.tap"
+    },
+    {
+      "slug": "skybound-caravan",
+      "status": "passed",
+      "tests": [
+        "games/skybound-caravan/engine.test.cjs"
+      ],
+      "elapsedMs": 21524,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 21488.7851
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/skybound-caravan.tap"
+    },
+    {
+      "slug": "room-drafts",
+      "status": "passed",
+      "tests": [
+        "games/room-drafts/engine.test.cjs",
+        "games/room-drafts/save-regression.test.cjs"
+      ],
+      "elapsedMs": 28325,
+      "code": 0,
+      "signal": null,
+      "timedOut": false,
+      "summary": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 28286.3976
+      },
+      "failures": [],
+      "log": ".artifacts/rating-v2-2026-12/rule-logs/room-drafts.tap"
+    }
+  ],
+  "finishedAt": "2026-12-05T03:59:29.666Z",
+  "summary": {
+    "games": 151,
+    "passed": 128,
+    "failed": 0,
+    "noTests": 23
+  }
+}

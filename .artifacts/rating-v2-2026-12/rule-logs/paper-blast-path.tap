@@ -1,0 +1,299 @@
+TAP version 13
+# Subtest: 24 authored, connected rooms have distinct geometry and bounded content
+ok 1 - 24 authored, connected rooms have distinct geometry and bounded content
+  ---
+  duration_ms: 1.3191
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries cover every static and dynamic key without Chinese fallback
+ok 2 - all eight dictionaries cover every static and dynamic key without Chinese fallback
+  ---
+  duration_ms: 1.0413
+  type: 'test'
+  ...
+# Subtest: ground is stable for a full minute and input speed is bounded
+ok 3 - ground is stable for a full minute and input speed is bounded
+  ---
+  duration_ms: 5.3576
+  type: 'test'
+  ...
+# Subtest: one grounded kernel at a time; no air placement; remote detonation
+ok 4 - one grounded kernel at a time; no air placement; remote detonation
+  ---
+  duration_ms: 0.8594
+  type: 'test'
+  ...
+# Subtest: Puff imparts an upward arc and allows an actual platform landing
+ok 5 - Puff imparts an upward arc and allows an actual platform landing
+  ---
+  duration_ms: 0.6895
+  type: 'test'
+  ...
+# Subtest: ray intersection handles edges, parallel rays and intervening solid rectangles
+ok 6 - ray intersection handles edges, parallel rays and intervening solid rectangles
+  ---
+  duration_ms: 0.1012
+  type: 'test'
+  ...
+# Subtest: solid book spine occludes an explosion impulse
+ok 7 - solid book spine occludes an explosion impulse
+  ---
+  duration_ms: 0.1532
+  type: 'test'
+  ...
+# Subtest: a tearing wall shields its far side for this wave, then opens for the next
+ok 8 - a tearing wall shields its far side for this wave, then opens for the next
+  ---
+  duration_ms: 0.1382
+  type: 'test'
+  ...
+# Subtest: Puff cannot tear thick paper, Echo can; Gust cannot tear either paper
+ok 9 - Puff cannot tear thick paper, Echo can; Gust cannot tear either paper
+  ---
+  duration_ms: 0.1853
+  type: 'test'
+  ...
+# Subtest: Gust is directional and gives lateral momentum only inside its cone
+ok 10 - Gust is directional and gives lateral momentum only inside its cone
+  ---
+  duration_ms: 0.1994
+  type: 'test'
+  ...
+# Subtest: only the matching wind activates a pinwheel, and obstacles still occlude it
+ok 11 - only the matching wind activates a pinwheel, and obstacles still occlude it
+  ---
+  duration_ms: 0.1172
+  type: 'test'
+  ...
+# Subtest: Echo pods relay beyond the original radius and do not loop forever
+ok 12 - Echo pods relay beyond the original radius and do not loop forever
+  ---
+  duration_ms: 0.1209
+  type: 'test'
+  ...
+# Subtest: locked types cannot be selected and type discovery follows visited rooms
+ok 13 - locked types cannot be selected and type discovery follows visited rooms
+  ---
+  duration_ms: 0.0849
+  type: 'test'
+  ...
+# Subtest: doors reject missing petals and switches; a locked room cannot be map-warped
+ok 14 - doors reject missing petals and switches; a locked room cannot be map-warped
+  ---
+  duration_ms: 1.3689
+  type: 'test'
+  ...
+# Subtest: falling and manual reset return to the reached flag and preserve discoveries
+ok 15 - falling and manual reset return to the reached flag and preserve discoveries
+  ---
+  duration_ms: 1.0306
+  type: 'test'
+  ...
+# Subtest: pause freezes all simulation state and resume does not consume missed time
+ok 16 - pause freezes all simulation state and resume does not consume missed time
+  ---
+  duration_ms: 0.1052
+  type: 'test'
+  ...
+# Subtest: fixed-step contract rejects variable dt
+ok 17 - fixed-step contract rejects variable dt
+  ---
+  duration_ms: 0.293
+  type: 'test'
+  ...
+# Subtest: high-speed collision cannot tunnel through a solid spine or the floor
+ok 18 - high-speed collision cannot tunnel through a solid spine or the floor
+  ---
+  duration_ms: 0.1581
+  type: 'test'
+  ...
+# Subtest: seeded repeated stress inputs remain finite and bounded for 100,000 ticks
+ok 19 - seeded repeated stress inputs remain finite and bounded for 100,000 ticks
+  ---
+  duration_ms: 47.6016
+  type: 'test'
+  ...
+# Subtest: every room is solved through actual input; every optional stamp is reachable
+    # Subtest: room 1
+    ok 1 - room 1
+      ---
+      duration_ms: 1.3709
+      type: 'test'
+      ...
+    # Subtest: room 2
+    ok 2 - room 2
+      ---
+      duration_ms: 1.2817
+      type: 'test'
+      ...
+    # Subtest: room 3
+    ok 3 - room 3
+      ---
+      duration_ms: 0.6831
+      type: 'test'
+      ...
+    # Subtest: room 4
+    ok 4 - room 4
+      ---
+      duration_ms: 0.592
+      type: 'test'
+      ...
+    # Subtest: room 5
+    ok 5 - room 5
+      ---
+      duration_ms: 0.6799
+      type: 'test'
+      ...
+    # Subtest: room 6
+    ok 6 - room 6
+      ---
+      duration_ms: 0.4751
+      type: 'test'
+      ...
+    # Subtest: room 7
+    ok 7 - room 7
+      ---
+      duration_ms: 0.3407
+      type: 'test'
+      ...
+    # Subtest: room 8
+    ok 8 - room 8
+      ---
+      duration_ms: 0.431
+      type: 'test'
+      ...
+    # Subtest: room 9
+    ok 9 - room 9
+      ---
+      duration_ms: 0.5327
+      type: 'test'
+      ...
+    # Subtest: room 10
+    ok 10 - room 10
+      ---
+      duration_ms: 0.4932
+      type: 'test'
+      ...
+    # Subtest: room 11
+    ok 11 - room 11
+      ---
+      duration_ms: 0.4788
+      type: 'test'
+      ...
+    # Subtest: room 12
+    ok 12 - room 12
+      ---
+      duration_ms: 0.4538
+      type: 'test'
+      ...
+    # Subtest: room 13
+    ok 13 - room 13
+      ---
+      duration_ms: 0.6135
+      type: 'test'
+      ...
+    # Subtest: room 14
+    ok 14 - room 14
+      ---
+      duration_ms: 0.4569
+      type: 'test'
+      ...
+    # Subtest: room 15
+    ok 15 - room 15
+      ---
+      duration_ms: 0.7363
+      type: 'test'
+      ...
+    # Subtest: room 16
+    ok 16 - room 16
+      ---
+      duration_ms: 0.5677
+      type: 'test'
+      ...
+    # Subtest: room 17
+    ok 17 - room 17
+      ---
+      duration_ms: 0.6835
+      type: 'test'
+      ...
+    # Subtest: room 18
+    ok 18 - room 18
+      ---
+      duration_ms: 0.5955
+      type: 'test'
+      ...
+    # Subtest: room 19
+    ok 19 - room 19
+      ---
+      duration_ms: 0.6803
+      type: 'test'
+      ...
+    # Subtest: room 20
+    ok 20 - room 20
+      ---
+      duration_ms: 0.7243
+      type: 'test'
+      ...
+    # Subtest: room 21
+    ok 21 - room 21
+      ---
+      duration_ms: 0.5833
+      type: 'test'
+      ...
+    # Subtest: room 22
+    ok 22 - room 22
+      ---
+      duration_ms: 0.7757
+      type: 'test'
+      ...
+    # Subtest: room 23
+    ok 23 - room 23
+      ---
+      duration_ms: 0.3579
+      type: 'test'
+      ...
+    # Subtest: room 24
+    ok 24 - room 24
+      ---
+      duration_ms: 0.5092
+      type: 'test'
+      ...
+    1..24
+ok 20 - every room is solved through actual input; every optional stamp is reachable
+  ---
+  duration_ms: 16.1355
+  type: 'test'
+  ...
+# Subtest: full journey is reproducible with the same inputs and seed
+ok 21 - full journey is reproducible with the same inputs and seed
+  ---
+  duration_ms: 12.0422
+  type: 'test'
+  ...
+# Subtest: round-trip save resumes at a flag and supports continued full victory
+ok 22 - round-trip save resumes at a flag and supports continued full victory
+  ---
+  duration_ms: 14.1613
+  type: 'test'
+  ...
+# Subtest: checkpoint save drops an airborne bomb safely and retains earned collectibles
+ok 23 - checkpoint save drops an airborne bomb safely and retains earned collectibles
+  ---
+  duration_ms: 0.3586
+  type: 'test'
+  ...
+# Subtest: malformed, oversized and semantically corrupt saves safely start fresh
+ok 24 - malformed, oversized and semantically corrupt saves safely start fresh
+  ---
+  duration_ms: 1.2429
+  type: 'test'
+  ...
+1..24
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 164.1771

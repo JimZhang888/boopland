@@ -1,0 +1,24 @@
+✔ zh-CN 320×568: first-run dialog, running room and help fit (848.8481ms)
+✔ zh-CN 568×320: first-run dialog, running room and help fit (394.6397ms)
+✔ zh-CN 1280×720: first-run dialog, running room and help fit (458.6956ms)
+✔ de 320×568: first-run dialog, running room and help fit (415.0228ms)
+✔ de 568×320: first-run dialog, running room and help fit (401.96ms)
+✔ de 1280×720: first-run dialog, running room and help fit (437.596ms)
+✔ tablet and additional phone orientations keep canvas and all controls visible (429.6877ms)
+✔ all remaining locales render translated UI, title and help without errors (1357.9017ms)
+✔ keyboard controls place, detonate, steer, pause, reset and restart real physics (1215.0975ms)
+✔ real touch hold and tap move and launch on 320px; rotation preserves the journey (1163.0518ms)
+✔ saved progress resumes, map revisits work, and corrupt storage safely recovers (468.1225ms)
+✔ finished saves show the real ending and permit revisiting and a new journey (224.7084ms)
+✔ cover SVG renders as a complete local illustration (116.6648ms)
+✔ a full room is completed via browser buttons and keyboard; UI and saved checkpoint agree (996.0822ms)
+✔ blocked localStorage still starts and plays without an uncaught error (237.8766ms)
+✔ ordinary static HTTP serving resolves local assets and preserves the return language (265.6918ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9557.4487

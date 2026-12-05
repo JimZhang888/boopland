@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "browser": "Chrome/158.0.8127.37",
+  "viewportChecks": 72,
+  "interactions": [
+    "72 viewport/locale combinations: no page scrolling, offscreen or occluded core controls; all lobby links retain language",
+    "Mouse, touch, keyboard, hint, repeat turn, undo after AI, menu pause, refresh and resume",
+    "Victory, defeat and draw dialogs; terminal undo; next round; restart preserving prior points",
+    "Full three-round match by 53 human pit clicks, then rematch reset",
+    "New-match confirmation/cancel; scrollable rules; corrupt save recovery; blocked storage remains playable",
+    "file:// and loopback HTTP entry points both playable"
+  ]
+}

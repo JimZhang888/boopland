@@ -1,0 +1,14 @@
+PASS Direct file launch, menu and level selection
+PASS Nine portrait, landscape, tablet and desktop viewports have no page overflow
+PASS Mid-flight pause freezes animation and resumes the pending shot exactly once
+PASS Touch drag and release fires one real shot
+PASS Keyboard pause blocks firing and pause-menu undo restores the previous board
+PASS Keyboard aiming, swapping, firing, reload and continuation
+PASS Complete first campaign level through real pointer shots and advance
+PASS All eight titles, menu text and return-link language propagation
+PASS Endless mode starts from its real menu
+PASS Supported danger-line fixture loses and can be rescued by undo
+PASS Corrupt saved data opens a playable fresh orchard
+PASS Storage-denied browser still starts and shoots
+PASS Static HTTP launch, local assets, firing and language-preserving lobby link
+PASS No browser script or resource errors

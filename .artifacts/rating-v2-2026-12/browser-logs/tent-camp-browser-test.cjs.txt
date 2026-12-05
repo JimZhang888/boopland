@@ -1,0 +1,17 @@
+PASS file URL loads scripts, translated title, welcome and language-preserving lobby link
+PASS mouse tent/grass/erase, right-click, duplicate toggle and undo
+PASS bad grass blocks solution, check explains failure, hint repairs and undo restores
+PASS keyboard modes, roving focus, arrow movement, space and Z undo work
+PASS reload restores marks and undo history; restart confirmation resets one level
+PASS touch input marks grass and tents on a phone viewport
+PASS victory modal, pairing overlay, undo after victory and next puzzle are functional
+PASS level picker preserves independent unfinished boards
+PASS active clock advances and pauses while instructions are open
+PASS all eight languages fit all nine portrait/landscape viewports on the 8x8 board
+PASS rules and level picker stay reachable in the shortest landscape viewport
+PASS live language updates preserve marks and modal text
+PASS all 24 puzzles are won through real clicks and the final notebook completion is reachable
+PASS corrupt stored JSON is discarded and game remains playable
+PASS blocked storage still supports playing, hints, undo and language links
+PASS no browser script or resource errors occurred
+{"passed":16,"failed":0,"viewportLanguageCombinations":72}

@@ -1,0 +1,21 @@
+✔ file:// boot, real touch selection and run movement reveal a hidden card (651.7381ms)
+✔ draw-three, recycling, keyboard undo, save and refresh preserve exact order (334.7646ms)
+✔ double-click foundation move, legal hint and keyboard navigation work (167.3548ms)
+✔ illegal moves preserve state, and empty columns accept kings through clicks (213.1931ms)
+✔ win, undo victory, next pages, draw-three final page and notebook restart (710.3169ms)
+✔ end deal, undo loss and replay restore the same initial deal (253.9337ms)
+✔ refresh after a win or unfinished deal restores the result and keeps undo available (493.9221ms)
+✔ blocked storage and a corrupted save both leave a playable game (373.9204ms)
+✔ language changes retain the deal and translate titles, dialogs, hints and labels (496.2569ms)
+✔ timer pauses in dialogs and does not charge time before the first move (3702.2905ms)
+✔ nine viewports × eight languages fit the viewport and keep board controls visible (4594.6232ms)
+✔ deep columns stay contained in landscape and their inspector can select buried cards (381.6438ms)
+✔ a local static server also loads the game using only relative game and shared scripts (177.8353ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12740.7325

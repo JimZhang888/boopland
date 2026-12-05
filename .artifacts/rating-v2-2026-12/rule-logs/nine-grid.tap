@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: four-way movement, edges, locked gate and inactive phases
+ok 1 - four-way movement, edges, locked gate and inactive phases
+  ---
+  duration_ms: 0.7602
+  type: 'test'
+  ...
+# Subtest: supplies and chests are finite; upgrades survive a new floor
+ok 2 - supplies and chests are finite; upgrades survive a new floor
+  ---
+  duration_ms: 0.2124
+  type: 'test'
+  ...
+# Subtest: normal, heavy and guarded counters; lethal strikes stop retaliation
+ok 3 - normal, heavy and guarded counters; lethal strikes stop retaliation
+  ---
+  duration_ms: 0.1795
+  type: 'test'
+  ...
+# Subtest: potions are free turns, clamp healing, cannot be spent at full health
+ok 4 - potions are free turns, clamp healing, cannot be spent at full health
+  ---
+  duration_ms: 0.1092
+  type: 'test'
+  ...
+# Subtest: retreat preserves enemy damage and cannot bypass starvation death
+ok 5 - retreat preserves enemy damage and cannot bypass starvation death
+  ---
+  duration_ms: 0.5818
+  type: 'test'
+  ...
+# Subtest: starvation happens before arrival; unreachable supplies do not resurrect
+ok 6 - starvation happens before arrival; unreachable supplies do not resurrect
+  ---
+  duration_ms: 0.0959
+  type: 'test'
+  ...
+# Subtest: fifth gate requires guardian victory; terminal state is stable
+ok 7 - fifth gate requires guardian victory; terminal state is stable
+  ---
+  duration_ms: 0.153
+  type: 'test'
+  ...
+# Subtest: 1,000 generated stages retain all events, a connected map and reproducible seeds
+ok 8 - 1,000 generated stages retain all events, a connected map and reproducible seeds
+  ---
+  duration_ms: 8.6249
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries share interpolation fields; all static resources and lobby entry exist
+ok 9 - eight complete dictionaries share interpolation fields; all static resources and lobby entry exist
+  ---
+  duration_ms: 7.4507
+  type: 'test'
+  ...
+# Subtest: restores the exact encounter and continued random floor layout from accepted input
+ok 10 - restores the exact encounter and continued random floor layout from accepted input
+  ---
+  duration_ms: 0.6445
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.5686

@@ -1,0 +1,109 @@
+TAP version 13
+# campaign 7 {"steps":25898,"loads":96,"deliveries":21,"warnings":3,"nights":[{"seconds":155,"delivered":1625,"quota":1580},{"seconds":189,"delivered":1705,"quota":1640},{"seconds":158,"delivered":1980,"quota":1900},{"seconds":165,"delivered":2003,"quota":1950},{"seconds":195,"delivered":2324,"quota":2310}]}
+# campaign 31 {"steps":28023,"loads":97,"deliveries":24,"warnings":5,"nights":[{"seconds":181,"delivered":1670,"quota":1610},{"seconds":156,"delivered":1740,"quota":1740},{"seconds":224,"delivered":2124,"quota":2000},{"seconds":178,"delivered":2075,"quota":2000},{"seconds":195,"delivered":2407,"quota":2350}]}
+# campaign 20261201 {"steps":24784,"loads":96,"deliveries":21,"warnings":4,"nights":[{"seconds":174,"delivered":1735,"quota":1700},{"seconds":180,"delivered":1706,"quota":1680},{"seconds":159,"delivered":1805,"quota":1780},{"seconds":160,"delivered":1975,"quota":1960},{"seconds":154,"delivered":2225,"quota":2180}]}
+# Subtest: seeded maps: all floor tiles and all items reachable; sufficient quota stock
+ok 1 - seeded maps: all floor tiles and all items reachable; sufficient quota stock
+  ---
+  duration_ms: 440.2852
+  type: 'test'
+  ...
+# Subtest: collision damage capped per hit, contact cooldown, padding and zero floor
+ok 2 - collision damage capped per hit, contact cooldown, padding and zero floor
+  ---
+  duration_ms: 6.8535
+  type: 'test'
+  ...
+# Subtest: each object is credited once; dropping does not mint money; extraction requires quota and dock
+ok 3 - each object is credited once; dropping does not mint money; extraction requires quota and dock
+  ---
+  duration_ms: 8.5439
+  type: 'test'
+  ...
+# Subtest: weight, inertia, actual wall collisions and capped frame interval
+ok 4 - weight, inertia, actual wall collisions and capped frame interval
+  ---
+  duration_ms: 25.1413
+  type: 'test'
+  ...
+# Subtest: noise draws a caretaker, Hush spends one use and cooldown prevents reuse
+ok 5 - noise draws a caretaker, Hush spends one use and cooldown prevents reuse
+  ---
+  duration_ms: 11.9561
+  type: 'test'
+  ...
+# Subtest: pause freezes physics, patrols, time and tools; resume has no time jump
+ok 6 - pause freezes physics, patrols, time and tools; resume has no time jump
+  ---
+  duration_ms: 5.6495
+  type: 'test'
+  ...
+# Subtest: time, warnings and insufficient value fail cleanly; restart restores the same reachable night
+ok 7 - time, warnings and insufficient value fail cleanly; restart restores the same reachable night
+  ---
+  duration_ms: 38.6821
+  type: 'test'
+  ...
+# Subtest: storage roundtrip restores safely paused and rejects damaged or forged structure
+ok 8 - storage roundtrip restores safely paused and rejects damaged or forged structure
+  ---
+  duration_ms: 63.6287
+  type: 'test'
+  ...
+# Subtest: save extensions cannot replace seeded item definitions or inflate a delivery
+ok 9 - save extensions cannot replace seeded item definitions or inflate a delivery
+  ---
+  duration_ms: 21.991
+  type: 'test'
+  ...
+# Subtest: save extensions cannot inject guard routes, replanning timers or prototypes
+ok 10 - save extensions cannot inject guard routes, replanning timers or prototypes
+  ---
+  duration_ms: 23.5018
+  type: 'test'
+  ...
+# Subtest: legacy v1 progress survives allowlisted restore across every nested save object
+ok 11 - legacy v1 progress survives allowlisted restore across every nested save object
+  ---
+  duration_ms: 150.8813
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries have matching placeholders and translated text
+ok 12 - eight complete dictionaries have matching placeholders and translated text
+  ---
+  duration_ms: 0.861
+  type: 'test'
+  ...
+# Subtest: workshop spending is bounded, upgrades persist, and active shifts cannot buy
+ok 13 - workshop spending is bounded, upgrades persist, and active shifts cannot buy
+  ---
+  duration_ms: 10.2066
+  type: 'test'
+  ...
+# Subtest: complete five-night rule simulation, seed 7
+ok 14 - complete five-night rule simulation, seed 7
+  ---
+  duration_ms: 111.4119
+  type: 'test'
+  ...
+# Subtest: complete five-night rule simulation, seed 31
+ok 15 - complete five-night rule simulation, seed 31
+  ---
+  duration_ms: 116.8604
+  type: 'test'
+  ...
+# Subtest: complete five-night rule simulation, seed 20261201
+ok 16 - complete five-night rule simulation, seed 20261201
+  ---
+  duration_ms: 111.3266
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 16
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1206.0014

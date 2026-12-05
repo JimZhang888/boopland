@@ -1,0 +1,4350 @@
+{
+  "date": "2026-12-05",
+  "method": "Script-planned routes performed with real pointer/keyboard input; no gameplay-state injection, no human-time or subjective audio claims.",
+  "games": [
+    {
+      "slug": "paper-wardrobe",
+      "startedAt": "2026-12-05T04:10:31.169Z",
+      "checks": [
+        "Three distinct looks saved, duplicate does not consume slot, refresh restoration, individual deletion, real PNG export",
+        "Returned to lobby with language preserved"
+      ],
+      "inputs": [
+        {
+          "selector": "#inspire",
+          "kind": "mouse"
+        },
+        {
+          "selector": "locator('[data-item]').first()",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#submit",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#submit",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#inspire",
+          "kind": "touch"
+        },
+        {
+          "selector": "locator('[data-item]').nth(1)",
+          "kind": "touch"
+        },
+        {
+          "selector": "#submit",
+          "kind": "touch"
+        },
+        {
+          "selector": "#submit",
+          "kind": "touch"
+        },
+        {
+          "selector": "#inspire",
+          "kind": "touch"
+        },
+        {
+          "selector": "locator('[data-item]').nth(2)",
+          "kind": "touch"
+        },
+        {
+          "selector": "#submit",
+          "kind": "touch"
+        },
+        {
+          "selector": "#submit",
+          "kind": "touch"
+        },
+        {
+          "selector": "#album",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-delete=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#close-dialog",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#export",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#dialog-content a[download]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#close-dialog",
+          "kind": "mouse"
+        }
+      ],
+      "screens": [
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/start.png",
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/look-1-saved.png",
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/look-2-saved.png",
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/look-3-saved.png",
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/short-landscape-hidden-controls.png",
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/album-delete.png",
+        ".artifacts/rating-v2-2026-12/journeys/paper-wardrobe/export-preview.png"
+      ],
+      "layouts": [
+        {
+          "phase": "album",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 18,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 33,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 24,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "album",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ 保存 PNG 明信片",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ Save PNG postcard",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ PNGで保存",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ PNG 엽서 저장",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 18,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Garder la tenue ↗",
+              "inside": false,
+              "hit": true,
+              "scrollable": false
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 33,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ PNG-Postkarte speichern",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 24,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ Salvar cartão PNG",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ Save PNG postcard",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ PNGで保存",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ Enregistrer en PNG",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "↓ Guardar postal PNG",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "export",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "export",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        }
+      ],
+      "errors": [],
+      "fullJourney": true,
+      "samples": 3,
+      "defects": [
+        {
+          "severity": "P1",
+          "dimension": "D10",
+          "viewport": {
+            "width": 568,
+            "height": 320
+          },
+          "message": "Short landscape hides the only album and help controls; saved looks cannot be viewed or managed from this layout.",
+          "albumHidden": true,
+          "helpHidden": true
+        }
+      ],
+      "status": "passed",
+      "finishedAt": "2026-12-05T04:10:37.395Z"
+    },
+    {
+      "slug": "one-page-detective",
+      "startedAt": "2026-12-05T04:12:18.215Z",
+      "checks": [
+        "case 1: six clues, wrong/correct contradiction, wrong actor, reordered timeline, solved, refresh persisted",
+        "case 2: six clues, wrong/correct contradiction, wrong actor, reordered timeline, solved, refresh persisted",
+        "case 3: six clues, wrong/correct contradiction, wrong actor, reordered timeline, solved, refresh persisted",
+        "Keyboard tabs, cancelled restart, confirmed current-case reset preserves other cases, progressive hint",
+        "Returned to lobby with language preserved"
+      ],
+      "inputs": [
+        {
+          "selector": "[data-clue=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-clue=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-clue=\"2\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-clue=\"3\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-clue=\"4\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-clue=\"5\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-witness=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-evidence=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-witness=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-evidence=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-witness=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-evidence=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#reconstruct",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-actor=\"2\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-action=\"submit\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-actor=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-move=\"1\"][data-direction=\"-1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-move=\"2\"][data-direction=\"-1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-action=\"submit\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#dialog-close",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#archive",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-open-case=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"2\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"3\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"4\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"5\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-witness=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-evidence=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-witness=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-evidence=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-witness=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-evidence=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "touch"
+        },
+        {
+          "selector": "#reconstruct",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-actor=\"2\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-action=\"submit\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-actor=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-move=\"1\"][data-direction=\"-1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-move=\"2\"][data-direction=\"-1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-action=\"submit\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#dialog-close",
+          "kind": "touch"
+        },
+        {
+          "selector": "#archive",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-open-case=\"2\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"2\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"3\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"4\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-clue=\"5\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-witness=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-evidence=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-witness=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-evidence=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-witness=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-evidence=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#challenge",
+          "kind": "touch"
+        },
+        {
+          "selector": "#reconstruct",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-actor=\"2\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-action=\"submit\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-actor=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-move=\"1\"][data-direction=\"-1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-move=\"2\"][data-direction=\"-1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-action=\"submit\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#dialog-close",
+          "kind": "touch"
+        },
+        {
+          "selector": "#help",
+          "kind": "touch"
+        },
+        {
+          "selector": "#dialog-close",
+          "kind": "touch"
+        },
+        {
+          "selector": "#tab-witnesses",
+          "kind": "touch"
+        },
+        {
+          "selector": "#restart",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-action=\"close\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#restart",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-action=\"reset\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#hint",
+          "kind": "touch"
+        },
+        {
+          "selector": "#dialog-close",
+          "kind": "touch"
+        }
+      ],
+      "screens": [
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/start.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/case-1-wrong-pair.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/case-1-solved.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/case-2-wrong-pair.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/case-2-solved.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/case-3-wrong-pair.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/case-3-solved.png",
+        ".artifacts/rating-v2-2026-12/journeys/one-page-detective/progressive-hint.png"
+      ],
+      "layouts": [
+        {
+          "phase": "conclusion",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "查看全部案卷 →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "All case files →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "全事件を見る →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "모든 사건 →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Tous les dossiers →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Alle Fallakten →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Todos los expedientes →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Todos os dossiês →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "查看全部案卷 →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "All case files →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "全事件を見る →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "모든 사건 →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Tous les dossiers →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Alle Fallakten →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Todos los expedientes →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Todos os dossiês →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "conclusion",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "conclusion",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        }
+      ],
+      "errors": [],
+      "fullJourney": true,
+      "samples": 3,
+      "status": "passed",
+      "finishedAt": "2026-12-05T04:12:25.671Z"
+    },
+    {
+      "slug": "lights-out",
+      "startedAt": "2026-12-05T04:12:25.722Z",
+      "checks": [
+        "3x3: real solution of 3 moves, hint and undo",
+        "4x4: real solution of 4 moves, hint and undo",
+        "5x5: real solution of 9 moves, hint and undo",
+        "Keyboard Enter triggers a move; reset clears move count; next round starts normally",
+        "Returned to lobby with language preserved"
+      ],
+      "inputs": [
+        {
+          "selector": "[data-size=\"3\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#undo",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#hint",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"2\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"3\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-size=\"4\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#undo",
+          "kind": "touch"
+        },
+        {
+          "selector": "#hint",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"10\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"13\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"15\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-size=\"5\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"0\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#undo",
+          "kind": "touch"
+        },
+        {
+          "selector": "#hint",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"3\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"5\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"6\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"7\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"11\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"22\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"23\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"24\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#next",
+          "kind": "touch"
+        },
+        {
+          "selector": "#reset",
+          "kind": "touch"
+        },
+        {
+          "selector": ".help-open",
+          "kind": "touch"
+        },
+        {
+          "selector": "#close-help",
+          "kind": "touch"
+        }
+      ],
+      "screens": [
+        ".artifacts/rating-v2-2026-12/journeys/lights-out/start.png",
+        ".artifacts/rating-v2-2026-12/journeys/lights-out/solved-3x3.png",
+        ".artifacts/rating-v2-2026-12/journeys/lights-out/solved-4x4.png",
+        ".artifacts/rating-v2-2026-12/journeys/lights-out/solved-5x5.png"
+      ],
+      "layouts": [
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        }
+      ],
+      "errors": [],
+      "fullJourney": true,
+      "samples": 3,
+      "saveScope": "No multi-level campaign or long-session progress; refresh intentionally creates a new short puzzle.",
+      "status": "passed",
+      "finishedAt": "2026-12-05T04:12:30.824Z"
+    },
+    {
+      "slug": "pencil-nonogram",
+      "startedAt": "2026-12-05T04:12:30.878Z",
+      "checks": [
+        "puzzle 1: 5x5, completed via cells, no board injection",
+        "puzzle 6: 8x8, completed via cells, no board injection",
+        "puzzle 12: 10x10, completed via cells, no board injection",
+        "Confirmed reset, hint, undo and keyboard cell input",
+        "Returned to lobby with language preserved"
+      ],
+      "inputs": [
+        {
+          "selector": "#levels",
+          "kind": "mouse"
+        },
+        {
+          "selector": "locator('.page-card').first()",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-mode=\"1\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"0\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"4\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"5\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"6\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"8\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"9\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"10\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"11\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"12\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"13\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"14\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"15\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"17\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"19\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"21\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"22\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "[data-index=\"23\"]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#result-dialog [data-close]",
+          "kind": "mouse"
+        },
+        {
+          "selector": "#levels",
+          "kind": "touch"
+        },
+        {
+          "selector": "locator('.page-card').nth(5)",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-mode=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"4\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"5\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"6\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"9\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"10\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"12\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"13\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"14\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"17\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"18\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"19\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"20\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"21\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"26\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"27\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"28\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"36\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"41\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"42\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"43\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"44\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"45\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"46\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"50\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"51\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"52\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"53\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"58\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"59\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"60\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"61\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#result-dialog [data-close]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#levels",
+          "kind": "touch"
+        },
+        {
+          "selector": "locator('.page-card').nth(11)",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-mode=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"1\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"6\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"11\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"12\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"15\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"16\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"21\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"22\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"23\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"24\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"25\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"26\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"31\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"33\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"34\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"36\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"41\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"42\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"43\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"44\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"45\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"46\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"52\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"53\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"54\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"55\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"62\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"63\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"64\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"65\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"66\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"71\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"72\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"73\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"74\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"75\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"76\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"77\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"79\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"81\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"82\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"83\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"84\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"85\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"86\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"87\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"88\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"89\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"92\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"93\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"94\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"95\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"96\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"97\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "[data-index=\"98\"]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#result-dialog [data-close]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#help",
+          "kind": "touch"
+        },
+        {
+          "selector": "#help-dialog [data-close]",
+          "kind": "touch"
+        },
+        {
+          "selector": "#restart",
+          "kind": "touch"
+        },
+        {
+          "selector": "#confirm-restart",
+          "kind": "touch"
+        },
+        {
+          "selector": "#hint",
+          "kind": "touch"
+        },
+        {
+          "selector": "#undo",
+          "kind": "touch"
+        }
+      ],
+      "screens": [
+        ".artifacts/rating-v2-2026-12/journeys/pencil-nonogram/start.png",
+        ".artifacts/rating-v2-2026-12/journeys/pencil-nonogram/puzzle-1-complete.png",
+        ".artifacts/rating-v2-2026-12/journeys/pencil-nonogram/puzzle-6-complete.png",
+        ".artifacts/rating-v2-2026-12/journeys/pencil-nonogram/puzzle-12-complete.png",
+        ".artifacts/rating-v2-2026-12/journeys/pencil-nonogram/restart-hint-undo-keyboard.png"
+      ],
+      "layouts": [
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "下一页 →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Next page →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "次のページ →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "다음 페이지 →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Page suivante →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Nächste Seite →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Otra página →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Próxima página →",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "win",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "win",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 1280,
+          "height": 720,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "落下第一笔",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Let’s draw",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "描いてみよう",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "그려 볼까요",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "À vos crayons",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Loszeichnen",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "A dibujar",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 320,
+          "height": 568,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Vamos desenhar",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "落下第一笔",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Let’s draw",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "描いてみよう",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "그려 볼까요",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "À vos crayons",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Loszeichnen",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "A dibujar",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 568,
+          "height": 320,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": [
+            {
+              "text": "Vamos desenhar",
+              "inside": false,
+              "hit": false,
+              "scrollable": true
+            }
+          ]
+        },
+        {
+          "phase": "help",
+          "lang": "zh-CN",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "zh-CN",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "en",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "en",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ja",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ja",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "ko",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "ko",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "fr",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "fr",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "de",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "de",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "es",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "es",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        },
+        {
+          "phase": "help",
+          "lang": "pt-BR",
+          "width": 768,
+          "height": 1024,
+          "actualLanguage": "pt-BR",
+          "overflowX": 0,
+          "overflowY": 0,
+          "keys": [],
+          "controls": []
+        }
+      ],
+      "errors": [],
+      "fullJourney": true,
+      "samples": 3,
+      "status": "passed",
+      "finishedAt": "2026-12-05T04:12:41.905Z"
+    }
+  ]
+}

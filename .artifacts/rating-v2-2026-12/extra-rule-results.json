@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "cloud-vow",
+    "file": "games/cloud-vow/journey.verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/cloud-vow-journey.verify.cjs.txt"
+  },
+  {
+    "slug": "cloud-vow",
+    "file": "games/cloud-vow/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/cloud-vow-verify.cjs.txt"
+  },
+  {
+    "slug": "paper-farm",
+    "file": "games/paper-farm/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-farm-verify.cjs.txt"
+  },
+  {
+    "slug": "one-page-detective",
+    "file": "games/one-page-detective/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/one-page-detective-verify.cjs.txt"
+  },
+  {
+    "slug": "tiny-factory",
+    "file": "games/tiny-factory/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/tiny-factory-verify.cjs.txt"
+  },
+  {
+    "slug": "paper-wardrobe",
+    "file": "games/paper-wardrobe/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/paper-wardrobe-verify.cjs.txt"
+  },
+  {
+    "slug": "suitcase-story",
+    "file": "games/suitcase-story/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/suitcase-story-verify.cjs.txt"
+  },
+  {
+    "slug": "parcel-sorter",
+    "file": "games/parcel-sorter/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/parcel-sorter-verify.cjs.txt"
+  },
+  {
+    "slug": "pencil-sudoku",
+    "file": "games/pencil-sudoku/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-sudoku-verify.cjs.txt"
+  },
+  {
+    "slug": "pencil-fences",
+    "file": "games/pencil-fences/verify.cjs",
+    "code": 0,
+    "log": ".artifacts/rating-v2-2026-12/rule-logs/pencil-fences-verify.cjs.txt"
+  }
+]

@@ -1,0 +1,19 @@
+PASS file URL boots the complete 5×5 board
+PASS mouse lamp, note mode, right click and undo update real UI
+PASS reload restores board and undo history
+PASS keyboard focus, lamp, note, delete, arrows and Z work
+PASS changing language preserves lamps, notes, history and current puzzle
+PASS check reports incomplete puzzle, conflicts are visible, restart clears
+PASS a hint makes one undoable move
+PASS active time advances, pauses in help, and survives reload
+PASS all 24 puzzles can be won through actual pointer input
+PASS finished puzzle remains solved on reload; undo and restart preserve journey record
+PASS eight languages localize title, dynamic UI, help, cells and lobby URL
+PASS all nine viewports fit game controls and the largest board
+PASS long translations fit small portrait and short landscape
+PASS touch input places a lamp and note at phone size
+PASS corrupt JSON and corrupt state recover to a playable puzzle
+PASS disabled storage still permits lamps, hints and restart
+PASS loopback static server loads the game and keeps French in the lobby link
+PASS all game resources load without remote requests or browser exceptions
+Browser checks passed: 18; no uncaught errors.

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: all twelve levels have a three-star player solution
+ok 1 - all twelve levels have a three-star player solution
+  ---
+  duration_ms: 7.2137
+  type: 'test'
+  ...
+# Subtest: numbered cuts, swipe cuts and taps are single-use and respect pause
+ok 2 - numbered cuts, swipe cuts and taps are single-use and respect pause
+  ---
+  duration_ms: 0.3246
+  type: 'test'
+  ...
+# Subtest: swiping through both ropes cuts both, while missing them does nothing
+ok 3 - swiping through both ropes cuts both, while missing them does nothing
+  ---
+  duration_ms: 0.1151
+  type: 'test'
+  ...
+# Subtest: a paused simulation stays still and frame rates share a fixed time step
+ok 4 - a paused simulation stays still and frame rates share a fixed time step
+  ---
+  duration_ms: 0.8242
+  type: 'test'
+  ...
+# Subtest: retained ropes constrain distance and cutting preserves swing momentum
+ok 5 - retained ropes constrain distance and cutting preserves swing momentum
+  ---
+  duration_ms: 0.5293
+  type: 'test'
+  ...
+# Subtest: bubbles rise, must pop before feeding, and popping reverses their flight
+ok 6 - bubbles rise, must pop before feeding, and popping reverses their flight
+  ---
+  duration_ms: 0.2222
+  type: 'test'
+  ...
+# Subtest: spikes and escaping candy fail; settled results reject further actions
+ok 7 - spikes and escaping candy fail; settled results reject further actions
+  ---
+  duration_ms: 1.4266
+  type: 'test'
+  ...
+# Subtest: zero-star wins unlock the next level; malformed saves cannot unlock arbitrary pages
+ok 8 - zero-star wins unlock the next level; malformed saves cannot unlock arbitrary pages
+  ---
+  duration_ms: 0.186
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries have matching keys and interpolation values
+ok 9 - all eight dictionaries have matching keys and interpolation values
+  ---
+  duration_ms: 2.6858
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique and every local page resource exists
+ok 10 - lobby entry is unique and every local page resource exists
+  ---
+  duration_ms: 3.9177
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 66.2669

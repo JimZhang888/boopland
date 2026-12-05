@@ -1,0 +1,28 @@
+TAP version 13
+# PASS all eight starts and goal poses are collision-free
+# PASS a real straight drive, brake and hold earns three stars
+# PASS reverse lesson can be completed using reverse and brake
+# PASS every goal accepts correct parking, but not forward entry on reverse lessons
+# PASS goal rejects partial overlap, wrong direction and a moving car
+# PASS steering does not rotate a parked car; reverse steering changes yaw sign
+# PASS collision stops penetration, does not repeat while stuck, and allows reversing out
+# PASS five distinct collisions end a run
+# PASS pause freezes pose and time; timeout ends the run
+# PASS simulation is consistent across 30, 60 and 120 fps
+# PASS eight languages cover every static and dynamic key
+# 11 checks passed.
+# Subtest: games\\old-driver\\engine.test.cjs
+ok 1 - games\\old-driver\\engine.test.cjs
+  ---
+  duration_ms: 67.5407
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 72.0158

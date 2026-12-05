@@ -1,0 +1,7 @@
+Map 1 (3x3): unique solution, 12 fences, replay passed.
+Map 2 (4x3): unique solution, 16 fences, replay passed.
+Map 3 (4x4): unique solution, 18 fences, replay passed.
+Map 4 (5x4): unique solution, 20 fences, replay passed.
+Map 5 (5x5): unique solution, 28 fences, replay passed.
+Map 6 (6x6): unique solution, 38 fences, replay passed.
+Passed: empty, crosses only, wrong clue, isolated cycles, branching, open paths, and blocked clues/posts.

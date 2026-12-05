@@ -1,0 +1,24 @@
+✔ file UI, intro, movement, turns and overlays: 320x568 zh-CN (940.8652ms)
+✔ file UI, intro, movement, turns and overlays: 320x568 de (442.0366ms)
+✔ file UI, intro, movement, turns and overlays: 568x320 zh-CN (439.3896ms)
+✔ file UI, intro, movement, turns and overlays: 568x320 de (407.7589ms)
+✔ file UI, intro, movement, turns and overlays: 1280x720 zh-CN (480.5725ms)
+✔ file UI, intro, movement, turns and overlays: 1280x720 de (470.572ms)
+✔ file UI, intro, movement, turns and overlays: 768x1024 zh-CN (502.4056ms)
+✔ file UI, intro, movement, turns and overlays: 768x1024 de (474.2239ms)
+✔ all eight dictionaries are complete, localized and title-linked (267.4366ms)
+✔ reward, breeding previews, lineage, victory and retry bind to earned engine states (1526.5687ms)
+✔ reload preserves live battle; corrupted save safely recovers (281.1189ms)
+✔ original invalid skill saves show recovery and produce a reloadable new battle (571.9536ms)
+✔ valid learned skill remains selectable after camp, battle and reload (294.3196ms)
+✔ real touch attacks win a battle, teach a reward and advance the campaign (1475.7071ms)
+✔ defeat and retry preserve lineage; unavailable storage stays playable (369.2776ms)
+✔ static HTTP entry loads relative assets without external requests (170.4179ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9262.2261

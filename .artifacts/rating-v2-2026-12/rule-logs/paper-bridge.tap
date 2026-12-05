@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: crossing 1: legal, affordable reference bridge carries the actual vehicle
+ok 1 - crossing 1: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 22.1147
+  type: 'test'
+  ...
+# Subtest: crossing 2: legal, affordable reference bridge carries the actual vehicle
+ok 2 - crossing 2: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 28.6667
+  type: 'test'
+  ...
+# Subtest: crossing 3: legal, affordable reference bridge carries the actual vehicle
+ok 3 - crossing 3: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 14.2427
+  type: 'test'
+  ...
+# Subtest: crossing 4: legal, affordable reference bridge carries the actual vehicle
+ok 4 - crossing 4: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 16.89
+  type: 'test'
+  ...
+# Subtest: crossing 5: legal, affordable reference bridge carries the actual vehicle
+ok 5 - crossing 5: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 15.9881
+  type: 'test'
+  ...
+# Subtest: crossing 6: legal, affordable reference bridge carries the actual vehicle
+ok 6 - crossing 6: legal, affordable reference bridge carries the actual vehicle
+  ---
+  duration_ms: 8.4202
+  type: 'test'
+  ...
+# Subtest: a connected but unbraced deck collapses; connectivity alone cannot win
+ok 7 - a connected but unbraced deck collapses; connectivity alone cannot win
+  ---
+  duration_ms: 1.3875
+  type: 'test'
+  ...
+# Subtest: every crossing has an achievable three-star design, including the heavy delivery
+ok 8 - every crossing has an achievable three-star design, including the heavy delivery
+  ---
+  duration_ms: 71.3587
+  type: 'test'
+  ...
+# Subtest: missing road pieces prevent a continuous crossing even with a complete timber frame
+ok 9 - missing road pieces prevent a continuous crossing even with a complete timber frame
+  ---
+  duration_ms: 4.9637
+  type: 'test'
+  ...
+# Subtest: a vehicle load changes member stress and does not mutate the editor design
+ok 10 - a vehicle load changes member stress and does not mutate the editor design
+  ---
+  duration_ms: 23.1817
+  type: 'test'
+  ...
+# Subtest: ropes are unilateral constraints: a slack rope cannot push its endpoints apart
+ok 11 - ropes are unilateral constraints: a slack rope cannot push its endpoints apart
+  ---
+  duration_ms: 0.2029
+  type: 'test'
+  ...
+# Subtest: timber pushes back under compression, unlike a rope
+ok 12 - timber pushes back under compression, unlike a rope
+  ---
+  duration_ms: 0.0961
+  type: 'test'
+  ...
+# Subtest: excessive weight breaks a bridge that can carry the normal car
+ok 13 - excessive weight breaks a bridge that can carry the normal car
+  ---
+  duration_ms: 7.4306
+  type: 'test'
+  ...
+# Subtest: fixed-step outcomes are consistent at 30, 60 and 144 FPS
+ok 14 - fixed-step outcomes are consistent at 30, 60 and 144 FPS
+  ---
+  duration_ms: 38.2051
+  type: 'test'
+  ...
+# Subtest: pause and completed simulations do not advance
+ok 15 - pause and completed simulations do not advance
+  ---
+  duration_ms: 0.2451
+  type: 'test'
+  ...
+# Subtest: a long inactive frame is capped rather than skipping the crossing
+ok 16 - a long inactive frame is capped rather than skipping the crossing
+  ---
+  duration_ms: 0.1678
+  type: 'test'
+  ...
+# Subtest: material limits, maximum lengths, slope, bounds and budget are enforced
+ok 17 - material limits, maximum lengths, slope, bounds and budget are enforced
+  ---
+  duration_ms: 0.1148
+  type: 'test'
+  ...
+# Subtest: duplicates and partial overlap are rejected; endpoint joins are allowed
+ok 18 - duplicates and partial overlap are rejected; endpoint joins are allowed
+  ---
+  duration_ms: 0.1395
+  type: 'test'
+  ...
+# Subtest: costs track lengths and removal refunds the full member cost
+ok 19 - costs track lengths and removal refunds the full member cost
+  ---
+  duration_ms: 0.0786
+  type: 'test'
+  ...
+# Subtest: save validation rejects malformed, over-budget, duplicate and non-finite designs
+ok 20 - save validation rejects malformed, over-budget, duplicate and non-finite designs
+  ---
+  duration_ms: 0.8458
+  type: 'test'
+  ...
+# Subtest: star rating independently rewards arrival, intact members and budget savings
+ok 21 - star rating independently rewards arrival, intact members and budget savings
+  ---
+  duration_ms: 0.0935
+  type: 'test'
+  ...
+# Subtest: all UI messages have eight complete nonempty translations and matching interpolation tokens
+ok 22 - all UI messages have eight complete nonempty translations and matching interpolation tokens
+  ---
+  duration_ms: 2.5547
+  type: 'test'
+  ...
+# Subtest: lobby entry is unique, localized and points at existing static resources
+ok 23 - lobby entry is unique, localized and points at existing static resources
+  ---
+  duration_ms: 4.6505
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 314.3037

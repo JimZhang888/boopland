@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: little-cat has exactly one solution matching its clues, and hints can finish it
+ok 1 - little-cat has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 5.0054
+  type: 'test'
+  ...
+# Subtest: little-heart has exactly one solution matching its clues, and hints can finish it
+ok 2 - little-heart has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 2.3326
+  type: 'test'
+  ...
+# Subtest: little-sprout has exactly one solution matching its clues, and hints can finish it
+ok 3 - little-sprout has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 2.0058
+  type: 'test'
+  ...
+# Subtest: little-house has exactly one solution matching its clues, and hints can finish it
+ok 4 - little-house has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 2.5106
+  type: 'test'
+  ...
+# Subtest: morning-coffee has exactly one solution matching its clues, and hints can finish it
+ok 5 - morning-coffee has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 84.6955
+  type: 'test'
+  ...
+# Subtest: windowsill-plant has exactly one solution matching its clues, and hints can finish it
+ok 6 - windowsill-plant has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 90.832
+  type: 'test'
+  ...
+# Subtest: forest-mushroom has exactly one solution matching its clues, and hints can finish it
+ok 7 - forest-mushroom has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 71.8321
+  type: 'test'
+  ...
+# Subtest: garden-butterfly has exactly one solution matching its clues, and hints can finish it
+ok 8 - garden-butterfly has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 74.9536
+  type: 'test'
+  ...
+# Subtest: sunday-sailboat has exactly one solution matching its clues, and hints can finish it
+ok 9 - sunday-sailboat has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 676.8597
+  type: 'test'
+  ...
+# Subtest: moonlit-rabbit has exactly one solution matching its clues, and hints can finish it
+ok 10 - moonlit-rabbit has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 688.7074
+  type: 'test'
+  ...
+# Subtest: quiet-tree has exactly one solution matching its clues, and hints can finish it
+ok 11 - quiet-tree has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 700.6468
+  type: 'test'
+  ...
+# Subtest: sleepy-cat has exactly one solution matching its clues, and hints can finish it
+ok 12 - sleepy-cat has exactly one solution matching its clues, and hints can finish it
+  ---
+  duration_ms: 734.6074
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3190.4152

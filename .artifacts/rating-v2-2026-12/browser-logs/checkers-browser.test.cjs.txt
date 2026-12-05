@@ -1,0 +1,22 @@
+▶ isolated headless browser acceptance
+  ✔ direct file launch, real mouse move, legal AI reply and undo (296.59ms)
+  ✔ keyboard selection and reload continue preserve the exact game (266.417ms)
+  ✔ AI timer is canceled by undo, help and confirmed restart (1355.5237ms)
+  ✔ all languages translate title, controls, live text, accessibility and return link (76.3314ms)
+  ✔ eight languages fit nine common portrait and landscape viewports (3197.0958ms)
+  ✔ touch move, hint and language-preserving menu help work on a phone (520.6747ms)
+  ✔ unfinished capture resumes, locks the same piece, and can be undone (129.9124ms)
+  ✔ win, loss, draw, result undo, next page and final score are playable (314.3053ms)
+  ✔ translated results and scrollable dialogs fit short and small screens (1411.0271ms)
+  ✔ corrupt and unavailable storage still allow a full human and AI turn (379.9356ms)
+  ✔ subdirectory HTTP serving preserves local resources and lobby language (369.0618ms)
+  ✔ no JavaScript errors or missing game resources (0.1012ms)
+✔ isolated headless browser acceptance (9118.2251ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11747.0332

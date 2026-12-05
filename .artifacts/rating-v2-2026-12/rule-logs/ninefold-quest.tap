@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: 100 seeded maps have one of each encounter, two enemies, and deterministic layouts
+ok 1 - 100 seeded maps have one of each encounter, two enemies, and deterministic layouts
+  ---
+  duration_ms: 3.4312
+  type: 'test'
+  ...
+# Subtest: guardian requires four resolved encounters; camp and reveals do not count
+ok 2 - guardian requires four resolved encounters; camp and reveals do not count
+  ---
+  duration_ms: 0.3088
+  type: 'test'
+  ...
+# Subtest: combat matches preview, one-hit victories take no damage, no duplicate rewards
+ok 3 - combat matches preview, one-hit victories take no damage, no duplicate rewards
+  ---
+  duration_ms: 0.1716
+  type: 'test'
+  ...
+# Subtest: power is limited to once per floor; potions cap healing and never resurrect
+ok 4 - power is limited to once per floor; potions cap healing and never resurrect
+  ---
+  duration_ms: 0.1292
+  type: 'test'
+  ...
+# Subtest: shops enforce prices and offer only one purchase
+ok 5 - shops enforce prices and offer only one purchase
+  ---
+  duration_ms: 0.0952
+  type: 'test'
+  ...
+# Subtest: lethal fights stop progression and do not award gold
+ok 6 - lethal fights stop progression and do not award gold
+  ---
+  duration_ms: 0.0711
+  type: 'test'
+  ...
+# Subtest: upgrades, weather, victory and round-trip saves work through all five floors
+ok 7 - upgrades, weather, victory and round-trip saves work through all five floors
+  ---
+  duration_ms: 0.6745
+  type: 'test'
+  ...
+# Subtest: saved RNG state continues identically; corrupt saves recover cleanly
+ok 8 - saved RNG state continues identically; corrupt saves recover cleanly
+  ---
+  duration_ms: 0.2074
+  type: 'test'
+  ...
+# Subtest: spring trades 16 immediate health against a portable 12-health potion
+ok 9 - spring trades 16 immediate health against a portable 12-health potion
+  ---
+  duration_ms: 0.2292
+  type: 'test'
+  ...
+# Subtest: a resource-conscious strategy can win 200 seeds with ordinary starting stats
+ok 10 - a resource-conscious strategy can win 200 seeds with ordinary starting stats
+  ---
+  duration_ms: 5.2237
+  type: 'test'
+  ...
+# Subtest: all eight dictionaries contain every key, parameter and used literal translation
+ok 11 - all eight dictionaries contain every key, parameter and used literal translation
+  ---
+  duration_ms: 3.4803
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 65.3697

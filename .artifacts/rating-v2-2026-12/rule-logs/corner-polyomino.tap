@@ -1,0 +1,154 @@
+TAP version 13
+# Subtest: all free polyominoes of orders 1–5 appear exactly once (independent growth enumeration)
+ok 1 - all free polyominoes of orders 1–5 appear exactly once (independent growth enumeration)
+  ---
+  duration_ms: 4.2653
+  type: 'test'
+  ...
+# Subtest: rotations and reflections are distinct, connected, normalized and complete
+ok 2 - rotations and reflections are distinct, connected, normalized and complete
+  ---
+  duration_ms: 5.5575
+  type: 'test'
+  ...
+# Subtest: first piece must cover its own start for either first player
+ok 3 - first piece must cover its own start for either first player
+  ---
+  duration_ms: 0.2793
+  type: 'test'
+  ...
+# Subtest: diagonal own contact is legal; edge contact and isolated pieces are illegal
+ok 4 - diagonal own contact is legal; edge contact and isolated pieces are illegal
+  ---
+  duration_ms: 0.6945
+  type: 'test'
+  ...
+# Subtest: opponent edges and corners are allowed but cannot substitute for an own corner
+ok 5 - opponent edges and corners are allowed but cannot substitute for an own corner
+  ---
+  duration_ms: 0.1964
+  type: 'test'
+  ...
+# Subtest: overlap, all four boundaries, reused pieces and invalid transforms are rejected
+ok 6 - overlap, all four boundaries, reused pieces and invalid transforms are rejected
+  ---
+  duration_ms: 0.342
+  type: 'test'
+  ...
+# Subtest: applying a move is immutable, tracks its player, and refuses illegal turns
+ok 7 - applying a move is immutable, tracks its player, and refuses illegal turns
+  ---
+  duration_ms: 0.3588
+  type: 'test'
+  ...
+# Subtest: move generator matches an exhaustive independent scan for both opening players
+ok 8 - move generator matches an exhaustive independent scan for both opening players
+  ---
+  duration_ms: 35.6354
+  type: 'test'
+  ...
+# Subtest: move generator matches exhaustive scans of seeded midgame and crowded positions
+ok 9 - move generator matches exhaustive scans of seeded midgame and crowded positions
+  ---
+  duration_ms: 134.0918
+  type: 'test'
+  ...
+# Subtest: easy AI completes seeded games with only independently legal moves
+ok 10 - easy AI completes seeded games with only independently legal moves
+  ---
+  duration_ms: 88.6769
+  type: 'test'
+  ...
+# Subtest: normal AI completes seeded games with only independently legal moves
+ok 11 - normal AI completes seeded games with only independently legal moves
+  ---
+  duration_ms: 64.3203
+  type: 'test'
+  ...
+# Subtest: hard AI completes seeded games with only independently legal moves
+ok 12 - hard AI completes seeded games with only independently legal moves
+  ---
+  duration_ms: 144.3089
+  type: 'test'
+  ...
+# Subtest: a blocked player is skipped and the other player can continue
+ok 13 - a blocked player is skipped and the other player can continue
+  ---
+  duration_ms: 58.501
+  type: 'test'
+  ...
+# Subtest: two consecutive blocked turns finish the game and terminal moves are rejected
+ok 14 - two consecutive blocked turns finish the game and terminal moves are rejected
+  ---
+  duration_ms: 25.1152
+  type: 'test'
+  ...
+# Subtest: remaining-square scoring counts area, not piece count, including zero and ties
+ok 15 - remaining-square scoring counts area, not piece count, including zero and ties
+  ---
+  duration_ms: 0.2911
+  type: 'test'
+  ...
+# Subtest: 24 reproducible random games conserve squares and produce wins and losses
+ok 16 - 24 reproducible random games conserve squares and produce wins and losses
+  ---
+  duration_ms: 699.4789
+  type: 'test'
+  ...
+# Subtest: undo removes the human turn and AI reply and restores the identical position
+ok 17 - undo removes the human turn and AI reply and restores the identical position
+  ---
+  duration_ms: 0.8441
+  type: 'test'
+  ...
+# Subtest: undo during the AI turn cancels the pending human move without inventing a reply
+ok 18 - undo during the AI turn cancels the pending human move without inventing a reply
+  ---
+  duration_ms: 0.0911
+  type: 'test'
+  ...
+# Subtest: finished rounds can be undone and restarted sessions are clean
+ok 19 - finished rounds can be undone and restarted sessions are clean
+  ---
+  duration_ms: 28.6313
+  type: 'test'
+  ...
+# Subtest: three-round progression alternates the starter and terminates at round three
+ok 20 - three-round progression alternates the starter and terminates at round three
+  ---
+  duration_ms: 85.3193
+  type: 'test'
+  ...
+# Subtest: series scoring handles wins, losses, draws and the total-area tie breaker
+ok 21 - series scoring handles wins, losses, draws and the total-area tie breaker
+  ---
+  duration_ms: 0.2056
+  type: 'test'
+  ...
+# Subtest: save round-trips before/after AI, midgame, terminal and after undo
+ok 22 - save round-trips before/after AI, midgame, terminal and after undo
+  ---
+  duration_ms: 16.7229
+  type: 'test'
+  ...
+# Subtest: corrupt, oversized, forged and future-version saves fail safely
+ok 23 - corrupt, oversized, forged and future-version saves fail safely
+  ---
+  duration_ms: 0.4098
+  type: 'test'
+  ...
+# Subtest: eight dictionaries have every key, every placeholder and every static UI binding
+ok 24 - eight dictionaries have every key, every placeholder and every static UI binding
+  ---
+  duration_ms: 3.224
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1457.5653

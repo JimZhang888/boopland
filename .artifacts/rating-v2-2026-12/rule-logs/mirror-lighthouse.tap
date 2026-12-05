@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Chart 1 lights its targets together and offers a valid next turn from every layout
+ok 1 - Chart 1 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 1.1795
+  type: 'test'
+  ...
+# Subtest: Chart 2 lights its targets together and offers a valid next turn from every layout
+ok 2 - Chart 2 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.7494
+  type: 'test'
+  ...
+# Subtest: Chart 3 lights its targets together and offers a valid next turn from every layout
+ok 3 - Chart 3 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.2747
+  type: 'test'
+  ...
+# Subtest: Chart 4 lights its targets together and offers a valid next turn from every layout
+ok 4 - Chart 4 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.1361
+  type: 'test'
+  ...
+# Subtest: Chart 5 lights its targets together and offers a valid next turn from every layout
+ok 5 - Chart 5 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 0.9455
+  type: 'test'
+  ...
+# Subtest: Chart 6 lights its targets together and offers a valid next turn from every layout
+ok 6 - Chart 6 lights its targets together and offers a valid next turn from every layout
+  ---
+  duration_ms: 2.2634
+  type: 'test'
+  ...
+# Subtest: The atoll starts with a closed route and draws its returning beam
+ok 7 - The atoll starts with a closed route and draws its returning beam
+  ---
+  duration_ms: 0.1376
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55.3077

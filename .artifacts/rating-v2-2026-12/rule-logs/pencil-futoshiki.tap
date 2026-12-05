@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: 24 distinct puzzles form four six-page books with all requested sizes
+ok 1 - 24 distinct puzzles form four six-page books with all requested sizes
+  ---
+  duration_ms: 1.5223
+  type: 'test'
+  ...
+# Subtest: futo-01: independently prove exactly one legal solution
+ok 2 - futo-01: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.9177
+  type: 'test'
+  ...
+# Subtest: futo-02: independently prove exactly one legal solution
+ok 3 - futo-02: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.3471
+  type: 'test'
+  ...
+# Subtest: futo-03: independently prove exactly one legal solution
+ok 4 - futo-03: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.9166
+  type: 'test'
+  ...
+# Subtest: futo-04: independently prove exactly one legal solution
+ok 5 - futo-04: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.7338
+  type: 'test'
+  ...
+# Subtest: futo-05: independently prove exactly one legal solution
+ok 6 - futo-05: independently prove exactly one legal solution
+  ---
+  duration_ms: 1.5386
+  type: 'test'
+  ...
+# Subtest: futo-06: independently prove exactly one legal solution
+ok 7 - futo-06: independently prove exactly one legal solution
+  ---
+  duration_ms: 3.3232
+  type: 'test'
+  ...
+# Subtest: futo-07: independently prove exactly one legal solution
+ok 8 - futo-07: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.1715
+  type: 'test'
+  ...
+# Subtest: futo-08: independently prove exactly one legal solution
+ok 9 - futo-08: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.1961
+  type: 'test'
+  ...
+# Subtest: futo-09: independently prove exactly one legal solution
+ok 10 - futo-09: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.6626
+  type: 'test'
+  ...
+# Subtest: futo-10: independently prove exactly one legal solution
+ok 11 - futo-10: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.2484
+  type: 'test'
+  ...
+# Subtest: futo-11: independently prove exactly one legal solution
+ok 12 - futo-11: independently prove exactly one legal solution
+  ---
+  duration_ms: 1.3995
+  type: 'test'
+  ...
+# Subtest: futo-12: independently prove exactly one legal solution
+ok 13 - futo-12: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.2966
+  type: 'test'
+  ...
+# Subtest: futo-13: independently prove exactly one legal solution
+ok 14 - futo-13: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.0874
+  type: 'test'
+  ...
+# Subtest: futo-14: independently prove exactly one legal solution
+ok 15 - futo-14: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.1121
+  type: 'test'
+  ...
+# Subtest: futo-15: independently prove exactly one legal solution
+ok 16 - futo-15: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.184
+  type: 'test'
+  ...
+# Subtest: futo-16: independently prove exactly one legal solution
+ok 17 - futo-16: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.1755
+  type: 'test'
+  ...
+# Subtest: futo-17: independently prove exactly one legal solution
+ok 18 - futo-17: independently prove exactly one legal solution
+  ---
+  duration_ms: 1.8118
+  type: 'test'
+  ...
+# Subtest: futo-18: independently prove exactly one legal solution
+ok 19 - futo-18: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.8735
+  type: 'test'
+  ...
+# Subtest: futo-19: independently prove exactly one legal solution
+ok 20 - futo-19: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.1174
+  type: 'test'
+  ...
+# Subtest: futo-20: independently prove exactly one legal solution
+ok 21 - futo-20: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.0997
+  type: 'test'
+  ...
+# Subtest: futo-21: independently prove exactly one legal solution
+ok 22 - futo-21: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.4356
+  type: 'test'
+  ...
+# Subtest: futo-22: independently prove exactly one legal solution
+ok 23 - futo-22: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.5315
+  type: 'test'
+  ...
+# Subtest: futo-23: independently prove exactly one legal solution
+ok 24 - futo-23: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.5942
+  type: 'test'
+  ...
+# Subtest: futo-24: independently prove exactly one legal solution
+ok 25 - futo-24: independently prove exactly one legal solution
+  ---
+  duration_ms: 0.7784
+  type: 'test'
+  ...
+# Subtest: rows and columns each reject duplicates; Sudoku boxes do not apply
+ok 26 - rows and columns each reject duplicates; Sudoku boxes do not apply
+  ---
+  duration_ms: 0.2198
+  type: 'test'
+  ...
+# Subtest: strict < inequality works horizontally
+ok 27 - strict < inequality works horizontally
+  ---
+  duration_ms: 0.1377
+  type: 'test'
+  ...
+# Subtest: strict > inequality works horizontally
+ok 28 - strict > inequality works horizontally
+  ---
+  duration_ms: 0.0663
+  type: 'test'
+  ...
+# Subtest: strict < inequality works vertically
+ok 29 - strict < inequality works vertically
+  ---
+  duration_ms: 0.0804
+  type: 'test'
+  ...
+# Subtest: strict > inequality works vertically
+ok 30 - strict > inequality works vertically
+  ---
+  duration_ms: 0.0759
+  type: 'test'
+  ...
+# Subtest: fixed clues reject values, erasure and pencil notes without an undo entry
+ok 31 - fixed clues reject values, erasure and pencil notes without an undo entry
+  ---
+  duration_ms: 0.1641
+  type: 'test'
+  ...
+# Subtest: pencil toggles, clearing and candidate refresh are reversible as one action
+ok 32 - pencil toggles, clearing and candidate refresh are reversible as one action
+  ---
+  duration_ms: 0.3051
+  type: 'test'
+  ...
+# Subtest: candidate bounds respect both ends of a sign even beside empty cells
+ok 33 - candidate bounds respect both ends of a sign even beside empty cells
+  ---
+  duration_ms: 0.0653
+  type: 'test'
+  ...
+# Subtest: completion requires a full valid board; undo reopens it and restart clears it
+ok 34 - completion requires a full valid board; undo reopens it and restart clears it
+  ---
+  duration_ms: 1.0102
+  type: 'test'
+  ...
+# Subtest: locally legal wrong branch is reported as a dead end, not a win
+ok 35 - locally legal wrong branch is reported as a dead end, not a win
+  ---
+  duration_ms: 0.2189
+  type: 'test'
+  ...
+# Subtest: hints repair errors, can be undone, never change clues, and stop at completion
+ok 36 - hints repair errors, can be undone, never change clues, and stop at completion
+  ---
+  duration_ms: 1.5007
+  type: 'test'
+  ...
+# Subtest: save round trip preserves values, notes, undo, elapsed time, hint count and completed state
+ok 37 - save round trip preserves values, notes, undo, elapsed time, hint count and completed state
+  ---
+  duration_ms: 0.395
+  type: 'test'
+  ...
+# Subtest: malformed, mismatched, tampered or excessive saves safely reject
+ok 38 - malformed, mismatched, tampered or excessive saves safely reject
+  ---
+  duration_ms: 0.193
+  type: 'test'
+  ...
+# Subtest: invalid indexes/numbers are no-ops; empty undo and repeated entry do not create history
+ok 39 - invalid indexes/numbers are no-ops; empty undo and repeated entry do not create history
+  ---
+  duration_ms: 0.122
+  type: 'test'
+  ...
+# Subtest: undo history is bounded at 160 real edits and survives restoration
+ok 40 - undo history is bounded at 160 real edits and survives restoration
+  ---
+  duration_ms: 0.4715
+  type: 'test'
+  ...
+# Subtest: seeded 720-action state machine preserves locks, round trips and undo symmetry
+ok 41 - seeded 720-action state machine preserves locks, round trips and undo symmetry
+  ---
+  duration_ms: 99.71
+  type: 'test'
+  ...
+# Subtest: seeded independent cross-check of 120 partial-board solution counts
+ok 42 - seeded independent cross-check of 120 partial-board solution counts
+  ---
+  duration_ms: 3.0867
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries have matching interpolation fields and all UI keys
+ok 43 - eight complete dictionaries have matching interpolation fields and all UI keys
+  ---
+  duration_ms: 1.4556
+  type: 'test'
+  ...
+# Subtest: entrypoint stays static and includes shared language/analytics once
+ok 44 - entrypoint stays static and includes shared language/analytics once
+  ---
+  duration_ms: 0.9733
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 183.969

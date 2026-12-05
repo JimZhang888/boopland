@@ -1,0 +1,14 @@
+✔ file browser: Chinese and German intro, active board, shop and help fit phone, landscape, tablet and desktop (7381.004ms)
+✔ browser: an actual losing run remains readable in short German landscape and can restart (1772.4803ms)
+✔ browser: static HTTP serving loads relative assets, skips local analytics and keeps language (881.2815ms)
+✔ browser: all eight languages, save reload, damaged-save fallback and blocked storage (4165.3211ms)
+✔ browser: checksum-valid impossible balances and nested IDs fall back to a playable fresh save (1780.0845ms)
+✔ browser: full 12-chapter strategy clicks real controls, reaches victory, replays cleanly and returns with language (13591.6238ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29584.0735

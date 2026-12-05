@@ -1,0 +1,25 @@
+✔ file layout, tutorial and tap stacking 320x568 zh-CN (1068.5573ms)
+✔ file layout, tutorial and tap stacking 320x568 de (749.0398ms)
+✔ file layout, tutorial and tap stacking 568x320 zh-CN (776.7244ms)
+✔ file layout, tutorial and tap stacking 568x320 de (723.3937ms)
+✔ file layout, tutorial and tap stacking 1280x720 zh-CN (805.3242ms)
+✔ file layout, tutorial and tap stacking 1280x720 de (791.3848ms)
+✔ file layout, tutorial and tap stacking 768x1024 zh-CN (820.6864ms)
+✔ file layout, tutorial and tap stacking 768x1024 de (790.1694ms)
+✔ mouse drag, illegal drop, fast production, save, reload and restart use live UI (4171.9277ms)
+✔ all eight languages render without fallback keys or page errors (1758.5927ms)
+✔ damaged storage recovers with an explanation and a playable new game (183.5653ms)
+✔ original malformed ID fixture safely recovers, saves and resumes in Chrome: stack-village-4.json (4915.2991ms)
+✔ original malformed ID fixture safely recovers, saves and resumes in Chrome: stack-village-5.json (4926.0352ms)
+✔ live final night keeps the victory dialog visible and free play starts from it (3203.196ms)
+✔ live defeat and night summaries retain reachable actions on a small phone (2946.5542ms)
+✔ static HTTP entry, language refresh, inspector, cancellation and blocked storage (576.6868ms)
+Screenshots: C:\Users\86137\AppData\Local\Temp\stack-village-browser-OIZkiP
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29308.2641

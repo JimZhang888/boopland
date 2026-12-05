@@ -1,0 +1,16 @@
+✔ file protocol: Chinese and German welcome/map/battle at 320×568, 568×320 and 1280×720 (3686.4761ms)
+✔ full real browser journey uses only UI actions and equals the pure engine after every action (2466.0642ms)
+✔ damaged browser save falls back safely, title is localized, and in-session language change keeps state (631.1328ms)
+✔ checksummed inherited-key and nested-array saves fall back safely and allow real UI card play (3511.3535ms)
+✔ the pre-fix version-one save resumes in Chrome and the next UI play keeps its original result (393.9451ms)
+✔ all saved game phases fit portrait, landscape, desktop and tablet, including long card descriptions (4378.8947ms)
+✔ unavailable local storage does not block playing or the real defeat and restart flow (1211.3497ms)
+✔ ordinary HTTP hosting uses relative resources and returns to the lobby with the chosen language (670.6238ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16953.7324

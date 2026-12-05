@@ -1,0 +1,30 @@
+▶ real Chrome: layouts, rendering, complete UI playthrough and safe recovery
+  ✔ zh-CN 320×568: tutorial and playable screen fit (590.616ms)
+  ✔ de 320×568: tutorial and playable screen fit (331.2405ms)
+  ✔ zh-CN 568×320: tutorial and playable screen fit (318.8239ms)
+  ✔ de 568×320: tutorial and playable screen fit (277.703ms)
+  ✔ zh-CN 1280×720: tutorial and playable screen fit (311.6859ms)
+  ✔ de 1280×720: tutorial and playable screen fit (340.455ms)
+  ✔ zh-CN 768×1024: tutorial and playable screen fit (300.0491ms)
+  ✔ de 768×1024: tutorial and playable screen fit (319.891ms)
+  ✔ zh-CN 1024×768: tutorial and playable screen fit (296.7242ms)
+  ✔ de 1024×768: tutorial and playable screen fit (312.738ms)
+  ✔ all 32 mutations change actual rasterized scene pixels (502.2649ms)
+  ✔ 80 actual decisions solve all chapters by comparing rendered SVG to reference (3677.3857ms)
+  ✔ wrong UI decision resets streak; reload retains unresolved scene without a spoiler (241.8736ms)
+  ✔ touch zoom and drag pan expose details without changing the answer (252.0614ms)
+  ✔ all eight UI languages localize titles, dialogue, actions and return links (1424.3978ms)
+  ✔ corrupt and unavailable storage safely fall back to a playable new game (369.5903ms)
+  ✔ original SVG cover renders and catalog metadata contains seven localized entries (142.8451ms)
+Screenshots and raster comparison: C:\Users\86137\AppData\Local\Temp\boopland-corridor-verification
+  ✔ a plain static HTTP server loads relative assets and preserves language on return (223.1163ms)
+  ✔ no page errors, console errors or remote requests (0.064ms)
+✔ real Chrome: layouts, rendering, complete UI playthrough and safe recovery (10478.0818ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10480.138

@@ -1,0 +1,11 @@
+PASS All eight orders are reachable, sequential and finish at exactly 96 deliveries
+PASS Cutter, dye and rotation preserve the exact recipe
+PASS Wrong colors, shapes and orientations never increase order progress
+PASS Dead ends retain items and resume after reconnecting
+PASS Opposing outputs block rather than overwrite items
+PASS Merging lines never overwrite or duplicate a piece
+PASS Fixed tiles, bounds and locked machines cannot be overwritten
+PASS Saved progress resumes, invalid saves safely fall back
+PASS Every static and dynamic translation exists in all eight languages
+PASS Lobby entry is unique, localized and all local resources exist
+Verified 10 factory checks.

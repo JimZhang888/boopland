@@ -1,0 +1,41 @@
+PASS direct file launch and keyboard closure
+PASS pause freezes simulation and retains unfinished line on reload
+PASS cancel and confirm page restart clear the correct state
+PASS last-life self collision opens defeat and retry works
+PASS live closing move wins and advances to the next page
+PASS twelfth page closes the book and new book resets progression
+PASS one-screen layout 320x568
+PASS one-screen layout 360x640
+PASS one-screen layout 390x844
+PASS one-screen layout 568x320
+PASS one-screen layout 844x390
+PASS one-screen layout 768x1024
+PASS one-screen layout 1024x768
+PASS one-screen layout 1280x720
+PASS one-screen layout 1920x1080
+PASS touch controls arm and move a pencil, then release stops movement
+PASS held mouse and keyboard directions repeat and release correctly
+PASS rotation preserves an unfinished line and paused time
+PASS complete language and compact layout zh-CN
+PASS complete language and compact layout en
+PASS complete language and compact layout ja
+PASS complete language and compact layout ko
+PASS complete language and compact layout fr
+PASS complete language and compact layout de
+PASS complete language and compact layout es
+PASS complete language and compact layout pt-BR
+PASS late-page names and long hints fit both phone orientations zh-CN
+PASS late-page names and long hints fit both phone orientations en
+PASS late-page names and long hints fit both phone orientations ja
+PASS late-page names and long hints fit both phone orientations ko
+PASS late-page names and long hints fit both phone orientations fr
+PASS late-page names and long hints fit both phone orientations de
+PASS late-page names and long hints fit both phone orientations es
+PASS late-page names and long hints fit both phone orientations pt-BR
+PASS help is scrollable on a short screen with reachable return controls
+PASS language change updates text without resetting progress
+PASS corrupt storage falls back to a playable new book
+PASS disabled storage never prevents play
+PASS local HTTP launch and language-preserving return link
+PASS no browser script errors or failed game resources
+{"passed":40,"failed":0,"browser":"Chrome/158.0.8127.37"}

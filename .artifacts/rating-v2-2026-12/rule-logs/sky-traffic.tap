@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: swept relative collision catches tunnelling, parallel motion and stationary endpoints
+ok 1 - swept relative collision catches tunnelling, parallel motion and stationary endpoints
+  ---
+  duration_ms: 0.6124
+  type: 'test'
+  ...
+# Subtest: large frame updates still detect intersecting aircraft
+ok 2 - large frame updates still detect intersecting aircraft
+  ---
+  duration_ms: 1.4145
+  type: 'test'
+  ...
+# Subtest: a long frame cannot skip across a restricted zone
+ok 3 - a long frame cannot skip across a restricted zone
+  ---
+  duration_ms: 0.1946
+  type: 'test'
+  ...
+# Subtest: turning and acceleration obey aircraft limits, including wrapped angles
+ok 4 - turning and acceleration obey aircraft limits, including wrapped angles
+  ---
+  duration_ms: 0.3379
+  type: 'test'
+  ...
+# Subtest: waypoints are consumed in order, including several inside one sweep
+ok 5 - waypoints are consumed in order, including several inside one sweep
+  ---
+  duration_ms: 1.4247
+  type: 'test'
+  ...
+# Subtest: route editing retains previous plan, releases reservations and clamps map coordinates
+ok 6 - route editing retains previous plan, releases reservations and clamps map coordinates
+  ---
+  duration_ms: 0.5906
+  type: 'test'
+  ...
+# Subtest: runway mutex rejects a second takeoff and wake cooldown survives release
+ok 7 - runway mutex rejects a second takeoff and wake cooldown survives release
+  ---
+  duration_ms: 1.247
+  type: 'test'
+  ...
+# Subtest: final approach reserves a runway and refuses conflicting departure
+ok 8 - final approach reserves a runway and refuses conflicting departure
+  ---
+  duration_ms: 1.0558
+  type: 'test'
+  ...
+# Subtest: occupied final approach goes around without stealing its runway
+ok 9 - occupied final approach goes around without stealing its runway
+  ---
+  duration_ms: 0.2324
+  type: 'test'
+  ...
+# Subtest: bad alignment or excessive speed causes a go-around
+ok 10 - bad alignment or excessive speed causes a go-around
+  ---
+  duration_ms: 0.2241
+  type: 'test'
+  ...
+# Subtest: a collision during runway completion is atomic and the failed save stays valid
+ok 11 - a collision during runway completion is atomic and the failed save stays valid
+  ---
+  duration_ms: 0.6088
+  type: 'test'
+  ...
+# Subtest: wind chooses opposite runway ends and changes ground movement
+ok 12 - wind chooses opposite runway ends and changes ground movement
+  ---
+  duration_ms: 0.1357
+  type: 'test'
+  ...
+# Subtest: pause freezes physics, fuel, spawns and runway cooldown but permits planning
+ok 13 - pause freezes physics, fuel, spawns and runway cooldown but permits planning
+  ---
+  duration_ms: 0.1798
+  type: 'test'
+  ...
+# Subtest: fuel and boundary failures stop time and cannot be overwritten by commands
+ok 14 - fuel and boundary failures stop time and cannot be overwritten by commands
+  ---
+  duration_ms: 0.1268
+  type: 'test'
+  ...
+# Subtest: future conflict warning catches converging routes without declaring a crash
+ok 15 - future conflict warning catches converging routes without declaring a crash
+  ---
+  duration_ms: 0.087
+  type: 'test'
+  ...
+# Subtest: seeded rosters and restart are deterministic; restarting retains completed shifts
+ok 16 - seeded rosters and restart are deterministic; restarting retains completed shifts
+  ---
+  duration_ms: 80.7441
+  type: 'test'
+  ...
+# Subtest: safe save round trip and damaged, oversized or incoherent records are rejected
+ok 17 - safe save round trip and damaged, oversized or incoherent records are rejected
+  ---
+  duration_ms: 0.6554
+  type: 'test'
+  ...
+# Subtest: all eight languages have complete, nonempty translations and consistent placeholders
+ok 18 - all eight languages have complete, nonempty translations and consistent placeholders
+  ---
+  duration_ms: 1.1033
+  type: 'test'
+  ...
+# Subtest: original audit fixtures reject single and double nested aircraft-type arrays
+ok 19 - original audit fixtures reject single and double nested aircraft-type arrays
+  ---
+  duration_ms: 1.6398
+  type: 'test'
+  ...
+# Subtest: all saved text identifiers reject coercible containers and inherited names
+ok 20 - all saved text identifiers reject coercible containers and inherited names
+  ---
+  duration_ms: 34.6251
+  type: 'test'
+  ...
+# Subtest: numeric shift and holding identifiers remain strict numbers; valid nullable and optional identifiers survive
+ok 21 - numeric shift and holding identifiers remain strict numbers; valid nullable and optional identifiers survive
+  ---
+  duration_ms: 1.0957
+  type: 'test'
+  ...
+# Subtest: six shifts complete through public commands for ten independent seeds
+ok 22 - six shifts complete through public commands for ten independent seeds
+  ---
+  duration_ms: 539.7222
+  type: 'test'
+  ...
+# Subtest: a full campaign still completes after repeated save/restore mid-flight
+ok 23 - a full campaign still completes after repeated save/restore mid-flight
+  ---
+  duration_ms: 64.5337
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 790.0966

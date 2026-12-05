@@ -1,0 +1,232 @@
+TAP version 13
+# Subtest: seed generation is deterministic, diverse, and independent of global randomness
+ok 1 - seed generation is deterministic, diverse, and independent of global randomness
+  ---
+  duration_ms: 6.7473
+  type: 'test'
+  ...
+# Subtest: 600 seeded islands: all land and ruins connected, reflected resources and equal starts
+ok 2 - 600 seeded islands: all land and ruins connected, reflected resources and equal starts
+  ---
+  duration_ms: 176.9274
+  type: 'test'
+  ...
+# Subtest: commands are immutable and foreign/invalid commands cannot change the original
+ok 3 - commands are immutable and foreign/invalid commands cannot change the original
+  ---
+  duration_ms: 1.7644
+  type: 'test'
+  ...
+# Subtest: research prerequisites, exact payment, switching, and surplus science
+ok 4 - research prerequisites, exact payment, switching, and surplus science
+  ---
+  duration_ms: 3.0314
+  type: 'test'
+  ...
+# Subtest: first-turn resource arithmetic and automatic growth match independent totals
+ok 5 - first-turn resource arithmetic and automatic growth match independent totals
+  ---
+  duration_ms: 3.5398
+  type: 'test'
+  ...
+# Subtest: starvation removes one person, food never becomes negative, population capped at eight
+ok 6 - starvation removes one person, food never becomes negative, population capped at eight
+  ---
+  duration_ms: 2.1364
+  type: 'test'
+  ...
+# Subtest: worked tiles are disjoint between cities; improvements only yield when worked
+ok 7 - worked tiles are disjoint between cities; improvements only yield when worked
+  ---
+  duration_ms: 0.9526
+  type: 'test'
+  ...
+# Subtest: worker spending, technology, terrain, ownership and one-improvement restriction
+ok 8 - worker spending, technology, terrain, ownership and one-improvement restriction
+  ---
+  duration_ms: 0.6358
+  type: 'test'
+  ...
+# Subtest: production switching preserves separate progress without transferring investment
+ok 9 - production switching preserves separate progress without transferring investment
+  ---
+  duration_ms: 2.6769
+  type: 'test'
+  ...
+# Subtest: settler production requires two people and spends exactly one on completion
+ok 10 - settler production requires two people and spends exactly one on completion
+  ---
+  duration_ms: 1.3328
+  type: 'test'
+  ...
+# Subtest: gold rush pays three per remaining production and cannot complete twice in a turn
+ok 11 - gold rush pays three per remaining production and cannot complete twice in a turn
+  ---
+  duration_ms: 1.1469
+  type: 'test'
+  ...
+# Subtest: blocked spawning retains capped production, never stacks units or charges a failed rush
+ok 12 - blocked spawning retains capped production, never stacks units or charges a failed rush
+  ---
+  duration_ms: 1.6932
+  type: 'test'
+  ...
+# Subtest: unit and city limits cannot be bypassed through production or founding
+ok 13 - unit and city limits cannot be bypassed through production or founding
+  ---
+  duration_ms: 0.5801
+  type: 'test'
+  ...
+# Subtest: movement spends terrain cost, respects obstacles and cannot stack or teleport
+ok 14 - movement spends terrain cost, respects obstacles and cannot stack or teleport
+  ---
+  duration_ms: 1.0175
+  type: 'test'
+  ...
+# Subtest: ruins visited along a multi-step path grant one reward and reveal intermediate land
+ok 15 - ruins visited along a multi-step path grant one reward and reveal intermediate land
+  ---
+  duration_ms: 0.4526
+  type: 'test'
+  ...
+# Subtest: melee forest and fortification defense, retaliation and fatal blows are deterministic
+ok 16 - melee forest and fortification defense, retaliation and fatal blows are deterministic
+  ---
+  duration_ms: 0.6417
+  type: 'test'
+  ...
+# Subtest: archers fire at range two without retaliation and cannot capture cities
+ok 17 - archers fire at range two without retaliation and cannot capture cities
+  ---
+  duration_ms: 0.4314
+  type: 'test'
+  ...
+# Subtest: bronze upgrades combat while walls absorb siege damage and raise city defense
+ok 18 - bronze upgrades combat while walls absorb siege damage and raise city defense
+  ---
+  duration_ms: 0.4051
+  type: 'test'
+  ...
+# Subtest: garrisons absorb attacks before the city; only melee capture ends conquest
+ok 19 - garrisons absorb attacks before the city; only melee capture ends conquest
+  ---
+  duration_ms: 0.5849
+  type: 'test'
+  ...
+# Subtest: capturing a seventh city is legal and remains fully saveable beyond the settlement limit
+ok 20 - capturing a seventh city is legal and remains fully saveable beyond the settlement limit
+  ---
+  duration_ms: 0.64
+  type: 'test'
+  ...
+# Subtest: rest heals and stays defensive across turns for both sides until the unit moves
+ok 21 - rest heals and stays defensive across turns for both sides until the unit moves
+  ---
+  duration_ms: 1.2905
+  type: 'test'
+  ...
+# Subtest: founding respects distance, spends the settler and reveals the new city territory
+ok 22 - founding respects distance, spends the settler and reveals the new city territory
+  ---
+  duration_ms: 0.4113
+  type: 'test'
+  ...
+# Subtest: science victory requires the completed project and freezes future actions
+ok 23 - science victory requires the completed project and freezes future actions
+  ---
+  duration_ms: 0.7564
+  type: 'test'
+  ...
+# Subtest: AI science completion is a player defeat, not a player success
+ok 24 - AI science completion is a player defeat, not a player success
+  ---
+  duration_ms: 0.873
+  type: 'test'
+  ...
+# Subtest: expansion needs five cities, sixteen people and three uninterrupted round ends
+ok 25 - expansion needs five cities, sixteen people and three uninterrupted round ends
+  ---
+  duration_ms: 4.0688
+  type: 'test'
+  ...
+# Subtest: simultaneous expansion victories end as a saved shared result
+ok 26 - simultaneous expansion victories end as a saved shared result
+  ---
+  duration_ms: 1.9468
+  type: 'test'
+  ...
+# Subtest: the 80th turn is playable and unresolved games end exactly at its close
+ok 27 - the 80th turn is playable and unresolved games end exactly at its close
+  ---
+  duration_ms: 1.6061
+  type: 'test'
+  ...
+# Subtest: save round trip includes progress, fog, unit actions, history and deterministic continuation
+ok 28 - save round trip includes progress, fog, unit actions, history and deterministic continuation
+  ---
+  duration_ms: 9.784
+  type: 'test'
+  ...
+# Subtest: malformed, excessive, duplicate, impossible and prototype-like saves are rejected
+ok 29 - malformed, excessive, duplicate, impossible and prototype-like saves are rejected
+  ---
+  duration_ms: 6.0585
+  type: 'test'
+  ...
+# Subtest: replay resets all progress while retaining the exact seeded starting island
+ok 30 - replay resets all progress while retaining the exact seeded starting island
+  ---
+  duration_ms: 5.1359
+  type: 'test'
+  ...
+# Subtest: AI actions terminate, exhaust available units and never invent resources
+ok 31 - AI actions terminate, exhaust available units and never invent resources
+  ---
+  duration_ms: 0.823
+  type: 'test'
+  ...
+# Subtest: AI settlement planning does not read unexplored coastline information
+ok 32 - AI settlement planning does not read unexplored coastline information
+  ---
+  duration_ms: 21.5309
+  type: 'test'
+  ...
+# Subtest: 24 seeded randomized legal games preserve invariants through a real ending
+ok 33 - 24 seeded randomized legal games preserve invariants through a real ending
+  ---
+  duration_ms: 714.7532
+  type: 'test'
+  ...
+# Subtest: 30 full deterministic AI matches reach science and expansion wins for both sides
+ok 34 - 30 full deterministic AI matches reach science and expansion wins for both sides
+  ---
+  duration_ms: 674.8837
+  type: 'test'
+  ...
+# Subtest: all eight localizations contain the same 199 keys and interpolation variables
+ok 35 - all eight localizations contain the same 199 keys and interpolation variables
+  ---
+  duration_ms: 1.6919
+  type: 'test'
+  ...
+# Subtest: static entry references local existing scripts/styles and only this game assets
+ok 36 - static entry references local existing scripts/styles and only this game assets
+  ---
+  duration_ms: 0.8878
+  type: 'test'
+  ...
+# Subtest: catalog handoff has the requested category, path, cover and seven complete locales
+ok 37 - catalog handoff has the requested category, path, cover and seven complete locales
+  ---
+  duration_ms: 10.0329
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1725.0423

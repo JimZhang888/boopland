@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: all first positions: correct mine counts, protected opening, independent adjacency counts
+ok 1 - all first positions: correct mine counts, protected opening, independent adjacency counts
+  ---
+  duration_ms: 175.3378
+  type: 'test'
+  ...
+# Subtest: flagging before opening, cap, cancellation, and flood respect flags
+ok 2 - flagging before opening, cap, cancellation, and flood respect flags
+  ---
+  duration_ms: 0.24
+  type: 'test'
+  ...
+# Subtest: correct chording opens safe neighbors; insufficient flags do nothing
+ok 3 - correct chording opens safe neighbors; insufficient flags do nothing
+  ---
+  duration_ms: 1.1316
+  type: 'test'
+  ...
+# Subtest: incorrect chording detonates a mine instead of granting a free reveal
+ok 4 - incorrect chording detonates a mine instead of granting a free reveal
+  ---
+  duration_ms: 0.177
+  type: 'test'
+  ...
+# Subtest: all safe cells win without manual flags, terminal actions are locked, reset is clean
+ok 5 - all safe cells win without manual flags, terminal actions are locked, reset is clean
+  ---
+  duration_ms: 0.714
+  type: 'test'
+  ...
+# Subtest: mine losses freeze state and cannot save a win by continuing
+ok 6 - mine losses freeze state and cannot save a win by continuing
+  ---
+  duration_ms: 0.222
+  type: 'test'
+  ...
+# Subtest: invalid coordinates and difficulty cannot corrupt a board; seeded layouts reproduce
+ok 7 - invalid coordinates and difficulty cannot corrupt a board; seeded layouts reproduce
+  ---
+  duration_ms: 1.0782
+  type: 'test'
+  ...
+# Subtest: all eight translations have matching keys, interpolation fields and page bindings
+ok 8 - all eight translations have matching keys, interpolation fields and page bindings
+  ---
+  duration_ms: 3.0004
+  type: 'test'
+  ...
+# Subtest: entry assets are local, lobby entry is unique, and all card translations exist
+ok 9 - entry assets are local, lobby entry is unique, and all card translations exist
+  ---
+  duration_ms: 3.6174
+  type: 'test'
+  ...
+# Subtest: clock starts only on first reveal; manual pause, dialogs, and hidden tabs exclude elapsed time
+ok 10 - clock starts only on first reveal; manual pause, dialogs, and hidden tabs exclude elapsed time
+  ---
+  duration_ms: 6.8117
+  type: 'test'
+  ...
+# Subtest: touch long press flags once, suppresses contextmenu and synthetic click, and does not start the clock
+ok 11 - touch long press flags once, suppresses contextmenu and synthetic click, and does not start the clock
+  ---
+  duration_ms: 3.0469
+  type: 'test'
+  ...
+# Subtest: moving or cancelling a touch prevents long-press flags and stale actions after a restart
+ok 12 - moving or cancelling a touch prevents long-press flags and stale actions after a restart
+  ---
+  duration_ms: 2.5404
+  type: 'test'
+  ...
+# Subtest: changing difficulty requires confirmation during play; cancellation and language updates preserve progress
+ok 13 - changing difficulty requires confirmation during play; cancellation and language updates preserve progress
+  ---
+  duration_ms: 3.2239
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 291.5615

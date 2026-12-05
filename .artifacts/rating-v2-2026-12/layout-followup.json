@@ -1,0 +1,635 @@
+{
+  "date": "2026-12-05",
+  "method": "Independent reload at flagged viewport/language, fonts.ready plus 800 ms settling. Where available, restores a save earned by baseline public UI inputs; these are layout checks, NOT normal playthroughs.",
+  "checks": [
+    {
+      "slug": "paper-wardrobe",
+      "lang": "fr",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 18,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 18,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "?",
+          "element": "#help",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "✉ Petites commandes",
+          "element": "button",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "✧ Inspiration",
+          "element": "#inspire",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Décors",
+          "element": "button",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Marinière salée",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": true,
+          "scrollable": true
+        },
+        {
+          "text": "Blouse rose",
+          "element": "button.item-card",
+          "inside": true,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Haut rayé bleu",
+          "element": "button.item-card",
+          "inside": true,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Chemise en lin",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Gilet cacao",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Maille lilas",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Blouse fougère ◇",
+          "element": "button.item-card.locked",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Garder la tenue ↗",
+          "element": "#submit",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "↓ Exporter la carte",
+          "element": "#export",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/paper-wardrobe-fr-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "paper-wardrobe",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 33,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 33,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "?",
+          "element": "#help",
+          "inside": false,
+          "hit": false,
+          "scrollable": false
+        },
+        {
+          "text": "✉ Aufträge",
+          "element": "button",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "✧ Inspiration",
+          "element": "#inspire",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Kulissen",
+          "element": "button",
+          "inside": false,
+          "hit": false,
+          "scrollable": false
+        },
+        {
+          "text": "Seesalz-Matrosenhemd",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": true,
+          "scrollable": true
+        },
+        {
+          "text": "Rosenbluse",
+          "element": "button.item-card",
+          "inside": true,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Blaues Streifenshirt",
+          "element": "button.item-card",
+          "inside": true,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Leinenhemd",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Kakaoweste",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Fliederstrick",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Farnstickbluse ◇",
+          "element": "button.item-card.locked",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Outfit speichern ↗",
+          "element": "#submit",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "↓ Postkarte exportieren",
+          "element": "#export",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/paper-wardrobe-de-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "paper-wardrobe",
+      "lang": "pt-BR",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 24,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 24,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "?",
+          "element": "#help",
+          "inside": false,
+          "hit": false,
+          "scrollable": false
+        },
+        {
+          "text": "✉ Pequenos pedidos",
+          "element": "button",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "✧ Inspire-me",
+          "element": "#inspire",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Cenários",
+          "element": "button",
+          "inside": false,
+          "hit": false,
+          "scrollable": false
+        },
+        {
+          "text": "Blusa marinheira",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": true,
+          "scrollable": true
+        },
+        {
+          "text": "Blusa rosa com laço",
+          "element": "button.item-card",
+          "inside": true,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Blusa listrada azul",
+          "element": "button.item-card",
+          "inside": true,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Camisa de linho",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Colete cacau",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Tricô lilás",
+          "element": "button.item-card",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Blusa samambaia ◇",
+          "element": "button.item-card.locked",
+          "inside": false,
+          "hit": false,
+          "scrollable": true
+        },
+        {
+          "text": "Salvar look ↗",
+          "element": "#submit",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "↓ Exportar cartão",
+          "element": "#export",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/paper-wardrobe-pt-BR-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "paper-pinball",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 29,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 29,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "Spielanleitung",
+          "element": "#help",
+          "inside": false,
+          "hit": false,
+          "scrollable": false
+        },
+        {
+          "text": "Rechter Flipper",
+          "element": "#right",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/paper-pinball-de-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "pencil-fences",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 52,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 52,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "Feldatlas",
+          "element": "#maps",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Senkrecht, Reihe 1, Spalte 4, Leer. Hinweise daneben 2",
+          "element": "g",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Senkrecht, Reihe 2, Spalte 4, Leer. Hinweise daneben 3",
+          "element": "g",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Senkrecht, Reihe 3, Spalte 4, Leer. Hinweise daneben 2",
+          "element": "g",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/pencil-fences-de-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "slalom-sketch",
+      "lang": "fr",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 11,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 0,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/slalom-sketch-fr-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "echo-maze",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 9,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 16,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/echo-maze-de-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "paper-reversi",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 44,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 44,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "Spielregeln",
+          "element": "#help",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        },
+        {
+          "text": "Neue Partie",
+          "element": "#restart",
+          "inside": false,
+          "hit": true,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/paper-reversi-de-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "siege-tactics",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 5,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 5,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/siege-tactics-de-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "ink-poker",
+      "lang": "ja",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 15,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 15,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/ink-poker-ja-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "lang": "es",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 20,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 20,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/deep-dig-notebook-es-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "lang": "pt-BR",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 26,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 26,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/deep-dig-notebook-pt-BR-320x568.png",
+      "errors": []
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "lang": "es",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "initialOverflow": {
+        "x": 21,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 21,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/deep-dig-notebook-es-568x320.png",
+      "errors": []
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "lang": "pt-BR",
+      "viewport": {
+        "width": 568,
+        "height": 320
+      },
+      "initialOverflow": {
+        "x": 27,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 27,
+        "y": 0
+      },
+      "controls": [],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/deep-dig-notebook-pt-BR-568x320.png",
+      "errors": []
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "lang": "de",
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "initialOverflow": {
+        "x": 25,
+        "y": 0
+      },
+      "confirmedOverflow": {
+        "x": 25,
+        "y": 0
+      },
+      "controls": [
+        {
+          "text": "Fluganleitung",
+          "element": "#guide",
+          "inside": false,
+          "hit": false,
+          "scrollable": false
+        }
+      ],
+      "screenshot": ".artifacts/rating-v2-2026-12/layout-followup/kite-on-the-wind-de-320x568.png",
+      "errors": []
+    }
+  ],
+  "finishedAt": "2026-12-05T04:14:04.332Z"
+}

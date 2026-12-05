@@ -1,0 +1,178 @@
+TAP version 13
+# Subtest: all eight languages provide every message and matching dynamic placeholders
+ok 1 - all eight languages provide every message and matching dynamic placeholders
+  ---
+  duration_ms: 3.0242
+  type: 'test'
+  ...
+# Subtest: static, accessible and direct dynamic bindings exist in the dictionaries
+ok 2 - static, accessible and direct dynamic bindings exist in the dictionaries
+  ---
+  duration_ms: 0.2094
+  type: 'test'
+  ...
+# Subtest: catalogue has the requested identity and all seven localized records
+ok 3 - catalogue has the requested identity and all seven localized records
+  ---
+  duration_ms: 0.1722
+  type: 'test'
+  ...
+# Subtest: the static entry uses available relative files and exactly one shared language/analytics script
+ok 4 - the static entry uses available relative files and exactly one shared language/analytics script
+  ---
+  duration_ms: 0.3557
+  type: 'test'
+  ...
+# Subtest: new paper has zero claimed area; its border is excluded from the denominator
+ok 5 - new paper has zero claimed area; its border is excluded from the denominator
+  ---
+  duration_ms: 1.4562
+  type: 'test'
+  ...
+# Subtest: drawing requires arming and an open line does not claim any area
+ok 6 - drawing requires arming and an open line does not claim any area
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: a boundary-to-boundary cut fills the enemy-free side and counts the line
+ok 7 - a boundary-to-boundary cut fills the enemy-free side and counts the line
+  ---
+  duration_ms: 0.4415
+  type: 'test'
+  ...
+# Subtest: all enemy components remain, even when enemies are on both sides
+ok 8 - all enemy components remain, even when enemies are on both sides
+  ---
+  duration_ms: 0.2472
+  type: 'test'
+  ...
+# Subtest: a U-shaped closure captures the enclosed empty pocket
+ok 9 - a U-shaped closure captures the enclosed empty pocket
+  ---
+  duration_ms: 0.6389
+  type: 'test'
+  ...
+# Subtest: a U-shaped closure preserves an enemy in the pocket and one outside it
+ok 10 - a U-shaped closure preserves an enemy in the pocket and one outside it
+  ---
+  duration_ms: 0.197
+  type: 'test'
+  ...
+# Subtest: owned cells are counted once across successive closures
+ok 11 - owned cells are counted once across successive closures
+  ---
+  duration_ms: 0.2072
+  type: 'test'
+  ...
+# Subtest: out-of-bounds and invalid directions do not wrap, mutate, or cost lives
+ok 12 - out-of-bounds and invalid directions do not wrap, mutate, or cost lives
+  ---
+  duration_ms: 0.1022
+  type: 'test'
+  ...
+# Subtest: self-intersection loses one life and clears the whole unfinished line
+ok 13 - self-intersection loses one life and clears the whole unfinished line
+  ---
+  duration_ms: 0.6087
+  type: 'test'
+  ...
+# Subtest: drawing directly into a blot is an immediate collision
+ok 14 - drawing directly into a blot is an immediate collision
+  ---
+  duration_ms: 0.1686
+  type: 'test'
+  ...
+# Subtest: moving enemies cannot tunnel through a one-cell trail
+ok 15 - moving enemies cannot tunnel through a one-cell trail
+  ---
+  duration_ms: 0.3443
+  type: 'test'
+  ...
+# Subtest: safe paper blocks enemies while the resting pencil remains safe
+ok 16 - safe paper blocks enemies while the resting pencil remains safe
+  ---
+  duration_ms: 0.3459
+  type: 'test'
+  ...
+# Subtest: last life produces loss; no further time or life can be consumed
+ok 17 - last life produces loss; no further time or life can be consumed
+  ---
+  duration_ms: 0.116
+  type: 'test'
+  ...
+# Subtest: restart clears claims, trail, damage, clock and random movement
+ok 18 - restart clears claims, trail, damage, clock and random movement
+  ---
+  duration_ms: 0.3405
+  type: 'test'
+  ...
+# Subtest: crossing the exact target wins and the next page restores one life
+ok 19 - crossing the exact target wins and the next page restores one life
+  ---
+  duration_ms: 0.2239
+  type: 'test'
+  ...
+# Subtest: rounding below the target never wins prematurely
+ok 20 - rounding below the target never wins prematurely
+  ---
+  duration_ms: 0.1841
+  type: 'test'
+  ...
+# Subtest: all twelve pages have valid goals and the final page has no thirteenth
+ok 21 - all twelve pages have valid goals and the final page has no thirteenth
+  ---
+  duration_ms: 1.072
+  type: 'test'
+  ...
+# Subtest: mid-line saves resume exactly, including enemy randomness
+ok 22 - mid-line saves resume exactly, including enemy randomness
+  ---
+  duration_ms: 1.7974
+  type: 'test'
+  ...
+# Subtest: hit, game-over and victory saves preserve their terminal boundaries
+ok 23 - hit, game-over and victory saves preserve their terminal boundaries
+  ---
+  duration_ms: 0.4947
+  type: 'test'
+  ...
+# Subtest: corrupt, inconsistent and hostile saves are rejected without throwing
+ok 24 - corrupt, inconsistent and hostile saves are rejected without throwing
+  ---
+  duration_ms: 1.8766
+  type: 'test'
+  ...
+# Subtest: seeded cuts agree with an independent union-find solver (400 boards)
+ok 25 - seeded cuts agree with an independent union-find solver (400 boards)
+  ---
+  duration_ms: 40.3077
+  type: 'test'
+  ...
+# Subtest: seeded mixed movement preserves invariants and deterministic replay (12,000 steps)
+ok 26 - seeded mixed movement preserves invariants and deterministic replay (12,000 steps)
+  ---
+  duration_ms: 187.0879
+  type: 'test'
+  ...
+# Subtest: seeded bent closures agree with independent components (200 U-shaped paths)
+ok 27 - seeded bent closures agree with independent components (200 U-shaped paths)
+  ---
+  duration_ms: 22.6301
+  type: 'test'
+  ...
+# Subtest: invalid frame deltas and repeated resume cannot mutate the game
+ok 28 - invalid frame deltas and repeated resume cannot mutate the game
+  ---
+  duration_ms: 0.1582
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 366.7728

@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: recognizes every standard and modified-deck hand; only combination cards score
+ok 1 - recognizes every standard and modified-deck hand; only combination cards score
+  ---
+  duration_ms: 1.265
+  type: 'test'
+  ...
+# Subtest: Ace can end either straight, but cannot wrap through king and two
+ok 2 - Ace can end either straight, but cannot wrap through king and two
+  ---
+  duration_ms: 0.1459
+  type: 'test'
+  ...
+# Subtest: exhaustive enumeration of all 2,598,960 five-card hands matches independent poker frequencies
+ok 3 - exhaustive enumeration of all 2,598,960 five-card hands matches independent poker frequencies
+  ---
+  duration_ms: 1522.1691
+  type: 'test'
+  ...
+# Subtest: preview is pure, uses actual selected cards, and play commits exactly that score and trace
+ok 4 - preview is pure, uses actual selected cards, and play commits exactly that score and trace
+  ---
+  duration_ms: 2.3269
+  type: 'test'
+  ...
+# Subtest: addition and multiplication fire left to right; card foil precedes vellum
+ok 5 - addition and multiplication fire left to right; card foil precedes vellum
+  ---
+  duration_ms: 0.3933
+  type: 'test'
+  ...
+# Subtest: all 24 scoring stamps implement their described numeric effects
+ok 6 - all 24 scoring stamps implement their described numeric effects
+  ---
+  duration_ms: 0.7781
+  type: 'test'
+  ...
+# Subtest: conditional stamps are inactive when their stated conditions are absent
+ok 7 - conditional stamps are inactive when their stated conditions are absent
+  ---
+  duration_ms: 0.16
+  type: 'test'
+  ...
+# Subtest: tip pays on wins and pocket grants its exchange only when the next round starts
+ok 8 - tip pays on wins and pocket grants its exchange only when the next round starts
+  ---
+  duration_ms: 1.2421
+  type: 'test'
+  ...
+# Subtest: invalid plays, duplicate selections and oversize selections leave state untouched
+ok 9 - invalid plays, duplicate selections and oversize selections leave state untouched
+  ---
+  duration_ms: 0.278
+  type: 'test'
+  ...
+# Subtest: exchange limits, draw exhaustion and card conservation
+ok 10 - exchange limits, draw exhaustion and card conservation
+  ---
+  duration_ms: 0.7135
+  type: 'test'
+  ...
+# Subtest: shop charges exactly once, rejects insufficient money and cannot be used during a trial
+ok 11 - shop charges exactly once, rejects insufficient money and cannot be used during a trial
+  ---
+  duration_ms: 2.0923
+  type: 'test'
+  ...
+# Subtest: lessons upgrade true base values; rerolls cost progressively and preserve edit limits
+ok 12 - lessons upgrade true base values; rerolls cost progressively and preserve edit limits
+  ---
+  duration_ms: 1.6588
+  type: 'test'
+  ...
+# Subtest: deck edits have unique identities, preserve all zones, replace finishes and enforce four edits
+ok 13 - deck edits have unique identities, preserve all zones, replace finishes and enforce four edits
+  ---
+  duration_ms: 1.1168
+  type: 'test'
+  ...
+# Subtest: deck min/max and duplicate finishes reject before taking money
+ok 14 - deck min/max and duplicate finishes reject before taking money
+  ---
+  duration_ms: 2.0744
+  type: 'test'
+  ...
+# Subtest: all eight third-trial rules affect limits or exact scoring
+ok 15 - all eight third-trial rules affect limits or exact scoring
+  ---
+  duration_ms: 0.2043
+  type: 'test'
+  ...
+# Subtest: a depleted five-card-only trial loses instead of trapping the player with fewer than five cards
+ok 16 - a depleted five-card-only trial loses instead of trapping the player with fewer than five cards
+  ---
+  duration_ms: 0.5121
+  type: 'test'
+  ...
+# Subtest: 24 real trials clear without injecting money, levels, score or victory
+ok 17 - 24 real trials clear without injecting money, levels, score or victory
+  ---
+  duration_ms: 82.3336
+  type: 'test'
+  ...
+# Subtest: poor legal play eventually loses; replaying the original seed resets all progression
+ok 18 - poor legal play eventually loses; replaying the original seed resets all progression
+  ---
+  duration_ms: 0.4616
+  type: 'test'
+  ...
+# Subtest: saved RNG resumes the same discard, stock, restock and next-shuffle stream
+ok 19 - saved RNG resumes the same discard, stock, restock and next-shuffle stream
+  ---
+  duration_ms: 2.6475
+  type: 'test'
+  ...
+# Subtest: bad JSON, damaged checksums and internally impossible save data safely fail closed
+ok 20 - bad JSON, damaged checksums and internally impossible save data safely fail closed
+  ---
+  duration_ms: 2.1258
+  type: 'test'
+  ...
+# Subtest: original offer toString corruption is rejected at save, load and purchase without changing resources
+ok 21 - original offer toString corruption is rejected at save, load and purchase without changing resources
+  ---
+  duration_ms: 1.0928
+  type: 'test'
+  ...
+# Subtest: original owned toString corruption is rejected at save, load and sale without changing resources
+ok 22 - original owned toString corruption is rejected at save, load and sale without changing resources
+  ---
+  duration_ms: 0.7585
+  type: 'test'
+  ...
+# Subtest: inherited keys and nested or non-string stamp IDs cannot be coerced into accepted catalogue keys
+ok 23 - inherited keys and nested or non-string stamp IDs cannot be coerced into accepted catalogue keys
+  ---
+  duration_ms: 8.8673
+  type: 'test'
+  ...
+# Subtest: nested card, zone and scoring-trace identifiers are rejected without throwing or coercion
+ok 24 - nested card, zone and scoring-trace identifiers are rejected without throwing or coercion
+  ---
+  duration_ms: 1.691
+  type: 'test'
+  ...
+# Subtest: transaction arguments require primitive strings and own action keys; every rejected call is atomic
+ok 25 - transaction arguments require primitive strings and own action keys; every rejected call is atomic
+  ---
+  duration_ms: 4.8386
+  type: 'test'
+  ...
+# Subtest: malformed transaction state and numeric boundaries leave coins, inventory, edit counts and RNG unchanged
+ok 26 - malformed transaction state and numeric boundaries leave coins, inventory, edit counts and RNG unchanged
+  ---
+  duration_ms: 3.3922
+  type: 'test'
+  ...
+# Subtest: stamp and edit price catalogues have no inherited keys and cannot acquire mutated prices
+ok 27 - stamp and edit price catalogues have no inherited keys and cannot acquire mutated prices
+  ---
+  duration_ms: 0.1723
+  type: 'test'
+  ...
+# Subtest: all seven primitive-string edit actions remain legal and charge their exact immutable prices
+ok 28 - all seven primitive-string edit actions remain legal and charge their exact immutable prices
+  ---
+  duration_ms: 0.9133
+  type: 'test'
+  ...
+# Subtest: pre-fix v1 save remains byte-compatible and resumes all legal shop transactions and seeded draws
+ok 29 - pre-fix v1 save remains byte-compatible and resumes all legal shop transactions and seeded draws
+  ---
+  duration_ms: 3.0172
+  type: 'test'
+  ...
+# Subtest: all eight locales cover the same keys, hands, bosses and 26 stamp rules
+ok 30 - all eight locales cover the same keys, hands, bosses and 26 stamp rules
+  ---
+  duration_ms: 1.0058
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1713.9452

@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: fractional solutions are exact, including repeated numbers
+ok 1 - fractional solutions are exact, including repeated numbers
+  ---
+  duration_ms: 5.1999
+  type: 'test'
+  ...
+# Subtest: zero, subtraction order, and negative fractions are handled
+ok 2 - zero, subtraction order, and negative fractions are handled
+  ---
+  duration_ms: 0.2821
+  type: 'test'
+  ...
+# Subtest: all 1,820 unique hands agree with an independent solver; every solution uses each card once
+ok 3 - all 1,820 unique hands agree with an independent solver; every solution uses each card once
+  ---
+  duration_ms: 643.7785
+  type: 'test'
+  ...
+# Subtest: new puzzles have a solution, change the hand, and have a bounded fallback
+ok 4 - new puzzles have a solution, change the hand, and have a bounded fallback
+  ---
+  duration_ms: 108.6891
+  type: 'test'
+  ...
+# Subtest: all eight translations cover the same keys and interpolation values
+ok 5 - all eight translations cover the same keys and interpolation values
+  ---
+  duration_ms: 1.8683
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 806.4554

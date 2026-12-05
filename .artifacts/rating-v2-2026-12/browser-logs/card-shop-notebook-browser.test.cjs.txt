@@ -1,0 +1,21 @@
+✔ file:// zh-CN 320×568: welcome, touch controls, pack, upgrade and resume (1125.5469ms)
+✔ file:// zh-CN 568×320: welcome, touch controls, pack, upgrade and resume (731.5644ms)
+✔ file:// zh-CN 1280×720: welcome, touch controls, pack, upgrade and resume (697.6ms)
+✔ file:// de 320×568: welcome, touch controls, pack, upgrade and resume (700.294ms)
+✔ file:// de 568×320: welcome, touch controls, pack, upgrade and resume (637.1011ms)
+✔ file:// de 1280×720: welcome, touch controls, pack, upgrade and resume (696.4956ms)
+✔ all locales translate dynamic screens, titles and links without resetting a run (354.06ms)
+✔ corrupt storage starts safely; blocked storage remains playable and warns clearly (424.1169ms)
+✔ actual UI actions complete all 14 days and display a business victory (2035.6346ms)
+✔ UI failure and debt recovery terminate cleanly after skipped customers (422.6178ms)
+✔ tablet portrait and landscape retain all primary controls (561.438ms)
+✔ static HTTP serving under a subdirectory keeps all resources local (328.2588ms)
+✔ active touch play survives portrait/landscape rotation without state changes (320.9103ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9154.8756

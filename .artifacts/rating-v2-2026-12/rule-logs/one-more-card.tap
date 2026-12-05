@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: the ten playable cards come from the same fifteen-card supply each round
+ok 1 - the ten playable cards come from the same fifteen-card supply each round
+  ---
+  duration_ms: 1.1998
+  type: 'test'
+  ...
+# Subtest: rockfall, quicksand and snake can coexist with the full pot intact
+ok 2 - rockfall, quicksand and snake can coexist with the full pot intact
+  ---
+  duration_ms: 0.166
+  type: 'test'
+  ...
+# Subtest: a second snake forfeits only the current pot
+ok 3 - a second snake forfeits only the current pot
+  ---
+  duration_ms: 0.2026
+  type: 'test'
+  ...
+# Subtest: a second rock forfeits only the current pot
+ok 4 - a second rock forfeits only the current pot
+  ---
+  duration_ms: 0.1249
+  type: 'test'
+  ...
+# Subtest: a second sand forfeits only the current pot
+ok 5 - a second sand forfeits only the current pot
+  ---
+  duration_ms: 0.1095
+  type: 'test'
+  ...
+# Subtest: a safe last card banks automatically while a repeated last trap still busts
+ok 6 - a safe last card banks automatically while a repeated last trap still busts
+  ---
+  duration_ms: 0.1191
+  type: 'test'
+  ...
+# Subtest: five settled rounds preserve prior deposits and produce exactly one final total
+ok 7 - five settled rounds preserve prior deposits and produce exactly one final total
+  ---
+  duration_ms: 0.1999
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51.4395

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: all charts introduce holds and alternation gradually, with no overlapping same-lane notes
+ok 1 - all charts introduce holds and alternation gradually, with no overlapping same-lane notes
+  ---
+  duration_ms: 1.5635
+  type: 'test'
+  ...
+# Subtest: an entire perfect playthrough finishes every note including holds, and earns full combo
+ok 2 - an entire perfect playthrough finishes every note including holds, and earns full combo
+  ---
+  duration_ms: 2.0619
+  type: 'test'
+  ...
+# Subtest: good timing scores less, wrong lanes and repeated key holds cannot farm notes
+ok 3 - good timing scores less, wrong lanes and repeated key holds cannot farm notes
+  ---
+  duration_ms: 0.1646
+  type: 'test'
+  ...
+# Subtest: early release breaks a hold, misses only once, and resets combo
+ok 4 - early release breaks a hold, misses only once, and resets combo
+  ---
+  duration_ms: 0.2599
+  type: 'test'
+  ...
+# Subtest: pausing a hold gives a re-grip window, re-grip scores once, failure to re-grip misses
+ok 5 - pausing a hold gives a re-grip window, re-grip scores once, failure to re-grip misses
+  ---
+  duration_ms: 0.2173
+  type: 'test'
+  ...
+# Subtest: silence reaches a complete result with zero score and all notes missed
+ok 6 - silence reaches a complete result with zero score and all notes missed
+  ---
+  duration_ms: 0.0894
+  type: 'test'
+  ...
+# Subtest: a hold ending inside the resume grace period requires an actual re-grip
+ok 7 - a hold ending inside the resume grace period requires an actual re-grip
+  ---
+  duration_ms: 0.6334
+  type: 'test'
+  ...
+# Subtest: tracks have distinct rhythms and lane patterns independent of tempo
+ok 8 - tracks have distinct rhythms and lane patterns independent of tempo
+  ---
+  duration_ms: 0.2058
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.1975

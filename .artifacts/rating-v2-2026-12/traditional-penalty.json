@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-05",
+  "ruleVersion": "v2.2",
+  "basis": "用户要求传统牌类、棋类最终百分制得分减 2 分；明确排除卡牌构筑。",
+  "points": 2,
+  "scale": 100,
+  "slugs": [
+    "gin-rummy",
+    "tractor",
+    "doudizhu",
+    "hearts",
+    "nantong-changpai",
+    "twenty-four",
+    "gomoku",
+    "spider-solitaire",
+    "climb-up",
+    "paper-reversi",
+    "peg-solitaire",
+    "klondike",
+    "freecell",
+    "mahjong-solitaire",
+    "xiangqi",
+    "chess",
+    "checkers",
+    "backgammon",
+    "mancala",
+    "corner-polyomino"
+  ],
+  "classificationNotes": {
+    "twenty-four": "传统四张数字牌算 24 点",
+    "peg-solitaire": "经典棋子跳吃益智棋",
+    "mahjong-solitaire": "传统叠牌配对接龙",
+    "corner-polyomino": "棋子落子、角接约束、与 AI 对弈的抽象棋类"
+  },
+  "excluded": [
+    "one-more-card",
+    "memory-album",
+    "five-dice-scorebook",
+    "dots-and-boxes",
+    "domino-tiling",
+    "ink-poker",
+    "paper-spire",
+    "stack-village",
+    "card-shop-notebook",
+    "skybound-caravan"
+  ]
+}

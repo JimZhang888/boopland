@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: legal alternating play, occupied positions, invalid input and game-over lock
+ok 1 - legal alternating play, occupied positions, invalid input and game-over lock
+  ---
+  duration_ms: 0.7174
+  type: 'test'
+  ...
+# Subtest: five and overline win in all four directions; rows never wrap
+ok 2 - five and overline win in all four directions; rows never wrap
+  ---
+  duration_ms: 0.1854
+  type: 'test'
+  ...
+# Subtest: full board without a five is a draw
+ok 3 - full board without a five is a draw
+  ---
+  duration_ms: 1.3944
+  type: 'test'
+  ...
+# Subtest: undo restores a human turn during thinking, after reply, after win and as white
+ok 4 - undo restores a human turn during thinking, after reply, after win and as white
+  ---
+  duration_ms: 0.5887
+  type: 'test'
+  ...
+# Subtest: every level takes a winning move before defending
+ok 5 - every level takes a winning move before defending
+  ---
+  duration_ms: 2.1998
+  type: 'test'
+  ...
+# Subtest: normal and hard block single-ended and broken fours at board edges
+ok 6 - normal and hard block single-ended and broken fours at board edges
+  ---
+  duration_ms: 2.1961
+  type: 'test'
+  ...
+# Subtest: hard creates a forcing fork without mutating the caller board
+ok 7 - hard creates a forcing fork without mutating the caller board
+  ---
+  duration_ms: 35.5594
+  type: 'test'
+  ...
+# Subtest: easy offers varied legal moves; all levels can open
+ok 8 - easy offers varied legal moves; all levels can open
+  ---
+  duration_ms: 0.9989
+  type: 'test'
+  ...
+# Subtest: hard search yields for UI, supports cancellation and respects a short budget
+ok 9 - hard search yields for UI, supports cancellation and respects a short budget
+  ---
+  duration_ms: 50.6931
+  type: 'test'
+  ...
+# Subtest: eight complete dictionaries and the lobby entry cover every bound UI key
+ok 10 - eight complete dictionaries and the lobby entry cover every bound UI key
+  ---
+  duration_ms: 5.7273
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.7039
