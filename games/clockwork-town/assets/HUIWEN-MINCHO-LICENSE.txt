@@ -1,0 +1,21 @@
+汇文明朝体 / Huiwen-mincho
+原作者：特里王
+原版：Version 1.00; January 14, 2021
+原作者发布页：https://zhuanlan.zhihu.com/p/344103391
+原字体与授权声明：https://github.com/cntrump/imitation_typeface_fonts
+原始文件：匯文明朝體v1.0.ttf
+原始 SHA-256：ce5943311946b3a36772658b2e7c979a35a7067752b1ebb3103c73a984f638b3
+
+此字体可免费用于印刷、显示、嵌入电子文档、设备。
+此字体可自由转发。
+可以将此字体作为更大规模的套装软件的一部分来销售。
+（但不可单独将此字体文件作为商品转卖）
+可以使用此字体开发新字体。
+原字体版权字段：Public Domain。
+
+huiwen-clockwork-titles.woff2 由上述原字体生成，仅保留发条小镇
+实际标题所需的字形。未修改字形轮廓，保留字体名称与版权元数据。
+中文、日文、拉丁语系标题字符全部覆盖；原字体不支持的韩文字形
+使用系统字体回退。正文、辅助文字和操作按钮使用系统默认字体。
+生成脚本：../build-title-font.py
+字形覆盖与哈希：title-font-source.json

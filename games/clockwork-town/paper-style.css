@@ -56,3 +56,9 @@ button:focus-visible,a:focus-visible{outline-color:#466337;outline-offset:3px}
 @media(max-width:760px){.play-sheet{box-shadow:0 2px 0 #d7c9ac,0 4px 0 #bfb394,0 7px 9px #6653351a}.field-notes{background:none;box-shadow:none}.item-slot.occupied{box-shadow:0 1px 0 #fff6df inset,0 2px 0 #c8b99b,0 4px 5px #5c50351a}}
 @media(max-height:480px){dialog,#repairs-dialog{box-shadow:0 2px 0 #d3c3a2,0 4px 0 #b5a685,0 10px 24px #4a43292b}.scene-frame{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.paper-cut{transition:none}}
+/* All chapters share the courtyard's quiet paper surround and clear interaction marks. */
+body[data-current-room]{--relief:url('./assets/pressed-leaf-paper.png');background-color:#f3e8d0;background-image:var(--relief);background-size:400px;background-blend-mode:soft-light}
+body[data-current-room] .play-sheet{background-color:#fcf1dc;background-image:var(--relief);background-size:440px;background-blend-mode:soft-light}
+body[data-current-room] .scene-frame{box-shadow:none}
+body[data-current-room] .hotspot::after{background:#fff8dc;border-color:#496d54;box-shadow:0 0 0 2px #fff4d999,0 2px 3px #405d3c50}
+body[data-current-room] .hotspot:hover::after,body[data-current-room] .hotspot:focus-visible::after{background:#537b5e}

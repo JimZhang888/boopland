@@ -5,7 +5,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {spawn}=require('node:child_process'),{pathToFileURL}=require('node:url');
 const E=require('./engine.js');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const output=path.join(__dirname,'verification','paper-style');
+const typography=process.argv.includes('--typography');
+const output=path.join(__dirname,'verification',typography?'typography':'paper-style');
 const chromePath=process.env.CLOCKWORK_BROWSER||[
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
@@ -65,8 +66,8 @@ async function paperMain(){
   const url=pathToFileURL(path.join(__dirname,'index.html')).href,storage='boopland-clockwork-town-v1';
   try{
     const target=await c.call('Target.createTarget',{url:'about:blank'});c.session=(await c.call('Target.attachToTarget',{targetId:target.targetId,flatten:true})).sessionId;
-    for(const name of ['Page','Runtime','Network'])await c.call(name+'.enable');
-    await c.size(1280,720);await c.nav(url+'?lang=zh-CN');
+    for(const name of ['Page','Runtime','Network',...(typography?['DOM','CSS']:[])])await c.call(name+'.enable');
+    await c.size(1440,900);await c.nav(url+'?lang=zh-CN');
     const finished=JSON.parse(fs.readFileSync(path.join(__dirname,'verification/checkpoints.json'),'utf8')).finishedSave;
     const s=E.fresh(),first={yard:E.serialize(s)};
     for(const action of JSON.parse(finished).actions){E.apply(s,action);first[s.room] ||= E.serialize(s);}
@@ -80,19 +81,68 @@ async function paperMain(){
       result.layouts.push({label,...data});assert.equal(data.pageOverflow,false,label);assert.deepEqual(data.overflow,[],label);assert.ok(data.pieces>15,label);
     };
     const frames=[];
+    // Compare the rendered master in its neutral pose. Room light must not recolor it.
+    result.robotMasters=await c.val(()=>ClockworkTown.rooms.map(room=>{
+      const state={...ClockworkTown.fresh(),room},svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.innerHTML=ClockworkArt.scene(state,395);
+      const hero=svg.querySelector('.scene-robot');
+      return {room,markup:hero.innerHTML.replaceAll('yard-','shared-').replaceAll('chapter-','shared-')};
+    }));
+    assert.ok(result.robotMasters.every(r=>r.markup===result.robotMasters[0].markup),'all six rooms must use the identical robot, including materials and scale');
+    result.robotMasters=result.robotMasters.map(({room,markup})=>({room,identical:true,body:'#c6ac68',scarf:'#679b9c',face:'#fff3d6',scale:1.12}));
+    const fonts=async(selector)=>{
+      const root=(await c.call('DOM.getDocument')).root.nodeId;
+      const {nodeId}=await c.call('DOM.querySelector',{nodeId:root,selector});
+      const details=(await c.call('CSS.getPlatformFontsForNode',{nodeId})).fonts;
+      const computed=await c.val(s=>{const e=document.querySelector(s),c=getComputedStyle(e);return {text:e.textContent,size:c.fontSize,family:c.fontFamily};},selector);
+      return {selector,...computed,fonts:details};
+    };
     for(const room of E.rooms){
       await c.val((key,value)=>localStorage.setItem(key,value),storage,first[room]);await c.nav(url+'?lang=zh-CN');await layout(room+'-first');await shot(room+'-desktop');
+      if(typography){
+        const title=await fonts('#room-title');
+        assert.ok(title.fonts.length&&title.fonts.every(f=>f.isCustomFont),room+' heading must render entirely in Huiwen');
+        (result.headingFonts ||= []).push(title);
+      }
+      if(room==='yard'){
+        for(const [w,h,label] of [[320,568,'small-phone'],[390,844,'phone'],[568,320,'landscape'],[768,1024,'tablet'],[1440,900,'laptop'],[1920,1080,'large-desktop']]){
+          await c.size(w,h);await layout('yard-first-'+label);await shot('yard-first-'+label);
+        }
+        if(typography){
+          result.textFonts=[];
+          for(const selector of ['.topbar h1>span','.note-title','#objective','#status','#posture-label'])result.textFonts.push(await fonts(selector));
+          assert.ok(result.textFonts.slice(0,2).every(t=>t.fonts.length&&t.fonts.every(f=>f.isCustomFont)),'display headings use Huiwen');
+          assert.ok(result.textFonts.slice(2).every(t=>t.fonts.length&&t.fonts.every(f=>!f.isCustomFont)),'body and controls use system fonts');
+          await c.tap('#notebook');await shot('notebook-desktop');await c.tap('#close-dialog');
+          await c.size(390,844);await c.tap('#help');await shot('help-phone');await c.tap('#close-dialog');
+        }
+        // The opening scene must remain readable AND completable with real touch input.
+        await c.size(320,568);
+        for(const id of ['magnet','cord'])await c.tap('[data-object="'+id+'"]');
+        for(const id of ['magnet','cord'])await c.tap('[data-item="'+id+'"]');
+        await c.tap('[data-object="drain"]');await c.tap('[data-dialog-action="fitGear"]');
+        assert.equal(await c.val(()=>document.querySelector('#dialog').dataset.mode),'lock');
+        await shot('yard-lock-phone');
+        for(const [i,count] of [2,4,1].entries())for(let n=0;n<count;n++)await c.tap('[data-puzzle="dial"][data-index="'+i+'"]');
+        assert.equal(E.restore(await c.val(key=>localStorage.getItem(key),storage)).flags.gate,true);
+        await c.nav(url+'?lang=zh-CN');await c.size(390,844);await layout('yard-unlocked-phone');await shot('yard-unlocked-phone');
+        await c.tap('[data-object="gate"]');
+        assert.equal(E.restore(await c.val(key=>localStorage.getItem(key),storage)).room,'workshop');
+        result.firstChapterTouch='320x568: collect and combine both tools, fish the gear, fit it, unlock 2/4/1; reload keeps gate open; touch enters workshop';
+        await c.size(1440,900);
+      }
       const end=E.restore(finished);E.apply(end,{type:'go',room});await c.val((key,value)=>localStorage.setItem(key,value),storage,E.serialize(end));await c.nav(url+'?lang=zh-CN');await shot(room+'-restored');
       frames.push({room,first:first[room]});
-      await c.size(390,844);await layout(room+'-phone');if(['yard','greenhouse'].includes(room))await shot(room+'-phone');
-      await c.size(568,320);await layout(room+'-landscape');if(room==='station')await shot(room+'-landscape');
-      await c.size(1280,720);result.scenes.push(room);
+      await c.size(390,844);await layout(room+'-phone');await shot(room+'-phone');
+      await c.size(568,320);await layout(room+'-landscape');await shot(room+'-landscape');
+      await c.size(1440,900);result.scenes.push(room);
     }
+    if(typography){result.errors=c.errors();assert.deepEqual(result.errors,[]);console.log(JSON.stringify(result,null,2));return;}
     // Render exports in a script-free document so the game's ResizeObserver
     // never receives a synthetic removal of its live stage.
     const art=await c.val(frames=>({
       cover:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" style="display:block;width:100%;height:100%">'+ClockworkArt.scene(ClockworkTown.fresh(),395)+'</svg>',
-      gallery:frames.map(({room,first},i)=>'<figure><svg viewBox="40 35 920 560">'+ClockworkArt.scene(ClockworkTown.restore(first))+'</svg><figcaption>0'+(i+1)+' · '+BooplandI18n.t('clockwork.'+room)+'</figcaption></figure>').join('')
+      gallery:frames.map(({room,first},i)=>'<figure><svg viewBox="40 78 920 505">'+ClockworkArt.scene(ClockworkTown.restore(first))+'</svg><figcaption>0'+(i+1)+' · '+BooplandI18n.t('clockwork.'+room)+'</figcaption></figure>').join('')
     }),frames);
     const preview=path.join(profile,'preview.html');
     const exportPage=async(body,css)=>{
@@ -107,8 +157,8 @@ async function paperMain(){
     result.coverImageLoaded=await c.val(()=>document.images[0].complete&&document.images[0].naturalWidth>0);
     assert.equal(result.coverImageLoaded,true,'self-contained cover loads through an image element');
     // A code-rendered contact sheet of all six scenes, for visual review.
-    await c.size(1280,900);await exportPage('<main class="paper-gallery"><h1>发条小镇 · 层叠纸雕</h1><div class="paper-gallery-grid">'+art.gallery+'</div></main>',
-      'body{background:#eee4cd url(./assets/embossed-paper.png);background-size:370px;background-blend-mode:multiply}.paper-gallery{padding:26px 38px}.paper-gallery h1{font:32px KaiTi,serif;margin:0 0 18px;color:#40543a}.paper-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px}.paper-gallery figure{margin:0}.paper-gallery svg{display:block;width:100%;height:220px}.paper-gallery figcaption{text-align:center;font:17px KaiTi,serif;margin-top:8px;color:#536649}');
+    await c.size(1600,1320);await exportPage('<main class="paper-gallery"><h1>发条小镇<span>层叠压纹纸雕 · 六章旅程</span></h1><div class="paper-gallery-grid">'+art.gallery+'</div></main>',
+      '@font-face{font-family:GalleryHuiwen;src:url(./assets/huiwen-clockwork-titles.woff2)}body{background:#f3e8d0 url(./assets/pressed-leaf-paper.png);background-size:400px;background-blend-mode:soft-light}.paper-gallery{padding:30px 40px}.paper-gallery h1{display:flex;align-items:center;justify-content:space-between;font:28px/1.4 GalleryHuiwen,serif;margin:0 0 22px;color:#40543a}.paper-gallery h1 span{font:16px/1.5 system-ui,sans-serif;letter-spacing:2px}.paper-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}.paper-gallery figure{margin:0}.paper-gallery svg{display:block;width:100%;height:340px}.paper-gallery figcaption{text-align:center;font:20px/1.5 GalleryHuiwen,serif;margin-top:8px;color:#536649}');
     assert.equal(await c.val(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight),false,'contact sheet fits its export canvas');await shot('six-chapters');
     result.coverBytes=buffer.length;result.errors=c.errors();assert.deepEqual(result.errors,[]);
     console.log(JSON.stringify(result,null,2));

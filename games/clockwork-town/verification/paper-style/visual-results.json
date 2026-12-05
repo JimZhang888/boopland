@@ -11,185 +11,311 @@
     {
       "label": "yard-first",
       "pageOverflow": false,
-      "w": 1280,
-      "h": 720,
-      "pieces": 39,
+      "w": 1440,
+      "h": 900,
+      "pieces": 61,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-small-phone",
+      "pageOverflow": false,
+      "w": 320,
+      "h": 568,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-tablet",
+      "pageOverflow": false,
+      "w": 768,
+      "h": 1024,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-laptop",
+      "pageOverflow": false,
+      "w": 1440,
+      "h": 900,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-large-desktop",
+      "pageOverflow": false,
+      "w": 1920,
+      "h": 1080,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-unlocked-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "yard-phone",
       "pageOverflow": false,
       "w": 390,
       "h": 844,
-      "pieces": 34,
+      "pieces": 61,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "yard-landscape",
       "pageOverflow": false,
       "w": 568,
       "h": 320,
-      "pieces": 34,
+      "pieces": 61,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "workshop-first",
       "pageOverflow": false,
-      "w": 1280,
-      "h": 720,
-      "pieces": 35,
+      "w": 1440,
+      "h": 900,
+      "pieces": 67,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "workshop-phone",
       "pageOverflow": false,
       "w": 390,
       "h": 844,
-      "pieces": 33,
+      "pieces": 65,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "workshop-landscape",
       "pageOverflow": false,
       "w": 568,
       "h": 320,
-      "pieces": 33,
+      "pieces": 65,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "tower-first",
       "pageOverflow": false,
-      "w": 1280,
-      "h": 720,
-      "pieces": 33,
+      "w": 1440,
+      "h": 900,
+      "pieces": 43,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "tower-phone",
       "pageOverflow": false,
       "w": 390,
       "h": 844,
-      "pieces": 33,
+      "pieces": 51,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "tower-landscape",
       "pageOverflow": false,
       "w": 568,
       "h": 320,
-      "pieces": 33,
+      "pieces": 51,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "greenhouse-first",
       "pageOverflow": false,
-      "w": 1280,
-      "h": 720,
-      "pieces": 28,
+      "w": 1440,
+      "h": 900,
+      "pieces": 61,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "greenhouse-phone",
       "pageOverflow": false,
       "w": 390,
       "h": 844,
-      "pieces": 30,
+      "pieces": 64,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "greenhouse-landscape",
       "pageOverflow": false,
       "w": 568,
       "h": 320,
-      "pieces": 30,
+      "pieces": 64,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "bridge-first",
       "pageOverflow": false,
-      "w": 1280,
-      "h": 720,
-      "pieces": 31,
+      "w": 1440,
+      "h": 900,
+      "pieces": 61,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "bridge-phone",
       "pageOverflow": false,
       "w": 390,
       "h": 844,
-      "pieces": 32,
+      "pieces": 62,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "bridge-landscape",
       "pageOverflow": false,
       "w": 568,
       "h": 320,
-      "pieces": 32,
+      "pieces": 62,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "station-first",
       "pageOverflow": false,
-      "w": 1280,
-      "h": 720,
-      "pieces": 33,
+      "w": 1440,
+      "h": 900,
+      "pieces": 69,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "station-phone",
       "pageOverflow": false,
       "w": 390,
       "h": 844,
-      "pieces": 32,
+      "pieces": 68,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     },
     {
       "label": "station-landscape",
       "pageOverflow": false,
       "w": 568,
       "h": 320,
-      "pieces": 32,
+      "pieces": 68,
       "overflow": [],
       "loaded": true,
-      "paperImage": "./assets/embossed-paper.png"
+      "paperImage": "./assets/pressed-leaf-paper.png"
     }
   ],
   "errors": [],
+  "robotMasters": [
+    {
+      "room": "yard",
+      "identical": true,
+      "body": "#c6ac68",
+      "scarf": "#679b9c",
+      "face": "#fff3d6",
+      "scale": 1.12
+    },
+    {
+      "room": "workshop",
+      "identical": true,
+      "body": "#c6ac68",
+      "scarf": "#679b9c",
+      "face": "#fff3d6",
+      "scale": 1.12
+    },
+    {
+      "room": "tower",
+      "identical": true,
+      "body": "#c6ac68",
+      "scarf": "#679b9c",
+      "face": "#fff3d6",
+      "scale": 1.12
+    },
+    {
+      "room": "greenhouse",
+      "identical": true,
+      "body": "#c6ac68",
+      "scarf": "#679b9c",
+      "face": "#fff3d6",
+      "scale": 1.12
+    },
+    {
+      "room": "bridge",
+      "identical": true,
+      "body": "#c6ac68",
+      "scarf": "#679b9c",
+      "face": "#fff3d6",
+      "scale": 1.12
+    },
+    {
+      "room": "station",
+      "identical": true,
+      "body": "#c6ac68",
+      "scarf": "#679b9c",
+      "face": "#fff3d6",
+      "scale": 1.12
+    }
+  ],
+  "firstChapterTouch": "320x568: collect and combine both tools, fish the gear, fit it, unlock 2/4/1; reload keeps gate open; touch enters workshop",
   "coverImageLoaded": true,
-  "coverBytes": 616929
+  "coverBytes": 541325,
+  "openingUnchanged": {
+    "before": "26339d2920ec5a1f96dde08cb563e60b96b07ac05685513a900d2c42c8efa1d5",
+    "after": "26339d2920ec5a1f96dde08cb563e60b96b07ac05685513a900d2c42c8efa1d5",
+    "identical": true
+  }
 }

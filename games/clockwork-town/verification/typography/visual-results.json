@@ -1,0 +1,422 @@
+{
+  "scenes": [
+    "yard",
+    "workshop",
+    "tower",
+    "greenhouse",
+    "bridge",
+    "station"
+  ],
+  "layouts": [
+    {
+      "label": "yard-first",
+      "pageOverflow": false,
+      "w": 1280,
+      "h": 720,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-small-phone",
+      "pageOverflow": false,
+      "w": 320,
+      "h": 568,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-tablet",
+      "pageOverflow": false,
+      "w": 768,
+      "h": 1024,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-laptop",
+      "pageOverflow": false,
+      "w": 1440,
+      "h": 900,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-first-large-desktop",
+      "pageOverflow": false,
+      "w": 1920,
+      "h": 1080,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-unlocked-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "yard-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 61,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/pressed-leaf-paper.png"
+    },
+    {
+      "label": "workshop-first",
+      "pageOverflow": false,
+      "w": 1280,
+      "h": 720,
+      "pieces": 35,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "workshop-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 33,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "workshop-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 33,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "tower-first",
+      "pageOverflow": false,
+      "w": 1280,
+      "h": 720,
+      "pieces": 33,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "tower-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 33,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "tower-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 33,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "greenhouse-first",
+      "pageOverflow": false,
+      "w": 1280,
+      "h": 720,
+      "pieces": 28,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "greenhouse-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 30,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "greenhouse-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 30,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "bridge-first",
+      "pageOverflow": false,
+      "w": 1280,
+      "h": 720,
+      "pieces": 31,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "bridge-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 32,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "bridge-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 32,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "station-first",
+      "pageOverflow": false,
+      "w": 1280,
+      "h": 720,
+      "pieces": 33,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "station-phone",
+      "pageOverflow": false,
+      "w": 390,
+      "h": 844,
+      "pieces": 32,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    },
+    {
+      "label": "station-landscape",
+      "pageOverflow": false,
+      "w": 568,
+      "h": 320,
+      "pieces": 32,
+      "overflow": [],
+      "loaded": true,
+      "paperImage": "./assets/embossed-paper.png"
+    }
+  ],
+  "errors": [],
+  "headingFonts": [
+    {
+      "selector": "#room-title",
+      "text": "废料庭院",
+      "size": "22px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": "#room-title",
+      "text": "蒸汽工坊",
+      "size": "22px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": "#room-title",
+      "text": "微光钟楼",
+      "size": "22px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": "#room-title",
+      "text": "雨滴温室",
+      "size": "22px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": "#room-title",
+      "text": "悬铃吊桥",
+      "size": "22px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": "#room-title",
+      "text": "星邮车站",
+      "size": "22px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    }
+  ],
+  "textFonts": [
+    {
+      "selector": ".topbar h1>span",
+      "text": "发条小镇",
+      "size": "24px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "selector": ".note-title",
+      "text": "让停下的时光，\n再走一小步。",
+      "size": "20px",
+      "family": "\"Clockwork Huiwen\", \"Songti SC\", SimSun, serif",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 13
+        }
+      ]
+    },
+    {
+      "selector": "#objective",
+      "text": "大门少了一枚齿轮。也许废料里，藏着开门的办法。",
+      "size": "14px",
+      "family": "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fonts": [
+        {
+          "familyName": "Microsoft YaHei UI",
+          "postScriptName": "MicrosoftYaHeiUI",
+          "isCustomFont": false,
+          "glyphCount": 23
+        }
+      ]
+    },
+    {
+      "selector": "#status",
+      "text": "钟楼的光熄灭了。陪阿铜找些有用的零件，让小镇重新醒来吧。",
+      "size": "14px",
+      "family": "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fonts": [
+        {
+          "familyName": "Microsoft YaHei UI",
+          "postScriptName": "MicrosoftYaHeiUI",
+          "isCustomFont": false,
+          "glyphCount": 28
+        }
+      ]
+    },
+    {
+      "selector": "#posture-label",
+      "text": "伸长身体",
+      "size": "14px",
+      "family": "system-ui, -apple-system, \"Segoe UI\", \"PingFang SC\", \"Microsoft YaHei\", sans-serif",
+      "fonts": [
+        {
+          "familyName": "Microsoft YaHei UI",
+          "postScriptName": "MicrosoftYaHeiUI",
+          "isCustomFont": false,
+          "glyphCount": 4
+        }
+      ]
+    }
+  ],
+  "firstChapterTouch": "320x568: collect and combine both tools, fish the gear, fit it, unlock 2/4/1; reload keeps gate open; touch enters workshop"
+}

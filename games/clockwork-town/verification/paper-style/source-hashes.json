@@ -1,12 +1,19 @@
 {
-  "index.html": "1387e666ddbe1b59fe5496cae162ef2582da88b50cf156d16d5aae84f9ff06eb",
-  "art.js": "7220c61430a53c84a041fb9972174ca6b9cff0ea1c465c36b0d3cf5070392321",
-  "game.js": "891cc0c466c87b1367dc1e66e87f70070dc46458abbb4f6b9b004ff7b04e29a6",
+  "index.html": "3226b07054d67c33b89ace9625da2b100e75703d741836b79727f195ea890595",
+  "art.js": "61d8b3ee1e8e289b0a0e9c44af07a03919b3ddccc78e68f9eff8673fe1170d0f",
+  "yard-art.js": "d247835565c4229f402063d792454438f8b21112e4b7ae30393793492f715082",
+  "chapter-art.js": "4a9ee03ba3da726141f45bcf8bae042bfa430ac0d0ac0e88d4d16a086be8a319",
+  "game.js": "f257b0d58b418d70f95d6b9080bb99b96effbbca16251b35e3820b7a6f382b92",
   "repairs-ui.js": "4b857fda4249a268a8ab5c7ad4fcbe3f3ce0879456bb04c02df793059dcd7ced",
-  "paper-surface.js": "fbfb43cbf81e65b2956ed293ab1bf94802c3e46d75147bccb858e082d66559ac",
-  "paper-style.css": "3b07a3b82f2fcc9a2e22df1c774e0824d172f24847dcf5166ccc3af4e42c4b97",
-  "cover.svg": "44812bece90a994f695ed34048d79445f6e443f99a21d6257fe9aabc592d9e4c",
+  "paper-surface.js": "f358038de18d4f9fff97357fc1f2f76838c304189fe1c1ce2cd3e2814d631f72",
+  "paper-style.css": "4953b6ec213d3e7c1d0b5f198e3964a1036133d82849e16a492cdd4aae9497b4",
+  "type-layout.css": "6aff66b6f355329d878ee1a8ffcfb1c6e2240227fe65e5a9d52ab6e3021793ee",
+  "cover.svg": "ec6f87ae7445e70d4784b0c81cc0c2834571b58c7176beda2db1a47ed8ed02f1",
   "assets/embossed-paper.png": "5fcb8d14f73fa8000df88775a62ad315331fd4992a6d90627b91265728cd9774",
-  "assets/cover-paper.png": "d10ea7d763d9f5d1150aa3be7c29d937f41e7eedf794fa473d1db888a853a5cd",
-  "assets/paper-source.json": "0806493f42d48c1401d3cde6d954192390a54d87040e0d00ca5dfff9b7783926"
+  "assets/pressed-leaf-paper.png": "972fbdefc432ee7e8506e398dc6705108e5bf5a3f833759774b0a529f66e6543",
+  "assets/pressed-leaf-paper-source.json": "732253c6e6407549b356ae978fbe9abf005e993702ccc1e7c6442bf05c4612a7",
+  "assets/cover-paper.png": "d06b1cbae3778fc22c3cad1ebd88b242da80f72aa5bbdc3151fe5403c81dc214",
+  "assets/paper-source.json": "25fc2e4a28aaacb5e637aa4b0ac3eead4d6687b46ea9b2d81af6961f8ec2281d",
+  "assets/huiwen-clockwork-titles.woff2": "ffd4a902c956a5b5589b87212ba6baaebfa9437aeb60701090192a870cc5a133",
+  "assets/title-font-source.json": "2a02f29c4e340a50d706f2d62d401482c76320efa7aaf0ba4b5dc4c1c28bc238"
 }
