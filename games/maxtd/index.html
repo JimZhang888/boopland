@@ -33,13 +33,16 @@
     </header>
 
     <main>
-      <section class="command-strip" aria-label="战场状态" data-i18n-label="maxtd.statusAria">
-        <div class="operation"><span class="tiny-label" data-i18n="maxtd.operation">行动 / 01</span><h1><span data-i18n="maxtd.mode">无尽守卫</span><span class="status-pill" id="status-pill">准备阶段</span></h1></div>
-        <div class="resource wave-resource"><span class="resource-icon" data-icon="flag"></span><span><span class="resource-label" data-i18n="maxtd.waveLabel">当前波次</span><span class="resource-value"><b id="wave-value">00</b><span class="muted"> / ∞</span></span></span></div>
-        <div class="resource"><span class="resource-icon coin-icon" data-icon="coin"></span><span><span class="resource-label" data-i18n="maxtd.funds">部署经费</span><span class="resource-value" id="money-value">320</span></span></div>
-        <div class="resource"><span class="resource-icon heart-icon" data-icon="heart"></span><span><span class="resource-label" data-i18n="maxtd.lives">指挥部耐久</span><span class="resource-value"><b id="lives-value">20</b><span class="small-value"> / 20</span></span></span></div>
-        <div class="best-resource"><span data-icon="trophy"></span><span><span class="resource-label" data-i18n="maxtd.best">个人最佳</span><strong><span id="best-value">00</span> <small data-i18n="maxtd.wavesUnit">波</small></strong></span></div>
-      </section>
+      <div class="command-panel">
+        <section class="command-strip" aria-label="战场状态" data-i18n-label="maxtd.statusAria">
+          <div class="operation"><span class="tiny-label" data-i18n="maxtd.operation">行动 / 01</span><h1><span data-i18n="maxtd.mode">无尽守卫</span><span class="status-pill" id="status-pill">准备阶段</span></h1></div>
+          <div class="resource wave-resource"><span class="resource-icon" data-icon="flag"></span><span><span class="resource-label" data-i18n="maxtd.waveLabel">当前波次</span><span class="resource-value"><b id="wave-value">00</b><bdi id="wave-hp" class="wave-hp">HP ×1.00</bdi></span></span></div>
+          <div class="resource"><span class="resource-icon coin-icon" data-icon="coin"></span><span><span class="resource-label" data-i18n="maxtd.funds">部署经费</span><span class="resource-value" id="money-value">1000</span></span></div>
+          <div class="resource"><span class="resource-icon heart-icon" data-icon="heart"></span><span><span class="resource-label" data-i18n="maxtd.lives">指挥部耐久</span><span class="resource-value"><b id="lives-value">20</b><span class="small-value"> / 20</span></span></span></div>
+          <div class="best-resource"><span data-icon="trophy"></span><span><span class="resource-label" data-i18n="maxtd.best">个人最佳</span><strong><span id="best-value">00</span> <small data-i18n="maxtd.wavesUnit">波</small></strong></span></div>
+        </section>
+        <div class="global-buffs"><span class="buffs-title" data-i18n="maxtd.globalSupport">全局支援</span><span id="buff-damage" class="buff" data-i18n-title="maxtd.damageCapTitle"><i class="buff-dot damage-dot"></i> <span data-i18n="maxtd.damage">伤害</span> <b>+0%</b></span><span id="buff-speed" class="buff" data-i18n-title="maxtd.speedCapTitle"><i class="buff-dot speed-dot"></i> <span data-i18n="maxtd.attackSpeed">攻速</span> <b>+0%</b></span><span id="buff-slow" class="buff" data-i18n-title="maxtd.slowCapTitle"><i class="buff-dot slow-dot"></i> <span data-i18n="maxtd.slowActual">干扰减速</span> <b>25%</b></span><span class="buffs-end" data-i18n="maxtd.allMapNote">研究所增益覆盖全图</span></div>
+      </div>
 
       <div class="game-layout">
         <section class="battle-section" aria-label="战场" data-i18n-label="maxtd.battleAria">
@@ -48,7 +51,6 @@
             <div class="board-topline"><span><span class="orange-dot"></span> <span data-i18n="maxtd.entryNote">敌军由西侧进入</span></span><span><span data-i18n="maxtd.homeNote">守住东侧指挥部</span> <span class="green-dot"></span></span></div>
             <div class="board-stage"><div class="canvas-wrap" id="canvas-wrap">
               <canvas id="battlefield" width="1040" height="676" tabindex="0" aria-label="20列13行塔防战场。选中单位后点击格子部署；可用方向键移动光标，回车部署或选中。" data-i18n-label="maxtd.canvasAria"></canvas>
-              <div class="board-overlay" id="pause-overlay" hidden><span data-icon="pause"></span><h2 data-i18n="maxtd.pauseTitle">休息一下，指挥官。</h2><p data-i18n="maxtd.pauseBody">战场已暂停，准备好就继续。</p><button id="resume-btn" class="primary-button"><span data-i18n="maxtd.resume">继续守卫</span> <span data-icon="play"></span></button></div>
               <div class="wave-banner" id="wave-banner" hidden><span class="tiny-label" data-i18n="maxtd.incoming">敌军来袭</span><strong id="wave-banner-text">第 01 波</strong><span data-i18n="maxtd.holdLine">守好你的防线！</span></div>
             </div>
             </div>
@@ -57,20 +59,19 @@
           </div>
           <div class="battle-controls">
             <div class="next-wave"><span class="tiny-label" id="wave-preview-label">下一波情报</span><div id="wave-preview"><span class="enemy-marker"></span> 10 小怪 <span class="preview-divider">/</span> HP ×1.00</div><div class="wave-progress"><span id="wave-progress-fill"></span></div></div>
-            <div class="speed-control" role="group" aria-label="游戏速度" data-i18n-label="maxtd.speedAria"><button class="speed active" data-speed="1" aria-pressed="true">1×</button><button class="speed" data-speed="2" aria-pressed="false">2×</button><button class="speed" data-speed="3" aria-pressed="false">3×</button></div>
+            <div class="speed-control" role="group" aria-label="游戏速度" data-i18n-label="maxtd.speedAria"><button class="speed active" data-speed="1" aria-pressed="true">1×</button><button class="speed" data-speed="2" aria-pressed="false">2×</button><button class="speed" data-speed="3" aria-pressed="false">3×</button><button class="speed" data-speed="5" aria-pressed="false">5×</button><button class="speed" data-speed="10" aria-pressed="false">10×</button></div>
             <button id="wave-btn" class="primary-button"><span data-icon="play"></span><span id="wave-button-label">开始第 1 波</span><kbd>SPACE</kbd></button>
           </div>
           <div class="field-note" id="field-note" hidden></div>
-          <div class="global-buffs"><span class="buffs-title" data-i18n="maxtd.globalSupport">全局支援</span><span id="buff-damage" class="buff" data-i18n-title="maxtd.damageCapTitle"><i class="buff-dot damage-dot"></i> <span data-i18n="maxtd.damage">伤害</span> <b>+0%</b></span><span id="buff-speed" class="buff" data-i18n-title="maxtd.speedCapTitle"><i class="buff-dot speed-dot"></i> <span data-i18n="maxtd.attackSpeed">攻速</span> <b>+0%</b></span><span id="buff-slow" class="buff" data-i18n-title="maxtd.slowCapTitle"><i class="buff-dot slow-dot"></i> <span data-i18n="maxtd.slowActual">干扰减速</span> <b>25%</b></span><span class="buffs-end" data-i18n="maxtd.allMapNote">研究所增益覆盖全图</span></div>
         </section>
 
         <aside class="roster" aria-label="单位部署面板" data-i18n-label="maxtd.rosterAria">
           <div class="roster-header"><div><span class="tiny-label" data-i18n="maxtd.rosterEyebrow">YOUR LITTLE ARMY</span><h2><span data-i18n="maxtd.rosterTitle">部署小队</span><span>＋</span></h2></div><span class="roster-stamp" data-i18n="maxtd.ready">战备就绪</span></div>
+          <button id="wall-card" class="wall-card" data-type="wall"><span class="wall-art"></span><span><strong><span data-i18n="maxtd.unit.wall.name">沙袋墙</span> <kbd>1</kbd></strong><small data-i18n="maxtd.wallHint">造个迷宫 · 全额回收</small></span><span class="unit-cost">8 <span class="coin-mini">◉</span></span></button>
           <div class="roster-category"><span data-i18n="maxtd.attackUnits">攻击单位</span><span data-i18n="maxtd.fourTypes">4 种火力</span></div>
           <div class="unit-grid" id="attack-units"></div>
           <div class="roster-category support-heading"><span data-i18n="maxtd.supportUnits">辅助设施</span><span data-i18n="maxtd.global">全局生效</span></div>
           <div class="support-list" id="support-units"></div>
-          <button id="wall-card" class="wall-card" data-type="wall"><span class="wall-art"></span><span><strong><span data-i18n="maxtd.unit.wall.name">沙袋墙</span> <kbd>1</kbd></strong><small data-i18n="maxtd.wallHint">造个迷宫 · 全额回收</small></span><span class="unit-cost">8 <span class="coin-mini">◉</span></span></button>
           <div class="roster-footer"><span data-icon="target"></span><span id="roster-hint">选择单位，建立你的防线。</span></div>
         </aside>
       </div>

@@ -16,9 +16,52 @@
     speed: '<path d="m19 75 1-35 58-1 4 42Z" fill="#a1ad90"/><path d="m15 39 17-18 36-1 16 18Z" fill="#6d8169"/><path d="m34 23 9 13m3-14 8 14m3-14 9 13" stroke="#93aa8e"/><path d="m29 75 1-23 14-1 2 25" fill="#5c7264"/><path d="m53 49 20-1 1 15-21 1Z" fill="#d8d8b4"/><path d="m62 49 1 14m-9-7 19-1" stroke="#6e8270"/><path d="m72 28 1-21m-8 3 16-1m-12 8 9-1"/><path d="m23 68 4 1m23 0 27-1" opacity=".4"/><path d="m51 22 8-10-1 8 8-1-9 12 2-9Z" fill="#ddbd73" stroke-width="1.3"/>',
     slow: '<path d="m18 76 2-24 57-1 5 25Z" fill="#afacbb"/><path d="M23 49q-3-28 24-29 26-1 27 30Z" fill="#9793a9"/><path d="M46 22q-11 15-8 28m12-28q12 11 13 28M27 36l41-1" stroke="#c4bece"/><path d="m16 50 62-1 3 6-65 2Z" fill="#c9c2ca"/><path d="m38 76 1-17 18-1 1 19" fill="#6a7180"/><path d="m47 63 1 10m-5-5 10-1" stroke="#d7d1b8"/><path d="m63 26 9-13 12-3 3 10-13 6-9 8Z" fill="#c3b8bc"/><path d="m81 11 5 9m-68 44 11-1 1 7-11 1m47-8 7-1 1 8-7 1"/><path d="m34 13 2-4m-7 8-4-1m26-4 2-4" stroke="#a59cb0"/>'
   };
-  function portrait(type) { return wrap(shadow + (bodies[type] || bodies.rifle) + scratch); }
+  const { directionIndex, weaponPose, muzzle } = window.PaperTD;
+  const fighters = ['rifle', 'sniper', 'rocket', 'disruptor'];
+  const facilities = ['damage', 'speed', 'slow'];
+  const animationFrames = 16;
+
+  // Upright front, profile and back poses, with separately aimed arms and weapons.
+  // Only the weapon rotates: faces, helmets, packs and feet retain their perspective.
+  function directionalBody(type, facing) {
+    const a = facing * Math.PI / 4, dx = Math.cos(a), dy = Math.sin(a);
+    const back = dy < -.4, profile = Math.abs(dx) > .9, turn = dx * 4;
+    const coat = { rifle: '#7d8d6c', sniper: '#789294', rocket: '#ad8261', disruptor: '#9989a6' }[type];
+    const helmet = { rifle: '#738364', sniper: '#6d8986', rocket: '#625745', disruptor: '#514e3c' }[type];
+    const half = profile ? 12 : 16, hx = 50 + turn, foot = profile ? 8 : 12;
+    const legs = `<path d="M${50 - foot} 64l-3 13 11 1 2-14m5 0 2 14 12-1-5-13" fill="#465044"/><path d="m${48 - foot} 73 8 1m11 0 8-1" stroke="#a8af96" stroke-width="1"/>`;
+    const torso = `<path d="M${50 - half} 44q${half} -6 ${half * 2} 0l5 24q-20 7-${half * 2 + 8} 0Z" fill="${coat}"/><path d="M${50 - half + 5} 49l2 16m${half * 2 - 12} -16-1 17m-${half * 2 - 9} -5 ${half * 2 - 6} 1" stroke="${ink}" opacity=".45" stroke-width="1.4"/>`;
+    const vest = back ? `<path d="m38 46 23-1 3 18-25 1Z" fill="${type === 'disruptor' ? '#687c6c' : '#69745c'}"/><path d="m42 49 15-1m-14 5 14-1m-6-7 1 17" opacity=".55"/>${type === 'disruptor' ? '<path d="M60 47V31m-3 4 6-2"/><circle cx="54" cy="55" r="3" fill="#c7d5b4"/>' : ''}` : `<path d="m39 46 3 22m16-22-1 22" stroke="${type === 'rocket' ? '#dfbc8c' : '#bbc1a3'}" stroke-width="3"/><path d="m42 59 14-1v8H42Z" fill="${coat}"/>`;
+    const face = back ? `<path d="M${hx - 13} 26q13-7 26 0l-2 15q-12 8-22-1Z" fill="${helmet}"/><path d="M${hx - 10} 38q10 5 20 0" stroke="#b4b89e"/>` : profile ? `<path d="M${hx - dx * 11} 24q${dx * 24}-7 ${dx * 24} 6l${dx * 5} 5 ${-dx * 5} 3-2 6q${-dx * 11} 7 ${-dx * 21}-5Z" fill="${skin}"/><path d="M${hx + dx * 10} 31h${dx * 3}m${-dx * 3} 10h${dx * 4}"/>` : `<path d="M${hx - 14} 24q14-10 28 0l-2 17q-12 12-23-1Z" fill="${skin}"/><path d="m${hx - 7 + dx * 3} 32 2 1m9-1 2-1m-10 10 6 1"/><path d="m${hx + dx * 3} 34-1 4 3 1" opacity=".5" stroke-width="1"/>`;
+    let hat = `<path d="M${hx - 19} 27q-1-23 19-22 20 1 19 22l-17-3Z" fill="${helmet}"/><path d="m${hx - 19} 25 38-2-1 5-36 2Z" fill="${type === 'rocket' ? '#ba774e' : '#52664f'}"/><path d="m${hx - 7} 9-2 9m15-8 2 8" opacity=".4" stroke-width="1.3"/>`;
+    if (type === 'sniper') hat += back ? '<path d="m35 29 5 8 7-5 8 5 10-9" stroke="#a4b6a4"/>' : `<path d="m${hx - 13} 30 26-1-2 8-22 1Z" fill="#465b55"/><path d="m${hx + (profile ? dx * 6 : -8)} 33 6-1" stroke="#c9d3af"/>`;
+    if (type === 'disruptor') hat = `<path d="M${hx - 17} 27q-3-25 19-22 19 2 17 24l-11-8-6-7-9 12Z" fill="${helmet}"/><path d="M${hx - 20} 29q-2-27 22-26 22 3 20 29" stroke="#768572" stroke-width="5"/><path d="m${hx - 18} 27 1 10m34-10-1 10" stroke="#586f62" stroke-width="7"/>${back ? '' : `<path d="m${hx + 17} 36-3 7-9 1" stroke="#526353"/>`}<path d="M${hx - 17} 14q-12 2-11 22l-7 14 13-4 5-19" fill="${helmet}"/>`;
+    const pose = weaponPose(type, facing), n = value => Number(value.toFixed(2));
+    const point = (along, across = 0) => `${n(pose.x + dx * along - dy * across)} ${n(pose.y + dy * along + dx * across)}`;
+    const arm = `<path d="M${50 - half + 2} 48Q${50 - half - 6} 60 ${point(4, 4)}M${50 + half - 2} 48Q${50 + half + 5} 58 ${point(14, 4)}" stroke="${coat}" stroke-width="8"/><path d="M${point(2, 4)} ${point(6, 3)}M${point(12, 4)} ${point(16, 3)}" stroke="${skin}" stroke-width="5"/>`;
+    const widths = { rifle: 3.5, sniper: 3, rocket: 7, disruptor: 6 }, w = widths[type], len = pose.length;
+    let weapon = `<path d="M${point(-9, -w)}L${point(len - 6, -w)} ${point(len - 6, w)} ${point(-9, w)}Z" fill="${type === 'rocket' ? '#61725c' : '#465951'}"/><path d="M${point(len - 7)}L${point(len)}" stroke="#37483e" stroke-width="${type === 'rocket' ? 12 : type === 'disruptor' ? 7 : 3}"/><path d="M${point(-2, -1)}L${point(11, -1)}" stroke="#b9c2a6" stroke-width="1.5"/>`;
+    if (type === 'sniper') weapon += `<path d="M${point(4, -6)}L${point(15, -6)}" stroke="#35423e" stroke-width="4"/><path d="M${point(22, 3)}L${point(19, 10)}M${point(22, -3)}L${point(19, -10)}" stroke-width="1.3"/>`;
+    if (type === 'rocket') weapon += `<path d="M${point(-9, -8)}L${point(-9, 8)}" stroke="#394b3b" stroke-width="4"/><path d="M${point(3, -4)}L${point(12, -4)}" stroke="#d3c799" stroke-width="2"/>`;
+    if (type === 'disruptor') weapon += `<path d="M${point(0, -4)}L${point(12, -4)} ${point(12, 4)} ${point(0, 4)}Z" fill="#c7d5b4"/><path d="M${point(3)}L${point(5, -2)} ${point(8, 2)} ${point(10, -1)}" stroke="#76886b" stroke-width="1"/><path d="M${point(-6, -5)}L${point(-6, -13)}"/>`;
+    return legs + torso + vest + (back ? arm + weapon + face + hat : face + hat + arm + weapon);
+  }
+
+  function facilityEffects(type, phase = 0) {
+    const p = phase % 1, pulse = (1 + Math.sin(p * Math.PI * 2)) / 2;
+    if (type === 'damage') return `<g class="factory-smoke" stroke="#969b8a" stroke-width="1.4" opacity="${(.65 - p * .4).toFixed(2)}"><path d="M33 ${12 - p * 8}q-8-3-2-7m40 ${11 - p * 6}q7-4 2-8"/></g><g class="factory-fire" opacity="${.4 + pulse * .6}"><path d="m29 72 3-12 4 7 4-6 1 11Z" fill="#e3b260" stroke="#c38d50" stroke-width="1"/><path d="m48 79 3-4m5 5 1-4m6 2 3-3" stroke="#c9a668" stroke-width="1.3"/></g>`;
+    if (type === 'speed') return `<g class="radar-sweep" transform="rotate(${p * 360} 73 16)"><ellipse cx="73" cy="16" rx="12" ry="5" fill="#d5ddc6" stroke="#70896c" stroke-width="1.3"/><path d="M73 16l10-3" stroke="#70896c"/></g><g class="signal-pulse" fill="none" stroke="#91a783" stroke-width="1.2" opacity="${.8 - p * .65}"><path d="M${84 + p * 6} ${11 - p * 4}q7 6 0 12M${88 + p * 6} ${7 - p * 4}q12 10 0 20"/></g><circle cx="63" cy="56" r="${2 + pulse * 2}" fill="#b6c995" stroke="none"/>`;
+    return `<g class="science-orbit" transform="rotate(${p * 360} 48 38)" stroke="#d7cedf" stroke-width="1.3"><ellipse cx="48" cy="38" rx="17" ry="8"/><circle cx="65" cy="38" r="2.5" fill="#e5d7ed"/></g><g class="signal-pulse" opacity="${.8 - p * .65}"><ellipse cx="49" cy="78" rx="${21 + p * 23}" ry="${3 + p * 6}" stroke="#a396b7" stroke-width="1.3"/><path d="M${85 + p * 4} ${8 - p * 4}q8 5 4 13" stroke="#a396b7" stroke-width="1.4"/></g><circle cx="48" cy="67" r="${2 + pulse * 2}" fill="#d4c4e2" stroke="none"/>`;
+  }
+  function portrait(type) { return wrap(shadow + (bodies[type] || bodies.rifle) + (facilities.includes(type) ? facilityEffects(type) : '') + scratch); }
+  function directionSprite(type, facing) { return wrap(shadow + directionalBody(type, facing) + scratch); }
+  function facilitySprite(type, frame) { return wrap(shadow + bodies[type] + facilityEffects(type, frame / animationFrames) + scratch); }
+  function loadImage(svg) { const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return img; }
   const images = {};
-  for (const type of Object.keys(bodies)) { const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(portrait(type)); images[type] = img; }
+  const directionalImages = {}, facilityImages = {};
+  for (const type of Object.keys(bodies)) images[type] = loadImage(portrait(type));
+  for (const type of fighters) directionalImages[type] = Array.from({ length: 8 }, (_, facing) => loadImage(directionSprite(type, facing)));
+  for (const type of facilities) facilityImages[type] = Array.from({ length: animationFrames }, (_, frame) => loadImage(facilitySprite(type, frame)));
 
   const iconPaths = {
     globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 6h14M5 18h14"/>',
@@ -46,7 +89,7 @@
   };
   function icon(name, cls = '') { return `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${iconPaths[name] || iconPaths.target}</svg>`; }
 
-  function tower(ctx, b, cell, preview = false) {
+  function tower(ctx, b, cell, preview = false, time = 0, reducedMotion = false) {
     const x = (b.x + 0.5) * cell, y = (b.y + 0.5) * cell;
     ctx.save(); ctx.translate(x, y);
     if (preview) ctx.globalAlpha = 0.65;
@@ -54,15 +97,21 @@
       ctx.fillStyle = '#eeebdb'; ctx.strokeStyle = '#8a917a'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(-cell * .42, -cell * .34); ctx.lineTo(cell * .39, -cell * .38); ctx.lineTo(cell * .4, cell * .39); ctx.lineTo(-cell * .38, cell * .4); ctx.closePath(); ctx.fill(); ctx.stroke();
     }
-    const img = images[b.type], size = b.type === 'wall' ? cell * 1.03 : cell * 1.32;
-    if (img && img.complete) ctx.drawImage(img, -size / 2, -size * .58, size, size * .9);
+    const facing = b.facing ?? directionIndex(b.angle || 0);
+    const frame = reducedMotion || preview ? 0 : Math.floor((time * 8 + (b.id || 0) * 3) % animationFrames);
+    const img = directionalImages[b.type]?.[facing] || facilityImages[b.type]?.[frame] || images[b.type];
+    const size = b.type === 'wall' ? cell * 1.03 : cell * 1.32;
+    ctx.save();
+    if (b.flash > 0 && !reducedMotion) { const recoil = b.flash / .12 * cell * .035; ctx.translate(-Math.cos(facing * Math.PI / 4) * recoil, -Math.sin(facing * Math.PI / 4) * recoil); }
+    if (img && img.complete && img.naturalWidth) ctx.drawImage(img, -size / 2, -size * .58, size, size * .9);
+    ctx.restore();
     if (b.level > 1) {
       ctx.fillStyle = '#dfb36b'; ctx.strokeStyle = ink; ctx.lineWidth = .8;
       for (let i = 0; i < b.level - 1; i++) { ctx.beginPath(); ctx.arc(-3 + i * 6, cell * .32, 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
     }
     if (b.flash > 0) {
-      const a = b.angle; ctx.translate(Math.cos(a) * cell * .35, Math.sin(a) * cell * .35); ctx.rotate(a);
-      ctx.fillStyle = '#efc96d'; ctx.beginPath(); ctx.moveTo(0, -5); ctx.lineTo(12, -2); ctx.lineTo(7, 1); ctx.lineTo(13, 5); ctx.lineTo(0, 4); ctx.closePath(); ctx.fill();
+      const tip = muzzle(b); ctx.translate((tip.x - b.x - .5) * cell, (tip.y - b.y - .5) * cell); ctx.rotate(facing * Math.PI / 4);
+      ctx.fillStyle = b.type === 'disruptor' ? '#c4b2dc' : '#efc96d'; ctx.beginPath(); ctx.moveTo(0, -4); ctx.lineTo(11, -2); ctx.lineTo(7, 1); ctx.lineTo(12, 4); ctx.lineTo(0, 3); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
@@ -90,5 +139,5 @@
     }
     ctx.restore();
   }
-  window.PaperArt = { portrait, icon, tower, enemy, images };
+  window.PaperArt = { portrait, icon, tower, enemy, images, directionalImages, facilityImages, directionSprite, facilitySprite };
 })();

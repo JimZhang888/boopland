@@ -8,7 +8,7 @@ const enemyAt = (g, x, y, type = 'small') => { const e = g.spawn(type); Object.a
 
 test('starter field includes only reachable ground units and a valid entrance-to-home path', () => {
   const g = new Game();
-  assert.equal(g.buildings.length, 6); assert.equal(g.money, 320); assert.equal(g.lives, 20);
+  assert.equal(g.buildings.length, 6); assert.equal(g.money, 1000); assert.equal(g.lives, 20);
   const path = g.path(); assert.deepEqual(path[0], ENTRY); assert.deepEqual(path.at(-1), EXIT);
   assert.equal(path.length, 20); assert.equal(g.enemies.length, 0);
 });
@@ -119,26 +119,78 @@ test('both enemy types travel at twice their previous base speed on early and la
   }
 });
 
-test('every wave has exactly 10% more HP for both enemy types', () => {
+test('every wave has exactly 15% more HP for both enemy types', () => {
   const g = emptyGame();
+  assert.equal(g.waveInfo(0).multiplier, 1);
+  assert.equal(g.waveInfo(1).multiplier, 1);
   for (const w of [2, 3, 10, 50, 100]) {
     const prev = g.waveInfo(w - 1), next = g.waveInfo(w);
-    assert.ok(Math.abs(next.smallHp / prev.smallHp - 1.1) < 1e-12);
-    assert.ok(Math.abs(next.bigHp / prev.bigHp - 1.1) < 1e-12);
+    assert.ok(Math.abs(next.smallHp / prev.smallHp - 1.15) < 1e-12);
+    assert.ok(Math.abs(next.bigHp / prev.bigHp - 1.15) < 1e-12);
   }
   g.wave = 10; const small = g.spawn('small'), big = g.spawn('big');
   assert.equal(small.maxHp, g.waveInfo(10).smallHp); assert.equal(big.maxHp, g.waveInfo(10).bigHp);
   assert.equal(g.waveInfo(1).big, 0); assert.equal(g.waveInfo(3).big, 1);
 });
 
-test('rifle damages one enemy, sniper penetrates aligned enemies but not off-axis enemies', () => {
-  const g = emptyGame(); g.wave = 1;
-  const rifle = g.place('rifle', 1, 1).building;
-  const a = enemyAt(g, 3.5, 1.5), b = enemyAt(g, 4.5, 1.5), c = enemyAt(g, 4.5, 3.5);
-  g.attack(rifle, a, g.stats(rifle)); assert.equal(a.hp, 989); assert.equal(b.hp, 1000);
-  const sniper = g.place('sniper', 1, 2).building;
-  a.y = b.y = 2.5; const hp = a.hp;
-  g.attack(sniper, a, g.stats(sniper)); assert.equal(a.hp, hp - 34); assert.equal(b.hp, 966); assert.equal(c.hp, 1000);
+test('all four fighters aim in eight sectors while preserving the actual target trajectory', () => {
+  for (const type of ['rifle', 'sniper', 'rocket', 'disruptor']) {
+    for (let facing = 0; facing < 8; facing++) {
+      for (const offset of [-.38, 0, .38]) {
+        const g = emptyGame(); g.wave = 1;
+        const b = g.place(type, 9, 6).building;
+        const angle = facing * Math.PI / 4 + offset;
+        const target = enemyAt(g, 9.5 + Math.cos(angle) * 2, 6.5 + Math.sin(angle) * 2);
+        g.attack(b, target, g.stats(b));
+        assert.equal(b.facing, facing, `${type}: sector ${facing}, offset ${offset}`);
+        assert.ok(Math.abs(Math.sin(b.angle - angle)) < 1e-12);
+        assert.equal(b.flash, .12);
+        const shot = type === 'rifle' || type === 'sniper' ? g.effects[0] : g.shots[0];
+        assert.ok(Number.isFinite(shot.x) && Number.isFinite(shot.y));
+        assert.equal(shot.tx, target.x); assert.equal(shot.ty, target.y);
+        if (type === 'rifle' || type === 'sniper') assert.equal(target.hp, 1000 - TYPES[type].damage);
+      }
+    }
+  }
+});
+
+test('fighters follow targets during reload and retain their last direction when no target remains', () => {
+  const g = emptyGame(); g.wave = 1; g.status = 'wave'; g.queue = ['small']; g.spawnTimer = 100;
+  const b = g.place('rifle', 9, 6).building;
+  b.cooldown = 1;
+  const e = enemyAt(g, 9.5, 4.5); e.speed = 0;
+  g.update(1 / 60); assert.equal(b.facing, 6); assert.equal(e.hp, 1000);
+  Object.assign(e, { x: 7.5, y: 6.5, toX: 7, toY: 6 });
+  g.update(1 / 60); assert.equal(b.facing, 4); assert.equal(e.hp, 1000);
+  g.enemies = []; g.update(1 / 60); assert.equal(b.facing, 4);
+});
+
+test('rifle and sniper hit only the selected target, even among overlapping and aligned enemies', () => {
+  for (const type of ['rifle', 'sniper']) for (const level of [1, 3]) {
+    const g = emptyGame(); g.wave = 1;
+    const unit = g.place(type, 1, 1).building; unit.level = level;
+    if (level === 3) g.place('damage', 0, 0);
+    const target = enemyAt(g, 3.5, 1.5);
+    const others = [enemyAt(g, 2.5, 1.5), enemyAt(g, 3.5, 1.5), enemyAt(g, 4.5, 1.5), enemyAt(g, 3.5, 2)];
+    g.attack(unit, target, g.stats(unit));
+    assert.equal(target.hp, 1000 - g.stats(unit).damage);
+    assert.ok(others.every(e => e.hp === 1000));
+    target.hp = 1; g.attack(unit, target, g.stats(unit));
+    assert.equal(g.kills, 1); assert.ok(others.every(e => e.hp === 1000));
+  }
+});
+
+test('rifle fires rapidly while sniper fires fewer high-damage shots', () => {
+  const results = {};
+  for (const type of ['rifle', 'sniper']) {
+    const g = emptyGame(); g.wave = 1; g.status = 'wave'; g.queue = ['small']; g.spawnTimer = 100;
+    g.place(type, 1, 1);
+    const target = enemyAt(g, 3.5, 1.5); target.speed = 0;
+    tick(g, 5);
+    results[type] = { shots: g.drainEvents().filter(e => e.type === 'shot').length, damage: 1000 - target.hp };
+  }
+  assert.equal(results.rifle.shots, 8); assert.equal(results.rifle.damage, 8 * 11);
+  assert.equal(results.sniper.shots, 3); assert.equal(results.sniper.damage, 3 * 68);
 });
 
 test('rocket deals circular splash; disruptor slows all enemies within its blast', () => {

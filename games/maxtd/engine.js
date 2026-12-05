@@ -2,13 +2,25 @@
   'use strict';
   const COLS = 20, ROWS = 13;
   const ENTRY = { x: 0, y: 6 }, EXIT = { x: 19, y: 6 };
-  const RULES = Object.freeze({ damageBonusCap: 2, attackSpeedBonusCap: 2, slowCap: 0.7, enemyHpGrowth: 1.1, smallEnemySpeed: 2.64, bigEnemySpeed: 1.6 });
+  const RULES = Object.freeze({ startingFunds: 1000, damageBonusCap: 2, attackSpeedBonusCap: 2, slowCap: 0.7, enemyHpGrowth: 1.15, smallEnemySpeed: 2.64, bigEnemySpeed: 1.6 });
+  // Clockwise on the screen: E, SE, S, SW, W, NW, N, NE.
+  const directionIndex = angle => ((Math.round(angle / (Math.PI / 4)) % 8) + 8) % 8;
+  const WEAPON_LENGTH = Object.freeze({ rifle: 29, sniper: 36, rocket: 31, disruptor: 25 });
+  function weaponPose(type, facing) {
+    const angle = facing * Math.PI / 4, dx = Math.cos(angle), dy = Math.sin(angle);
+    return { x: 50 + dx * 6 - dy * (Math.abs(dx) < .1 ? 24 : 0), y: 49 + dx * 4, angle, length: WEAPON_LENGTH[type] || 0 };
+  }
+  function muzzle(b) {
+    const pose = weaponPose(b.type, b.facing ?? directionIndex(b.angle || 0));
+    return { x: b.x + .5 + (pose.x - 50 + Math.cos(pose.angle) * pose.length) * .0132,
+      y: b.y + .5 + (pose.y - 58 + Math.sin(pose.angle) * pose.length) * .0132 };
+  }
   const TYPES = {
     wall: { name: '沙袋墙', role: '基础工事', cost: 8, color: '#b49b75', description: '占据一格，改变敌人路线。可全额回收，随时重塑你的迷宫。' },
-    rifle: { name: '突击手', role: '点对点射击', cost: 55, color: '#728668', damage: 11, range: 2.8, interval: 0.62, description: '稳定、快速的单体火力。让敌人在射程里多绕几步，收益就多一点。' },
-    sniper: { name: '狙击手', role: '直线穿透', cost: 100, color: '#668a98', damage: 34, range: 5.2, interval: 1.95, description: '一发子弹贯穿整条直线。部署在长廊尽头，一次命中多个目标。' },
-    rocket: { name: '火箭兵', role: '圆形范围伤害', cost: 125, color: '#b87854', damage: 29, range: 3.9, interval: 2.3, radius: 1.35, description: '肩扛火箭弹，轰击一片区域。与减速搭配，对密集敌群尤其有效。' },
-    disruptor: { name: '信息兵', role: '范围干扰减速', cost: 90, color: '#8d7b9d', damage: 5, range: 3.4, interval: 1.8, radius: 1.65, slow: 0.25, description: '发射干扰弹，造成少量范围伤害，并使敌人减速 25%，持续 2.6 秒。' },
+    rifle: { name: '突击手', role: '快速单体射击', cost: 55, color: '#728668', damage: 11, range: 2.8, interval: 0.62, description: '稳定、快速的单体火力。让敌人在射程里多绕几步，收益就多一点。' },
+    sniper: { name: '狙击手', role: '慢速高伤单体', cost: 100, color: '#668a98', damage: 68, range: 5.2, interval: 1.95, description: '瞄准后对单个目标造成高额伤害，射击间隔较长。适合远距离打击高血量敌人。' },
+    rocket: { name: '火箭兵', role: '群体范围伤害', cost: 125, color: '#b87854', damage: 29, range: 3.9, interval: 2.3, radius: 1.35, description: '肩扛火箭弹，轰击一片区域。与减速搭配，对密集敌群尤其有效。' },
+    disruptor: { name: '信息兵', role: '群体伤害与减速', cost: 90, color: '#8d7b9d', damage: 5, range: 3.4, interval: 1.8, radius: 1.65, slow: 0.25, description: '发射干扰弹，造成少量范围伤害，并使敌人减速 25%，持续 2.6 秒。' },
     damage: { name: '军工研究所', role: '全局伤害 +15%', cost: 150, color: '#b77c56', support: 'damage', effect: 0.15, description: '所有攻击单位的伤害提高 15%。每次升级额外增加 15%，多个研究所累加，全局伤害增益上限为 200%。' },
     speed: { name: '科技研究所', role: '全局攻速 +20%', cost: 160, color: '#768d74', support: 'speed', effect: 0.2, description: '所有攻击单位的攻速提高 20%。多个研究所累加，全局攻速增益上限为 200%。' },
     slow: { name: '科学中心', role: '全局减速效果 +20%', cost: 140, color: '#827b9f', support: 'slow', effect: 0.2, description: '干扰弹的减速强度提高 20%。多个科学中心累加，敌人最终减速比例上限为 70%。' }
@@ -20,7 +32,7 @@
 
   class Game {
     constructor({ starter = true } = {}) {
-      this.money = 320; this.lives = 20; this.wave = 0; this.cleared = 0; this.kills = 0;
+      this.money = RULES.startingFunds; this.lives = 20; this.wave = 0; this.cleared = 0; this.kills = 0;
       this.status = 'prep'; this.time = 0; this.buildings = []; this.enemies = []; this.shots = []; this.effects = []; this.events = [];
       this.queue = []; this.spawnTimer = 0; this.spawned = 0; this.totalInWave = 0; this.nextId = 1; this.revision = 0;
       if (starter) {
@@ -30,7 +42,7 @@
       }
       this.recalculate();
     }
-    makeBuilding(type, x, y) { return { id: this.nextId++, type, x, y, level: 1, spent: TYPES[type].cost, cooldown: 0.15, angle: 0, flash: 0 }; }
+    makeBuilding(type, x, y) { return { id: this.nextId++, type, x, y, level: 1, spent: TYPES[type].cost, cooldown: 0.15, angle: 0, facing: 0, flash: 0 }; }
     buildingAt(x, y) { return this.buildings.find(b => b.x === x && b.y === y); }
     distanceField(blocks = this.buildings) {
       const occupied = new Set(blocks.map(b => key(b.x, b.y)));
@@ -105,7 +117,7 @@
     waveInfo(wave = this.wave + 1) {
       const count = Math.min(76, 8 + wave * 2);
       const big = wave < 3 ? 0 : Math.min(Math.floor(count * 0.46), 1 + Math.floor((wave - 3) / 2));
-      const multiplier = RULES.enemyHpGrowth ** (wave - 1);
+      const multiplier = RULES.enemyHpGrowth ** Math.max(0, wave - 1);
       return { wave, count, big, small: count - big, multiplier, smallHp: 42 * multiplier, bigHp: 210 * multiplier, reward: 24 + wave * 3 };
     }
     startWave() {
@@ -141,21 +153,20 @@
       this.effects.push({ type: isSlow ? 'pulse' : 'blast', x, y, radius: stats.radius, life: 0.5, maxLife: 0.5 });
       this.events.push({ type: isSlow ? 'pulse' : 'blast' });
     }
+    aim(b, target) {
+      b.angle = Math.atan2(target.y - b.y - .5, target.x - b.x - .5);
+      b.facing = directionIndex(b.angle);
+    }
     attack(b, target, stats) {
-      const x = b.x + 0.5, y = b.y + 0.5, angle = Math.atan2(target.y - y, target.x - x);
-      b.angle = angle; b.flash = 0.12;
-      if (b.type === 'rifle') {
+      this.aim(b, target);
+      const origin = muzzle(b);
+      b.flash = 0.12;
+      if (b.type === 'rifle' || b.type === 'sniper') {
+        const sniper = b.type === 'sniper', life = sniper ? .22 : .12;
         this.hurt(target, stats.damage);
-        this.effects.push({ type: 'bullet', x, y, tx: target.x, ty: target.y, life: 0.12, maxLife: 0.12 });
-      } else if (b.type === 'sniper') {
-        const dx = Math.cos(angle), dy = Math.sin(angle);
-        for (const e of this.enemies) {
-          const ex = e.x - x, ey = e.y - y, along = ex * dx + ey * dy, across = Math.abs(ex * dy - ey * dx);
-          if (e.hp > 0 && along > 0 && along <= stats.range + 0.3 && across <= (e.type === 'big' ? 0.36 : 0.24)) this.hurt(e, stats.damage);
-        }
-        this.effects.push({ type: 'beam', x, y, tx: x + dx * stats.range, ty: y + dy * stats.range, life: 0.22, maxLife: 0.22 });
+        this.effects.push({ type: sniper ? 'beam' : 'bullet', ...origin, tx: target.x, ty: target.y, life, maxLife: life });
       } else {
-        this.shots.push({ x, y, tx: target.x, ty: target.y, time: 0, duration: 0.34, stats, isSlow: b.type === 'disruptor' });
+        this.shots.push({ ...origin, tx: target.x, ty: target.y, time: 0, duration: 0.34, stats, isSlow: b.type === 'disruptor' });
       }
       this.events.push({ type: 'shot', weapon: b.type });
     }
@@ -182,11 +193,15 @@
       if (this.lives <= 0) { this.status = 'over'; this.events.push({ type: 'over' }); return; }
       for (const b of this.buildings) {
         b.flash = Math.max(0, b.flash - dt); b.cooldown = Math.max(0, b.cooldown - dt);
-        if (!TYPES[b.type].damage || b.cooldown > 0) continue;
+        if (!TYPES[b.type].damage) continue;
         const stats = this.stats(b);
         const candidates = this.enemies.filter(e => e.hp > 0 && Math.hypot(e.x - b.x - 0.5, e.y - b.y - 0.5) <= stats.range);
         candidates.sort((a, c) => (this.field[key(a.toX, a.toY)] + Math.hypot(a.toX + 0.5 - a.x, a.toY + 0.5 - a.y)) - (this.field[key(c.toX, c.toY)] + Math.hypot(c.toX + 0.5 - c.x, c.toY + 0.5 - c.y)));
-        if (candidates.length) { this.attack(b, candidates[0], stats); b.cooldown = stats.interval; }
+        if (candidates.length) {
+          // Hold the firing pose through the flash; track the next target while reloading.
+          if (!b.flash) this.aim(b, candidates[0]);
+          if (!b.cooldown) { this.attack(b, candidates[0], stats); b.cooldown = stats.interval; }
+        }
       }
       for (const shot of this.shots) { shot.time += dt; if (shot.time >= shot.duration) this.splash(shot.tx, shot.ty, shot.stats, shot.isSlow); }
       this.shots = this.shots.filter(s => s.time < s.duration);
@@ -199,7 +214,7 @@
     }
     drainEvents() { const events = this.events; this.events = []; return events; }
   }
-  const api = { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT, key };
+  const api = { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT, key, directionIndex, weaponPose, muzzle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PaperTD = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

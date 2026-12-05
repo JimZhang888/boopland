@@ -1,0 +1,31 @@
+汇文明朝体 / Huiwen-mincho
+原作者：特里王
+原版：Version 1.00; January 14, 2021
+
+原作者发布页：
+https://zhuanlan.zhihu.com/p/344103391
+
+原版字体及授权声明的下载来源：
+https://github.com/cntrump/imitation_typeface_fonts
+文件：匯文明朝體v1.0.ttf
+原始 TTF 的 SHA-256：
+ce5943311946b3a36772658b2e7c979a35a7067752b1ebb3103c73a984f638b3
+
+下载仓库中「汇文明朝体」的授权声明：
+
+此字体可免费用于印刷、显示、嵌入电子文档、设备。
+此字体可自由转发。
+可以将此字体作为更大规模的套装软件的一部分来销售。
+（但不可单独将此字体文件作为商品转卖）
+可以使用此字体开发新字体。
+
+原始字体文件内的版权字段：Public Domain
+
+本游戏的网页版本：
+huiwen-maxtd.woff2 只包含左上角中文标题“纸上防线”的四个汉字。
+由授权原版 TTF 提取子集，保留名称与版权元数据，不修改字形。
+其他界面文字保持游戏原有字体。字体随游戏本地部署，无第三方字体请求。
+
+更新文案后，可运行：
+python games/maxtd/build-font.py 原版字体路径.ttf
+生成记录见 font-source.json。脚本只用于开发维护，游戏运行无需构建或 Python。

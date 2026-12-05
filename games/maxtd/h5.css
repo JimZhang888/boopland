@@ -1,5 +1,16 @@
 /* A fixed set of controls surrounds a battlefield fitted to BOTH available axes.
    No body overflow lock: very small windows and text zoom remain accessible. */
+@font-face {
+  font-family: "Huiwen MaxTD";
+  src: url("assets/huiwen-maxtd.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+4E0A, U+7EB8, U+7EBF, U+9632;
+}
+html[lang="zh-CN"] .brand-title > [data-i18n="maxtd.brand"] {
+  font-family: "Huiwen MaxTD", var(--hand-font);
+}
 html, body { width: 100%; margin: 0; }
 .app-shell {
   width: 100%; max-width: 1560px; height: 100vh; height: 100dvh; min-height: 300px;
@@ -17,7 +28,10 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
 .header-actions { gap: 8px; }
 .header-actions .text-button, .icon-button { min-width: 44px; height: 44px; padding: 8px; }
 .header-actions .text-button > span:not(.icon) { display: none; }
-.app-shell > main { min-height: 0; display: grid; grid-template-rows: 48px minmax(0, 1fr); gap: 8px; }
+.app-shell > main { min-height: 0; display: grid; grid-template-rows: 78px minmax(0, 1fr); gap: 8px; }
+.command-panel { min-width: 0; display: grid; grid-template-rows: 48px 28px; gap: 2px; }
+.wave-resource .resource-value { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.wave-hp { font: 600 12px var(--body-font); color: #826847; letter-spacing: 0; }
 .command-strip { padding: 0; gap: 24px; min-width: 0; }
 .operation > .tiny-label { display: none; }
 .operation h1 { margin: 0; font-size: 18px; letter-spacing: 0; gap: 8px; }
@@ -31,7 +45,7 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
 .best-resource { min-width: 0; padding-left: 16px; gap: 8px; }
 .best-resource strong { font-size: 20px; }
 .game-layout { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 12px; align-items: stretch; }
-.battle-section { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 48px 70px 24px; gap: 6px; }
+.battle-section { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) 48px minmax(70px, auto); gap: 6px; }
 .section-heading { display: none; }
 .board-paper { min-width: 0; min-height: 0; padding: 6px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 18px minmax(0, 1fr) 28px; gap: 4px; box-shadow: 2px 3px 0 #e7e5d5; }
 .board-paper::before, .paper-corner { display: none; }
@@ -52,16 +66,19 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
 .primary-button { min-height: 44px; padding: 8px 14px; font-size: 13px; }
 .primary-button kbd { display: none; }
 #wave-btn { flex-shrink: 0; }
-.field-note, .field-note.has-unit { min-height: 0; height: 70px; margin: 0; padding: 6px 8px; gap: 8px; flex-wrap: nowrap; border: 1px dashed #c7ceba; border-radius: 4px; }
+.field-note, .field-note.has-unit { min-height: 0; height: auto; margin: 0; padding: 6px 8px; gap: 8px; flex-wrap: nowrap; border: 1px dashed #c7ceba; border-radius: 4px; }
 .field-note .note-art { width: 42px; height: 48px; flex-shrink: 0; }
 .field-note p { min-width: 0; flex: 1; }
 .field-note strong { font: 600 13px var(--body-font); overflow-wrap: anywhere; }
 .field-note strong small { font-size: 11px; font-weight: 400; }
 .field-note p > span { font-size: 11px; line-height: 1.4; }
+.field-note .note-stats { color: #657159; }
 .selection-hint { text-align: center; font-size: 12px; color: #6f7966; }
 .note-actions { margin-left: auto; flex-shrink: 0; gap: 6px; }
 .note-actions button { min-height: 44px; min-width: 44px; padding: 5px 9px; font-size: 12px; }
-.global-buffs { min-width: 0; padding: 0; gap: 14px; border: 0; font-size: 11px; }
+.global-buffs { min-width: 0; padding: 3px 8px; gap: 20px; border: 1px solid #d8dccd; border-radius: 4px; background: #eeefe3; font-size: 11px; color: #657159; flex-wrap: nowrap; }
+.buff { min-width: 0; }
+.buff b { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .buffs-title { font-size: 10px; }
 .buffs-end { display: none; }
 .roster { min-height: 0; min-width: 0; padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 28px repeat(4, minmax(44px, 1fr)); gap: 8px; }
@@ -102,7 +119,6 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .next-wave { display: none; }
   .speed-control { margin-right: auto; }
   .field-note .note-art { display: none; }
-  .field-note p > span { display: none; }
   .global-buffs { gap: 8px; justify-content: space-around; }
   .buffs-title { display: none; }
   .roster { padding: 8px; gap: 6px; }
@@ -117,7 +133,8 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .brand > span:last-child { min-width: 0; }
   .header-actions { gap: 0; }
   .header-actions .text-button, .header-actions .icon-button { min-width: 44px; width: 44px; padding: 8px; }
-  .app-shell > main { grid-template-rows: 48px minmax(0, 1fr); gap: 4px; }
+  .app-shell > main { grid-template-rows: 86px minmax(0, 1fr); gap: 4px; }
+  .command-panel { grid-template-rows: 48px 36px; }
   .command-strip { justify-content: space-between; gap: 6px; }
   .operation { display: none; }
   .resource-label { font-size: 10px; }
@@ -132,15 +149,20 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .route-button { font-size: 10px; }
   #board-instruction { font-size: 11px; }
   .route-button .icon, .switch-dot { display: none; }
-  .speed { min-width: 40px; }
-  #wave-btn { min-width: 135px; padding: 7px; font-size: 12px; }
+  .speed { min-width: 36px; }
+  #wave-btn { min-width: 0; flex: 1; padding: 7px; font-size: 12px; }
   .field-note, .field-note.has-unit { height: 44px; padding: 0 5px; gap: 4px; border: 0; }
   .field-note strong { font-size: 12px; }
   .field-note strong small { display: block; font-size: 10px; }
+  .field-note p > span { display: none; }
   .note-actions { gap: 4px; }
   .note-actions button { padding: 5px 7px; font-size: 11px; }
   .note-actions .icon { display: none; }
-  .global-buffs { display: none; }
+  .global-buffs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 3px 6px; font-size: 10px; }
+  .buff { justify-content: center; line-height: 1.2; }
+  .buff-dot { display: none; }
+  .wave-resource .resource-value { gap: 4px; }
+  .wave-hp { font-size: 10px; }
   .buff { gap: 3px; }
   .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(44px, 1fr)); gap: 4px; padding: 5px; }
   .roster-header { display: none; }
@@ -155,6 +177,9 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .game-layout { grid-template-rows: minmax(0, 1fr) 124px; }
   .unit-card svg, .support-card svg, .wall-art, .unit-card::before { display: none; }
 }
+@media (max-width: 360px) and (min-height: 501px) {
+  #wave-btn > span:first-child { display: none; }
+}
 /* Short landscape leaves navigation and the main controls at touchable sizes. */
 @media (max-height: 600px) and (min-width: 501px) {
   .app-shell { padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); grid-template-rows: 44px minmax(0, 1fr); gap: 2px; }
@@ -162,7 +187,8 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .lobby-link { width: 44px; justify-content: center; }
   .lobby-link > span:last-child, .brand-mark { display: none; }
   .brand-title, html:not([lang="zh-CN"]) .brand-title { font-size: 19px; }
-  .app-shell > main { grid-template-rows: 32px minmax(0, 1fr); gap: 4px; }
+  .app-shell > main { grid-template-rows: 64px minmax(0, 1fr); gap: 4px; }
+  .command-panel { grid-template-rows: 28px 34px; }
   .command-strip { gap: 14px; }
   .operation h1 > [data-i18n], .resource-icon { display: none; }
   .resource > span:not(.resource-icon) { display: flex; align-items: center; gap: 5px; }
@@ -175,10 +201,13 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .game-layout { grid-template-columns: minmax(0, 1fr) 176px; gap: 6px; }
   .battle-section { grid-template-rows: minmax(0, 1fr) 44px 44px; gap: 4px; }
   .board-paper { grid-template-rows: minmax(0, 1fr); padding: 2px; gap: 0; }
-  .board-topline, .board-bottomline, .global-buffs { display: none; }
+  .board-topline, .board-bottomline { display: none; }
+  .global-buffs { display: flex; font-size: 10px; }
+  .wave-hp { font-size: 10px; }
   .field-note, .field-note.has-unit { height: 44px; border: 0; padding: 0; gap: 4px; }
   .field-note strong { font-size: 11px; }
   .field-note strong small { display: none; }
+  .field-note p > span { display: none; }
   .note-actions button { font-size: 11px; padding: 4px 6px; }
   .note-actions .icon { display: none; }
   #wave-btn { font-size: 12px; padding: 6px 10px; }
@@ -196,4 +225,15 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .wave-banner > span:last-child { display: none; }
   .wave-banner strong { font-size: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+/* Inline SVG portraits use the same moving parts as the cached battlefield frames. */
+.factory-smoke { animation: factory-smoke 2s ease-out infinite; }
+.factory-fire { animation: factory-fire .8s ease-in-out infinite alternate; }
+.radar-sweep { transform-origin: 73px 16px; animation: radar-sweep 3s linear infinite; }
+.science-orbit { transform-origin: 48px 38px; animation: radar-sweep 4s linear infinite; }
+.signal-pulse { animation: signal-pulse 2s ease-out infinite; }
+.animations-paused svg * { animation-play-state: paused !important; }
+@keyframes factory-smoke { from { transform: translateY(2px); opacity: .7; } to { transform: translateY(-7px); opacity: .15; } }
+@keyframes factory-fire { from { opacity: .4; } to { opacity: 1; } }
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+@keyframes signal-pulse { from { opacity: .85; } to { opacity: .15; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

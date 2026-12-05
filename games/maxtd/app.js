@@ -26,6 +26,8 @@
   let game = new Game(), selectedType = null, selectedId = null, hover = null, hoverCheck = null, keyboardCell = null;
   let paused = false, speed = 1, showPath = true, pointerDown = false, lastDragCell = '', runRecorded = false;
   let lastFrame = performance.now(), lastUI = 0, lastHover = 0, uiSignature = '', noteSignature = '';
+  let artTime = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let toastTimer, bannerTimer, soundEnabled = false, audioContext = null, lastShotSound = 0;
   let toastState = null, detailType = null, gameOverWasBest = false;
   let runId = makeRunId();
@@ -153,7 +155,6 @@
     lastFrame = performance.now(); updateUI(true);
   }
   $('wave-btn').addEventListener('click', runWaveControl);
-  $('resume-btn').addEventListener('click', () => { paused = false; lastFrame = performance.now(); updateUI(true); });
   document.querySelectorAll('.speed').forEach(btn => btn.addEventListener('click', () => {
     speed = Number(btn.dataset.speed);
     document.querySelectorAll('.speed').forEach(b => { b.classList.toggle('active', Number(b.dataset.speed) === speed); b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === speed)); });
@@ -179,7 +180,10 @@
       const cap = type === 'slow' ? tr('slowCap', { cap: percent(RULES.slowCap) }) : tr('globalCap', { cap: percent(type === 'damage' ? RULES.damageBonusCap : RULES.attackSpeedBonusCap) });
       return tr('supportStats', { stat: tr(t.support === 'damage' ? 'damage' : t.support === 'speed' ? 'attackSpeed' : 'slowEffect'), effect: percent(s.effect), cap });
     }
-    return tr('attackStats', { damage: Math.round(s.damage * 10) / 10, range: s.range.toFixed(1), interval: s.interval.toFixed(2) }) + (type === 'disruptor' ? ' · ' + tr('slowStat', { slow: percent(s.slow) }) : '');
+    const parts = [unit(type).role, tr('attackStats', { damage: Math.round(s.damage * 10) / 10, range: s.range.toFixed(1), interval: s.interval.toFixed(2) })];
+    if (s.radius) parts.push(tr('statRadius') + ' ' + tr('cells', { value: s.radius }));
+    if (s.slow) parts.push(tr('slowStat', { slow: percent(s.slow) }));
+    return parts.join(' · ');
   }
   function updateNote() {
     const b = game.buildings.find(b => b.id === selectedId), type = b?.type || selectedType;
@@ -205,7 +209,7 @@
     const canUpgrade = b && b.type !== 'wall' && b.level < 3, cost = b ? game.upgradeCost(b) : 0;
     const actions = b ? `${canUpgrade ? `<button class="upgrade-button" id="note-upgrade" ${game.money < cost || game.status === 'over' ? 'disabled' : ''}>${Art.icon('upgrade')}${tr('upgradeCost', { cost })}</button>` : ''}<button class="sell-button" id="note-sell" ${game.status === 'over' ? 'disabled' : ''}>${Art.icon('sell')}${tr('sellRefund', { cost: game.sellValue(b) })}</button>` : `<button id="note-info">${Art.icon('info')}${tr('details')}</button><button id="note-cancel">${tr('cancel')}</button>`;
     const subtitle = b ? (type === 'wall' ? tr('basic') : tr('level', { level: b.level }) + (b.level === 3 ? ' · ' + tr('maxLevel') : '')) : tr('deployCost', { cost: t.cost });
-    note.innerHTML = `<span class="note-art">${Art.portrait(type)}</span><p><strong>${escapeHTML(t.name)} <small>${subtitle}</small></strong><span>${describeStats(type, b)}</span></p><div class="note-actions">${actions}</div>`;
+    note.innerHTML = `<span class="note-art">${Art.portrait(type)}</span><p><strong>${escapeHTML(t.name)} <small>${subtitle}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
     $('note-upgrade')?.addEventListener('click', upgradeSelected);
     $('note-sell')?.addEventListener('click', sellSelected);
     $('note-cancel')?.addEventListener('click', clearSelection);
@@ -213,7 +217,7 @@
   }
   function renderUnitDetails(type) {
     const t = unit(type), s = game.stats({ type, level: 1 });
-    const stats = t.damage ? `<span>${tr('statDamage')}<strong>${t.damage}</strong></span><span>${tr('statInterval')}<strong>${tr('seconds', { value: t.interval })}</strong></span><span>${tr('statRange')}<strong>${tr('cells', { value: t.range })}</strong></span><span>${tr(t.radius ? 'statRadius' : 'statAttack')}<strong>${t.radius ? tr('cells', { value: t.radius }) : tr(type === 'sniper' ? 'pierce' : 'single')}</strong></span>` : `<span>${tr('statCost')}<strong>${t.cost} ◉</strong></span><span>${tr(t.support ? 'statGlobalBonus' : 'statRefund')}<strong>${t.support ? '+' + percent(s.effect) : '100%'}</strong></span>`;
+    const stats = t.damage ? `<span>${tr('statDamage')}<strong>${t.damage}</strong></span><span>${tr('statInterval')}<strong>${tr('seconds', { value: t.interval })}</strong></span><span>${tr('statRange')}<strong>${tr('cells', { value: t.range })}</strong></span><span>${tr(t.radius ? 'statRadius' : 'statAttack')}<strong>${t.radius ? tr('cells', { value: t.radius }) : tr('single')}</strong></span>` : `<span>${tr('statCost')}<strong>${t.cost} ◉</strong></span><span>${tr(t.support ? 'statGlobalBonus' : 'statRefund')}<strong>${t.support ? '+' + percent(s.effect) : '100%'}</strong></span>`;
     $('detail-content').innerHTML = `<span class="tiny-label">${tr('dossier', { number: pad(shortcuts.indexOf(type) + 1) })}</span><div class="unit-portrait">${Art.portrait(type)}</div><h2>${escapeHTML(t.name)}</h2><p class="detail-role">${escapeHTML(t.role)}</p><p class="detail-description">${escapeHTML(t.description)}</p><div class="detail-stats">${stats}</div><button id="detail-deploy" class="primary-button full-width">${escapeHTML(tr('deploy', { unit: t.name, cost: t.cost }))} ${Art.icon('arrow')}</button>`;
     $('detail-deploy').addEventListener('click', () => { selectedType = type; selectedId = null; $('detail-dialog').close(); updateUI(true); });
   }
@@ -226,10 +230,12 @@
     const signature = [game.money, game.wave, game.cleared, game.lives, game.status, game.enemies.length, game.queue.length, paused, selectedType, selectedId, game.revision, best].join('|');
     if (!force && signature === uiSignature) return; uiSignature = signature;
     $('money-value').textContent = game.money; $('wave-value').textContent = pad(game.wave); $('lives-value').textContent = game.lives; $('best-value').textContent = pad(best);
+    $('wave-hp').textContent = 'HP ×' + game.waveInfo(game.wave).multiplier.toFixed(2);
+    document.body.classList.toggle('animations-paused', paused || dialogs.some(d => d.open) || document.hidden || game.status === 'over');
     const status = $('status-pill');
     status.textContent = tr(game.status === 'over' ? 'ended' : game.status === 'prep' ? 'prep' : paused ? 'paused' : 'fighting');
     status.className = 'status-pill' + (game.status === 'wave' ? ' fighting' : game.status === 'over' ? ' ended' : '');
-    $('pause-overlay').hidden = !paused || game.status !== 'wave';
+    if (paused) { clearTimeout(bannerTimer); $('wave-banner').hidden = true; }
     const waveBtn = $('wave-btn'), waveLabel = $('wave-button-label');
     waveLabel.textContent = tr(game.status === 'over' ? 'playAgain' : game.status === 'prep' ? 'startWave' : paused ? 'resume' : 'pauseBattle', { wave: game.wave + 1 });
     waveBtn.querySelector('span:first-child').innerHTML = Art.icon(game.status === 'wave' && !paused ? 'pause' : game.status === 'over' ? 'restart' : 'play');
@@ -261,7 +267,7 @@
     return x >= 0 && x < COLS && y >= 0 && y < ROWS ? { x, y } : null;
   }
   function actOnCell(cell, dragging = false) {
-    if (!cell || paused || dialogs.some(d => d.open)) return;
+    if (!cell || dialogs.some(d => d.open)) return;
     if (game.status === 'over') { toast('gameFinished'); return; }
     const b = game.buildingAt(cell.x, cell.y);
     if (b) { if (!dragging) { selectedId = b.id; selectedType = null; noteSignature = ''; updateUI(true); } return; }
@@ -416,28 +422,28 @@
     if (showPath) drawPath(game.path());
     const selected = game.buildings.find(b => b.id === selectedId);
     if (selected && TYPES[selected.type].damage) rangeCircle(selected.x, selected.y, game.stats(selected).range, TYPES[selected.type].color);
-    if (hover && selectedType && game.status !== 'over' && !paused) {
+    if (hover && selectedType && game.status !== 'over') {
       if (!hoverCheck || now - lastHover > 140) { hoverCheck = game.placement(selectedType, hover.x, hover.y); lastHover = now; }
       if (hoverCheck.ok && showPath) drawPath(game.path(ENTRY.x, ENTRY.y, hoverCheck.field), true);
       const t = TYPES[selectedType]; if (t.range) rangeCircle(hover.x, hover.y, t.range, hoverCheck.ok ? t.color : '#b76f50');
       ctx.fillStyle = hoverCheck.ok ? '#91aa683d' : '#c4836650'; ctx.fillRect(hover.x * CELL + 1, hover.y * CELL + 1, CELL - 2, CELL - 2);
       ctx.strokeStyle = hoverCheck.ok ? '#789357' : '#b37755'; ctx.lineWidth = 2; ctx.strokeRect(hover.x * CELL + 2, hover.y * CELL + 2, CELL - 4, CELL - 4);
-    } else if (hover && !paused) { ctx.fillStyle = '#82996b13'; ctx.fillRect(hover.x * CELL, hover.y * CELL, CELL, CELL); }
+    } else if (hover) { ctx.fillStyle = '#82996b13'; ctx.fillRect(hover.x * CELL, hover.y * CELL, CELL, CELL); }
     drawEndpoints();
     if (selected) {
       ctx.strokeStyle = '#728b58'; ctx.lineWidth = 2; const x = selected.x * CELL + 2, y = selected.y * CELL + 2, s = CELL - 4;
       for (const [px, py, dx, dy] of [[x, y, 1, 1], [x + s, y, -1, 1], [x, y + s, 1, -1], [x + s, y + s, -1, -1]]) { ctx.beginPath(); ctx.moveTo(px + dx * 10, py); ctx.lineTo(px, py); ctx.lineTo(px, py + dy * 10); ctx.stroke(); }
     }
     const entities = [...game.buildings.map(b => ({ y: b.y + .5, b })), ...game.enemies.map(e => ({ y: e.y, e }))].sort((a, b) => a.y - b.y);
-    for (const entity of entities) { if (entity.b) Art.tower(ctx, entity.b, CELL); else Art.enemy(ctx, entity.e, CELL, game.time); }
-    if (hover && selectedType && hoverCheck?.ok && !paused) Art.tower(ctx, { ...hover, type: selectedType, level: 1, flash: 0 }, CELL, true);
+    for (const entity of entities) { if (entity.b) Art.tower(ctx, entity.b, CELL, false, artTime, reducedMotion.matches); else Art.enemy(ctx, entity.e, CELL, game.time); }
+    if (hover && selectedType && hoverCheck?.ok && game.status !== 'over') Art.tower(ctx, { ...hover, type: selectedType, level: 1, flash: 0 }, CELL, true);
     drawEffects();
     if (keyboardCell && document.activeElement === canvas) { ctx.strokeStyle = '#aa8254'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.strokeRect(keyboardCell.x * CELL + 3, keyboardCell.y * CELL + 3, CELL - 6, CELL - 6); ctx.setLineDash([]); }
   }
   function processEvents() {
     for (const event of game.drainEvents()) {
       sound(event.type);
-      if (event.type === 'wave') {
+      if (event.type === 'wave' && !paused) {
         $('wave-banner-text').textContent = tr('waveNumber', { wave: pad(event.wave) });
         $('wave-banner').hidden = false;
         clearTimeout(bannerTimer); bannerTimer = setTimeout(() => { $('wave-banner').hidden = true; }, 1600);
@@ -458,6 +464,7 @@
   }
   function frame(now) {
     const dt = Math.min((now - lastFrame) / 1000, .12); lastFrame = now;
+    if (!paused && !dialogs.some(d => d.open) && !document.hidden && game.status !== 'over') artTime += dt * speed;
     if (!paused && !dialogs.some(d => d.open) && game.status === 'wave' && !document.hidden) {
       let remaining = dt * speed;
       while (remaining > 0.00001 && game.status === 'wave') { const step = Math.min(1 / 60, remaining); game.update(step); remaining -= step; }
