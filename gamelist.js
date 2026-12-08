@@ -4007,6 +4007,23 @@ window.GAME_LIST = [
       'pt-BR': { title: "Renasci como poeta sábio de Daqian", description: "Leve versos antigos a outra dinastia. Surpreenda o banquete, conheça duas companheiras e enfrente a prova da imperatriz incógnita." }
     }
   },
+  {
+    title: "小美勇闯女巫宫",
+    description: "戴上兔耳，走进月光宫殿。陪小美找回外婆与女巫的约定，解开24关故事与18个机关试炼。",
+    path: "./games/xiaomei-witch-palace/index.html",
+    category: "解谜",
+    color: "#e7dbe6",
+    cover: "./games/xiaomei-witch-palace/assets/cover.png",
+    locales: {
+      en: { title: "Xiaomei & the Witch Palace", description: "Bunny ears, a moonlit palace and a forgotten promise. Explore 24 story rooms and 18 puzzle trials with Xiaomei." },
+      ja: { title: "小美と魔女の宮殿", description: "うさ耳で月光の宮殿へ。24の物語の部屋と18の仕掛けを解き、おばあちゃんと魔女の約束を取り戻そう。" },
+      ko: { title: "샤오메이와 마녀의 궁전", description: "토끼 귀와 함께 달빛 궁전으로. 24개 이야기 방과 18개 퍼즐 도전에서 할머니와 마녀의 약속을 찾아요." },
+      fr: { title: "Xiaomei et le palais sorcier", description: "Oreilles de lapin, palais lunaire et promesse oubliée. Explorez 24 salles et 18 défis avec Xiaomei." },
+      de: { title: "Xiaomei im Hexenpalast", description: "Hasenohren, Mondlicht und ein vergessenes Versprechen. Erkunde 24 Geschichtenräume und 18 Rätselprüfungen." },
+      es: { title: "Xiaomei y el palacio de la bruja", description: "Orejas de conejo y una promesa olvidada. Explora 24 salas de historia y 18 retos en un palacio lunar." },
+      'pt-BR': { title: "Xiaomei e o Palácio da Bruxa", description: "Orelhas de coelho e uma promessa esquecida. Explore 24 salas de história e 18 desafios num palácio lunar." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

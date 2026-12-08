@@ -1,0 +1,2584 @@
+{
+  "checks": [
+    "Right-arrow movement animates before reduced-motion mode is enabled.",
+    "Partial puzzle survives reload; undo, two-stage hint and confirmed reset work.",
+    "All 24 rooms / 29 story mechanisms solved via touch; both endings selected.",
+    "All 18 trials completed with minimum moves and 54 stars through touch controls.",
+    "Nine viewport sizes and all eight languages on 320×568 and 568×320; all six puzzle families checked.",
+    "Storage disabled: collection and puzzle play still work with visible saving warning.",
+    "HTTP subdirectory, lobby search, gallery entry and language-preserving return link verified."
+  ],
+  "layouts": [
+    {
+      "label": "desktop initial",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "scene",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 0 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 1",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 1 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 2",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 2 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 3",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 3 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 4",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 4 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 5",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 5 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 5 phase 1",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 6",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 6 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 7",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 7 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 8",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 8 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 9",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 9 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 10",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 10 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 11",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 11 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 11 phase 1",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 12",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 12 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 13",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 13 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 14",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 14 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 15",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 15 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 16",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 16 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 17",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 17 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 17 phase 1",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 18",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 18 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 19",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 19 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 20",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 20 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 21",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 21 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 22",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 22 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "clue 23",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "clue",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 23 phase 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 23 phase 1",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "puzzle 23 phase 2",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "completed scene",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "map",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "map",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trials",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "trials",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 0",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 1",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 2",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 3",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 4",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "trial type 5",
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized scene",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 0",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 1",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 2",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 3",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 4",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "localized puzzle 5",
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "view": "puzzle",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    },
+    {
+      "label": "HTTP subdirectory",
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "view": "scene",
+      "pageOverflow": false,
+      "dialogOutside": false,
+      "outside": []
+    }
+  ],
+  "errors": []
+}

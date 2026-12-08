@@ -1,0 +1,37 @@
+{
+  "mode": "built-in image_gen",
+  "date": "2026-12-08",
+  "character": {
+    "name": "小美",
+    "age": 12,
+    "style": "现代中国写实手绘漫画",
+    "outfit": "兔耳发箍、浅粉公主短裙、白袜、运动鞋",
+    "file": "xiaomei-concept.png",
+    "prompt": "Use case: stylized-concept / identity-preserve. Refine the attached Xiaomei character design sheet according to the user's feedback: make her prettier, more stylish and unmistakably modern, while retaining a natural TWELVE-YEAR-OLD Chinese girl's face and proportions. Keep the white bunny ear headband and PRINCESS SHORT DRESS ending just ABOVE THE KNEES, white ankle socks, sneakers, small bunny crossbody purse. Upgrade the design to contemporary premium children's fashion: fresh pale blush pink dress with elegant airy two-layer tulle skirt, delicate tiny star embroidery, neat white Peter Pan collar, softly puffed short sleeves, a clean small satin waist bow; crisp cream-white sneakers with pink ribbon detail. Hair is glossy soft black, shoulder-length to upper-back-length, softly curled ends, elegant half-up hairstyle with small ribbon, wispy bangs framing her face, NO old-fashioned braided pigtails. Give her an expressive pretty youthful face, clear bright almond eyes, a small natural smile, soft natural cheeks; no makeup, no adult or glamorous styling. Modern, sweet, clever, lively, attractive character art. IMPORTANT change the overall sheet aesthetics: clean bright cool-white sketchbook paper and fresh luminous pastel watercolor, remove ALL aged brown sepia, antique borders, red blossom decoration, castles and archaic visual design. This should feel like a beautifully drawn modern Chinese graphic novel character design, realistic hand-painted ink and colored pencil, not anime, not chibi, not 3D or photo. Landscape sheet with three full-body views (front, side-three-quarter, back), two expressive face closeups, tiny accessory studies, a few understated blush/lilac brush swatches. Consistent face/outfit across all views, no overlap, feet fully visible, natural upright playful poses. Title '小美 · 兔耳冒险家'; subtitle '12岁 · 现代公主短裙'. Professionally composed and polished, charming, high quality, no watermark.",
+    "source": "C:/Users/86137/.codex/generated_images/01a255e2-600d-7ee2-af20-2ff094fa5937/exec-13586631-535a-43aa-b259-0cdb3c56f463.png"
+  },
+  "walking": {
+    "file": "xiaomei-walk.png",
+    "grid": [
+      4,
+      2
+    ],
+    "frames": 8,
+    "transparent": true,
+    "prompt": "Use case: identity-preserve. CORRECT THIS SPRITE ATLAS for actual game integration. Preserve the exact Xiaomei character, her pretty youthful Chinese twelve-year-old face, white bunny-ear headband, black half-up wavy hair, blush pink ABOVE-KNEE short princess dress with white collar and puff sleeves, white socks and sneakers, cream bunny purse, and Chinese hand-painted realistic comic rendering. TWO mandatory corrections: (1) completely REMOVE ALL the white/gray/pink cloudy halo, glow, paper backdrop, ground, cast shadows and all color outside the actual character silhouette. Only character pixels with clean tight anti-aliased edges, everything else truly alpha-transparent. NO haze or vignette. (2) compose on a SQUARE canvas with an EXACT 4 columns by 2 rows equal-cell grid. Each cell is a tall portrait cell. Make each character smaller to fit entirely inside its own cell: feet at 85 percent cell height, bunny ear tips at 12 percent, generous TRANSPARENT margins all four sides. ABSOLUTELY no cut-off shoes, ears or hair at any outer image edge or between rows. Eight sequential gentle WALKING (not running, no high knees) poses facing RIGHT. Identical scale and baseline in each cell. Row 1 poses: left contact, down, passing, up. Row 2: right contact, down, passing, up. Leg and arm swings alternate modestly. Head and torso steady. Exactly eight whole figures, each one isolated in its own exact cell. Do not add words, grid lines, labels, shadows, props not already worn, or decorative effects. Transparent game sprite export, clean cutout edges are essential.",
+    "source": "C:/Users/86137/.codex/generated_images/01a255e2-600d-7ee2-af20-2ff094fa5937/exec-ef0719d0-99e4-4d39-bb07-38de14987fdd.png"
+  },
+  "environments": {
+    "file": "palace-atlas.png",
+    "grid": [
+      2,
+      2
+    ],
+    "prompt": "Four Chinese hand-painted comic witch palace backgrounds in an exact 2x2 atlas.",
+    "source": "C:/Users/86137/.codex/generated_images/01a255e2-600d-7ee2-af20-2ff094fa5937/exec-e53b1946-4b66-4524-8d1c-519730d65711.png"
+  },
+  "cover": {
+    "file": "cover.png",
+    "method": "Captured from the running game scene by browser.test.cjs; no external assets."
+  }
+}
