@@ -1,0 +1,21 @@
+PASS all eight starts and goal poses are collision-free
+PASS a real straight drive, brake and hold earns three stars
+PASS reverse lesson can be completed using reverse and brake
+PASS every goal accepts correct parking, but not forward entry on reverse lessons
+PASS goal rejects partial overlap, wrong direction and a moving car
+PASS steering does not rotate a parked car; reverse steering changes yaw sign
+PASS collision stops penetration, does not repeat while stuck, and allows reversing out
+PASS five distinct collisions end a run
+PASS pause freezes pose and time; timeout ends the run
+PASS simulation is consistent across 30, 60 and 120 fps
+PASS eight languages cover every static and dynamic key
+11 checks passed.
+✔ D:\boopland\boopland\games\old-driver\engine.test.cjs (72.0828ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.973

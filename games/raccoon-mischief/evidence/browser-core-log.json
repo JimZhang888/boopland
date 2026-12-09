@@ -1,0 +1,1047 @@
+{
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "log": [
+    {
+      "event": "picked slipper",
+      "state": {
+        "version": 3,
+        "zone": 0,
+        "player": {
+          "x": 321.97119932300586,
+          "y": 344.6419850863546,
+          "angle": -2.114273921507939,
+          "held": "slipper",
+          "path": [],
+          "target": null,
+          "safe": 0
+        },
+        "items": [
+          {
+            "id": "slipper",
+            "zone": 0,
+            "x": 312.6631178043454,
+            "y": 329.2355053313304,
+            "owner": "otto",
+            "carrier": "player",
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 295,
+              "y": 300
+            }
+          },
+          {
+            "id": "fruitSign",
+            "zone": 0,
+            "x": 165,
+            "y": 220,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 165,
+              "y": 220
+            }
+          },
+          {
+            "id": "flowerSign",
+            "zone": 0,
+            "x": 665,
+            "y": 220,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 665,
+              "y": 220
+            }
+          },
+          {
+            "id": "apple",
+            "zone": 0,
+            "x": 255,
+            "y": 220,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 255,
+              "y": 220
+            }
+          },
+          {
+            "id": "bread",
+            "zone": 0,
+            "x": 180,
+            "y": 280,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 180,
+              "y": 280
+            }
+          },
+          {
+            "id": "cabbage",
+            "zone": 0,
+            "x": 320,
+            "y": 390,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 320,
+              "y": 390
+            }
+          },
+          {
+            "id": "bell",
+            "zone": 0,
+            "x": 350,
+            "y": 430,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 350,
+              "y": 430
+            }
+          },
+          {
+            "id": "flower",
+            "zone": 0,
+            "x": 735,
+            "y": 220,
+            "owner": "mina",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 735,
+              "y": 220
+            }
+          },
+          {
+            "id": "hat",
+            "zone": 1,
+            "x": 280,
+            "y": 290,
+            "owner": "fern",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 280,
+              "y": 290
+            }
+          },
+          {
+            "id": "can",
+            "zone": 1,
+            "x": 220,
+            "y": 320,
+            "owner": "fern",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 220,
+              "y": 320
+            }
+          },
+          {
+            "id": "teapot",
+            "zone": 1,
+            "x": 725,
+            "y": 300,
+            "owner": "ivo",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 725,
+              "y": 300
+            }
+          },
+          {
+            "id": "crate",
+            "zone": 1,
+            "x": 500,
+            "y": 500,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 500,
+              "y": 500
+            }
+          },
+          {
+            "id": "umbrella",
+            "zone": 1,
+            "x": 660,
+            "y": 320,
+            "owner": "ivo",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 660,
+              "y": 320
+            }
+          },
+          {
+            "id": "gardenSlipper",
+            "zone": 1,
+            "x": 305,
+            "y": 335,
+            "owner": "fern",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 305,
+              "y": 335
+            }
+          },
+          {
+            "id": "sock",
+            "zone": 2,
+            "x": 320,
+            "y": 250,
+            "owner": "lulu",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 320,
+              "y": 250
+            }
+          },
+          {
+            "id": "soap",
+            "zone": 2,
+            "x": 230,
+            "y": 300,
+            "owner": "lulu",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 230,
+              "y": 300
+            }
+          },
+          {
+            "id": "ribbon",
+            "zone": 2,
+            "x": 670,
+            "y": 250,
+            "owner": "lulu",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 670,
+              "y": 250
+            }
+          },
+          {
+            "id": "parcel",
+            "zone": 2,
+            "x": 660,
+            "y": 420,
+            "owner": "pip",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 660,
+              "y": 420
+            }
+          },
+          {
+            "id": "mailSign",
+            "zone": 2,
+            "x": 720,
+            "y": 445,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 720,
+              "y": 445
+            }
+          },
+          {
+            "id": "washSign",
+            "zone": 2,
+            "x": 160,
+            "y": 245,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 160,
+              "y": 245
+            }
+          }
+        ],
+        "npcs": [
+          {
+            "id": "otto",
+            "x": 220,
+            "y": 280,
+            "home": {
+              "x": 220,
+              "y": 280
+            },
+            "color": "#c49372",
+            "look": 2.5,
+            "zone": 0,
+            "mode": "idle",
+            "timer": 3.7832999999999997,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "mina",
+            "x": 680,
+            "y": 300,
+            "home": {
+              "x": 680,
+              "y": 300
+            },
+            "color": "#97ae98",
+            "look": 2.8,
+            "zone": 0,
+            "mode": "idle",
+            "timer": 3.7832999999999997,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "fern",
+            "x": 260,
+            "y": 280,
+            "home": {
+              "x": 260,
+              "y": 280
+            },
+            "color": "#91a174",
+            "look": 0.9,
+            "zone": 1,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "ivo",
+            "x": 690,
+            "y": 305,
+            "home": {
+              "x": 690,
+              "y": 305
+            },
+            "color": "#b99b9c",
+            "look": 2.3,
+            "zone": 1,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "lulu",
+            "x": 260,
+            "y": 300,
+            "home": {
+              "x": 260,
+              "y": 300
+            },
+            "color": "#93a6b4",
+            "look": 1.5,
+            "zone": 2,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "pip",
+            "x": 680,
+            "y": 360,
+            "home": {
+              "x": 680,
+              "y": 360
+            },
+            "color": "#c0ac75",
+            "look": 2.5,
+            "zone": 2,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          }
+        ],
+        "done": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "hints": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "flags": {
+          "sprinkler": false
+        },
+        "time": 1.722199999976157,
+        "catches": 0,
+        "started": true,
+        "finished": false
+      }
+    },
+    {
+      "event": "hidden task complete",
+      "state": {
+        "version": 3,
+        "zone": 0,
+        "player": {
+          "x": 739.9902108364404,
+          "y": 409.9986362702079,
+          "angle": 0.13800596938297327,
+          "held": null,
+          "path": [],
+          "target": null,
+          "safe": 0
+        },
+        "items": [
+          {
+            "id": "slipper",
+            "zone": 0,
+            "x": 724,
+            "y": 414,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": true,
+            "spot": "basket",
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 295,
+              "y": 300
+            }
+          },
+          {
+            "id": "fruitSign",
+            "zone": 0,
+            "x": 165,
+            "y": 220,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 165,
+              "y": 220
+            }
+          },
+          {
+            "id": "flowerSign",
+            "zone": 0,
+            "x": 665,
+            "y": 220,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 665,
+              "y": 220
+            }
+          },
+          {
+            "id": "apple",
+            "zone": 0,
+            "x": 255,
+            "y": 220,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 255,
+              "y": 220
+            }
+          },
+          {
+            "id": "bread",
+            "zone": 0,
+            "x": 180,
+            "y": 280,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 180,
+              "y": 280
+            }
+          },
+          {
+            "id": "cabbage",
+            "zone": 0,
+            "x": 320,
+            "y": 390,
+            "owner": "otto",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 320,
+              "y": 390
+            }
+          },
+          {
+            "id": "bell",
+            "zone": 0,
+            "x": 350,
+            "y": 430,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 350,
+              "y": 430
+            }
+          },
+          {
+            "id": "flower",
+            "zone": 0,
+            "x": 735,
+            "y": 220,
+            "owner": "mina",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 0,
+              "x": 735,
+              "y": 220
+            }
+          },
+          {
+            "id": "hat",
+            "zone": 1,
+            "x": 280,
+            "y": 290,
+            "owner": "fern",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 280,
+              "y": 290
+            }
+          },
+          {
+            "id": "can",
+            "zone": 1,
+            "x": 220,
+            "y": 320,
+            "owner": "fern",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 220,
+              "y": 320
+            }
+          },
+          {
+            "id": "teapot",
+            "zone": 1,
+            "x": 725,
+            "y": 300,
+            "owner": "ivo",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 725,
+              "y": 300
+            }
+          },
+          {
+            "id": "crate",
+            "zone": 1,
+            "x": 500,
+            "y": 500,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 500,
+              "y": 500
+            }
+          },
+          {
+            "id": "umbrella",
+            "zone": 1,
+            "x": 660,
+            "y": 320,
+            "owner": "ivo",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 660,
+              "y": 320
+            }
+          },
+          {
+            "id": "gardenSlipper",
+            "zone": 1,
+            "x": 305,
+            "y": 335,
+            "owner": "fern",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 1,
+              "x": 305,
+              "y": 335
+            }
+          },
+          {
+            "id": "sock",
+            "zone": 2,
+            "x": 320,
+            "y": 250,
+            "owner": "lulu",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 320,
+              "y": 250
+            }
+          },
+          {
+            "id": "soap",
+            "zone": 2,
+            "x": 230,
+            "y": 300,
+            "owner": "lulu",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 230,
+              "y": 300
+            }
+          },
+          {
+            "id": "ribbon",
+            "zone": 2,
+            "x": 670,
+            "y": 250,
+            "owner": "lulu",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 670,
+              "y": 250
+            }
+          },
+          {
+            "id": "parcel",
+            "zone": 2,
+            "x": 660,
+            "y": 420,
+            "owner": "pip",
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 660,
+              "y": 420
+            }
+          },
+          {
+            "id": "mailSign",
+            "zone": 2,
+            "x": 720,
+            "y": 445,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 720,
+              "y": 445
+            }
+          },
+          {
+            "id": "washSign",
+            "zone": 2,
+            "x": 160,
+            "y": 245,
+            "owner": null,
+            "carrier": null,
+            "hidden": false,
+            "spot": null,
+            "wet": false,
+            "home": {
+              "zone": 2,
+              "x": 160,
+              "y": 245
+            }
+          }
+        ],
+        "npcs": [
+          {
+            "id": "otto",
+            "x": 220,
+            "y": 280,
+            "home": {
+              "x": 220,
+              "y": 280
+            },
+            "color": "#c49372",
+            "look": 3.6,
+            "zone": 0,
+            "mode": "idle",
+            "timer": 3.320500000000002,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "mina",
+            "x": 737.6906679558994,
+            "y": 405.7821719941606,
+            "home": {
+              "x": 680,
+              "y": 300
+            },
+            "color": "#97ae98",
+            "look": 1.071512982881346,
+            "zone": 0,
+            "mode": "investigate",
+            "timer": 3.770499999999988,
+            "held": null,
+            "path": [
+              {
+                "x": 739.9902108364404,
+                "y": 409.9986362702079
+              }
+            ],
+            "target": {
+              "x": 739.9902108364404,
+              "y": 409.9986362702079
+            },
+            "notice": 0,
+            "bubble": "listen",
+            "bubbleTime": 1.2705000000000015,
+            "interests": 0,
+            "angle": 1.071512982881346
+          },
+          {
+            "id": "fern",
+            "x": 260,
+            "y": 280,
+            "home": {
+              "x": 260,
+              "y": 280
+            },
+            "color": "#91a174",
+            "look": 0.9,
+            "zone": 1,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "ivo",
+            "x": 690,
+            "y": 305,
+            "home": {
+              "x": 690,
+              "y": 305
+            },
+            "color": "#b99b9c",
+            "look": 2.3,
+            "zone": 1,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "lulu",
+            "x": 260,
+            "y": 300,
+            "home": {
+              "x": 260,
+              "y": 300
+            },
+            "color": "#93a6b4",
+            "look": 1.5,
+            "zone": 2,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          },
+          {
+            "id": "pip",
+            "x": 680,
+            "y": 360,
+            "home": {
+              "x": 680,
+              "y": 360
+            },
+            "color": "#c0ac75",
+            "look": 2.5,
+            "zone": 2,
+            "mode": "idle",
+            "timer": 1.5,
+            "held": null,
+            "path": [],
+            "target": null,
+            "notice": 0,
+            "bubble": null,
+            "bubbleTime": 0,
+            "interests": 0
+          }
+        ],
+        "done": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "hints": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "flags": {
+          "sprinkler": false
+        },
+        "time": 6.201499999976179,
+        "catches": 0,
+        "started": true,
+        "finished": false
+      }
+    }
+  ],
+  "errors": []
+}

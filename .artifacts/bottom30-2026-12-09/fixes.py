@@ -1,0 +1,13 @@
+exec((__import__('pathlib').Path(__file__).parent/'edit.py').read_text(encoding='utf-8').split('# Variable,')[0])
+patch('games/peg-solitaire/game.js',"pad(index+1)+' / 05'","pad(index+1)+' / '+pad(boards.length)")
+patch('games/tangram-landscapes/game.js',"e.preventDefault();const [x,y]=pos(p),[dx,dy]=nudges[e.key]", "e.preventDefault();if(!e.repeat)remember();const [x,y]=pos(p),[dx,dy]=nudges[e.key]")
+patch('games/pencil-fences/game.js',"else {assist.title=GameQuality.t('noHint');assist.textContent=GameQuality.t('noHint');setTimeout(()=>{assist.textContent=GameQuality.t('hint');},1800);}", "else {assist.title=GameQuality.t('noHint');$('status-text').textContent=GameQuality.t('noHint');}")
+patch('games/last-ferry/ferry.js','  function remember() {\n    const score', '  function remember() {\n    if(state.assisted)return;\n    const score')
+patch('games/last-ferry/ferry.js',"text('message', status());", "text('message', status()+(state.assisted?' · '+GameQuality.t('assisted'):''));\n    byId('quality-hint').disabled=!!moving||complete();")
+patch('games/clockmakers-bench/bench.js','  function install(part) {','  function install(part) {\n    document.querySelectorAll(\'.quality-hint\').forEach(node=>node.classList.remove(\'quality-hint\'));')
+write('games/hillside-inn/style.css',read('games/hillside-inn/style.css')+'''\n@media(max-width:600px){header{grid-template-columns:minmax(0,1fr) auto}header h1{display:none}#quality-forecast{max-width:100px;white-space:normal;font-size:12px;line-height:1.2;padding:4px 7px}.tools{gap:3px}}\n''')
+write('games/memory-album/style.css',read('games/memory-album/style.css')+'''\n@media(max-height:535px) and (min-aspect-ratio:7/6){.desk{grid-template-rows:44px minmax(0,1fr)}.nav-link{min-height:44px}.nav{min-height:44px}.quality-button{padding:4px 8px;font-size:12px}}\n''')
+patch('games/paper-flight/game.js','Math.ceil(p.shield), soundEnabled','Math.ceil(p.shield), Math.floor(flight.combo/5), flight.comboTime>0, soundEnabled')
+patch('games/paper-flight/game.js',"$('wave').textContent = t('wave', { value: flight.wave });", "$('wave').textContent = t('wave', { value: flight.wave })+(flight.comboTime>0&&flight.combo>=5?' ×'+Math.min(3,1+Math.floor(flight.combo/5)):'');")
+# Keep imports only where used; the ghost renderer has no additional UI dependency.
+p='games/slalom-sketch/index.html';patch(p,'<script defer src="./quality.js"></script>\n','') if '<script defer src="./quality.js"></script>\n' in read(p) else patch(p,'<script src="./quality.js"></script>\n','')

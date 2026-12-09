@@ -201,6 +201,7 @@
     if(returnFocus) $('drawing').querySelector('[data-axis="'+i+'"]')?.focus({preventScroll:true});
   }
   function install(part) {
+    document.querySelectorAll('.quality-hint').forEach(node=>node.classList.remove('quality-hint'));
     stopFrame(); mode='ready'; turns=0;
     job().parts[selected]=part.slice(); analysis=meshes();
     renderParts(); drawBench(); renderStatus();
@@ -254,7 +255,14 @@
   function openDialog(which) {
     pause(); dialogMode=which;fillDialog();$('sheet').showModal();
   }
-  $('drawing').addEventListener('click',e=>{const g=e.target.closest('[data-axis]');if(g)selectShaft(+g.dataset.axis);});
+  GameQuality.button('quality-hint','hint',()=>{
+    pause();const clue=ClockBench.hint(order(),job().parts);if(!clue)return;
+    selectShaft(clue.index);
+    const choice=activeNode().choices.findIndex(p=>same(p,clue.part));
+    const node=choice<0?$('remove'):$('parts').querySelector('[data-part="'+choice+'"]');
+    node?.classList.add('quality-hint');node?.focus({preventScroll:true});
+  },$('help'));
+  $('drawing').addEventListener('click' ,e=>{const g=e.target.closest('[data-axis]');if(g)selectShaft(+g.dataset.axis);});
   $('drawing').addEventListener('keydown',e=>{
     const g=e.target.closest('[data-axis]');
     if(g && (e.key==='Enter'||e.key===' ')){e.preventDefault();selectShaft(+g.dataset.axis,true);}

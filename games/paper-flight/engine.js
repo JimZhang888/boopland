@@ -9,7 +9,7 @@
       this.reset(); this.mode = 'ready';
     }
     reset() {
-      this.mode = 'playing'; this.score = 0; this.kills = 0; this.time = 0; this.wave = 1; this.erasers = 2;
+      this.mode = 'playing'; this.combo = 0; this.comboTime = 0; this.score = 0; this.kills = 0; this.time = 0; this.wave = 1; this.erasers = 2;
       this.player = { x: this.width / 2, y: this.height - 75, r: 11, lives: 3, invincible: 1.8, power: 0, shield: 0 };
       this.enemies = []; this.bullets = []; this.hostile = []; this.pickups = []; this.events = [];
       this.spawnClock = .7; this.fireClock = .12; this.spawnCount = 0;
@@ -37,8 +37,11 @@
     }
     destroy(enemy, drops = true) {
       if (enemy.dead) return;
-      enemy.dead = true; this.score += enemy.value; this.kills++;
-      this.events.push({ type: 'destroy', x: enemy.x, y: enemy.y, heavy: enemy.type === 'heavy', value: enemy.value });
+      enemy.dead = true;
+      if (drops) { this.combo = this.comboTime > 0 ? this.combo + 1 : 1; this.comboTime = 2.6; }
+      const value = enemy.value * (drops ? Math.min(3, 1 + Math.floor(this.combo / 5)) : 1);
+      this.score += value; this.kills++;
+      this.events.push({ type: 'destroy', x: enemy.x, y: enemy.y, heavy: enemy.type === 'heavy', value });
       if (drops && this.kills % 6 === 0) {
         const types = ['power', 'shield', 'heart'];
         this.pickups.push({ x: enemy.x, y: enemy.y, r: 17, type: types[(this.kills / 6 - 1) % 3], age: 0 });
@@ -48,7 +51,7 @@
       const p = this.player;
       if (p.invincible > 0 || this.mode !== 'playing') return;
       if (p.shield > 0) { p.shield = 0; p.invincible = 1; this.events.push({ type: 'shield', x: p.x, y: p.y }); return; }
-      p.lives--; p.invincible = 2; this.events.push({ type: 'hit', x: p.x, y: p.y });
+      this.combo = 0; this.comboTime = 0; p.lives--; p.invincible = 2; this.events.push({ type: 'hit', x: p.x, y: p.y });
       if (p.lives <= 0) { this.mode = 'over'; this.events.push({ type: 'over' }); }
     }
     erase() {
@@ -68,7 +71,7 @@
       }
     }
     step(dt, input) {
-      this.time += dt;
+      this.time += dt; this.comboTime = Math.max(0, this.comboTime - dt);
       const wave = 1 + Math.floor(this.time / 18);
       if (wave !== this.wave) { this.wave = wave; this.events.push({ type: 'wave', wave }); }
       const p = this.player;
@@ -112,6 +115,12 @@
       for (const bullet of this.hostile) if (!bullet.dead && overlaps(p, bullet)) { bullet.dead = true; this.hit(); }
       for (const item of this.pickups) {
         item.age += dt; item.y += 68 * dt;
+        const distance = Math.hypot(p.x - item.x, p.y - item.y);
+        if (distance > 1 && distance < 95) {
+          const reach = Math.min(distance, 145 * dt);
+          item.x += (p.x - item.x) / distance * reach;
+          item.y += (p.y - item.y) / distance * reach;
+        }
         if (this.mode === 'playing' && overlaps({ ...p, r: 22 }, item)) {
           item.dead = true;
           if (item.type === 'power') p.power = 10;

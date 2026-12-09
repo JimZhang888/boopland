@@ -1,0 +1,17 @@
+{
+  "title": "纸丘炮战",
+  "description": "带领纸偶小队读风瞄准、挖开山丘，用五种各有取舍的装备完成十二场回合炮战。",
+  "path": "./games/paper-hill-artillery/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/paper-hill-artillery/cover.svg",
+  "locales": {
+    "en": { "title": "Paper Hill Artillery", "description": "Lead paper scouts through twelve turn-based battles. Read the wind, reshape the hills and choose between five distinct tools." },
+    "ja": { "title": "紙の丘の砲撃戦", "description": "紙の小隊と12のターン制対戦へ。風を読み、丘を掘り、5種類の装備を使い分けよう。" },
+    "ko": { "title": "종이 언덕 포격전", "description": "종이 대원들과 열두 번의 턴제 전투에 나서세요. 바람을 읽고 언덕을 바꾸며 다섯 장비를 활용하세요." },
+    "fr": { "title": "Bataille des collines de papier", "description": "Menez vos éclaireurs dans douze batailles au tour par tour. Lisez le vent, creusez les collines et choisissez parmi cinq outils." },
+    "de": { "title": "Papiertal-Artillerie", "description": "Führe Papierspäher durch zwölf Rundenkämpfe. Lies den Wind, verändere die Hügel und nutze fünf unterschiedliche Werkzeuge." },
+    "es": { "title": "Artillería de papel", "description": "Guía a tus exploradores por doce batallas por turnos. Lee el viento, transforma las colinas y elige entre cinco herramientas." },
+    "pt-BR": { "title": "Artilharia de papel", "description": "Lidere batedores em doze batalhas por turnos. Leia o vento, transforme as colinas e escolha entre cinco ferramentas." }
+  }
+}

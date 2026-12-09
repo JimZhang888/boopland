@@ -1,0 +1,31 @@
+✔ card definitions use strict own string keys and cannot be changed through the public registry (0.7476ms)
+✔ inherited and nested-array card IDs are rejected in deck, rewards and shop even with a matching checksum (177.3098ms)
+✔ invalid card IDs fail before playing, with no exception, energy charge or other mutation (4.2094ms)
+✔ invalid reward and shop definitions are rejected before consuming choices, gold or inventory (163.7238ms)
+✔ all saved enum fields and nested record shapes reject coercion and inherited names (158.9014ms)
+✔ a pre-fix version-one save resumes and produces the original next-action checksum (1.4059ms)
+✔ content includes 36 original cards, 12 relics, and three branching seven-stop acts plus bosses (0.2691ms)
+✔ legal cards spend exact energy; illegal energy, target, card and phase leave state untouched (0.4153ms)
+✔ deck conservation through hand cap, draw, discard, reshuffle and exhaustion (0.2163ms)
+✔ all 36 cards and their upgrades execute their real effects without losing cards (1.5063ms)
+✔ ordered status resolution: poison kills before enemy acts, bypasses guard, then victory (0.1177ms)
+✔ regeneration resolves before player poison; block expires unless warded (0.1083ms)
+✔ weak, vulnerability, strength and per-hit rounding are applied consistently (0.0672ms)
+✔ hand previews use actual strength, dexterity, weakness, vulnerable targets and first-hit relic (0.1605ms)
+✔ displayed enemy attack matches actual health loss, including expiring vulnerability (0.3104ms)
+✔ save wrapper rejects truncated, changed, duplicate, missing and contradictory data (1.232ms)
+✔ camp upgrades and rests, shop buys and removal, event choices are phase guarded (0.2018ms)
+✔ loss is real, post-loss moves are rejected, and restart recreates the seed without old progress (0.2606ms)
+✔ all twelve relics apply their advertised timing and amounts (0.3534ms)
+✔ disconnected route choices cannot teleport, and simultaneous self-damage takes priority over victory (1.7978ms)
+✔ independent legal-action solver completes every boss and all 24 stops on twelve seeds (1422.5829ms)
+✔ mid-battle resume replays every remaining action identically, including RNG rewards and shuffles (105.5272ms)
+✔ all eight locale dictionaries cover every UI key, card, relic and effect without fallback (12.2163ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2060.0914

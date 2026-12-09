@@ -69,3 +69,7 @@ footer{padding:clamp(10px,2vh,20px) clamp(12px,3vw,44px);gap:clamp(14px,4vw,64px
   .launch h2{font-size:clamp(24px,4.6vw,30px)}
   .launch .primary{gap:7px}
 }
+
+.shell{grid-template-columns:minmax(0,1fr)}
+.identity>div{min-width:0}.identity h1{overflow-wrap:anywhere}header{gap:8px}header nav,.logo{flex:none}
+@media(max-width:370px){h1{font-size:20px}.hold{gap:4px}.hold kbd{display:none}.route li{min-width:0;overflow-wrap:anywhere}}

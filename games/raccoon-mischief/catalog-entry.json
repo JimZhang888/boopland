@@ -1,0 +1,17 @@
+{
+  "title": "捣蛋浣熊",
+  "description": "在早市、花园和洗衣巷搬动小物件，逗逗会寻找、追赶和归位的邻居，写满18件恶作剧手记。",
+  "path": "./games/raccoon-mischief/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "cover": "./games/raccoon-mischief/cover.svg",
+  "locales": {
+    "en": { "title": "Raccoon Mischief", "description": "Move little objects around a market, garden and laundry lane. Tease neighbours who search, chase and tidy up, and fill a notebook with 18 pranks." },
+    "ja": { "title": "いたずらアライグマ", "description": "朝市、庭、洗濯小路で物を動かそう。探したり追いかけたり片づけたりする住民と、18のいたずらを楽しもう。" },
+    "ko": { "title": "장난꾸러기 라쿤", "description": "시장, 정원, 빨래 골목에서 물건을 옮겨 보세요. 찾고 쫓고 정리하는 이웃들과 18가지 장난 수첩을 채워요." },
+    "fr": { "title": "Raton fripon", "description": "Déplacez des objets au marché, au jardin et dans la ruelle du linge. Taquinez des voisins qui cherchent, poursuivent et rangent, avec 18 farces à découvrir." },
+    "de": { "title": "Frecher Waschbär", "description": "Verrücke Dinge auf dem Markt, im Garten und in der Wäschegasse. Necke suchende, verfolgende und aufräumende Nachbarn mit 18 kleinen Streichen." },
+    "es": { "title": "Mapache travieso", "description": "Mueve objetos por el mercado, el jardín y la calle de la colada. Bromea con vecinos que buscan, persiguen y ordenan en 18 travesuras." },
+    "pt-BR": { "title": "Guaxinim travesso", "description": "Mova objetos pela feira, pelo jardim e pelo beco da lavanderia. Apronte com vizinhos que procuram, perseguem e arrumam em 18 travessuras." }
+  }
+}

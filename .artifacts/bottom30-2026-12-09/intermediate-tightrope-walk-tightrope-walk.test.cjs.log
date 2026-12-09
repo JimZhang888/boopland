@@ -1,0 +1,12 @@
+✔ tightrope 1: feedback controls cross the route and final state freezes (5.2214ms)
+✔ tightrope 2: feedback controls cross the route and final state freezes (5.213ms)
+✔ tightrope 3: feedback controls cross the route and final state freezes (5.9524ms)
+✔ tightrope sustained extreme lean falls and safe first span has no gust (0.7201ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76.3381

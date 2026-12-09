@@ -16,11 +16,17 @@
     if(Number.isFinite(best)){memory.set(c.id,best);return best;}
     return null;
   }
+  function ghost(c){
+    try{const data=JSON.parse(localStorage.getItem(storageKey(c)+'-trail'));
+      if(Array.isArray(data)&&data.length<=1500&&data.every(p=>[p.x,p.y,p.angle,p.time].every(Number.isFinite)))return data;
+    }catch{}return [];
+  }
   function record() {
     const result=Math.round((run.elapsed+run.penalty)*100), previous=getBest(run.course);
     newBest=previous===null||result<previous;
     if(!newBest)return;
     memory.set(run.course.id,result);
+    try{localStorage.setItem(storageKey(run.course)+'-trail',JSON.stringify(run.trail));}catch{}
     try{localStorage.setItem(storageKey(run.course),String(result));}catch{}
   }
   function format(cs) {
@@ -88,7 +94,7 @@
   function stopClock(){
     cancelAnimationFrame(frame);frame=0;last=null;clearInputs();
   }
-  function reset(c){stopClock();carry=0;mode='ready';newBest=false;run=createRun(c);}
+  function reset(c){stopClock();carry=0;mode='ready';newBest=false;run=createRun(c);run.ghost=ghost(c);}
   function start(){reset(run.course);play();}
   function play(){
     mode='running';last=null;clearInputs();sync();

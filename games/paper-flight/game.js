@@ -131,10 +131,10 @@
   }
   function updateHUD(force = false) {
     const p = flight.player;
-    const snapshot = [flight.score, best, flight.wave, p.lives, flight.erasers, flight.mode, Math.ceil(p.power), Math.ceil(p.shield), soundEnabled, i18n.language].join('|');
+    const snapshot = [flight.score, best, flight.wave, p.lives, flight.erasers, flight.mode, Math.ceil(p.power), Math.ceil(p.shield), Math.floor(flight.combo/5), flight.comboTime>0, soundEnabled, i18n.language].join('|');
     if (!force && snapshot === previousHUD) return; previousHUD = snapshot;
     $('score').textContent = String(flight.score).padStart(5, '0'); $('best').textContent = String(Math.max(best, flight.score)).padStart(5, '0');
-    $('wave').textContent = t('wave', { value: flight.wave }); $('lives').textContent = '♡ '.repeat(p.lives).trim() + (p.lives < 3 ? ' ·'.repeat(3 - p.lives) : '');
+    $('wave').textContent = t('wave', { value: flight.wave })+(flight.comboTime>0&&flight.combo>=5?' ×'+Math.min(3,1+Math.floor(flight.combo/5)):''); $('lives').textContent = '♡ '.repeat(p.lives).trim() + (p.lives < 3 ? ' ·'.repeat(3 - p.lives) : '');
     $('lives').setAttribute('aria-label', t('lives', { value: p.lives }));
     $('erasers').textContent = flight.erasers; $('erase').disabled = flight.mode !== 'playing' || !flight.erasers;
     $('erase').setAttribute('aria-label', t('eraseLabel', { value: flight.erasers }));

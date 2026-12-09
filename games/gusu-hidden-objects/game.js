@@ -25,6 +25,20 @@
   function currentSpot(id){
     return routes[id].find(step=>!state[step.action]) || routes[id][routes[id].length-1];
   }
+  function saveProgress(){
+    try{localStorage.setItem('boopland-gusu-progress-v2',JSON.stringify({...state,found:[...state.found],selected,camera:{x:camera.x,y:camera.y,zoom:camera.zoom}}));}catch{}
+  }
+  function restoreProgress(){
+    try{
+      const saved=JSON.parse(localStorage.getItem('boopland-gusu-progress-v2'));if(!saved||!Array.isArray(saved.found))return;
+      const opened=Object.values(routes).flat().map(s=>s.action);
+      for(const key of opened)if(saved[key]===true)state[key]=true;
+      state.found=new Set(saved.found.filter(id=>ids.includes(id)));
+      selected=ids.includes(saved.selected)?saved.selected:ids[0];
+      for(const key of ['x','y','zoom'])if(Number.isFinite(saved.camera?.[key]))camera[key]=saved.camera[key];
+      camera.zoom=clamp(camera.zoom,.72,2.2);paint();refresh();frame();
+    }catch{}
+  }
   function paint(){
     const layers=drawing.dynamic(state);
     if(layers.vessel!==lastVessel){
@@ -97,6 +111,7 @@
       paint();notice('collected',{name:id});
       if(state.found.has(selected))selected=ids.find(key=>!state.found.has(key))||id;
       refresh();
+      saveProgress();
       if(state.found.size===8)openSheet('won');
       return;
     }
@@ -107,7 +122,7 @@
       clearTimeout(sailTimer);
       sailTimer=setTimeout(()=>{state.sailing=false;sailLock=false},680);
     }
-    paint();notice('opened');
+    paint();saveProgress();notice('opened');
   }
   function hit(x,y){
     let best=null,distance=Infinity;
@@ -218,14 +233,15 @@
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSheet()}});
   $('help').onclick=()=>openSheet('help');$('browse').onclick=()=>openSheet('list');
   $('hint').onclick=()=>openSheet(state.found.size===8?'restart':'nudge');$('dismiss').onclick=closeSheet;
-  function reset(){
+  function reset(persist=true){
     state={found:new Set()};selected=ids[0];sailLock=false;
     clearTimeout(toastTimer);clearTimeout(sailTimer);toastMessage='';$('toast').hidden=true;
     camera.x=662;camera.y=377;camera.zoom=1;
-    paint();refresh();frame();
+    paint();refresh();frame();if(persist)saveProgress();
   }
   new ResizeObserver(frame).observe(viewport);
   window.addEventListener('boopland:languagechange',refresh);
-  reset();
+  reset(false);restoreProgress();
+  window.addEventListener('pagehide',saveProgress);
 })();
 

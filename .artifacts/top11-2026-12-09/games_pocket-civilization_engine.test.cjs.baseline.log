@@ -1,0 +1,45 @@
+✔ seed generation is deterministic, diverse, and independent of global randomness (6.5316ms)
+✔ 600 seeded islands: all land and ruins connected, reflected resources and equal starts (175.8585ms)
+✔ commands are immutable and foreign/invalid commands cannot change the original (2.0423ms)
+✔ research prerequisites, exact payment, switching, and surplus science (3.0291ms)
+✔ first-turn resource arithmetic and automatic growth match independent totals (3.4481ms)
+✔ starvation removes one person, food never becomes negative, population capped at eight (2.1577ms)
+✔ worked tiles are disjoint between cities; improvements only yield when worked (0.8048ms)
+✔ worker spending, technology, terrain, ownership and one-improvement restriction (0.8346ms)
+✔ production switching preserves separate progress without transferring investment (2.5588ms)
+✔ settler production requires two people and spends exactly one on completion (1.2364ms)
+✔ gold rush pays three per remaining production and cannot complete twice in a turn (1.3785ms)
+✔ blocked spawning retains capped production, never stacks units or charges a failed rush (1.5991ms)
+✔ unit and city limits cannot be bypassed through production or founding (0.8053ms)
+✔ movement spends terrain cost, respects obstacles and cannot stack or teleport (0.9063ms)
+✔ ruins visited along a multi-step path grant one reward and reveal intermediate land (0.6113ms)
+✔ melee forest and fortification defense, retaliation and fatal blows are deterministic (0.5364ms)
+✔ archers fire at range two without retaliation and cannot capture cities (0.515ms)
+✔ bronze upgrades combat while walls absorb siege damage and raise city defense (0.4168ms)
+✔ garrisons absorb attacks before the city; only melee capture ends conquest (0.4725ms)
+✔ capturing a seventh city is legal and remains fully saveable beyond the settlement limit (0.7361ms)
+✔ rest heals and stays defensive across turns for both sides until the unit moves (1.1455ms)
+✔ founding respects distance, spends the settler and reveals the new city territory (0.6085ms)
+✔ science victory requires the completed project and freezes future actions (0.6173ms)
+✔ AI science completion is a player defeat, not a player success (0.9639ms)
+✔ expansion needs five cities, sixteen people and three uninterrupted round ends (4.0722ms)
+✔ simultaneous expansion victories end as a saved shared result (1.4835ms)
+✔ the 80th turn is playable and unresolved games end exactly at its close (1.6906ms)
+✔ save round trip includes progress, fog, unit actions, history and deterministic continuation (10.6982ms)
+✔ malformed, excessive, duplicate, impossible and prototype-like saves are rejected (5.484ms)
+✔ replay resets all progress while retaining the exact seeded starting island (5.0469ms)
+✔ AI actions terminate, exhaust available units and never invent resources (0.9222ms)
+✔ AI settlement planning does not read unexplored coastline information (22.2334ms)
+✔ 24 seeded randomized legal games preserve invariants through a real ending (723.8869ms)
+✔ 30 full deterministic AI matches reach science and expansion wins for both sides (673.053ms)
+✔ all eight localizations contain the same 199 keys and interpolation variables (1.6737ms)
+✔ static entry references local existing scripts/styles and only this game assets (10.9256ms)
+✔ catalog handoff has the requested category, path, cover and seven complete locales (1.0514ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1678.7612

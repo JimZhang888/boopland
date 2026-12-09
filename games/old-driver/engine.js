@@ -70,6 +70,19 @@
       direction: !target.reverse || car.lastDirection === -1,
       accuracy: Math.round(clamp(100 - Math.hypot(car.x - target.x, car.y - target.y) * 1.2 - angle * 90, 0, 100)) };
   }
+  function trajectory(car, level, direction = car.lastDirection || 1) {
+    const ghost = {...car}, points = [{x:car.x,y:car.y,blocked:false}];
+    for (let i=0;i<28;i++) {
+      const step=direction*4, turn=step/40*Math.tan(car.steer);
+      ghost.x+=Math.cos(ghost.angle+turn/2)*step;
+      ghost.y+=Math.sin(ghost.angle+turn/2)*step;
+      ghost.angle=angleDiff(ghost.angle+turn,0);
+      const blocked=collision(ghost,level);
+      points.push({x:ghost.x,y:ghost.y,blocked});
+      if(blocked)break;
+    }
+    return points;
+  }
   class Game {
     constructor(index = 0) { this.reset(index); }
     reset(index = this.index || 0) {
@@ -121,7 +134,7 @@
       } else if (this.elapsed >= this.level.limit) this.status = 'failed';
     }
   }
-  const api = { W, H, LENGTH, WIDTH, levels, Game, corners, overlaps, collision, parking, angleDiff };
+  const api = { W, H, LENGTH, WIDTH, levels, Game, trajectory, corners, overlaps, collision, parking, angleDiff };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ParkingEngine = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

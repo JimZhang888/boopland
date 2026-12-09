@@ -1,0 +1,26 @@
+✔ deterministic routes, shuffles and exact save continuation (19.7785ms)
+✔ 500 generated maps connect every lane, have reachable harbors and diverse branches (16.7172ms)
+✔ cargo shapes rotate legally, overlap is rejected, stashed modules leave deck (0.5911ms)
+✔ neighbors improve actual attack and moving apart removes the benefit (0.2817ms)
+✔ invalid inputs never mutate resources, RNG, cards or phases (1.9176ms)
+✔ all 40 cards: preview matches resolved damage with armor/shield on either target (6.0287ms)
+✔ draw cannot draw the resolving card, and zero-cost attack draw exhausts (0.2993ms)
+✔ enemy shield expires, breach halves player shield, forecast includes both enemies (0.5707ms)
+✔ reflection interrupts a dead attacker and awards only once when all foes are defeated (0.3512ms)
+✔ fleet targets have independent marks, dead targets cannot be selected (0.3836ms)
+✔ finite shop stock, no duplicate purchases or resale arbitrage (2.4763ms)
+✔ cross-region trade is profitable and goods consume real hold cells (0.3407ms)
+✔ service limits, upgrade cap, out-of-fuel travel and low-cost retry (0.7383ms)
+✔ empty fuel and money have a transparent rescue option without a navigation softlock (0.3109ms)
+✔ 24 events have deterministic affordable fallback, and cannot be claimed twice (2.8272ms)
+✔ save corruption, forged schemas, prototype names and nested checkpoints reject safely (4.3886ms)
+✔ all language keys match and every content object has eight translations (3.7485ms)
+✔ fixed seeds, all three ships and both difficulties complete through legal actions (21056.9264ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21125.2335

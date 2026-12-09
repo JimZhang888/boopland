@@ -1,0 +1,118 @@
+[
+  {
+    "file": "games\\slalom-sketch\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\elevator-dispatch.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\attic-auction\\auction.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\nantong-changpai\\art.test.js",
+    "status": 0
+  },
+  {
+    "file": "games\\nantong-changpai\\engine.test.js",
+    "status": 0
+  },
+  {
+    "file": "games\\paper-flight\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\mirror-lighthouse\\optics.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\hillside-inn\\inn.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\old-driver\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\clockmakers-bench\\mechanism.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\office-slacker\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\paper-stack\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\reverse-command\\engine.test.js",
+    "status": 0
+  },
+  {
+    "file": "games\\kite-on-the-wind\\flight.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\woodland-shutter\\field.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\shadow-theatre.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\fold-cat.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\school-goalkeeper.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\last-ferry.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\post-office-99.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\tangram-landscapes\\geometry.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\paper-juggler\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\peg-solitaire.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\one-cast\\engine.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\memory-album.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\tightrope-walk.test.cjs",
+    "status": 0
+  },
+  {
+    "file": "games\\tidepool-journal\\shore.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\gusu-hidden-objects.test.cjs",
+    "status": 0
+  },
+  {
+    "file": ".artifacts\\expansion-2026-12\\gap-tests\\woodblock-print.test.cjs",
+    "status": 0
+  }
+]

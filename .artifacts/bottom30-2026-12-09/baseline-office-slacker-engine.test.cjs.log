@@ -1,0 +1,18 @@
+✔ start, hold, release, score multiplier and fresh rounds (0.7365ms)
+✔ only watching raises suspicion; releasing can avert a catch (0.1905ms)
+✔ being caught deducts points once and requires a fresh press after the lecture (0.5535ms)
+✔ the third catch ends the round, freezes score, and never produces a negative score (0.2624ms)
+✔ pause clears held input and preserves countdown, boss timing, score and suspicion (0.1966ms)
+✔ a stalled frame cannot skip the visible warning or consume a whole reaction window (0.2192ms)
+✔ each three-visit bag includes a real check, coffee fake and double-back, all telegraphed (0.6771ms)
+✔ careful play can beat the goal across 100 varied shifts; idle play cannot win (8.7194ms)
+✔ persistent record sanitization rejects damaged and unbounded values (0.1703ms)
+✔ all eight translations have the same keys and placeholder contracts (6.2825ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.332

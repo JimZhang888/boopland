@@ -1,0 +1,21 @@
+✔ automatic fire destroys an enemy once and awards its score (1.4944ms)
+✔ pause freezes movement, enemies, firing, and consumables (0.3893ms)
+✔ diagonal movement is normalized and pointer movement is bounded (1.4834ms)
+✔ invulnerability prevents overlapping hits from costing multiple lives (0.1276ms)
+✔ shield absorbs a hit, then zero lives ends the game (0.0936ms)
+✔ eraser removes visible enemies and bullets, with two charges per flight (0.101ms)
+✔ pickups grant triple fire, shield and capped repairs (0.1826ms)
+✔ six kills drop a collectible and a dead enemy cannot score again (0.1382ms)
+✔ a repair in the same step as a fatal hit cannot revive a finished flight (0.1269ms)
+✔ difficulty advances on active time and introduces heavier aircraft (9.1219ms)
+✔ resize preserves progress and scales all active positions (0.1549ms)
+✔ hostile projectiles hit the player and offscreen entities are discarded (0.0874ms)
+✔ all eight translations have every key and preserve placeholders (2.182ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.7737

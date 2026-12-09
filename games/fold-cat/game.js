@@ -2,7 +2,7 @@
   'use strict';
   const puzzle = FoldCatPuzzle, api = BooplandI18n;
   const $ = id => document.getElementById(id);
-  const tr = (key, args) => api.t('foldCat.' + key, args);
+  const tr = (key, args) => /^p(\d+)$/.test(key)&&Number(key.slice(1))>6 ? GameQuality.t('challenge',{n:Number(key.slice(1))-6}) : api.t('foldCat.' + key, args);
   const letter = id => String.fromCharCode(65 + id);
   const pages = puzzle.pages, dialog = $('dialog');
   const map = createFoldCatMap(toggle);

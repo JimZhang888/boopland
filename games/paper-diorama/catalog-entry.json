@@ -1,0 +1,17 @@
+{
+  "title": "纸境造景师",
+  "description": "拉出小屋与围墙，铺路种树，让门窗自然生长；收藏四片纸境，导出自己的风景明信片。",
+  "path": "./games/paper-diorama/index.html",
+  "category": "休闲",
+  "color": "#dce5d8",
+  "cover": "./games/paper-diorama/cover.svg",
+  "locales": {
+    "en": { "title": "Paper Diorama", "description": "Draw cottages, walls and paths in a paper meadow. Shape roofs, grow gardens, save four landscapes and export your own postcards." },
+    "ja": { "title": "紙の小さな風景", "description": "紙の草原に家や塀、小道を描こう。屋根と庭を自由に作り、4つの風景を保存して絵はがきに。" },
+    "ko": { "title": "종이 풍경 공방", "description": "종이 초원에 집과 담장, 길을 그려 보세요. 지붕과 정원을 꾸미고 네 가지 풍경을 저장해 엽서로 간직하세요." },
+    "fr": { "title": "Paysages de papier", "description": "Dessinez maisons, murs et chemins dans une prairie de papier. Façonnez les toits et jardins, gardez quatre paysages et créez vos cartes postales." },
+    "de": { "title": "Papierlandschaften", "description": "Zeichne Häuser, Mauern und Wege auf einer Papierwiese. Gestalte Dächer und Gärten, speichere vier Landschaften und exportiere eigene Postkarten." },
+    "es": { "title": "Paisajes de papel", "description": "Dibuja casas, muros y caminos en un prado de papel. Modela tejados y jardines, guarda cuatro paisajes y crea tus propias postales." },
+    "pt-BR": { "title": "Paisagens de papel", "description": "Desenhe casas, muros e caminhos num campo de papel. Modele telhados e jardins, salve quatro paisagens e crie seus próprios cartões-postais." }
+  }
+}

@@ -107,6 +107,25 @@ test('seeded play offers legal placements and preserves all river joins', () => 
     }));
   }
 });
+test('placement preview predicts full rewards and never consumes tiles or RNG', () => {
+  let quests=0,perfects=0;
+  for(const mode of ['classic','free'])for(const seed of [1,12,99]){
+    const state=E.create(seed,mode);
+    for(let turn=0;turn<24&&!state.ended;turn++){
+      const options=moves(state),chosen=options.map(a=>({a,p:E.preview(state,a.q,a.r,a.rotation)})).sort((a,b)=>b.p.gained-a.p.gained)[0];
+      const before=JSON.stringify(state),preview=E.preview(state,chosen.a.q,chosen.a.r,chosen.a.rotation);
+      assert.equal(JSON.stringify(state),before);
+      const remaining=state.remaining,result=E.apply(state,chosen.a);
+      assert.equal(preview.gained,result.gained);assert.deepEqual(preview.finished,result.finished);
+      assert.equal(state.remaining-remaining,mode==='classic'?preview.bonusTiles-1:0);
+      quests+=result.finished.length;perfects+=Number(result.perfect);
+      const occupied=E.preview(state,chosen.a.q,chosen.a.r,chosen.a.rotation);
+      assert.equal(occupied.valid,false);assert.equal(occupied.gained,0);
+    }
+  }
+  assert.ok(quests>0);assert.ok(perfects>0);
+});
+
 test('eight complete dictionaries, placeholders, local assets and unique lobby registration', () => {
   let dictionary;vm.runInNewContext(fs.readFileSync(path.join(__dirname,'translations.js'),'utf8'),{BooplandI18n:{register:(scope,data)=>{assert.equal(scope,'hex');dictionary=data;}}});
   assert.equal(Object.keys(dictionary).length,8);

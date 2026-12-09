@@ -30,7 +30,9 @@
   }
 
   function shuffleDeck(count) {
-    const ids = art.ids.slice(0, count);
+    const pool=art.ids.slice();
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+    const ids = pool.slice(0, count);
     const deck = [...ids, ...ids];
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -113,6 +115,7 @@
     const complete = game.phase === 'complete';
     $('board-title').textContent = t(complete ? 'gallery' : 'board');
     $('progress').textContent = game.collected.length + ' / ' + game.count;
+    const preview=$('quality-preview');if(preview)preview.disabled=game.phase!=='play'||game.faceUp.length>0||!!game.peeked;
     $('flips').textContent = game.flips;
     const best = bestFor(game.count);
     $('best').textContent = Number.isFinite(best) ? best : '—';
@@ -128,7 +131,7 @@
       });
     } else {
       [...board.children].forEach((button, i) => {
-        const seen = game.faceUp.includes(i);
+        const seen = game.phase==='preview'||game.faceUp.includes(i);
         const stored = game.collected.includes(game.deck[i]);
         button.setAttribute('aria-label', t(stored ? 'empty' : seen ? 'open' : 'card', { n: i + 1, item: t(game.deck[i]) }));
         button.setAttribute('aria-disabled', String(stored || seen || game.phase !== 'play'));
@@ -250,6 +253,12 @@
     const count = Number(button.dataset.count);
     if (game.count !== count) newRound(count);
   }));
+  GameQuality.button('quality-preview','preview',()=>{
+    if(game.phase!=='play'||game.faceUp.length||game.peeked)return;
+    game.peeked=true;game.flips+=4;game.phase='preview';
+    for(const card of board.children)card.classList.add('up');refresh();
+    later(2200,()=>{for(const card of board.children)if(!card.classList.contains('mounted'))card.classList.remove('up');game.phase='play';refresh();});
+  },$('help')).title=GameQuality.t('preview')+' (+4)';
   $('new').addEventListener('click', () => newRound(game.count));
   $('help').addEventListener('click', () => $('rules').showModal());
   window.addEventListener('boopland:languagechange', () => { refresh(); fitBoard(); });

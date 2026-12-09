@@ -1,0 +1,17 @@
+{
+  "title": "地底守灯人",
+  "description": "深入三片随机矿区，背矿归来升级灯塔，亲手击退夜袭并找回遗物。",
+  "path": "./games/deep-lamp-keeper/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "cover": "./games/deep-lamp-keeper/cover.svg",
+  "locales": {
+    "en": { "title": "Deep Lamp Keeper", "description": "Explore three shifting mines, haul ore home to upgrade your lamp, repel night raids and recover lost relics." },
+    "ja": { "title": "地底の灯守", "description": "毎回変わる3つの鉱区を掘り、鉱石を持ち帰って灯台を強化。自ら夜襲を撃退し、遺物を取り戻そう。" },
+    "ko": { "title": "땅속 등불지기", "description": "매번 달라지는 세 광산을 탐험하고 광석으로 등대를 강화하세요. 직접 야습을 막고 잃어버린 유물을 되찾으세요." },
+    "fr": { "title": "La sentinelle des profondeurs", "description": "Explorez trois mines changeantes, rapportez du minerai pour améliorer le phare, repoussez les raids et retrouvez les reliques." },
+    "de": { "title": "Hüter des Tiefenlichts", "description": "Erkunde drei zufällige Minen, trage Erz heim, verbessere deinen Leuchtturm und berge Relikte zwischen nächtlichen Angriffen." },
+    "es": { "title": "Guardián de la luz profunda", "description": "Explora tres minas cambiantes, lleva mineral al faro para mejorarlo, repele ataques nocturnos y recupera reliquias." },
+    "pt-BR": { "title": "Guardião da luz profunda", "description": "Explore três minas variáveis, leve minério ao farol para melhorá-lo, resista aos ataques noturnos e recupere relíquias." }
+  }
+}

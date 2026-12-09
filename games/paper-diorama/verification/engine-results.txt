@@ -1,0 +1,18 @@
+✔ creation, adjustment, deletion, undo and redo preserve full scene (1.1803ms)
+✔ new command branches history and no-op does not record (0.1525ms)
+✔ object identifiers remain stable after deletion and insertion (0.4994ms)
+✔ movement and geometry remain inside meadow bounds (0.2173ms)
+✔ wall rotation keeps points inside bounds and undo restores them (0.639ms)
+✔ automatic road openings and building links follow neighbors (0.2111ms)
+✔ four independent slots round-trip without aliasing (0.3024ms)
+✔ corrupt and hostile saves safely fall back or sanitize (0.3245ms)
+✔ piece and history limits are enforced (53.977ms)
+✔ all 8 complete dictionaries contain localized help and ideas (0.3007ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.8533

@@ -1,0 +1,311 @@
+(function () {
+  'use strict';
+  const E=window.PocketTraffic, levels=window.PocketTrafficLevels, Save=window.PocketTrafficSave, I=window.BooplandI18n;
+  const $=id=>document.getElementById(id), t=(key,values)=>I.t(`pocketTraffic.${key}`,values);
+  const colors=['#dba99b','#b9c9b1','#bdcbd4','#dbc9a3','#ccc0d0','#a9c9bd','#d4bba9','#b9c5d7','#d4d5aa','#c7bcad','#b2c7c9','#d2b9bf','#c3cda7','#c6c6dc'];
+  let storage; try { storage=window.localStorage; } catch { storage=null; }
+  const loaded=Save.read(storage,levels);
+  let progress=loaded.progress, storageAvailable=loaded.available;
+  let selected=null, previewTo=null, hintAction=null, searchToken=0, searching=false, drag=null, suppressClickUntil=0;
+  let message={key:progress.recovered?'recovered':progress.session.trail.length?'resumed':'welcome',values:{}};
+  let dialogView=null;
+  const level=()=>levels[progress.current], session=()=>progress.session;
+  const carName=id=>id==='X'?t('target'):t('car',{id});
+  const direction=a=>a.dx<0?'left':a.dx>0?'right':a.dy<0?'up':'down';
+  const count=a=>Math.abs(a.dx||a.dy);
+  const actionValues=a=>({name:carName(a.id),direction:t(direction(a)),count:count(a)});
+  function say(key,values={}) { message={key,values}; $('status').textContent=t(key,values); }
+  function persist() { storageAvailable=Save.write(storage,progress,levels); $('save-status').textContent=t(storageAvailable?'saved':'saveOff'); }
+  function cancelHint() { searchToken++; searching=false; hintAction=null; }
+  function selectedIndex() { return level().vehicles.findIndex(v=>v.id===selected); }
+  function selectedAction() {
+    const i=selectedIndex(); if(i<0||previewTo===null)return null;
+    const v=level().vehicles[i], d=previewTo-session().positions[i];
+    return d?{id:v.id,dx:v.axis==='h'?d:0,dy:v.axis==='v'?d:0}:null;
+  }
+  function optionsFor(id) { return E.legalMoves(level(),session().positions).filter(a=>a.id===id); }
+  function positionOf(action) { const i=level().vehicles.findIndex(v=>v.id===action.id); return session().positions[i]+action.dx+action.dy; }
+  function setGeometry(node,v,position) {
+    const x=v.axis==='h'?position:v.lane, y=v.axis==='h'?v.lane:position;
+    node.style.left=`calc(${x*100/6}% + 4px)`;
+    node.style.top=`calc(${y*100/6}% + 4px)`;
+    node.style.width=`calc(${(v.axis==='h'?v.length:1)*100/6}% - 8px)`;
+    node.style.height=`calc(${(v.axis==='v'?v.length:1)*100/6}% - 8px)`;
+  }
+  function buildCars() {
+    $('vehicles').replaceChildren();
+    level().vehicles.forEach((v,i)=>{
+      const node=document.createElement('button'); node.type='button'; node.id=`car-${v.id}`; node.dataset.car=v.id;
+      node.className=`vehicle ${v.axis==='v'?'vertical':'horizontal'}${i===0?' target':''}`;
+      node.style.setProperty('--car-color',colors[i%colors.length]);
+      const label=document.createElement('span'); label.className='car-label'; label.textContent=v.id; label.setAttribute('aria-hidden','true');
+      const wheels=document.createElement('span'); wheels.className='wheels'; wheels.setAttribute('aria-hidden','true');
+      node.append(label,wheels);
+      node.addEventListener('focus',()=>{if(selected!==v.id&&!E.won(level(),session().positions))select(v.id);});
+      node.addEventListener('click',()=>{if(performance.now()>suppressClickUntil)select(v.id);});
+      node.addEventListener('pointerdown',event=>startDrag(event,v.id));
+      node.addEventListener('pointermove',dragMove);
+      node.addEventListener('pointerup',endDrag);
+      node.addEventListener('pointercancel',cancelDrag);
+      node.addEventListener('lostpointercapture',()=>{if(drag)cancelDrag();});
+      $('vehicles').append(node);
+    });
+  }
+  function renderDestinations() {
+    $('destinations').replaceChildren();
+    if(!selected||drag||E.won(level(),session().positions))return;
+    const i=selectedIndex(), v=level().vehicles[i], current=session().positions[i];
+    optionsFor(selected).forEach(a=>{
+      const to=positionOf(a); if(to===6)return;
+      const endpoint=to<current?to:to+v.length-1;
+      const node=document.createElement('button'); node.className='destination';
+      node.style.left=`${(v.axis==='h'?endpoint:v.lane)*100/6}%`;
+      node.style.top=`${(v.axis==='v'?endpoint:v.lane)*100/6}%`;
+      node.setAttribute('aria-label',t('destinationLabel',actionValues(a)));
+      const span=document.createElement('span'); span.textContent=count(a); span.setAttribute('aria-hidden','true'); node.append(span);
+      node.addEventListener('click',()=>apply(a)); $('destinations').append(node);
+    });
+  }
+  function render() {
+    const l=level(), s=session(), done=E.won(l,s.positions), i=selectedIndex(), v=l.vehicles[i];
+    $('level-stat').textContent=`${String(progress.current+1).padStart(2,'0')} / ${levels.length}`;
+    $('moves').textContent=s.trail.length; $('minimum').textContent=l.optimal; $('best').textContent=progress.records[l.id]??'—';
+    $('chapter').textContent=t(`chapter${l.chapter}`);
+    $('progress-note').textContent=t('progress',{done:Object.keys(progress.records).length,total:levels.length});
+    l.vehicles.forEach((car,j)=>{
+      const node=$(`car-${car.id}`), p=s.positions[j];
+      node.hidden=j===0&&done; node.disabled=done;
+      setGeometry(node,car,p);
+      node.setAttribute('aria-pressed',String(car.id===selected));
+      node.setAttribute('aria-label',t('vehicleLabel',{name:carName(car.id),axis:t(car.axis==='h'?'horizontal':'vertical'),length:car.length,row:(car.axis==='h'?car.lane:p)+1,col:(car.axis==='v'?car.lane:p)+1}));
+      const moving=drag?.id===car.id;
+      node.classList.toggle('dragging',moving);
+      const d=moving&&previewTo!==null?previewTo-p:0, cell=$('board').clientWidth/6;
+      node.style.transform=moving?`translate(${car.axis==='h'?d*cell:0}px,${car.axis==='v'?d*cell:0}px)`:'';
+    });
+    const a=selectedAction();
+    $('selection').textContent=a?(previewTo===6?t('previewExit'):t('preview',actionValues(a))):selected?t('selected',{name:carName(selected)}):t('noSelection');
+    $('cancel-preview').hidden=!a;
+    $('commit').disabled=!a||done;
+    $('commit').textContent=t('slide');
+    const current=i>=0?s.positions[i]:0, p=previewTo??current;
+    const opts=selected?optionsFor(selected).map(positionOf):[];
+    $('negative').disabled=!v||done||![current,...opts].some(x=>x<p);
+    $('positive').disabled=!v||done||![current,...opts].some(x=>x>p);
+    $('negative').firstElementChild.textContent=v?.axis==='v'?'↑':'←';
+    $('positive').firstElementChild.textContent=v?.axis==='v'?'↓':'→';
+    $('negative').setAttribute('aria-label',t('directionLabel',{direction:t(v?.axis==='v'?'up':'left')}));
+    $('positive').setAttribute('aria-label',t('directionLabel',{direction:t(v?.axis==='v'?'down':'right')}));
+    $('undo').disabled=!s.history.length;
+    $('hint').disabled=done||searching;
+    $('hint').textContent=t(searching?'thinking':hintAction?'hintApply':'hint');
+    $('ghost').hidden=!a||previewTo===6||done||!!drag;
+    if(a&&previewTo!==6&&v)setGeometry($('ghost'),v,previewTo);
+    const canExit=selected==='X'&&opts.includes(6)&&!done;
+    $('exit').disabled=!canExit; $('exit').classList.toggle('preview',a&&previewTo===6);
+    $('status').textContent=t(message.key,message.values);
+    $('save-status').textContent=t(storageAvailable?'saved':'saveOff');
+    renderDestinations();
+  }
+  function select(id,keepHint=false,keepMessage=false) {
+    if(E.won(level(),session().positions))return;
+    if(!keepHint)cancelHint();
+    selected=id; previewTo=null;
+    if(!keepMessage)say('selectHelp'); render();
+  }
+  function nudge(sign) {
+    const i=selectedIndex(); if(i<0||E.won(level(),session().positions))return;
+    cancelHint();
+    const current=session().positions[i], from=previewTo??current;
+    const choices=[current,...optionsFor(selected).map(positionOf)].sort((a,b)=>a-b);
+    const to=sign>0?choices.find(p=>p>from):choices.filter(p=>p<from).at(-1);
+    if(to===undefined){say('blocked');return;}
+    previewTo=to===current?null:to; render();
+  }
+  function apply(action) {
+    const next=E.play(level(),session(),action);
+    if(!next){say('blocked');return false;}
+    cancelHint(); drag=null; previewTo=null; selected=action.id; progress.session=next;
+    const didWin=E.won(level(),next.positions);
+    if(didWin){
+      const old=progress.records[level().id];
+      progress.records[level().id]=Math.min(old??Infinity,next.trail.length);
+      say('victory');
+    }else say('moved',actionValues(action));
+    persist(); render();
+    if(didWin)openDialog('win');
+    else $(`car-${selected}`)?.focus({preventScroll:true});
+    return true;
+  }
+  function undo() {
+    if(!session().history.length)return;
+    cancelHint(); drag=null; previewTo=null;
+    progress.session=E.undo(session());
+    say('undone'); persist(); render();
+  }
+  function restart() {
+    cancelHint(); drag=null; selected=null; previewTo=null;
+    progress.session=E.newSession(level());
+    say('reset'); persist(); render();
+  }
+  function requestRestart() {
+    if(session().trail.length)openDialog('restart');else restart();
+  }
+  function loadLevel(index) {
+    closeDialog(); cancelHint(); drag=null; selected=null; previewTo=null;
+    progress.current=index; progress.session=E.newSession(level());
+    say('welcome'); buildCars(); persist(); resizeBoard(); render();
+  }
+  function requestHint() {
+    if(searching||E.won(level(),session().positions))return;
+    if(hintAction){apply(hintAction);return;}
+    const token=++searchToken, search=E.createSolver(level(),session().positions);
+    searching=true; previewTo=null; render();
+    function tick(){
+      if(token!==searchToken)return;
+      const result=search.step(450);
+      if(!result){setTimeout(tick,0);return;}
+      searching=false;
+      if(!result.solvable||!result.moves.length){say('hintLimit');render();return;}
+      hintAction=result.moves[0]; selected=hintAction.id; previewTo=positionOf(hintAction);
+      say(previewTo===6?'hintExit':'hintReady',actionValues(hintAction)); render();
+    }
+    setTimeout(tick,20);
+  }
+  function startDrag(event,id) {
+    if(E.won(level(),session().positions)||(event.pointerType==='mouse'&&event.button!==0))return;
+    if(drag)return;
+    select(id,false,true);
+    const i=selectedIndex();
+    drag={id,pointerId:event.pointerId,startX:event.clientX,startY:event.clientY,from:session().positions[i],moved:false};
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+  function dragMove(event) {
+    if(!drag||event.pointerId!==drag.pointerId)return;
+    const v=level().vehicles[selectedIndex()], cell=$('board').clientWidth/6;
+    const distance=v.axis==='h'?event.clientX-drag.startX:event.clientY-drag.startY;
+    if(Math.abs(distance)>6)drag.moved=true;
+    if(!drag.moved)return;
+    let desired=drag.from+Math.round(distance/cell);
+    const choices=[drag.from,...optionsFor(drag.id).map(positionOf)];
+    if(drag.id==='X'&&desired>=5&&choices.includes(6))desired=6;
+    previewTo=choices.reduce((best,p)=>Math.abs(p-desired)<Math.abs(best-desired)?p:best,drag.from);
+    if(previewTo===drag.from)previewTo=null;
+    render();
+  }
+  function endDrag(event) {
+    if(!drag||event.pointerId!==drag.pointerId)return;
+    const moved=drag.moved, action=selectedAction();
+    drag=null;
+    if(event.currentTarget.hasPointerCapture(event.pointerId))event.currentTarget.releasePointerCapture(event.pointerId);
+    suppressClickUntil=performance.now()+200;
+    if(moved&&action)apply(action);
+    else {previewTo=null;say(moved?'blocked':'selectHelp');render();}
+  }
+  function cancelDrag() { drag=null; previewTo=null;render(); }
+  function resizeBoard() {
+    const area=$('arena'), style=getComputedStyle(area);
+    const width=area.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    const height=area.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+    const size=Math.floor(Math.min(width,height,560));
+    const previousSize=$('board-wrap').getBoundingClientRect().width;
+    $('board-wrap').style.setProperty('--board-size',`${Math.max(100,size)}px`);
+    $('board-wrap').style.setProperty('--cell',`${Math.max(96,size-4)/6}px`);
+    if(drag&&Math.abs(previousSize-Math.max(100,size))>1)cancelDrag();
+  }
+  function element(tag,text,className) { const node=document.createElement(tag); if(text!==undefined)node.textContent=text; if(className)node.className=className; return node; }
+  function button(text,handler,className='') { const node=element('button',text,className);node.type='button';node.addEventListener('click',handler);return node; }
+  function totalStars() { return levels.reduce((sum,l)=>sum+(progress.records[l.id]?E.stars(progress.records[l.id],l.optimal):0),0); }
+  function fillDialog(view) {
+    const content=$('dialog-content');content.replaceChildren();
+    if(view==='help'){
+      $('dialog-title').textContent=t('helpTitle');
+      const body=element('div',undefined,'help-body');
+      [['goalTitle','ruleGoal','ruleAxis','ruleMoves'],['controlsTitle','touchHelp','keyboardHelp'],['scoreTitle','scoreHelp'],['saveTitle','saveHelp']].forEach(group=>{
+        body.append(element('h3',t(group[0])));group.slice(1).forEach(key=>body.append(element('p',t(key))));
+      });content.append(body);
+    }else if(view==='restart'){
+      $('dialog-title').textContent=t('restart');
+      content.append(element('p',t('restartAsk')));
+      const confirm=button(t('restart'),()=>{closeDialog();restart();},'primary');
+      confirm.id='confirm-restart';content.append(confirm);
+    }else if(view==='levels'){
+      $('dialog-title').textContent=t('levels');
+      content.append(element('p',`${t('progress',{done:Object.keys(progress.records).length,total:levels.length})} · ${t('starsTotal',{stars:totalStars(),max:levels.length*3})}`,'level-overview'));
+      for(const chapter of [...new Set(levels.map(l=>l.chapter))]){
+        content.append(element('h3',t(`chapter${chapter}`),'chapter-title'));
+        const grid=element('div',undefined,'level-grid');
+        levels.forEach((l,index)=>{
+          if(l.chapter!==chapter)return;
+          const best=progress.records[l.id], node=button('',()=>loadLevel(index),`level-button${best?' completed':''}${progress.current===index?' current':''}`);
+          node.dataset.level=index;
+          node.setAttribute('aria-label',t('levelLabel',{chapter:t(`chapter${chapter}`),level:index+1,optimal:l.optimal,status:best?t('completedBest',{best}):t('notCompleted')}));
+          if(progress.current===index)node.setAttribute('aria-current','step');
+          node.append(element('b',String(index+1)),element('small',best?'★'.repeat(E.stars(best,l.optimal)):'·'));
+          grid.append(node);
+        });content.append(grid);
+      }
+      content.append(element('p',t('levelNote'),'level-overview'));
+    }else if(view==='win'){
+      const allDone=Object.keys(progress.records).length===levels.length, earned=E.stars(session().trail.length,level().optimal);
+      $('dialog-title').textContent=t(allDone?'allDone':'victory');
+      const card=element('div',undefined,'win-card'), stars=element('div',undefined,'win-stars');
+      stars.setAttribute('role','img');stars.setAttribute('aria-label',t('starsLabel',{stars:earned}));
+      stars.append(element('span','★'.repeat(earned)),element('span','☆'.repeat(3-earned),'empty'));
+      [...stars.children].forEach(n=>n.setAttribute('aria-hidden','true'));
+      card.append(stars,element('h3',t(`rating${earned}`)),element('p',t('winDetail',{level:progress.current+1,moves:session().trail.length,optimal:level().optimal})));
+      if(allDone)card.append(element('p',t('allDoneNote')));
+      const actions=element('div',undefined,'win-buttons');
+      if(progress.current<levels.length-1)actions.append(button(t('next'),()=>loadLevel(progress.current+1),'primary'));
+      else actions.append(button(t('levels'),()=>openDialog('levels'),'primary'));
+      actions.append(button(t('replay'),()=>{closeDialog();restart();}));card.append(actions);content.append(card);
+    }
+  }
+  function openDialog(view) {
+    cancelHint();previewTo=null;dialogView=view;render();fillDialog(view);
+    if(!$('dialog').open)$('dialog').showModal();
+    if(view==='levels')requestAnimationFrame(()=>{
+      if(dialogView==='levels')$('dialog-content').querySelector('.level-button.current')?.scrollIntoView({block:'nearest'});
+    });
+  }
+  function closeDialog() { if($('dialog').open)$('dialog').close();dialogView=null; }
+  $('open-levels').addEventListener('click',()=>openDialog('levels'));
+  $('open-help').addEventListener('click',()=>openDialog('help'));
+  $('close-dialog').addEventListener('click',closeDialog);
+  $('dialog-done').addEventListener('click',closeDialog);
+  $('dialog').addEventListener('close',()=>{dialogView=null;});
+  $('negative').addEventListener('click',()=>nudge(-1));
+  $('positive').addEventListener('click',()=>nudge(1));
+  $('commit').addEventListener('click',()=>{const a=selectedAction();if(a)apply(a);});
+  $('cancel-preview').addEventListener('click',()=>{cancelHint();previewTo=null;render();});
+  $('exit').addEventListener('click',()=>{const a=optionsFor('X').find(a=>positionOf(a)===6);if(a)apply(a);});
+  $('undo').addEventListener('click',undo);
+  $('restart').addEventListener('click',requestRestart);
+  $('hint').addEventListener('click',requestHint);
+  window.addEventListener('keydown',event=>{
+    if($('dialog').open||event.ctrlKey||event.metaKey||event.altKey)return;
+    const key=event.key.toLowerCase();
+    if(['arrowleft','arrowright','arrowup','arrowdown'].includes(key)){
+      if(!selected)return;event.preventDefault();
+      const v=level().vehicles[selectedIndex()], horizontal=['arrowleft','arrowright'].includes(key);
+      if(horizontal!==(v.axis==='h')){say('wrongAxis');return;}
+      nudge(['arrowleft','arrowup'].includes(key)?-1:1);
+    }else if((key==='enter'||key===' ')&&event.target.classList.contains('vehicle')){
+      event.preventDefault();const a=selectedAction();if(a)apply(a);
+    }else if(key==='escape'){
+      if(previewTo!==null){event.preventDefault();cancelHint();previewTo=null;render();}
+    }else if(!event.repeat&&['u','r','h'].includes(key)){
+      event.preventDefault();if(key==='u')undo();else if(key==='r')requestRestart();else requestHint();
+    }
+  });
+  window.addEventListener('boopland:languagechange',()=>{
+    // Translate values again too: an existing action message must not retain its old language.
+    if(['moved','hintReady','hintExit'].includes(message.key))message={key:'selectHelp',values:{}};
+    render();if(dialogView)fillDialog(dialogView);
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(drag)cancelDrag();persist();}});
+  window.addEventListener('pagehide',persist);
+  window.addEventListener('resize',resizeBoard);
+  buildCars();new ResizeObserver(resizeBoard).observe($('arena'));resizeBoard();render();persist();
+  if(E.won(level(),session().positions))openDialog('win');
+})();

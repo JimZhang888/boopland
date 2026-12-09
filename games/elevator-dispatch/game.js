@@ -152,7 +152,7 @@
   function tick(now) {
     requestId = 0;
     if (modal || !shift.started || shift.done || document.hidden) return;
-    if (lastFrame !== null) shift.advance(Math.max(0,(now - lastFrame) / 1000));
+    if (lastFrame !== null) shift.advance(Math.min(.12,Math.max(0,(now - lastFrame) / 1000)));
     lastFrame = now;
     updateLift();
     if (shift.done || now - lastPaint >= 120) {
@@ -169,6 +169,7 @@
   }
   function dispatch(floor) {
     if (modal || shift.done) return;
+    for(const button of $('keys').children)button.classList.remove('quality-hint');
     if (!shift.request(floor)) flash = {key:shift.pending.length >= 5 ? 'full' : 'duplicate', until:shift.now+2};
     else flash = null;
     refresh();
@@ -268,6 +269,11 @@
     seat.append(icon,html('b','–'));
     $('seats').append(seat);
   }
+  GameQuality.button('quality-hint','hint',()=>{
+    if(modal)return;const floor=shift.recommend();
+    for(const button of $('keys').children)button.classList.toggle('quality-hint',Number(button.value)===floor);
+    [...$('keys').children].find(b=>Number(b.value)===floor)?.focus({preventScroll:true});
+  },$('help'));
   $('action').addEventListener('click',act);
   $('help').addEventListener('click',() => showModal('help'));
   $('dialog-action').addEventListener('click',closeModal);

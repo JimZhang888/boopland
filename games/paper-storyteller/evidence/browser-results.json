@@ -1,0 +1,1574 @@
+{
+  "viewportChecks": [
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scroll": [
+        360,
+        640
+      ],
+      "off": [],
+      "panels": [
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ],
+        [
+          165,
+          66
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scroll": [
+        390,
+        844
+      ],
+      "off": [],
+      "panels": [
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ],
+        [
+          180,
+          117
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scroll": [
+        844,
+        390
+      ],
+      "off": [],
+      "panels": [
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ],
+        [
+          149,
+          108
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scroll": [
+        768,
+        1024
+      ],
+      "off": [],
+      "panels": [
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ],
+        [
+          215,
+          191
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scroll": [
+        1024,
+        768
+      ],
+      "off": [],
+      "panels": [
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ],
+        [
+          158,
+          265
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scroll": [
+        1920,
+        1080
+      ],
+      "off": [],
+      "panels": [
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ],
+        [
+          262,
+          421
+        ]
+      ],
+      "lang": "zh-CN"
+    }
+  ],
+  "languageChecks": [
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "zh-CN"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ]
+      ],
+      "lang": "en"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "en"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "en"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ],
+        [
+          145,
+          48
+        ]
+      ],
+      "lang": "ja"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "ja"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "ja"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ]
+      ],
+      "lang": "ko"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "ko"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "ko"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ]
+      ],
+      "lang": "fr"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "fr"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "fr"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ]
+      ],
+      "lang": "de"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "de"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "de"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ]
+      ],
+      "lang": "es"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "es"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "es"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scroll": [
+        320,
+        568
+      ],
+      "off": [],
+      "panels": [
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ],
+        [
+          145,
+          46
+        ]
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scroll": [
+        568,
+        320
+      ],
+      "off": [],
+      "panels": [
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ],
+        [
+          80,
+          73
+        ]
+      ],
+      "lang": "pt-BR"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scroll": [
+        1280,
+        720
+      ],
+      "off": [],
+      "panels": [
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ],
+        [
+          222,
+          241
+        ]
+      ],
+      "lang": "pt-BR"
+    }
+  ],
+  "stories": [
+    {
+      "level": 1,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 2,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 3,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 4,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 5,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 6,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 7,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 8,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 9,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 10,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 11,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 12,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 13,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 14,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 15,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 16,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 17,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    },
+    {
+      "level": 18,
+      "passed": true,
+      "method": "pointer panel selection and DOM select change events"
+    }
+  ],
+  "interactions": [
+    "Mouse and native keyboard select menus complete story 1",
+    "Touch reset, undo, preview; simulated focus-loss pauses playback",
+    "All 18 stories completed through browser UI and saved",
+    "Reload restores final board, stamps and hints",
+    "Malformed JSON resets safely",
+    "Malformed save fields sanitized",
+    "Blocked storage still permits play",
+    "Actual file lobby return preserves language"
+  ],
+  "errors": [],
+  "protocols": [
+    {
+      "protocol": "http",
+      "loaded": true,
+      "url": "http://127.0.0.1:62536/games/paper-storyteller/index.html"
+    },
+    {
+      "protocol": "file",
+      "loaded": true,
+      "interactive": true
+    }
+  ],
+  "passed": true
+}

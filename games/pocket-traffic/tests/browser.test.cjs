@@ -87,7 +87,7 @@ test('numbered destinations, explicit exit, win stars, undo from win and replay 
   assert.equal(await page.locator('.win-stars').getAttribute('aria-label'),'获得 3 颗星，共 3 颗');
   await page.screenshot({path:path.join(evidence,'win-desktop.png')});
   await page.locator('#close-dialog').click();await page.locator('#undo').click();await moves(2);assert.equal(await page.locator('#car-X').isVisible(),true);
-  await page.locator('#restart').click();await moves(0);assert.equal(await page.locator('#best').textContent(),'3');
+  await page.locator('#restart').click();await page.locator('#confirm-restart').click();await moves(0);assert.equal(await page.locator('#best').textContent(),'3');
 });
 test('hints solve first and last puzzles through real UI; next-level and best-result progression work',async()=>{
   await fresh();for(let n=1;n<=3;n++){await useHint();await moves(n);}
@@ -183,7 +183,7 @@ test('the 99th completion shows campaign success, survives reload and keeps 297 
   assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone);
   await page.reload();await page.waitForSelector('#dialog[open]');
   assert.equal(await page.locator('#dialog-title').textContent(),messages['zh-CN'].allDone);
-  await page.locator('#close-dialog').click();await page.locator('#restart').click();await moves(0);
+  await page.locator('#close-dialog').click();await page.locator('#restart').click();await page.locator('#confirm-restart').click();await moves(0);
   await page.locator('#open-levels').click();assert.equal(await page.locator('.level-button.completed').count(),99);
   assert.ok((await page.locator('.level-overview').first().textContent()).includes('297 / 297'));
   assert.deepEqual(errors,[]);

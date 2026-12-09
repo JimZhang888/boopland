@@ -1,0 +1,10 @@
+✔ memory each mode contains exactly two of each card; same-card and busy clicks do not score (9.4957ms)
+✔ memory matching all pairs completes once and old delayed work cannot mutate a restarted board (2.0647ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.2415

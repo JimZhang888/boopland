@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<defs><pattern id="paper" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 1h3M5 7h2" stroke="#a4a88d" stroke-opacity=".09"/></pattern><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#9ea98b" opacity=".35"/></pattern><pattern id="hatch" width="20" height="20" patternUnits="userSpaceOnUse"><path d="m1 3 8 8" stroke="#a2ac87" stroke-width="1"/></pattern></defs>
+<rect width="960" height="600" fill="#f5f3eb"/><rect width="960" height="600" fill="url(#paper)"/>
+<rect x="39" y="37" width="880" height="526" rx="9" fill="#fffdf4" stroke="#bcc7ad" stroke-width="2"/><rect x="42" y="40" width="874" height="520" fill="url(#dots)"/>
+<path d="m70 333 107-27 124 20 103-42 147 41 105-39 153 38 85-20" fill="none" stroke="#d8dfca" stroke-width="2"/>
+<path d="M40 465h361l15 97H40Zm529 0h349v97H560Z" fill="#dce3c9" stroke="#889878" stroke-width="2"/><path d="M40 465h361l15 97H40Zm529 0h349v97H560Z" fill="url(#hatch)"/>
+<g transform="translate(460 460) rotate(-5)" stroke="#7c795c"><rect x="-183" y="-9" width="360" height="18" rx="3" fill="#e3cea3" stroke-width="2"/><path d="M-170-8v9m20-9v6m20-6v6m20-6v6m20-6v6m20-6v10m20-10v6m20-6v6m20-6v6m20-6v6m20-6v10m20-10v6m20-6v6m20-6v6m20-6v6m20-6v10m20-10v6"/></g>
+<path d="m452 512 21-51 26 51Z" fill="#b8c6ad" stroke="#7e8e70" stroke-width="2"/>
+<g stroke="#52634d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path d="m223 401 307-7-142-110Z" fill="none" stroke="#d7b98b" stroke-width="14"/><path d="m223 401 307-7-142-110Z" fill="none" stroke="#7f795a" stroke-width="2"/>
+<rect x="286" y="340" width="176" height="57" rx="6" fill="#c9d8ba"/><path d="M290 382h168" stroke="#d8b888" stroke-width="12"/><path d="M290 382h168" stroke="#8b7e5b" stroke-width="1"/>
+<rect x="312" y="347" width="50" height="29" rx="3" fill="#eaf0d8"/><rect x="319" y="353" width="36" height="17" rx="2" fill="#cfdfd9"/><circle cx="330" cy="361" r="2" fill="#52634d"/><circle cx="344" cy="361" r="2" fill="#52634d"/>
+<path d="m326 340-3-7h31l-3 7" fill="#e8d9b9"/><rect x="414" y="351" width="25" height="20" rx="2" fill="#e8d9b9"/>
+<g transform="translate(235 407)"><circle r="51" fill="#a8bc9c"/><circle r="43" fill="none" stroke="#dfe5cf"/><circle r="33" fill="#eee4c9"/><path d="M0-33v66M-33 0h66m-23-23 46 46m0-46L-23 23" stroke-width="2"/><circle r="9" fill="#c7af82"/></g>
+<g transform="translate(525 405)"><circle r="51" fill="#a8bc9c"/><circle r="43" fill="none" stroke="#dfe5cf"/><circle r="33" fill="#eee4c9"/><path d="M0-33v66M-33 0h66m-23-23 46 46m0-46L-23 23" stroke-width="2"/><circle r="9" fill="#c7af82"/></g>
+<circle cx="388" cy="284" r="6" fill="#ecd8b3"/><circle cx="292" cy="395" r="5" fill="#ecd8b3"/><circle cx="456" cy="395" r="5" fill="#ecd8b3"/>
+<rect x="384" y="290" width="55" height="49" rx="3" fill="#dfbb98"/><path d="M409 291v47" stroke="#f5e6c0" stroke-width="9"/><rect x="390" y="305" width="15" height="12" fill="#fff6de" stroke-width="1"/><path d="m423 298 8 1v7l-8-1Z" fill="#b7c3a5" stroke-width="1"/>
+<path d="M767 462V290l77 20-77 28" fill="#c1d4b0"/><path d="m787 315 8 8 20-16" fill="none" stroke-width="3"/>
+<path d="m694 460-7-24-13-8m13 8 11-16m-7 29 13-7" fill="none" stroke="#a2b38f" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#91a17e" stroke-width="2"><path d="m611 224 8-10 8 10m14-15 8-10 8 10M140 275c-13-28 11-44 31-35 16-31 61-24 65 4 25-6 39 6 40 23"/><path d="M668 380c19-28 34-37 53-34m-11-8 11 8-6 11" stroke-dasharray="5 5"/></g>
+<text x="86" y="119" font-family="KaiTi,STKaiti,serif" font-size="49" fill="#495943">纸械试验场</text><text x="90" y="153" font-family="Georgia,serif" font-size="17" letter-spacing="4" fill="#7d8b70">PAPER MACHINES</text><path d="M88 172h168" stroke="#bdc7ac"/><text x="815" y="111" font-family="Georgia,serif" font-size="25" fill="#89967b">12</text><text x="793" y="135" font-family="sans-serif" font-size="9" letter-spacing="2" fill="#89967b">ATELIER</text>
+<path d="m67 31 91 3-5 24-86-5Zm740 518 81 3 4 26-84-5Z" fill="#e5d8af" opacity=".6"/>
+</svg>

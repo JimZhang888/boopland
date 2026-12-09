@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pm">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3eb"><title data-i18n="pm.title">纸械试验场</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<body>
+<main class="shell">
+ <header><a href="../../games.html" data-i18n-label="common.back" title="↶">↶ <span data-i18n="common.back"></span></a><div class="brand"><b data-i18n="pm.title"></b><small>BOOPLAND · ATELIER 12</small></div><button id="levels" data-i18n="pm.challenges"></button><button id="library" data-i18n="pm.library"></button><button id="help" class="square" data-i18n-label="pm.help">?</button></header>
+ <section class="brief"><div><small id="chapter"></small><h1 id="levelTitle"></h1></div><p id="objective"></p><button id="route" data-i18n="pm.route"></button></section>
+ <section class="workspace">
+  <aside id="tools"><p class="eyebrow" data-i18n="pm.parts"></p><div id="palette"></div><button id="examples" data-i18n="pm.examples"></button></aside>
+  <div class="stage" id="stage"><canvas id="canvas" tabindex="0" data-i18n-label="pm.canvas"></canvas><div id="hint" role="status"></div><div class="stats"><span id="budget"></span><span id="joints"></span><span id="mass"></span></div><div id="viewTools"><button id="zoomOut" class="square" data-i18n-label="pm.zoomOut">−</button><button id="zoomIn" class="square" data-i18n-label="pm.zoomIn">+</button><button id="homeView" class="square" data-i18n-label="pm.homeView">⌂</button></div><div id="simBadge" hidden></div></div>
+ </section>
+ <section class="editbar" id="editbar"><button id="select" class="square active" data-i18n-label="pm.select">↖</button><button id="undo" class="square" data-i18n-label="pm.undo">↶</button><button id="redo" class="square" data-i18n-label="pm.redo">↷</button><button id="rotate" class="square" data-i18n-label="pm.rotate">⟳</button><button id="remove" class="square" data-i18n-label="pm.remove">×</button><button id="size" data-i18n="pm.size"></button><span id="selection"></span><button id="run" class="primary" data-i18n="pm.run"></button></section>
+ <section id="drivebar" hidden><button id="rebuild" data-i18n="pm.rebuild"></button><button id="pause" class="square" data-i18n-label="pm.pause">Ⅱ</button><div class="pedals"><button id="left" data-i18n-label="pm.reverse">◀</button><button id="brake" data-i18n="pm.brake"></button><button id="right" data-i18n-label="pm.forward">▶</button></div><label><span data-i18n="pm.power"></span><input id="power" type="range" min="25" max="100" value="70" data-i18n-label="pm.power"></label></section>
+ <footer><span id="footnote" data-i18n="pm.buildTip"></span><span id="saveStatus"></span></footer>
+</main>
+<dialog id="dialog"><div class="modal-head"><h2 id="dialogTitle"></h2><button id="closeDialog" class="square" data-i18n-label="pm.close">×</button></div><div id="dialogContent"></div></dialog>
+<script src="../../i18n.js"></script><script src="translations.js"></script><script src="vendor/matter.min.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body></html>

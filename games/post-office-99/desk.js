@@ -194,6 +194,11 @@
   function renderAll() {
     renderLetter();renderTools();renderState();if(dialogKind)drawDialog();
   }
+  GameQuality.button('quality-hint','hint',()=>{
+    if(running||delivered||dialogKind)return;
+    const suggestion=PostRoutes.hint(levels[index],stamps);
+    if(suggestion){stamps=stamps.slice(0,suggestion.index);selected=suggestion.index;put(suggestion.token);}
+  },$('erase'));
   for(const key of ['key','help','album'])$(key).addEventListener('click',()=>openDialog(key));
   $('dialog').addEventListener('close',resumeDesk);
   $('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))closeDialog();});

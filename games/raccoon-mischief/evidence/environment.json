@@ -1,0 +1,8 @@
+{
+  "platform": "win32",
+  "release": "10.0.26300",
+  "arch": "x64",
+  "cpu": "13th Gen Intel(R) Core(TM) i7-13700KF",
+  "logicalProcessors": 24,
+  "totalMemoryGiB": 96
+}

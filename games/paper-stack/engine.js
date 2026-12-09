@@ -13,7 +13,9 @@
   }
   function advance(game,dt){
     if(!game.active||game.over||!Number.isFinite(dt)||dt<=0)return;
-    const speed=Math.min(265,105+game.score*4.1);
+    const top=game.blocks[game.blocks.length-1];
+    const room=game.active.axis==='x'?top.w:top.d;
+    const speed=Math.min(265,105+game.score*4.1)*Math.max(.42,Math.min(1,Math.sqrt(room/SIZE)));
     game.phase=(game.phase+speed*dt)%(RANGE*4);
     const offset=game.phase<=RANGE*2?-RANGE+game.phase:RANGE*3-game.phase;
     game.active[game.active.axis]=game.active.origin+offset;

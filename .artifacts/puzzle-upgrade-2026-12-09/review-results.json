@@ -1,0 +1,4803 @@
+{
+  "date": "2026-12-09",
+  "method": "Headless Chrome, real pointer/keyboard/touch events; reference solutions for sampled completions; desktop viewport simulation, not physical devices.",
+  "checks": [
+    "Pipe: persistent leak diagnosis follows rotate/undo; preview is read-only; H keeps board focus; second H applies once; undo restores; touch inverse rotation works.",
+    "Pipe: middle level 50 completed through real clicks, reference orientations used; maximum 7x7 hint preview checked across eight languages and four viewports.",
+    "Traffic: exact remaining-distance analysis for optimal and detour paths; checkpoint save/replace/reload/restore/undo; score preserved; two-star replay to three stars; filter only includes eligible completed puzzles; selecting current puzzle preserves progress; level 50 completed through real keyboard controls with reference solution."
+  ],
+  "layouts": [
+    {
+      "slug": "pipe-workshop",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 56,
+          "bottom": 52,
+          "w": 48,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 116,
+          "right": 560,
+          "bottom": 146,
+          "w": 190,
+          "h": 30
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 152,
+          "right": 560,
+          "bottom": 196,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 251,
+          "right": 487,
+          "bottom": 295,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 60,
+          "bottom": 50,
+          "w": 52,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 526.34375,
+          "right": 750,
+          "bottom": 566.34375,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 580.34375,
+          "right": 750,
+          "bottom": 626.34375,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 694.34375,
+          "right": 632,
+          "bottom": 738.34375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 74,
+          "bottom": 62,
+          "w": 56,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 374.34375,
+          "right": 1262,
+          "bottom": 414.34375,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 428.34375,
+          "right": 1262,
+          "bottom": 474.34375,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 542.34375,
+          "right": 1144,
+          "bottom": 586.34375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 74,
+          "bottom": 62,
+          "w": 56,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 96,
+          "bottom": 52,
+          "w": 88,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "en",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 108.140625,
+          "bottom": 50,
+          "w": 100.140625,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 532.453125,
+          "right": 750,
+          "bottom": 572.453125,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 586.453125,
+          "right": 750,
+          "bottom": 632.453125,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 700.453125,
+          "right": 632,
+          "bottom": 744.453125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 125.84375,
+          "bottom": 62,
+          "w": 107.84375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 380.453125,
+          "right": 1262,
+          "bottom": 420.453125,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 434.453125,
+          "right": 1262,
+          "bottom": 480.453125,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 548.453125,
+          "right": 1144,
+          "bottom": 592.453125,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 125.84375,
+          "bottom": 62,
+          "w": 107.84375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 34.5,
+          "y": 97,
+          "right": 285.5,
+          "bottom": 348,
+          "w": 251,
+          "h": 251
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 414.5625,
+          "right": 312,
+          "bottom": 448.5625,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 454.5625,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 55.4375
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 80,
+          "bottom": 52,
+          "w": 72,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ja",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 86,
+          "bottom": 50,
+          "w": 78,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ja",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 526.34375,
+          "right": 750,
+          "bottom": 566.34375,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 580.34375,
+          "right": 750,
+          "bottom": 626.34375,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 694.34375,
+          "right": 632,
+          "bottom": 738.34375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 102,
+          "bottom": 62,
+          "w": 84,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ja",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 374.34375,
+          "right": 1262,
+          "bottom": 414.34375,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 428.34375,
+          "right": 1262,
+          "bottom": 474.34375,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 542.34375,
+          "right": 1144,
+          "bottom": 586.34375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 102,
+          "bottom": 62,
+          "w": 84,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 95.296875,
+          "bottom": 52,
+          "w": 87.296875,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ko",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 102.5625,
+          "bottom": 50,
+          "w": 94.5625,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ko",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 540.71875,
+          "right": 750,
+          "bottom": 580.71875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 594.71875,
+          "right": 750,
+          "bottom": 640.71875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 708.71875,
+          "right": 632,
+          "bottom": 752.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 119.84375,
+          "bottom": 62,
+          "w": 101.84375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "ko",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 388.71875,
+          "right": 1262,
+          "bottom": 428.71875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 442.71875,
+          "right": 1262,
+          "bottom": 488.71875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 556.71875,
+          "right": 1144,
+          "bottom": 600.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 119.84375,
+          "bottom": 62,
+          "w": 101.84375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 89.625,
+          "bottom": 52,
+          "w": 81.625,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "fr",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 96.4375,
+          "bottom": 50,
+          "w": 88.4375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 543.828125,
+          "right": 750,
+          "bottom": 602.609375,
+          "w": 280,
+          "h": 58.78125
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 616.609375,
+          "right": 750,
+          "bottom": 662.609375,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 730.609375,
+          "right": 632,
+          "bottom": 774.609375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 113.234375,
+          "bottom": 62,
+          "w": 95.234375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "fr",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 391.828125,
+          "right": 1262,
+          "bottom": 450.609375,
+          "w": 280,
+          "h": 58.78125
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 464.609375,
+          "right": 1262,
+          "bottom": 510.609375,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 578.609375,
+          "right": 1144,
+          "bottom": 622.609375,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 113.234375,
+          "bottom": 62,
+          "w": 95.234375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 96,
+          "bottom": 52,
+          "w": 88,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 130.1875,
+          "bottom": 50,
+          "w": 122.1875,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "de",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 553.21875,
+          "right": 750,
+          "bottom": 593.21875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 607.21875,
+          "right": 750,
+          "bottom": 653.21875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 721.21875,
+          "right": 632,
+          "bottom": 765.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 149.578125,
+          "bottom": 62,
+          "w": 131.578125,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "de",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 401.21875,
+          "right": 1262,
+          "bottom": 441.21875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 455.21875,
+          "right": 1262,
+          "bottom": 501.21875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 569.21875,
+          "right": 1144,
+          "bottom": 613.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 149.578125,
+          "bottom": 62,
+          "w": 131.578125,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 96,
+          "bottom": 52,
+          "w": 88,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "es",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 115.234375,
+          "bottom": 50,
+          "w": 107.234375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 553.21875,
+          "right": 750,
+          "bottom": 593.21875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 607.21875,
+          "right": 750,
+          "bottom": 653.21875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 721.21875,
+          "right": 632,
+          "bottom": 765.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 133.484375,
+          "bottom": 62,
+          "w": 115.484375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "es",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 401.21875,
+          "right": 1262,
+          "bottom": 441.21875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 455.21875,
+          "right": 1262,
+          "bottom": 501.21875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 569.21875,
+          "right": 1144,
+          "bottom": 613.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 133.484375,
+          "bottom": 62,
+          "w": 115.484375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#status",
+          "x": 8,
+          "y": 426,
+          "right": 312,
+          "bottom": 460,
+          "w": 304,
+          "h": 34
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 138,
+          "y": 516,
+          "right": 182,
+          "bottom": 560,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 8,
+          "right": 92.90625,
+          "bottom": 52,
+          "w": 84.90625,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "items": [
+        {
+          "s": "#board",
+          "x": 73.5,
+          "y": 84,
+          "right": 292.5,
+          "bottom": 303,
+          "w": 219,
+          "h": 219
+        },
+        {
+          "s": "#status",
+          "x": 370,
+          "y": 108.5,
+          "right": 560,
+          "bottom": 153.5,
+          "w": 190,
+          "h": 45
+        },
+        {
+          "s": "#hint",
+          "x": 467.5,
+          "y": 159.5,
+          "right": 560,
+          "bottom": 203.5,
+          "w": 92.5,
+          "h": 44
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 443,
+          "y": 258.5,
+          "right": 487,
+          "bottom": 302.5,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 8,
+          "y": 6,
+          "right": 99.984375,
+          "bottom": 50,
+          "w": 91.984375,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board",
+          "x": 31,
+          "y": 342,
+          "right": 433,
+          "bottom": 744,
+          "w": 402,
+          "h": 402
+        },
+        {
+          "s": "#status",
+          "x": 470,
+          "y": 553.21875,
+          "right": 750,
+          "bottom": 593.21875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 614,
+          "y": 607.21875,
+          "right": 750,
+          "bottom": 653.21875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 588,
+          "y": 721.21875,
+          "right": 632,
+          "bottom": 765.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 117.0625,
+          "bottom": 62,
+          "w": 99.0625,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board",
+          "x": 226,
+          "y": 129,
+          "right": 750,
+          "bottom": 653,
+          "w": 524,
+          "h": 524
+        },
+        {
+          "s": "#status",
+          "x": 982,
+          "y": 401.21875,
+          "right": 1262,
+          "bottom": 441.21875,
+          "w": 280,
+          "h": 40
+        },
+        {
+          "s": "#hint",
+          "x": 1126,
+          "y": 455.21875,
+          "right": 1262,
+          "bottom": 501.21875,
+          "w": 136,
+          "h": 46
+        },
+        {
+          "s": "#reverse-mode",
+          "x": 1100,
+          "y": 569.21875,
+          "right": 1144,
+          "bottom": 613.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": "#back",
+          "x": 18,
+          "y": 18,
+          "right": 117.0625,
+          "bottom": 62,
+          "w": 99.0625,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pipe-workshop",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board",
+          "x": 29,
+          "y": 97,
+          "right": 291,
+          "bottom": 359,
+          "w": 262,
+          "h": 262
+        },
+        {
+          "s": "#hint",
+          "x": 85.25,
+          "y": 466,
+          "right": 157.5,
+          "bottom": 510,
+          "w": 72.25,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 257.71875,
+          "right": 674,
+          "bottom": 766.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 276.71875,
+          "right": 655,
+          "bottom": 320.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 692.28125,
+          "right": 655,
+          "bottom": 747.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 105.71875,
+          "right": 930,
+          "bottom": 614.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 124.71875,
+          "right": 911,
+          "bottom": 168.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 540.28125,
+          "right": 911,
+          "bottom": 595.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "en",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 235.21875,
+          "right": 674,
+          "bottom": 788.78125,
+          "w": 580,
+          "h": 553.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 254.21875,
+          "right": 655,
+          "bottom": 298.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 714.78125,
+          "right": 655,
+          "bottom": 769.78125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 83.21875,
+          "right": 930,
+          "bottom": 636.78125,
+          "w": 580,
+          "h": 553.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 102.21875,
+          "right": 911,
+          "bottom": 146.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 562.78125,
+          "right": 911,
+          "bottom": 617.78125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ja",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ja",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 257.71875,
+          "right": 674,
+          "bottom": 766.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 276.71875,
+          "right": 655,
+          "bottom": 320.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 692.28125,
+          "right": 655,
+          "bottom": 747.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ja",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 105.71875,
+          "right": 930,
+          "bottom": 614.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 124.71875,
+          "right": 911,
+          "bottom": 168.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 540.28125,
+          "right": 911,
+          "bottom": 595.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ko",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ko",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 257.71875,
+          "right": 674,
+          "bottom": 766.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 276.71875,
+          "right": 655,
+          "bottom": 320.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 692.28125,
+          "right": 655,
+          "bottom": 747.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "ko",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 105.71875,
+          "right": 930,
+          "bottom": 614.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 124.71875,
+          "right": 911,
+          "bottom": 168.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 540.28125,
+          "right": 911,
+          "bottom": 595.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "fr",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 235.21875,
+          "right": 674,
+          "bottom": 788.78125,
+          "w": 580,
+          "h": 553.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 254.21875,
+          "right": 655,
+          "bottom": 298.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 714.78125,
+          "right": 655,
+          "bottom": 769.78125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "fr",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 83.21875,
+          "right": 930,
+          "bottom": 636.78125,
+          "w": 580,
+          "h": 553.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 102.21875,
+          "right": 911,
+          "bottom": 146.21875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 562.78125,
+          "right": 911,
+          "bottom": 617.78125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "de",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 257.71875,
+          "right": 674,
+          "bottom": 766.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 276.71875,
+          "right": 655,
+          "bottom": 320.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 692.28125,
+          "right": 655,
+          "bottom": 747.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "de",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 105.71875,
+          "right": 930,
+          "bottom": 614.28125,
+          "w": 580,
+          "h": 508.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 124.71875,
+          "right": 911,
+          "bottom": 168.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 540.28125,
+          "right": 911,
+          "bottom": 595.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 33.796875,
+          "right": 289,
+          "bottom": 77.796875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "es",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 245.71875,
+          "right": 674,
+          "bottom": 778.28125,
+          "w": 580,
+          "h": 532.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 264.71875,
+          "right": 655,
+          "bottom": 308.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 704.28125,
+          "right": 655,
+          "bottom": 759.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "es",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 93.71875,
+          "right": 930,
+          "bottom": 626.28125,
+          "w": 580,
+          "h": 532.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 112.71875,
+          "right": 911,
+          "bottom": 156.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 552.28125,
+          "right": 911,
+          "bottom": 607.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 302,
+          "bottom": 554,
+          "w": 284,
+          "h": 540
+        },
+        {
+          "s": "#close-dialog",
+          "x": 245,
+          "y": 27,
+          "right": 289,
+          "bottom": 71,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 31,
+          "y": 486,
+          "right": 289,
+          "bottom": 541,
+          "w": 258,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": "#close-dialog",
+          "x": 487,
+          "y": 33,
+          "right": 531,
+          "bottom": 77,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 94,
+          "y": 245.71875,
+          "right": 674,
+          "bottom": 778.28125,
+          "w": 580,
+          "h": 532.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 611,
+          "y": 264.71875,
+          "right": 655,
+          "bottom": 308.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 113,
+          "y": 704.28125,
+          "right": 655,
+          "bottom": 759.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 350,
+          "y": 93.71875,
+          "right": 930,
+          "bottom": 626.28125,
+          "w": 580,
+          "h": 532.5625
+        },
+        {
+          "s": "#close-dialog",
+          "x": 867,
+          "y": 112.71875,
+          "right": 911,
+          "bottom": 156.71875,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 369,
+          "y": 552.28125,
+          "right": 911,
+          "bottom": 607.28125,
+          "w": 542,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic-route",
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#dialog",
+          "x": 18,
+          "y": 14,
+          "right": 550,
+          "bottom": 306,
+          "w": 532,
+          "h": 292
+        },
+        {
+          "s": ".dialog-footer",
+          "x": 37,
+          "y": 232,
+          "right": 531,
+          "bottom": 287,
+          "w": 494,
+          "h": 55
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 58,
+          "bottom": 47.390625,
+          "w": 48,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 170.5,
+          "right": 558,
+          "bottom": 214.5,
+          "w": 49.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 170.5,
+          "right": 501.25,
+          "bottom": 214.5,
+          "w": 49.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 62,
+          "bottom": 42.09375,
+          "w": 52,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 220.5,
+          "right": 558,
+          "bottom": 256.5,
+          "w": 220,
+          "h": 36
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 622.890625,
+          "right": 756,
+          "bottom": 666.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 622.890625,
+          "right": 684.25,
+          "bottom": 666.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 64,
+          "bottom": 52.09375,
+          "w": 52,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 676.890625,
+          "right": 756,
+          "bottom": 717.1875,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 470.890625,
+          "right": 1188,
+          "bottom": 514.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 470.890625,
+          "right": 1116.25,
+          "bottom": 514.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 144,
+          "bottom": 52.09375,
+          "w": 52,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 524.890625,
+          "right": 1188,
+          "bottom": 565.1875,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 85,
+          "bottom": 47.390625,
+          "w": 75,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "en",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 170.5,
+          "right": 558,
+          "bottom": 214.5,
+          "w": 49.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 170.5,
+          "right": 501.25,
+          "bottom": 214.5,
+          "w": 49.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 110.140625,
+          "bottom": 42.09375,
+          "w": 100.140625,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 220.5,
+          "right": 558,
+          "bottom": 256.5,
+          "w": 220,
+          "h": 36
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 622.890625,
+          "right": 756,
+          "bottom": 666.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 622.890625,
+          "right": 684.25,
+          "bottom": 666.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 112.140625,
+          "bottom": 52.09375,
+          "w": 100.140625,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 676.890625,
+          "right": 756,
+          "bottom": 717.1875,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "en",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 470.890625,
+          "right": 1188,
+          "bottom": 514.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 470.890625,
+          "right": 1116.25,
+          "bottom": 514.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 192.140625,
+          "bottom": 52.09375,
+          "w": 100.140625,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 524.890625,
+          "right": 1188,
+          "bottom": 565.1875,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 82,
+          "bottom": 47.390625,
+          "w": 72,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ja",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 167.3125,
+          "right": 558,
+          "bottom": 217.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 167.3125,
+          "right": 501.25,
+          "bottom": 217.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 88,
+          "bottom": 42.09375,
+          "w": 78,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 223.6875,
+          "right": 558,
+          "bottom": 259.6875,
+          "w": 220,
+          "h": 36
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ja",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 622.890625,
+          "right": 756,
+          "bottom": 666.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 622.890625,
+          "right": 684.25,
+          "bottom": 666.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 90,
+          "bottom": 52.09375,
+          "w": 78,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 676.890625,
+          "right": 756,
+          "bottom": 717.1875,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ja",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 470.890625,
+          "right": 1188,
+          "bottom": 514.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 470.890625,
+          "right": 1116.25,
+          "bottom": 514.890625,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 170,
+          "bottom": 52.09375,
+          "w": 78,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 524.890625,
+          "right": 1188,
+          "bottom": 565.1875,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 85,
+          "bottom": 47.390625,
+          "w": 75,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ko",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 167.3125,
+          "right": 558,
+          "bottom": 217.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 167.3125,
+          "right": 501.25,
+          "bottom": 217.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 104.5625,
+          "bottom": 42.09375,
+          "w": 94.5625,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 223.6875,
+          "right": 558,
+          "bottom": 259.6875,
+          "w": 220,
+          "h": 36
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ko",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 637.84375,
+          "right": 756,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 637.84375,
+          "right": 684.25,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 106.5625,
+          "bottom": 52.09375,
+          "w": 94.5625,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 691.84375,
+          "right": 756,
+          "bottom": 732.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "ko",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 485.84375,
+          "right": 1188,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 485.84375,
+          "right": 1116.25,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 186.5625,
+          "bottom": 52.09375,
+          "w": 94.5625,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 539.84375,
+          "right": 1188,
+          "bottom": 580.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 85,
+          "bottom": 47.390625,
+          "w": 75,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "fr",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 158.3125,
+          "right": 558,
+          "bottom": 208.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 158.3125,
+          "right": 501.25,
+          "bottom": 208.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 98.4375,
+          "bottom": 42.09375,
+          "w": 88.4375,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 214.6875,
+          "right": 558,
+          "bottom": 268.6875,
+          "w": 220,
+          "h": 54
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 637.84375,
+          "right": 756,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 637.84375,
+          "right": 684.25,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 100.4375,
+          "bottom": 52.09375,
+          "w": 88.4375,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 691.84375,
+          "right": 756,
+          "bottom": 732.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "fr",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 485.84375,
+          "right": 1188,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 485.84375,
+          "right": 1116.25,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 180.4375,
+          "bottom": 52.09375,
+          "w": 88.4375,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 539.84375,
+          "right": 1188,
+          "bottom": 580.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 78,
+          "bottom": 47.390625,
+          "w": 68,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "de",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 158.3125,
+          "right": 558,
+          "bottom": 208.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 158.3125,
+          "right": 501.25,
+          "bottom": 208.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 132.1875,
+          "bottom": 42.09375,
+          "w": 122.1875,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 214.6875,
+          "right": 558,
+          "bottom": 268.6875,
+          "w": 220,
+          "h": 54
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "de",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 637.84375,
+          "right": 756,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 637.84375,
+          "right": 684.25,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 134.1875,
+          "bottom": 52.09375,
+          "w": 122.1875,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 691.84375,
+          "right": 756,
+          "bottom": 732.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "de",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 485.84375,
+          "right": 1188,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 485.84375,
+          "right": 1116.25,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 214.1875,
+          "bottom": 52.09375,
+          "w": 122.1875,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 539.84375,
+          "right": 1188,
+          "bottom": 580.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 456.40625,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 85,
+          "bottom": 47.390625,
+          "w": 75,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "es",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 158.3125,
+          "right": 558,
+          "bottom": 208.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 158.3125,
+          "right": 501.25,
+          "bottom": 208.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 117.234375,
+          "bottom": 42.09375,
+          "w": 107.234375,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 214.6875,
+          "right": 558,
+          "bottom": 268.6875,
+          "w": 220,
+          "h": 54
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 637.84375,
+          "right": 756,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 637.84375,
+          "right": 684.25,
+          "bottom": 681.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 119.234375,
+          "bottom": 52.09375,
+          "w": 107.234375,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 691.84375,
+          "right": 756,
+          "bottom": 732.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "es",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 485.84375,
+          "right": 1188,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 485.84375,
+          "right": 1116.25,
+          "bottom": 529.84375,
+          "w": 64.75,
+          "h": 44
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 199.234375,
+          "bottom": 52.09375,
+          "w": 107.234375,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 539.84375,
+          "right": 1188,
+          "bottom": 580.140625,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 36,
+          "y": 121.953125,
+          "right": 268,
+          "bottom": 353.953125,
+          "w": 232,
+          "h": 232
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 450.03125,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 163.5,
+          "y": 450.03125,
+          "right": 233.25,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 8.59375,
+          "right": 85,
+          "bottom": 47.390625,
+          "w": 75,
+          "h": 38.796875
+        },
+        {
+          "s": "#status",
+          "x": 10,
+          "y": 506.40625,
+          "right": 310,
+          "bottom": 540,
+          "w": 300,
+          "h": 33.59375
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "scrollW": 568,
+      "scrollH": 321,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 62,
+          "y": 110,
+          "right": 256,
+          "bottom": 304,
+          "w": 194,
+          "h": 194
+        },
+        {
+          "s": "#route",
+          "x": 508.25,
+          "y": 167.3125,
+          "right": 558,
+          "bottom": 217.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 451.5,
+          "y": 167.3125,
+          "right": 501.25,
+          "bottom": 217.6875,
+          "w": 49.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 10,
+          "y": 13.90625,
+          "right": 101.984375,
+          "bottom": 42.09375,
+          "w": 91.984375,
+          "h": 28.1875
+        },
+        {
+          "s": "#status",
+          "x": 338,
+          "y": 223.6875,
+          "right": 558,
+          "bottom": 259.6875,
+          "w": 220,
+          "h": 36
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 24,
+          "y": 371.515625,
+          "right": 428,
+          "bottom": 775.515625,
+          "w": 404,
+          "h": 404
+        },
+        {
+          "s": "#route",
+          "x": 691.25,
+          "y": 634.65625,
+          "right": 756,
+          "bottom": 685.03125,
+          "w": 64.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 619.5,
+          "y": 634.65625,
+          "right": 684.25,
+          "bottom": 685.03125,
+          "w": 64.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 12,
+          "y": 11.90625,
+          "right": 103.984375,
+          "bottom": 52.09375,
+          "w": 91.984375,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 476,
+          "y": 695.03125,
+          "right": 756,
+          "bottom": 735.328125,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 208.5,
+          "y": 148.03125,
+          "right": 755.5,
+          "bottom": 695.03125,
+          "w": 547,
+          "h": 547
+        },
+        {
+          "s": "#route",
+          "x": 1123.25,
+          "y": 482.65625,
+          "right": 1188,
+          "bottom": 533.03125,
+          "w": 64.75,
+          "h": 50.375
+        },
+        {
+          "s": "#hint",
+          "x": 1051.5,
+          "y": 482.65625,
+          "right": 1116.25,
+          "bottom": 533.03125,
+          "w": 64.75,
+          "h": 50.375
+        },
+        {
+          "s": ".back",
+          "x": 92,
+          "y": 11.90625,
+          "right": 183.984375,
+          "bottom": 52.09375,
+          "w": 91.984375,
+          "h": 40.1875
+        },
+        {
+          "s": "#status",
+          "x": 908,
+          "y": 543.03125,
+          "right": 1188,
+          "bottom": 583.328125,
+          "w": 280,
+          "h": 40.296875
+        }
+      ]
+    },
+    {
+      "slug": "pocket-traffic",
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "items": [
+        {
+          "s": "#board-wrap",
+          "x": 32.5,
+          "y": 121.65625,
+          "right": 271.5,
+          "bottom": 360.65625,
+          "w": 239,
+          "h": 239
+        },
+        {
+          "s": "#route",
+          "x": 240.25,
+          "y": 456.40625,
+          "right": 310,
+          "bottom": 500.40625,
+          "w": 69.75,
+          "h": 44
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108",
+  "durationSeconds": 4.891,
+  "success": true
+}

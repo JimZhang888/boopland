@@ -11,7 +11,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .text-button{min-height:30px;box-shadow:none;border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:3px 7px;font-size:12px}
 .icon-button{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:3px 7px;border:0;box-shadow:none;background:none;text-decoration:none;color:var(--ink);font-size:23px}
 .shell{height:100vh;height:100dvh;max-width:1300px;margin:auto;padding:10px max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:grid;grid-template-rows:40px minmax(0,1fr);gap:12px}
-.topbar{display:flex;align-items:center;border-bottom:1px solid var(--line);gap:5px}.topbar h1{font-size:23px;letter-spacing:.03em;line-height:1;margin:0 auto 0 6px;font-family:Georgia,"KaiTi",serif;white-space:nowrap}.back{gap:7px}.back-text{font-size:12px}
+.topbar{display:flex;min-width:0;align-items:center;border-bottom:1px solid var(--line);gap:5px}.topbar h1{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:23px;letter-spacing:.03em;line-height:1;margin:0 auto 0 6px;font-family:Georgia,"KaiTi",serif;white-space:nowrap}.topbar>.icon-button{flex-shrink:0}.back{gap:7px}.back-text{font-size:12px}
 .workshop{min-width:0;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) 134px 46px;gap:12px}
 .dashboard{grid-column:1;grid-row:1;padding:13px 12px;background:#fffef7ab;border:1px solid var(--line);border-radius:7px 12px 6px 10px;position:relative}
 .chapter{display:flex;justify-content:space-between;font-size:12px;font-weight:650;gap:6px}

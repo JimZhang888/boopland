@@ -1,0 +1,13 @@
+✔ all three pass: no sale, no charge; a lone bidder pays exactly the opening bid (1.0709ms)
+✔ withdrawal leaves both computers bidding and only the final buyer pays (0.1633ms)
+✔ an exact budget can win, one chip short cannot bid and keeps the turn (0.1469ms)
+✔ each computer accepts its exact next price and passes one chip short (0.1402ms)
+✔ six lots reconcile to cash and appraised value under 256 replayable bidding strategies (6.0511ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66.5946

@@ -53,7 +53,7 @@ class JugglingAct {
     // If two balls reach one hand together, a tap saves the one due to fall first.
     let next = null;
     for (const ball of this.balls) {
-      if (ball.from === side || !JugglingAct.inZone(ball)) continue;
+      if (ball.from === side || ball.phase !== 'flight' || ball.age < ball.duration - .075 || ball.age >= ball.duration + ball.window) continue;
       if (!next || ball.duration + ball.window - ball.age < next.duration + next.window - next.age) next = ball;
     }
     if (!next) return null;
@@ -69,7 +69,8 @@ class JugglingAct {
   }
 
   advance(dt) {
-    if (this.ended) return;
+    if (this.ended || !Number.isFinite(dt) || dt <= 0) return;
+    dt = Math.min(dt, .1);
     for (const ball of this.balls) {
       if (ball.phase === 'flight') {
         ball.age += dt;

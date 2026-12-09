@@ -1,0 +1,991 @@
+{
+  "date": "2026-12-10",
+  "scope": "Catalogue integration only; not a new full-game quality assessment",
+  "navigation": [
+    {
+      "protocol": "file",
+      "title": "纸页故事家",
+      "language": "zh-CN",
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "草药炼金铺",
+      "language": "zh-CN",
+      "viewport": [
+        568,
+        320
+      ],
+      "introductionClosed": true,
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "小镇监工",
+      "language": "zh-CN",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "旧物焕新所",
+      "language": "zh-CN",
+      "viewport": [
+        1280,
+        720
+      ],
+      "introductionClosed": true,
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "纸弹对决",
+      "language": "zh-CN",
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "地底守灯人",
+      "language": "zh-CN",
+      "viewport": [
+        568,
+        320
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "雾海渔记",
+      "language": "zh-CN",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "失落文字簿",
+      "language": "zh-CN",
+      "viewport": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "荒原复绿",
+      "language": "zh-CN",
+      "viewport": [
+        320,
+        568
+      ],
+      "introductionClosed": true,
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "纸境造景师",
+      "language": "zh-CN",
+      "viewport": [
+        568,
+        320
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "时停纸战",
+      "language": "zh-CN",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "纸械试验场",
+      "language": "zh-CN",
+      "viewport": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "捣蛋浣熊",
+      "language": "zh-CN",
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "双键小侠",
+      "language": "zh-CN",
+      "viewport": [
+        568,
+        320
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "双门奇旅",
+      "language": "zh-CN",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "file",
+      "title": "纸丘炮战",
+      "language": "zh-CN",
+      "viewport": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "纸页故事家",
+      "language": "de",
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "草药炼金铺",
+      "language": "de",
+      "viewport": [
+        568,
+        320
+      ],
+      "introductionClosed": true,
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "小镇监工",
+      "language": "de",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "旧物焕新所",
+      "language": "de",
+      "viewport": [
+        1280,
+        720
+      ],
+      "introductionClosed": true,
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "纸弹对决",
+      "language": "de",
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "地底守灯人",
+      "language": "de",
+      "viewport": [
+        568,
+        320
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "雾海渔记",
+      "language": "de",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "失落文字簿",
+      "language": "de",
+      "viewport": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "荒原复绿",
+      "language": "de",
+      "viewport": [
+        320,
+        568
+      ],
+      "introductionClosed": true,
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "纸境造景师",
+      "language": "de",
+      "viewport": [
+        568,
+        320
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "时停纸战",
+      "language": "de",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "纸械试验场",
+      "language": "de",
+      "viewport": [
+        1280,
+        720
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "捣蛋浣熊",
+      "language": "de",
+      "viewport": [
+        320,
+        568
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "双键小侠",
+      "language": "de",
+      "viewport": [
+        568,
+        320
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "双门奇旅",
+      "language": "de",
+      "viewport": [
+        768,
+        1024
+      ],
+      "passed": true
+    },
+    {
+      "protocol": "http",
+      "title": "纸丘炮战",
+      "language": "de",
+      "viewport": [
+        1280,
+        720
+      ],
+      "passed": true
+    }
+  ],
+  "languages": [
+    {
+      "language": "zh-CN",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "zh-CN",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "en",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "ja",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "ko",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "fr",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "de",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "es",
+      "title": "纸丘炮战",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "纸页故事家",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "草药炼金铺",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "小镇监工",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "旧物焕新所",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "纸弹对决",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "地底守灯人",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "雾海渔记",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "失落文字簿",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "荒原复绿",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "纸境造景师",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "时停纸战",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "纸械试验场",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "捣蛋浣熊",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "双键小侠",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "双门奇旅",
+      "passed": true
+    },
+    {
+      "language": "pt-BR",
+      "title": "纸丘炮战",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "titleFonts": [
+    {
+      "familyName": "Huiwen-mincho",
+      "postScriptName": "Huiwen-mincho",
+      "isCustomFont": true,
+      "glyphCount": 4
+    }
+  ],
+  "passed": true
+}

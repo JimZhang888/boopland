@@ -17,7 +17,7 @@ const KiteFlight = (() => {
     const section = practice ?? 0;
     const altitude = courses[section].launch;
     return { section, practice, altitude, peak: altitude, speed: 0, tension: .50,
-      strain: 0, elapsed: 0, legTime: 0, passed: 0, notice: '', noticeTime: 0, outcome: null };
+      precision: [], strain: 0, elapsed: 0, legTime: 0, passed: 0, notice: '', noticeTime: 0, outcome: null };
   }
   function advance(s, pull) {
     if (s.outcome) return;
@@ -45,6 +45,7 @@ const KiteFlight = (() => {
     const gate = courses[s.section];
     if (s.legTime + 1e-8 < gate.duration) return;
     if (Math.abs(s.altitude - gate.height) <= gate.radius) {
+      s.precision.push(Math.round(100*(1-Math.abs(s.altitude-gate.height)/gate.radius)));
       s.passed++;
       if (s.practice !== null || s.section === courses.length - 1) {
         s.outcome = 'finish';

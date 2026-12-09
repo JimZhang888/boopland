@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-09T16:06:59.848Z",
+  "method": "Independent Chromium CDP browser, real control events; explicitly labeled save fixtures and blocked-storage simulation.",
+  "checks": [
+    "mouse drag aim, native keyboard slider +1, step and hop with budget",
+    "32 gameplay layouts: 4 required viewports × 8 languages, full long grenade text; guide scrolling and close reachable",
+    "touch aiming, weapon selection and firing dig real soil",
+    "actual hidden tab pauses mid-flight; 1.2 s background and restored tab do not advance; file reload retains exact frozen save",
+    "defeat by legal passes, useful failure explanation, retry returns health/ammo/terrain to start",
+    "all three quick-match AI levels return a legal, finite turn to the player"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "zh-CN"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "en"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "ja"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "ko"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "fr"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 230
+      },
+      "lang": "de"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "es"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 306,
+        "height": 240
+      },
+      "lang": "pt-BR"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "zh-CN"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "en"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "ja"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "ko"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "fr"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "de"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "es"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 317,
+        "height": 211
+      },
+      "lang": "pt-BR"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "zh-CN"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "en"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "ja"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "ko"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "fr"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "de"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "es"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 750,
+        "height": 747
+      },
+      "lang": "pt-BR"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "zh-CN"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "en"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "ja"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "ko"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "fr"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "de"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "es"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "overflow": false,
+      "outside": [],
+      "canvas": {
+        "width": 1242,
+        "height": 426
+      },
+      "lang": "pt-BR"
+    }
+  ],
+  "errors": [],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "seconds": 78.096
+}

@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "date": "2026-12-09",
+  "sha256": {
+    "index.html": "bfb8cae33877cd82f30474c8761d9a1057f4f2bcfe749a550d03cc1154f896b7",
+    "style.css": "9a1af137489a11b869d4f4b915cd5ee9a03d341e7b750383b1e778ac0ddeb1bf",
+    "engine.js": "c2d6d4892b692e159901d11e5cb9ffd222a1e741be842f24e35c226541417dad",
+    "renderer.js": "cabf2992cb246767fa842e85ebde423e4ce964f426596edbabfe15f5bceaeeff",
+    "game.js": "1908833f2cfd40f8f1122fc6980867fd3d5c47468816abb2cc5e81dc655d4c18",
+    "locales.js": "05c3901bb0ca5bf1f1703f6cfbb9b43cdfd2a05b7d3fe533b1c6b434606cb925",
+    "cover.svg": "1551646b73545d668d95bfed7a7877e42022d2a70b88604444293f0287ea09a3"
+  }
+}

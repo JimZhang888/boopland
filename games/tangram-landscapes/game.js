@@ -69,6 +69,8 @@
   let current=0, scene=scenes[0], pieces=[], selected=-1, layout=null;
   let gesture=null, score={coverage:0,overlap:0}, dialogType='', celebrating=false, frame=0;
   const groups=[], cards=[];
+  let undoPoses=[];
+  function remember(){undoPoses.push(pieces.map(p=>({...p})));if(undoPoses.length>80)undoPoses.shift();}
   const pad=n=>String(n).padStart(2,'0');
   const icon=id=>'<svg class="ico" aria-hidden="true"><use href="#i-'+id+'"/></svg>';
   function mini(s,full=false){
@@ -222,6 +224,7 @@
     if(selected<0 || dialog.open || atlas.classList.contains('open'))return;
     const p=pieces[selected];
     if(command==='flip' && p.id!==4)return;
+    remember();
     if(command==='flip')p.flip=!p.flip;
     else p.turn=(p.turn+(command==='left'?7:1))%8;
     // Rotation stays at the current centre, including a piece still in its tray.
@@ -240,6 +243,7 @@
     const g=event.target.closest('.tan');if(!g)return;
     const id=Number(g.dataset.id),p=pieces[id],[x,y]=point(event),[cx,cy]=pos(p);
     select(id);layer.append(g);g.focus({preventScroll:true});
+    remember();
     gesture={pointer:event.pointerId,id,x,y,cx,cy,moved:0,original:{...p}};
     board.setPointerCapture(event.pointerId);event.preventDefault();
   });
@@ -287,7 +291,7 @@
     if(selected<0 || dialog.open || atlas.classList.contains('open') || gesture || e.altKey || e.ctrlKey || e.metaKey)return;
     const key=e.key.toLowerCase(),p=pieces[selected];
     if(nudges[e.key]){
-      e.preventDefault();const [x,y]=pos(p),[dx,dy]=nudges[e.key],step=e.shiftKey?5:1;
+      e.preventDefault();if(!e.repeat)remember();const [x,y]=pos(p),[dx,dy]=nudges[e.key],step=e.shiftKey?5:1;
       setPos(p,x+dx*step,y+dy*step);limit(p);drawPiece(p);updateScore(true);
     } else if(['q','e','f'].includes(key)){
       e.preventDefault();rotateOrFlip({q:'left',e:'right',f:'flip'}[key]);
@@ -318,6 +322,10 @@
   function openDialog(type){
     cancelGesture();dialogType=type;renderDialog();if(!dialog.open)dialog.showModal();
   }
+  GameQuality.button('quality-undo','undo',()=>{
+    if(!undoPoses.length||gesture||dialog.open||atlas.classList.contains('open'))return;
+    pieces=undoPoses.pop();celebrating=false;pieces.forEach(drawPiece);updateScore(false);
+  },$('reset'));
   $('help').onclick=()=>openDialog('help');$('reset').onclick=()=>openDialog('reset');
   dialog.querySelector('.dialog-x').onclick=()=>dialog.close();
   dialog.addEventListener('close',()=>{dialogType=''});
@@ -344,6 +352,7 @@
     refreshCards();updateStatus();if(layout)drawPaper();if(dialog.open)renderDialog();
   }
   function start(index,replay=false){
+    undoPoses=[];
     cancelGesture();
     if(pieces.length && !celebrating && index!==current)drafts.set(current,pieces.map(p=>({...p})));
     if(replay)drafts.delete(index);

@@ -13,7 +13,7 @@
       this.elapsed = 0; this.score = 0; this.strikes = 0; this.suspicion = 0;
       this.slackTime = 0; this.chain = 0; this.dodges = 0; this.caughtFor = 0;
       this.phase = 'safe'; this.phaseTime = 0; this.duration = 4500;
-      this.route = []; this.bag = []; this.visitCaught = false;
+      this.route = []; this.bag = []; this.visitCaught = false; this.riskTime = 0;
     }
     sample() { const n = this.random(); return Number.isFinite(n) ? Math.max(0, Math.min(.999999, n)) : .5; }
     start() { this.reset(); this.state = 'playing'; }
@@ -42,14 +42,14 @@
       this.route.push(['leave', 700]);
       if (kind === 'double') this.route.push(['turn', 1000 - fast * 200], watch(), ['leave', 700]);
       this.route.push(['safe', 3400 + this.sample() * 1500 - fast * 600]);
-      this.visitCaught = false;
+      this.visitCaught = false; this.riskTime = 0;
     }
     advance(events) {
       if (this.phase === 'safe') this.nextVisit();
       const previous = this.phase;
       [this.phase, this.duration] = this.route.shift();
       this.phaseTime = 0;
-      if (previous === 'watch' && !this.visitCaught) { this.dodges++; events.push('dodge'); }
+      if (previous === 'watch' && !this.visitCaught) { this.dodges++; if(this.riskTime>=300)this.score+=Math.min(50,20+Math.floor(this.riskTime/100)*2); this.riskTime=0; events.push('dodge'); }
       events.push(this.phase);
     }
     finish(reason, events) { this.state = reason; this.held = false; this.chain = 0; events.push(reason); }
@@ -62,6 +62,7 @@
       this.caughtFor = Math.max(0, this.caughtFor - dt);
       if (this.slacking) {
         this.chain += dt; this.slackTime += dt;
+        if(this.phase==='approach'||this.phase==='turn')this.riskTime+=dt;
         this.score += dt / 1000 * 20 * this.multiplier;
       }
       if (this.watching && this.slacking) this.suspicion = Math.min(100, this.suspicion + dt * .09);

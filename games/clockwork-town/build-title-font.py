@@ -25,7 +25,7 @@ code = (game / "game.js").read_text(encoding="utf-8")
 title_map = re.search(r"const titleKeys = \{([^;]+)\};", code).group(1)
 keys = sorted(set(re.findall(r":'([^']+)'", title_map)) | {
     "name", "noteTitle", "yard", "workshop", "tower", "greenhouse", "bridge", "station",
-    "notebook", "repairs", "repairRestartTitle", "repairTitle", "repairPipe", "repairWater", "repairBalance", "jClue"
+    "notebook", "repairs", "repairRestartTitle", "repairTitle", "repairPipe", "repairWater", "repairBalance", "jClue", "inspect", "mixes", "mixTitle"
 })
 keys = sorted(set(keys) | set(json.loads(subprocess.check_output([
     "node", "-e", "process.stdout.write(JSON.stringify(require('./engine.js').rooms))"

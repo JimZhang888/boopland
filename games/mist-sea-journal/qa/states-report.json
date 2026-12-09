@@ -1,0 +1,18 @@
+{
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "checks": [
+    "Touch move, manual placement, rotation, overlap rejection, lift and pending-save reload",
+    "Actual night damage ends voyage, rescue retains records, restores resources and permits new sailing",
+    "Rotation preserves progress"
+  ],
+  "errors": []
+}

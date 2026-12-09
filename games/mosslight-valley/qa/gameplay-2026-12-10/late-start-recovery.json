@@ -1,0 +1,718 @@
+{
+  "kind": "public-action simulation; first 21 days deliberately slept through",
+  "won": true,
+  "day": 93,
+  "money": 19595,
+  "trace": [
+    {
+      "day": 23,
+      "money": 35,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 24,
+      "money": 35,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 25,
+      "money": 40,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 26,
+      "money": 40,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 27,
+      "money": 40,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 28,
+      "money": 40,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 29,
+      "money": 40,
+      "bundles": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 30,
+      "money": 482,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 31,
+      "money": 507,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 32,
+      "money": 1403,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 33,
+      "money": 1458,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 34,
+      "money": 1988,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 35,
+      "money": 2493,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 36,
+      "money": 2548,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 37,
+      "money": 2823,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 38,
+      "money": 3573,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 39,
+      "money": 3653,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 40,
+      "money": 3928,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 41,
+      "money": 4423,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 42,
+      "money": 5357,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 43,
+      "money": 5632,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 44,
+      "money": 5212,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 45,
+      "money": 5212,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 46,
+      "money": 5212,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 47,
+      "money": 5462,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 48,
+      "money": 5462,
+      "bundles": [
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "day": 49,
+      "money": 5912,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 50,
+      "money": 6514,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 51,
+      "money": 6514,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 52,
+      "money": 7396,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 53,
+      "money": 8086,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 54,
+      "money": 8086,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 55,
+      "money": 8344,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 56,
+      "money": 9034,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 57,
+      "money": 9034,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 58,
+      "money": 9292,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 59,
+      "money": 10557,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 60,
+      "money": 10557,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 61,
+      "money": 10815,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 62,
+      "money": 11805,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 63,
+      "money": 11805,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 64,
+      "money": 12063,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 65,
+      "money": 11688,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 66,
+      "money": 11688,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 67,
+      "money": 11688,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 68,
+      "money": 11998,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 69,
+      "money": 11998,
+      "bundles": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "day": 70,
+      "money": 12394,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 71,
+      "money": 12994,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 72,
+      "money": 12994,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 73,
+      "money": 13114,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 74,
+      "money": 13714,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 75,
+      "money": 13714,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 76,
+      "money": 13834,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 77,
+      "money": 14434,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 78,
+      "money": 14434,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 79,
+      "money": 14554,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 80,
+      "money": 15879,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 81,
+      "money": 15879,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 82,
+      "money": 15999,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 83,
+      "money": 16869,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 84,
+      "money": 16869,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 85,
+      "money": 17043,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 86,
+      "money": 16935,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 87,
+      "money": 16935,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 88,
+      "money": 16935,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 89,
+      "money": 17135,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 90,
+      "money": 17135,
+      "bundles": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 91,
+      "money": 12619,
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 92,
+      "money": 13189,
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "day": 93,
+      "money": 15797,
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

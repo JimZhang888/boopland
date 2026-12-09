@@ -52,6 +52,15 @@
       if (fixed) description.push(t('locked'));
       b.setAttribute('aria-label', description.join(' · '));
       b.title = description.join(' · ');
+      if(selected&&!fixed&&isDesk()){
+        const preview={...state,beds:state.beds.map(stay=>stay?{...stay}:null)};
+        if(inn.place(preview,selected,i)){
+          const wishes=inn.assessment(preview,i), count=wishes.filter(w=>w.ok).length;
+          const badge=document.createElement('small');badge.textContent='✓ '+count+'/'+wishes.length;
+          badge.style.cssText='position:absolute;right:5px;bottom:3px;background:#fffdf0;color:#526b4e;border-radius:3px;padding:1px 3px';b.append(badge);
+          b.title+=' · '+wishes.map(w=>(w.ok?'✓ ':'× ')+t(w.reason,{name:w.friend?guestName(w.friend):''})).join(' · ');
+        }
+      }
       return b;
     });
     $('rooms').replaceChildren(...nodes);
@@ -89,6 +98,7 @@
   }
   function render() {
     const focused = document.activeElement?.id;
+    if(typeof forecast!=='undefined')forecast.disabled=state.day>=inn.arrivals.length-1;
     $('day').textContent = t('day', { n:state.day + 1 });
     document.querySelectorAll('.daydots i').forEach((dot, i) => dot.classList.toggle('on', i <= state.day));
     $('cash').textContent = totals('fee');
@@ -242,7 +252,12 @@
     const body = $('sheetBody'), actions = $('actions');
     const title = $('sheetTitle');
     actions.replaceChildren();
-    if (sheet === 'help') {
+    if (sheet === 'forecast') {
+      title.textContent=GameQuality.t('tomorrow');body.replaceChildren();
+      const future=inn.arrivals[state.day+1]||[];
+      for(const g of future){const row=document.createElement('p');row.className='guestRow';row.textContent=describe(g);body.append(row);}
+      actions.append(action('close',closeSheet));
+    } else if (sheet === 'help') {
       title.textContent = t('help');
       body.innerHTML = [['key','helpMove'],['quiet','helpRooms'],['coin','helpPay']].map(([i, k]) =>
         '<p class="guideLine">' + icon(i) + '<span>' + t(k) + '</span></p>').join('');
@@ -270,6 +285,7 @@
       actions.append(action('replay', fresh));
     }
   }
+  const forecast=GameQuality.button('quality-forecast','tomorrow',()=>openSheet('forecast'),$('help'));
   $('help').addEventListener('click', () => openSheet('help'));
   $('restart').addEventListener('click', () => openSheet('restart'));
   $('dismiss').addEventListener('click', closeSheet);

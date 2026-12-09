@@ -1,0 +1,19 @@
+✔ fold page 1: hints yield a legal finish with no folding through the cat (0.9391ms)
+✔ fold page 2: hints yield a legal finish with no folding through the cat (0.6265ms)
+✔ fold page 3: hints yield a legal finish with no folding through the cat (0.1248ms)
+✔ fold page 4: hints yield a legal finish with no folding through the cat (0.106ms)
+✔ fold page 5: hints yield a legal finish with no folding through the cat (0.1701ms)
+✔ fold page 6: hints yield a legal finish with no folding through the cat (0.4489ms)
+✔ fold page 7: hints yield a legal finish with no folding through the cat (0.3574ms)
+✔ fold page 8: hints yield a legal finish with no folding through the cat (0.776ms)
+✔ fold page 9: hints yield a legal finish with no folding through the cat (0.3511ms)
+✔ fold page 10: hints yield a legal finish with no folding through the cat (0.3911ms)
+✔ folded strip is skipped only while folded and heading prevents backtracking (0.1045ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.1401

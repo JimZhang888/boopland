@@ -1,0 +1,558 @@
+{
+  "checks": [
+    "Stationary waiting produces a real ink-hit failure",
+    "R retries immediately",
+    "Pause stops world and cancels held movement",
+    "Resume does not retain a held key",
+    "Nearby legal pickup changes time budget",
+    "Refresh resumes world position, time and ammo",
+    "Background/frozen lifecycle pauses with no time jump",
+    "Lobby return preserves lang query",
+    "Exit and return offers and restores the current run",
+    "Touch pointer cancellation releases movement",
+    "Touch aim consumes neither ammo nor time",
+    "Touch aim, fire and stick movement complete the first room",
+    "Malformed JSON save safely resets",
+    "Corrupt record shape safely resets",
+    "Storage unavailable still allows play",
+    "Static HTTP and file entry both work",
+    "Continuous sample completed without browser exceptions"
+  ],
+  "layouts": [
+    {
+      "label": "room9-play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "room9-pause",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "room9-play",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "room9-pause",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "room9-play",
+      "w": 768,
+      "h": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "outside": [],
+      "canvas": {
+        "width": 728,
+        "height": 485.328125
+      }
+    },
+    {
+      "label": "room9-pause",
+      "w": 768,
+      "h": 1024,
+      "scrollW": 768,
+      "scrollH": 1024,
+      "outside": [],
+      "canvas": {
+        "width": 728,
+        "height": 485.328125
+      }
+    },
+    {
+      "label": "room9-play",
+      "w": 1280,
+      "h": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "outside": [],
+      "canvas": {
+        "width": 714,
+        "height": 476
+      }
+    },
+    {
+      "label": "room9-pause",
+      "w": 1280,
+      "h": 720,
+      "scrollW": 1280,
+      "scrollH": 720,
+      "outside": [],
+      "canvas": {
+        "width": 714,
+        "height": 476
+      }
+    },
+    {
+      "label": "zh-CN play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "zh-CN help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "zh-CN landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "en play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "en help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "en landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "ja play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "ja help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "ja landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "ko play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "ko help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "ko landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "fr play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "fr help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "fr landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "de play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "de help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "de landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "es play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "es help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "es landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    },
+    {
+      "label": "pt-BR play",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "pt-BR help",
+      "w": 320,
+      "h": 568,
+      "scrollW": 320,
+      "scrollH": 568,
+      "outside": [],
+      "canvas": {
+        "width": 300,
+        "height": 200
+      }
+    },
+    {
+      "label": "pt-BR landscape-help",
+      "w": 568,
+      "h": 320,
+      "scrollW": 568,
+      "scrollH": 320,
+      "outside": [],
+      "canvas": {
+        "width": 357,
+        "height": 238
+      }
+    }
+  ],
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "title": "时停纸战",
+      "weapon": "空手 · 仍可反弹",
+      "feedback": "空手：拾取道具或反弹",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+      "labels": [
+        "玩法手册",
+        "暂停",
+        "纸面战场：绿色折翼信使、红色文具敌人、书本掩体与蓝色反弹尺。",
+        "战斗操作",
+        "拖动摇杆移动，松手停时",
+        "按住推进时间；松开立即停止"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "en",
+      "title": "Paper Timefight",
+      "weapon": "Empty hands · can deflect",
+      "feedback": "Empty hands: pick up or deflect",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=en",
+      "labels": [
+        "How to play",
+        "Pause",
+        "Paper arena: green folded courier, red stationery enemies, book cover and blue reflecting rulers.",
+        "Combat controls",
+        "Drag the stick to move; release to freeze",
+        "Hold to advance time; release to stop"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "ja",
+      "title": "紙の時止めバトル",
+      "weapon": "手ぶら · 反射は可能",
+      "feedback": "手ぶら：拾うか反射しよう",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=ja",
+      "labels": [
+        "遊び方",
+        "一時停止",
+        "紙の戦場：緑の折り紙配達人、赤い文具の敵、本の遮蔽物、青い反射定規。",
+        "戦闘操作",
+        "スティックを動かすと移動、離すと時が止まる",
+        "長押しで時間を進め、離すと止める"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "ko",
+      "title": "종이 시간 전투",
+      "weapon": "빈손 · 반사 가능",
+      "feedback": "빈손: 줍거나 반사하세요",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=ko",
+      "labels": [
+        "게임 방법",
+        "일시정지",
+        "종이 전장: 초록 종이 배달부, 빨간 문구 적, 책 엄폐물과 파란 반사 자.",
+        "전투 조작",
+        "스틱을 끌어 이동하고 놓아서 시간 정지",
+        "길게 누르면 시간이 흐르고 놓으면 정지"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "fr",
+      "title": "Bataille de papier",
+      "weapon": "Mains vides · parade possible",
+      "feedback": "Mains vides : ramassez ou déviez",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=fr",
+      "labels": [
+        "Mode d’emploi",
+        "Pause",
+        "Arène de papier : coursier vert, ennemis rouges, livres protecteurs et règles bleues réfléchissantes.",
+        "Commandes de combat",
+        "Glissez le stick pour bouger, relâchez pour figer le temps",
+        "Maintenez pour avancer le temps, relâchez pour arrêter"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "de",
+      "title": "Papierzeit-Gefecht",
+      "weapon": "Leere Hände · Abwehr möglich",
+      "feedback": "Leere Hände: aufheben oder abwehren",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=de",
+      "labels": [
+        "Spielanleitung",
+        "Pause",
+        "Papierarena: grüner Faltkurier, rote Schreibwarengegner, Bücher als Deckung und blaue Reflexionslineale.",
+        "Kampfsteuerung",
+        "Stick ziehen zum Bewegen, loslassen zum Zeitstopp",
+        "Halten lässt die Zeit laufen, Loslassen hält sie an"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "es",
+      "title": "Combate de papel",
+      "weapon": "Manos vacías · puedes desviar",
+      "feedback": "Manos vacías: recoge o desvía",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=es",
+      "labels": [
+        "Cómo jugar",
+        "Pausa",
+        "Campo de papel: mensajero verde, enemigos rojos, libros de cobertura y reglas azules reflectantes.",
+        "Controles de combate",
+        "Arrastra el mando para moverte; suelta para parar el tiempo",
+        "Mantén para avanzar el tiempo; suelta para detenerlo"
+      ],
+      "missing": []
+    },
+    {
+      "lang": "pt-BR",
+      "title": "Combate de Papel",
+      "weapon": "Mãos vazias · pode rebater",
+      "feedback": "Mãos vazias: pegue ou rebata",
+      "returnUrl": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+      "labels": [
+        "Como jogar",
+        "Pausar",
+        "Arena de papel: mensageiro verde, inimigos vermelhos, livros de cobertura e réguas azuis refletoras.",
+        "Controles de combate",
+        "Arraste o controle para mover; solte para parar o tempo",
+        "Segure para avançar o tempo; solte para parar"
+      ],
+      "missing": []
+    }
+  ],
+  "method": "Browser automation via actual CDP keyboard, mouse and touch input. Supplementary late-room checks use the legitimately earned campaign save. No physical devices or human participants.",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "lifecycleErrors": [],
+  "httpPort": 64628,
+  "performance": {
+    "method": "requestAnimationFrame timestamp intervals, headless Chrome, --disable-gpu, no claim about physical phone FPS",
+    "durationSeconds": 83.069,
+    "samples": 4983,
+    "p50ms": 16.69999999999709,
+    "p95ms": 16.79999999998836,
+    "maxms": 16.80000000000291
+  },
+  "errors": [],
+  "completed": true,
+  "durationSeconds": 106.341
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-10",
+  "runtime": "v24.15.0",
+  "method": "Node rule tests. State injection is limited to physics unit cases; all 18 completion routes and alternate route use legal controls only.",
+  "checks": [
+    "18 legal control routes reach their actual goals without a death",
+    "normal and tangential velocity transform preserves speed for all 16 cardinal pairs",
+    "actual plane crossing required; contact alone never transports",
+    "placement is continuous over valid surfaces, with edge clamp and clear errors",
+    "oversized body and blocked exit do not pass an aperture",
+    "door relocation during crossing is rejected; a grounded clear body is allowed",
+    "3500 px/s body cannot tunnel through a 32 px wall or ground",
+    "jump buffer and coyote time produce one jump, never repeated jump energy",
+    "fall recovery preserves doors and counters; lost crates respawn",
+    "valid active save resumes deterministically; malformed and displaced-door saves rejected",
+    "30 / 60 / 144 Hz outer frames produce identical fixed-step states",
+    "a second legal first-room solution uses a floor entrance and an elevated wall exit"
+  ],
+  "passed": 12
+}

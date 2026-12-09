@@ -1,0 +1,69 @@
+{
+  "checks": [
+    "language change preserves partially cleaned dirt",
+    {
+      "name": "real touch completed timed commission on 320x568",
+      "elapsed": 5.7221999999999795
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "states": [
+        "success",
+        "collection",
+        "detail",
+        "paused",
+        "restart"
+      ],
+      "language": "de"
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "states": [
+        "success",
+        "collection",
+        "detail",
+        "paused",
+        "restart"
+      ],
+      "language": "de"
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "states": [
+        "success",
+        "collection",
+        "detail",
+        "paused",
+        "restart"
+      ],
+      "language": "de"
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "states": [
+        "success",
+        "collection",
+        "detail",
+        "paused",
+        "restart"
+      ],
+      "language": "de"
+    },
+    "failure dialog on all four required viewports (timer fixture)",
+    "actual file navigation back to lobby preserves German language"
+  ],
+  "errors": [],
+  "passed": true
+}

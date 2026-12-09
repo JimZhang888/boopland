@@ -1,0 +1,72 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-09",
+  "prompts": [
+    {
+      "asset": "farm-spring-v2.png",
+      "prompt": "Use case: stylized-concept.\nAsset type: production background map for an actual top-down 2D pixel farming game, Mosslight Valley.\nCreate an exquisitely crafted cozy countryside farm map. Native crisp pixel art with finely clustered pixels, rich but tasteful greens, golden sunlight, teal water, lilac and cream wildflowers, warm terracotta roof tiles, detailed timber and stone. It should feel like a polished premium indie farming RPG environment, lovingly hand-drawn pixel art, not a flat vector illustration, not a low-detail block sketch, not 3D. Light from upper left, soft pixel-shaped shadows, gentle fairy-tale atmosphere. Orthographic overhead three-quarter RPG view, north up, every building facade faces south. No horizon or sky. Fill the entire image with the playable landscape. Output aspect ratio 16:11, ideally 1536x1056.\nImportant functional layout: use a 512 by 352 logical coordinate system for this full image, then scale it uniformly. Keep these landmarks precisely located so game interactions line up:\n- A very charming ivy-covered farmhouse at x84..156, y58..121, with layered red clay roof, chimney, flower boxes, a little porch. Door center approximately (120,115).\n- A timber barn and fenced paddock at x342..418, y63..190; barn door near (380,119). The paddock floor is empty grassy space for dynamic animals, no baked-in livestock.\n- A picturesque artisan workshop at x84..149, y180..238, sage roof, stacked firewood and barrels. Door near (123,234).\n- A small roofed stone well centered (170,149).\n- MOST IMPORTANT: a clean rectangular open growing area exactly x216..312 and y124..252. Keep this entire 96x128 rectangle as quiet, uniform lightly textured olive-brown soil, NO plants, NO objects, NO paths, NO subdivisions, NO fences within it. The actual crop grid is drawn by the game. Delicate low wooden fences may surround but NEVER intrude into this rectangle.\n- A winding cyan creek runs vertically along the right edge at x435..512, with rocky banks, reeds, little reflections. A wooden fishing jetty from x400..444, y225..247 reaches it.\n- Soft sandy paths link all doorways, pass beside the growing area, and cross east-west at y275. Open walkable spaces around center and south.\nCompose the rest with beautifully varied round trees, fruit trees, grasses, flower clusters, mossy rocks, a few stepping stones, fence gates, buckets, tiny garden details. The trees frame the scene, never conceal the soil rectangle or doors. Everything in one coherent small scale; abundant detail without cluttering the playable middle.\nNo UI, no lettering, no labels, no borders, no title, no watermark, no characters, no crops in the reserved field. This is the actual GAME MAP, not a promotional landscape painting."
+    },
+    {
+      "asset": "village-v2.png",
+      "prompt": "Create a NEW production game map matching the exact exquisite detailed pixel-art style, scale, colors and overhead three-quarter projection of the attached farm. The reference is STYLE ONLY. No characters, no lettering, UI, watermark, borders or labels. Full playable landscape, no sky, north up, sun from top-left. Approximate 16:11 aspect, 1536x1056. Use a 512x352 logical coordinate map. Lovely handcrafted pixel clusters, richly textured foliage, warm timber and stone, teal creek on rightmost x435..512, paths and clear grassy spaces. A charming countryside village with a blue-green roofed town hall (x208..304 y43..112), doorway at (258,117). A flower and produce shop with striped cream and sage awning at (x89..159 y107..159), entrance(127,172). A warm timber guild building at x337..409,y106..156 and a little empty wooden noticeboard at (376,160). Beautiful stone fountain at (254,192), village cobblestone square around it. Keep open space for people at (161,236),(346,239),(202,285),(310,285). Cottage gardens, hydrangeas, planters, mailboxes, benches, apple trees, lanterns, lovely stonewalls and stone bridge crossing creeknear y270. Fine detail but clearly walkable center. No lighthouse."
+    },
+    {
+      "asset": "forest-v2.png",
+      "prompt": "Create a NEW production game map matching the exact exquisite detailed pixel-art style, scale, colors and overhead three-quarter projection of the attached farm. The reference is STYLE ONLY. No characters, no lettering, UI, watermark, borders or labels. Full playable landscape, no sky, north up, sun from top-left. Approximate 16:11 aspect, 1536x1056. Use a 512x352 logical coordinate map. Lovely handcrafted pixel clusters, richly textured foliage, warm timber and stone, teal creek on rightmost x435..512, paths and clear grassy spaces. An enchanting lush woodland foraging area. Beautifully layered broadleaf and pine trees, tiny wildflowers, mossy fallen logs, a little stone ruin and fern beds around periphery. Twelve OPEN CLEARINGS centered at x104,194,284,374 in rows y110,180,250. Keep an approximately 30x30 grassy space at EACH of those twelve points empty for game items. Soft sandy trails link the clearings. No buildings or large obstacles in middle, no baked-in harvestable objects in clearings. A wooden fishing jetty at x397..444 y274..295. Clear turquoise creek and small waterfall at upper-right, winding creek along right edge. Magical dappled afternoon sunshine, a few tiny mushrooms in ornamental border only."
+    },
+    {
+      "asset": "mine-v2.png",
+      "prompt": "Create a NEW production game map matching the exact exquisite detailed pixel-art style, scale, colors and overhead three-quarter projection of the attached farm. The reference is STYLE ONLY. No characters, no lettering, UI, watermark, borders or labels. Full playable landscape, no sky, north up, sun from top-left. Approximate 16:11 aspect, 1536x1056. Use a 512x352 logical coordinate map. Lovely handcrafted pixel clusters, richly textured foliage, warm timber and stone, teal creek on rightmost x435..512, paths and clear grassy spaces. The entrance to an old crystal mine set in mossy mountain foothills. Layered detailed slate rocks and cliffs across top x85..420,y9..125. Dark arched mine portal centered (254,105), wooden supports with warm hanging lamps and amethyst crystals. Door mouth x223..287 y62..125, path arrives at (254,136). Rusty rails run down from opening at x243..267 y125..270. Empty mine cart at edge of rails. Timber elevator shaft x330..364 y179..214, platform at (347,218). Rich teal underground spring pool at x92..160 y249..303 with fishing spot at (124,279). Ore chunks, tiny crystals, crates and weathered pickaxes decorate around cliff edges, clear center and south grasspaths, ferns and pine trees on outer edges. Creek rightmost edge with rockybanks. Atmospheric glows from cavern, outside warm daylight."
+    },
+    {
+      "asset": "characters-v2.png",
+      "prompt": "Production character sprite sheet for the attached finely detailed pixel farming RPG. Style reference only; render NO scenery. TRUE TRANSPARENT background with isolated sprites, no colored or checkerboard background, no text, no grid lines. EXACTLY 5 equal columns and 3 equal rows on a 5:3 aspect canvas, all fifteen cells have equal size. Every sprite centered in its cell, at identical scale, with feet at 85% cell height, character height 72% cell height, at least 10% clear gutter. Five columns are five different charming adult villagers, from left to right: 1 farmer in straw hat with dark band, teal shirt, tan backpack, dark trousers and leather boots; 2 cheerful woman florist in coral blouse, cream apron, chestnut hair braid; 3 male woodworker in moss green vest and beige shirt, brown trousers; 4 female botanist in plum dress and brown boots, violet hair tied up; 5 mature bearded male miner in blue jacket, copper helmet and boots. All face mostly south looking slightly right, matching an overhead three-quarter farming game, full body, large expressive face, charming chibi proportions, crisp clustered pixel art, richly shaded clothing and hair. ROW 1 all five standing idle. ROW 2 same five in same order, left foot forward walking. ROW 3 same five in same order, right foot forward walking. Preserve every character identity, clothing and overall height across rows. Small soft oval foot shadow allowed. These are actual game sprites that will be cropped by exact equal grid coordinates; strict spacing and consistent scale essential."
+    },
+    {
+      "asset": "items-v2.png",
+      "prompt": "Production inventory icon atlas for the attached detailed pixel art farming RPG. Style reference only. TRUE TRANSPARENT background, no text, labels, checkerboard, boxes or grid lines. EXACTLY 8 equal columns and 6 equal rows; canvas 4:3 ratio ideally 1536x1152. 48 charming richly shaded crisp pixel-art object icons, precisely one centered in each cell with 20% transparent padding on all four sides. Consistent overhead three-quarter view, light upper left. Each object entirely fits inside its cell. Read left to right by row. ROW1: pink radish with green leaves; orange carrot; pea pod; red strawberry; red tomato; golden corn cob; cluster of blueberries; green melon. ROW2: purple beet with leaves; purple eggplant; purple grapes; orange pumpkin; white snowy turnip; green leek; pale blue frost berries; lavender snow flower. ROW3: stack of firewood logs; grey rock; copper ore; iron ore; purple crystal; red wild berry cluster; brown mushroom; green herb sprig. ROW4: cream egg; glass milk bottle; fluffy wool; golden carp fish; spotted trout fish; striped perch fish; pink salmon fish; icy blue fish. ROW5: luminous lavender moonfish; red jam jar; green pickle jar; wedge of cheese; folded cloth; bread loaf; soup bowl; sack of compost. ROW6: golden ancient relic; preserving jar; wooden cheese press; wooden loom; metal garden sprinkler; white hen; brown-white cow; fluffy white sheep. High quality cohesive premium pixel art, strong recognizable silhouettes, NO extra icons, do not combine or reorder cells."
+    },
+    {
+      "asset": "autumn-maps-v2.png",
+      "prompt": "Create a seasonal MAP ATLAS with EXACTLY 2 equal columns and 2 equal rows, no gutters or borders, 16:11 overall aspect ratio ideally 2048x1408. Four attached production game maps correspond respectively to top-left FARM, top-right VILLAGE, bottom-left FOREST, bottom-right MINE. Preserve each reference's exact composition, object positions, roads, field rectangle and landmarks in its quadrant. All four panels must show beautiful AUTUMN with richly colored copper, golden orange and crimson deciduous leaves, dark evergreen pine trees, fallen leaves at edges, warm light, crisp teal creeks. Keep the farmhouse soil rectangle completely bare and empty so game draws crops; keep woodland's twelve forage clearings empty; no characters, animals, UI, lettering, or logos. Must retain exquisite dense crisp pixel details of references. Only change seasonal environment, preserve all landmarks and proportions pixel-accurately. No additional buildings. Each map completely fills its equal quadrant. This is a technical atlas used by cropping equal quarters for the game, not a collage with margins."
+    },
+    {
+      "asset": "winter-maps-v2.png",
+      "prompt": "Create a seasonal MAP ATLAS with EXACTLY 2 equal columns and 2 equal rows, no gutters or borders, 16:11 overall aspect ratio ideally 2048x1408. Four attached production game maps correspond respectively to top-left FARM, top-right VILLAGE, bottom-left FOREST, bottom-right MINE. Preserve each reference's exact composition, object positions, roads, field rectangle and landmarks in its quadrant. All four panels must show beautiful WINTER with thick fluffy snow on grass, roofs, fences, tree branches and rocks, slate-blue frosted evergreens, frozen creek edges but turquoise flowing center, warm windows and lamps, cool daylight. Keep the farmhouse soil rectangle completely bare and empty so game draws crops; keep woodland's twelve forage clearings empty; no characters, animals, UI, lettering, or logos. Must retain exquisite dense crisp pixel details of references. Only change seasonal environment, preserve all landmarks and proportions pixel-accurately. No additional buildings. Each map completely fills its equal quadrant. This is a technical atlas used by cropping equal quarters for the game, not a collage with margins."
+    }
+  ],
+  "sources": [
+    [
+      "farm-spring-v2",
+      "f881a9c3-563f-4a61-add4-30be2edf0d42"
+    ],
+    [
+      "village-v2",
+      "48cfb9ef-f119-479e-a18b-4fd3cacba594"
+    ],
+    [
+      "forest-v2",
+      "758db1e7-ebf2-4f50-ba66-09ff3ebf378a"
+    ],
+    [
+      "mine-v2",
+      "5135d4ba-3163-45f3-bae8-dcf2217e7db2"
+    ],
+    [
+      "characters-v2",
+      "5ea8471d-c2f0-4a48-b4cf-998684580b42"
+    ],
+    [
+      "items-v2",
+      "87d34a0f-9380-4aa5-bb08-e01e1a75bf29"
+    ],
+    [
+      "autumn-maps-v2",
+      "86aa59b0-c64a-47b4-afdc-6b96b79f6ad8"
+    ],
+    [
+      "winter-maps-v2",
+      "4e4cf86d-a389-4a2a-826c-9f918536327a"
+    ]
+  ]
+}

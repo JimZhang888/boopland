@@ -9,6 +9,12 @@ const FoldCatPuzzle = (() => {
     { size: [5, 5], folds: ['x2', 'y2'], route: '03 13 33 31 21 22 12 11 01 00' },
     { size: [6, 5], folds: ['x2', 'y2', 'x3'], route: '00 10 40 41 51 53 43 33 23 22 32' }
   ];
+  designs.push(
+    {size:[6,5],folds:['x1','y2','x4'],route:'00 20 21 23 33 53 54 44 43 42 32'},
+    {size:[6,5],folds:['x2','y1','x4'],route:'04 14 34 33 53 52 50 40 41 31 21'},
+    {size:[6,6],folds:['x1','y2','x4'],route:'05 25 24 23 21 31 51 50 40 41 42 32 22'},
+    {size:[6,6],folds:['x2','y3','x4'],route:'00 10 30 31 32 34 35 55 54 44 43 33 23'}
+  );
   const directions = {
     N: { dx: 0, dy: -1, back: 'S' }, E: { dx: 1, dy: 0, back: 'W' },
     S: { dx: 0, dy: 1, back: 'N' }, W: { dx: -1, dy: 0, back: 'E' }

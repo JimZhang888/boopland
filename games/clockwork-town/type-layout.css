@@ -1,7 +1,7 @@
 /* Reading scale: Huiwen for headings, system UI for instructions and controls. */
 @font-face{
   font-family:"Clockwork Huiwen";
-  src:url('./assets/huiwen-clockwork-titles.woff2?v=ebffddfd019f') format('woff2');
+  src:url('./assets/huiwen-clockwork-titles.woff2?v=1cec6a235f53') format('woff2');
   font-style:normal;font-weight:400;font-display:swap;
 }
 :root{

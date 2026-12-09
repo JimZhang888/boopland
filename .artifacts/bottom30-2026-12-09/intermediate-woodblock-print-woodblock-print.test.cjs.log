@@ -1,0 +1,10 @@
+✔ woodblock all four works can score exactly 100 and duplicate finishing print is ignored (3.423ms)
+✔ woodblock position/angle limits, ink and print order affect score; restart clears layers (2.0538ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.3738

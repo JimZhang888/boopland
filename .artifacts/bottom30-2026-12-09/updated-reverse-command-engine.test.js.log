@@ -1,0 +1,14 @@
+✔ every instruction has exactly one symmetric opposite (0.4966ms)
+✔ following the instruction fails; selecting its opposite scores (0.2129ms)
+✔ streak boosts score, difficulty increases, and mistakes reset streak (0.3029ms)
+✔ timeouts consume exactly three opportunities and end the round (0.1618ms)
+✔ round clock runs during feedback, question clock waits, end wins over timeout (0.0825ms)
+✔ mixed mode generates both categories without repeating the last instruction (0.5824ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.674

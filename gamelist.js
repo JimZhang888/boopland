@@ -4,15 +4,36 @@
 // 可选：cover: "./games/游戏目录/cover.png"，作为卡片封面。
 // category 只选：休闲、益智、解谜、动作、策略、棋牌；分类译名由大厅统一提供。
 // compositeScore：综合评分（数字）；大厅按分数降序分页，同分保持清单顺序，未评分的排最后。
+// lobbyPlacement: "last"：按用户要求放在全部普通条目之后（包括未评分游戏），不改变历史评分。
 // 当前排序口径：v1 历史基础分 + 传统牌棋偏好减 2 分（20 款），九维 v2.2 复评仍待完成。
 // 基础分、扣分与当前榜单分见 docs/game-ratings.md；勿对已扣分的 compositeScore 再次扣分。
 // locales 按全局语言提供 title、description；缺少翻译时回退到基础字段。
 window.GAME_LIST = [
   {
+    title: "苔光山谷",
+    description: "走过84天四季，种植、养殖、钓鱼与下矿，把收获做成好物，结识邻居，修复山谷的灯塔。",
+    path: "./games/mosslight-valley/index.html",
+    compositeScore: 91.3,
+    category: "策略",
+    color: "#a8bb89",
+    cover: "./games/mosslight-valley/cover-v2.webp",
+    locales: {
+      en: { title: "Mosslight Valley", description: "Grow through 84 days and four seasons. Farm, raise animals, fish, mine and craft. Befriend the village and restore its beacon." },
+      ja: { title: "苔光の谷", description: "84日と四季を巡る農園生活。栽培、牧畜、釣り、採掘と制作。村人と親しくなり、谷の灯台を修復しよう。" },
+      ko: { title: "이끼빛 계곡", description: "84일의 사계절 농장 생활. 농사, 목축, 낚시, 채광과 제작으로 이웃과 친해지고 계곡의 등대를 복원해요." },
+      fr: { title: "Vallée de mousse", description: "84 jours et quatre saisons pour cultiver, élever, pêcher, miner et fabriquer. Rencontrez vos voisins et restaurez le phare." },
+      de: { title: "Mooslichttal", description: "84 Tage und vier Jahreszeiten: Ackerbau, Tierhaltung, Angeln, Bergbau und Handwerk. Finde Freunde und repariere den Leuchtturm." },
+      es: { title: "Valle de musgo", description: "84 días y cuatro estaciones para cultivar, criar animales, pescar, minar y fabricar. Haz amigos y restaura el faro del valle." },
+      'pt-BR': { title: "Vale do Musgo", description: "84 dias e quatro estações para plantar, criar animais, pescar, minerar e produzir. Faça amizades e restaure o farol do vale." }
+    }
+  },
+  {
     title: "云岫问心",
     description: "五章仙侠远行，探索分岔路线，搭配仙术与装备，挑战首领和无尽幻境，走向四种终章结局。",
     path: "./games/cloud-vow/index.html",
     compositeScore: 91,
+    // 自制游戏，玩法尚未充分验证；按用户要求在大厅最后一页展示。
+    lobbyPlacement: "last",
     category: "策略",
     color: "#cbded3",
     cover: "./games/cloud-vow/assets/landscape.png",
@@ -334,20 +355,20 @@ window.GAME_LIST = [
   },
   {
     title: "发条小镇",
-    description: "20章手绘冒险，十八份机关委托。连接管网、调配水量、交换砝码，挑战更少步数，让小镇重新运转。",
+    description: "20章纸雕冒险，十八份机关委托与持续变化的新图纸。观察场景、组合道具，用更少步数修好小镇。",
     path: "./games/clockwork-town/index.html",
-    compositeScore: 90.0,
+    compositeScore: 91.3,
     category: "解谜",
     color: "#e4e7d7",
     cover: "./games/clockwork-town/cover.svg",
     locales: {
-      en: { title: "Clockwork Town", description: "20 papercut chapters and 18 repair commissions. Connect pipes, share water and swap weights. Keep the town running in fewer moves." },
-      ja: { title: "ぜんまいの街", description: "20章の切り絵冒険と18件の修理依頼。配管をつなぎ、水を分け、重りを交換。少ない手数で街を動かそう。" },
-      ko: { title: "태엽 마을", description: "종이 공예 모험 20장과 수리 의뢰 18개. 배관을 잇고 물과 추를 옮겨 더 적은 수로 마을을 움직여요." },
-      fr: { title: "La ville mécanique", description: "20 chapitres en papier découpé et 18 réparations. Reliez les tuyaux, répartissez l’eau et échangez les poids en moins de coups." },
-      de: { title: "Uhrwerkstädtchen", description: "20 Scherenschnitt-Kapitel und 18 Reparaturen. Verbinde Rohre, verteile Wasser und tausche Gewichte mit möglichst wenigen Zügen." },
-      es: { title: "Pueblo de cuerda", description: "20 capítulos de papel recortado y 18 reparaciones. Conecta tuberías, reparte agua e intercambia pesas en menos pasos." },
-      'pt-BR': { title: "Vila de corda", description: "20 capítulos de papel recortado e 18 consertos. Ligue canos, distribua água e troque pesos com menos passos." }
+      en: { title: "Clockwork Town", description: "20 papercut chapters, 18 commissions and changing blueprints. Explore scenes, combine items and repair the town in fewer moves." },
+      ja: { title: "ぜんまいの街", description: "20章の切り絵冒険、18件の依頼と変化する設計図。場面を調べ、道具を組み合わせ、少ない手数で街を直そう。" },
+      ko: { title: "태엽 마을", description: "종이 공예 모험 20장, 의뢰 18개와 새로운 도면. 장면을 살피고 도구를 조합해 적은 수로 마을을 고쳐요." },
+      fr: { title: "La ville mécanique", description: "20 chapitres de papier, 18 missions et des plans variés. Explorez, assemblez les objets et réparez la ville en moins de coups." },
+      de: { title: "Uhrwerkstädtchen", description: "20 Papierkapitel, 18 Aufträge und wechselnde Baupläne. Erkunde Szenen, kombiniere Werkzeuge und repariere mit weniger Zügen." },
+      es: { title: "Pueblo de cuerda", description: "20 capítulos de papel, 18 encargos y planos variables. Explora, combina objetos y repara el pueblo en menos pasos." },
+      'pt-BR': { title: "Vila de corda", description: "20 capítulos de papel, 18 pedidos e projetos variados. Explore, combine itens e conserte a vila em menos passos." }
     }
   },
   {
@@ -552,7 +573,7 @@ window.GAME_LIST = [
     title: "俄罗斯方块",
     description: "一块一块慢慢叠，拼出整齐的小快乐。",
     path: "./games/tetris/index.html",
-    compositeScore: 90.5,
+    compositeScore: 87.5,
     category: "益智",
     color: "#e4e7dc",
     cover: "./games/tetris/cover.svg",
@@ -2512,40 +2533,40 @@ window.GAME_LIST = [
   },
   {
     "title": "口袋停车场",
-    "description": "沿车身方向挪动车辆，解开 30 个停车场，给目标小车让出一条路。",
+    "description": "沿车身方向挪动车辆，解开 99 个停车场，给目标小车让出一条路。",
     "category": "解谜",
     "path": "./games/pocket-traffic/index.html",
-    compositeScore: 92,
+    compositeScore: 93.3,
     "cover": "./games/pocket-traffic/cover.svg",
     "color": "#dce5d8",
     "locales": {
       "en": {
         "title": "Pocket Traffic",
-        "description": "Slide cars along their lanes and clear a path to the exit in 30 parking puzzles."
+        "description": "Slide cars along their lanes and clear a path to the exit in 99 parking puzzles."
       },
       "ja": {
         "title": "ポケット駐車場",
-        "description": "車を前後に動かして出口までの道を開こう。30の駐車場パズルに挑戦。"
+        "description": "車を前後に動かして出口までの道を開こう。99の駐車場パズルに挑戦。"
       },
       "ko": {
         "title": "포켓 주차장",
-        "description": "차량을 길이 방향으로 움직여 출구를 열어 보세요. 30개의 주차 퍼즐이 기다려요."
+        "description": "차량을 길이 방향으로 움직여 출구를 열어 보세요. 99개의 주차 퍼즐이 기다려요."
       },
       "fr": {
         "title": "Parking de poche",
-        "description": "Faites glisser les voitures pour dégager la sortie dans 30 petits parkings à résoudre."
+        "description": "Faites glisser les voitures pour dégager la sortie dans 99 petits parkings à résoudre."
       },
       "de": {
         "title": "Taschenparkplatz",
-        "description": "Verschiebe die Autos in ihrer Fahrtrichtung und mache in 30 Parkrätseln den Weg frei."
+        "description": "Verschiebe die Autos in ihrer Fahrtrichtung und mache in 99 Parkrätseln den Weg frei."
       },
       "es": {
         "title": "Aparcamiento de bolsillo",
-        "description": "Desliza los coches en su dirección y despeja la salida en 30 rompecabezas de aparcamiento."
+        "description": "Desliza los coches en su dirección y despeja la salida en 99 rompecabezas de aparcamiento."
       },
       "pt-BR": {
         "title": "Estacionamento de bolso",
-        "description": "Deslize os carros no sentido do comprimento e libere a saída em 30 quebra-cabeças."
+        "description": "Deslize os carros no sentido do comprimento e libere a saída em 99 quebra-cabeças."
       }
     },
     "order": 114
@@ -2592,40 +2613,40 @@ window.GAME_LIST = [
   },
   {
     "title": "管线工坊",
-    "description": "旋转纸上管件，接通中心与每个终端；五种尺寸、三十张图纸等你修通。",
+    "description": "旋转纸上管件，接通中心与每个终端；五种尺寸、99 张图纸等你修通。",
     "path": "./games/pipe-workshop/index.html",
-    compositeScore: 91.3,
+    compositeScore: 92.0,
     "cover": "./games/pipe-workshop/cover.svg",
     "category": "益智",
     "color": "#dce5d8",
     "locales": {
       "en": {
         "title": "Pipe Workshop",
-        "description": "Turn paper pipes to connect every terminal to the source. Solve thirty blueprints across five board sizes."
+        "description": "Turn paper pipes to connect every terminal to the source. Solve 99 blueprints across five board sizes."
       },
       "ja": {
         "title": "パイプ工房",
-        "description": "紙の上のパイプを回して、水源とすべての端末をつなごう。5サイズ、30枚の図面に挑戦。"
+        "description": "紙の上のパイプを回して、水源とすべての端末をつなごう。5サイズ、99枚の図面に挑戦。"
       },
       "ko": {
         "title": "파이프 공방",
-        "description": "종이 위 파이프를 돌려 수원과 모든 말단을 연결하세요. 다섯 크기의 도면 30개에 도전하세요."
+        "description": "종이 위 파이프를 돌려 수원과 모든 말단을 연결하세요. 다섯 크기의 도면 99개에 도전하세요."
       },
       "fr": {
         "title": "Atelier de tuyaux",
-        "description": "Tournez les tuyaux dessinés pour relier chaque extrémité à la source. Trente plans, cinq tailles de grille."
+        "description": "Tournez les tuyaux dessinés pour relier chaque extrémité à la source. 99 plans, cinq tailles de grille."
       },
       "de": {
         "title": "Rohrwerkstatt",
-        "description": "Drehe gezeichnete Rohre und verbinde alle Endpunkte mit der Quelle. Dreißig Baupläne in fünf Größen."
+        "description": "Drehe gezeichnete Rohre und verbinde alle Endpunkte mit der Quelle. 99 Baupläne in fünf Größen."
       },
       "es": {
         "title": "Taller de tuberías",
-        "description": "Gira las tuberías de papel para unir cada terminal a la fuente. Treinta planos en cinco tamaños."
+        "description": "Gira las tuberías de papel para unir cada terminal a la fuente. 99 planos en cinco tamaños."
       },
       "pt-BR": {
         "title": "Oficina de Canos",
-        "description": "Gire os canos de papel para ligar cada terminal à fonte. Trinta plantas em cinco tamanhos de tabuleiro."
+        "description": "Gire os canos de papel para ligar cada terminal à fonte. 99 plantas em cinco tamanhos de tabuleiro."
       }
     },
     "order": 116
@@ -2674,7 +2695,7 @@ window.GAME_LIST = [
     "title": "纸上 2048",
     "description": "滑动纸片合成 2048，继续挑战 4096 与 8192，支持撤销和自动续局。",
     "path": "./games/paper-2048/index.html",
-    compositeScore: 93.3,
+    compositeScore: 90.3,
     "category": "益智",
     "color": "#dce5d8",
     "cover": "./games/paper-2048/cover.svg",
@@ -4023,6 +4044,669 @@ window.GAME_LIST = [
       es: { title: "Xiaomei y el palacio de la bruja", description: "Orejas de conejo y una promesa olvidada. Explora 24 salas de historia y 18 retos en un palacio lunar." },
       'pt-BR': { title: "Xiaomei e o Palácio da Bruxa", description: "Orelhas de coelho e uma promessa esquecida. Explore 24 salas de história e 18 desafios num palácio lunar." }
     }
+  },
+  {
+    "title": "滑行邮差",
+    "description": "让兔子邮差滑过纸上小巷，借同伴停靠，把每封信送到家。48关渐进谜题、每日来信与无限新路线。",
+    "path": "./games/glide-post/index.html",
+    "compositeScore": 91.3,
+    "category": "益智",
+    "color": "#e1e6d4",
+    "cover": "./games/glide-post/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Glide Post",
+        "description": "Slide bunny couriers through paper lanes and use friends as stops. Deliver every letter across 48 puzzles, a daily letter and endless fresh routes."
+      },
+      "ja": {
+        "title": "すべる郵便屋",
+        "description": "うさぎの郵便屋を滑らせ、仲間に止めてもらって配達。48の段階的な謎、今日の手紙、新しい道が待っています。"
+      },
+      "ko": {
+        "title": "미끄럼 우편부",
+        "description": "토끼 우편부를 미끄러뜨리고 친구를 발판 삼아 편지를 배달해요. 48개 퍼즐, 오늘의 편지와 끝없는 새 경로를 즐겨요."
+      },
+      "fr": {
+        "title": "La Poste glissée",
+        "description": "Faites glisser les lapins facteurs et arrêtez-les grâce à leurs amis. 48 énigmes, une lettre quotidienne et de nouveaux trajets à volonté."
+      },
+      "de": {
+        "title": "Gleitpost",
+        "description": "Lass Hasenboten durch Papiergassen gleiten und mit Hilfe ihrer Freunde anhalten. 48 Rätsel, ein Tagesbrief und immer neue Routen."
+      },
+      "es": {
+        "title": "Correo deslizante",
+        "description": "Desliza carteros conejos y usa a sus amigos para frenar. Entrega cartas en 48 puzles, una ruta diaria y nuevas rutas sin fin."
+      },
+      "pt-BR": {
+        "title": "Correio deslizante",
+        "description": "Deslize coelhos carteiros e use os amigos para parar. Entregue cartas em 48 desafios, uma rota diária e novas rotas sem fim."
+      }
+    }
+  },
+  {
+    "title": "纸页故事家",
+    "description": "编排人物与场景，让友情、记忆和物品逐格传递，写完三章十八则有因有果的小镇故事。",
+    "path": "./games/paper-storyteller/index.html",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "cover": "./games/paper-storyteller/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Storyteller",
+        "description": "Arrange people and settings as friendships, memories and objects carry through eighteen causal comic puzzles in three chapters."
+      },
+      "ja": {
+        "title": "紙の物語作家",
+        "description": "人物と場面を並べ、友情・記憶・持ち物を次のコマへ。3章18話の小さな町の物語を完成させよう。"
+      },
+      "ko": {
+        "title": "종이 이야기꾼",
+        "description": "인물과 장면을 배치해 우정, 기억, 물건을 이어 가며 세 장으로 구성된 열여덟 편의 마을 이야기를 완성하세요."
+      },
+      "fr": {
+        "title": "Histoires de papier",
+        "description": "Placez personnages et décors, transmettez amitiés, souvenirs et objets, et composez dix-huit énigmes en trois chapitres."
+      },
+      "de": {
+        "title": "Papiergeschichten",
+        "description": "Ordne Figuren und Schauplätze an. Freundschaften, Erinnerungen und Gegenstände verbinden achtzehn Comicrätsel in drei Kapiteln."
+      },
+      "es": {
+        "title": "Cuentos de papel",
+        "description": "Ordena personajes y escenarios para transmitir amistades, recuerdos y objetos en dieciocho enigmas de cómic y tres capítulos."
+      },
+      "pt-BR": {
+        "title": "Histórias de papel",
+        "description": "Organize pessoas e cenários, levando amizades, lembranças e objetos por dezoito enigmas em quadrinhos e três capítulos."
+      }
+    },
+    "order": 156
+  },
+  {
+    "title": "草药炼金铺",
+    "description": "循草药的曲线探索炼金地图，调配十二种原创药剂，记录配方并经营风露小店。",
+    "path": "./games/herbal-alchemy/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/herbal-alchemy/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Herbal Alchemy",
+        "description": "Follow curved herb trails to discover twelve original potions, record recipes and run a little wind-and-dew shop."
+      },
+      "ja": {
+        "title": "草花の錬金店",
+        "description": "草が描く曲線で錬金地図を探索。12種の薬を発見し、処方を記録して風と露のお店を営もう。"
+      },
+      "ko": {
+        "title": "풀잎 연금술 가게",
+        "description": "약초의 곡선을 따라 지도를 탐험하고 12종의 물약을 발견하며 제조법을 기록해 작은 가게를 운영하세요."
+      },
+      "fr": {
+        "title": "L’herboristerie alchimique",
+        "description": "Suivez les courbes des herbes, découvrez douze potions originales, notez vos recettes et tenez une boutique de vent et de rosée."
+      },
+      "de": {
+        "title": "Die Kräuteralchemie",
+        "description": "Folge Kräuterkurven, entdecke zwölf eigene Tränke, notiere Rezepte und führe einen kleinen Laden für Wind und Tau."
+      },
+      "es": {
+        "title": "La herboristería alquímica",
+        "description": "Sigue las curvas de las hierbas, descubre doce pociones originales, anota recetas y lleva una tienda de viento y rocío."
+      },
+      "pt-BR": {
+        "title": "A botica alquímica",
+        "description": "Siga as curvas das ervas, descubra doze poções originais, registre receitas e cuide de uma lojinha de vento e orvalho."
+      }
+    },
+    "order": 157
+  },
+  {
+    "title": "小镇监工",
+    "description": "移动视线框调度农田、工坊与防线，在三段守镇日记和随机挑战中守住小镇。",
+    "path": "./games/town-overseer/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/town-overseer/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Town Overseer",
+        "description": "Move your gaze between farms, workshops and defences. Protect a little town through three journals and a random challenge."
+      },
+      "ja": {
+        "title": "小さな町の見守り役",
+        "description": "視線を畑、工房、防衛へ配り、3つの見守り日記とランダムな試練で町を守ろう。"
+      },
+      "ko": {
+        "title": "작은 마을 감독관",
+        "description": "농장과 공방, 방어 시설에 시선을 나누며 세 가지 일지와 무작위 도전에서 마을을 지켜 보세요."
+      },
+      "fr": {
+        "title": "Le veilleur du village",
+        "description": "Partagez votre regard entre fermes, ateliers et défenses. Protégez le village dans trois carnets et un défi aléatoire."
+      },
+      "de": {
+        "title": "Die kleine Stadtwache",
+        "description": "Verteile deinen Blick auf Felder, Werkstätten und Verteidigung. Schütze die Stadt in drei Tagebüchern und einer Zufallsherausforderung."
+      },
+      "es": {
+        "title": "Vigía del pueblo",
+        "description": "Reparte tu mirada entre granjas, talleres y defensas. Protege el pueblo en tres diarios y un desafío aleatorio."
+      },
+      "pt-BR": {
+        "title": "Vigia da vila",
+        "description": "Divida o olhar entre fazendas, oficinas e defesas. Proteja a vila em três diários e um desafio aleatório."
+      }
+    },
+    "order": 158
+  },
+  {
+    "title": "旧物焕新所",
+    "description": "用水枪、软刷和擦布焕新九件纸绘旧物，收集纹样与小故事。",
+    "path": "./games/old-things-renewal/index.html",
+    "category": "休闲",
+    "color": "#dce5d8",
+    "cover": "./games/old-things-renewal/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Old Things, New Light",
+        "description": "Spray, brush and polish nine illustrated old treasures to uncover patterns and little stories."
+      },
+      "ja": {
+        "title": "古道具の小さな再生屋",
+        "description": "水、ブラシ、布で九つの手描き古道具を磨き、模様と小さな物語を見つけましょう。"
+      },
+      "ko": {
+        "title": "오래된 물건 새빛 공방",
+        "description": "물과 솔, 천으로 손그림 옛 물건 아홉 개를 손질하며 무늬와 작은 이야기를 찾아보세요."
+      },
+      "fr": {
+        "title": "L'atelier du renouveau",
+        "description": "Rincez, brossez et essuyez neuf trésors illustrés pour retrouver leurs motifs et petites histoires."
+      },
+      "de": {
+        "title": "Die kleine Auffrischerei",
+        "description": "Spüle, bürste und poliere neun gezeichnete alte Schätze und entdecke Muster und kleine Geschichten."
+      },
+      "es": {
+        "title": "El taller de los recuerdos",
+        "description": "Lava, cepilla y pule nueve tesoros dibujados para descubrir sus motivos y pequeñas historias."
+      },
+      "pt-BR": {
+        "title": "Oficina de novos brilhos",
+        "description": "Lave, escove e dê brilho a nove tesouros ilustrados para revelar desenhos e pequenas histórias."
+      }
+    },
+    "order": 159
+  },
+  {
+    "title": "纸弹对决",
+    "description": "与三位纸偶进行有限信息概率对决，用窥看、换序和跳过闯过九场巡游或挑战无尽连胜。",
+    "path": "./games/paper-rounds/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/paper-rounds/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Rounds",
+        "description": "A little burst of paper, one fewer badge. Count what remains and find your moment in a hidden order."
+      },
+      "ja": {
+        "title": "紙ふぶき対決",
+        "description": "紙ふぶきが弾けると、バッジがひとつ。残りを数えて、見えない順番から好機を探そう。"
+      },
+      "ko": {
+        "title": "종이꽃 대결",
+        "description": "종이꽃이 피면 배지가 하나 줄어요. 남은 수를 세고 숨겨진 순서 속에서 기회를 찾으세요."
+      },
+      "fr": {
+        "title": "Duel de confettis",
+        "description": "Un petit nuage de papier, un badge en moins. Comptez ce qui reste et trouvez le bon moment dans un ordre caché."
+      },
+      "de": {
+        "title": "Papierduell",
+        "description": "Ein kleiner Papierwirbel, ein Abzeichen weniger. Zähle den Rest und finde deinen Moment in der verborgenen Reihenfolge."
+      },
+      "es": {
+        "title": "Duelo de papel",
+        "description": "Un pequeño estallido de papel, una insignia menos. Cuenta lo que queda y encuentra tu momento en un orden oculto."
+      },
+      "pt-BR": {
+        "title": "Duelo de papel",
+        "description": "Um pequeno estouro de papel, um broche a menos. Conte o que resta e encontre sua hora em uma ordem escondida."
+      }
+    },
+    "order": 160
+  },
+  {
+    "title": "地底守灯人",
+    "description": "深入三片随机矿区，背矿归来升级灯塔，亲手击退夜袭并找回遗物。",
+    "path": "./games/deep-lamp-keeper/index.html",
+    "category": "动作",
+    "color": "#dce5d8",
+    "cover": "./games/deep-lamp-keeper/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Deep Lamp Keeper",
+        "description": "Explore three shifting mines, haul ore home to upgrade your lamp, repel night raids and recover lost relics."
+      },
+      "ja": {
+        "title": "地底の灯守",
+        "description": "毎回変わる3つの鉱区を掘り、鉱石を持ち帰って灯台を強化。自ら夜襲を撃退し、遺物を取り戻そう。"
+      },
+      "ko": {
+        "title": "땅속 등불지기",
+        "description": "매번 달라지는 세 광산을 탐험하고 광석으로 등대를 강화하세요. 직접 야습을 막고 잃어버린 유물을 되찾으세요."
+      },
+      "fr": {
+        "title": "La sentinelle des profondeurs",
+        "description": "Explorez trois mines changeantes, rapportez du minerai pour améliorer le phare, repoussez les raids et retrouvez les reliques."
+      },
+      "de": {
+        "title": "Hüter des Tiefenlichts",
+        "description": "Erkunde drei zufällige Minen, trage Erz heim, verbessere deinen Leuchtturm und berge Relikte zwischen nächtlichen Angriffen."
+      },
+      "es": {
+        "title": "Guardián de la luz profunda",
+        "description": "Explora tres minas cambiantes, lleva mineral al faro para mejorarlo, repele ataques nocturnos y recupera reliquias."
+      },
+      "pt-BR": {
+        "title": "Guardião da luz profunda",
+        "description": "Explore três minas variáveis, leve minério ao farol para melhorá-lo, resista aos ataques noturnos e recupere relíquias."
+      }
+    },
+    "order": 161
+  },
+  {
+    "title": "雾海渔记",
+    "description": "驾驶小船探索四片纸绘海域，收纳十六种鱼，在雾起前决定返港时机。",
+    "path": "./games/mist-sea-journal/index.html",
+    "category": "策略",
+    "color": "#dce7e1",
+    "cover": "./games/mist-sea-journal/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Mist Sea Journal",
+        "description": "Explore four paper seas, pack sixteen fish species and choose when to return before the fog."
+      },
+      "ja": {
+        "title": "霧海の漁日記",
+        "description": "紙絵の四つの海を巡り、16種の魚を船倉に収め、霧が来る前に帰港を決めよう。"
+      },
+      "ko": {
+        "title": "안개 바다 일지",
+        "description": "종이 그림의 네 바다를 탐험하고 16종의 물고기를 정리하며 안개 속 귀항 시점을 결정하세요."
+      },
+      "fr": {
+        "title": "Carnet des brumes",
+        "description": "Explorez quatre mers de papier, rangez seize espèces et décidez quand rentrer avant la brume."
+      },
+      "de": {
+        "title": "Nebelmeer-Tagebuch",
+        "description": "Erkunde vier Papiermeere, verstaue sechzehn Fischarten und entscheide rechtzeitig über die Heimkehr."
+      },
+      "es": {
+        "title": "Diario del mar de niebla",
+        "description": "Explora cuatro mares de papel, organiza dieciséis especies y decide cuándo regresar antes de la niebla."
+      },
+      "pt-BR": {
+        "title": "Diário do Mar de Névoa",
+        "description": "Explore quatro mares de papel, organize dezesseis espécies e decida quando voltar antes da névoa."
+      }
+    },
+    "order": 162
+  },
+  {
+    "title": "失落文字簿",
+    "description": "读懂壁画与无声对话，破译24个原创符号，穿过三章花园并解开跨章终局。",
+    "path": "./games/lost-glyphs/index.html",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "cover": "./games/lost-glyphs/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Lost Glyph Notebook",
+        "description": "Read murals and silent conversations, decipher 24 original symbols across three garden chapters, and solve a connected finale."
+      },
+      "ja": {
+        "title": "失われた文字帳",
+        "description": "壁画と静かな会話から24のオリジナル記号を解読。庭を巡る3章を進み、すべてを結ぶ最後の仕掛けを解こう。"
+      },
+      "ko": {
+        "title": "잃어버린 문자 수첩",
+        "description": "벽화와 말 없는 대화에서 창작 기호 24개를 해독하고, 정원의 세 장을 거쳐 모든 단서를 잇는 마지막 장치를 풀어 보세요."
+      },
+      "fr": {
+        "title": "Le carnet des signes perdus",
+        "description": "Déchiffrez 24 signes originaux grâce aux fresques et aux échanges silencieux de trois jardins, puis reliez leurs énigmes dans un final commun."
+      },
+      "de": {
+        "title": "Das Buch der verlorenen Zeichen",
+        "description": "Entschlüssle 24 eigene Zeichen anhand von Wandbildern und stummen Gesprächen in drei Gartenkapiteln und verbinde alles im Finale."
+      },
+      "es": {
+        "title": "El cuaderno de los signos perdidos",
+        "description": "Descifra 24 símbolos originales mediante murales y conversaciones silenciosas en tres capítulos de jardín y resuelve su final conectado."
+      },
+      "pt-BR": {
+        "title": "O caderno dos sinais perdidos",
+        "description": "Decifre 24 símbolos originais em murais e conversas silenciosas, percorra três capítulos de jardim e reúna as pistas no desafio final."
+      }
+    },
+    "order": 163
+  },
+  {
+    "title": "荒原复绿",
+    "description": "在八片荒原规划净化、供水与群落，迎回动物，最后回收设施，让生态独立生长。",
+    "path": "./games/wasteland-rewild/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/wasteland-rewild/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Wasteland Rewild",
+        "description": "Restore eight barren regions with clean soil, water and habitats. Welcome wildlife, recycle every machine and leave a self-sustaining ecosystem."
+      },
+      "ja": {
+        "title": "荒野に芽吹く",
+        "description": "8つの荒野で浄化と水、植物のつながりを計画。動物を迎え、設備を回収して自立した生態系を残そう。"
+      },
+      "ko": {
+        "title": "황무지에 새싹",
+        "description": "여덟 황무지에서 정화와 급수, 식물 군락을 계획하세요. 동물을 맞이하고 시설을 회수해 자립하는 생태계를 남기세요."
+      },
+      "fr": {
+        "title": "Le retour du vivant",
+        "description": "Restaurez huit terres arides grâce au sol sain, à l’eau et aux habitats. Accueillez la faune, recyclez les machines et laissez un écosystème autonome."
+      },
+      "de": {
+        "title": "Wildnis kehrt zurück",
+        "description": "Belebe acht Ödlande mit sauberem Boden, Wasser und Lebensräumen. Begrüße Tiere, recycle jede Maschine und hinterlasse eine selbständige Natur."
+      },
+      "es": {
+        "title": "Vuelve la vida",
+        "description": "Restaura ocho tierras áridas con suelo limpio, agua y hábitats. Atrae fauna, recicla las máquinas y deja un ecosistema autónomo."
+      },
+      "pt-BR": {
+        "title": "O retorno do verde",
+        "description": "Restaure oito regiões áridas com solo limpo, água e habitats. Acolha a fauna, recicle as máquinas e deixe um ecossistema autossuficiente."
+      }
+    },
+    "order": 164
+  },
+  {
+    "title": "纸境造景师",
+    "description": "拉出小屋与围墙，铺路种树，让门窗自然生长；收藏四片纸境，导出自己的风景明信片。",
+    "path": "./games/paper-diorama/index.html",
+    "category": "休闲",
+    "color": "#dce5d8",
+    "cover": "./games/paper-diorama/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Diorama",
+        "description": "Draw cottages, walls and paths in a paper meadow. Shape roofs, grow gardens, save four landscapes and export your own postcards."
+      },
+      "ja": {
+        "title": "紙の小さな風景",
+        "description": "紙の草原に家や塀、小道を描こう。屋根と庭を自由に作り、4つの風景を保存して絵はがきに。"
+      },
+      "ko": {
+        "title": "종이 풍경 공방",
+        "description": "종이 초원에 집과 담장, 길을 그려 보세요. 지붕과 정원을 꾸미고 네 가지 풍경을 저장해 엽서로 간직하세요."
+      },
+      "fr": {
+        "title": "Paysages de papier",
+        "description": "Dessinez maisons, murs et chemins dans une prairie de papier. Façonnez les toits et jardins, gardez quatre paysages et créez vos cartes postales."
+      },
+      "de": {
+        "title": "Papierlandschaften",
+        "description": "Zeichne Häuser, Mauern und Wege auf einer Papierwiese. Gestalte Dächer und Gärten, speichere vier Landschaften und exportiere eigene Postkarten."
+      },
+      "es": {
+        "title": "Paisajes de papel",
+        "description": "Dibuja casas, muros y caminos en un prado de papel. Modela tejados y jardines, guarda cuatro paisajes y crea tus propias postales."
+      },
+      "pt-BR": {
+        "title": "Paisagens de papel",
+        "description": "Desenhe casas, muros e caminhos num campo de papel. Modele telhados e jardins, salve quatro paisagens e crie seus próprios cartões-postais."
+      }
+    },
+    "order": 165
+  },
+  {
+    "title": "时停纸战",
+    "description": "停步观察墨迹，移动推进时间。在三章纸页战场中走位、投掷与反弹，再回放自己的精彩战斗。",
+    "path": "./games/paper-timefight/index.html",
+    "category": "动作",
+    "color": "#dce5d8",
+    "cover": "./games/paper-timefight/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Timefight",
+        "description": "Stop to read the ink, move to advance time. Dodge, throw and deflect through three paper chapters, then replay your own fight."
+      },
+      "ja": {
+        "title": "紙の時止めバトル",
+        "description": "止まって軌道を読み、動いて時を進める。三章の紙の戦場で避け、投げ、はね返し、自分の戦いを再生しよう。"
+      },
+      "ko": {
+        "title": "종이 시간 전투",
+        "description": "멈춰 잉크를 읽고 움직여 시간을 흐르게 하세요. 세 챕터에서 피하고 던지고 반사한 뒤 나만의 전투를 다시 보세요."
+      },
+      "fr": {
+        "title": "Bataille de papier",
+        "description": "Arrêtez-vous pour lire l’encre, bougez pour avancer le temps. Esquivez, lancez et déviez dans trois chapitres, puis revivez votre combat."
+      },
+      "de": {
+        "title": "Papierzeit-Gefecht",
+        "description": "Halte an, um Tinte zu lesen; bewege dich, um Zeit voranzutreiben. Weiche aus, wirf und wehre ab – in drei Papierkapiteln mit echter Wiedergabe."
+      },
+      "es": {
+        "title": "Combate de papel",
+        "description": "Detente para leer la tinta y muévete para avanzar el tiempo. Esquiva, lanza y desvía en tres capítulos de papel, y revive tu combate."
+      },
+      "pt-BR": {
+        "title": "Combate de Papel",
+        "description": "Pare para ler a tinta e mova para avançar o tempo. Desvie, arremesse e rebata em três capítulos de papel; depois reveja seu combate."
+      }
+    },
+    "order": 166
+  },
+  {
+    "title": "纸械试验场",
+    "description": "把木杆、轮轴、弹簧和绳索装成会动的纸木机器，亲自驾驶，送件、越沟、爬坡，再改一个地方。",
+    "path": "./games/paper-machines/index.html",
+    "category": "益智",
+    "color": "#dce5d8",
+    "cover": "./games/paper-machines/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Machines",
+        "description": "Build a paperwood machine with rods, wheels, springs and ropes. Drive, deliver, cross gaps, then change one thing and try again."
+      },
+      "ja": {
+        "title": "紙の機械工房",
+        "description": "棒、車輪、ばね、ロープで紙木の機械を組み立てよう。運転して配達し、溝や坂を越え、改良してもう一度。"
+      },
+      "ko": {
+        "title": "종이 기계 실험실",
+        "description": "막대, 바퀴, 용수철과 줄로 종이목재 기계를 만드세요. 직접 운전해 배달하고 도랑과 언덕을 넘으며 수정해 보세요."
+      },
+      "fr": {
+        "title": "Machines de papier",
+        "description": "Assemblez tiges, roues, ressorts et cordes. Conduisez votre machine, livrez des colis, franchissez les fossés, puis améliorez-la."
+      },
+      "de": {
+        "title": "Papiermaschinen",
+        "description": "Baue aus Stäben, Rädern, Federn und Seilen eine Maschine. Fahre, liefere, überwinde Gräben und verbessere deinen Entwurf."
+      },
+      "es": {
+        "title": "Máquinas de papel",
+        "description": "Construye con barras, ruedas, resortes y cuerdas. Conduce, entrega paquetes, cruza fosos y mejora tu máquina tras cada prueba."
+      },
+      "pt-BR": {
+        "title": "Máquinas de papel",
+        "description": "Construa com barras, rodas, molas e cordas. Dirija, entregue pacotes, atravesse valas e melhore sua máquina a cada teste."
+      }
+    },
+    "order": 167
+  },
+  {
+    "title": "捣蛋浣熊",
+    "description": "在早市、花园和洗衣巷搬动小物件，逗逗会寻找、追赶和归位的邻居，写满18件恶作剧手记。",
+    "path": "./games/raccoon-mischief/index.html",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "cover": "./games/raccoon-mischief/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Raccoon Mischief",
+        "description": "Move little objects around a market, garden and laundry lane. Tease neighbours who search, chase and tidy up, and fill a notebook with 18 pranks."
+      },
+      "ja": {
+        "title": "いたずらアライグマ",
+        "description": "朝市、庭、洗濯小路で物を動かそう。探したり追いかけたり片づけたりする住民と、18のいたずらを楽しもう。"
+      },
+      "ko": {
+        "title": "장난꾸러기 라쿤",
+        "description": "시장, 정원, 빨래 골목에서 물건을 옮겨 보세요. 찾고 쫓고 정리하는 이웃들과 18가지 장난 수첩을 채워요."
+      },
+      "fr": {
+        "title": "Raton fripon",
+        "description": "Déplacez des objets au marché, au jardin et dans la ruelle du linge. Taquinez des voisins qui cherchent, poursuivent et rangent, avec 18 farces à découvrir."
+      },
+      "de": {
+        "title": "Frecher Waschbär",
+        "description": "Verrücke Dinge auf dem Markt, im Garten und in der Wäschegasse. Necke suchende, verfolgende und aufräumende Nachbarn mit 18 kleinen Streichen."
+      },
+      "es": {
+        "title": "Mapache travieso",
+        "description": "Mueve objetos por el mercado, el jardín y la calle de la colada. Bromea con vecinos que buscan, persiguen y ordenan en 18 travesuras."
+      },
+      "pt-BR": {
+        "title": "Guaxinim travesso",
+        "description": "Mova objetos pela feira, pelo jardim e pelo beco da lavanderia. Apronte com vizinhos que procuram, perseguem e arrumam em 18 travessuras."
+      }
+    },
+    "order": 168
+  },
+  {
+    "title": "双键小侠",
+    "description": "看准间距，左右出招。和纸偶小侠走过三章街巷，破架、追身、打回纸风轮，点亮二十四段灯火。",
+    "path": "./games/two-key-hero/index.html",
+    "category": "动作",
+    "color": "#dce5d8",
+    "cover": "./games/two-key-hero/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Two Key Hero",
+        "description": "Two moves, a paper hero and a lantern-lit lane. Read the range, break guards and return paper wheels across three chapters and 24 stages."
+      },
+      "ja": {
+        "title": "ふたつボタンの小侠",
+        "description": "間合いを読んで左右に一撃。紙の小侠と三章二十四の路地へ。防御を崩し、飛び越えを追い、紙風車を打ち返そう。"
+      },
+      "ko": {
+        "title": "두 버튼 꼬마 협객",
+        "description": "거리를 읽고 좌우로 공격해요. 종이 협객과 세 장, 스물네 골목에서 방어를 깨고 방향을 바꾸며 종이 바람개비를 쳐내세요."
+      },
+      "fr": {
+        "title": "Le héros à deux touches",
+        "description": "Deux gestes pour éclairer la ruelle. Brisez les gardes, suivez les voltiges et renvoyez les roues de papier en trois chapitres et 24 étapes."
+      },
+      "de": {
+        "title": "Der Zwei-Tasten-Held",
+        "description": "Zwei Bewegungen und ein Papierheld. Lies die Reichweite, durchbrich Deckungen und schlage Papierräder zurück: drei Kapitel, 24 Etappen."
+      },
+      "es": {
+        "title": "Héroe de dos teclas",
+        "description": "Dos movimientos para iluminar la calle. Lee la distancia, rompe guardias y devuelve ruedas de papel en tres capítulos y 24 tramos."
+      },
+      "pt-BR": {
+        "title": "Herói de duas teclas",
+        "description": "Dois movimentos para iluminar a rua. Leia a distância, quebre guardas e devolva rodas de papel em três capítulos e 24 etapas."
+      }
+    },
+    "order": 169
+  },
+  {
+    "title": "双门奇旅",
+    "description": "在手绘纸页研究所展开两扇相通的门，借下落的速度飞越纸缝，带着木箱寄出十八页手记。",
+    "path": "./games/twin-portal-journey/index.html",
+    "category": "解谜",
+    "color": "#dce5d8",
+    "cover": "./games/twin-portal-journey/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Twin Portal Journey",
+        "description": "Connect two doors in a hand-drawn paper institute. Turn a fall into flight, carry crates, and deliver eighteen notebook pages."
+      },
+      "ja": {
+        "title": "ふたつの扉の旅",
+        "description": "手描きの紙の研究所でふたつの扉をつなごう。落下の速さで飛び、箱を運び、18ページの手記を届けよう。"
+      },
+      "ko": {
+        "title": "두 문 사이의 여행",
+        "description": "손으로 그린 종이 연구소에서 두 문을 연결하세요. 낙하를 비행으로 바꾸고 상자를 옮기며 열여덟 페이지를 배달하세요."
+      },
+      "fr": {
+        "title": "Le voyage des deux portes",
+        "description": "Reliez deux portes dans un institut de papier dessiné à la main. Changez la chute en vol, transportez des caisses et livrez dix-huit pages."
+      },
+      "de": {
+        "title": "Reise durch zwei Türen",
+        "description": "Verbinde zwei Türen im gezeichneten Papierinstitut. Verwandle Fallen in Fliegen, trage Kisten und stelle achtzehn Notizbuchseiten zu."
+      },
+      "es": {
+        "title": "El viaje de las dos puertas",
+        "description": "Conecta dos puertas en un instituto de papel dibujado a mano. Convierte caídas en vuelos, lleva cajas y entrega dieciocho páginas."
+      },
+      "pt-BR": {
+        "title": "Jornada entre duas portas",
+        "description": "Conecte duas portas num instituto de papel desenhado à mão. Transforme quedas em voos, carregue caixas e entregue dezoito páginas."
+      }
+    },
+    "order": 170
+  },
+  {
+    "title": "纸丘炮战",
+    "description": "带领纸偶小队读风瞄准、挖开山丘，用五种各有取舍的装备完成十二场回合炮战。",
+    "path": "./games/paper-hill-artillery/index.html",
+    "category": "策略",
+    "color": "#dce5d8",
+    "cover": "./games/paper-hill-artillery/cover.svg",
+    "locales": {
+      "en": {
+        "title": "Paper Hill Artillery",
+        "description": "Lead paper scouts through twelve turn-based battles. Read the wind, reshape the hills and choose between five distinct tools."
+      },
+      "ja": {
+        "title": "紙の丘の砲撃戦",
+        "description": "紙の小隊と12のターン制対戦へ。風を読み、丘を掘り、5種類の装備を使い分けよう。"
+      },
+      "ko": {
+        "title": "종이 언덕 포격전",
+        "description": "종이 대원들과 열두 번의 턴제 전투에 나서세요. 바람을 읽고 언덕을 바꾸며 다섯 장비를 활용하세요."
+      },
+      "fr": {
+        "title": "Bataille des collines de papier",
+        "description": "Menez vos éclaireurs dans douze batailles au tour par tour. Lisez le vent, creusez les collines et choisissez parmi cinq outils."
+      },
+      "de": {
+        "title": "Papiertal-Artillerie",
+        "description": "Führe Papierspäher durch zwölf Rundenkämpfe. Lies den Wind, verändere die Hügel und nutze fünf unterschiedliche Werkzeuge."
+      },
+      "es": {
+        "title": "Artillería de papel",
+        "description": "Guía a tus exploradores por doce batallas por turnos. Lee el viento, transforma las colinas y elige entre cinco herramientas."
+      },
+      "pt-BR": {
+        "title": "Artilharia de papel",
+        "description": "Lidere batedores em doze batalhas por turnos. Leia o vento, transforme as colinas e escolha entre cinco ferramentas."
+      }
+    },
+    "order": 171
   },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {

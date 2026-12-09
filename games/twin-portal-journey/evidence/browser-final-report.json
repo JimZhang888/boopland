@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-10",
+  "checks": [
+    "keyboard only: Enter start, IJKL/Enter portal placement, movement, page-one completion via alternative floor-to-wall route",
+    "headless tab did not expose background visibility; blur-handler pause verified with dispatched event",
+    "live shared-i18n change preserves active bodies, language and return URL",
+    "eight complete matching translation dictionaries"
+  ],
+  "errors": [],
+  "background": {
+    "visibility": "visible",
+    "mode": "play",
+    "elapsed": 15.99999999999973
+  },
+  "translationKeys": 85
+}

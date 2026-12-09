@@ -1,0 +1,54 @@
+{
+  "checks": 17,
+  "passed": 17,
+  "maps": [
+    {
+      "level": 1,
+      "credit": 10,
+      "stable": 8,
+      "actions": 20
+    },
+    {
+      "level": 2,
+      "credit": 12,
+      "stable": 10,
+      "actions": 20
+    },
+    {
+      "level": 3,
+      "credit": 12,
+      "stable": 11,
+      "actions": 23
+    },
+    {
+      "level": 4,
+      "credit": 12,
+      "stable": 13,
+      "actions": 25
+    },
+    {
+      "level": 5,
+      "credit": 13,
+      "stable": 16,
+      "actions": 30
+    },
+    {
+      "level": 6,
+      "credit": 13,
+      "stable": 18,
+      "actions": 32
+    },
+    {
+      "level": 7,
+      "credit": 14,
+      "stable": 21,
+      "actions": 37
+    },
+    {
+      "level": 8,
+      "credit": 16,
+      "stable": 23,
+      "actions": 41
+    }
+  ]
+}

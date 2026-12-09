@@ -1,0 +1,14 @@
+✔ peg board 1: each legal jump consumes one peg; authored and cached routes finish (0.6426ms)
+✔ peg board 2: each legal jump consumes one peg; authored and cached routes finish (0.0909ms)
+✔ peg board 3: each legal jump consumes one peg; authored and cached routes finish (0.1263ms)
+✔ peg board 4: each legal jump consumes one peg; authored and cached routes finish (0.0974ms)
+✔ peg board 5: each legal jump consumes one peg; authored and cached routes finish (0.1623ms)
+✔ peg legal rule requires occupied source and middle with an empty target (0.0649ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.9864

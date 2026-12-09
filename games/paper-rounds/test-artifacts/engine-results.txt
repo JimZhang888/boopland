@@ -1,0 +1,21 @@
+✔ nine progressive matches and three distinct opponents; endless scales and keeps tools (1.5752ms)
+✔ probability follows public counts, private peeks only change the owner’s view (0.2742ms)
+✔ all target, packet and actor combinations transfer the turn correctly (0.187ms)
+✔ shuffle preserves counts and genuinely invalidates peeks; one tool per opening (0.1548ms)
+✔ skip reveals and discards, never harms, retains turn and tool limit across refill (0.1212ms)
+✔ refill maintains the resolved turn, replenishes tools up to two and keeps shot feedback (0.0938ms)
+✔ terminal outcomes freeze the engine and do not refill (0.5692ms)
+✔ AI cannot distinguish hidden permutations or the opponent’s peek contents (0.367ms)
+✔ AI styles choose differently on the same public evidence (0.1065ms)
+✔ two-packet peeks persist across turns and give the fox a useful legal shuffle response (0.1931ms)
+✔ 900 complete legal simulations preserve valid saves and terminate (100.4387ms)
+✔ corrupt, inconsistent and unavailable save inputs fail safely (0.4673ms)
+✔ all eight dictionaries, local asset paths and integration catalog are complete (3.8919ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 169.3783

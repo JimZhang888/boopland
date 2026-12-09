@@ -1,0 +1,12 @@
+[1209/230613.393:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 管道已结束。 (0x6D)
+[2668:19092:1209/230613.460:ERROR:chrome\installer\util\google_update_settings_win.cc:272] Failed opening key Software\Google\Update\ClientStateMedium\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5
+[2668:13376:1209/230614.779:ERROR:components\system_cpu\cpu_probe_win.cc:112] PdhAddEnglishCounter failed for '\Hyper-V Hypervisor Logical Processor(_Total)\% Total Run Time': Error (0x13D) while retrieving error. (0xC0000BC8)
+[2668:19192:1209/230614.779:ERROR:components\system_cpu\cpu_probe_win.cc:112] PdhAddEnglishCounter failed for '\Hyper-V Hypervisor Logical Processor(_Total)\% Total Run Time': Error (0x13D) while retrieving error. (0xC0000BC8)
+[2668:2712:1209/230614.780:ERROR:components\device_event_log\device_event_log_impl.cc:211] [23:06:14.781] USB: usb_device_win.cc:66 Failed to open \\?\usb#root_hub30#4&c696b1f&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8}: 拒绝访问。 (0x5)
+[2668:2712:1209/230617.192:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[20836:13288:1209/230640.363:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[17292:24700:1209/230925.492:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[26564:8480:1209/231135.783:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[20256:25116:1209/231214.826:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.
+[14968:25800:1209/231545.416:ERROR:chrome\browser\ui\webui\ntp\new_tab_ui.cc:54] Requested load of chrome://newtab/ for incorrect profile type.

@@ -13,7 +13,7 @@ class SortingGame {
     this.parcels = []; this.selected = null; this.nextId = 1; this.spawnClock = 0; this.events = [];
   }
   get multiplier() { return Math.min(3, 1 + Math.floor(this.combo / 5)); }
-  start() { this.reset(this.mode); this.status = 'running'; this.spawn(.15); }
+  start() { this.reset(this.mode); this.status = 'running'; this.spawn(.15); this.spawnClock = -this.config.interval * .35; }
   spawn(x = -.1) { const p = { id: this.nextId++, destination: Math.min(2, Math.floor(this.random() * 3)), x }; this.parcels.push(p); if (!this.selected) this.selected = p.id; return p; }
   select(id) { if (this.status === 'running' && this.parcels.some(p => p.id === id)) this.selected = id; }
   pause() { if (this.status === 'running') this.status = 'paused'; }
@@ -25,7 +25,7 @@ class SortingGame {
     this.parcels = this.parcels.filter(p => p.id !== id);
     if (p.destination === destination) {
       this.combo++; this.maxCombo = Math.max(this.combo, this.maxCombo); this.delivered++;
-      const points = 10 * this.multiplier; this.score += points;
+      const points = (10 + (p.x >= .72 ? 5 : 0)) * this.multiplier; this.score += points;
       this.events.push({ type: 'correct', parcel: p, destination, points, combo: this.combo });
     } else this.mistake('wrong', p, destination);
     if (this.selected === id) this.chooseNext();
@@ -37,7 +37,7 @@ class SortingGame {
   }
   tick(dt) {
     if (this.status !== 'running' || !Number.isFinite(dt) || dt <= 0) return;
-    const step = Math.min(dt, this.remaining); this.remaining = Math.max(0, this.remaining - step);
+    const step = Math.min(dt, .1, this.remaining); this.remaining = Math.max(0, this.remaining - step);
     const progress = 1 - this.remaining / this.config.duration;
     this.spawnClock += step;
     for (const p of [...this.parcels]) {

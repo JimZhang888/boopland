@@ -1,0 +1,35 @@
+✔ four equal tiles merge into two pairs, not one chained tile (1.469ms)
+✔ merge order follows the chosen edge for three equal tiles (0.1305ms)
+✔ newly created tiles cannot merge again in the same turn (0.082ms)
+✔ gaps close before merging and independent pairs award their values (0.08ms)
+✔ vertical movement uses columns and the correct edge (0.1084ms)
+✔ all 256 small rows agree with an independent cell-motion model (3.0878ms)
+✔ 20,000 seeded directional boards agree with the independent model (58.0408ms)
+✔ new games contain two tiles and are reproducible for a seed (0.3938ms)
+✔ invalid moves neither spawn nor advance RNG, score, count or history (0.405ms)
+✔ a valid move adds exactly one 2 or 4 to the shifted board (0.2449ms)
+✔ 10,000 seeds spawn only into empty cells, visit all holes and approximate 90/10 (4.143ms)
+✔ full-board spawning is a no-op, including RNG (0.0814ms)
+✔ public transitions do not mutate even deeply frozen input (0.3718ms)
+✔ loss detection checks both axes without wrapping row edges (0.0894ms)
+✔ a 2048 win pauses moves and continuing retains score, board and history (0.1161ms)
+✔ 4096 and 8192 each win, then free play remains available (0.1288ms)
+✔ a victory on a blocked board is shown before the final loss (0.0419ms)
+✔ undo restores the previous board, score, move count and RNG exactly once (0.1021ms)
+✔ invalid moves preserve available undo and a new valid move unlocks it (0.0721ms)
+✔ undo can leave a victory, including after continuing it (0.0553ms)
+✔ restart resets score, milestones and undo; persisted best survives (0.1839ms)
+✔ save round trips preserve playable state and authentic one-level history (0.1241ms)
+✔ corrupted JSON, versions, board values and counters cannot create broken games (0.3211ms)
+✔ bad best scores are repaired and corrupt undo is discarded independently (0.1401ms)
+✔ 64 deterministic full games verify transitions, reloads, undo and terminal states (156.5351ms)
+✔ all eight languages have complete matching keys and placeholders (0.5959ms)
+✔ HTML bindings and local assets resolve, with the shared scripts exactly once (11.3844ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 243.135

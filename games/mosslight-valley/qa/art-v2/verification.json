@@ -1,0 +1,91 @@
+{
+  "checks": [
+    "All 8 local WebP assets decoded; fresh-save planting and watering through real controls.",
+    "Foraging at generated clearing; asset-backed shop icons; reload preserves save and progression.",
+    "All 16 season/zone combinations rendered with mature crop and greenhouse fixtures; original earned save still decodes.",
+    "Deliberately blocked art files: procedural fallback remains playable."
+  ],
+  "errors": [],
+  "fixtures": [
+    {
+      "season": 0,
+      "zone": "farm",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 0,
+      "zone": "village",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 0,
+      "zone": "forest",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 0,
+      "zone": "mine",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 1,
+      "zone": "farm",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 1,
+      "zone": "village",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 1,
+      "zone": "forest",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 1,
+      "zone": "mine",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 2,
+      "zone": "farm",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 2,
+      "zone": "village",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 2,
+      "zone": "forest",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 2,
+      "zone": "mine",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 3,
+      "zone": "farm",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 3,
+      "zone": "village",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 3,
+      "zone": "forest",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    },
+    {
+      "season": 3,
+      "zone": "mine",
+      "kind": "render-only fixture based on earned save, not gameplay evidence"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   'use strict';
   const { boards, legal, jump, remaining, search, coordinate } = PegPuzzles;
   const $ = id => document.getElementById(id);
-  const t = (key, values) => BooplandI18n.t('peg.' + key, values);
+  const t = (key, values) => /^l(\d+)$/.test(key)&&Number(key.slice(1))>=5 ? GameQuality.t('challenge',{n:Number(key.slice(1))-4}) : BooplandI18n.t('peg.' + key, values);
   const pad = n => String(n).padStart(2, '0');
   const spacing = 44;
   const position = cell => [cell.col * spacing, cell.row * spacing];
@@ -106,7 +106,7 @@
     $('count').textContent=pad(count);
     $('steps').textContent=pad(history.length);
     $('levelName').textContent=t('l'+index);
-    $('index').textContent=pad(index+1)+' / 05';
+    $('index').textContent=pad(index+1)+' / '+pad(boards.length);
     for (const el of $('holes').children) {
       const name=el.dataset.cell, occupied=Boolean(state & board.byName.get(name).bit), target=destinations.has(name);
       el.classList.toggle('selected', selected===name);

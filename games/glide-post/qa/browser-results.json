@@ -1,0 +1,458 @@
+{
+  "checks": [
+    "First-use rules, actual keyboard movement, blocked move, undo, perfect finish and next level",
+    "Hint is advisory; undo does not refund hints; file reload restores positions/history; restart confirm/cancel",
+    "Touch swipe, courier switching and buttons; complete mid-game route; undo after result preserves earned record",
+    "Last level completed via real keyboard input (three couriers, 18 moves)",
+    "8 languages × 9 viewports; live language changes preserve state; translated hints/help/menu and return links",
+    "Daily route completes; generated random route resumes with identical seed and positions",
+    "Malformed JSON, out-of-range save and denied localStorage recover safely without blocking gameplay",
+    "HTTP under a site subdirectory; game input and return to lobby preserve language"
+  ],
+  "viewports": [
+    {
+      "label": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "board": 234
+    },
+    {
+      "label": "zh-CN",
+      "width": 375,
+      "height": 667,
+      "board": 333
+    },
+    {
+      "label": "zh-CN",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "zh-CN",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "zh-CN",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "zh-CN",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "zh-CN",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "zh-CN",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "zh-CN",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "en",
+      "width": 320,
+      "height": 568,
+      "board": 204
+    },
+    {
+      "label": "en",
+      "width": 375,
+      "height": 667,
+      "board": 319
+    },
+    {
+      "label": "en",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "en",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "en",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "en",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "en",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "en",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "en",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "ja",
+      "width": 320,
+      "height": 568,
+      "board": 218
+    },
+    {
+      "label": "ja",
+      "width": 375,
+      "height": 667,
+      "board": 333
+    },
+    {
+      "label": "ja",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "ja",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "ja",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "ja",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "ja",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "ja",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "ja",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "ko",
+      "width": 320,
+      "height": 568,
+      "board": 210
+    },
+    {
+      "label": "ko",
+      "width": 375,
+      "height": 667,
+      "board": 321
+    },
+    {
+      "label": "ko",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "ko",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "ko",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "ko",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "ko",
+      "width": 1024,
+      "height": 768,
+      "board": 591
+    },
+    {
+      "label": "ko",
+      "width": 1280,
+      "height": 720,
+      "board": 543
+    },
+    {
+      "label": "ko",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "fr",
+      "width": 320,
+      "height": 568,
+      "board": 218
+    },
+    {
+      "label": "fr",
+      "width": 375,
+      "height": 667,
+      "board": 329
+    },
+    {
+      "label": "fr",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "fr",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "fr",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "fr",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "fr",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "fr",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "fr",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "de",
+      "width": 320,
+      "height": 568,
+      "board": 208
+    },
+    {
+      "label": "de",
+      "width": 375,
+      "height": 667,
+      "board": 307
+    },
+    {
+      "label": "de",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "de",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "de",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "de",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "de",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "de",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "de",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "es",
+      "width": 320,
+      "height": 568,
+      "board": 218
+    },
+    {
+      "label": "es",
+      "width": 375,
+      "height": 667,
+      "board": 329
+    },
+    {
+      "label": "es",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "es",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "es",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "es",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "es",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "es",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "es",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    },
+    {
+      "label": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "board": 206
+    },
+    {
+      "label": "pt-BR",
+      "width": 375,
+      "height": 667,
+      "board": 317
+    },
+    {
+      "label": "pt-BR",
+      "width": 390,
+      "height": 844,
+      "board": 350
+    },
+    {
+      "label": "pt-BR",
+      "width": 568,
+      "height": 320,
+      "board": 235
+    },
+    {
+      "label": "pt-BR",
+      "width": 844,
+      "height": 390,
+      "board": 305
+    },
+    {
+      "label": "pt-BR",
+      "width": 768,
+      "height": 1024,
+      "board": 411
+    },
+    {
+      "label": "pt-BR",
+      "width": 1024,
+      "height": 768,
+      "board": 595
+    },
+    {
+      "label": "pt-BR",
+      "width": 1280,
+      "height": 720,
+      "board": 547
+    },
+    {
+      "label": "pt-BR",
+      "width": 1920,
+      "height": 1080,
+      "board": 610
+    }
+  ],
+  "screenshots": [
+    "desktop-start.png",
+    "desktop-win.png",
+    "phone-game.png",
+    "phone-win.png",
+    "desktop-game.png",
+    "short-landscape-de.png",
+    "small-phone-de.png"
+  ],
+  "errors": [],
+  "browser": "Chrome/158.0.8127.108",
+  "elapsedSeconds": 16
+}

@@ -1,0 +1,541 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "par": 2,
+      "friendStops": 0,
+      "states": 4
+    },
+    {
+      "level": 2,
+      "par": 4,
+      "friendStops": 0,
+      "states": 8
+    },
+    {
+      "level": 3,
+      "par": 5,
+      "friendStops": 1,
+      "states": 64
+    },
+    {
+      "level": 4,
+      "par": 6,
+      "friendStops": 1,
+      "states": 157
+    },
+    {
+      "level": 5,
+      "par": 5,
+      "friendStops": 1,
+      "states": 123
+    },
+    {
+      "level": 6,
+      "par": 4,
+      "friendStops": 0,
+      "states": 101
+    },
+    {
+      "level": 7,
+      "par": 6,
+      "friendStops": 1,
+      "states": 220
+    },
+    {
+      "level": 8,
+      "par": 6,
+      "friendStops": 1,
+      "states": 237
+    },
+    {
+      "level": 9,
+      "par": 6,
+      "friendStops": 1,
+      "states": 121
+    },
+    {
+      "level": 10,
+      "par": 7,
+      "friendStops": 2,
+      "states": 186
+    },
+    {
+      "level": 11,
+      "par": 8,
+      "friendStops": 1,
+      "states": 349
+    },
+    {
+      "level": 12,
+      "par": 6,
+      "friendStops": 0,
+      "states": 99
+    },
+    {
+      "level": 13,
+      "par": 9,
+      "friendStops": 1,
+      "states": 310
+    },
+    {
+      "level": 14,
+      "par": 9,
+      "friendStops": 1,
+      "states": 591
+    },
+    {
+      "level": 15,
+      "par": 9,
+      "friendStops": 2,
+      "states": 259
+    },
+    {
+      "level": 16,
+      "par": 8,
+      "friendStops": 2,
+      "states": 311
+    },
+    {
+      "level": 17,
+      "par": 9,
+      "friendStops": 1,
+      "states": 453
+    },
+    {
+      "level": 18,
+      "par": 8,
+      "friendStops": 2,
+      "states": 270
+    },
+    {
+      "level": 19,
+      "par": 9,
+      "friendStops": 1,
+      "states": 581
+    },
+    {
+      "level": 20,
+      "par": 11,
+      "friendStops": 2,
+      "states": 448
+    },
+    {
+      "level": 21,
+      "par": 9,
+      "friendStops": 2,
+      "states": 391
+    },
+    {
+      "level": 22,
+      "par": 12,
+      "friendStops": 1,
+      "states": 615
+    },
+    {
+      "level": 23,
+      "par": 10,
+      "friendStops": 3,
+      "states": 417
+    },
+    {
+      "level": 24,
+      "par": 10,
+      "friendStops": 1,
+      "states": 492
+    },
+    {
+      "level": 25,
+      "par": 10,
+      "friendStops": 3,
+      "states": 10442
+    },
+    {
+      "level": 26,
+      "par": 10,
+      "friendStops": 1,
+      "states": 18287
+    },
+    {
+      "level": 27,
+      "par": 11,
+      "friendStops": 3,
+      "states": 20768
+    },
+    {
+      "level": 28,
+      "par": 11,
+      "friendStops": 4,
+      "states": 14583
+    },
+    {
+      "level": 29,
+      "par": 11,
+      "friendStops": 3,
+      "states": 4396
+    },
+    {
+      "level": 30,
+      "par": 12,
+      "friendStops": 3,
+      "states": 15698
+    },
+    {
+      "level": 31,
+      "par": 13,
+      "friendStops": 3,
+      "states": 19174
+    },
+    {
+      "level": 32,
+      "par": 12,
+      "friendStops": 3,
+      "states": 20808
+    },
+    {
+      "level": 33,
+      "par": 12,
+      "friendStops": 4,
+      "states": 22150
+    },
+    {
+      "level": 34,
+      "par": 13,
+      "friendStops": 5,
+      "states": 23688
+    },
+    {
+      "level": 35,
+      "par": 13,
+      "friendStops": 2,
+      "states": 20820
+    },
+    {
+      "level": 36,
+      "par": 14,
+      "friendStops": 4,
+      "states": 16892
+    },
+    {
+      "level": 37,
+      "par": 14,
+      "friendStops": 4,
+      "states": 43726
+    },
+    {
+      "level": 38,
+      "par": 14,
+      "friendStops": 3,
+      "states": 47426
+    },
+    {
+      "level": 39,
+      "par": 15,
+      "friendStops": 5,
+      "states": 31650
+    },
+    {
+      "level": 40,
+      "par": 16,
+      "friendStops": 5,
+      "states": 49501
+    },
+    {
+      "level": 41,
+      "par": 16,
+      "friendStops": 4,
+      "states": 50398
+    },
+    {
+      "level": 42,
+      "par": 14,
+      "friendStops": 4,
+      "states": 46164
+    },
+    {
+      "level": 43,
+      "par": 15,
+      "friendStops": 6,
+      "states": 47065
+    },
+    {
+      "level": 44,
+      "par": 17,
+      "friendStops": 5,
+      "states": 40450
+    },
+    {
+      "level": 45,
+      "par": 15,
+      "friendStops": 5,
+      "states": 41319
+    },
+    {
+      "level": 46,
+      "par": 17,
+      "friendStops": 4,
+      "states": 54118
+    },
+    {
+      "level": 47,
+      "par": 16,
+      "friendStops": 4,
+      "states": 62619
+    },
+    {
+      "level": 48,
+      "par": 18,
+      "friendStops": 6,
+      "states": 55748
+    }
+  ],
+  "dailySeeds": [
+    {
+      "seed": 20261201,
+      "par": 10
+    },
+    {
+      "seed": 20261202,
+      "par": 9
+    },
+    {
+      "seed": 20261203,
+      "par": 9
+    },
+    {
+      "seed": 20261204,
+      "par": 11
+    },
+    {
+      "seed": 20261205,
+      "par": 12
+    },
+    {
+      "seed": 20261206,
+      "par": 10
+    },
+    {
+      "seed": 20261207,
+      "par": 9
+    },
+    {
+      "seed": 20261208,
+      "par": 9
+    },
+    {
+      "seed": 20261209,
+      "par": 10
+    },
+    {
+      "seed": 20261210,
+      "par": 11
+    },
+    {
+      "seed": 20261211,
+      "par": 10
+    },
+    {
+      "seed": 20261212,
+      "par": 10
+    },
+    {
+      "seed": 20261213,
+      "par": 9
+    },
+    {
+      "seed": 20261214,
+      "par": 11
+    },
+    {
+      "seed": 20261215,
+      "par": 9
+    },
+    {
+      "seed": 20261216,
+      "par": 9
+    },
+    {
+      "seed": 20261217,
+      "par": 10
+    },
+    {
+      "seed": 20261218,
+      "par": 12
+    },
+    {
+      "seed": 20261219,
+      "par": 9
+    },
+    {
+      "seed": 20261220,
+      "par": 12
+    },
+    {
+      "seed": 20261221,
+      "par": 10
+    },
+    {
+      "seed": 20261222,
+      "par": 11
+    },
+    {
+      "seed": 20261223,
+      "par": 11
+    },
+    {
+      "seed": 20261224,
+      "par": 10
+    },
+    {
+      "seed": 20261225,
+      "par": 11
+    },
+    {
+      "seed": 20261226,
+      "par": 9
+    },
+    {
+      "seed": 20261227,
+      "par": 10
+    },
+    {
+      "seed": 20261228,
+      "par": 12
+    },
+    {
+      "seed": 20261229,
+      "par": 10
+    },
+    {
+      "seed": 20261230,
+      "par": 12
+    },
+    {
+      "seed": 20261231,
+      "par": 11
+    },
+    {
+      "seed": 20261232,
+      "par": 9
+    },
+    {
+      "seed": 20261233,
+      "par": 9
+    },
+    {
+      "seed": 20261234,
+      "par": 10
+    },
+    {
+      "seed": 20261235,
+      "par": 11
+    },
+    {
+      "seed": 20261236,
+      "par": 10
+    },
+    {
+      "seed": 20261237,
+      "par": 12
+    },
+    {
+      "seed": 20261238,
+      "par": 11
+    },
+    {
+      "seed": 20261239,
+      "par": 10
+    },
+    {
+      "seed": 20261240,
+      "par": 12
+    },
+    {
+      "seed": 20261241,
+      "par": 10
+    },
+    {
+      "seed": 20261242,
+      "par": 9
+    },
+    {
+      "seed": 20261243,
+      "par": 9
+    },
+    {
+      "seed": 20261244,
+      "par": 10
+    },
+    {
+      "seed": 20261245,
+      "par": 11
+    },
+    {
+      "seed": 20261246,
+      "par": 9
+    },
+    {
+      "seed": 20261247,
+      "par": 9
+    },
+    {
+      "seed": 20261248,
+      "par": 12
+    },
+    {
+      "seed": 20261249,
+      "par": 10
+    },
+    {
+      "seed": 20261250,
+      "par": 10
+    },
+    {
+      "seed": 20261251,
+      "par": 12
+    },
+    {
+      "seed": 20261252,
+      "par": 10
+    },
+    {
+      "seed": 20261253,
+      "par": 10
+    },
+    {
+      "seed": 20261254,
+      "par": 10
+    },
+    {
+      "seed": 20261255,
+      "par": 11
+    },
+    {
+      "seed": 20261256,
+      "par": 11
+    },
+    {
+      "seed": 20261257,
+      "par": 12
+    },
+    {
+      "seed": 20261258,
+      "par": 10
+    },
+    {
+      "seed": 20261259,
+      "par": 11
+    },
+    {
+      "seed": 20261260,
+      "par": 10
+    }
+  ],
+  "checks": [
+    "48 unique solvable levels with independently verified exact shortest paths",
+    "All couriers participate; 44 levels use another courier as a stop",
+    "60 daily seeds and 30 three-courier routes",
+    "Off-route hints: 100 solved, 0 dead ends detected",
+    "Illegal and damaged save states rejected; star boundaries; 8 dictionaries and placeholder parity"
+  ]
+}

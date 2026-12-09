@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-09T15:20:01.908Z",
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "de",
+      "passed": true
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "checks": [
+    {
+      "name": "real mouse stroke and reload recovery",
+      "progress": 69
+    },
+    {
+      "name": "real mouse completed object",
+      "elapsed": 7.610699999999939
+    },
+    {
+      "name": "distinct silhouette cleaning 1",
+      "cells": 591,
+      "progress": 50
+    },
+    {
+      "name": "distinct silhouette cleaning 2",
+      "cells": 441,
+      "progress": 49
+    },
+    {
+      "name": "distinct silhouette cleaning 3",
+      "cells": 650,
+      "progress": 69
+    },
+    {
+      "name": "distinct silhouette cleaning 4",
+      "cells": 554,
+      "progress": 46
+    },
+    {
+      "name": "distinct silhouette cleaning 5",
+      "cells": 472,
+      "progress": 49
+    },
+    {
+      "name": "distinct silhouette cleaning 6",
+      "cells": 553,
+      "progress": 69
+    },
+    {
+      "name": "distinct silhouette cleaning 7",
+      "cells": 434,
+      "progress": 47
+    },
+    {
+      "name": "distinct silhouette cleaning 8",
+      "cells": 580,
+      "progress": 49
+    },
+    {
+      "name": "all nine objects completed using real mouse paths; full collection unlocked"
+    },
+    {
+      "name": "restart, keyboard cleaning, pause and blur pause"
+    },
+    {
+      "name": "file:// real touch trajectory, save reload, localized lobby link",
+      "progress": 69
+    },
+    {
+      "name": "corrupt save safe reset"
+    },
+    {
+      "name": "storage blocked remains playable"
+    },
+    {
+      "name": "commission deadline and continuation (persisted timer fixture)"
+    },
+    {
+      "name": "98.2% automatic edge finish, commission stamp and persisted collection (residue fixture)"
+    }
+  ],
+  "errors": [],
+  "port": 56208,
+  "passed": true
+}

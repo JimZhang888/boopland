@@ -78,7 +78,16 @@ const PencilFences = (() => {
     return { solved, matched, clues, badCells, badVertices, badEdges, issues, fenceCount };
   }
 
-  return { build, inspect, EMPTY, FENCE, CROSS };
+  function hint(board,marks) {
+    if(inspect(board,marks).issues.size)return null;
+    for(let id=0;id<marks.length;id++){
+      if(marks[id]!==EMPTY)continue;
+      const options=[FENCE,CROSS].filter(value=>{const trial=marks.slice();trial[id]=value;return inspect(board,trial).issues.size===0;});
+      if(options.length===1)return {id,value:options[0]};
+    }
+    return null;
+  }
+  return { build, inspect, hint, EMPTY, FENCE, CROSS };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PencilFences;
 

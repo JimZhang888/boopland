@@ -1,0 +1,18 @@
+✔ all 24 stages, all challenges and early/precise/late strategies are completable (35.2254ms)
+✔ same timed inputs produce identical outcomes at 20, 30, 60 and 144 fps (1.7751ms)
+✔ cross-lane pairs permit late-then-early responses without simultaneous mandatory input (2.3938ms)
+✔ overlapping opposite single-hit windows support either legal response order (0.236ms)
+✔ inclusive opening/closing boundaries, early, wrong direction and late explain outcomes (0.2172ms)
+✔ guards require recovery, switchers change sides, heavy and keepers require real hits (1.1011ms)
+✔ spam cannot create repeat hits or reward; holding input is an adapter concern (0.1408ms)
+✔ saved input replay restores exact combat, including dynamic follow-up windows (0.6408ms)
+✔ seeded survival is reproducible and slots remain fair with late guard responses (4.505ms)
+✔ storage and eight-language content have complete structure (1.8973ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.5581

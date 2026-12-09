@@ -1,0 +1,26 @@
+{
+  "version": "1.1-art-v2",
+  "date": "2026-12-09",
+  "saveVersion": 1,
+  "sha256": {
+    "index.html": "b8931262077f25bce953a8106fbdf651911f093ade9bbb18c1aac3a6dcb85178",
+    "style.css": "69301c441fbd11b0f7884e0caa0624fb55dc57259a62a5e139d1d8d4abdcf2d7",
+    "engine.js": "c2d6d4892b692e159901d11e5cb9ffd222a1e741be842f24e35c226541417dad",
+    "renderer.js": "201ef8be10ed60f0c41460ad30ab16801647d7a7509f3fff1aacf62441a3a760",
+    "game.js": "dc3ec01c39ed8a5b08641eff18f7852c5f89d4f97b7a375ad699f6d1237be9ae",
+    "locales.js": "05c3901bb0ca5bf1f1703f6cfbb9b43cdfd2a05b7d3fe533b1c6b434606cb925",
+    "art.js": "de64bc0268671c79504d8d666ad4e5d92c6d257f0192e2642eddb9dddaff02b9",
+    "cover.svg": "1551646b73545d668d95bfed7a7877e42022d2a70b88604444293f0287ea09a3",
+    "cover-v2.webp": "59f62da429363247bc3d73d5552cd0d1fb3580be4c7b76cb59e82e3571e564f1",
+    "assets/autumn-maps-v2.webp": "cb7f49490fedd1ee8db6a2c3fed63ebe2856282d53f3e6f7574d2e393cdd7658",
+    "assets/characters-v2.webp": "bc72f37f325dc5ac90ab4ce9903b9eadda481affd21150ab7599592701ffcaee",
+    "assets/farm-spring-v2.webp": "eb86b11329b7d4c1813bf10b3aab4a5c58fb09fac3891cbebe363cb6b6cef1af",
+    "assets/forest-v2.webp": "7b73b873732c127a1511398edd17cafffdbb52bfbd3c384595a2e84634b7bee8",
+    "assets/items-v2.webp": "35f71701a78afe1cc692d322b56ee29906151280a0f0af260dab89625d4ee9d6",
+    "assets/manifest.js": "c5d6876daf1a2364a7e35fb6981756dbbc81f791095f899cef3ef389b698d333",
+    "assets/mine-v2.webp": "6beaf46829ec798a05f92649ad3e7c7684df60df31a397c87fe6871f556edc41",
+    "assets/prompts-v2.json": "e67c0ec3064c52bfaf7dfabfbf8b6bb1a422604831c404966de27c764274a3ef",
+    "assets/village-v2.webp": "fbb5c5ca174b4e8b4e55c50efabd216d2b2fc00b179bb5e3bd5237d7dd87de5a",
+    "assets/winter-maps-v2.webp": "cd8f0d629b7971055d0a2850ae8ae12cc75242cd259762afabaa47ae352a8e13"
+  }
+}

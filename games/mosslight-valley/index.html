@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="moss">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#233d35"><title>苔光山谷</title><link rel="icon" href="cover.svg" type="image/svg+xml"><link rel="preload" as="image" href="assets/farm-spring-v2.webp"><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<body>
+<main class="game-shell">
+  <header class="topbar"><a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a><div class="brand"><span class="leaf-mark">✦</span><strong data-i18n="moss.title">苔光山谷</strong><span class="edition">M O S S L I G H T</span></div><div class="top-actions"><button data-action="help" data-i18n-label="moss.help">?</button><button data-action="settings" data-i18n-label="moss.settings">☷</button></div></header>
+  <section class="game-area">
+    <div class="world-wrap"><canvas id="world" tabindex="0" data-i18n-label="moss.worldLabel"></canvas><div id="hotspots" aria-label="World actions"></div>
+      <div class="weather-card"><span id="weather-icon">☀</span><div><strong id="date"></strong><small id="clock"></small></div></div>
+      <div class="purse"><span class="coin"></span><b id="money">320</b><span>G</span></div>
+      <div class="location-chip"><span id="location"></span><span id="season-caption"></span></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="inspect" class="inspect" hidden></div>
+      <div class="energy"><span data-i18n="moss.energy">体力</span><div class="energy-track"><i id="energy-fill"></i></div><b id="energy-value"></b></div>
+      <button class="sleep-button" data-action="sleep" data-i18n="moss.sleep">结束一天</button>
+      <div class="dpad" data-i18n-label="moss.move"><button data-move="up" data-i18n-label="moss.up">▲</button><button data-move="left" data-i18n-label="moss.left">◀</button><button data-move="down" data-i18n-label="moss.down">▼</button><button data-move="right" data-i18n-label="moss.right">▶</button></div>
+    </div>
+    <aside class="sidebar"><div class="side-heading"><small data-i18n="moss.yourValley">你与山谷</small><h2 data-i18n="moss.littleLife">把日子，种成喜欢的样子。</h2></div><button id="goal-card" class="goal-card" data-action="journal"></button><div id="daily-card"></div><div class="side-note"><span>✦</span><p id="daily-note"></p></div><button class="wide" data-action="journal" data-i18n="moss.journal">山谷手记</button><div class="save-status" id="save-status"></div></aside>
+  </section>
+  <footer class="toolbar"><nav id="travel" aria-label="Travel"></nav><div class="tool-divider"></div><nav class="menus" aria-label="Menus"><button data-action="bag"><span>▣</span><b data-i18n="moss.bag">背包</b><kbd>B</kbd></button><button data-action="shop"><span>▤</span><b data-i18n="moss.shop">商店</b><kbd>P</kbd></button><button data-action="craft"><span>⚒</span><b data-i18n="moss.craft">制作</b><kbd>C</kbd></button><button data-action="journal"><span>▥</span><b data-i18n="moss.journalShort">手记</b><kbd>J</kbd></button></nav></footer>
+</main>
+<div id="modal-root"></div><input type="file" accept="application/json,.json" id="import-file" hidden>
+<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script src="renderer.js"></script><script src="assets/manifest.js"></script><script src="art.js"></script><script src="game.js"></script>
+</body></html>

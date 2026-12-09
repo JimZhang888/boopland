@@ -1,0 +1,15 @@
+✔ file layouts: all nine recommended viewports, Chinese and long German, real taps/clicks (6417.0114ms)
+✔ all eight languages on both smallest orientations, live language event preserves state (3472.733ms)
+✔ actual touch decisions: peek, self blank retains turn, shuffle, skip, save reload and restart (358.0899ms)
+✔ HTTP resources, mouse and keyboard, result progression, endless loss and win screens (687.9587ms)
+✔ real AI turn, input lock and background pause; a complete match using public information (7535.1082ms)
+✔ corrupted and blocked localStorage recover; URL language survives return to actual lobby (605.1026ms)
+✔ later opponents, long shuffle feedback and history fit; endless victories and losses persist correctly (1577.0226ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20970.3916

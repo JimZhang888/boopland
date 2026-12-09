@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hero">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e7"><title data-i18n="hero.title">双键小侠</title>
+  <link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header><a href="../../games.html" data-i18n="common.back"></a><h1 data-i18n="hero.title"></h1><button id="help" data-i18n-label="hero.help">?</button><button id="pause" data-i18n="hero.pause" disabled></button></header>
+  <section class="hud" data-i18n-label="hero.score"><div><small id="stage-name"></small><strong id="chapter-name"></strong></div><div class="score"><small data-i18n="hero.score"></small><strong id="score">0</strong></div><div><small data-i18n="hero.combo"></small><strong id="combo">0</strong></div><div class="life"><small data-i18n="hero.spirit"></small><strong id="life">◇◇◇◇◇</strong></div></section>
+  <section class="stage" id="stage"><canvas id="scene" role="img" data-i18n-label="hero.canvas"></canvas><div class="top-note"><span id="cue"></span><span id="weapon"></span></div><div id="feedback" role="status" aria-live="polite"></div><div id="progress"><span></span></div></section>
+  <footer><button id="left" class="strike" data-side="-1"><b aria-hidden="true">←</b><span data-i18n="hero.left"></span><kbd>A / ←</kbd></button><div class="control-note"><span data-i18n="hero.each"></span><small data-i18n="hero.keys"></small></div><button id="right" class="strike" data-side="1"><kbd>D / →</kbd><span data-i18n="hero.right"></span><b aria-hidden="true">→</b></button></footer>
+  <div id="storage-note" role="status" hidden></div>
+</main>
+<dialog id="panel" aria-labelledby="panel-title"><div class="panel-top"><a href="../../games.html" data-i18n="common.back"></a><span class="edition">BOOPLAND · 02</span><button id="close" data-i18n-label="hero.close">×</button></div><div id="panel-body"></div></dialog>
+<script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="scene.js"></script><script src="game.js"></script>
+</body></html>

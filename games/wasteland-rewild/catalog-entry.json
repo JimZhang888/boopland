@@ -1,0 +1,17 @@
+{
+  "title": "荒原复绿",
+  "description": "在八片荒原规划净化、供水与群落，迎回动物，最后回收设施，让生态独立生长。",
+  "path": "./games/wasteland-rewild/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/wasteland-rewild/cover.svg",
+  "locales": {
+    "en": { "title": "Wasteland Rewild", "description": "Restore eight barren regions with clean soil, water and habitats. Welcome wildlife, recycle every machine and leave a self-sustaining ecosystem." },
+    "ja": { "title": "荒野に芽吹く", "description": "8つの荒野で浄化と水、植物のつながりを計画。動物を迎え、設備を回収して自立した生態系を残そう。" },
+    "ko": { "title": "황무지에 새싹", "description": "여덟 황무지에서 정화와 급수, 식물 군락을 계획하세요. 동물을 맞이하고 시설을 회수해 자립하는 생태계를 남기세요." },
+    "fr": { "title": "Le retour du vivant", "description": "Restaurez huit terres arides grâce au sol sain, à l’eau et aux habitats. Accueillez la faune, recyclez les machines et laissez un écosystème autonome." },
+    "de": { "title": "Wildnis kehrt zurück", "description": "Belebe acht Ödlande mit sauberem Boden, Wasser und Lebensräumen. Begrüße Tiere, recycle jede Maschine und hinterlasse eine selbständige Natur." },
+    "es": { "title": "Vuelve la vida", "description": "Restaura ocho tierras áridas con suelo limpio, agua y hábitats. Atrae fauna, recicla las máquinas y deja un ecosistema autónomo." },
+    "pt-BR": { "title": "O retorno do verde", "description": "Restaure oito regiões áridas com solo limpo, água e habitats. Acolha a fauna, recicle as máquinas e deixe um ecossistema autossuficiente." }
+  }
+}

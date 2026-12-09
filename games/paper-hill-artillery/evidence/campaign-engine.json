@@ -1,0 +1,1018 @@
+{
+  "method": "Deterministic engine simulation; legal aim/select/fire APIs. Player trajectory search at precision 2; campaign AI at authored level. Not browser or human play.",
+  "durationMs": 5584,
+  "results": [
+    {
+      "mission": 1,
+      "seed": 1041,
+      "result": "win",
+      "turn": 3,
+      "shots": 2,
+      "survivors": 1,
+      "ticks": 646,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 0,
+          "x": 145,
+          "y": 328,
+          "angle": 20,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 1,
+          "x": 849.6905353621534,
+          "y": 368.60803020582017,
+          "angle": 142,
+          "power": 70,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 0,
+          "x": 82.17232693447012,
+          "y": 335.9493933770481,
+          "angle": 35,
+          "power": 72,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 2,
+      "seed": 2047,
+      "result": "win",
+      "turn": 3,
+      "shots": 2,
+      "survivors": 1,
+      "ticks": 607,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 0,
+          "x": 145,
+          "y": 327,
+          "angle": 30,
+          "power": 87,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 1,
+          "x": 863.5603105945523,
+          "y": 326.9811352057005,
+          "angle": 155,
+          "power": 80,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 0,
+          "x": 124.78409165394739,
+          "y": 328.99141373088696,
+          "angle": 35,
+          "power": 72,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 3,
+      "seed": 3083,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 2,
+      "ticks": 1942,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 261,
+          "angle": 35,
+          "power": 57,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 842.3118315222322,
+          "y": 335.9492854192766,
+          "angle": 120,
+          "power": 69,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 250,
+          "y": 261,
+          "angle": 40,
+          "power": 72,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 2,
+          "x": 775.0685155735849,
+          "y": 344.7120414448382,
+          "angle": 116,
+          "power": 79,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 1,
+          "x": 178.6896170793941,
+          "y": 306.9906455690147,
+          "angle": 70,
+          "power": 92,
+          "weapon": 0
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 3,
+          "x": 862.8543196405813,
+          "y": 336.9736667438438,
+          "angle": 81,
+          "power": 26,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 1,
+          "x": 178.6896170793941,
+          "y": 306.9906455690147,
+          "angle": 35,
+          "power": 57,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 4,
+      "seed": 4099,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 1,
+      "ticks": 1783,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 360,
+          "angle": 45,
+          "power": 67,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 769.2122002124526,
+          "y": 343.97453930746985,
+          "angle": 146,
+          "power": 70,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 197.2308222180436,
+          "y": 346.9831835828408,
+          "angle": 40,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 2,
+          "x": 931.5219385516156,
+          "y": 388.9765069931922,
+          "angle": 106,
+          "power": 86,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 0,
+          "x": 145,
+          "y": 342,
+          "angle": 45,
+          "power": 72,
+          "weapon": 0
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 3,
+          "x": 688.8517496247988,
+          "y": 383.8536739352253,
+          "angle": 130,
+          "power": 86,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 0,
+          "x": 109.38835498242885,
+          "y": 351.0254892888524,
+          "angle": 35,
+          "power": 57,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 5,
+      "seed": 5113,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 1,
+      "ticks": 1715,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 282,
+          "angle": 20,
+          "power": 47,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 794.5655205645069,
+          "y": 362.94614836752055,
+          "angle": 138,
+          "power": 78,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 172.2449462654903,
+          "y": 288.94843726215686,
+          "angle": 15,
+          "power": 87,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 2,
+          "x": 778.7396590363608,
+          "y": 381.1192044300265,
+          "angle": 122,
+          "power": 62,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 1,
+          "x": 196.78691721280978,
+          "y": 285.99506867719737,
+          "angle": 15,
+          "power": 67,
+          "weapon": 0
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 2,
+          "x": 823.9614776660617,
+          "y": 389.81740727123804,
+          "angle": 138,
+          "power": 86,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 1,
+          "x": 196.78691721280978,
+          "y": 285.99506867719737,
+          "angle": 35,
+          "power": 47,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 6,
+      "seed": 6163,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 2,
+      "ticks": 2189,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 353,
+          "angle": 55,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 929.6637867844938,
+          "y": 392.970022525296,
+          "angle": 122,
+          "power": 70,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 0,
+          "x": 145,
+          "y": 327,
+          "angle": 55,
+          "power": 62,
+          "weapon": 0
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 2,
+          "x": 925.7556233342646,
+          "y": 391.9450353147188,
+          "angle": 130,
+          "power": 78,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 1,
+          "x": 267.39857203311124,
+          "y": 379.7550721766423,
+          "angle": 50,
+          "power": 62,
+          "weapon": 0
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 2,
+          "x": 919.698574566218,
+          "y": 403.71156229983166,
+          "angle": 122,
+          "power": 78,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 0,
+          "x": 123.4849757376324,
+          "y": 328.9478043651739,
+          "angle": 65,
+          "power": 67,
+          "weapon": 3
+        }
+      ]
+    },
+    {
+      "mission": 7,
+      "seed": 7103,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 1,
+      "ticks": 1766,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 304,
+          "angle": 50,
+          "power": 77,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 856.245483131983,
+          "y": 357.9124096892376,
+          "angle": 130,
+          "power": 86,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 0,
+          "x": 145,
+          "y": 253,
+          "angle": 45,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 2,
+          "x": 789.8549832328897,
+          "y": 337.98674305657744,
+          "angle": 122,
+          "power": 62,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 0,
+          "x": 71.44143256189946,
+          "y": 265.9649556319088,
+          "angle": 30,
+          "power": 97,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 3,
+          "x": 859.8031694514603,
+          "y": 362.9389397862745,
+          "angle": 138,
+          "power": 78,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 0,
+          "x": 71.44143256189946,
+          "y": 265.9649556319088,
+          "angle": 45,
+          "power": 72,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 8,
+      "seed": 8111,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 2,
+      "ticks": 1988,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 285,
+          "angle": 50,
+          "power": 72,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 784.4822844973626,
+          "y": 339.95944106506374,
+          "angle": 138,
+          "power": 86,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 163.58124158207616,
+          "y": 347.9566241419851,
+          "angle": 45,
+          "power": 92,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 2,
+          "x": 827.7796973852201,
+          "y": 370.9616501962594,
+          "angle": 130,
+          "power": 70,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 1,
+          "x": 182.86743835530015,
+          "y": 343.7286266877316,
+          "angle": 55,
+          "power": 62,
+          "weapon": 0
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 2,
+          "x": 845.4318211519699,
+          "y": 372.66392711374544,
+          "angle": 106,
+          "power": 70,
+          "weapon": 2
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 1,
+          "x": 182.94518277494,
+          "y": 342.8618153081593,
+          "angle": 40,
+          "power": 62,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 9,
+      "seed": 9127,
+      "result": "win",
+      "turn": 11,
+      "shots": 6,
+      "survivors": 1,
+      "ticks": 2749,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 385,
+          "angle": 50,
+          "power": 67,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 753.8887924680403,
+          "y": 388.3106473250959,
+          "angle": 130,
+          "power": 78,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 0,
+          "x": 145,
+          "y": 305,
+          "angle": 25,
+          "power": 97,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 4,
+          "x": 600,
+          "y": 344,
+          "angle": 130,
+          "power": 78,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 1,
+          "x": 242.41392535863494,
+          "y": 414.9832917506867,
+          "angle": 45,
+          "power": 67,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 2,
+          "x": 828.0995216638221,
+          "y": 378.87053843520505,
+          "angle": 106,
+          "power": 46,
+          "weapon": 3
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 1,
+          "x": 217.33819147100746,
+          "y": 450.92171330008813,
+          "angle": 45,
+          "power": 52,
+          "weapon": 3
+        },
+        {
+          "team": 1,
+          "turn": 8,
+          "active": 3,
+          "x": 754.4824854763322,
+          "y": 384.5063999683058,
+          "angle": 146,
+          "power": 54,
+          "weapon": 3
+        },
+        {
+          "team": 0,
+          "turn": 9,
+          "active": 0,
+          "x": 102.47815219053041,
+          "y": 318.92671635792857,
+          "angle": 25,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 10,
+          "active": 2,
+          "x": 842.5796229670377,
+          "y": 400.9672448126567,
+          "angle": 130,
+          "power": 70,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 11,
+          "active": 0,
+          "x": 92.38680293858833,
+          "y": 330.90082657434647,
+          "angle": 25,
+          "power": 77,
+          "weapon": 3
+        }
+      ]
+    },
+    {
+      "mission": 10,
+      "seed": 10133,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 2,
+      "ticks": 1686,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 279,
+          "angle": 55,
+          "power": 47,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 4,
+          "x": 710,
+          "y": 244,
+          "angle": 154,
+          "power": 30,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 250,
+          "y": 279,
+          "angle": 40,
+          "power": 72,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 5,
+          "x": 642.3583115667867,
+          "y": 267.9751657910734,
+          "angle": 122,
+          "power": 62,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 2,
+          "x": 316.1982939803316,
+          "y": 366.8944831113844,
+          "angle": 45,
+          "power": 87,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 5,
+          "x": 641.3583115667867,
+          "y": 268.89183245774007,
+          "angle": 146,
+          "power": 70,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 1,
+          "x": 240.75976938192008,
+          "y": 307.97237783808964,
+          "angle": 35,
+          "power": 52,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 11,
+      "seed": 11149,
+      "result": "win",
+      "turn": 7,
+      "shots": 4,
+      "survivors": 1,
+      "ticks": 1625,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 1,
+          "x": 250,
+          "y": 348,
+          "angle": 55,
+          "power": 57,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 3,
+          "x": 710,
+          "y": 260,
+          "angle": 165,
+          "power": 52,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 250,
+          "y": 348,
+          "angle": 50,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 4,
+          "x": 603.2702047224898,
+          "y": 330.95240541737036,
+          "angle": 155,
+          "power": 47,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 0,
+          "x": 109.432972281217,
+          "y": 366.7089995069086,
+          "angle": 50,
+          "power": 97,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 4,
+          "x": 600.2702047224898,
+          "y": 331.86907208403704,
+          "angle": 130,
+          "power": 77,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 1,
+          "x": 159.2100391936143,
+          "y": 405.0747611603805,
+          "angle": 45,
+          "power": 47,
+          "weapon": 0
+        }
+      ]
+    },
+    {
+      "mission": 12,
+      "seed": 12157,
+      "result": "win",
+      "turn": 15,
+      "shots": 8,
+      "survivors": 1,
+      "ticks": 3350,
+      "actions": [
+        {
+          "team": 0,
+          "turn": 1,
+          "active": 2,
+          "x": 340,
+          "y": 327,
+          "angle": 40,
+          "power": 22,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 2,
+          "active": 4,
+          "x": 710,
+          "y": 358,
+          "angle": 135,
+          "power": 62,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 3,
+          "active": 1,
+          "x": 250,
+          "y": 244,
+          "angle": 15,
+          "power": 57,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 4,
+          "active": 5,
+          "x": 631.7463408879994,
+          "y": 443.67035749756997,
+          "angle": 115,
+          "power": 87,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 5,
+          "active": 1,
+          "x": 198.35701400913723,
+          "y": 257.21725017463024,
+          "angle": 50,
+          "power": 72,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 6,
+          "active": 3,
+          "x": 814.3168007106459,
+          "y": 355.90199808756347,
+          "angle": 135,
+          "power": 82,
+          "weapon": 1
+        },
+        {
+          "team": 0,
+          "turn": 7,
+          "active": 2,
+          "x": 311.3010471688309,
+          "y": 342.956002300004,
+          "angle": 40,
+          "power": 72,
+          "weapon": 1
+        },
+        {
+          "team": 1,
+          "turn": 8,
+          "active": 4,
+          "x": 715.8013444636333,
+          "y": 398.89277129868145,
+          "angle": 135,
+          "power": 52,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 9,
+          "active": 0,
+          "x": 140.24869596179,
+          "y": 277.94668346879723,
+          "angle": 30,
+          "power": 22,
+          "weapon": 3
+        },
+        {
+          "team": 1,
+          "turn": 10,
+          "active": 5,
+          "x": 675.1331700115345,
+          "y": 460.975521225518,
+          "angle": 140,
+          "power": 82,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 11,
+          "active": 2,
+          "x": 291.0567236693927,
+          "y": 342.56220357085937,
+          "angle": 70,
+          "power": 47,
+          "weapon": 3
+        },
+        {
+          "team": 1,
+          "turn": 12,
+          "active": 4,
+          "x": 720.2691070273952,
+          "y": 480.80940787744953,
+          "angle": 140,
+          "power": 87,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 13,
+          "active": 0,
+          "x": 60.600234386592575,
+          "y": 275.9476593986066,
+          "angle": 45,
+          "power": 32,
+          "weapon": 3
+        },
+        {
+          "team": 1,
+          "turn": 14,
+          "active": 3,
+          "x": 842.2817657373116,
+          "y": 373.95794858323256,
+          "angle": 135,
+          "power": 87,
+          "weapon": 0
+        },
+        {
+          "team": 0,
+          "turn": 15,
+          "active": 2,
+          "x": 291.0567236693927,
+          "y": 342.56220357085937,
+          "angle": 30,
+          "power": 57,
+          "weapon": 0
+        }
+      ]
+    }
+  ]
+}

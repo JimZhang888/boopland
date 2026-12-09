@@ -1,0 +1,176 @@
+{
+  "method": "Accelerated browser clock (requestAnimationFrame still executes), fresh save, normal UI progression from tutorial through all 24 stages; every hit is a dispatched keyboard press. No progress fixtures or score mutation.",
+  "browser": "158.0.8127.108",
+  "wallSeconds": 251.779,
+  "results": [
+    {
+      "level": 1,
+      "seconds": 63.858,
+      "score": 4285,
+      "hits": 30,
+      "errors": 0
+    },
+    {
+      "level": 2,
+      "seconds": 55.834,
+      "score": 5900,
+      "hits": 40,
+      "errors": 0
+    },
+    {
+      "level": 3,
+      "seconds": 59.626,
+      "score": 6540,
+      "hits": 44,
+      "errors": 0
+    },
+    {
+      "level": 4,
+      "seconds": 59.639,
+      "score": 6540,
+      "hits": 44,
+      "errors": 0
+    },
+    {
+      "level": 5,
+      "seconds": 55.841,
+      "score": 5900,
+      "hits": 40,
+      "errors": 0
+    },
+    {
+      "level": 6,
+      "seconds": 59.635,
+      "score": 6540,
+      "hits": 44,
+      "errors": 0
+    },
+    {
+      "level": 7,
+      "seconds": 59.642,
+      "score": 6540,
+      "hits": 44,
+      "errors": 0
+    },
+    {
+      "level": 8,
+      "seconds": 73.316,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 9,
+      "seconds": 60.726,
+      "score": 7200,
+      "hits": 48,
+      "errors": 0
+    },
+    {
+      "level": 10,
+      "seconds": 59.35,
+      "score": 7200,
+      "hits": 48,
+      "errors": 0
+    },
+    {
+      "level": 11,
+      "seconds": 38.717,
+      "score": 4665,
+      "hits": 32,
+      "errors": 0
+    },
+    {
+      "level": 12,
+      "seconds": 51.76,
+      "score": 5900,
+      "hits": 40,
+      "errors": 0
+    },
+    {
+      "level": 13,
+      "seconds": 58.004,
+      "score": 7200,
+      "hits": 48,
+      "errors": 0
+    },
+    {
+      "level": 14,
+      "seconds": 57.77,
+      "score": 6540,
+      "hits": 44,
+      "errors": 0
+    },
+    {
+      "level": 15,
+      "seconds": 60.708,
+      "score": 7200,
+      "hits": 48,
+      "errors": 0
+    },
+    {
+      "level": 16,
+      "seconds": 70.581,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 17,
+      "seconds": 61.799,
+      "score": 7875,
+      "hits": 52,
+      "errors": 0
+    },
+    {
+      "level": 18,
+      "seconds": 72.118,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 19,
+      "seconds": 69.712,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 20,
+      "seconds": 64.532,
+      "score": 7875,
+      "hits": 52,
+      "errors": 0
+    },
+    {
+      "level": 21,
+      "seconds": 72.971,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 22,
+      "seconds": 73.468,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 23,
+      "seconds": 71.083,
+      "score": 9235,
+      "hits": 60,
+      "errors": 0
+    },
+    {
+      "level": 24,
+      "seconds": 79.55,
+      "score": 10595,
+      "hits": 68,
+      "errors": 0
+    }
+  ],
+  "errors": []
+}

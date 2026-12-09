@@ -74,29 +74,74 @@
     }
     return null;
   }
+  // Stable ticket IDs regenerate the same puzzle offline and after a reload.
+  // Generation starts with a solvable board; an exact route sets the par.
+  const mixed=new Map(),types=['pipe','water','balance'];
+  function get(id) {
+    if(Number.isInteger(id))return levels[id];
+    const match=typeof id==='string'&&/^mix-(pipe|water|balance)-([1-9]\d{0,5})$/.exec(id);
+    if(!match)return null;
+    if(mixed.has(id))return mixed.get(id);
+    const type=match[1],ticket=Number(match[2]);
+    let seed=(Math.imul(ticket,2654435761)^Math.imul(types.indexOf(type)+1,2246822519))>>>0;
+    const random=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);};
+    const shuffle=values=>{const a=values.slice();for(let i=a.length-1;i>0;i--){const j=random(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;};
+    let l;
+    for(let attempt=0;attempt<32;attempt++){
+      if(type==='pipe'){
+        // Random self-avoiding routes, including detours, rather than one memorized path.
+        const walk=(cell,path)=>{if(cell===8)return path;for(const next of shuffle([cell-3,cell+3,...(cell%3<2?[cell+1]:[]),...(cell%3>0?[cell-1]:[])]).filter(n=>n>=0&&n<9&&!path.includes(n))){const found=walk(next,[...path,next]);if(found)return found;}return null;};
+        const path=walk(0,[0]),board=Array.from({length:9},()=>[3,6,9,12,5,10][random(6)]);
+        const port=(a,b)=>b-a===1?2:b-a===-1?8:b>a?4:1;
+        path.forEach((cell,i)=>board[cell]=(i?port(cell,path[i-1]):8)|(i<path.length-1?port(cell,path[i+1]):2));
+        const locked=shuffle(path.slice(1,-1)).slice(0,random(3));
+        const start=board.map((v,i)=>{for(let n=locked.includes(i)?0:random(4);n>0;n--)v=E.rotate(v);return v;});
+        l={type,start,locked,unlock:'power'};
+      }else if(type==='water'){
+        const size=ticket%3===1?3:4,caps=Array.from({length:size},()=>3+random(4));
+        const target=caps.map(cap=>1+random(cap-1)),edges=caps.map((_,i)=>[i,(i+1)%size]);
+        if(size===4)edges.push([random(2),2+random(2)]);
+        const start=target.slice();
+        // Walk backwards through directed transfers, preserving a legal route home.
+        for(let n=0;n<18;n++){const legal=edges.filter(([a,z])=>start[z]>0&&start[a]<caps[a]);const [a,z]=legal[random(legal.length)];start[z]--;start[a]++;}
+        l={type,start,target,caps,edges,unlock:'watered'};
+      }else{
+        const base=levels[12+random(6)];l={type,start:shuffle(base.start),arms:base.arms.slice(),unlock:'bridgeOpen'};
+      }
+      const path=route(l,l.start),minimum=type==='balance'?2:4;
+      if(path&&path.length>=minimum){l={...l,id,tier:ticket,mixed:true,minimum:path.length};break;}
+      l=null;
+    }
+    if(!l){const base=levels[types.indexOf(type)*6+(ticket%6)];l={...base,id,tier:ticket,mixed:true,minimum:route(base,base.start).length};}
+    if(mixed.size>=24)mixed.delete(mixed.keys().next().value);
+    mixed.set(id,l);return l;
+  }
+  function mixedId(type,ticket=1){return types.includes(type)&&Number.isInteger(ticket)&&ticket>0&&ticket<=999999?`mix-${type}-${ticket}`:null;}
   const pars=new Map();
-  function par(l){if(!pars.has(l.id))pars.set(l.id,route(l,l.start)?.length??null);return pars.get(l.id);}
-  function fresh(id=0){const l=levels[id];return l?{id,board:l.start.slice(),actions:[],assisted:false,choice:null}:null;}
+  function par(l){if(l.mixed)return l.minimum;if(!pars.has(l.id))pars.set(l.id,route(l,l.start)?.length??null);return pars.get(l.id);}
+  function fresh(id=0){const l=get(id);return l?{id,board:l.start.slice(),actions:[],assisted:false,choice:null}:null;}
   function apply(s,move) {
-    const l=levels[s.id];
+    const l=get(s.id);
     if(solved(l,s.board)||!Array.isArray(move)||!moves(l,s.board).some(m=>m.length===move.length&&m.every((v,i)=>v===move[i])))return false;
     s.board=step(l,s.board,move);s.actions.push(move.slice());s.choice=null;return true;
   }
   function undo(s){if(!s.actions.length)return false;const actions=s.actions.slice(0,-1),old=fresh(s.id);for(const m of actions)apply(old,m);Object.assign(s,old,{assisted:s.assisted});return true;}
-  function stars(s){const l=levels[s.id];if(!solved(l,s.board))return 0;return s.actions.length<=par(l)&&!s.assisted?3:s.actions.length<=par(l)+2?2:1;}
+  function stars(s){const l=get(s.id);if(!solved(l,s.board))return 0;return s.actions.length<=par(l)&&!s.assisted?3:s.actions.length<=par(l)+2?2:1;}
   function snapshot(s){return {id:s.id,actions:s.actions,assisted:s.assisted};}
   function restoreRun(raw) {
-    if(!raw||!Number.isInteger(raw.id)||!levels[raw.id]||!Array.isArray(raw.actions)||raw.actions.length>4096)return null;
+    if(!raw||!get(raw.id)||!Array.isArray(raw.actions)||raw.actions.length>4096)return null;
     const s=fresh(raw.id);s.assisted=raw.assisted===true;
     for(const m of raw.actions)if(!apply(s,m))return null;
     return s;
   }
   function restore(text) {
-    const book={current:null,runs:{},records:{}};
+    const book={current:null,runs:{},records:{},mixes:{}};
     try {
       const raw=JSON.parse(text);if(raw?.version!==1)return book;
       book.current=restoreRun(raw.current);
-      for(const l of levels){const s=restoreRun(raw.records?.[l.id]);if(s?.id===l.id&&stars(s))book.records[l.id]=snapshot(s);const run=restoreRun(raw.runs?.[l.id]);if(run?.id===l.id)book.runs[l.id]=run;}
+      for(const type of types){const l=get(raw.mixes?.[type]);if(l?.mixed&&l.type===type)book.mixes[type]=l.id;}
+      if(book.current&&get(book.current.id).mixed)book.mixes[get(book.current.id).type]=book.current.id;
+      for(const l of [...levels,...Object.values(book.mixes).map(get)]){const s=restoreRun(raw.records?.[l.id]);if(s?.id===l.id&&stars(s))book.records[l.id]=snapshot(s);const run=restoreRun(raw.runs?.[l.id]);if(run?.id===l.id)book.runs[l.id]=run;}
       if(book.current)book.runs[book.current.id]=book.current;
     }catch{/* An invalid commission never damages the adventure save. */}
     return book;
@@ -105,7 +150,15 @@
     const old=restoreRun(book.records[s.id]);
     if(stars(s)&&(!old||stars(s)>stars(old)||stars(s)===stars(old)&&s.actions.length<old.actions.length))book.records[s.id]=snapshot(s);
   }
-  function serialize(book){return JSON.stringify({version:1,current:book.current?snapshot(book.current):null,runs:Object.fromEntries(Object.entries(book.runs||{}).map(([id,s])=>[id,snapshot(s)])),records:book.records});}
-  const api={levels,torque,solved,moves,step,route,par,fresh,apply,undo,stars,snapshot,restoreRun,restore,record,serialize};
+  function nextMixed(book,type){
+    if(!types.includes(type))return null;
+    const previous=book.mixes[type],old=previous&&book.runs[previous];
+    if(old&&!solved(get(previous),old.board))return previous;
+    const id=mixedId(type,previous?get(previous).tier+1:1);if(!id)return previous;
+    if(previous){delete book.runs[previous];delete book.records[previous];}
+    book.mixes[type]=id;book.current=fresh(id);book.runs[id]=book.current;return id;
+  }
+  function serialize(book){return JSON.stringify({version:1,current:book.current?snapshot(book.current):null,runs:Object.fromEntries(Object.entries(book.runs||{}).map(([id,s])=>[id,snapshot(s)])),records:book.records,mixes:book.mixes});}
+  const api={levels,get,mixedId,nextMixed,torque,solved,moves,step,route,par,fresh,apply,undo,stars,snapshot,restoreRun,restore,record,serialize};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ClockworkRepairs=api;
 })(typeof window!=='undefined'?window:globalThis);

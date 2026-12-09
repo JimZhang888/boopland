@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-10",
+  "before": 155,
+  "added": 16,
+  "after": 171,
+  "previousEntriesPreserved": true,
+  "registryVersion": "37b48301fbaa",
+  "games": [
+    {
+      "title": "纸页故事家",
+      "path": "./games/paper-storyteller/index.html",
+      "order": 156
+    },
+    {
+      "title": "草药炼金铺",
+      "path": "./games/herbal-alchemy/index.html",
+      "order": 157
+    },
+    {
+      "title": "小镇监工",
+      "path": "./games/town-overseer/index.html",
+      "order": 158
+    },
+    {
+      "title": "旧物焕新所",
+      "path": "./games/old-things-renewal/index.html",
+      "order": 159
+    },
+    {
+      "title": "纸弹对决",
+      "path": "./games/paper-rounds/index.html",
+      "order": 160
+    },
+    {
+      "title": "地底守灯人",
+      "path": "./games/deep-lamp-keeper/index.html",
+      "order": 161
+    },
+    {
+      "title": "雾海渔记",
+      "path": "./games/mist-sea-journal/index.html",
+      "order": 162
+    },
+    {
+      "title": "失落文字簿",
+      "path": "./games/lost-glyphs/index.html",
+      "order": 163
+    },
+    {
+      "title": "荒原复绿",
+      "path": "./games/wasteland-rewild/index.html",
+      "order": 164
+    },
+    {
+      "title": "纸境造景师",
+      "path": "./games/paper-diorama/index.html",
+      "order": 165
+    },
+    {
+      "title": "时停纸战",
+      "path": "./games/paper-timefight/index.html",
+      "order": 166
+    },
+    {
+      "title": "纸械试验场",
+      "path": "./games/paper-machines/index.html",
+      "order": 167
+    },
+    {
+      "title": "捣蛋浣熊",
+      "path": "./games/raccoon-mischief/index.html",
+      "order": 168
+    },
+    {
+      "title": "双键小侠",
+      "path": "./games/two-key-hero/index.html",
+      "order": 169
+    },
+    {
+      "title": "双门奇旅",
+      "path": "./games/twin-portal-journey/index.html",
+      "order": 170
+    },
+    {
+      "title": "纸丘炮战",
+      "path": "./games/paper-hill-artillery/index.html",
+      "order": 171
+    }
+  ],
+  "scorePolicy": "New entries remain unrated in the legacy lobby ranking; individual v2.2 reports are unchanged.",
+  "publication": "Local working tree only; not committed or deployed.",
+  "finalRegistryVersion": "fc2838a94361",
+  "validation": {
+    "fileRoundTrips": 16,
+    "httpRoundTrips": 16,
+    "localizedCards": 128,
+    "runtimeOrResourceErrors": 0,
+    "customTitleFontVerified": true,
+    "newSourceSupportedGlyphs": 50
+  },
+  "concurrentChangePreserved": {
+    "title": "纸上 2048",
+    "field": "compositeScore",
+    "before": 93.3,
+    "after": 90.3,
+    "note": "Changed by another task after the insertion; preserved without alteration. The initial insertion preserved all 155 existing records."
+  }
+}

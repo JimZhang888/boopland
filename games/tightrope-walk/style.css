@@ -60,3 +60,6 @@ h1{font-size:clamp(28px,3.8vw,55px);line-height:1.1;letter-spacing:-.045em}html:
 .sheet[data-mode="help"] .panel h2,.sheet[data-mode="help"] .panel button{flex-shrink:0}
 @media(prefers-reduced-motion:no-preference){.sheet[data-mode="fell"] .panel-layer{animation:land .28s .12s both}@keyframes land{from{opacity:0}to{opacity:1}}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.panel-actions{display:flex;align-items:stretch;justify-content:center;gap:7px;margin-top:7px}.panel-actions .primary{width:auto;flex:1;margin:0;min-width:0}.panel-actions .quality-button{max-width:48%;white-space:normal;line-height:1.15}.results small{font-size:11px}.results>div:last-child{display:grid;grid-template-columns:auto auto;column-gap:5px;align-items:center}.results>div:last-child span{grid-column:1/-1}
+@media(max-height:520px) and (min-width:450px){.panel-actions{margin-top:4px}.panel-actions button{font-size:12px;padding:4px 7px}.panel:has(.results:not([hidden])){width:min(455px,100%)}}

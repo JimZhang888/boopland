@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="town">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Town Overseer</title><link rel="icon" href="cover.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header><a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a><h1 data-i18n="town.title">Town Overseer</h1><button id="help" data-i18n-label="town.help" title="?">?</button><button id="pause" data-i18n="town.pause">Pause</button></header>
+  <section class="resources" aria-label="Resources" data-i18n-label="town.resources">
+    <div><span data-i18n="town.food">Food</span><strong id="food">8</strong></div><div><span data-i18n="town.wood">Wood</span><strong id="wood">8</strong></div><div><span data-i18n="town.tools">Tools</span><strong id="tools">2</strong></div><div><span data-i18n="town.guards">Guards</span><strong id="guards">2</strong></div><div><span data-i18n="town.wall">Wall</span><strong id="wall">24/24</strong></div>
+  </section>
+  <section class="stage">
+    <div class="town-wrap"><div class="road"><span id="wave"></span><div class="trail" id="trail" aria-hidden="true"></div><span class="gate">▥</span></div><div class="board-space"><div id="board" role="group" data-i18n-label="town.board"></div></div></div>
+    <aside><div class="eyebrow" data-i18n="town.notebook">OVERSEER'S NOTEBOOK</div><h2 id="scene-label"></h2><p id="objective"></p><div class="rule-line"></div><h3 data-i18n="town.chain">A little production chain</h3><p data-i18n="town.chainText"></p><p data-i18n="town.adjacency"></p><div id="selected-info"></div><p class="quiet" data-i18n="town.controls"></p></aside>
+  </section>
+  <div class="status" id="status" aria-live="polite"></div>
+  <footer><button id="action" class="primary" data-i18n="town.start">Start wave</button><button id="swap" data-i18n="town.arrange">Arrange</button><button id="restart" data-i18n="town.restart">Restart</button></footer>
+</main>
+<div id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow" data-i18n="town.notebook"></span><button id="close" data-i18n-label="town.close">×</button></div><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions"></div></section></div>
+<script src="../../i18n.js"></script><script src="strings.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body></html>

@@ -1,0 +1,16 @@
+{
+  "port": 61526,
+  "layouts": [],
+  "checks": [
+    "real second browser tab triggers background pause",
+    "same-origin cross-tab language change preserves observation page",
+    "actual restart confirmation clears progression",
+    "actual HTTP return-to-lobby navigation preserves French",
+    "actual file return-to-lobby navigation preserves Japanese"
+  ],
+  "errors": [],
+  "requests": [
+    "http://127.0.0.1:61526/favicon.ico"
+  ],
+  "pass": true
+}

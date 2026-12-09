@@ -1,0 +1,1837 @@
+{
+  "result": "pass",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "log": [
+    {
+      "test": "touch joystick",
+      "delta": 90.83839285714305
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "zh-CN",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "抱着：铃铛",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "返回大厅",
+            "aria": null,
+            "x": 8,
+            "y": 19.671875,
+            "w": 48,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "暂停",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "早市",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "花园",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "洗衣巷",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "捣蛋手记",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "拿起来",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "稍等…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "玩法",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "en",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Carrying: Bell",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "Back to the lobby",
+            "aria": null,
+            "x": 8,
+            "y": 19.671875,
+            "w": 88.734375,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Morning market",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Garden",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Laundry lane",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Mischief notes",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "Pick up",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "One moment…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "How to play",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=en",
+        "lang": "en"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "ja",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "持っている物：ベル",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "ロビーに戻る",
+            "aria": null,
+            "x": 8,
+            "y": 19.671875,
+            "w": 70,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "一時停止",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "朝市",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "庭",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "洗濯小路",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "いたずら手帳",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "持つ",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "ちょっと待って…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "遊び方",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+        "lang": "ja"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "ko",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "들고 있음: 종",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "로비로 돌아가기",
+            "aria": null,
+            "x": 8,
+            "y": 19.671875,
+            "w": 84.015625,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "일시 정지",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "아침 시장",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "정원",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "빨래 골목",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "장난 수첩",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "들기",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "잠깐만…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "놀이 방법",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+        "lang": "ko"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "fr",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "En main : Cloche",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "Retour aux jeux",
+            "aria": null,
+            "x": 8,
+            "y": 19.671875,
+            "w": 78.828125,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Marché du matin",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Jardin",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Ruelle du linge",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Carnet de farces",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "Prendre",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "Un instant…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Comment jouer",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+        "lang": "fr"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "de",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Getragen: Glocke",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "Zurück zur Spielewelt",
+            "aria": null,
+            "x": 8,
+            "y": 13.359375,
+            "w": 94.234375,
+            "h": 33.28125
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Morgenmarkt",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Garten",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Wäschegasse",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Schabernackheft",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "Aufheben",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "Einen Moment…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Spielanleitung",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=de",
+        "lang": "de"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "es",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Llevas: Campana",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "Volver a los juegos",
+            "aria": null,
+            "x": 8,
+            "y": 13.359375,
+            "w": 94.234375,
+            "h": 33.28125
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pausa",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Mercado matinal",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Jardín",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Calle de la colada",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Cuaderno travieso",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "Tomar",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "Un momento…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Cómo jugar",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=es",
+        "lang": "es"
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "lang": "pt-BR",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Carregando: Sino",
+      "layout": {
+        "w": 320,
+        "h": 568,
+        "scrollW": 320,
+        "scrollH": 568,
+        "buttons": [
+          {
+            "text": "Voltar aos jogos",
+            "aria": null,
+            "x": 8,
+            "y": 19.671875,
+            "w": 81.828125,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pausa",
+            "x": 268,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Feira da manhã",
+            "aria": null,
+            "x": 8,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Jardim",
+            "aria": null,
+            "x": 86,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "Beco da lavanderia",
+            "aria": null,
+            "x": 164,
+            "y": 57,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Caderno de travessuras",
+            "x": 242,
+            "y": 57,
+            "w": 70,
+            "h": 44
+          },
+          {
+            "text": "Pegar",
+            "aria": null,
+            "x": 8,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "Um instante…",
+            "aria": null,
+            "x": 138,
+            "y": 516,
+            "w": 125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Como jogar",
+            "x": 268,
+            "y": 516,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+        "lang": "pt-BR"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "zh-CN",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "抱着：铃铛",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "返回大厅",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 48,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "暂停",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "早市",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "花园",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "洗衣巷",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "捣蛋手记",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 32
+          },
+          {
+            "text": "拿起来",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "稍等…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "玩法",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "en",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Carrying: Bell",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "Back to the lobby",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 88.734375,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Morning market",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Garden",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Laundry lane",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Mischief notes",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 34
+          },
+          {
+            "text": "Pick up",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "One moment…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "How to play",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=en",
+        "lang": "en"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "ja",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "持っている物：ベル",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "ロビーに戻る",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 70,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "一時停止",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "朝市",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "庭",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "洗濯小路",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "いたずら手帳",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 32
+          },
+          {
+            "text": "持つ",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "ちょっと待って…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "遊び方",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=ja",
+        "lang": "ja"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "ko",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "들고 있음: 종",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "로비로 돌아가기",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 84.015625,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "일시 정지",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "아침 시장",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "정원",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "빨래 골목",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "장난 수첩",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 32
+          },
+          {
+            "text": "들기",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "잠깐만…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "놀이 방법",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=ko",
+        "lang": "ko"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "fr",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "En main : Cloche",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "Retour aux jeux",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 78.828125,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Marché du matin",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Jardin",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Ruelle du linge",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Carnet de farces",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 34
+          },
+          {
+            "text": "Prendre",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "Un instant…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Comment jouer",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=fr",
+        "lang": "fr"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "de",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Getragen: Glocke",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "Zurück zur Spielewelt",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 107.390625,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Morgenmarkt",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "Garten",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "Wäschegasse",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 32
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Schabernackheft",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 32
+          },
+          {
+            "text": "Aufheben",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "Einen Moment…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Spielanleitung",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=de",
+        "lang": "de"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "es",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Llevas: Campana",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "Volver a los juegos",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 94.734375,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pausa",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Mercado matinal",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Jardín",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Calle de la colada",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Cuaderno travieso",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 34
+          },
+          {
+            "text": "Tomar",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "Un momento…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Cómo jugar",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=es",
+        "lang": "es"
+      }
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "lang": "pt-BR",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Carregando: Sino",
+      "layout": {
+        "w": 568,
+        "h": 320,
+        "scrollW": 568,
+        "scrollH": 320,
+        "buttons": [
+          {
+            "text": "Voltar aos jogos",
+            "aria": null,
+            "x": 4,
+            "y": 11.671875,
+            "w": 81.828125,
+            "h": 20.640625
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pausa",
+            "x": 520,
+            "y": 0,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Feira da manhã",
+            "aria": null,
+            "x": 193.109375,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Jardim",
+            "aria": null,
+            "x": 278.40625,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "Beco da lavanderia",
+            "aria": null,
+            "x": 363.703125,
+            "y": 4,
+            "w": 79.296875,
+            "h": 34
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Caderno de travessuras",
+            "x": 449,
+            "y": 4,
+            "w": 65,
+            "h": 34
+          },
+          {
+            "text": "Pegar",
+            "aria": null,
+            "x": 4,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "Um instante…",
+            "aria": null,
+            "x": 262,
+            "y": 272,
+            "w": 253,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "Como jogar",
+            "x": 520,
+            "y": 272,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR",
+        "lang": "pt-BR"
+      }
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "lang": "zh-CN",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "抱着：铃铛",
+      "layout": {
+        "w": 768,
+        "h": 1024,
+        "scrollW": 768,
+        "scrollH": 1024,
+        "buttons": [
+          {
+            "text": "返回大厅",
+            "aria": null,
+            "x": 8,
+            "y": 19.09375,
+            "w": 52,
+            "h": 21.796875
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "暂停",
+            "x": 716,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "早市",
+            "aria": null,
+            "x": 8,
+            "y": 59,
+            "w": 218,
+            "h": 44
+          },
+          {
+            "text": "花园",
+            "aria": null,
+            "x": 232,
+            "y": 59,
+            "w": 218,
+            "h": 44
+          },
+          {
+            "text": "洗衣巷",
+            "aria": null,
+            "x": 456,
+            "y": 59,
+            "w": 218,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "捣蛋手记",
+            "x": 680,
+            "y": 59,
+            "w": 80,
+            "h": 44
+          },
+          {
+            "text": "拿起来",
+            "aria": null,
+            "x": 8,
+            "y": 972,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "稍等…",
+            "aria": null,
+            "x": 87,
+            "y": 972,
+            "w": 68.265625,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "玩法",
+            "x": 162.265625,
+            "y": 972,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "lang": "en",
+      "input": "CDP touch + mouse buttons",
+      "dynamic": "Carrying: Bell",
+      "layout": {
+        "w": 768,
+        "h": 1024,
+        "scrollW": 768,
+        "scrollH": 1024,
+        "buttons": [
+          {
+            "text": "Back to the lobby",
+            "aria": null,
+            "x": 8,
+            "y": 19.09375,
+            "w": 96.4375,
+            "h": 21.796875
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 716,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Morning market",
+            "aria": null,
+            "x": 8,
+            "y": 59,
+            "w": 218,
+            "h": 44
+          },
+          {
+            "text": "Garden",
+            "aria": null,
+            "x": 232,
+            "y": 59,
+            "w": 218,
+            "h": 44
+          },
+          {
+            "text": "Laundry lane",
+            "aria": null,
+            "x": 456,
+            "y": 59,
+            "w": 218,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Mischief notes",
+            "x": 680,
+            "y": 59,
+            "w": 80,
+            "h": 44
+          },
+          {
+            "text": "Pick up",
+            "aria": null,
+            "x": 8,
+            "y": 972,
+            "w": 74.65625,
+            "h": 44
+          },
+          {
+            "text": "One moment…",
+            "aria": null,
+            "x": 89.65625,
+            "y": 972,
+            "w": 122.203125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "How to play",
+            "x": 218.859375,
+            "y": 972,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=en",
+        "lang": "en"
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "lang": "zh-CN",
+      "input": "CDP mouse",
+      "dynamic": "抱着：铃铛",
+      "layout": {
+        "w": 1280,
+        "h": 720,
+        "scrollW": 1280,
+        "scrollH": 720,
+        "buttons": [
+          {
+            "text": "返回大厅",
+            "aria": null,
+            "x": 8,
+            "y": 19.09375,
+            "w": 52,
+            "h": 21.796875
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "暂停",
+            "x": 1228,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "早市",
+            "aria": null,
+            "x": 8,
+            "y": 59,
+            "w": 388.65625,
+            "h": 44
+          },
+          {
+            "text": "花园",
+            "aria": null,
+            "x": 402.65625,
+            "y": 59,
+            "w": 388.671875,
+            "h": 44
+          },
+          {
+            "text": "洗衣巷",
+            "aria": null,
+            "x": 797.328125,
+            "y": 59,
+            "w": 388.671875,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "捣蛋手记",
+            "x": 1192,
+            "y": 59,
+            "w": 80,
+            "h": 44
+          },
+          {
+            "text": "拿起来",
+            "aria": null,
+            "x": 1073.734375,
+            "y": 668,
+            "w": 72,
+            "h": 44
+          },
+          {
+            "text": "稍等…",
+            "aria": null,
+            "x": 1152.734375,
+            "y": 668,
+            "w": 68.265625,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "玩法",
+            "x": 1228,
+            "y": 668,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+        "lang": "zh-CN"
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "lang": "en",
+      "input": "CDP mouse",
+      "dynamic": "Carrying: Bell",
+      "layout": {
+        "w": 1280,
+        "h": 720,
+        "scrollW": 1280,
+        "scrollH": 720,
+        "buttons": [
+          {
+            "text": "Back to the lobby",
+            "aria": null,
+            "x": 8,
+            "y": 19.09375,
+            "w": 96.4375,
+            "h": 21.796875
+          },
+          {
+            "text": "Ⅱ",
+            "aria": "Pause",
+            "x": 1228,
+            "y": 8,
+            "w": 44,
+            "h": 44
+          },
+          {
+            "text": "Morning market",
+            "aria": null,
+            "x": 8,
+            "y": 59,
+            "w": 388.65625,
+            "h": 44
+          },
+          {
+            "text": "Garden",
+            "aria": null,
+            "x": 402.65625,
+            "y": 59,
+            "w": 388.671875,
+            "h": 44
+          },
+          {
+            "text": "Laundry lane",
+            "aria": null,
+            "x": 797.328125,
+            "y": 59,
+            "w": 388.671875,
+            "h": 44
+          },
+          {
+            "text": "☷ 0 / 18",
+            "aria": "Mischief notes",
+            "x": 1192,
+            "y": 59,
+            "w": 80,
+            "h": 44
+          },
+          {
+            "text": "Pick up",
+            "aria": null,
+            "x": 1017.140625,
+            "y": 668,
+            "w": 74.65625,
+            "h": 44
+          },
+          {
+            "text": "One moment…",
+            "aria": null,
+            "x": 1098.796875,
+            "y": 668,
+            "w": 122.203125,
+            "h": 44
+          },
+          {
+            "text": "?",
+            "aria": "How to play",
+            "x": 1228,
+            "y": 668,
+            "w": 44,
+            "h": 44
+          }
+        ],
+        "back": "file:///D:/boopland/boopland/games.html?lang=en",
+        "lang": "en"
+      }
+    }
+  ],
+  "errors": []
+}

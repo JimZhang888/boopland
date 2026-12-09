@@ -8,6 +8,11 @@
   const svgNS = 'http://www.w3.org/2000/svg';
   const dialog = byId('dialog');
   const vessel = byId('vessel');
+  GameQuality.button('quality-hint','hint',()=>{
+    if(moving || complete() || dialog.open)return;
+    const route=shortest(level(),state);
+    if(route?.length){state.selected=route[0];state.assisted=true;error=null;render();}
+  },byId('undo'));
   const recordKey = 'boopland-last-ferry-best-v1';
   let records = {};
   try {
@@ -125,7 +130,8 @@
     document.querySelector('.dispatch').classList.toggle('overload', mass > level().capacity);
     document.querySelector('.gauge i').style.width = Math.min(100, 100 * mass / level().capacity) + '%';
     document.querySelector('.feedback').classList.toggle('error', Boolean(error));
-    text('message', status());
+    text('message', status()+(state.assisted?' · '+GameQuality.t('assisted'):''));
+    byId('quality-hint').disabled=!!moving||complete();
     text('sail-text', t(complete() && !moving ? 'view' : state.eastbound ? 'out' : 'back'));
     byId('sail').disabled = Boolean(moving);
     byId('sail').classList.toggle('returning', !state.eastbound && !complete());
@@ -139,6 +145,7 @@
   }
 
   function remember() {
+    if(state.assisted)return;
     const score = state.history.length;
     if (!best(index) || score < best(index)) records[index] = score;
     try { localStorage.setItem(recordKey, JSON.stringify(records)); } catch {}

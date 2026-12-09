@@ -1,0 +1,39 @@
+{
+  "journeys": [
+    {
+      "route": "grower",
+      "days": 84,
+      "steps": 3113,
+      "realClicks": 7065,
+      "elapsedMs": 170762,
+      "stats": {
+        "harvest": 423,
+        "orders": 1,
+        "craft": 0,
+        "fish": 10,
+        "earned": 44853,
+        "actions": 1819,
+        "slept": 83
+      },
+      "mine": 40,
+      "buildings": [
+        "bridge",
+        "well",
+        "mill",
+        "greenhouse",
+        "observatory",
+        "lighthouse"
+      ],
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "layouts": [],
+  "checks": [],
+  "errors": [],
+  "browser": "158.0.8127.108"
+}

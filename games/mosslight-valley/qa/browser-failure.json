@@ -1,0 +1,30 @@
+{
+  "journeys": [],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    }
+  ],
+  "checks": [],
+  "errors": [],
+  "browser": "158.0.8127.108",
+  "error": "TimeoutError: locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-action=plot][data-index=\"12\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button hidden=\"\" data-index=\"12\" data-action=\"plot\" class=\"hotspot plot \" aria-label=\"13 · 空地 · 开垦\"></button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+}

@@ -1,0 +1,15 @@
+✔ post letter 1: independent route satisfies ordered landmarks and exact delivery length (1.2404ms)
+✔ post letter 2: independent route satisfies ordered landmarks and exact delivery length (0.1627ms)
+✔ post letter 3: independent route satisfies ordered landmarks and exact delivery length (0.0934ms)
+✔ post letter 4: independent route satisfies ordered landmarks and exact delivery length (0.1578ms)
+✔ post letter 5: independent route satisfies ordered landmarks and exact delivery length (0.6807ms)
+✔ post letter 6: independent route satisfies ordered landmarks and exact delivery length (0.4298ms)
+✔ closed bridges cannot be crossed even when a landmark token points to them (0.1455ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.0528

@@ -30,7 +30,7 @@
   function createRun(c) {
     return {
       course:c, x:0, y:0, angle:0, elapsed:0, next:0, passed:0, penalty:0,
-      results:[], hit:new Set(), slow:0, finished:false, trail:[{x:0,y:0,angle:0}],
+      results:[], hit:new Set(), slow:0, finished:false, trail:[{x:0,y:0,angle:0,time:0}],
       feedback:null, serial:0
     };
   }
@@ -78,7 +78,7 @@
         notice(s, 'bump');
       }
     }
-    if (s.y - s.trail[s.trail.length-1].y >= 2.7) s.trail.push({ x:s.x, y:s.y, angle:s.angle });
+    if (s.y - s.trail[s.trail.length-1].y >= 2.7) s.trail.push({ x:s.x, y:s.y, angle:s.angle, time:s.elapsed });
     if (s.y >= c.finish - 1e-8) s.finished = true;
   }
   const api = { STEP, PENALTY, courses, edges, createRun, checkGates, step };

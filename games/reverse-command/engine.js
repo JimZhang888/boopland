@@ -19,8 +19,15 @@ function newGame(mode='direction') {
 function nextQuestion(game, random=Math.random) {
   const type=game.mode==='mixed'?(random()<.5?'direction':'color'):game.mode;
   const items=type==='direction'?DIRECTIONS:COLORS;
-  const choices=items.filter(item=>item.id!==game.current?.id);
-  const chosen=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];
+  game.bags ??= {};
+  let bag=game.bags[type];
+  if(!bag?.length){
+    bag=items.slice();
+    for(let i=bag.length-1;i>0;i--){const j=Math.min(i,Math.max(0,Math.floor(random()*(i+1))));[bag[i],bag[j]]=[bag[j],bag[i]];}
+    if(bag.at(-1).id===game.current?.id)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]];
+    game.bags[type]=bag;
+  }
+  const chosen=bag.pop();
   game.level=Math.floor(game.correct/5)+1;
   game.questionLimit=Math.max(1300,(game.mode==='mixed'?4200:4000)-(game.level-1)*250);
   game.questionRemaining=game.questionLimit;

@@ -42,7 +42,7 @@
   }
   function cardButton(uid, options) {
     const card = E.type(uid), isSelected = selected === uid;
-    return '<button type="button" class="card' + (isSelected ? ' selected' : '') + (E.old(card) || card === 7 || card === 8 ? ' special' : '') + (state.lastDraw === uid ? ' new-card' : '') + (options.some(a => a.card === card && ['dragon','angang','jiagang'].includes(a.kind)) ? ' eligible' : '') + '" data-uid="' + uid + '" aria-label="' + esc(label(card)) + '" aria-pressed="' + isSelected + '">' + A.card(card) + '</button>';
+    return '<button type="button" class="card' + (isSelected ? ' selected' : '') + (E.old(card) || card === 7 || card === 8 ? ' special' : '') + (state.lastDraw === uid ? ' new-card' : '') + (options.some(a => a.card === card && ['dragon','angang','jiagang'].includes(a.kind)) ? ' eligible' : '') + '" data-uid="' + uid + '" aria-label="' + esc(label(card)) + '" aria-pressed="' + isSelected + '">' + A.card(card) + '<span class="face-caption">' + esc(label(card,true)) + '</span></button>';
   }
   function render() {
     const p = state.players[0], options = E.actions(state);
@@ -70,7 +70,7 @@
     $('selection').textContent = selected == null ? t('choose') : t(suggestion ? 'suggested' : 'selected',{card:label(E.type(selected))});
     const readyHand = p.hand.length % 3 === 1 ? p.hand : selected == null ? null : p.hand.filter(uid => uid !== selected);
     const waitCards = readyHand ? E.waits(readyHand,E.groups(p)).filter(card => E.view(state,0).known[card] < 4) : [];
-    $('waits').textContent = waitCards.length ? t('waiting',{cards:waitCards.map(card => label(card,true)).join(' · ')}) : '';
+    $('waits').textContent = waitCards.length ? t('waiting',{cards:waitCards.map(card => label(card,true)+' ×'+(4-E.view(state,0).known[card])).join(' · ')}) : '';
     $('waits').title = $('waits').textContent;
     $('sound').textContent = sound ? '♪' : '♩';
     $('sound').setAttribute('aria-label',t(sound ? 'soundOn' : 'soundOff')); $('sound').title = t(sound ? 'soundOn' : 'soundOff'); $('sound').setAttribute('aria-pressed',String(sound));

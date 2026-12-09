@@ -1,0 +1,17 @@
+✔ meadow can finish cleanly with player inputs and replays deterministically (5.3557ms)
+✔ pines can finish cleanly with player inputs and replays deterministically (2.9264ms)
+✔ pass can finish cleanly with player inputs and replays deterministically (2.0357ms)
+✔ reverse, repeated, out-of-order and on-line starts do not consume gates (0.3253ms)
+✔ gate uses the interpolated crossing point, including the pole boundary (0.1115ms)
+✔ a segment spanning multiple gates resolves each once and charges each miss once (0.0846ms)
+✔ snowdrift slows a run temporarily, then full downhill speed returns (0.1243ms)
+✔ steering eases into both edges and returns toward straight when released (0.1064ms)
+✔ the last course narrows and every gate remains inside its piste (0.1326ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.57

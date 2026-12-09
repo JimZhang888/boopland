@@ -5,7 +5,7 @@
   const {flats, species, capacity, limit} = Tidepool;
   const svg = ShoreArt.svg;
   const storage = 'boopland-tidepool-journal-v1';
-  let trip = Tidepool.newTrip(), suspended = null, notice = {key:'observe'};
+  let trip = Tidepool.newTrip(false,true), suspended = null, notice = {key:'observe'};
   let modal = '', drawnZone = -1;
   function readBook() {
     let saved = {};
@@ -81,7 +81,7 @@
     drawnZone=trip.zone;
   }
   function note() {
-    const zone=flats[trip.zone], key=notice.key;
+    const zone=(trip.flats||flats)[trip.zone], key=notice.key;
     const chosen=zone.spots[trip.selected]?.[0];
     if (key==='wrong') return ['wrong',trip.practice?'teachDigHelp':'wrongHelp',chosen+'Sign'];
     if (trip.practice) {
@@ -97,7 +97,7 @@
     return ['observe',key==='choose'?'chooseHelp':'observeHelp','shell'];
   }
   function paint() {
-    const zone=flats[trip.zone], covered=trip.holes[trip.zone];
+    const zone=(trip.flats||flats)[trip.zone], covered=trip.holes[trip.zone];
     const level=trip.practice?'practice':trip.left<=6?'high':trip.left<=12?'rising':'low';
     $('tide-name').textContent=tr(level);
     $('tide-fill').style.width=(trip.practice?0:((limit-trip.left+1)/(limit+1))*100)+'%';
@@ -204,7 +204,7 @@
     modal='';$('sheet').close();
     if (kind==='result') {
       if (suspended) {trip=suspended.trip;notice=suspended.notice;suspended=null;}
-      else {trip=Tidepool.newTrip();notice={key:'observe'};}
+      else {trip=Tidepool.newTrip(false,true);notice={key:'observe'};}
     }
     paint();
   }

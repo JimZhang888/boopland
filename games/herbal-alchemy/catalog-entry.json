@@ -1,0 +1,17 @@
+{
+  "title": "草药炼金铺",
+  "description": "循草药的曲线探索炼金地图，调配十二种原创药剂，记录配方并经营风露小店。",
+  "path": "./games/herbal-alchemy/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/herbal-alchemy/cover.svg",
+  "locales": {
+    "en": { "title": "Herbal Alchemy", "description": "Follow curved herb trails to discover twelve original potions, record recipes and run a little wind-and-dew shop." },
+    "ja": { "title": "草花の錬金店", "description": "草が描く曲線で錬金地図を探索。12種の薬を発見し、処方を記録して風と露のお店を営もう。" },
+    "ko": { "title": "풀잎 연금술 가게", "description": "약초의 곡선을 따라 지도를 탐험하고 12종의 물약을 발견하며 제조법을 기록해 작은 가게를 운영하세요." },
+    "fr": { "title": "L’herboristerie alchimique", "description": "Suivez les courbes des herbes, découvrez douze potions originales, notez vos recettes et tenez une boutique de vent et de rosée." },
+    "de": { "title": "Die Kräuteralchemie", "description": "Folge Kräuterkurven, entdecke zwölf eigene Tränke, notiere Rezepte und führe einen kleinen Laden für Wind und Tau." },
+    "es": { "title": "La herboristería alquímica", "description": "Sigue las curvas de las hierbas, descubre doce pociones originales, anota recetas y lleva una tienda de viento y rocío." },
+    "pt-BR": { "title": "A botica alquímica", "description": "Siga as curvas das ervas, descubra doze poções originais, registre receitas e cuide de uma lojinha de vento e orvalho." }
+  }
+}

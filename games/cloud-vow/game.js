@@ -170,13 +170,19 @@
   function combat(action) {
     if (battleBusy || modal.open || title || dialogue) return;
     const result = state.journey ? J.act(state,action) : E.act(state, action); if (!result.ok) return;
+    const focusAction=document.activeElement?.dataset.battle;
     battleBusy = true; save(); render();
     if (result.damage) {
       text('combat-fx', '-' + result.damage); $('combat-fx').classList.remove('show');
       void $('combat-fx').offsetWidth; $('combat-fx').classList.add('show'); $('enemy-art').classList.add('hit');
     }
     chime(action === 'duet' ? 784 : action === 'guard' ? 294 : 440);
-    setTimeout(() => { battleBusy = false; $('combat-fx').classList.remove('show'); $('enemy-art').classList.remove('hit'); renderBattle(); }, reduceMotion ? 0 : 430);
+    setTimeout(() => {
+      battleBusy = false; $('combat-fx').classList.remove('show'); $('enemy-art').classList.remove('hit'); renderBattle();
+      if(focusAction&&!modal.open&&document.activeElement===document.body){
+        ($('battle-actions').querySelector(`[data-battle="${CSS.escape(focusAction)}"]:not(:disabled)`)||$('battle-actions').querySelector('button:not(:disabled)'))?.focus({preventScroll:true});
+      }
+    }, reduceMotion ? 0 : 430);
   }
   function leaveBattle() {
     const battle = state.battle; if (!battle?.result || battleBusy) return;
@@ -196,8 +202,15 @@
     stopWalking(); modalKind = kind; fillModal(); if (!modal.open) modal.showModal(); updateAudio();
   }
   function fillModal() {
+    const focusAction=modal.contains(document.activeElement)?document.activeElement.dataset.act:null;
+    const scroll=$('modal-body').scrollTop;
+    const restoreFocus=()=>{
+      if(!focusAction)return;
+      ($('modal-body').querySelector(`[data-act="${CSS.escape(focusAction)}"]:not(:disabled)`)||$('modal-close'))?.focus({preventScroll:true});
+      $('modal-body').scrollTop=scroll;
+    };
     let body = '', heading = modalKind;
-    const extension=journeyUI.modal(modalKind);if(extension){const label=t(extension.heading);text('modal-title',label.startsWith('cloudVow.')?extension.heading:label);$('modal-body').innerHTML=extension.body;return;}
+    const extension=journeyUI.modal(modalKind);if(extension){const label=t(extension.heading);text('modal-title',label.startsWith('cloudVow.')?extension.heading:label);$('modal-body').innerHTML=extension.body;restoreFocus();return;}
     if (modalKind === 'help') body = `<p>${escape(t('helpText'))}</p>`;
     if (modalKind === 'pause') body = `<p class="pause-lines">${escape(t('poem'))}</p><div class="modal-buttons">${button(t('resume'), 'close', 'primary')}${button(t('restart'), 'confirmRestart', 'secondary')}</div>`;
     if (modalKind === 'restart') body = `<p>${escape(t('restartText'))}</p><div class="modal-buttons">${button(t('cancel'), 'close')}${button(t('start'), 'newGame', 'primary')}</div>`;
@@ -224,6 +237,7 @@
       body = `<div class="ending-art"></div><p>${escape(t(state.ending==='keep'?'keepText':'freeText'))}</p><p class="ending-quote">${escape(t('endQuote'))}</p>${button(t('jNextChapter'),'j:enter','primary')}<div class="modal-buttons">${button(t('journal'),'journal')}${button(t('restart'),'confirmRestart')}</div>`;
     }
     text('modal-title', t(heading)); $('modal-body').innerHTML = body;
+    restoreFocus();
   }
   function handleAction(action) {
     if(journeyUI.handle(action))return;

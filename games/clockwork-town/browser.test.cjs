@@ -168,14 +168,15 @@ async function main(){
     const httpUrl=`http://127.0.0.1:${server.address().port}/preview/`;
     await c.nav(httpUrl+'games/clockwork-town/index.html?lang=de');await c.click('.back');assert.ok((await c.val('location.href')).includes('games.html?lang=de'));
     await c.size(1280,720);
-    const expected=await c.val(()=>window.GAME_LIST.map((g,i)=>({...g,i})).sort((a,b)=>b.compositeScore-a.compositeScore||a.i-b.i).map(g=>g.path));
+    const expected=await c.val(()=>window.GAME_LIST.map((g,i)=>({...g,i})).sort((a,b)=>(Number.isFinite(b.compositeScore)?b.compositeScore:-Infinity)-(Number.isFinite(a.compositeScore)?a.compositeScore:-Infinity)||a.i-b.i).map(g=>g.path));
+    const townRank=expected.indexOf('./games/clockwork-town/index.html')+1,pages=Math.ceil(expected.length/12);
     const listed=[];
-    for(let page=1;page<=13;page++){
+    for(let page=1;page<=pages;page++){
       listed.push(...await c.val(()=>[...document.querySelectorAll('.game-card')].map(a=>new URL(a.href).pathname.replace('/preview/','./'))));
-      if(page===2){assert.equal(listed.indexOf('./games/clockwork-town/index.html')+1,15);await c.val(()=>document.querySelector('a[href*="clockwork-town/index.html"]').scrollIntoView({block:'center'}));await shot('lobby-rank-15');}
-      if(page<13)await c.click('.pagination-top .page-next');
+      if(page===Math.ceil(townRank/12)){assert.equal(listed.indexOf('./games/clockwork-town/index.html')+1,townRank);await c.val(()=>document.querySelector('a[href*="clockwork-town/index.html"]').scrollIntoView({block:'center'}));await shot('lobby-rank-'+townRank);}
+      if(page<pages)await c.click('.pagination-top .page-next');
     }
-    assert.deepEqual(listed,expected);result.checks.push('all 151 lobby cards across 13 pages match stable score order; Clockwork Town is rank 15 on page 2');
+    assert.deepEqual(listed,expected);result.checks.push(`all ${expected.length} lobby cards across ${pages} pages match stable score order; Clockwork Town is rank ${townRank} on page ${Math.ceil(townRank/12)}`);
     await c.val(()=>{const e=document.querySelector('input[type=search]');e.value='Clockwork';e.dispatchEvent(new Event('input',{bubbles:true}));});
     // Search by the localized title read directly from the registered game.
     await c.val(()=>{const g=window.GAME_LIST.find(g=>g.path.includes('clockwork-town'));const e=document.querySelector('input[type=search]');e.value=g.locales.de.title;e.dispatchEvent(new Event('input',{bubbles:true}));});

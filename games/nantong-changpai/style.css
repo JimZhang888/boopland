@@ -17,3 +17,5 @@ dialog{border:1px solid #bfc8b1;border-radius:19px 15px 20px 14px;background:var
 @media(max-width:560px) and (max-height:600px) and (orientation:portrait){#last-card{height:54px}#generals svg{height:45px}.table-center{gap:25px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media(max-width:340px){.topbar{gap:4px}.tools{gap:1px}.heading h1{font-size:17px}.round{font-size:9px}.icon-button{width:32px;min-width:32px}.table-center{gap:20px}.hand-grid{gap:3px}.hand-caption{font-size:10px}}
+
+.card{position:relative}.face-caption{position:absolute;inset:auto 1px 2px;display:block;background:#fffdf2e8;border-radius:3px;font:600 9px/1.2 system-ui;color:#424c40;pointer-events:none}

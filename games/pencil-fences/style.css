@@ -116,3 +116,7 @@ dialog::backdrop { background: #37463754 }
 }
 @media (prefers-reduced-motion:reduce) { * { transition: none !important } }
 
+
+.shell{grid-template-columns:minmax(0,1fr)}
+.sheet,.caption{min-width:0}.brand h1,.caption h2{overflow-wrap:anywhere;hyphens:auto}.sheet-head .outline{flex:none}
+@media(max-width:400px){.brand svg{display:none}.brand h1{font-size:19px}.mast{gap:6px}.mast .quality-button{font-size:12px;padding-inline:6px}}

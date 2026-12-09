@@ -121,6 +121,36 @@
       }
     ]
   },
+  "lobbyPreferenceOverrides": [
+    {
+      "slug": "paper-2048",
+      "title": "纸上 2048",
+      "date": "2026-12-10",
+      "baseRuleVersion": "v1",
+      "preferenceDeduction": 3,
+      "reason": "用户指定：纸上2048是经典游戏，降低3分",
+      "application": "当前大厅百分制基础分减 3 分，只执行一次，保留原始四维分项；这是该游戏的总偏好扣分，不推广到其他经典游戏。"
+    },
+    {
+      "slug": "tetris",
+      "title": "俄罗斯方块",
+      "date": "2026-12-10",
+      "baseRuleVersion": "v1",
+      "preferenceDeduction": 3,
+      "reason": "用户指定：俄罗斯方块是经典游戏，降低3分",
+      "application": "当前大厅百分制基础分减 3 分，只执行一次，保留原始四维分项；这是该游戏的总偏好扣分，不推广到其他未指定的经典游戏。"
+    }
+  ],
+  "lobbyPlacementOverrides": [
+    {
+      "slug": "cloud-vow",
+      "title": "云岫问心",
+      "date": "2026-12-10",
+      "lobbyPlacement": "last",
+      "reason": "自制游戏，玩法尚未充分验证，用户指定放在最后一页。",
+      "application": "在所有普通条目（包括未评分游戏）之后展示；保留历史评分，不因证据不足虚构扣分。搜索与分类沿用相同顺序。"
+    }
+  ],
   "calculation": "base = sum(score_i * weight_i / 10) / 96 * 100; rankingScore = roundHalfUp(max(0, base - penalty), 1); preserve raw precision until final rounding",
   "eligibility": "All nine dimensions and strict coverage completed; no unresolved P0/P1; D1,D2,D5,D9 >= 6",
   "ties": "Preserve registry order for equal displayed ranking scores"

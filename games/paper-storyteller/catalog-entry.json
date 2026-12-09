@@ -1,0 +1,17 @@
+{
+  "title": "纸页故事家",
+  "description": "编排人物与场景，让友情、记忆和物品逐格传递，写完三章十八则有因有果的小镇故事。",
+  "path": "./games/paper-storyteller/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "cover": "./games/paper-storyteller/cover.svg",
+  "locales": {
+    "en": { "title": "Paper Storyteller", "description": "Arrange people and settings as friendships, memories and objects carry through eighteen causal comic puzzles in three chapters." },
+    "ja": { "title": "紙の物語作家", "description": "人物と場面を並べ、友情・記憶・持ち物を次のコマへ。3章18話の小さな町の物語を完成させよう。" },
+    "ko": { "title": "종이 이야기꾼", "description": "인물과 장면을 배치해 우정, 기억, 물건을 이어 가며 세 장으로 구성된 열여덟 편의 마을 이야기를 완성하세요." },
+    "fr": { "title": "Histoires de papier", "description": "Placez personnages et décors, transmettez amitiés, souvenirs et objets, et composez dix-huit énigmes en trois chapitres." },
+    "de": { "title": "Papiergeschichten", "description": "Ordne Figuren und Schauplätze an. Freundschaften, Erinnerungen und Gegenstände verbinden achtzehn Comicrätsel in drei Kapiteln." },
+    "es": { "title": "Cuentos de papel", "description": "Ordena personajes y escenarios para transmitir amistades, recuerdos y objetos en dieciocho enigmas de cómic y tres capítulos." },
+    "pt-BR": { "title": "Histórias de papel", "description": "Organize pessoas e cenários, levando amizades, lembranças e objetos por dezoito enigmas em quadrinhos e três capítulos." }
+  }
+}

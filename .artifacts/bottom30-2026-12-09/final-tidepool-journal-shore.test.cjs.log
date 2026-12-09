@@ -1,0 +1,13 @@
+✔ one harvest per hole and four finds per bucket (0.6513ms)
+✔ return at the exact tide deadline banks all finds just once (0.1781ms)
+✔ high tide on the beach and late departure both release the catch (0.5246ms)
+✔ a lesson neither runs down the clock nor banks its specimen (0.0941ms)
+✔ all six species can reach shore, with separate holes on each flat (0.5835ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.7459

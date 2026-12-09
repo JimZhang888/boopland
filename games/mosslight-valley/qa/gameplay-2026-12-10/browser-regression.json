@@ -1,0 +1,31 @@
+{
+  "checks": [
+    "Immediate cast/reel misses; both visible green edges catch; outside band misses.",
+    "Reload and confirmed import resume a saved cast without charging twice; cancel releases fishing state.",
+    "Corrupt primary save recovers backup; invalid import preserves state; export roundtrip is exact.",
+    "Storage-denied browser remains playable and explicitly offers save export."
+  ],
+  "errors": [],
+  "fishing": [
+    {
+      "case": "same-turn cast and reel",
+      "start": 6,
+      "gained": 0
+    },
+    {
+      "case": "visible float boundary",
+      "position": 38.55,
+      "gained": 1
+    },
+    {
+      "case": "visible float boundary",
+      "position": 60.4249,
+      "gained": 1
+    },
+    {
+      "case": "visible float boundary",
+      "position": 25.0097,
+      "gained": 0
+    }
+  ]
+}

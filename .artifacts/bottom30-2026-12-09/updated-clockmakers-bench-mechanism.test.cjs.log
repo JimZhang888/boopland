@@ -1,0 +1,14 @@
+✔ every repair order has a working train from its own parts drawer (2.2236ms)
+✔ the pin spacing distinguishes a gap, a mesh and an oversized wheel (0.133ms)
+✔ the two routes at the station have equal speed and opposite direction (0.5347ms)
+✔ matching distance on different layers cannot transmit power (0.1704ms)
+✔ a fully connected chronometer at ten elevenths is still a failed repair (0.1395ms)
+✔ the theatre train uses two shared shafts and returns to the lower layer (0.0735ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.0144

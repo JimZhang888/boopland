@@ -1,0 +1,54 @@
+{
+  "source": "Confirmed import of an earned day-84 save, then actual sleep buttons to day 127. Supplementary postgame check, not a fresh campaign.",
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "feedback": "钓到 河鲈 ×1，额外获得 鲑鱼 ×1",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "en",
+      "feedback": "Caught Perch ×1 + bonus Salmon ×1.",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "ja",
+      "feedback": "スズキ ×1 とボーナス サケ ×1 を獲得。",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "ko",
+      "feedback": "농어 ×1 획득, 추가 보상 연어 ×1.",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "fr",
+      "feedback": "Perche ×1 pêché, bonus : Saumon ×1.",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "de",
+      "feedback": "Barsch ×1 gefangen, Bonus: Lachs ×1.",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "es",
+      "feedback": "Has pescado Perca ×1 y Salmón ×1 de bonificación.",
+      "perch": 1,
+      "salmon": 1
+    },
+    {
+      "lang": "pt-BR",
+      "feedback": "Você pescou Perca ×1 e ganhou Salmão ×1 de bônus.",
+      "perch": 1,
+      "salmon": 1
+    }
+  ],
+  "errors": []
+}

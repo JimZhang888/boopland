@@ -1,0 +1,31 @@
+{
+  "instantReel": {
+    "gained": 2,
+    "feedback": "钓到 鲤鱼 ×2"
+  },
+  "greenEdge": {
+    "displayedPosition": 60.0376,
+    "greenZone": [
+      38,
+      62
+    ],
+    "gained": 0,
+    "feedback": "鱼溜走了，再试一次吧"
+  },
+  "greenhouse": {
+    "weather": "wind",
+    "water": false,
+    "energyBeforeRedundantWater": 142,
+    "energyAfterRedundantWater": 139,
+    "growth": 1
+  },
+  "autumnQualityPenalty": {
+    "quality": 0.75,
+    "perch": 0,
+    "salmon": 1,
+    "seasonBundleRequires": {
+      "perch": 2
+    },
+    "observed": "Successful high-quality autumn catches replaced the required seasonal fish. Final campaign reruns were stopped at day 49 to fix this progression incentive."
+  }
+}

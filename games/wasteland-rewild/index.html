@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="rewild"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Wasteland Rewild</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<body><div class="shell">
+<header><a href="../../games.html" data-i18n="common.back"></a><h1 data-i18n="rewild.title"></h1><button id="pause" data-i18n-label="rewild.pause">Ⅱ</button></header>
+<div class="status"><button id="mapName"></button><span id="credit"></span><span id="stable"></span></div>
+<main><section class="map-area"><div id="board" role="grid" tabindex="0" data-i18n-label="rewild.board"></div><div id="selection" aria-live="polite"></div></section>
+<aside><div id="goals"></div><div id="toolbar"></div><div class="apply-row"><span id="cost"></span><button id="apply" data-i18n="rewild.apply"></button></div></aside></main>
+<div id="message" role="status"></div>
+<footer><button id="undo" data-i18n="rewild.undo"></button><button id="restart" data-i18n="rewild.restart"></button><button id="habitat" data-i18n="rewild.habitat"></button><button id="help" data-i18n="rewild.help"></button></footer>
+</div>
+<dialog id="modal"><div class="dialog-head"><h2 id="modalTitle"></h2><button id="close" data-i18n-label="rewild.close">×</button></div><div id="modalBody"></div><div id="modalActions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back"></a></dialog>
+<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script src="game.js"></script></body></html>

@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),E=require('../../engine.js'),{chromium}=require('C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const out=__dirname,url='http://127.0.0.1:8767/games/mosslight-valley/index.html?lang=zh-CN';
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),report={};
+try{const p=await browser.newPage({viewport:{width:1280,height:720}});await p.goto(url);await p.locator('[data-action=start]').click();
+ report.instantReel=await p.evaluate(()=>{const n=MossApp.snapshot().stats.fish;document.querySelector('[data-action=fish]').click();document.querySelector('[data-action=reel]').click();return {gained:MossApp.snapshot().stats.fish-n,feedback:document.querySelector('#toast').textContent};});
+ await p.locator('[data-action=fish]').click();
+ report.greenEdge=await p.evaluate(()=>new Promise(resolve=>{const n=MossApp.snapshot().stats.fish;function frame(){const el=document.querySelector('#fish-cursor'),x=parseFloat(el.style.left);if(x>=60&&x<=61.9){document.querySelector('[data-action=reel]').click();resolve({displayedPosition:x,greenZone:[38,62],gained:MossApp.snapshot().stats.fish-n,feedback:document.querySelector('#toast').textContent});}else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
+ const s=E.decode(fs.readFileSync(path.join(__dirname,'../grower-earned-save.json'),'utf8'));while(E.weather(s)==='rain')E.dispatch(s,{type:'sleep'});E.dispatch(s,{type:'buySeed',id:'melon'});E.dispatch(s,{type:'plot',index:36});E.dispatch(s,{type:'plot',index:36,crop:'melon'});
+ report.greenhouse={weather:E.weather(s),water:s.plots[36].water,energyBeforeRedundantWater:s.energy};E.dispatch(s,{type:'waterAll'});report.greenhouse.energyAfterRedundantWater=s.energy;E.dispatch(s,{type:'sleep'});report.greenhouse.growth=s.plots[36].growth;
+ fs.writeFileSync(path.join(out,'before-fixes.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
+}finally{await browser.close();}})();

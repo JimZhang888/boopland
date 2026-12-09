@@ -1,0 +1,23 @@
+✔ tutorial accepts a corrective press at the frozen time after a wrong direction (1.8204ms)
+✔ all tutorial types recover from wrong directions, including follow-ups and saved retries (2.8947ms)
+✔ a just-late attack is charged once, whether contact happened in a frame or during the input (0.1889ms)
+✔ late recovery never hits a vanished opponent or shields an unrelated wrong side (0.112ms)
+✔ live targets are still hittable while another side recovers from a late miss (0.0987ms)
+✔ all 24 stages, all challenges and early/precise/late strategies are completable (35.9342ms)
+✔ same timed inputs produce identical outcomes at 20, 30, 60 and 144 fps (1.8338ms)
+✔ cross-lane pairs permit late-then-early responses without simultaneous mandatory input (2.1545ms)
+✔ overlapping opposite single-hit windows support either legal response order (0.231ms)
+✔ inclusive opening/closing boundaries, early, wrong direction and late explain outcomes (0.476ms)
+✔ guards require recovery, switchers change sides, heavy and keepers require real hits (1.0007ms)
+✔ spam cannot create repeat hits or reward; holding input is an adapter concern (0.1341ms)
+✔ saved input replay restores exact combat, including dynamic follow-up windows (0.629ms)
+✔ seeded survival is reproducible and slots remain fair with late guard responses (4.2888ms)
+✔ storage and eight-language content have complete structure (1.9572ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.0431

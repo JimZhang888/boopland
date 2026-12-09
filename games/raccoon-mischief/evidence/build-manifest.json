@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "saveVersion": 3,
+  "evaluationDate": "2026-12-09",
+  "files": [
+    {
+      "file": "index.html",
+      "bytes": 1548,
+      "sha256": "f4731d43f07f3f83cf3920be3ec5c3f36149d05812cd1eb56aeedc817f3ea9a4"
+    },
+    {
+      "file": "style.css",
+      "bytes": 6546,
+      "sha256": "ebb094601e5b347509605348f363e6192d2fb60d11fd1aed7f3626864e108f39"
+    },
+    {
+      "file": "engine.js",
+      "bytes": 19091,
+      "sha256": "fdcdd8711f92facbcc863f6cfb15d5eeed2c38c5913867716025b40cc1674db6"
+    },
+    {
+      "file": "art.js",
+      "bytes": 14499,
+      "sha256": "c7c58834e25452040cf60476d03bd3d8c122a23704b887d61737e705a8eac565"
+    },
+    {
+      "file": "game.js",
+      "bytes": 9628,
+      "sha256": "7a848316985e2509a22ed03eb7c1bb4f7343c529baefc279cdf7c8e5536c0d69"
+    },
+    {
+      "file": "translations.js",
+      "bytes": 14261,
+      "sha256": "4a2624f413eeff01ffd6459a3b07372cca59a4acafebfe6459a981f0b65688ae"
+    },
+    {
+      "file": "translations-extra.js",
+      "bytes": 31792,
+      "sha256": "812b753aecf2ab3625a9e8032a998887085ddb40c774293b00660925d2900eb1"
+    },
+    {
+      "file": "cover.svg",
+      "bytes": 3057,
+      "sha256": "d6513d6b4ef5f6de952b1d1f49d7cfa9ed35762facd18a93027c19ecf5d7155f"
+    },
+    {
+      "file": "catalog-entry.json",
+      "bytes": 1815,
+      "sha256": "08b8f664b6133d1583fa0683faff9edbc946d5e9ca4353a9fb375911124bbc3e"
+    }
+  ]
+}

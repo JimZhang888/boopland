@@ -17,7 +17,8 @@ const Auction = (() => {
     { optics: -8, ceramics: 16, paper: -16 }
   ];
   const valueOf = lot => lot.changes.reduce((sum, amount) => sum + amount, lot.base);
-  const fresh = () => ({
+  const fresh = (random = () => .5) => ({
+    temperament: [0, 4 * (Math.floor(random() * 5) - 2), 4 * (Math.floor(random() * 5) - 2)],
     phase: 'inspect', index: 0, funds: initialFunds.slice(), sales: [],
     active: [true, true, true], leader: null, price: 0, turn: 0, events: []
   });
@@ -59,7 +60,7 @@ const Auction = (() => {
     if (s.phase !== 'bid' || s.turn === 0) return false;
     const actor = s.turn;
     const lot = lots[s.index];
-    const limit = Math.min(s.funds[actor], lot.base + premiums[actor - 1][lot.type]);
+    const limit = Math.min(s.funds[actor], lot.base + premiums[actor - 1][lot.type] + (s.temperament?.[actor] || 0));
     return act(s, actor, nextPrice(s) <= limit ? 'raise' : 'pass');
   }
   function next(s) {

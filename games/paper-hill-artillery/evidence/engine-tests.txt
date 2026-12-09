@@ -1,0 +1,23 @@
+✔ same seed + same inputs are deterministic at 30, 60 and 144 render Hz (17.6539ms)
+✔ continuous trace hits a one-pixel wall even across a long segment (1.1181ms)
+✔ crater mask is the collision source, exact circular radius, no healing (4.4462ms)
+✔ blast damage falls with distance, zero at outer boundary, friendly fire uses same rule (0.5253ms)
+✔ destroyed support produces a fall; water eliminates only after motion; simultaneous loss draws (1.1455ms)
+✔ turn stays with shooter during flight and moving falls, switches only after settlement (0.9605ms)
+✔ ammo, movement, squad switching and duplicate fire cannot overspend (1.5804ms)
+✔ grenade bounces with fuse; drill actually excavates; kite changes position with finite ammo (1.6434ms)
+✔ mid-flight and crater saves retain terrain, RNG, ammo and exact next outcome (16.3252ms)
+✔ corrupt, oversized, non-finite and inconsistent saves are rejected (3.1246ms)
+✔ eight dictionaries cover all keys and placeholder contracts (3.3484ms)
+✔ spawn points stand on terrain with clear bodies for every authored mission (131.5187ms)
+✔ rising water during aim cannot leave a dead active unit locking the match (4.9499ms)
+✔ AI preparation is durable and cannot spend movement twice after restoration (3.4488ms)
+✔ drill travel after soil entry is bounded, not extended by its own cleared tunnel (1.2957ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.1222

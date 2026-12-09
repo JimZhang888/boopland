@@ -3,7 +3,7 @@
   const { maps, trace, hint } = MirrorOptics;
   const ns = 'http://www.w3.org/2000/svg';
   const byId = id => document.getElementById(id);
-  const tr = (key, values) => BooplandI18n.t('mirror-lighthouse.' + key, values);
+  const tr = (key, values) => /^name(\d+)$/.test(key)&&Number(key.slice(4))>6 ? GameQuality.t('challenge',{n:Number(key.slice(4))-6}) : BooplandI18n.t('mirror-lighthouse.' + key, values);
   const number = i => String(i + 1).padStart(2, '0');
   const letter = x => String.fromCharCode(65 + x);
   const coord = cell => letter(cell.x) + (cell.y + 1);

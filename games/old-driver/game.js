@@ -332,6 +332,11 @@
       ctx.save(); ctx.fillStyle = '#8a927a'; ctx.font = '12px Consolas, monospace'; ctx.textAlign = 'center';
       ctx.fillText('01', game.car.x, game.car.y - 50); path([[game.car.x, game.car.y - 44], [game.car.x, game.car.y - 35]], '#8a927a', 1); ctx.restore();
     }
+    if (game.status === 'playing' || game.status === 'ready') {
+      const preview=E.trajectory(game.car,game.level,input().throttle || game.car.lastDirection);
+      ctx.setLineDash([5,5]); path(preview.map(p=>[p.x,p.y]),preview.at(-1).blocked?'#ac7d65':'#6b896e',2); ctx.setLineDash([]);
+      const tip=preview.at(-1); if(tip.blocked){path([[tip.x-5,tip.y-5],[tip.x+5,tip.y+5]],'#ac7d65',2);path([[tip.x+5,tip.y-5],[tip.x-5,tip.y+5]],'#ac7d65',2);}
+    }
     drawCar(game.car, true);
     if (game.hold > 0) {
       ctx.save(); ctx.strokeStyle = '#668255'; ctx.lineWidth = 3;

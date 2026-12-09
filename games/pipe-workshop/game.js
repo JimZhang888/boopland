@@ -10,6 +10,7 @@
   let state = restored ? restored.state : E.create(0);
   let completed = restored ? restored.completed : {};
   let selected = E.puzzle(state.level).source, lockMode = false, showErrors = false, highlighted = -1;
+  let pendingHint = -1, reverseMode = false;
   let menuChapter = E.LEVELS[state.level].chapter;
   let message = { key: !storageAvailable ? 'saveFailed' : restored ? 'resumed' : raw ? 'saveCorrupt' : 'ready' };
   let lastTick = performance.now(), saveTicks = 0;
@@ -85,9 +86,13 @@
     $('time-value').textContent = formatTime(state.elapsedMs);
     $('undo').disabled = state.history.length === 0;
     $('hint').disabled = state.status === 'solved';
+    $('hint').querySelector('[data-i18n]').textContent = t(pendingHint >= 0 ? 'hintApply' : 'hint');
+    $('check').setAttribute('aria-pressed', String(showErrors));
+    $('reverse-mode').setAttribute('aria-pressed', String(reverseMode));
+    $('reverse-mode').disabled = state.status === 'solved';
     $('lock-mode').disabled = state.status === 'solved';
     $('lock-mode').setAttribute('aria-pressed', String(lockMode));
-    const display = state.status === 'solved' ? { key: 'won' } : message;
+    const display = state.status === 'solved' ? { key: 'won' } : showErrors && ['turnStatus','undoStatus'].includes(message.key) ? { key: 'checkStatus' } : message;
     const values = { on: report.terminalsConnected, total: report.terminals, leaks: report.leaks.length, missing: report.total - report.connected, ...display.values };
     $('status').textContent = t(display.key, values);
     $('status').classList.toggle('warning', ['checkStatus','allConnected','tileLocked','saveFailed'].includes(display.key));
@@ -116,30 +121,44 @@
   }
   function showWin() { winText(); openDialog('win-dialog'); }
   function perform(action) {
+    const keyboardOnBoard = board.contains(document.activeElement);
     accountTime();
     const before = state, p = E.puzzle(state.level);
+    if (action.type === 'hint' && state.status !== 'solved' && pendingHint < 0) {
+      pendingHint = E.hintIndex(state);
+      if (pendingHint < 0) return;
+      highlighted = selected = pendingHint;
+      const outside = E.report(state).leaks.some(l => l.index === pendingHint && l.outside);
+      message = { key: state.locks[pendingHint] ? 'hintLockedPreview' : outside ? 'hintEdgePreview' : 'hintPreview',
+        values: { row: Math.floor(selected / p.size) + 1, col: selected % p.size + 1 } };
+      render();
+      if (keyboardOnBoard) setSelected(selected, true);
+      return;
+    }
     if (action.type === 'rotate' && state.locks[action.index] && state.status !== 'solved') {
       message = { key: 'tileLocked' }; render(); return;
     }
     highlighted = action.type === 'hint' ? E.hintIndex(state) : -1;
-    showErrors = action.type === 'check';
+    pendingHint = -1;
+    if (action.type === 'check') showErrors = !showErrors;
     state = E.act(state, action);
     if (action.type === 'hint' && highlighted >= 0) {
       selected = highlighted;
       message = { key: 'hintStatus', values: { row: Math.floor(highlighted / p.size) + 1, col: highlighted % p.size + 1 } };
     } else if (action.type === 'check') {
-      message = { key: E.report(state).connected === state.cells.length ? 'allConnected' : 'checkStatus' };
+      message = { key: !showErrors ? 'inspectOff' : E.report(state).connected === state.cells.length ? 'allConnected' : 'checkStatus' };
     } else if (action.type === 'undo') message = { key: 'undoStatus' };
-    else if (action.type === 'restart') { lockMode = false; selected = p.source; message = { key: 'ready' }; }
+    else if (action.type === 'restart') { lockMode = false; showErrors = false; selected = p.source; message = { key: 'ready' }; }
     else message = { key: lockMode ? 'lockOn' : 'turnStatus' };
     render(); save();
+    if (keyboardOnBoard) setSelected(selected, true);
     if (state.status === 'solved' && (before.status !== 'solved' || action.type === 'check')) {
       recordWin(); showWin();
     }
   }
   function loadLevel(level) {
     closeDialogs(); state = E.create(level); selected = E.puzzle(level).source;
-    lockMode = false; showErrors = false; highlighted = -1; message = { key: 'ready' };
+    lockMode = false; showErrors = false; highlighted = -1; pendingHint = -1; message = { key: 'ready' };
     lastTick = performance.now(); render(); save();
   }
   function renderLevels() {
@@ -180,7 +199,7 @@
   board.addEventListener('click', event => {
     const tile = event.target.closest('[data-index]'); if (!tile) return;
     setSelected(Number(tile.dataset.index));
-    perform(lockMode ? { type: 'lock', index: selected } : { type: 'rotate', index: selected, turns: event.shiftKey ? -1 : 1 });
+    perform(lockMode ? { type: 'lock', index: selected } : { type: 'rotate', index: selected, turns: event.shiftKey || reverseMode ? -1 : 1 });
   });
   board.addEventListener('contextmenu', event => {
     const tile = event.target.closest('[data-index]'); if (!tile) return;
@@ -204,7 +223,11 @@
     }
   });
   $('lock-mode').addEventListener('click', () => {
-    lockMode = !lockMode; highlighted = -1; message = { key: lockMode ? 'lockOn' : 'lockOff' }; render();
+    lockMode = !lockMode; highlighted = -1; pendingHint = -1; message = { key: lockMode ? 'lockOn' : 'lockOff' }; render();
+  });
+  $('reverse-mode').addEventListener('click', () => {
+    reverseMode = !reverseMode; lockMode = false; pendingHint = -1; highlighted = -1;
+    message = { key: reverseMode ? 'reverseOn' : 'reverseOff' }; render();
   });
   $('undo').addEventListener('click', () => perform({ type: 'undo' }));
   $('hint').addEventListener('click', () => perform({ type: 'hint' }));

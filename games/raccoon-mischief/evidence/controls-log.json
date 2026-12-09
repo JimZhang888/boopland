@@ -1,0 +1,24 @@
+{
+  "result": "pass",
+  "log": [
+    {
+      "test": "caught while holding property, one unique item, roadside recovery",
+      "catches": 1,
+      "pass": true
+    },
+    {
+      "test": "mouse drag carry and release",
+      "pass": true
+    },
+    {
+      "test": "keyboard E pickup/drop and Space call",
+      "pass": true
+    },
+    {
+      "test": "reset from saved party, completed notes preserved, visiting residents return",
+      "fixture": true,
+      "pass": true
+    }
+  ],
+  "errors": []
+}

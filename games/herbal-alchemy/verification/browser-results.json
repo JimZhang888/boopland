@@ -1,0 +1,1193 @@
+{
+  "testedAt": "2026-12-09T15:13:17.844Z",
+  "environment": "Headless Chrome on Windows; isolated browser contexts; random HTTP port",
+  "checks": [
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        360,
+        640
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "zh-CN",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "en",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "ja",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "ko",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "fr",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "de",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "es",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "language": "pt-BR",
+      "states": [
+        "intro",
+        "play",
+        "orders",
+        "market",
+        "book",
+        "pause"
+      ],
+      "pass": true
+    },
+    {
+      "campaign": "8 days, 12 discoveries, 24 deliveries, victory, exact save restore",
+      "pass": true,
+      "coins": 1025
+    },
+    {
+      "touch": "real tap, range keys, partial stir, water, one-star brew, repeat, purchase, mist failure, recycle and recover",
+      "pass": true
+    },
+    {
+      "http": "local assets, no external requests, keyboard brewing, blur pause, live language without reset, lobby link",
+      "pass": true
+    },
+    {
+      "storage": "malformed JSON, blocked Storage, exact partial batch restore, zero-money morning, restart",
+      "pass": true
+    },
+    {
+      "map": "actual CDP touch drag, 3 zoom levels, recenter, tap inspection, rare herb and water 3-star recipe, translated steps",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "320x568-zh-CN.png",
+    "320x568-de.png",
+    "568x320-zh-CN.png",
+    "568x320-de.png",
+    "768x1024-zh-CN.png",
+    "768x1024-de.png",
+    "1280x720-zh-CN.png",
+    "1280x720-de.png",
+    "campaign-victory.png",
+    "touch-failed-batch.png",
+    "320x568-de-zoomed.png",
+    "320x568-de-recipe.png"
+  ]
+}

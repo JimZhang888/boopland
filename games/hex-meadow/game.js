@@ -64,11 +64,12 @@
   function renderGhost() {
     const cell = selected || hovered;
     if (!cell || state.ended) { $('ghost').innerHTML = ''; $('place').disabled = true; return; }
-    const result = E.evaluate(state, cell.q, cell.r, rotation), [x, y] = A.position(cell.q, cell.r);
+    const result = E.preview(state, cell.q, cell.r, rotation), [x, y] = A.position(cell.q, cell.r);
     const lines = (result.matched || []).map(i => `<path d="M${A.vertices[i].join(' ')} ${A.vertices[(i + 1) % 6].join(' ')}" stroke="#4f7853" stroke-width="4"/>`).join('');
     $('ghost').innerHTML = `<g transform="translate(${x} ${y})" opacity=".85">${A.art(E.current(state, rotation))}<polygon class="ghost-outline ${result.valid ? 'ghost-valid' : 'ghost-invalid'}" points="${A.hex}"/>${lines}${result.valid ? '' : '<path d="M-8-8 8 8M8-8-8 8" stroke="#9c5948" stroke-width="3"/>'}</g>`;
     $('place').disabled = !selected || !result.valid;
-    if (selected) setStatus(result.valid ? result.perfect ? 'perfectPreview' : 'preview' : result.reason, { n: result.matched?.length || 0, points: result.points });
+    if (selected) setStatus(result.valid ? result.bonusTiles ? 'rewardPreview' : 'preview' : result.reason,
+      { n: result.matched?.length || 0, points: result.gained, tiles: result.bonusTiles });
   }
   function renderUI() {
     $('score').textContent = state.score.toLocaleString(I.language);

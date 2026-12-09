@@ -1,0 +1,19 @@
+✔ Chart 1 lights its targets together and offers a valid next turn from every layout (1.714ms)
+✔ Chart 2 lights its targets together and offers a valid next turn from every layout (0.2453ms)
+✔ Chart 3 lights its targets together and offers a valid next turn from every layout (0.2585ms)
+✔ Chart 4 lights its targets together and offers a valid next turn from every layout (0.5257ms)
+✔ Chart 5 lights its targets together and offers a valid next turn from every layout (0.5459ms)
+✔ Chart 6 lights its targets together and offers a valid next turn from every layout (2.2118ms)
+✔ Chart 7 lights its targets together and offers a valid next turn from every layout (0.4292ms)
+✔ Chart 8 lights its targets together and offers a valid next turn from every layout (0.2305ms)
+✔ Chart 9 lights its targets together and offers a valid next turn from every layout (0.4019ms)
+✔ Chart 10 lights its targets together and offers a valid next turn from every layout (0.2236ms)
+✔ The atoll starts with a closed route and draws its returning beam (0.152ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.8837

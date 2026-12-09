@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paperRounds">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>纸弹对决</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<body>
+<main class="shell">
+  <header class="topbar"><a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a><span class="brand" data-i18n="paperRounds.title">纸弹对决</span><button id="help" data-i18n="paperRounds.help">玩法</button><button id="pause" data-i18n="paperRounds.pause">暂停</button></header>
+  <section class="matchbar"><button id="journey"><span id="mode-label"></span> <span id="level-label"></span></button><span id="turn-label"></span><button id="restart" data-i18n="paperRounds.restart">重开</button></section>
+  <section class="table">
+    <div class="duel">
+      <article class="puppet player" id="player-card"><div class="figure" id="player-art"></div><div class="fighter"><strong data-i18n="paperRounds.you">你</strong><span id="player-hp" class="hearts"></span></div></article>
+      <div class="device"><svg viewBox="0 0 240 150" aria-hidden="true"><g fill="none" stroke="#5f6c5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="#dce5d8" d="M43 90L60 58 168 54 190 72 177 104 67 110Z"/><path fill="#e8d9b5" d="M63 109L81 126 164 120 176 104"/><path d="M64 64l20 38 19-41 18 39 20-41 18 40M46 94l130-2M77 128l97-7"/><ellipse fill="#fffef7" cx="179" cy="78" rx="15" ry="25" transform="rotate(20 179 78)"/><path d="M181 64q-10 12-7 26"/><path stroke="#ad7c75" d="M202 38l8-9m-2 30 14-2m-25 54 9 5"/><path stroke="#8e9ba8" d="M167 28l-3-11m53 66 10 3"/><path d="M30 125q12-4 22 0m119 9 22-3"/></g></svg><span data-i18n="paperRounds.device">折纸彩花机</span></div>
+      <article class="puppet opponent" id="opponent-card"><div class="figure" id="opponent-art"></div><div class="fighter"><strong id="opponent-name"></strong><span id="opponent-hp" class="hearts"></span></div></article>
+    </div>
+    <div class="info">
+      <div class="batch"><span id="batch-label"></span><span id="initial-label"></span></div>
+      <div class="counts"><div><span class="dot live">✳</span><strong id="live-count"></strong><span data-i18n="paperRounds.confetti">彩纸弹</span></div><div><span class="dot blank">○</span><strong id="blank-count"></strong><span data-i18n="paperRounds.blank">空包</span></div><div class="odds"><strong id="probability"></strong><span data-i18n="paperRounds.odds">彩纸概率</span></div></div>
+      <div class="knowledge"><span id="known"></span><span id="enemy-known"></span></div>
+      <div class="backs" id="backs" aria-hidden="true"></div>
+    </div>
+    <div class="feedback" role="status" aria-live="polite"><strong id="event"></strong><span id="next"></span></div>
+  </section>
+  <section class="controls">
+    <div class="tools"><button id="peek"><span>⌕ <b data-i18n="paperRounds.peek">窥看</b> <i id="peek-count"></i></span><small data-i18n="paperRounds.peekShort">看接下来两包</small></button><button id="rotate"><span>↻ <b data-i18n="paperRounds.rotate">换序</b> <i id="rotate-count"></i></span><small data-i18n="paperRounds.rotateShort">随机洗乱余包</small></button><button id="skip"><span>↦ <b data-i18n="paperRounds.skip">跳过</b> <i id="skip-count"></i></span><small data-i18n="paperRounds.skipShort">丢弃并公开</small></button></div>
+    <div class="targets"><button id="self"><b data-i18n="paperRounds.self">对自己打开</b><small data-i18n="paperRounds.selfHint">空包 → 继续行动</small></button><button class="primary" id="other"><b data-i18n="paperRounds.other">对对手打开</b><small data-i18n="paperRounds.otherHint">打开后交换回合</small></button></div>
+    <footer><span id="tool-note"></span><button id="history" data-i18n="paperRounds.history">记录</button></footer>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="dialog-nav"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="close" data-i18n="paperRounds.close">关闭</button></div><div class="dialog-head"><h1 id="modal-title"></h1></div><div id="modal-body"></div><div id="modal-actions"></div></dialog>
+<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</body></html>

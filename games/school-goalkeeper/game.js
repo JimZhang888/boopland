@@ -160,7 +160,7 @@
     if (state === 'ready') return ['ready','intro','◎','start'];
     if (state === 'review') {
       const target = t('z' + kick.zone);
-      const details = [outcome.reason && t(outcome.reason),target].filter(Boolean).join(' · ');
+      const details = [outcome.reason && t(outcome.reason),target,dive?(dive.time-kick.strike>0?'+':'')+Math.round(dive.time-kick.strike)+' ms':''].filter(Boolean).join(' · ');
       if (records.length === 10) {
         const saves = records.filter(item => item.type === 'save').length;
         return [t('done',{s:saves}),t(outcome.type) + ' · ' + details,marks[outcome.type],'again',true];
@@ -173,6 +173,7 @@
   }
 
   function paint() {
+    if(typeof retry!=='undefined')retry.disabled=state!=='review';
     const kick = outcome ? outcome.kick : shot();
     drawPitch(kick);
     const end = kick.strike + FLIGHT;
@@ -242,6 +243,10 @@
       choose(zone);
     }
   });
+  const retry=GameQuality.button('quality-retry','retry',()=>{
+    if(state!=='review'||$('dialog').open)return;
+    records.pop();state='ready';startShot();
+  },$('help'));
   $('action').addEventListener('click', startShot);
   $('help').addEventListener('click', () => { stopFrame(); $('dialog').showModal(); });
   $('dialog').addEventListener('close',resume);

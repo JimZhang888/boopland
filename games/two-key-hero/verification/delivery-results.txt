@@ -1,0 +1,9 @@
+{
+  "runtimeFiles": 8,
+  "runtimeBytes": 74545,
+  "localPaths": "valid",
+  "catalog": "valid, 7 locales, no compositeScore",
+  "currentRating": "pending; the original 85.0 is historical only",
+  "historicalScoreCalculation": 85,
+  "contribution": 81.6
+}

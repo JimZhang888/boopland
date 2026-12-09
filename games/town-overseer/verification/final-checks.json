@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "errors": [],
+  "finalGazeFrame": {
+    "gaze": {
+      "x": 176.5,
+      "y": 173,
+      "width": 96,
+      "height": 96
+    },
+    "tile": {
+      "x": 178.890625,
+      "y": 175,
+      "width": 43.796875,
+      "height": 43.5
+    },
+    "aligned": true
+  },
+  "activeBattle": {
+    "time": 32.9000000000002,
+    "enemies": [
+      "scout"
+    ],
+    "guards": 8,
+    "wall": 24
+  },
+  "pausedVirtualFiveSeconds": true
+}

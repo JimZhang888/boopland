@@ -1,0 +1,25 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../../..');global.window={};require(path.join(root,'gamelist.js'));
+const list=window.GAME_LIST,slug='mosslight-valley';assert.equal(list.filter(g=>g.path.includes('/'+slug+'/')).length,1);
+const policy=JSON.parse(fs.readFileSync(path.join(root,'docs/game-rating-policy.json'),'utf8'));
+const penalties=new Set(policy.traditionalPenalty.games.map(g=>g.slug));
+const sorted=list.map((g,i)=>({...g,registryOrder:i})).sort((a,b)=>(Number.isFinite(b.compositeScore)?b.compositeScore:-Infinity)-(Number.isFinite(a.compositeScore)?a.compositeScore:-Infinity)||a.registryOrder-b.registryOrder);
+const records=sorted.map((g,i)=>{const slug=g.path.split('/')[2],rated=Number.isFinite(g.compositeScore),deduction=penalties.has(slug)?2:0;return {slug,title:g.title,registryOrder:g.registryOrder,baseScore:rated?+(g.compositeScore+deduction).toFixed(1):null,preferenceDeduction:deduction,rankingScore:rated?g.compositeScore:null,rank:i+1,page:Math.ceil((i+1)/12)};});
+const own=records.find(g=>g.slug===slug);assert.equal(own.rankingScore,91.3);assert.ok(own.rank<=10);assert.equal(Math.round((9*3.5+9.5*2.5+9*2.5+9*1.5)*10)/10,91.3);
+const cache=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'gamelist.js'))).digest('hex').slice(0,12);
+const lobby=path.join(root,'games.html');let html=fs.readFileSync(lobby,'utf8');html=html.replace(/gamelist\.js\?v=[^"']+/, 'gamelist.js?v='+cache);fs.writeFileSync(lobby,html);
+const md=path.join(root,'docs/game-ratings.md');let text=fs.readFileSync(md,'utf8');const lines=text.split(/\r?\n/),rows=new Map();let first=-1,last=-1;
+for(let i=0;i<lines.length;i++){const m=lines[i].match(/^\| \d+ \| \d+ \| \[[^\]]+\]\(\.\.\/games\/([^/]+)\/index\.html\)/);if(m){if(first<0)first=i;last=i;rows.set(m[1],lines[i].split('|').map(x=>x.trim()));}}
+assert.ok(first>=0&&last>=first);rows.set(slug,['','0','0','[苔光山谷](../games/mosslight-valley/index.html)','91.3','91.3','0','9.0','9.5','9.0','9.0','84天四季经营，两条真实浏览器输入主线达成灯塔结局；种植、加工、矿洞与社区修复形成资源取舍，支持跨年和存档恢复。后期劳作仍重复，长期平衡和实体设备待验证。','']);
+const table=records.filter(r=>r.rankingScore!==null).map(r=>{const row=rows.get(r.slug);assert.ok(row,'missing rating row '+r.slug);row[1]=String(r.rank);row[2]=String(r.page);assert.equal(Number(row[4]),r.rankingScore,r.slug+' score differs');return '| '+row.slice(1,-1).join(' | ')+' |';});
+lines.splice(first,last-first+1,...table);text=lines.join('\n');const rated=records.filter(r=>r.rankingScore!==null).length;
+text=text.replace(/当前大厅登记 \d+ 款，已评分 \d+ 款/,`当前大厅登记 ${list.length} 款，已评分 ${rated} 款`).replace(/\d+ 款已评分游戏仍使用/,`${rated} 款已评分游戏仍使用`);
+text=text.replace('新增《滑行邮差》的同口径评估','新增《滑行邮差》与《苔光山谷》的同口径评估').replace('2026-12-09-glide-post-ranking.json','2026-12-09-mosslight-valley-ranking.json');
+text=text.replace('完整列表显示第 **10** 位','新增当时完整列表显示第 **10** 位（当前序位以下表为准）');
+if(!text.includes('## 苔光山谷新增评估与排序'))text=text.replace('## 全部评分',`## 苔光山谷新增评估与排序\n\n2026-12-09：新增《苔光山谷》，采用相同四维分档 **9.0 / 9.5 / 9.0 / 9.0**，综合 **91.3 分**，传统牌棋扣分 0。登记在清单首条，沿用原有同分稳定排序后当前显示第 **${own.rank}** 位，属于 91.3 分的并列第 7 分数组。其余游戏的分数和相对清单顺序未由本次改动修改；同分序位不代表质量存在显著差距。两条真实浏览器输入主线均走完 84 天并点亮灯塔。九维 v2.2 另评 **87.7 分**，不混入当前大厅。详细证据、取舍与未验证范围见[本次评分报告](./game-rating-reports/mosslight-valley-2026-12-09.md)。\n\n## 全部评分`);
+fs.writeFileSync(md,text);
+const report={date:'2026-12-09',version:'v1+traditional-2',baseRuleVersion:'v1',strictV22Complete:false,note:'新增苔光山谷；本游戏v2.2单独详评87.7，不混入大厅。编辑自评，不是外部商店或玩家投票。',gameCount:list.length,ratedCount:rated,unratedCount:list.length-rated,adjustedCount:penalties.size,cacheVersion:cache,game:own,games:records};
+fs.writeFileSync(path.join(root,'docs/game-rating-reports/2026-12-09-mosslight-valley-ranking.json'),JSON.stringify(report,null,2));
+const files=['index.html','style.css','engine.js','renderer.js','game.js','locales.js','cover.svg'];const integrity=Object.fromEntries(files.map(f=>[f,crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname,'..',f))).digest('hex')]));fs.writeFileSync(path.join(__dirname,'final-integrity.json'),JSON.stringify({version:'1.0',date:'2026-12-09',sha256:integrity},null,2));
+console.log(JSON.stringify({count:list.length,rated,rank:own.rank,score:own.rankingScore,cache}));

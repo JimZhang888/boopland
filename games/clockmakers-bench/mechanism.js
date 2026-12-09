@@ -89,5 +89,21 @@
     else if (!equal(measured, fraction(handTurns))) result = 'ratio';
     return {result, rates, phase, measured, clash};
   }
-  window.ClockBench = {orders, initial, inspect};
+  function hint(order, fitted) {
+    if (inspect(order, fitted).result === 'ok') return null;
+    let best=null, distance=Infinity;
+    const trial=[];
+    function visit(i){
+      if(i===order.nodes.length){
+        if(inspect(order,trial).result!=='ok')return;
+        const changed=trial.map((p,j)=>JSON.stringify(p)!==JSON.stringify(fitted[j])?j:-1).filter(j=>j>=0);
+        if(changed.length && changed.length<distance){distance=changed.length;best={index:changed[0],part:trial[changed[0]].slice()};}
+        return;
+      }
+      const node=order.nodes[i];
+      for(const part of node.fixed?[node.initial]:[[],...node.choices]){trial[i]=part;visit(i+1);}
+    }
+    visit(0);return best;
+  }
+  window.ClockBench = {orders, initial, inspect, hint};
 })();

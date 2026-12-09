@@ -1,0 +1,13 @@
+✔ elevator shift 1: automated dispatch conserves passengers, capacity and final tally (4.2718ms)
+✔ elevator shift 2: automated dispatch conserves passengers, capacity and final tally (2.3514ms)
+✔ elevator shift 3: automated dispatch conserves passengers, capacity and final tally (2.4977ms)
+✔ elevator ready, invalid requests, duplicate destination and cancellation preserve state (0.1749ms)
+✔ elevator event stepping gives the same result across time partitioning (1.5241ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.2388

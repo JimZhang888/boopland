@@ -61,6 +61,24 @@
       return from + (to - from) * t * t * (3 - 2 * t);
     }
 
+    recommend() {
+      if(this.done)return null;
+      const origin=this.trip?.to??this.floor;
+      const candidates=[];
+      for(let floor=1;floor<=5;floor++){
+        if(this.pending.includes(floor)||this.trip?.to===floor)continue;
+        const exits=this.riders.filter(p=>p.to===floor).length;
+        const seats=capacity-this.riders.length+exits;
+        const waiting=this.waiting[floor].slice(0,seats);
+        const travel=.38+Math.abs(origin-floor)*1.05;
+        const urgency=waiting.reduce((sum,p)=>sum+24/Math.max(1,p.deadline-this.now-travel),0);
+        const score=exits*5+waiting.length*2+urgency-travel*.5;
+        if(exits||waiting.length)candidates.push({floor,score});
+      }
+      candidates.sort((a,b)=>b.score-a.score||a.floor-b.floor);
+      return candidates[0]?.floor??null;
+    }
+
     request(floor) {
       if (this.done || !Number.isInteger(floor) || floor < 1 || floor > 5) return false;
       if (this.pending.length >= 5) return false;

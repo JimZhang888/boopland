@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "real-input fishing miss and successful retry",
+    "valid earned-save import with explicit confirmation",
+    "winter greenhouse planting, compost, sprinkler, livestock feeding and petting, artisan processing, favorite gift, next-year continued play",
+    "keyboard movement, keyboard backpack and Escape preserve simulation time",
+    "real-input mine exhaustion, no inventory loss, elevator retry",
+    "restart cancel preserves state; confirmed restart creates a fresh valley"
+  ],
+  "errors": [],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "state": "earned deep mine",
+      "languages": 8
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "state": "earned deep mine",
+      "languages": 8
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "state": "earned deep mine",
+      "languages": 8
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "state": "earned deep mine",
+      "languages": 8
+    }
+  ]
+}

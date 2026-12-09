@@ -199,7 +199,7 @@
     if(!state.film) openPanel('results');
   }
   function newOuting(){
-    state=F.outing();latest=null;noteTimer=0;phaseKey='';lastDraw=-1;locked=false;
+    state=F.outing(Math.random,true);leafStamp='';latest=null;noteTimer=0;phaseKey='';lastDraw=-1;locked=false;
     collectUnusedPlates();roll();refreshScene(true);closePanel();
   }
   function panelContents(){

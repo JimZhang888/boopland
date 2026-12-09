@@ -1,0 +1,17 @@
+{
+  "title": "失落文字簿",
+  "description": "读懂壁画与无声对话，破译24个原创符号，穿过三章花园并解开跨章终局。",
+  "path": "./games/lost-glyphs/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "cover": "./games/lost-glyphs/cover.svg",
+  "locales": {
+    "en": { "title": "Lost Glyph Notebook", "description": "Read murals and silent conversations, decipher 24 original symbols across three garden chapters, and solve a connected finale." },
+    "ja": { "title": "失われた文字帳", "description": "壁画と静かな会話から24のオリジナル記号を解読。庭を巡る3章を進み、すべてを結ぶ最後の仕掛けを解こう。" },
+    "ko": { "title": "잃어버린 문자 수첩", "description": "벽화와 말 없는 대화에서 창작 기호 24개를 해독하고, 정원의 세 장을 거쳐 모든 단서를 잇는 마지막 장치를 풀어 보세요." },
+    "fr": { "title": "Le carnet des signes perdus", "description": "Déchiffrez 24 signes originaux grâce aux fresques et aux échanges silencieux de trois jardins, puis reliez leurs énigmes dans un final commun." },
+    "de": { "title": "Das Buch der verlorenen Zeichen", "description": "Entschlüssle 24 eigene Zeichen anhand von Wandbildern und stummen Gesprächen in drei Gartenkapiteln und verbinde alles im Finale." },
+    "es": { "title": "El cuaderno de los signos perdidos", "description": "Descifra 24 símbolos originales mediante murales y conversaciones silenciosas en tres capítulos de jardín y resuelve su final conectado." },
+    "pt-BR": { "title": "O caderno dos sinais perdidos", "description": "Decifre 24 símbolos originais em murais e conversas silenciosas, percorra três capítulos de jardim e reúna as pistas no desafio final." }
+  }
+}

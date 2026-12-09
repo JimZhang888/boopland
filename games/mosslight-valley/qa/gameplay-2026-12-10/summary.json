@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-10",
+  "version": "1.2-gameplay",
+  "unitTests": {
+    "passed": 16,
+    "failed": 0,
+    "files": [
+      "qa/engine.test.cjs",
+      "qa/gameplay-2026-12-10/regression.test.cjs"
+    ]
+  },
+  "simulations": {
+    "count": 6,
+    "weatherSeeds": [
+      137,
+      331,
+      927
+    ],
+    "routes": [
+      "grower",
+      "artisan"
+    ],
+    "won": 6,
+    "endingDay": 84
+  },
+  "lateStart": {
+    "skippedDays": 21,
+    "endingDay": 93
+  },
+  "scope": "Local Chromium browser automation, engine simulations, boundary fixtures and source inspection. No human-retention or real-device claims.",
+  "productionSHA256": {
+    "engine.js": "45a40468526d6d465de924705ff19c7ed4b566b8abdf5feb1f08a8e818ec1833",
+    "game.js": "b964e3155068030038f3a51d9922c1bddca0422d7e3f6095857da6a1769a6f92",
+    "renderer.js": "1e16897229538ec8aa70c02d42650c96f5348deb2fdc1436d3b897beaec8b3b3",
+    "style.css": "703161b83ad5ecff484116fce57ba2278f2e2d87a22f6089f9e5de1ce79f3d59",
+    "locales.js": "7680846ac2604bcaef6dda87cfa51db5827f4e23de13183a0d61ef4bd62f5593"
+  },
+  "campaigns": [
+    {
+      "route": "grower",
+      "days": 84,
+      "steps": 3113,
+      "realClicks": 7065,
+      "elapsedMs": 170762,
+      "stats": {
+        "harvest": 423,
+        "orders": 1,
+        "craft": 0,
+        "fish": 10,
+        "earned": 44853,
+        "actions": 1819,
+        "slept": 83
+      },
+      "mine": 40,
+      "buildings": [
+        "bridge",
+        "well",
+        "mill",
+        "greenhouse",
+        "observatory",
+        "lighthouse"
+      ],
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "route": "artisan",
+      "days": 84,
+      "steps": 3165,
+      "realClicks": 7070,
+      "elapsedMs": 171991,
+      "stats": {
+        "harvest": 279,
+        "orders": 1,
+        "craft": 129,
+        "fish": 10,
+        "earned": 72703,
+        "actions": 1817,
+        "slept": 83
+      },
+      "mine": 40,
+      "buildings": [
+        "bridge",
+        "well",
+        "mill",
+        "greenhouse",
+        "observatory",
+        "lighthouse"
+      ],
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "browserChecks": [
+    "Immediate cast/reel misses; both visible green edges catch; outside band misses.",
+    "Reload and confirmed import resume a saved cast without charging twice; cancel releases fishing state.",
+    "Corrupt primary save recovers backup; invalid import preserves state; export roundtrip is exact.",
+    "Storage-denied browser remains playable and explicitly offers save export."
+  ],
+  "bonusLanguages": 8,
+  "layoutSizes": 9,
+  "languages": 8,
+  "issueCategoriesFixed": 5
+}

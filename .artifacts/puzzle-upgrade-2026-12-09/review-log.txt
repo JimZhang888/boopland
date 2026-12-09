@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "browser": "158.0.8127.108",
+  "durationSeconds": 4.891,
+  "layouts": 99,
+  "checks": [
+    "Pipe: persistent leak diagnosis follows rotate/undo; preview is read-only; H keeps board focus; second H applies once; undo restores; touch inverse rotation works.",
+    "Pipe: middle level 50 completed through real clicks, reference orientations used; maximum 7x7 hint preview checked across eight languages and four viewports.",
+    "Traffic: exact remaining-distance analysis for optimal and detour paths; checkpoint save/replace/reload/restore/undo; score preserved; two-star replay to three stars; filter only includes eligible completed puzzles; selecting current puzzle preserves progress; level 50 completed through real keyboard controls with reference solution."
+  ],
+  "errors": []
+}

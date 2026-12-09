@@ -89,8 +89,11 @@
     }
     return pool;
   }
-  function outing(random = Math.random) {
-    return { film: 6, shots: [], aim: {x:.32, y:.53}, time: 0, order: [0,...shuffled([1,2,3,4,5], random)],
+  function outing(random = Math.random, remix = false) {
+    for(const b of birds){b.baseX??=b.x;b.baseY??=b.y;
+      b.x=b.baseX+(remix?(random()-.5)*.10:0);b.y=b.baseY+(remix?(random()-.5)*.08:0);
+    }
+    return { film: 6, shots: [], aim: {x:.32, y:.53}, time: 0, order: remix?shuffled([0,1,2,3,4,5],random):[0,...shuffled([1,2,3,4,5], random)],
       visit: 0, focus: 0, focusing: false, random };
   }
   function current(state) { return state.order[state.visit]; }

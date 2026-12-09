@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "protocol": "file",
+      "pages": 15,
+      "games": 171,
+      "finalGame": "cloud-vow"
+    },
+    {
+      "protocol": "http",
+      "pages": 15,
+      "games": 171,
+      "finalGame": "cloud-vow"
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "categoryAndSearch": true,
+  "gameRoundTrip": true,
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "errors": [],
+  "ignored": "Temporary static server has no favicon.ico."
+}

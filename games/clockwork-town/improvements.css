@@ -1,0 +1,36 @@
+/* Optional exploration shortcuts; every action still uses the adventure rules. */
+.stage{position:relative}
+.inspect-button{position:absolute;right:8px;bottom:8px;z-index:3;min-height:44px;max-width:65%;padding:8px 12px;border:1px solid #a7b79b;border-radius:6px 10px 5px 8px;background:#fff9e9ed;color:#425e42;font:12px var(--sans);box-shadow:0 2px 0 #d8cdb2;cursor:pointer}
+.inspect-button:focus-visible,.inspect-list button:focus-visible,.mix-list button:focus-visible{outline:3px solid #5b7352;outline-offset:2px}
+.inspect-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inspect-list button{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;text-align:left;padding:8px 12px;border:1px solid #c3cbae;border-radius:5px 9px 6px 5px;background:#f1f0df;color:var(--ink);font:13px var(--sans);overflow-wrap:anywhere}
+.inspect-list button span{font-size:11px;color:#6a765d;flex:0 0 2ch;white-space:nowrap}
+.inspect-goal{font:12px/1.5 var(--sans);color:var(--green);padding:8px 10px;background:#e9efdf;border-left:3px solid #a7b79b}
+.mix-entry{display:flex;margin-top:8px}.mix-entry button{min-height:44px;width:100%;border:1px dashed #93a480;border-radius:6px;background:#e7edda;color:#425e42;font:13px var(--sans)}
+.mix-list{display:grid;gap:8px}.mix-list button{display:grid;gap:5px;min-height:64px;text-align:left;padding:10px 12px;border:1px solid #b9c7a7;border-radius:5px 10px 6px 8px;background:#f1efdf;color:var(--ink);font:13px var(--sans)}
+.mix-list button span{font-size:12px;color:#66735c}.mix-list button:disabled{opacity:.6}
+@media(max-width:499px) and (max-height:700px){
+  #repairs-dialog[data-view=list] .repair-list button{min-height:65px;gap:3px;padding:7px 9px}
+  #repairs-dialog[data-view=list] .repair-collection{margin-block:4px 7px;padding-bottom:6px}
+  #repairs-dialog[data-view=list] .repair-list{gap:6px}
+}
+@media(max-height:480px) and (min-width:500px){
+  .inspect-button{right:2px;bottom:0;padding:5px 8px;font-size:11px}
+  dialog[data-mode=inspect]{width:min(700px,calc(100vw - 24px))}
+  dialog[data-mode=inspect] #dialog-content{display:grid;grid-template-columns:.9fr 1.5fr;gap:5px 12px;align-items:start}
+  dialog[data-mode=inspect] .dialog-copy{font-size:11px;margin:0}
+  dialog[data-mode=inspect] .inspect-goal{font-size:11px;margin:0;padding:5px}
+  .inspect-list{grid-column:2;grid-row:1 / span 2;gap:5px}
+  .inspect-list button{min-height:44px;font-size:11px;padding:5px 8px;gap:5px}
+  dialog[data-mode=inspect] .dialog-footer{margin-top:4px;padding-top:2px}
+  #repairs-dialog[data-view=list] .repair-collection{display:none}
+  #repairs-dialog[data-view=list] .repair-list button{min-height:48px;grid-template-columns:24px minmax(0,1fr);gap:2px 5px;padding:4px 7px}
+  #repairs-dialog[data-view=list] .repair-list button>span{grid-row:1 / span 2;align-self:center}
+  #repairs-dialog[data-view=list] .repair-list small{font-size:9px;line-height:1.2}
+  .mix-entry{margin-top:5px}
+  #repairs-dialog[data-view=mixes] .repair-content{display:grid;grid-template-columns:.85fr 1.5fr;gap:6px 12px}
+  #repairs-dialog[data-view=mixes] .dialog-copy{font-size:11px;margin:0;line-height:1.5}
+  .mix-list{grid-column:2;grid-row:1 / span 2;gap:5px}
+  .mix-list button{min-height:44px;padding:5px 8px;gap:2px;font-size:11px}.mix-list button span{font-size:10px}
+  #repairs-dialog[data-view=mixes] .repair-actions{grid-column:1}
+}

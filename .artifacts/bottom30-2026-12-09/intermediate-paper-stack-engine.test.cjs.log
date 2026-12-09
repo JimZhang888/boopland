@@ -1,0 +1,16 @@
+✔ alternating axes, one score per placement and input lock between blocks (0.5715ms)
+✔ positive and negative overhangs are cut exactly on both axes (0.1543ms)
+✔ a complete miss and exactly touching edges end the round without scoring (0.116ms)
+✔ perfect tolerance shrinks on a very narrow block (0.1249ms)
+✔ three consecutive perfect placements restore width, respect the cap and reset on cuts (0.5125ms)
+✔ movement is independent of frame rate and never overshoots its track (0.2186ms)
+✔ a tall tower remains finite and increments once per layer (1.2463ms)
+✔ eight complete translations, placeholders, HTML bindings, local resources and one lobby card (6.0754ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63.3007

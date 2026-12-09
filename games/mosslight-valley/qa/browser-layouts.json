@@ -1,0 +1,71 @@
+{
+  "journeys": [],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "languages": 8,
+      "touch": true,
+      "panels": 4
+    }
+  ],
+  "checks": [],
+  "errors": [],
+  "browser": "158.0.8127.108"
+}

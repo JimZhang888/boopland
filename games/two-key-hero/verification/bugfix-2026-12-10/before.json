@@ -1,0 +1,305 @@
+{
+  "browser": "158.0.8127.108",
+  "observations": [
+    {
+      "case": "tutorial wrong side then two correct attempts",
+      "state": {
+        "options": {
+          "level": 0,
+          "difficulty": "calm",
+          "mode": "tutorial",
+          "seed": 1729
+        },
+        "time": 3,
+        "hp": 7,
+        "hits": 0,
+        "misses": 1,
+        "score": 0,
+        "combo": 0,
+        "ended": false,
+        "won": false,
+        "playing": true,
+        "view": "play",
+        "weapon": 0,
+        "enemies": [
+          {
+            "id": 0,
+            "type": "n",
+            "side": -1,
+            "step": 0,
+            "open": 2.38,
+            "close": 3.43,
+            "center": 3
+          }
+        ],
+        "snapshot": {
+          "version": 1,
+          "options": {
+            "level": 0,
+            "difficulty": "calm",
+            "mode": "tutorial",
+            "seed": 1729
+          },
+          "time": 3,
+          "history": [
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "case": "one late attack",
+      "state": {
+        "options": {
+          "level": 0,
+          "difficulty": "flow",
+          "mode": "campaign",
+          "seed": 1729
+        },
+        "time": 3.37,
+        "hp": 3,
+        "hits": 0,
+        "misses": 2,
+        "score": 0,
+        "combo": 0,
+        "ended": false,
+        "won": false,
+        "playing": true,
+        "view": "play",
+        "weapon": 0,
+        "enemies": [
+          {
+            "id": 1,
+            "type": "n",
+            "side": 1,
+            "step": 0,
+            "open": 4.67,
+            "close": 5.49,
+            "center": 5.15
+          }
+        ],
+        "snapshot": {
+          "version": 1,
+          "options": {
+            "level": 0,
+            "difficulty": "flow",
+            "mode": "campaign",
+            "seed": 1729
+          },
+          "time": 3.37,
+          "history": [
+            [
+              3.37,
+              -1
+            ]
+          ]
+        }
+      },
+      "feedback": "太早了 · 等它进圈"
+    },
+    {
+      "case": "six-second suspended frame",
+      "before": {
+        "options": {
+          "level": 0,
+          "difficulty": "flow",
+          "mode": "campaign",
+          "seed": 1729
+        },
+        "time": 2.991,
+        "hp": 5,
+        "hits": 0,
+        "misses": 0,
+        "score": 0,
+        "combo": 0,
+        "ended": false,
+        "won": false,
+        "playing": true,
+        "view": "play",
+        "weapon": 0,
+        "enemies": [
+          {
+            "id": 0,
+            "type": "n",
+            "side": -1,
+            "step": 0,
+            "open": 2.52,
+            "close": 3.34,
+            "center": 3
+          },
+          {
+            "id": 1,
+            "type": "n",
+            "side": 1,
+            "step": 0,
+            "open": 4.67,
+            "close": 5.49,
+            "center": 5.15
+          }
+        ],
+        "snapshot": {
+          "version": 1,
+          "options": {
+            "level": 0,
+            "difficulty": "flow",
+            "mode": "campaign",
+            "seed": 1729
+          },
+          "time": 2.991,
+          "history": []
+        }
+      },
+      "after": {
+        "options": {
+          "level": 0,
+          "difficulty": "flow",
+          "mode": "campaign",
+          "seed": 1729
+        },
+        "time": 9,
+        "hp": 2,
+        "hits": 0,
+        "misses": 3,
+        "score": 0,
+        "combo": 0,
+        "ended": false,
+        "won": false,
+        "playing": false,
+        "view": "pause",
+        "weapon": 0,
+        "enemies": [
+          {
+            "id": 3,
+            "type": "n",
+            "side": 1,
+            "step": 0,
+            "open": 8.97,
+            "close": 9.790000000000001,
+            "center": 9.450000000000001
+          },
+          {
+            "id": 4,
+            "type": "n",
+            "side": -1,
+            "step": 0,
+            "open": 11.120000000000001,
+            "close": 11.940000000000001,
+            "center": 11.600000000000001
+          }
+        ],
+        "snapshot": {
+          "version": 1,
+          "options": {
+            "level": 0,
+            "difficulty": "flow",
+            "mode": "campaign",
+            "seed": 1729
+          },
+          "time": 9,
+          "history": []
+        }
+      }
+    },
+    {
+      "case": "pause crossing the final missed deadline (25ms clock fault injection)",
+      "state": {
+        "options": {
+          "level": 0,
+          "difficulty": "flow",
+          "mode": "campaign",
+          "seed": 1729
+        },
+        "time": 3.34,
+        "hp": 0,
+        "hits": 0,
+        "misses": 5,
+        "score": 0,
+        "combo": 0,
+        "ended": true,
+        "won": false,
+        "playing": false,
+        "view": "pause",
+        "weapon": 0,
+        "enemies": [
+          {
+            "id": 1,
+            "type": "n",
+            "side": 1,
+            "step": 0,
+            "open": 4.67,
+            "close": 5.49,
+            "center": 5.15
+          }
+        ],
+        "snapshot": {
+          "version": 1,
+          "options": {
+            "level": 0,
+            "difficulty": "flow",
+            "mode": "campaign",
+            "seed": 1729
+          },
+          "time": 3.34,
+          "history": [
+            [
+              0.2,
+              -1
+            ],
+            [
+              0.4,
+              -1
+            ],
+            [
+              0.6,
+              -1
+            ],
+            [
+              0.8,
+              -1
+            ]
+          ]
+        }
+      },
+      "title": "暂停"
+    },
+    {
+      "case": "manual practice finish followed by language update",
+      "titleBefore": "自由练习",
+      "title": "Breathe. Try once more.",
+      "state": {
+        "options": {
+          "level": 16,
+          "difficulty": "flow",
+          "mode": "practice",
+          "seed": 1729
+        },
+        "time": 0,
+        "hp": 5,
+        "hits": 0,
+        "misses": 0,
+        "score": 0,
+        "combo": 0,
+        "ended": true,
+        "won": false,
+        "playing": false,
+        "view": "result",
+        "weapon": 0,
+        "enemies": [],
+        "snapshot": {
+          "version": 1,
+          "options": {
+            "level": 16,
+            "difficulty": "flow",
+            "mode": "practice",
+            "seed": 1729
+          },
+          "time": 0,
+          "history": []
+        }
+      }
+    }
+  ]
+}

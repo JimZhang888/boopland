@@ -1,0 +1,38 @@
+{
+  "title": "旧物焕新所",
+  "description": "用水枪、软刷和擦布焕新九件纸绘旧物，收集纹样与小故事。",
+  "path": "./games/old-things-renewal/index.html",
+  "category": "休闲",
+  "color": "#dce5d8",
+  "cover": "./games/old-things-renewal/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Old Things, New Light",
+      "description": "Spray, brush and polish nine illustrated old treasures to uncover patterns and little stories."
+    },
+    "ja": {
+      "title": "古道具の小さな再生屋",
+      "description": "水、ブラシ、布で九つの手描き古道具を磨き、模様と小さな物語を見つけましょう。"
+    },
+    "ko": {
+      "title": "오래된 물건 새빛 공방",
+      "description": "물과 솔, 천으로 손그림 옛 물건 아홉 개를 손질하며 무늬와 작은 이야기를 찾아보세요."
+    },
+    "fr": {
+      "title": "L'atelier du renouveau",
+      "description": "Rincez, brossez et essuyez neuf trésors illustrés pour retrouver leurs motifs et petites histoires."
+    },
+    "de": {
+      "title": "Die kleine Auffrischerei",
+      "description": "Spüle, bürste und poliere neun gezeichnete alte Schätze und entdecke Muster und kleine Geschichten."
+    },
+    "es": {
+      "title": "El taller de los recuerdos",
+      "description": "Lava, cepilla y pule nueve tesoros dibujados para descubrir sus motivos y pequeñas historias."
+    },
+    "pt-BR": {
+      "title": "Oficina de novos brilhos",
+      "description": "Lave, escove e dê brilho a nove tesouros ilustrados para revelar desenhos e pequenas histórias."
+    }
+  }
+}

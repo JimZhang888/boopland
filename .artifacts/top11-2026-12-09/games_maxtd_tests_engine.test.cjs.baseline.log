@@ -1,0 +1,32 @@
+✔ starter field includes only reachable ground units and a valid entrance-to-home path (2.4686ms)
+✔ walls reroute enemies but completing a solid column is rejected atomically (4.6618ms)
+✔ entrance, exit, invalid cells and occupied cells reject construction (0.5488ms)
+✔ building cannot overlap an enemy or the cell it is moving toward (0.763ms)
+✔ placement also protects stranded enemies away from the entrance route (0.8748ms)
+✔ wall recovery refunds 100%; other units refund 75% of all investments (1.1893ms)
+✔ unaffordable actions and maximum upgrades leave money and buildings unchanged (0.5916ms)
+✔ global buffs stack and attack speed caps at +200%, giving three times the fire rate (2.0566ms)
+✔ damage from multiple upgraded institutes caps at +200% and recalculates after selling (1.1513ms)
+✔ slow strength is multiplied globally and bounded at 70%, leaving 30% movement speed (2.1859ms)
+✔ both enemy types travel at twice their previous base speed on early and later waves (0.5335ms)
+✔ every wave has exactly 15% more HP for both enemy types (0.1296ms)
+✔ all four fighters aim in eight sectors while preserving the actual target trajectory (12.2273ms)
+✔ fighters follow targets during reload and retain their last direction when no target remains (0.2206ms)
+✔ rifle and sniper hit only the selected target, even among overlapping and aligned enemies (0.8661ms)
+✔ rifle fires rapidly while sniper fires fewer high-damage shots (1.0839ms)
+✔ rocket deals circular splash; disruptor slows all enemies within its blast (0.477ms)
+✔ kill reward is granted once despite simultaneous overkill (0.0845ms)
+✔ first wave starts manually, then waves advance automatically and award each clear once (4.8533ms)
+✔ automatic waves stop on defeat and never count the failed wave (2.2203ms)
+✔ leaks cost one or three lives, game over freezes actions and does not count the lost wave (0.1259ms)
+✔ a constructed maze remains navigable throughout a full wave (4.2828ms)
+✔ construction during combat redirects moving enemies without crossing buildings or stalling (2.5318ms)
+✔ delayed projectiles resolve once and expired disruption restores normal movement (0.2617ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.4579

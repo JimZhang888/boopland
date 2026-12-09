@@ -1,0 +1,15 @@
+✔ both endings are reachable through the full chapter (1.8914ms)
+✔ quest gates and rewards cannot be bypassed or claimed twice (0.1373ms)
+✔ guard reduces telegraphed damage and recovers spirit (0.1568ms)
+✔ defeat allows a full retry without spending all medicine or losing quest progress (0.1198ms)
+✔ corrupt storage is ignored and valid saves are isolated copies (0.1555ms)
+✔ every game message is present in all eight languages with matching placeholders (9.3832ms)
+✔ all local HTML and CSS asset references resolve (4.1323ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19.257

@@ -1,0 +1,13 @@
+✔ the first ball crosses left; early, wrong-side and repeated presses do not score (0.6584ms)
+✔ both hands can catch the first pair on the same tick in either order (1.2947ms)
+✔ the third prop joins at catch twelve; continuous play reaches full speed (1.2772ms)
+✔ a missed ball clears the streak, retains score/identity and is served again (0.2173ms)
+✔ three drops end the act exactly once, and a new act restores the initial speed (0.5144ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.5094

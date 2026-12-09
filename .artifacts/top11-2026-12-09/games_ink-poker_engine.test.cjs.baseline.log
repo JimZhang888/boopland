@@ -1,0 +1,38 @@
+✔ recognizes every standard and modified-deck hand; only combination cards score (2.5629ms)
+✔ Ace can end either straight, but cannot wrap through king and two (0.2431ms)
+✔ exhaustive enumeration of all 2,598,960 five-card hands matches independent poker frequencies (1552.7209ms)
+✔ preview is pure, uses actual selected cards, and play commits exactly that score and trace (2.633ms)
+✔ addition and multiplication fire left to right; card foil precedes vellum (0.3648ms)
+✔ all 24 scoring stamps implement their described numeric effects (1.0094ms)
+✔ conditional stamps are inactive when their stated conditions are absent (0.164ms)
+✔ tip pays on wins and pocket grants its exchange only when the next round starts (1.3736ms)
+✔ invalid plays, duplicate selections and oversize selections leave state untouched (0.4532ms)
+✔ exchange limits, draw exhaustion and card conservation (0.5195ms)
+✔ shop charges exactly once, rejects insufficient money and cannot be used during a trial (2.4535ms)
+✔ lessons upgrade true base values; rerolls cost progressively and preserve edit limits (1.62ms)
+✔ deck edits have unique identities, preserve all zones, replace finishes and enforce four edits (0.8772ms)
+✔ deck min/max and duplicate finishes reject before taking money (2.315ms)
+✔ all eight third-trial rules affect limits or exact scoring (0.1986ms)
+✔ a depleted five-card-only trial loses instead of trapping the player with fewer than five cards (0.315ms)
+✔ 24 real trials clear without injecting money, levels, score or victory (84.7228ms)
+✔ poor legal play eventually loses; replaying the original seed resets all progression (0.3165ms)
+✔ saved RNG resumes the same discard, stock, restock and next-shuffle stream (3.0598ms)
+✔ bad JSON, damaged checksums and internally impossible save data safely fail closed (2.3951ms)
+✔ original offer toString corruption is rejected at save, load and purchase without changing resources (1.3233ms)
+✔ original owned toString corruption is rejected at save, load and sale without changing resources (0.7591ms)
+✔ inherited keys and nested or non-string stamp IDs cannot be coerced into accepted catalogue keys (9.3488ms)
+✔ nested card, zone and scoring-trace identifiers are rejected without throwing or coercion (1.5971ms)
+✔ transaction arguments require primitive strings and own action keys; every rejected call is atomic (4.884ms)
+✔ malformed transaction state and numeric boundaries leave coins, inventory, edit counts and RNG unchanged (4.2097ms)
+✔ stamp and edit price catalogues have no inherited keys and cannot acquire mutated prices (0.1772ms)
+✔ all seven primitive-string edit actions remain legal and charge their exact immutable prices (0.7612ms)
+✔ pre-fix v1 save remains byte-compatible and resumes all legal shop transactions and seeded draws (3.1676ms)
+✔ all eight locales cover the same keys, hands, bosses and 26 stamp rules (1.1235ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1694.7667

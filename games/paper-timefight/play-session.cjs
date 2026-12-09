@@ -1,0 +1,3 @@
+const {create}=require('./browser-helper.cjs');
+const readline=require('node:readline');
+(async()=>{const c=await create();await c.size(1280,720);await c.nav('file:///D:/boopland/boopland/games/paper-timefight/index.html?lang=zh-CN');console.log('READY');const rl=readline.createInterface({input:process.stdin,output:process.stdout,terminal:false});for await(const line of rl){try{const commands=JSON.parse(line);for(const [name,...args]of commands){const result=await c[name](...args);if(result!==undefined)console.log(JSON.stringify(result));}console.log('DONE');}catch(e){console.log('ERROR '+e.stack);}}await c.close();})().catch(console.error);

@@ -19,11 +19,11 @@
   const PERFECT_WINDOW = 480;
   class Game {
     constructor(random = Math.random) { this.random = random; this.reset(); }
-    reset() { this.state='idle'; this.elapsed=0; this.clock=0; this.score=0; this.caught=0; this.streak=0; this.result=null; this.paused=false; this.castCount=0; }
+    reset() { this.seen={}; this.state='idle'; this.elapsed=0; this.clock=0; this.score=0; this.caught=0; this.streak=0; this.result=null; this.paused=false; this.castCount=0; }
     sample() { const n=this.random(); return Number.isFinite(n) ? Math.max(0,Math.min(0.999999999,n)) : 0.5; }
     cast() {
       this.state='casting'; this.elapsed=0; this.result=null; this.castCount++;
-      this.wait=1800+this.sample()*2600;
+      this.wait=(1800+this.sample()*2600)*Math.max(.55,1-this.streak*.05);
       return 'cast';
     }
     press() {
@@ -37,11 +37,11 @@
     miss(reason) { this.state='result'; this.elapsed=0; this.streak=0; this.result={type:'miss',reason}; return 'miss'; }
     catchFish() {
       const perfect=this.elapsed<=PERFECT_WINDOW;
-      const weights=FISH.map(f=>f.chance*(perfect && ['rare','legendary'].includes(f.rarity)?2:1));
+      const weights=FISH.map(f=>f.chance*(perfect && ['rare','legendary'].includes(f.rarity)?2:1)*(perfect && this.caught>=4 && !this.seen[f.id]?3:1));
       let roll=this.sample()*weights.reduce((a,b)=>a+b,0), index=0;
       while(index<weights.length-1 && roll>=weights[index]) roll-=weights[index++];
       const fish=FISH[index], weight=Math.round((fish.min+this.sample()*(fish.max-fish.min))*100)/100;
-      this.streak++; this.caught++;
+      this.streak++; this.caught++; this.seen[fish.id]=(this.seen[fish.id]||0)+1;
       const multiplier=Math.min(3,1+Math.floor((this.streak-1)/3)*0.5);
       const points=Math.round(fish.points*multiplier*(perfect?1.5:1));
       this.score+=points;

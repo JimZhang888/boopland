@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "checks": [
+    "24 rapid analysis/help modal cycles cancel obsolete searches and preserve level 99.",
+    "Corrupt checkpoint discarded on reload without resetting active level or moves.",
+    "Blocked storage keeps an in-memory checkpoint usable and reports unavailable persistence instead of promising reload recovery."
+  ],
+  "errors": []
+}

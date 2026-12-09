@@ -65,6 +65,7 @@
     const [left,,width] = sceneBounds[state.room];
     return Math.max(left + 65, Math.min(left + width - 65, x));
   }
+  function visibleSpots(){return A.spots[state.room].filter(([id])=>!(id==='jPart'&&J.run(state).taken)&&!(['cord','magnet','oil','arm','grip'].includes(id)&&state.flags[id]));}
   function renderScene(oldX) {
     document.body.dataset.currentRoom=state.room;
     const [originX,originY,sceneWidth,sceneHeight] = sceneBounds[state.room];
@@ -76,9 +77,7 @@
       robot.animate([{transform:`translate(${oldX}px, 478px)`},{transform:`translate(${robotX}px, 478px)`}],{duration:550,easing:'ease-in-out'});
     }
     $('hotspots').replaceChildren();
-    A.spots[state.room].forEach(([id,x,y,w,h]) => {
-      if(id==='jPart'&&J.run(state).taken)return;
-      if (['cord','magnet','oil','arm','grip'].includes(id) && state.flags[id]) return;
+    visibleSpots().forEach(([id,x,y,w,h]) => {
       const button = document.createElement('button');
       button.className = 'hotspot'; button.type = 'button'; button.dataset.object = id;
       button.setAttribute('aria-label', t(id)); button.setAttribute('title', t(id));
@@ -152,6 +151,10 @@
     $('dialog-kicker').textContent = t('name');
     dialog.dataset.mode = modal;
     let html = '';
+    if(modal==='inspect'){
+      $('dialog-title').textContent=t('inspect');
+      html=paragraph('inspectCopy')+`<p class="inspect-goal">${esc(objective())}</p><div class="inspect-list">${visibleSpots().map(([id],i)=>`<button type="button" data-inspect="${id}"><span aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${esc(t(id))}</button>`).join('')}</div>`;
+    }
     if (modal === 'help') html = `<ol class="help-steps">${[1,2,3,4].map(n=>`<li>${esc(t('help'+n))}</li>`).join('')}</ol>`+continueButton();
     if (modal === 'reset') html = paragraph('resetCopy')+`<div class="dialog-actions">${actionButton('close','cancel',false)}${actionButton('reset','restart')}</div>`;
     if (modal === 'clue') html = paragraph('clueCopy')+'<div class="clue-art" aria-label="Ⅱ · Ⅳ · Ⅰ"><span>Ⅱ</span><span>Ⅳ</span><span>Ⅰ</span></div>'+continueButton();
@@ -278,6 +281,7 @@
   $('next-room').addEventListener('click',()=>perform({type:'go',room:rooms[rooms.indexOf(state.room)+1]}));
   $('posture').addEventListener('click',()=>perform({type:'posture'}));
   $('help').addEventListener('click',()=>openDialog('help'));
+  $('inspect').addEventListener('click',()=>openDialog('inspect'));
   $('restart').addEventListener('click',()=>openDialog('reset'));
   for(const id of ['notebook','mobile-notebook'])$(id).addEventListener('click',()=>openDialog('notebook'));
   $('repairs').addEventListener('click',()=>repairs.open());
@@ -290,6 +294,8 @@
     target?.focus({preventScroll:true});returnFocus=null;
   });
   content.addEventListener('click',event=>{
+    const inspect=event.target.closest('[data-inspect]');
+    if(inspect){const result=perform({type:'interact',id:inspect.dataset.inspect});if(!result.modal){returnFocus=$('inspect');dialog.close();}return;}
     const page=event.target.closest('[data-map-page]');if(page){mapPage=Number(page.dataset.mapPage);renderDialog();content.querySelector(`[data-map-page="${mapPage}"]`)?.focus({preventScroll:true});return;}
     const destination=event.target.closest('[data-room]');
     if(destination){dialog.close();perform({type:'go',room:destination.dataset.room});return;}

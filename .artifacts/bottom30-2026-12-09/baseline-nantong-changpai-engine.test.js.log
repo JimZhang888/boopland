@@ -1,0 +1,29 @@
+{
+  won: 197,
+  drawn: 3,
+  actions: [
+    'pass',    'discard',
+    'draw',    'minggang',
+    'angang',  'peng',
+    'jiagang', 'hu',
+    'dragon'
+  ]
+}
+✔ deals 120 unique cards, 23/22/22 and two indicators (1.2184ms)
+✔ seven groups are required, honors cannot form sequences (0.683ms)
+✔ recognizes Qing, Piao, mixed hands and live waits (0.9392ms)
+✔ source examples for exact, related and old generals (0.1003ms)
+✔ invalid action cannot mutate the state (0.3668ms)
+✔ two-card starting declaration draws two and consumes no group (13.3976ms)
+✔ AI view excludes opponents hands and future deck order (0.361ms)
+✔ a farther Hu has priority over a nearer Peng (0.7506ms)
+✔ robbing an added Kong moves exactly one tile and keeps the original Peng (0.3248ms)
+✔ 200 seeded games preserve all cards, finish, and settle to zero (6791.1326ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6876.7581

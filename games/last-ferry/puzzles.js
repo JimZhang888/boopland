@@ -71,9 +71,9 @@ const FerryPuzzles = (() => {
   }
 
   // Breadth-first search counts each crossing, including the return trip, as one move.
-  function shortest(level) {
-    const queue = [{ east: 0, eastbound: true, path: [] }];
-    const seen = new Set([1]);
+  function shortest(level, start = {east:0,eastbound:true}) {
+    const queue = [{ east: start.east, eastbound: start.eastbound, path: [] }];
+    const seen = new Set([start.east*2+Number(start.eastbound)]);
     for (let i = 0; i < queue.length; i++) {
       const state = queue[i];
       if (state.east === level.all) return state.path;

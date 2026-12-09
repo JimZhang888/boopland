@@ -77,6 +77,12 @@
         const column=document.createElement('div'),number=document.createElement('b');column.append(t(key));number.textContent=value;column.append(number);report.append(column);
       }
       body.append(report);
+      if(end==='finish'){
+        const score=Math.round(state.precision.reduce((a,b)=>a+b,0)/Math.max(1,state.precision.length));
+        const key='boopland-kite-precision-'+(state.practice??'route');let best=score;
+        try{const old=Number(localStorage.getItem(key));if(Number.isFinite(old)&&old>=0&&old<=100)best=Math.max(score,old);localStorage.setItem(key,String(best));}catch{}
+        const grade=document.createElement('p');grade.textContent='★'.repeat(score>=85?3:score>=55?2:1)+'  '+score+'/100 · '+GameQuality.t('best')+' '+best;body.append(grade);
+      }
       addButton(actions,'restart',()=>start(state.practice),'primary');
       addButton(actions,'practice',()=>open('choose'));
       if(state.practice!==null)addButton(actions,'home',home);

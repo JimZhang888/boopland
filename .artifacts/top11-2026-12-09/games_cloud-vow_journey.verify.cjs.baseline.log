@@ -1,0 +1,17 @@
+Campaign balance: [{"chapter":2,"turns":35,"battles":7,"levelBefore":3,"levelAfter":6},{"chapter":3,"turns":36,"battles":7,"levelBefore":6,"levelAfter":8},{"chapter":4,"turns":35,"battles":7,"levelBefore":8,"levelAfter":10},{"chapter":5,"turns":41,"battles":7,"levelBefore":10,"levelAfter":12}]
+✔ four expanded chapters are winnable without repeat grinding; all 72 locations and four endings work (13.2085ms)
+✔ old saves migrate and new saves reject invalid combat/equipment/puzzle data (0.7965ms)
+✔ short routes can finish without optional loot or trial grinding; revisits do not duplicate chapter gifts (5.0548ms)
+✔ route gates, crafting, quests, talents and loot enforce costs and single rewards (0.26ms)
+✔ weakness, guard, cooldowns, target selection and companion qi alter battle outcomes (0.3785ms)
+✔ all four puzzles have reachable solutions and cannot award loot twice (0.4107ms)
+✔ trial boons stack only within a run; cashout and defeat preserve the correct bank (1.1757ms)
+✔ expanded UI keys, enemy names, story and item traits exist in all eight languages (8.7454ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 33.6815

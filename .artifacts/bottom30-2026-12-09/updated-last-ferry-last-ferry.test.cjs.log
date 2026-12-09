@@ -1,0 +1,15 @@
+✔ ferry 1: independently solved minimum route replays and fully undoes (0.8946ms)
+✔ ferry 2: independently solved minimum route replays and fully undoes (0.6031ms)
+✔ ferry 3: independently solved minimum route replays and fully undoes (0.3081ms)
+✔ ferry 4: independently solved minimum route replays and fully undoes (0.1444ms)
+✔ ferry 5: independently solved minimum route replays and fully undoes (0.7159ms)
+✔ ferry 6: independently solved minimum route replays and fully undoes (0.7891ms)
+✔ ferry invalid manifests leave both banks and history unchanged (0.1112ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58.6744

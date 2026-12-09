@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-09",
+  "repository": "D:\\boopland\\boopland",
+  "status": "游戏已交付并完成本地大厅登记及往返验证；未提交或发布",
+  "threads": [
+    {
+      "title": "纸页故事家",
+      "slug": "paper-storyteller",
+      "category": "解谜",
+      "reference": "https://store.steampowered.com/app/1624540/Storyteller/",
+      "brief": "漫画编排解谜。将人物与场景放进漫画格，后格继承前格的人物关系、记忆和物品状态，通过调整事件顺序完成题目指定结局。原创温暖又有反转的小镇故事；至少18道有递进关系的谜题，分3章，有明确目标、逐格预演、撤销、重置、分级提示、完成收藏。必须实现真实因果模拟，不能仅比对固定摆放答案；允许等价解。测试用合法放置动作完成每关并检查不满足目标的反例。",
+      "threadId": "01a25b4b-4243-7eb0-9f95-75424daace59",
+      "hostId": "local"
+    },
+    {
+      "title": "草药炼金铺",
+      "slug": "herbal-alchemy",
+      "category": "策略",
+      "reference": "https://store.steampowered.com/app/1210320/Potion_Craft_Alchemist_Simulator/",
+      "brief": "配方探索。草药具有不同运动轨迹，研磨程度、搅拌及加水影响药瓶在炼金地图上的位置，准确停在效果节点制作药剂。原创草药与地图，至少12种可发现药剂、合理数量的材料、渐进委托和多日经营；配方记录与再次制作、材料采购和成本取舍、失败恢复。重点是玩家探索路径与配方，避免退化成按按钮选择预设商品或单纯咖啡店换皮。提供合法操作发现及制作各药剂、无资金可恢复、保存恢复等验证。",
+      "threadId": "01a25b4b-6a61-7060-a7b2-a59b5aae7091",
+      "hostId": "local"
+    },
+    {
+      "title": "小镇监工",
+      "slug": "town-overseer",
+      "category": "策略",
+      "reference": "https://store.steampowered.com/app/2753900/The_King_is_Watching/",
+      "brief": "注意力调度。紧凑格子小镇中只有视线框覆盖的设施运行，玩家移动视线框让农田、锯木场、工坊、训练营交替生产，自动守卫抵挡敌袭。视线范围有限并可升级，加入生产消耗、布局邻接、随机奖励与不同敌人。至少3个渐进场景及可重玩挑战，每局有起止、胜负与升级分支。核心必须是玩家注意力在生产链与防御之间的分配，不做普通放置塔防。验证资源守恒、暂停、生产边界和合法完整获胜流程。",
+      "threadId": "01a25b4b-7462-7863-89cb-7a0636555f73",
+      "hostId": "local"
+    },
+    {
+      "title": "旧物焕新所",
+      "slug": "old-things-renewal",
+      "category": "休闲",
+      "reference": "https://store.steampowered.com/app/1290000/",
+      "brief": "清洗解压。鼠标和手指控制刷子、水枪等工具，逐层清理原创纸绘旧玩具、招牌、花园摆件等物品，显露颜色、纹样和小故事。至少9件有不同形状与污渍分布的物品，工具差异、局部清洁反馈、清洁进度与完成收藏，避免边角像素无法清除；可自由清洗和按委托挑战，支持续清。图形必须有具体插画形态，不用纯矩形代替物件。测试实际清洗轨迹和完成阈值、边界、刷新恢复。",
+      "threadId": "01a25b4b-7f0c-7200-aa0a-60ee8566c588",
+      "hostId": "local"
+    },
+    {
+      "title": "纸弹对决",
+      "slug": "paper-rounds",
+      "category": "策略",
+      "reference": "https://store.steampowered.com/app/2835570/Buckshot_Roulette/",
+      "brief": "概率推理对战。以原创轻松彩纸装置表现，与电脑轮流从未知顺序的空包和彩纸弹中作决策，公开起始数量，用剩余数量推算概率，合理使用窥看、换序、跳过等道具。明确目标选择、回合转移和已知信息，电脑只使用其合法可知信息，至少3类不同风格电脑对手、渐进闯关与无尽挑战。核心是有限信息博弈，不能作弊读玩家不可知序列。用轻松纸偶主题和明确反馈承载机制。验证概率信息、道具效果、回合推进、胜负、AI合法性和保存。",
+      "threadId": "01a25b4b-8b12-74c1-8f71-2af511d02e85",
+      "hostId": "local"
+    },
+    {
+      "title": "地底守灯人",
+      "slug": "deep-lamp-keeper",
+      "category": "动作",
+      "reference": "https://store.steampowered.com/app/1637320/Dome_Keeper/",
+      "brief": "挖矿与守卫循环。玩家在敌袭间隙深入地底挖掘，携带有限矿物返回地面升级灯塔，并亲自操作防御设备守住入侵。挖矿深度、背负速度、回程距离与敌袭倒计时形成取舍。至少3种可通关场景、分支升级、不同矿层和敌人、遗物目标；触屏移动与采掘/防守可用。采集与防御必须共享资源和时间而紧密联动，确保随机矿图可达可通关。验证碰撞、波次、暂停后台、资源、合法完整通关。",
+      "threadId": "01a25b4b-9525-75d1-a44d-82fbda664939",
+      "hostId": "local"
+    },
+    {
+      "title": "雾海渔记",
+      "slug": "mist-sea-journal",
+      "category": "策略",
+      "reference": "https://store.steampowered.com/app/1562430/DREDGE/",
+      "brief": "航海探索与风险管理。原创俯视纸绘群岛，玩家航行、捕鱼、整理有限船舱、卖鱼升级；昼夜和浓雾让返港时机重要。至少4个有差异海域、16种可收集鱼类、渐进任务与一个可达终章；有燃料/耐久或等效风险机制、港口补给、安全恢复路径。航线、船舱和返航决策是核心，与现有一键钓鱼区分；保持轻神秘而清新画风。验证航行/捕获/售卖/升级闭环、航路可达、不死锁、合法完成主线及存档。",
+      "threadId": "01a25b4b-9e77-7742-80c3-d63f6db8c813",
+      "hostId": "local"
+    },
+    {
+      "title": "失落文字簿",
+      "slug": "lost-glyphs",
+      "category": "解谜",
+      "reference": "https://store.steampowered.com/app/1931770/Chants_of_Sennaar/",
+      "brief": "陌生语言破译。通过原创壁画、角色行为、图示对话推断自创符号的含义，记录猜测、验证词义、翻译告示并解开机关。至少3个有递进的章节、24个原创符号、多组情境证据和最终跨章谜题；词典、温和提示和章节续玩。关键信息由场景提供，不能要求懂外语或常识猜谜，不能把答案直接贴在同一场景；解谜闭环必须可独立推导。词义候选使用全站八语言翻译，符号本身保持一致。验证每章合法解题、反例、不越过未解锁内容。",
+      "threadId": "01a25b4b-a885-74f1-8674-a0a23d02adea",
+      "hostId": "local"
+    },
+    {
+      "title": "荒原复绿",
+      "slug": "wasteland-rewild",
+      "category": "策略",
+      "reference": "https://store.steampowered.com/app/1593030/Terra_Nil/",
+      "brief": "生态修复策略。在原创格子荒地上规划净化、供水、植被与湿地，恢复动物栖息地，最后回收人工设施并撤离。至少8张渐进地图、数种生态群落及动物条件、有限资源与撤销/重试、可视化范围和条件说明。最终目标是自持生态及完成撤离，区别于无限建造或普通农场；避免只能按唯一固定步骤点击。验证资源、覆盖/邻接、栖息条件、设施回收后的生态稳定、每关合法通关。",
+      "threadId": "01a25b4b-b6bb-71f1-9ee8-f5979a8b6ea0",
+      "hostId": "local"
+    },
+    {
+      "title": "纸境造景师",
+      "slug": "paper-diorama",
+      "category": "休闲",
+      "reference": "https://store.steampowered.com/app/2198150/Tiny_Glade/",
+      "brief": "自由造景沙盒。制作原创斜视角2D/2.5D纸模型建造器，拖出围墙、调整屋顶、铺路种树摆放池塘，临近建筑自动产生门窗或连接细节。提供多种屋顶/墙体/植物/装饰、撤销重做、选择移动旋转删除、缩放视图、至少6个主题灵感或可选委托；自由模式无输赢，保存多个作品并导出风景PNG明信片。重点是直观自由塑形与自动细节，不是六角拼图分数换皮。验证编辑命令、边界、撤销重做、存档恢复、导出和鼠标触控真实操作。",
+      "threadId": "01a25b4b-c5a3-7cb0-869f-920ab052059f",
+      "hostId": "local"
+    }
+  ],
+  "integration": {
+    "date": "2026-12-10",
+    "catalog": "gamelist.js",
+    "totalRegistered": 171,
+    "verification": "../new-games-integration-2026-12-10/browser-results.json",
+    "scores": "保留各游戏原始质量报告，新游戏未混入旧口径榜单评分"
+  }
+}

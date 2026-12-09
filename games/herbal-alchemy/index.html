@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="herbal"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3eb"><title>Herbal Alchemy</title><link rel="icon" href="cover.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<body><div class="shell">
+ <header><a class="back" href="../../games.html" data-i18n="common.back"></a><h1 data-i18n="herbal.title"></h1><button id="help" class="icon" data-i18n-label="herbal.help">?</button><button id="pause" class="icon" data-i18n-label="herbal.pause">Ⅱ</button></header>
+ <div id="stats" class="stats"></div>
+ <main>
+  <section class="map-panel"><div class="map-top"><span data-i18n="herbal.mapTitle"></span><span id="coordinates"></span></div><svg id="map" viewBox="-10 -10 20 20" role="img" data-i18n-label="herbal.mapLabel"></svg><div class="map-tools"><button id="zoom" data-i18n-label="herbal.zoom">＋</button><button id="center" data-i18n-label="herbal.center">◎</button></div><div id="map-note" class="map-note"></div></section>
+  <section class="bench"><div class="bench-title"><strong data-i18n="herbal.bench"></strong><span id="batch-cost"></span></div><div id="herbs" class="herbs"></div><div class="prep"><label><span id="selected-name"></span><span class="grind-label" id="grind-label"></span><input id="grind" type="range" min="25" max="100" step="25" value="100" data-i18n-label="herbal.grind"></label><button id="add" class="primary" data-i18n="herbal.add"></button></div><div class="actions"><button id="nudge"><b>·</b><span data-i18n="herbal.nudge"></span></button><button id="stir"><b>↝</b><span data-i18n="herbal.stir"></span></button><button id="water"><b>♧</b><span data-i18n="herbal.water"></span></button><button id="brew" class="primary"><b>♜</b><span data-i18n="herbal.brew"></span></button><button id="discard"><b>↺</b><span data-i18n="herbal.recycle"></span></button></div><div id="message" role="status" aria-live="polite"></div></section>
+ </main>
+ <nav><button id="orders" data-i18n="herbal.orders"></button><button id="book" data-i18n="herbal.book"></button><button id="market" data-i18n="herbal.market"></button><button id="day" data-i18n="herbal.endDay"></button></nav><div id="save-note"></div>
+</div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="icon" data-i18n-label="herbal.close">×</button></div><div id="dialog-body"></div><div id="dialog-foot"></div></dialog>
+<script src="../../i18n.js"></script><script src="translations.js"></script><script src="core.js"></script><script src="app.js"></script></body></html>

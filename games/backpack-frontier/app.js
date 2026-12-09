@@ -54,6 +54,8 @@
     return html;
   }
   function render(){
+    const active=document.activeElement;
+    const focusSelector=$('board').contains(active)?active.hasAttribute('data-uid')?`#board [data-uid="${CSS.escape(active.dataset.uid)}"]`:active.hasAttribute('data-x')?`#board [data-x="${active.dataset.x}"][data-y="${active.dataset.y}"]`:null:$('stash').contains(active)&&active.dataset.stash?`#stash [data-stash="${CSS.escape(active.dataset.stash)}"]`:null;
     document.title=t('title')+' · Boopland';I.apply();
     $('round').textContent=t('round',{n:state.round});$('region').textContent=t('stage'+Math.floor((state.round-1)/4));$('coins').textContent=t('coins',{n:state.gold});$('score').textContent=t('score',{n:state.wins});
     $('offers').innerHTML=state.shop.map((o,i)=>o?'<button class="offer '+(o.locked?'locked':'')+'" data-offer="'+i+'" aria-label="'+esc(name(o.type)+' · '+t('buy',{n:E.ITEMS[o.type].price})+(o.locked?' · '+t('locked'):''))+'">'+A.icon(o.type)+'<span class="offer-name">'+esc(name(o.type))+'</span><span class="offer-price">'+E.ITEMS[o.type].price+'</span>'+(o.locked?'<span class="lock-tag">◆</span>':'')+'</button>':'<button class="offer empty-offer" disabled><span>—</span><span class="offer-name">'+esc(t('soldOut'))+'</span></button>').join('');
@@ -65,6 +67,7 @@
     $('selectedIcon').innerHTML=A.icon(item?.type||'map');$('selectedName').textContent=item?name(item.type):t('stage'+Math.floor((state.round-1)/4));$('selectedDesc').textContent=item?itemDescription(item.type):t('selectPrompt');$('selectedDesc').title=$('selectedDesc').textContent;
     $('rotate').disabled=!item||state.phase!=='shop';$('stow').disabled=!item||item.x===null||state.phase!=='shop';$('sell').disabled=!item||state.phase!=='shop';$('sell').textContent=item?t('sell',{n:Math.max(1,Math.floor(E.ITEMS[item.type].price/2))}):t('sell',{n:'—'});
     $('fight').textContent=t(state.phase==='shop'?'fight':state.phase==='report'?'report':'finish');renderNotice();
+    if(focusSelector)document.querySelector(focusSelector)?.focus({preventScroll:true});
   }
   function select(uid){const item=state.items.find(i=>i.uid===uid);if(!item)return;selected=selected===uid?null:uid;rotation=item.rot;notify(selected?'placePrompt':'selectPrompt');render();}
   function place(x,y){if(!selected){const item=E.at(state.items,x,y);if(item)select(item.uid);return;}const item=state.items.find(i=>i.uid===selected);if(item&&E.cells(item).some(c=>c[0]===x&&c[1]===y)&&rotation===item.rot){select(item.uid);return;}const result=E.move(state,selected,x,y,rotation);if(!result.ok){notify(result.error,{},true);return;}selected=null;mutateSave();notify('placed');render();}
@@ -127,7 +130,17 @@
   $('offers').addEventListener('click',e=>{const b=e.target.closest('[data-offer]');if(b){const index=Number(b.dataset.offer);showItem(state.shop[index].type,{offer:index});}});
   $('stash').addEventListener('click',e=>{const b=e.target.closest('[data-stash]');if(b)select(Number(b.dataset.stash));});
   $('board').addEventListener('click',e=>{const svg=$('board'),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()),x=Math.floor((pt.x-12)/48),y=Math.floor((pt.y-12)/48);if(x>=0&&x<6&&y>=0&&y<5)place(x,y);});
-  $('board').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const c=e.target.closest('[data-x]'),i=e.target.closest('[data-uid]');if(c)place(Number(c.dataset.x),Number(c.dataset.y));else if(i)select(Number(i.dataset.uid));}});
+  $('board').addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||$('modal').open)return;
+    const c=e.target.closest('[data-x]'),i=e.target.closest('[data-uid]');
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();if(e.repeat)return;if(c)place(Number(c.dataset.x),Number(c.dataset.y));else if(i)select(Number(i.dataset.uid));return;}
+    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(!delta)return;e.preventDefault();
+    const item=i&&state.items.find(item=>item.uid===Number(i.dataset.uid));
+    const x=Math.max(0,Math.min(E.W-1,(c?Number(c.dataset.x):item?.x??0)+delta[0]));
+    const y=Math.max(0,Math.min(E.H-1,(c?Number(c.dataset.y):item?.y??0)+delta[1]));
+    $('board').querySelector(`[data-x="${x}"][data-y="${y}"]`)?.focus({preventScroll:true});
+  });
   $('rotate').onclick=()=>{if(!selected)return;rotation=(rotation+1)%4;const item=state.items.find(i=>i.uid===selected);if(item.x!==null&&E.canPlace(state.items,item.type,item.x,item.y,rotation,item.uid)){E.move(state,selected,item.x,item.y,rotation);mutateSave();}else if(item.x===null){E.move(state,selected,null,null,rotation);mutateSave();}notify('placePrompt');render();};
   $('stow').onclick=()=>{if(!selected)return;const r=E.move(state,selected,null,null,rotation);if(!r.ok)return notify(r.error,{},true);mutateSave();notify('placed');render();};
   $('sell').onclick=()=>{if(!selected)return;const r=E.sell(state,selected);if(!r.ok)return notify(r.error,{},true);selected=null;mutateSave();notify('sold',{n:r.price});render();};

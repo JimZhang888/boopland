@@ -81,5 +81,18 @@ window.PostRoutes = (() => {
     }
     return {ok:stamps.length === level.steps, reason:stamps.length < level.steps ? 'incomplete' : '', index:stamps.length,trail};
   }
-  return {levels:letters.map(prepare),grid,dirs,inspect};
+  function hint(level, stamps) {
+    let prefix=stamps.slice();
+    const result=inspect(level,prefix);
+    if(!result.ok && result.reason!=='incomplete')prefix=prefix.slice(0,result.index);
+    if(prefix.length>=level.steps)return null;
+    const valid=inspect(level,prefix), at=valid.trail.at(-1);
+    for(const edge of level.around[at]){
+      if(edge.closed)continue;
+      const trial=inspect(level,[...prefix,edge.dir]);
+      if(trial.ok || trial.reason==='incomplete')return {index:prefix.length,token:edge.dir};
+    }
+    return null;
+  }
+  return {levels:letters.map(prepare),grid,dirs,inspect,hint};
 })();

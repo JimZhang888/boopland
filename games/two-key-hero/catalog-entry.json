@@ -1,0 +1,17 @@
+{
+  "title": "双键小侠",
+  "description": "看准间距，左右出招。和纸偶小侠走过三章街巷，破架、追身、打回纸风轮，点亮二十四段灯火。",
+  "path": "./games/two-key-hero/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "cover": "./games/two-key-hero/cover.svg",
+  "locales": {
+    "en": { "title": "Two Key Hero", "description": "Two moves, a paper hero and a lantern-lit lane. Read the range, break guards and return paper wheels across three chapters and 24 stages." },
+    "ja": { "title": "ふたつボタンの小侠", "description": "間合いを読んで左右に一撃。紙の小侠と三章二十四の路地へ。防御を崩し、飛び越えを追い、紙風車を打ち返そう。" },
+    "ko": { "title": "두 버튼 꼬마 협객", "description": "거리를 읽고 좌우로 공격해요. 종이 협객과 세 장, 스물네 골목에서 방어를 깨고 방향을 바꾸며 종이 바람개비를 쳐내세요." },
+    "fr": { "title": "Le héros à deux touches", "description": "Deux gestes pour éclairer la ruelle. Brisez les gardes, suivez les voltiges et renvoyez les roues de papier en trois chapitres et 24 étapes." },
+    "de": { "title": "Der Zwei-Tasten-Held", "description": "Zwei Bewegungen und ein Papierheld. Lies die Reichweite, durchbrich Deckungen und schlage Papierräder zurück: drei Kapitel, 24 Etappen." },
+    "es": { "title": "Héroe de dos teclas", "description": "Dos movimientos para iluminar la calle. Lee la distancia, rompe guardias y devuelve ruedas de papel en tres capítulos y 24 tramos." },
+    "pt-BR": { "title": "Herói de duas teclas", "description": "Dois movimentos para iluminar a rua. Leia a distância, quebre guardas e devolva rodas de papel em três capítulos e 24 etapas." }
+  }
+}

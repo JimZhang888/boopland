@@ -1,0 +1,1049 @@
+{
+  "games": 30,
+  "syntax": [
+    {
+      "file": "games\\slalom-sketch\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\slalom-sketch\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\slalom-sketch\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\slalom-sketch\\scene.js",
+      "pass": true
+    },
+    {
+      "file": "games\\slalom-sketch\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\elevator-dispatch\\dispatch.js",
+      "pass": true
+    },
+    {
+      "file": "games\\elevator-dispatch\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\elevator-dispatch\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\elevator-dispatch\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\attic-auction\\auction.js",
+      "pass": true
+    },
+    {
+      "file": "games\\attic-auction\\auction.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\attic-auction\\room.js",
+      "pass": true
+    },
+    {
+      "file": "games\\attic-auction\\text.js",
+      "pass": true
+    },
+    {
+      "file": "games\\nantong-changpai\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\nantong-changpai\\art.test.js",
+      "pass": true
+    },
+    {
+      "file": "games\\nantong-changpai\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\nantong-changpai\\engine.test.js",
+      "pass": true
+    },
+    {
+      "file": "games\\nantong-changpai\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\nantong-changpai\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-flight\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-flight\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-flight\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-flight\\notes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-flight\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\mirror-lighthouse\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\mirror-lighthouse\\optics.js",
+      "pass": true
+    },
+    {
+      "file": "games\\mirror-lighthouse\\optics.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\mirror-lighthouse\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\mirror-lighthouse\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\hillside-inn\\desk.js",
+      "pass": true
+    },
+    {
+      "file": "games\\hillside-inn\\inn.js",
+      "pass": true
+    },
+    {
+      "file": "games\\hillside-inn\\inn.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\hillside-inn\\locales.js",
+      "pass": true
+    },
+    {
+      "file": "games\\hillside-inn\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\old-driver\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\old-driver\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\old-driver\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\old-driver\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\clockmakers-bench\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\clockmakers-bench\\bench.js",
+      "pass": true
+    },
+    {
+      "file": "games\\clockmakers-bench\\mechanism.js",
+      "pass": true
+    },
+    {
+      "file": "games\\clockmakers-bench\\mechanism.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\clockmakers-bench\\messages.js",
+      "pass": true
+    },
+    {
+      "file": "games\\clockmakers-bench\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\office-slacker\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\office-slacker\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\office-slacker\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\office-slacker\\notes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\office-slacker\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-stack\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-stack\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-stack\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-stack\\runtime.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-stack\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\reverse-command\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\reverse-command\\engine.test.js",
+      "pass": true
+    },
+    {
+      "file": "games\\reverse-command\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\reverse-command\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\kite-on-the-wind\\flight.js",
+      "pass": true
+    },
+    {
+      "file": "games\\kite-on-the-wind\\flight.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\kite-on-the-wind\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\kite-on-the-wind\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\kite-on-the-wind\\sky.js",
+      "pass": true
+    },
+    {
+      "file": "games\\kite-on-the-wind\\strings.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodland-shutter\\field.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodland-shutter\\field.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\woodland-shutter\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodland-shutter\\illustration.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodland-shutter\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\shadow-theatre\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\shadow-theatre\\puppets.js",
+      "pass": true
+    },
+    {
+      "file": "games\\shadow-theatre\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\shadow-theatre\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\fold-cat\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\fold-cat\\map.js",
+      "pass": true
+    },
+    {
+      "file": "games\\fold-cat\\puzzle.js",
+      "pass": true
+    },
+    {
+      "file": "games\\fold-cat\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\fold-cat\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\school-goalkeeper\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\school-goalkeeper\\messages.js",
+      "pass": true
+    },
+    {
+      "file": "games\\school-goalkeeper\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\last-ferry\\ferry.js",
+      "pass": true
+    },
+    {
+      "file": "games\\last-ferry\\puzzles.js",
+      "pass": true
+    },
+    {
+      "file": "games\\last-ferry\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\last-ferry\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\post-office-99\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\post-office-99\\desk.js",
+      "pass": true
+    },
+    {
+      "file": "games\\post-office-99\\map.js",
+      "pass": true
+    },
+    {
+      "file": "games\\post-office-99\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\post-office-99\\routes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\post-office-99\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tangram-landscapes\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tangram-landscapes\\geometry.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tangram-landscapes\\geometry.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\tangram-landscapes\\landscapes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tangram-landscapes\\messages.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tangram-landscapes\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\parcel-sorter\\app.js",
+      "pass": true
+    },
+    {
+      "file": "games\\parcel-sorter\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\parcel-sorter\\notes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\parcel-sorter\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\parcel-sorter\\verify.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\pencil-fences\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\pencil-fences\\locales.js",
+      "pass": true
+    },
+    {
+      "file": "games\\pencil-fences\\maps.js",
+      "pass": true
+    },
+    {
+      "file": "games\\pencil-fences\\puzzle.js",
+      "pass": true
+    },
+    {
+      "file": "games\\pencil-fences\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\pencil-fences\\verify.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-juggler\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-juggler\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-juggler\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-juggler\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\paper-juggler\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\peg-solitaire\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\peg-solitaire\\puzzles.js",
+      "pass": true
+    },
+    {
+      "file": "games\\peg-solitaire\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\peg-solitaire\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\one-cast\\engine.js",
+      "pass": true
+    },
+    {
+      "file": "games\\one-cast\\engine.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\one-cast\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\one-cast\\notes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\one-cast\\scene.js",
+      "pass": true
+    },
+    {
+      "file": "games\\one-cast\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\memory-album\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\memory-album\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\memory-album\\notes.js",
+      "pass": true
+    },
+    {
+      "file": "games\\memory-album\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\memory-album\\translations.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tightrope-walk\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tightrope-walk\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tightrope-walk\\languages.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tightrope-walk\\quality.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tightrope-walk\\walk.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tidepool-journal\\atlas.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tidepool-journal\\drawings.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tidepool-journal\\journal.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tidepool-journal\\shore.js",
+      "pass": true
+    },
+    {
+      "file": "games\\tidepool-journal\\shore.test.cjs",
+      "pass": true
+    },
+    {
+      "file": "games\\tidepool-journal\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\gusu-hidden-objects\\drawing.js",
+      "pass": true
+    },
+    {
+      "file": "games\\gusu-hidden-objects\\game.js",
+      "pass": true
+    },
+    {
+      "file": "games\\gusu-hidden-objects\\words.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodblock-print\\art.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodblock-print\\studio.js",
+      "pass": true
+    },
+    {
+      "file": "games\\woodblock-print\\words.js",
+      "pass": true
+    }
+  ],
+  "diff": {
+    "pass": true,
+    "output": ""
+  },
+  "browser": [
+    {
+      "slug": "slalom-sketch",
+      "pass": true
+    },
+    {
+      "slug": "elevator-dispatch",
+      "pass": true
+    },
+    {
+      "slug": "attic-auction",
+      "pass": true
+    },
+    {
+      "slug": "nantong-changpai",
+      "pass": true
+    },
+    {
+      "slug": "paper-flight",
+      "pass": true
+    },
+    {
+      "slug": "mirror-lighthouse",
+      "pass": true
+    },
+    {
+      "slug": "hillside-inn",
+      "pass": true
+    },
+    {
+      "slug": "old-driver",
+      "pass": true
+    },
+    {
+      "slug": "clockmakers-bench",
+      "pass": true
+    },
+    {
+      "slug": "office-slacker",
+      "pass": true
+    },
+    {
+      "slug": "paper-stack",
+      "pass": true
+    },
+    {
+      "slug": "reverse-command",
+      "pass": true
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "pass": true
+    },
+    {
+      "slug": "woodland-shutter",
+      "pass": true
+    },
+    {
+      "slug": "shadow-theatre",
+      "pass": true
+    },
+    {
+      "slug": "fold-cat",
+      "pass": true
+    },
+    {
+      "slug": "school-goalkeeper",
+      "pass": true
+    },
+    {
+      "slug": "last-ferry",
+      "pass": true
+    },
+    {
+      "slug": "post-office-99",
+      "pass": true
+    },
+    {
+      "slug": "tangram-landscapes",
+      "pass": true
+    },
+    {
+      "slug": "parcel-sorter",
+      "pass": true
+    },
+    {
+      "slug": "pencil-fences",
+      "pass": true
+    },
+    {
+      "slug": "paper-juggler",
+      "pass": true
+    },
+    {
+      "slug": "peg-solitaire",
+      "pass": true
+    },
+    {
+      "slug": "one-cast",
+      "pass": true
+    },
+    {
+      "slug": "memory-album",
+      "pass": true
+    },
+    {
+      "slug": "tightrope-walk",
+      "pass": true
+    },
+    {
+      "slug": "tidepool-journal",
+      "pass": true
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "pass": true
+    },
+    {
+      "slug": "woodblock-print",
+      "pass": true
+    }
+  ],
+  "features": [
+    {
+      "slug": "mirror-lighthouse",
+      "pass": true
+    },
+    {
+      "slug": "fold-cat",
+      "pass": true
+    },
+    {
+      "slug": "peg-solitaire",
+      "pass": true
+    },
+    {
+      "slug": "last-ferry",
+      "pass": true
+    },
+    {
+      "slug": "post-office-99",
+      "pass": true
+    },
+    {
+      "slug": "clockmakers-bench",
+      "pass": true
+    },
+    {
+      "slug": "pencil-fences",
+      "pass": true
+    },
+    {
+      "slug": "memory-album",
+      "pass": true
+    },
+    {
+      "slug": "tangram-landscapes",
+      "pass": true
+    },
+    {
+      "slug": "shadow-theatre",
+      "pass": true
+    },
+    {
+      "slug": "hillside-inn",
+      "pass": true
+    },
+    {
+      "slug": "elevator-dispatch",
+      "pass": true
+    },
+    {
+      "slug": "school-goalkeeper",
+      "pass": true
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "pass": true
+    },
+    {
+      "slug": "woodblock-print",
+      "pass": true
+    },
+    {
+      "slug": "old-driver",
+      "pass": true
+    },
+    {
+      "slug": "paper-flight",
+      "pass": true
+    },
+    {
+      "slug": "one-cast",
+      "pass": true
+    },
+    {
+      "slug": "slalom-sketch",
+      "pass": true
+    },
+    {
+      "slug": "nantong-changpai",
+      "pass": true
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "pass": true
+    },
+    {
+      "slug": "woodland-shutter",
+      "pass": true
+    },
+    {
+      "slug": "tightrope-walk",
+      "pass": true
+    },
+    {
+      "slug": "tidepool-journal",
+      "pass": true
+    }
+  ],
+  "compat": [
+    {
+      "slug": "slalom-sketch",
+      "pass": true
+    },
+    {
+      "slug": "elevator-dispatch",
+      "pass": true
+    },
+    {
+      "slug": "attic-auction",
+      "pass": true
+    },
+    {
+      "slug": "nantong-changpai",
+      "pass": true
+    },
+    {
+      "slug": "paper-flight",
+      "pass": true
+    },
+    {
+      "slug": "mirror-lighthouse",
+      "pass": true
+    },
+    {
+      "slug": "hillside-inn",
+      "pass": true
+    },
+    {
+      "slug": "old-driver",
+      "pass": true
+    },
+    {
+      "slug": "clockmakers-bench",
+      "pass": true
+    },
+    {
+      "slug": "office-slacker",
+      "pass": true
+    },
+    {
+      "slug": "paper-stack",
+      "pass": true
+    },
+    {
+      "slug": "reverse-command",
+      "pass": true
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "pass": true
+    },
+    {
+      "slug": "woodland-shutter",
+      "pass": true
+    },
+    {
+      "slug": "shadow-theatre",
+      "pass": true
+    },
+    {
+      "slug": "fold-cat",
+      "pass": true
+    },
+    {
+      "slug": "school-goalkeeper",
+      "pass": true
+    },
+    {
+      "slug": "last-ferry",
+      "pass": true
+    },
+    {
+      "slug": "post-office-99",
+      "pass": true
+    },
+    {
+      "slug": "tangram-landscapes",
+      "pass": true
+    },
+    {
+      "slug": "parcel-sorter",
+      "pass": true
+    },
+    {
+      "slug": "pencil-fences",
+      "pass": true
+    },
+    {
+      "slug": "paper-juggler",
+      "pass": true
+    },
+    {
+      "slug": "peg-solitaire",
+      "pass": true
+    },
+    {
+      "slug": "one-cast",
+      "pass": true
+    },
+    {
+      "slug": "memory-album",
+      "pass": true
+    },
+    {
+      "slug": "tightrope-walk",
+      "pass": true
+    },
+    {
+      "slug": "tidepool-journal",
+      "pass": true
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "pass": true
+    },
+    {
+      "slug": "woodblock-print",
+      "pass": true
+    }
+  ],
+  "tests": [
+    {
+      "file": "games\\slalom-sketch\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\elevator-dispatch.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\attic-auction\\auction.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\nantong-changpai\\art.test.js",
+      "status": 0
+    },
+    {
+      "file": "games\\nantong-changpai\\engine.test.js",
+      "status": 0
+    },
+    {
+      "file": "games\\paper-flight\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\mirror-lighthouse\\optics.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\hillside-inn\\inn.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\old-driver\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\clockmakers-bench\\mechanism.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\office-slacker\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\paper-stack\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\reverse-command\\engine.test.js",
+      "status": 0
+    },
+    {
+      "file": "games\\kite-on-the-wind\\flight.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\woodland-shutter\\field.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\shadow-theatre.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\fold-cat.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\school-goalkeeper.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\last-ferry.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\post-office-99.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\tangram-landscapes\\geometry.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\paper-juggler\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\peg-solitaire.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\one-cast\\engine.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\memory-album.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\tightrope-walk.test.cjs",
+      "status": 0
+    },
+    {
+      "file": "games\\tidepool-journal\\shore.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\gusu-hidden-objects.test.cjs",
+      "status": 0
+    },
+    {
+      "file": ".artifacts\\expansion-2026-12\\gap-tests\\woodblock-print.test.cjs",
+      "status": 0
+    }
+  ]
+}

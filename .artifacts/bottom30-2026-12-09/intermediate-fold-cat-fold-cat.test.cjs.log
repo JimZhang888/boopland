@@ -1,0 +1,42 @@
+✔ fold page 1: hints yield a legal finish with no folding through the cat (0.6756ms)
+✔ fold page 2: hints yield a legal finish with no folding through the cat (0.5307ms)
+✔ fold page 3: hints yield a legal finish with no folding through the cat (0.1233ms)
+✔ fold page 4: hints yield a legal finish with no folding through the cat (0.1014ms)
+✔ fold page 5: hints yield a legal finish with no folding through the cat (0.1725ms)
+✔ fold page 6: hints yield a legal finish with no folding through the cat (0.4343ms)
+✔ fold page 7: hints yield a legal finish with no folding through the cat (0.6957ms)
+✔ fold page 8: hints yield a legal finish with no folding through the cat (0.3485ms)
+✖ fold page 9: hints yield a legal finish with no folding through the cat (0.7986ms)
+✔ fold page 10: hints yield a legal finish with no folding through the cat (0.3586ms)
+✔ folded strip is skipped only while folded and heading prevents backtracking (0.0766ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.1904
+
+✖ failing tests:
+
+test at .artifacts\expansion-2026-12\gap-tests\fold-cat.test.cjs:3:37
+✖ fold page 9: hints yield a legal finish with no folding through the cat (0.7986ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'object' !== 'number'
+  
+      at TestContext.<anonymous> (D:\boopland\boopland\.artifacts\expansion-2026-12\gap-tests\fold-cat.test.cjs:7:78)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'object',
+    expected: 'number',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

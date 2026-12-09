@@ -1,0 +1,181 @@
+(function(){
+'use strict';
+const E=GlidePost,A=GlidePostArt,L=GlidePostLevels,I=BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('glide.'+key,values),KEY='boopland-glide-post-v1';
+const arrows=['↑','→','↓','←'],directions=['up','right','down','left'],cache=new Map();
+let state,level,records={},seen=false,hintMove=null,busy=false,revision=0,dialogKind='',returnFocus=null,notice='',noticeArgs={},storageMessage='',pointer=null,suppressClick=0;
+function getLevel(id){
+ if(/^c:\d+$/.test(id)){const i=Number(id.slice(2));if(i>=L.length)throw Error('Level');return L[i];}
+ if(!/^[dr]:\d{1,10}$/.test(id))throw Error('ID');
+ const seed=Number(id.slice(2));if(!Number.isSafeInteger(seed)||seed<0||seed>4294967295)throw Error('Seed');
+ if(!cache.has(id))cache.set(id,id[0]==='d'?E.generate(seed,6,2,9,12):E.generate(seed,6,3,11,16));
+ return cache.get(id);
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({version:1,state,records,seen}));}
+ catch{storageMessage='unavailable';$('storage-note').textContent=t(storageMessage);}
+}
+function restore(){
+ state=E.fresh('c:0',L[0]);level=L[0];
+ try{
+  const raw=localStorage.getItem(KEY);if(!raw)return;
+  const d=JSON.parse(raw);if(d.version!==1||typeof d.seen!=='boolean'||!d.state||typeof d.state.id!=='string'||!d.records||typeof d.records!=='object'||Array.isArray(d.records)||Object.keys(d.records).length>250)throw Error('Save');
+  const saved=getLevel(d.state.id);if(!E.validateState(d.state,saved))throw Error('State');
+  for(const [key,r] of Object.entries(d.records)){
+   if(!/^(c:\d{1,2}|[dr]:\d{1,10})$/.test(key)||key[0]==='c'&&Number(key.slice(2))>=L.length||!r||!Number.isInteger(r.stars)||r.stars<1||r.stars>3||!Number.isInteger(r.best)||r.best<1||r.best>100000)throw Error('Record');
+  }
+  state=d.state;level=saved;records=d.records;seen=d.seen;
+ }catch(error){storageMessage=error.name==='SecurityError'?'unavailable':'corrupted';}
+}
+function title(){return state.id[0]==='c'?t('level',{n:Number(state.id.slice(2))+1}):t(state.id[0]==='d'?'daily':'random');}
+function chapter(){return state.id[0]==='c'?Math.floor(Number(state.id.slice(2))/12):state.id[0]==='d'?1:2;}
+function say(key,args={}){notice=key;noticeArgs=args;$('status').textContent=t(key,args);}
+function position(node,p){node.style.transform=`translate(${p%level.n*100}%, ${Math.floor(p/level.n)*100}%)`;}
+function buildBoard(){
+ $('board').style.setProperty('--n',level.n);
+ for(const id of ['map','route'])$(id).setAttribute('viewBox',`0 0 ${level.n*80} ${level.n*80}`);
+ $('map').innerHTML=A.map(level);
+ $('couriers').innerHTML=level.start.map((_,i)=>`<button class="courier" data-courier="${i}">${A.courier(i)}</button>`).join('');
+ $('selectors').innerHTML=level.start.map((_,i)=>`<button data-select="${i}">${A.courier(i)}<span></span></button>`).join('');
+}
+function render(){
+ document.title=t('title')+' · Boopland';$('level-title').textContent=title();$('chapter').textContent=t('chapter'+chapter());
+ $('moves').textContent=state.moves;$('par').textContent=level.par;$('delivered').textContent=state.positions.filter((p,i)=>p===level.goals[i]).length+'/'+state.positions.length;
+ $('collection').textContent=t('progress',{n:Object.keys(records).filter(k=>k[0]==='c').length});
+ $('tip').textContent=t('tip'+chapter());$('mode-label').textContent=state.id[0]==='c'?t('campaign'):state.id[0]==='d'?t('dailyLabel',{date:state.id.slice(2)}):t('randomLabel',{seed:state.id.slice(2)});
+ $('undo').disabled=!state.history.length;$('hint').disabled=busy||E.solved(level,state.positions);
+ $('storage-note').textContent=storageMessage?t(storageMessage):'';
+ for(const button of $('couriers').children){
+  const i=Number(button.dataset.courier),p=state.positions[i];position(button,p);button.classList.toggle('selected',i===state.selected);button.classList.toggle('arrived',p===level.goals[i]);button.setAttribute('aria-pressed',String(i===state.selected));button.setAttribute('aria-label',t('courier',{name:A.marks[i],row:Math.floor(p/level.n)+1,col:p%level.n+1}));
+ }
+ for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':' ·');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
+ const b=E.prepare(level),p=state.positions[state.selected],x=p%level.n*80+40,y=Math.floor(p/level.n)*80+40;let paths='',landings='';
+ for(let d=0;d<4;d++){
+  const end=E.slide(b,state.positions,state.selected,d),disabled=end===p||E.solved(level,state.positions);document.querySelector(`[data-dir="${d}"]`).disabled=disabled;if(disabled)continue;
+  const ex=end%level.n*80+40,ey=Math.floor(end/level.n)*80+40,highlight=hintMove&&hintMove.who===state.selected&&hintMove.dir===d;
+  paths+=`<path d="M${x} ${y}L${ex} ${ey}" fill="none" stroke="${highlight?'#af8140':'#7e9872'}" stroke-opacity=".6" stroke-width="${highlight?3:2}" stroke-dasharray="4 6"/>`;
+  landings+=`<button class="landing${highlight?' hinted':''}" data-land="${d}" style="left:${end%level.n/level.n*100}%;top:${Math.floor(end/level.n)/level.n*100}%;" aria-label="${t('landing',{name:A.marks[state.selected],direction:t(directions[d]),row:Math.floor(end/level.n)+1,col:end%level.n+1})}">${arrows[d]}</button>`;
+ }
+ $('route').innerHTML=paths;$('landings').innerHTML=landings;
+ if(notice)$('status').textContent=t(notice,noticeArgs);
+}
+function select(i){if(i>=state.positions.length)return;state.selected=i;hintMove=null;render();save();}
+function move(dir){
+ if($('dialog').open||E.solved(level,state.positions))return;
+ const next=E.move(level,state.positions,state.selected,dir);if(E.equal(next,state.positions)){say('noMove');return;}
+ state.history.push(state.positions.slice());if(state.history.length>400)state.history.shift();state.positions=next;state.moves++;hintMove=null;revision++;
+ say('moved',{name:A.marks[state.selected],arrow:arrows[dir],n:state.moves});
+ if(E.solved(level,state.positions)){
+  const stars=E.stars(state.moves,state.hints,level.par),old=records[state.id];records[state.id]={stars:Math.max(stars,old?.stars||0),best:Math.min(state.moves,old?.best||Infinity)};
+  const extra=Object.keys(records).filter(k=>k[0]!=='c');while(extra.length>90)delete records[extra.shift()];
+  const r=revision;setTimeout(()=>{if(r===revision&&E.solved(level,state.positions))openDialog('win');},240);
+ }
+ render();save();
+}
+function undo(){if($('dialog').open||!state.history.length)return;state.positions=state.history.pop();state.moves--;hintMove=null;revision++;say('ready');render();save();}
+function hint(){
+ if(busy||$('dialog').open||E.solved(level,state.positions))return;
+ busy=true;say('thinking');render();const r=revision;
+ setTimeout(()=>{
+  if(r!==revision){busy=false;render();return;}
+  const route=E.search(level,state.positions).route;busy=false;
+  if(!route?.length){say('hintDead');render();return;}
+  state.hints++;hintMove=route[0];state.selected=hintMove.who;
+  say('hintStep',{name:A.marks[hintMove.who],direction:t(directions[hintMove.dir])});render();save();
+ },30);
+}
+function load(id){
+ closeDialog();level=getLevel(id);state=E.fresh(id,level);revision++;hintMove=null;busy=false;
+ say(id==='c:0'?'readyFirst':'ready');buildBoard();render();save();
+}
+function today(){const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;}
+function randomId(){const b=new Uint32Array(1);if(window.crypto?.getRandomValues)crypto.getRandomValues(b);else b[0]=(Date.now()^Math.floor(Math.random()*4294967296))>>>0;return 'r:'+b[0];}
+function closeDialog(){if($('dialog').open)$('dialog').close();dialogKind='';if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});}
+function openDialog(kind){
+ if(!$('dialog').open){returnFocus=document.activeElement;dialogKind=kind;$('dialog').showModal();}else dialogKind=kind;
+ fillDialog();$('close').focus({preventScroll:true});
+}
+function action(id,key,primary=false){return `<button id="${id}"${primary?' class="primary"':''}>${t(key)}</button>`;}
+function fillDialog(){
+ let html='';
+ if(dialogKind==='help'){
+  $('dialog-title').textContent=t('helpTitle');html=`<img class="welcome-art" src="./cover.svg" alt=""><p class="dialog-copy">${t('helpText')}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('begin','start',true)}</div>`;
+ }else if(dialogKind==='journey'){
+  $('dialog-title').textContent=t('journey');html=`<p class="tiny">${t('switchNote')}</p><div class="mode-buttons">${action('daily','daily')}${action('random','random')}</div>`;
+  for(let ch=0;ch<4;ch++){html+=`<h3 class="chapter-heading">${t('chapter'+ch)}</h3><div class="level-grid">`;for(let i=ch*12;i<ch*12+12;i++)html+=`<button data-level="${i}" class="${state.id==='c:'+i?'current':''}" aria-label="${t('level',{n:i+1})}${records['c:'+i]?' · '+records['c:'+i].stars+' ★':''}">${String(i+1).padStart(2,'0')}<small>${records['c:'+i]?'★'.repeat(records['c:'+i].stars)+'☆'.repeat(3-records['c:'+i].stars):'· · ·'}</small></button>`;html+='</div>';}
+ }else if(dialogKind==='restart'){
+  $('dialog-title').textContent=t('restart');html=`<p class="dialog-copy">${t('restartText')}</p><div class="dialog-actions">${action('cancel','cancel')}${action('confirm','confirm',true)}</div>`;
+ }else if(dialogKind==='win'){
+  const stars=E.stars(state.moves,state.hints,level.par),all=Object.keys(records).filter(k=>k[0]==='c').length===48;
+  $('dialog-title').textContent=t(all&&state.id[0]==='c'?'allDone':'win');
+  html=`<div class="result-stamp" aria-label="${stars} / 3">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="result-copy">${stars===3?t('winPerfect'):title()}<br><strong>${state.moves}</strong> / ${level.par}<br>${t('winText',{moves:state.moves,par:level.par,hints:state.hints})}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('retry','retry')}${action('next',state.id[0]==='c'&&state.id!=='c:47'?'next':state.id[0]==='r'?'newPuzzle':'daily',true)}</div><p class="tiny">${records[state.id]?t('best',{n:records[state.id].best}):''}</p><button id="view-board">${t('viewBoard')}</button>`;
+ }
+ $('dialog-body').innerHTML=html;I.apply($('dialog'));
+}
+$('dialog-body').addEventListener('click',event=>{
+ const b=event.target.closest('button');if(!b)return;
+ if(b.dataset.level!==undefined){const id='c:'+Number(b.dataset.level);if(id===state.id)closeDialog();else load(id);return;}
+ switch(b.id){
+ case 'begin':seen=true;save();closeDialog();break;
+ case 'cancel':case 'view-board':closeDialog();break;
+ case 'confirm':case 'retry':load(state.id);break;
+ case 'daily':load('d:'+today());break;
+ case 'random':load(randomId());break;
+ case 'next':load(state.id[0]==='c'&&state.id!=='c:47'?'c:'+(Number(state.id.slice(2))+1):state.id[0]==='r'?randomId():'d:'+today());break;
+ }
+});
+$('close').onclick=()=>{if(dialogKind==='help'){seen=true;save();}closeDialog();};
+$('dialog').addEventListener('cancel',()=>{if(dialogKind==='help'){seen=true;save();}dialogKind='';});
+$('help').onclick=()=>openDialog('help');$('journey').onclick=()=>openDialog('journey');$('restart').onclick=()=>openDialog('restart');$('undo').onclick=undo;$('hint').onclick=hint;
+document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>move(Number(b.dataset.dir)));
+$('selectors').onclick=event=>{const b=event.target.closest('[data-select]');if(b)select(Number(b.dataset.select));};
+$('board').addEventListener('click',event=>{
+ if(performance.now()<suppressClick)return;
+ const c=event.target.closest('[data-courier]'),l=event.target.closest('[data-land]');if(c)select(Number(c.dataset.courier));else if(l)move(Number(l.dataset.land));
+});
+$('board').addEventListener('pointerdown',event=>{
+ if(event.button!==0||$('dialog').open)return;
+ const c=event.target.closest('[data-courier]');if(c)select(Number(c.dataset.courier));
+ pointer={x:event.clientX,y:event.clientY,id:event.pointerId};
+});
+window.addEventListener('pointerup',event=>{
+ if(!pointer||pointer.id!==event.pointerId)return;const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;pointer=null;
+ if(Math.max(Math.abs(dx),Math.abs(dy))<22)return;
+ suppressClick=performance.now()+400;move(Math.abs(dx)>Math.abs(dy)?dx>0?1:3:dy>0?2:0);
+});
+window.addEventListener('pointercancel',()=>{pointer=null;});
+document.addEventListener('keydown',event=>{
+ if($('dialog').open||event.altKey||event.ctrlKey||event.metaKey||/INPUT|SELECT|TEXTAREA/.test(event.target.tagName))return;
+ const key=event.key.toLowerCase(),dir=['arrowup','arrowright','arrowdown','arrowleft'].indexOf(key),wasd={w:0,d:1,s:2,a:3};
+ if(dir>=0||wasd[key]!==undefined){event.preventDefault();move(dir>=0?dir:wasd[key]);}
+ else if(['1','2','3'].includes(key)){event.preventDefault();select(Number(key)-1);}
+ else if(key==='z'){event.preventDefault();undo();}else if(key==='h'){event.preventDefault();hint();}
+});
+// Activate taps on release. Some mobile browsers suppress the compatibility
+// click immediately after a board swipe. Ignore that later click if it arrives,
+// while leaving mouse/keyboard activation and scrolling the level menu intact.
+let controlTouch=null,lastTouchButton=null,lastTouchTime=0;
+document.addEventListener('touchstart',event=>{
+ const button=event.target.closest('button');
+ controlTouch=button&&!button.closest('#board')&&!button.disabled&&event.touches.length===1?{button,x:event.touches[0].clientX,y:event.touches[0].clientY}:null;
+},{passive:true});
+document.addEventListener('touchmove',event=>{
+ if(controlTouch&&(!event.touches[0]||Math.abs(event.touches[0].clientX-controlTouch.x)>10||Math.abs(event.touches[0].clientY-controlTouch.y)>10))controlTouch=null;
+},{passive:true});
+document.addEventListener('touchcancel',()=>{controlTouch=null;},{passive:true});
+document.addEventListener('touchend',event=>{
+ const tap=controlTouch;controlTouch=null;
+ if(!tap||tap.button.disabled||!tap.button.isConnected)return;
+ event.preventDefault();lastTouchButton=tap.button;lastTouchTime=performance.now();tap.button.click();
+},{passive:false});
+document.addEventListener('click',event=>{
+ if(lastTouchButton&&event.isTrusted&&event.detail>0&&performance.now()-lastTouchTime<650&&event.target.closest('button')===lastTouchButton){event.preventDefault();event.stopImmediatePropagation();}
+},true);
+window.addEventListener('boopland:languagechange',()=>{
+ if(notice==='hintStep'&&hintMove)noticeArgs.direction=t(directions[hintMove.dir]);render();if($('dialog').open)fillDialog();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pointer=null;save();}});
+window.addEventListener('pagehide',save);
+const resize=()=>{const r=$('board').parentElement.getBoundingClientRect(),styles=getComputedStyle($('board').parentElement),w=r.width-parseFloat(styles.paddingLeft)-parseFloat(styles.paddingRight),h=r.height-parseFloat(styles.paddingTop)-parseFloat(styles.paddingBottom),size=Math.max(100,Math.floor(Math.min(w,h,610)));$('board').style.width=size+'px';$('board').style.height=size+'px';};
+new ResizeObserver(resize).observe($('board').parentElement);
+restore();buildBoard();say(state.id==='c:0'&&state.moves===0?'readyFirst':'ready');render();resize();save();if(!seen)openDialog('help');
+})();

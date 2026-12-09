@@ -1,0 +1,177 @@
+{
+  "method": "Final-build browser screenshots and legal key inputs. Virtual clock. Victory panels use a legal-input replay fixture immediately before the last hit; not counted as a normal campaign run.",
+  "layouts": [
+    {
+      "lang": "zh-CN",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "zh-CN",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "zh-CN",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "zh-CN",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "en",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "en",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "en",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "en",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "ja",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "ja",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "ja",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "ja",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "ko",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "ko",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "ko",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "ko",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "fr",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "fr",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "fr",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "fr",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "de",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "de",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "de",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "de",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "es",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "es",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "es",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "es",
+      "w": 1280,
+      "h": 720
+    },
+    {
+      "lang": "pt-BR",
+      "w": 320,
+      "h": 568
+    },
+    {
+      "lang": "pt-BR",
+      "w": 568,
+      "h": 320
+    },
+    {
+      "lang": "pt-BR",
+      "w": 768,
+      "h": 1024
+    },
+    {
+      "lang": "pt-BR",
+      "w": 1280,
+      "h": 720
+    }
+  ],
+  "errors": [],
+  "reverseOrderPair": {
+    "time": 3.312,
+    "hits": 2,
+    "misses": 0,
+    "score": 160
+  },
+  "pairRun": {
+    "hits": 32,
+    "misses": 0,
+    "score": 4585
+  }
+}

@@ -1,0 +1,9 @@
+[
+  "All decoration tools create their own object type",
+  "Tall wall is selectable on its visible upper face",
+  "Clicking outside the meadow creates nothing",
+  "Blur event rolls back an unfinished mouse drag (event simulation; headless tabs remain focused)",
+  "40-character unbroken sketch name fits the mobile gallery",
+  "Export fits tall edge buildings and trees inside the postcard",
+  "No JavaScript errors in edge scenarios"
+]

@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "keysPerLanguage": 83,
+  "localResources": [
+    "style.css",
+    "cover.svg",
+    "../../analytics.js",
+    "../../games.html",
+    "../../i18n.js",
+    "locales.js",
+    "engine.js",
+    "game.js"
+  ],
+  "plainScripts": true,
+  "networkRequestsInGameCode": false,
+  "catalogLocales": [
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "compositeScore": "omitted",
+  "scope": "games/deep-lamp-keeper/ only"
+}

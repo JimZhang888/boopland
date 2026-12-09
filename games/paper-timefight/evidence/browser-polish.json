@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "All 18 earned input logs complete under final engine",
+    "Zero-shot deflection route wins room 1 with actual inputs",
+    "30 immediate replay start/stop cycles, no negative-index race",
+    "Room 5 bank shot uses a blue ruler to hit the sheltered fan",
+    "Room 5 bank-shot route completes"
+  ],
+  "method": "Supplementary browser input after the final collision-boundary patch. Chapter selection uses the earned campaign checkpoint.",
+  "errors": [],
+  "completed": true
+}

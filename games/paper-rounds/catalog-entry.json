@@ -1,0 +1,38 @@
+{
+  "title": "纸弹对决",
+  "description": "与三位纸偶进行有限信息概率对决，用窥看、换序和跳过闯过九场巡游或挑战无尽连胜。",
+  "path": "./games/paper-rounds/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/paper-rounds/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Paper Rounds",
+      "description": "A little burst of paper, one fewer badge. Count what remains and find your moment in a hidden order."
+    },
+    "ja": {
+      "title": "紙ふぶき対決",
+      "description": "紙ふぶきが弾けると、バッジがひとつ。残りを数えて、見えない順番から好機を探そう。"
+    },
+    "ko": {
+      "title": "종이꽃 대결",
+      "description": "종이꽃이 피면 배지가 하나 줄어요. 남은 수를 세고 숨겨진 순서 속에서 기회를 찾으세요."
+    },
+    "fr": {
+      "title": "Duel de confettis",
+      "description": "Un petit nuage de papier, un badge en moins. Comptez ce qui reste et trouvez le bon moment dans un ordre caché."
+    },
+    "de": {
+      "title": "Papierduell",
+      "description": "Ein kleiner Papierwirbel, ein Abzeichen weniger. Zähle den Rest und finde deinen Moment in der verborgenen Reihenfolge."
+    },
+    "es": {
+      "title": "Duelo de papel",
+      "description": "Un pequeño estallido de papel, una insignia menos. Cuenta lo que queda y encuentra tu momento en un orden oculto."
+    },
+    "pt-BR": {
+      "title": "Duelo de papel",
+      "description": "Um pequeno estouro de papel, um broche a menos. Conte o que resta e encontre sua hora em uma ordem escondida."
+    }
+  }
+}

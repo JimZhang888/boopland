@@ -1,0 +1,44 @@
+✔ automatic fire destroys an enemy once and awards its score (1.763ms)
+✔ pause freezes movement, enemies, firing, and consumables (0.3932ms)
+✔ diagonal movement is normalized and pointer movement is bounded (1.5237ms)
+✔ invulnerability prevents overlapping hits from costing multiple lives (0.1533ms)
+✔ shield absorbs a hit, then zero lives ends the game (0.1063ms)
+✔ eraser removes visible enemies and bullets, with two charges per flight (0.1001ms)
+✔ pickups grant triple fire, shield and capped repairs (0.1681ms)
+✖ six kills drop a collectible and a dead enemy cannot score again (0.6035ms)
+✔ a repair in the same step as a fatal hit cannot revive a finished flight (0.135ms)
+✔ difficulty advances on active time and introduces heavier aircraft (9.4941ms)
+✔ resize preserves progress and scales all active positions (0.34ms)
+✔ hostile projectiles hit the player and offscreen entities are discarded (0.1501ms)
+✔ all eight translations have every key and preserve placeholders (2.1536ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 12
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74.0572
+
+✖ failing tests:
+
+test at games\paper-flight\engine.test.cjs:57:1
+✖ six kills drop a collectible and a dead enemy cannot score again (0.6035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  80 !== 60
+  
+      at TestContext.<anonymous> (D:\boopland\boopland\games\paper-flight\engine.test.cjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1201:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:831:18)
+      at Test.postRun (node:internal/test_runner/test:1330:19)
+      at Test.run (node:internal/test_runner/test:1258:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 80,
+    expected: 60,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

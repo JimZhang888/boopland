@@ -1,0 +1,17 @@
+{
+  "title": "小镇监工",
+  "description": "移动视线框调度农田、工坊与防线，在三段守镇日记和随机挑战中守住小镇。",
+  "path": "./games/town-overseer/index.html",
+  "category": "策略",
+  "color": "#dce5d8",
+  "cover": "./games/town-overseer/cover.svg",
+  "locales": {
+    "en": { "title": "Town Overseer", "description": "Move your gaze between farms, workshops and defences. Protect a little town through three journals and a random challenge." },
+    "ja": { "title": "小さな町の見守り役", "description": "視線を畑、工房、防衛へ配り、3つの見守り日記とランダムな試練で町を守ろう。" },
+    "ko": { "title": "작은 마을 감독관", "description": "농장과 공방, 방어 시설에 시선을 나누며 세 가지 일지와 무작위 도전에서 마을을 지켜 보세요." },
+    "fr": { "title": "Le veilleur du village", "description": "Partagez votre regard entre fermes, ateliers et défenses. Protégez le village dans trois carnets et un défi aléatoire." },
+    "de": { "title": "Die kleine Stadtwache", "description": "Verteile deinen Blick auf Felder, Werkstätten und Verteidigung. Schütze die Stadt in drei Tagebüchern und einer Zufallsherausforderung." },
+    "es": { "title": "Vigía del pueblo", "description": "Reparte tu mirada entre granjas, talleres y defensas. Protege el pueblo en tres diarios y un desafío aleatorio." },
+    "pt-BR": { "title": "Vigia da vila", "description": "Divida o olhar entre fazendas, oficinas e defesas. Proteja a vila em três diários e um desafio aleatório." }
+  }
+}

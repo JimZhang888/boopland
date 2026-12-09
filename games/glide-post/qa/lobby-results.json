@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "154 unique valid entries and covers; previous 153 objects unchanged; 152 score rows match descending order and pages",
+    "All 13 lobby pages: stable ties, correct paging, no omissions or duplicates, two unrated games last",
+    "Eight-language order, puzzle category position 3, Chinese search, stable No.154, font glyphs, desktop/mobile cover and actual file round trip",
+    "HTTP subdirectory lobby uses the same final ranking"
+  ],
+  "font": [
+    {
+      "familyName": "Huiwen-mincho",
+      "postScriptName": "Huiwen-mincho",
+      "isCustomFont": true,
+      "glyphCount": 4
+    }
+  ],
+  "errors": [],
+  "gameCount": 154,
+  "newGame": {
+    "score": 91.3,
+    "rank": 10,
+    "puzzleRank": 3
+  }
+}

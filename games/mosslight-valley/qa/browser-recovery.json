@@ -1,0 +1,10 @@
+{
+  "journeys": [],
+  "layouts": [],
+  "checks": [
+    "file URL play; corrupt-primary backup recovery; invalid import preservation; export roundtrip",
+    "storage denied: game remains playable, export available"
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108"
+}

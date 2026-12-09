@@ -1,0 +1,94 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-09T16:17:29.929Z",
+  "rules": "v2.2",
+  "scores": {
+    "D1": 8.5,
+    "D2": 8.5,
+    "D3": 8.5,
+    "D4": 8,
+    "D5": 9,
+    "D6": 8,
+    "D7": 8.5,
+    "D9": 8.5,
+    "D10": 8
+  },
+  "weightTotal": 96,
+  "baseScore": 84.2,
+  "traditionalPenalty": 0,
+  "status": "formal-editorial-with-declared-browser-boundaries",
+  "files": [
+    {
+      "file": "browser.verify.cjs",
+      "sha256": "abfe94c81d5124dddb8af1f775475e866ae5447d6cd7fc95c32923c440aa7d97"
+    },
+    {
+      "file": "campaign.verify.cjs",
+      "sha256": "a647211c3b82192eabb4739b065a356d61a553469d170f2c91ff9bdc25c54700"
+    },
+    {
+      "file": "catalog-entry.json",
+      "sha256": "5cf2d082ad853a1463ba071c476d93b9a9bb9012d26ebbcea44b8893790620ee"
+    },
+    {
+      "file": "cover.svg",
+      "sha256": "b087615da5f14a1508821db9ffe0b81fedceacb0c2cee8c4c29982defcac426a"
+    },
+    {
+      "file": "delivery-audit.cjs",
+      "sha256": "78c6f0b5a17a781e62d46accb3e43c661db4e616bd84bd70c292d3122f5e3679"
+    },
+    {
+      "file": "edgecases.verify.cjs",
+      "sha256": "8591ecf3dee60a36c9535d00713b8d113333f36cbd2c86ac93ecaba099c07769"
+    },
+    {
+      "file": "engine.js",
+      "sha256": "6593ad01692e823cd2c31a9e1fa62a07ec2765b1e96644ac1088feddfc255419"
+    },
+    {
+      "file": "engine.test.cjs",
+      "sha256": "4f57b098660ee2eb5bdd29e753479fd6845a989310c2311d3b25f955a222cec1"
+    },
+    {
+      "file": "game.js",
+      "sha256": "90e21e316d499c1b5d741a59b62b766d4078099c95940584e70a2c39e3f3aafb"
+    },
+    {
+      "file": "http-storage.verify.cjs",
+      "sha256": "1117d224568648aee7a105a6549f37e822e57d12b1e55fc128ae1f8fd149f71a"
+    },
+    {
+      "file": "index.html",
+      "sha256": "095ae2253deddb494fa6cb0e621bef0602e7719f8b687140ba4d37658447aa02"
+    },
+    {
+      "file": "locales.js",
+      "sha256": "dbc2ea0b985f537dcc99cbc2d08bdff7ad4b6995d15aba2470a9eafdd1930dc6"
+    },
+    {
+      "file": "paper.svg",
+      "sha256": "b6575f76a7f42b61f8b34f85f9672534afaa09798e0daa62d87fcef40795a3db"
+    },
+    {
+      "file": "qa-browser.cjs",
+      "sha256": "d9404184c46cfa83df4412d18efd249ff9d5dce9f4b383e08af3fce05e342e7f"
+    },
+    {
+      "file": "qa-session.cjs",
+      "sha256": "6366ac59f5b770e1883e124976ee42c56a67f2083b8f5a1e263cafb2947e2039"
+    },
+    {
+      "file": "stress.verify.cjs",
+      "sha256": "217d419fc24b5574ef8e72b8d33c11790048b60587da9570050459329c22e311"
+    },
+    {
+      "file": "style.css",
+      "sha256": "992a430d2a0346c023b0097721ae3e5edb76055861bde4ada7c3e5aa9e4bf72a"
+    },
+    {
+      "file": "tools.verify.cjs",
+      "sha256": "62d32580d31d40f46ce3d96a0c0d6668a768c9cc53842167dfe21b328e03e8ff"
+    }
+  ]
+}

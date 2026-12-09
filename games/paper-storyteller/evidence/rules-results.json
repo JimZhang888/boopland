@@ -1,0 +1,1823 @@
+{
+  "suite": "causal-rules",
+  "assertions": 161,
+  "levels": 18,
+  "languages": 8,
+  "report": [
+    {
+      "level": 1,
+      "solution": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 2,
+      "solution": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 3,
+      "solution": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 4,
+      "solution": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "e"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "e"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 5,
+      "solution": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 6,
+      "solution": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "rain",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "umbrella",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "umbrella",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 7,
+      "solution": [
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 8,
+      "solution": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 9,
+      "solution": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 10,
+      "solution": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "e"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "archive",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 11,
+      "solution": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 12,
+      "solution": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 13,
+      "solution": [
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 14,
+      "solution": [
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "tea",
+          "cast": [
+            "n"
+          ]
+        },
+        {
+          "scene": "tea",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 15,
+      "solution": [
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "e",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "workshop",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "e",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "e",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "n",
+            "m"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "n",
+            "m"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 16,
+      "solution": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "archive",
+          "cast": [
+            "m"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "m",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 17,
+      "solution": [
+        {
+          "scene": "handoff",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "rain",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "gift",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "rain",
+          "cast": [
+            "n",
+            "e"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "level": 18,
+      "solution": [
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "counterexample": [
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "equivalent": [
+        {
+          "scene": "archive",
+          "cast": [
+            "e"
+          ]
+        },
+        {
+          "scene": "rumor",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "m"
+          ]
+        },
+        {
+          "scene": "apology",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "workshop",
+          "cast": [
+            "m",
+            "n"
+          ]
+        },
+        {
+          "scene": "handoff",
+          "cast": [
+            "m",
+            "e"
+          ]
+        },
+        {
+          "scene": "bench",
+          "cast": [
+            "e",
+            "n"
+          ]
+        },
+        {
+          "scene": "festival",
+          "cast": [
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

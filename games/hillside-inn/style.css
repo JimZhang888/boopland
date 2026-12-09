@@ -224,3 +224,5 @@ dialog::backdrop { background:#273b30a6 }
 @media (max-height:550px) and (orientation:portrait) { .shell { min-height:535px } }
 @media (max-height:310px) and (orientation:landscape) { .shell { min-height:310px } }
 @media (prefers-reduced-motion:no-preference) { .card,.primary,.secondary { transition:background-color .13s,box-shadow .13s } }
+
+@media(max-width:600px){header{grid-template-columns:minmax(0,1fr) auto}header h1{display:none}#quality-forecast{max-width:100px;white-space:normal;font-size:12px;line-height:1.2;padding:4px 7px}.tools{gap:3px}}

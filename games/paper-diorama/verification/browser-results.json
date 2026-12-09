@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-09",
+  "browser": "Chrome / Playwright, isolated contexts",
+  "results": [
+    {
+      "name": "18 layout checks: all 9 suggested viewports in Chinese and German",
+      "status": "passed"
+    },
+    {
+      "name": "all 8 languages: dynamic ideas, gallery, help, and propagated lobby links",
+      "status": "passed"
+    },
+    {
+      "name": "mouse building, wall and road drawing, selection, shaping, move/rotate/delete and undo/redo",
+      "status": "passed"
+    },
+    {
+      "name": "real touch tap and drag create and move pieces at 320×568",
+      "status": "passed"
+    },
+    {
+      "name": "file PNG download has valid signature and 1600×1000 dimensions",
+      "status": "passed"
+    },
+    {
+      "name": "corrupt and unavailable storage remain playable; language changes preserve scene",
+      "status": "passed"
+    },
+    {
+      "name": "HTTP uses a private random port; all local resources and download work",
+      "status": "passed"
+    },
+    {
+      "name": "Browser console and resource loading",
+      "status": "passed",
+      "errors": []
+    }
+  ]
+}

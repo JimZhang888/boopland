@@ -98,7 +98,7 @@ async function main(){
     await c.click('#check');assert.ok(await c.val('document.querySelectorAll(".leak").length')>0);
     result.checks.push('mouse turn, right-click lock, locked turn, keyboard selection/turn/reverse, undo and failed check');
     await c.size(390,844);await c.tap('#lock-mode');await c.tap('.tile[data-index="2"]');assert.equal((await save()).state.locks[2],true);
-    await c.tap('#lock-mode');await c.tap('#hint');assert.equal((await save()).state.hints,1);
+    await c.tap('#lock-mode');await c.tap('#hint');await c.tap('#hint');assert.equal((await save()).state.hints,1);
     const resumed=(await save()).state;await c.nav(url+'?lang=zh-CN');const after=(await save()).state;
     for(const property of ['cells','locks','moves','hints','checks','history'])assert.deepEqual(after[property],resumed[property]);
     await c.tap('#undo');assert.equal((await save()).state.hints,0);
@@ -128,12 +128,12 @@ async function main(){
     assert.equal((await save()).state.level,30);assert.equal(await c.val('document.querySelectorAll(".tile").length'),25);
     assert.ok((await c.val('document.querySelector("#level-caption").textContent')).includes('31 / 99'));
     await chooseLevel(98);assert.equal(await c.val('document.querySelectorAll(".tile").length'),49);
-    await c.tap('#hint');const late=(await save()).state;await c.nav(url+'?lang=zh-CN');
+    await c.tap('#hint');await c.tap('#hint');const late=(await save()).state;await c.nav(url+'?lang=zh-CN');
     for(const property of ['level','cells','locks','hints','history'])assert.deepEqual((await save()).state[property],late[property]);
     await c.tap('#undo');await finishByTouch();
     assert.ok((await c.val('document.querySelector("#win-copy").textContent')).includes('99'));
     await c.tap('#next-level');assert.equal((await save()).state.level,1);
-    await chooseLevel(98);await c.tap('#hint');await c.tap('#restart');await c.tap('#confirm-restart');
+    await chooseLevel(98);await c.tap('#hint');await c.tap('#hint');await c.tap('#restart');await c.tap('#confirm-restart');
     assert.deepEqual((await save()).state.cells,E.create(98).cells);assert.ok((await save()).completed['98']);
     result.checks.push('all 99 levels reachable through 11 chapter menus; real touch completion of levels 30 and 99; 30→31 progression, final-level resume/undo/restart, return to unfinished level');
     const viewports=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
@@ -171,7 +171,7 @@ async function main(){
         for(const action of ['#check','#lock-mode']){
           await c.tap(action);const m=await c.val(layout);assert.deepEqual(m.scroll,[w,h],lang+' dynamic status overflow');assert.deepEqual(m.bad,[]);
         }
-        await c.tap('#lock-mode');await c.tap('#hint');
+        await c.tap('#lock-mode');await c.tap('#hint');await c.tap('#hint');
         const m=await c.val(layout);assert.deepEqual(m.scroll,[w,h]);assert.deepEqual(m.bad,[]);
         await c.tap('#undo');
         for(const [open,dialog] of [['#restart','#restart-dialog'],['#levels','#levels-dialog']]){
@@ -222,7 +222,7 @@ async function main(){
     assert.equal((await save()).state.level,0);assert.equal(await c.val('document.querySelectorAll(".tile").length'),9);
     const injected=await c.call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(window,'localStorage',{configurable:true,get(){throw new DOMException('Storage disabled','SecurityError')}});"});
     await c.nav(url+'?lang=de');await c.tap('.tile[data-index="0"]');assert.equal(await c.val('document.querySelector("#moves-value").textContent'),'1');
-    await c.tap('#hint');assert.ok(await c.val('document.querySelectorAll(".locked").length')>0);
+    await c.tap('#hint');await c.tap('#hint');assert.ok(await c.val('document.querySelectorAll(".locked").length')>0);
     assert.ok((await c.val('document.querySelector("#back").href')).includes('lang=de'));
     await c.call('Page.removeScriptToEvaluateOnNewDocument',{identifier:injected.identifier});
     result.checks.push('corrupt save recovery and blocked localStorage remain playable with language propagation');

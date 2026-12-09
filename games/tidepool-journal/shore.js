@@ -20,10 +20,16 @@ const Tidepool = (() => {
       ['hermit', 82, 50], ['cuttle', 24, 80]
     ] }
   ];
-  const newTrip = (practice = false) => ({
+  const newTrip = (practice = false, remix = false, random = Math.random) => {
+    const locations=flats.map(flat=>{
+      const ids=flat.spots.map(p=>p[0]);
+      if(remix&&!practice)for(let i=ids.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
+      return {...flat,spots:flat.spots.map((p,i)=>[ids[i],p[1],p[2]])};
+    });
+    return ({flats:locations,
     practice, zone: 0, left: limit, bucket: [], holes: flats.map(() => []),
     selected: null, result: null, tutorialStep: 0
-  });
+  });};
   function end(trip, safe) {
     if (trip.result) return trip.result;
     const recorded = safe && !trip.practice;
@@ -48,7 +54,7 @@ const Tidepool = (() => {
     return true;
   }
   function inspect(trip, index) {
-    if (trip.result || !flats[trip.zone].spots[index]) return 'choose';
+    if (trip.result || !(trip.flats||flats)[trip.zone].spots[index]) return 'choose';
     if (trip.practice && index !== 0) return 'teachSpot';
     if (trip.holes[trip.zone].includes(index)) return 'empty';
     trip.selected = index;
@@ -61,7 +67,7 @@ const Tidepool = (() => {
     if (trip.selected === null) return 'choose';
     const index = trip.selected;
     if (trip.holes[trip.zone].includes(index)) return 'empty';
-    const [id] = flats[trip.zone].spots[index];
+    const [id] = (trip.flats||flats)[trip.zone].spots[index];
     if (species[id] !== tool) {
       spend(trip, 1);
       return 'wrong';

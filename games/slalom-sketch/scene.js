@@ -191,6 +191,10 @@
         for(const g of c.gates){if(previous.y>bottom)break;const gap=(g.y-previous.y)*.48;ctx.bezierCurveTo(previous.x,previous.y+gap,g.x,g.y-gap,g.x,g.y);previous=g;}
         ctx.setLineDash([2.1,5]);ctx.lineWidth=1.25;ctx.strokeStyle='#a2b4a6';ctx.stroke();ctx.restore();
       }
+      if(s.ghost?.length && mode!=='ready'){
+        const previous=s.ghost.find(p=>p.time>=s.elapsed)||s.ghost.at(-1);
+        ctx.save();ctx.globalAlpha=.32;skier(ctx,previous);ctx.restore();
+      }
       tracks(ctx,s);
       c.gates.forEach((g,i)=>{if(g.y>=top-12&&g.y<bottom+20)gate(ctx,g,i,s.results[i],i===s.next);});
       skier(ctx,s);ctx.restore();

@@ -1,0 +1,62 @@
+{
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "win": "这一页，收好了",
+      "replay": "本局真实回放 · 11%",
+      "failure": "01 · 晨光绘图室墨迹碰到了你墨点击中。先停下，看弹道，再横移。3.42战斗时间0发射次数0反弹次数立即重试正常速度回放章节手册"
+    },
+    {
+      "lang": "en",
+      "win": "A page well folded",
+      "replay": "Your actual replay · 11%",
+      "failure": "01 · Morning studioCaught by the inkAn ink drop hit you. Stop, read its path, then sidestep.3.42World time0Shots fired0DeflectionsRetry nowReal-time replayChapter journal"
+    },
+    {
+      "lang": "ja",
+      "win": "このページは完成",
+      "replay": "今回の戦い · 10%",
+      "failure": "01 · 朝の製図室インクに当たったインクが命中。止まって軌道を読み、横へ避けよう。3.42戦闘時間0発射数0反射数すぐに再挑戦通常速度で再生章の手帳"
+    },
+    {
+      "lang": "ko",
+      "win": "페이지 완성",
+      "replay": "이번 전투 기록 · 11%",
+      "failure": "01 · 아침 제도실잉크에 맞았어요잉크에 맞았어요. 멈춰서 궤적을 보고 옆으로 피하세요.3.42전투 시간0발사 횟수0반사 횟수바로 재도전정상 속도 다시보기챕터 수첩"
+    },
+    {
+      "lang": "fr",
+      "win": "Une page bien pliée",
+      "replay": "Votre combat réel · 10%",
+      "failure": "01 · Atelier du matinTouché par l’encreUne goutte vous a touché. Arrêtez-vous, lisez la trajectoire, puis esquivez.3.42Temps du combat0Tirs0ParadesRéessayerRevoir à vitesse normaleCarnet des chapitres"
+    },
+    {
+      "lang": "de",
+      "win": "Eine gut gefaltete Seite",
+      "replay": "Dein echter Kampf · 10%",
+      "failure": "01 · MorgenatelierVon Tinte getroffenEin Tropfen traf dich. Halte an, lies die Flugbahn und weiche seitlich aus.3.42Kampfzeit0Schüsse0AbwehraktionenErneut versuchenWiedergabe in EchtzeitKapitelheft"
+    },
+    {
+      "lang": "es",
+      "win": "Una página bien doblada",
+      "replay": "Tu combate real · 11%",
+      "failure": "01 · Taller de la mañanaLa tinta te alcanzóTe alcanzó una gota. Detente, lee su trayectoria y esquiva de lado.3.42Tiempo de combate0Disparos0DesvíosReintentarRepetición a velocidad normalCuaderno de capítulos"
+    },
+    {
+      "lang": "pt-BR",
+      "win": "Uma página bem dobrada",
+      "replay": "Seu combate real · 11%",
+      "failure": "01 · Ateliê da manhãA tinta acertou vocêUma gota acertou você. Pare, leia a trajetória e desvie de lado.3.42Tempo de combate0Disparos0RebatidasTentar de novoReplay em velocidade normalCaderno de capítulos"
+    }
+  ],
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700KF",
+    "logicalCPUs": 24,
+    "node": "v24.15.0"
+  },
+  "method": "Additional real browser inputs: pause, win, replay, failure and retry in all eight languages at 320x568.",
+  "errors": [],
+  "completed": true
+}

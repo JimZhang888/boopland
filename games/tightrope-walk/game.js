@@ -63,12 +63,19 @@
   function resultCells(result) {
     const root=byId('results');
     root.replaceChildren();
+    let best=result.points;const key='boopland-tightrope-best-'+state.stage;
+    try{const old=Number(localStorage.getItem(key));if(Number.isInteger(old)&&old>=0&&old<=1000)best=Math.max(best,old);localStorage.setItem(key,String(best));}catch{}
+    root.title=GameQuality.t('best')+' '+best;
+
     for (const [key, value] of [['stability',integers.format(result.stability)+'%'],['time',decimals.format(result.time)+' s'],['score',integers.format(result.points)]]) {
       const item=document.createElement('div'), label=document.createElement('span'), number=document.createElement('b');
-      label.textContent=t(key); number.textContent=value; item.append(label,number); root.append(item);
+      label.textContent=t(key); number.textContent=value; item.append(label,number);
+      if(key==='score'){const record=document.createElement('small');record.textContent=GameQuality.t('best')+' '+integers.format(best);item.append(record);}
+      root.append(item);
     }
   }
   function render(focus=false) {
+    const retry=byId('quality-retry');if(retry)retry.hidden=!['crossed','fell','paused'].includes(mode);
     sheet.dataset.mode=mode;
     put('place',t('stage'+state.stage));
     put('stage-no','0'+(state.stage+1)+' / 03');
@@ -108,6 +115,10 @@
     byId('timerBox').title=t('time'); byId('distanceBox').title=t('distance');
     readings(mode==='fell'?1:0);
   }
+  GameQuality.button('quality-retry','retry',()=>{
+    if(!['crossed','fell','paused'].includes(mode))return;
+    state=RopeWalk.start(state.stage);updateMode('walking');
+  },action);
   function updateMode(next, focus=true) {
     cancelAnimationFrame(frame); frame=0; last=null; bank=0; resetInput(); mode=next;
     render(focus);

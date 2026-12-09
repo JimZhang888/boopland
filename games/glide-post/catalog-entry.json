@@ -1,0 +1,18 @@
+{
+  "title": "滑行邮差",
+  "description": "让兔子邮差滑过纸上小巷，借同伴停靠，把每封信送到家。48关渐进谜题、每日来信与无限新路线。",
+  "path": "./games/glide-post/index.html",
+  "compositeScore": 91.3,
+  "category": "益智",
+  "color": "#e1e6d4",
+  "cover": "./games/glide-post/cover.svg",
+  "locales": {
+    "en": {"title": "Glide Post", "description": "Slide bunny couriers through paper lanes and use friends as stops. Deliver every letter across 48 puzzles, a daily letter and endless fresh routes."},
+    "ja": {"title": "すべる郵便屋", "description": "うさぎの郵便屋を滑らせ、仲間に止めてもらって配達。48の段階的な謎、今日の手紙、新しい道が待っています。"},
+    "ko": {"title": "미끄럼 우편부", "description": "토끼 우편부를 미끄러뜨리고 친구를 발판 삼아 편지를 배달해요. 48개 퍼즐, 오늘의 편지와 끝없는 새 경로를 즐겨요."},
+    "fr": {"title": "La Poste glissée", "description": "Faites glisser les lapins facteurs et arrêtez-les grâce à leurs amis. 48 énigmes, une lettre quotidienne et de nouveaux trajets à volonté."},
+    "de": {"title": "Gleitpost", "description": "Lass Hasenboten durch Papiergassen gleiten und mit Hilfe ihrer Freunde anhalten. 48 Rätsel, ein Tagesbrief und immer neue Routen."},
+    "es": {"title": "Correo deslizante", "description": "Desliza carteros conejos y usa a sus amigos para frenar. Entrega cartas en 48 puzles, una ruta diaria y nuevas rutas sin fin."},
+    "pt-BR": {"title": "Correio deslizante", "description": "Deslize coelhos carteiros e use os amigos para parar. Entregue cartas em 48 desafios, uma rota diária e novas rotas sem fim."}
+  }
+}

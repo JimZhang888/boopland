@@ -60,10 +60,13 @@
   }
   function intent(e){const parts=[];if(e.intent.hits)parts.push(t('intent_attack',{n:E.intentDamage(state,e),h:e.intent.hits}));for(const k of ['block','weak','poison','strength'])if(e.intent[k])parts.push(t('intent_'+k,{n:e.intent[k]}));return parts.join(' · ');}
   function renderBattle(){
+    const focus=$('stage').contains(document.activeElement)?document.activeElement.closest('[data-action]'):null;
+    const focusSelector=focus?`[data-action="${CSS.escape(focus.dataset.action)}"]${focus.hasAttribute('data-value')?`[data-value="${CSS.escape(focus.dataset.value)}"]`:''}`:null;
     const scroll=$('hand')?.scrollLeft||0,b=state.battle,p=state.player;
     const chosen=state.deck.find(c=>c.uid===selected),can=selected!==null&&!E.canPlay(state,selected,target);
     $('stage').innerHTML=`<section class="battle-page"><div class="battle-top"><span>${h(t('turn',{n:b.turn}))}</span><div class="pile-counts">${['draw','discard','exhaust'].map(k=>`<button data-action="pile" data-value="${k}" title="${h(t(k))}">${h(t(k))} <b>${b[k].length}</b></button>`).join('')}</div></div><div class="arena act-${state.act}"><div class="distant-tower"></div><div class="fighter player"><div class="fighter-art">${A.actor('player')}</div><div class="block-value">${A.icon('skill')} ${p.block}</div><div class="status-list">${statuses(p)}</div></div><div class="opponents">${b.enemies.map((e,i)=>`<button class="fighter enemy ${i===target?'targeted':''}${e.hp<=0?' defeated':''}" data-action="target" data-value="${i}" ${e.hp<=0?'disabled':''} aria-label="${h(t('enemy_'+e.key)+', '+t('health')+' '+e.hp+', '+intent(e))}" aria-pressed="${i===target}"><div class="intent ${e.intent.hits?'danger':''}">${e.hp>0?h(intent(e)):'✓'}</div><div class="fighter-art">${A.actor(e.key)}</div><span class="enemy-name">${h(t('enemy_'+e.key))}</span><div class="enemy-meter"><i style="width:${e.hp/e.maxHp*100}%"></i><span>${e.hp}/${e.maxHp}${e.block?' · ◇ '+e.block:''}</span></div><div class="status-list">${statuses(e)}</div></button>`).join('')}</div></div><div class="hand-area"><div class="hand-caption"><span>${h(chosen?(E.getCard(chosen.id).target==='enemy'?t('selectTarget'):name(chosen)):t('selectCard'))}</span><strong class="energy-orb">✦ ${p.energy}</strong></div><div id="hand" class="hand">${b.hand.map(uid=>cardHTML(state.deck.find(c=>c.uid===uid),{action:'select',hand:true,selected:uid===selected})).join('')}</div></div><div class="battle-controls"><div class="player-resources"><span title="${h(t('health'))}">♡ ${p.hp}</span><span title="${h(t('block'))}">◇ ${p.block}</span></div><button class="primary" data-action="play" ${can?'':'disabled'}>${h(chosen&&p.energy<E.getCard(chosen.id).cost?t('notEnough'):t('play'))}</button><button data-action="endTurn">${h(t('endTurn'))}</button></div></section>`;
     $('hand').scrollLeft=scroll;
+    if(focusSelector)$('stage').querySelector(focusSelector+':not(:disabled)')?.focus({preventScroll:true});
   }
   function renderReward(){const r=state.reward,scroll=document.querySelector('.reward-cards')?.scrollLeft||0;
     $('stage').innerHTML=`<section class="reward-page"><div class="stage-heading"><div><span class="eyebrow">${h(t('victory'))}</span><h1>${h(t('reward'))}</h1></div><div class="heading-icon">${A.icon('relic')}</div></div><p>${h(t('rewardText',{gold:r.gold}))}</p>${r.relic?`<div class="relic-found"><strong>${h(t('obtained',{name:t('relic_'+r.relic)}))}</strong><span>${h(t('relicText_'+r.relic))}</span></div>`:''}<div class="reward-cards">${r.cards.map((id,index)=>cardHTML({id,up:false},{action:'rewardSelect',value:index,selected:rewardChoice===index})).join('')}</div><div class="page-actions"><button data-action="skipReward">${h(t('skip'))}</button><button class="primary" data-action="takeReward" ${rewardChoice===null?'disabled':''}>${h(t('chooseCard'))}</button></div></section>`;
@@ -146,9 +149,9 @@
         const i=focusable.indexOf(document.activeElement);if(event.shiftKey&&i<=0){focusable.at(-1)?.focus();event.preventDefault();}else if(!event.shiftKey&&i===focusable.length-1){focusable[0]?.focus();event.preventDefault();}
       }return;
     }
-    if(state.phase!=='battle'||/INPUT|TEXTAREA/.test(event.target.tagName))return;
-    if(/^[1-9]$/.test(event.key)){selected=state.battle.hand[Number(event.key)-1]??null;renderBattle();}
-    if(event.key==='Enter'&&selected!==null&&!E.canPlay(state,selected,target)){event.preventDefault();act({type:'play',uid:selected,target});}
+    if(state.phase!=='battle'||event.repeat||event.ctrlKey||event.altKey||event.metaKey||/INPUT|TEXTAREA|SELECT/.test(event.target.tagName))return;
+    if(/^[1-9]$/.test(event.key)){event.preventDefault();selected=state.battle.hand[Number(event.key)-1]??null;document.activeElement?.blur?.();renderBattle();}
+    if(event.key==='Enter'&&event.target===document.body&&selected!==null&&!E.canPlay(state,selected,target)){event.preventDefault();act({type:'play',uid:selected,target});}
   });
   window.addEventListener('boopland:languagechange',()=>{const kind=modalKind;render();if(kind==='welcome')guide(true);else if(kind==='guide')guide();else if(kind==='new')newJourney();else if(kind&&kind!=='pile')deckModal(kind);else if(kind)closeModal();});
   window.PaperSpireApp=Object.freeze({snapshot:()=>E.clone(state),storageKey:KEY});

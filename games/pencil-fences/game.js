@@ -222,6 +222,12 @@
     panel=which; renderPanel(); dialog.showModal();
     (which==='maps'?$('map-list').querySelector('.current'):$('close')).focus();
   }
+  const assist=GameQuality.button('quality-hint','hint',()=>{
+    if(dialog.open)return;
+    const map=maps[current],clue=PencilFences.hint(map.grid,map.marks);
+    if(clue){setCursor(clue.id,true);write(clue.id,clue.value);assist.title=GameQuality.t('hint');}
+    else {assist.title=GameQuality.t('noHint');$('status-text').textContent=GameQuality.t('noHint');}
+  },$('help'));
   $('help').addEventListener('click',()=>openPanel('help'));
   $('maps').addEventListener('click',()=>openPanel('maps'));
   $('close').addEventListener('click',()=>dialog.close());

@@ -1,0 +1,22 @@
+✔ all 8 languages at all 9 recommended viewports: intro, play and long dialogs fit (27248.1197ms)
+✔ real mouse campaign: all 12 potions, all 8 days, all 24 orders, victory and continuation (5270.8578ms)
+✔ actual touch: grinding, curved path, water, recipe replay, purchasing, failure and recovery (813.796ms)
+✔ HTTP assets, keyboard actions, background pause, language change and return navigation (284.0736ms)
+✔ corrupt and unavailable storage, exact queued-route restore, zero-money recovery and restart (905.382ms)
+✔ map zoom, real touch drag, recenter, effect inspection and efficient diagonal recipe (609.0127ms)
+✔ every effect is reachable by legal herb and stir actions, with discoveries and recipes (3.0201ms)
+✔ grinding, incremental stirring and dilution change geometry, queue and quality (0.332ms)
+✔ special herb arcs and water create efficient three-star diagonal recipes (0.5132ms)
+✔ wilt mist spoils a real route and recycling permits recovery (0.1834ms)
+✔ all 8 campaign days can complete through legal actions without injecting resources (1.941ms)
+✔ zero money and empty stock always recover, including after forage was exhausted (0.6355ms)
+✔ save reconstruction preserves queued paths and rejects corrupt financial / recipe / action data (0.5958ms)
+✔ eight complete message sets have consistent placeholder names and original content (1.7948ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35633.7254

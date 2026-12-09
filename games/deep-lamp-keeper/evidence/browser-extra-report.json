@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "German workshop scrolls internally; resume remains reachable by real wheel and touch",
+    "Portrait-to-landscape resize keeps the excavated map and position",
+    "Real second browser tab hides the game, pauses time, and requires manual resume",
+    "Real same-origin storage event synchronizes language across tabs without resetting the run",
+    "Real-time held touch aims and kills an enemy; touchcancel stops firing",
+    "Actual return-to-lobby click lands on games.html with lang=es"
+  ],
+  "errors": [],
+  "lobbyDestination": "http://127.0.0.1:55594/games.html?lang=es",
+  "ok": true
+}

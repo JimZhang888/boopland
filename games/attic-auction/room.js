@@ -10,7 +10,7 @@
     [[39,39],[71,73],[52,50]], [[61,69],[41,59],[66,50]], [[42,32],[71,66],[30,43]]
   ];
   const svgNS = 'http://www.w3.org/2000/svg';
-  let session = Auction.fresh();
+  let session = Auction.fresh(Math.random);
   let tab = 'notes';
   let modal = null;
   let timer = null;
@@ -306,7 +306,7 @@
       while (Auction.computer(session)) { /* Finish the same sequence of legal turns. */ }
     }
     if (action === 'next') { Auction.next(session); tab = 'notes'; }
-    if (action === 'again' && session.phase === 'summary') { session = Auction.fresh(); tab = 'notes'; }
+    if (action === 'again' && session.phase === 'summary') { session = Auction.fresh(Math.random); tab = 'notes'; }
     $('detail').scrollTop = 0;
     afterAction();
   });

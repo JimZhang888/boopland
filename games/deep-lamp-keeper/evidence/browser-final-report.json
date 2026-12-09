@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "checks": [
+    "Malformed data is discarded without falsely claiming storage is denied",
+    "New run starts normally after corrupt save",
+    "HUD accessibility label localized in French"
+  ],
+  "errors": []
+}

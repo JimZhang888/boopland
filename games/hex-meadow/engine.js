@@ -89,6 +89,17 @@
     }
     return largest;
   }
+  function preview(state, q, r, rotation = 0) {
+    const result = evaluate(state, q, r, rotation);
+    if (!result.valid) return { ...result, finished: [], gained: 0, bonusTiles: 0 };
+    const board = { ...state.board, [key(q, r)]: { ...current(state, rotation), q, r } };
+    const sizes = regions({ ...state, board }), finished = [];
+    for (const type of Object.keys(state.goals)) {
+      for (let goal = state.goals[type]; sizes[type] >= goal; goal += 3) finished.push(type);
+    }
+    return { ...result, finished, gained: result.points + finished.length * 100,
+      bonusTiles: state.mode === 'classic' ? finished.length * 5 + Number(result.perfect) : 0 };
+  }
   function apply(state, action) {
     if (!action || state.ended || state.actions.length >= 2000) return { ok: false };
     if (action.kind === 'swap') {
@@ -126,7 +137,7 @@
     return state;
   }
   function undo(state) { const data = serialize(state); if (!data.actions.length) return state; data.actions.pop(); return restore(data); }
-  const api = { DIRS, TEMPLATES, key, tile, create, current, frontier, evaluate, regions, apply, serialize, restore, undo };
+  const api = { DIRS, TEMPLATES, key, tile, create, current, frontier, evaluate, preview, regions, apply, serialize, restore, undo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HexMeadow = api;
 })(typeof window !== 'undefined' ? window : globalThis);

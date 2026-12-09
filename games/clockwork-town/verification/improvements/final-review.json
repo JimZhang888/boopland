@@ -1,0 +1,41 @@
+{
+  "lobby": {
+    "title": "噗通手札 · Boopland",
+    "rank": 8
+  },
+  "lobbyFonts": [
+    {
+      "familyName": "Huiwen-mincho",
+      "postScriptName": "Huiwen-mincho",
+      "isCustomFont": true,
+      "glyphCount": 4
+    }
+  ],
+  "inspect": {
+    "room": "workshop",
+    "overflow": false,
+    "numbers": [
+      {
+        "text": "01",
+        "lines": 1
+      },
+      {
+        "text": "02",
+        "lines": 1
+      },
+      {
+        "text": "03",
+        "lines": 1
+      },
+      {
+        "text": "04",
+        "lines": 1
+      },
+      {
+        "text": "05",
+        "lines": 1
+      }
+    ]
+  },
+  "errors": []
+}

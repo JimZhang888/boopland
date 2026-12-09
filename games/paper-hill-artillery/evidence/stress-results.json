@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-09T16:07:09.994Z",
+  "method": "20 legal practice shots through browser sliders/buttons, then an explicitly loaded perforated-terrain render fixture. rAF intervals measure this headless run only.",
+  "shots": [
+    {
+      "n": 1,
+      "angle": 15,
+      "power": 22,
+      "revisionBefore": 1,
+      "revisionAfter": 2
+    },
+    {
+      "n": 2,
+      "angle": 15,
+      "power": 22,
+      "revisionBefore": 2,
+      "revisionAfter": 3
+    },
+    {
+      "n": 3,
+      "angle": 15,
+      "power": 22,
+      "revisionBefore": 3,
+      "revisionAfter": 4
+    },
+    {
+      "n": 4,
+      "angle": 15,
+      "power": 22,
+      "revisionBefore": 4,
+      "revisionAfter": 5
+    },
+    {
+      "n": 5,
+      "angle": 15,
+      "power": 22,
+      "revisionBefore": 5,
+      "revisionAfter": 6
+    },
+    {
+      "n": 6,
+      "angle": 15,
+      "power": 38,
+      "revisionBefore": 6,
+      "revisionAfter": 7
+    },
+    {
+      "n": 7,
+      "angle": 65,
+      "power": 22,
+      "revisionBefore": 7,
+      "revisionAfter": 8
+    },
+    {
+      "n": 8,
+      "angle": 65,
+      "power": 22,
+      "revisionBefore": 8,
+      "revisionAfter": 9
+    },
+    {
+      "n": 9,
+      "angle": 75,
+      "power": 30,
+      "revisionBefore": 9,
+      "revisionAfter": 10
+    },
+    {
+      "n": 10,
+      "angle": 75,
+      "power": 30,
+      "revisionBefore": 10,
+      "revisionAfter": 11
+    },
+    {
+      "n": 11,
+      "angle": 75,
+      "power": 30,
+      "revisionBefore": 11,
+      "revisionAfter": 12
+    },
+    {
+      "n": 12,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 12,
+      "revisionAfter": 13
+    },
+    {
+      "n": 13,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 13,
+      "revisionAfter": 14
+    },
+    {
+      "n": 14,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 14,
+      "revisionAfter": 15
+    },
+    {
+      "n": 15,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 15,
+      "revisionAfter": 16
+    },
+    {
+      "n": 16,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 16,
+      "revisionAfter": 17
+    },
+    {
+      "n": 17,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 17,
+      "revisionAfter": 18
+    },
+    {
+      "n": 18,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 18,
+      "revisionAfter": 18
+    },
+    {
+      "n": 19,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 18,
+      "revisionAfter": 18
+    },
+    {
+      "n": 20,
+      "angle": 25,
+      "power": 38,
+      "revisionBefore": 18,
+      "revisionAfter": 18
+    }
+  ],
+  "checks": [
+    "20 sequential legal UI shots; finite flight/settlement and responsive controls",
+    "20-shot damaged terrain and random state persist through file reload"
+  ],
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "fixture": {
+    "craters": 240,
+    "revision": 227,
+    "saveBytes": 10687
+  },
+  "render": {
+    "durationMs": 20004.50000003576,
+    "callbacks": 1200,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.700000000000728,
+    "maxMs": 16.80000000000291,
+    "over50ms": 0
+  },
+  "errors": [],
+  "seconds": 79.723
+}

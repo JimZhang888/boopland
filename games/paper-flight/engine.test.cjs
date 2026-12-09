@@ -57,7 +57,7 @@ test('pickups grant triple fire, shield and capped repairs', () => {
 test('six kills drop a collectible and a dead enemy cannot score again', () => {
   const flight = game();
   for (let i = 0; i < 6; i++) { const enemy = enemyAt(50, 100); flight.destroy(enemy); flight.destroy(enemy); }
-  assert.equal(flight.score, 60); assert.equal(flight.kills, 6); assert.equal(flight.pickups.length, 1); assert.equal(flight.pickups[0].type, 'power');
+  assert.equal(flight.score, 80); assert.equal(flight.kills, 6); assert.equal(flight.pickups.length, 1); assert.equal(flight.pickups[0].type, 'power');
 });
 test('a repair in the same step as a fatal hit cannot revive a finished flight', () => {
   const flight = game(); flight.player.lives = 1; flight.player.invincible = 0;

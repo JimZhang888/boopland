@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-09",
+  "baselineCommit": "ba84c25fcfeb19d34b38188ae96316de3515eaca",
+  "browser": "158.0.8127.108",
+  "ruleSuites": 12,
+  "baselineRuleCases": 367,
+  "finalRuleCases": 368,
+  "targeted": {
+    "file": 11,
+    "http": 11
+  },
+  "layout": {
+    "passed": 352,
+    "total": 352,
+    "errors": []
+  },
+  "browserSuites": [
+    {
+      "script": "games/ink-poker/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/paper-spire/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/skybound-caravan/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/skybound-caravan/keyboard.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/paper-2048/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/pocket-traffic/tests/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/pocket-civilization/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/pipe-workshop/browser.test.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/backpack-frontier/browser-check.cjs",
+      "exitCode": 0
+    },
+    {
+      "script": "games/skybound-caravan/integration.test.cjs",
+      "exitCode": 0
+    }
+  ]
+}

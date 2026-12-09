@@ -1,0 +1,12 @@
+snap 5.57 s recovery passed
+ground 3.55 s recovery passed
+Full route, all practices, repeatability, recoveries and missed gate passed.
+✔ D:\boopland\boopland\games\kite-on-the-wind\flight.test.cjs (64.3468ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.414

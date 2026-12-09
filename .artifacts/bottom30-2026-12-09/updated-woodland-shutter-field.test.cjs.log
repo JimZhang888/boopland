@@ -1,0 +1,15 @@
+✔ an empty scene, an out-of-frame bird and a fully covered bird all score zero (1.1621ms)
+✔ the actual foreground leaves cover half the arriving robin, scoring 40 of 80 (0.6708ms)
+✔ centering, focus and characteristic motion are independent and bounded (0.6117ms)
+✔ rapid shutter presses each add one exposure until the roll is exhausted (0.2318ms)
+✔ every bird can be seen, focused and photographed in action on a single roll (1.0564ms)
+✔ leaving the subject loses focus, the next bird requires a new focus request (0.2088ms)
+✔ viewfinder stays inside both landscape and portrait scenes (0.1495ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.1528

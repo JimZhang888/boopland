@@ -1,0 +1,9337 @@
+[
+  {
+    "seed": 137,
+    "route": "grower",
+    "won": true,
+    "day": 84,
+    "steps": 3110,
+    "stats": {
+      "harvest": 423,
+      "orders": 1,
+      "craft": 0,
+      "fish": 8,
+      "earned": 44603,
+      "actions": 1819,
+      "slept": 83
+    },
+    "buildings": [
+      "bridge",
+      "well",
+      "mill",
+      "greenhouse",
+      "observatory",
+      "lighthouse"
+    ],
+    "bundles": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "mine": 40,
+    "inventory": {
+      "wood": 240,
+      "stone": 200,
+      "berry": 12,
+      "herb": 10,
+      "carp": 0,
+      "mushroom": 10,
+      "radish": 0,
+      "copper": 27,
+      "carrot": 0,
+      "crystal": 67,
+      "iron": 71,
+      "trout": 0,
+      "tomato": 0,
+      "corn": 0,
+      "perch": 0,
+      "beet": 0,
+      "eggplant": 0,
+      "relic": 0,
+      "icefish": 0,
+      "snowroot": 0,
+      "leek": 0
+    },
+    "days": [
+      {
+        "day": 2,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 55
+      },
+      {
+        "day": 3,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 72
+      },
+      {
+        "day": 4,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 86
+      },
+      {
+        "day": 5,
+        "money": 274,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 168
+      },
+      {
+        "day": 6,
+        "money": 274,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 183
+      },
+      {
+        "day": 7,
+        "money": 438,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 206
+      },
+      {
+        "day": 8,
+        "money": 782,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 264
+      },
+      {
+        "day": 9,
+        "money": 782,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 275
+      },
+      {
+        "day": 10,
+        "money": 842,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 296
+      },
+      {
+        "day": 11,
+        "money": 1321,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 24,
+        "actions": 402
+      },
+      {
+        "day": 12,
+        "money": 2739,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 433
+      },
+      {
+        "day": 13,
+        "money": 2799,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 455
+      },
+      {
+        "day": 14,
+        "money": 3099,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 510
+      },
+      {
+        "day": 15,
+        "money": 3099,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 520
+      },
+      {
+        "day": 16,
+        "money": 3159,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 539
+      },
+      {
+        "day": 17,
+        "money": 3459,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 589
+      },
+      {
+        "day": 18,
+        "money": 3459,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 594
+      },
+      {
+        "day": 19,
+        "money": 3519,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 604
+      },
+      {
+        "day": 20,
+        "money": 4185,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 623
+      },
+      {
+        "day": 21,
+        "money": 4653,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 627
+      },
+      {
+        "day": 22,
+        "money": 4767,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 634
+      },
+      {
+        "day": 23,
+        "money": 4182,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 676
+      },
+      {
+        "day": 24,
+        "money": 4182,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 680
+      },
+      {
+        "day": 25,
+        "money": 4182,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 684
+      },
+      {
+        "day": 26,
+        "money": 4182,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 689
+      },
+      {
+        "day": 27,
+        "money": 4182,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 694
+      },
+      {
+        "day": 28,
+        "money": 4842,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 714
+      },
+      {
+        "day": 29,
+        "money": 4842,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 718
+      },
+      {
+        "day": 30,
+        "money": 5803,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 770
+      },
+      {
+        "day": 31,
+        "money": 7261,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 797
+      },
+      {
+        "day": 32,
+        "money": 7276,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 804
+      },
+      {
+        "day": 33,
+        "money": 7276,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 809
+      },
+      {
+        "day": 34,
+        "money": 9147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 831
+      },
+      {
+        "day": 35,
+        "money": 9147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 835
+      },
+      {
+        "day": 36,
+        "money": 9147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 840
+      },
+      {
+        "day": 37,
+        "money": 10137,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 860
+      },
+      {
+        "day": 38,
+        "money": 10443,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 867
+      },
+      {
+        "day": 39,
+        "money": 10443,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 872
+      },
+      {
+        "day": 40,
+        "money": 11433,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 892
+      },
+      {
+        "day": 41,
+        "money": 11433,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 897
+      },
+      {
+        "day": 42,
+        "money": 11739,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 905
+      },
+      {
+        "day": 43,
+        "money": 12729,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 925
+      },
+      {
+        "day": 44,
+        "money": 12309,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 967
+      },
+      {
+        "day": 45,
+        "money": 12309,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 972
+      },
+      {
+        "day": 46,
+        "money": 12309,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 977
+      },
+      {
+        "day": 47,
+        "money": 12669,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1027
+      },
+      {
+        "day": 48,
+        "money": 12669,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1032
+      },
+      {
+        "day": 49,
+        "money": 23369,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1105
+      },
+      {
+        "day": 50,
+        "money": 24129,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1154
+      },
+      {
+        "day": 51,
+        "money": 24199,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1161
+      },
+      {
+        "day": 52,
+        "money": 24457,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1169
+      },
+      {
+        "day": 53,
+        "money": 25147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1219
+      },
+      {
+        "day": 54,
+        "money": 25147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1224
+      },
+      {
+        "day": 55,
+        "money": 25405,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1232
+      },
+      {
+        "day": 56,
+        "money": 26095,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1266
+      },
+      {
+        "day": 57,
+        "money": 26095,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1271
+      },
+      {
+        "day": 58,
+        "money": 26353,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1279
+      },
+      {
+        "day": 59,
+        "money": 27043,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1313
+      },
+      {
+        "day": 60,
+        "money": 27043,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1318
+      },
+      {
+        "day": 61,
+        "money": 27301,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1325
+      },
+      {
+        "day": 62,
+        "money": 28291,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1345
+      },
+      {
+        "day": 63,
+        "money": 28291,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1349
+      },
+      {
+        "day": 64,
+        "money": 28549,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1356
+      },
+      {
+        "day": 65,
+        "money": 28174,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1398
+      },
+      {
+        "day": 66,
+        "money": 28174,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1403
+      },
+      {
+        "day": 67,
+        "money": 28174,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1408
+      },
+      {
+        "day": 68,
+        "money": 28484,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1458
+      },
+      {
+        "day": 69,
+        "money": 28484,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1463
+      },
+      {
+        "day": 70,
+        "money": 25305,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1496
+      },
+      {
+        "day": 71,
+        "money": 25905,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1553
+      },
+      {
+        "day": 72,
+        "money": 25905,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1565
+      },
+      {
+        "day": 73,
+        "money": 26050,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1585
+      },
+      {
+        "day": 74,
+        "money": 26655,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1637
+      },
+      {
+        "day": 75,
+        "money": 26655,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1642
+      },
+      {
+        "day": 76,
+        "money": 26775,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1656
+      },
+      {
+        "day": 77,
+        "money": 27375,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1706
+      },
+      {
+        "day": 78,
+        "money": 27375,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1711
+      },
+      {
+        "day": 79,
+        "money": 27495,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1725
+      },
+      {
+        "day": 80,
+        "money": 28095,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1775
+      },
+      {
+        "day": 81,
+        "money": 28095,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1780
+      },
+      {
+        "day": 82,
+        "money": 28215,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1794
+      },
+      {
+        "day": 83,
+        "money": 29085,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1814
+      },
+      {
+        "day": 84,
+        "money": 29085,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1819
+      }
+    ]
+  },
+  {
+    "seed": 137,
+    "route": "artisan",
+    "won": true,
+    "day": 84,
+    "steps": 3162,
+    "stats": {
+      "harvest": 279,
+      "orders": 1,
+      "craft": 129,
+      "fish": 8,
+      "earned": 72453,
+      "actions": 1817,
+      "slept": 83
+    },
+    "buildings": [
+      "bridge",
+      "well",
+      "mill",
+      "greenhouse",
+      "observatory",
+      "lighthouse"
+    ],
+    "bundles": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "mine": 40,
+    "inventory": {
+      "wood": 240,
+      "stone": 200,
+      "berry": 12,
+      "herb": 10,
+      "carp": 0,
+      "mushroom": 10,
+      "radish": 0,
+      "carrot": 0,
+      "crystal": 67,
+      "copper": 31,
+      "iron": 71,
+      "egg": 3,
+      "jam": 0,
+      "milk": 0,
+      "wool": 0,
+      "cheese": 0,
+      "cloth": 0,
+      "trout": 0,
+      "tomato": 0,
+      "corn": 0,
+      "perch": 0,
+      "beet": 0,
+      "eggplant": 0,
+      "icefish": 0,
+      "snowroot": 0,
+      "leek": 0
+    },
+    "days": [
+      {
+        "day": 2,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 43
+      },
+      {
+        "day": 3,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 60
+      },
+      {
+        "day": 4,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 74
+      },
+      {
+        "day": 5,
+        "money": 326,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 104
+      },
+      {
+        "day": 6,
+        "money": 326,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 127
+      },
+      {
+        "day": 7,
+        "money": 340,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 196
+      },
+      {
+        "day": 8,
+        "money": 520,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 237
+      },
+      {
+        "day": 9,
+        "money": 564,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 250
+      },
+      {
+        "day": 10,
+        "money": 624,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 271
+      },
+      {
+        "day": 11,
+        "money": 643,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 23,
+        "actions": 361
+      },
+      {
+        "day": 12,
+        "money": 733,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 394
+      },
+      {
+        "day": 13,
+        "money": 1019,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 419
+      },
+      {
+        "day": 14,
+        "money": 1355,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 460
+      },
+      {
+        "day": 15,
+        "money": 1553,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 473
+      },
+      {
+        "day": 16,
+        "money": 1811,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 495
+      },
+      {
+        "day": 17,
+        "money": 2419,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 531
+      },
+      {
+        "day": 18,
+        "money": 3042,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 541
+      },
+      {
+        "day": 19,
+        "money": 3580,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 555
+      },
+      {
+        "day": 20,
+        "money": 4222,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 573
+      },
+      {
+        "day": 21,
+        "money": 5118,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 581
+      },
+      {
+        "day": 22,
+        "money": 5412,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 592
+      },
+      {
+        "day": 23,
+        "money": 5247,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 626
+      },
+      {
+        "day": 24,
+        "money": 5487,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 636
+      },
+      {
+        "day": 25,
+        "money": 6237,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 644
+      },
+      {
+        "day": 26,
+        "money": 6477,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 654
+      },
+      {
+        "day": 27,
+        "money": 6947,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 664
+      },
+      {
+        "day": 28,
+        "money": 7687,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 683
+      },
+      {
+        "day": 29,
+        "money": 8157,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 691
+      },
+      {
+        "day": 30,
+        "money": 9393,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 748
+      },
+      {
+        "day": 31,
+        "money": 11106,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 771
+      },
+      {
+        "day": 32,
+        "money": 11361,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 783
+      },
+      {
+        "day": 33,
+        "money": 11875,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 794
+      },
+      {
+        "day": 34,
+        "money": 13870,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 815
+      },
+      {
+        "day": 35,
+        "money": 14463,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 823
+      },
+      {
+        "day": 36,
+        "money": 14757,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 834
+      },
+      {
+        "day": 37,
+        "money": 16209,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 852
+      },
+      {
+        "day": 38,
+        "money": 16758,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 864
+      },
+      {
+        "day": 39,
+        "money": 17351,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 874
+      },
+      {
+        "day": 40,
+        "money": 18504,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 893
+      },
+      {
+        "day": 41,
+        "money": 19097,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 902
+      },
+      {
+        "day": 42,
+        "money": 19646,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 916
+      },
+      {
+        "day": 43,
+        "money": 21098,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 934
+      },
+      {
+        "day": 44,
+        "money": 21092,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 969
+      },
+      {
+        "day": 45,
+        "money": 21685,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 979
+      },
+      {
+        "day": 46,
+        "money": 22343,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 989
+      },
+      {
+        "day": 47,
+        "money": 22976,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1025
+      },
+      {
+        "day": 48,
+        "money": 23270,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1036
+      },
+      {
+        "day": 49,
+        "money": 33622,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1106
+      },
+      {
+        "day": 50,
+        "money": 34311,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1147
+      },
+      {
+        "day": 51,
+        "money": 34974,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1159
+      },
+      {
+        "day": 52,
+        "money": 35848,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1173
+      },
+      {
+        "day": 53,
+        "money": 36756,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1209
+      },
+      {
+        "day": 54,
+        "money": 37050,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1220
+      },
+      {
+        "day": 55,
+        "money": 38223,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1232
+      },
+      {
+        "day": 56,
+        "money": 38832,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1259
+      },
+      {
+        "day": 57,
+        "money": 39425,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1269
+      },
+      {
+        "day": 58,
+        "money": 40299,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1282
+      },
+      {
+        "day": 59,
+        "money": 41207,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1308
+      },
+      {
+        "day": 60,
+        "money": 41501,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1319
+      },
+      {
+        "day": 61,
+        "money": 42674,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1330
+      },
+      {
+        "day": 62,
+        "money": 43463,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1349
+      },
+      {
+        "day": 63,
+        "money": 44056,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1358
+      },
+      {
+        "day": 64,
+        "money": 44930,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1370
+      },
+      {
+        "day": 65,
+        "money": 45256,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1404
+      },
+      {
+        "day": 66,
+        "money": 45550,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1415
+      },
+      {
+        "day": 67,
+        "money": 46507,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1424
+      },
+      {
+        "day": 68,
+        "money": 46831,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1461
+      },
+      {
+        "day": 69,
+        "money": 47424,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1471
+      },
+      {
+        "day": 70,
+        "money": 44903,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1508
+      },
+      {
+        "day": 71,
+        "money": 45766,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1550
+      },
+      {
+        "day": 72,
+        "money": 46060,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1567
+      },
+      {
+        "day": 73,
+        "money": 47132,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1590
+      },
+      {
+        "day": 74,
+        "money": 47701,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1628
+      },
+      {
+        "day": 75,
+        "money": 48294,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1638
+      },
+      {
+        "day": 76,
+        "money": 49042,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1657
+      },
+      {
+        "day": 77,
+        "money": 49905,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1693
+      },
+      {
+        "day": 78,
+        "money": 50199,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1704
+      },
+      {
+        "day": 79,
+        "money": 51246,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1722
+      },
+      {
+        "day": 80,
+        "money": 51810,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1759
+      },
+      {
+        "day": 81,
+        "money": 52403,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1769
+      },
+      {
+        "day": 82,
+        "money": 53151,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1788
+      },
+      {
+        "day": 83,
+        "money": 54176,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1806
+      },
+      {
+        "day": 84,
+        "money": 54470,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1817
+      }
+    ]
+  },
+  {
+    "seed": 331,
+    "route": "grower",
+    "won": true,
+    "day": 84,
+    "steps": 3238,
+    "stats": {
+      "harvest": 423,
+      "orders": 0,
+      "craft": 0,
+      "fish": 8,
+      "earned": 45576,
+      "actions": 1892,
+      "slept": 83
+    },
+    "buildings": [
+      "bridge",
+      "well",
+      "mill",
+      "greenhouse",
+      "observatory",
+      "lighthouse"
+    ],
+    "bundles": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "mine": 40,
+    "inventory": {
+      "wood": 240,
+      "stone": 200,
+      "berry": 12,
+      "herb": 10,
+      "carp": 0,
+      "mushroom": 10,
+      "radish": 0,
+      "copper": 40,
+      "carrot": 0,
+      "crystal": 67,
+      "iron": 70,
+      "trout": 0,
+      "tomato": 0,
+      "corn": 0,
+      "relic": 0,
+      "perch": 0,
+      "beet": 0,
+      "eggplant": 0,
+      "icefish": 0,
+      "snowroot": 0,
+      "leek": 0
+    },
+    "days": [
+      {
+        "day": 2,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 55
+      },
+      {
+        "day": 3,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 72
+      },
+      {
+        "day": 4,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 104
+      },
+      {
+        "day": 5,
+        "money": 374,
+        "buildings": [
+          "bridge"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 9,
+        "actions": 194
+      },
+      {
+        "day": 6,
+        "money": 176,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 9,
+        "actions": 230
+      },
+      {
+        "day": 7,
+        "money": 160,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 11,
+        "actions": 267
+      },
+      {
+        "day": 8,
+        "money": 460,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 15,
+        "actions": 340
+      },
+      {
+        "day": 9,
+        "money": 460,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 16,
+        "actions": 373
+      },
+      {
+        "day": 10,
+        "money": 921,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 20,
+        "actions": 409
+      },
+      {
+        "day": 11,
+        "money": 2781,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 485
+      },
+      {
+        "day": 12,
+        "money": 2781,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 499
+      },
+      {
+        "day": 13,
+        "money": 2885,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 520
+      },
+      {
+        "day": 14,
+        "money": 3185,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 575
+      },
+      {
+        "day": 15,
+        "money": 3185,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 585
+      },
+      {
+        "day": 16,
+        "money": 3245,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 604
+      },
+      {
+        "day": 17,
+        "money": 3545,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 643
+      },
+      {
+        "day": 18,
+        "money": 3545,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 652
+      },
+      {
+        "day": 19,
+        "money": 3610,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 667
+      },
+      {
+        "day": 20,
+        "money": 4120,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 687
+      },
+      {
+        "day": 21,
+        "money": 4744,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 692
+      },
+      {
+        "day": 22,
+        "money": 4858,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 699
+      },
+      {
+        "day": 23,
+        "money": 4273,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 723
+      },
+      {
+        "day": 24,
+        "money": 4273,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 728
+      },
+      {
+        "day": 25,
+        "money": 4273,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 733
+      },
+      {
+        "day": 26,
+        "money": 4273,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 738
+      },
+      {
+        "day": 27,
+        "money": 4273,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 742
+      },
+      {
+        "day": 28,
+        "money": 4933,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 762
+      },
+      {
+        "day": 29,
+        "money": 4933,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 767
+      },
+      {
+        "day": 30,
+        "money": 7193,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 825
+      },
+      {
+        "day": 31,
+        "money": 8807,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 852
+      },
+      {
+        "day": 32,
+        "money": 8844,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 859
+      },
+      {
+        "day": 33,
+        "money": 8844,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 863
+      },
+      {
+        "day": 34,
+        "money": 10715,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 886
+      },
+      {
+        "day": 35,
+        "money": 10715,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 891
+      },
+      {
+        "day": 36,
+        "money": 10715,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 895
+      },
+      {
+        "day": 37,
+        "money": 11705,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 915
+      },
+      {
+        "day": 38,
+        "money": 12011,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 923
+      },
+      {
+        "day": 39,
+        "money": 12011,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 928
+      },
+      {
+        "day": 40,
+        "money": 13001,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 948
+      },
+      {
+        "day": 41,
+        "money": 13001,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 953
+      },
+      {
+        "day": 42,
+        "money": 13307,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 961
+      },
+      {
+        "day": 43,
+        "money": 14297,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 981
+      },
+      {
+        "day": 44,
+        "money": 13877,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1023
+      },
+      {
+        "day": 45,
+        "money": 13877,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1028
+      },
+      {
+        "day": 46,
+        "money": 13877,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1033
+      },
+      {
+        "day": 47,
+        "money": 14962,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1067
+      },
+      {
+        "day": 48,
+        "money": 14962,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1071
+      },
+      {
+        "day": 49,
+        "money": 24312,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1143
+      },
+      {
+        "day": 50,
+        "money": 25102,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1212
+      },
+      {
+        "day": 51,
+        "money": 25172,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1219
+      },
+      {
+        "day": 52,
+        "money": 25430,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1227
+      },
+      {
+        "day": 53,
+        "money": 26120,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1277
+      },
+      {
+        "day": 54,
+        "money": 26120,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1281
+      },
+      {
+        "day": 55,
+        "money": 26378,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1289
+      },
+      {
+        "day": 56,
+        "money": 27068,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1339
+      },
+      {
+        "day": 57,
+        "money": 27068,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1343
+      },
+      {
+        "day": 58,
+        "money": 27326,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1351
+      },
+      {
+        "day": 59,
+        "money": 28016,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1385
+      },
+      {
+        "day": 60,
+        "money": 28016,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1390
+      },
+      {
+        "day": 61,
+        "money": 28274,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1397
+      },
+      {
+        "day": 62,
+        "money": 29264,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1416
+      },
+      {
+        "day": 63,
+        "money": 29264,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1421
+      },
+      {
+        "day": 64,
+        "money": 29522,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1429
+      },
+      {
+        "day": 65,
+        "money": 29147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1471
+      },
+      {
+        "day": 66,
+        "money": 29147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1476
+      },
+      {
+        "day": 67,
+        "money": 29147,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1481
+      },
+      {
+        "day": 68,
+        "money": 29457,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1531
+      },
+      {
+        "day": 69,
+        "money": 29457,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1536
+      },
+      {
+        "day": 70,
+        "money": 26278,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1569
+      },
+      {
+        "day": 71,
+        "money": 26878,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1626
+      },
+      {
+        "day": 72,
+        "money": 26878,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1638
+      },
+      {
+        "day": 73,
+        "money": 27023,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1658
+      },
+      {
+        "day": 74,
+        "money": 27628,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1710
+      },
+      {
+        "day": 75,
+        "money": 27628,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1715
+      },
+      {
+        "day": 76,
+        "money": 27748,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1729
+      },
+      {
+        "day": 77,
+        "money": 28348,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1779
+      },
+      {
+        "day": 78,
+        "money": 28348,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1784
+      },
+      {
+        "day": 79,
+        "money": 28468,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1798
+      },
+      {
+        "day": 80,
+        "money": 29068,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1848
+      },
+      {
+        "day": 81,
+        "money": 29068,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1853
+      },
+      {
+        "day": 82,
+        "money": 29188,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1867
+      },
+      {
+        "day": 83,
+        "money": 30058,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1887
+      },
+      {
+        "day": 84,
+        "money": 30058,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1892
+      }
+    ]
+  },
+  {
+    "seed": 331,
+    "route": "artisan",
+    "won": true,
+    "day": 84,
+    "steps": 3405,
+    "stats": {
+      "harvest": 279,
+      "orders": 5,
+      "craft": 129,
+      "fish": 8,
+      "earned": 78314,
+      "actions": 1877,
+      "slept": 83
+    },
+    "buildings": [
+      "bridge",
+      "well",
+      "mill",
+      "greenhouse",
+      "observatory",
+      "lighthouse"
+    ],
+    "bundles": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "mine": 40,
+    "inventory": {
+      "wood": 240,
+      "stone": 200,
+      "berry": 12,
+      "herb": 10,
+      "carp": 0,
+      "mushroom": 10,
+      "radish": 0,
+      "carrot": 0,
+      "crystal": 67,
+      "copper": 31,
+      "iron": 95,
+      "egg": 3,
+      "jam": 0,
+      "milk": 0,
+      "wool": 0,
+      "cheese": 0,
+      "cloth": 0,
+      "trout": 0,
+      "tomato": 0,
+      "corn": 0,
+      "perch": 0,
+      "beet": 0,
+      "eggplant": 0,
+      "icefish": 0,
+      "snowroot": 0,
+      "leek": 0
+    },
+    "days": [
+      {
+        "day": 2,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 43
+      },
+      {
+        "day": 3,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 60
+      },
+      {
+        "day": 4,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 86
+      },
+      {
+        "day": 5,
+        "money": 326,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 129
+      },
+      {
+        "day": 6,
+        "money": 348,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 153
+      },
+      {
+        "day": 7,
+        "money": 362,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 209
+      },
+      {
+        "day": 8,
+        "money": 542,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 250
+      },
+      {
+        "day": 9,
+        "money": 564,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 263
+      },
+      {
+        "day": 10,
+        "money": 624,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 284
+      },
+      {
+        "day": 11,
+        "money": 643,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 23,
+        "actions": 374
+      },
+      {
+        "day": 12,
+        "money": 659,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 407
+      },
+      {
+        "day": 13,
+        "money": 945,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 432
+      },
+      {
+        "day": 14,
+        "money": 1281,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 473
+      },
+      {
+        "day": 15,
+        "money": 1479,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 486
+      },
+      {
+        "day": 16,
+        "money": 1737,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 508
+      },
+      {
+        "day": 17,
+        "money": 2345,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 534
+      },
+      {
+        "day": 18,
+        "money": 2968,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 543
+      },
+      {
+        "day": 19,
+        "money": 3506,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 557
+      },
+      {
+        "day": 20,
+        "money": 3992,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 576
+      },
+      {
+        "day": 21,
+        "money": 5044,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 585
+      },
+      {
+        "day": 22,
+        "money": 5338,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 596
+      },
+      {
+        "day": 23,
+        "money": 5173,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 618
+      },
+      {
+        "day": 24,
+        "money": 5413,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 629
+      },
+      {
+        "day": 25,
+        "money": 6163,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 638
+      },
+      {
+        "day": 26,
+        "money": 6403,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 648
+      },
+      {
+        "day": 27,
+        "money": 6873,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 657
+      },
+      {
+        "day": 28,
+        "money": 7613,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 676
+      },
+      {
+        "day": 29,
+        "money": 8083,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 685
+      },
+      {
+        "day": 30,
+        "money": 9163,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 742
+      },
+      {
+        "day": 31,
+        "money": 11032,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 765
+      },
+      {
+        "day": 32,
+        "money": 11287,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 776
+      },
+      {
+        "day": 33,
+        "money": 11801,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 786
+      },
+      {
+        "day": 34,
+        "money": 13071,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 808
+      },
+      {
+        "day": 35,
+        "money": 14389,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 817
+      },
+      {
+        "day": 36,
+        "money": 14683,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 827
+      },
+      {
+        "day": 37,
+        "money": 16135,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 845
+      },
+      {
+        "day": 38,
+        "money": 16684,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 858
+      },
+      {
+        "day": 39,
+        "money": 17277,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 868
+      },
+      {
+        "day": 40,
+        "money": 18430,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 887
+      },
+      {
+        "day": 41,
+        "money": 19108,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 896
+      },
+      {
+        "day": 42,
+        "money": 19657,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 910
+      },
+      {
+        "day": 43,
+        "money": 21109,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 928
+      },
+      {
+        "day": 44,
+        "money": 21103,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 963
+      },
+      {
+        "day": 45,
+        "money": 21696,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 973
+      },
+      {
+        "day": 46,
+        "money": 22354,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 983
+      },
+      {
+        "day": 47,
+        "money": 22987,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1009
+      },
+      {
+        "day": 48,
+        "money": 23281,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1019
+      },
+      {
+        "day": 49,
+        "money": 32718,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 39,
+        "actions": 1088
+      },
+      {
+        "day": 50,
+        "money": 35727,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 39,
+        "actions": 1176
+      },
+      {
+        "day": 51,
+        "money": 40150,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1206
+      },
+      {
+        "day": 52,
+        "money": 41094,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1222
+      },
+      {
+        "day": 53,
+        "money": 42002,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1259
+      },
+      {
+        "day": 54,
+        "money": 42381,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1270
+      },
+      {
+        "day": 55,
+        "money": 43554,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1282
+      },
+      {
+        "day": 56,
+        "money": 44163,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1319
+      },
+      {
+        "day": 57,
+        "money": 44756,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1328
+      },
+      {
+        "day": 58,
+        "money": 45630,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1341
+      },
+      {
+        "day": 59,
+        "money": 46538,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1367
+      },
+      {
+        "day": 60,
+        "money": 46832,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1378
+      },
+      {
+        "day": 61,
+        "money": 48005,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1389
+      },
+      {
+        "day": 62,
+        "money": 48794,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1407
+      },
+      {
+        "day": 63,
+        "money": 49387,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1417
+      },
+      {
+        "day": 64,
+        "money": 50261,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1430
+      },
+      {
+        "day": 65,
+        "money": 50587,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1464
+      },
+      {
+        "day": 66,
+        "money": 50881,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1475
+      },
+      {
+        "day": 67,
+        "money": 51923,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1484
+      },
+      {
+        "day": 68,
+        "money": 52247,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1521
+      },
+      {
+        "day": 69,
+        "money": 52840,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1531
+      },
+      {
+        "day": 70,
+        "money": 50319,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1568
+      },
+      {
+        "day": 71,
+        "money": 51182,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1610
+      },
+      {
+        "day": 72,
+        "money": 51476,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1627
+      },
+      {
+        "day": 73,
+        "money": 52548,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1650
+      },
+      {
+        "day": 74,
+        "money": 53117,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1688
+      },
+      {
+        "day": 75,
+        "money": 53710,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1698
+      },
+      {
+        "day": 76,
+        "money": 54458,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1717
+      },
+      {
+        "day": 77,
+        "money": 55321,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1753
+      },
+      {
+        "day": 78,
+        "money": 55615,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1764
+      },
+      {
+        "day": 79,
+        "money": 56747,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1782
+      },
+      {
+        "day": 80,
+        "money": 57671,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1819
+      },
+      {
+        "day": 81,
+        "money": 58264,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1829
+      },
+      {
+        "day": 82,
+        "money": 59012,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1848
+      },
+      {
+        "day": 83,
+        "money": 60037,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1866
+      },
+      {
+        "day": 84,
+        "money": 60331,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1877
+      }
+    ]
+  },
+  {
+    "seed": 927,
+    "route": "grower",
+    "won": true,
+    "day": 84,
+    "steps": 3206,
+    "stats": {
+      "harvest": 423,
+      "orders": 1,
+      "craft": 0,
+      "fish": 8,
+      "earned": 45181,
+      "actions": 1911,
+      "slept": 83
+    },
+    "buildings": [
+      "bridge",
+      "well",
+      "mill",
+      "greenhouse",
+      "observatory",
+      "lighthouse"
+    ],
+    "bundles": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "mine": 40,
+    "inventory": {
+      "wood": 240,
+      "stone": 200,
+      "berry": 12,
+      "herb": 10,
+      "carp": 0,
+      "mushroom": 10,
+      "radish": 0,
+      "copper": 35,
+      "carrot": 0,
+      "crystal": 67,
+      "iron": 70,
+      "trout": 0,
+      "tomato": 0,
+      "corn": 0,
+      "relic": 0,
+      "perch": 0,
+      "beet": 0,
+      "eggplant": 0,
+      "icefish": 0,
+      "snowroot": 0,
+      "leek": 0
+    },
+    "days": [
+      {
+        "day": 2,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 58
+      },
+      {
+        "day": 3,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 95
+      },
+      {
+        "day": 4,
+        "money": 212,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 130
+      },
+      {
+        "day": 5,
+        "money": 302,
+        "buildings": [
+          "bridge"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 6,
+        "actions": 206
+      },
+      {
+        "day": 6,
+        "money": 302,
+        "buildings": [
+          "bridge"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 8,
+        "actions": 242
+      },
+      {
+        "day": 7,
+        "money": 654,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 284
+      },
+      {
+        "day": 8,
+        "money": 154,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 16,
+        "actions": 362
+      },
+      {
+        "day": 9,
+        "money": 154,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 16,
+        "actions": 392
+      },
+      {
+        "day": 10,
+        "money": 452,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 20,
+        "actions": 428
+      },
+      {
+        "day": 11,
+        "money": 2237,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 504
+      },
+      {
+        "day": 12,
+        "money": 2237,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 518
+      },
+      {
+        "day": 13,
+        "money": 2354,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 536
+      },
+      {
+        "day": 14,
+        "money": 2654,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 575
+      },
+      {
+        "day": 15,
+        "money": 2654,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 585
+      },
+      {
+        "day": 16,
+        "money": 2714,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 604
+      },
+      {
+        "day": 17,
+        "money": 3014,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 643
+      },
+      {
+        "day": 18,
+        "money": 3014,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 653
+      },
+      {
+        "day": 19,
+        "money": 3074,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 668
+      },
+      {
+        "day": 20,
+        "money": 3614,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 690
+      },
+      {
+        "day": 21,
+        "money": 4238,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 695
+      },
+      {
+        "day": 22,
+        "money": 4352,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 702
+      },
+      {
+        "day": 23,
+        "money": 3767,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 726
+      },
+      {
+        "day": 24,
+        "money": 3767,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 731
+      },
+      {
+        "day": 25,
+        "money": 3767,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 736
+      },
+      {
+        "day": 26,
+        "money": 3767,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 741
+      },
+      {
+        "day": 27,
+        "money": 3767,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 746
+      },
+      {
+        "day": 28,
+        "money": 4427,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 765
+      },
+      {
+        "day": 29,
+        "money": 4427,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 770
+      },
+      {
+        "day": 30,
+        "money": 6722,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 827
+      },
+      {
+        "day": 31,
+        "money": 8336,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 853
+      },
+      {
+        "day": 32,
+        "money": 8373,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 861
+      },
+      {
+        "day": 33,
+        "money": 8373,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 866
+      },
+      {
+        "day": 34,
+        "money": 10244,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 888
+      },
+      {
+        "day": 35,
+        "money": 10244,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 893
+      },
+      {
+        "day": 36,
+        "money": 10244,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 898
+      },
+      {
+        "day": 37,
+        "money": 11234,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 917
+      },
+      {
+        "day": 38,
+        "money": 11540,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 925
+      },
+      {
+        "day": 39,
+        "money": 11540,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 930
+      },
+      {
+        "day": 40,
+        "money": 12530,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 949
+      },
+      {
+        "day": 41,
+        "money": 12530,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 954
+      },
+      {
+        "day": 42,
+        "money": 12836,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 962
+      },
+      {
+        "day": 43,
+        "money": 13826,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 981
+      },
+      {
+        "day": 44,
+        "money": 13406,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1023
+      },
+      {
+        "day": 45,
+        "money": 13406,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1028
+      },
+      {
+        "day": 46,
+        "money": 13406,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1033
+      },
+      {
+        "day": 47,
+        "money": 13766,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1083
+      },
+      {
+        "day": 48,
+        "money": 13766,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1088
+      },
+      {
+        "day": 49,
+        "money": 23841,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1160
+      },
+      {
+        "day": 50,
+        "money": 24631,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1213
+      },
+      {
+        "day": 51,
+        "money": 24777,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1220
+      },
+      {
+        "day": 52,
+        "money": 25035,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1228
+      },
+      {
+        "day": 53,
+        "money": 25725,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1278
+      },
+      {
+        "day": 54,
+        "money": 25725,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1283
+      },
+      {
+        "day": 55,
+        "money": 25983,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1290
+      },
+      {
+        "day": 56,
+        "money": 26673,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1340
+      },
+      {
+        "day": 57,
+        "money": 26673,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1344
+      },
+      {
+        "day": 58,
+        "money": 26931,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1352
+      },
+      {
+        "day": 59,
+        "money": 27621,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1402
+      },
+      {
+        "day": 60,
+        "money": 27621,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1407
+      },
+      {
+        "day": 61,
+        "money": 27879,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1415
+      },
+      {
+        "day": 62,
+        "money": 28869,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1435
+      },
+      {
+        "day": 63,
+        "money": 28869,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1440
+      },
+      {
+        "day": 64,
+        "money": 29127,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1448
+      },
+      {
+        "day": 65,
+        "money": 28752,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1490
+      },
+      {
+        "day": 66,
+        "money": 28752,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1495
+      },
+      {
+        "day": 67,
+        "money": 28752,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1500
+      },
+      {
+        "day": 68,
+        "money": 29062,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1550
+      },
+      {
+        "day": 69,
+        "money": 29062,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1555
+      },
+      {
+        "day": 70,
+        "money": 25883,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1588
+      },
+      {
+        "day": 71,
+        "money": 26483,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1645
+      },
+      {
+        "day": 72,
+        "money": 26483,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1657
+      },
+      {
+        "day": 73,
+        "money": 26628,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1677
+      },
+      {
+        "day": 74,
+        "money": 27233,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1729
+      },
+      {
+        "day": 75,
+        "money": 27233,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1734
+      },
+      {
+        "day": 76,
+        "money": 27353,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1748
+      },
+      {
+        "day": 77,
+        "money": 27953,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1798
+      },
+      {
+        "day": 78,
+        "money": 27953,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1803
+      },
+      {
+        "day": 79,
+        "money": 28073,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1817
+      },
+      {
+        "day": 80,
+        "money": 28673,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1867
+      },
+      {
+        "day": 81,
+        "money": 28673,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1872
+      },
+      {
+        "day": 82,
+        "money": 28793,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1886
+      },
+      {
+        "day": 83,
+        "money": 29663,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1906
+      },
+      {
+        "day": 84,
+        "money": 29663,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1911
+      }
+    ]
+  },
+  {
+    "seed": 927,
+    "route": "artisan",
+    "won": true,
+    "day": 84,
+    "steps": 3457,
+    "stats": {
+      "harvest": 279,
+      "orders": 4,
+      "craft": 129,
+      "fish": 8,
+      "earned": 78212,
+      "actions": 1908,
+      "slept": 83
+    },
+    "buildings": [
+      "bridge",
+      "well",
+      "mill",
+      "greenhouse",
+      "observatory",
+      "lighthouse"
+    ],
+    "bundles": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "mine": 40,
+    "inventory": {
+      "wood": 240,
+      "stone": 200,
+      "berry": 12,
+      "herb": 10,
+      "carp": 0,
+      "mushroom": 10,
+      "radish": 0,
+      "copper": 27,
+      "carrot": 0,
+      "crystal": 67,
+      "iron": 95,
+      "egg": 3,
+      "jam": 0,
+      "milk": 0,
+      "wool": 0,
+      "cheese": 0,
+      "cloth": 0,
+      "trout": 0,
+      "tomato": 0,
+      "corn": 0,
+      "perch": 0,
+      "beet": 0,
+      "eggplant": 0,
+      "icefish": 0,
+      "snowroot": 0,
+      "leek": 0
+    },
+    "days": [
+      {
+        "day": 2,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 55
+      },
+      {
+        "day": 3,
+        "money": 248,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 84
+      },
+      {
+        "day": 4,
+        "money": 283,
+        "buildings": [],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 0,
+        "actions": 111
+      },
+      {
+        "day": 5,
+        "money": 511,
+        "buildings": [
+          "bridge"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 193
+      },
+      {
+        "day": 6,
+        "money": 511,
+        "buildings": [
+          "bridge"
+        ],
+        "bundles": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 220
+      },
+      {
+        "day": 7,
+        "money": 495,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 244
+      },
+      {
+        "day": 8,
+        "money": 697,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 284
+      },
+      {
+        "day": 9,
+        "money": 697,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 295
+      },
+      {
+        "day": 10,
+        "money": 757,
+        "buildings": [
+          "bridge",
+          "well"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 10,
+        "actions": 316
+      },
+      {
+        "day": 11,
+        "money": 776,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 23,
+        "actions": 406
+      },
+      {
+        "day": 12,
+        "money": 792,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 439
+      },
+      {
+        "day": 13,
+        "money": 1078,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 460
+      },
+      {
+        "day": 14,
+        "money": 1414,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 491
+      },
+      {
+        "day": 15,
+        "money": 1612,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 504
+      },
+      {
+        "day": 16,
+        "money": 1870,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 526
+      },
+      {
+        "day": 17,
+        "money": 2478,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 552
+      },
+      {
+        "day": 18,
+        "money": 3101,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 562
+      },
+      {
+        "day": 19,
+        "money": 3639,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 576
+      },
+      {
+        "day": 20,
+        "money": 4125,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 595
+      },
+      {
+        "day": 21,
+        "money": 5177,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 604
+      },
+      {
+        "day": 22,
+        "money": 5471,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 615
+      },
+      {
+        "day": 23,
+        "money": 5306,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 637
+      },
+      {
+        "day": 24,
+        "money": 5546,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 648
+      },
+      {
+        "day": 25,
+        "money": 6381,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 657
+      },
+      {
+        "day": 26,
+        "money": 6621,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 667
+      },
+      {
+        "day": 27,
+        "money": 7176,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 677
+      },
+      {
+        "day": 28,
+        "money": 7916,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 695
+      },
+      {
+        "day": 29,
+        "money": 8386,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill"
+        ],
+        "bundles": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "best": 25,
+        "actions": 704
+      },
+      {
+        "day": 30,
+        "money": 9813,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 760
+      },
+      {
+        "day": 31,
+        "money": 11370,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 782
+      },
+      {
+        "day": 32,
+        "money": 11625,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 794
+      },
+      {
+        "day": 33,
+        "money": 12117,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 805
+      },
+      {
+        "day": 34,
+        "money": 14112,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 826
+      },
+      {
+        "day": 35,
+        "money": 14705,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 835
+      },
+      {
+        "day": 36,
+        "money": 14999,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 846
+      },
+      {
+        "day": 37,
+        "money": 16451,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 863
+      },
+      {
+        "day": 38,
+        "money": 17000,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 876
+      },
+      {
+        "day": 39,
+        "money": 17678,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 886
+      },
+      {
+        "day": 40,
+        "money": 18831,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 904
+      },
+      {
+        "day": 41,
+        "money": 19424,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 913
+      },
+      {
+        "day": 42,
+        "money": 19973,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 927
+      },
+      {
+        "day": 43,
+        "money": 21425,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 944
+      },
+      {
+        "day": 44,
+        "money": 21419,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 979
+      },
+      {
+        "day": 45,
+        "money": 22012,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 989
+      },
+      {
+        "day": 46,
+        "money": 22670,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 999
+      },
+      {
+        "day": 47,
+        "money": 23303,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1035
+      },
+      {
+        "day": 48,
+        "money": 23597,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "best": 35,
+        "actions": 1046
+      },
+      {
+        "day": 49,
+        "money": 33034,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 39,
+        "actions": 1115
+      },
+      {
+        "day": 50,
+        "money": 36155,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 39,
+        "actions": 1195
+      },
+      {
+        "day": 51,
+        "money": 40578,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1225
+      },
+      {
+        "day": 52,
+        "money": 41522,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1241
+      },
+      {
+        "day": 53,
+        "money": 42430,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1278
+      },
+      {
+        "day": 54,
+        "money": 42724,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1290
+      },
+      {
+        "day": 55,
+        "money": 43897,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1301
+      },
+      {
+        "day": 56,
+        "money": 44506,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1338
+      },
+      {
+        "day": 57,
+        "money": 45099,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1347
+      },
+      {
+        "day": 58,
+        "money": 45973,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1360
+      },
+      {
+        "day": 59,
+        "money": 46881,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1396
+      },
+      {
+        "day": 60,
+        "money": 47175,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1407
+      },
+      {
+        "day": 61,
+        "money": 48348,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1419
+      },
+      {
+        "day": 62,
+        "money": 49137,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1438
+      },
+      {
+        "day": 63,
+        "money": 49730,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1448
+      },
+      {
+        "day": 64,
+        "money": 50604,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1461
+      },
+      {
+        "day": 65,
+        "money": 50930,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1495
+      },
+      {
+        "day": 66,
+        "money": 51224,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1506
+      },
+      {
+        "day": 67,
+        "money": 52181,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1515
+      },
+      {
+        "day": 68,
+        "money": 52505,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1552
+      },
+      {
+        "day": 69,
+        "money": 53098,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "best": 40,
+        "actions": 1562
+      },
+      {
+        "day": 70,
+        "money": 50577,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1599
+      },
+      {
+        "day": 71,
+        "money": 51440,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1641
+      },
+      {
+        "day": 72,
+        "money": 51734,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1658
+      },
+      {
+        "day": 73,
+        "money": 52806,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1681
+      },
+      {
+        "day": 74,
+        "money": 53375,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1719
+      },
+      {
+        "day": 75,
+        "money": 53968,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1729
+      },
+      {
+        "day": 76,
+        "money": 54716,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1748
+      },
+      {
+        "day": 77,
+        "money": 55579,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1784
+      },
+      {
+        "day": 78,
+        "money": 55873,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1795
+      },
+      {
+        "day": 79,
+        "money": 56920,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1813
+      },
+      {
+        "day": 80,
+        "money": 57569,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1850
+      },
+      {
+        "day": 81,
+        "money": 58162,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1860
+      },
+      {
+        "day": 82,
+        "money": 58910,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1879
+      },
+      {
+        "day": 83,
+        "money": 59935,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1897
+      },
+      {
+        "day": 84,
+        "money": 60229,
+        "buildings": [
+          "bridge",
+          "well",
+          "mill",
+          "greenhouse",
+          "observatory",
+          "lighthouse"
+        ],
+        "bundles": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "best": 40,
+        "actions": 1908
+      }
+    ]
+  }
+]

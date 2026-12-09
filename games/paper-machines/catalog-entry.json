@@ -1,0 +1,17 @@
+{
+  "title": "纸械试验场",
+  "description": "把木杆、轮轴、弹簧和绳索装成会动的纸木机器，亲自驾驶，送件、越沟、爬坡，再改一个地方。",
+  "path": "./games/paper-machines/index.html",
+  "category": "益智",
+  "color": "#dce5d8",
+  "cover": "./games/paper-machines/cover.svg",
+  "locales": {
+    "en": { "title": "Paper Machines", "description": "Build a paperwood machine with rods, wheels, springs and ropes. Drive, deliver, cross gaps, then change one thing and try again." },
+    "ja": { "title": "紙の機械工房", "description": "棒、車輪、ばね、ロープで紙木の機械を組み立てよう。運転して配達し、溝や坂を越え、改良してもう一度。" },
+    "ko": { "title": "종이 기계 실험실", "description": "막대, 바퀴, 용수철과 줄로 종이목재 기계를 만드세요. 직접 운전해 배달하고 도랑과 언덕을 넘으며 수정해 보세요." },
+    "fr": { "title": "Machines de papier", "description": "Assemblez tiges, roues, ressorts et cordes. Conduisez votre machine, livrez des colis, franchissez les fossés, puis améliorez-la." },
+    "de": { "title": "Papiermaschinen", "description": "Baue aus Stäben, Rädern, Federn und Seilen eine Maschine. Fahre, liefere, überwinde Gräben und verbessere deinen Entwurf." },
+    "es": { "title": "Máquinas de papel", "description": "Construye con barras, ruedas, resortes y cuerdas. Conduce, entrega paquetes, cruza fosos y mejora tu máquina tras cada prueba." },
+    "pt-BR": { "title": "Máquinas de papel", "description": "Construa com barras, rodas, molas e cordas. Dirija, entregue pacotes, atravesse valas e melhore sua máquina a cada teste." }
+  }
+}

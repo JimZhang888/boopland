@@ -1,0 +1,351 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "outside": [],
+      "board": {
+        "x": 6,
+        "y": 84,
+        "width": 308,
+        "height": 199,
+        "top": 84,
+        "right": 314,
+        "bottom": 283,
+        "left": 6
+      }
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scrollWidth": 360,
+      "scrollHeight": 640,
+      "outside": [],
+      "board": {
+        "x": 45.5,
+        "y": 85,
+        "width": 269,
+        "height": 269,
+        "top": 85,
+        "right": 314.5,
+        "bottom": 354,
+        "left": 45.5
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "outside": [],
+      "board": {
+        "x": 6,
+        "y": 132.5,
+        "width": 378,
+        "height": 378,
+        "top": 132.5,
+        "right": 384,
+        "bottom": 510.5,
+        "left": 6
+      }
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320,
+      "outside": [],
+      "board": {
+        "x": 36.5,
+        "y": 77,
+        "width": 220,
+        "height": 220,
+        "top": 77,
+        "right": 256.5,
+        "bottom": 297,
+        "left": 36.5
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 390,
+      "outside": [],
+      "board": {
+        "x": 139.5,
+        "y": 77,
+        "width": 290,
+        "height": 290,
+        "top": 77,
+        "right": 429.5,
+        "bottom": 367,
+        "left": 139.5
+      }
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024,
+      "outside": [],
+      "board": {
+        "x": 10,
+        "y": 275,
+        "width": 454,
+        "height": 454,
+        "top": 275,
+        "right": 464,
+        "bottom": 729,
+        "left": 10
+      }
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "outside": [],
+      "board": {
+        "x": 89,
+        "y": 98,
+        "width": 552,
+        "height": 552,
+        "top": 98,
+        "right": 641,
+        "bottom": 650,
+        "left": 89
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720,
+      "outside": [],
+      "board": {
+        "x": 241,
+        "y": 98,
+        "width": 504,
+        "height": 504,
+        "top": 98,
+        "right": 745,
+        "bottom": 602,
+        "left": 241
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "outside": [],
+      "board": {
+        "x": 381,
+        "y": 98,
+        "width": 864,
+        "height": 864,
+        "top": 98,
+        "right": 1245,
+        "bottom": 962,
+        "left": 381
+      }
+    }
+  ],
+  "locales": [
+    {
+      "lang": "zh-CN",
+      "title": "荒原复绿",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "en",
+      "title": "Wasteland Rewild",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "ja",
+      "title": "荒野に芽吹く",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "ko",
+      "title": "황무지에 새싹",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "fr",
+      "title": "Le retour du vivant",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "de",
+      "title": "Wildnis kehrt zurück",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "es",
+      "title": "Vuelve la vida",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    },
+    {
+      "lang": "pt-BR",
+      "title": "O retorno do verde",
+      "bounds": {
+        "width": 320,
+        "height": 568,
+        "scrollWidth": 320,
+        "scrollHeight": 568,
+        "outside": [],
+        "board": {
+          "x": 61.5,
+          "y": 85,
+          "width": 197,
+          "height": 197,
+          "top": 85,
+          "right": 258.5,
+          "bottom": 282,
+          "left": 61.5
+        }
+      }
+    }
+  ],
+  "checks": [
+    "Mouse select/apply and exact undo",
+    "Keyboard tool, selection, invalid action, pause/resume",
+    "Map 1 legal UI victory",
+    "Map 2 legal UI victory",
+    "Map 3 legal UI victory",
+    "Map 4 legal UI victory",
+    "Map 5 legal UI victory",
+    "Map 6 legal UI victory",
+    "Map 7 legal UI victory",
+    "Map 8 legal UI victory",
+    "All eight completions and victory survive reload",
+    "Final map with all goals and animals fits 320x568 and 568x320 in every language",
+    "All completed maps available in atlas",
+    "Corrupt save safely resets",
+    "Active game and undo history survive reload",
+    "Blur pauses and resumes",
+    "Real browser touchscreen tap applies and undoes",
+    "Blocked storage still allows play and explains persistence",
+    "file:// local scripts, CSS, SVG, interactions, language return link"
+  ],
+  "errors": [],
+  "resources": [],
+  "passed": true
+}

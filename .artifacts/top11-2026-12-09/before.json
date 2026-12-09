@@ -1,0 +1,118 @@
+{
+  "phase": "before",
+  "games": [
+    {
+      "title": "墨牌工坊",
+      "path": "./games/ink-poker/index.html",
+      "score": 94.3
+    },
+    {
+      "title": "纸塔牌途",
+      "path": "./games/paper-spire/index.html",
+      "score": 94.3
+    },
+    {
+      "title": "纸上远征：浮岛商旅",
+      "path": "./games/skybound-caravan/index.html",
+      "score": 94.3
+    },
+    {
+      "title": "纸上 2048",
+      "path": "./games/paper-2048/index.html",
+      "score": 93.3
+    },
+    {
+      "title": "口袋停车场",
+      "path": "./games/pocket-traffic/index.html",
+      "score": 92
+    },
+    {
+      "title": "袖珍文明",
+      "path": "./games/pocket-civilization/index.html",
+      "score": 91.5
+    },
+    {
+      "title": "六角小田园",
+      "path": "./games/hex-meadow/index.html",
+      "score": 91.3
+    },
+    {
+      "title": "管线工坊",
+      "path": "./games/pipe-workshop/index.html",
+      "score": 91.3
+    },
+    {
+      "title": "云岫问心",
+      "path": "./games/cloud-vow/index.html",
+      "score": 91
+    },
+    {
+      "title": "背包远征",
+      "path": "./games/backpack-frontier/index.html",
+      "score": 91
+    },
+    {
+      "title": "纸上防线 · MaxTD",
+      "path": "./games/maxtd/index.html",
+      "score": 90.5
+    }
+  ],
+  "checks": [
+    {
+      "name": "ink-poker: selecting a card preserves its keyboard focus",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await focused(p,`#hand [data-card=\"${id}\"]`))\n"
+    },
+    {
+      "name": "paper-spire: Enter on a target selects it without playing a card",
+      "passed": false,
+      "error": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    act: 0,\n    battle: {\n+     attacksPlayed: 1,\n+     discard: [\n+       5\n+     ],\n-     attacksPlayed: 0,\n-     discard: [],\n      draw: [\n        10,\n        8,\n        6,\n        7,\n...\n          elite: false,\n+         hp: 22,\n-         hp: 29,\n          intent: {\n            block: 6,\n            damage: 4,\n            hits: 1\n          },\n...\n      hand: [\n-       5,\n        1,\n        3,\n        9,\n        2\n      ],\n      turn: 1,\n+     turnPlays: 1,\n-     turnPlays: 0,\n      type: 'combat'\n    },\n    deck: [\n      {\n        id: 'strike',\n...\n      block: 2,\n+     energy: 2,\n-     energy: 3,\n      gold: 65,\n      hp: 88,\n      maxHp: 88,\n      status: {\n        dex: 0,\n...\n      elites: 0,\n+     played: 1,\n-     played: 0,\n      turns: 1\n    },\n    version: 1\n  }\n"
+    },
+    {
+      "name": "skybound-caravan: cargo dialog isolates background and preserves cell focus",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await p.locator('[data-a=pause]').evaluate(e=>!!e.closest('[inert]')))\n"
+    },
+    {
+      "name": "paper-2048: fast direction input is buffered through animation",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n1 !== 2\n"
+    },
+    {
+      "name": "pocket-traffic: restart confirmation protects a started puzzle",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await p.locator('#dialog').evaluate(e=>e.open))\n"
+    },
+    {
+      "name": "pocket-civilization: next unit hands keyboard control to the map",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await focused(p,'#map'))\n"
+    },
+    {
+      "name": "hex-meadow: preview includes quest rewards without changing state",
+      "passed": false,
+      "error": "Expected values to be strictly equal:\n\n30 !== 130\n"
+    },
+    {
+      "name": "pipe-workshop: keyboard hint keeps selected tile and focus together",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await focused(p,'#board .hinted'))\n"
+    },
+    {
+      "name": "cloud-vow: cultivation tabs retain focus when redrawn",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await focused(p,tab))\n"
+    },
+    {
+      "name": "backpack-frontier: selecting equipment retains board focus",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await focused(p,`#board [data-uid=\"${uid}\"]`))\n"
+    },
+    {
+      "name": "maxtd: holding an arrow moves the grid cursor repeatedly",
+      "passed": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(await p.evaluate(()=>!!testGame.buildingAt(6,6)))\n"
+    }
+  ],
+  "errors": []
+}

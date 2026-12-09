@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-09",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2746,
+      "sha256": "860d2171e2a775dd42c7f2af7f1b7b355ac3a059509c7976dafefe723ad3021f"
+    },
+    {
+      "name": "style.css",
+      "bytes": 9518,
+      "sha256": "ddc65f44e41d6f683408c415f0fd39cc7a64e73af24a06074cf00eaa02dc9fb3"
+    },
+    {
+      "name": "translations.js",
+      "bytes": 30710,
+      "sha256": "50d383591658e862decbdd8783b49af8230304c6dca110abe5680501e3b94bff"
+    },
+    {
+      "name": "levels.js",
+      "bytes": 3507,
+      "sha256": "68518b1ba7972a9395dab1b54d903a50a25bec1f4e36fa70f715442bdc79d235"
+    },
+    {
+      "name": "engine.js",
+      "bytes": 8602,
+      "sha256": "03009810f8f081ee48bca6226b2c60e95313c07e5c6e30596f941d98d8230729"
+    },
+    {
+      "name": "render.js",
+      "bytes": 9093,
+      "sha256": "3f30ae67a33da35dcf7b7cc13b1c0a28f5ce15370f37b756975050ea6f6501b2"
+    },
+    {
+      "name": "game.js",
+      "bytes": 14848,
+      "sha256": "811b31735f5cebf10cdca9d6695507913f992c90069a101ab4d2653651a1a03f"
+    },
+    {
+      "name": "cover.svg",
+      "bytes": 2831,
+      "sha256": "09a74519d40e5329e6474b859fce53851f1b4814f877eabb119616ceb516d7ff"
+    },
+    {
+      "name": "catalog-entry.json",
+      "bytes": 1776,
+      "sha256": "d5c36a5f6c769888712531c828b8555288d72724850b9045606c880a8174b1a5"
+    },
+    {
+      "name": "README.md",
+      "bytes": 4595,
+      "sha256": "98f21163bd3544ff947b6eb190256d08a17a22661ceeb6b2718edea3ab0f10e8"
+    },
+    {
+      "name": "quality-report.md",
+      "bytes": 13141,
+      "sha256": "611d076ef3ab49cdfbd94234ba72b27243f2d90715c0ba7ac6311e7ebce2417e"
+    }
+  ],
+  "evidenceOrder": [
+    "browser-campaign.json: full 18-room run after replay-race fix",
+    "browser-polish.json: final mirror endpoint fix; all 18 logs replayed plus live bank-shot route and replay stress",
+    "browser-checks.json: full layouts/localization/storage/lifecycle and 83.069-second RAF sample",
+    "browser-touch-polish.json: final simultaneous touch and tablet/help changes",
+    "browser-language-states.json: final retry-feedback cleanup, eight-language pause/win/replay/failure/retry"
+  ]
+}

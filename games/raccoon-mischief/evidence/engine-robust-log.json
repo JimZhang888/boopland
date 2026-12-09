@@ -1,0 +1,30 @@
+{
+  "result": "pass",
+  "log": [
+    {
+      "test": "exact corner regression",
+      "pass": true
+    },
+    {
+      "test": "270 mixed-step path routes, restore at every destination",
+      "seed": 179,
+      "pass": true
+    },
+    {
+      "test": "two legal strategies for off-duty task",
+      "strategies": [
+        "chained sound",
+        "carry possession and lead chase"
+      ],
+      "pass": true
+    },
+    {
+      "test": "finale first, then reset during visit; progress and homes retained",
+      "pass": true
+    },
+    {
+      "test": "corrupted reverse ownership and NPC path rejected",
+      "pass": true
+    }
+  ]
+}

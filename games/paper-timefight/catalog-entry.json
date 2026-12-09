@@ -1,0 +1,17 @@
+{
+  "title": "时停纸战",
+  "description": "停步观察墨迹，移动推进时间。在三章纸页战场中走位、投掷与反弹，再回放自己的精彩战斗。",
+  "path": "./games/paper-timefight/index.html",
+  "category": "动作",
+  "color": "#dce5d8",
+  "cover": "./games/paper-timefight/cover.svg",
+  "locales": {
+    "en": { "title": "Paper Timefight", "description": "Stop to read the ink, move to advance time. Dodge, throw and deflect through three paper chapters, then replay your own fight." },
+    "ja": { "title": "紙の時止めバトル", "description": "止まって軌道を読み、動いて時を進める。三章の紙の戦場で避け、投げ、はね返し、自分の戦いを再生しよう。" },
+    "ko": { "title": "종이 시간 전투", "description": "멈춰 잉크를 읽고 움직여 시간을 흐르게 하세요. 세 챕터에서 피하고 던지고 반사한 뒤 나만의 전투를 다시 보세요." },
+    "fr": { "title": "Bataille de papier", "description": "Arrêtez-vous pour lire l’encre, bougez pour avancer le temps. Esquivez, lancez et déviez dans trois chapitres, puis revivez votre combat." },
+    "de": { "title": "Papierzeit-Gefecht", "description": "Halte an, um Tinte zu lesen; bewege dich, um Zeit voranzutreiben. Weiche aus, wirf und wehre ab – in drei Papierkapiteln mit echter Wiedergabe." },
+    "es": { "title": "Combate de papel", "description": "Detente para leer la tinta y muévete para avanzar el tiempo. Esquiva, lanza y desvía en tres capítulos de papel, y revive tu combate." },
+    "pt-BR": { "title": "Combate de Papel", "description": "Pare para ler a tinta e mova para avançar o tempo. Desvie, arremesse e rebata em três capítulos de papel; depois reveja seu combate." }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "assessmentDate": "2026-12-09",
+  "files": [
+    {
+      "file": "index.html",
+      "bytes": 3240,
+      "sha256": "1b779a39b3035795cab04e1a26c69685acc2b48735361b33ef73a7a629ba3502"
+    },
+    {
+      "file": "style.css",
+      "bytes": 9862,
+      "sha256": "9c02234677235b8396d82f18aadb25f1dde1b941a1426494b9b09f689c49a43c"
+    },
+    {
+      "file": "translations.js",
+      "bytes": 39032,
+      "sha256": "08138c71dd8acbc62395264e2fa774489f4ac273d05737b5d1b2b584f7254653"
+    },
+    {
+      "file": "engine.js",
+      "bytes": 11091,
+      "sha256": "40217779e25f7acedfc40e4d88e908cee869d8b57a008a156a1bb609af41c5be"
+    },
+    {
+      "file": "game.js",
+      "bytes": 30071,
+      "sha256": "2d71099c00a2712d79da582ee95d371d1aed24bf338f26138a256aeb04d8e6d0"
+    },
+    {
+      "file": "cover.svg",
+      "bytes": 4152,
+      "sha256": "2bcfd8f160a2442359152a0b9865df26fbb529e023f253c71c3134760363eaf4"
+    },
+    {
+      "file": "catalog-entry.json",
+      "bytes": 1724,
+      "sha256": "bc2703e9f457fc8d5806c67c1c596d83e5281effc8fd8fbc075876b27977cb63"
+    },
+    {
+      "file": "vendor/matter.min.js",
+      "bytes": 83476,
+      "sha256": "72d30be0f579eb02ce1e0b6f9d359a4f392e6837e5a26ba8be5dbee7f88e24ae"
+    },
+    {
+      "file": "vendor/LICENSE-Matter.txt",
+      "bytes": 1092,
+      "sha256": "ed182087be5b26734aa6d4789743de3a97417950e8c1e3ff2e3d19c6462720d3"
+    }
+  ]
+}

@@ -233,7 +233,10 @@ function compareShadowMasks(target, targetArea, actual) {
     const id=held.id;held=null;screen.classList.remove('held');
     if(screen.hasPointerCapture(id))screen.releasePointerCapture(id);
   }
+  let undoPoses=[];
+  function remember(){undoPoses.push(actors.map(a=>({...a})));if(undoPoses.length>80)undoPoses.shift();}
   function openScene(i) {
+    undoPoses=[];
     dropPointer();sceneIndex=i;selected=0;solved=false;checkDirty=true;
     const scene=scenes[i];
     actors=scene.pieces.map(p=>pose(p.kind,p.start));actors.forEach(confine);
@@ -275,6 +278,7 @@ function compareShadowMasks(target, targetArea, actual) {
     const rotate=g && Math.hypot(g.x-p.x,g.y-p.y)*mapping.k<=(e.pointerType==='touch'?13:9);
     if(!rotate)select(pick(p,e));
     const a=actors[selected];
+    remember();
     held={id:e.pointerId,p,x:a.x,y:a.y,rotate,angle:a.angle,
       initial:rotate?Math.atan2(p.y-g.py,p.x-g.px):0};
     screen.setPointerCapture(e.pointerId);screen.classList.add('held');
@@ -298,10 +302,13 @@ function compareShadowMasks(target, targetArea, actual) {
     const dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if(!dirs[e.key]||solved||held)return;e.preventDefault();
     const [dx,dy]=dirs[e.key],a=actors[selected],step=e.shiftKey?1:5;
+    if(!e.repeat)remember();
     a.x+=dx*step;a.y+=dy*step;confine(a);change();
   });
   screen.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))check();});
   for(const field of ['distance','angle']) {
+    $(field).addEventListener('pointerdown',()=>{if(!solved)remember();});
+    $(field).addEventListener('keydown',e=>{if(!solved&&!e.repeat)remember();});
     $(field).addEventListener('input',()=>{
       if(solved)return;
       const a=actors[selected];a[field]=Number($(field).value);confine(a);
@@ -320,6 +327,11 @@ function compareShadowMasks(target, targetArea, actual) {
   window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('help-panel').hidden)help(false);});
   window.addEventListener('blur',dropPointer);
   window.addEventListener('boopland:languagechange',localize);
+  GameQuality.button('quality-undo','undo',()=>{
+    if(!undoPoses.length||held||!$('help-panel').hidden)return;
+    actors=undoPoses.pop();solved=false;$('success').hidden=true;checkDirty=true;
+    updateControls();change();check();
+  },$('reset'));
   $('reset').addEventListener('click',()=>openScene(sceneIndex));
   $('next').addEventListener('click',()=>{if(solved){openScene(isLast()?0:sceneIndex+1);screen.focus({preventScroll:true});}});
   openScene(0);

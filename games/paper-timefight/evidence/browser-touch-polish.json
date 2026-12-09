@@ -1,0 +1,9 @@
+{
+  "checks": [
+    "Joystick movement and immediate Fire press work concurrently; exactly one shot; complete win",
+    "Tablet action labels remain horizontal and repeated Help toggles close correctly"
+  ],
+  "method": "Final touch-controls patch, actual CDP touch events including two concurrent contacts.",
+  "errors": [],
+  "completed": true
+}

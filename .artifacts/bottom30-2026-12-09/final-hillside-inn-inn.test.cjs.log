@@ -1,0 +1,14 @@
+✔ day one satisfies every guest and pays exactly once per night (0.7033ms)
+✔ both sides of a pair require the same floor and one door of separation (0.1641ms)
+✔ new guests swap or return to the wait list without duplicating a booking (0.1145ms)
+✔ two-night stays lock their original rooms, charge each night, then release (0.7319ms)
+✔ zero bookings still settle; advance keeps an empty inn empty (0.5592ms)
+✔ later mornings have conflicting requests even if all rooms are vacant (2.5206ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.7908

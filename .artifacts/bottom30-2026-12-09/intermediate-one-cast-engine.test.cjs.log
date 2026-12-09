@@ -1,0 +1,18 @@
+✔ casting debounce, genuine bite, one award per catch (0.7458ms)
+✔ early and late reels reset streak without awarding fish (0.1652ms)
+✔ perfect boundary and ordinary catches have different scores (0.1161ms)
+✔ pause freezes waiting and reaction time, resume preserves both (0.1772ms)
+✔ frame stalls cannot silently use up a fresh bite window (0.5675ms)
+✔ streak multiplier rises after three catches and caps at three (0.4855ms)
+✔ all species and weight extremes are reachable within bounds (0.4284ms)
+✔ new trip resets transient progress and remains playable (0.0923ms)
+✔ malformed storage cannot corrupt scores or collection (0.5841ms)
+✔ all eight dictionaries cover the same keys and placeholders (3.5486ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 70.2232

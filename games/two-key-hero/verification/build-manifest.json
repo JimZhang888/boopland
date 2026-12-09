@@ -1,0 +1,46 @@
+{
+  "version": "1.0.1-bugfix-2026-12-10",
+  "date": "2026-12-10",
+  "files": [
+    {
+      "name": "index.html",
+      "bytes": 2249,
+      "sha256": "7b7c25222829a569e73e6a9c0b23468465f1a4164bc0b532eb6df4cbda6d8fcc"
+    },
+    {
+      "name": "style.css",
+      "bytes": 8258,
+      "sha256": "68793a11bfe01ec797032c505ffe8dcc2d6527928534082ed524b49f8377d86e"
+    },
+    {
+      "name": "translations.js",
+      "bytes": 27531,
+      "sha256": "e2813e9f8da6ebdef9afd131b4e340700097fb1aec27a37f3e339609507052e5"
+    },
+    {
+      "name": "engine.js",
+      "bytes": 7122,
+      "sha256": "b7b27eeb4834d98efe58143d10484c24e18aa49e2727def85a800f755d61a7dd"
+    },
+    {
+      "name": "scene.js",
+      "bytes": 11412,
+      "sha256": "e2a62f4b4ad5e6a317ddac134796eddb244c5a4eb53ff48ef987383e2a1a2079"
+    },
+    {
+      "name": "game.js",
+      "bytes": 15082,
+      "sha256": "27c4443970572792bfc44cd70207992ce92abf019073eca6d447fb8e9e5ee686"
+    },
+    {
+      "name": "paper.svg",
+      "bytes": 301,
+      "sha256": "f5bb1a377dae1f0a672a5f471d1843ce5dff0fc76caffe2dcb52ee7648fcb5b8"
+    },
+    {
+      "name": "cover.svg",
+      "bytes": 2590,
+      "sha256": "de171e6f592c89f98aad0bc520f5708f43b1728f5b15d8a393bc02981972e077"
+    }
+  ]
+}

@@ -1,0 +1,355 @@
+{
+  "result": "pass",
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "elapsedSeconds": 161.495,
+  "log": [
+    {
+      "action": "slipper -> basket",
+      "time": 4.285100000011918,
+      "done": [
+        0,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "fruitSign -> flowerstall",
+      "time": 11.384800000011913,
+      "done": [
+        0,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "flowerSign -> fruitstall",
+      "time": 15.251400000011852,
+      "done": [
+        0,
+        1,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "apple -> flowerstall",
+      "time": 19.084600000011786,
+      "done": [
+        0,
+        1,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "cabbage -> bellpost",
+      "time": 32.784000000011524,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "catches": 0
+    },
+    {
+      "action": "bread -> picnic",
+      "time": 35.550600000011706,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "catches": 0
+    },
+    {
+      "action": "apple -> picnic",
+      "time": 42.250300000012146,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "catches": 0
+    },
+    {
+      "action": "hat -> scarecrow",
+      "time": 45.93350000001241,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "catches": 0
+    },
+    {
+      "action": "gardenSlipper -> pond",
+      "time": 48.41670000001256,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "catches": 0
+    },
+    {
+      "action": "can -> teatable",
+      "time": 66.21600000001378,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "catches": 1
+    },
+    {
+      "action": "crate -> sprinkler",
+      "time": 81.46540000001715,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "catches": 1
+    },
+    {
+      "action": "sock -> wash",
+      "time": 97.21470000002066,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "catches": 1
+    },
+    {
+      "action": "soap -> fountain",
+      "time": 101.39790000002162,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "catches": 2
+    },
+    {
+      "action": "flowerSign -> door",
+      "time": 106.2144000000227,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "catches": 2
+    },
+    {
+      "action": "hat -> line",
+      "time": 123.41370000002654,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "catches": 2
+    },
+    {
+      "action": "parcel -> wash",
+      "time": 127.98010000002759,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "catches": 2
+    },
+    {
+      "action": "bell -> square",
+      "time": 141.16300000002917,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "catches": 2
+    },
+    {
+      "action": "flower -> square",
+      "time": 145.59610000003016,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "catches": 2
+    },
+    {
+      "action": "ribbon -> square",
+      "time": 151.5126000000315,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "catches": 2
+    }
+  ],
+  "complete": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "catches": 2,
+  "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN",
+  "errors": []
+}

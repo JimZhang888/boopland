@@ -1,0 +1,38 @@
+{
+  "title": "雾海渔记",
+  "description": "驾驶小船探索四片纸绘海域，收纳十六种鱼，在雾起前决定返港时机。",
+  "path": "./games/mist-sea-journal/index.html",
+  "category": "策略",
+  "color": "#dce7e1",
+  "cover": "./games/mist-sea-journal/cover.svg",
+  "locales": {
+    "en": {
+      "title": "Mist Sea Journal",
+      "description": "Explore four paper seas, pack sixteen fish species and choose when to return before the fog."
+    },
+    "ja": {
+      "title": "霧海の漁日記",
+      "description": "紙絵の四つの海を巡り、16種の魚を船倉に収め、霧が来る前に帰港を決めよう。"
+    },
+    "ko": {
+      "title": "안개 바다 일지",
+      "description": "종이 그림의 네 바다를 탐험하고 16종의 물고기를 정리하며 안개 속 귀항 시점을 결정하세요."
+    },
+    "fr": {
+      "title": "Carnet des brumes",
+      "description": "Explorez quatre mers de papier, rangez seize espèces et décidez quand rentrer avant la brume."
+    },
+    "de": {
+      "title": "Nebelmeer-Tagebuch",
+      "description": "Erkunde vier Papiermeere, verstaue sechzehn Fischarten und entscheide rechtzeitig über die Heimkehr."
+    },
+    "es": {
+      "title": "Diario del mar de niebla",
+      "description": "Explora cuatro mares de papel, organiza dieciséis especies y decide cuándo regresar antes de la niebla."
+    },
+    "pt-BR": {
+      "title": "Diário do Mar de Névoa",
+      "description": "Explore quatro mares de papel, organize dezesseis espécies e decida quando voltar antes da névoa."
+    }
+  }
+}

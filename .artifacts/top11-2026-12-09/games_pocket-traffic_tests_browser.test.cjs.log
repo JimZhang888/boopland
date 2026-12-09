@@ -1,0 +1,20 @@
+✔ file:// boots offline; blocked drag and wrong-axis key cannot move X (649.9849ms)
+✔ real mouse drag counts a multi-cell slide once; undo and keyboard preview work (315.8018ms)
+✔ numbered destinations, explicit exit, win stars, undo from win and replay are usable (441.9502ms)
+✔ hints solve first and last puzzles through real UI; next-level and best-result progression work (3321.9264ms)
+✔ reload preserves active level, exact state and undo; runtime language changes preserve play (327.5107ms)
+✔ all 8 languages fit 9 portrait and landscape viewports, with translated labels and titles (2051.0331ms)
+✔ help and 99-level dialogs scroll internally and retain reachable close and lobby controls (573.3864ms)
+✔ touch drag, touch buttons and rotation preserve progress (1370.8397ms)
+✔ blocked localStorage and corrupt saves recover without script errors (527.3241ms)
+✔ static HTTP access works and both lobby links preserve the language (281.4293ms)
+✔ the 99th completion shows campaign success, survives reload and keeps 297 stars on restart (337.412ms)
+✔ an old fully completed 30-level save continues at level 31, then resumes and undoes new moves (2117.1307ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12440.1126

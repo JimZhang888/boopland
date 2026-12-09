@@ -11,10 +11,10 @@
   const pins = [[21,24],[218,255]];
   const fixed = pins.map(([x,y])=>'<g transform="translate('+x+' '+y+')" stroke="#666c5e" fill="none"><circle r="6" stroke-width=".8"/><path d="M-10 0H10M0 -10V10" stroke-width=".85"/></g>').join('');
   const moving = pins.map(([x,y])=>'<g transform="translate('+x+' '+y+')" stroke="#98513d" fill="none"><path d="M-4 0H4M0 -4V4" stroke-width="1.9"/><path d="M0 -5l5 5-5 5-5-5z" stroke-width=".8"/></g>').join('');
-  const fresh = index => {
+  const fresh = (index, remix = false) => {
     const w = works[index];
     return {selected:w.rack[0], layers:[], drafts:w.start.map(([x,y,angle],id)=>({
-      id, x, y, angle, ink:index===0 ? w.ink[id] : 'soot'
+      id, x:remix?Math.round((Math.random()-.5)*42):x, y:remix?Math.round((Math.random()-.5)*42):y, angle:remix?Math.round((Math.random()-.5)*20):angle, ink:index===0 ? w.ink[id] : 'soot'
     }))};
   };
   const folios = works.map((_,i)=>fresh(i));
@@ -42,6 +42,7 @@
   function assess() {
     const printed = state.layers;
     const n = printed.length;
+    if(!n)return {pos:0,ang:0,seq:0,pigment:0};
     const partial = (distance, tolerance, span) => 1 - limit((distance - tolerance) / span, 0, 1);
     const mean = fn => printed.reduce((total,p)=>total + fn(p),0) / n;
     let inversions = 0;
@@ -49,7 +50,7 @@
     return {
       pos: Math.round(40 * mean(p=>partial(Math.hypot(p.x,p.y), 3, 24))),
       ang: Math.round(20 * mean(p=>partial(Math.abs(p.angle), 1, 13))),
-      seq: Math.round(25 * (1 - inversions / (n*(n-1)/2))),
+      seq: Math.round(25 * (1 - inversions / Math.max(1,n*(n-1)/2))),
       pigment: Math.round(15 * mean(p=>Number(p.ink===work.ink[p.id])))
     };
   }
@@ -128,6 +129,7 @@
   function endDrag() {
     if (!dragging) return;
     const id=dragging.id; dragging=null;
+    if(Math.hypot(current().x,current().y)<=3){current().x=0;current().y=0;renderOverlay();}
     if(surface.hasPointerCapture(id))surface.releasePointerCapture(id);
     surface.classList.remove('dragging');
   }
@@ -235,7 +237,7 @@
   });
   galleryButton.onclick=()=>show('gallery'); $('help').onclick=()=>show('help'); zoom.onclick=()=>show('zoom');
   $('revise').onclick=undo;
-  $('retry').onclick=()=>{folios[index]=fresh(index); render(); surface.focus({preventScroll:true});};
+  $('retry').onclick=()=>{folios[index]=fresh(index,true); render(); surface.focus({preventScroll:true});};
   $('next').onclick=()=>{if(index===works.length-1)show('gallery');else{index++;render();surface.focus({preventScroll:true});}};
   window.addEventListener('boopland:languagechange',()=>{render();if(dialog.open)dialogContents();});
   BooplandI18n.apply(); render();

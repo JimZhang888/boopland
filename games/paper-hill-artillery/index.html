@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hill">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f5f3eb"><title data-i18n="hill.title">纸丘炮战</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<body>
+<main class="shell">
+ <header class="topbar"><a id="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↶</span><span data-i18n="common.back"></span></a><h1 data-i18n="hill.title"></h1><div class="top-actions"><button id="help" class="icon" data-i18n-label="hill.help">?</button><button id="pause" class="icon" data-i18n-label="hill.pause">Ⅱ</button></div></header>
+ <section id="battle" class="battle" data-i18n-label="hill.title">
+  <div class="matchbar"><div class="team-label"><span class="badge leaf">Ⅰ</span><span id="playerHP"></span></div><div class="center-status"><strong id="turnLabel"></strong><span id="wind"></span></div><div class="team-label"><span id="enemyHP"></span><span class="badge fox">Ⅱ</span></div></div>
+  <div id="stage" class="stage"><canvas id="field" tabindex="0" data-i18n-label="hill.canvas"></canvas><button id="view" class="view" data-i18n="hill.overview"></button><div id="toast" class="toast" role="status" aria-live="polite"></div><div id="turnRibbon" class="turn-ribbon" hidden></div></div>
+  <div class="brief"><span id="brief"></span><button id="switch" data-i18n="hill.switch"></button></div>
+  <div class="controls" id="controls">
+   <div class="weapons" id="weapons" role="group" data-i18n-label="hill.weapons"></div>
+   <div class="weapon-detail" id="weaponDetail"></div>
+   <div class="aim-controls"><label><span data-i18n="hill.angle"></span><output id="angleOut">45°</output><input id="angle" type="range" min="5" max="175" step="1" value="45" data-i18n-label="hill.angle"></label><label><span data-i18n="hill.power"></span><output id="powerOut">62%</output><input id="power" type="range" min="15" max="100" step="1" value="62" data-i18n-label="hill.power"></label></div>
+   <div class="action-row"><div class="walk"><button id="left" class="icon" data-i18n-label="hill.left">←</button><button id="hop" class="icon" data-i18n-label="hill.hop">↟</button><button id="right" class="icon" data-i18n-label="hill.right">→</button><span id="moveLeft"></span></div><button id="pass" class="text-button" data-i18n="hill.pass"></button><button id="fire" class="primary" data-i18n="hill.fire"></button></div>
+  </div>
+ </section>
+ <section id="home" class="home">
+  <div class="hero"><img src="cover.svg" alt="" draggable="false"><div class="hero-caption"><p class="eyebrow" data-i18n="hill.kicker"></p><h2 data-i18n="hill.title"></h2><p data-i18n="hill.intro"></p></div></div>
+  <div class="home-content"><div class="start-row"><button id="continue" class="primary" hidden data-i18n="hill.continue"></button><button id="start" class="primary" data-i18n="hill.start"></button><button id="training" data-i18n="hill.range"></button><button id="quick" data-i18n="hill.quick"></button></div><div class="chapter-heading"><h3 data-i18n="hill.campaign"></h3><span id="progress"></span></div><div id="missions" class="missions"></div><p class="home-note" data-i18n="hill.homeNote"></p><p id="storageNote" role="status" hidden></p></div>
+ </section>
+</main>
+<dialog id="dialog"><div class="dialog-head"><p id="dialogKicker" class="eyebrow"></p><button id="closeDialog" class="icon" data-i18n-label="hill.close">×</button></div><h2 id="dialogTitle"></h2><div id="dialogBody"></div><div id="dialogActions" class="dialog-actions"></div></dialog>
+<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body></html>
+

@@ -1,0 +1,23 @@
+✔ stationary and aiming consume zero world time (2.0251ms)
+✔ movement is frame-rate independent and diagonal is normalized (2.0487ms)
+✔ actions have exact fixed commitments and invalid actions consume no time (1.0639ms)
+✔ cooldown is world-time based; no repeated-shot exploit (0.4033ms)
+✔ cover blocks movement, hostile shots and pickups through a wall (0.3423ms)
+✔ continuous projectile collision does not tunnel at extreme speed (0.19ms)
+✔ blue ruler reflects with residual travel, ordinary book absorbs (0.0995ms)
+✔ exact end-of-step mirror contact has a valid normal and reflects (0.1201ms)
+✔ guard redirects toward aim and safely catches overlapping shot (0.149ms)
+✔ scissors dash is fixed after telegraph, guard defeats it (0.2066ms)
+✔ ammo, throw, and pickup obey equipment legality (0.1022ms)
+✔ recorded input restores full state and every replay snapshot exactly (2.8098ms)
+✔ corrupt saves are rejected, not executed or trusted (0.3232ms)
+✔ all 18 authored rooms have legal player, enemy and item spawns (0.2618ms)
+✔ swept helpers handle tangency, zero motion and segment bounds (0.0548ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69.9277

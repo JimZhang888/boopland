@@ -1,0 +1,39 @@
+{
+  "journeys": [
+    {
+      "route": "artisan",
+      "days": 84,
+      "steps": 3186,
+      "realClicks": 7109,
+      "elapsedMs": 157428,
+      "stats": {
+        "harvest": 279,
+        "orders": 1,
+        "craft": 129,
+        "fish": 8,
+        "earned": 73005,
+        "actions": 1827,
+        "slept": 83
+      },
+      "mine": 40,
+      "buildings": [
+        "bridge",
+        "well",
+        "mill",
+        "greenhouse",
+        "observatory",
+        "lighthouse"
+      ],
+      "bundles": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "layouts": [],
+  "checks": [],
+  "errors": [],
+  "browser": "158.0.8127.108"
+}

@@ -1,0 +1,82 @@
+{
+  "browser": "158.0.8127.108",
+  "method": "Real Chrome rendering and keyboard/mouse/emulated touch events. Paused virtual clock advances rAF normally; frame suspension and 25ms pause race are explicit clock fault injections.",
+  "checks": [
+    {
+      "case": "wrong then correct at every tutorial step, including reload after wrong guard input",
+      "viewport": [
+        320,
+        568
+      ],
+      "input": "touch",
+      "hits": 10,
+      "misses": 10,
+      "won": true
+    },
+    {
+      "case": "wrong then correct at every tutorial step, including reload after wrong guard input",
+      "viewport": [
+        568,
+        320
+      ],
+      "input": "mouse",
+      "hits": 10,
+      "misses": 10,
+      "won": true
+    },
+    {
+      "case": "wrong then correct at every tutorial step, including reload after wrong guard input",
+      "viewport": [
+        768,
+        1024
+      ],
+      "input": "touch",
+      "hits": 10,
+      "misses": 10,
+      "won": true
+    },
+    {
+      "case": "wrong then correct at every tutorial step, including reload after wrong guard input",
+      "viewport": [
+        1280,
+        720
+      ],
+      "input": "keys",
+      "hits": 10,
+      "misses": 10,
+      "won": true
+    },
+    {
+      "case": "late input charges once and says late",
+      "hp": 4,
+      "misses": 1
+    },
+    {
+      "case": "six-second suspended frame preserves time and health; resume still hits",
+      "before": {
+        "time": 2.992,
+        "hp": 5
+      },
+      "paused": {
+        "time": 2.992,
+        "hp": 5
+      }
+    },
+    {
+      "case": "an input arriving before the first post-stall rAF also pauses without time catch-up"
+    },
+    {
+      "case": "pause coinciding with last health loss preserves result and retry"
+    },
+    {
+      "case": "help coinciding with last health loss preserves result and retry"
+    },
+    {
+      "case": "practice manual finish remains voluntary in all 8 languages"
+    },
+    {
+      "case": "survival manual finish remains voluntary in all 8 languages"
+    }
+  ],
+  "errors": []
+}

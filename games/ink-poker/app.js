@@ -26,6 +26,7 @@
   }
   function stampGlyph(id){return node('span','stamp-glyph',E.STAMP_MAP[id].icon);}
   function render(){
+    const focusedCard=$('hand').contains(document.activeElement)?document.activeElement.dataset.card:null;
     document.title=t('title');document.querySelector('.workshop').setAttribute('aria-label',t('title'));
     $('chapter').textContent=t('chapter',{n:state.stage+1});$('round').textContent=t('round',{n:state.round+1});
     $('route').replaceChildren(...Array.from({length:24},(_,i)=>node('i',i<state.wins?'past':i===state.stage*3+state.round?'now':'')));
@@ -54,6 +55,7 @@
     $('sort').disabled=state.phase!=='play';
     I.apply(); // Static bindings must not overwrite the phase-sensitive primary action.
     $('play').textContent=state.phase==='shop'?t('shopTitle'):['won','lost'].includes(state.phase)?t('details'):t('play');
+    if(focusedCard)$('hand').querySelector(`[data-card="${CSS.escape(focusedCard)}"]`)?.focus({preventScroll:true});
   }
   function select(id){if(state.phase!=='play'||!started)return;message='';if(selected.includes(id))selected=selected.filter(x=>x!==id);else if(selected.length<5)selected.push(id);else message=t('select');render();}
   function transact(fn,refresh){const result=fn();if(!result.ok){const error=$('shopError');if(error)error.textContent=t(result.error);else{message=t(result.error);render();}return false;}save();render();if(refresh)refresh();return true;}

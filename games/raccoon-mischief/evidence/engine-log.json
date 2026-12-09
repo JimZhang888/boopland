@@ -1,0 +1,347 @@
+{
+  "result": "pass",
+  "version": 3,
+  "log": [
+    {
+      "action": "slipper -> basket",
+      "time": 4.24999999999999,
+      "done": [
+        0,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "fruitSign -> flowerstall",
+      "time": 11.783333333333498,
+      "done": [
+        0,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "flowerSign -> fruitstall",
+      "time": 15.116666666666998,
+      "done": [
+        0,
+        1,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "apple -> flowerstall",
+      "time": 18.450000000000234,
+      "done": [
+        0,
+        1,
+        3
+      ],
+      "catches": 0
+    },
+    {
+      "action": "cabbage -> bellpost",
+      "time": 36.799999999999194,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "catches": 0
+    },
+    {
+      "action": "bread -> picnic",
+      "time": 42.64999999999886,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "catches": 0
+    },
+    {
+      "action": "apple -> picnic",
+      "time": 49.28333333333182,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "catches": 0
+    },
+    {
+      "action": "hat -> scarecrow",
+      "time": 52.41666666666497,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "catches": 0
+    },
+    {
+      "action": "gardenSlipper -> pond",
+      "time": 54.783333333331505,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "catches": 0
+    },
+    {
+      "action": "can -> teatable",
+      "time": 70.86666666666393,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "catches": 0
+    },
+    {
+      "action": "crate -> sprinkler",
+      "time": 83.68333333332987,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "catches": 0
+    },
+    {
+      "action": "sock -> wash",
+      "time": 98.61666666666235,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "catches": 0
+    },
+    {
+      "action": "soap -> fountain",
+      "time": 101.58333333332885,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "catches": 1
+    },
+    {
+      "action": "flowerSign -> door",
+      "time": 105.89999999999527,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "catches": 1
+    },
+    {
+      "action": "hat -> line",
+      "time": 120.28333333332779,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "catches": 1
+    },
+    {
+      "action": "parcel -> wash",
+      "time": 125.01666666666085,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "catches": 1
+    },
+    {
+      "action": "bell -> square",
+      "time": 137.50000000000156,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "catches": 1
+    },
+    {
+      "action": "flower -> square",
+      "time": 141.5500000000048,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "catches": 1
+    },
+    {
+      "action": "ribbon -> square",
+      "time": 148.4333333333436,
+      "done": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "catches": 2
+    }
+  ],
+  "done": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "catches": 2,
+  "simulatedSeconds": 149.7500000000113
+}

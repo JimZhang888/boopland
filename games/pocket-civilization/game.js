@@ -45,6 +45,7 @@
   function nextUnit() {
     const units=E.ownUnits(state,0).filter(u=>u.moves>0);if(!units.length){toast(t('noMoves'));return;}
     const current=units.findIndex(u=>u.tile===selected);const u=units[(current+1)%units.length];selected=cursor=u.tile;selectedKind='unit';aim=null;render();
+    canvas.focus({preventScroll:true});announce(tileLabel(cursor));
   }
   function selectTile(n,act=true) {
     if(!Number.isInteger(n)||n<0||n>=E.W*E.H)return;
@@ -75,6 +76,7 @@
     $('next-unit').disabled=!active||busy||!!state.result;
     const count=E.ownUnits(state,0).filter(u=>u.moves>0).length;
     $('end-turn').title=t('turnReady',{units:count});
+    $('end-turn').setAttribute('aria-label',t('endTurn')+' · '+t('turnReady',{units:count}));
   }
   function render() {
     document.title=t('pageTitle');

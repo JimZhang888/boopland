@@ -1,0 +1,1554 @@
+{
+  "date": "2026-12-09",
+  "version": "v1+traditional-2",
+  "baseRuleVersion": "v1",
+  "strictV22Complete": false,
+  "note": "新增滑行邮差，保留原153款的评分、元数据和同分顺序。编辑评价，不是玩家投票。",
+  "gameCount": 154,
+  "ratedCount": 152,
+  "unratedCount": 2,
+  "adjustedCount": 20,
+  "cacheVersion": "5ef3479c8d8c",
+  "games": [
+    {
+      "slug": "ink-poker",
+      "title": "墨牌工坊",
+      "registryOrder": 130,
+      "baseScore": 94.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 94.3,
+      "rank": 1,
+      "page": 1
+    },
+    {
+      "slug": "paper-spire",
+      "title": "纸塔牌途",
+      "registryOrder": 131,
+      "baseScore": 94.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 94.3,
+      "rank": 2,
+      "page": 1
+    },
+    {
+      "slug": "skybound-caravan",
+      "title": "纸上远征：浮岛商旅",
+      "registryOrder": 151,
+      "baseScore": 94.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 94.3,
+      "rank": 3,
+      "page": 1
+    },
+    {
+      "slug": "paper-2048",
+      "title": "纸上 2048",
+      "registryOrder": 118,
+      "baseScore": 93.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 93.3,
+      "rank": 4,
+      "page": 1
+    },
+    {
+      "slug": "pocket-traffic",
+      "title": "口袋停车场",
+      "registryOrder": 114,
+      "baseScore": 92,
+      "preferenceDeduction": 0,
+      "rankingScore": 92,
+      "rank": 5,
+      "page": 1
+    },
+    {
+      "slug": "pocket-civilization",
+      "title": "袖珍文明",
+      "registryOrder": 127,
+      "baseScore": 91.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 91.5,
+      "rank": 6,
+      "page": 1
+    },
+    {
+      "slug": "hex-meadow",
+      "title": "六角小田园",
+      "registryOrder": 11,
+      "baseScore": 91.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 91.3,
+      "rank": 7,
+      "page": 1
+    },
+    {
+      "slug": "clockwork-town",
+      "title": "发条小镇",
+      "registryOrder": 19,
+      "baseScore": 91.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 91.3,
+      "rank": 8,
+      "page": 1
+    },
+    {
+      "slug": "pipe-workshop",
+      "title": "管线工坊",
+      "registryOrder": 116,
+      "baseScore": 91.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 91.3,
+      "rank": 9,
+      "page": 1
+    },
+    {
+      "slug": "glide-post",
+      "title": "滑行邮差",
+      "registryOrder": 154,
+      "baseScore": 91.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 91.3,
+      "rank": 10,
+      "page": 1
+    },
+    {
+      "slug": "cloud-vow",
+      "title": "云岫问心",
+      "registryOrder": 1,
+      "baseScore": 91,
+      "preferenceDeduction": 0,
+      "rankingScore": 91,
+      "rank": 11,
+      "page": 1
+    },
+    {
+      "slug": "backpack-frontier",
+      "title": "背包远征",
+      "registryOrder": 132,
+      "baseScore": 91,
+      "preferenceDeduction": 0,
+      "rankingScore": 91,
+      "rank": 12,
+      "page": 1
+    },
+    {
+      "slug": "maxtd",
+      "title": "纸上防线 · MaxTD",
+      "registryOrder": 20,
+      "baseScore": 90.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 90.5,
+      "rank": 13,
+      "page": 2
+    },
+    {
+      "slug": "tetris",
+      "title": "俄罗斯方块",
+      "registryOrder": 31,
+      "baseScore": 90.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 90.5,
+      "rank": 14,
+      "page": 2
+    },
+    {
+      "slug": "paper-metro",
+      "title": "纸上地铁",
+      "registryOrder": 63,
+      "baseScore": 90.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 90.5,
+      "rank": 15,
+      "page": 2
+    },
+    {
+      "slug": "freecell",
+      "title": "空当接龙",
+      "registryOrder": 101,
+      "baseScore": 92.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 90.5,
+      "rank": 16,
+      "page": 2
+    },
+    {
+      "slug": "caravan-trader",
+      "title": "商队远行",
+      "registryOrder": 126,
+      "baseScore": 90,
+      "preferenceDeduction": 0,
+      "rankingScore": 90,
+      "rank": 17,
+      "page": 2
+    },
+    {
+      "slug": "gomoku",
+      "title": "五子棋",
+      "registryOrder": 37,
+      "baseScore": 91.3,
+      "preferenceDeduction": 2,
+      "rankingScore": 89.3,
+      "rank": 18,
+      "page": 2
+    },
+    {
+      "slug": "dungeon-expedition",
+      "title": "纸城地牢",
+      "registryOrder": 125,
+      "baseScore": 89.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 89.3,
+      "rank": 19,
+      "page": 2
+    },
+    {
+      "slug": "peg-expedition",
+      "title": "钉阵旅人",
+      "registryOrder": 134,
+      "baseScore": 89.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 89.3,
+      "rank": 20,
+      "page": 2
+    },
+    {
+      "slug": "stack-village",
+      "title": "卡片聚落",
+      "registryOrder": 142,
+      "baseScore": 89.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 89.3,
+      "rank": 21,
+      "page": 2
+    },
+    {
+      "slug": "paper-beast-lineage",
+      "title": "纸兽家谱",
+      "registryOrder": 146,
+      "baseScore": 89.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 89.3,
+      "rank": 22,
+      "page": 2
+    },
+    {
+      "slug": "water-sort",
+      "title": "水彩分类",
+      "registryOrder": 45,
+      "baseScore": 89,
+      "preferenceDeduction": 0,
+      "rankingScore": 89,
+      "rank": 23,
+      "page": 2
+    },
+    {
+      "slug": "seat-harmony",
+      "title": "邻座小心愿",
+      "registryOrder": 149,
+      "baseScore": 89,
+      "preferenceDeduction": 0,
+      "rankingScore": 89,
+      "rank": 24,
+      "page": 2
+    },
+    {
+      "slug": "spider-solitaire",
+      "title": "蜘蛛纸牌",
+      "registryOrder": 51,
+      "baseScore": 90.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 88.5,
+      "rank": 25,
+      "page": 3
+    },
+    {
+      "slug": "xiangqi",
+      "title": "纸上象棋",
+      "registryOrder": 103,
+      "baseScore": 90.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 88.5,
+      "rank": 26,
+      "page": 3
+    },
+    {
+      "slug": "chess",
+      "title": "纸上国际象棋",
+      "registryOrder": 104,
+      "baseScore": 90.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 88.5,
+      "rank": 27,
+      "page": 3
+    },
+    {
+      "slug": "pencil-mines",
+      "title": "铅笔扫雷",
+      "registryOrder": 46,
+      "baseScore": 88.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 88.3,
+      "rank": 28,
+      "page": 3
+    },
+    {
+      "slug": "cat-merge",
+      "title": "合成小猫",
+      "registryOrder": 48,
+      "baseScore": 88.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 88.3,
+      "rank": 29,
+      "page": 3
+    },
+    {
+      "slug": "chicken-crossing",
+      "title": "小鸡过马路",
+      "registryOrder": 55,
+      "baseScore": 88.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 88.3,
+      "rank": 30,
+      "page": 3
+    },
+    {
+      "slug": "bubble-orchard",
+      "title": "泡泡果园",
+      "registryOrder": 124,
+      "baseScore": 88.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 88.3,
+      "rank": 31,
+      "page": 3
+    },
+    {
+      "slug": "paper-billiards",
+      "title": "纸上台球",
+      "registryOrder": 5,
+      "baseScore": 88,
+      "preferenceDeduction": 0,
+      "rankingScore": 88,
+      "rank": 32,
+      "page": 3
+    },
+    {
+      "slug": "tiny-factory",
+      "title": "小小流水线",
+      "registryOrder": 6,
+      "baseScore": 88,
+      "preferenceDeduction": 0,
+      "rankingScore": 88,
+      "rank": 33,
+      "page": 3
+    },
+    {
+      "slug": "siege-tactics",
+      "title": "方格战记",
+      "registryOrder": 128,
+      "baseScore": 88,
+      "preferenceDeduction": 0,
+      "rankingScore": 88,
+      "rank": 34,
+      "page": 3
+    },
+    {
+      "slug": "room-drafts",
+      "title": "移门庄园",
+      "registryOrder": 138,
+      "baseScore": 88,
+      "preferenceDeduction": 0,
+      "rankingScore": 88,
+      "rank": 35,
+      "page": 3
+    },
+    {
+      "slug": "paper-blast-path",
+      "title": "爆米花小径",
+      "registryOrder": 148,
+      "baseScore": 88,
+      "preferenceDeduction": 0,
+      "rankingScore": 88,
+      "rank": 36,
+      "page": 3
+    },
+    {
+      "slug": "akari-lanterns",
+      "title": "灯影方格",
+      "registryOrder": 110,
+      "baseScore": 87.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 87.8,
+      "rank": 37,
+      "page": 4
+    },
+    {
+      "slug": "klondike",
+      "title": "纸间接龙",
+      "registryOrder": 100,
+      "baseScore": 89.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 87.5,
+      "rank": 38,
+      "page": 4
+    },
+    {
+      "slug": "maze-muncher",
+      "title": "豆豆迷宫",
+      "registryOrder": 120,
+      "baseScore": 87.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 87.5,
+      "rank": 39,
+      "page": 4
+    },
+    {
+      "slug": "charm-reels",
+      "title": "符号奇匣",
+      "registryOrder": 133,
+      "baseScore": 87.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 87.5,
+      "rank": 40,
+      "page": 4
+    },
+    {
+      "slug": "ricochet-delvers",
+      "title": "弹球小堡",
+      "registryOrder": 135,
+      "baseScore": 87.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 87.5,
+      "rank": 41,
+      "page": 4
+    },
+    {
+      "slug": "doudizhu",
+      "title": "斗地主",
+      "registryOrder": 15,
+      "baseScore": 89.3,
+      "preferenceDeduction": 2,
+      "rankingScore": 87.3,
+      "rank": 42,
+      "page": 4
+    },
+    {
+      "slug": "paper-farm",
+      "title": "纸上农场",
+      "registryOrder": 2,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 43,
+      "page": 4
+    },
+    {
+      "slug": "dice-jianghu",
+      "title": "骰隐江湖",
+      "registryOrder": 7,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 44,
+      "page": 4
+    },
+    {
+      "slug": "paper-wardrobe",
+      "title": "纸间衣橱",
+      "registryOrder": 18,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 45,
+      "page": 4
+    },
+    {
+      "slug": "animal-match",
+      "title": "一个消消乐",
+      "registryOrder": 21,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 46,
+      "page": 4
+    },
+    {
+      "slug": "ninefold-quest",
+      "title": "九宫格探险·迷雾篇",
+      "registryOrder": 28,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 47,
+      "page": 4
+    },
+    {
+      "slug": "pencil-sudoku",
+      "title": "铅笔数独",
+      "registryOrder": 70,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 48,
+      "page": 4
+    },
+    {
+      "slug": "pencil-kakuro",
+      "title": "铅笔数和",
+      "registryOrder": 108,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 49,
+      "page": 5
+    },
+    {
+      "slug": "pencil-bridges",
+      "title": "小岛连桥",
+      "registryOrder": 109,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 50,
+      "page": 5
+    },
+    {
+      "slug": "pencil-futoshiki",
+      "title": "不等号谜题",
+      "registryOrder": 111,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 51,
+      "page": 5
+    },
+    {
+      "slug": "skyscraper-garden",
+      "title": "楼影花园",
+      "registryOrder": 112,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 52,
+      "page": 5
+    },
+    {
+      "slug": "tent-camp",
+      "title": "林间帐篷",
+      "registryOrder": 113,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 53,
+      "page": 5
+    },
+    {
+      "slug": "brick-breaker",
+      "title": "铅笔打砖块",
+      "registryOrder": 119,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 54,
+      "page": 5
+    },
+    {
+      "slug": "night-guestbook",
+      "title": "夜访登记簿",
+      "registryOrder": 140,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 55,
+      "page": 5
+    },
+    {
+      "slug": "card-shop-notebook",
+      "title": "街角卡牌店",
+      "registryOrder": 144,
+      "baseScore": 87,
+      "preferenceDeduction": 0,
+      "rankingScore": 87,
+      "rank": 56,
+      "page": 5
+    },
+    {
+      "slug": "paper-bridge",
+      "title": "纸桥工程师",
+      "registryOrder": 59,
+      "baseScore": 86.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.8,
+      "rank": 57,
+      "page": 5
+    },
+    {
+      "slug": "asteroid-patrol",
+      "title": "星屑巡航",
+      "registryOrder": 121,
+      "baseScore": 86.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.8,
+      "rank": 58,
+      "page": 5
+    },
+    {
+      "slug": "steel-tide",
+      "title": "钢铁洪流",
+      "registryOrder": 36,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 59,
+      "page": 5
+    },
+    {
+      "slug": "paper-zuma",
+      "title": "纸间祖玛",
+      "registryOrder": 50,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 60,
+      "page": 5
+    },
+    {
+      "slug": "forest-bomber",
+      "title": "森林炸弹人",
+      "registryOrder": 56,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 61,
+      "page": 6
+    },
+    {
+      "slug": "paper-reversi",
+      "title": "纸间黑白棋",
+      "registryOrder": 89,
+      "baseScore": 88.3,
+      "preferenceDeduction": 2,
+      "rankingScore": 86.3,
+      "rank": 62,
+      "page": 6
+    },
+    {
+      "slug": "checkers",
+      "title": "纸上西洋跳棋",
+      "registryOrder": 105,
+      "baseScore": 88.3,
+      "preferenceDeduction": 2,
+      "rankingScore": 86.3,
+      "rank": 63,
+      "page": 6
+    },
+    {
+      "slug": "mancala",
+      "title": "播种棋",
+      "registryOrder": 107,
+      "baseScore": 88.3,
+      "preferenceDeduction": 2,
+      "rankingScore": 86.3,
+      "rank": 64,
+      "page": 6
+    },
+    {
+      "slug": "rolling-block",
+      "title": "翻滚石块",
+      "registryOrder": 115,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 65,
+      "page": 6
+    },
+    {
+      "slug": "domino-tiling",
+      "title": "多米诺数阵",
+      "registryOrder": 117,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 66,
+      "page": 6
+    },
+    {
+      "slug": "ladder-rescue",
+      "title": "梯间寻宝",
+      "registryOrder": 122,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 67,
+      "page": 6
+    },
+    {
+      "slug": "ink-territory",
+      "title": "圈地小画家",
+      "registryOrder": 123,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 68,
+      "page": 6
+    },
+    {
+      "slug": "salvage-shift",
+      "title": "夜班回收队",
+      "registryOrder": 136,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 69,
+      "page": 6
+    },
+    {
+      "slug": "summit-journal",
+      "title": "攀峰手记",
+      "registryOrder": 137,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 70,
+      "page": 6
+    },
+    {
+      "slug": "rescue-dispatch",
+      "title": "街区调度局",
+      "registryOrder": 141,
+      "baseScore": 86.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 86.3,
+      "rank": 71,
+      "page": 6
+    },
+    {
+      "slug": "cut-the-rope",
+      "title": "割绳子",
+      "registryOrder": 52,
+      "baseScore": 85.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.8,
+      "rank": 72,
+      "page": 6
+    },
+    {
+      "slug": "paper-golf",
+      "title": "纸上迷你高尔夫",
+      "registryOrder": 54,
+      "baseScore": 85.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.8,
+      "rank": 73,
+      "page": 7
+    },
+    {
+      "slug": "deep-dig-notebook",
+      "title": "地底手记",
+      "registryOrder": 145,
+      "baseScore": 85.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.8,
+      "rank": 74,
+      "page": 7
+    },
+    {
+      "slug": "gin-rummy",
+      "title": "金拉米",
+      "registryOrder": 12,
+      "baseScore": 87.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 85.5,
+      "rank": 75,
+      "page": 7
+    },
+    {
+      "slug": "hearts",
+      "title": "红心大战",
+      "registryOrder": 16,
+      "baseScore": 87.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 85.5,
+      "rank": 76,
+      "page": 7
+    },
+    {
+      "slug": "climb-up",
+      "title": "争上游",
+      "registryOrder": 60,
+      "baseScore": 87.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 85.5,
+      "rank": 77,
+      "page": 7
+    },
+    {
+      "slug": "backgammon",
+      "title": "纸间双陆棋",
+      "registryOrder": 106,
+      "baseScore": 87.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 85.5,
+      "rank": 78,
+      "page": 7
+    },
+    {
+      "slug": "corner-polyomino",
+      "title": "角隅拼棋",
+      "registryOrder": 129,
+      "baseScore": 87.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 85.5,
+      "rank": 79,
+      "page": 7
+    },
+    {
+      "slug": "sky-traffic",
+      "title": "云港指挥台",
+      "registryOrder": 143,
+      "baseScore": 85.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.5,
+      "rank": 80,
+      "page": 7
+    },
+    {
+      "slug": "animal-link",
+      "title": "动物连连看",
+      "registryOrder": 23,
+      "baseScore": 85.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.3,
+      "rank": 81,
+      "page": 7
+    },
+    {
+      "slug": "picture-slide",
+      "title": "纸间拼图 · 图片华容道",
+      "registryOrder": 24,
+      "baseScore": 85.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.3,
+      "rank": 82,
+      "page": 7
+    },
+    {
+      "slug": "paper-snake",
+      "title": "纸上贪吃蛇",
+      "registryOrder": 35,
+      "baseScore": 85.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 85.3,
+      "rank": 83,
+      "page": 7
+    },
+    {
+      "slug": "desk-drift",
+      "title": "桌面漂移",
+      "registryOrder": 9,
+      "baseScore": 85,
+      "preferenceDeduction": 0,
+      "rankingScore": 85,
+      "rank": 84,
+      "page": 7
+    },
+    {
+      "slug": "paper-hook",
+      "title": "纸间飞钩",
+      "registryOrder": 53,
+      "baseScore": 85,
+      "preferenceDeduction": 0,
+      "rankingScore": 85,
+      "rank": 85,
+      "page": 8
+    },
+    {
+      "slug": "mahjong-solitaire",
+      "title": "叠牌寻对",
+      "registryOrder": 102,
+      "baseScore": 87,
+      "preferenceDeduction": 2,
+      "rankingScore": 85,
+      "rank": 86,
+      "page": 8
+    },
+    {
+      "slug": "tractor",
+      "title": "纸间升级 · 拖拉机",
+      "registryOrder": 14,
+      "baseScore": 86.8,
+      "preferenceDeduction": 2,
+      "rankingScore": 84.8,
+      "rank": 87,
+      "page": 8
+    },
+    {
+      "slug": "suitcase-story",
+      "title": "行李箱收纳师",
+      "registryOrder": 22,
+      "baseScore": 84.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.5,
+      "rank": 88,
+      "page": 8
+    },
+    {
+      "slug": "cat-sokoban",
+      "title": "猫咪推箱子",
+      "registryOrder": 25,
+      "baseScore": 84.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.5,
+      "rank": 89,
+      "page": 8
+    },
+    {
+      "slug": "slingshot-post",
+      "title": "弹弓快递",
+      "registryOrder": 47,
+      "baseScore": 84.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.5,
+      "rank": 90,
+      "page": 8
+    },
+    {
+      "slug": "pencil-nonogram",
+      "title": "铅笔数织",
+      "registryOrder": 58,
+      "baseScore": 84.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.5,
+      "rank": 91,
+      "page": 8
+    },
+    {
+      "slug": "seven-day-island",
+      "title": "荒岛七日",
+      "registryOrder": 93,
+      "baseScore": 84.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.5,
+      "rank": 92,
+      "page": 8
+    },
+    {
+      "slug": "relic-cabinet",
+      "title": "奇物鉴定室",
+      "registryOrder": 147,
+      "baseScore": 84.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.5,
+      "rank": 93,
+      "page": 8
+    },
+    {
+      "slug": "yesterday-me",
+      "title": "昨天的我",
+      "registryOrder": 8,
+      "baseScore": 84.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 84.3,
+      "rank": 94,
+      "page": 8
+    },
+    {
+      "slug": "corner-coffee",
+      "title": "街角咖啡店",
+      "registryOrder": 13,
+      "baseScore": 84,
+      "preferenceDeduction": 0,
+      "rankingScore": 84,
+      "rank": 95,
+      "page": 8
+    },
+    {
+      "slug": "marble-rush",
+      "title": "弹珠派对",
+      "registryOrder": 29,
+      "baseScore": 84,
+      "preferenceDeduction": 0,
+      "rankingScore": 84,
+      "rank": 96,
+      "page": 8
+    },
+    {
+      "slug": "gold-miner",
+      "title": "黄金矿工",
+      "registryOrder": 49,
+      "baseScore": 84,
+      "preferenceDeduction": 0,
+      "rankingScore": 84,
+      "rank": 97,
+      "page": 9
+    },
+    {
+      "slug": "five-dice-scorebook",
+      "title": "五骰记分簿",
+      "registryOrder": 90,
+      "baseScore": 84,
+      "preferenceDeduction": 0,
+      "rankingScore": 84,
+      "rank": 98,
+      "page": 9
+    },
+    {
+      "slug": "dots-and-boxes",
+      "title": "点格成方",
+      "registryOrder": 91,
+      "baseScore": 84,
+      "preferenceDeduction": 0,
+      "rankingScore": 84,
+      "rank": 99,
+      "page": 9
+    },
+    {
+      "slug": "corridor-anomalies",
+      "title": "异样回廊",
+      "registryOrder": 139,
+      "baseScore": 84,
+      "preferenceDeduction": 0,
+      "rankingScore": 84,
+      "rank": 100,
+      "page": 9
+    },
+    {
+      "slug": "cat-stealth",
+      "title": "猫咪潜行",
+      "registryOrder": 10,
+      "baseScore": 83.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 83.8,
+      "rank": 101,
+      "page": 9
+    },
+    {
+      "slug": "three-move-duel",
+      "title": "三招定胜负",
+      "registryOrder": 69,
+      "baseScore": 83.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 83.8,
+      "rank": 102,
+      "page": 9
+    },
+    {
+      "slug": "midnight-pancake",
+      "title": "深夜煎饼摊",
+      "registryOrder": 57,
+      "baseScore": 83.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 83.3,
+      "rank": 103,
+      "page": 9
+    },
+    {
+      "slug": "grid-fleet",
+      "title": "方格舰队",
+      "registryOrder": 88,
+      "baseScore": 83.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 83.3,
+      "rank": 104,
+      "page": 9
+    },
+    {
+      "slug": "cloud-leap",
+      "title": "云间来信 · 跳一跳",
+      "registryOrder": 26,
+      "baseScore": 82.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 82.8,
+      "rank": 105,
+      "page": 9
+    },
+    {
+      "slug": "one-more-card",
+      "title": "再翻一张",
+      "registryOrder": 66,
+      "baseScore": 82.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 82.8,
+      "rank": 106,
+      "page": 9
+    },
+    {
+      "slug": "color-code",
+      "title": "猜色密码",
+      "registryOrder": 72,
+      "baseScore": 82.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 82.8,
+      "rank": 107,
+      "page": 9
+    },
+    {
+      "slug": "lights-out",
+      "title": "熄灯之后",
+      "registryOrder": 74,
+      "baseScore": 82.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 82.8,
+      "rank": 108,
+      "page": 9
+    },
+    {
+      "slug": "weather-florist",
+      "title": "晴雨花铺",
+      "registryOrder": 94,
+      "baseScore": 82.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 82.8,
+      "rank": 109,
+      "page": 10
+    },
+    {
+      "slug": "paper-pinball",
+      "title": "纸上弹珠台",
+      "registryOrder": 65,
+      "baseScore": 82.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 82.5,
+      "rank": 110,
+      "page": 10
+    },
+    {
+      "slug": "little-kun",
+      "title": "小鱼化鲲",
+      "registryOrder": 3,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 111,
+      "page": 10
+    },
+    {
+      "slug": "mini-mow",
+      "title": "迷你割草",
+      "registryOrder": 30,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 112,
+      "page": 10
+    },
+    {
+      "slug": "core-descent",
+      "title": "垂直极限",
+      "registryOrder": 34,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 113,
+      "page": 10
+    },
+    {
+      "slug": "nine-grid",
+      "title": "九宫格探险",
+      "registryOrder": 42,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 114,
+      "page": 10
+    },
+    {
+      "slug": "desk-curling",
+      "title": "课桌冰壶",
+      "registryOrder": 65,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 115,
+      "page": 10
+    },
+    {
+      "slug": "echo-maze",
+      "title": "回声迷宫",
+      "registryOrder": 86,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 116,
+      "page": 10
+    },
+    {
+      "slug": "music-box-roll",
+      "title": "手摇八音盒",
+      "registryOrder": 98,
+      "baseScore": 82,
+      "preferenceDeduction": 0,
+      "rankingScore": 82,
+      "rank": 117,
+      "page": 10
+    },
+    {
+      "slug": "one-road",
+      "title": "一笔修路",
+      "registryOrder": 41,
+      "baseScore": 81.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 81.5,
+      "rank": 118,
+      "page": 10
+    },
+    {
+      "slug": "yarn-untangle",
+      "title": "毛线解结",
+      "registryOrder": 62,
+      "baseScore": 81.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 81.5,
+      "rank": 119,
+      "page": 10
+    },
+    {
+      "slug": "one-page-detective",
+      "title": "一页侦探",
+      "registryOrder": 4,
+      "baseScore": 81.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 81.3,
+      "rank": 120,
+      "page": 10
+    },
+    {
+      "slug": "twenty-four",
+      "title": "24 点",
+      "registryOrder": 32,
+      "baseScore": 82.8,
+      "preferenceDeduction": 2,
+      "rankingScore": 80.8,
+      "rank": 121,
+      "page": 11
+    },
+    {
+      "slug": "paper-beat",
+      "title": "纸间节拍",
+      "registryOrder": 61,
+      "baseScore": 80.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.8,
+      "rank": 122,
+      "page": 11
+    },
+    {
+      "slug": "slalom-sketch",
+      "title": "山道速降",
+      "registryOrder": 76,
+      "baseScore": 80.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.8,
+      "rank": 123,
+      "page": 11
+    },
+    {
+      "slug": "elevator-dispatch",
+      "title": "电梯值班员",
+      "registryOrder": 83,
+      "baseScore": 80.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.8,
+      "rank": 124,
+      "page": 11
+    },
+    {
+      "slug": "attic-auction",
+      "title": "旧物拍卖会",
+      "registryOrder": 96,
+      "baseScore": 80.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.8,
+      "rank": 125,
+      "page": 11
+    },
+    {
+      "slug": "nantong-changpai",
+      "title": "南通长牌",
+      "registryOrder": 17,
+      "baseScore": 82.5,
+      "preferenceDeduction": 2,
+      "rankingScore": 80.5,
+      "rank": 126,
+      "page": 11
+    },
+    {
+      "slug": "paper-flight",
+      "title": "纸飞机",
+      "registryOrder": 33,
+      "baseScore": 80.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.3,
+      "rank": 127,
+      "page": 11
+    },
+    {
+      "slug": "mirror-lighthouse",
+      "title": "镜面灯塔",
+      "registryOrder": 82,
+      "baseScore": 80.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.3,
+      "rank": 128,
+      "page": 11
+    },
+    {
+      "slug": "hillside-inn",
+      "title": "山间小旅馆",
+      "registryOrder": 97,
+      "baseScore": 80.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 80.3,
+      "rank": 129,
+      "page": 11
+    },
+    {
+      "slug": "old-driver",
+      "title": "我是老司机",
+      "registryOrder": 40,
+      "baseScore": 80,
+      "preferenceDeduction": 0,
+      "rankingScore": 80,
+      "rank": 130,
+      "page": 11
+    },
+    {
+      "slug": "clockmakers-bench",
+      "title": "机械钟表铺",
+      "registryOrder": 85,
+      "baseScore": 80,
+      "preferenceDeduction": 0,
+      "rankingScore": 80,
+      "rank": 131,
+      "page": 11
+    },
+    {
+      "slug": "office-slacker",
+      "title": "上班摸鱼",
+      "registryOrder": 27,
+      "baseScore": 79.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 79.8,
+      "rank": 132,
+      "page": 11
+    },
+    {
+      "slug": "paper-stack",
+      "title": "叠叠高",
+      "registryOrder": 38,
+      "baseScore": 79.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 79.8,
+      "rank": 133,
+      "page": 12
+    },
+    {
+      "slug": "reverse-command",
+      "title": "反着来",
+      "registryOrder": 44,
+      "baseScore": 79.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 79.8,
+      "rank": 134,
+      "page": 12
+    },
+    {
+      "slug": "kite-on-the-wind",
+      "title": "追风纸鸢",
+      "registryOrder": 78,
+      "baseScore": 79.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 79.5,
+      "rank": 135,
+      "page": 12
+    },
+    {
+      "slug": "woodland-shutter",
+      "title": "林间快门",
+      "registryOrder": 81,
+      "baseScore": 79.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 79.5,
+      "rank": 136,
+      "page": 12
+    },
+    {
+      "slug": "shadow-theatre",
+      "title": "皮影戏班",
+      "registryOrder": 68,
+      "baseScore": 79.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 79.3,
+      "rank": 137,
+      "page": 12
+    },
+    {
+      "slug": "fold-cat",
+      "title": "折页寻猫",
+      "registryOrder": 64,
+      "baseScore": 79,
+      "preferenceDeduction": 0,
+      "rankingScore": 79,
+      "rank": 138,
+      "page": 12
+    },
+    {
+      "slug": "school-goalkeeper",
+      "title": "放学守门员",
+      "registryOrder": 77,
+      "baseScore": 79,
+      "preferenceDeduction": 0,
+      "rankingScore": 79,
+      "rank": 139,
+      "page": 12
+    },
+    {
+      "slug": "last-ferry",
+      "title": "最后一班渡船",
+      "registryOrder": 84,
+      "baseScore": 79,
+      "preferenceDeduction": 0,
+      "rankingScore": 79,
+      "rank": 140,
+      "page": 12
+    },
+    {
+      "slug": "post-office-99",
+      "title": "九十九号邮局",
+      "registryOrder": 99,
+      "baseScore": 79,
+      "preferenceDeduction": 0,
+      "rankingScore": 79,
+      "rank": 141,
+      "page": 12
+    },
+    {
+      "slug": "tangram-landscapes",
+      "title": "七巧山河",
+      "registryOrder": 71,
+      "baseScore": 78.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 78.8,
+      "rank": 142,
+      "page": 12
+    },
+    {
+      "slug": "parcel-sorter",
+      "title": "快递分拣局",
+      "registryOrder": 43,
+      "baseScore": 78.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 78.5,
+      "rank": 143,
+      "page": 12
+    },
+    {
+      "slug": "pencil-fences",
+      "title": "一笔围栏",
+      "registryOrder": 75,
+      "baseScore": 78.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 78.3,
+      "rank": 144,
+      "page": 12
+    },
+    {
+      "slug": "paper-juggler",
+      "title": "纸偶杂耍",
+      "registryOrder": 79,
+      "baseScore": 78.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 78.3,
+      "rank": 145,
+      "page": 13
+    },
+    {
+      "slug": "peg-solitaire",
+      "title": "孤子跳棋",
+      "registryOrder": 92,
+      "baseScore": 80.3,
+      "preferenceDeduction": 2,
+      "rankingScore": 78.3,
+      "rank": 146,
+      "page": 13
+    },
+    {
+      "slug": "one-cast",
+      "title": "一键钓鱼",
+      "registryOrder": 39,
+      "baseScore": 78,
+      "preferenceDeduction": 0,
+      "rankingScore": 78,
+      "rank": 147,
+      "page": 13
+    },
+    {
+      "slug": "memory-album",
+      "title": "相册翻翻",
+      "registryOrder": 73,
+      "baseScore": 78,
+      "preferenceDeduction": 0,
+      "rankingScore": 78,
+      "rank": 148,
+      "page": 13
+    },
+    {
+      "slug": "tightrope-walk",
+      "title": "一根钢丝",
+      "registryOrder": 80,
+      "baseScore": 77.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 77.8,
+      "rank": 149,
+      "page": 13
+    },
+    {
+      "slug": "tidepool-journal",
+      "title": "赶海日记",
+      "registryOrder": 95,
+      "baseScore": 77.8,
+      "preferenceDeduction": 0,
+      "rankingScore": 77.8,
+      "rank": 150,
+      "page": 13
+    },
+    {
+      "slug": "gusu-hidden-objects",
+      "title": "姑苏寻物记",
+      "registryOrder": 67,
+      "baseScore": 77,
+      "preferenceDeduction": 0,
+      "rankingScore": 77,
+      "rank": 151,
+      "page": 13
+    },
+    {
+      "slug": "woodblock-print",
+      "title": "木版套色",
+      "registryOrder": 87,
+      "baseScore": 76.5,
+      "preferenceDeduction": 0,
+      "rankingScore": 76.5,
+      "rank": 152,
+      "page": 13
+    },
+    {
+      "slug": "daqian-poet",
+      "title": "我穿越到大乾当诗圣",
+      "registryOrder": 152,
+      "baseScore": null,
+      "preferenceDeduction": 0,
+      "rankingScore": null,
+      "rank": 153,
+      "page": 13
+    },
+    {
+      "slug": "xiaomei-witch-palace",
+      "title": "小美勇闯女巫宫",
+      "registryOrder": 153,
+      "baseScore": null,
+      "preferenceDeduction": 0,
+      "rankingScore": null,
+      "rank": 154,
+      "page": 13
+    }
+  ]
+}

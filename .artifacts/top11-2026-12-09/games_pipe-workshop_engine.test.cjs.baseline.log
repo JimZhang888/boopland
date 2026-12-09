@@ -1,0 +1,39 @@
+✔ clockwise rotation maps physical ports, inverse and symmetric pieces correctly (1.0063ms)
+✔ matching ports must face each other; touching a closed side cannot conduct (0.6561ms)
+✔ east and west edges never wrap to the next row (0.1538ms)
+✔ each of the four outer borders must be closed (0.1593ms)
+✔ closed disconnected networks are not a win (0.0694ms)
+✔ a closed fully connected network wins, even if it contains a cycle (0.0507ms)
+✔ invalid boards and out-of-range level identifiers are rejected (0.2435ms)
+✔ 99 levels provide five sizes with distinct deterministic puzzles (8.9941ms)
+✔ independent constraint solver finds a closed connected solution for all 99 shipped puzzles (12.2294ms)
+✔ 1,200 reproducible seeds generate solvable, non-solved initial boards without missing pipes (50.5746ms)
+✔ 400 random rotations agree with the independent physical adjacency oracle (16.0287ms)
+✔ rotating is immutable, counts genuine moves, and ignores invalid or invariant turns (0.4047ms)
+✔ locking prevents rotation and undo restores both lock and rotation state (0.1661ms)
+✔ hints repair wrong locks and undo restores the full pre-hint position (0.1865ms)
+✔ repeated hints finish every level within the number of tiles (45.6486ms)
+✔ failed checks preserve tiles, locks and undo history and can be followed by a win (0.253ms)
+✔ completion freezes moves and hints; undo can reopen a solved board (0.1579ms)
+✔ restart after win restores the exact initial unsolved puzzle and clears local counters (1.0349ms)
+✔ clock accepts only finite positive time and does not run on a solved board (0.1215ms)
+✔ resume round-trips tiles, marks, elapsed time, checks, history and completion records (0.4755ms)
+✔ saved status is recomputed: a forged win cannot complete an unsolved board (0.2174ms)
+✔ damaged, incompatible, oversized or structurally invalid saves are rejected safely (0.3894ms)
+✔ history stays bounded and survives repeated resume/undo at the boundary (2.7401ms)
+✔ eight languages have full matching keys and placeholder sets (2.3628ms)
+✔ static entry uses local resources and includes shared language and analytics exactly once (1.1707ms)
+✔ 11 chapter menus cover all 99 levels once, with selectable groups of at most 12 (0.2001ms)
+✔ the original 30 puzzle solutions and shuffles remain byte-for-byte compatible (1.6743ms)
+✔ a genuine 30-level v1 save restores its current puzzle, history and completed stamps (1.5397ms)
+✔ all 99 puzzles support legal play, failed checks, hints, undo, resume, completion and restart (72.839ms)
+✔ progression crosses every chapter boundary and handles level 99 and all-complete correctly (0.2618ms)
+✔ 99 real completion records and the final solved/restarted level survive save round trips (34.9495ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 263.2264

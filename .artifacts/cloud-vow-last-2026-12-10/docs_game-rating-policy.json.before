@@ -1,0 +1,138 @@
+{
+  "version": "v2.2",
+  "date": "2026-12-05",
+  "audio": "excluded-by-user",
+  "scale": 100,
+  "weights": {
+    "D1": 25,
+    "D2": 12,
+    "D3": 8,
+    "D4": 10,
+    "D5": 10,
+    "D6": 10,
+    "D7": 8,
+    "D9": 7,
+    "D10": 6
+  },
+  "weightTotal": 96,
+  "traditionalPenalty": {
+    "points": 2,
+    "scope": "traditional-card-and-board-games-only",
+    "games": [
+      {
+        "slug": "gin-rummy",
+        "title": "金拉米",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "tractor",
+        "title": "纸间升级 · 拖拉机",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "doudizhu",
+        "title": "斗地主",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "hearts",
+        "title": "红心大战",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "nantong-changpai",
+        "title": "南通长牌",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "twenty-four",
+        "title": "24 点",
+        "reason": "传统四张数字牌算 24 点"
+      },
+      {
+        "slug": "gomoku",
+        "title": "五子棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "spider-solitaire",
+        "title": "蜘蛛纸牌",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "climb-up",
+        "title": "争上游",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "paper-reversi",
+        "title": "纸间黑白棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "peg-solitaire",
+        "title": "孤子跳棋",
+        "reason": "经典棋子跳吃益智棋"
+      },
+      {
+        "slug": "klondike",
+        "title": "纸间接龙",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "freecell",
+        "title": "空当接龙",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "mahjong-solitaire",
+        "title": "叠牌寻对",
+        "reason": "传统叠牌配对接龙"
+      },
+      {
+        "slug": "xiangqi",
+        "title": "纸上象棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "chess",
+        "title": "纸上国际象棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "checkers",
+        "title": "纸上西洋跳棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "backgammon",
+        "title": "纸间双陆棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "mancala",
+        "title": "播种棋",
+        "reason": "传统牌类或棋类"
+      },
+      {
+        "slug": "corner-polyomino",
+        "title": "角隅拼棋",
+        "reason": "棋子落子、角接约束、与 AI 对弈的抽象棋类"
+      }
+    ]
+  },
+  "lobbyPreferenceOverrides": [
+    {
+      "slug": "paper-2048",
+      "title": "纸上 2048",
+      "date": "2026-12-10",
+      "baseRuleVersion": "v1",
+      "preferenceDeduction": 3,
+      "reason": "用户指定：纸上2048是经典游戏，降低3分",
+      "application": "当前大厅百分制基础分减 3 分，只执行一次，保留原始四维分项；这是该游戏的总偏好扣分，不推广到其他经典游戏。"
+    }
+  ],
+  "calculation": "base = sum(score_i * weight_i / 10) / 96 * 100; rankingScore = roundHalfUp(max(0, base - penalty), 1); preserve raw precision until final rounding",
+  "eligibility": "All nine dimensions and strict coverage completed; no unresolved P0/P1; D1,D2,D5,D9 >= 6",
+  "ties": "Preserve registry order for equal displayed ranking scores"
+}

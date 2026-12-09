@@ -1,0 +1,41 @@
+✔ 30 differentiated items and six unique craft outputs (0.7509ms)
+✔ seed reproduces initial stock and local rivals; different seed differs (5.5183ms)
+✔ initial state and sequential item identity are valid (0.956ms)
+✔ all rotations preserve occupied area, normalize origin and reject overflow (0.5524ms)
+✔ overlap and out-of-bounds moves are atomic; own cells may be reused (1.3307ms)
+✔ rotation turns directional star slots and creates/removes a real bonus (0.8207ms)
+✔ two stars on the same item count once; wrong item tags do not activate (0.1536ms)
+✔ moving the same stone changes an actual battle outcome (0.8439ms)
+✔ all eight star effects modify their designated combat attributes (0.2061ms)
+✔ stowing and repacking conserve objects and remove combat effects (0.819ms)
+✔ buying, selling and failed repeated purchase conserve coins and identities (0.9992ms)
+✔ insufficient funds and stash overflow cannot lose coins or offers (0.7346ms)
+✔ locks survive refresh and advancing a round; locked-all refresh is free (2.3211ms)
+✔ diagonal contact cannot craft and unplaced materials cannot craft (0.8641ms)
+✔ all recipes consume exactly two ingredients and repeated crafting is idempotent (2.9545ms)
+✔ cooldown delays first attack and stamina budget causes measurable waits (0.365ms)
+✔ poison, shield penetration, reflection and healing produce combat events (0.3361ms)
+✔ simultaneous knockouts and passive-only packs terminate as draws (0.4712ms)
+✔ damage report includes poison and excludes shield absorption and overkill (0.2056ms)
+✔ combat terminates and deterministic output holds across 64 generated packs (236.9563ms)
+✔ combat state blocks trading and rewards apply only once (1.4265ms)
+✔ no packed weapon prevents departure without advancing RNG or state (0.5261ms)
+✔ shop and report saves resume exactly, preserving the next random sequence (2.8896ms)
+✔ malformed, incompatible and structurally corrupt saves safely reset (10.0976ms)
+✔ restarting with the same seed resets progress and reproduces the route (2.0791ms)
+✔ save IDs reject inherited keys and non-string coercions at every persisted item lookup (93.1839ms)
+✔ report events require item IDs for hits and heals and rebuild derived item lookups (2.4469ms)
+✔ invalid item lookups and transaction indices cannot alter inventory or introduce NaN coins (13.4175ms)
+✔ money mutations reject non-finite, coerced and out-of-range balances atomically (26.1322ms)
+✔ sales and next-round rewards cannot overflow the validated coin range (0.8302ms)
+✔ complete losing expedition still reaches all sixteen distinct shop/battle rounds (49.4136ms)
+✔ independent buyer/packer wins three full campaigns through public rules and saves (3362.0017ms)
+✔ all eight languages provide every UI key and all 30 item names (12.0543ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3840.4011

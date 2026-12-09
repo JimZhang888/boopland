@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-09",
+  "browser": "Chrome / Playwright, isolated contexts",
+  "results": [
+    {
+      "name": "18 layout checks: all 9 suggested viewports in Chinese and German",
+      "status": "passed"
+    },
+    {
+      "name": "all 8 languages: dynamic ideas, gallery, help, and propagated lobby links",
+      "status": "passed"
+    },
+    {
+      "name": "mouse building, wall and road drawing, selection, shaping, move/rotate/delete and undo/redo",
+      "status": "passed"
+    },
+    {
+      "name": "real touch tap and drag create and move pieces at 320×568",
+      "status": "passed"
+    },
+    {
+      "name": "file PNG download has valid signature and 1600×1000 dimensions",
+      "status": "passed"
+    },
+    {
+      "name": "corrupt and unavailable storage remain playable; language changes preserve scene",
+      "status": "passed"
+    },
+    {
+      "status": "failed",
+      "error": "page.goto: net::ERR_NETWORK_ACCESS_DENIED at http://127.0.0.1:61372/games/paper-diorama/index.html?lang=pt-BR\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:61372/games/paper-diorama/index.html?lang=pt-BR\", waiting until \"load\"\u001b[22m\n\n    at context (D:\\boopland\\boopland\\games\\paper-diorama\\browser.test.cjs:7:434)\n    at async D:\\boopland\\boopland\\games\\paper-diorama\\browser.test.cjs:32:192\n    at async run (D:\\boopland\\boopland\\games\\paper-diorama\\browser.test.cjs:12:29)\n    at async D:\\boopland\\boopland\\games\\paper-diorama\\browser.test.cjs:32:2"
+    }
+  ]
+}

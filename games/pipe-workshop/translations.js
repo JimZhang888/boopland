@@ -706,6 +706,106 @@
     "chapter10": "O último caderno do artesão"
   }
 };
+  // Route and diagnostic guidance, shared by browser and translation checks.
+  const improvements = {
+  "zh-CN": {
+    "hintApply": "应用提示",
+    "hintPreview": "看第 {row} 行 {col} 列，试着对齐邻管；再次提示会修正并锁定。",
+    "hintEdgePreview": "第 {row} 行 {col} 列有管口朝外。先试着封边；再次提示会修正并锁定。",
+    "hintLockedPreview": "第 {row} 行 {col} 列的锁定方向与参考图不同；再次提示会修正并锁定。",
+    "reverseMode": "切换点击旋转方向",
+    "reverseOn": "逆时针模式：点击管件向左转。",
+    "reverseOff": "顺时针模式：点击管件向右转。",
+    "inspectOff": "断口标记已关闭；可随时再次检查。",
+    "ruleHint": "提示先标出一格并说明观察方向，不改棋盘、不计步；再按一次才按参考图修正并锁定，可撤销。参考图不是唯一解。",
+    "ruleCheck": "检查会持续标出断口，转动时自动更新；再按检查关闭。↺ 可切换点击旋转方向，手机也能一步反转。"
+  },
+  "en": {
+    "hintApply": "Apply hint",
+    "hintPreview": "Look at row {row}, column {col}. Try aligning its neighbors; tap Hint again to fix and lock it.",
+    "hintEdgePreview": "Row {row}, column {col} points outside. Try closing the edge; tap Hint again to fix and lock it.",
+    "hintLockedPreview": "The lock at row {row}, column {col} differs from the reference. Tap Hint again to correct it.",
+    "reverseMode": "Switch tap rotation direction",
+    "reverseOn": "Counterclockwise: tap a pipe to turn left.",
+    "reverseOff": "Clockwise: tap a pipe to turn right.",
+    "inspectOff": "Leak marks hidden. Check again whenever you like.",
+    "ruleHint": "Hints first highlight a tile without changing moves or the board. Tap again to correct and lock it to a reference solution; Undo is available. Other solutions are accepted.",
+    "ruleCheck": "Check keeps open ends marked as you rotate; tap again to hide them. ↺ switches tap rotation direction, including on touchscreens."
+  },
+  "ja": {
+    "hintApply": "ヒントを適用",
+    "hintPreview": "{row}行{col}列に注目。隣とつなげてみましょう。もう一度ヒントで修正・固定。",
+    "hintEdgePreview": "{row}行{col}列の管が外向きです。端を閉じましょう。再度ヒントで修正・固定。",
+    "hintLockedPreview": "{row}行{col}列の固定方向が参考解と異なります。再度ヒントで修正します。",
+    "reverseMode": "タップ回転方向を切替",
+    "reverseOn": "反時計回り：タップで左回転。",
+    "reverseOff": "時計回り：タップで右回転。",
+    "inspectOff": "切れ目の表示を終了。いつでも再確認できます。",
+    "ruleHint": "ヒントはまず場所だけ示し、盤面や手数を変えません。再度押すと参考解に修正して固定。戻せます。別解も有効です。",
+    "ruleCheck": "確認中は回転後も切れ目を更新。再度押すと非表示。↺でタップ回転方向を切り替えます。"
+  },
+  "ko": {
+    "hintApply": "힌트 적용",
+    "hintPreview": "{row}행 {col}열을 살펴보세요. 이웃과 연결해 보세요. 힌트를 다시 누르면 수정·잠금합니다。",
+    "hintEdgePreview": "{row}행 {col}열이 바깥을 향해요. 가장자리를 막아 보세요. 다시 누르면 수정·잠금해요.",
+    "hintLockedPreview": "{row}행 {col}열의 잠긴 방향이 참고 답과 달라요. 다시 누르면 수정해요.",
+    "reverseMode": "탭 회전 방향 전환",
+    "reverseOn": "반시계 방향: 탭하면 왼쪽으로 회전해요.",
+    "reverseOff": "시계 방향: 탭하면 오른쪽으로 회전해요.",
+    "inspectOff": "끊긴 곳 표시를 껐어요. 언제든 다시 확인하세요.",
+    "ruleHint": "힌트는 먼저 위치만 표시하며 보드와 이동 수를 바꾸지 않아요. 다시 누르면 참고 답으로 수정·잠금하며 되돌릴 수 있어요. 다른 답도 인정해요.",
+    "ruleCheck": "확인 표시는 회전 후에도 갱신돼요. 다시 누르면 꺼져요. ↺로 탭 회전 방향을 바꿀 수 있어요."
+  },
+  "fr": {
+    "hintApply": "Appliquer",
+    "hintPreview": "Regardez ligne {row}, colonne {col}. Alignez les voisins ; un second indice corrige et verrouille.",
+    "hintEdgePreview": "Ligne {row}, colonne {col} : sortie vers le bord. Fermez-la ; un second indice corrige et verrouille.",
+    "hintLockedPreview": "Le verrou ligne {row}, colonne {col} diffère du modèle. Un second indice le corrige.",
+    "reverseMode": "Changer le sens de rotation",
+    "reverseOn": "Sens inverse : touchez un tuyau pour tourner à gauche.",
+    "reverseOff": "Sens horaire : touchez pour tourner à droite.",
+    "inspectOff": "Marques masquées. Vérifiez à nouveau à tout moment.",
+    "ruleHint": "Un indice indique d’abord une case sans changer le plateau ni les coups. Un second appui la corrige et la verrouille selon un modèle ; annulation possible. Les autres solutions sont acceptées.",
+    "ruleCheck": "Vérifier garde les ouvertures marquées pendant la rotation ; appuyez à nouveau pour masquer. ↺ change le sens de rotation tactile."
+  },
+  "de": {
+    "hintApply": "Anwenden",
+    "hintPreview": "Zeile {row}, Spalte {col}: Nachbarn verbinden. Erneut tippen korrigiert und sperrt das Rohr.",
+    "hintEdgePreview": "Zeile {row}, Spalte {col} zeigt nach außen. Rand schließen; erneut tippen korrigiert und sperrt.",
+    "hintLockedPreview": "Sperre in Zeile {row}, Spalte {col} weicht von der Vorlage ab. Erneut tippen korrigiert sie.",
+    "reverseMode": "Drehrichtung beim Tippen wechseln",
+    "reverseOn": "Gegen den Uhrzeigersinn: Tippen dreht nach links.",
+    "reverseOff": "Im Uhrzeigersinn: Tippen dreht nach rechts.",
+    "inspectOff": "Offene Enden ausgeblendet. Jederzeit erneut prüfen.",
+    "ruleHint": "Ein Hinweis markiert zuerst nur ein Feld, ohne Züge oder Rohre zu ändern. Erneutes Tippen korrigiert und sperrt es nach einer Vorlage. Rückgängig möglich; andere Lösungen gelten auch.",
+    "ruleCheck": "Prüfen markiert offene Enden auch nach Drehungen. Erneut tippen blendet sie aus. ↺ wechselt die Drehrichtung beim Tippen."
+  },
+  "es": {
+    "hintApply": "Aplicar",
+    "hintPreview": "Mira la fila {row}, columna {col}. Conecta los vecinos; otro toque corrige y bloquea.",
+    "hintEdgePreview": "Fila {row}, columna {col}: abertura al exterior. Cierra el borde; otro toque corrige y bloquea.",
+    "hintLockedPreview": "El bloqueo en fila {row}, columna {col} difiere del modelo. Otro toque lo corrige.",
+    "reverseMode": "Cambiar sentido de giro",
+    "reverseOn": "Antihorario: toca un tubo para girar a la izquierda.",
+    "reverseOff": "Horario: toca para girar a la derecha.",
+    "inspectOff": "Marcas ocultas. Puedes comprobar de nuevo cuando quieras.",
+    "ruleHint": "La pista primero marca una casilla sin cambiar el tablero ni los giros. Otro toque la corrige y bloquea según un modelo; se puede deshacer. Se aceptan otras soluciones.",
+    "ruleCheck": "Comprobar mantiene las aberturas marcadas al girar; otro toque las oculta. ↺ cambia el sentido de giro táctil."
+  },
+  "pt-BR": {
+    "hintApply": "Aplicar",
+    "hintPreview": "Veja linha {row}, coluna {col}. Alinhe os vizinhos; outra dica corrige e trava.",
+    "hintEdgePreview": "Linha {row}, coluna {col}: abertura para fora. Feche a borda; outra dica corrige e trava.",
+    "hintLockedPreview": "A trava na linha {row}, coluna {col} difere do modelo. Outra dica corrige.",
+    "reverseMode": "Mudar sentido de rotação",
+    "reverseOn": "Anti-horário: toque para girar à esquerda.",
+    "reverseOff": "Horário: toque para girar à direita.",
+    "inspectOff": "Marcas ocultas. Confira novamente quando quiser.",
+    "ruleHint": "A dica primeiro marca uma casa sem alterar o tabuleiro ou as jogadas. Outro toque corrige e trava conforme um modelo; pode desfazer. Outras soluções são aceitas.",
+    "ruleCheck": "Conferir mantém as aberturas marcadas ao girar; outro toque oculta. ↺ muda o sentido de rotação ao tocar."
+  }
+};
+  for (const lang of Object.keys(improvements)) Object.assign(messages[lang], improvements[lang]);
   if (typeof module === 'object' && module.exports) module.exports = messages;
   else root.BooplandI18n.register('pipeWorkshop', messages);
 })(typeof globalThis !== 'undefined' ? globalThis : this);

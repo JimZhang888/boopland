@@ -9,6 +9,7 @@
   let selected=null, previewTo=null, hintAction=null, searchToken=0, searching=false, drag=null, suppressClickUntil=0;
   let message={key:progress.recovered?'recovered':progress.session.trail.length?'resumed':'welcome',values:{}};
   let dialogView=null;
+  let levelFilter='all', routeResult=null;
   const level=()=>levels[progress.current], session=()=>progress.session;
   const carName=id=>id==='X'?t('target'):t('car',{id});
   const direction=a=>a.dx<0?'left':a.dx>0?'right':a.dy<0?'up':'down';
@@ -148,9 +149,13 @@
     progress.session=E.newSession(level());
     say('reset'); persist(); render();
   }
+  function requestRestart() {
+    if(session().trail.length)openDialog('restart');else restart();
+  }
   function loadLevel(index) {
+    if(index===progress.current){closeDialog();return;}
     closeDialog(); cancelHint(); drag=null; selected=null; previewTo=null;
-    progress.current=index; progress.session=E.newSession(level());
+    progress.current=index; progress.session=E.newSession(level()); progress.checkpoint=null;
     say('welcome'); buildCars(); persist(); resizeBoard(); render();
   }
   function requestHint() {
@@ -213,6 +218,25 @@
   function element(tag,text,className) { const node=document.createElement(tag); if(text!==undefined)node.textContent=text; if(className)node.className=className; return node; }
   function button(text,handler,className='') { const node=element('button',text,className);node.type='button';node.addEventListener('click',handler);return node; }
   function totalStars() { return levels.reduce((sum,l)=>sum+(progress.records[l.id]?E.stars(progress.records[l.id],l.optimal):0),0); }
+  function analyzeRoute() {
+    routeResult=null;
+    const token=++searchToken, search=E.createSolver(level(),session().positions);
+    function tick(){
+      if(token!==searchToken||dialogView!=='route')return;
+      const result=search.step(450);
+      if(!result){setTimeout(tick,0);return;}
+      routeResult=result;
+      // Keep the focused checkpoint buttons in place while the analysis finishes.
+      renderRouteResult();
+    }
+    setTimeout(tick,0);
+  }
+  function renderRouteResult() {
+    const node=$('route-result');if(!node)return;
+    node.textContent=!routeResult?t('thinking'):!routeResult.solvable?t('hintLimit'):
+      t('routeResult',{remaining:routeResult.moves.length,total:session().trail.length+routeResult.moves.length,
+        stars:E.stars(session().trail.length+routeResult.moves.length,level().optimal)});
+  }
   function fillDialog(view) {
     const content=$('dialog-content');content.replaceChildren();
     if(view==='help'){
@@ -221,14 +245,45 @@
       [['goalTitle','ruleGoal','ruleAxis','ruleMoves'],['controlsTitle','touchHelp','keyboardHelp'],['scoreTitle','scoreHelp'],['saveTitle','saveHelp']].forEach(group=>{
         body.append(element('h3',t(group[0])));group.slice(1).forEach(key=>body.append(element('p',t(key))));
       });content.append(body);
+    }else if(view==='route'){
+      $('dialog-title').textContent=t('routeTitle');
+      content.append(element('p',t('routeHelp')));
+      const result=element('p',undefined,'route-result');result.id='route-result';result.setAttribute('role','status');content.append(result);
+      const cells=E.occupancy(level(),session().positions), target=level().vehicles[0], blockers=new Set();
+      for(let x=session().positions[0]+target.length;x<6;x++){
+        const index=cells[target.lane*6+x];if(index>0)blockers.add(level().vehicles[index].id);
+      }
+      content.append(element('p',blockers.size?t('routeBlockers',{cars:[...blockers].join(' · ')}):t('routeClear')));
+      content.append(element('p',t('checkpointHelp'),'level-overview'));
+      const actions=element('div',undefined,'win-buttons');
+      const save=button(t(progress.checkpoint?'replaceCheckpoint':'saveCheckpoint'),()=>{
+        progress.checkpoint=E.restoreSession(level(),session().trail);persist();fillDialog('route');$('restore-checkpoint').focus();
+      });save.id='save-checkpoint';save.disabled=E.won(level(),session().positions);actions.append(save);
+      const restore=button(t('restoreCheckpoint'),()=>{
+        const restored=progress.checkpoint&&E.restoreSession(level(),progress.checkpoint.trail);if(!restored)return;
+        progress.session=restored;closeDialog();cancelHint();drag=null;selected=null;previewTo=null;say('checkpointRestored');persist();render();
+      });restore.id='restore-checkpoint';restore.disabled=!progress.checkpoint;actions.append(restore);content.append(actions);
+      content.append(element('p',!storageAvailable?t('saveOff'):progress.checkpoint?t('checkpointAt',{moves:progress.checkpoint.trail.length}):t('noCheckpoint'),'level-overview'));
+      renderRouteResult();
+    }else if(view==='restart'){
+      $('dialog-title').textContent=t('restart');
+      content.append(element('p',t('restartAsk')));
+      const confirm=button(t('restart'),()=>{closeDialog();restart();},'primary');
+      confirm.id='confirm-restart';content.append(confirm);
     }else if(view==='levels'){
       $('dialog-title').textContent=t('levels');
       content.append(element('p',`${t('progress',{done:Object.keys(progress.records).length,total:levels.length})} · ${t('starsTotal',{stars:totalStars(),max:levels.length*3})}`,'level-overview'));
+      const filter=document.createElement('select');filter.id='level-filter';filter.setAttribute('aria-label',t('filterLabel'));
+      for(const key of ['all','unplayed','improve']){const option=element('option',t('filter'+key));option.value=key;filter.append(option);}
+      filter.value=levelFilter;filter.addEventListener('change',()=>{levelFilter=filter.value;fillDialog('levels');$('level-filter').focus();});content.append(filter);
+      const visible=levels.filter(l=>levelFilter==='all'||(levelFilter==='unplayed'?!progress.records[l.id]:progress.records[l.id]&&E.stars(progress.records[l.id],l.optimal)<3));
+      if(!visible.length)content.append(element('p',t('filterEmpty'),'level-overview'));
       for(const chapter of [...new Set(levels.map(l=>l.chapter))]){
+        if(!visible.some(l=>l.chapter===chapter))continue;
         content.append(element('h3',t(`chapter${chapter}`),'chapter-title'));
         const grid=element('div',undefined,'level-grid');
         levels.forEach((l,index)=>{
-          if(l.chapter!==chapter)return;
+          if(l.chapter!==chapter||!visible.includes(l))return;
           const best=progress.records[l.id], node=button('',()=>loadLevel(index),`level-button${best?' completed':''}${progress.current===index?' current':''}`);
           node.dataset.level=index;
           node.setAttribute('aria-label',t('levelLabel',{chapter:t(`chapter${chapter}`),level:index+1,optimal:l.optimal,status:best?t('completedBest',{best}):t('notCompleted')}));
@@ -254,25 +309,28 @@
     }
   }
   function openDialog(view) {
-    cancelHint();previewTo=null;dialogView=view;render();fillDialog(view);
+    cancelHint();previewTo=null;dialogView=view;
+    if(view==='route')analyzeRoute();
+    render();fillDialog(view);
     if(!$('dialog').open)$('dialog').showModal();
     if(view==='levels')requestAnimationFrame(()=>{
       if(dialogView==='levels')$('dialog-content').querySelector('.level-button.current')?.scrollIntoView({block:'nearest'});
     });
   }
-  function closeDialog() { if($('dialog').open)$('dialog').close();dialogView=null; }
+  function closeDialog() { if($('dialog').open)$('dialog').close();dialogView=null;cancelHint(); }
+  $('route').addEventListener('click',()=>openDialog('route'));
   $('open-levels').addEventListener('click',()=>openDialog('levels'));
   $('open-help').addEventListener('click',()=>openDialog('help'));
   $('close-dialog').addEventListener('click',closeDialog);
   $('dialog-done').addEventListener('click',closeDialog);
-  $('dialog').addEventListener('close',()=>{dialogView=null;});
+  $('dialog').addEventListener('close',()=>{if(!$('dialog').open){dialogView=null;cancelHint();}});
   $('negative').addEventListener('click',()=>nudge(-1));
   $('positive').addEventListener('click',()=>nudge(1));
   $('commit').addEventListener('click',()=>{const a=selectedAction();if(a)apply(a);});
   $('cancel-preview').addEventListener('click',()=>{cancelHint();previewTo=null;render();});
   $('exit').addEventListener('click',()=>{const a=optionsFor('X').find(a=>positionOf(a)===6);if(a)apply(a);});
   $('undo').addEventListener('click',undo);
-  $('restart').addEventListener('click',restart);
+  $('restart').addEventListener('click',requestRestart);
   $('hint').addEventListener('click',requestHint);
   window.addEventListener('keydown',event=>{
     if($('dialog').open||event.ctrlKey||event.metaKey||event.altKey)return;
@@ -287,7 +345,7 @@
     }else if(key==='escape'){
       if(previewTo!==null){event.preventDefault();cancelHint();previewTo=null;render();}
     }else if(!event.repeat&&['u','r','h'].includes(key)){
-      event.preventDefault();if(key==='u')undo();else if(key==='r')restart();else requestHint();
+      event.preventDefault();if(key==='u')undo();else if(key==='r')requestRestart();else requestHint();
     }
   });
   window.addEventListener('boopland:languagechange',()=>{

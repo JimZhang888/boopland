@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('C:/Users/86137/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+(async()=>{const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),p=await b.newPage({viewport:{width:390,height:844}}),report={source:'Confirmed import of an earned day-84 save, then actual sleep buttons to day 127. Supplementary postgame check, not a fresh campaign.',languages:[],errors:[]};p.on('pageerror',e=>report.errors.push(String(e)));
+try{await p.goto('http://127.0.0.1:8767/games/mosslight-valley/index.html?lang=zh-CN');const click=s=>p.locator(s).first().click();await click('[data-action=start]');await click('.top-actions [data-action=settings]');await p.locator('#import-file').setInputFiles(path.join(__dirname,'../grower-earned-save.json'));await click('[data-action=applyImport]');
+ while((await p.evaluate(()=>MossApp.snapshot())).day<127){await click('.sleep-button');await click('[data-action=sleepNow]');await click('.modal-foot [data-action=close]');}
+ // The fishing dock is outside the portrait camera: move east using normal keyboard input.
+ await p.keyboard.down('d');await new Promise(r=>setTimeout(r,2200));await p.keyboard.up('d');
+ for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){await p.evaluate(l=>BooplandI18n.setLanguage(l,false),lang);const before=await p.evaluate(()=>MossApp.snapshot());await click('[data-action=fish]');
+ await p.waitForFunction(()=>{const q=MossEngine.fishQuality(MossApp.snapshot(),parseFloat(document.querySelector('#fish-cursor').style.left));return q>.69&&q<.78;},{},{polling:'raf'});
+ await p.keyboard.press('Space');const after=await p.evaluate(()=>MossApp.snapshot());assert.equal((after.inv.perch||0)-(before.inv.perch||0),1);assert.equal((after.inv.salmon||0)-(before.inv.salmon||0),1);
+ const feedback=await p.locator('#toast').innerText(),names=await p.evaluate(()=>['perch','salmon'].map(x=>BooplandI18n.t('moss.'+x)));for(const name of names)assert.ok(feedback.includes(name),lang+' '+feedback);assert.ok(!feedback.includes('{'));report.languages.push({lang,feedback,perch:1,salmon:1});if(lang==='zh-CN')await p.screenshot({path:path.join(__dirname,'bonus-fishing-mobile.png')});
+ }assert.deepEqual(report.errors,[]);fs.writeFileSync(path.join(__dirname,'bonus-browser.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}finally{await b.close();}})();

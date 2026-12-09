@@ -1,0 +1,12 @@
+✔ all eight catalogues cover every message, unit and interpolation parameter (5.5324ms)
+✔ HTML bindings resolve and static resources work at the nested file path (2.3036ms)
+✔ lobby has one MaxTD entry with an existing cover and seven translated cards (4.6467ms)
+✔ shared language works without storage and preserves file-link parameters (2.6413ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18.5652

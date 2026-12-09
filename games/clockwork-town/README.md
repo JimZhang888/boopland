@@ -1,5 +1,17 @@
 # 发条小镇 / Clockwork Town
 
+## 2026-12-09：场景观察与流动委托
+
+- 场景右下方的「观察场景」打开当前可见物件列表，支持触摸和键盘直接选目标。拾取、身高、选中道具和机关前置条件沿用原规则，不直接解题。
+- 从「小镇委托 → 流动委托」领取管网、水量和配重的新图纸。每类保留当前图纸及草稿，完成后可领取下一份；十八份常设委托的星章独立保留。新图纸由编号确定，支持离线、刷新续局、最少步、提示、撤销和重试。
+- 新界面样式在 `improvements.css`；规则仍在 `repairs.js`，界面仍在 `repairs-ui.js`。`improvements.test.cjs` 独立核对 90 份图纸的最少步及存档隔离，`improvements-browser.test.cjs` 记录新入口的触摸/键盘操作、二十章列表与八语言布局。
+- 36 项规则测试、二十章主线与十八份委托浏览器回归通过。新增功能 270 项布局检查，原续章 866 项，最终旧界面回归 168 项。检查范围和限制详见[本次复评](../../docs/game-rating-reports/clockwork-town-2026-12-09.md)。本地评分更新为 91.3，在本次快照中为第 8 位；未发布到线上。
+
+```sh
+node --test games/clockwork-town/engine.test.cjs games/clockwork-town/repairs.test.cjs games/clockwork-town/journey.test.cjs games/clockwork-town/improvements.test.cjs
+node games/clockwork-town/improvements-browser.test.cjs
+```
+
 一款原创、轻量的点击式机械解谜小游戏。借鉴场景探索、组合道具和修复机关的玩法，美术采用与宣传图一致的「带压纹肌理的层叠纸雕插画」：暖奶油纸底、鼠尾草绿与灰蓝纸片、浅压纹纤维和柔和接触投影。角色与场景由本目录内的 SVG 绘制，纸张材质使用专门生成的本地图片。
 
 当前包含 **20 关主线与 18 份独立机关委托**。原六关通关存档可以直接继续第七关，真正的主线结局在第二十关。

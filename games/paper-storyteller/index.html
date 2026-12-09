@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paperStory">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>纸页故事家</title>
+  <link rel="icon" href="./cover.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="book">
+  <header class="topbar">
+    <a href="../../games.html" data-i18n="common.back">返回大厅</a>
+    <h1 data-i18n="paperStory.title">纸页故事家</h1>
+    <button id="collection" class="icon" data-i18n-label="paperStory.collection" data-i18n-title="paperStory.collection">▤</button>
+    <button id="help" class="icon" data-i18n-label="paperStory.help" data-i18n-title="paperStory.help">?</button>
+  </header>
+  <section class="heading">
+    <div><span id="chapter"></span><h2 id="story-title"></h2></div>
+    <button id="goal-button"><span id="goal-count"></span><span id="goal-first"></span></button>
+  </section>
+  <section class="workspace">
+    <div id="panels" class="panels" role="group"></div>
+    <aside class="editor">
+      <div class="editor-head"><strong id="edit-title"></strong><div class="mini-actions">
+        <button id="earlier" class="icon" data-i18n-label="paperStory.moveLeft">←</button>
+        <button id="later" class="icon" data-i18n-label="paperStory.moveRight">→</button>
+        <button id="erase" class="icon" data-i18n-label="paperStory.erase">×</button>
+      </div></div>
+      <label class="scene-field"><span data-i18n="paperStory.scene">场景</span><select id="scene" data-i18n-label="paperStory.scene"></select></label>
+      <div class="cast-fields">
+        <label><span id="left-name"></span><select id="left" data-i18n-label="paperStory.actor1"></select></label>
+        <label id="right-field"><span id="right-name"></span><select id="right" data-i18n-label="paperStory.actor2"></select></label>
+      </div>
+      <button id="rule" class="rule"></button>
+      <p id="live-event" class="live-event" aria-live="polite"></p>
+      <div class="editor-sketch" aria-hidden="true"><span>✧</span><span>⌁</span><span>✧</span></div>
+    </aside>
+  </section>
+  <footer>
+    <button id="undo" data-i18n="paperStory.undo">撤销</button>
+    <button id="reset" data-i18n="paperStory.reset">重置</button>
+    <button id="hints" data-i18n="paperStory.hint">提示</button>
+    <button id="preview" class="primary" data-i18n="paperStory.preview">逐格预演</button>
+  </footer>
+  <div class="statusbar"><span id="progress"></span><span id="save-status" role="status"></span></div>
+</main>
+<dialog id="sheet">
+  <div class="sheet-head"><h2 id="sheet-title"></h2><button id="sheet-close" class="icon" data-i18n-label="paperStory.close">×</button></div>
+  <div id="sheet-body"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="./engine.js"></script>
+<script src="./words.js"></script>
+<script src="./art.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "de",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "passed": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "de",
+      "passed": true
+    }
+  ],
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja",
+    "ko",
+    "fr",
+    "de",
+    "es",
+    "pt-BR"
+  ],
+  "checks": [
+    {
+      "name": "Legal full story through mouse/keyboard UI",
+      "uiActions": 173,
+      "ruleActions": 257,
+      "days": 22,
+      "species": 16
+    },
+    "Save reload and language change preserve completed voyage",
+    "Pause, background blur and confirmed restart",
+    "Corrupted save recovers safely",
+    "Unavailable storage supports continued play",
+    {
+      "name": "HTTP resources and real touch route/capture",
+      "port": 49199
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "screenshots": [
+    "zh-CN-320x568.png",
+    "de-320x568.png",
+    "zh-CN-360x640.png",
+    "de-360x640.png",
+    "zh-CN-390x844.png",
+    "de-390x844.png",
+    "zh-CN-568x320.png",
+    "de-568x320.png",
+    "zh-CN-844x390.png",
+    "de-844x390.png",
+    "zh-CN-768x1024.png",
+    "de-768x1024.png",
+    "zh-CN-1024x768.png",
+    "de-1024x768.png",
+    "zh-CN-1280x720.png",
+    "de-1280x720.png",
+    "zh-CN-1920x1080.png",
+    "de-1920x1080.png",
+    "zh-CN-port-320.png",
+    "en-port-320.png",
+    "ja-port-320.png",
+    "ko-port-320.png",
+    "fr-port-320.png",
+    "de-port-320.png",
+    "es-port-320.png",
+    "pt-BR-port-320.png",
+    "ending.png",
+    "storage-unavailable.png"
+  ]
+}

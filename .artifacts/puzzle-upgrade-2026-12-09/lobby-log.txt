@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "file: all 155 entries match stable score order across 13 pages, including unscored entries at the end.",
+    "file: eight languages retain first-page order; both 99-level descriptions, localized search, game entry and return links work.",
+    "http: all 155 entries match stable score order across 13 pages, including unscored entries at the end.",
+    "http: eight languages retain first-page order; both 99-level descriptions, localized search, game entry and return links work."
+  ],
+  "errors": [],
+  "browser": "158.0.8127.108",
+  "gameCount": 155,
+  "success": true,
+  "ratings": [
+    {
+      "slug": "pocket-traffic",
+      "title": "口袋停车场",
+      "registryOrder": 116,
+      "baseScore": 93.3,
+      "preferenceDeduction": 0,
+      "rankingScore": 93.3,
+      "previousRank": 5,
+      "rank": 4,
+      "page": 1
+    },
+    {
+      "slug": "pipe-workshop",
+      "title": "管线工坊",
+      "registryOrder": 118,
+      "baseScore": 92,
+      "preferenceDeduction": 0,
+      "rankingScore": 92,
+      "previousRank": 10,
+      "rank": 6,
+      "page": 1
+    }
+  ]
+}

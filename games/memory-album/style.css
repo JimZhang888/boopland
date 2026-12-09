@@ -210,3 +210,5 @@ dialog p { margin: 12px 0; } dialog button { margin-top: 16px; }
   .collection { margin-block: auto; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
+
+@media(max-height:535px) and (min-aspect-ratio:7/6){.desk{grid-template-rows:44px minmax(0,1fr)}.nav-link{min-height:44px}.nav{min-height:44px}.quality-button{padding:4px 8px;font-size:12px}}

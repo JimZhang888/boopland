@@ -1,0 +1,26 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),write=(p,s)=>fs.writeFileSync(path.join(root,p),s);
+let source=read('gamelist.js');const before={window:{}};vm.runInNewContext(source,before);const previous=before.window.GAME_LIST;
+assert.equal(previous.length,153);assert.ok(!previous.some(g=>g.path.includes('glide-post')));
+fs.writeFileSync(path.join(__dirname,'catalog-before.json'),JSON.stringify(previous.map((g,i)=>({number:g.order||i+1,...g})),null,2));
+const entry=JSON.parse(read('games/glide-post/catalog-entry.json'));
+source=source.replace('  // 新增示例',JSON.stringify(entry,null,2).split('\n').map(l=>'  '+l).join('\n')+',\n  // 新增示例');
+const after={window:{}};vm.runInNewContext(source,after);const games=after.window.GAME_LIST;assert.equal(games.length,154);for(let i=0;i<153;i++)assert.equal(JSON.stringify(games[i]),JSON.stringify(previous[i]));
+write('gamelist.js',source);const hash=crypto.createHash('sha256').update(source).digest('hex').slice(0,12);
+write('games.html',read('games.html').replace(/gamelist\.js\?v=[^"']+/, 'gamelist.js?v='+hash));
+const slug=g=>g.path.split('/')[2],sorted=games.map((g,i)=>({...g,registryOrder:g.order||i+1})).sort((a,b)=>(Number.isFinite(b.compositeScore)?b.compositeScore:-1)-(Number.isFinite(a.compositeScore)?a.compositeScore:-1));
+let doc=read('docs/game-ratings.md');
+const lines=doc.split(/\r?\n/),rows=new Map();for(const line of lines){const m=line.match(/^\| \d+ \| \d+ \| \[[^\]]+\]\(\.\.\/games\/([^/]+)\/index\.html\)/);if(m)rows.set(m[1],line);}
+assert.equal(rows.size,151);
+rows.set('glide-post','| 0 | 0 | [滑行邮差](../games/glide-post/index.html) | 91.3 | 91.3 | 0 | 9.0 | 9.5 | 9.0 | 9.0 | 互相停靠与到站让路形成协作推理；48关最短解、每日和随机路线、分步提示与续玩完整。高阶局需要空间规划，随机题结构仍可能相近。 |');
+const table=sorted.filter(g=>Number.isFinite(g.compositeScore)).map((g,i)=>{const row=rows.get(slug(g));assert.ok(row,slug(g));assert.equal(Number(row.split('|')[4].trim()),g.compositeScore);return row.replace(/^\| \d+ \| \d+ \|/,`| ${i+1} | ${Math.floor(i/12)+1} |`);}).join('\n');
+doc=doc.replace(/^\| 1 \| 1 \|[\s\S]*?(?=\r?\n\r?\n## 已登记待评游戏)/m,table);
+doc=doc.replace('当前大厅登记 153 款，已评分 151 款','当前大厅登记 154 款，已评分 152 款').replace('151 款已评分游戏','152 款已评分游戏').replace('发条小镇采用本次版本复评，其余 150 款基础分不变','发条小镇沿用本次版本复评，新增《滑行邮差》的同口径评估，其余 150 款基础分不变');
+doc=doc.replace('当前数据见[榜单记录](./game-rating-reports/2026-12-09-clockwork-town-ranking.json)','当前数据见[榜单记录](./game-rating-reports/2026-12-09-glide-post-ranking.json)');
+const rank=sorted.findIndex(g=>slug(g)==='glide-post')+1,puzzleRank=sorted.filter(g=>g.category==='益智').findIndex(g=>slug(g)==='glide-post')+1;
+doc=doc.replace('## 全部评分',`## 滑行邮差新增评估与排序\n\n2026-12-09：阅读现有 153 款的登记玩法、评分记录与相关实现后，新增编号 154《滑行邮差》。四项为 **9.0 / 9.5 / 9.0 / 9.0**，按当前同一四维口径得到 **91.3 分**，无传统牌棋扣分；完整列表显示第 **${rank}** 位，益智分类第 **${puzzleRank}** 位，同分保持原清单顺序。已有 153 条记录保持不变，其中两款未评分游戏仍在末尾。详细依据、测试与未验证范围见[新增评估](./game-rating-reports/glide-post-2026-12-09.md)。大厅仍先排序、再筛选与分页，每页 12 款，共 13 页。\n\n## 全部评分`);
+write('docs/game-ratings.md',doc);
+const penalties=new Set(JSON.parse(read('docs/game-rating-policy.json')).traditionalPenalty.games.map(g=>g.slug));
+const ranking={date:'2026-12-09',version:'v1+traditional-2',baseRuleVersion:'v1',strictV22Complete:false,note:'新增滑行邮差，保留原153款的评分、元数据和同分顺序。编辑评价，不是玩家投票。',gameCount:154,ratedCount:152,unratedCount:2,adjustedCount:20,cacheVersion:hash,games:sorted.map((g,i)=>({slug:slug(g),title:g.title,registryOrder:g.registryOrder,baseScore:Number.isFinite(g.compositeScore)?Number((g.compositeScore+(penalties.has(slug(g))?2:0)).toFixed(1)):null,preferenceDeduction:penalties.has(slug(g))?2:0,rankingScore:g.compositeScore??null,rank:i+1,page:Math.floor(i/12)+1}))};
+write('docs/game-rating-reports/2026-12-09-glide-post-ranking.json',JSON.stringify(ranking,null,2)+'\n');console.log(JSON.stringify({count:154,rank,puzzleRank,score:entry.compositeScore,hash}));

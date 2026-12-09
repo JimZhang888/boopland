@@ -100,5 +100,24 @@ const PegPuzzles = (() => {
     puzzle(cross, 'C2 D2 B4 C4 E4 C5 D5 E5 C6 D6', 'C2E2 B4D4 C6C4 D4B4 E5E3 E2E4 D6D4 E4C4 B4D4'),
     puzzle(cross, 'classic', 'D2D4 B3D3 C1C3 E1C1 D3B3 A3C3 E3E1 G3E3 C4C2 C1C3 A4C4 C4C2 E4C4 G4E4 E4E2 E1E3 C5C3 C2C4 A5C5 D5B5 E6E4 G5E5 C7C5 C4C6 E7C7 C7C5 B5D5 D5F5 E3E5 F5D5 D6D4')
   ];
-  return { boards, legal, jump, remaining, search, coordinate };
+  function challenge(seed, count) {
+    const template=boards[4];
+    let rng=seed>>>0;const random=()=>((rng=(Math.imul(rng,1664525)+1013904223)>>>0)/4294967296);
+    for(let attempt=0;attempt<200;attempt++){
+      let state=template.byName.get('D4').bit;const reversed=[];
+      while(remaining(state)<count){
+        const moves=template.jumps.filter(m=>(state&m.mask)===m.to.bit);
+        if(!moves.length)break;
+        const move=moves[Math.floor(random()*moves.length)];state^=move.mask;reversed.push(move);
+      }
+      if(remaining(state)===count){
+        const seeds=template.cells.filter(c=>state&c.bit).map(c=>c.name).join(' ');
+        const route=reversed.reverse().map(m=>m.from.name+m.to.name).join(' ');
+        return puzzle(cross,seeds,route);
+      }
+    }
+    throw Error('No reverse-jump challenge found');
+  }
+  boards.push(challenge(1447,12),challenge(3079,16),challenge(6151,20));
+  return { boards, legal, jump, remaining, search, coordinate, challenge };
 })();

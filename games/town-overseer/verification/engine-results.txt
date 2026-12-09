@@ -1,0 +1,19 @@
+✔ only covered facilities advance; partial cycles survive a gaze move (1.6901ms)
+✔ exact production boundaries spend once and missing inputs stop the cycle (1.5206ms)
+✔ pause and non-running phases freeze every field, including randomness (0.3191ms)
+✔ frame deltas are bounded and nonfinite time cannot corrupt state (0.1005ms)
+✔ edges clamp, adjacency is orthogonal, layout swaps are preparation-only (0.5142ms)
+✔ idle towers and full-health repairs do not consume resources (0.263ms)
+✔ all four scenarios have a complete legal victory with conserved resources and round-trip saves (17.3059ms)
+✔ random challenges vary, remain legally winnable across seeds, and use every enemy class (14.9199ms)
+✔ fixed gaze fails; defeat stops production and combat (0.6245ms)
+✔ every upgrade branch is attainable and performs its stated change (2.4139ms)
+✔ bad saves are rejected; legitimate state is preserved without elapsed offline time (5.1954ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.3249

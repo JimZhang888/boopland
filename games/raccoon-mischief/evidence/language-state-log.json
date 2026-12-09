@@ -1,0 +1,62 @@
+{
+  "result": "pass",
+  "method": "public BooplandI18n language-change API, no language switch added to game UI",
+  "log": [
+    {
+      "title": "捣蛋浣熊",
+      "lang": "zh-CN",
+      "held": "抱着：铃铛",
+      "aria": "俯视小镇。点击物件靠近拿取，点击地面移动；E 拿放，空格叫唤。",
+      "back": "file:///D:/boopland/boopland/games.html?lang=zh-CN"
+    },
+    {
+      "title": "Raccoon Mischief",
+      "lang": "en",
+      "held": "Carrying: Bell",
+      "aria": "Top-down town. Click objects to approach and pick up; click ground to walk. E picks or drops, Space chirps.",
+      "back": "file:///D:/boopland/boopland/games.html?lang=en"
+    },
+    {
+      "title": "いたずらアライグマ",
+      "lang": "ja",
+      "held": "持っている物：ベル",
+      "aria": "見下ろしの町。物をクリックして拾い、地面をクリックして移動。Eで持つ・置く、空白で鳴く。",
+      "back": "file:///D:/boopland/boopland/games.html?lang=ja"
+    },
+    {
+      "title": "장난꾸러기 라쿤",
+      "lang": "ko",
+      "held": "들고 있음: 종",
+      "aria": "위에서 보는 마을. 물건을 클릭해 다가가서 줍고, 땅을 클릭해 이동하세요. E로 들고 놓기, 스페이스로 울기.",
+      "back": "file:///D:/boopland/boopland/games.html?lang=ko"
+    },
+    {
+      "title": "Raton fripon",
+      "lang": "fr",
+      "held": "En main : Cloche",
+      "aria": "Village vu du dessus. Cliquez sur un objet pour le prendre, sur le sol pour marcher. E prend ou pose, Espace pousse un cri.",
+      "back": "file:///D:/boopland/boopland/games.html?lang=fr"
+    },
+    {
+      "title": "Waschbärenschabernack",
+      "lang": "de",
+      "held": "Getragen: Glocke",
+      "aria": "Stadt von oben. Dinge anklicken, um sie aufzuheben; Boden anklicken zum Gehen. E nimmt oder legt ab, Leertaste ruft.",
+      "back": "file:///D:/boopland/boopland/games.html?lang=de"
+    },
+    {
+      "title": "Mapache travieso",
+      "lang": "es",
+      "held": "Llevas: Campana",
+      "aria": "Pueblo visto desde arriba. Haz clic en objetos para recogerlos y en el suelo para andar. E toma o suelta; Espacio chilla.",
+      "back": "file:///D:/boopland/boopland/games.html?lang=es"
+    },
+    {
+      "title": "Guaxinim travesso",
+      "lang": "pt-BR",
+      "held": "Carregando: Sino",
+      "aria": "Vila vista de cima. Clique nos objetos para pegar e no chão para andar. E pega ou solta; Espaço chama.",
+      "back": "file:///D:/boopland/boopland/games.html?lang=pt-BR"
+    }
+  ]
+}

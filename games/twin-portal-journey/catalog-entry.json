@@ -1,0 +1,17 @@
+{
+  "title": "双门奇旅",
+  "description": "在手绘纸页研究所展开两扇相通的门，借下落的速度飞越纸缝，带着木箱寄出十八页手记。",
+  "path": "./games/twin-portal-journey/index.html",
+  "category": "解谜",
+  "color": "#dce5d8",
+  "cover": "./games/twin-portal-journey/cover.svg",
+  "locales": {
+    "en": { "title": "Twin Portal Journey", "description": "Connect two doors in a hand-drawn paper institute. Turn a fall into flight, carry crates, and deliver eighteen notebook pages." },
+    "ja": { "title": "ふたつの扉の旅", "description": "手描きの紙の研究所でふたつの扉をつなごう。落下の速さで飛び、箱を運び、18ページの手記を届けよう。" },
+    "ko": { "title": "두 문 사이의 여행", "description": "손으로 그린 종이 연구소에서 두 문을 연결하세요. 낙하를 비행으로 바꾸고 상자를 옮기며 열여덟 페이지를 배달하세요." },
+    "fr": { "title": "Le voyage des deux portes", "description": "Reliez deux portes dans un institut de papier dessiné à la main. Changez la chute en vol, transportez des caisses et livrez dix-huit pages." },
+    "de": { "title": "Reise durch zwei Türen", "description": "Verbinde zwei Türen im gezeichneten Papierinstitut. Verwandle Fallen in Fliegen, trage Kisten und stelle achtzehn Notizbuchseiten zu." },
+    "es": { "title": "El viaje de las dos puertas", "description": "Conecta dos puertas en un instituto de papel dibujado a mano. Convierte caídas en vuelos, lleva cajas y entrega dieciocho páginas." },
+    "pt-BR": { "title": "Jornada entre duas portas", "description": "Conecte duas portas num instituto de papel desenhado à mão. Transforme quedas em voos, carregue caixas e entregue dezoito páginas." }
+  }
+}

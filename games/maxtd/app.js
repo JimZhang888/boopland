@@ -293,7 +293,9 @@
   canvas.addEventListener('pointerleave', () => { if (!pointerDown) { hover = null; hoverCheck = null; } });
   canvas.addEventListener('contextmenu', e => { e.preventDefault(); clearSelection(); });
   document.addEventListener('keydown', e => {
-    if (dialogs.some(d => d.open) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (dialogs.some(d => d.open) || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+    // Held arrows move the cursor; purchases, sales and wave controls stay single-shot.
+    if (e.repeat && !(e.key.startsWith('Arrow') && document.activeElement === canvas)) return;
     if (e.code === 'Space' && !e.target.closest('button, a')) { e.preventDefault(); runWaveControl(); }
     else if (/^[1-8]$/.test(e.key)) { e.preventDefault(); selectType(shortcuts[Number(e.key) - 1]); }
     else if (e.key === 'Escape') clearSelection();

@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 137,
+    "route": "grower",
+    "day": 84,
+    "earned": 44603,
+    "steps": 3110,
+    "finalMoney": 29085,
+    "buildDays": {
+      "bridge": 4,
+      "well": 4,
+      "mill": 10,
+      "greenhouse": 29,
+      "observatory": 48,
+      "lighthouse": 69
+    }
+  },
+  {
+    "seed": 137,
+    "route": "artisan",
+    "day": 84,
+    "earned": 72453,
+    "steps": 3162,
+    "finalMoney": 54470,
+    "buildDays": {
+      "bridge": 6,
+      "well": 6,
+      "mill": 10,
+      "greenhouse": 29,
+      "observatory": 48,
+      "lighthouse": 69
+    }
+  },
+  {
+    "seed": 331,
+    "route": "grower",
+    "day": 84,
+    "earned": 45576,
+    "steps": 3238,
+    "finalMoney": 30058,
+    "buildDays": {
+      "bridge": 4,
+      "well": 5,
+      "mill": 6,
+      "greenhouse": 29,
+      "observatory": 48,
+      "lighthouse": 69
+    }
+  },
+  {
+    "seed": 331,
+    "route": "artisan",
+    "day": 84,
+    "earned": 78314,
+    "steps": 3405,
+    "finalMoney": 60331,
+    "buildDays": {
+      "bridge": 6,
+      "well": 6,
+      "mill": 10,
+      "greenhouse": 29,
+      "observatory": 48,
+      "lighthouse": 69
+    }
+  },
+  {
+    "seed": 927,
+    "route": "grower",
+    "day": 84,
+    "earned": 45181,
+    "steps": 3206,
+    "finalMoney": 29663,
+    "buildDays": {
+      "bridge": 4,
+      "well": 6,
+      "mill": 7,
+      "greenhouse": 29,
+      "observatory": 48,
+      "lighthouse": 69
+    }
+  },
+  {
+    "seed": 927,
+    "route": "artisan",
+    "day": 84,
+    "earned": 78212,
+    "steps": 3457,
+    "finalMoney": 60229,
+    "buildDays": {
+      "bridge": 4,
+      "well": 6,
+      "mill": 10,
+      "greenhouse": 29,
+      "observatory": 48,
+      "lighthouse": 69
+    }
+  }
+]

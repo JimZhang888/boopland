@@ -1,0 +1,16 @@
+✔ nine deterministic and different dirt distributions (2.7915ms)
+✔ each tool specializes, outer layers protect the layers underneath (0.258ms)
+✔ all nine jobs can be fully cleaned with sampled sweeping paths (15.805ms)
+✔ 98.2% completion handles unreachable corner residue, never before threshold (0.1388ms)
+✔ outside strokes do nothing; radius edge cleans; invalid input stays finite (0.1207ms)
+✔ timer starts on actual cleaning, expires exactly, free play has no loss (4.2527ms)
+✔ round-trip saves preserve cleaning, mode and timer; corrupt fields cannot win (0.78ms)
+✔ all eight languages include every interface key and all nine original stories (0.5175ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.3739

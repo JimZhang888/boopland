@@ -14,6 +14,7 @@
   let best = 0;
   let storageAvailable = true;
   let busy = false;
+  let queuedDirection = null;
   let modalType = null;
   let lastFocus = null;
   let message = { key: 'ready' };
@@ -176,6 +177,7 @@
   }
 
   function openModal(type) {
+    queuedDirection = null;
     modalType = type;
     renderModal();
     if (!dialog.open) { lastFocus = document.activeElement; dialog.showModal(); }
@@ -190,7 +192,9 @@
   }
 
   function perform(direction) {
-    if (busy || dialog.open) return;
+    if (dialog.open || document.hidden) return;
+    // Keep one intentional next move while the current tiles settle.
+    if (busy) { queuedDirection = direction; return; }
     const oldBoard = game.board;
     const result = E.move(game, direction);
     if (!result.changed) {
@@ -213,7 +217,9 @@
         clearTimeout(gainTimer);
         gainTimer = setTimeout(() => { $('gain').textContent = ''; $('gain').classList.remove('pop'); }, 750);
       }
+      const nextDirection = queuedDirection; queuedDirection = null;
       if (E.status(game) !== 'playing') openModal(E.status(game));
+      else if (nextDirection && !document.hidden) perform(nextDirection);
     }
     if (reducedMotion.matches) { finish(); return; }
     paint(oldBoard);
@@ -235,7 +241,7 @@
     else if (event.key === '?') { event.preventDefault(); if (!busy) openModal('help'); }
   });
   board.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || busy || dialog.open) return;
+    if (!event.isPrimary || event.button !== 0 || dialog.open) return;
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
     board.setPointerCapture(event.pointerId);
     board.focus({ preventScroll: true });
@@ -250,6 +256,8 @@
   });
   board.addEventListener('pointercancel', () => { pointer = null; });
   board.addEventListener('lostpointercapture', () => { pointer = null; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { queuedDirection = null; pointer = null; } });
+  window.addEventListener('blur', () => { queuedDirection = null; pointer = null; });
   dialog.addEventListener('close', () => {
     // close is queued: continuing a terminal victory may already have opened
     // the loss dialog by the time the previous dialog's close event arrives.

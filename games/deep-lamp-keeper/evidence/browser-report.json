@@ -1,0 +1,221 @@
+{
+  "browser": "Isolated Chrome headless, CDP mouse/keyboard/touch",
+  "clock": "Layout uses real browser frames; campaign tests use virtual time with requestAnimationFrame scheduled every 16 ms. No game-state setters or injected resources.",
+  "viewports": [
+    {
+      "size": [
+        320,
+        568
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 9,
+        "y": 121,
+        "w": 302,
+        "h": 338
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 9,
+        "y": 121,
+        "w": 342,
+        "h": 410
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 9,
+        "y": 121,
+        "w": 372,
+        "h": 614
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        568,
+        320
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 6,
+        "y": 86,
+        "w": 556,
+        "h": 178
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 6,
+        "y": 86,
+        "w": 832,
+        "h": 248
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 9,
+        "y": 100,
+        "w": 750,
+        "h": 864
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 9,
+        "y": 100,
+        "w": 1006,
+        "h": 608
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 9,
+        "y": 100,
+        "w": 1262,
+        "h": 560
+      },
+      "controlsVisible": 10
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "pageFits": true,
+      "canvas": {
+        "x": 319,
+        "y": 100,
+        "w": 1282,
+        "h": 920
+      },
+      "controlsVisible": 10
+    }
+  ],
+  "languages": [
+    {
+      "language": "zh-CN",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "en",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "ja",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "ko",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "fr",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "de",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "es",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    },
+    {
+      "language": "pt-BR",
+      "complete": true,
+      "smallPortraitAndLandscape": true
+    }
+  ],
+  "runs": [
+    {
+      "scene": 0,
+      "seed": 4211687852,
+      "result": "won",
+      "health": 100,
+      "ore": 7,
+      "waves": 3,
+      "kills": 27,
+      "seconds": 69.27,
+      "input": "keyboard excavation, mouse return/upgrade and aimed beam"
+    },
+    {
+      "scene": 1,
+      "seed": 3285336546,
+      "result": "won",
+      "health": 100,
+      "ore": 9,
+      "waves": 4,
+      "kills": 44,
+      "seconds": 101.92,
+      "input": "keyboard excavation, mouse return/upgrade and aimed beam"
+    },
+    {
+      "scene": 2,
+      "seed": 2904231799,
+      "result": "won",
+      "health": 100,
+      "ore": 9,
+      "waves": 5,
+      "kills": 65,
+      "seconds": 142.84,
+      "input": "keyboard excavation, mouse return/upgrade and aimed beam"
+    }
+  ],
+  "checks": [
+    "Real-time touch movement, excavation and return",
+    "Pause freezes clock; blur handler pauses and clears held controls",
+    "Reload resumes persisted position, cargo and progress",
+    "Language change preserves the run and lobby URL",
+    "file:// opens and starts with all local resources and language-aware lobby link",
+    "Malformed save safely starts a new run",
+    "Storage denied: playable, pausable and translated warning",
+    "Real wave damage produces defeat; restart resets health, wave and mine"
+  ],
+  "errors": [],
+  "ok": true
+}

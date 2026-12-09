@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-09T16:10:44.268Z",
+  "method": "Normal UI kite flight followed by an explicitly loaded thick-wall collision fixture; CDP touch/mouse controls.",
+  "checks": [
+    "touch kite launches the unit, lands on changed position, spends its turn",
+    "actual browser drill removes a tunnel, stops after bounded post-entry travel; thick wall beyond blast remains solid",
+    "grenade visibly rebounds before its fuse resolves"
+  ],
+  "kite": {
+    "before": {
+      "x": 145,
+      "y": 328
+    },
+    "after": {
+      "x": 241.0665638413345,
+      "y": 323.94740925189745,
+      "hp": 100
+    }
+  },
+  "drill": {
+    "impact": {
+      "x": 299.53470254148186,
+      "y": 343.2299654062696
+    },
+    "revision": 11
+  },
+  "bounces": 1,
+  "errors": []
+}

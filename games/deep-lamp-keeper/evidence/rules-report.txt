@@ -1,0 +1,30 @@
+PASS 300 generated mines: one relic, enough ore, every underground cell excavatable
+PASS collision, mining effort, ore capacity and deposit conservation
+PASS bounds and frame delta protect movement and clock
+PASS pause stops raids, damage, mining, movement and cooldown
+PASS waves continue underground and cannot interrupt a valid return route
+PASS shared currency, repair cap and mutually exclusive branches
+PASS save resumes paused and rejects corrupt or unreachable state
+PASS relic needs 3 cargo slots and must be delivered, not merely discovered
+PASS beam geometry, multihit branch, and enemy damage are directional
+PASS scatter has a wider multi-target hit area and keeps focus-lens firing speed
+{"scene":0,"hp":100,"ore":7,"kills":27,"time":65.54999999999842}
+{"scene":1,"hp":100,"ore":9,"kills":44,"time":99.59999999999648}
+{"scene":2,"hp":100,"ore":9,"kills":65,"time":137.94999999999712}
+PASS legal complete victories in all three scenes with mined upgrades and relic transport
+{
+  "passed": 11,
+  "tests": [
+    "300 generated mines: one relic, enough ore, every underground cell excavatable",
+    "collision, mining effort, ore capacity and deposit conservation",
+    "bounds and frame delta protect movement and clock",
+    "pause stops raids, damage, mining, movement and cooldown",
+    "waves continue underground and cannot interrupt a valid return route",
+    "shared currency, repair cap and mutually exclusive branches",
+    "save resumes paused and rejects corrupt or unreachable state",
+    "relic needs 3 cargo slots and must be delivered, not merely discovered",
+    "beam geometry, multihit branch, and enemy damage are directional",
+    "scatter has a wider multi-target hit area and keeps focus-lens firing speed",
+    "legal complete victories in all three scenes with mined upgrades and relic transport"
+  ]
+}

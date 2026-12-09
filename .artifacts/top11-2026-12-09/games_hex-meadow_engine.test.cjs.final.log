@@ -1,0 +1,21 @@
+✔ rotation preserves every terrain edge and completes a six-step cycle (1.1504ms)
+✔ starting landscape has matching river boundaries and expected connected regions (0.7521ms)
+✔ river outlets reject land in both directions and accept aligned water (0.1663ms)
+✔ touching terrain only counts when the shared edges connect (0.1053ms)
+✔ a perfect placement rewards only when at least three neighboring edges match (0.287ms)
+✔ joining a region completes its goal once and grants tiles and points (1.5676ms)
+✔ save replay and undo exactly restore the queue, bag, rewards and score (7.3802ms)
+✔ swap has a fixed budget and invalid moves never mutate state (0.1845ms)
+✔ classic run ends on its last tile; free mode keeps its supply (17.9266ms)
+✔ corrupt and impossible save data are rejected (0.2104ms)
+✔ seeded play offers legal placements and preserves all river joins (88.2146ms)
+✔ placement preview predicts full rewards and never consumes tiles or RNG (187.3799ms)
+✔ eight complete dictionaries, placeholders, local assets and unique lobby registration (7.4137ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.4921

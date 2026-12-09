@@ -1,0 +1,19 @@
+{
+  "method": "Final-build browser UI checks; reduced-motion preference, genuine keyboard events and real tab switching",
+  "browser": "158.0.8127.108",
+  "checks": [
+    "zh-CN: final home modal fits and primary action receives focus",
+    "en: final home modal fits and primary action receives focus",
+    "ja: final home modal fits and primary action receives focus",
+    "ko: final home modal fits and primary action receives focus",
+    "fr: final home modal fits and primary action receives focus",
+    "de: final home modal fits and primary action receives focus",
+    "es: final home modal fits and primary action receives focus",
+    "pt-BR: final home modal fits and primary action receives focus",
+    "Focused strike button: native Enter repeat creates exactly one attack",
+    "Held Escape does not toggle repeatedly; language change in help preserves Resume and current run",
+    "Simulated visibilitychange/hidden pauses and does not advance time on return. Headless Chrome kept both tabs visible, so OS-level tab hiding is not claimed.",
+    "Survival ends naturally through five missed deadlines, then offers immediate retry"
+  ],
+  "errors": []
+}
