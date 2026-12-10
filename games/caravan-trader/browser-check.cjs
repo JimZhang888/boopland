@@ -57,7 +57,16 @@ async function run() {
     await evaluate('localStorage.clear()'); await navigate(base + '?lang=zh-CN');
     assert.equal(await evaluate('document.getElementById("dialog").open'), true); await screenshot('desktop-start');
     await click('.modal-buttons .primary'); const first = await saveState(); assert.equal(first.turn, 0); assert.equal(first.cash, 1200); checks.push('New game via actual mouse input');
+    assert.equal(await evaluate('document.querySelectorAll(".specialty-badge").length'),2);
+    assert.equal(await evaluate('document.querySelectorAll(".good-prices strong").length'),12);
+    await click('#plan-route'); assert.equal(await evaluate('document.getElementById("map").hidden'),false);
+    const initialRoute=await evaluate('document.getElementById("route-line").getAttribute("d")');
+    await click('[data-city="2"]');assert.notEqual(await evaluate('document.getElementById("route-line").getAttribute("d")'),initialRoute);
+    assert.deepEqual(await saveState(),first);await click('[data-view="market"]');
+    checks.push('Specialties and separate buy/sell quotes; route shortcut and route line update without consuming a turn');
     await click('[data-good="2"]'); await click('#buy'); const bought = await saveState(); assert.equal(bought.cargo[2], 5); assert.ok(bought.cash < first.cash);
+    assert.ok(await evaluate('parseFloat(document.getElementById("cargo-meter").style.width)>0'));
+    assert.equal(await evaluate('document.getElementById("journey-feedback").hidden'),false);
     await click('[data-view="map"]'); await click('[data-city="1"]'); await click('[data-style="careful"]'); await click('#risk'); assert.equal(await evaluate('document.querySelectorAll(".risk-row").length'), 6); await click('#dialog-back');
     await click('#travel'); const arrived = await saveState(); assert.equal(arrived.city, 1); assert.equal(arrived.turn, 1); await click('#max-sell'); await click('#sell'); assert.ok((await saveState()).cargo[2] < arrived.cargo[2]); checks.push('Buy, route selection, risk preview, travel and sell');
     await click('[data-view="caravan"]'); await click('[data-service="upgrades"]'); await click('[data-upgrade="guard"]'); assert.equal((await saveState()).upgrades.guard, 1); checks.push('Paid caravan upgrade');
@@ -89,6 +98,26 @@ async function run() {
       await click('[data-view="map"]'); if ([320,390,568,1280].includes(width)) await screenshot(width + 'x' + height + '-map');
     }
     assert.deepEqual(await saveState(), beforeLanguage); checks.push('9 viewports × 8 languages × 4 panels plus upgrades: viewport containment; language changes preserve state');
+    await resize(1280,720);
+    for(let city=0;city<6;city++){
+      const scenic=E.create({seed:27});scenic.city=city;scenic.visited[city]=true;
+      await inject(scenic);await delay(500);
+      assert.equal(await evaluate('document.querySelectorAll("#city-scene svg").length'),1);
+      assert.ok((await evaluate('document.getElementById("city-story").textContent')).length>3);
+      await screenshot('art-city-'+E.CITIES[city]);
+    }
+    const orderPreview=E.create({seed:27});await inject(orderPreview);await click('[data-view="caravan"]');
+    const remoteOrder=orderPreview.orders.find(order=>order.city!==orderPreview.city);
+    await click('[data-order="'+remoteOrder.id+'"] + .order-route');
+    assert.equal(await evaluate('document.getElementById("destination").textContent'),require('./locales.js').dictionaries['zh-CN'][E.CITIES[remoteOrder.city]]);
+    assert.deepEqual(await saveState(),orderPreview);
+    await click('[data-view="caravan"]');await screenshot('desktop-orders');
+    await click('[data-service="upgrades"]');await screenshot('desktop-upgrades');
+    await click('#goal');assert.equal(await evaluate('document.querySelectorAll(".goal-row").length'),3);await screenshot('desktop-goals');await click('#dialog-back');
+    await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+    assert.equal(await evaluate('getComputedStyle(document.getElementById("route-line")).animationName'),'none');
+    await call('Emulation.setEmulatedMedia',{features:[]});
+    checks.push('Six city illustrations, order route shortcut, three explicit goal meters and reduced-motion preference');
     await resize(390,844); await call('Emulation.setTouchEmulationEnabled',{enabled:true}); await click('[data-view="market"]',true); await click('[data-good="0"]',true); assert.equal(await evaluate(`document.querySelector('[data-good="0"]').getAttribute('aria-pressed')`),'true'); await call('Emulation.setTouchEmulationEnabled',{enabled:false}); checks.push('Touch input selects a good');
     await call('Input.dispatchKeyEvent',{type:'keyDown',key:'r',code:'KeyR',windowsVirtualKeyCode:82}); await call('Input.dispatchKeyEvent',{type:'keyUp',key:'r',code:'KeyR',windowsVirtualKeyCode:82}); assert.equal(await evaluate('document.getElementById("map").hidden'),false); checks.push('Keyboard navigation');
     await evaluate('BooplandI18n.setLanguage("ja",false)'); assert.ok((await evaluate('document.querySelector(".back").href')).includes('lang=ja')); checks.push('Return link preserves selected language');

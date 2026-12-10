@@ -1,0 +1,36 @@
+{
+  "slug": "blossom-flow",
+  "title": "花溪连线",
+  "status": "ready_for_integration",
+  "entry": "games/blossom-flow/index.html",
+  "date": "2026-12-10",
+  "testCommands": [
+    "node games/blossom-flow/tests/engine.test.cjs",
+    "node games/blossom-flow/tests/browser.test.cjs",
+    "node games/blossom-flow/tests/browser.test.cjs --soak"
+  ],
+  "evidencePaths": [
+    "games/blossom-flow/qa/engine-results.json",
+    "games/blossom-flow/qa/browser-results.json",
+    "games/blossom-flow/qa/stability-results.json",
+    "games/blossom-flow/qa/generation.json",
+    "games/blossom-flow/qa/desktop-first.png",
+    "games/blossom-flow/qa/desktop-late.png",
+    "games/blossom-flow/qa/phone-win.png",
+    "games/blossom-flow/qa/conflict-hint.png",
+    "games/blossom-flow/qa/layout-320x568.png",
+    "games/blossom-flow/qa/layout-568x320.png",
+    "games/blossom-flow/qa/layout-768x1024.png",
+    "games/blossom-flow/qa/small-german-library.png",
+    "games/blossom-flow/rating-evidence.md"
+  ],
+  "knownLimitations": [
+    "Windows Chrome 158 与触摸模拟已测；实体手机、Safari、Firefox、屏幕阅读器未测。",
+    "568×320 的8×8格子约28px，精确触屏操作有局限。",
+    "提示按约1.1秒/150000节点预算暂停；超时不判定无解。冲突擦除集合不保证最小。",
+    "每日精选重复使用72张固定题；不宣称所有图纸唯一解或无限新题。",
+    "六种外语完成覆盖与布局检查，尚未母语者审校；无真人时长、趣味、留存或玩家评分数据。",
+    "建议v1 92.0和v2.2 89.8为开发暂评，待主会话独立复核，未填catalog compositeScore。",
+    "未修改公共文件，未提交、未部署；大厅登记和公共字体字形核查留给主会话。"
+  ]
+}

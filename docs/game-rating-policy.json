@@ -153,5 +153,288 @@
   ],
   "calculation": "base = sum(score_i * weight_i / 10) / 96 * 100; rankingScore = roundHalfUp(max(0, base - penalty), 1); preserve raw precision until final rounding",
   "eligibility": "All nine dimensions and strict coverage completed; no unresolved P0/P1; D1,D2,D5,D9 >= 6",
-  "ties": "Preserve registry order for equal displayed ranking scores"
+  "ties": "Preserve registry order for equal displayed ranking scores",
+  "lobbyRuleVersion": "v1+traditional-2+paper-2048-3+tetris-3+instant-play+3",
+  "lobbyPreferenceBonuses": [
+    {
+      "id": "low-text-instant-play",
+      "date": "2026-12-10",
+      "baseRuleVersion": "v1",
+      "points": 3,
+      "scope": "explicit-rated-game-whitelist",
+      "criteria": [
+        "正常游玩主要依靠图形、颜色、位置或动作反馈，不需要持续阅读剧情、卡牌或订单文本。",
+        "核心目标和输入可用一两句短提示说明，点按、拖动、滑动或方向操作即可开始。",
+        "本批从已有有效榜单分的游戏中保守选取 32 款；不是对全部游戏的穷尽分类，待评游戏不补造分数。"
+      ],
+      "application": "当前大厅百分制榜单分加 3 分，每款只执行一次；基础分及四维分项不变。与已有传统牌棋、纸上2048和俄罗斯方块扣分独立叠加，compositeScore 保存最终结果。这是用户偏好调整，不是九维质量复评。",
+      "games": [
+        {
+          "slug": "little-kun",
+          "title": "小鱼化鲲",
+          "reason": "移动小鱼吃小鱼、避开大鱼，体型和危险标记直接表达目标。",
+          "evidence": "games/little-kun/README.md"
+        },
+        {
+          "slug": "animal-match",
+          "title": "一个消消乐",
+          "reason": "交换相邻动物，三个同图案相连即可消除。",
+          "evidence": "games/animal-match/README.md"
+        },
+        {
+          "slug": "animal-link",
+          "title": "动物连连看",
+          "reason": "点击相同图案配对，连线路径和提示直接显示结果。",
+          "evidence": "games/animal-link/README.md"
+        },
+        {
+          "slug": "picture-slide",
+          "title": "纸间拼图 · 图片华容道",
+          "reason": "移动空格旁的图片，参照缩略图还原画面。",
+          "evidence": "games/picture-slide/README.md"
+        },
+        {
+          "slug": "cat-sokoban",
+          "title": "猫咪推箱子",
+          "reason": "移动小猫，把箱子推到爪印上；目标直接画在棋盘中。",
+          "evidence": "games/cat-sokoban/README.md"
+        },
+        {
+          "slug": "cloud-leap",
+          "title": "云间来信 · 跳一跳",
+          "reason": "按住蓄力、松开起跳，落点和蓄力条提供即时反馈。",
+          "evidence": "games/cloud-leap/README.md"
+        },
+        {
+          "slug": "office-slacker",
+          "title": "上班摸鱼",
+          "reason": "按住摸鱼、松手工作，用老板状态和警告颜色判断时机。",
+          "evidence": "games/office-slacker/README.md"
+        },
+        {
+          "slug": "marble-rush",
+          "title": "弹珠派对",
+          "reason": "拖动瞄准、松手发射弹珠，砖块数字和底线呈现目标。",
+          "evidence": "games/marble-rush/README.md"
+        },
+        {
+          "slug": "tetris",
+          "title": "俄罗斯方块",
+          "reason": "移动、旋转方块填满一行，落点预览与消行结果直观。",
+          "evidence": "games/tetris/README.md"
+        },
+        {
+          "slug": "paper-flight",
+          "title": "纸飞机",
+          "reason": "移动飞机躲避敌弹，自动射击，无需阅读战斗文本。",
+          "evidence": "games/paper-flight/README.md"
+        },
+        {
+          "slug": "paper-snake",
+          "title": "纸上贪吃蛇",
+          "reason": "用方向控制小蛇吃苹果，避开墙壁和自身。",
+          "evidence": "games/paper-snake/README.md"
+        },
+        {
+          "slug": "gomoku",
+          "title": "五子棋",
+          "reason": "点击落子，横、竖或斜线连成五子即可获胜；本作无禁手。",
+          "evidence": "games/gomoku/README.md"
+        },
+        {
+          "slug": "paper-stack",
+          "title": "叠叠高",
+          "reason": "看准重合位置点击落块，一次点击完成核心操作。",
+          "evidence": "games/paper-stack/README.md"
+        },
+        {
+          "slug": "one-cast",
+          "title": "一键钓鱼",
+          "reason": "按键抛竿，看到感叹号再按一次收杆。",
+          "evidence": "games/one-cast/README.md"
+        },
+        {
+          "slug": "water-sort",
+          "title": "水彩分类",
+          "reason": "先点源瓶再点目标瓶，把同色液体归到一起。",
+          "evidence": "games/water-sort/README.md"
+        },
+        {
+          "slug": "cat-merge",
+          "title": "合成小猫",
+          "reason": "瞄准投放小猫，同级接触自动合成，大小变化直接可见。",
+          "evidence": "games/cat-merge/README.md"
+        },
+        {
+          "slug": "gold-miner",
+          "title": "黄金矿工",
+          "reason": "看准摆钩方向点击出钩，抓取目标直接呈现在矿场中。",
+          "evidence": "games/gold-miner/README.md"
+        },
+        {
+          "slug": "paper-zuma",
+          "title": "纸间祖玛",
+          "reason": "瞄准发射彩珠，三颗同色相连消除。",
+          "evidence": "games/paper-zuma/README.md"
+        },
+        {
+          "slug": "cut-the-rope",
+          "title": "割绳子",
+          "reason": "划断绳子让糖果落进兔嘴，目标和物理结果直接可见。",
+          "evidence": "games/cut-the-rope/README.md"
+        },
+        {
+          "slug": "paper-hook",
+          "title": "纸间飞钩",
+          "reason": "按住自动挂钩、松手飞跃，旗帜标出终点。",
+          "evidence": "games/paper-hook/README.md"
+        },
+        {
+          "slug": "paper-golf",
+          "title": "纸上迷你高尔夫",
+          "reason": "拖动蓄力、松手击球，把球送进可见的球洞。",
+          "evidence": "games/paper-golf/README.md"
+        },
+        {
+          "slug": "chicken-crossing",
+          "title": "小鸡过马路",
+          "reason": "点按或滑动逐格前进，观察车流和漂木避险。",
+          "evidence": "games/chicken-crossing/README.md"
+        },
+        {
+          "slug": "yarn-untangle",
+          "title": "毛线解结",
+          "reason": "拖动圆点消除线条交叉，交叉数量实时反馈。",
+          "evidence": "games/yarn-untangle/README.md"
+        },
+        {
+          "slug": "desk-curling",
+          "title": "课桌冰壶",
+          "reason": "两人轮流划动弹出瓶盖，以离靶心最近为目标。",
+          "evidence": "games/desk-curling/translations.js"
+        },
+        {
+          "slug": "paper-pinball",
+          "title": "纸上弹珠台",
+          "reason": "蓄力发球、左右挡板接球即可开始，字母灯是额外得分目标。",
+          "evidence": "games/paper-pinball/translations.js"
+        },
+        {
+          "slug": "memory-album",
+          "title": "相册翻翻",
+          "reason": "每次翻两张图，找到相同图案即可配对。",
+          "evidence": "games/memory-album/translations.js"
+        },
+        {
+          "slug": "pocket-traffic",
+          "title": "口袋停车场",
+          "reason": "沿车身方向拖动车辆，给带 X 的小车让出出口。",
+          "evidence": "games/pocket-traffic/README.md"
+        },
+        {
+          "slug": "pipe-workshop",
+          "title": "管线工坊",
+          "reason": "点击旋转管件接通水源，连通颜色和断口标记直接反馈。",
+          "evidence": "games/pipe-workshop/README.md"
+        },
+        {
+          "slug": "paper-2048",
+          "title": "纸上 2048",
+          "reason": "滑动合并相同数字，棋盘直接呈现每一步结果。",
+          "evidence": "games/paper-2048/README.md"
+        },
+        {
+          "slug": "brick-breaker",
+          "title": "铅笔打砖块",
+          "reason": "左右移动挡板接球，击碎画面中的砖块。",
+          "evidence": "games/brick-breaker/README.md"
+        },
+        {
+          "slug": "maze-muncher",
+          "title": "豆豆迷宫",
+          "reason": "方向控制吃豆、避开涂鸦，星形能量豆改变追逐关系。",
+          "evidence": "games/maze-muncher/README.md"
+        },
+        {
+          "slug": "bubble-orchard",
+          "title": "泡泡果园",
+          "reason": "瞄准发射果泡，三颗同色相连采收，虚线预览路线。",
+          "evidence": "games/bubble-orchard/README.md"
+        }
+      ]
+    }
+  ],
+  "lobbyCalculation": "rankingScore = roundHalfUp(max(0, recordedV1BaseScore - preferenceDeduction + preferenceBonus), 1); use explicit whitelists once; leave unrated games unrated; compositeScore already stores the result",
+  "lobbyFixedOrder": {
+    "date": "2026-12-10",
+    "reason": "用户指定前13位，其余按现有分数排序。用户所称商队远征对应现有商队远行（caravan-trader）。",
+    "application": "lobbyRank 为正整数时优先按其升序展示；其余已评分游戏按 compositeScore 降序，同分保持清单顺序，待评随后。lobbyPlacement:last 始终最后；所有分数和清单原始编号保持不变。先排序，再搜索、分类和分页。",
+    "games": [
+      {
+        "slug": "pocket-traffic",
+        "title": "口袋停车场",
+        "lobbyRank": 1
+      },
+      {
+        "slug": "pipe-workshop",
+        "title": "管线工坊",
+        "lobbyRank": 2
+      },
+      {
+        "slug": "glide-post",
+        "title": "滑行邮差",
+        "lobbyRank": 3
+      },
+      {
+        "slug": "cat-merge",
+        "title": "合成小猫",
+        "lobbyRank": 4
+      },
+      {
+        "slug": "pocket-civilization",
+        "title": "袖珍文明",
+        "lobbyRank": 5
+      },
+      {
+        "slug": "clockwork-town",
+        "title": "发条小镇",
+        "lobbyRank": 6
+      },
+      {
+        "slug": "mosslight-valley",
+        "title": "苔光山谷",
+        "lobbyRank": 7
+      },
+      {
+        "slug": "animal-match",
+        "title": "一个消消乐",
+        "lobbyRank": 8
+      },
+      {
+        "slug": "caravan-trader",
+        "title": "商队远行",
+        "lobbyRank": 9
+      },
+      {
+        "slug": "cat-sokoban",
+        "title": "猫咪推箱子",
+        "lobbyRank": 10
+      },
+      {
+        "slug": "paper-bridge",
+        "title": "纸桥工程师",
+        "lobbyRank": 11
+      },
+      {
+        "slug": "hex-meadow",
+        "title": "六角小田园",
+        "lobbyRank": 12
+      },
+      {
+        "slug": "paper-billiards",
+        "title": "纸上台球",
+        "lobbyRank": 13
+      }
+    ]
+  }
 }

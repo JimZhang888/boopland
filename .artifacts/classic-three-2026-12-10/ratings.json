@@ -1,0 +1,20 @@
+{
+  "garden-klotski": {
+    "dimensions": [9, 9.5, 9, 9.5],
+    "score": 92,
+    "evidence": "games/garden-klotski/rating-evidence.md; games/garden-klotski/qa/journey-results.json; .artifacts/classic-three-2026-12-10/spot-results.json",
+    "rationale": "72庭、2–80步的空位调度，精确当前局面提示、逐庭续玩与每日重组；全主线2116步完成。固定关卡与同族布局熟悉后挑战降低。"
+  },
+  "blossom-flow": {
+    "dimensions": [9, 9.5, 9, 9.5],
+    "score": 92,
+    "evidence": "games/blossom-flow/rating-evidence.md; games/blossom-flow/qa/browser-results.json; .artifacts/classic-three-2026-12-10/spot-results.json",
+    "rationale": "72张全覆盖连线图，支持合法多解、流畅跨格绘线、整笔撤销和试解草稿；冲突提示先看再用。每日为固定库精选，短横屏格子较小。"
+  },
+  "snowlight-slide": {
+    "dimensions": [9, 9.5, 9, 9.5],
+    "score": 92,
+    "evidence": "games/snowlight-slide/evidence/rules-report.json; games/snowlight-slide/evidence/browser-report.json; .artifacts/classic-three-2026-12-10/snow-results.json",
+    "rationale": "72座独立雪庭与84条每日变式，收集顺序、雪地停靠和冰洞穿越形成路线规划；当前局面提示与多输入完成流程。每日变式复用地形，未做真人难度校准。"
+  }
+}

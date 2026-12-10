@@ -1,0 +1,1682 @@
+[
+  {
+    "seed": 0,
+    "strategy": "balanced",
+    "medals": [
+      true,
+      false,
+      true
+    ],
+    "served": 258,
+    "rep": 87,
+    "cash": 3473,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 1,
+        "served": 10,
+        "satisfaction": 88,
+        "rep": 71,
+        "cash": 145
+      },
+      {
+        "day": 2,
+        "recipe": "fish",
+        "price": 0,
+        "served": 16,
+        "satisfaction": 100,
+        "rep": 81,
+        "cash": 238
+      },
+      {
+        "day": 3,
+        "recipe": "rice",
+        "price": 0,
+        "served": 14,
+        "satisfaction": 96,
+        "rep": 86,
+        "cash": 272
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 2,
+        "served": 18,
+        "satisfaction": 87,
+        "rep": 86,
+        "cash": 439
+      },
+      {
+        "day": 5,
+        "recipe": "rice",
+        "price": 1,
+        "served": 20,
+        "satisfaction": 99,
+        "rep": 91,
+        "cash": 517
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 1,
+        "served": 22,
+        "satisfaction": 100,
+        "rep": 94,
+        "cash": 713
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 86,
+        "rep": 91,
+        "cash": 929
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 2,
+        "served": 23,
+        "satisfaction": 94,
+        "rep": 92,
+        "cash": 1302
+      },
+      {
+        "day": 9,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 84,
+        "rep": 89,
+        "cash": 1553
+      },
+      {
+        "day": 10,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 85,
+        "rep": 88,
+        "cash": 1954
+      },
+      {
+        "day": 11,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 92,
+        "rep": 89,
+        "cash": 2073
+      },
+      {
+        "day": 12,
+        "recipe": "soup",
+        "price": 2,
+        "served": 22,
+        "satisfaction": 86,
+        "rep": 88,
+        "cash": 2462
+      },
+      {
+        "day": 13,
+        "recipe": "soup",
+        "price": 2,
+        "served": 22,
+        "satisfaction": 88,
+        "rep": 88,
+        "cash": 2969
+      },
+      {
+        "day": 14,
+        "recipe": "soup",
+        "price": 2,
+        "served": 22,
+        "satisfaction": 84,
+        "rep": 87,
+        "cash": 3473
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "strategy": "balanced",
+    "medals": [
+      true,
+      false,
+      true
+    ],
+    "served": 255,
+    "rep": 89,
+    "cash": 3377,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 1,
+        "served": 10,
+        "satisfaction": 95,
+        "rep": 74,
+        "cash": 150
+      },
+      {
+        "day": 2,
+        "recipe": "rice",
+        "price": 0,
+        "served": 12,
+        "satisfaction": 96,
+        "rep": 82,
+        "cash": 205
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 87,
+        "rep": 84,
+        "cash": 333
+      },
+      {
+        "day": 4,
+        "recipe": "soup",
+        "price": 2,
+        "served": 12,
+        "satisfaction": 78,
+        "rep": 82,
+        "cash": 488
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 1,
+        "served": 19,
+        "satisfaction": 100,
+        "rep": 88,
+        "cash": 589
+      },
+      {
+        "day": 6,
+        "recipe": "soup",
+        "price": 2,
+        "served": 12,
+        "satisfaction": 92,
+        "rep": 89,
+        "cash": 827
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 86,
+        "rep": 88,
+        "cash": 1043
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 0,
+        "served": 24,
+        "satisfaction": 100,
+        "rep": 92,
+        "cash": 1304
+      },
+      {
+        "day": 9,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 85,
+        "rep": 90,
+        "cash": 1527
+      },
+      {
+        "day": 10,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 92,
+        "rep": 91,
+        "cash": 1943
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 2,
+        "served": 27,
+        "satisfaction": 94,
+        "rep": 92,
+        "cash": 2092
+      },
+      {
+        "day": 12,
+        "recipe": "soup",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 88,
+        "rep": 91,
+        "cash": 2459
+      },
+      {
+        "day": 13,
+        "recipe": "soup",
+        "price": 2,
+        "served": 20,
+        "satisfaction": 88,
+        "rep": 90,
+        "cash": 2934
+      },
+      {
+        "day": 14,
+        "recipe": "fish",
+        "price": 2,
+        "served": 29,
+        "satisfaction": 88,
+        "rep": 89,
+        "cash": 3377
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "strategy": "balanced",
+    "medals": [
+      true,
+      true,
+      true
+    ],
+    "served": 285,
+    "rep": 92,
+    "cash": 3343,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 0,
+        "served": 10,
+        "satisfaction": 96,
+        "rep": 74,
+        "cash": 131
+      },
+      {
+        "day": 2,
+        "recipe": "rice",
+        "price": 0,
+        "served": 16,
+        "satisfaction": 94,
+        "rep": 81,
+        "cash": 204
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 0,
+        "served": 18,
+        "satisfaction": 96,
+        "rep": 86,
+        "cash": 277
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 1,
+        "served": 19,
+        "satisfaction": 97,
+        "rep": 90,
+        "cash": 373
+      },
+      {
+        "day": 5,
+        "recipe": "soup",
+        "price": 2,
+        "served": 12,
+        "satisfaction": 90,
+        "rep": 90,
+        "cash": 564
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 94,
+        "rep": 91,
+        "cash": 817
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 86,
+        "rep": 89,
+        "cash": 1033
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 1,
+        "served": 24,
+        "satisfaction": 100,
+        "rep": 93,
+        "cash": 1342
+      },
+      {
+        "day": 9,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 93,
+        "rep": 93,
+        "cash": 1575
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 2,
+        "served": 24,
+        "satisfaction": 92,
+        "rep": 93,
+        "cash": 1963
+      },
+      {
+        "day": 11,
+        "recipe": "rice",
+        "price": 1,
+        "served": 31,
+        "satisfaction": 100,
+        "rep": 95,
+        "cash": 2031
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 1,
+        "served": 30,
+        "satisfaction": 100,
+        "rep": 97,
+        "cash": 2326
+      },
+      {
+        "day": 13,
+        "recipe": "soup",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 96,
+        "rep": 97,
+        "cash": 2839
+      },
+      {
+        "day": 14,
+        "recipe": "soup",
+        "price": 2,
+        "served": 22,
+        "satisfaction": 84,
+        "rep": 92,
+        "cash": 3343
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "strategy": "balanced",
+    "medals": [
+      true,
+      true,
+      true
+    ],
+    "served": 275,
+    "rep": 91,
+    "cash": 3418,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 2,
+        "served": 10,
+        "satisfaction": 86,
+        "rep": 70,
+        "cash": 183
+      },
+      {
+        "day": 2,
+        "recipe": "rice",
+        "price": 0,
+        "served": 16,
+        "satisfaction": 100,
+        "rep": 81,
+        "cash": 264
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 1,
+        "served": 17,
+        "satisfaction": 97,
+        "rep": 87,
+        "cash": 358
+      },
+      {
+        "day": 4,
+        "recipe": "soup",
+        "price": 2,
+        "served": 12,
+        "satisfaction": 87,
+        "rep": 87,
+        "cash": 522
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 2,
+        "served": 19,
+        "satisfaction": 91,
+        "rep": 88,
+        "cash": 685
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 0,
+        "served": 22,
+        "satisfaction": 100,
+        "rep": 92,
+        "cash": 837
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 21,
+        "satisfaction": 86,
+        "rep": 90,
+        "cash": 1053
+      },
+      {
+        "day": 8,
+        "recipe": "soup",
+        "price": 2,
+        "served": 12,
+        "satisfaction": 90,
+        "rep": 90,
+        "cash": 1369
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 2,
+        "served": 24,
+        "satisfaction": 93,
+        "rep": 91,
+        "cash": 1581
+      },
+      {
+        "day": 10,
+        "recipe": "soup",
+        "price": 2,
+        "served": 16,
+        "satisfaction": 83,
+        "rep": 88,
+        "cash": 1979
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 0,
+        "served": 32,
+        "satisfaction": 100,
+        "rep": 92,
+        "cash": 2052
+      },
+      {
+        "day": 12,
+        "recipe": "soup",
+        "price": 1,
+        "served": 22,
+        "satisfaction": 100,
+        "rep": 95,
+        "cash": 2413
+      },
+      {
+        "day": 13,
+        "recipe": "fish",
+        "price": 2,
+        "served": 30,
+        "satisfaction": 96,
+        "rep": 95,
+        "cash": 2896
+      },
+      {
+        "day": 14,
+        "recipe": "soup",
+        "price": 2,
+        "served": 22,
+        "satisfaction": 84,
+        "rep": 91,
+        "cash": 3418
+      }
+    ]
+  },
+  {
+    "seed": 0,
+    "strategy": "premium",
+    "medals": [
+      false,
+      false,
+      true
+    ],
+    "served": 112,
+    "rep": 60,
+    "cash": 1560,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 67,
+        "rep": 64,
+        "cash": 285
+      },
+      {
+        "day": 2,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 73,
+        "rep": 67,
+        "cash": 382
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 67,
+        "rep": 67,
+        "cash": 506
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 67,
+        "rep": 67,
+        "cash": 600
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 66,
+        "cash": 693
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 69,
+        "rep": 67,
+        "cash": 786
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 57,
+        "rep": 64,
+        "cash": 878
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 64,
+        "cash": 1000
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 59,
+        "rep": 62,
+        "cash": 1091
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 65,
+        "rep": 63,
+        "cash": 1182
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 62,
+        "rep": 63,
+        "cash": 1272
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 63,
+        "cash": 1392
+      },
+      {
+        "day": 13,
+        "recipe": "rice",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 63,
+        "cash": 1471
+      },
+      {
+        "day": 14,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 55,
+        "rep": 60,
+        "cash": 1560
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "strategy": "premium",
+    "medals": [
+      false,
+      false,
+      true
+    ],
+    "served": 111,
+    "rep": 60,
+    "cash": 1552,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 74,
+        "rep": 66,
+        "cash": 287
+      },
+      {
+        "day": 2,
+        "recipe": "fish",
+        "price": 2,
+        "served": 7,
+        "satisfaction": 67,
+        "rep": 66,
+        "cash": 364
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 69,
+        "rep": 67,
+        "cash": 488
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 64,
+        "rep": 66,
+        "cash": 582
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 70,
+        "rep": 67,
+        "cash": 675
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 65,
+        "rep": 66,
+        "cash": 768
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 57,
+        "rep": 63,
+        "cash": 890
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 60,
+        "rep": 62,
+        "cash": 982
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 66,
+        "rep": 63,
+        "cash": 1073
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 62,
+        "rep": 63,
+        "cash": 1164
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 63,
+        "cash": 1284
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 57,
+        "rep": 61,
+        "cash": 1374
+      },
+      {
+        "day": 13,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 62,
+        "cash": 1463
+      },
+      {
+        "day": 14,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 55,
+        "rep": 60,
+        "cash": 1552
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "strategy": "premium",
+    "medals": [
+      false,
+      false,
+      true
+    ],
+    "served": 110,
+    "rep": 59,
+    "cash": 1532,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 2,
+        "served": 6,
+        "satisfaction": 67,
+        "rep": 64,
+        "cash": 249
+      },
+      {
+        "day": 2,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 70,
+        "rep": 66,
+        "cash": 344
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 64,
+        "rep": 65,
+        "cash": 468
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 71,
+        "rep": 67,
+        "cash": 562
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 65,
+        "rep": 66,
+        "cash": 655
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 65,
+        "rep": 66,
+        "cash": 748
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 57,
+        "rep": 63,
+        "cash": 870
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 67,
+        "rep": 64,
+        "cash": 962
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 64,
+        "cash": 1053
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 64,
+        "cash": 1144
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 58,
+        "rep": 62,
+        "cash": 1264
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 62,
+        "cash": 1354
+      },
+      {
+        "day": 13,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 60,
+        "rep": 61,
+        "cash": 1443
+      },
+      {
+        "day": 14,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 55,
+        "rep": 59,
+        "cash": 1532
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "strategy": "premium",
+    "medals": [
+      false,
+      false,
+      true
+    ],
+    "served": 112,
+    "rep": 60,
+    "cash": 1560,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 72,
+        "rep": 66,
+        "cash": 286
+      },
+      {
+        "day": 2,
+        "recipe": "rice",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 72,
+        "rep": 68,
+        "cash": 372
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 71,
+        "rep": 69,
+        "cash": 496
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 66,
+        "rep": 68,
+        "cash": 590
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 66,
+        "rep": 67,
+        "cash": 683
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 62,
+        "rep": 65,
+        "cash": 776
+      },
+      {
+        "day": 7,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 57,
+        "rep": 62,
+        "cash": 898
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 64,
+        "rep": 63,
+        "cash": 990
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 63,
+        "cash": 1081
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 59,
+        "rep": 62,
+        "cash": 1172
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 64,
+        "rep": 63,
+        "cash": 1292
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 61,
+        "rep": 62,
+        "cash": 1382
+      },
+      {
+        "day": 13,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 63,
+        "rep": 62,
+        "cash": 1471
+      },
+      {
+        "day": 14,
+        "recipe": "fish",
+        "price": 2,
+        "served": 8,
+        "satisfaction": 55,
+        "rep": 60,
+        "cash": 1560
+      }
+    ]
+  },
+  {
+    "seed": 0,
+    "strategy": "friendly",
+    "medals": [
+      false,
+      false,
+      false
+    ],
+    "served": 108,
+    "rep": 77,
+    "cash": 1038,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 79,
+        "rep": 68,
+        "cash": 243
+      },
+      {
+        "day": 2,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 84,
+        "rep": 74,
+        "cash": 299
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 79,
+        "rep": 76,
+        "cash": 381
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 77,
+        "cash": 433
+      },
+      {
+        "day": 5,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 490
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 571
+      },
+      {
+        "day": 7,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 72,
+        "rep": 77,
+        "cash": 622
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 672
+      },
+      {
+        "day": 9,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 727
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 806
+      },
+      {
+        "day": 11,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 865
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 913
+      },
+      {
+        "day": 13,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 966
+      },
+      {
+        "day": 14,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 72,
+        "rep": 77,
+        "cash": 1038
+      }
+    ]
+  },
+  {
+    "seed": 1,
+    "strategy": "friendly",
+    "medals": [
+      false,
+      false,
+      false
+    ],
+    "served": 104,
+    "rep": 77,
+    "cash": 1053,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 86,
+        "rep": 70,
+        "cash": 247
+      },
+      {
+        "day": 2,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 74,
+        "cash": 306
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 76,
+        "cash": 388
+      },
+      {
+        "day": 4,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 77,
+        "cash": 446
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 527
+      },
+      {
+        "day": 6,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 75,
+        "rep": 77,
+        "cash": 581
+      },
+      {
+        "day": 7,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 642
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 72,
+        "rep": 76,
+        "cash": 687
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 77,
+        "cash": 766
+      },
+      {
+        "day": 10,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 826
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 874
+      },
+      {
+        "day": 12,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 928
+      },
+      {
+        "day": 13,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 1005
+      },
+      {
+        "day": 14,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 72,
+        "rep": 77,
+        "cash": 1053
+      }
+    ]
+  },
+  {
+    "seed": 2,
+    "strategy": "friendly",
+    "medals": [
+      false,
+      false,
+      false
+    ],
+    "served": 96,
+    "rep": 79,
+    "cash": 1042,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 82,
+        "rep": 69,
+        "cash": 245
+      },
+      {
+        "day": 2,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 73,
+        "cash": 298
+      },
+      {
+        "day": 3,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 75,
+        "cash": 356
+      },
+      {
+        "day": 4,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 77,
+        "cash": 438
+      },
+      {
+        "day": 5,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 76,
+        "rep": 77,
+        "cash": 493
+      },
+      {
+        "day": 6,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 574
+      },
+      {
+        "day": 7,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 635
+      },
+      {
+        "day": 8,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 685
+      },
+      {
+        "day": 9,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 745
+      },
+      {
+        "day": 10,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 794
+      },
+      {
+        "day": 11,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 848
+      },
+      {
+        "day": 12,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 926
+      },
+      {
+        "day": 13,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 984
+      },
+      {
+        "day": 14,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 1042
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "strategy": "friendly",
+    "medals": [
+      false,
+      false,
+      false
+    ],
+    "served": 96,
+    "rep": 79,
+    "cash": 1052,
+    "rows": [
+      {
+        "day": 1,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 83,
+        "rep": 69,
+        "cash": 245
+      },
+      {
+        "day": 2,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 82,
+        "rep": 74,
+        "cash": 306
+      },
+      {
+        "day": 3,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 82,
+        "rep": 77,
+        "cash": 390
+      },
+      {
+        "day": 4,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 77,
+        "rep": 77,
+        "cash": 446
+      },
+      {
+        "day": 5,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 78,
+        "cash": 527
+      },
+      {
+        "day": 6,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 584
+      },
+      {
+        "day": 7,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 645
+      },
+      {
+        "day": 8,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 706
+      },
+      {
+        "day": 9,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 755
+      },
+      {
+        "day": 10,
+        "recipe": "rice",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 810
+      },
+      {
+        "day": 11,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 888
+      },
+      {
+        "day": 12,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 947
+      },
+      {
+        "day": 13,
+        "recipe": "fish",
+        "price": 0,
+        "served": 8,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 994
+      },
+      {
+        "day": 14,
+        "recipe": "soup",
+        "price": 0,
+        "served": 4,
+        "satisfaction": 80,
+        "rep": 79,
+        "cash": 1052
+      }
+    ]
+  }
+]

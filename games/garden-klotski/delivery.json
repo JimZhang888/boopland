@@ -1,0 +1,43 @@
+{
+  "slug": "garden-klotski",
+  "title": "花庭华容",
+  "status": "ready-for-integration",
+  "entry": "games/garden-klotski/index.html",
+  "version": "2026-12-10-local-delivery",
+  "content": { "levels": 72, "books": 6, "minimumMovesRange": [2, 80], "independentlyVerifiedTotalMinimumMoves": 2116, "stars": 216, "daily": true },
+  "catalogEntry": "games/garden-klotski/catalog-entry.json",
+  "cover": "games/garden-klotski/cover.svg",
+  "testCommands": [
+    "node games/garden-klotski/tests/verify.cjs",
+    "node games/garden-klotski/tests/async.cjs",
+    "node games/garden-klotski/tests/browser.cjs",
+    "node games/garden-klotski/tests/journey.cjs"
+  ],
+  "testEnvironment": { "node": "24.15.0", "browser": "Chrome 158.0.8127.108", "os": "Windows", "browserMode": "isolated headless process, unique profile, ephemeral HTTP port", "inputs": ["real CDP mouse", "real CDP keyboard", "CDP touch emulation"], "viewports": [[320,568],[390,844],[568,320],[768,1024],[1280,720]], "languages": ["zh-CN","en","ja","ko","fr","de","es","pt-BR"] },
+  "evidencePaths": [
+    "games/garden-klotski/qa/engine-results.json",
+    "games/garden-klotski/qa/async-results.json",
+    "games/garden-klotski/qa/browser-results.json",
+    "games/garden-klotski/qa/journey-results.json",
+    "games/garden-klotski/qa/generation.json",
+    "games/garden-klotski/qa/desktop-start.png",
+    "games/garden-klotski/qa/phone-game.png",
+    "games/garden-klotski/qa/desktop-late.png",
+    "games/garden-klotski/qa/phone-win.png",
+    "games/garden-klotski/qa/small-phone-de.png",
+    "games/garden-klotski/qa/landscape-de.png",
+    "games/garden-klotski/qa/tablet-game.png",
+    "games/garden-klotski/qa/all-gardens-complete.png",
+    "games/garden-klotski/rating-evidence.md"
+  ],
+  "rating": { "v1SuggestedDimensions": { "playability": 9, "completeness": 9.5, "replayability": 9, "controls": 9.5 }, "v1SuggestedBase": 92, "v2_2SuggestedSeparate": 91.1, "status": "self-assessment; final independent rating pending integration", "preferenceAdjustmentsApplied": false },
+  "knownLimitations": [
+    "No physical mobile device, Safari, Firefox or screen-reader validation.",
+    "All eight languages covered and laid out; external native-language review pending.",
+    "Smallest portrait and short-landscape cells are approximately 35–44 CSS pixels.",
+    "Related layout families and daily variants can share tactics; no claim of 72 unique mechanics.",
+    "No measured human completion times or long-term difficulty/retention data.",
+    "Lobby registration, shared-font coverage and final scoring remain the integrating chat's task."
+  ],
+  "scope": { "onlyDirectory": "games/garden-klotski/", "sharedFilesChanged": false, "committed": false, "deployed": false }
+}

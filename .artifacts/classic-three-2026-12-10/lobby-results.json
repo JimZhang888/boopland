@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-10",
+  "checks": [
+    "All existing registry entries preserved; three unique entries and covers; score table, fixed first thirteen and last placement agree.",
+    "file: every page verified, no duplicates or omissions.",
+    "HTTP subdirectory: every page verified, no duplicates or omissions."
+  ],
+  "roundTrips": [
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "zh-CN"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "zh-CN"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "zh-CN"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "en"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "en"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "en"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "ja"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "ja"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "ja"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "ko"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "ko"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "ko"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "fr"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "fr"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "fr"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "de"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "de"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "de"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "es"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "es"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "es"
+    },
+    {
+      "protocol": "file",
+      "slug": "garden-klotski",
+      "lang": "pt-BR"
+    },
+    {
+      "protocol": "file",
+      "slug": "blossom-flow",
+      "lang": "pt-BR"
+    },
+    {
+      "protocol": "file",
+      "slug": "snowlight-slide",
+      "lang": "pt-BR"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "zh-CN"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "zh-CN"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "zh-CN"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "en"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "en"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "en"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "ja"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "ja"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "ja"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "ko"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "ko"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "ko"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "fr"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "fr"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "fr"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "de"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "de"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "de"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "es"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "es"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "es"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "garden-klotski",
+      "lang": "pt-BR"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "blossom-flow",
+      "lang": "pt-BR"
+    },
+    {
+      "protocol": "http-subpath",
+      "slug": "snowlight-slide",
+      "lang": "pt-BR"
+    }
+  ],
+  "fonts": [
+    {
+      "slug": "garden-klotski",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "slug": "blossom-flow",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    },
+    {
+      "slug": "snowlight-slide",
+      "fonts": [
+        {
+          "familyName": "Huiwen-mincho",
+          "postScriptName": "Huiwen-mincho",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "Chrome/158.0.8127.108",
+  "gameCount": 175,
+  "pages": 15
+}

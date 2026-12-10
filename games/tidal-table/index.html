@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="tidal">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#eff0e6"><title>潮汐小馆</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="stylesheet" href="./style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<div class="game-shell">
+  <header class="topbar">
+    <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h14"/></svg><span data-i18n="tidal.lobby">大厅</span></a>
+    <div class="brand"><span class="brand-mark">≋</span><div><h1 data-i18n="tidal.title">潮汐小馆</h1><small data-i18n="tidal.subtitle">把日子，煮成喜欢的样子</small></div></div>
+    <div class="header-actions"><button id="sound" class="icon-button" data-i18n-label="tidal.soundOff"></button><button id="journal" class="icon-button" data-i18n-label="tidal.journal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/></svg></button><button id="help" class="icon-button" data-i18n-label="tidal.help">?</button></div>
+  </header>
+  <section class="statusbar" data-i18n-label="tidal.statusLabel">
+    <div class="day-label"><span class="eyebrow" data-i18n="tidal.summer">海边的夏天</span><strong id="day"></strong></div>
+    <div class="resource"><span class="resource-icon coin">◎</span><div><small data-i18n="tidal.cash">贝币</small><strong id="cash">160</strong></div></div>
+    <div class="resource"><span class="resource-icon" id="fish-icon"></span><div><small data-i18n="tidal.fishStock">鲜鱼</small><strong id="fish">10</strong></div></div>
+    <div class="resource"><span class="resource-icon" id="veg-icon"></span><div><small data-i18n="tidal.vegStock">时蔬</small><strong id="veg">10</strong></div></div>
+    <div class="resource"><span class="resource-icon rep">✧</span><div><small data-i18n="tidal.reputation">口碑</small><strong id="rep">62</strong></div></div>
+    <div id="save-state" class="save-state"></div>
+  </section>
+  <main class="workspace">
+    <section class="scene-wrap">
+      <div class="scene-top"><div id="weather" class="weather"></div><button id="goal" class="goal"></button></div>
+      <div id="scene" class="scene" role="group" data-i18n-label="tidal.sceneLabel"></div>
+      <div class="scene-bottom"><div id="tip" role="status"></div><button id="undo" class="small-button" data-i18n="tidal.undo">撤销</button></div>
+      <div id="float-layer" aria-hidden="true"></div>
+      <div id="service-overlay" class="service-overlay" hidden><span id="service-label"></span><div class="progress-track"><i id="service-progress"></i></div><div><button id="pause" class="small-button"></button><button id="speed" class="small-button">2×</button><button id="finish" class="small-button" data-i18n="tidal.finish">收摊</button></div></div>
+    </section>
+    <aside class="control-panel">
+      <div class="panel-title"><span class="eyebrow" data-i18n="tidal.todayMenu">今日手写菜单</span><span class="tiny-mark">✳</span></div>
+      <div class="recipes" id="recipes"></div>
+      <div class="price-row"><label data-i18n="tidal.price">定价</label><div id="prices" class="segmented"></div></div>
+      <div class="market"><div class="row-heading"><strong data-i18n="tidal.market">码头集市</strong><small data-i18n="tidal.pack">每篮 6 份</small></div><div class="market-buttons"><button id="buy-fish"></button><button id="buy-veg"></button></div></div>
+      <div class="forecast"><div class="row-heading"><strong data-i18n="tidal.forecast">开门前算一算</strong><span id="forecast-mood"></span></div><div class="forecast-stats"><div><small data-i18n="tidal.guests">可接待</small><strong id="forecast-guests"></strong></div><div><small data-i18n="tidal.profit">预计净赚</small><strong id="forecast-profit"></strong></div><div><small data-i18n="tidal.satisfaction">满意度</small><strong id="forecast-quality"></strong></div></div><p id="bottleneck"></p></div>
+      <button id="open" class="primary open-button"><span data-i18n="tidal.open">挂上招牌 · 开门营业</span><span>☀</span></button>
+    </aside>
+  </main>
+  <footer class="buildbar"><div class="build-title"><strong data-i18n="tidal.buildTitle">小馆改造</strong><small data-i18n="tidal.buildHint">选一样，再点空地</small></div><div id="build-tools" class="build-tools"></div><button id="cancel-tool" class="small-button" data-i18n="tidal.cancel" hidden>取消</button></footer>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><div><span class="eyebrow" id="dialog-eyebrow"></span><h2 id="dialog-title"></h2></div><button id="close-dialog" class="icon-button" data-i18n-label="tidal.close">×</button></div><div id="dialog-content"></div><div id="dialog-actions"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="../../i18n.js"></script><script src="./strings.js"></script><script src="./engine.js"></script><script src="./art.js"></script><script src="./game.js"></script>
+</body></html>

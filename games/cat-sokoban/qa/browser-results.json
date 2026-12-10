@@ -1,0 +1,291 @@
+{
+  "browser": "Chrome/158.0.8127.108",
+  "checks": [
+    "All 24 levels completed with actual keyboard events, best-push medals, completion dialog and undo after winning",
+    "Touch direction buttons, bell activation, reload preservation, exact gate undo",
+    "Native touch swipe and undo",
+    "Adjacent-tile mouse input and in-place language / orientation changes preserve progress",
+    "Nine viewport sizes and all eight languages in small portrait and short landscape; hints remain localized",
+    "HTTP subdirectory deployment, updated catalogue, cover, and round trip to lobby with language",
+    "Corrupt saves, v1 save migration, and play with blocked storage"
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "moves": 2,
+      "pushes": 2,
+      "gateOpen": false
+    },
+    {
+      "level": 2,
+      "moves": 2,
+      "pushes": 1,
+      "gateOpen": false
+    },
+    {
+      "level": 3,
+      "moves": 8,
+      "pushes": 2,
+      "gateOpen": false
+    },
+    {
+      "level": 4,
+      "moves": 16,
+      "pushes": 3,
+      "gateOpen": false
+    },
+    {
+      "level": 5,
+      "moves": 9,
+      "pushes": 5,
+      "gateOpen": false
+    },
+    {
+      "level": 6,
+      "moves": 16,
+      "pushes": 5,
+      "gateOpen": false
+    },
+    {
+      "level": 7,
+      "moves": 24,
+      "pushes": 7,
+      "gateOpen": false
+    },
+    {
+      "level": 8,
+      "moves": 17,
+      "pushes": 6,
+      "gateOpen": false
+    },
+    {
+      "level": 9,
+      "moves": 16,
+      "pushes": 8,
+      "gateOpen": false
+    },
+    {
+      "level": 10,
+      "moves": 25,
+      "pushes": 8,
+      "gateOpen": false
+    },
+    {
+      "level": 11,
+      "moves": 45,
+      "pushes": 12,
+      "gateOpen": false
+    },
+    {
+      "level": 12,
+      "moves": 45,
+      "pushes": 8,
+      "gateOpen": false
+    },
+    {
+      "level": 13,
+      "moves": 11,
+      "pushes": 4,
+      "gateOpen": false
+    },
+    {
+      "level": 14,
+      "moves": 36,
+      "pushes": 7,
+      "gateOpen": false
+    },
+    {
+      "level": 15,
+      "moves": 14,
+      "pushes": 4,
+      "gateOpen": false
+    },
+    {
+      "level": 16,
+      "moves": 13,
+      "pushes": 5,
+      "gateOpen": false
+    },
+    {
+      "level": 17,
+      "moves": 14,
+      "pushes": 4,
+      "gateOpen": false
+    },
+    {
+      "level": 18,
+      "moves": 34,
+      "pushes": 12,
+      "gateOpen": false
+    },
+    {
+      "level": 19,
+      "moves": 9,
+      "pushes": 5,
+      "gateOpen": true
+    },
+    {
+      "level": 20,
+      "moves": 21,
+      "pushes": 8,
+      "gateOpen": true
+    },
+    {
+      "level": 21,
+      "moves": 45,
+      "pushes": 13,
+      "gateOpen": true
+    },
+    {
+      "level": 22,
+      "moves": 32,
+      "pushes": 8,
+      "gateOpen": true
+    },
+    {
+      "level": 23,
+      "moves": 48,
+      "pushes": 10,
+      "gateOpen": true
+    },
+    {
+      "level": 24,
+      "moves": 70,
+      "pushes": 12,
+      "gateOpen": true
+    }
+  ],
+  "layouts": [
+    {
+      "label": "desktop first room",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "label": "zh-CN",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "zh-CN",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "label": "zh-CN",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "label": "zh-CN",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "zh-CN",
+      "width": 844,
+      "height": 390
+    },
+    {
+      "label": "zh-CN",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "label": "zh-CN",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "label": "zh-CN",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "label": "zh-CN",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "label": "zh-CN",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "zh-CN",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "en",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "en",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "ja",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "ja",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "ko",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "ko",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "fr",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "fr",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "de",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "de",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "es",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "es",
+      "width": 568,
+      "height": 320
+    },
+    {
+      "label": "pt-BR",
+      "width": 320,
+      "height": 568
+    },
+    {
+      "label": "pt-BR",
+      "width": 568,
+      "height": 320
+    }
+  ],
+  "errors": []
+}

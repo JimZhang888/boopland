@@ -510,6 +510,7 @@
   ],
   "checks": [
     "72 city layout checks plus 64 unit/resting panels: 8 languages, 9 viewports, no document/inspector scroll",
+    "Policy tradeoffs, once-per-turn lock, exact undo, actionable agenda and 32 small-screen policy/agenda dialogs across all 8 languages",
     "Mouse and keyboard movement, research, production, undo, AI round end and exact reload continuation",
     "Global language change updates labels and return URL without resetting progress",
     "Real touch movement, zoom, landscape resize and scrollable handbook with visible close/back controls",
@@ -520,10 +521,12 @@
     "New island proposes a distinct seed and leaves the current game untouched until starting",
     "Victory and defeat dialogs from legal full campaigns; same-map restart resets progress",
     "Damaged save safely ignored; fresh game remains playable",
-    "Blocked localStorage: game and AI work; French return URL is preserved"
+    "Blocked localStorage: game and AI work; French return URL is preserved",
+    "Local HTTP server: actual lobby card entry, policy and turn play, exact reload continuation, return to lobby with language retained"
   ],
   "screenshots": [
     "desktop-1280x720.png",
+    "civic-policy-1280x720.png",
     "portrait-390x844.png",
     "landscape-568x320.png",
     "late-campaign-1280x720.png",

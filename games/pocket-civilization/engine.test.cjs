@@ -58,6 +58,61 @@ test('research prerequisites, exact payment, switching, and surplus science',()=
   s.players[0].science=40;s=next(s);assert(s.players[0].tech.includes('writing'));assert.equal(s.players[0].science,0);
 });
 
+test('civic policies apply explicit tradeoffs to every own city and never grant instant resources',()=>{
+  const base=plain();city(base,0,E.idx(5,1));
+  const expected={growth:{food:2,production:-1,science:0,gold:0},industry:{food:-2,production:2,science:0,gold:0},scholarship:{food:0,production:0,science:2,gold:-2}};
+  for(const [policy,delta] of Object.entries(expected)) {
+    const s=doAction(base,{type:'policy',policy});
+    assert.equal(s.players[0].gold,base.players[0].gold);assert.equal(s.players[0].science,0);
+    for(const c of E.ownCities(base,0))for(const key of Object.keys(delta))assert.equal(E.cityYield(s,c)[key]-E.cityYield(base,c)[key],delta[key]);
+    assert.deepEqual(E.cityYield(s,base.cities[1]),E.cityYield(base,base.cities[1]));
+    const settled=next(s),rate=E.forecast(s,0);
+    assert.equal(settled.players[0].gold,Math.max(0,s.players[0].gold+rate.gold));
+    assert.equal(settled.players[0].science,rate.science);
+    assert.equal(settled.cities[0].food,E.cityYield(s,s.cities[0]).surplus);
+  }
+});
+
+test('policy change is limited to once per turn, survives saving, and resets next turn',()=>{
+  const original=plain();let s=doAction(original,{type:'policy',policy:'growth'});
+  assert.equal(original.players[0].policy,'balanced');
+  for(const policy of ['industry','growth','__proto__','constructor',null])assert.equal(E.act(s,{type:'policy',policy}).ok,false);
+  assert(!E.legalActions(s).some(a=>a.type==='policy'));
+  s=E.deserialize(E.serialize(s));assert.equal(E.act(s,{type:'policy',policy:'industry'}).ok,false);
+  s=next(s);assert(E.legalActions(s).some(a=>a.type==='policy'&&a.policy==='industry'));
+  s=doAction(s,{type:'policy',policy:'industry'});assert.equal(s.players[0].policyTurn,2);
+  s.result={winner:-1,reason:'deadline',turn:s.turn};assert.equal(E.act(s,{type:'policy',policy:'growth'}).ok,false);
+});
+
+test('legacy saves retain balanced yields and reject invalid policy metadata',()=>{
+  const legacy=plain(),normal=E.cityYield(legacy,legacy.cities[0]);
+  for(const player of legacy.players){delete player.policy;delete player.policyTurn;}
+  const restored=E.deserialize(E.serialize(legacy));assert.deepEqual(restored,legacy);
+  assert.deepEqual(E.cityYield(restored,restored.cities[0]),normal);
+  assert.equal(E.act(restored,{type:'policy',policy:'growth'}).ok,true);
+  for(const mutate of [s=>s.players[0].policy='constructor',s=>s.players[0].policyTurn=2,s=>s.players[0].policyTurn=-1,s=>s.players[0].policyTurn=0.5]){
+    const s=E.clone(legacy);mutate(s);assert.equal(E.validate(s),false);
+  }
+});
+
+test('wealth and study forecasts match settlement with policy costs counted once',()=>{
+  for(const project of ['wealth','study']) {
+    let s=plain();s.players[0].tech=['writing'];s=doAction(s,{type:'queue',city:s.cities[0].id,project});s=doAction(s,{type:'policy',policy:'scholarship'});
+    const expected=E.forecast(s,0),settled=next(s);
+    assert.equal(settled.players[0].gold,s.players[0].gold+expected.gold);
+    assert.equal(settled.players[0].science,s.players[0].science+expected.science);
+    assert.equal(expected.gold,project==='wealth'?3:0);assert.equal(expected.science,project==='study'?5:4);
+  }
+});
+
+test('AI chooses policies through the same once-per-turn command and preserves player policies',()=>{
+  const base=plain(),expected=doAction(base,{type:'policy',policy:'growth'},1),ai=E.runAI(base,1);
+  assert.equal(ai.players[1].policy,expected.players[1].policy);assert.equal(ai.players[1].policyTurn,1);
+  assert.deepEqual(ai.players[0],base.players[0]);
+  const locked=doAction(base,{type:'policy',policy:'industry'},1);
+  assert.equal(E.runAI(locked,1).players[1].policy,'industry');
+});
+
 test('first-turn resource arithmetic and automatic growth match independent totals',()=>{
   let s=plain();s=doAction(s,{type:'queue',city:s.cities[0].id,project:'scout'});s=next(s);
   const c=s.cities[0];assert.equal(s.turn,2);assert.equal(c.food,4);assert.equal(c.pop,1);assert.equal(c.progress.scout,3);
@@ -271,9 +326,9 @@ test('30 full deterministic AI matches reach science and expansion wins for both
   for(const ending of ['science-0','science-1','expansion-0','expansion-1'])assert(endings.has(ending),ending+' reachable from a fresh map');
 });
 
-test('all eight localizations contain the same 199 keys and interpolation variables',()=>{
+test('all eight localizations contain the same 226 keys and interpolation variables',()=>{
   assert.deepEqual(Object.keys(locales).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
-  const keys=Object.keys(locales.en).sort();assert.equal(keys.length,199);
+  const keys=Object.keys(locales.en).sort();assert.equal(keys.length,226);
   for(const [lang,dict] of Object.entries(locales)){
     assert.deepEqual(Object.keys(dict).sort(),keys);
     for(const key of keys){assert.equal(typeof dict[key],'string');assert(dict[key].trim());assert.deepEqual((dict[key].match(/\{\w+\}/g)||[]).sort(),(locales.en[key].match(/\{\w+\}/g)||[]).sort(),lang+' '+key);assert(!/<\/?[a-z]/i.test(dict[key]));}

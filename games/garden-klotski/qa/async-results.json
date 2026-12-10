@@ -1,0 +1,251 @@
+{
+  "checked": [
+    {
+      "level": 1,
+      "remaining": 3,
+      "visited": 24
+    },
+    {
+      "level": 14,
+      "remaining": 11,
+      "visited": 378
+    },
+    {
+      "level": 27,
+      "remaining": 16,
+      "visited": 54
+    },
+    {
+      "level": 40,
+      "remaining": 28,
+      "visited": 429
+    },
+    {
+      "level": 53,
+      "remaining": 38,
+      "visited": 4248
+    },
+    {
+      "level": 66,
+      "remaining": 63,
+      "visited": 2442
+    },
+    {
+      "level": 7,
+      "remaining": 2,
+      "visited": 7
+    },
+    {
+      "level": 20,
+      "remaining": 15,
+      "visited": 597
+    },
+    {
+      "level": 33,
+      "remaining": 25,
+      "visited": 870
+    },
+    {
+      "level": 46,
+      "remaining": 32,
+      "visited": 7000
+    },
+    {
+      "level": 59,
+      "remaining": 54,
+      "visited": 4123
+    },
+    {
+      "level": 72,
+      "remaining": 80,
+      "visited": 21773
+    },
+    {
+      "level": 13,
+      "remaining": 5,
+      "visited": 96
+    },
+    {
+      "level": 26,
+      "remaining": 17,
+      "visited": 661
+    },
+    {
+      "level": 39,
+      "remaining": 26,
+      "visited": 2337
+    },
+    {
+      "level": 52,
+      "remaining": 39,
+      "visited": 937
+    },
+    {
+      "level": 65,
+      "remaining": 61,
+      "visited": 3502
+    },
+    {
+      "level": 6,
+      "remaining": 6,
+      "visited": 320
+    },
+    {
+      "level": 19,
+      "remaining": 14,
+      "visited": 421
+    },
+    {
+      "level": 32,
+      "remaining": 21,
+      "visited": 714
+    },
+    {
+      "level": 45,
+      "remaining": 29,
+      "visited": 429
+    },
+    {
+      "level": 58,
+      "remaining": 51,
+      "visited": 7503
+    },
+    {
+      "level": 71,
+      "remaining": 75,
+      "visited": 2836
+    },
+    {
+      "level": 12,
+      "remaining": 10,
+      "visited": 1790
+    },
+    {
+      "level": 25,
+      "remaining": 14,
+      "visited": 97
+    },
+    {
+      "level": 38,
+      "remaining": 31,
+      "visited": 6315
+    },
+    {
+      "level": 51,
+      "remaining": 36,
+      "visited": 3191
+    },
+    {
+      "level": 64,
+      "remaining": 60,
+      "visited": 4897
+    },
+    {
+      "level": 5,
+      "remaining": 5,
+      "visited": 57
+    },
+    {
+      "level": 18,
+      "remaining": 14,
+      "visited": 363
+    },
+    {
+      "level": 31,
+      "remaining": 16,
+      "visited": 204
+    },
+    {
+      "level": 44,
+      "remaining": 26,
+      "visited": 431
+    },
+    {
+      "level": 57,
+      "remaining": 48,
+      "visited": 4113
+    },
+    {
+      "level": 70,
+      "remaining": 76,
+      "visited": 2736
+    },
+    {
+      "level": 11,
+      "remaining": 6,
+      "visited": 113
+    },
+    {
+      "level": 24,
+      "remaining": 18,
+      "visited": 557
+    },
+    {
+      "level": 37,
+      "remaining": 21,
+      "visited": 1748
+    },
+    {
+      "level": 50,
+      "remaining": 36,
+      "visited": 3670
+    },
+    {
+      "level": 63,
+      "remaining": 53,
+      "visited": 4683
+    },
+    {
+      "level": 4,
+      "remaining": 5,
+      "visited": 44
+    },
+    {
+      "level": 17,
+      "remaining": 8,
+      "visited": 135
+    },
+    {
+      "level": 30,
+      "remaining": 17,
+      "visited": 385
+    },
+    {
+      "level": 43,
+      "remaining": 29,
+      "visited": 429
+    },
+    {
+      "level": 56,
+      "remaining": 46,
+      "visited": 1965
+    },
+    {
+      "level": 69,
+      "remaining": 76,
+      "visited": 2836
+    },
+    {
+      "level": 10,
+      "remaining": 7,
+      "visited": 75
+    },
+    {
+      "level": 23,
+      "remaining": 17,
+      "visited": 998
+    },
+    {
+      "level": 36,
+      "remaining": 26,
+      "visited": 2069
+    }
+  ],
+  "statuses": {
+    "timeout": "timeout",
+    "cancelled": "cancelled",
+    "unsolvable": "unsolvable"
+  },
+  "status": "passed",
+  "elapsedMs": 4421
+}

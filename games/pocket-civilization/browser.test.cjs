@@ -1,6 +1,6 @@
 /* Optional real Chromium smoke test. Uses only Node built-ins and a private headless process. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),http=require('node:http');
 const {spawn}=require('node:child_process'),{pathToFileURL}=require('node:url');
 const E=require('./engine.js'),L=require('./locales-west.js');
 const out=path.join(__dirname,'verification');fs.mkdirSync(out,{recursive:true});
@@ -23,9 +23,9 @@ const snapshot=()=>evaluate(()=>window.PocketCivGame.snapshot());
 async function start(seed=20261201){await evaluate(seed=>{document.querySelector('#setup-seed').value=seed;document.querySelector('#setup-difficulty').value='calm';},seed);await click('#start-game');await waitFor(()=>!document.querySelector('#dialog').open,'game started');}
 async function screen(file){const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,file),Buffer.from(r.data,'base64'));}
 async function bounds(){return evaluate(()=>{
-  const ids=['map','help','menu','research','empire','undo','next-unit','end-turn'];
+  const ids=['map','help','menu','research','empire','policy','agenda','undo','next-unit','end-turn'];
   const elements=ids.map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return{id,x:r.x,y:r.y,w:r.width,h:r.height,visible:r.width>0&&r.height>0,out:r.left<-.5||r.top<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5};});
-  const inspector=document.querySelector('.inspector');return{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,inspectorOverflow:inspector.scrollHeight-inspector.clientHeight,elements,title:document.title,lang:document.documentElement.lang,back:document.querySelector('.back').href,text:document.body.innerText};
+  const inspector=document.querySelector('.inspector');return{width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,inspectorOverflow:Math.max(inspector.scrollHeight-inspector.clientHeight,inspector.scrollWidth-inspector.clientWidth),elements,title:document.title,lang:document.documentElement.lang,back:document.querySelector('.back').href,text:document.body.innerText};
 });}
 async function importState(file){await click('#menu');await click('#menu-importSave');const doc=await call('DOM.getDocument');const node=await call('DOM.querySelector',{nodeId:doc.root.nodeId,selector:'#import-file'});await call('DOM.setFileInputFiles',{nodeId:node.nodeId,files:[file]});await waitFor(()=>!document.querySelector('#dialog').open,'import complete');}
 function fixture(seed,winner,reason){let s=E.create({seed,scenario:E.SCENARIOS[seed%3],difficulty:E.DIFFICULTIES[seed%3]});while(!s.result){const a=E.runAI(s,0);if(a.result)break;const n=E.endTurn(a).state;if(n.result){assert.equal(n.result.winner,winner);assert.equal(n.result.reason,reason);return a;}s=n;}throw Error('Fixture not found');}
@@ -45,6 +45,25 @@ let succeeded=false;
   }
   report.checks.push('72 city layout checks plus 64 unit/resting panels: 8 languages, 9 viewports, no document/inspector scroll');
   await resize(1280,720);await navigate('zh-CN');await start(20261201);await screen('desktop-1280x720.png');report.screenshots.push('desktop-1280x720.png');
+  const policyStart=await snapshot();
+  await click('#agenda');await click('.agenda-list button');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].research);await click('#dialog-close');
+  await click('#policy');await click('#policy-scholarship');assert.equal((await snapshot()).players[0].policy,'scholarship');assert.equal((await snapshot()).players[0].gold,32);
+  assert((await evaluate(()=>document.querySelector('#science').textContent)).includes('+4'));
+  await click('#policy');assert(await evaluate(()=>document.querySelector('#policy-growth').disabled));await screen('civic-policy-1280x720.png');report.screenshots.push('civic-policy-1280x720.png');await click('#dialog-close');
+  await click('#undo');assert.deepEqual(await snapshot(),policyStart);
+  for(const lang of Object.keys(L)) {
+    await evaluate(lang=>window.BooplandI18n.setLanguage(lang,false),lang);
+    for(const [w,h] of [[320,568],[568,320]]) {
+      await resize(w,h);
+      for(const selector of ['#policy','#agenda']) {
+        await click(selector);
+        assert(await evaluate(()=>{const d=document.querySelector('#dialog'),r=d.getBoundingClientRect(),body=document.querySelector('#dialog-body');return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&body.scrollWidth<=body.clientWidth+1&&!d.textContent.includes('pocketCiv.');}),lang+' '+selector+' dialog fits');
+        await click('#dialog-close');
+      }
+    }
+  }
+  await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(1280,720);
+  report.checks.push('Policy tradeoffs, once-per-turn lock, exact undo, actionable agenda and 32 small-screen policy/agenda dialogs across all 8 languages');
   await click('#research');await click('#tech-agriculture');assert.equal((await snapshot()).players[0].research,'agriculture');
   await click('#city-production');await click('#project-scout');assert.equal((await snapshot()).cities[0].project,'scout');
   const before=await snapshot();await tile(E.idx(3,4));await tile(E.idx(4,4));assert.equal((await snapshot()).units[0].tile,E.idx(4,4));await click('#undo');assert.deepEqual(await snapshot(),before);
@@ -60,17 +79,36 @@ let succeeded=false;
   let battle=E.create({seed:2,scenario:'orchard',difficulty:'bold'}),attack=null;
   while(!battle.result){attack=E.legalActions(battle).find(a=>a.type==='attack');if(attack)break;battle=E.runAI(battle,0);if(!battle.result)battle=E.endTurn(battle).state;}
   assert(attack,'a legal campaign reaches combat');const battleFile=path.join(out,'fixture-combat.json');fs.writeFileSync(battleFile,E.serialize(battle));await importState(battleFile);await tile(battle.units.find(u=>u.id===attack.unit).tile);await tile(attack.to);assert(await evaluate(()=>!!document.querySelector('#attack-confirm')));await click('#attack-confirm');assert.deepEqual(await snapshot(),E.act(battle,attack).state);report.checks.push('Real map target selection, deterministic damage preview and confirmed combat match the pure engine');
-  const winFile=path.join(out,'fixture-victory.json');fs.writeFileSync(winFile,E.serialize(fixture(12,0,'science')));await importState(winFile);await screen('late-campaign-1280x720.png');report.screenshots.push('late-campaign-1280x720.png');
+  const winFile=path.join(out,'fixture-victory.json');fs.writeFileSync(winFile,E.serialize(fixture(30,0,'science')));await importState(winFile);await screen('late-campaign-1280x720.png');report.screenshots.push('late-campaign-1280x720.png');
   for(const lang of Object.keys(L)){await evaluate(lang=>window.BooplandI18n.setLanguage(lang,false),lang);for(const [w,h] of [[320,568],[568,320]]){await resize(w,h);const r=await bounds();assert(r.scrollWidth<=w+1&&r.scrollHeight<=h+1,lang+' late campaign page overflow');assert(r.inspectorOverflow<=2,lang+' late campaign panel overflow');}}
   await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(1280,720);report.checks.push('16 additional late-campaign layouts cover large resources and advanced project labels in every language');
   await click('#end-turn');await waitFor(()=>!!window.PocketCivGame.snapshot().result,'science victory');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].win);await screen('science-victory.png');report.screenshots.push('science-victory.png');
-  await click('#dialog-body .button-row button');await click('#confirm-restart');assert.equal((await snapshot()).turn,1);assert.equal((await snapshot()).seed,12);assert.equal((await snapshot()).result,null);
+  await click('#dialog-body .button-row button');await click('#confirm-restart');assert.equal((await snapshot()).turn,1);assert.equal((await snapshot()).seed,30);assert.equal((await snapshot()).result,null);
   const old=await snapshot();await click('#menu');await click('#menu-newGame');assert.deepEqual(await snapshot(),old);assert.notEqual(await evaluate(()=>Number(document.querySelector('#setup-seed').value)),old.seed);await click('#start-game');assert.notEqual((await snapshot()).seed,old.seed);assert.equal((await snapshot()).turn,1);report.checks.push('New island proposes a distinct seed and leaves the current game untouched until starting');
-  const loseFile=path.join(out,'fixture-defeat.json');fs.writeFileSync(loseFile,E.serialize(fixture(3,1,'science')));await importState(loseFile);await click('#end-turn');await waitFor(()=>!!window.PocketCivGame.snapshot().result,'science defeat');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].lose);await click('#dialog-close');report.checks.push('Victory and defeat dialogs from legal full campaigns; same-map restart resets progress');
+  const loseFile=path.join(out,'fixture-defeat.json');fs.writeFileSync(loseFile,E.serialize(fixture(12,1,'science')));await importState(loseFile);await click('#end-turn');await waitFor(()=>!!window.PocketCivGame.snapshot().result,'science defeat');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].lose);await click('#dialog-close');report.checks.push('Victory and defeat dialogs from legal full campaigns; same-map restart resets progress');
   const damage=await call('Page.addScriptToEvaluateOnNewDocument',{source:'localStorage.setItem("boopland-pocket-civilization-v1","{broken");'});await navigate('de');await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:damage.identifier});assert(await evaluate(text=>document.querySelector('#dialog-body').textContent.includes(text),L.de.saveCorrupt));await start();report.checks.push('Damaged save safely ignored; fresh game remains playable');
   const injection=await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{configurable:true,get(){throw new DOMException("Blocked","SecurityError")}});'});
   await navigate('fr');await start();await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'storage-disabled play');assert.equal(await evaluate(()=>document.querySelector('#save-status').textContent),L.fr.storageOff);assert((await bounds()).back.includes('lang=fr'));await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:injection.identifier});report.checks.push('Blocked localStorage: game and AI work; French return URL is preserved');
-  report.errors=events.filter(e=>e.method==='Runtime.exceptionThrown'||e.method==='Network.loadingFailed'&&!e.params.canceled||e.method==='Network.responseReceived'&&e.params.response.status>=400).map(e=>e.params.exceptionDetails?.exception?.description||e.params.errorText||e.params.response?.url);
+  const root=path.resolve(__dirname,'../..'),server=http.createServer((req,res)=>{
+    let file;try{file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{res.writeHead(400);res.end();return;}
+    if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+    if(file.endsWith('favicon.ico')){res.writeHead(204);res.end();return;}
+    fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'})[path.extname(file)]||'application/octet-stream');res.end(data);});
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  try {
+    const origin='http://127.0.0.1:'+server.address().port;await resize(1280,720);
+    await call('Page.navigate',{url:origin+'/games.html?lang=zh-CN'});
+    await waitFor(()=>!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'lobby game card');
+    await click('a[href*="pocket-civilization/index.html"]');await waitFor(()=>!!window.PocketCivGame&&document.querySelector('#dialog')?.open,'HTTP game entry');await start();
+    await click('#policy');await click('#policy-growth');await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'HTTP turn');const httpSave=await snapshot();
+    await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'HTTP persisted save');await click('#continue-game');assert.deepEqual(await snapshot(),httpSave);
+    await click('.back');await waitFor(()=>location.pathname==='/games.html'&&!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'return to lobby');assert((await evaluate(()=>location.search)).includes('lang=zh-CN'));
+    await evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images,img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});})));});
+    await call('Page.navigate',{url:'about:blank'});
+    report.checks.push('Local HTTP server: actual lobby card entry, policy and turn play, exact reload continuation, return to lobby with language retained');
+  } finally {await new Promise(resolve=>server.close(resolve));}
+  report.errors=events.filter(e=>e.method==='Runtime.exceptionThrown'||e.method==='Network.loadingFailed'&&!e.params.canceled||e.method==='Network.responseReceived'&&e.params.response.status>=400).map(e=>e.params.exceptionDetails?.exception?.description||(e.params.errorText?e.params.errorText+' '+(events.find(r=>r.method==='Network.requestWillBeSent'&&r.params.requestId===e.params.requestId)?.params.request.url||''):e.params.response?.url));
   assert.deepEqual(report.errors,[]);succeeded=true;report.status='passed';report.layoutCount=report.layouts.length;fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({status:report.status,layouts:report.layoutCount,checks:report.checks,screenshots:report.screenshots,errors:report.errors},null,2));
 })().catch(async error=>{report.status='failed';report.failure=error.stack;try{report.failureBounds=await bounds();await screen('failure.png');}catch{}fs.writeFileSync(path.join(out,'browser-report.json'),JSON.stringify(report,null,2));console.error(error);process.exitCode=1;}).finally(async()=>{
   for(const p of pending.values()){clearTimeout(p.timer);p.reject(new Error('Browser test closed'));}pending.clear();

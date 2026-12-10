@@ -1,6 +1,6 @@
 {
-  "browser": "chrome.exe",
-  "version": "Chrome/158.0.8127.37",
+  "browser": "msedge.exe",
+  "version": "Edg/158.0.4370.61",
   "headless": true,
   "protocol": "file://",
   "viewports": [
@@ -53,10 +53,12 @@
   ],
   "checks": [
     "New game via actual mouse input",
+    "Specialties and separate buy/sell quotes; route shortcut and route line update without consuming a turn",
     "Buy, route selection, risk preview, travel and sell",
     "Paid caravan upgrade",
     "Reload restores actual autosave",
     "9 viewports × 8 languages × 4 panels plus upgrades: viewport containment; language changes preserve state",
+    "Six city illustrations, order route shortcut, three explicit goal meters and reduced-motion preference",
     "Touch input selects a good",
     "Keyboard navigation",
     "Return link preserves selected language",

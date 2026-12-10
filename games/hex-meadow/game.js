@@ -8,6 +8,9 @@
   let cam = { x: 0, y: 0, zoom: 1 }, width = 1, height = 1, fitted = false;
   const board = $('board'), stage = $('stage'), pointers = new Map();
   let gesture = null, pinching = false;
+  let regionCache = null;
+  const tileNodes = new Map(), chapters = [0, 8, 20, 40, 70];
+  const chapterFor = placed => chapters.reduce((level, count, i) => placed >= count ? i : level, 0);
   try {
     const saved = JSON.parse(localStorage.getItem(SAVE) || 'null');
     state = saved && E.restore(saved.game);
@@ -30,18 +33,19 @@
     $('save-status').textContent = t(saveOK ? 'saved' : 'unsaved');
   }
   function updateCamera() { $('world').setAttribute('transform', `translate(${width / 2 + cam.x} ${height / 2 + cam.y}) scale(${cam.zoom})`); }
-  function fit() {
+  function fit(full = true) {
     const points = [...Object.values(state.board), ...E.frontier(state)].map(c => A.position(c.q, c.r));
     const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
     const minX = Math.min(...xs) - 65, maxX = Math.max(...xs) + 65, minY = Math.min(...ys) - 70, maxY = Math.max(...ys) + 62;
     cam.zoom = Math.max(.08, Math.min(1.8, (width - 28) / (maxX - minX), (height - 18) / (maxY - minY)));
+    if (!full) cam.zoom = Math.max(.6, cam.zoom);
     cam.x = -(minX + maxX) / 2 * cam.zoom; cam.y = -(minY + maxY) / 2 * cam.zoom;
     updateCamera();
   }
   function resize() {
     const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height);
     board.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    if (!fitted || !pointers.size) { fit(); fitted = true; } else updateCamera();
+    if (!fitted) { fit(false); fitted = true; } else updateCamera();
   }
   function zoom(factor, x = width / 2, y = height / 2) {
     const old = cam.zoom; cam.zoom = Math.max(.08, Math.min(3, old * factor));
@@ -51,22 +55,46 @@
     updateCamera();
   }
   function renderBoard(newKey) {
+    regionCache = E.regionIndex(state);
     $('slots').innerHTML = state.ended ? '' : E.frontier(state).map(cell => {
       const [x, y] = A.position(cell.q, cell.r), id = E.key(cell.q, cell.r);
       return `<g transform="translate(${x} ${y})" data-cell="${id}"><title>${t('slot', cell)}</title><polygon class="slot" points="${A.hex}"/><path class="slot-plus" d="M-4 0h8M0-4v8"/></g>`;
     }).join('');
-    $('tiles').innerHTML = Object.values(state.board).sort((a, b) => A.position(a.q, a.r)[1] - A.position(b.q, b.r)[1]).map(cell => {
-      const [x, y] = A.position(cell.q, cell.r);
-      return `<g transform="translate(${x} ${y})"${E.key(cell.q, cell.r) === newKey ? ' class="new-tile"' : ''}>${A.art(cell)}</g>`;
-    }).join('');
+    for (const [id, node] of tileNodes) if (!state.board[id]) { node.remove(); tileNodes.delete(id); }
+    Object.values(state.board).sort((a, b) => A.position(a.q, a.r)[1] - A.position(b.q, b.r)[1]).forEach(cell => {
+      const id = E.key(cell.q, cell.r), signature = `${cell.variant}:${cell.type}:${cell.edges.join('')}`;
+      let node = tileNodes.get(id);
+      if (!node) { node = document.createElementNS('http://www.w3.org/2000/svg','g'); tileNodes.set(id, node); }
+      if (node.dataset.signature !== signature) { node.innerHTML = A.art(cell); node.dataset.signature = signature; }
+      const [x, y] = A.position(cell.q, cell.r); node.setAttribute('transform',`translate(${x} ${y})`);
+      node.classList.toggle('new-tile', id === newKey); $('tiles').append(node);
+    });
     renderGhost();
+  }
+  function renderQuests(result = null) {
+    const sizes = (regionCache || E.regionIndex(state)).largest, names = { f: 'forestGoal', v: 'villageGoal', w: 'riverGoal' };
+    $('quests').innerHTML = Object.keys(names).map(type => {
+      const future = result?.valid ? result.sizes[type] : sizes[type], growth = future > sizes[type], done = result?.finished?.includes(type);
+      return `<div class="quest${growth ? ' quest-growing' : ''}${done ? ' quest-ready' : ''}" data-type="${type}"><div class="quest-icon" aria-hidden="true"><svg viewBox="0 0 30 36">${questIcons[type]}</svg></div><div><div class="quest-line"><span>${t(names[type])}</span><strong>${sizes[type]}${growth ? ` <em>→ ${future}</em>` : ''} / ${state.goals[type]}</strong></div><div class="progress" role="progressbar" aria-label="${t(names[type])}" aria-valuemin="0" aria-valuemax="${state.goals[type]}" aria-valuenow="${sizes[type]}"><b style="width:${Math.min(100, future / state.goals[type] * 100)}%"></b><i style="width:${Math.min(100, sizes[type] / state.goals[type] * 100)}%"></i></div></div></div>`;
+    }).join('');
   }
   function renderGhost() {
     const cell = selected || hovered;
-    if (!cell || state.ended) { $('ghost').innerHTML = ''; $('place').disabled = true; return; }
-    const result = E.preview(state, cell.q, cell.r, rotation), [x, y] = A.position(cell.q, cell.r);
+    $('preview-card').hidden = !cell || state.ended;
+    $('onboarding').hidden = state.placed > 0 || !!cell || state.ended;
+    for (const node of $('slots').children) {
+      const [q,r] = node.dataset.cell.split(',').map(Number);
+      node.classList.toggle('slot-blocked', !E.evaluate(state,q,r,rotation).valid);
+      node.classList.toggle('slot-selected', !!cell && q === cell.q && r === cell.r);
+    }
+    if (!cell || state.ended) { $('ghost').innerHTML = ''; $('place').disabled = true; renderQuests(); return; }
+    const result = E.preview(state, cell.q, cell.r, rotation, regionCache || E.regionIndex(state)), [x, y] = A.position(cell.q, cell.r);
     const lines = (result.matched || []).map(i => `<path d="M${A.vertices[i].join(' ')} ${A.vertices[(i + 1) % 6].join(' ')}" stroke="#4f7853" stroke-width="4"/>`).join('');
-    $('ghost').innerHTML = `<g transform="translate(${x} ${y})" opacity=".85">${A.art(E.current(state, rotation))}<polygon class="ghost-outline ${result.valid ? 'ghost-valid' : 'ghost-invalid'}" points="${A.hex}"/>${lines}${result.valid ? '' : '<path d="M-8-8 8 8M8-8-8 8" stroke="#9c5948" stroke-width="3"/>'}</g>`;
+    const gaps = (result.mismatched || []).map(i => `<path d="M${A.vertices[i].join(' ')} ${A.vertices[(i + 1) % 6].join(' ')}" stroke="#ae795a" stroke-width="3" stroke-dasharray="3 4"/>`).join('');
+    $('ghost').innerHTML = `<g transform="translate(${x} ${y})" opacity=".92">${A.art(E.current(state, rotation))}<polygon class="ghost-outline ${result.valid ? 'ghost-valid' : 'ghost-invalid'}" points="${A.hex}"/>${lines}${gaps}${result.valid ? '' : '<path d="M-8-8 8 8M8-8-8 8" stroke="#9c5948" stroke-width="3"/>'}</g>`;
+    $('preview-card').classList.toggle('blocked', !result.valid);
+    $('preview-card').innerHTML = result.valid ? `<strong>+${result.gained}</strong><span>${result.perfect ? t('perfect') : t('previewEdges',{n:result.matched.length,total:result.neighbors})}</span>${result.bonusTiles ? `<b>${t('previewBonus',{n:result.bonusTiles})}</b>` : ''}` : `<span>${t('invalidPreview')}</span>`;
+    renderQuests(result);
     $('place').disabled = !selected || !result.valid;
     if (selected) setStatus(result.valid ? result.bonusTiles ? 'rewardPreview' : 'preview' : result.reason,
       { n: result.matched?.length || 0, points: result.gained, tiles: result.bonusTiles });
@@ -76,15 +104,23 @@
     $('remaining').textContent = state.mode === 'free' ? '∞' : state.remaining;
     $('mode-badge').textContent = t(state.mode); $('completed').textContent = t('done', { n: state.completed });
     $('map-number').textContent = t('mapCount', { n: Object.keys(state.board).length });
-    const sizes = E.regions(state), names = { f: 'forestGoal', v: 'villageGoal', w: 'riverGoal' };
-    $('quests').innerHTML = Object.keys(names).map(type => `<div class="quest" data-type="${type}"><div class="quest-icon" aria-hidden="true"><svg viewBox="0 0 30 36">${questIcons[type]}</svg></div><div><div class="quest-line"><span>${t(names[type])}</span><strong>${sizes[type]} / ${state.goals[type]}</strong></div><div class="progress" role="progressbar" aria-label="${t(names[type])}" aria-valuemin="0" aria-valuemax="${state.goals[type]}" aria-valuenow="${sizes[type]}"><i style="width:${Math.min(100, sizes[type] / state.goals[type] * 100)}%"></i></div></div></div>`).join('');
+    renderQuests();
+    const chapter = chapterFor(state.placed), nextChapter = chapters[chapter + 1];
+    $('chapter-badge').textContent = `${String(chapter + 1).padStart(2,'0')} / ${t(`chapter${chapter}`)}`;
+    $('chapter-title').textContent = t(`chapter${chapter}`);
+    $('chapter-next').textContent = nextChapter ? t('chapterNext',{n:nextChapter-state.placed,name:t(`chapter${chapter+1}`)}) : t('chapterFull');
+    $('chapter-progress').style.width = `${nextChapter ? (state.placed-chapters[chapter])/(nextChapter-chapters[chapter])*100 : 100}%`;
+    $('chapter-art').innerHTML = `<svg viewBox="-65 -60 130 108">${A.art({type:chapter > 0 ? 'village':'meadow',edges:[...'mmmmmm'],variant:chapter*31})}</svg>`;
+    $('remaining').classList.toggle('low-supply',state.mode==='classic' && state.remaining<=6);
     $('tile-preview').innerHTML = A.preview(E.current(state, rotation));
     $('tile-name').textContent = t(E.current(state).type); $('rotation-label').textContent = t('rotation', { n: rotation + 1 });
+    $('tile-short-name').textContent = t(`${E.current(state).type}Short`);
     $('next-previews').innerHTML = state.queue.slice(1).map(item => A.preview(E.tile(item.index, 0, item.variant))).join('');
     $('swap-label').textContent = t('swap', { n: state.swaps });
     $('swap').disabled = state.swaps <= 0 || state.ended; $('undo').disabled = !state.actions.length;
     $('swap').setAttribute('aria-label', t('swap', { n: state.swaps })); $('swap').title = t('swap', { n: state.swaps });
     $('rotate-left').disabled = $('rotate-right').disabled = state.ended;
+    $('hint').disabled = state.ended;
     $('sound').setAttribute('aria-label', t(sound ? 'soundOn' : 'soundOff')); $('sound').title = t(sound ? 'soundOn' : 'soundOff');
     $('sound').setAttribute('aria-pressed', String(sound));
     $('sound').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${sound ? '<path d="M15 8q5 4 0 8m3-11q8 7 0 14"/>' : '<path d="m16 9 5 6m0-6-5 6"/>'}</svg>`;
@@ -109,15 +145,20 @@
   function rotate(by) { if (state.ended) return; rotation = (rotation + by + 6) % 6; renderUI(); renderGhost(); save(); }
   function place() {
     if (!selected || state.ended) return;
-    const cell = selected, result = E.apply(state, { kind: 'place', ...cell, rotation });
+    const previousChapter = chapterFor(state.placed), cell = selected, result = E.apply(state, { kind: 'place', ...cell, rotation });
     if (!result.ok) { setStatus(result.reason || 'select'); return; }
     selected = hovered = null; rotation = 0;
     renderBoard(E.key(cell.q, cell.r)); renderUI(); save();
-    setStatus(result.finished.length ? 'questDone' : 'placed', { n: result.finished.length * 5, points: result.gained });
+    setStatus(result.finished.length ? state.mode === 'free' ? 'questDoneFree' : 'questDone' : 'placed', { n: result.finished.length * 5, points: result.gained });
+    if (chapterFor(state.placed)>previousChapter) setStatus('chapterReached',{name:t(`chapter${chapterFor(state.placed)}`),points:result.gained});
+    result.finished.forEach(type => document.querySelector(`.quest[data-type="${type}"]`)?.classList.add('quest-complete'));
+    const [fx,fy] = A.position(cell.q,cell.r);
+    $('floating-score').style.left = `${Math.max(18,Math.min(width-85,width/2+cam.x+fx*cam.zoom))}px`;
+    $('floating-score').style.top = `${Math.max(55,Math.min(height-45,height/2+cam.y+fy*cam.zoom-30))}px`;
     $('floating-score').textContent = `+${result.gained}`; $('floating-score').classList.remove('show');
     void $('floating-score').offsetWidth; $('floating-score').classList.add('show');
     clearTimeout(scoreTimer); scoreTimer = setTimeout(() => $('floating-score').classList.remove('show'), 1400);
-    chime(result.finished.length > 0);
+    chime(result.finished.length > 0 || result.perfect);
     if (state.ended) { setStatus(state.remaining <= 0 ? 'endStatus' : 'limitStatus'); clearTimeout(endTimer); endTimer = setTimeout(() => { if (state.ended) openDialog('end'); }, 550); }
   }
   function undo() {
@@ -127,7 +168,7 @@
   }
   function newGame(mode) {
     clearTimeout(endTimer); state = E.create(Date.now() >>> 0, mode); selected = hovered = null; rotation = 0;
-    closeDialog(); renderBoard(); renderUI(); fit(); save(); setStatus('select');
+    closeDialog(); renderBoard(); renderUI(); fit(false); save(); setStatus('select');
   }
   function addButton(parent, label, handler, primary = false) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
@@ -139,7 +180,7 @@
     const paragraph = (text, cls) => { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; content.append(p); };
     if (dialogKind === 'help') {
       const list = document.createElement('ol');
-      ['help1','help2','help3','help4'].forEach(key => { const li = document.createElement('li'); li.textContent = t(key); list.append(li); });
+      ['help1','help2','help3','help4','help5'].forEach(key => { const li = document.createElement('li'); li.textContent = t(key); list.append(li); });
       content.append(list); paragraph(t('inspired'), 'help-key');
     } else {
       if (dialogKind === 'end') {
@@ -150,6 +191,7 @@
         addButton(actions, t('again'), () => openDialog('new'), true);
         addButton(actions, t('undo'), () => { closeDialog(); undo(); });
         addButton(actions, t('viewMap'), closeDialog);
+        addButton(actions, t('postcard'), downloadPostcard);
       } else {
         addButton(actions, t('startClassic'), () => newGame('classic'), true);
         addButton(actions, t('startFree'), () => newGame('free'));
@@ -167,6 +209,23 @@
   $('restart').addEventListener('click', () => openDialog('new'));
   $('rotate-left').addEventListener('click', () => rotate(-1)); $('rotate-right').addEventListener('click', () => rotate(1));
   $('place').addEventListener('click', place); $('undo').addEventListener('click', undo);
+  function hint() {
+    if (state.ended) return;
+    const move = E.suggest(state);
+    if (!move) { setStatus('noHint'); return; }
+    rotation = move.rotation; renderUI(); choose({q:move.q,r:move.r});
+    board.focus({preventScroll:true});
+    const [x,y] = A.position(move.q,move.r), sx=width/2+cam.x+x*cam.zoom, sy=height/2+cam.y+y*cam.zoom;
+    if(sx<65||sx>width-65||sy<65||sy>height-65){cam.x=-x*cam.zoom;cam.y=-y*cam.zoom;updateCamera();}
+    save();
+  }
+  function downloadPostcard() {
+    const svg=A.postcard(Object.values(state.board),t('name'),`${t(`chapter${chapterFor(state.placed)}`)} · ${t('mapCount',{n:Object.keys(state.board).length})} · ${state.score}`);
+    const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})), link=document.createElement('a');
+    link.href=url;link.download=`hex-meadow-${state.seed}-${state.placed}.svg`;document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);setStatus('postcardSaved');
+  }
+  $('hint').addEventListener('click',hint);$('postcard').addEventListener('click',downloadPostcard);
   $('swap').addEventListener('click', () => {
     if (!E.apply(state, { kind: 'swap' }).ok) return;
     rotation = 0; renderUI(); renderGhost(); save(); if (!selected) setStatus('swapped');
@@ -220,6 +279,7 @@
     if ($('dialog').open || event.ctrlKey || event.altKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
     const key = event.key.toLowerCase();
     if (['q','e','r'].includes(key)) { event.preventDefault(); rotate(key === 'q' ? -1 : 1); }
+    else if (key === 'h') { event.preventDefault(); hint(); }
     else if (key === 'escape') { selected = hovered = null; renderGhost(); setStatus('select'); }
     else if (event.target === board && key === 'enter') { event.preventDefault(); place(); }
     else if (event.target === board && key.startsWith('arrow') && !state.ended) {

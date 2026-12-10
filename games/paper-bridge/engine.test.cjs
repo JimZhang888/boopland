@@ -98,7 +98,7 @@ test('material limits, maximum lengths, slope, bounds and budget are enforced', 
   assert.equal(E.validate(l, [], edge('road', 320, 320, 480, 320)), 'long');
   assert.equal(E.validate(l, [], edge('road', 320, 320, 360, 280)), 'slope');
   assert.equal(E.validate(l, [], edge('wood', 280, 320, 320, 320)), 'bounds');
-  assert.equal(E.validate(l, [], edge('wood', 320, 320, 321, 240)), 'bounds');
+  assert.equal(E.validate(l, [], edge('wood', 320, 320, 321, 240)), null);
   assert.equal(E.validate(l, [], edge('rope', 320, 320, 360, 240)), 'stock');
   assert.equal(E.validate({ ...l, budget: 119 }, [], deck), 'budget');
   const full = E.example(l).filter(e => e.type === 'road');
@@ -109,6 +109,56 @@ test('duplicates and partial overlap are rejected; endpoint joins are allowed', 
   assert.equal(E.validate(l, [first], edge('wood', 400, 320, 320, 320)), 'duplicate');
   assert.equal(E.validate(l, [first], edge('road', 360, 320, 440, 320)), 'overlap');
   assert.equal(E.validate(l, [first], edge('road', 400, 320, 480, 320)), null);
+});
+
+test('free build accepts off-grid joints and all materials without stock or budget limits', () => {
+  const level = E.freeLevel(E.LEVELS[0]);
+  const design = [edge('road', 320, 320, 391, 311), edge('wood', 391, 311, 357, 251), edge('rope', 357, 251, 500, 302)];
+  assert.deepEqual(E.sanitizeDesign(level, design), design);
+  assert.equal(E.validate(level, [], edge('rope', 320, 320, 607, 161)), null);
+  assert.equal(E.validate({ ...level, budget: 1 }, [], design[0]), 'budget');
+  assert.equal(E.sanitizeDesign(E.LEVELS[0], design).length, 0);
+  const expensive = E.example(E.LEVELS[0]).concat([edge('rope', 320, 320, 567, 117), edge('rope', 567, 117, 640, 320)]);
+  assert.ok(E.usage(expensive).spent > E.LEVELS[0].budget);
+  assert.deepEqual(E.sanitizeDesign(level, expensive), expensive);
+  assert.equal(E.stars(level, expensive, { status: 'won', broken: 0 }), 0);
+});
+
+test('free construction retains geometry and simulation safety limits', () => {
+  const level = E.freeLevel(E.LEVELS[0]);
+  assert.equal(E.validate(level, [], edge('wood', 320, 320, 325, 320)), 'short');
+  assert.equal(E.validate(level, [], edge('wood', 320, 320, 640, 320)), 'long');
+  assert.equal(E.validate(level, [], edge('road', 320, 320, 321, 250)), 'slope');
+  assert.equal(E.validate(level, [], edge('wood', 320, 320, 280, 280)), 'bounds');
+  assert.deepEqual(E.sanitizeDesign(level, Array(E.MAX_MEMBERS + 1).fill(edge('wood', 320, 320, 360, 240))), []);
+});
+
+test('moving a joint keeps every attached member connected and can be serialized', () => {
+  const level = E.freeLevel(E.LEVELS[0]), design = E.example(level), before = JSON.stringify(design);
+  const from = { x: 360, y: 240 }, to = { x: 365, y: 245 };
+  const moved = E.moveNode(level, design, from, to);
+  assert.equal(moved.error, null);
+  assert.equal(JSON.stringify(design), before);
+  const endpoints = moved.design.flatMap(e => [e.a, e.b]);
+  assert.equal(endpoints.filter(p => p.x === from.x && p.y === from.y).length, 0);
+  assert.equal(endpoints.filter(p => p.x === to.x && p.y === to.y).length, 3);
+  assert.deepEqual(E.sanitizeDesign(level, JSON.parse(JSON.stringify(moved.design))), moved.design);
+  assert.equal(run(level, moved.design).status, 'won');
+});
+
+test('invalid joint moves are atomic and fixed anchors cannot be moved', () => {
+  const level = E.LEVELS[0], design = E.example(level), before = JSON.stringify(design);
+  assert.equal(E.moveNode(level, design, { x: 320, y: 320 }, { x: 330, y: 310 }).error, 'fixed');
+  assert.equal(E.moveNode(level, design, { x: 360, y: 240 }, { x: 600, y: 100 }).error, 'long');
+  assert.equal(E.moveNode(level, design, { x: 360, y: 240 }, { x: 320, y: 320 }).error, 'short');
+  assert.equal(JSON.stringify(design), before);
+});
+
+test('a custom off-grid bridge carries the vehicle without a prescribed shape', () => {
+  const level = E.freeLevel(E.LEVELS[0]);
+  const design = E.example(level).map(e => ({ type: e.type, a: { ...e.a, y: e.a.y === 240 ? 247 : e.a.y }, b: { ...e.b, y: e.b.y === 240 ? 247 : e.b.y } }));
+  assert.deepEqual(E.sanitizeDesign(level, design), design);
+  assert.equal(run(level, design).status, 'won');
 });
 test('costs track lengths and removal refunds the full member cost', () => {
   const design = E.example(E.LEVELS[0]), all = E.usage(design), removed = design.pop(), after = E.usage(design);

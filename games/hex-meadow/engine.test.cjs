@@ -142,3 +142,43 @@ test('eight complete dictionaries, placeholders, local assets and unique lobby r
   assert.equal(entries.length,1);assert.equal(Object.keys(entries[0].locales).length,7);
   assert.ok(fs.existsSync(path.resolve(__dirname,'../..',entries[0].cover)));
 });
+
+test('suggestions are deterministic, legal, reward-aware and never change the save', () => {
+  const state=E.create(8765),before=JSON.stringify(state);
+  const a=E.suggest(state),b=E.suggest(state);
+  assert.deepEqual(a,b);assert.equal(JSON.stringify(state),before);
+  assert.equal(a.valid,true);
+  const rewards=moves(state).map(m=>E.preview(state,m.q,m.r,m.rotation).gained);
+  assert.equal(a.gained,Math.max(...rewards));
+  E.apply(state,{kind:'place',q:a.q,r:a.r,rotation:a.rotation});
+  assert.equal(state.score,a.gained);
+  state.ended=true;assert.equal(E.suggest(state),null);
+});
+
+test('indexed region preview agrees with a full board traversal after every merge', () => {
+  const state=E.create(321,'free');
+  for(let step=0;step<70;step++){
+    const move=E.suggest(state), before=JSON.stringify(state);
+    const p=E.preview(state,move.q,move.r,move.rotation,E.regionIndex(state));
+    const trial=structuredClone(state);
+    trial.board[E.key(move.q,move.r)]={...E.current(state,move.rotation),q:move.q,r:move.r};
+    assert.deepEqual(p.sizes,E.regions(trial),`turn ${step}`);
+    assert.equal(JSON.stringify(state),before);
+    assert.equal(E.apply(state,{kind:'place',q:move.q,r:move.r,rotation:move.rotation}).ok,true);
+  }
+  assert.deepEqual(E.restore(E.serialize(state)),state);
+});
+
+test('illustrated edges follow rule directions and postcards escape text without changing the board', () => {
+  const A=require('./art.js'),state=E.create(8),before=JSON.stringify(state);
+  E.DIRS.forEach(([q,r],i)=>{
+    const center=A.position(q,r),a=A.vertices[i],b=A.vertices[(i+1)%6];
+    assert.ok(Math.abs(center[0]-(a[0]+b[0]))<1e-8);
+    assert.ok(Math.abs(center[1]-(a[1]+b[1]))<1e-8);
+  });
+  const svg=A.postcard(Object.values(state.board),'A & B <garden>','"home"');
+  assert.ok(svg.includes('A &amp; B &lt;garden&gt;'));
+  assert.ok(svg.includes('&quot;home&quot;'));
+  assert.ok(!svg.includes('undefined')&&!svg.includes('NaN'));
+  assert.equal(JSON.stringify(state),before);
+});

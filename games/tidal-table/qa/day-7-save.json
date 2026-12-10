@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "seed": 2,
+  "day": 7,
+  "phase": "prep",
+  "cash": 624,
+  "fish": 22,
+  "veg": 14,
+  "rep": 91,
+  "served": 96,
+  "earned": 1704,
+  "board": [
+    {
+      "type": "garden",
+      "level": 1
+    },
+    {
+      "type": "kitchen",
+      "level": 2
+    },
+    {
+      "type": "lantern",
+      "level": 1
+    },
+    null,
+    {
+      "type": "tea",
+      "level": 1
+    },
+    null,
+    {
+      "type": "table",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "level": 2
+    },
+    {
+      "type": "table",
+      "level": 2
+    },
+    {
+      "type": "lantern",
+      "level": 1
+    },
+    null,
+    {
+      "type": "table",
+      "level": 2
+    },
+    {
+      "type": "kitchen",
+      "level": 2
+    },
+    {
+      "type": "garden",
+      "level": 1
+    },
+    null,
+    null,
+    {
+      "type": "lantern",
+      "level": 1
+    },
+    {
+      "type": "dock",
+      "level": 1
+    },
+    null,
+    {
+      "type": "dock",
+      "level": 1
+    }
+  ],
+  "recipe": 1,
+  "price": 2,
+  "history": [
+    {
+      "day": 1,
+      "demand": 10,
+      "served": 10,
+      "missed": 0,
+      "satisfaction": 96,
+      "unit": 12,
+      "food": 120,
+      "tips": 21,
+      "tea": 0,
+      "revenue": 141,
+      "upkeep": 25,
+      "profit": 116,
+      "bonus": 0,
+      "limit": "demand",
+      "fish": 10,
+      "veg": 0,
+      "weather": "rain",
+      "recipe": 1
+    },
+    {
+      "day": 2,
+      "demand": 18,
+      "served": 16,
+      "missed": 2,
+      "satisfaction": 94,
+      "unit": 9,
+      "food": 144,
+      "tips": 32,
+      "tea": 0,
+      "revenue": 176,
+      "upkeep": 29,
+      "profit": 172,
+      "bonus": 25,
+      "limit": "seats",
+      "fish": 0,
+      "veg": 16,
+      "weather": "golden",
+      "recipe": 0
+    },
+    {
+      "day": 3,
+      "demand": 18,
+      "served": 18,
+      "missed": 0,
+      "satisfaction": 96,
+      "unit": 12,
+      "food": 216,
+      "tips": 39,
+      "tea": 0,
+      "revenue": 255,
+      "upkeep": 30,
+      "profit": 250,
+      "bonus": 25,
+      "limit": "demand",
+      "fish": 18,
+      "veg": 0,
+      "weather": "sun",
+      "recipe": 1
+    },
+    {
+      "day": 4,
+      "demand": 19,
+      "served": 19,
+      "missed": 0,
+      "satisfaction": 97,
+      "unit": 14,
+      "food": 266,
+      "tips": 42,
+      "tea": 0,
+      "revenue": 308,
+      "upkeep": 30,
+      "profit": 303,
+      "bonus": 25,
+      "limit": "demand",
+      "fish": 19,
+      "veg": 0,
+      "weather": "breeze",
+      "recipe": 1
+    },
+    {
+      "day": 5,
+      "demand": 13,
+      "served": 12,
+      "missed": 1,
+      "satisfaction": 90,
+      "unit": 29,
+      "food": 348,
+      "tips": 20,
+      "tea": 18,
+      "revenue": 386,
+      "upkeep": 35,
+      "profit": 351,
+      "bonus": 0,
+      "limit": "kitchen",
+      "fish": 12,
+      "veg": 12,
+      "weather": "rain",
+      "recipe": 2
+    },
+    {
+      "day": 6,
+      "demand": 21,
+      "served": 21,
+      "missed": 0,
+      "satisfaction": 94,
+      "unit": 18,
+      "food": 378,
+      "tips": 42,
+      "tea": 18,
+      "revenue": 438,
+      "upkeep": 37,
+      "profit": 426,
+      "bonus": 25,
+      "limit": "demand",
+      "fish": 21,
+      "veg": 0,
+      "weather": "golden",
+      "recipe": 1
+    }
+  ],
+  "claims": [],
+  "rescues": 0,
+  "endless": false,
+  "first": false
+}

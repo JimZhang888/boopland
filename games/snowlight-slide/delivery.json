@@ -1,0 +1,73 @@
+{
+  "slug": "snowlight-slide",
+  "title": "雪庭寻光",
+  "status": "complete",
+  "version": "snowlight-slide-1.0",
+  "reviewStatus": "Ready for the parent chat to review, integrate and score",
+  "entry": "games/snowlight-slide/index.html",
+  "catalogEntry": "catalog-entry.json",
+  "cover": "assets/cover.svg",
+  "scope": "Only games/snowlight-slide/ was written. No commit, deployment, lobby change or other-game change.",
+  "content": {
+    "chapters": 6,
+    "campaignLevels": 72,
+    "distinctCampaignTerrainUnderDihedralSymmetry": 72,
+    "dailyVariants": 84,
+    "dailyTimeZone": "Asia/Shanghai",
+    "minimumSlideRange": [4, 20],
+    "extraMechanics": ["Snow stopping tiles", "One fixed pair of direction-preserving portal caves"]
+  },
+  "testCommands": [
+    "node games/snowlight-slide/tests/verify.cjs",
+    "node games/snowlight-slide/tests/browser.cjs",
+    "node games/snowlight-slide/tests/browser.cjs --screens",
+    "node --check games/snowlight-slide/game.js"
+  ],
+  "testResults": {
+    "independentReachableStates": 46834,
+    "independentTransitions": 187336,
+    "currentStateHintQueries": 46834,
+    "portalLoopTransitionsChecked": 492,
+    "browser": "Chrome/158.0.8127.108 on Windows",
+    "browserMethod": "Own headless browser, CDP mouse/keyboard/touch input, independently computed solutions",
+    "fullBrowserRunSeconds": 59,
+    "recordedCompletedBrowserRoutes": 84,
+    "campaignLevelsCompletedViaKeyboard": 72,
+    "browserErrors": 0,
+    "protocols": ["file", "HTTP /winter-preview/ subpath"],
+    "viewports": [[320, 568], [390, 844], [568, 320], [768, 1024], [1280, 720]],
+    "languages": ["zh-CN", "en", "ja", "ko", "fr", "de", "es", "pt-BR"],
+    "finalVisualReview": "After the final tablet-only CSS change, all five viewports and eight tablet languages were rechecked, with touch hint/undo input. Other behavior and all 72 route results are unchanged."
+  },
+  "evidencePaths": [
+    "README.md",
+    "rating-evidence.md",
+    "evidence/rules-report.json",
+    "evidence/browser-report.json",
+    "evidence/visual-layouts-report.json",
+    "evidence/desktop-first.png",
+    "evidence/desktop-final-garden.png",
+    "evidence/phone-snow.png",
+    "evidence/phone-win.png",
+    "evidence/small-phone-de.png",
+    "evidence/short-landscape-de.png",
+    "evidence/tablet.png",
+    "evidence/daily-win.png",
+    "evidence/all-gardens-complete.png",
+    "evidence/cover-preview.png"
+  ],
+  "suggestedEditorialScores": {
+    "status": "Proposed only; parent review required; not player ratings",
+    "v1": {"playability": 9, "completeness": 9.5, "replayability": 9, "controls": 9.5, "base": 92},
+    "v2_2Separate": {"D1": 9, "D2": 9.5, "D3": 9, "D4": 9, "D5": 9.5, "D6": 8.5, "D7": 9, "D9": 9, "D10": 9, "base": 90.6}
+  },
+  "knownLimitations": [
+    "No physical mobile-device, Safari or Firefox test. Touch is Chrome emulation.",
+    "Chinese and English semantics reviewed; six other languages have coverage, placeholders, real dynamic flows and layout checks, but no native-speaker review.",
+    "No player ratings, retention data or human completion-time measurements.",
+    "Fixed puzzle solutions can be memorized. Daily mode cycles 84 verified variants and does not promise infinite new terrain.",
+    "Nine campaign maps contain recoverable no-route branches. Hints distinguish these from search limits and recommend undo.",
+    "Each garden stores up to 4000 moves. Storage-disabled sessions remain playable but cannot resume after reload.",
+    "Lobby integration, shared font coverage and official scoring are intentionally left to the parent chat. No deployment performed."
+  ]
+}

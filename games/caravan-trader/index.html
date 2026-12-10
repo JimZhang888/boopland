@@ -6,10 +6,12 @@
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="caravan.title">商队远行</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./atelier.css">
   <script src="../../i18n.js"></script>
   <script defer src="../../analytics.js"></script>
   <script defer src="./engine.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./art.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -33,13 +35,19 @@
     </nav>
     <main class="stage">
       <section id="market" class="pane market-pane">
-        <div class="pane-head"><div><h2 id="city-name"></h2><span id="season" class="muted"></span></div><button id="atlas" class="quiet" data-i18n="caravan.atlasShort" data-i18n-label="caravan.atlas">行情册</button></div>
+        <div class="city-postcard">
+          <div id="city-scene" class="city-scene" aria-hidden="true"></div>
+          <div class="city-copy"><span id="season" class="eyebrow"></span><h2 id="city-name"></h2><p id="city-story"></p><span id="city-specialty" class="specialty-note"></span></div>
+          <button id="atlas" class="quiet" data-i18n="caravan.atlasShort" data-i18n-label="caravan.atlas">行情册</button>
+        </div>
         <div id="goods" class="goods-grid"></div>
         <section class="trade-box">
+          <div id="trade-art" class="trade-art" aria-hidden="true"></div>
           <div class="trade-title"><h3 id="selected-good"></h3><span id="selected-held" class="muted"></span><span id="trade-city" class="short-city muted"></span></div>
           <div class="quantity-line"><span class="quantity-label" data-i18n="caravan.quantity">数量</span><button id="less" data-i18n-label="caravan.less">−</button><output id="quantity" aria-live="polite">5</output><button id="more" data-i18n-label="caravan.more">+</button><button id="max-buy" class="quiet" data-i18n="caravan.maxBuy">买满</button><button id="max-sell" class="quiet" data-i18n="caravan.maxSell">全卖</button></div>
           <div class="trade-actions"><button id="buy" class="primary"></button><button id="sell"></button></div>
           <p id="trade-hint" class="hint"></p>
+          <button id="plan-route" class="route-link" data-i18n="caravan.planRoute">装好货，去下一城 →</button>
         </section>
       </section>
       <section id="map" class="pane route-pane" hidden>
@@ -53,13 +61,16 @@
             <g class="dunes"><path d="M439 153q22-19 43 0m-5 13q20-14 37-1m-58 16q16-10 30 0"/></g>
             <path class="compass" d="M555 30v39m-19-19h38m-19-20-5 14 5-4 5 4Z"/>
           </svg>
+          <svg id="route-overlay" class="route-overlay" viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true"><path id="route-line"/><circle id="route-origin" r="4"/><circle id="route-end" r="4"/></svg>
           <div id="map-cities"></div>
           <span id="map-caption" class="map-caption"></span>
         </div>
         <div class="route-controls">
+          <div id="destination-scene" class="destination-scene" aria-hidden="true"></div>
           <div class="route-heading"><span class="eyebrow" data-i18n="caravan.destination">选择目的地</span><h2 id="destination"></h2><span id="route-visited" class="muted"></span></div>
           <div class="route-styles" id="route-styles"></div>
           <p id="route-info"></p>
+          <p id="route-cargo" class="route-cargo hint"></p>
           <button id="risk" class="quiet risk"></button>
           <button id="map-atlas" class="quiet" data-i18n="caravan.atlas">六城行情</button>
           <button id="travel" class="primary" data-i18n="caravan.travel">启程</button>
@@ -83,6 +94,7 @@
     </main>
     <footer class="status-bar"><p id="message" role="status" aria-live="polite"></p><button id="save"><span class="save-dot" aria-hidden="true"></span><span id="save-label" data-i18n="caravan.saved">已自动保存</span></button></footer>
   </div>
+  <div id="journey-feedback" class="journey-feedback" role="status" aria-live="polite" hidden></div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="modal-head"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" data-i18n-label="caravan.close">×</button></div><div id="dialog-body" class="modal-body"></div><div class="modal-footer"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="dialog-back" class="quiet" data-i18n="caravan.close">关闭</button></div></dialog>
 </body>
 </html>

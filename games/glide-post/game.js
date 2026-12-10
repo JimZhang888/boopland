@@ -31,6 +31,7 @@ function chapter(){return state.id[0]==='c'?Math.floor(Number(state.id.slice(2))
 function say(key,args={}){notice=key;noticeArgs=args;$('status').textContent=t(key,args);}
 function position(node,p){node.style.transform=`translate(${p%level.n*100}%, ${Math.floor(p/level.n)*100}%)`;}
 function buildBoard(){
+ document.body.dataset.chapter=chapter();
  $('board').style.setProperty('--n',level.n);
  for(const id of ['map','route'])$(id).setAttribute('viewBox',`0 0 ${level.n*80} ${level.n*80}`);
  $('map').innerHTML=A.map(level);
@@ -48,6 +49,7 @@ function render(){
   const i=Number(button.dataset.courier),p=state.positions[i];position(button,p);button.classList.toggle('selected',i===state.selected);button.classList.toggle('arrived',p===level.goals[i]);button.setAttribute('aria-pressed',String(i===state.selected));button.setAttribute('aria-label',t('courier',{name:A.marks[i],row:Math.floor(p/level.n)+1,col:p%level.n+1}));
  }
  for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':' ·');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
+ for(const box of $('map').querySelectorAll('[data-mailbox]')){const i=Number(box.dataset.mailbox);box.classList.toggle('delivered',state.positions[i]===level.goals[i]);}
  const b=E.prepare(level),p=state.positions[state.selected],x=p%level.n*80+40,y=Math.floor(p/level.n)*80+40;let paths='',landings='';
  for(let d=0;d<4;d++){
   const end=E.slide(b,state.positions,state.selected,d),disabled=end===p||E.solved(level,state.positions);document.querySelector(`[data-dir="${d}"]`).disabled=disabled;if(disabled)continue;
@@ -70,6 +72,8 @@ function move(dir){
   const r=revision;setTimeout(()=>{if(r===revision&&E.solved(level,state.positions))openDialog('win');},240);
  }
  render();save();
+ const courier=$('couriers').children[state.selected];
+ courier.classList.remove('gliding');void courier.offsetWidth;courier.classList.add('gliding');
 }
 function undo(){if($('dialog').open||!state.history.length)return;state.positions=state.history.pop();state.moves--;hintMove=null;revision++;say('ready');render();save();}
 function hint(){
@@ -109,6 +113,7 @@ function fillDialog(){
   $('dialog-title').textContent=t(all&&state.id[0]==='c'?'allDone':'win');
   html=`<div class="result-stamp" aria-label="${stars} / 3">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="result-copy">${stars===3?t('winPerfect'):title()}<br><strong>${state.moves}</strong> / ${level.par}<br>${t('winText',{moves:state.moves,par:level.par,hints:state.hints})}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('retry','retry')}${action('next',state.id[0]==='c'&&state.id!=='c:47'?'next':state.id[0]==='r'?'newPuzzle':'daily',true)}</div><p class="tiny">${records[state.id]?t('best',{n:records[state.id].best}):''}</p><button id="view-board">${t('viewBoard')}</button>`;
  }
+ if(dialogKind==='win')html=`<div class="delivered-portrait" aria-hidden="true">${state.positions.map((_,i)=>A.courier(i)).join('')}</div>`+html;
  $('dialog-body').innerHTML=html;I.apply($('dialog'));
 }
 $('dialog-body').addEventListener('click',event=>{

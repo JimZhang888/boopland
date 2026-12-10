@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "files": {
+    "index.html": "8b95cdb92c8fb35428371be52feb0f82553c6e70a5b491fc3aa9f4c7de68da35",
+    "style.css": "4dc849e5083fb42303d86774b9cf40c21a5b9600359f3fb4bf47aff321223839",
+    "engine.js": "2f96cefc82016911dd74aea6ed2142e4d38ec20dfaa50b1c49bfcce374958877",
+    "model.js": "b4201af42abdaf757fc460e0a85fbe7e973f626a02789d790596b47eb44c7e4a",
+    "game.js": "8752180a6e8c0e52b108046cb20b9be106b26a75948c34dc08e7fb412079533d",
+    "locales.js": "c6227dbdfc15685b18388fdd2d6e7c6aaeab7ef68021997afb92988d84844a7a",
+    "levels.js": "ce9cdb67691555293eccd8bc5ef38402759684fe14ab964de8345e5052790a80",
+    "art.js": "896e79f266e1fda563c7adafb6cac89bf18e376c0b0287fda7a41dcaa3b62a97",
+    "paper.svg": "8c21304a0d36835e8ccfec8e6b0983cca423815c2c74d6d558403cce86f37986",
+    "cover.svg": "e5025bc4b7c71485730fd88d9c577fbc595c2ebf00c3d1bf5496b907c680cd3e"
+  }
+}

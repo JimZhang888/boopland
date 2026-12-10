@@ -1,0 +1,23 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {env,sleep,pathToFileURL}=require('D:/boopland/.qa/desk-curling-browser.cjs');
+const out=path.join(__dirname,'qa');fs.mkdirSync(out,{recursive:true});
+const report={checks:[],layouts:[],errors:[]};
+env(async({root,page})=>{
+ const c=await page();const url=pathToFileURL(path.join(__dirname,'index.html')).href+'?lang=zh-CN';
+ async function click(selector){const p=await c.val(sel=>{const e=document.querySelector(sel);if(!e)throw Error('Missing '+sel);const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,disabled:e.disabled};},selector);assert.equal(!!p.disabled,false,selector+' disabled');await c.call('Input.dispatchMouseEvent',{type:'mousePressed',x:p.x,y:p.y,button:'left',clickCount:1});await c.call('Input.dispatchMouseEvent',{type:'mouseReleased',x:p.x,y:p.y,button:'left',clickCount:1});await sleep(70);}
+ async function shot(name){const p=await c.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,name+'.png'),Buffer.from(p.data,'base64'));}
+ await c.size(1280,800,false);await c.nav(url);await c.val(()=>localStorage.removeItem(TidalGame.storageKey));await c.nav(url);await click('#begin');await shot('desktop-initial');assert.equal(await c.val(()=>TidalGame.getState().phase),'prep');
+ await click('[data-tool="lantern"]');await click('[data-cell="11"]');assert.equal(await c.val(()=>TidalGame.getState().board[11]?.type),'lantern');await click('#undo');assert.equal(await c.val(()=>TidalGame.getState().board[11]),null);
+ await click('[data-cell="5"]');await click('#move-building');await click('[data-cell="0"]');assert.equal(await c.val(()=>TidalGame.getState().board[0]?.type),'garden');
+ await click('[data-tool="lantern"]');await click('[data-cell="11"]');await click('#buy-fish');await click('[data-price="0"]');
+ const before=await c.val(()=>TidalGame.getState());await c.nav(url);assert.deepEqual(await c.val(()=>TidalGame.getState()),before);report.checks.push('Real mouse build, undo, free move, shopping, pricing and reload persistence');
+ await click('#open');await sleep(800);await click('#pause');const progress=await c.val(()=>TidalGame.getProgress().progress);await sleep(300);assert.equal(await c.val(()=>TidalGame.getProgress().progress),progress);await shot('desktop-service');await click('#pause');await click('#speed');await click('#finish');assert.equal(await c.val(()=>TidalGame.getState().history.length),1);await shot('desktop-report');await click('#next-day');report.checks.push('Animated service, pause, speed, settlement and next morning');
+ const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
+ for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
+  await c.val(l=>BooplandI18n.setLanguage(l),lang);
+  for(const [w,h]of sizes){await c.size(w,h,w<=844);const r=await c.val(()=>{const vw=innerWidth,vh=innerHeight,visible=[...document.querySelectorAll('button,a')].filter(e=>e.checkVisibility()&&!e.closest('dialog'));return {w:vw,h:vh,sw:document.documentElement.scrollWidth,sh:document.documentElement.scrollHeight,outside:visible.filter(e=>{const r=e.getBoundingClientRect();return r.left<-.5||r.top<-.5||r.right>vw+.5||r.bottom>vh+.5;}).map(e=>({id:e.id,text:e.textContent.trim(),r:{x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y,w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height}})),overlap:(()=>{const a=document.querySelector('.scene-wrap').getBoundingClientRect(),b=document.querySelector('.control-panel').getBoundingClientRect();return a.right>b.left+1&&a.bottom>b.top+1;})(),untranslated:document.body.innerText.match(/tidal\.\w+/g),language:document.documentElement.lang};});report.layouts.push({lang,...r});}
+ }
+ await c.val(()=>BooplandI18n.setLanguage('zh-CN'));await c.size(390,844,true);await shot('mobile');await c.size(320,568,true);await shot('small-phone');await c.val(()=>BooplandI18n.setLanguage('de'));await c.size(568,320,true);await shot('short-landscape-de');
+ report.errors=c.errors();report.layoutFailures=report.layouts.filter(r=>r.sw>r.w||r.sh>r.h||r.outside.length||r.overlap||r.untranslated);fs.writeFileSync(path.join(out,'browser-results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({checks:report.checks,layouts:report.layouts.length,failures:report.layoutFailures,errors:report.errors},null,2));
+ assert.deepEqual(report.errors,[]);assert.equal(report.layoutFailures.length,0,'Layout failures');
+}).catch(e=>{console.error(e);process.exitCode=1;});

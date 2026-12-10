@@ -7,14 +7,17 @@
     if (!Array.isArray(rows) || rows.length < 3) throw new Error('A board needs at least three rows.');
     const width = Math.max(...rows.map(row => row.length));
     const height = rows.length;
-    const floors = new Set(), goals = new Set(), boxes = [];
+    const floors = new Set(), goals = new Set(), boxes = [], tunnels = new Set(), bells = new Set(), gates = new Set();
     let player = -1;
     rows.forEach((row, y) => {
       for (let x = 0; x < width; x++) {
         const tile = row[x] || '#', position = y * width + x;
-        if (!'# .$@*+'.includes(tile)) throw new Error('Unknown tile: ' + tile);
+        if (!'# .$@*+o!='.includes(tile)) throw new Error('Unknown tile: ' + tile);
         if (tile === '#') continue;
         floors.add(position);
+        if (tile === 'o') tunnels.add(position);
+        if (tile === '!') bells.add(position);
+        if (tile === '=') gates.add(position);
         if ('.*+'.includes(tile)) goals.add(position);
         if (tile === '$' || tile === '*') boxes.push(position);
         if (tile === '@' || tile === '+') {
@@ -24,14 +27,14 @@
       }
     });
     if (player < 0 || !boxes.length || goals.size !== boxes.length) throw new Error('Cat, boxes and matching goals are required.');
-    const level = { width, height, floors, goals, boxes, player };
+    const level = { width, height, floors, goals, boxes, player, tunnels, bells, gates };
     // Reverse-pull reachability identifies tiles from which no goal can be reached.
     const safe = new Set(goals), queue = [...goals];
     for (let i = 0; i < queue.length; i++) {
       for (const direction of Object.keys(DIRECTIONS)) {
         const previous = neighbor(level, queue[i], direction);
         const support = neighbor(level, previous, direction);
-        if (floors.has(previous) && floors.has(support) && !safe.has(previous)) {
+        if (floors.has(previous) && !tunnels.has(previous) && floors.has(support) && !safe.has(previous)) {
           safe.add(previous); queue.push(previous);
         }
       }
@@ -48,22 +51,31 @@
   }
 
   function create(level) {
-    return { level, player: level.player, boxes: [...level.boxes], moves: 0, pushes: 0, history: [], won: false };
+    return { level, player: level.player, boxes: [...level.boxes], moves: 0, pushes: 0, history: [], won: false, gateOpen: false };
+  }
+
+  function passable(state, position, crate = false) {
+    const level = state.level;
+    return level.floors.has(position) && (!level.gates.has(position) || state.gateOpen) && (!crate || !level.tunnels.has(position));
   }
 
   function move(state, direction) {
     if (state.won || !DIRECTIONS[direction]) return { moved: false };
     const target = neighbor(state.level, state.player, direction);
-    if (!state.level.floors.has(target)) return { moved: false };
+    if (!passable(state, target)) return { moved: false };
     const box = state.boxes.indexOf(target);
     const destination = neighbor(state.level, target, direction);
-    if (box >= 0 && (!state.level.floors.has(destination) || state.boxes.includes(destination))) return { moved: false };
-    state.history.push({ player: state.player, box, from: target, direction, pushes: state.pushes });
+    if (box >= 0 && (!passable(state, destination, true) || state.boxes.includes(destination))) return { moved: false };
+    const wasOpen = state.gateOpen;
+    state.history.push({ player: state.player, box, from: target, direction, pushes: state.pushes, gateOpen: wasOpen });
     state.player = target;
     state.moves++;
-    if (box >= 0) { state.boxes[box] = destination; state.pushes++; }
+    if (box >= 0) {
+      state.boxes[box] = destination; state.pushes++;
+      if (state.level.bells.has(destination)) state.gateOpen = true;
+    }
     state.won = state.boxes.every(position => state.level.goals.has(position));
-    return { moved: true, pushed: box >= 0, box, won: state.won };
+    return { moved: true, pushed: box >= 0, box, won: state.won, opened: !wasOpen && state.gateOpen, placed: box >= 0 && state.level.goals.has(destination) };
   }
 
   function undo(state) {
@@ -73,6 +85,7 @@
     if (previous.box >= 0) state.boxes[previous.box] = previous.from;
     state.moves--;
     state.pushes = previous.pushes;
+    state.gateOpen = previous.gateOpen;
     state.won = false;
     return true;
   }
@@ -104,7 +117,7 @@
     return state;
   }
 
-  const api = Object.freeze({ DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay,
+  const api = Object.freeze({ DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable,
     serialize: state => state.history.map(step => LETTERS[step.direction]).join(''),
     placed: state => state.boxes.filter(position => state.level.goals.has(position)).length
   });

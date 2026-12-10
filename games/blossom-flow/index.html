@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="blossom">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#f4f3e9"><title>Blossom Flow</title>
+ <link rel="icon" type="image/svg+xml" href="./cover.svg"><link rel="stylesheet" href="./style.css">
+ <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main class="shell">
+ <header class="topbar">
+  <a id="back" class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">✳</span><h1 data-i18n="blossom.title">Blossom Flow</h1></div>
+  <nav><button id="library" data-i18n-label="blossom.library" data-i18n-title="blossom.library">▦</button><button id="help" data-i18n-label="blossom.help" data-i18n-title="blossom.help">?</button></nav>
+ </header>
+ <section class="workspace">
+  <section class="plan">
+   <div class="plan-caption"><span id="page-caption"></span><span id="dimensions"></span></div>
+   <div class="board-stage" id="board-stage"><div id="board" role="application" tabindex="0" data-i18n-label="blossom.board"><svg id="drawing" aria-hidden="true"></svg></div></div>
+   <div class="board-foot"><span id="pairs-status"></span><div class="fill-track" aria-hidden="true"><i id="fill-bar"></i></div><span id="fill-status"></span></div>
+  </section>
+  <aside class="desk">
+   <div class="specimen" aria-hidden="true"><span class="specimen-no">HERBARIUM / 01</span><svg id="botanical" viewBox="0 0 240 240"></svg><span class="specimen-line"></span></div>
+   <div class="chapter"><span id="book-caption" class="eyebrow"></span><h2 id="book-title"></h2></div>
+   <p class="rule" data-i18n="blossom.goal">Connect matching flowers. Fill every square.</p>
+   <div id="palette" class="palette" role="group" data-i18n-label="blossom.flowers"></div>
+   <div class="tools"><button id="undo"><b aria-hidden="true">↶</b><span data-i18n="blossom.undo">Undo</span></button><button id="hint"><b aria-hidden="true">✧</b><span data-i18n="blossom.hint">Hint</span></button><button id="restart"><b aria-hidden="true">⟳</b><span data-i18n="blossom.restart">Restart</span></button></div>
+   <p id="status" class="status" role="status" aria-live="polite"></p>
+   <div id="hint-actions" hidden><button id="apply-hint" class="primary"></button><button id="dismiss-hint" data-i18n="blossom.cancel">Cancel</button></div>
+   <div class="bookmark-tools"><button id="bookmark" data-i18n="blossom.bookmark">Keep a draft</button><button id="restore" data-i18n="blossom.restore">Restore draft</button></div>
+   <span id="save-note" role="status"></span>
+  </aside>
+ </section>
+ <footer><span data-i18n="blossom.footer">A small stream. A little room to bloom.</span><span id="collection"></span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><a href="../../games.html" data-i18n-label="common.back">←</a><h2 id="dialog-title"></h2><button id="close" data-i18n-label="blossom.close">×</button></div><div id="dialog-body"></div></dialog>
+<script src="../../i18n.js"></script><script src="./locales.js"></script><script src="./engine.js"></script><script src="./levels.js"></script><script src="./art.js"></script><script src="./game.js"></script>
+</body></html>

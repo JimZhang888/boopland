@@ -85,12 +85,6 @@
       const normal={x:-dy/length,y:dx/length};
       let color=type==='rope'?'#7f9697':type==='road'?'#9e8562':'#b29369';
       if(options.stress!==undefined) color=options.stress>.83?'#b56b55':options.stress>.56?'#b6a161':'#82956d';
-      if(options.ghost) {
-        ctx.globalAlpha=options.active?.55:.16;
-        line([[a.x,a.y],[b.x,b.y]],options.active?color:'#7b896a',options.active?2:1.5,[5,6]);
-        circle(a.x,a.y,3,'#fffdf4',color,1);circle(b.x,b.y,3,'#fffdf4',color,1);
-        ctx.globalAlpha=1;return;
-      }
       if(options.broken) {
         const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
         ctx.globalAlpha=.65;
@@ -135,7 +129,7 @@
       const bounds=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
       const width=Math.max(1,bounds.width),height=Math.max(1,bounds.height);
       if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
-      const {level,design,simulation,selected,cursor,hint,tool}=model;
+      const {level,design,simulation,selected,cursor,grid,tool}=model;
       const narrow=width<600;
       const frame=narrow?{left:level.left-145,top:60,width:level.right-level.left+290,height:480}:{left:0,top:0,width:E.WIDTH,height:E.HEIGHT};
       const scale=Math.min(width/frame.width,height/frame.height);
@@ -143,14 +137,10 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(view.x,view.y);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
       terrain(level,model.time,model.reduced);
       if(!simulation) {
-        for(let x=level.left;x<=level.right;x+=40)for(let y=80;y<=440;y+=40){if((x===level.left||x===level.right)&&y>320)continue;circle(x,y,1.25,'#a9b29a88',null);}
-        if(hint)for(const e of E.example(level)) {
-          if(design.some(d=>(E.distance(d.a,e.a)<1&&E.distance(d.b,e.b)<1)||(E.distance(d.b,e.a)<1&&E.distance(d.a,e.b)<1)))continue;
-          member(e.a,e.b,e.type,{ghost:true,active:e.type===tool});
-        }
+        if(grid)for(let x=level.left;x<=level.right;x+=40)for(let y=80;y<=440;y+=40){if((x===level.left||x===level.right)&&y>320)continue;circle(x,y,1.25,'#a9b29a88',null);}
         design.forEach((e,i)=>member(e.a,e.b,e.type,{hover:i===model.hoverEdge&&tool==='erase'}));
         const unique=new Map();design.forEach(e=>[e.a,e.b].forEach(p=>unique.set(`${p.x},${p.y}`,p)));
-        unique.forEach(p=>circle(p.x,p.y,4,'#fffaf0','#737d62',1.3));
+        unique.forEach(p=>circle(p.x,p.y,tool==='move'?7:4,'#fffaf0',tool==='move'?'#6d8d98':'#737d62',1.3));
       } else {
         simulation.edges.forEach(e=>member(simulation.nodes[e.a],simulation.nodes[e.b],e.type,{stress:e.stress,broken:e.broken,rest:e.length}));
         simulation.nodes.forEach(p=>circle(p.x,p.y,3.4,'#fffaf0','#7c876f',1));
@@ -166,13 +156,14 @@
       if(simulation)car(simulation.car.x,simulation.car.y,simulation.car.angle,level.mass>=5,simulation.time);
       else car(level.left-90,E.DECK-13,0,level.mass>=5,0);
       if(!simulation&&cursor) {
-        if(selected&&tool!=='erase'&&E.distance(selected,cursor)>1) {
+        if(selected&&tool!=='erase'&&tool!=='move'&&E.distance(selected,cursor)>1) {
           const e={a:selected,b:cursor,type:tool};const error=E.validate(level,design,e);
           line([[selected.x,selected.y],[cursor.x,cursor.y]],error?'#b77660':'#71835c',2.5,[5,4]);
           const mx=(selected.x+cursor.x)/2,my=(selected.y+cursor.y)/2-18;
           ctx.fillStyle='#fffdf5ed';ctx.fillRect(mx-65,my-12,130,24);
           text(translate('previewCost',{length:(E.distance(selected,cursor)/40).toFixed(1),cost:E.cost(e)}),mx,my,12,error?'#a76450':GREEN);
         }
+        if(tool==='move'&&selected)line([[selected.x,selected.y],[cursor.x,cursor.y]],model.moveError?'#b77660':'#6d8d98',1.5,[3,4]);
         circle(cursor.x,cursor.y,tool==='erase'?12:8,tool==='erase'?'#d4a68c33':'#adc49333',tool==='erase'?'#b37c63':'#809768',1.2);
         line([[cursor.x-4,cursor.y],[cursor.x+4,cursor.y]],tool==='erase'?'#b37c63':GREEN,1);
         if(tool!=='erase')line([[cursor.x,cursor.y-4],[cursor.x,cursor.y+4]],GREEN,1);

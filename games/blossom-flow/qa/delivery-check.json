@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "checks": [
+    "relative local assets exist",
+    "shared language/analytics included once",
+    "7 catalogue translations and no compositeScore",
+    "8 full dictionaries and matching placeholders",
+    "all evidence paths exist"
+  ],
+  "runtimeSHA256": {
+    "index.html": "da8dc7927d116b796ed5e277db0abf9a2f5e4896050f7e71a33aa7b4fb07f03f",
+    "style.css": "1a1182b8b3993f174e1190ade7715c7637de57eb665f91d72d81e05587f09af9",
+    "engine.js": "6714e63882f84e9ad6de29781f24b4e83448e64b21961f735e875a3a6402e4ce",
+    "levels.js": "830dc08ded1c3e8ea21d6cff826f3e710eb02496ca5268076e18e26b4917386a",
+    "locales.js": "24c652a0b76b08809efa12405b43ceb8e680da116a564908f7f01558b37ecbdd",
+    "art.js": "86de358099ba759dcd9c938d863fe1db6cd761157f9c546a733723f21cc25a61",
+    "game.js": "1ba9ef30ee882c2a3744aa2adbc6a7e145b6bebc1166460325ddb6c0e70e299f",
+    "paper.svg": "f2e3d3369878c392abc06ad90cd31ef40038e6086b202d08a2d812c94f64ae47",
+    "cover.svg": "cda8d750de42cccabee73a463ac36d421b42f6eebe8d652ac17cc89496cbedf5"
+  }
+}

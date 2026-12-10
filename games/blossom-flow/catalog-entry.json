@@ -1,0 +1,17 @@
+{
+  "title": "花溪连线",
+  "description": "牵起同形花朵，让小溪铺满每一格。在六册植物图鉴中解开72张花园图纸。",
+  "category": "解谜",
+  "path": "./games/blossom-flow/index.html",
+  "cover": "./games/blossom-flow/cover.svg",
+  "color": "#e3e9d9",
+  "locales": {
+    "en": {"title":"Blossom Flow","description":"Join matching flowers and fill every square with streams. Explore 72 garden plans in six botanical notebooks."},
+    "ja": {"title":"花の小川","description":"同じ花をつなぎ、小川ですべてのマスを満たそう。6冊の植物図案帳に72の庭が待っています。"},
+    "ko": {"title":"꽃내음 연결","description":"같은 꽃을 잇고 시냇물로 모든 칸을 채워요. 여섯 권의 식물 도감에서 72개의 정원 도안을 풀어 보세요."},
+    "fr": {"title":"Ruisseaux en fleurs","description":"Reliez les fleurs identiques et remplissez chaque case de ruisseaux. Découvrez 72 jardins dans six carnets botaniques."},
+    "de": {"title":"Blütenbäche","description":"Verbinde gleiche Blüten und fülle jedes Feld mit Bächen. Entdecke 72 Gartenpläne in sechs botanischen Heften."},
+    "es": {"title":"Arroyos en flor","description":"Une flores iguales y llena cada casilla de arroyos. Explora 72 jardines en seis cuadernos botánicos."},
+    "pt-BR": {"title":"Riachos em Flor","description":"Ligue flores iguais e preencha cada casa com riachos. Explore 72 jardins em seis cadernos botânicos."}
+  }
+}

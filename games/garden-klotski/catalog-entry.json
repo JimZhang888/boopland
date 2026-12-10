@@ -1,0 +1,17 @@
+{
+  "title": "花庭华容",
+  "description": "挪开花箱，送小熊猫穿过拱门。六册七十二庭，慢慢找到最短的小路。",
+  "path": "./games/garden-klotski/index.html",
+  "category": "解谜",
+  "color": "#dce3cc",
+  "cover": "./games/garden-klotski/cover.svg",
+  "locales": {
+    "en": { "title": "Garden Klotski", "description": "Slide the planters and guide a red panda through the arch. Discover the shortest paths through 72 hand-drawn gardens." },
+    "ja": { "title": "花庭の箱庭", "description": "花箱を動かしてレッサーパンダをアーチへ。6冊72の庭で、いちばん短い小道を見つけよう。" },
+    "ko": { "title": "꽃뜰 클로츠키", "description": "화분을 옮겨 레서판다를 아치로 보내세요. 여섯 권, 72개의 손그림 정원에서 가장 짧은 길을 찾아보세요." },
+    "fr": { "title": "Klotski du jardin", "description": "Déplacez les bacs et guidez un panda roux sous l’arche. Découvrez les chemins les plus courts dans 72 jardins dessinés à la main." },
+    "de": { "title": "Garten-Klotski", "description": "Verschiebe die Pflanzkästen und führe einen Roten Panda durch den Torbogen. Finde die kürzesten Wege durch 72 gezeichnete Gärten." },
+    "es": { "title": "Klotski del jardín", "description": "Mueve las jardineras y guía a un panda rojo por el arco. Encuentra los caminos más cortos en 72 jardines dibujados a mano." },
+    "pt-BR": { "title": "Klotski do jardim", "description": "Mova as jardineiras e guie um panda-vermelho pelo arco. Descubra os caminhos mais curtos em 72 jardins desenhados à mão." }
+  }
+}

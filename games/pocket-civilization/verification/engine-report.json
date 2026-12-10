@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "date": "2026-12-01",
+  "date": "2026-12-10",
   "runtime": "Node.js v24.15.0",
   "command": "node --test games/pocket-civilization/engine.test.cjs",
   "workingDirectory": "D:/boopland/boopland",
-  "passed": 37,
+  "passed": 42,
   "failed": 0,
   "skipped": 0,
   "seededMapChecks": 600,
@@ -12,7 +12,26 @@
   "randomizedCompleteGames": 24,
   "completeAIMatches": 30,
   "languages": 8,
-  "translationKeysPerLanguage": 199,
-  "verifiedVictoryRoutes": ["science-player", "science-AI", "expansion-player", "expansion-AI", "conquest", "shared-expansion"],
-  "verifiedBoundaries": ["turn-80", "restart", "immutable-undo-snapshot", "save-resume", "damaged-save", "production-blocked", "capture-beyond-settlement-limit"]
+  "translationKeysPerLanguage": 226,
+  "verifiedVictoryRoutes": [
+    "science-player",
+    "science-AI",
+    "expansion-player",
+    "expansion-AI",
+    "conquest",
+    "shared-expansion"
+  ],
+  "verifiedBoundaries": [
+    "turn-80",
+    "restart",
+    "immutable-undo-snapshot",
+    "save-resume",
+    "damaged-save",
+    "production-blocked",
+    "capture-beyond-settlement-limit",
+    "policy-once-per-turn",
+    "legacy-policy-defaults",
+    "policy-economy-tradeoffs",
+    "forecast-recurring-projects"
+  ]
 }

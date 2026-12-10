@@ -1,0 +1,17 @@
+{
+  "title": "雪庭寻光",
+  "description": "带小企鹅滑过雪庭，收齐光籽再归巢。六册七十二庭，把每一次转弯走成温暖的回家路。",
+  "path": "./games/snowlight-slide/index.html",
+  "category": "解谜",
+  "color": "#d6e3e1",
+  "cover": "./games/snowlight-slide/assets/cover.svg",
+  "locales": {
+    "en": {"title": "Snowlight Slide", "description": "Guide a little penguin across 72 snowy gardens. Gather every light seed, plan your stops, and find the way home."},
+    "ja": {"title": "雪庭のひかり", "description": "小さなペンギンと七十二の雪庭へ。光の種を集め、止まる場所を考えて、灯りの待つ家へ帰ろう。"},
+    "ko": {"title": "눈뜰의 빛", "description": "작은 펭귄과 72개의 눈뜰을 미끄러져요. 빛 씨앗을 모으고 멈출 곳을 계획해 따뜻한 집으로 돌아가세요."},
+    "fr": {"title": "Lueurs sur la neige", "description": "Guidez un petit manchot dans 72 jardins enneigés. Récoltez les graines lumineuses et préparez votre retour au chalet."},
+    "de": {"title": "Licht im Schneegarten", "description": "Begleite einen kleinen Pinguin durch 72 Schneegärten. Sammle Lichtsamen, plane deine Halte und finde den Weg nach Hause."},
+    "es": {"title": "Luces en la nieve", "description": "Guía a un pequeño pingüino por 72 jardines nevados. Recoge semillas de luz, planea tus paradas y vuelve a casa."},
+    "pt-BR": {"title": "Luzes no jardim de neve", "description": "Guie um pequeno pinguim por 72 jardins de neve. Colha sementes de luz, planeje as paradas e encontre o caminho de casa."}
+  }
+}

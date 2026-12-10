@@ -69,36 +69,63 @@
     const perfect = neighbors >= 3 && matched.length === neighbors;
     return { valid, reason: !neighbors ? 'adjacent' : riverBlocked ? 'riverBlocked' : '', matched, mismatched, neighbors, perfect, points: 10 + matched.length * 10 + (perfect ? 30 : 0) };
   }
-  function regions(state) {
-    const largest = { f: 0, v: 0, w: 0 };
+  function regionIndex(state) {
+    const largest = { f: 0, v: 0, w: 0 }, groups = { f: new Map(), v: new Map(), w: new Map() };
     for (const type of Object.keys(largest)) {
       const visited = new Set();
       for (const cell of Object.values(state.board)) {
         const start = key(cell.q, cell.r);
         if (visited.has(start) || !cell.edges.includes(type)) continue;
-        const stack = [cell]; visited.add(start); let size = 0;
+        const stack = [cell], group = { size: 0 }; visited.add(start); let size = 0;
         while (stack.length) {
-          const next = stack.pop(); size++;
+          const next = stack.pop(); size++; groups[type].set(key(next.q, next.r), group);
           DIRS.forEach(([dq, dr], i) => {
             const id = key(next.q + dq, next.r + dr), neighbor = state.board[id];
             if (next.edges[i] === type && neighbor?.edges[(i + 3) % 6] === type && !visited.has(id)) { visited.add(id); stack.push(neighbor); }
           });
         }
-        largest[type] = Math.max(largest[type], size);
+        group.size = size; largest[type] = Math.max(largest[type], size);
       }
     }
-    return largest;
+    return { largest, groups };
   }
-  function preview(state, q, r, rotation = 0) {
+  function regions(state) { return regionIndex(state).largest; }
+  function preview(state, q, r, rotation = 0, index = regionIndex(state)) {
     const result = evaluate(state, q, r, rotation);
     if (!result.valid) return { ...result, finished: [], gained: 0, bonusTiles: 0 };
-    const board = { ...state.board, [key(q, r)]: { ...current(state, rotation), q, r } };
-    const sizes = regions({ ...state, board }), finished = [];
+    const next = current(state, rotation), sizes = { ...index.largest }, finished = [];
+    for (const type of Object.keys(sizes)) {
+      if (!next.edges.includes(type)) continue;
+      const joined = new Set();
+      DIRS.forEach(([dq, dr], i) => {
+        const neighbor = state.board[key(q + dq, r + dr)];
+        if (next.edges[i] === type && neighbor?.edges[(i + 3) % 6] === type) joined.add(index.groups[type].get(key(q + dq, r + dr)));
+      });
+      sizes[type] = Math.max(sizes[type], 1 + [...joined].reduce((sum, group) => sum + group.size, 0));
+    }
     for (const type of Object.keys(state.goals)) {
       for (let goal = state.goals[type]; sizes[type] >= goal; goal += 3) finished.push(type);
     }
-    return { ...result, finished, gained: result.points + finished.length * 100,
+    return { ...result, sizes, finished, gained: result.points + finished.length * 100,
       bonusTiles: state.mode === 'classic' ? finished.length * 5 + Number(result.perfect) : 0 };
+  }
+  function suggest(state) {
+    if (state.ended) return null;
+    const index = regionIndex(state), seen = new Set(), rotations = [];
+    for (let rotation = 0; rotation < 6; rotation++) {
+      const pattern = current(state, rotation).edges.join('');
+      if (!seen.has(pattern)) { seen.add(pattern); rotations.push(rotation); }
+    }
+    let best = null, bestValue = -Infinity;
+    for (const cell of frontier(state)) for (const rotation of rotations) {
+      const result = preview(state, cell.q, cell.r, rotation, index);
+      if (!result.valid) continue;
+      const growth = Object.keys(result.sizes).reduce((sum, type) => sum + (result.sizes[type] - index.largest[type]) / state.goals[type], 0);
+      const distance = Math.abs(cell.q) + Math.abs(cell.r) + Math.abs(cell.q + cell.r);
+      const value = result.gained * 100 + growth * 20 - result.mismatched.length * 5 - distance;
+      if (value > bestValue) { bestValue = value; best = { ...cell, rotation, ...result }; }
+    }
+    return best;
   }
   function apply(state, action) {
     if (!action || state.ended || state.actions.length >= 2000) return { ok: false };
@@ -137,7 +164,7 @@
     return state;
   }
   function undo(state) { const data = serialize(state); if (!data.actions.length) return state; data.actions.pop(); return restore(data); }
-  const api = { DIRS, TEMPLATES, key, tile, create, current, frontier, evaluate, preview, regions, apply, serialize, restore, undo };
+  const api = { DIRS, TEMPLATES, key, tile, create, current, frontier, evaluate, preview, regions, regionIndex, suggest, apply, serialize, restore, undo };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.HexMeadow = api;
 })(typeof window !== 'undefined' ? window : globalThis);

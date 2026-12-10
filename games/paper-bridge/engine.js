@@ -5,7 +5,7 @@
   else root.PaperBridge = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  const WIDTH = 960, HEIGHT = 560, GRID = 40, DECK = 320, DT = 1 / 120;
+  const WIDTH = 960, HEIGHT = 560, GRID = 40, DECK = 320, DT = 1 / 120, MAX_MEMBERS = 180;
   const MATERIALS = Object.freeze({
     road: { cost: 60, max: 90, stiffness: 22000, strength: 6000, weight: 0.8 },
     wood: { cost: 36, max: 130, stiffness: 35000, strength: 7200, weight: 0.45 },
@@ -22,6 +22,7 @@
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const same = (a, b) => a.x === b.x && a.y === b.y;
   const snap = p => ({ x: Math.round(p.x / GRID) * GRID, y: Math.round(p.y / GRID) * GRID });
+  const freeLevel = level => ({ ...level, sandbox: true, budget: Infinity, limits: { road: Infinity, wood: Infinity, rope: Infinity } });
   const anchors = level => [{ x: level.left, y: DECK }, { x: level.right, y: DECK }, ...level.anchors.map(([x, y]) => ({ x, y }))];
   const cost = edge => Math.ceil(distance(edge.a, edge.b) / GRID * MATERIALS[edge.type].cost);
   function usage(edges) {
@@ -31,13 +32,14 @@
     return { spent, counts };
   }
   function validate(level, edges, edge) {
+    if (!edge || !edge.a || !edge.b) return 'invalid';
     const material = Object.hasOwn(MATERIALS, edge.type) ? MATERIALS[edge.type] : null;
     if (!material || ![edge.a.x, edge.a.y, edge.b.x, edge.b.y].every(Number.isFinite)) return 'invalid';
     const length = distance(edge.a, edge.b);
-    if (length < GRID - 1) return 'short';
+    if (length < 16) return 'short';
     if (length > material.max + 0.01) return 'long';
     for (const p of [edge.a, edge.b]) {
-      if (p.x < level.left || p.x > level.right || p.y < 80 || p.y > 440 || p.x % GRID || p.y % GRID) return 'bounds';
+      if (p.x < level.left || p.x > level.right || p.y < 80 || p.y > 440) return 'bounds';
       if ((p.x === level.left || p.x === level.right) && p.y > DECK && !anchors(level).some(a => same(a, p))) return 'bounds';
     }
     if (edge.type === 'road' && Math.abs(edge.a.y - edge.b.y) > Math.abs(edge.a.x - edge.b.x) * 0.55) return 'slope';
@@ -51,10 +53,24 @@
       const lo = Math.min(project(e.a), project(e.b)), hi = Math.max(project(e.a), project(e.b));
       return Math.min(1, hi) - Math.max(0, lo) > 0.01;
     })) return 'overlap';
+    if (edges.length >= MAX_MEMBERS) return 'capacity';
     const used = usage(edges);
     if (used.counts[edge.type] >= level.limits[edge.type]) return 'stock';
     if (used.spent + cost(edge) > level.budget) return 'budget';
     return null;
+  }
+  // Move a whole joint atomically: all incident members remain connected.
+  function moveNode(level, edges, from, to) {
+    if (anchors(level).some(a => same(a, from))) return { error: 'fixed' };
+    if (!edges.some(e => same(e.a, from) || same(e.b, from))) return { error: 'invalid' };
+    const moved = edges.map(e => ({ type: e.type, a: { ...(same(e.a, from) ? to : e.a) }, b: { ...(same(e.b, from) ? to : e.b) } }));
+    const accepted = [];
+    for (const e of moved) {
+      const error = validate(level, accepted, e);
+      if (error) return { error };
+      accepted.push(e);
+    }
+    return { design: moved, error: null };
   }
   function example(level) {
     const edges = [], add = (type, x1, y1, x2, y2) => edges.push({ type, a: { x: x1, y: y1 }, b: { x: x2, y: y2 } });
@@ -200,11 +216,11 @@
     return sim;
   }
   function stars(level, edges, sim) {
-    if (sim.status !== 'won') return 0;
+    if (level.sandbox || sim.status !== 'won') return 0;
     return 1 + (sim.broken === 0 ? 1 : 0) + (usage(edges).spent <= level.budget * 0.85 ? 1 : 0);
   }
   function sanitizeDesign(level, value) {
-    if (!Array.isArray(value) || value.length > 90) return [];
+    if (!Array.isArray(value) || value.length > MAX_MEMBERS) return [];
     const result = [];
     for (const e of value) {
       if (!e || !e.a || !e.b || validate(level, result, e)) return [];
@@ -212,5 +228,5 @@
     }
     return result;
   }
-  return { WIDTH, HEIGHT, GRID, DECK, DT, MATERIALS, LEVELS, snap, anchors, cost, usage, validate, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
+  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, LEVELS, snap, freeLevel, anchors, cost, usage, validate, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
 });

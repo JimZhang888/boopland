@@ -1,0 +1,299 @@
+{
+  "checks": [
+    "Off-grid drawing, shared-joint dragging and undo",
+    "Independent mode saves, reload, erase/refund, clear and undo",
+    "Optional grid persistence, custom bridge wins, pause/speed, preserved design, keyboard fine movement",
+    "Mobile touch drag",
+    "Old challenge saves migrate safely, return link language, file:// direct opening"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    }
+  ],
+  "errors": []
+}

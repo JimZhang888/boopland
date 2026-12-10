@@ -1,0 +1,126 @@
+{
+  "samples": [
+    {
+      "slug": "garden-klotski",
+      "id": 1,
+      "steps": 2,
+      "input": "CDP mouse, using authored solution for actions",
+      "win": true,
+      "undoWin": true
+    },
+    {
+      "slug": "garden-klotski",
+      "id": 36,
+      "steps": 27,
+      "input": "CDP mouse, using authored solution for actions",
+      "win": true,
+      "undoWin": true
+    },
+    {
+      "slug": "garden-klotski",
+      "id": 72,
+      "steps": 80,
+      "input": "CDP mouse, using authored solution for actions",
+      "win": true,
+      "undoWin": true
+    },
+    {
+      "slug": "blossom-flow",
+      "id": 1,
+      "input": "CDP mouse strokes",
+      "guidance": "independently generated solution used for actions",
+      "win": true,
+      "undoAfterWin": true
+    },
+    {
+      "slug": "blossom-flow",
+      "id": 36,
+      "input": "CDP touch strokes",
+      "guidance": "independently generated solution used for actions",
+      "win": true,
+      "undoAfterWin": true
+    },
+    {
+      "slug": "blossom-flow",
+      "id": 72,
+      "input": "CDP mouse strokes",
+      "guidance": "independently generated solution used for actions",
+      "win": true,
+      "undoAfterWin": true
+    }
+  ],
+  "layouts": [
+    {
+      "slug": "garden-klotski",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "slug": "garden-klotski",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "slug": "garden-klotski",
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "slug": "garden-klotski",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "slug": "garden-klotski",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "slug": "blossom-flow",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "slug": "blossom-flow",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "slug": "blossom-flow",
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "slug": "blossom-flow",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "slug": "blossom-flow",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    }
+  ],
+  "errors": [],
+  "browser": "Chrome/158.0.8127.108"
+}

@@ -3,9 +3,14 @@
   "slug": "pocket-civilization",
   "tests": {
     "command": "node --test games/pocket-civilization/engine.test.cjs",
-    "passed": 37,
+    "passed": 42,
     "failed": 0
   },
   "browserVerified": true,
-  "knownIssues": []
+  "knownIssues": [],
+  "updated": "2026-12-10",
+  "verificationLimits": [
+    "No physical touch device, Safari, or Firefox testing",
+    "No human timed 30-60 minute playtest"
+  ]
 }

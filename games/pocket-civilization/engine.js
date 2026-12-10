@@ -35,6 +35,12 @@
     market: { gold: 18, tech: 'currency', terrain: ['plain', 'forest', 'hill'] }
   });
   const FOCUS = ['balanced', 'food', 'production', 'science'];
+  const POLICIES = Object.freeze({
+    balanced: Object.freeze({ food: 0, production: 0, science: 0, gold: 0 }),
+    growth: Object.freeze({ food: 2, production: -1, science: 0, gold: 0 }),
+    industry: Object.freeze({ food: -2, production: 2, science: 0, gold: 0 }),
+    scholarship: Object.freeze({ food: 0, production: 0, science: 2, gold: -2 })
+  });
   const SCENARIOS = ['estuary', 'upland', 'orchard'];
   const DIFFICULTIES = ['calm', 'standard', 'bold'];
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -121,7 +127,7 @@
     for (const [x, y] of [[5,2],[7,2],[4,6],[8,6]]) { tiles[idx(x,y)].terrain = 'plain'; tiles[idx(x,y)].ruin = true; }
     tiles[idx(3,6)].terrain = tiles[idx(9,6)].terrain = 'plain';
     const s = { version: VERSION, seed, scenario, difficulty, turn: 1, tiles, nextId: 1, cityNames: [1,1],
-      players: [0,1].map(() => ({ gold: 32, science: 0, tech: [], research: null, union: 0 })),
+      players: [0,1].map(() => ({ gold: 32, science: 0, tech: [], research: null, union: 0, policy: 'balanced', policyTurn: 0 })),
       cities: [], units: [], explored: [Array(W * H).fill(false), Array(W * H).fill(false)], log: [], result: null };
     for (const p of [0,1]) {
       const x = p ? 10 : 2;
@@ -154,6 +160,8 @@
       const n = pool.shift(), add = tileYield(s,n); y.worked.push(n);
       for (const key of ['food','production','science','gold']) y[key] += add[key];
     }
+    const policy = POLICIES[s.players[c.owner].policy || 'balanced'];
+    for (const key of ['food','production','science','gold']) y[key] += policy[key];
     y.surplus = y.food - c.pop * 2; return y;
   }
   const growthCost = c => 14 + c.pop * 6;
@@ -165,6 +173,16 @@
     y.gold -= y.upkeep; y.cities = cities.length; y.units = units.length; return y;
   }
   function projectDef(id) { return Object.hasOwn(UNITS,id) ? UNITS[id] : Object.hasOwn(BUILDINGS,id) ? BUILDINGS[id] : null; }
+  // Forecast includes recurring projects; economy itself still adds these once.
+  function forecast(s,p) {
+    const y = empire(s,p);
+    for (const c of ownCities(s,p)) {
+      const production = cityYield(s,c).production;
+      if (c.project === 'wealth') y.gold += production;
+      if (c.project === 'study') y.science += Math.floor(production / 2);
+    }
+    return y;
+  }
   function canProject(s,c,id) {
     if (id === 'wealth') return true;
     if (id === 'study') return hasTech(s,c.owner,'writing');
@@ -261,6 +279,9 @@
     if (!a || !Number.isInteger(p) || p<0 || p>1) return 'invalid';
     const f=s.players[p], u=s.units.find(v=>v.id===a.unit&&v.owner===p), c=s.cities.find(v=>v.id===a.city&&v.owner===p);
     switch(a.type) {
+      case 'policy':
+        if(!Object.hasOwn(POLICIES,a.policy)||a.policy===(f.policy||'balanced')||f.policyTurn===s.turn) return 'policy';
+        f.policy=a.policy; f.policyTurn=s.turn; break;
       case 'research':
         if(!canResearch(s,p,a.tech)) return 'technology'; f.research=a.tech; finishResearch(s,p); break;
       case 'queue':
@@ -351,6 +372,9 @@
     if(s.result) return;
     const f=s.players[p], enemy=1-p;
     const threatened=ownUnits(s,enemy).some(u=>UNITS[u.kind].attack&&ownCities(s,p).some(c=>distance(c.tile,u.tile)<=3));
+    const cities=ownCities(s,p);
+    const policy=threatened||cities.some(c=>c.project==='beacon')?'industry':cities.some(c=>c.pop<2)?'growth':'scholarship';
+    if((f.policy||'balanced')!==policy&&f.policyTurn!==s.turn) perform(s,p,{type:'policy',policy});
     const research=threatened||s.difficulty==='bold'?['agriculture','masonry','writing','bronze','currency','engineering','philosophy','astronomy']:['agriculture','writing','masonry','currency','philosophy','engineering','astronomy','bronze'];
     if(!f.research) { const tech=research.find(t=>canResearch(s,p,t)); if(tech) perform(s,p,{type:'research',tech}); }
     for(const c of ownCities(s,p)) if(!c.project||c.project==='wealth'||c.project==='study') {
@@ -427,6 +451,7 @@
   function legalActions(s,p=0) {
     if(s.result) return [];
     const actions=[];
+    if(s.players[p].policyTurn!==s.turn) for(const policy of Object.keys(POLICIES)) if(policy!==(s.players[p].policy||'balanced')) actions.push({type:'policy',policy});
     for(const tech of Object.keys(TECH)) if(canResearch(s,p,tech)&&s.players[p].research!==tech) actions.push({type:'research',tech});
     for(const c of ownCities(s,p)) {
       for(const project of [...Object.keys(UNITS),...Object.keys(BUILDINGS),'wealth','study']) if(canProject(s,c,project)&&c.project!==project) actions.push({type:'queue',city:c.id,project});
@@ -449,6 +474,8 @@
       if(!s||s.version!==VERSION||!integer(s.seed,0,4294967295)||!SCENARIOS.includes(s.scenario)||!DIFFICULTIES.includes(s.difficulty)||!integer(s.turn,1,LIMIT)) return false;
       if(!Array.isArray(s.tiles)||s.tiles.length!==W*H||!s.tiles.every(t=>t&&['water','plain','forest','hill'].includes(t.terrain)&&(t.improvement===null||Object.hasOwn(IMPROVEMENTS,t.improvement))&&typeof t.ruin==='boolean'&&(t.terrain!=='water'||!t.improvement&&!t.ruin))) return false;
       if(!Array.isArray(s.players)||s.players.length!==2||!s.players.every(f=>f&&integer(f.gold,0,99999)&&integer(f.science,0,99999)&&integer(f.union,0,3)&&Array.isArray(f.tech)&&f.tech.length<=8&&new Set(f.tech).size===f.tech.length&&f.tech.every(t=>Object.hasOwn(TECH,t)&&TECH[t].requires.every(r=>f.tech.includes(r)))&&(f.research===null||Object.hasOwn(TECH,f.research)&&!f.tech.includes(f.research)&&TECH[f.research].requires.every(r=>f.tech.includes(r))))) return false;
+      // Optional fields preserve v1 save compatibility without rewriting old snapshots.
+      if(!s.players.every(f=>(f.policy===undefined||Object.hasOwn(POLICIES,f.policy))&&(f.policyTurn===undefined||integer(f.policyTurn,0,s.turn)))) return false;
       if(!Array.isArray(s.cities)||s.cities.length>12||!Array.isArray(s.units)||s.units.length>36||!integer(s.nextId,1,100000)||!Array.isArray(s.cityNames)||s.cityNames.length!==2||!s.cityNames.every(v=>integer(v,1,100000))) return false;
       if([0,1].some(p=>ownUnits(s,p).length>18)) return false;
       const ids=new Set(),cityTiles=new Set(),unitTiles=new Set();
@@ -475,7 +502,7 @@
   function deserialize(raw) {
     try { if(typeof raw!=='string'||raw.length>150000) return null; const e=JSON.parse(raw); return e?.format==='pocket-civilization'&&e.version===VERSION&&validate(e.state)?clone(e.state):null; } catch { return null; }
   }
-  return Object.freeze({ W,H,LIMIT,VERSION,TECH,UNITS,BUILDINGS,IMPROVEMENTS,FOCUS,SCENARIOS,DIFFICULTIES,create,clone,idx,xy,distance,neighbors,random,ownCities,ownUnits,cityAt,unitAt,land,ownerAt,cityTerritory,visible,tileYield,cityYield,growthCost,cityMaxHp,empire,projectDef,canProject,canResearch,canFound,improvementOptions,reachable,attackTargets,combatPreview,act,endTurn,legalActions,validate,serialize,deserialize,
+  return Object.freeze({ W,H,LIMIT,VERSION,TECH,UNITS,BUILDINGS,IMPROVEMENTS,FOCUS,POLICIES,SCENARIOS,DIFFICULTIES,create,clone,idx,xy,distance,neighbors,random,ownCities,ownUnits,cityAt,unitAt,land,ownerAt,cityTerritory,visible,tileYield,cityYield,growthCost,cityMaxHp,empire,forecast,projectDef,canProject,canResearch,canFound,improvementOptions,reachable,attackTargets,combatPreview,act,endTurn,legalActions,validate,serialize,deserialize,
     // Same public command rules; useful for reproducible AI-vs-AI simulation.
     runAI(state,player=0) { const s=clone(state); aiTurn(s,player); return s; }
   });

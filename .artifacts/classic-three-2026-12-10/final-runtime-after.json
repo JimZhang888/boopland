@@ -1,0 +1,34 @@
+{
+  "garden-klotski": {
+    "art.js": "896e79f266e1fda563c7adafb6cac89bf18e376c0b0287fda7a41dcaa3b62a97",
+    "cover.svg": "e5025bc4b7c71485730fd88d9c577fbc595c2ebf00c3d1bf5496b907c680cd3e",
+    "engine.js": "2f96cefc82016911dd74aea6ed2142e4d38ec20dfaa50b1c49bfcce374958877",
+    "game.js": "8752180a6e8c0e52b108046cb20b9be106b26a75948c34dc08e7fb412079533d",
+    "index.html": "8b95cdb92c8fb35428371be52feb0f82553c6e70a5b491fc3aa9f4c7de68da35",
+    "levels.js": "ce9cdb67691555293eccd8bc5ef38402759684fe14ab964de8345e5052790a80",
+    "locales.js": "c6227dbdfc15685b18388fdd2d6e7c6aaeab7ef68021997afb92988d84844a7a",
+    "model.js": "b4201af42abdaf757fc460e0a85fbe7e973f626a02789d790596b47eb44c7e4a",
+    "paper.svg": "8c21304a0d36835e8ccfec8e6b0983cca423815c2c74d6d558403cce86f37986",
+    "style.css": "4dc849e5083fb42303d86774b9cf40c21a5b9600359f3fb4bf47aff321223839"
+  },
+  "blossom-flow": {
+    "art.js": "86de358099ba759dcd9c938d863fe1db6cd761157f9c546a733723f21cc25a61",
+    "cover.svg": "cda8d750de42cccabee73a463ac36d421b42f6eebe8d652ac17cc89496cbedf5",
+    "engine.js": "6714e63882f84e9ad6de29781f24b4e83448e64b21961f735e875a3a6402e4ce",
+    "game.js": "1ba9ef30ee882c2a3744aa2adbc6a7e145b6bebc1166460325ddb6c0e70e299f",
+    "index.html": "da8dc7927d116b796ed5e277db0abf9a2f5e4896050f7e71a33aa7b4fb07f03f",
+    "levels.js": "830dc08ded1c3e8ea21d6cff826f3e710eb02496ca5268076e18e26b4917386a",
+    "locales.js": "24c652a0b76b08809efa12405b43ceb8e680da116a564908f7f01558b37ecbdd",
+    "paper.svg": "f2e3d3369878c392abc06ad90cd31ef40038e6086b202d08a2d812c94f64ae47",
+    "style.css": "1a1182b8b3993f174e1190ade7715c7637de57eb665f91d72d81e05587f09af9"
+  },
+  "snowlight-slide": {
+    "art.js": "c3ea98ff16e845e86b1a2d4eceed36871763f1f392adf397df8cc4550acea913",
+    "engine.js": "29812ed0bf8c47e755d922c75108af3e2c9fe5f9d8c98b94b29e3c3bfb6731a9",
+    "game.js": "1d4fce93504d15bebef27a36746d53992597841f9b2752f35ad5069fbef9b36f",
+    "index.html": "9c65eb43bca33f4e4ff451a585a0cd90f10b9094cda3f40216027ea460b48486",
+    "levels.js": "5369eb27bc28ab7d58e1a6d2aec5d3df8e4f423c54e29fdcc532cef9241a083e",
+    "strings.js": "c56db7953d0ef9f717954b28014d9c0d3242395fb74b9d77cc6ffdfe5be89eb7",
+    "style.css": "8494f5c512c89e1845da8ffc10bc10c954caeef94e7d0536f0b0d530d1364303"
+  }
+}

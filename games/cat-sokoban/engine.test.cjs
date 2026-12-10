@@ -7,12 +7,15 @@ const maps = require('./levels.js');
 // a fixture copied from the engine. Reachable-player regions collapse duplicates.
 function solve(rows, limit = 200000) {
   const width = Math.max(...rows.map(row => row.length));
-  const floor = new Set(), goals = new Set(), initialBoxes = [];
+  const floor = new Set(), goals = new Set(), initialBoxes = [], tunnels = new Set(), bells = new Set(), gates = new Set();
   let initialPlayer;
   rows.forEach((row, y) => [...row].forEach((ch, x) => {
     const cell = y * width + x;
     if (ch === '#') return;
     floor.add(cell);
+    if (ch === 'o') tunnels.add(cell);
+    if (ch === '!') bells.add(cell);
+    if (ch === '=') gates.add(cell);
     if ('.*+'.includes(ch)) goals.add(cell);
     if ('$*'.includes(ch)) initialBoxes.push(cell);
     if ('@+'.includes(ch)) initialPlayer = cell;
@@ -21,28 +24,28 @@ function solve(rows, limit = 200000) {
   const safe = new Set(goals), reverse = [...goals];
   for (let i = 0; i < reverse.length; i++) for (const { d } of offsets) {
     const next = reverse[i] + d;
-    if (floor.has(next) && floor.has(next + d) && !safe.has(next)) { safe.add(next); reverse.push(next); }
+    if (floor.has(next) && !tunnels.has(next) && floor.has(next + d) && !safe.has(next)) { safe.add(next); reverse.push(next); }
   }
-  function walk(player, boxes) {
+  function walk(player, boxes, opened) {
     const paths = new Map([[player, '']]), queue = [player];
     for (let i = 0; i < queue.length; i++) for (const { d, s } of offsets) {
       const next = queue[i] + d;
-      if (floor.has(next) && !boxes.includes(next) && !paths.has(next)) { paths.set(next, paths.get(queue[i]) + s); queue.push(next); }
+      if (floor.has(next) && (opened || !gates.has(next)) && !boxes.includes(next) && !paths.has(next)) { paths.set(next, paths.get(queue[i]) + s); queue.push(next); }
     }
     return paths;
   }
-  const queue = [{ boxes: initialBoxes, player: initialPlayer, route: '', pushes: 0 }], seen = new Set();
+  const queue = [{ boxes: initialBoxes, player: initialPlayer, route: '', pushes: 0, opened: false }], seen = new Set();
   for (let i = 0; i < queue.length && i < limit; i++) {
     const node = queue[i];
     if (node.boxes.every(box => goals.has(box))) return { route: node.route, pushes: node.pushes, states: i + 1 };
-    const paths = walk(node.player, node.boxes);
-    const key = [...node.boxes].sort((a, b) => a - b).join(',') + '|' + Math.min(...paths.keys());
+    const paths = walk(node.player, node.boxes, node.opened);
+    const key = [...node.boxes].sort((a, b) => a - b).join(',') + '|' + Math.min(...paths.keys()) + '|' + node.opened;
     if (seen.has(key)) continue;
     seen.add(key);
     for (const box of node.boxes) for (const { d, s } of offsets) {
       const next = box + d;
-      if (!paths.has(box - d) || !safe.has(next) || node.boxes.includes(next)) continue;
-      queue.push({ boxes: node.boxes.map(cell => cell === box ? next : cell), player: box, route: node.route + paths.get(box - d) + s, pushes: node.pushes + 1 });
+      if (!paths.has(box - d) || !safe.has(next) || (!node.opened && gates.has(next)) || node.boxes.includes(next)) continue;
+      queue.push({ boxes: node.boxes.map(cell => cell === box ? next : cell), player: box, route: node.route + paths.get(box - d) + s, pushes: node.pushes + 1, opened: node.opened || bells.has(next) });
     }
   }
   return null;
@@ -118,6 +121,45 @@ test('invalid map data is rejected', () => {
   assert.throws(() => E.parse(['#####', '#@x.#', '# $ #', '#####']));
 });
 
+test('cat flaps admit the cat but never a crate', () => {
+  const walk = E.create(E.parse(['#######', '#@o $.#', '#######']));
+  assert.equal(E.move(walk, 'right').moved, true);
+  const blocked = E.create(E.parse(['#######', '#@$o .#', '#######']));
+  assert.equal(E.move(blocked, 'right').moved, false);
+  assert.equal(blocked.moves, 0);
+});
+
+test('bells latch gates only for crates; undo and replay restore the latch', () => {
+  const level = E.parse(maps[18].rows), state = E.create(level);
+  const gate = [...level.gates][0];
+  assert.equal(E.passable(state, gate), false);
+  for (const direction of ['left', 'down', 'right']) E.move(state, direction);
+  assert.equal(state.gateOpen, true);
+  assert.equal(E.passable(state, gate), true);
+  assert.deepEqual(E.replay(level, E.serialize(state)), state);
+  E.move(state, 'right'); assert.equal(state.gateOpen, true, 'Removing crate from bell leaves gates open');
+  E.undo(state); E.undo(state); assert.equal(state.gateOpen, false);
+  assert.equal(E.passable(state, gate), false);
+  const catOnly = E.create(E.parse(['########', '#@! =$.#', '########']));
+  E.move(catOnly, 'right'); assert.equal(catOnly.gateOpen, false);
+  E.move(catOnly, 'right'); assert.equal(E.move(catOnly, 'right').moved, false);
+});
+
+test('advanced bell puzzles require the mechanism or reward it with fewer pushes', () => {
+  for (let index = 18; index < maps.length; index++) {
+    const noBell = solve(maps[index].rows.map(row => row.replaceAll('!', ' ')));
+    assert.ok(!noBell || noBell.pushes > maps[index].par, 'Bell must matter in level ' + (index + 1));
+  }
+});
+
+test('secret passage is essential and the settled crate must move in level 21', () => {
+  assert.equal(solve(maps[12].rows.map(row => row.replaceAll('o', '#'))), null);
+  const level = E.parse(maps[20].rows), state = E.create(level), settled = state.boxes.findIndex(box => level.goals.has(box));
+  const directions = { U: 'up', R: 'right', D: 'down', L: 'left' }; let borrowed = false;
+  for (const letter of solve(maps[20].rows).route) { E.move(state, directions[letter]); if (!level.goals.has(state.boxes[settled])) borrowed = true; }
+  assert.equal(borrowed, true); assert.equal(state.won, true);
+});
+
 for (const [index, map] of maps.entries()) test(`level ${index + 1}: ${map.id} is solvable and undoable`, () => {
   const solution = solve(map.rows);
   assert.ok(solution, 'Every shipped level must have a proven solution.');
@@ -130,6 +172,7 @@ for (const [index, map] of maps.entries()) test(`level ${index + 1}: ${map.id} i
   assert.equal(state.won, true);
   assert.equal(E.placed(state), level.goals.size);
   assert.equal(state.pushes, solution.pushes);
+  assert.equal(solution.pushes, map.par, 'Three-bloom target must equal independently searched minimum pushes.');
   assert.deepEqual(E.replay(level, solution.route), state);
   while (state.history.length) E.undo(state);
   assert.deepEqual(state, E.create(level));

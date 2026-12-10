@@ -21,7 +21,7 @@
       <section class="play-sheet" aria-labelledby="level-name">
         <header class="board-heading">
           <div class="level-heading"><span id="chapter" class="eyebrow"></span><h2 id="level-name"></h2></div>
-          <button id="levels" class="levels-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span data-i18n="chooseLevel">选关</span></button>
+          <div class="board-tools"><button id="hint" class="levels-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 2H9zM12 1V0M3 5 1 3m20 2 2-2"/></svg><span data-i18n="hint">灵感</span></button><button id="levels" class="levels-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span data-i18n="chooseLevel">选关</span></button></div>
         </header>
         <div id="board-wrap" class="board-wrap">
           <svg id="board" class="board" tabindex="0" role="img" aria-describedby="board-instructions" preserveAspectRatio="xMidYMid meet"></svg>
@@ -30,14 +30,16 @@
       </section>
 
       <aside class="notebook" aria-label="游戏状态" data-i18n-label="gameStatus">
-        <div class="little-sketch" aria-hidden="true"><svg viewBox="0 0 190 108"><path d="M17 91q73 7 157-2" stroke="#c2c6af" stroke-width="1" fill="none"/><use href="#cat-art" x="25" y="6" width="86" height="86"/><use href="#crate-art" x="112" y="40" width="54" height="54"/><path d="M109 18l4-7m4 13 8-2M19 45l-7-3" stroke="#9aa78b" stroke-linecap="round" fill="none"/><path d="M166 70q-12-10-8-20m2 9q12-13 15-6m-15 11q-14-8-13-2" fill="none" stroke="#98a586" stroke-width="1.3"/></svg></div>
+        <div class="little-sketch" aria-hidden="true"><svg viewBox="0 0 240 142"><use href="#journal-art" width="240" height="142"/></svg></div>
         <p class="notebook-title" data-i18n="littleNote">一箱一箱，慢慢来。</p>
+        <div id="chapter-stamps" class="chapter-stamps"></div>
         <div class="stats">
           <div class="stat"><span data-i18n="moves">步数</span><strong id="moves">0</strong></div>
           <div class="stat"><span data-i18n="pushes">推动</span><strong id="pushes">0</strong></div>
           <div class="stat progress-stat"><span data-i18n="placed">已归位</span><strong id="placed">0 / 1</strong></div>
         </div>
         <div class="best-row"><span data-i18n="best">本关最佳</span><span id="best">—</span></div>
+        <div class="challenge-row"><span id="medals" aria-hidden="true"></span><span id="challenge"></span></div>
         <div class="control-section">
           <p id="board-instructions" class="control-hint" data-i18n="controls">方向键 / WASD · 滑动棋盘</p>
           <div class="dpad" role="group" data-i18n-label="moveCat" aria-label="移动小猫">
@@ -57,7 +59,7 @@
       </aside>
     </main>
 
-    <footer class="page-footer"><span id="progress"></span><span data-i18n="footer">把小小的日子，整理成喜欢的样子。</span><span aria-hidden="true">BOOPLAND · 012</span></footer>
+    <footer class="page-footer"><span id="progress"></span><span data-i18n="footer">把小小的日子，整理成喜欢的样子。</span><span aria-hidden="true">BOOPLAND · CAT JOURNAL</span></footer>
   </div>
 
   <dialog id="dialog" aria-labelledby="dialog-title">

@@ -1,0 +1,594 @@
+{
+  "status": "passed",
+  "plans": [
+    {
+      "plan": 1,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 16
+    },
+    {
+      "plan": 2,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 16
+    },
+    {
+      "plan": 3,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 16
+    },
+    {
+      "plan": 4,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 16
+    },
+    {
+      "plan": 5,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 16
+    },
+    {
+      "plan": 6,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 16
+    },
+    {
+      "plan": 7,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 16
+    },
+    {
+      "plan": 8,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 16
+    },
+    {
+      "plan": 9,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 16
+    },
+    {
+      "plan": 10,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 16
+    },
+    {
+      "plan": 11,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 3,
+      "covered": 16
+    },
+    {
+      "plan": 12,
+      "size": 4,
+      "flowers": 3,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 16
+    },
+    {
+      "plan": 13,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 25
+    },
+    {
+      "plan": 14,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 25
+    },
+    {
+      "plan": 15,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 25
+    },
+    {
+      "plan": 16,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 25
+    },
+    {
+      "plan": 17,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 25
+    },
+    {
+      "plan": 18,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 25
+    },
+    {
+      "plan": 19,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 2,
+      "covered": 25
+    },
+    {
+      "plan": 20,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 25
+    },
+    {
+      "plan": 21,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 3,
+      "covered": 25
+    },
+    {
+      "plan": 22,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 5,
+      "covered": 25
+    },
+    {
+      "plan": 23,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 6,
+      "covered": 25
+    },
+    {
+      "plan": 24,
+      "size": 5,
+      "flowers": 4,
+      "stones": 0,
+      "nodes": 3,
+      "covered": 25
+    },
+    {
+      "plan": 25,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 26,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 3,
+      "covered": 36
+    },
+    {
+      "plan": 27,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 28,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 3,
+      "covered": 36
+    },
+    {
+      "plan": 29,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 30,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 31,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 32,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 10,
+      "covered": 36
+    },
+    {
+      "plan": 33,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 5,
+      "covered": 36
+    },
+    {
+      "plan": 34,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 5,
+      "covered": 36
+    },
+    {
+      "plan": 35,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 5,
+      "covered": 36
+    },
+    {
+      "plan": 36,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 9,
+      "covered": 36
+    },
+    {
+      "plan": 37,
+      "size": 6,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 33
+    },
+    {
+      "plan": 38,
+      "size": 6,
+      "flowers": 5,
+      "stones": 2,
+      "nodes": 1,
+      "covered": 34
+    },
+    {
+      "plan": 39,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 40,
+      "size": 6,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 1,
+      "covered": 36
+    },
+    {
+      "plan": 41,
+      "size": 6,
+      "flowers": 5,
+      "stones": 3,
+      "nodes": 2,
+      "covered": 33
+    },
+    {
+      "plan": 42,
+      "size": 6,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 33
+    },
+    {
+      "plan": 43,
+      "size": 6,
+      "flowers": 5,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 33
+    },
+    {
+      "plan": 44,
+      "size": 6,
+      "flowers": 5,
+      "stones": 2,
+      "nodes": 1,
+      "covered": 34
+    },
+    {
+      "plan": 45,
+      "size": 6,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 33
+    },
+    {
+      "plan": 46,
+      "size": 6,
+      "flowers": 5,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 33
+    },
+    {
+      "plan": 47,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 3,
+      "covered": 36
+    },
+    {
+      "plan": 48,
+      "size": 6,
+      "flowers": 5,
+      "stones": 0,
+      "nodes": 7,
+      "covered": 36
+    },
+    {
+      "plan": 49,
+      "size": 7,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 46
+    },
+    {
+      "plan": 50,
+      "size": 7,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 3,
+      "covered": 46
+    },
+    {
+      "plan": 51,
+      "size": 7,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 46
+    },
+    {
+      "plan": 52,
+      "size": 7,
+      "flowers": 7,
+      "stones": 2,
+      "nodes": 5,
+      "covered": 47
+    },
+    {
+      "plan": 53,
+      "size": 7,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 4,
+      "covered": 46
+    },
+    {
+      "plan": 54,
+      "size": 7,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 1,
+      "covered": 46
+    },
+    {
+      "plan": 55,
+      "size": 7,
+      "flowers": 7,
+      "stones": 0,
+      "nodes": 14,
+      "covered": 49
+    },
+    {
+      "plan": 56,
+      "size": 7,
+      "flowers": 6,
+      "stones": 0,
+      "nodes": 6,
+      "covered": 49
+    },
+    {
+      "plan": 57,
+      "size": 7,
+      "flowers": 6,
+      "stones": 3,
+      "nodes": 14,
+      "covered": 46
+    },
+    {
+      "plan": 58,
+      "size": 7,
+      "flowers": 6,
+      "stones": 2,
+      "nodes": 9,
+      "covered": 47
+    },
+    {
+      "plan": 59,
+      "size": 7,
+      "flowers": 7,
+      "stones": 0,
+      "nodes": 20,
+      "covered": 49
+    },
+    {
+      "plan": 60,
+      "size": 7,
+      "flowers": 6,
+      "stones": 2,
+      "nodes": 90,
+      "covered": 47
+    },
+    {
+      "plan": 61,
+      "size": 8,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 10,
+      "covered": 61
+    },
+    {
+      "plan": 62,
+      "size": 8,
+      "flowers": 7,
+      "stones": 2,
+      "nodes": 15,
+      "covered": 62
+    },
+    {
+      "plan": 63,
+      "size": 8,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 13,
+      "covered": 61
+    },
+    {
+      "plan": 64,
+      "size": 8,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 19,
+      "covered": 61
+    },
+    {
+      "plan": 65,
+      "size": 8,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 16,
+      "covered": 61
+    },
+    {
+      "plan": 66,
+      "size": 8,
+      "flowers": 7,
+      "stones": 2,
+      "nodes": 20,
+      "covered": 62
+    },
+    {
+      "plan": 67,
+      "size": 8,
+      "flowers": 7,
+      "stones": 2,
+      "nodes": 24,
+      "covered": 62
+    },
+    {
+      "plan": 68,
+      "size": 8,
+      "flowers": 7,
+      "stones": 0,
+      "nodes": 25,
+      "covered": 64
+    },
+    {
+      "plan": 69,
+      "size": 8,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 21,
+      "covered": 61
+    },
+    {
+      "plan": 70,
+      "size": 8,
+      "flowers": 7,
+      "stones": 2,
+      "nodes": 32,
+      "covered": 62
+    },
+    {
+      "plan": 71,
+      "size": 8,
+      "flowers": 7,
+      "stones": 3,
+      "nodes": 49,
+      "covered": 61
+    },
+    {
+      "plan": 72,
+      "size": 8,
+      "flowers": 7,
+      "stones": 0,
+      "nodes": 362,
+      "covered": 64
+    }
+  ],
+  "canonicalUnique": 72,
+  "independentSmallBoardSearch": 12,
+  "randomPartialLayouts": 150,
+  "provenDeadEnds": 91,
+  "elapsedMs": 133,
+  "checks": [
+    "independent full-cover validation for all 72",
+    "rules replay for all 72",
+    "partial-layout solver for all 72",
+    "no crossing / no jump / no premature win",
+    "DDA pointer interpolation / backtracking / line edits",
+    "separate timeout and proven unsat"
+  ]
+}

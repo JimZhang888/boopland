@@ -9,6 +9,8 @@
   let state, started = false, view = 'market', service = 'orders', selectedGood = 2, qty = 5, destination = 1, style = 'normal';
   let selectedMode = 'charter', modal = null, saveKey = 'saved', messageKey = 'travelReady', messageValues = {}, messageLiteral = '';
   const dialog = $('dialog');
+  const A = window.CaravanArt;
+  let sceneCity = -1, routeSceneCity = -1, feedbackTimer;
   function node(tag, className, content) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -17,15 +19,8 @@
   }
   function button(label, action, className = '') { const b = node('button', className, label); b.type = 'button'; b.addEventListener('click', action); return b; }
   function randomSeed() { try { return crypto.getRandomValues(new Uint32Array(1))[0] || 1; } catch { return (Date.now() >>> 0) || 1; } }
-  const ICONS = [
-    '<path d="M29 40V8m0 12c-11 0-13-7-13-10 9 0 13 6 13 10Zm0 9c-10 0-14-6-14-10 10 0 14 6 14 10Zm0-13c9 0 13-7 13-10-9 0-13 6-13 10Zm0 10c10 0 14-6 14-10-10 0-14 6-14 10ZM17 41h25"/>',
-    '<path d="m13 21 25-10 10 11-25 12Z"/><path d="m13 21 1 12 10 9 24-10V22M24 33v9m-6-17 5 3m7-9 11-4m-8 18 10-4"/><ellipse cx="20" cy="33" rx="3" ry="4"/>',
-    '<path d="m13 39 7-23 12-8 10 12 6 19Zm9-4 5-17 8-6m-8 6 8 16m-17 0 9-7 14 8"/>',
-    '<path d="M17 15h24l-3 23H20Zm24 4c14-2 12 15-2 12M13 41h33M24 11c-5-4 5-5 0-9m10 9c-4-4 5-5 0-9"/>',
-    '<path d="M14 12q12-8 25-3l5 8-5 23q-11-6-25 1l3-22Zm3 7q12-8 27-2M18 33q11-4 21-1M24 12l-2 23m10-24-2 23"/>',
-    '<path d="M16 16q12-8 26 0l-2 24H18Zm0 0 3-6h20l3 6M19 10V7h20v3M23 24l6-5 7 5-7 9Zm-4 16q10 3 21 0"/>'
-  ];
-  function icon(n) { const el = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); el.setAttribute('viewBox', '0 0 60 48'); el.setAttribute('aria-hidden', 'true'); el.innerHTML = ICONS[n]; return el; }
+  function artNode(markup) { const template = document.createElement('template'); template.innerHTML = markup; return template.content.firstElementChild; }
+  function icon(n) { return artNode(A.good(n)); }
   function wagonArt() {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 200 80'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'modal-art');
     svg.innerHTML = '<path fill="#e1e8d7" d="M49 48V22q36-26 66 0v26Z"/><path d="M49 48V22q36-26 66 0v26M55 47l5-26q20-15 45 0l3 27M46 48h73l-5 14H52Zm17-28 2 27m33-27-2 28m23 5 30 3M31 73q60-7 133 0m-128-7 5 6m99-4 6 5"/><circle cx="65" cy="64" r="10" fill="#fffef7"/><circle cx="104" cy="64" r="10" fill="#fffef7"/><path d="m59 58 12 12m-12 0 12-12m27 0 12 12m-12 0 12-12M139 56l-4-17 9-9 7 4 2 16-5 7m-9-17 13 1m-9 15-4 16m10-16 3 16m-9-39 2-9 4 11m-15 8-6 7"/>';
@@ -67,18 +62,29 @@
     $('goal-value').replaceChildren(node('span', 'goal-total', state.mode === 'free' ? number(g.wealth) : number(g.wealth) + ' / ' + number(g.target.wealth)), node('span', 'goal-percent', state.mode === 'free' ? new Intl.NumberFormat(I.language, { notation: 'compact', maximumFractionDigits: 1 }).format(g.wealth) : Math.floor(progress) + '% ↗'));
     $('goal').setAttribute('aria-label', state.mode === 'free' ? t('totalWealth', { money: number(g.wealth) }) : progressText());
     $('progress').style.width = progress + '%';
+    $('cargo-meter').style.width = E.load(state) / E.capacity(state) * 100 + '%';
+    $('cargo').parentElement.classList.toggle('full', E.load(state) === E.capacity(state));
   }
   function renderMarket() {
+    if (sceneCity !== state.city) { $('city-scene').innerHTML = A.scenery(state.city); sceneCity = state.city; }
     $('city-name').textContent = city(state.city);
+    $('city-story').textContent = t('story_' + E.CITIES[state.city]);
+    $('city-specialty').textContent = t('specialties', { goods: E.GOODS.map((_, g) => E.FACTORS[state.city][g] < .9 ? good(g) : null).filter(Boolean).join(' · ') });
     $('season').textContent = t(['spring', 'summer', 'autumn', 'winter'][E.season(state)]) + ' · ' + t('day', { n: number(state.day) });
     $('goods').replaceChildren(...E.GOODS.map((_, g) => {
       const p = E.price(state, state.city, g);
       p.sell = E.price(state, state.city, g, state.markets[state.city].stock[g] + 1).sell;
       const b = button('', () => { selectedGood = g; render(); }); b.className = 'good'; b.dataset.good = g; b.setAttribute('aria-pressed', String(g === selectedGood));
-      b.append(icon(g), node('span', 'good-name', good(g)), node('span', 'good-price', t('prices', { buy: number(p.buy), sell: number(p.sell) })), node('span', 'good-stock', t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] })));
+      const prices = node('span', 'good-prices');
+      for (const side of ['buy', 'sell']) { const item = node('span', 'price-' + side); item.append(node('small', '', t(side)), node('strong', '', number(p[side]))); prices.append(item); }
+      b.append(icon(g), node('span', 'good-name', good(g)), prices, node('span', 'good-stock', t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] })));
+      b.classList.toggle('has-cargo', state.cargo[g] > 0);
+      if (E.FACTORS[state.city][g] < .9) { const badge = node('span', 'specialty-badge', t('specialty')); b.append(badge); }
+      b.setAttribute('aria-label', good(g) + ' · ' + (E.FACTORS[state.city][g] < .9 ? t('specialty') + ' · ' : '') + t('prices', { buy: number(p.buy), sell: number(p.sell) }) + ' · ' + t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] }));
       return b;
     }));
     $('selected-good').textContent = good(selectedGood);
+    $('trade-art').replaceChildren(icon(selectedGood), node('span', '', t('unitQuote')));
     $('trade-city').textContent = city(state.city);
     $('selected-held').textContent = t('stock', { stock: state.markets[state.city].stock[selectedGood], held: state.cargo[selectedGood] });
     $('quantity').textContent = number(qty); $('quantity').setAttribute('aria-label', t('quantity') + ': ' + number(qty));
@@ -92,6 +98,11 @@
     }
     $('max-buy').disabled = buyMax === 0 || isFinished(); $('max-sell').disabled = sellMax === 0 || isFinished();
     $('trade-hint').replaceChildren(node('span', 'trade-hint-full', t('tradeLimit', { buy: buyMax, sell: sellMax })), node('span', 'trade-hint-short', t('limitShort', { buy: buyMax, sell: sellMax })));
+    if (!isFinished() && qty > buyMax) {
+      $('trade-hint').textContent = buyMax ? t('buyBlocked', { n: buyMax }) : t('noBuy');
+    }
+    $('trade-hint').classList.toggle('trade-warning', !isFinished() && qty > buyMax);
+    $('plan-route').hidden = isFinished() || state.status === 'lastMarket';
   }
   function renderMap() {
     if (destination === state.city) destination = (state.city + 1) % 6;
@@ -106,6 +117,12 @@
     }));
     $('map-caption').textContent = t('current') + ' · ' + city(state.city);
     $('destination').textContent = city(destination);
+    if (routeSceneCity !== destination) { $('destination-scene').innerHTML = A.scenery(destination); routeSceneCity = destination; }
+    const [sx, sy] = E.POINTS[state.city].map((n, i) => n * (i ? 3.5 : 6));
+    const [dx, dy] = E.POINTS[destination].map((n, i) => n * (i ? 3.5 : 6));
+    $('route-line').setAttribute('d', `M${sx} ${sy}Q${(sx + dx) / 2 + 18} ${(sy + dy) / 2 - 30} ${dx} ${dy}`);
+    for (const [id, x, y] of [['route-origin', sx, sy], ['route-end', dx, dy]]) { $(id).setAttribute('cx', x); $(id).setAttribute('cy', y); }
+    $('route-cargo').textContent = t('cargoNote', { n: E.load(state), free: E.capacity(state) - E.load(state) });
     $('route-visited').textContent = t(state.visited[destination] ? 'visited' : 'unvisited');
     $('route-styles').replaceChildren(...E.STYLES.map(key => {
       const b = button(t(key), () => { style = key; render(); }); b.dataset.style = key;
@@ -128,7 +145,15 @@
       const b = button(t('deliver'), () => dispatch({ type: 'deliver', id: o.id }), 'primary'); b.dataset.order = o.id;
       b.disabled = isFinished() || state.city !== o.city || state.cargo[o.good] < o.qty;
       b.setAttribute('aria-label', t('deliver') + ' · ' + t('orderNeed', { city: city(o.city), good: good(o.good), qty: o.qty }));
-      card.append(copy, b); return card;
+      const progress = node('div', 'order-progress'); progress.setAttribute('aria-hidden', 'true');
+      const bar = node('i'); bar.style.width = Math.min(1, state.cargo[o.good] / o.qty) * 100 + '%'; progress.append(bar);
+      copy.append(node('span', 'order-cargo', t('orderCargo', { held: state.cargo[o.good], qty: o.qty })), progress);
+      const actions = node('div', 'order-actions'); actions.append(b);
+      if (state.city !== o.city && !isFinished() && state.status !== 'lastMarket') {
+        const routeButton = button(t('orderRoute') + ' ↗', () => { destination = o.city; showView('map'); }, 'order-route');
+        routeButton.setAttribute('aria-label', t('orderRoute') + ' · ' + city(o.city)); actions.append(routeButton);
+      }
+      card.append(icon(o.good), copy, actions); return card;
     }));
     $('upgrades-list').replaceChildren(...Object.keys(E.UPGRADES).map(key => {
       const level = state.upgrades[key], cost = E.UPGRADES[key][level], card = node('article', 'service-card'), copy = node('div', 'card-copy');
@@ -136,7 +161,7 @@
       const b = button(cost ? t('upgrade') + ' · ' + number(cost) : t('maxed'), () => dispatch({ type: 'upgrade', upgrade: key }), 'primary');
       b.dataset.upgrade = key; b.disabled = isFinished() || !cost || state.cash < cost;
       b.setAttribute('aria-label', t(key) + ' · ' + (cost ? t('upgrade') + ' ' + number(cost) : t('maxed')));
-      card.append(copy, b); return card;
+      card.append(artNode(A.symbol(key === 'wagon' ? 'caravan' : key)), copy, b); return card;
     }));
     $('service-hint').textContent = t(service === 'orders' ? 'orderTip' : 'upgradeHint');
     $('work').disabled = isFinished() || state.status === 'lastMarket';
@@ -158,6 +183,14 @@
     if (focusKey && !dialog.open) document.querySelector('[data-' + focusKey[0] + '="' + focusKey[1] + '"]')?.focus({ preventScroll: true });
   }
   function showView(next) { view = next; render(); }
+  function feedback(title, detail, arrival = false) {
+    clearTimeout(feedbackTimer);
+    const notice = $('journey-feedback'); notice.replaceChildren();
+    if (arrival) notice.append(artNode(A.symbol('map')));
+    const copy = node('div'); copy.append(node('strong', '', title), node('span', '', detail)); notice.append(copy);
+    notice.hidden = false;
+    feedbackTimer = setTimeout(() => { notice.hidden = true; }, arrival ? 4400 : 2400);
+  }
   function dispatch(action) {
     if (!started) return;
     const oldCity = state.city, result = E.act(state, action);
@@ -172,6 +205,11 @@
     }
     if (state.status === 'lastMarket') { messageKey = 'lastMarket'; messageValues = {}; messageLiteral = ''; }
     save(); render();
+    if (action.type === 'travel') feedback(t('arrived', { city: city(state.city) }), messageLiteral, true);
+    else if (['buy', 'sell', 'deliver', 'upgrade'].includes(action.type)) {
+      const entry = state.log.find(entry => entry.key === (action.type === 'deliver' ? 'delivered' : action.type)) || state.log[0];
+      feedback(logText(entry), '');
+    }
     if (isFinished()) showModal('result');
     else if (action.type === 'continue') closeModal();
   }
@@ -179,14 +217,17 @@
   function showModal(kind) { modal = kind; renderModal(); if (!dialog.open) dialog.showModal(); }
   function start(mode, seed) {
     state = E.create({ mode, seed }); started = true; view = 'market'; service = 'orders'; selectedGood = 2; qty = 5; destination = 1; style = 'normal';
-    say('travelReady'); save(); closeModal(); render();
+    $('journey-feedback').hidden = true;
+    say('onboarding'); save(); closeModal(); render();
   }
   function addParagraph(target, key, values) { target.append(node('p', '', t(key, values))); }
   function renderModal() {
     const body = $('dialog-body'); body.replaceChildren();
+    dialog.dataset.kind = modal;
     $('dialog-close').hidden = !started; $('dialog-back').hidden = !started;
     if (modal === 'setup') {
-      $('dialog-title').textContent = t('choose'); body.append(wagonArt()); addParagraph(body, 'intro');
+      $('dialog-title').textContent = t('choose');
+      const illustration = node('div', 'setup-scene'); illustration.innerHTML = A.scenery(0); illustration.setAttribute('aria-hidden', 'true'); body.append(illustration); addParagraph(body, 'intro');
       if (!started && messageKey === 'corruptStart') addParagraph(body, 'corruptStart');
       const options = node('div', 'mode-options');
       for (const mode of Object.keys(E.MODES)) {
@@ -195,6 +236,7 @@
         b.append(node('strong', '', t(mode)), node('span', '', mode === 'free' ? t('freeDesc') : t('modeGoal', { money: number(target.wealth), orders: target.orders }))); options.append(b);
       }
       body.append(options);
+      addParagraph(body, 'onboarding');
       if (started) addParagraph(body, 'replaceNotice');
       const actions = node('div', 'modal-buttons'); actions.append(button(t('begin'), () => start(selectedMode, randomSeed()), 'primary'));
       if (started) actions.append(button(t('replay'), () => start(selectedMode, state.seed)));
@@ -220,7 +262,15 @@
     } else if (modal === 'goal') {
       $('dialog-title').textContent = t(state.mode);
       if (state.mode === 'free') { addParagraph(body, 'freeDesc'); addParagraph(body, 'totalWealth', { money: number(E.wealth(state)) }); }
-      else { body.append(node('p', 'ledger-summary', progressText())); addParagraph(body, 'goalRule'); addParagraph(body, 'warehouseRule'); }
+      else {
+        const goals = E.goals(state), board = node('div', 'goal-board');
+        for (const [label, value, target] of [['wealth', goals.wealth, goals.target.wealth], ['orders', goals.orders, goals.target.orders], ['visited', goals.visits, 6]]) {
+          const row = node('div', 'goal-row'), meter = node('div', 'order-progress'), fill = node('i');
+          fill.style.width = Math.min(100, value / target * 100) + '%'; meter.append(fill);
+          row.append(node('span', '', t(label)), node('strong', '', number(value) + ' / ' + number(target)), meter); board.append(row);
+        }
+        body.append(board); addParagraph(body, 'goalRule'); addParagraph(body, 'warehouseRule');
+      }
       body.append(node('p', '', E.CITIES.map((_, c) => (state.visited[c] ? '✓ ' : '○ ') + city(c)).join(' · ')));
       if (state.status === 'lastMarket') addParagraph(body, 'lastMarket');
       if (isFinished()) body.append(button(t(state.status), () => showModal('result'), 'primary'));
@@ -239,6 +289,7 @@
   $('help').addEventListener('click', () => showModal('help')); $('new').addEventListener('click', () => { selectedMode = state.mode; showModal('setup'); });
   $('goal').addEventListener('click', () => showModal('goal')); $('atlas').addEventListener('click', () => showModal('atlas')); $('risk').addEventListener('click', () => showModal('risk'));
   $('map-atlas').addEventListener('click', () => showModal('atlas'));
+  $('plan-route').addEventListener('click', () => showView('map'));
   $('less').addEventListener('click', () => { qty = Math.max(1, qty - 1); render(); }); $('more').addEventListener('click', () => { qty = Math.min(E.capacity(state), qty + 1); render(); });
   $('max-buy').addEventListener('click', () => { qty = Math.max(1, E.maxTrade(state, selectedGood, 'buy')); render(); }); $('max-sell').addEventListener('click', () => { qty = Math.max(1, E.maxTrade(state, selectedGood, 'sell')); render(); });
   $('buy').addEventListener('click', () => dispatch({ type: 'buy', good: selectedGood, qty })); $('sell').addEventListener('click', () => dispatch({ type: 'sell', good: selectedGood, qty }));
@@ -272,13 +323,22 @@
   window.addEventListener('boopland:languagechange', () => {
     // Recreate localized event prose from its data, preserving all game state.
     if (messageLiteral && state.log.length) messageLiteral = logText(state.log[0]);
+    $('journey-feedback').hidden = true;
     render(); if (dialog.open) renderModal();
   });
+  document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-hidden', document.hidden));
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) { state = E.deserialize(raw); if (state) { started = true; messageKey = 'resumed'; } else messageKey = 'corruptStart'; }
   } catch { saveKey = 'storageOff'; }
   if (!state) state = E.create({ seed: randomSeed() });
+  document.querySelectorAll('[data-view]').forEach(b => {
+    const label = node('span', '', t(b.dataset.view)); label.dataset.i18n = 'caravan.' + b.dataset.view;
+    b.removeAttribute('data-i18n'); b.replaceChildren(artNode(A.symbol(b.dataset.view)), label);
+  });
+  const cargoMeter = node('div', 'cargo-meter'); cargoMeter.setAttribute('aria-hidden', 'true');
+  const cargoFill = node('i'); cargoFill.id = 'cargo-meter'; cargoMeter.append(cargoFill); $('cargo').parentElement.append(cargoMeter);
+  document.querySelector('.map-art').insertAdjacentHTML('beforeend', A.mapDetails());
   render();
   if (!started) showModal('setup');
   else if (isFinished()) showModal('result');

@@ -12,7 +12,8 @@
   <main class="game-shell">
     <header class="topbar">
       <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
-      <h1 data-i18n="pocketCiv.title">袖珍文明</h1>
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 33V19l11-9 11 9v14M4 20l15-13 15 13M16 33V23h7v10M19 8V2l12 3-12 4"/><path d="M3 35q16-3 33 0M7 37h27"/></svg><h1 data-i18n="pocketCiv.title">袖珍文明</h1></div>
+      <button id="policy" class="policy-button"></button>
       <button id="help" class="icon-button" data-i18n-label="pocketCiv.help" data-i18n-title="pocketCiv.help">?</button>
       <button id="menu" class="icon-button" data-i18n-label="pocketCiv.menu" data-i18n-title="pocketCiv.menu">☰</button>
     </header>
@@ -27,25 +28,29 @@
     </section>
     <section class="workspace">
       <div class="map-wrap">
+        <div class="atlas-heading"><span><strong data-i18n="pocketCiv.atlas">岛屿手记</strong><small id="map-scenario"></small></span><span id="explored"></span></div>
         <div class="tip-strip"><span aria-hidden="true">✎</span><p id="tip"></p></div>
         <div class="map-stage" id="map-stage">
           <canvas id="map" tabindex="0" role="application" data-i18n-label="pocketCiv.mapLabel" aria-describedby="map-keys"></canvas>
           <button id="zoom" class="icon-button zoom-button" data-i18n-label="pocketCiv.zoom" data-i18n-title="pocketCiv.zoom">＋</button>
-          <span class="map-stamp" aria-hidden="true">✦ — ✦</span>
+          <span class="map-stamp" aria-hidden="true">✧ N<br>╱│╲</span>
         </div>
       </div>
       <aside class="inspector" data-i18n-label="pocketCiv.inspect">
+        <div id="selection-art" class="selection-art" aria-hidden="true"></div>
         <div id="selection-head" class="selection-head"></div>
         <p id="selection-meta" class="selection-meta"></p>
         <p id="selection-info" class="selection-info"></p>
         <div id="selection-actions" class="actions"></div>
         <p id="selection-hint" class="selection-hint"></p>
-        <div class="goal-note"><span aria-hidden="true">⚑</span><p id="goal-note"></p></div>
+        <div id="turn-agenda" class="turn-agenda"></div>
+        <div class="goal-note"><div id="goal-tracks"></div><p id="goal-note" class="sr-only"></p></div>
       </aside>
     </section>
     <footer class="controls">
       <button id="undo" class="icon-button" data-i18n-label="pocketCiv.undo" data-i18n-title="pocketCiv.undo">↶</button>
       <button id="next-unit" class="next-button"><span aria-hidden="true">♙</span><span data-i18n="pocketCiv.nextUnit">下个单位</span></button>
+      <button id="agenda" class="agenda-button"></button>
       <span id="save-status" class="save-status"></span>
       <button id="end-turn" class="primary"><span data-i18n="pocketCiv.endTurn">结束回合</span><span aria-hidden="true"> →</span></button>
     </footer>
@@ -66,6 +71,7 @@
   <script src="locales.js"></script>
   <script src="locales-west.js"></script>
   <script src="engine.js"></script>
+  <script src="art.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

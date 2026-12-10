@@ -7,7 +7,10 @@
   const board = $('board'), dialog = $('dialog'), content = $('dialog-content');
   const storageKey = 'boopland-cat-sokoban-v1', svgNS = 'http://www.w3.org/2000/svg';
   let current = 0, records = {}, state, cat, crates = [], statusKey = 'ready';
-  let dialogMode = '', winTimer = 0, newBest = false, pointer = null, lastKeyMove = 0;
+  let dialogMode = '', winTimer = 0, newBest = false, pointer = null, lastKeyMove = 0, selectedChapter = 0;
+  const themes = ['morning', 'attic', 'moon', 'garden'];
+  const rank = (pushes, par) => pushes <= par ? 3 : pushes <= par + Math.max(3, Math.ceil(par / 3)) ? 2 : 1;
+  const recordRank = index => records[maps[index].id] ? rank(records[maps[index].id].bestPushes, maps[index].par) : 0;
 
   function readProgress() {
     try {
@@ -17,7 +20,8 @@
       maps.forEach(map => {
         const record = saved.records?.[map.id];
         if (record && Number.isInteger(record.moves) && record.moves > 0 && record.moves <= 20000 &&
-          Number.isInteger(record.pushes) && record.pushes > 0 && record.pushes <= record.moves) records[map.id] = { moves: record.moves, pushes: record.pushes };
+          Number.isInteger(record.pushes) && record.pushes > 0 && record.pushes <= record.moves) records[map.id] = { moves: record.moves, pushes: record.pushes,
+            bestPushes: Number.isInteger(record.bestPushes) && record.bestPushes > 0 && record.bestPushes <= record.pushes ? record.bestPushes : record.pushes };
       });
       return saved.replay;
     } catch { return ''; }
@@ -45,17 +49,33 @@
 
   function buildBoard() {
     const level = state.level;
+    document.body.dataset.theme = themes[maps[current].chapter];
     board.setAttribute('viewBox', `-3 -3 ${level.width * 64 + 6} ${level.height * 64 + 6}`);
     board.innerHTML = window.CatSokobanArt;
     const terrain = svg('g', { 'aria-hidden': 'true' });
+    terrain.append(svg('rect', { x: 3, y: 7, width: level.width * 64 - 6, height: level.height * 64 - 11, rx: 13, fill: 'var(--wall)', stroke: '#a1a48a', 'stroke-width': 1.2 }));
     for (let y = 0; y < level.height; y++) for (let x = 0; x < level.width; x++) {
       const cell = y * level.width + x;
       if (level.floors.has(cell)) {
         terrain.append(svg('rect', { x: x * 64, y: y * 64, width: 64, height: 64, fill: 'url(#floor)' }));
         if (level.goals.has(cell)) terrain.append(svg('use', { href: '#goal-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
-      } else terrain.append(svg('use', { href: '#wall-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
+        if (level.tunnels.has(cell)) terrain.append(svg('use', { href: '#tunnel-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
+        if (level.bells.has(cell)) terrain.append(svg('use', { class: 'bell-tile', href: '#bell-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
+        if (level.gates.has(cell)) terrain.append(svg('use', { class: 'gate-tile', href: '#gate-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
+      } else if (x > 0 && y > 0 && x < level.width - 1 && y < level.height - 1) {
+        terrain.append(svg('use', { href: (x + y) % 3 === 0 ? '#books-art' : '#wall-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
+        if ((x + y) % 4 === 1) terrain.append(svg('use', { href: '#plant-art', x: x * 64 + 9, y: y * 64 - 3, width: 48, height: 48 }));
+      } else {
+        terrain.append(svg('path', { d: `M${x * 64 + 10} ${y * 64 + 12}v38m12-38v38m12-38v38m12-38v38`, stroke: '#83927d', opacity: .13, 'stroke-width': .8 }));
+      }
     }
+    terrain.append(svg('rect', { x: 59, y: 62, width: (level.width - 2) * 64 + 10, height: (level.height - 2) * 64 + 3, rx: 2, fill: 'none', stroke: '#748567', opacity: .3, 'stroke-width': 3 }));
+    terrain.append(svg('use', { href: '#window-art', x: level.width * 32 - 70, y: -1, width: 140, height: 70 }));
+    terrain.append(svg('use', { href: '#plant-art', x: 5, y: level.height * 64 - 66, width: 60, height: 60 }));
+    terrain.append(svg('use', { href: '#books-art', x: level.width * 64 - 61, y: level.height * 64 - 64, width: 54, height: 54 }));
+    terrain.append(svg('path', { d: `M${level.width * 32 - 52} ${level.height * 64 - 28}h104`, stroke: '#86967c', opacity: .4, 'stroke-width': 1 }));
     board.append(terrain);
+    board.append(svg('g', { id: 'footprint', class: 'footprint', 'aria-hidden': 'true' }, [svg('use', { href: '#paw-art', x: 18, y: 18, width: 28, height: 28, color: '#9c967e' })]));
     crates = state.boxes.map(cell => {
       const mark = svg('g', { class: 'check' }, [
         svg('circle', { cx: 50, cy: 49, r: 8, fill: '#5b7352', stroke: '#fffdf5', 'stroke-width': 1.5 }),
@@ -71,22 +91,38 @@
 
   function update() {
     const placed = E.placed(state), best = records[maps[current].id];
-    $('chapter').textContent = t('chapter', { level: String(current + 1).padStart(2, '0'), total: levels.length });
+    $('chapter').textContent = `${t('chapter' + maps[current].chapter)} · ${String(current + 1).padStart(2, '0')} / ${levels.length}`;
     $('level-name').textContent = t('level' + (current + 1));
+    $('hint').setAttribute('aria-label', t('hint'));
+    $('levels').setAttribute('aria-label', t('chooseLevel'));
     $('moves').textContent = state.moves;
     $('pushes').textContent = state.pushes;
     $('placed').textContent = `${placed} / ${state.boxes.length}`;
     $('best').textContent = best ? t('bestValue', best) : '—';
+    $('challenge').textContent = t('par', { count: maps[current].par });
+    $('medals').textContent = '✿'.repeat(recordRank(current)) + '·'.repeat(3 - recordRank(current));
+    $('challenge').parentElement.setAttribute('aria-label', t('medalLabel', { count: recordRank(current), par: maps[current].par }));
+    const stamps = $('chapter-stamps'); stamps.replaceChildren();
+    for (let chapter = 0; chapter < 4; chapter++) {
+      const count = maps.filter((map, index) => map.chapter === chapter && records[map.id]).length;
+      const stamp = node('button', 'chapter-stamp' + (count === 6 ? ' earned' : '') + (chapter === maps[current].chapter ? ' active' : ''));
+      stamp.type = 'button'; stamp.dataset.chapter = chapter;
+      stamp.setAttribute('aria-label', `${t('chapter' + chapter)} · ${count} / 6`);
+      stamp.title = t('chapter' + chapter);
+      stamp.append(svg('svg', { viewBox: '0 0 64 64', 'aria-hidden': 'true' }, [use(['paw-art', 'crate-art', 'tunnel-art', 'bell-art'][chapter])]), node('small', '', `${count} / 6`));
+      stamps.append(stamp);
+    }
     $('progress').textContent = t('progress', { count: Object.keys(records).length, total: levels.length });
     $('undo').disabled = state.history.length === 0;
     $('restart').disabled = state.moves === 0;
     $('next').hidden = !state.won;
     $('next').querySelector('span').textContent = t(current === levels.length - 1 ? 'chooseLevel' : 'next');
     document.querySelectorAll('[data-direction]').forEach(button => { button.disabled = state.won; });
-    $('status').textContent = t(state.won ? 'solved' : statusKey);
+    $('status').textContent = t(state.won ? 'solved' : statusKey === 'ready' ? (state.level.gates.size ? (state.gateOpen ? 'gateOpened' : 'bellRule') : state.level.tunnels.size ? 'tunnelRule' : 'ready') : statusKey);
     $('status').parentElement.classList.toggle('warning', !state.won && statusKey === 'stuck');
     board.setAttribute('aria-label', t('boardLabel', { level: current + 1, row: Math.floor(state.player / state.level.width) + 1, col: state.player % state.level.width + 1, placed, total: state.boxes.length }));
     board.dataset.won = String(state.won);
+    board.dataset.open = String(state.gateOpen);
     position(cat, state.player);
     state.boxes.forEach((cell, index) => {
       position(crates[index], cell);
@@ -103,12 +139,15 @@
   function rememberWin() {
     const previous = records[maps[current].id];
     newBest = !previous || state.moves < previous.moves || (state.moves === previous.moves && state.pushes < previous.pushes);
-    if (newBest) records[maps[current].id] = { moves: state.moves, pushes: state.pushes };
+    const bestPushes = Math.min(previous?.bestPushes ?? Infinity, state.pushes);
+    if (newBest) records[maps[current].id] = { moves: state.moves, pushes: state.pushes, bestPushes };
+    else previous.bestPushes = bestPushes;
   }
 
   function move(direction) {
     if (dialog.open || document.hidden || state.won) return;
     cat.dataset.facing = direction;
+    const previousCell = state.player;
     const result = E.move(state, direction);
     if (!result.moved) {
       statusKey = E.deadlocked(state) ? 'stuck' : 'blocked';
@@ -117,12 +156,16 @@
       void cat.getBoundingClientRect(); cat.classList.add('bump');
       update(); return;
     }
-    statusKey = E.deadlocked(state) ? 'stuck' : 'ready';
+    statusKey = E.deadlocked(state) ? 'stuck' : result.opened ? 'gateOpened' : 'ready';
+    const footprint = $('footprint'); position(footprint, previousCell);
+    footprint.classList.remove('fading'); void footprint.getBoundingClientRect(); footprint.classList.add('fading');
+    cat.classList.remove('bump', 'walking'); void cat.getBoundingClientRect(); cat.classList.add('walking');
+    if (result.pushed) { crates[result.box].classList.remove('settled'); void crates[result.box].getBoundingClientRect(); if (result.placed) crates[result.box].classList.add('settled'); }
     if (state.won) {
       rememberWin();
       const completedState = state;
       clearTimeout(winTimer);
-      winTimer = setTimeout(() => { if (state === completedState && state.won && !dialog.open && !document.hidden) openDialog('win'); }, 230);
+      winTimer = setTimeout(() => { if (state === completedState && state.won && !dialog.open && !document.hidden) openDialog('win'); }, 520);
     }
     update(); saveProgress();
   }
@@ -154,19 +197,39 @@
       $('dialog-title').textContent = t('help');
       content.append(node('p', 'dialog-copy', t('helpGoal')));
       const list = node('ol', 'help-list');
-      ['helpMove', 'helpPush', 'helpUndo'].forEach(key => list.append(node('li', '', t(key))));
+      ['helpMove', 'helpPush', 'tunnelRule', 'bellHelp', 'helpUndo', 'medalHelp'].forEach(key => list.append(node('li', '', t(key))));
       content.append(list, node('p', 'dialog-copy', t('helpSave')));
       const actions = node('div', 'dialog-actions'); actions.append(action('gotIt', 'close', true)); content.append(actions);
+    } else if (dialogMode === 'hint') {
+      $('dialog-title').textContent = t('hintTitle');
+      content.append(node('p', 'hint-room', `${String(current + 1).padStart(2, '0')} / ${t('level' + (current + 1))}`));
+      content.append(node('p', 'hint-note', t('hint' + (current + 1))));
+      if (state.level.tunnels.size) content.append(node('p', 'dialog-copy', t('tunnelRule')));
+      if (state.level.gates.size) content.append(node('p', 'dialog-copy', t('bellHelp')));
+      content.append(node('p', 'dialog-copy', t('hintNote')), action('gotIt', 'close', true));
     } else if (dialogMode === 'levels') {
       $('dialog-title').textContent = t('chooseLevel');
       content.append(node('p', 'dialog-copy', t('pickCopy')));
+      const tabs = node('div', 'chapter-tabs');
+      for (let chapter = 0; chapter < 4; chapter++) {
+        const tab = node('button', chapter === selectedChapter ? 'selected' : '', t('chapter' + chapter));
+        tab.type = 'button'; tab.dataset.tab = chapter; tab.setAttribute('aria-pressed', chapter === selectedChapter ? 'true' : 'false'); tabs.append(tab);
+      }
+      content.append(tabs);
       const grid = node('div', 'level-grid');
       maps.forEach((map, index) => {
+        if (map.chapter !== selectedChapter) return;
         const best = records[map.id], button = node('button', 'level-choice' + (best ? ' completed' : ''));
         button.type = 'button'; button.dataset.level = index;
         button.setAttribute('aria-current', String(index === current));
         button.setAttribute('aria-label', t('levelLabel', { level: index + 1, name: t('level' + (index + 1)), detail: best ? t('completed') + ', ' + t('bestValue', best) : t('fresh') }));
-        button.append(node('strong', '', String(index + 1).padStart(2, '0')), node('small', '', best ? '✓ ' + t('bestValue', best) : '· · ·'));
+        const preview = svg('svg', { viewBox: `0 0 ${levels[index].width * 8} ${levels[index].height * 8}`, class: 'room-preview', 'aria-hidden': 'true' });
+        map.rows.forEach((row, y) => [...row].forEach((tile, x) => {
+          if (tile !== '#') preview.append(svg('rect', { x: x * 8 + 1, y: y * 8 + 1, width: 7, height: 7, rx: 1, fill: tile === 'o' ? '#91b8ac' : tile === '=' || tile === '!' ? '#d8b871' : '.$*'.includes(tile) ? '#b1c38d' : '#e7dcc6' }));
+          if ('$*'.includes(tile)) preview.append(svg('rect', { x: x * 8 + 2, y: y * 8 + 2, width: 5, height: 5, fill: '#b99a74' }));
+          if ('@+'.includes(tile)) preview.append(svg('circle', { cx: x * 8 + 4, cy: y * 8 + 4, r: 2.5, fill: '#778667' }));
+        }));
+        button.append(node('strong', '', String(index + 1).padStart(2, '0')), preview, node('span', 'room-name', t('level' + (index + 1))), node('small', '', best ? '✿'.repeat(recordRank(index)) + ' · ' + t('bestValue', best) : t('fresh')));
         grid.append(button);
       });
       content.append(grid, node('p', 'dialog-copy', t('progress', { count: Object.keys(records).length, total: levels.length })));
@@ -175,10 +238,13 @@
       $('dialog-title').textContent = t(allDone ? 'allTitle' : 'winTitle');
       const art = svg('svg', { viewBox: '0 0 64 64', class: 'win-art', 'aria-hidden': 'true' }, [use('cat-art')]);
       content.append(art, node('p', 'dialog-copy win-copy', t(allDone ? 'allCopy' : 'winCopy')));
+      const medal = rank(state.pushes, maps[current].par);
+      content.append(node('p', 'win-medals', '✿'.repeat(medal) + '·'.repeat(3 - medal)), node('p', 'medal-copy', t(medal === 3 ? 'perfect' : 'par', { count: maps[current].par })));
       const stats = node('div', 'win-stats');
       ['moves', 'pushes'].forEach(key => { const item = node('span'); item.append(node('strong', '', state[key]), document.createTextNode(t(key))); stats.append(item); });
       content.append(stats);
       if (newBest) content.append(node('p', 'win-best', t('newBest')));
+      if (maps.filter(map => map.chapter === maps[current].chapter).every(map => records[map.id])) content.append(node('p', 'chapter-award', t('chapterAward', { name: t('chapter' + maps[current].chapter) })));
       const actions = node('div', 'dialog-actions');
       actions.append(action('again', 'restart'), action(current < levels.length - 1 ? 'next' : 'chooseLevel', 'next', true));
       content.append(actions);
@@ -189,6 +255,8 @@
 
   function openDialog(mode) {
     clearTimeout(winTimer); pointer = null; dialogMode = mode;
+    if (mode === 'levels') selectedChapter = maps[current].chapter;
+    dialog.dataset.mode = mode;
     renderDialog(); if (!dialog.open) dialog.showModal();
   }
   function closeDialog() { dialog.close(); dialogMode = ''; }
@@ -199,16 +267,22 @@
   }
 
   $('help').addEventListener('click', () => openDialog('help'));
+  $('hint').addEventListener('click', () => openDialog('hint'));
   $('levels').addEventListener('click', () => openDialog('levels'));
   $('undo').addEventListener('click', undo);
   $('restart').addEventListener('click', () => loadLevel(current));
   $('next').addEventListener('click', next);
   $('close-dialog').addEventListener('click', closeDialog);
   dialog.addEventListener('close', () => { dialogMode = ''; });
+  $('chapter-stamps').addEventListener('click', event => {
+    const button = event.target.closest('[data-chapter]');
+    if (button) { openDialog('levels'); selectedChapter = Number(button.dataset.chapter); renderDialog(); }
+  });
   content.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
-    if (button.dataset.level !== undefined) { closeDialog(); loadLevel(Number(button.dataset.level)); board.focus({ preventScroll: true }); }
+    if (button.dataset.tab !== undefined) { selectedChapter = Number(button.dataset.tab); renderDialog(); content.querySelector(`[data-tab="${selectedChapter}"]`)?.focus(); }
+    else if (button.dataset.level !== undefined) { closeDialog(); loadLevel(Number(button.dataset.level)); board.focus({ preventScroll: true }); }
     else if (button.dataset.action === 'close') closeDialog();
     else if (button.dataset.action === 'restart') { closeDialog(); loadLevel(current); board.focus({ preventScroll: true }); }
     else if (button.dataset.action === 'next') next();
@@ -226,6 +300,7 @@
     } else if (key === 'z') { event.preventDefault(); undo(); }
     else if (key === 'r' && !event.repeat) { event.preventDefault(); loadLevel(current); }
     else if (key === '?' && !event.repeat) { event.preventDefault(); openDialog('help'); }
+    else if (key === 'h' && !event.repeat) { event.preventDefault(); openDialog('hint'); }
   });
 
   board.addEventListener('pointerdown', event => {

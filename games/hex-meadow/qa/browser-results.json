@@ -1,0 +1,1669 @@
+{
+  "viewports": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 65,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 85,
+          "y": 492,
+          "w": 70.734375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 263,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scrollWidth": 360,
+      "scrollHeight": 640,
+      "rects": [
+        {
+          "id": "place",
+          "x": 207,
+          "y": 564,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 207,
+          "y": 508.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 253,
+          "y": 508.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 299,
+          "y": 508.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 564,
+          "w": 65,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 85,
+          "y": 564,
+          "w": 70.734375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 312,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 274,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 335,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 338,
+          "h": 282,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844,
+      "rects": [
+        {
+          "id": "place",
+          "x": 233,
+          "y": 767,
+          "w": 138,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 233,
+          "y": 711.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 280,
+          "y": 711.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 327,
+          "y": 711.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 19,
+          "y": 767,
+          "w": 69,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 91,
+          "y": 767,
+          "w": 75.046875,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 340,
+          "y": 8,
+          "w": 40,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 300,
+          "y": 8,
+          "w": 40,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 537,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 164,
+          "w": 368,
+          "h": 420,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320,
+      "rects": [
+        {
+          "id": "place",
+          "x": 352,
+          "y": 250,
+          "w": 100,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 207,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 254,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 301,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 462,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 506,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 514,
+          "y": 1.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 470,
+          "y": 1.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 16,
+          "y": 153,
+          "w": 38,
+          "h": 38,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 79,
+          "w": 366,
+          "h": 117,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "scrollWidth": 844,
+      "scrollHeight": 390,
+      "rects": [
+        {
+          "id": "place",
+          "x": 628,
+          "y": 320,
+          "w": 100,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 483,
+          "y": 320,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 530,
+          "y": 320,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 577,
+          "y": 320,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 738,
+          "y": 320,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 782,
+          "y": 320,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 790,
+          "y": 5.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 746,
+          "y": 5.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 16,
+          "y": 223,
+          "w": 38,
+          "h": 38,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 87,
+          "w": 642,
+          "h": 179,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024,
+      "rects": [
+        {
+          "id": "place",
+          "x": 511.65625,
+          "y": 909,
+          "w": 122,
+          "h": 48,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 355.65625,
+          "y": 911,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 408.65625,
+          "y": 911,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 457.65625,
+          "y": 911,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 650.65625,
+          "y": 887.5,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 650.65625,
+          "y": 934.5,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 710,
+          "y": 10,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 659,
+          "y": 10,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 29,
+          "y": 758,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 15,
+          "y": 146,
+          "w": 521,
+          "h": 668,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "scrollHeight": 768,
+      "rects": [
+        {
+          "id": "place",
+          "x": 732.390625,
+          "y": 647,
+          "w": 141.265625,
+          "h": 48,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 563.390625,
+          "y": 649,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 620.390625,
+          "y": 649,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 673.390625,
+          "y": 649,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 900.65625,
+          "y": 625.5,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 900.65625,
+          "y": 672.5,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 960,
+          "y": 15.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 909,
+          "y": 15.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 35,
+          "y": 490,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 21,
+          "y": 168,
+          "w": 702,
+          "h": 378,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720,
+      "rects": [
+        {
+          "id": "place",
+          "x": 960.65625,
+          "y": 605.5,
+          "w": 142,
+          "h": 48,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 751.65625,
+          "y": 607.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 808.65625,
+          "y": 607.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 892.65625,
+          "y": 607.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 1147.65625,
+          "y": 584,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 1147.65625,
+          "y": 631,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 1216,
+          "y": 15.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 1165,
+          "y": 15.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 35,
+          "y": 455,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 21,
+          "y": 168,
+          "w": 958,
+          "h": 343,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080,
+      "rects": [
+        {
+          "id": "place",
+          "x": 1435.65625,
+          "y": 955,
+          "w": 142,
+          "h": 48,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 1226.65625,
+          "y": 957,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 1283.65625,
+          "y": 957,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 1367.65625,
+          "y": 957,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 1622.65625,
+          "y": 933.5,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 1622.65625,
+          "y": 980.5,
+          "w": 86.34375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 1691,
+          "y": 15.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 1640,
+          "y": 15.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 200,
+          "y": 794,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 186,
+          "y": 177,
+          "w": 1246,
+          "h": 673,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "lang": "zh-CN",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 65,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 85,
+          "y": 492,
+          "w": 70.734375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 263,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 50.859375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 70.859375,
+          "y": 492,
+          "w": 64.765625,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 263,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "ja",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 65,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 85,
+          "y": 492,
+          "w": 61.734375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 263,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "ko",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 69.9375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 89.9375,
+          "y": 492,
+          "w": 58.734375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 263,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 60.109375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 80.109375,
+          "y": 492,
+          "w": 80.359375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 260,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 207,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "de",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 56.09375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 76.09375,
+          "y": 492,
+          "w": 79.984375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 260,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 207,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "de-landscape",
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320,
+      "rects": [
+        {
+          "id": "place",
+          "x": 346.5625,
+          "y": 250,
+          "w": 105.4375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 201.5625,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 248.5625,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 295.5625,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 462,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 506,
+          "y": 250,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 514,
+          "y": 1.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 470,
+          "y": 1.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 16,
+          "y": 153,
+          "w": 38,
+          "h": 38,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 79,
+          "w": 366,
+          "h": 117,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 65.515625,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 85.515625,
+          "y": 492,
+          "w": 76.828125,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 263,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "lang": "pt-BR",
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568,
+      "rects": [
+        {
+          "id": "place",
+          "x": 167,
+          "y": 492,
+          "w": 136,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "hint",
+          "x": 167,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-left",
+          "x": 213,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "rotate-right",
+          "x": 259,
+          "y": 436.5,
+          "w": 44,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "undo",
+          "x": 17,
+          "y": 492,
+          "w": 63.140625,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "swap",
+          "x": 83.140625,
+          "y": 492,
+          "w": 67.9375,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "restart",
+          "x": 272,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "help",
+          "x": 234,
+          "y": 8,
+          "w": 38,
+          "h": 44,
+          "visible": true
+        },
+        {
+          "id": "postcard",
+          "x": 18,
+          "y": 260,
+          "w": 40,
+          "h": 40,
+          "visible": true
+        },
+        {
+          "id": "board",
+          "x": 11,
+          "y": 100,
+          "w": 298,
+          "h": 207,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "hint previews without consuming a turn",
+    "hint enables confirmation",
+    "confirmed placement records an action",
+    "undo restores original save",
+    "swap consumes exactly one action",
+    "chapter advances through actual play",
+    "22 confirmed moves persisted",
+    "refresh restores score",
+    "refresh restores board",
+    "visible legal slot exists",
+    "mouse selection enables place",
+    "keyboard rotates tile",
+    "keyboard hint and Enter place",
+    "help opens and contains new guidance",
+    "new-game dialog preserves current save",
+    "touch selection shows preview",
+    "reduced motion stops stream animation",
+    "landscape postcard downloads",
+    "download is valid standalone SVG",
+    "touch drag moves map without placing",
+    "two-finger pinch zooms without placing",
+    "last tile opens end dialog",
+    "undo from end reopens play",
+    "free mode starts with unlimited supply",
+    "free mode retains unlimited supply after rewards",
+    "corrupt save recovers to a playable new garden",
+    "storage unavailable remains playable and reports failure",
+    "lobby cover loads with valid SVG",
+    "return link retains selected language",
+    "file protocol supports direct play",
+    "no script exceptions",
+    "no page scrolling zh-CN 320x568",
+    "controls visible zh-CN 320x568",
+    "no page scrolling zh-CN 360x640",
+    "controls visible zh-CN 360x640",
+    "no page scrolling zh-CN 390x844",
+    "controls visible zh-CN 390x844",
+    "no page scrolling zh-CN 568x320",
+    "controls visible zh-CN 568x320",
+    "no page scrolling zh-CN 844x390",
+    "controls visible zh-CN 844x390",
+    "no page scrolling zh-CN 768x1024",
+    "controls visible zh-CN 768x1024",
+    "no page scrolling zh-CN 1024x768",
+    "controls visible zh-CN 1024x768",
+    "no page scrolling zh-CN 1280x720",
+    "controls visible zh-CN 1280x720",
+    "no page scrolling zh-CN 1920x1080",
+    "controls visible zh-CN 1920x1080",
+    "no page scrolling zh-CN 320x568",
+    "controls visible zh-CN 320x568",
+    "no page scrolling en 320x568",
+    "controls visible en 320x568",
+    "no page scrolling ja 320x568",
+    "controls visible ja 320x568",
+    "no page scrolling ko 320x568",
+    "controls visible ko 320x568",
+    "no page scrolling fr 320x568",
+    "controls visible fr 320x568",
+    "no page scrolling de 320x568",
+    "controls visible de 320x568",
+    "no page scrolling de-landscape 568x320",
+    "controls visible de-landscape 568x320",
+    "no page scrolling es 320x568",
+    "controls visible es 320x568",
+    "no page scrolling pt-BR 320x568",
+    "controls visible pt-BR 320x568"
+  ],
+  "errors": []
+}

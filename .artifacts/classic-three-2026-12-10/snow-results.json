@@ -1,0 +1,63 @@
+{
+  "samples": [
+    {
+      "level": 1,
+      "moves": 4,
+      "input": "CDP keyboard",
+      "actionGuidance": "solver route",
+      "won": true,
+      "undoAfterWin": true
+    },
+    {
+      "level": 36,
+      "moves": 12,
+      "input": "CDP simulated touch",
+      "actionGuidance": "solver route",
+      "won": true,
+      "undoAfterWin": true
+    },
+    {
+      "level": 72,
+      "moves": 20,
+      "input": "CDP keyboard",
+      "actionGuidance": "solver route",
+      "won": true,
+      "undoAfterWin": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "scrollWidth": 568,
+      "scrollHeight": 320
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    }
+  ],
+  "errors": [],
+  "browser": "Chrome/158.0.8127.108",
+  "rawErrors": []
+}

@@ -19,10 +19,13 @@
     </header>
     <main class="workspace">
       <section class="landscape" data-i18n-label="landscape">
-        <div class="map-heading"><div><span class="eyebrow" data-i18n="eyebrow">A LITTLE WORLD, PIECE BY PIECE</span><p data-i18n="tagline">把日子，拼成喜欢的模样。</p></div><span id="mode-badge" class="mode-badge"></span></div>
+        <div class="map-heading"><div><span class="eyebrow" data-i18n="eyebrow">一块地，一点点小美好</span><p data-i18n="tagline">把日子，拼成喜欢的模样。</p></div><div class="map-stamps"><span id="chapter-badge"></span><span id="mode-badge" class="mode-badge"></span></div></div>
         <div class="stage" id="stage">
+          <svg class="field-sketch" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M-40 440Q110 380 210 437T430 452M-40 453Q104 393 209 452T431 466M780 131Q891 65 1050 139M792 145Q900 81 1050 152"/><path d="m76 380 8-5 8 5m15-14 7-5 7 5m684-130 8-5 8 5m19 10 6-4 6 4"/><path d="M65 520q11-33 3-59m0 28q-24-1-22-18 18 2 22 18m1 9q24-6 24-22-21 4-24 22m852-234q-12-33-4-59m0 28q24-1 22-18-18 2-22 18m-1 9q-24-6-24-22 21 4 24 22"/></g></svg>
           <svg id="board" tabindex="0" role="group" data-i18n-label="boardLabel"><defs id="board-defs"></defs><g id="world"><g id="slots"></g><g id="tiles"></g><g id="ghost" pointer-events="none"></g></g></svg>
-          <div class="map-mark" aria-hidden="true"><svg viewBox="0 0 50 60"><path d="M25 8v37M9 27h32M25 11l-4 11 4-2 4 2ZM20 43l5 6 5-6"/></svg><span>N</span></div>
+          <div id="onboarding" class="onboarding"><span><b>01</b><i data-i18n="stepSelect">选一处空地</i></span><span><b>02</b><i data-i18n="stepRotate">转一转方向</i></span><span><b>03</b><i data-i18n="stepPlace">种下一片风景</i></span></div>
+          <div id="preview-card" class="preview-card" hidden aria-hidden="true"></div>
+          <button id="postcard" class="postcard-button icon-button" data-i18n-label="postcard" data-i18n-title="postcard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3ZM3 16l5-6 5 6 3-3 5 5"/><circle cx="16" cy="9" r="2"/></svg></button>
           <div class="zoom-tools"><button id="zoom-out" class="icon-button" data-i18n-label="zoomOut">−</button><button id="fit" class="icon-button" data-i18n-label="fit" data-i18n-title="fit">⌖</button><button id="zoom-in" class="icon-button" data-i18n-label="zoomIn">+</button></div>
           <div id="floating-score" class="floating-score" aria-hidden="true"></div>
         </div>
@@ -30,17 +33,17 @@
       </section>
       <aside class="journal">
         <div class="journal-heading"><span class="eyebrow" data-i18n="journal">田园手记</span><span aria-hidden="true">✳</span></div>
-        <div class="stats"><div><span data-i18n="score">风景分</span><strong id="score">0</strong></div><div><span data-i18n="remaining">剩余地块</span><strong id="remaining">36<small>▱</small></strong></div></div>
+        <div class="stats"><div><span class="stat-long" data-i18n="score">风景分</span><span class="stat-short" data-i18n="scoreShort">分数</span><strong id="score">0</strong></div><div><span class="stat-long" data-i18n="remaining">剩余地块</span><span class="stat-short" data-i18n="remainingShort">余块</span><strong id="remaining">36<small>▱</small></strong></div></div>
         <div class="quests-heading"><h2 data-i18n="quests">三个小心愿</h2><span id="completed"></span></div>
         <div id="quests" class="quests"></div>
         <div class="reward-note" data-i18n="rewardNote">每个心愿，换来 5 块新风景。</div>
-        <div class="journal-bottom"><svg viewBox="0 0 180 70" aria-hidden="true"><path d="M9 58q30-14 56-7t48-3 58 6M16 62q63-9 144 0M61 49V24l18-10 19 11v24M58 25l21-15 22 16M70 49V35h10v14m8-20h5v6h-5ZM121 47V24m-9 8 9-18 10 18Zm-76 17V30m-8 7 8-18 9 18Z"/><path d="M17 22q5-6 10 0 5-6 10 0m99-12q5-6 10 0 5-6 10 0"/></svg><p data-i18n="noRush">没有倒计时。<br>小世界，慢慢来。</p></div>
+        <div class="journal-bottom"><div id="chapter-art" aria-hidden="true"></div><span class="eyebrow" data-i18n="growing">正在长大的风景</span><h3 id="chapter-title"></h3><div class="chapter-track"><i id="chapter-progress"></i></div><p id="chapter-next"></p><span class="quiet-note" data-i18n="noRushShort">小世界，慢慢来。</span></div>
       </aside>
     </main>
     <section class="tile-tray" data-i18n-label="tray">
-      <div class="current-tile"><div id="tile-preview" class="tile-preview"></div><div class="tile-name"><span class="eyebrow" data-i18n="current">手中的地块</span><strong id="tile-name"></strong><span id="rotation-label"></span></div></div>
+      <div class="current-tile"><div id="tile-preview" class="tile-preview"></div><div class="tile-name"><span class="eyebrow" data-i18n="current">手中的地块</span><strong id="tile-name"></strong><strong id="tile-short-name"></strong><span id="rotation-label"></span></div></div>
       <div class="next-tiles"><span class="eyebrow" data-i18n="next">接下来</span><div id="next-previews"></div></div>
-      <div class="placement-controls"><div class="rotate-controls"><button id="rotate-left" data-i18n-label="rotateLeft" data-i18n-title="rotateLeft">↶</button><span data-i18n="rotate">旋转</span><button id="rotate-right" data-i18n-label="rotateRight" data-i18n-title="rotateRight">↷</button></div><button id="place" class="primary" disabled><span data-i18n="place">放在这里</span><span aria-hidden="true">↗</span></button></div>
+      <div class="placement-controls"><div class="rotate-controls"><button id="hint" data-i18n-label="hint" data-i18n-title="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 3h4M12 1V0M3 3 1 1m20 2 2-2M1 10h1m20 0h1"/></svg></button><button id="rotate-left" data-i18n-label="rotateLeft" data-i18n-title="rotateLeft">↶</button><span data-i18n="rotate">旋转</span><button id="rotate-right" data-i18n-label="rotateRight" data-i18n-title="rotateRight">↷</button></div><button id="place" class="primary" disabled><span data-i18n="place">放在这里</span><span aria-hidden="true">↗</span></button></div>
       <div class="secondary-controls"><button id="undo" data-i18n-label="undo" data-i18n-title="undo"><span aria-hidden="true">↶</span><span data-i18n="undo">撤回一步</span></button><button id="swap"><span aria-hidden="true">⇄</span><span id="swap-label"></span></button></div>
     </section>
     <footer class="bottom-line"><span id="save-status"></span><span data-i18n="controls">拖动看风景 · 滚轮缩放 · Q / E 旋转</span><span aria-hidden="true">BOOPLAND · HEX MEADOW</span></footer>

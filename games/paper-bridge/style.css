@@ -14,3 +14,27 @@ dialog{max-width:min(520px,calc(100vw - 28px));width:520px;max-height:calc(100dv
 .hint-button .switch{flex-shrink:0}
 @media(max-width:370px) and (min-height:501px){.hint-button>svg{display:none}}
 @media(max-height:500px){.material b{font-size:10px}}
+
+/* Free construction tools keep the same compact paper workbench. */
+.edit-actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+.edit-actions .edit-button{min-width:0;flex-direction:column;line-height:1.3;padding-inline:2px}
+.build-mode{min-height:44px;padding:3px 5px;border-radius:4px;background:#e7ecdd;color:var(--green);font-size:11px;line-height:1.35;text-align:left;max-width:125px}
+.build-mode:hover:not(:disabled){background:#dce5ce}
+.budget-heading{flex-wrap:wrap}
+#move[aria-pressed=true]{background:#e0e9e7;border-color:#8ba5a7}
+.hint-button{min-height:44px}
+@media(max-width:760px) and (min-height:501px){
+  .edit-actions .edit-button{width:auto;min-width:34px;padding:6px}
+  .build-mode{font-size:10px;max-width:100px}
+  .budget-heading{gap:3px}
+}
+@media(max-height:500px){
+  .notebook{grid-template-columns:minmax(0,1fr) 196px}
+  .toolkit{gap:4px}
+  .materials .material{min-height:56px}
+  .build-mode{min-height:36px;font-size:10px;max-width:104px}
+  .budget-heading strong{font-size:16px}
+  .edit-actions{gap:3px}
+  .edit-actions .edit-button{min-width:0;min-height:44px}
+  .hint-button{min-height:36px}
+}

@@ -1,0 +1,229 @@
+{
+  "checks": [],
+  "layouts": [
+    {
+      "label": "desktop-first",
+      "w": 1280,
+      "h": 720,
+      "sw": 1280,
+      "sh": 720,
+      "items": [
+        {
+          "id": "board",
+          "x": 221.5,
+          "y": 117,
+          "w": 531,
+          "h": 531
+        },
+        {
+          "id": "back",
+          "x": 58,
+          "y": 18,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "library",
+          "x": 1126,
+          "y": 18,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "help",
+          "x": 1178,
+          "y": 18,
+          "w": 44,
+          "h": 44
+        },
+        {
+          "id": "undo",
+          "x": 952,
+          "y": 461.390625,
+          "w": 82,
+          "h": 62
+        },
+        {
+          "id": "hint",
+          "x": 1041,
+          "y": 461.390625,
+          "w": 82,
+          "h": 62
+        },
+        {
+          "id": "restart",
+          "x": 1130,
+          "y": 461.390625,
+          "w": 82,
+          "h": 62
+        },
+        {
+          "id": "status",
+          "x": 952,
+          "y": 537.390625,
+          "w": 260,
+          "h": 42
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "desktop-first.png"
+  ],
+  "errors": [],
+  "browser": "Chrome/158.0.8127.108",
+  "elapsedSeconds": 138.354,
+  "rounds": 48,
+  "realActions": "per round: choose/reset, complete one path with mouse or touch, undo, analyze hint, apply, undo, resize; reload every 8 rounds",
+  "hintWallMs": {
+    "min": 42,
+    "max": 67,
+    "median": 48
+  },
+  "performance": [
+    {
+      "name": "Timestamp",
+      "value": 428703.435141
+    },
+    {
+      "name": "AudioHandlers",
+      "value": 0
+    },
+    {
+      "name": "AudioWorkletProcessors",
+      "value": 0
+    },
+    {
+      "name": "Documents",
+      "value": 2
+    },
+    {
+      "name": "Frames",
+      "value": 2
+    },
+    {
+      "name": "JSEventListeners",
+      "value": 26
+    },
+    {
+      "name": "LayoutObjects",
+      "value": 438
+    },
+    {
+      "name": "MediaKeySessions",
+      "value": 0
+    },
+    {
+      "name": "MediaKeys",
+      "value": 0
+    },
+    {
+      "name": "Nodes",
+      "value": 590
+    },
+    {
+      "name": "Resources",
+      "value": 9
+    },
+    {
+      "name": "ContextLifecycleStateObservers",
+      "value": 7
+    },
+    {
+      "name": "V8PerContextDatas",
+      "value": 1
+    },
+    {
+      "name": "WorkerGlobalScopes",
+      "value": 0
+    },
+    {
+      "name": "UACSSResources",
+      "value": 0
+    },
+    {
+      "name": "RTCPeerConnections",
+      "value": 0
+    },
+    {
+      "name": "ResourceFetchers",
+      "value": 2
+    },
+    {
+      "name": "AdSubframes",
+      "value": 0
+    },
+    {
+      "name": "DetachedScriptStates",
+      "value": 0
+    },
+    {
+      "name": "ArrayBufferContents",
+      "value": 0
+    },
+    {
+      "name": "LayoutCount",
+      "value": 526
+    },
+    {
+      "name": "RecalcStyleCount",
+      "value": 815
+    },
+    {
+      "name": "LayoutDuration",
+      "value": 0.085875
+    },
+    {
+      "name": "RecalcStyleDuration",
+      "value": 0.139934
+    },
+    {
+      "name": "DevToolsCommandDuration",
+      "value": 0.010053
+    },
+    {
+      "name": "ScriptDuration",
+      "value": 0.129829
+    },
+    {
+      "name": "V8CompileDuration",
+      "value": 0.000053
+    },
+    {
+      "name": "TaskDuration",
+      "value": 0.731776
+    },
+    {
+      "name": "TaskOtherDuration",
+      "value": 0.366032
+    },
+    {
+      "name": "ThreadTime",
+      "value": 0.717922
+    },
+    {
+      "name": "ProcessTime",
+      "value": 14.983189
+    },
+    {
+      "name": "JSHeapUsedSize",
+      "value": 1222540
+    },
+    {
+      "name": "JSHeapTotalSize",
+      "value": 6553600
+    },
+    {
+      "name": "FirstMeaningfulPaint",
+      "value": 428681.127872
+    },
+    {
+      "name": "DomContentLoaded",
+      "value": 428681.110261
+    },
+    {
+      "name": "NavigationStart",
+      "value": 428681.095069
+    }
+  ]
+}

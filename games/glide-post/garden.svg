@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" fill="none">
+ <g stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 732Q170 665 323 769T660 817Q890 696 1110 784T1600 701V1000H0Z" fill="#e7eadb" opacity=".55"/>
+  <path d="M0 875Q239 797 452 882T862 899Q1205 786 1600 851V1000H0Z" fill="#dce4d3" opacity=".48"/>
+  <path d="M32 210Q72 194 102 207M50 218Q74 209 90 214M1353 152Q1397 131 1440 149M1374 162Q1401 150 1421 159" stroke="#c3c8b1" stroke-width="1.2" opacity=".65"/>
+  <g fill="#fffdf4" stroke="#d9d9c8" stroke-width="1.2" opacity=".7"><path d="M98 129Q78 130 84 118Q88 108 100 111Q97 90 115 88Q136 86 138 107Q156 100 161 114Q170 134 148 132Z"/><path d="M1423 272Q1405 271 1411 258Q1417 247 1429 253Q1430 227 1452 230Q1467 231 1471 248Q1492 242 1496 258Q1504 275 1485 275Z"/></g>
+  <g transform="translate(42 675) rotate(-5)" stroke="#89977d" stroke-width="1.8" opacity=".55">
+   <path d="M0 186Q16 139 8 93M12 147Q-29 142-23 116Q1 112 12 147M11 127Q43 114 42 93Q16 94 11 127M10 102Q-13 89-8 71Q11 72 10 102" fill="#c7d3b4"/>
+   <path d="M32 187Q63 130 56 76M55 127Q27 119 30 99Q52 97 55 127M58 109Q85 103 87 83Q63 80 58 109" fill="#d3dcc3"/>
+   <g fill="#e1bcac" stroke="#bc9f8b"><path d="M55 83Q31 77 42 65Q34 46 51 47Q60 30 68 48Q87 47 79 64Q86 81 66 81Z"/><circle cx="59" cy="65" r="8" fill="#e6cc91"/></g>
+  </g>
+  <g transform="translate(1480 739)" stroke="#a1ab8c" stroke-width="1.5" opacity=".6">
+   <path d="M8 140Q-9 91 1 37M1 94Q-31 92-32 68Q-7 66 1 94M0 69Q24 66 28 42Q5 40 0 69" fill="#c3cfaf"/><path d="M44 140Q36 88 55 51M41 110Q15 100 20 80Q40 82 41 110M46 89Q75 91 80 67Q56 60 46 89" fill="#d0d8bb"/>
+   <path d="M0 43Q-18 30-10 20Q-1 13 5 28Q10 9 20 18Q29 31 8 44Z" fill="#d9b5a8" stroke="#b79989"/>
+  </g>
+  <g transform="translate(1330 823) rotate(5)" stroke="#b2b5a0" stroke-width="1.3" opacity=".5"><path d="M0 43V4L38-20L76 6V43Z" fill="#f6eddc"/><path d="M-8 7L38-30L84 8L76 13L38-17L0 14Z" fill="#c9d1b8"/><path d="M31 43V22Q39 11 48 22V43M11 17H23V29H11ZM58 17H68V29H58Z" fill="#e4d8b9"/><path d="M38-13V0M32-6H44M53-22V-37H63V-15"/></g>
+  <path d="M169 876l7-16m-7 16l-4-9m995 28l4-15m-4 15l-7-8M1279 908l6-15m-6 15l-7-7" stroke="#a6b493" stroke-width="1.6" opacity=".6"/>
+  <g stroke="#b5bea8" stroke-width="1.2" opacity=".7"><path d="M209 236q7-8 13 0q6-8 13 0M1280 360q6-7 11 0q6-7 12 0"/></g>
+ </g>
+</svg>
