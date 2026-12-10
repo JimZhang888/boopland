@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT } = window.PaperTD;
+  const { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT, gridLine } = window.PaperTD;
   const Art = window.PaperArt;
   const i18n = window.BooplandI18n;
   const tr = (key, params) => i18n.t('maxtd.' + key, params);
@@ -17,6 +17,9 @@
   const supportTypes = ['damage', 'speed', 'slow'];
   const shortcuts = ['wall', ...attackTypes, ...supportTypes];
   const STORAGE_KEY = 'boopland-maxtd-records-v1';
+  const SAVE_KEY = 'boopland-maxtd-battle-v1';
+  let saveAvailable = true, lastSaved = 0, restoredNotice = null;
+  const undoHistory = [];
   let storageAvailable = true, records = [], best = 0;
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -24,7 +27,7 @@
     best = Number.isFinite(stored.best) ? Math.max(0, stored.best) : 0;
   } catch { storageAvailable = false; }
   let game = new Game(), selectedType = null, selectedId = null, hover = null, hoverCheck = null, keyboardCell = null;
-  let paused = false, speed = 1, showPath = true, pointerDown = false, lastDragCell = '', runRecorded = false;
+  let paused = false, speed = 1, showPath = true, pointerDown = false, lastDragCell = null, dragRecorded = false, runRecorded = false;
   let lastFrame = performance.now(), lastUI = 0, lastHover = 0, uiSignature = '', noteSignature = '';
   let artTime = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,6 +39,49 @@
   const percent = n => `${Math.round(n * 100)}%`;
   const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   function makeRunId() { return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 9); }
+  function saveBattle() {
+    try {
+      if (game.status === 'over') localStorage.removeItem(SAVE_KEY);
+      else localStorage.setItem(SAVE_KEY, JSON.stringify({ version: 1, battle: game.save(), runId, speed, showPath }));
+      saveAvailable = true;
+    } catch { saveAvailable = false; }
+    lastSaved = performance.now();
+    $('save-status').textContent = tr(saveAvailable ? 'saveReady' : 'saveUnavailable');
+  }
+  function restoreBattle() {
+    let raw;
+    try { raw = localStorage.getItem(SAVE_KEY); } catch { saveAvailable = false; return; }
+    try {
+      if (!raw) return;
+      const saved = JSON.parse(raw), restored = saved.version === 1 && Game.restore(saved.battle);
+      if (!restored || typeof saved.runId !== 'string' || saved.runId.length > 80) throw new Error('Invalid save');
+      game = restored; runId = saved.runId; paused = game.status === 'wave';
+      speed = [1, 2, 3, 5, 10].includes(saved.speed) ? saved.speed : 1;
+      showPath = saved.showPath !== false;
+      document.querySelectorAll('.speed').forEach(b => { const active = Number(b.dataset.speed) === speed; b.classList.toggle('active', active); b.setAttribute('aria-pressed', String(active)); });
+      $('path-btn').classList.toggle('active', showPath); $('path-btn').setAttribute('aria-pressed', String(showPath));
+      restoredNotice = paused ? 'battleRestored' : 'planRestored';
+    } catch { restoredNotice = 'saveInvalid'; }
+  }
+  function canUndo() { return undoHistory.length > 0 && (game.status === 'prep' || (paused && game.status === 'wave')); }
+  function editBattle(action) {
+    const remember = (game.status === 'prep' || paused) && !(pointerDown && dragRecorded);
+    const snapshot = remember ? game.save() : null;
+    const result = action();
+    if (result.ok) {
+      if (snapshot) { undoHistory.push(snapshot); if (undoHistory.length > 30) undoHistory.shift(); if (pointerDown) dragRecorded = true; }
+      if (!pointerDown) saveBattle();
+    }
+    return result;
+  }
+  function undoEdit() {
+    if (!canUndo()) return;
+    const restored = Game.restore(undoHistory.at(-1));
+    if (!restored) return;
+    undoHistory.pop(); restored.autoWaves = game.autoWaves; game = restored;
+    selectedId = null; hoverCheck = null; noteSignature = ''; pointerDown = false; lastDragCell = null;
+    saveBattle(); updateUI(true); toast('undone');
+  }
 
   document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', Art.icon(el.dataset.icon)));
   $('sound-btn').innerHTML = Art.icon('muted');
@@ -59,6 +105,7 @@
     document.title = tr('pageTitle');
     document.querySelector('meta[name="description"]').content = tr('metaDescription');
     i18n.apply();
+    $('save-status').textContent = tr(saveAvailable ? 'saveReady' : 'saveUnavailable');
     renderUnitCards(); updateSoundButton(); renderRecords();
     if (detailType) renderUnitDetails(detailType);
     $('wave-banner-text').textContent = tr('waveNumber', { wave: pad(game.wave) });
@@ -117,6 +164,8 @@
     dialog.addEventListener('close', () => { lastFrame = performance.now(); updateUI(true); });
   }
   $('help-btn').addEventListener('click', () => openDialog('help-dialog'));
+  $('tools-btn').addEventListener('click', () => { saveBattle(); openDialog('tools-dialog'); });
+  $('planning-mode').addEventListener('change', e => { game.autoWaves = !e.target.checked; saveBattle(); updateUI(true); });
   $('records-btn').addEventListener('click', () => { renderRecords(); openDialog('records-dialog'); });
   $('new-game-btn').addEventListener('click', () => { $('records-dialog').close(); openDialog('restart-dialog'); });
   $('confirm-restart').addEventListener('click', restart);
@@ -133,9 +182,9 @@
   function restart() {
     recordRun(true); dialogs.forEach(d => d.close());
     game = new Game(); runId = makeRunId(); runRecorded = false;
-    selectedType = null; selectedId = null; hoverCheck = null; paused = false; pointerDown = false; lastDragCell = '';
+    selectedType = null; selectedId = null; hoverCheck = null; paused = false; pointerDown = false; lastDragCell = null; undoHistory.length = 0;
     clearTimeout(bannerTimer); $('wave-banner').hidden = true; noteSignature = ''; uiSignature = '';
-    updateUI(true); toast('newRun');
+    saveBattle(); updateUI(true); toast('newRun');
   }
   function selectType(type) {
     if (game.status === 'over') { toast('gameFinished', {}, true); return; }
@@ -152,24 +201,26 @@
     if (game.status === 'prep') {
       paused = false; game.startWave();
     } else paused = !paused;
-    lastFrame = performance.now(); updateUI(true);
+    if (!paused && game.status === 'wave') undoHistory.length = 0;
+    lastFrame = performance.now(); saveBattle(); updateUI(true);
   }
   $('wave-btn').addEventListener('click', runWaveControl);
   document.querySelectorAll('.speed').forEach(btn => btn.addEventListener('click', () => {
     speed = Number(btn.dataset.speed);
     document.querySelectorAll('.speed').forEach(b => { b.classList.toggle('active', Number(b.dataset.speed) === speed); b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === speed)); });
+    saveBattle();
   }));
-  function togglePath() { showPath = !showPath; $('path-btn').classList.toggle('active', showPath); $('path-btn').setAttribute('aria-pressed', String(showPath)); }
+  function togglePath() { showPath = !showPath; $('path-btn').classList.toggle('active', showPath); $('path-btn').setAttribute('aria-pressed', String(showPath)); saveBattle(); }
   $('path-btn').addEventListener('click', togglePath);
   function upgradeSelected() {
     if (selectedId === null) return;
-    const result = game.upgrade(selectedId);
+    const result = editBattle(() => game.upgrade(selectedId));
     if (!result.ok) showFailure(result); else { toast('upgraded'); noteSignature = ''; }
     updateUI(true);
   }
   function sellSelected() {
     if (selectedId === null) return;
-    const result = game.sell(selectedId);
+    const result = editBattle(() => game.sell(selectedId));
     if (!result.ok) showFailure(result); else { toast('sold', { cost: result.refund }); selectedId = null; noteSignature = ''; }
     updateUI(true);
   }
@@ -187,7 +238,7 @@
   }
   function updateNote() {
     const b = game.buildings.find(b => b.id === selectedId), type = b?.type || selectedType;
-    const signature = [type, b?.id, b?.level, game.buffs.damage, game.buffs.speed, game.buffs.slow, game.status].join('|');
+    const signature = [type, b?.id, b?.level, game.buffs.damage, game.buffs.speed, game.buffs.slow, game.status, canUndo()].join('|');
     if (noteSignature === signature) {
       const upgradeButton = $('note-upgrade');
       if (upgradeButton && b) upgradeButton.disabled = game.money < game.upgradeCost(b) || game.status === 'over';
@@ -196,12 +247,13 @@
     noteSignature = signature;
     const note = $('field-note');
     note.hidden = false;
+    const undo = `<button id="note-undo" class="undo-button" title="${escapeHTML(tr('undoTitle'))}" aria-label="${escapeHTML(tr('undoTitle'))}" ${canUndo() ? '' : 'disabled'}>↶</button>`;
     if (!type) {
       note.className = 'field-note';
       const hint = document.createElement('p');
       hint.className = 'selection-hint';
       hint.textContent = tr('deployHint');
-      note.replaceChildren(hint);
+      note.innerHTML = undo; note.append(hint); $('note-undo').addEventListener('click', undoEdit);
       return;
     }
     const t = unit(type);
@@ -209,7 +261,8 @@
     const canUpgrade = b && b.type !== 'wall' && b.level < 3, cost = b ? game.upgradeCost(b) : 0;
     const actions = b ? `${canUpgrade ? `<button class="upgrade-button" id="note-upgrade" ${game.money < cost || game.status === 'over' ? 'disabled' : ''}>${Art.icon('upgrade')}${tr('upgradeCost', { cost })}</button>` : ''}<button class="sell-button" id="note-sell" ${game.status === 'over' ? 'disabled' : ''}>${Art.icon('sell')}${tr('sellRefund', { cost: game.sellValue(b) })}</button>` : `<button id="note-info">${Art.icon('info')}${tr('details')}</button><button id="note-cancel">${tr('cancel')}</button>`;
     const subtitle = b ? (type === 'wall' ? tr('basic') : tr('level', { level: b.level }) + (b.level === 3 ? ' · ' + tr('maxLevel') : '')) : tr('deployCost', { cost: t.cost });
-    note.innerHTML = `<span class="note-art">${Art.portrait(type)}</span><p><strong>${escapeHTML(t.name)} <small>${subtitle}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
+    note.innerHTML = `${undo}<span class="note-art">${Art.portrait(type)}</span><p><strong>${escapeHTML(t.name)} <small>${subtitle}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
+    $('note-undo').addEventListener('click', undoEdit);
     $('note-upgrade')?.addEventListener('click', upgradeSelected);
     $('note-sell')?.addEventListener('click', sellSelected);
     $('note-cancel')?.addEventListener('click', clearSelection);
@@ -229,6 +282,11 @@
   function updateUI(force = false) {
     const signature = [game.money, game.wave, game.cleared, game.lives, game.status, game.enemies.length, game.queue.length, paused, selectedType, selectedId, game.revision, best].join('|');
     if (!force && signature === uiSignature) return; uiSignature = signature;
+    $('planning-mode').checked = !game.autoWaves;
+    $('planning-mode').disabled = game.status === 'over';
+    $('tools-btn').classList.toggle('planning-active', !game.autoWaves);
+    const next = game.waveInfo(game.wave + 1);
+    $('planning-intel').textContent = `${tr('nextWave')} · ${tr('waveNumber', { wave: next.wave })} · ${tr('smallCount', { count: next.small })}${next.big ? ' + ' + tr('bigCount', { count: next.big }) : ''} · HP ×${next.multiplier.toFixed(2)}`;
     $('money-value').textContent = game.money; $('wave-value').textContent = pad(game.wave); $('lives-value').textContent = game.lives; $('best-value').textContent = pad(best);
     $('wave-hp').textContent = 'HP ×' + game.waveInfo(game.wave).multiplier.toFixed(2);
     document.body.classList.toggle('animations-paused', paused || dialogs.some(d => d.open) || document.hidden || game.status === 'over');
@@ -272,24 +330,33 @@
     const b = game.buildingAt(cell.x, cell.y);
     if (b) { if (!dragging) { selectedId = b.id; selectedType = null; noteSignature = ''; updateUI(true); } return; }
     if (selectedType) {
-      const result = game.place(selectedType, cell.x, cell.y);
+      const result = editBattle(() => game.place(selectedType, cell.x, cell.y));
       if (!result.ok) { if (!dragging || result.code !== 'funds') showFailure(result); }
       else hoverCheck = null;
       updateUI(true);
+      return result.ok;
     } else { selectedId = null; noteSignature = ''; updateUI(true); }
   }
   canvas.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    e.preventDefault(); canvas.focus({ preventScroll: true }); keyboardCell = null;
-    hover = pointerCell(e); pointerDown = true; lastDragCell = hover ? `${hover.x},${hover.y}` : '';
+    // CSS touch-action handles touch scrolling; only mouse input needs default selection suppressed.
+    if (e.pointerType !== 'touch') e.preventDefault();
+    canvas.focus({ preventScroll: true }); keyboardCell = null;
+    hover = pointerCell(e); pointerDown = true; lastDragCell = hover; dragRecorded = false;
     canvas.setPointerCapture(e.pointerId); actOnCell(hover);
   });
   canvas.addEventListener('pointermove', e => {
     hover = pointerCell(e); hoverCheck = null;
-    if (pointerDown && selectedType === 'wall' && hover) { const k = `${hover.x},${hover.y}`; if (k !== lastDragCell) { lastDragCell = k; actOnCell(hover, true); } }
+    if (pointerDown && selectedType === 'wall' && hover) {
+      for (const cell of gridLine(lastDragCell || hover, hover).slice(lastDragCell ? 1 : 0)) {
+        if (game.buildingAt(cell.x, cell.y)) continue;
+        if (!actOnCell(cell, true)) break;
+      }
+      lastDragCell = hover;
+    } else if (!hover) lastDragCell = null;
   });
-  canvas.addEventListener('pointerup', e => { pointerDown = false; if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId); if (e.pointerType === 'touch') { hover = null; hoverCheck = null; } });
-  canvas.addEventListener('pointercancel', () => { pointerDown = false; hover = null; });
+  canvas.addEventListener('pointerup', e => { pointerDown = false; lastDragCell = null; saveBattle(); if (e.pointerType === 'touch') { hover = null; hoverCheck = null; } });
+  canvas.addEventListener('pointercancel', () => { pointerDown = false; lastDragCell = null; hover = null; saveBattle(); });
   canvas.addEventListener('pointerleave', () => { if (!pointerDown) { hover = null; hoverCheck = null; } });
   canvas.addEventListener('contextmenu', e => { e.preventDefault(); clearSelection(); });
   document.addEventListener('keydown', e => {
@@ -301,6 +368,7 @@
     else if (e.key === 'Escape') clearSelection();
     else if (e.key.toLowerCase() === 'q') togglePath();
     else if (e.key.toLowerCase() === 'u') upgradeSelected();
+    else if (e.key.toLowerCase() === 'z') { e.preventDefault(); undoEdit(); }
     else if (e.key === 'Delete') sellSelected();
     else if (e.key.startsWith('Arrow') && document.activeElement === canvas) {
       e.preventDefault(); keyboardCell ||= { x: 4, y: 6 };
@@ -311,8 +379,8 @@
       hover = { ...keyboardCell }; hoverCheck = null;
     } else if (e.key === 'Enter' && document.activeElement === canvas) { e.preventDefault(); keyboardCell ||= { x: 4, y: 6 }; actOnCell(keyboardCell); }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && game.status === 'wave') { paused = true; updateUI(true); } lastFrame = performance.now(); });
-  window.addEventListener('pagehide', () => recordRun(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { pointerDown = false; if (game.status === 'wave') paused = true; saveBattle(); updateUI(true); } lastFrame = performance.now(); });
+  window.addEventListener('pagehide', () => { recordRun(false); saveBattle(); });
 
   const background = document.createElement('canvas'); background.width = W; background.height = H;
   const bg = background.getContext('2d');
@@ -453,12 +521,15 @@
       if (event.type === 'clear') {
         if (game.cleared > best) best = game.cleared;
         recordRun(false);
-        toast('waveCleared', { wave: event.wave, bonus: event.bonus });
+        undoHistory.length = 0;
+        toast(game.autoWaves ? 'waveCleared' : 'waveReady', { wave: event.wave, bonus: event.bonus });
+        saveBattle();
       }
       if (event.type === 'over') {
         const newBest = game.cleared >= best && game.cleared > 0; recordRun(true); paused = false;
         $('final-wave').textContent = game.cleared; $('final-kills').textContent = game.kills; $('final-best').textContent = best;
         gameOverWasBest = newBest;
+        undoHistory.length = 0; saveBattle();
         $('final-message').textContent = tr(newBest ? 'newBest' : 'defeated', { wave: game.wave });
         $('final-message').classList.toggle('new-best', newBest); $('wave-banner').hidden = true; openDialog('gameover-dialog');
       }
@@ -468,13 +539,17 @@
     const dt = Math.min((now - lastFrame) / 1000, .12); lastFrame = now;
     if (!paused && !dialogs.some(d => d.open) && !document.hidden && game.status !== 'over') artTime += dt * speed;
     if (!paused && !dialogs.some(d => d.open) && game.status === 'wave' && !document.hidden) {
+      undoHistory.length = 0;
       let remaining = dt * speed;
       while (remaining > 0.00001 && game.status === 'wave') { const step = Math.min(1 / 60, remaining); game.update(step); remaining -= step; }
     }
     processEvents();
+    if (game.status === 'wave' && !paused && now - lastSaved > 2000) saveBattle();
     if (now - lastUI > 80) { updateUI(); lastUI = now; }
     if (!document.hidden) draw(now);
     requestAnimationFrame(frame);
   }
-  applyLanguage(); fitBoard(); requestAnimationFrame(frame);
+  restoreBattle(); applyLanguage(); fitBoard();
+  if (restoredNotice) toast(restoredNotice, {}, restoredNotice === 'saveInvalid');
+  requestAnimationFrame(frame);
 })();

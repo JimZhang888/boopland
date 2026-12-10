@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "baseCommit": "8d11049",
+  "uncommitted": true,
+  "score": {
+    "previous": 90.5,
+    "current": 92.5,
+    "rule": "v1",
+    "dimensions": [
+      9,
+      9.5,
+      9.5,
+      9
+    ]
+  },
+  "rank": 7,
+  "mosslightRank": 27,
+  "allOtherScoresAndPositionsPreserved": true,
+  "catalogCount": 176,
+  "ratingRows": 157,
+  "unitAndIntegrationTests": 33,
+  "layoutCases": 72,
+  "additionalSmallScreenIntelChecks": 16,
+  "hashes": {
+    "engine.js": "b5c744378b010fabe75114f3ba2298cd40f633b712a90c8259b92f2988dc8c74",
+    "app.js": "605d69d51422da428b3cca519243048fa832120108545e2f3e06eb2db0b1b0f5",
+    "i18n.js": "0aac2a230bcce2544a89da4fc5eec6be22bf11c6801b78d8727f74b4e7fdc38b",
+    "index.html": "bf9f10f8b26a87ec2696860af650be62210d1835b2bcbd27825e0096fa0e72d7",
+    "h5.css": "6c7c7f1423de28dcd773fb39a6fa2f0b29ed7d5e0a033d785dce65f9fa77bbe4",
+    "README.md": "6d296510aff8c0b66fffe30aa8f1f901a03bf65b64eab5fbbb97fb20d66dd1c9"
+  }
+}

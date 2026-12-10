@@ -4,7 +4,7 @@ const { spawn } = require('node:child_process'), { pathToFileURL } = require('no
 const http = require('node:http');
 const { CDP, sleep } = require('./qa-cdp.cjs'), { solve } = require('./engine.test.cjs');
 const E = require('./engine.js'), maps = require('./levels.js');
-const output = path.join(__dirname, 'qa'), KEY = 'boopland-cat-sokoban-v1';
+const output = process.env.CAT_SOKOBAN_QA_DIR || path.join(__dirname, 'qa'), KEY = 'boopland-cat-sokoban-v1';
 async function main() {
   fs.mkdirSync(output, { recursive: true });
   const profile = fs.mkdtempSync(path.join(output, 'profile-'));
@@ -76,6 +76,7 @@ async function main() {
     assert.equal((await save()).replay, 'R');
     await c.val('BooplandI18n.setLanguage("de")'); assert.equal((await save()).replay, 'R'); await c.size(390,844); assert.equal((await save()).replay, 'R');
     await c.val('BooplandI18n.setLanguage("zh-CN")'); result.checks.push('Adjacent-tile mouse input and in-place language / orientation changes preserve progress');
+    await require('./walking-browser.cjs')({ c, save, choose, url, result });
     await choose(23);
     for (const [w, h] of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
       await c.size(w, h); await layout('zh-CN'); if (w === 390) await shot('phone'); if (w === 568) await shot('landscape');

@@ -1,0 +1,8 @@
+{
+  "checks": [
+    "HTTP subdirectory: real lobby round trip preserves language, rank 7 and planned construction.",
+    "Switching tabs pauses combat; returning does not advance time or silently resume.",
+    "Corrupt storage falls back with an explanation; the next valid save restores normally."
+  ],
+  "errors": []
+}

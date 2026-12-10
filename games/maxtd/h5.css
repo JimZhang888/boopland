@@ -237,3 +237,22 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
 @keyframes radar-sweep { to { transform: rotate(360deg); } }
 @keyframes signal-pulse { from { opacity: .85; } to { opacity: .15; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Keep planning tools within the existing header and selection row. */
+button, a { touch-action: manipulation; }
+.header-actions { flex-shrink: 0; }
+.brand > span:last-child { min-width: 0; }
+.brand-title { overflow: hidden; text-overflow: ellipsis; }
+#tools-btn { font-size: 25px; line-height: 1; }
+#tools-btn.planning-active { background: #e0e8d5; border-color: #78906b; }
+.field-note .undo-button { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; border: 1px dashed #a9b39a; border-radius: 5px 3px 5px 4px; background: #f7f5eb; color: #526b46; font-size: 27px; }
+.planning-modal { max-width: 460px; }
+.planning-option { display: flex; align-items: center; gap: 12px; min-height: 48px; margin: 16px 0 8px; cursor: pointer; font-weight: 600; }
+.planning-option input { width: 22px; height: 22px; accent-color: #5b7352; flex-shrink: 0; }
+.planning-modal p { line-height: 1.65; margin-bottom: 16px; }
+.planning-undo { padding-top: 14px; border-top: 1px dashed #c7ceba; }
+#save-status { padding: 12px; background: #e9eddf; border-radius: 4px; }
+@media (max-width: 700px) {
+  .note-actions { min-width: 0; flex-shrink: 1; }
+  .note-actions button { overflow-wrap: anywhere; }
+}

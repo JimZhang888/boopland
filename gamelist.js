@@ -381,7 +381,7 @@ window.GAME_LIST = [
     description: "部署小队、搭起迷宫，在手绘沙盘上守住一波又一波。",
     path: "./games/maxtd/index.html",
     lobbyRank: 7,
-    compositeScore: 90.5,
+    compositeScore: 92.5,
     category: "策略",
     color: "#e8ead9",
     cover: "./games/maxtd/cover.svg",

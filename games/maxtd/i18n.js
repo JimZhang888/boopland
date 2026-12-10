@@ -1363,6 +1363,129 @@
     'unit.speed.name': 'Lab. técnico', 'unit.speed.role': 'Cadência global +20%', 'unit.speed.description': 'Aumenta a cadência em 20%, mais 20% por melhoria. Os laboratórios se acumulam até um bônus global de +200%.',
     'unit.slow.name': 'Centro científico', 'unit.slow.role': 'Força da lentidão +20%', 'unit.slow.description': 'Aumenta a força da lentidão em 20%, mais 20% por melhoria. Os centros se acumulam; a lentidão final tem limite de 70%.'
   };
+  const planningMessages = {
+  "zh-CN": {
+    "tools": "布防工具",
+    "planningTitle": "给布阵留一点时间。",
+    "planningToggle": "每波结束后整备",
+    "planningDescription": "开启后，守住一波就停在准备阶段。调整阵地、查看下一波情报，再手动开始；关闭后继续自动接战。",
+    "undoTitle": "撤销布防（Z）",
+    "undoHelp": "准备或暂停时，可用 ↶ 或 Z 撤销最近的部署、升级和回收，最多 30 步；一次沙袋拖放算一步。恢复战斗后清空撤销历史。",
+    "saveReady": "阵地会自动保存在当前浏览器，战斗中每 2 秒保存一次。再次打开时，战斗保持暂停，准备好再继续。",
+    "saveUnavailable": "当前浏览器无法保存对局。仍可游玩，但关闭或刷新后无法续局。",
+    "battleRestored": "已恢复阵地，战斗暂停中。准备好后继续守卫。",
+    "planRestored": "已恢复你的布防计划。",
+    "saveInvalid": "上次存档无法读取，已准备新的阵地。",
+    "undone": "已撤销这一步布防，经费同步恢复。",
+    "waveReady": "守住第 {wave} 波！+{bonus} 经费。整备好后，再开始下一波。"
+  },
+  "en": {
+    "tools": "Planning tools",
+    "planningTitle": "A moment to plan.",
+    "planningToggle": "Prepare between waves",
+    "planningDescription": "Pause between waves to adjust your defenses and inspect the next wave. Start it when ready. Turn this off for continuous waves.",
+    "undoTitle": "Undo construction (Z)",
+    "undoHelp": "While preparing or paused, use ↶ or Z to undo up to 30 builds, upgrades or sales. A sandbag stroke counts as one action. Resuming battle clears this history.",
+    "saveReady": "Your battle is saved in this browser, every 2 seconds during combat. Reopened battles stay paused until you are ready.",
+    "saveUnavailable": "This browser cannot save your battle. You can still play, but closing or refreshing will lose this run.",
+    "battleRestored": "Battle restored and paused. Continue when ready.",
+    "planRestored": "Your defense plan has been restored.",
+    "saveInvalid": "The previous save could not be read. A new field is ready.",
+    "undone": "Construction undone and funds restored.",
+    "waveReady": "Wave {wave} held! +{bonus} funds. Prepare before starting the next wave."
+  },
+  "ja": {
+    "tools": "布陣ツール",
+    "planningTitle": "作戦を練るひととき。",
+    "planningToggle": "各ウェーブ後に準備する",
+    "planningDescription": "有効にすると、撃退後は準備段階に戻ります。布陣と次の敵情報を確認し、手動で開始してください。無効なら連続して進行します。",
+    "undoTitle": "布陣を元に戻す（Z）",
+    "undoHelp": "準備中や一時停止中は ↶ または Z で配置・強化・回収を最大30回戻せます。土嚢を一度ドラッグする操作は1回分です。戦闘再開で履歴は消去されます。",
+    "saveReady": "戦闘中は2秒ごとにこのブラウザへ自動保存します。再び開くと一時停止した状態で復元されます。",
+    "saveUnavailable": "このブラウザでは保存できません。プレイは可能ですが、閉じたり再読み込みしたりすると続きから再開できません。",
+    "battleRestored": "戦場を復元しました。一時停止中です。準備ができたら再開してください。",
+    "planRestored": "布陣を復元しました。",
+    "saveInvalid": "前回の保存を読み込めませんでした。新しい戦場を用意しました。",
+    "undone": "布陣を元に戻し、資金も復元しました。",
+    "waveReady": "第{wave}波を撃退！資金+{bonus}。準備を終えてから次の波を開始してください。"
+  },
+  "ko": {
+    "tools": "배치 도구",
+    "planningTitle": "작전을 가다듬을 시간.",
+    "planningToggle": "웨이브 사이에 정비하기",
+    "planningDescription": "켜면 웨이브를 막은 뒤 준비 단계로 돌아갑니다. 배치와 다음 적 정보를 확인하고 직접 시작하세요. 끄면 연속 진행합니다.",
+    "undoTitle": "배치 되돌리기 (Z)",
+    "undoHelp": "준비 또는 일시 정지 중 ↶나 Z로 배치, 강화, 회수를 최대 30번 되돌립니다. 모래주머니를 한 번 드래그하면 한 단계입니다. 전투를 재개하면 기록이 지워집니다.",
+    "saveReady": "전투 중 2초마다 현재 브라우저에 자동 저장됩니다. 다시 열면 일시 정지 상태로 복원됩니다.",
+    "saveUnavailable": "이 브라우저에서는 저장할 수 없습니다. 플레이는 가능하지만 닫거나 새로고침하면 이어 할 수 없습니다.",
+    "battleRestored": "진지를 복원했습니다. 일시 정지 중이니 준비되면 계속하세요.",
+    "planRestored": "배치 계획을 복원했습니다.",
+    "saveInvalid": "이전 저장을 읽을 수 없어 새 전장을 준비했습니다.",
+    "undone": "배치를 되돌리고 자금을 복원했습니다.",
+    "waveReady": "{wave}웨이브 방어! 자금 +{bonus}. 정비를 마친 뒤 다음 웨이브를 시작하세요."
+  },
+  "fr": {
+    "tools": "Outils tactiques",
+    "planningTitle": "Un moment pour préparer.",
+    "planningToggle": "Préparer entre les vagues",
+    "planningDescription": "Après chaque vague, revenez à la préparation. Ajustez la défense, consultez la prochaine vague puis lancez-la. Désactivez cette option pour enchaîner les vagues.",
+    "undoTitle": "Annuler la construction (Z)",
+    "undoHelp": "En préparation ou en pause, ↶ ou Z annule jusqu’à 30 placements, améliorations ou ventes. Un tracé de sacs compte pour une action. Reprendre le combat efface cet historique.",
+    "saveReady": "La bataille est sauvegardée dans ce navigateur toutes les 2 secondes pendant le combat. Elle reprend en pause à la prochaine ouverture.",
+    "saveUnavailable": "Ce navigateur ne peut pas sauvegarder. Vous pouvez jouer, mais fermer ou actualiser perdra cette partie.",
+    "battleRestored": "Bataille restaurée et en pause. Reprenez quand vous êtes prêt.",
+    "planRestored": "Votre plan de défense a été restauré.",
+    "saveInvalid": "La sauvegarde précédente est illisible. Un nouveau terrain est prêt.",
+    "undone": "Construction annulée et ressources rétablies.",
+    "waveReady": "Vague {wave} repoussée ! +{bonus} ressources. Préparez la suivante avant de la lancer."
+  },
+  "de": {
+    "tools": "Planungswerkzeuge",
+    "planningTitle": "Zeit für einen neuen Plan.",
+    "planningToggle": "Zwischen Wellen vorbereiten",
+    "planningDescription": "Nach jeder Welle kehrst du zur Vorbereitung zurück. Passe die Verteidigung an, prüfe die nächste Welle und starte sie selbst. Ohne diese Option laufen die Wellen automatisch weiter.",
+    "undoTitle": "Bau rückgängig machen (Z)",
+    "undoHelp": "In der Vorbereitung oder Pause macht ↶ oder Z bis zu 30 Bauten, Aufwertungen oder Verkäufe rückgängig. Ein gezogener Sandsackzug zählt als eine Aktion. Beim Fortsetzen wird der Verlauf gelöscht.",
+    "saveReady": "Der Kampf wird alle 2 Sekunden in diesem Browser gespeichert. Beim erneuten Öffnen bleibt er pausiert, bis du bereit bist.",
+    "saveUnavailable": "Dieser Browser kann den Kampf nicht speichern. Spielen ist möglich, aber Schließen oder Neuladen verliert diese Partie.",
+    "battleRestored": "Kampf wiederhergestellt und pausiert. Setze fort, wenn du bereit bist.",
+    "planRestored": "Dein Verteidigungsplan wurde wiederhergestellt.",
+    "saveInvalid": "Der letzte Spielstand konnte nicht gelesen werden. Ein neues Feld ist bereit.",
+    "undone": "Bau rückgängig gemacht und Mittel wiederhergestellt.",
+    "waveReady": "Welle {wave} abgewehrt! +{bonus} Mittel. Bereite dich vor und starte die nächste Welle."
+  },
+  "es": {
+    "tools": "Herramientas tácticas",
+    "planningTitle": "Un momento para planear.",
+    "planningToggle": "Preparar entre oleadas",
+    "planningDescription": "Tras cada oleada volverás a la preparación. Ajusta la defensa, consulta la siguiente oleada y lánzala cuando quieras. Desactiva esta opción para avanzar sin pausas.",
+    "undoTitle": "Deshacer construcción (Z)",
+    "undoHelp": "Durante la preparación o la pausa, ↶ o Z deshace hasta 30 despliegues, mejoras o ventas. Un trazo de sacos cuenta como una acción. Al reanudar el combate se borra el historial.",
+    "saveReady": "La batalla se guarda en este navegador cada 2 segundos durante el combate. Al volver a abrirla, queda en pausa hasta que estés listo.",
+    "saveUnavailable": "Este navegador no puede guardar la batalla. Puedes jugar, pero cerrar o recargar perderá esta partida.",
+    "battleRestored": "Batalla restaurada y en pausa. Continúa cuando quieras.",
+    "planRestored": "Se ha restaurado tu plan de defensa.",
+    "saveInvalid": "No se pudo leer la partida anterior. Hay un campo nuevo listo.",
+    "undone": "Construcción deshecha y recursos restaurados.",
+    "waveReady": "¡Oleada {wave} superada! +{bonus} recursos. Prepárate antes de lanzar la siguiente."
+  },
+  "pt-BR": {
+    "tools": "Ferramentas táticas",
+    "planningTitle": "Um momento para planejar.",
+    "planningToggle": "Preparar entre ondas",
+    "planningDescription": "Após cada onda, volte à preparação. Ajuste a defesa, confira a próxima onda e inicie quando quiser. Desative esta opção para avançar sem pausas.",
+    "undoTitle": "Desfazer construção (Z)",
+    "undoHelp": "Na preparação ou pausa, ↶ ou Z desfaz até 30 posicionamentos, melhorias ou vendas. Um traço de sacos conta como uma ação. Retomar o combate limpa o histórico.",
+    "saveReady": "A batalha é salva neste navegador a cada 2 segundos durante o combate. Ao abrir novamente, ela fica pausada até você estar pronto.",
+    "saveUnavailable": "Este navegador não pode salvar a batalha. Você pode jogar, mas fechar ou atualizar perderá esta partida.",
+    "battleRestored": "Batalha restaurada e pausada. Continue quando quiser.",
+    "planRestored": "Seu plano de defesa foi restaurado.",
+    "saveInvalid": "Não foi possível ler a partida anterior. Um novo campo está pronto.",
+    "undone": "Construção desfeita e recursos restaurados.",
+    "waveReady": "Onda {wave} defendida! +{bonus} recursos. Prepare-se antes de iniciar a próxima."
+  }
+};
+  for (const [language, entries] of Object.entries(planningMessages)) Object.assign(messages[language], entries);
   if (typeof module !== 'undefined' && module.exports) module.exports = messages;
   else window.BooplandI18n.register('maxtd', messages);
 })();

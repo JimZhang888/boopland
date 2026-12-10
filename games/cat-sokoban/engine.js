@@ -59,6 +59,27 @@
     return level.floors.has(position) && (!level.gates.has(position) || state.gateOpen) && (!crate || !level.tunnels.has(position));
   }
 
+  // Shortest walking route only: crates stay in place, including those on bells.
+  function walkPath(state, target) {
+    const boxes = new Set(state.boxes);
+    if (state.won || !passable(state, target) || boxes.has(target)) return null;
+    const previous = new Map([[state.player, null]]), queue = [state.player];
+    for (let i = 0; i < queue.length; i++) {
+      const cell = queue[i];
+      if (cell === target) {
+        const path = [];
+        for (let step = previous.get(cell); step; step = previous.get(step.cell)) path.push(step.direction);
+        return path.reverse();
+      }
+      for (const direction of Object.keys(DIRECTIONS)) {
+        const next = neighbor(state.level, cell, direction);
+        if (previous.has(next) || boxes.has(next) || !passable(state, next)) continue;
+        previous.set(next, { cell, direction }); queue.push(next);
+      }
+    }
+    return null;
+  }
+
   function move(state, direction) {
     if (state.won || !DIRECTIONS[direction]) return { moved: false };
     const target = neighbor(state.level, state.player, direction);
@@ -117,7 +138,7 @@
     return state;
   }
 
-  const api = Object.freeze({ DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable,
+  const api = Object.freeze({ DIRECTIONS, LETTERS, parse, neighbor, create, move, undo, deadlocked, replay, passable, walkPath,
     serialize: state => state.history.map(step => LETTERS[step.direction]).join(''),
     placed: state => state.boxes.filter(position => state.level.goals.has(position)).length
   });

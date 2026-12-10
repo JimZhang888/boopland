@@ -29,18 +29,83 @@
   const valid = (x, y) => Number.isInteger(x) && Number.isInteger(y) && x >= 0 && y >= 0 && x < COLS && y < ROWS;
   const neighbors = (x, y) => [[x + 1, y], [x, y - 1], [x, y + 1], [x - 1, y]].filter(([a, b]) => valid(a, b));
   const reserved = (x, y) => (x === ENTRY.x && y === ENTRY.y) || (x === EXIT.x && y === EXIT.y);
+  const SAVE_FIELDS = ['money', 'lives', 'wave', 'cleared', 'kills', 'status', 'time', 'buildings', 'enemies', 'shots', 'queue', 'spawnTimer', 'spawned', 'totalInWave', 'nextId', 'autoWaves'];
+  // Fill cells between pointer samples so fast mouse/touch strokes have no gaps.
+  function gridLine(from, to) {
+    if (!from || !to || !valid(from.x, from.y) || !valid(to.x, to.y)) return [];
+    let { x, y } = from;
+    const dx = Math.abs(to.x - x), dy = -Math.abs(to.y - y), sx = x < to.x ? 1 : -1, sy = y < to.y ? 1 : -1;
+    let error = dx + dy;
+    const cells = [];
+    while (true) {
+      cells.push({ x, y });
+      if (x === to.x && y === to.y) return cells;
+      const twice = error * 2;
+      if (twice >= dy) { error += dy; x += sx; }
+      if (twice <= dx) { error += dx; y += sy; }
+    }
+  }
 
   class Game {
     constructor({ starter = true } = {}) {
       this.money = RULES.startingFunds; this.lives = 20; this.wave = 0; this.cleared = 0; this.kills = 0;
       this.status = 'prep'; this.time = 0; this.buildings = []; this.enemies = []; this.shots = []; this.effects = []; this.events = [];
       this.queue = []; this.spawnTimer = 0; this.spawned = 0; this.totalInWave = 0; this.nextId = 1; this.revision = 0;
+      this.autoWaves = true;
       if (starter) {
         for (const [type, x, y] of [['rifle', 5, 5], ['sniper', 12, 7], ['wall', 6, 3], ['wall', 6, 4], ['wall', 6, 5], ['wall', 12, 8]]) {
           this.buildings.push(this.makeBuilding(type, x, y));
         }
       }
       this.recalculate();
+    }
+    save() {
+      return JSON.parse(JSON.stringify({ version: 1, ...Object.fromEntries(SAVE_FIELDS.map(name => [name, this[name]])) }));
+    }
+    static restore(data) {
+      // Treat browser storage as untrusted. Rebuild derived paths/buffs, never prototypes.
+      try {
+        const n = (value, min = 0, max = Number.MAX_VALUE) => Number.isFinite(value) && value >= min && value <= max;
+        const int = (value, min = 0, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(value) && n(value, min, max);
+        const check = condition => { if (!condition) throw new Error('Invalid saved battle'); };
+        check(data && data.version === 1 && ['prep', 'wave'].includes(data.status));
+        for (const name of ['money', 'kills', 'nextId']) check(int(data[name], name === 'nextId' ? 1 : 0));
+        check(int(data.lives, 1, 20) && int(data.wave, 0, 500) && int(data.cleared, 0, data.wave));
+        check(data.cleared === data.wave - (data.status === 'wave' ? 1 : 0));
+        check(n(data.time) && n(data.spawnTimer, -Number.MAX_VALUE, 1) && typeof data.autoWaves === 'boolean');
+        check(int(data.spawned, 0, 76) && int(data.totalInWave, 0, 76));
+        for (const [name, max] of [['buildings', COLS * ROWS - 2], ['enemies', 76], ['shots', 1024], ['queue', 76]]) check(Array.isArray(data[name]) && data[name].length <= max);
+        check(data.spawned + data.queue.length === data.totalInWave && data.enemies.length <= data.spawned);
+        check(data.queue.every(type => type === 'small' || type === 'big'));
+        const ids = new Set(), occupied = new Set();
+        const identity = item => { check(int(item.id, 1, data.nextId - 1) && !ids.has(item.id)); ids.add(item.id); };
+        for (const b of data.buildings) {
+          identity(b);
+          check(Object.hasOwn(TYPES, b.type) && valid(b.x, b.y) && !reserved(b.x, b.y) && !occupied.has(key(b.x, b.y)));
+          occupied.add(key(b.x, b.y));
+          check(int(b.level, 1, b.type === 'wall' ? 1 : 3) && int(b.spent, TYPES[b.type].cost));
+          check(n(b.cooldown, 0, 3) && n(b.angle, -Math.PI, Math.PI) && int(b.facing, 0, 7) && n(b.flash, 0, .12));
+        }
+        for (const e of data.enemies) {
+          identity(e);
+          check(['small', 'big'].includes(e.type) && n(e.x, .5, COLS - .5) && n(e.y, .5, ROWS - .5));
+          check(valid(e.toX, e.toY) && !occupied.has(key(e.toX, e.toY)) && !occupied.has(key(Math.floor(e.x), Math.floor(e.y))));
+          check(n(e.hp, Number.MIN_VALUE) && n(e.maxHp, e.hp) && n(e.speed, 0, 3) && n(e.slow, 0, RULES.slowCap));
+          check(n(e.slowTime, 0, 2.6) && n(e.hit, 0, .16) && n(e.phase) && int(e.reward, 0, 23));
+        }
+        for (const s of data.shots) {
+          check(n(s.x, -1, COLS + 1) && n(s.y, -1, ROWS + 1) && n(s.tx, 0, COLS) && n(s.ty, 0, ROWS));
+          check(n(s.duration, .01, 1) && n(s.time, 0, s.duration) && typeof s.isSlow === 'boolean');
+          check(s.stats && ['damage', 'range', 'interval', 'radius', 'slow', 'effect'].every(k => n(s.stats[k])));
+        }
+        if (data.status === 'prep') check(!data.enemies.length && !data.queue.length && !data.shots.length);
+        const game = new Game({ starter: false });
+        for (const name of SAVE_FIELDS) game[name] = JSON.parse(JSON.stringify(data[name]));
+        game.recalculate();
+        check(Number.isFinite(game.field[key(ENTRY.x, ENTRY.y)]));
+        check(game.enemies.every(e => Number.isFinite(game.field[key(e.toX, e.toY)])));
+        return game;
+      } catch { return null; }
     }
     makeBuilding(type, x, y) { return { id: this.nextId++, type, x, y, level: 1, spent: TYPES[type].cost, cooldown: 0.15, angle: 0, facing: 0, flash: 0 }; }
     buildingAt(x, y) { return this.buildings.find(b => b.x === x && b.y === y); }
@@ -209,12 +274,12 @@
       if (!this.queue.length && !this.enemies.length && !this.shots.length) {
         this.cleared = this.wave; const bonus = this.waveInfo(this.wave).reward; this.money += bonus; this.status = 'prep';
         this.effects = []; this.events.push({ type: 'clear', wave: this.wave, bonus });
-        this.startWave();
+        if (this.autoWaves) this.startWave();
       }
     }
     drainEvents() { const events = this.events; this.events = []; return events; }
   }
-  const api = { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT, key, directionIndex, weaponPose, muzzle };
+  const api = { Game, TYPES, RULES, COLS, ROWS, ENTRY, EXIT, key, directionIndex, weaponPose, muzzle, gridLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PaperTD = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

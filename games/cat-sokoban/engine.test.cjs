@@ -52,6 +52,52 @@ function solve(rows, limit = 200000) {
 }
 
 if (require.main === module) {
+
+test('click walking takes a shortest detour without moving crates and stays undoable', () => {
+  const state = E.create(E.parse(maps[0].rows)), initial = E.create(state.level);
+  const target = 3 * state.level.width + 4, route = E.walkPath(state, target);
+  assert.equal(route.length, 4, 'Must go around the crate between cat and destination');
+  assert.deepEqual(state, initial, 'Planning does not change the board or history');
+  for (const direction of route) {
+    const result = E.move(state, direction);
+    assert.equal(result.moved, true); assert.equal(result.pushed, false);
+  }
+  assert.equal(state.player, target); assert.equal(state.moves, 4); assert.equal(state.pushes, 0);
+  assert.deepEqual(E.replay(state.level, E.serialize(state)), state);
+  while (state.history.length) E.undo(state);
+  assert.deepEqual(state, initial);
+});
+
+test('click walking rejects walls, crates and isolated destinations', () => {
+  const state = E.create(E.parse(['########', '#@ $ . #', '########']));
+  assert.equal(E.walkPath(state, 0), null);
+  assert.equal(E.walkPath(state, -1), null);
+  assert.equal(E.walkPath(state, state.boxes[0]), null);
+  assert.equal(E.walkPath(state, 13), null, 'Cannot push a crate to reach a tile');
+  assert.deepEqual(E.walkPath(state, state.player), []);
+  assert.equal(state.moves, 0); assert.equal(state.pushes, 0);
+  state.won = true; assert.equal(E.walkPath(state, 10), null);
+});
+
+test('click walking uses cat tunnels and respects closed and opened gates', () => {
+  const tunnel = E.create(E.parse(['#########', '#@ o  $.#', '#########']));
+  const path = E.walkPath(tunnel, 14);
+  assert.equal(path.length, 4);
+  for (const direction of path) assert.equal(E.move(tunnel, direction).moved, true);
+  assert.equal(tunnel.player, 14);
+  const bell = E.create(E.parse(maps[18].rows)), target = 2 * bell.level.width + 6;
+  assert.equal(E.walkPath(bell, target), null, 'Closed gate cuts off the other room');
+  for (const direction of ['left', 'down', 'right']) E.move(bell, direction);
+  assert.equal(bell.gateOpen, true);
+  assert.equal(E.walkPath(bell, target), null, 'The crate still blocks the open doorway');
+  for (let i = 0; i < 3; i++) E.move(bell, 'right');
+  const boxes = [...bell.boxes], route = E.walkPath(bell, target);
+  assert.ok(route.length > 1);
+  for (const direction of route) assert.equal(E.move(bell, direction).pushed, false);
+  assert.equal(bell.player, target); assert.deepEqual(bell.boxes, boxes);
+  for (let i = 0; i < route.length + 4; i++) E.undo(bell);
+  assert.equal(bell.gateOpen, false); assert.equal(E.walkPath(bell, target), null);
+});
 test('walls and multiple crates block movement without consuming moves', () => {
   const state = E.create(E.parse(['########', '#@ $$..#', '########']));
   assert.equal(E.move(state, 'up').moved, false);

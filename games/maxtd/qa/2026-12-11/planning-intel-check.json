@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es"
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR"
+    }
+  ],
+  "errors": []
+}

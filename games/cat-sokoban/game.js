@@ -8,6 +8,7 @@
   const storageKey = 'boopland-cat-sokoban-v1', svgNS = 'http://www.w3.org/2000/svg';
   let current = 0, records = {}, state, cat, crates = [], statusKey = 'ready';
   let dialogMode = '', winTimer = 0, newBest = false, pointer = null, lastKeyMove = 0, selectedChapter = 0;
+  let walkTimer = 0, walkQueue = [];
   const themes = ['morning', 'attic', 'moon', 'garden'];
   const rank = (pushes, par) => pushes <= par ? 3 : pushes <= par + Math.max(3, Math.ceil(par / 3)) ? 2 : 1;
   const recordRank = index => records[maps[index].id] ? rank(records[maps[index].id].bestPushes, maps[index].par) : 0;
@@ -131,6 +132,7 @@
   }
 
   function loadLevel(index) {
+    stopWalking();
     clearTimeout(winTimer); pointer = null; newBest = false;
     current = index; state = E.create(levels[current]); statusKey = 'ready';
     buildBoard(); saveProgress();
@@ -144,8 +146,31 @@
     else previous.bestPushes = bestPushes;
   }
 
-  function move(direction) {
+  function stopWalking() {
+    clearTimeout(walkTimer); walkTimer = 0; walkQueue = [];
+  }
+
+  function walkTo(cell) {
+    stopWalking();
     if (dialog.open || document.hidden || state.won) return;
+    const adjacent = Object.keys(E.DIRECTIONS).find(name => E.neighbor(state.level, state.player, name) === cell);
+    if (adjacent) { move(adjacent); return; }
+    const path = E.walkPath(state, cell);
+    if (!path) { statusKey = E.deadlocked(state) ? 'stuck' : 'blocked'; update(); return; }
+    walkQueue = path;
+    function step() {
+      const direction = walkQueue.shift();
+      if (!direction || !move(direction, true) || state.won || !walkQueue.length) { stopWalking(); return; }
+      walkTimer = setTimeout(step, 140);
+    }
+    step();
+  }
+
+  function move(direction, automatic = false) {
+    if (!automatic) stopWalking();
+    if (dialog.open || document.hidden || state.won) return false;
+    // Never turn an automatic walking step into an unintended push.
+    if (automatic && state.boxes.includes(E.neighbor(state.level, state.player, direction))) return false;
     cat.dataset.facing = direction;
     const previousCell = state.player;
     const result = E.move(state, direction);
@@ -154,7 +179,7 @@
       cat.classList.remove('bump');
       // Restart the short blocked-move feedback without animating the whole board.
       void cat.getBoundingClientRect(); cat.classList.add('bump');
-      update(); return;
+      update(); return false;
     }
     statusKey = E.deadlocked(state) ? 'stuck' : result.opened ? 'gateOpened' : 'ready';
     const footprint = $('footprint'); position(footprint, previousCell);
@@ -167,10 +192,11 @@
       clearTimeout(winTimer);
       winTimer = setTimeout(() => { if (state === completedState && state.won && !dialog.open && !document.hidden) openDialog('win'); }, 520);
     }
-    update(); saveProgress();
+    update(); saveProgress(); return true;
   }
 
   function undo() {
+    stopWalking();
     clearTimeout(winTimer);
     if (!E.undo(state)) return;
     statusKey = E.deadlocked(state) ? 'stuck' : 'undone'; newBest = false;
@@ -254,6 +280,7 @@
   }
 
   function openDialog(mode) {
+    stopWalking();
     clearTimeout(winTimer); pointer = null; dialogMode = mode;
     if (mode === 'levels') selectedChapter = maps[current].chapter;
     dialog.dataset.mode = mode;
@@ -301,10 +328,12 @@
     else if (key === 'r' && !event.repeat) { event.preventDefault(); loadLevel(current); }
     else if (key === '?' && !event.repeat) { event.preventDefault(); openDialog('help'); }
     else if (key === 'h' && !event.repeat) { event.preventDefault(); openDialog('hint'); }
+    else if (key === 'Escape') { event.preventDefault(); stopWalking(); }
   });
 
   board.addEventListener('pointerdown', event => {
     if (event.button !== 0 || dialog.open || !event.isPrimary) return;
+    stopWalking();
     pointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
     board.setPointerCapture(event.pointerId);
     board.focus({ preventScroll: true });
@@ -322,14 +351,13 @@
       const x = Math.floor(point.x / 64), y = Math.floor(point.y / 64);
       if (x < 0 || y < 0 || x >= state.level.width || y >= state.level.height) return;
       const cell = y * state.level.width + x;
-      const direction = Object.keys(E.DIRECTIONS).find(name => E.neighbor(state.level, state.player, name) === cell);
-      if (direction) move(direction);
+      walkTo(cell);
     }
   });
   board.addEventListener('pointercancel', () => { pointer = null; });
   board.addEventListener('lostpointercapture', () => { pointer = null; });
-  document.addEventListener('visibilitychange', () => { pointer = null; clearTimeout(winTimer); });
-  window.addEventListener('blur', () => { pointer = null; });
+  document.addEventListener('visibilitychange', () => { pointer = null; clearTimeout(winTimer); stopWalking(); });
+  window.addEventListener('blur', () => { pointer = null; stopWalking(); });
   window.addEventListener('boopland:languagechange', () => { update(); if (dialog.open) renderDialog(); });
 
   const savedReplay = readProgress();

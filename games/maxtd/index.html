@@ -26,6 +26,7 @@
       </div>
       <div class="header-center"><span class="hand-arrow">↳</span> <span data-i18n="maxtd.motto">小小一张纸，大大一场仗。</span></div>
       <nav class="header-actions" aria-label="游戏菜单" data-i18n-label="maxtd.menuAria">
+        <button id="tools-btn" class="icon-button" data-i18n-title="maxtd.tools" data-i18n-label="maxtd.tools"><span aria-hidden="true">☷</span></button>
         <button id="help-btn" class="text-button" data-icon="book" data-i18n-title="maxtd.help" data-i18n-label="maxtd.help"><span data-i18n="maxtd.help">战地手册</span></button>
         <button id="records-btn" class="text-button" data-icon="trophy" data-i18n-title="maxtd.records" data-i18n-label="maxtd.records"><span data-i18n="maxtd.records">我的战绩</span></button>
         <button id="sound-btn" class="icon-button" aria-label="开启音效" title="开启音效"></button>
@@ -79,6 +80,17 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="tools-dialog" class="modal planning-modal">
+    <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+    <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button>
+    <span class="tiny-label" data-i18n="maxtd.tools"></span><h2 data-i18n="maxtd.planningTitle"></h2>
+    <p id="planning-intel"></p>
+    <label class="planning-option"><input id="planning-mode" type="checkbox"><span data-i18n="maxtd.planningToggle"></span></label>
+    <p data-i18n="maxtd.planningDescription"></p>
+    <p class="planning-undo" data-i18n="maxtd.undoHelp"></p>
+    <p id="save-status" role="status"></p>
+    <button class="primary-button full-width" data-close data-i18n="maxtd.close"></button>
+  </dialog>
   <dialog id="detail-dialog" class="modal detail-modal">
     <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a><button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button><div id="detail-content"></div></dialog>
   <dialog id="help-dialog" class="modal manual-modal">
