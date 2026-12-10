@@ -1,0 +1,32 @@
+Kitty Merge — paper fluffy art v2 / 2026-12-11
+
+Tool: built-in image_gen (not API/CLI).
+Current atlas: paper-kittens-v2.png. Current cover: paper-cover-v2.png.
+Direction: paper texture, graphite contours, colored-pencil fluff, low-saturation palette, small illustrative eyes. Replaces the realistic 3D direction after user feedback.
+Original alpha retained unchanged; five columns and two rows are selected at render time.
+
+ATLAS PROMPT
+Use case: illustration-story
+Asset type: ONE transparent game sprite atlas, exactly 5 columns by 2 rows, ten equal square cells, wide 5:2 aspect ratio.
+Primary request: Redesign the ten fluffy kitten characters for Boopland, a gentle PAPER-AND-PENCIL game platform. These must feel like exquisite little hand-drawn characters from a collectible illustrated picture book. The kittens are very fluffy, very cute, and CLEARLY TWO-DIMENSIONAL DRAWINGS.
+Art direction: graphite and soft colored pencils on subtly toothy paper, with restrained dry pastel shading. Beautiful imperfect fine warm-grey pencil contours, short irregular feathered pencil strokes along the outline and a few little tufts to suggest FLUFF. Matte flat softly mottled color fills, visible colored-pencil grain INSIDE the characters, sparse curved pencil hatching. Simple graphic forms with a slight handmade asymmetry. The fur is communicated through stylized soft scallops, little loose wisps and textured pencil marks, not individually rendered realistic hairs. Sophisticated stationery / illustrated sketchbook aesthetic, light, fresh, airy, low saturation.
+Character design: irresistibly cute almost-circular kitten puffs. Plump cloud-shaped cheeks, short tiny pointed ears, minimal body, two tiny rounded paws tucked at the bottom. Small black-brown oval or dot eyes placed wide apart in a large round face (only a tiny flat white dot allowed), NO irises, NO glass eyes. Tiny rose-pink triangle nose, a tiny pencil w-shaped smile, a little dusty peach blush. Short simple curved pencil whiskers. Large fluffy cheeks, sweet innocent expressions, round cuddly shape. Cat 5 and cat 8 have softly closed smiling crescent eyes; the others have simple little open oval eyes. Eyes must remain illustrative and small, not large realistic eyeballs.
+Exact layout: TEN individually isolated cats, exactly FIVE equal columns and TWO equal rows. Every character centered in its square cell, all same scale. Entire silhouette including ears/crown must occupy 84% of cell width and 84% of cell height maximum, leaving at least 8% truly transparent gutter on EACH edge of EVERY cell. No overlaps. No visible grid. No numbers or labels.
+Color/order:
+Top row: 1 oatmeal ivory; 2 pale apricot orange tabby with 3 hand-drawn forehead stripes; 3 dusty grey-blue with cream bib; 4 taupe Siamese with muted cocoa mask and ears; 5 very pale sage-grey with white cheeks and sleepy smile.
+Bottom row: 6 slate-blue with white cheeks; 7 cream calico with apricot and warm grey color patches; 8 muted lilac-grey with sleepy smile; 9 warm biscuit golden tabby with fuller cheek tufts; 10 buttery cream fluffy kitten with a TINY FLAT HAND-DRAWN ochre paper crown, no metal shine.
+Palette: warm white #fffef7, oatmeal #ece3cf, dusty apricot #e8c49f, blue-grey #bdcbd0, sage #c3cfb2, muted lilac #cbbfd0, graphite #626452, pale rose blush. Keep light coats legible through delicate pencil contours.
+Background: actual transparent alpha, completely empty BETWEEN the individual cats. Paper grain belongs ONLY INSIDE the kitten drawings; do not paint a white/cream paper sheet behind them. No ground, no floor shadows, no opaque rectangles, no white outline stickers.
+Avoid: photography, photorealism, realism, 3D rendering, CGI, cinematic lighting, glassy eyes, glossy highlights, modeled realistic fur, realistic anatomy, felt sculpture, plastic toys, vector-perfect smooth outlines, heavy thick black outlines, gradients, text, watermark, extra objects. This is a highly finished HAND-DRAWN TWO-DIMENSIONAL colored-pencil illustration.
+
+COVER PROMPT
+Use case: illustration-story
+Reference image role: the provided TWO-DIMENSIONAL colored-pencil kitten atlas is the exact character and drawing-style reference. Create a new game cover in this same style.
+Asset type: premium hand-illustrated game cover for Boopland's Kitty Merge; landscape 3:2; no text.
+Primary request: three irresistibly cute fluffy round kitten drawings nestled together in a small open cardboard box. The center kitten is warm oatmeal-ivory; left kitten is slightly smaller pale apricot tabby; right kitten is slightly smaller dusty blue-grey with a cream bib. Use the first three characters from the reference. They are fluffy with little angular pencil tufts, round cheeks, short tiny ears, tiny paws resting on the front of the box, small simple dark oval eyes, little pink triangular noses and tiny smiling pencil mouths.
+Style: high-quality 2D colored-pencil and dry-pastel picture book illustration on warm off-white textured paper. Delicate slightly irregular grey-brown pencil outlines; softly mottled matte pastel fills; visible pencil grain and understated hatching. Express fluffy softness with small loose pencil tufts, not realistic fur. Flat cute graphic drawings, lovingly handmade, relaxed and refined, suitable for an elegant paper notebook game platform.
+Box: a light oatmeal wash with very fine pencil fold lines, understated angled cardboard flaps, small simple pencil paw mark. Keep it lightly drawn and partly uncolored so the paper breathes through.
+Composition: centered compact group occupying about 72% of canvas width and 72% of height. Generous quiet warm-white #f5f3eb paper margins on all sides. Barely visible graphite ground scribble only. Two very small fine pencil heart doodles around the group, no other objects.
+Palette: paper #f5f3eb and #fffef7, warm cream #ece3cf, dusty apricot #e8c49f, grey-blue #bdcbd0, muted sage accents #c3cfb2, graphite #626452. Keep overall delicate low saturation; no yellow/orange color cast across the paper.
+Avoid: photography, 3D rendering, realistic animal anatomy, detailed real fur, glass eyes, large irises, glossy surfaces, studio lighting, deep shadows, strong gradients, hard vector outlines, bold black outlines, plastic, felt sculpture, text, logos, watermark. Everything should look drawn by pencils on a quiet page of a beautiful illustrated notebook.
+

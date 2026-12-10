@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const colors = ['#eee0cb', '#e6b17d', '#aab8d0', '#b99a83', '#c1c6ad', '#9daabd', '#dec6aa', '#c3b2bf', '#cfab7f', '#ead6ad'];
+  const colors = ['#ece3cf', '#e8c49f', '#bdcbd0', '#c9b8a6', '#c3cfb2', '#b1c6cf', '#e8d7b6', '#cbbfd0', '#d4b895', '#e9dfbb'];
   const ink = '#626452';
   const atlas = new Image();
   let loaded = false;
@@ -8,7 +8,7 @@
     atlas.onload = () => { loaded = atlas.naturalWidth > 0; resolve(loaded); };
     atlas.onerror = () => resolve(false);
   });
-  atlas.src = new URL('assets/fluffy-kittens-v1.png', document.currentScript.src).href;
+  atlas.src = new URL('assets/paper-kittens-v2.png', document.currentScript.src).href;
 
   function path(ctx, points, close = false) {
     ctx.beginPath();
@@ -91,9 +91,9 @@
       cellWidth, cellHeight, -1.06, -1.09, 2.12, 2.12);
     if (showLevel) {
       // A small paper tag keeps levels legible without covering the face or recoloring the fur.
-      ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#b6a48b'; ctx.lineWidth = .018;
+      ctx.fillStyle = '#fffef7'; ctx.strokeStyle = '#b6bca9'; ctx.lineWidth = .018;
       ctx.beginPath(); ctx.arc(.62, .69, .23, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#665744'; ctx.font = '600 .29px "Segoe UI", sans-serif';
+      ctx.fillStyle = ink; ctx.font = '600 .29px "Segoe UI", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(level + 1), .62, .705);
     }
     ctx.restore();

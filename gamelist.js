@@ -890,7 +890,7 @@ window.GAME_LIST = [
     compositeScore: 91.3,
     category: "休闲",
     color: "#e7e8d8",
-    cover: "./games/cat-merge/assets/fluffy-cover-v1.png",
+    cover: "./games/cat-merge/assets/paper-cover-v2.png",
     locales: {
       en: { title: "Kitty Merge", description: "Drop little cats, merge matching pairs and build scoring chains in a cozy cardboard box." },
       ja: { title: "ねこ合体", description: "小さなねこを落として、同じ子同士を合体。連鎖で箱いっぱいの幸せを育てよう。" },
