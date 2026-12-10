@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Blocked localStorage allows start, merge, score and sound toggle",
+    "After focus-loss pause, activating the game tab and Continue restores physics",
+    "All five Chinese title glyphs render using bundled Huiwen font"
+  ],
+  "layouts": [],
+  "errors": [],
+  "titleFonts": [
+    {
+      "familyName": "Huiwen-mincho",
+      "postScriptName": "Huiwen-mincho",
+      "isCustomFont": true,
+      "glyphCount": 5
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 // 可选：cover: "./games/游戏目录/cover.png"，作为卡片封面。
 // category 只选：休闲、益智、解谜、动作、策略、棋牌；分类译名由大厅统一提供。
 // compositeScore：综合评分（数字）；未指定固定排位的游戏按分数降序，同分保持清单顺序。
-// lobbyRank：用户指定的正整数排位，优先按数字升序展示；不改变分数，当前 1–13 为固定顺序，前 12 款在第一页。
+// lobbyRank：用户指定的正整数展示位置；先按分数排普通条目，再插入固定位置。当前固定 1–13 和 27，分数及编号不变。
 // lobbyPlacement: "last"：按用户要求放在全部普通条目之后（包括未评分游戏），不改变历史评分。
 // 当前排序口径：v1 历史基础分 + 已有偏好扣分 + 32 款低文字、易上手游戏偏好加 3 分；九维 v2.2 仍待完成。
 // 基础分、扣分、加分与当前榜单分见 docs/game-ratings.md；compositeScore 已含全部调整，勿重复加减。
@@ -14,7 +14,7 @@ window.GAME_LIST = [
     title: "苔光山谷",
     description: "走过84天四季，种植、养殖、钓鱼与下矿，把收获做成好物，结识邻居，修复山谷的灯塔。",
     path: "./games/mosslight-valley/index.html",
-    lobbyRank: 7,
+    lobbyRank: 27,
     compositeScore: 91.3,
     category: "策略",
     color: "#a8bb89",
@@ -380,6 +380,7 @@ window.GAME_LIST = [
     title: "纸上防线 · MaxTD",
     description: "部署小队、搭起迷宫，在手绘沙盘上守住一波又一波。",
     path: "./games/maxtd/index.html",
+    lobbyRank: 7,
     compositeScore: 90.5,
     category: "策略",
     color: "#e8ead9",
@@ -3071,7 +3072,7 @@ window.GAME_LIST = [
     compositeScore: 91.5,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/pocket-civilization/assets/island-journal.webp",
+    "cover": "./games/pocket-civilization/assets/paper-island.svg",
     "locales": {
       "en": {
         "title": "Pocket Civilization",
@@ -4859,6 +4860,25 @@ window.GAME_LIST = [
     },
     "compositeScore": 92,
     "order": 175
+  },
+  {
+    title: "合成小团雀",
+    description: "投下毛绒团雀，碰一碰长大；换一只、摇摇鸟窝，让连锁快乐挤满小窝。",
+    path: "./games/bird-merge/index.html",
+    category: "休闲",
+    color: "#e1e8d7",
+    cover: "./games/bird-merge/assets/paper-cover-v1.png",
+    compositeScore: 91.3,
+    order: 176,
+    locales: {
+      en: { title: "Fluffy Bird Merge", description: "Drop fluffy birds and merge matching pairs. Swap the next bird or shake the nest to set off satisfying chains." },
+      ja: { title: "ことり合体", description: "ふわふわの小鳥を落として合体。次の鳥と交換したり巣を揺らしたりして、連鎖で大きく育てよう。" },
+      ko: { title: "몽실새 합치기", description: "몽실몽실한 새를 떨어뜨려 합쳐요. 다음 새와 바꾸거나 둥지를 흔들어 기분 좋은 연쇄를 만들어요." },
+      fr: { title: "Oiseaux tout doux", description: "Lâchez des oiseaux et fusionnez les paires. Échangez le suivant ou secouez le nid pour créer de jolies chaînes." },
+      de: { title: "Kuschelvögel", description: "Lass flauschige Vögel fallen und vereine Paare. Tausche den nächsten Vogel oder schüttle das Nest für schöne Ketten." },
+      es: { title: "Pajaritos de algodón", description: "Deja caer pajaritos y une parejas. Cambia el siguiente o mece el nido para crear cadenas llenas de alegría." },
+      'pt-BR': { title: "Passarinhos fofinhos", description: "Solte passarinhos e junte pares iguais. Troque o próximo ou balance o ninho para criar sequências de alegria." }
+    }
   },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {

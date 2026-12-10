@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11",
+  "environment": "Windows Chrome headless, CDP mouse and emulated touch input",
+  "status": "passed-with-isolated-recheck",
+  "gameSourceUnchangedDuringChecks": true,
+  "checks": [
+    "Real touch swap exchanges previews once; successful drop re-arms it",
+    "Real touch shake consumes charge; pause freezes active shake and both tools",
+    "Touch drag maps rightward aim to the landing; canceled gesture does not drop",
+    "Keyboard X, Space and P are usable",
+    "Complete mouse-input game uses both tools, reaches overflow and displays its actual score",
+    "Restart resets the run; best score survives navigation and reload",
+    "Injected final-tier pair flies away, gives 4096 points and leaves play active",
+    "Sound toggle, help modal pause, live language change preserving score, and focus-loss pause",
+    "Storage-disabled gameplay and explicit return from focus-loss pause pass in isolated recheck",
+    "All five Chinese lobby title glyphs use the bundled Huiwen font"
+  ],
+  "completeInputGame": {
+    "score": 52400,
+    "highestDisplayedLevel": 8,
+    "merges": 127,
+    "bestCombo": 25,
+    "evidence": "complete-game.png",
+    "inputNotes": "Normal placements and both tools first; later placements chosen to stress overflow. No game-state injection in this complete input run."
+  },
+  "layoutChecks": {
+    "gameOver": [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]],
+    "locales": ["zh-CN","en","ja","ko","fr","de","es","pt-BR"],
+    "eachLocaleStates": ["320x568 playing","320x568 paused","568x320 playing","568x320 paused"],
+    "assertions": "No document overflow; back, canvas, three actions, pause, and visible overlay action within viewport; no initial overlay scroll"
+  },
+  "errorsDuringCompletedChecks": [],
+  "harnessNotes": "The extended runner completed all checks through focus-loss pause, but its final storage check initially left the game tab inactive after closing a newly created tab, so animation was paused and its score assertion failed. An isolated recheck explicitly activated the original tab; blocked storage then produced 20 points from two drops, and focus return plus Continue restored gameplay. No product change was needed. The extended runner was updated to activate the tab before this check.",
+  "limitations": ["No physical mobile device", "No Safari or Firefox", "No speaker listening check", "Final-tier award uses an injected fixture", "No long-term player balance study"]
+}

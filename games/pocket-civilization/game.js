@@ -222,7 +222,7 @@
     $('dialog-title').textContent=t(titles[kind]||'title');
     if(kind==='intro') {
       const form=el('form');form.id='setup';const scroll=el('div',undefined,'intro-scroll');
-      const art=el('img',undefined,'intro-art');art.src='assets/island-journal.webp';art.alt='';art.width=1536;art.height=1024;art.decoding='async';
+      const art=el('img',undefined,'intro-art');art.src='assets/paper-island.svg';art.alt='';art.width=1536;art.height=576;art.decoding='async';
       scroll.append(art,paragraph('tagline',null,'eyebrow'),paragraph('intro'));
       if(corrupt)scroll.append(paragraph('saveCorrupt',null,'small-note'));
       if(!storageOK)scroll.append(paragraph('saveFailed',null,'small-note'));

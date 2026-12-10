@@ -1,4 +1,4 @@
-/* A quiet, deterministic paper atlas. Decoration never reads an unexplored tile. */
+/* Boopland paper sketch edition. Decoration never reads an unexplored tile. */
 (() => {
   'use strict';
   const E=window.PocketCiv,TAU=Math.PI*2;
@@ -9,7 +9,7 @@
   let atlasLoaded=false;
   atlas.decoding='async';
   atlas.onload=()=>{atlasLoaded=true;window.dispatchEvent(new Event('pocketciv:artready'));};
-  atlas.src='assets/miniatures.webp';
+  atlas.src='assets/paper-miniatures.svg';
   function miniature(c,kind,x,y,size,detail=1) {
     const name=kind==='city'?(detail>=5?'capital':detail>=3?'town':'hamlet'):kind;
     if(!atlasLoaded||frames[name]===undefined)return false;
@@ -89,23 +89,23 @@
   const grainContext=grain.getContext('2d');
   for(let i=0;i<1900;i++) {
     const gx=(i*67+i*i*13)%144,gy=(i*43+Math.floor(i/9)*17)%144;
-    grainContext.fillStyle=i%3?'#5f6b4820':'#ffffff70';grainContext.fillRect(gx,gy,i%7===0?2:1,1);
+    grainContext.fillStyle=i%3?'#626d5014':'#ffffff70';grainContext.fillRect(gx,gy,i%7===0?2:1,1);
   }
   function compass(c,x,y,r) {
-    c.save();c.translate(x,y);c.globalAlpha=.26;
-    for(const radius of [r,r*.88,r*.33]){c.beginPath();c.arc(0,0,radius,0,TAU);c.strokeStyle='#a39670';c.lineWidth=.7;c.stroke();}
-    for(let i=0;i<16;i++){const a=i*TAU/16;stroke(c,[[Math.cos(a)*r*.92,Math.sin(a)*r*.92],[Math.cos(a)*r,Math.sin(a)*r]],'#9a8b66',.7);}
-    for(let i=0;i<4;i++){c.save();c.rotate(i*TAU/4);shape(c,[[0,-r*.8],[-r*.12,0],[0,-r*.13]],'#a39977','#9a8b66',.6);shape(c,[[0,-r*.8],[r*.12,0],[0,-r*.13]],'#f5f0de','#9a8b66',.6);c.restore();}
-    c.fillStyle='#8b805d';c.textAlign='center';c.font=Math.max(9,r*.16)+'px Georgia';c.fillText('N',0,-r*1.12);c.restore();
+    c.save();c.translate(x,y);c.globalAlpha=.32;
+    c.beginPath();c.ellipse(0,0,r*.74,r*.77,-.08,0,TAU);c.strokeStyle='#a7b298';c.lineWidth=.8;c.setLineDash([2,5]);c.stroke();c.setLineDash([]);
+    shape(c,[[1,-r*.64],[-r*.18,r*.25],[0,r*.1],[r*.17,r*.26]],'#d5dfc9','#839575',1.1);
+    stroke(c,[[1,-r*.62],[0,r*.1]],'#839575',.7);
+    stroke(c,[[-r*.94,0],[-r*.85,0]],'#9bab8f',1);stroke(c,[[r*.85,0],[r*.94,0]],'#9bab8f',1);
+    c.fillStyle='#80916e';c.textAlign='center';c.font=Math.max(10,r*.2)+'px Georgia';c.fillText('N',0,-r*.93);c.restore();
   }
   function portrait(c,kind,detail=1,enemy=false) {
     const w=c.canvas.width,h=c.canvas.height;c.clearRect(0,0,w,h);
     c.save();c.translate(w/2,h*.56);const s=Math.min(w*.44,h*.86);
-    ellipse(c,0,s*.21,s*.95,s*.22,'#d8dfc35c');
-    ellipse(c,-s*.42,s*.19,s*.4,s*.12,'#bbcba72a');
+    ellipse(c,0,s*.25,s*.95,s*.13,'#e2e8d64d');
     if(['city','academy','market','beacon'].includes(kind)){
       symbol(c,'forest',-s*.72,s*.02,s*.6);symbol(c,'plain',s*.74,s*.2,s*.5);
-      stroke(c,[[-s*.55,s*.26],[-s*.1,s*.31],[s*.2,s*.25],[s*.6,s*.3]],'#cbbd8b',s*.045);
+      stroke(c,[[-s*.55,s*.26],[-s*.1,s*.31],[s*.2,s*.25],[s*.6,s*.3]],'#c9c2a1',s*.015,[s*.02,s*.04]);
     }
     symbol(c,kind,0,0,s,enemy?'#996c58':'#526d53','#fffdf1',detail);c.restore();
   }
@@ -118,17 +118,19 @@
     const moves=new Map(u?.owner===0&&!state.result?E.reachable(state,u).map(v=>[v.tile,v.cost]):[]);
     const attacks=new Set(u?.owner===0&&!state.result?E.attackTargets(state,u).map(v=>v.tile):[]);
     const worked=new Set(selectedKind==='city'&&E.cityAt(state,selected)?.owner===0?E.cityYield(state,E.cityAt(state,selected)).worked:[]);
-    const colors={plain:['#dce5bf','#e3e9c9','#dfe6c1'],forest:['#cadbbb','#c5d6b6','#d2dfc1'],hill:['#e1dbc1','#e6dfc9','#ddd9bc'],water:['#c3dedd','#bdd9d7','#c9e1dc']};
+    const colors={plain:['#edf1e2','#f0f2e6','#eaf0df'],forest:['#e2ead8','#e5ecdc','#e0e9d7'],hill:['#eeebdf','#efede3','#eae8d9'],water:['#dce9e7','#d8e6e5','#dfeae7']};
     c.save();c.beginPath();c.rect(x,y,totalW,totalH);c.clip();
-    c.fillStyle='#eeeadd';c.fillRect(x,y,totalW,totalH);
-    // Faint pencil contours on blank paper use coordinates only, never hidden terrain.
-    for(let j=0;j<19;j++) {const sy=y+j*cell*.55;c.strokeStyle='#b6ad9125';c.lineWidth=.7;c.beginPath();c.moveTo(x,sy);for(let i=0;i<28;i++)c.lineTo(x+i*cell*.5,sy+Math.sin(i*.46+j*.7)*cell*.26);c.stroke();}
-    compass(c,x+totalW*.75,y+totalH*.47,Math.min(totalW*.13,totalH*.22));
+    c.fillStyle='#f6f5ec';c.fillRect(x,y,totalW,totalH);
+    // Empty notebook squares depend only on coordinates, never hidden terrain.
+    for(let j=1;j<E.H;j++)stroke(c,[[x,y+j*cell],[x+totalW,y+j*cell+.25]],'#bec8b329',.6);
+    for(let i=1;i<E.W;i++)stroke(c,[[x+i*cell,y],[x+i*cell-.25,y+totalH]],'#bec8b329',.6);
+    compass(c,x+totalW*.77,y+totalH*.48,Math.min(totalW*.09,totalH*.15));
     for(let n=0;n<E.W*E.H;n++) {
       const q=E.xy(n),px=x+q.x*cell,py=y+q.y*cell,cx=px+cell/2,cy=py+cell/2;
       if(!known[n]) {if((q.x+q.y)%3===0){stroke(c,[[cx-2,cy],[cx+2,cy]],'#b4b6a557',.6);stroke(c,[[cx,cy-2],[cx,cy+2]],'#b4b6a557',.6);}continue;}
       const tile=state.tiles[n],owner=E.ownerAt(state,n);
-      c.fillStyle=colors[tile.terrain][(n*7+state.seed)%3];c.fillRect(px,py,cell+.4,cell+.4);
+      const paperColor=colors[tile.terrain][(n*7+state.seed)%3];
+      shape(c,[[px+.6,py+1],[px+cell-.5,py+.4],[px+cell-.1,py+cell-.7],[px+.3,py+cell-.2]],paperColor,null);
       c.save();c.globalAlpha=seen[n]?1:.65;
       if(tile.terrain==='water') {
         for(let wave=0;wave<3;wave++) {
@@ -139,20 +141,20 @@
       }
       else {
         // Fine grid keeps square movement legible without chopping up the island.
-        c.strokeStyle='#82927220';c.lineWidth=.55;c.strokeRect(px,py,cell,cell);
+        c.strokeStyle='#82927227';c.lineWidth=.65;c.strokeRect(px,py,cell,cell);
         if(owner!==null){c.fillStyle=owner===0?'#66845d0a':'#a86b5014';c.fillRect(px,py,cell,cell);}
         for(const [dx,dy,edge] of [[-1,0,[[px,py],[px,py+cell]]],[1,0,[[px+cell,py],[px+cell,py+cell]]],[0,-1,[[px,py],[px+cell,py]]],[0,1,[[px,py+cell],[px+cell,py+cell]]]]) {
           const nx=q.x+dx,ny=q.y+dy,b=E.idx(nx,ny);
           if(nx>=0&&nx<E.W&&ny>=0&&ny<E.H&&known[b]&&state.tiles[b].terrain==='water'){
-            stroke(c,edge,'#8fbdb338',Math.max(7,cell*.17));stroke(c,edge,'#eee2bb',Math.max(3,cell*.075));stroke(c,edge,'#9aab8777',.8);
+            stroke(c,edge,'#d4e2d94d',Math.max(6,cell*.13));stroke(c,edge,'#f4eed9',Math.max(2,cell*.055));stroke(c,edge,'#9aab8760',.8);
             const inset=edge.map(([ex,ey])=>[ex+dx*cell*.10,ey+dy*cell*.10]);stroke(c,inset,'#f6f7e9a8',.9);
           }
         }
         if(!E.cityAt(state,n)&&!tile.improvement&&!tile.ruin) {
           if(tile.terrain==='plain') {
             // Coordinate-based variations avoid stamping the same meadow in rows.
-            c.save();c.translate(cx+cell*((n*7%5)-2)*.035,cy+cell*((n*3%5)-2)*.025);c.scale(n%2?-1:1,1);c.globalAlpha*=.86;
-            symbol(c,'plain',0,0,cell*(.49+(n*11%4)*.06));c.restore();
+            c.save();c.translate(cx+cell*((n*7%5)-2)*.035,cy+cell*((n*3%5)-2)*.025);c.scale(n%2?-1:1,1);
+            symbol(c,'plain',0,0,cell*(.64+(n*11%4)*.06));c.restore();
           } else symbol(c,tile.terrain,cx,cy+cell*.02,cell*.96);
         }
       }
@@ -165,7 +167,7 @@
       const q=E.xy(n),px=x+q.x*cell,py=y+q.y*cell;
       for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]) {
         const nx=q.x+dx,ny=q.y+dy;if(nx<0||nx>=E.W||ny<0||ny>=E.H||!known[E.idx(nx,ny)])continue;
-        for(let k=0;k<5;k++){const ax=dx?px+(dx===1?cell:0):px+cell*(k+.5)/5,ay=dy?py+(dy===1?cell:0):py+cell*(k+.5)/5;ellipse(c,ax,ay,dx?cell*.046:cell*.12,dy?cell*.046:cell*.12,'#eeeadd');}
+        for(let k=0;k<5;k++){const ax=dx?px+(dx===1?cell:0):px+cell*(k+.5)/5,ay=dy?py+(dy===1?cell:0):py+cell*(k+.5)/5;ellipse(c,ax,ay,dx?cell*.035:cell*.11,dy?cell*.035:cell*.11,'#f6f5ec');}
       }
     }
     for(let n=0;n<E.W*E.H;n++)if(known[n]) {
@@ -186,7 +188,7 @@
       }
       if(unit) {
         const ux=city?px+cell*.76:cx,uy=city?py+cell*.67:py+cell*.56,us=cell*(city?.48:.62),ink=unit.owner===0?'#4b6848':'#9e624c';
-        ellipse(c,ux+1,uy+3,us*.47,us*.45,'#4f63432b');ellipse(c,ux,uy,us*.47,us*.45,unit.owner===0?'#f9f9e9':'#f8ecdb');
+        ellipse(c,ux+1,uy+2,us*.47,us*.45,'#4f634315');ellipse(c,ux,uy,us*.47,us*.45,unit.owner===0?'#fffef7':'#faeee7');
         c.strokeStyle=ink;c.lineWidth=1.3;c.beginPath();c.ellipse(ux,uy,us*.47,us*.45,-.06,0,TAU);c.stroke();
         symbol(c,unit.kind,ux,uy,us*.72,ink);if(unit.fortified){stroke(c,[[ux-us*.49,uy+us*.24],[ux-us*.49,uy+us*.48],[ux+us*.49,uy+us*.48],[ux+us*.49,uy+us*.24]],ink,1);}
         stroke(c,[[px+cell*.26,py+cell*.92],[px+cell*.76,py+cell*.92]],'#b5bda3',Math.max(2,cell*.045));stroke(c,[[px+cell*.26,py+cell*.92],[px+cell*(.26+.5*unit.hp/E.UNITS[unit.kind].hp),py+cell*.92]],ink,Math.max(2,cell*.045));
@@ -203,7 +205,7 @@
     }
     c.save();c.globalAlpha=.3;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(x,y,totalW,totalH);c.restore();
     c.restore();
-    c.strokeStyle='#aaa785aa';c.lineWidth=1;c.strokeRect(x,y,totalW,totalH);c.strokeStyle='#c1b99d70';c.strokeRect(x-3,y-3,totalW+6,totalH+6);
+    c.strokeStyle='#aab59c99';c.lineWidth=.85;c.strokeRect(x,y,totalW,totalH);stroke(c,[[x-3,y+totalH+3],[x+totalW+2,y+totalH+2],[x+totalW+3,y-2]],'#b7c0a75c',.6);
     if(zoom===1&&cell>=27) {
       c.font='8px Georgia';c.fillStyle='#8d9279';c.textAlign='center';c.textBaseline='middle';
       for(let col=0;col<E.W;col++)c.fillText(String.fromCharCode(65+col),x+(col+.5)*cell,y-7);

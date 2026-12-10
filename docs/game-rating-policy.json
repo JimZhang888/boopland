@@ -366,9 +366,9 @@
   ],
   "lobbyCalculation": "rankingScore = roundHalfUp(max(0, recordedV1BaseScore - preferenceDeduction + preferenceBonus), 1); use explicit whitelists once; leave unrated games unrated; compositeScore already stores the result",
   "lobbyFixedOrder": {
-    "date": "2026-12-10",
-    "reason": "用户指定前13位，其余按现有分数排序。用户所称商队远征对应现有商队远行（caravan-trader）。",
-    "application": "lobbyRank 为正整数时优先按其升序展示；其余已评分游戏按 compositeScore 降序，同分保持清单顺序，待评随后。lobbyPlacement:last 始终最后；所有分数和清单原始编号保持不变。先排序，再搜索、分类和分页。",
+    "date": "2026-12-11",
+    "reason": "沿用用户指定的前13位；2026-12-11 对调纸上防线与苔光山谷，第7位为纸上防线，第27位为苔光山谷，其余位置与分数不变。用户所称商队远征对应现有商队远行（caravan-trader）。",
+    "application": "普通条目按 compositeScore 降序，同分保持清单顺序，待评随后；再将 lobbyRank 为正整数的条目插入对应的完整大厅位置。相同排位按清单顺序连续放置，超出普通列表的位置放在普通列表末尾。lobbyPlacement:last 始终最后；所有分数和清单原始编号保持不变。先排序，再搜索、分类和分页。",
     "games": [
       {
         "slug": "pocket-traffic",
@@ -401,8 +401,8 @@
         "lobbyRank": 6
       },
       {
-        "slug": "mosslight-valley",
-        "title": "苔光山谷",
+        "slug": "maxtd",
+        "title": "纸上防线 · MaxTD",
         "lobbyRank": 7
       },
       {
@@ -434,6 +434,11 @@
         "slug": "paper-billiards",
         "title": "纸上台球",
         "lobbyRank": 13
+      },
+      {
+        "slug": "mosslight-valley",
+        "title": "苔光山谷",
+        "lobbyRank": 27
       }
     ]
   }
