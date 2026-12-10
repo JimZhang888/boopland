@@ -34,9 +34,10 @@
         <div class="projectbar">
           <button id="levels" class="level-button" data-i18n-label="paperBridge.levels"><span id="level-number" class="page-number">01</span><span class="level-copy"><small id="chapter"></small><strong id="level-name"></strong></span><span class="chevron" aria-hidden="true">⌄</span></button>
           <div class="project-meta"><span id="load-label"></span><span id="mode" class="mode-pill"></span></div>
+          <p id="mission" class="mission"></p>
         </div>
         <div id="stage" class="stage">
-          <canvas id="game" tabindex="0" role="application" data-i18n-label="paperBridge.canvas" data-i18n="paperBridge.canvas">自由连接桥面、木条与绳索，移动节点调整结构，再放小车过桥。</canvas>
+          <canvas id="game" tabindex="0" role="application" data-i18n-label="paperBridge.canvas" data-i18n="paperBridge.canvas">点选离散网格连接桥梁，长线自动分段，再放小车过桥。</canvas>
           <div id="scene-note" class="scene-note" aria-hidden="true"><span data-i18n="paperBridge.note">把两岸，连成一个小小的世界。</span><svg viewBox="0 0 100 35"><path d="M3 6c35 18 64 4 82 17m-12-1 13 2-4-12"/></svg></div>
           <div id="toast" class="toast" role="status" hidden></div>
           <div id="test-hud" class="test-hud" hidden><span id="test-caption"></span><div class="progress-track"><i id="car-progress"></i></div><span id="stress-value"></span></div>
@@ -55,12 +56,13 @@
         <div class="budget-block"><div class="budget-heading"><button id="build-mode" class="build-mode">自由搭建 ⇄</button><span><strong id="spent">0</strong><span id="budget-total"></span></span></div><div class="budget-track"><i id="budget-fill"></i><span title="85%"></span></div><p id="budget-note"></p></div>
         <div class="edit-actions">
           <button id="undo" class="edit-button" data-i18n-label="paperBridge.undo" data-i18n-title="paperBridge.undo"><svg><use href="#i-undo"/></svg><span data-i18n="paperBridge.undo">撤销</span></button>
-          <button id="move" class="edit-button" aria-pressed="false" data-i18n-label="paperBridge.move" data-i18n-title="paperBridge.move"><svg><use href="#i-move"/></svg><span data-i18n="paperBridge.move">移动节点</span></button>
-          <button id="erase" class="edit-button" aria-pressed="false" data-i18n-label="paperBridge.erase" data-i18n-title="paperBridge.erase"><svg><use href="#i-erase"/></svg><span data-i18n="paperBridge.erase">橡皮擦</span></button>
-          <button id="clear" class="edit-button" data-i18n-label="paperBridge.clear" data-i18n-title="paperBridge.clear"><svg><use href="#i-trash"/></svg><span data-i18n="paperBridge.clear">清空</span></button>
+          <button id="clear" class="edit-button" data-i18n-label="paperBridge.restart" data-i18n-title="paperBridge.restart"><svg><use href="#i-trash"/></svg><span data-i18n="paperBridge.restart">重新开始</span></button>
         </div>
         <div class="sketch-note"><svg viewBox="0 0 180 64" aria-hidden="true"><path d="m12 48 37-35 42 35 38-34 39 34M12 48h156M49 13l80 1M13 51l154-1M52 19l32 26"/><circle cx="49" cy="13" r="3"/><circle cx="91" cy="48" r="3"/><path d="m140 16 13-7m-4 5 4-5-6-1"/></svg><p id="level-tip"></p></div>
-        <button id="grid-snap" class="hint-button" aria-pressed="false"><svg><use href="#i-grid"/></svg><span data-i18n="paperBridge.gridSnap">网格吸附</span><span class="switch" aria-hidden="true"></span></button>
+        <div class="shape-actions">
+          <button id="move" class="edit-button" aria-pressed="false" data-i18n-label="paperBridge.move" data-i18n-title="paperBridge.move"><svg><use href="#i-move"/></svg><span data-i18n="paperBridge.move">移动节点</span></button>
+          <button id="erase" class="edit-button" aria-pressed="false" data-i18n-label="paperBridge.erase" data-i18n-title="paperBridge.erase"><svg><use href="#i-erase"/></svg><span data-i18n="paperBridge.erase">橡皮擦</span></button>
+        </div>
         <div class="test-controls"><button id="test" class="primary"><svg><use href="#i-play"/></svg><span data-i18n="paperBridge.test">放小车过桥</span><span class="key-hint">↵</span></button><div id="running-controls" class="running-controls" hidden><button id="pause" class="edit-button" data-i18n-label="paperBridge.pause"><svg><use href="#i-pause"/></svg></button><button id="speed" class="edit-button" aria-pressed="false" data-i18n-label="paperBridge.speed">1×</button></div></div>
       </aside>
     </section>

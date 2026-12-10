@@ -4,24 +4,37 @@
   const t = (key, values) => I.t(`paperBridge.${key}`, values);
   const canvas = $('game'), scene = window.PaperBridgeScene.create(canvas, t), dialog = $('dialog');
   const storageKey = 'boopland-paper-bridge-v1';
-  let saveData = { level: 0, designs: {}, freeDesigns: {}, stars: {}, best: {}, mode: 'free', grid: false }, storageAvailable = true;
+  const histories = { free: E.LEVELS.map(() => []), challenge: E.LEVELS.map(() => []) };
+  let saveData = { level: 0, designs: {}, freeDesigns: {}, stars: {}, best: {}, cleared: {}, mode: 'free' }, storageAvailable = true;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved && typeof saved === 'object') {
       saveData.level = Number.isInteger(saved.level) && E.LEVELS[saved.level] ? saved.level : 0;
       saveData.mode = saved.mode === 'challenge' ? 'challenge' : 'free';
-      saveData.grid = saved.grid === true;
       E.LEVELS.forEach((level, i) => {
         saveData.designs[i] = E.sanitizeDesign(level, saved.designs?.[i]);
         saveData.freeDesigns[i] = E.sanitizeDesign(E.freeLevel(level), saved.freeDesigns?.[i]);
+        for (const mode of ['free', 'challenge']) {
+          const rules = mode === 'free' ? E.freeLevel(level) : level;
+          const history = saved.history?.[mode]?.[i];
+          if (Array.isArray(history)) {
+            histories[mode][i] = history.slice(-20).flatMap(snapshot => {
+              const valid = E.sanitizeDesign(rules, snapshot);
+              return Array.isArray(snapshot) && snapshot.length === valid.length ? [valid] : [];
+            });
+          } else {
+            const existing = mode === 'free' ? saveData.freeDesigns[i] : saveData.designs[i];
+            if (existing.length) histories[mode][i] = [existing.slice(0, -1)];
+          }
+        }
         saveData.stars[i] = Number.isInteger(saved.stars?.[i]) ? Math.max(0, Math.min(3, saved.stars[i])) : 0;
+        saveData.cleared[i] = saved.cleared?.[i] === true;
         if (Number.isFinite(saved.best?.[i]) && saved.best[i] >= 0) saveData.best[i] = saved.best[i];
       });
     }
   } catch { storageAvailable = false; }
   const clone = value => JSON.parse(JSON.stringify(value));
-  const histories = { free: E.LEVELS.map(() => []), challenge: E.LEVELS.map(() => []) };
-  let buildMode = saveData.mode, grid = saveData.grid;
+  let buildMode = saveData.mode;
   const designStore = () => buildMode === 'free' ? saveData.freeDesigns : saveData.designs;
   const activeLevel = index => buildMode === 'free' ? E.freeLevel(E.LEVELS[index]) : E.LEVELS[index];
   let levelIndex = saveData.level, level = activeLevel(levelIndex), design = clone(designStore()[levelIndex] || []);
@@ -33,13 +46,13 @@
   motionQuery.addEventListener?.('change', e => { reduced = e.matches; });
 
   function persist() {
-    saveData.level = levelIndex; designStore()[levelIndex] = clone(design); saveData.mode = buildMode; saveData.grid = grid;
+    saveData.level = levelIndex; designStore()[levelIndex] = clone(design); saveData.mode = buildMode; saveData.history = histories;
     try { localStorage.setItem(storageKey, JSON.stringify(saveData)); }
     catch { storageAvailable = false; }
   }
   function remember() {
     histories[buildMode][levelIndex].push(clone(design));
-    if (histories[buildMode][levelIndex].length > 80) histories[buildMode][levelIndex].shift();
+    if (histories[buildMode][levelIndex].length > 20) histories[buildMode][levelIndex].shift();
   }
   function toast(key, values) {
     clearTimeout(toastTimer); toastMessage = { key, values };
@@ -48,14 +61,17 @@
   }
   function setInstruction() {
     $('instruction').textContent = t(simulation ? 'testHint' : tool === 'move' ? selected ? 'moveEnd' : 'moveHint' : tool === 'erase' ? 'eraseHint' : selected ? 'drawEnd' : 'drawStart');
+    $('undo').disabled = !selected && !histories[buildMode][levelIndex].length;
+    $('clear').disabled = !design.length && !selected && !simulation;
   }
   function sync() {
     const used = E.usage(design), testing = !!simulation;
     document.title = t('pageTitle');
     $('level-number').textContent = String(levelIndex + 1).padStart(2, '0');
-    $('chapter').textContent = t('chapter', { n: levelIndex + 1 });
+    $('chapter').textContent = t('chapter', { n: levelIndex + 1, total: E.LEVELS.length });
     $('level-name').textContent = t(`level${levelIndex}`);
-    $('load-label').textContent = t('load', { value: level.mass });
+    $('load-label').textContent = t('load', { value: E.testLoads(level).join(' → ') });
+    $('mission').textContent = mission(level);
     $('mode').textContent = t(testing ? simulation.status === 'running' ? 'testing' : 'finished' : level.sandbox ? 'freeBuild' : 'challenge');
     $('spent').textContent = used.spent.toLocaleString(I.language);
     $('budget-total').textContent = level.sandbox ? '' : ` / ${level.budget.toLocaleString(I.language)}`;
@@ -74,13 +90,10 @@
       button.classList.toggle('empty', remaining === 0);
     });
     $('material-info').textContent = t(tool === 'move' ? 'moveHint' : tool === 'erase' ? 'eraseHint' : `${tool}Info`);
-    $('level-tip').textContent = t(`tip${levelIndex}`);
-    $('undo').disabled = testing || !histories[buildMode][levelIndex].length;
-    $('clear').disabled = testing || !design.length;
+    $('level-tip').textContent = t(levelIndex < 6 ? `tip${levelIndex}` : level.style === 'cable' ? 'tipWind' : level.style === 'hybrid' ? 'tipHeavy' : 'tipRepeat');
     $('erase').disabled = testing;
     $('erase').setAttribute('aria-pressed', String(tool === 'erase'));
     $('move').disabled = testing; $('move').setAttribute('aria-pressed', String(tool === 'move'));
-    $('grid-snap').disabled = testing; $('grid-snap').setAttribute('aria-pressed', String(grid));
     $('test').querySelector('span').textContent = t(testing ? 'edit' : 'test');
     $('test').querySelector('use').setAttribute('href', testing ? '#i-pencil' : '#i-play');
     $('running-controls').hidden = !testing || simulation.status !== 'running';
@@ -94,20 +107,23 @@
   }
   function updateTestHud() {
     if (!simulation) return;
-    $('test-caption').textContent = t(simulation.paused ? 'paused' : simulation.status === 'running' ? 'crossing' : 'finished');
-    $('car-progress').style.width = `${simulation.car.progress * 100}%`;
+    $('test-caption').textContent = simulation.paused ? t('paused') : simulation.status === 'running' ? t('testRound', { n: simulation.wave + 1, total: simulation.loads.length, mass: simulation.loads[simulation.wave] }) : t('finished');
+    $('car-progress').style.width = `${simulation.progress * 100}%`;
     $('stress-value').textContent = t('stress', { value: Math.round(simulation.maxStress * 100) });
     $('stress-value').style.color = simulation.maxStress > .85 ? '#a36751' : '';
+  }
+  function mission(rules) {
+    return t('mission', { span: (rules.right - rules.left) / E.GRID, rounds: E.testLoads(rules).length, mass: Math.max(...E.testLoads(rules)), wind: t(!rules.wind ? 'windCalm' : rules.wind < 30 ? 'windBreeze' : 'windGust') });
   }
   function chooseTool(next) {
     if (simulation) return;
     if (next === 'rope' && level.limits.rope === 0) { toast('unavailable'); return; }
     cancelPointer(); tool = next; selected = null; movePreview = null; hoverEdge = -1; sync();
   }
-  function allowedPoint(p) { return p.x >= level.left && p.x <= level.right && p.y >= 80 && p.y <= 440 && !((p.x === level.left || p.x === level.right) && p.y > 320); }
+  function allowedPoint(p) { return E.allowedPoint(level, p); }
   function pointAt(event) {
     const world = scene.toWorld(event.clientX, event.clientY);
-    const point = grid ? E.snap(world) : { x: Math.round(world.x), y: Math.round(world.y) };
+    const point = E.snap(world);
     const candidates = E.anchors(level).concat(design.flatMap(e => [e.a, e.b]));
     let nearest = null, best = Math.min(18, 10 / scene.scale);
     for (const candidate of candidates) {
@@ -149,10 +165,10 @@
   function join(a, b) {
     if (E.distance(a, b) < 1) { selected = null; setInstruction(); return; }
     const edge = { type: tool, a: { ...a }, b: { ...b } };
-    const error = E.validate(level, design, edge);
-    if (error) { reportError(error); return; }
-    remember(); design.push(edge); selected = null; persist(); sync();
-    $('instruction').textContent = t('memberAdded', { material: t(tool), cost: E.cost(edge) });
+    const planned = E.planConnection(level, design, edge);
+    if (planned.error) { reportError(planned.error); return; }
+    remember(); design.push(...planned.pieces); selected = null; persist(); sync();
+    $('instruction').textContent = t(planned.pieces.length > 1 ? 'membersAdded' : 'memberAdded', { material: t(tool), count: planned.pieces.length, cost: E.usage(planned.pieces).spent });
   }
   function selectPoint(p) {
     if (tool === 'erase') { removeAt(p); return; }
@@ -166,8 +182,17 @@
     else { selected = p; setInstruction(); }
   }
   function undo() {
-    if (simulation || !histories[buildMode][levelIndex].length) return;
-    cancelPointer(); design = histories[buildMode][levelIndex].pop(); selected = null; movePreview = null; persist(); sync();
+    if (selected || press) { cancelPointer(); selected = null; movePreview = null; sync(); return; }
+    if (!histories[buildMode][levelIndex].length) return;
+    if (simulation) returnToBuild();
+    design = histories[buildMode][levelIndex].pop(); cursor = null; hoverEdge = -1; persist(); sync();
+    toast('undone');
+  }
+  function restart() {
+    cancelPointer();
+    if (design.length) remember();
+    simulation = null; resultShown = false; selected = null; cursor = null; movePreview = null; hoverEdge = -1; speed = 1; tool = 'road';
+    design = []; closeDialog(); persist(); sync(); toast('restarted');
   }
   function startTest() {
     if (simulation) { returnToBuild(); return; }
@@ -202,7 +227,31 @@
     return element;
   }
   function action(label, callback, primary = false) {
-    const button = create('button', primary ? 'primary' : 'secondary', label); button.type = 'button'; button.addEventListener('click', callback); return button;
+    const button = create('button', primary ? 'primary' : 'secondary', label); button.type = 'button';
+    if (callback === restart) bindRecovery(button, callback); else button.addEventListener('click', callback);
+    return button;
+  }
+  function bindRecovery(button, callback) {
+    let gesture = null, handledTouch = -Infinity;
+    button.addEventListener('pointerdown', event => {
+      if (!button.disabled && event.isPrimary && event.pointerType !== 'mouse') gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    });
+    button.addEventListener('pointermove', event => {
+      if (gesture?.id === event.pointerId && Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 10) gesture.moved = true;
+    });
+    button.addEventListener('pointercancel', () => { gesture = null; });
+    button.addEventListener('pointerup', event => {
+      if (gesture?.id !== event.pointerId) return;
+      const tap = gesture, r = button.getBoundingClientRect(); gesture = null; handledTouch = performance.now();
+      if (button.disabled || tap.moved || event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) return;
+      // Touch browsers can omit the synthesized click after a canvas drag.
+      // Handle a deliberate tap once, while retaining native keyboard clicks.
+      event.preventDefault(); callback();
+    });
+    button.addEventListener('click', event => {
+      if (event.detail && event.pointerType !== 'mouse' && performance.now() - handledTouch < 700) return;
+      callback();
+    });
   }
   function title(content, className) { const h = create('h2', className, content); h.id = 'dialog-title'; return h; }
   function openDialog(mode) {
@@ -221,25 +270,30 @@
         copy.append(create('b','',t(`help${name}`)),document.createTextNode(t(`help${name}Text`)));
         row.append(create('span','',`0${i+1}`),copy);steps.append(row);
       });
-      content.append(steps,create('p','help-foot',t('helpKeys')),create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
+      content.append(steps,create('p','',t('campaignHelp',{total:E.LEVELS.length,chapters:Math.ceil(E.LEVELS.length/6),stars:E.LEVELS.length*3})),create('p','help-foot',t('helpKeys')),create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
       const actions=create('div','dialog-actions');actions.append(action(t('gotIt'),closeDialog,true));content.append(actions);
     } else if (dialogMode === 'levels') {
-      content.append(title(t('levels')),create('p','',level.sandbox?t('freeModeNote'):t('totalStars',{value:Object.values(saveData.stars).reduce((a,b)=>a+b,0)})));
-      const grid=create('div','level-grid');
-      E.LEVELS.forEach((_,i)=>{
+      const cleared = E.LEVELS.filter((_, i) => level.sandbox ? saveData.cleared[i] : saveData.stars[i] > 0).length;
+      content.append(title(t('levels')),create('p','campaign-summary',t('campaignProgress',{value:cleared,total:E.LEVELS.length})),create('p','',level.sandbox?t('freeModeNote'):t('totalStars',{value:Object.values(saveData.stars).reduce((a,b)=>a+b,0),total:E.LEVELS.length*3})));
+      let grid;
+      E.LEVELS.forEach((rules,i)=>{
+        if(i%6===0) {
+          content.append(create('h3','chapter-heading',t(`chapterGroup${Math.floor(i/6)}`)));
+          grid=create('div','level-grid');content.append(grid);
+        }
         const button=create('button',`level-card${i===levelIndex?' current':''}`);
-        button.append(create('span','',String(i+1).padStart(2,'0')),create('strong','',t(`level${i}`)),create('small','',level.sandbox?t('freeBuild'):'★'.repeat(saveData.stars[i]||0)+'☆'.repeat(3-(saveData.stars[i]||0))));
+        button.type='button';button.setAttribute('aria-current',String(i===levelIndex));
+        button.append(create('span','',String(i+1).padStart(2,'0')),create('strong','',t(`level${i}`)),create('small','level-mission',mission(rules)),create('small','',level.sandbox?t(saveData.cleared[i]?'cleared':'untried'):'★'.repeat(saveData.stars[i]||0)+'☆'.repeat(3-(saveData.stars[i]||0))));
+        if(!level.sandbox&&saveData.best[i]!==undefined)button.append(create('small','',t('bestCost',{value:saveData.best[i]})));
         button.addEventListener('click',()=>loadLevel(i));grid.append(button);
       });
-      content.append(grid,create('p','help-foot',t(storageAvailable?'saveNote':'noStorage')));
-    } else if (dialogMode === 'clear') {
-      content.append(title(t('clearTitle')),create('p','',t('clearText')));
-      const actions=create('div','dialog-actions');
-      actions.append(action(t('cancel'),closeDialog),action(t('clear'),()=>{remember();design=[];selected=null;movePreview=null;persist();closeDialog();sync();},true));content.append(actions);
+      content.append(create('p','help-foot',t(storageAvailable?'saveNote':'noStorage')));
     } else if (dialogMode === 'result' && simulation) {
       const won=simulation.status==='won', stars=E.stars(level,design,simulation);
       content.append(create('div',`result-art${won?'':' result-fail'}`,won?level.sandbox?'✓':'★'.repeat(stars)+'☆'.repeat(3-stars):'⌁'),title(t(won?'won':'lost'),'result-title'));
-      content.append(create('p','result-message',t(won?level.sandbox?'freeWon':levelIndex===E.LEVELS.length-1?'allDone':'wonText':simulation.reason)));
+      const allCleared=E.LEVELS.every((_,i)=>level.sandbox?saveData.cleared[i]:saveData.stars[i]>0);
+      content.append(create('p','result-message',t(won?allCleared?'allDone':level.sandbox?'freeWon':'wonText':simulation.reason,{total:E.LEVELS.length})));
+      content.append(create('p','result-message',t('roundsComplete',{value:simulation.completed,total:simulation.loads.length})));
       const stats=create('div','result-stat');
       for(const [label,value] of [['spent',E.usage(design).spent],['breakCount',simulation.broken]]) {
         const stat=create('span');stat.append(document.createTextNode(`${t(label)}  `),create('b','',String(value)));stats.append(stat);
@@ -247,15 +301,20 @@
       content.append(stats,create('p','star-rules',t(level.sandbox?'freeModeNote':'starRules')));
       const actions=create('div','dialog-actions');
       actions.append(action(t(won?'improve':'edit'),returnToBuild,!won));
+      actions.append(action(t('restart'),restart));
       if(won) actions.append(action(t(levelIndex<E.LEVELS.length-1?'next':'levels'),()=>levelIndex<E.LEVELS.length-1?loadLevel(levelIndex+1):openDialog('levels'),true));
       content.append(actions);
     }
   }
   function complete() {
     if(resultShown||!simulation)return;resultShown=true;
-    if(simulation.status==='won'&&!level.sandbox) {
-      saveData.stars[levelIndex]=Math.max(saveData.stars[levelIndex]||0,E.stars(level,design,simulation));
-      saveData.best[levelIndex]=Math.min(saveData.best[levelIndex]??Infinity,E.usage(design).spent);persist();
+    if(simulation.status==='won') {
+      if(level.sandbox)saveData.cleared[levelIndex]=true;
+      else {
+        saveData.stars[levelIndex]=Math.max(saveData.stars[levelIndex]||0,E.stars(level,design,simulation));
+        saveData.best[levelIndex]=Math.min(saveData.best[levelIndex]??Infinity,E.usage(design).spent);
+      }
+      persist();
     }
     sync();openDialog('result');
   }
@@ -277,6 +336,7 @@
       }
     }
     previewMove();
+    setInstruction();
   });
   canvas.addEventListener('pointerup',event=>{
     if(!press||press.id!==event.pointerId)return;
@@ -297,9 +357,8 @@
   document.querySelectorAll('[data-tool]').forEach(button=>button.addEventListener('click',()=>chooseTool(button.dataset.tool)));
   $('erase').addEventListener('click',()=>chooseTool(tool==='erase'?'road':'erase'));
   $('move').addEventListener('click',()=>chooseTool(tool==='move'?'road':'move'));
-  $('undo').addEventListener('click',undo);
-  $('clear').addEventListener('click',()=>{if(design.length&&!simulation)openDialog('clear');});
-  $('grid-snap').addEventListener('click',()=>{grid=!grid;persist();sync();});
+  bindRecovery($('undo'),undo);
+  bindRecovery($('clear'),restart);
   $('build-mode').addEventListener('click',switchBuildMode);
   $('test').addEventListener('click',startTest);
   $('pause').addEventListener('click',()=>pause());$('resume').addEventListener('click',()=>pause(false));
@@ -326,7 +385,8 @@
       if(event.key==='Enter')selectPoint(cursor);
       else if(event.key==='Backspace'||event.key==='Delete')removeAt(cursor);
       else {
-        const step=event.shiftKey?1:grid?40:10;
+        const step=E.GRID;
+        cursor=E.snap(cursor);
         cursor={x:Math.max(level.left,Math.min(level.right,cursor.x+(event.key==='ArrowLeft'?-step:event.key==='ArrowRight'?step:0))),y:Math.max(80,Math.min(440,cursor.y+(event.key==='ArrowUp'?-step:event.key==='ArrowDown'?step:0)))};
         previewMove(); setInstruction();
       }
@@ -347,7 +407,7 @@
       if(uiTime>.08){updateTestHud();uiTime=0;}
       if(simulation.status!=='running')complete();
     }
-    scene.draw({level,design:movePreview?.design||design,simulation,selected,cursor,grid,tool,hoverEdge,moveError:movePreview?.error,time:now/1000,reduced,keyboard});
+    scene.draw({level,design:movePreview?.design||design,simulation,selected,cursor,tool,hoverEdge,moveError:movePreview?.error,time:now/1000,reduced,keyboard});
     animation=document.hidden?0:requestAnimationFrame(frame);
   }
   sync();animation=requestAnimationFrame(frame);

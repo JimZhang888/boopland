@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-11",
+  "cover": "./games/pocket-civilization/assets/island-journal.webp",
+  "rank": 5,
+  "checks": [
+    {
+      "protocol": "file",
+      "width": 1440,
+      "height": 1080,
+      "imageLoaded": true,
+      "src": "file:///D:/boopland/boopland/games/pocket-civilization/assets/island-journal.webp"
+    },
+    {
+      "protocol": "file",
+      "width": 390,
+      "height": 844,
+      "imageLoaded": true,
+      "src": "file:///D:/boopland/boopland/games/pocket-civilization/assets/island-journal.webp"
+    },
+    {
+      "protocol": "http",
+      "width": 1440,
+      "height": 1080,
+      "imageLoaded": true,
+      "src": "http://127.0.0.1:50899/games/pocket-civilization/assets/island-journal.webp"
+    },
+    {
+      "protocol": "http-reload",
+      "width": 390,
+      "height": 844,
+      "imageLoaded": true,
+      "src": "http://127.0.0.1:50899/games/pocket-civilization/assets/island-journal.webp"
+    }
+  ],
+  "screenshots": [
+    "file-1440-card.png",
+    "file-390-card.png",
+    "http-1440-card.png",
+    "http-reload-390-card.png"
+  ],
+  "navigation": "Entered game and returned to lobby with language retained",
+  "errors": [],
+  "status": "passed"
+}

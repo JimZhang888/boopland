@@ -1,0 +1,41 @@
+{
+  "generatedWith": "Built-in image_gen.imagegen",
+  "date": "2026-12-11",
+  "style": "细腻彩铅、水彩、暖纸、低饱和微缩岛屿",
+  "assets": [
+    {
+      "file": "miniatures.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "layout": "4 columns × 3 rows, left to right, top to bottom",
+      "frames": [
+        "plain",
+        "forest",
+        "hill",
+        "ruin",
+        "farm",
+        "mine",
+        "academy",
+        "market",
+        "hamlet",
+        "town",
+        "capital",
+        "beacon"
+      ],
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: production sprite atlas for a cozy paper-and-colored-pencil miniature civilization strategy game. Generate ONE landscape PNG at 1536x1024 with a true transparent background. Arrange exactly TWELVE separate isolated miniature illustrations in a strict 4-column by 3-row equal-cell grid, each cell 384 by 341 pixels, each object centered in its own cell with generous 30px transparent margins, no overlaps, no grid lines, no text, no lettering. Consistent three-quarter top-down view, finely drawn graphite and colored-pencil lines, softly layered watercolor, tactile subtle grain, storybook craftsmanship, muted sage green, warm ivory, dusty terracotta, honey ochre and pale slate. Small realistic details, crisp graceful silhouettes, rich visual hierarchy. No large square or diamond tile bases; just organic little ground patches under objects. Row 1 left to right: (1) a flowering grassy meadow tuft with tiny white flowers and scattered smooth stones, (2) a lush cluster of six different conifers and round deciduous trees with visible trunks, (3) a rocky hill cluster with layered slate faces and sparse moss, (4) ancient pale stone ruined classical columns overgrown with ivy and small golden wildflowers. Row 2 left to right: (1) golden wheat farm with precise rows and a tiny wooden fence, (2) small hillside mine with dark timber-framed entrance, rocks and mine cart, (3) scholarly academy with sage green tiled roof, open courtyard and tiny cypress trees, (4) charming market with terracotta and ivory canvas awnings, baskets and a small stall. Row 3 left to right: (1) tiny hamlet of two ivory cottages with terracotta roofs, little garden and green pennant, (2) developed village with four cottages, small tower, courtyard tree and green pennant, (3) mature little walled town with six tightly grouped houses, central clock tower and green pennant, (4) delicate ivory astronomical observatory with bronze dome, telescope and tiny stone steps. All twelve objects have the same scale and lighting from upper left. Transparent surrounding pixels, no backdrop, no cast shadow outside each cell. This is final in-game art, carefully readable at 60px."
+    },
+    {
+      "file": "island-journal.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "transparent": false,
+      "prompt": "Use case: illustration-story. Asset type: original wide opening illustration for a miniature civilization strategy game, 1536x1024 landscape. Primary request: a beautifully crafted, quiet miniature island civilization painted on warm ivory paper. Fine colored-pencil and graphite linework over translucent watercolor washes, visible fine paper grain, delicate architectural details, sage and moss greens, pale turquoise water, honey fields and restrained dusty terracotta roofs. Three-quarter aerial storybook view of a small verdant island with a close-knit village of ivory cottages, one graceful clock tower, tiny courtyards, golden wheat terraces, winding paths, a stone bridge over a narrow river, lush clusters of varied trees, layered mossy hills, ancient ivy-covered columns and a small domed observatory on the highest hill. A tiny sailboat near the shore, soft concentric ripples, a few distant seabirds. Compose the detailed island across the central 75 percent of the image, generous atmospheric pale paper space above and around, softly feathered watercolor edges blend into warm off-white #f7f4e8. Graceful depth and clear sunlit focal point, inviting and contemplative, premium illustrated atlas quality. No text, no letters, no numbers, no UI, no border, no fantasy castle, no photorealism, no 3D render, no heavy shadows, no saturated colors."
+    }
+  ],
+  "processing": "PNG to WebP format compression only. Original composition and atlas alpha preserved. No runtime network dependency."
+}

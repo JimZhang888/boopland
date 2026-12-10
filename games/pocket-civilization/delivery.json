@@ -3,12 +3,25 @@
   "slug": "pocket-civilization",
   "tests": {
     "command": "node --test games/pocket-civilization/engine.test.cjs",
-    "passed": 42,
+    "passed": 45,
     "failed": 0
   },
   "browserVerified": true,
   "knownIssues": [],
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
+  "workerVerification": {
+    "freshConstructionCases": 48,
+    "blockedReasonsLocalized": true,
+    "browserFlow": "Fresh game: research Agriculture, move to owned grassland, build, charge 12 gold, gain 2 city food, undo, rebuild and reload",
+    "smallScreenDialogChecks": 16
+  },
+  "visualUpdate": {
+    "assets": ["assets/miniatures.webp", "assets/island-journal.webp"],
+    "generationRecord": "assets/generation.json",
+    "totalImageBytes": 1194866,
+    "browserReport": "verification/browser-report.json",
+    "verified": ["8 languages, 9 viewports", "intro submit remains visible", "transparent atlas", "unexplored terrain pixel isolation", "missing atlas fallback", "file and HTTP gameplay"]
+  },
   "verificationLimits": [
     "No physical touch device, Safari, or Firefox testing",
     "No human timed 30-60 minute playtest"

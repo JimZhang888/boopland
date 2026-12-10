@@ -890,7 +890,7 @@ window.GAME_LIST = [
     compositeScore: 91.3,
     category: "休闲",
     color: "#e7e8d8",
-    cover: "./games/cat-merge/cover.svg",
+    cover: "./games/cat-merge/assets/fluffy-cover-v1.png",
     locales: {
       en: { title: "Kitty Merge", description: "Drop little cats, merge matching pairs and build scoring chains in a cozy cardboard box." },
       ja: { title: "ねこ合体", description: "小さなねこを落として、同じ子同士を合体。連鎖で箱いっぱいの幸せを育てよう。" },
@@ -1083,7 +1083,7 @@ window.GAME_LIST = [
   },
   {
     title: "纸桥工程师",
-    description: "用有限的木条、绳索和预算连接两岸。画出你的桥，放小车过桥，在六页工程笔记里收集星星。",
+    description: "用有限的木条、绳索和预算连接两岸。画出你的桥，放小车过桥，在三十页工程笔记里收集星星。",
     path: "./games/paper-bridge/index.html",
     lobbyRank: 11,
     compositeScore: 86.8,
@@ -1091,13 +1091,13 @@ window.GAME_LIST = [
     color: "#e5e9d8",
     cover: "./games/paper-bridge/cover.svg",
     locales: {
-      en: { title: "Paper Bridge", description: "Build with limited timber, rope and a little budget. Test your bridge with a car across six hand-drawn crossings." },
-      ja: { title: "紙の橋づくり", description: "限られた木材、ロープ、予算で両岸をつなごう。車で試運転して、6つの橋づくりノートに星を集めよう。" },
-      ko: { title: "종이 다리 공학자", description: "한정된 목재와 밧줄, 예산으로 다리를 지어요. 여섯 장의 공책에서 차를 건너게 하고 별을 모으세요." },
-      fr: { title: "Ponts de papier", description: "Construisez avec du bois, des cordes et un petit budget. Testez vos ponts avec une voiture dans six passages dessinés." },
-      de: { title: "Papierbrücken", description: "Baue mit begrenztem Holz, Seil und Budget. Lass ein Auto über sechs gezeichnete Brücken fahren und sammle Sterne." },
-      es: { title: "Puentes de papel", description: "Construye con madera, cuerdas y presupuesto limitados. Prueba tus puentes con un coche en seis cruces dibujados." },
-      'pt-BR': { title: "Pontes de papel", description: "Construa com madeira, cordas e orçamento limitados. Teste suas pontes com um carro em seis travessias desenhadas." }
+      en: { title: "Paper Bridge", description: "Build with limited timber, rope and a little budget. Test your bridge with a car across thirty hand-drawn crossings." },
+      ja: { title: "紙の橋づくり", description: "限られた木材、ロープ、予算で両岸をつなごう。車で試運転して、30の橋づくりノートに星を集めよう。" },
+      ko: { title: "종이 다리 공학자", description: "한정된 목재와 밧줄, 예산으로 다리를 지어요. 서른 장의 공책에서 차를 건너게 하고 별을 모으세요." },
+      fr: { title: "Ponts de papier", description: "Construisez avec du bois, des cordes et un petit budget. Testez vos ponts avec une voiture dans trente passages dessinés." },
+      de: { title: "Papierbrücken", description: "Baue mit begrenztem Holz, Seil und Budget. Lass ein Auto über dreißig gezeichnete Brücken fahren und sammle Sterne." },
+      es: { title: "Puentes de papel", description: "Construye con madera, cuerdas y presupuesto limitados. Prueba tus puentes con un coche en treinta cruces dibujados." },
+      'pt-BR': { title: "Pontes de papel", description: "Construa com madeira, cordas e orçamento limitados. Teste suas pontes com um carro em trinta travessias desenhadas." }
     }
   },
   {
@@ -3071,7 +3071,7 @@ window.GAME_LIST = [
     compositeScore: 91.5,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/pocket-civilization/cover.svg",
+    "cover": "./games/pocket-civilization/assets/island-journal.webp",
     "locales": {
       "en": {
         "title": "Pocket Civilization",

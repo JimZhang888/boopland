@@ -1,0 +1,301 @@
+{
+  "checks": [
+    "Grid snapping, long click/drag strokes, whole-stroke undo and pending-line cancellation",
+    "All three materials split, moved joints snap, undo survives reload, restart is reversible",
+    "One-stroke road carries the actual car with supports; undo/restart work during simulation and from results",
+    "Challenge stock failure leaves no partial stroke, independent modes and histories preserved",
+    "Touch drag snaps and splits; visible undo/restart controls work, including restart recovery after reload",
+    "Legacy off-grid saves remain editable and undoable; stars and return language preserved",
+    "file:// direct opening and construction"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "issues": []
+    }
+  ],
+  "errors": []
+}

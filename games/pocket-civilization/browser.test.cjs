@@ -21,7 +21,7 @@ async function point(p,touch=false){if(touch){await call('Input.dispatchTouchEve
 async function tile(n,touch=false){await point(await evaluate(n=>window.PocketCivGame.tilePoint(n),n),touch);}
 const snapshot=()=>evaluate(()=>window.PocketCivGame.snapshot());
 async function start(seed=20261201){await evaluate(seed=>{document.querySelector('#setup-seed').value=seed;document.querySelector('#setup-difficulty').value='calm';},seed);await click('#start-game');await waitFor(()=>!document.querySelector('#dialog').open,'game started');}
-async function screen(file){const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,file),Buffer.from(r.data,'base64'));}
+async function screen(file){await evaluate(async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,file),Buffer.from(r.data,'base64'));}
 async function bounds(){return evaluate(()=>{
   const ids=['map','help','menu','research','empire','policy','agenda','undo','next-unit','end-turn'];
   const elements=ids.map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return{id,x:r.x,y:r.y,w:r.width,h:r.height,visible:r.width>0&&r.height>0,out:r.left<-.5||r.top<-.5||r.right>innerWidth+.5||r.bottom>innerHeight+.5};});
@@ -36,6 +36,35 @@ let succeeded=false;
   for(const domain of ['Page','Runtime','DOM','Network'])await call(domain+'.enable');
   await call('Page.setInterceptFileChooserDialog',{enabled:true});
   await call('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:out},null);
+  await resize(1280,720);await navigate('zh-CN');
+  await waitFor(()=>window.PocketCivArt.ready&&document.querySelector('.intro-art')?.complete&&document.querySelector('.intro-art')?.naturalWidth===1536,'local illustrated assets decoded');
+  await screen('intro-1280x720.png');report.screenshots.push('intro-1280x720.png');
+  for(const [w,h] of [[320,568],[390,844],[568,320]]){
+    await resize(w,h);assert(await evaluate(()=>{const r=document.querySelector('#start-game').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;}),'intro submit stays visible '+w+'x'+h);
+    if(w===390){await screen('intro-390x844.png');report.screenshots.push('intro-390x844.png');}
+  }
+  report.checks.push('Local WebP atlas and opening illustration decode; illustrated setup keeps submit visible on desktop, portrait and short landscape');
+  // Reproduce the player's grey options using real clicks from a new game.
+  await resize(1280,720);await start(20261201);await tile(E.idx(2,3));await click('#improve-land');
+  assert(await evaluate(()=>['farm','mine','academy','market'].every(id=>document.querySelector('#improve-'+id).disabled)),'new worker has no unlocked improvement');
+  assert(await evaluate(()=>{const text=document.querySelector('#improve-farm').textContent;return text.includes('未完成科技：农耕')&&text.includes('需要草原；当前是森林');}),'farm explains both technology and terrain');
+  await screen('worker-blocked-1280x720.png');report.screenshots.push('worker-blocked-1280x720.png');
+  for(const lang of Object.keys(L)){
+    await evaluate(lang=>window.BooplandI18n.setLanguage(lang,false),lang);
+    for(const [w,h] of [[320,568],[568,320]]){await resize(w,h);assert(await evaluate(()=>{const d=document.querySelector('#dialog'),r=d.getBoundingClientRect(),b=document.querySelector('#dialog-body');return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1&&b.scrollWidth<=b.clientWidth+1&&!d.textContent.includes('pocketCiv.');}),lang+' worker reasons fit '+w+'x'+h);}
+  }
+  await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(390,844);await screen('worker-blocked-390x844.png');report.screenshots.push('worker-blocked-390x844.png');await resize(1280,720);
+  await click('#work-research');await click('#tech-agriculture');
+  for(let count=0;count<20&&!(await snapshot()).players[0].tech.includes('agriculture');count++){const turn=(await snapshot()).turn;await click('#end-turn');await waitFor(()=>!document.querySelector('#end-turn').disabled,'research turn finished');assert.equal((await snapshot()).turn,turn+1);}
+  assert((await snapshot()).players[0].tech.includes('agriculture'));
+  await click('#improve-land');assert(await evaluate(()=>document.querySelector('#improve-farm').disabled));assert(await evaluate(()=>{const text=document.querySelector('#improve-farm').textContent;return text.includes('需要草原；当前是森林')&&!text.includes('未完成科技');}),'finished Agriculture still requires grassland');await click('#dialog-close');
+  await tile(E.idx(3,3));const farmBefore=await snapshot(),farmWorker=farmBefore.units.find(u=>u.owner===0&&u.kind==='worker');assert.equal(farmWorker.moves,1);
+  await click('#improve-land');assert.equal(await evaluate(()=>document.querySelector('#improve-farm').disabled),false);await screen('worker-ready-1280x720.png');report.screenshots.push('worker-ready-1280x720.png');await click('#improve-farm');
+  const farmAfter=await snapshot();assert.equal(farmAfter.tiles[E.idx(3,3)].improvement,'farm');assert.equal(farmAfter.players[0].gold,farmBefore.players[0].gold-12);assert.equal(farmAfter.units.find(u=>u.id===farmWorker.id).moves,0);
+  assert.equal(E.cityYield(farmAfter,farmAfter.cities[0]).food,E.cityYield(farmBefore,farmBefore.cities[0]).food+2);
+  await click('#undo');assert.deepEqual(await snapshot(),farmBefore);await click('#improve-land');await click('#improve-farm');assert.deepEqual(await snapshot(),farmAfter);
+  await navigate('zh-CN');await click('#continue-game');assert.deepEqual(await snapshot(),farmAfter);await tile(E.idx(3,3));await click('#improve-land');assert(await evaluate(()=>{const text=document.querySelector('#improve-farm').textContent;return text.includes('行动力已用完')&&text.includes('已有农田');}),'zero moves still permits inspecting conditions');await click('#dialog-close');
+  report.checks.push('From fresh game using real clicks: all-grey worker options explain terrain and technology; research Agriculture, move, build farm for 12 gold, spend moves, gain 2 actual city food, undo/rebuild and reload exactly; reasons fit 16 multilingual small-screen dialogs');
   const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
   for(const lang of Object.keys(L)){
     await resize(1280,720);await navigate(lang);await start();
@@ -93,16 +122,33 @@ let succeeded=false;
     let file;try{file=path.resolve(root,'.'+decodeURIComponent(new URL(req.url,'http://localhost').pathname));}catch{res.writeHead(400);res.end();return;}
     if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
     if(file.endsWith('favicon.ico')){res.writeHead(204);res.end();return;}
-    fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'})[path.extname(file)]||'application/octet-stream');res.end(data);});
+    fs.readFile(file,(error,data)=>{if(error){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'})[path.extname(file)]||'application/octet-stream');res.end(data);});
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   try {
     const origin='http://127.0.0.1:'+server.address().port;await resize(1280,720);
     await call('Page.navigate',{url:origin+'/games.html?lang=zh-CN'});
     await waitFor(()=>!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'lobby game card');
-    await click('a[href*="pocket-civilization/index.html"]');await waitFor(()=>!!window.PocketCivGame&&document.querySelector('#dialog')?.open,'HTTP game entry');await start();
+    await click('a[href*="pocket-civilization/index.html"]');await waitFor(()=>!!window.PocketCivGame&&document.querySelector('#dialog')?.open,'HTTP game entry');await waitFor(()=>window.PocketCivArt.ready,'HTTP atlas');await start();
+    assert(await evaluate(()=>{
+      const original=window.PocketCivGame.snapshot(),changed=structuredClone(original),E=window.PocketCiv;
+      changed.tiles.forEach((tile,n)=>{if(!changed.explored[0][n]){tile.terrain=tile.terrain==='plain'?'forest':'plain';tile.ruin=!tile.ruin;tile.improvement='mine';}});
+      const render=s=>{const c=document.createElement('canvas');c.width=780;c.height=540;window.PocketCivArt.draw(c.getContext('2d'),{state:s,selected:E.ownCities(s,0)[0].tile,selectedKind:'city',cursor:E.ownCities(s,0)[0].tile,aim:null,zoom:1,width:780,height:540});return c.toDataURL();};
+      return render(original)===render(changed);
+    }),'hidden terrain cannot change rendered atlas pixels');
+    report.checks.push('Pixel comparison: changing unexplored terrain, ruins and improvements leaves the atlas identical');
+    assert(await evaluate(async()=>{
+      const image=new Image();image.src='assets/miniatures.webp';await image.decode();
+      const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const g=c.getContext('2d');g.drawImage(image,0,0);
+      return [[0,0],[384,341],[768,682],[1535,1023]].every(([x,y])=>g.getImageData(x,y,1,1).data[3]<8);
+    }),'sprite atlas keeps a transparent background after compression');
+    report.checks.push('Sprite atlas transparency survives WebP compression');
     await click('#policy');await click('#policy-growth');await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'HTTP turn');const httpSave=await snapshot();
     await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'HTTP persisted save');await click('#continue-game');assert.deepEqual(await snapshot(),httpSave);
+    const unavailable=await call('Page.addScriptToEvaluateOnNewDocument',{source:'window.Image=class extends Image{set src(value){if(value.includes("miniatures.webp"))return;super.src=value;}get src(){return super.src;}};'});
+    await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'fallback continuation');await click('#continue-game');assert.equal(await evaluate(()=>window.PocketCivArt.ready),false);assert.deepEqual(await snapshot(),httpSave);
+    await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===3,'fallback turn');await screen('fallback-1280x720.png');report.screenshots.push('fallback-1280x720.png');
+    await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:unavailable.identifier});report.checks.push('Unavailable atlas: pencil fallback renders, exact saved state resumes and turns remain playable');
     await click('.back');await waitFor(()=>location.pathname==='/games.html'&&!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'return to lobby');assert((await evaluate(()=>location.search)).includes('lang=zh-CN'));
     await evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images,img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});})));});
     await call('Page.navigate',{url:'about:blank'});

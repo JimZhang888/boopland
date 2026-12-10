@@ -1,0 +1,33 @@
+Kitty Merge — fluffy art / 2026-12-10
+
+Tool: built-in image_gen (not API/CLI).
+Atlas: fluffy-kittens-v1.png. Cover: fluffy-cover-v1.png.
+The atlas is used unchanged, with original alpha. Source rectangles are selected at render time. No external services or runtime dependencies.
+
+INITIAL ATLAS PROMPT
+Use case: stylized-concept
+Asset type: ONE production-ready transparent sprite atlas for the existing cozy Chinese game "Kitty Merge", containing its 10 growth-stage kitten sprites.
+Primary request: extremely adorable, exquisitely crafted fluffy baby kittens, premium boutique casual-game art, irresistibly soft and tactile. Render a single wide 5-column by 2-row sprite atlas, ideally 2560 x 1024, with equal square cells and NO visible grid.
+Subject: Each kitten is a compact round puffball loaf, huge round baby head seamlessly meeting a tiny chubby body, two tiny front paws tucked against the bottom, small triangular fluffy ears, very large luminous round eyes with tasteful softbox catchlights, tiny pink nose, gentle smiling mouth, soft cheeks. All cats face straight toward the viewer. Finely resolved wispy downy fur around silhouettes, dense cashmere-soft fur inside, subtle natural tufts. Stylized premium 3D animated-film character rendering, not a photograph, not flat vector, no hard outlines, no plastic surfaces.
+Exact atlas layout: TEN cats, exactly FIVE evenly spaced columns and TWO evenly spaced rows. Each occupies around 82% of its own square cell, fully inside it with generous transparent gutters. Cat body center is at the exact center of each cell; consistent rounded silhouette and scale. No elements cross cells. 
+Top row left to right: 1 warm ivory cream kitten with peach inner ears and deep hazel eyes; 2 honey apricot orange tabby with cream muzzle and brown eyes; 3 powder blue-grey kitten with white bib and blue eyes; 4 milk chocolate Siamese with dark ears and muzzle and bright sapphire eyes; 5 pastel sage-tinted silver longhair with white face and warm green eyes.
+Bottom row left to right: 6 smoky blue longhair kitten with pale muzzle and teal eyes; 7 fluffy white calico with apricot and grey patches and amber eyes; 8 lilac-grey fluffy kitten with pale pink nose and gentle green eyes; 9 warm caramel golden tabby with a luxuriant fluffy ruff and amber eyes; 10 extra fluffy buttery cream kitten with a tiny elegant soft gold crown nestled between its ears, warm amber eyes.
+Lighting: soft warm studio key light from upper left, gentle ambient occlusion within fur and paws, delicate rim light, sophisticated low-saturation natural palette that sits beautifully on warm ivory paper.
+Background: genuine alpha transparency throughout the atlas. Isolated kittens only. No background, no ground plane or cast floor shadows, no objects except last kitten's tiny crown, no letters, no numbers, no labels, no watermark. Maintain legible expressive faces at small game sizes. Prioritize beautiful lifelike softness, lovable proportions, and clean production-quality cutout edges.
+
+ALPHA REFINEMENT PROMPT
+Use case: background-extraction
+Edit target: the provided ten-kitten sprite atlas.
+Keep ALL ten kitten identities, coat colors, tiny paws, eye expressions, exquisite fur detail, warm lighting, and the exact five-columns/two-rows ordering unchanged.
+Make this a clean production game sprite atlas: remove ALL the white/cream background and ALL background haze between and around kittens. Those areas must have fully transparent alpha (0), not semiopaque white pixels. Preserve delicate partially transparent fur strands only right at the actual kitten silhouettes.
+Create comfortable transparent padding: each kitten INCLUDING ears and the final crown should fit within the middle 88% of its own equal square tile, centered, with at least 6% fully transparent empty border on all four sides of EVERY tile. Keep exactly five equally-sized columns and two equally-sized rows. No grid lines, no text, no shadows on an invisible floor, no new props. This is the same single wide 5 by 2 sprite sheet, ideally 2560 by 1024. The fur must remain soft, high-quality and adorable. Do not redesign the kittens.
+
+COVER PROMPT
+Use case: stylized-concept
+Reference image role: kitten character and material reference only. Use the provided fluffy kitten atlas as the visual identity guide; create a NEW finished game cover illustration, not a sprite sheet.
+Asset type: landscape game cover for "Kitty Merge", 3:2 aspect ratio, no text.
+Primary request: an exquisite, incredibly cute warm ivory fluffy kitten with big glossy hazel eyes, tiny pink nose, small triangular ears and tiny paws, nestled with one smaller apricot tabby kitten and one smaller blue-grey white-bib kitten inside a low open warm beige cardboard box. These three are the same character designs as the first three kittens in the reference. The cream kitten is the main subject at center, a little larger than the other two, with cheeks gently touching its friends. All are very round baby kittens with fine cashmere-soft fur, joyful and serene.
+Composition: clean centered hero composition, all three cats fully visible and large, the box low enough to reveal their round fluffy chests and front paws. A little empty breathing room around the group. Plain warm ivory paper background, faint paper grain, no scenery. Tiny tasteful pencil heart doodles near the kittens and delicate fold lines on the cardboard box tie this to a cozy paper game. The box has a small simple paw-print mark only.
+Lighting: soft diffused warm daylight, velvety fine fur, delicate soft contact shadows, boutique premium 3D character art. Low-saturation cream, honey, dusty blue and oatmeal, warm grey sage pencil accents. No hard black outlines.
+Constraints: no text, no letters, no logos, no watermark, no UI, no glitter, no neon, no dark vignette. Make this a polished premium cozy game cover that reads well as a small thumbnail.
+

@@ -21,6 +21,27 @@
     return effects?t('policyEffect',{effects}):t('policyBalancedDesc');
   }
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+  function resource(id,glyph,value,rate) {
+    const node=$(id);node.replaceChildren(el('span',glyph,'resource-icon'),el('span',t(id),'resource-label'),el('b',String(value),'resource-value'),el('small','('+sign(rate)+')','resource-rate'));
+    node.firstElementChild.setAttribute('aria-hidden','true');
+  }
+  function optionArt(node,kind) {
+    const art=el('canvas',undefined,'option-art');art.width=112;art.height=96;art.dataset.art=kind;art.setAttribute('aria-hidden','true');
+    drawSymbol(art.getContext('2d'),kind,56,48,72);node.classList.add('illustrated-option');node.prepend(art);
+  }
+  function workReason(reason,u,id) {
+    const d=E.IMPROVEMENTS[id],tile=state.tiles[u.tile];
+    switch(reason) {
+      case 'moves':return t('workNoMoves');
+      case 'city':return t('workOnCity');
+      case 'territory':return t('workOutside');
+      case 'improved':return t('workExisting',{improvement:t(tile.improvement)});
+      case 'terrain':return t('workNeedTerrain',{terrain:d.terrain.map(key=>t(key)).join(' / '),current:t(tile.terrain)});
+      case 'technology':return t('workNeedTech',{tech:t(d.tech)});
+      case 'gold':return t('workNeedGold',{missing:d.gold-state.players[u.owner].gold,cost:d.gold});
+      default:return t('invalidAction');
+    }
+  }
   function button(label,fn,cls='',disabled=false,id) { const b=el('button',label,cls);b.type='button';b.disabled=disabled;if(id)b.id=id;b.addEventListener('click',fn);return b; }
   function paragraph(key,values,cls) { return el('p',t(key,values),cls); }
   function announce(message) { $('screen-status').textContent=message; }
@@ -91,8 +112,8 @@
     document.title=t('pageTitle');
     const p=state.players[0],e=E.forecast(state,0);
     $('round').textContent=t('turnLabel',{turn:state.turn});
-    $('gold').textContent='◇ '+p.gold+' ('+sign(e.gold)+')';$('gold').title=$('gold').ariaLabel=t('goldStat',{value:p.gold,rate:sign(e.gold)});
-    $('science').textContent='✧ '+p.science+' (+'+e.science+')';$('science').title=$('science').ariaLabel=t('scienceStat',{value:p.science,rate:e.science});
+    resource('gold','◇',p.gold,e.gold);$('gold').title=$('gold').ariaLabel=t('goldStat',{value:p.gold,rate:sign(e.gold)});
+    resource('science','✧',p.science,e.science);$('science').title=$('science').ariaLabel=t('scienceStat',{value:p.science,rate:e.science});
     $('empire').textContent=t('cityStat',{cities:e.cities,pop:e.pop});$('empire').title=t('empire');
     const researchLabel=p.research?t('researchStat',{name:t(p.research),value:p.science,cost:E.TECH[p.research].cost})+' · '+estimate(E.TECH[p.research].cost-p.science,e.science):t(p.tech.length===8?'allResearched':'noResearch');
     $('research-name').textContent=researchLabel;$('research').ariaLabel=t('research')+': '+researchLabel;
@@ -140,20 +161,21 @@
     const canSee=E.visible(state,0)[selected],known=state.explored[0][selected],tile=state.tiles[selected],city=canSee?E.cityAt(state,selected):null,unit=canSee?E.unitAt(state,selected):null;
     const ready=active&&!state.result&&!busy;
     const art=$('selection-art');art.replaceChildren();
-    const portrait=el('canvas');portrait.width=180;portrait.height=90;art.append(portrait);
-    const artCtx=portrait.getContext('2d');artCtx.fillStyle='#e5eadc';artCtx.beginPath();artCtx.ellipse(90,53,64,26,-.04,0,Math.PI*2);artCtx.fill();
+    const portrait=el('canvas');portrait.width=536;portrait.height=208;art.append(portrait);
+    const artCtx=portrait.getContext('2d');
     const kind=selectedKind==='unit'&&unit?unit.kind:city?'city':known?(tile.ruin?'ruin':tile.terrain):'scout';
-    drawSymbol(artCtx,kind,90,47,66,unit?.owner===1||city?.owner===1?'#996c58':'#526d53','#fffdf1');
+    window.PocketCivArt.portrait(artCtx,kind,city?.pop||1,unit?.owner===1||city?.owner===1);
     if(selectedKind==='unit'&&unit) {
       head.append(el('h2',t(unit.kind)));
       if(city) head.append(button(t('city'),()=>{selectedKind='city';aim=null;render();},'',false,'switch-city'));
       meta.textContent=t('unitStatus',{name:ownerName(unit.owner),hp:unit.hp,max:E.UNITS[unit.kind].hp,moves:unit.moves})+(unit.fortified?' · '+t('wait'):'');
       info.textContent=aim===null?t(unit.kind+'Desc'):t('attackHint',E.combatPreview(state,unit,aim)||{damage:0,hp:0,retaliation:0});
+      if(unit.kind==='worker'&&unit.owner===0)info.textContent=t('workerGround',{terrain:t(tile.terrain)});
       if(unit.owner===0&&aim!==null) {
         actions.append(button(t('attackAction'),()=>commit({type:'attack',unit:unit.id,to:aim}),'attack-button',!ready,'attack-confirm'));
         actions.append(button(t('cancel'),()=>{aim=null;render();}));
       } else if(unit.owner===0) {
-        if(unit.kind==='worker') actions.append(button(t('improve'),()=>openDialog('improve',unit.id),'',!ready||!unit.moves,'improve-land'));
+        if(unit.kind==='worker') actions.append(button(t('improve'),()=>openDialog('improve',unit.id),'',!ready,'improve-land'));
         if(unit.kind==='settler') actions.append(button(t('found'),()=>commit({type:'found',unit:unit.id}),'',!ready||!unit.moves||!E.canFound(state,0,unit.tile),'found-city'));
         actions.append(button(t('wait'),()=>commit({type:'wait',unit:unit.id}),'',!ready||!unit.moves,'wait-unit'));
       }
@@ -200,8 +222,7 @@
     $('dialog-title').textContent=t(titles[kind]||'title');
     if(kind==='intro') {
       const form=el('form');form.id='setup';const scroll=el('div',undefined,'intro-scroll');
-      const art=document.createElementNS('http://www.w3.org/2000/svg','svg');art.setAttribute('viewBox','0 0 400 90');art.setAttribute('aria-hidden','true');art.classList.add('intro-art');
-      art.innerHTML='<path class="fill" d="M38 72 64 46 118 56 151 29 210 45 263 29 343 48 368 72 323 82 265 75 203 84 145 75 87 82Z"/><path d="m141 58 0-25 19-16 20 16v25Zm-5-25 24-20 26 21m-29 23V42h9v15M204 65V45l15-12 16 12v20Zm-5-20 20-16 21 17M270 63l-7-11 8-15 9 15-7 11m-3-5v12M93 63l10-18 12 18m-25 8 23-1M50 78l42-3m201 7 34-2m-129-9 42 1M160 15V3l20 5-20 5M319 29l4-10 4 10m-8-5h10M74 19l3-8 4 8m-8-4h10"/>';
+      const art=el('img',undefined,'intro-art');art.src='assets/island-journal.webp';art.alt='';art.width=1536;art.height=1024;art.decoding='async';
       scroll.append(art,paragraph('tagline',null,'eyebrow'),paragraph('intro'));
       if(corrupt)scroll.append(paragraph('saveCorrupt',null,'small-note'));
       if(!storageOK)scroll.append(paragraph('saveFailed',null,'small-note'));
@@ -218,7 +239,7 @@
       body.append(paragraph('policyHelp'));const grid=el('div',undefined,'option-grid'),p=state.players[0];
       for(const id of Object.keys(E.POLICIES)) {
         const current=(p.policy||'balanced')===id,b=button('',()=>{if(commit({type:'policy',policy:id}))closeDialog();},'option'+(current?' selected':''),!active||!!state.result||current||p.policyTurn===state.turn,'policy-'+id);
-        b.append(el('strong',(current?'✓ ':'')+t(policyKey(id))),el('small',policyEffects(id)));grid.append(b);
+        b.append(el('strong',(current?'✓ ':'')+t(policyKey(id))),el('small',policyEffects(id)));optionArt(b,{balanced:'town',growth:'farm',industry:'mine',scholarship:'academy'}[id]||'city');grid.append(b);
       }
       body.append(grid);if(p.policyTurn===state.turn)body.append(paragraph('policyLocked',null,'small-note'));
     } else if(kind==='agenda') {
@@ -246,7 +267,7 @@
         const b=button('',()=>{if(commit({type:'research',tech:id}))closeDialog();},'option'+(known?' known':'')+(selectedResearch?' selected':''),!active||!!state.result||known||!available, 'tech-'+id);
         b.append(el('strong',(known?'✓ ':selectedResearch?'→ ':'')+t(id)),el('span',known?t('known'):t('techCost',{cost:d.cost}),'cost'),el('small',t(id+'Desc')));
         if(available&&!known)b.append(el('span',estimate(d.cost-state.players[0].science,E.forecast(state,0).science),'eta-badge'));
-        if(d.requires.length)b.append(el('small',t('needTech',{tech:d.requires.map(tid=>t(tid)).join(' + ')})));grid.append(b);
+        if(d.requires.length)b.append(el('small',t('needTech',{tech:d.requires.map(tid=>t(tid)).join(' + ')})));optionArt(b,{agriculture:'farm',masonry:'hill',writing:'academy',bronze:'guard',currency:'market',engineering:'mine',philosophy:'ruin',astronomy:'beacon'}[id]);grid.append(b);
       }body.append(grid);
     } else if(kind==='city') {
       const c=state.cities.find(v=>v.id===payload&&v.owner===0);if(!c){closeDialog();return;}
@@ -266,14 +287,20 @@
         const d=E.projectDef(id),built=c.buildings.includes(id),available=E.canProject(state,c,id),b=button('',()=>{if(commit({type:'queue',city:c.id,project:id}))closeDialog();},'option'+(c.project===id?' selected':''),!available||!!state.result,'project-'+id);
         b.append(el('strong',(built?'✓ ':'')+t(id)),el('small',t(id+'Desc')));if(d)b.append(el('span',t('productionCost',{cost:d.cost})+((c.progress[id]||0)>0?' · '+c.progress[id]+'/'+d.cost:''),'cost'));
         if(d&&available)b.append(el('span',estimate(d.cost-(c.progress[id]||0),y.production),'eta-badge'));
-        if(d?.tech)b.append(el('small',t('needTech',{tech:t(d.tech)})));grid.append(b);
+        if(d?.tech)b.append(el('small',t('needTech',{tech:t(d.tech)})));optionArt(b,{granary:'farm',library:'academy',workshop:'mine',university:'academy',walls:'capital',wealth:'market',study:'academy'}[id]||id);grid.append(b);
       }body.append(grid,paragraph('settlerHint',null,'small-note'),paragraph('unitCap',null,'small-note'));
     } else if(kind==='improve') {
       const u=state.units.find(v=>v.id===payload);if(!u){closeDialog();return;}
-      body.append(paragraph('workerHint'));const options=E.improvementOptions(state,u),grid=el('div',undefined,'option-grid');
+      body.append(paragraph('workHere',{terrain:t(state.tiles[u.tile].terrain),gold:state.players[u.owner].gold,moves:u.moves},'work-location'),paragraph('workGuide',null,'small-note'));
+      if(Object.values(E.IMPROVEMENTS).some(d=>!state.players[u.owner].tech.includes(d.tech)))body.append(button(t('workResearch'),()=>openDialog('tech'),'',!active||!!state.result,'work-research'));
+      const grid=el('div',undefined,'option-grid');
       for(const [id,d] of Object.entries(E.IMPROVEMENTS)){
-        const b=button('',()=>{if(commit({type:'improve',unit:u.id,improvement:id}))closeDialog();},'option',!options.includes(id)||state.players[0].gold<d.gold||!!state.result,'improve-'+id);
-        b.append(el('strong',t(id)),el('small',t(id+'Desc')),el('span',t('improvementCost',{cost:d.gold}),'cost'));grid.append(b);
+        const reasons=E.improvementBlockers(state,u,id);
+        const b=button('',()=>{if(commit({type:'improve',unit:u.id,improvement:id})){closeDialog();toast(t('workDone',{improvement:t(id)}));}},'option work-option',reasons.length>0||!!state.result,'improve-'+id);
+        b.append(el('strong',t(id)),el('small',t(id+'Desc')),el('span',t('improvementCost',{cost:d.gold}),'cost'));
+        if(reasons.length){const list=el('ul',undefined,'work-reasons');for(const reason of reasons)list.append(el('li',workReason(reason,u,id)));b.append(list);}
+        else b.append(el('small',t('workReady'),'work-ready'));
+        optionArt(b,id);grid.append(b);
       }body.append(grid);
     } else if(kind==='empire') {
       body.append(paragraph('goalScience',null,'result-goals'));
@@ -322,6 +349,10 @@
   $('zoom').addEventListener('click',()=>{zoom=zoom===1?1.8:1;$('zoom').textContent=zoom===1?'＋':'−';$('zoom').setAttribute('aria-pressed',zoom!==1);draw();});
   $('dialog-close').addEventListener('click',closeDialog);dialog.addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
   new ResizeObserver(draw).observe($('map-stage'));
+  window.addEventListener('pocketciv:artready',()=>{
+    render();
+    for(const art of document.querySelectorAll('.option-art')){const c=art.getContext('2d');c.clearRect(0,0,art.width,art.height);drawSymbol(c,art.dataset.art,56,48,72);}
+  });
   window.addEventListener('boopland:languagechange',()=>{I.apply();render();if(modal)renderDialog();});
   window.addEventListener('pagehide',()=>{if(active)save();});
   window.PocketCivGame=Object.freeze({snapshot:()=>E.clone(state),tilePoint(n){const r=canvas.getBoundingClientRect(),c=E.xy(n);return {x:r.left+geometry.x+(c.x+.5)*geometry.cell,y:r.top+geometry.y+(c.y+.5)*geometry.cell};}});

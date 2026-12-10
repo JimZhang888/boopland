@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  const E = window.PipeWorkshop, I = window.BooplandI18n;
+  const E = window.PipeWorkshop, I = window.BooplandI18n, Art = window.PipeWorkshopArt;
   const t = (key, values) => I.t('pipeWorkshop.' + key, { totalLevels: E.LEVELS.length, ...values });
   const $ = id => document.getElementById(id);
   const STORE_KEY = 'boopland-pipe-workshop-v1';
@@ -34,7 +34,9 @@
     const style = getComputedStyle(stage);
     const width = stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const height = stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    board.style.setProperty('--board-size', Math.max(1, Math.floor(Math.min(width, height, 680))) + 'px');
+    stage.classList.toggle('roomy', height - width >= 150);
+    const limit = E.puzzle(state.level).size === 3 ? 470 : 640;
+    board.style.setProperty('--board-size', Math.max(1, Math.floor(Math.min(width, height, limit))) + 'px');
   }
   function setSelected(index, focus = false) {
     selected = index;
@@ -46,18 +48,13 @@
   }
   function drawTile(button, index, report, p) {
     const mask = state.cells[index];
-    const paths = E.DIRECTIONS.filter(d => mask & d.bit).map(d => `M50 50L${50 + d.dx * 50} ${50 + d.dy * 50}`).join('');
     const isSource = index === p.source, isTerminal = E.degree(mask) === 1 && !isSource;
-    let center = isSource
-      ? '<circle class="source" cx="50" cy="50" r="15"/><circle class="source-core" cx="50" cy="50" r="4"/><path class="source-rays" d="M50 29v-4M50 71v4M29 50h-4M71 50h4M35 35l-3-3M65 65l3 3M35 65l-3 3M65 35l3-3"/>'
-      : isTerminal ? '<circle class="terminal" cx="50" cy="50" r="9"/>' : '<circle class="joint" cx="50" cy="50" r="4"/>';
-    const lock = state.locks[index] ? '<g class="lock-badge"><rect x="76" y="12" width="16" height="12" rx="2"/><path d="M79 12V9a5 5 0 0 1 10 0v3" fill="none"/></g>' : '';
     const errors = showErrors ? report.leaks.filter(l => l.index === index).map(l => {
       const d = E.DIRECTIONS.find(d => d.bit === l.bit);
       return `<circle class="leak" cx="${50 + d.dx * 41}" cy="${50 + d.dy * 41}" r="5"/>`;
     }).join('') : '';
-    button.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path class="pipe-outline" d="${paths}"/><path class="pipe-core" d="${paths}"/><path class="pencil-line" transform="translate(1.2 1.4)" d="${paths}"/>${center}${lock}${errors}</svg>`;
-    button.className = ['tile', report.reached[index] ? 'live' : '', state.locks[index] ? 'locked' : '', index === selected ? 'selected' : '', index === highlighted ? 'hinted' : ''].filter(Boolean).join(' ');
+    button.innerHTML = Art.tile(mask, isSource, isTerminal, state.locks[index], errors);
+    button.className = ['tile', report.reached[index] ? 'live' : '', isSource ? 'source-tile' : '', state.locks[index] ? 'locked' : '', index === selected ? 'selected' : '', index === highlighted ? 'hinted' : ''].filter(Boolean).join(' ');
     button.tabIndex = index === selected ? 0 : -1;
     const directions = ['north', 'east', 'south', 'west'].filter((_, k) => mask & (1 << k)).map(k => t(k)).join(' · ');
     button.setAttribute('aria-label', t('cellLabel', {
@@ -77,11 +74,13 @@
       }
     }
     board.style.setProperty('--size', p.size);
+    board.classList.toggle('solved', state.status === 'solved');
     [...board.children].forEach((button, index) => drawTile(button, index, report, p));
     $('level-caption').textContent = t('levelCaption', { n: state.level + 1 });
     $('size-caption').textContent = t('sizeCaption', { size: p.size });
     $('chapter-caption').textContent = t('chapter' + E.LEVELS[state.level].chapter);
     $('connected-value').textContent = report.connected + '/' + report.total;
+    $('flow-progress').style.width = (100 * report.connected / report.total) + '%';
     $('moves-value').textContent = state.moves;
     $('time-value').textContent = formatTime(state.elapsedMs);
     $('undo').disabled = state.history.length === 0;
@@ -151,6 +150,16 @@
     else if (action.type === 'restart') { lockMode = false; showErrors = false; selected = p.source; message = { key: 'ready' }; }
     else message = { key: lockMode ? 'lockOn' : 'turnStatus' };
     render(); save();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && before !== state) {
+      if (action.type === 'rotate' && before.cells[action.index] !== state.cells[action.index]) {
+        const drawing = board.children[action.index]?.querySelector('.pipe-assembly');
+        drawing?.animate?.([{ transform: `rotate(${(action.turns || 1) > 0 ? -90 : 90}deg)` }, { transform: 'rotate(0deg)' }], { duration: 180, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      }
+      const was = E.report(before), now = E.report(state);
+      [...board.children].forEach((button, index) => {
+        if (now.reached[index] && !was.reached[index]) button.classList.add('flow-arrive');
+      });
+    }
     if (keyboardOnBoard) setSelected(selected, true);
     if (state.status === 'solved' && (before.status !== 'solved' || action.type === 'check')) {
       recordWin(); showWin();

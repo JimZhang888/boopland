@@ -71,6 +71,134 @@
     if (values.length !== developmentKeys.length) throw new Error('Incomplete development locale: '+code);
     developmentKeys.forEach((key, i) => catalog[code][key] = values[i]);
   }
+  const workerKeys = ["workHere","workGuide","workNeedTech","workNeedTerrain","workNeedGold","workNoMoves","workOnCity","workOutside","workExisting","workReady","workerGround","workResearch","workDone"];
+  const workerText = {
+    "zh-CN": [
+      "当前位置：{terrain} · 金币 {gold} · 行动力 {moves}",
+      "先完成科技，再把工人移到己方领土内的对应地形。施工消耗所有剩余行动力；每格只能改良一次。",
+      "未完成科技：{tech}",
+      "需要{terrain}；当前是{current}",
+      "金币不足：还差 {missing}（需要 {cost}）",
+      "行动力已用完，请结束回合后再施工。",
+      "城市中心不能改良，请移到周围的空地。",
+      "这里不是己方领土，请回到城市两格内的己方地块。",
+      "已有{improvement}，每格只能改良一次。",
+      "可施工，将消耗剩余行动力。",
+      "所在格：{terrain} · 点击改良查看条件。",
+      "前往科技研究",
+      "已完成{improvement}；城市工作此格时获得额外产出。"
+    ],
+    "en": [
+      "Here: {terrain} · Gold {gold} · Moves {moves}",
+      "Finish the required technology, then move the worker onto suitable owned land. Building uses all remaining moves; each tile can be improved once.",
+      "Technology unfinished: {tech}",
+      "Needs {terrain}; here: {current}",
+      "Not enough gold: {missing} more needed (cost {cost})",
+      "No moves left. End the turn before building.",
+      "City centers cannot be improved. Move to a nearby empty tile.",
+      "Not your territory. Use owned land within two steps of a city.",
+      "Already has {improvement}. Each tile can be improved once.",
+      "Ready to build; uses remaining moves.",
+      "Tile: {terrain} · Open Improve for conditions.",
+      "Open technology research",
+      "{improvement} built. It adds resources when a city works this tile."
+    ],
+    "ja": [
+      "現在地：{terrain} · 金貨 {gold} · 行動力 {moves}",
+      "必要な研究を完了し、適した自国の土地へ労働者を移動してください。建設は残りの行動力をすべて消費し、各マスの改良は1回までです。",
+      "研究未完了：{tech}",
+      "必要な地形：{terrain}／現在：{current}",
+      "金貨があと{missing}必要です（費用{cost}）。",
+      "行動力がありません。ターン終了後に建設できます。",
+      "都市中心は改良できません。周囲の空きマスへ移動してください。",
+      "自国の領土ではありません。都市から2マス以内の自国領へ移動してください。",
+      "{improvement}があります。各マスの改良は1回までです。",
+      "建設可能。残りの行動力を消費します。",
+      "地形：{terrain} · 改良で条件を確認。",
+      "技術研究を開く",
+      "{improvement}が完成。都市がこのマスを利用すると産出が増えます。"
+    ],
+    "ko": [
+      "현재 위치: {terrain} · 금화 {gold} · 행동력 {moves}",
+      "필요한 연구를 완료한 뒤 일꾼을 알맞은 아군 영토로 옮기세요. 건설은 남은 행동력을 모두 사용하며 각 칸은 한 번만 개선할 수 있습니다.",
+      "미완료 연구: {tech}",
+      "필요 지형: {terrain} / 현재: {current}",
+      "금화 {missing} 부족 (비용 {cost})",
+      "행동력을 모두 사용했습니다. 턴을 마친 뒤 건설하세요.",
+      "도시 중심은 개선할 수 없습니다. 주변 빈칸으로 이동하세요.",
+      "아군 영토가 아닙니다. 도시에서 두 칸 이내의 아군 영토를 이용하세요.",
+      "이미 {improvement} 시설이 있습니다. 칸마다 한 번만 개선할 수 있습니다.",
+      "건설 가능. 남은 행동력을 사용합니다.",
+      "지형: {terrain} · 개선에서 조건 확인.",
+      "기술 연구 열기",
+      "{improvement} 완성. 도시가 이 칸에서 일하면 추가 자원을 얻습니다."
+    ],
+    "fr": [
+      "Ici : {terrain} · Or {gold} · Mouvements {moves}",
+      "Terminez la technologie requise, puis déplacez l’ouvrier sur un terrain adapté vous appartenant. Construire utilise les mouvements restants. Un seul aménagement par case.",
+      "Technologie inachevée : {tech}",
+      "Terrain requis : {terrain} ; ici : {current}",
+      "Or insuffisant : il manque {missing} (coût {cost})",
+      "Plus de mouvements. Terminez le tour avant de construire.",
+      "Le centre-ville ne peut pas être aménagé. Allez sur une case vide voisine.",
+      "Ce terrain ne vous appartient pas. Utilisez vos terres à deux cases maximum d’une ville.",
+      "Contient déjà {improvement}. Un seul aménagement par case.",
+      "Prêt à construire ; utilise les mouvements restants.",
+      "Terrain : {terrain} · Conditions dans Aménager.",
+      "Ouvrir les technologies",
+      "{improvement} construit. Le bonus s’applique quand une ville exploite cette case."
+    ],
+    "de": [
+      "Hier: {terrain} · Gold {gold} · Bewegung {moves}",
+      "Erforsche die benötigte Technologie und bewege den Arbeiter auf geeignetes eigenes Land. Der Bau verbraucht die restliche Bewegung. Jede Kachel ist einmal verbesserbar.",
+      "Technologie fehlt: {tech}",
+      "Benötigt {terrain}; hier: {current}",
+      "Es fehlen {missing} Gold (Kosten {cost}).",
+      "Keine Bewegung übrig. Beende den Zug vor dem Bau.",
+      "Stadtzentren sind nicht verbesserbar. Ziehe auf eine freie Nachbarkachel.",
+      "Kein eigenes Gebiet. Nutze eigenes Land höchstens zwei Schritte von einer Stadt entfernt.",
+      "Bereits vorhanden: {improvement}. Nur eine Verbesserung pro Kachel.",
+      "Baubereit; verbraucht die restliche Bewegung.",
+      "Gelände: {terrain} · Bedingungen unter Verbessern.",
+      "Technologien öffnen",
+      "{improvement} gebaut. Der Bonus gilt, sobald eine Stadt diese Kachel bearbeitet."
+    ],
+    "es": [
+      "Aquí: {terrain} · Oro {gold} · Movimientos {moves}",
+      "Completa la tecnología requerida y mueve al trabajador a terreno propio adecuado. Construir usa los movimientos restantes. Solo una mejora por casilla.",
+      "Tecnología sin completar: {tech}",
+      "Necesita {terrain}; aquí: {current}",
+      "Faltan {missing} de oro (coste {cost}).",
+      "Sin movimientos. Termina el turno antes de construir.",
+      "El centro urbano no admite mejoras. Ve a una casilla vacía cercana.",
+      "No es tu territorio. Usa terreno propio a un máximo de dos pasos de una ciudad.",
+      "Ya tiene {improvement}. Solo una mejora por casilla.",
+      "Listo para construir; usa los movimientos restantes.",
+      "Terreno: {terrain} · Condiciones en Mejorar.",
+      "Abrir tecnologías",
+      "{improvement} construido. Aporta recursos cuando una ciudad trabaja esta casilla."
+    ],
+    "pt-BR": [
+      "Aqui: {terrain} · Ouro {gold} · Movimentos {moves}",
+      "Conclua a tecnologia necessária e mova o trabalhador para um terreno próprio adequado. Construir usa os movimentos restantes. Apenas uma melhoria por casa.",
+      "Tecnologia incompleta: {tech}",
+      "Requer {terrain}; aqui: {current}",
+      "Faltam {missing} de ouro (custo {cost}).",
+      "Sem movimentos. Termine o turno antes de construir.",
+      "O centro da cidade não pode ser melhorado. Vá para uma casa vazia próxima.",
+      "Não é seu território. Use terras próprias a até dois passos de uma cidade.",
+      "Já tem {improvement}. Apenas uma melhoria por casa.",
+      "Pronto para construir; usa os movimentos restantes.",
+      "Terreno: {terrain} · Condições em Melhorar.",
+      "Abrir tecnologias",
+      "{improvement} concluído. Gera recursos quando uma cidade trabalha nesta casa."
+    ]
+  };
+  for(const [code,values] of Object.entries(workerText)) {
+    if(values.length!==workerKeys.length)throw new Error('Incomplete worker locale: '+code);
+    workerKeys.forEach((key,i)=>catalog[code][key]=values[i]);
+  }
+  catalog['zh-CN'].farmDesc='草原 +2 粮；需要农耕。';
   if (typeof module === 'object' && module.exports) module.exports = catalog;
   else { root.PocketCivLocales = catalog; root.BooplandI18n.register('pocketCiv',catalog); }
 })(typeof globalThis === 'object' ? globalThis : this);

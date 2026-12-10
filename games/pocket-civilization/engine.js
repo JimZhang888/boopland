@@ -199,9 +199,21 @@
     }
   }
   function canFound(s,p,n) { return land(s,n) && s.cities.length < 12 && ownCities(s,p).length < 6 && s.cities.every(c=>distance(c.tile,n)>=3) && (ownerAt(s,n) === null || ownerAt(s,n) === p); }
+  function improvementBlockers(s,u,id) {
+    if (!u || u.kind !== 'worker' || !Object.hasOwn(IMPROVEMENTS,id) || !s.tiles[u.tile]) return ['worker'];
+    const d=IMPROVEMENTS[id],tile=s.tiles[u.tile],reasons=[];
+    if(u.moves<=0)reasons.push('moves');
+    if(cityAt(s,u.tile))reasons.push('city');
+    if(ownerAt(s,u.tile)!==u.owner)reasons.push('territory');
+    if(tile.improvement)reasons.push('improved');
+    if(!d.terrain.includes(tile.terrain))reasons.push('terrain');
+    if(!hasTech(s,u.owner,d.tech))reasons.push('technology');
+    if(s.players[u.owner].gold<d.gold)reasons.push('gold');
+    return reasons;
+  }
   function improvementOptions(s,u) {
-    if (u.kind !== 'worker' || u.moves <= 0 || cityAt(s,u.tile) || ownerAt(s,u.tile) !== u.owner || s.tiles[u.tile].improvement) return [];
-    return Object.keys(IMPROVEMENTS).filter(id=>hasTech(s,u.owner,IMPROVEMENTS[id].tech) && IMPROVEMENTS[id].terrain.includes(s.tiles[u.tile].terrain));
+    // Preserve the public contract: callers separately check affordability.
+    return Object.keys(IMPROVEMENTS).filter(id=>improvementBlockers(s,u,id).every(reason=>reason==='gold'));
   }
   function moveCost(s,u,n) { return u.kind === 'scout' || s.tiles[n].terrain === 'plain' ? 1 : 2; }
   function paths(s,u,limit = u.moves, allowGoal = -1) {
@@ -502,7 +514,7 @@
   function deserialize(raw) {
     try { if(typeof raw!=='string'||raw.length>150000) return null; const e=JSON.parse(raw); return e?.format==='pocket-civilization'&&e.version===VERSION&&validate(e.state)?clone(e.state):null; } catch { return null; }
   }
-  return Object.freeze({ W,H,LIMIT,VERSION,TECH,UNITS,BUILDINGS,IMPROVEMENTS,FOCUS,POLICIES,SCENARIOS,DIFFICULTIES,create,clone,idx,xy,distance,neighbors,random,ownCities,ownUnits,cityAt,unitAt,land,ownerAt,cityTerritory,visible,tileYield,cityYield,growthCost,cityMaxHp,empire,forecast,projectDef,canProject,canResearch,canFound,improvementOptions,reachable,attackTargets,combatPreview,act,endTurn,legalActions,validate,serialize,deserialize,
+  return Object.freeze({ W,H,LIMIT,VERSION,TECH,UNITS,BUILDINGS,IMPROVEMENTS,FOCUS,POLICIES,SCENARIOS,DIFFICULTIES,create,clone,idx,xy,distance,neighbors,random,ownCities,ownUnits,cityAt,unitAt,land,ownerAt,cityTerritory,visible,tileYield,cityYield,growthCost,cityMaxHp,empire,forecast,projectDef,canProject,canResearch,canFound,improvementOptions,improvementBlockers,reachable,attackTargets,combatPreview,act,endTurn,legalActions,validate,serialize,deserialize,
     // Same public command rules; useful for reproducible AI-vs-AI simulation.
     runAI(state,player=0) { const s=clone(state); aiTurn(s,player); return s; }
   });

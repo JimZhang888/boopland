@@ -1,10 +1,10 @@
 {
   "status": "passed",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "runtime": "Node.js v24.15.0",
   "command": "node --test games/pocket-civilization/engine.test.cjs",
   "workingDirectory": "D:/boopland/boopland",
-  "passed": 42,
+  "passed": 45,
   "failed": 0,
   "skipped": 0,
   "seededMapChecks": 600,
@@ -12,7 +12,8 @@
   "randomizedCompleteGames": 24,
   "completeAIMatches": 30,
   "languages": 8,
-  "translationKeysPerLanguage": 226,
+  "translationKeysPerLanguage": 239,
+  "freshWorkerConstructionCases": 48,
   "verifiedVictoryRoutes": [
     "science-player",
     "science-AI",
@@ -32,6 +33,9 @@
     "policy-once-per-turn",
     "legacy-policy-defaults",
     "policy-economy-tradeoffs",
-    "forecast-recurring-projects"
+    "forecast-recurring-projects",
+    "worker-improvement-blockers",
+    "worker-movement-exhaustion-and-next-turn",
+    "worked-farm-city-yield"
   ]
 }

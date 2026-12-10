@@ -8,7 +8,7 @@ const E = require('./engine.js');
 const edge = (type, ax, ay, bx, by) => ({ type, a: { x: ax, y: ay }, b: { x: bx, y: by } });
 function run(level, design, frame = 1 / 60) {
   const sim = E.createSimulation(level, design);
-  for (let n = 0; n < 4000 && sim.status === 'running'; n++) E.advance(sim, frame);
+  for (let n = 0; n < 16000 && sim.status === 'running'; n++) E.advance(sim, frame);
   return sim;
 }
 for (const [i, level] of E.LEVELS.entries()) {
@@ -21,6 +21,8 @@ for (const [i, level] of E.LEVELS.entries()) {
     assert.equal(E.connected(level, design), true);
     const sim = run(level, design);
     assert.equal(sim.status, 'won'); assert.equal(sim.broken, 0);
+    assert.equal(sim.completed, E.testLoads(level).length);
+    assert.equal(sim.progress, 1);
     assert.ok(sim.car.x > level.right + 60);
     assert.ok(sim.maxStress > 0.1 && sim.maxStress < 1);
     for (const n of sim.nodes) {
@@ -34,6 +36,76 @@ test('a connected but unbraced deck collapses; connectivity alone cannot win', (
   assert.equal(E.connected(level, design), true);
   const sim = run(level, design);
   assert.equal(sim.status, 'lost'); assert.ok(sim.broken > 0); assert.equal(E.stars(level, design, sim), 0);
+});
+
+test('each load must finish and the same damaged structure persists between trials', () => {
+  const level = E.LEVELS[17], sim = E.createSimulation(level, E.example(level));
+  const nodes = sim.nodes, edges = sim.edges;
+  while (sim.wave === 0 && sim.status === 'running') E.advance(sim, E.DT);
+  assert.equal(sim.status, 'running');
+  assert.equal(sim.completed, 1); assert.equal(sim.wave, 1);
+  assert.equal(sim.loads[sim.wave], 9);
+  assert.equal(sim.progress, 1 / 3);
+  assert.equal(sim.nodes, nodes); assert.equal(sim.edges, edges);
+  assert.ok(nodes.some(n => !n.fixed && Math.hypot(n.x - n.ox, n.y - n.oy) > .1));
+  assert.ok(edges.some(e => e.peak > .1));
+  assert.equal(E.stars(level, E.example(level), sim), 0);
+  sim.paused = true;
+  const frozen = JSON.stringify(sim); E.advance(sim, .1);
+  assert.equal(JSON.stringify(sim), frozen);
+  sim.paused = false;
+  // A previously broken member must never be repaired by starting another run.
+  edges[edges.length - 1].broken = true; sim.broken = 1;
+  while (sim.wave === 1 && sim.status === 'running') E.advance(sim, E.DT);
+  assert.equal(sim.wave, 2);
+  assert.equal(edges[edges.length - 1].broken, true);
+});
+
+test('a weak third-chapter bridge passes two loads then fails the twelve-tonne trial', () => {
+  const level = E.LEVELS[17];
+  const design = E.example(level).filter(e => !(e.type === 'rope' && e.b.x === 480));
+  const sim = run(level, design);
+  assert.equal(sim.status, 'lost'); assert.equal(sim.completed, 2);
+  assert.equal(sim.wave, 2); assert.ok(sim.broken > 0);
+  assert.equal(E.stars(level, design, sim), 0);
+});
+
+test('the thirtieth bridge needs all four loads; a missing brace fails only on the last load', () => {
+  assert.equal(E.LEVELS.length, 30);
+  const level = E.LEVELS[29], design = E.example(level);
+  const sim = E.createSimulation(level, design);
+  while (sim.completed < 3 && sim.status === 'running') E.advance(sim, E.DT);
+  assert.equal(sim.status, 'running'); assert.equal(sim.wave, 3);
+  assert.equal(sim.loads[sim.wave], 20); assert.equal(sim.progress, .75);
+  assert.equal(E.stars(level, design, sim), 0);
+  while (sim.status === 'running') E.advance(sim, E.DT);
+  assert.equal(sim.status, 'won'); assert.equal(sim.completed, 4);
+  assert.equal(E.stars(level, design, sim), 3);
+  const weak = design.filter(e => !(e.type === 'wood' && e.a.x === 120 && e.b.x === 160));
+  const failed = run(level, weak);
+  assert.equal(failed.completed, 3); assert.equal(failed.status, 'lost');
+  assert.ok(failed.broken > 0); assert.equal(E.stars(level, weak, failed), 0);
+});
+
+test('wind applies lateral force, reverses direction and remains deterministic', () => {
+  const level = E.LEVELS.at(-1), design = E.example(level);
+  const windy = E.createSimulation(level, design), calm = E.createSimulation({ ...level, wind: 0 }, design);
+  for (let i = 0; i < 360; i++) { E.advance(windy, E.DT); E.advance(calm, E.DT); }
+  assert.ok(windy.nodes.some((n,i) => Math.abs(n.x - calm.nodes[i].x) > .01));
+  const gusts = Array.from({ length: 200 }, (_,i) => E.windAt(level, i / 10));
+  assert.ok(gusts.some(g => g > 0) && gusts.some(g => g < 0));
+  assert.ok(gusts.every(g => Math.abs(g) <= level.wind));
+  const results = [30,60,144].map(fps => run(level, design, 1 / fps));
+  assert.ok(results.every(s => s.status === 'won' && s.completed === E.testLoads(level).length && s.broken === 0));
+  assert.ok(Math.max(...results.map(s => s.time)) - Math.min(...results.map(s => s.time)) < E.DT * 1.1);
+  assert.ok(Math.max(...results.map(s => s.maxStress)) - Math.min(...results.map(s => s.maxStress)) < 1e-8);
+});
+
+test('free construction keeps the full load and wind challenge without earning budget stars', () => {
+  const level = E.freeLevel(E.LEVELS[17]), design = E.example(level), sim = run(level, design);
+  assert.equal(sim.status, 'won'); assert.equal(sim.completed, 3);
+  assert.equal(sim.loads[2], 12); assert.equal(level.wind, 48);
+  assert.equal(E.stars(level, design, sim), 0);
 });
 test('every crossing has an achievable three-star design, including the heavy delivery', () => {
   for (const [i, level] of E.LEVELS.entries()) {
@@ -149,7 +221,7 @@ test('moving a joint keeps every attached member connected and can be serialized
 test('invalid joint moves are atomic and fixed anchors cannot be moved', () => {
   const level = E.LEVELS[0], design = E.example(level), before = JSON.stringify(design);
   assert.equal(E.moveNode(level, design, { x: 320, y: 320 }, { x: 330, y: 310 }).error, 'fixed');
-  assert.equal(E.moveNode(level, design, { x: 360, y: 240 }, { x: 600, y: 100 }).error, 'long');
+  assert.equal(E.moveNode(level, design, { x: 360, y: 240 }, { x: 600, y: 40 }).error, 'bounds');
   assert.equal(E.moveNode(level, design, { x: 360, y: 240 }, { x: 320, y: 320 }).error, 'short');
   assert.equal(JSON.stringify(design), before);
 });
@@ -165,6 +237,69 @@ test('costs track lengths and removal refunds the full member cost', () => {
   assert.equal(all.spent - after.spent, E.cost(removed));
   assert.equal(all.counts[removed.type] - after.counts[removed.type], 1);
   assert.equal(E.cost(edge('road', 320, 320, 400, 320)), 120);
+});
+
+test('one bank-to-bank stroke creates a connected deck of discrete standard-length members', () => {
+  for (const level of E.LEVELS) {
+    const planned = E.planConnection(level, [], edge('road', level.left, E.DECK, level.right, E.DECK));
+    assert.equal(planned.error, null);
+    assert.equal(planned.pieces.length, level.limits.road);
+    assert.equal(E.connected(level, planned.pieces), true);
+    assert.deepEqual(E.sanitizeDesign(level, planned.pieces), planned.pieces);
+    for (const piece of planned.pieces) {
+      assert.ok(E.distance(piece.a, piece.b) <= E.MATERIALS.road.max);
+      for (const p of [piece.a, piece.b]) { assert.equal(p.x % E.GRID, 0); assert.equal(p.y % E.GRID, 0); }
+    }
+  }
+});
+
+test('all drawable grid pairs split safely without length errors for every material', () => {
+  const level = E.freeLevel(E.LEVELS[5]), points = [];
+  for (let x = level.left; x <= level.right; x += E.GRID) for (let y = 80; y <= 440; y += E.GRID) {
+    if (E.allowedPoint(level, { x, y })) points.push({ x, y });
+  }
+  for (const type of Object.keys(E.MATERIALS)) for (const a of points) for (const b of points) {
+    if (a.x === b.x && a.y === b.y) continue;
+    if (type === 'road' && Math.abs(a.y - b.y) > Math.abs(a.x - b.x) * .5) continue;
+    const planned = E.planConnection(level, [], { type, a, b });
+    assert.equal(planned.error, null, `${type}: ${JSON.stringify({ a, b })}`);
+    assert.deepEqual(planned.pieces[0].a, a);
+    assert.deepEqual(planned.pieces.at(-1).b, b);
+    assert.deepEqual(E.sanitizeDesign(level, planned.pieces), planned.pieces);
+    for (let i = 0; i < planned.pieces.length; i++) {
+      const p = planned.pieces[i];
+      for (const point of [p.a, p.b]) { assert.equal(point.x % E.GRID, 0); assert.equal(point.y % E.GRID, 0); }
+      if (i) assert.deepEqual(p.a, planned.pieces[i - 1].b);
+    }
+  }
+});
+
+test('a multi-piece stroke is atomic when stock, budget, overlap or capacity rejects a later segment', () => {
+  const l = E.LEVELS[0], long = edge('road', 320, 320, 640, 320);
+  for (const [level, expected] of [[{ ...l, budget: 479 }, 'budget'], [{ ...l, limits: { ...l.limits, road: 3 } }, 'stock']]) {
+    assert.deepEqual(E.planConnection(level, [], long), { error: expected, pieces: [] });
+  }
+  const existing = [edge('road', 560, 320, 640, 320)], original = JSON.stringify(existing);
+  assert.deepEqual(E.planConnection(E.freeLevel(l), existing, long), { error: 'duplicate', pieces: [] });
+  assert.equal(JSON.stringify(existing), original);
+  const atCapacity = Array(E.MAX_MEMBERS - 1).fill(edge('wood', 320, 320, 360, 240));
+  assert.deepEqual(E.planConnection(E.freeLevel(l), atCapacity, long), { error: 'capacity', pieces: [] });
+});
+
+test('moving a joint can extend a member across several grid points without a length rejection', () => {
+  const level = E.freeLevel(E.LEVELS[0]), design = [edge('wood', 320, 320, 400, 240)];
+  const moved = E.moveNode(level, design, { x: 400, y: 240 }, { x: 640, y: 160 });
+  assert.equal(moved.error, null);
+  assert.ok(moved.design.length > 1);
+  assert.deepEqual(E.sanitizeDesign(level, moved.design), moved.design);
+  assert.deepEqual(design, [edge('wood', 320, 320, 400, 240)]);
+});
+
+test('a deck drawn in one stroke supports an independently braced bridge under the real car', () => {
+  const l = E.LEVELS[0], planned = E.planConnection(l, [], edge('road', 320, 320, 640, 320));
+  const bridge = planned.pieces.concat(E.example(l).filter(e => e.type !== 'road'));
+  assert.equal(run(l, bridge).status, 'won');
+  assert.equal(run(l, planned.pieces).status, 'lost');
 });
 test('save validation rejects malformed, over-budget, duplicate and non-finite designs', () => {
   const l = E.LEVELS[0], valid = E.example(l);
@@ -183,6 +318,8 @@ test('all UI messages have eight complete nonempty translations and matching int
   assert.equal(Object.keys(dictionaries).length, 8);
   const reference = dictionaries['zh-CN'];
   for (const [language, dict] of Object.entries(dictionaries)) {
+    for (let i=0;i<E.LEVELS.length;i++) assert.ok(dict[`level${i}`], `${language}.level${i}`);
+    for (let i=0;i<Math.ceil(E.LEVELS.length/6);i++) assert.ok(dict[`chapterGroup${i}`], `${language}.chapterGroup${i}`);
     assert.deepEqual(Object.keys(dict), Object.keys(reference));
     for (const [key, value] of Object.entries(dict)) {
       assert.ok(typeof value === 'string' && value.length > 0, `${language}.${key}`);

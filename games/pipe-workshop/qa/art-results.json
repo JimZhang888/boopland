@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-11",
+  "checks": [
+    "all illustration images loaded from local files",
+    "3×3, 5×5 and 7×7 layouts across five viewport sizes",
+    "rotation animation settles; progress agrees with the water network",
+    "reduced motion disables rotation and flow animations",
+    "real touch completion and illustrated result dialog"
+  ],
+  "screenshots": [
+    "art-level-1-390x844.png",
+    "art-level-1-1280x720.png",
+    "art-level-13-1280x720.png",
+    "art-completed-1280x720.png",
+    "art-completed-390x844.png"
+  ],
+  "viewports": [
+    {
+      "level": 1,
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        242,
+        242
+      ],
+      "tile": 80
+    },
+    {
+      "level": 1,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        322,
+        322
+      ],
+      "tile": 106.65625
+    },
+    {
+      "level": 1,
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        204,
+        204
+      ],
+      "tile": 67.328125
+    },
+    {
+      "level": 1,
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        404,
+        404
+      ],
+      "tile": 134
+    },
+    {
+      "level": 1,
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        470,
+        470
+      ],
+      "tile": 156
+    },
+    {
+      "level": 13,
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        242,
+        242
+      ],
+      "tile": 48
+    },
+    {
+      "level": 13,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        322,
+        322
+      ],
+      "tile": 64
+    },
+    {
+      "level": 13,
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        204,
+        204
+      ],
+      "tile": 40.390625
+    },
+    {
+      "level": 13,
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        404,
+        404
+      ],
+      "tile": 80.390625
+    },
+    {
+      "level": 13,
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        492,
+        492
+      ],
+      "tile": 98
+    },
+    {
+      "level": 99,
+      "viewport": [
+        320,
+        568
+      ],
+      "scroll": [
+        320,
+        568
+      ],
+      "bad": [],
+      "board": [
+        242,
+        242
+      ],
+      "tile": 34.28125
+    },
+    {
+      "level": 99,
+      "viewport": [
+        390,
+        844
+      ],
+      "scroll": [
+        390,
+        844
+      ],
+      "bad": [],
+      "board": [
+        322,
+        322
+      ],
+      "tile": 45.703125
+    },
+    {
+      "level": 99,
+      "viewport": [
+        568,
+        320
+      ],
+      "scroll": [
+        568,
+        320
+      ],
+      "bad": [],
+      "board": [
+        204,
+        204
+      ],
+      "tile": 28.84375
+    },
+    {
+      "level": 99,
+      "viewport": [
+        768,
+        1024
+      ],
+      "scroll": [
+        768,
+        1024
+      ],
+      "bad": [],
+      "board": [
+        404,
+        404
+      ],
+      "tile": 57.421875
+    },
+    {
+      "level": 99,
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll": [
+        1280,
+        720
+      ],
+      "bad": [],
+      "board": [
+        492,
+        492
+      ],
+      "tile": 70
+    }
+  ],
+  "errors": []
+}

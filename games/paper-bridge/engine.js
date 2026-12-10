@@ -17,13 +17,41 @@
     { left: 280, right: 680, budget: 1350, limits: { road: 5, wood: 4, rope: 6 }, mass: 3, speed: 55, anchors: [[280, 160], [680, 160]], style: 'cable' },
     { left: 240, right: 720, budget: 2450, limits: { road: 6, wood: 18, rope: 2 }, mass: 3.6, speed: 58, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
     { left: 280, right: 680, budget: 2450, limits: { road: 5, wood: 15, rope: 4 }, mass: 6, speed: 48, anchors: [[480, 120]], style: 'hybrid', height: 80 },
-    { left: 240, right: 720, budget: 1750, limits: { road: 6, wood: 4, rope: 8 }, mass: 4.2, speed: 56, anchors: [[240, 160], [720, 160]], style: 'cable' }
+    { left: 240, right: 720, budget: 1750, limits: { road: 6, wood: 4, rope: 8 }, mass: 4.2, speed: 56, anchors: [[240, 160], [720, 160]], style: 'cable' },
+    { left: 280, right: 680, budget: 2000, limits: { road: 5, wood: 14, rope: 0 }, mass: 4.2, loads: [3, 4.2], speed: 58, anchors: [], style: 'truss', height: -80 },
+    { left: 240, right: 720, budget: 1670, limits: { road: 6, wood: 2, rope: 6 }, mass: 5, loads: [3.5, 5], speed: 60, wind: 12, anchors: [[240, 160], [720, 160]], style: 'cable' },
+    { left: 240, right: 720, budget: 3100, limits: { road: 6, wood: 17, rope: 5 }, mass: 7, loads: [4, 7], speed: 56, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 2840, limits: { road: 7, wood: 20, rope: 0 }, mass: 4.5, loads: [3, 4.5], speed: 60, wind: 18, anchors: [[480, 240]], style: 'truss', height: -80 },
+    { left: 200, right: 760, budget: 1850, limits: { road: 7, wood: 2, rope: 6 }, mass: 5.5, loads: [4, 5.5], speed: 60, wind: 22, anchors: [[200, 160], [760, 160]], style: 'cable' },
+    { left: 240, right: 720, budget: 3100, limits: { road: 6, wood: 17, rope: 5 }, mass: 8, loads: [4, 6, 8], speed: 60, wind: 24, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 3250, limits: { road: 8, wood: 23, rope: 0 }, mass: 5, loads: [3, 4, 5], speed: 64, wind: 28, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
+    { left: 160, right: 800, budget: 2400, limits: { road: 8, wood: 0, rope: 8 }, mass: 6, loads: [4, 5, 6], speed: 62, wind: 32, anchors: [[160, 160], [800, 160]], style: 'cable' },
+    { left: 200, right: 760, budget: 3700, limits: { road: 7, wood: 20, rope: 6 }, mass: 9, loads: [5, 7, 9], speed: 60, wind: 36, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 2380, limits: { road: 8, wood: 0, rope: 8 }, mass: 7, loads: [5, 6, 7], speed: 64, wind: 40, anchors: [[160, 160], [800, 160]], style: 'cable' },
+    { left: 200, right: 760, budget: 3700, limits: { road: 7, wood: 20, rope: 6 }, mass: 10, loads: [6, 8, 10], speed: 62, wind: 44, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 4300, limits: { road: 8, wood: 23, rope: 7 }, mass: 12, loads: [6, 9, 12], speed: 64, wind: 48, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 240, right: 720, budget: 2420, limits: { road: 6, wood: 17, rope: 0 }, mass: 13, loads: [7, 10, 13], speed: 62, wind: 50, anchors: [[440, 400], [520, 400]], style: 'truss', height: 80 },
+    { left: 160, right: 800, budget: 4200, limits: { road: 8, wood: 23, rope: 7 }, mass: 13, loads: [7, 10, 13], speed: 64, wind: 54, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 13, loads: [8, 10, 13], speed: 66, wind: 56, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 3720, limits: { road: 7, wood: 20, rope: 6 }, mass: 14, loads: [8, 11, 14], speed: 64, wind: 58, anchors: [[400, 120]], style: 'hybrid', height: 80 },
+    { left: 160, right: 800, budget: 2400, limits: { road: 8, wood: 0, rope: 8 }, mass: 9, loads: [6, 7, 8, 9], speed: 66, wind: 60, anchors: [[160, 160], [800, 160]], style: 'cable' },
+    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 14, loads: [8, 10, 12, 14], speed: 68, wind: 62, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 2840, limits: { road: 7, wood: 20, rope: 0 }, mass: 14, loads: [8, 10, 12, 14], speed: 64, wind: 64, anchors: [[480, 240]], style: 'truss', height: -80 },
+    { left: 160, right: 800, budget: 4300, limits: { road: 8, wood: 23, rope: 7 }, mass: 16, loads: [9, 12, 14, 16], speed: 66, wind: 66, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 16, loads: [9, 12, 14, 16], speed: 68, wind: 68, anchors: [[320, 120], [640, 120]], style: 'hybrid', height: 80 },
+    { left: 200, right: 760, budget: 3720, limits: { road: 7, wood: 20, rope: 6 }, mass: 17, loads: [10, 13, 15, 17], speed: 66, wind: 70, anchors: [[560, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4930, limits: { road: 9, wood: 26, rope: 8 }, mass: 18, loads: [10, 13, 16, 18], speed: 68, wind: 72, anchors: [[480, 120]], style: 'hybrid', height: 80 },
+    { left: 120, right: 840, budget: 4760, limits: { road: 9, wood: 26, rope: 8 }, mass: 20, loads: [10, 14, 17, 20], speed: 70, wind: 76, anchors: [[400, 120], [560, 120]], style: 'hybrid', height: 80 }
   ];
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const same = (a, b) => a.x === b.x && a.y === b.y;
   const snap = p => ({ x: Math.round(p.x / GRID) * GRID, y: Math.round(p.y / GRID) * GRID });
   const freeLevel = level => ({ ...level, sandbox: true, budget: Infinity, limits: { road: Infinity, wood: Infinity, rope: Infinity } });
+  const testLoads = level => level.loads || [level.mass];
+  const windAt = (level, time) => (level.wind || 0) * (Math.sin(time * 1.7) * .65 + Math.sin(time * .61) * .35);
+  const newCar = level => ({ x: level.left - 90, y: DECK - 13, vy: 0, angle: 0, air: 0, progress: 0, contacts: [] });
   const anchors = level => [{ x: level.left, y: DECK }, { x: level.right, y: DECK }, ...level.anchors.map(([x, y]) => ({ x, y }))];
+  const allowedPoint = (level, p) => p && Number.isFinite(p.x) && Number.isFinite(p.y) && p.x >= level.left && p.x <= level.right && p.y >= 80 && p.y <= 440 && !((p.x === level.left || p.x === level.right) && p.y > DECK && !anchors(level).some(a => same(a, p)));
   const cost = edge => Math.ceil(distance(edge.a, edge.b) / GRID * MATERIALS[edge.type].cost);
   function usage(edges) {
     const counts = { road: 0, wood: 0, rope: 0 };
@@ -39,8 +67,7 @@
     if (length < 16) return 'short';
     if (length > material.max + 0.01) return 'long';
     for (const p of [edge.a, edge.b]) {
-      if (p.x < level.left || p.x > level.right || p.y < 80 || p.y > 440) return 'bounds';
-      if ((p.x === level.left || p.x === level.right) && p.y > DECK && !anchors(level).some(a => same(a, p))) return 'bounds';
+      if (!allowedPoint(level, p)) return 'bounds';
     }
     if (edge.type === 'road' && Math.abs(edge.a.y - edge.b.y) > Math.abs(edge.a.x - edge.b.x) * 0.55) return 'slope';
     if (edges.some(e => (same(e.a, edge.a) && same(e.b, edge.b)) || (same(e.a, edge.b) && same(e.b, edge.a)))) return 'duplicate';
@@ -59,6 +86,44 @@
     if (used.spent + cost(edge) > level.budget) return 'budget';
     return null;
   }
+  // A gesture is one edit, even when it needs several standard-length members.
+  // Intermediate joints snap to the same discrete grid as the pointer preview.
+  function planConnection(level, edges, edge) {
+    if (!edge || !Object.hasOwn(MATERIALS, edge.type) || !edge.a || !edge.b) return { error: 'invalid', pieces: [] };
+    if (!allowedPoint(level, edge.a) || !allowedPoint(level, edge.b)) return { error: 'bounds', pieces: [] };
+    const initial = validate(level, edges, edge);
+    if (initial !== 'long') return { error: initial, pieces: initial ? [] : [{ type: edge.type, a: { ...edge.a }, b: { ...edge.b } }] };
+    const length = distance(edge.a, edge.b), max = MATERIALS[edge.type].max;
+    let pieces = null;
+    if (edge.type === 'road' && [edge.a, edge.b].every(p => p.x % GRID === 0 && p.y % GRID === 0) && Math.abs(edge.b.y - edge.a.y) <= Math.abs(edge.b.x - edge.a.x) * .5) {
+      // A ramp needs two horizontal squares for each vertical square. Keep a
+      // possible final one-square piece flat instead of rounding it into a cliff.
+      const pairs = Math.floor(Math.abs(edge.b.x - edge.a.x) / (GRID * 2));
+      const rise = (edge.b.y - edge.a.y) / GRID, direction = Math.sign(edge.b.x - edge.a.x);
+      const points = [edge.a];
+      for (let i = 1; i <= pairs; i++) points.push({ x: edge.a.x + direction * GRID * 2 * i, y: edge.a.y + Math.round(rise * i / pairs) * GRID });
+      if (!same(points[points.length - 1], edge.b)) points.push(edge.b);
+      pieces = points.slice(1).map((b, i) => ({ type: edge.type, a: { ...points[i] }, b: { ...b } }));
+    }
+    for (let count = Math.ceil(length / max); !pieces && count <= Math.ceil(length / 16); count++) {
+      const points = [edge.a];
+      for (let i = 1; i < count; i++) {
+        const p = snap({ x: edge.a.x + (edge.b.x - edge.a.x) * i / count, y: edge.a.y + (edge.b.y - edge.a.y) * i / count });
+        if (!same(p, points[points.length - 1]) && !same(p, edge.b)) points.push(p);
+      }
+      points.push(edge.b);
+      const candidate = points.slice(1).map((b, i) => ({ type: edge.type, a: { ...points[i] }, b: { ...b } }));
+      if (candidate.every(e => allowedPoint(level, e.a) && allowedPoint(level, e.b) && distance(e.a, e.b) >= 16 && distance(e.a, e.b) <= max + .01 && (e.type !== 'road' || Math.abs(e.a.y - e.b.y) <= Math.abs(e.a.x - e.b.x) * .55))) { pieces = candidate; break; }
+    }
+    if (!pieces) return { error: edge.type === 'road' ? 'slope' : 'short', pieces: [] };
+    const accepted = edges.slice();
+    for (const piece of pieces) {
+      const error = validate(level, accepted, piece);
+      if (error) return { error, pieces: [] };
+      accepted.push(piece);
+    }
+    return { error: null, pieces };
+  }
   // Move a whole joint atomically: all incident members remain connected.
   function moveNode(level, edges, from, to) {
     if (anchors(level).some(a => same(a, from))) return { error: 'fixed' };
@@ -66,11 +131,11 @@
     const moved = edges.map(e => ({ type: e.type, a: { ...(same(e.a, from) ? to : e.a) }, b: { ...(same(e.b, from) ? to : e.b) } }));
     const accepted = [];
     for (const e of moved) {
-      const error = validate(level, accepted, e);
-      if (error) return { error };
-      accepted.push(e);
+      const planned = planConnection(level, accepted, e);
+      if (planned.error) return { error: planned.error };
+      accepted.push(...planned.pieces);
     }
-    return { design: moved, error: null };
+    return { design: accepted, error: null };
   }
   function example(level) {
     const edges = [], add = (type, x1, y1, x2, y2) => edges.push({ type, a: { x: x1, y: y1 }, b: { x: x2, y: y2 } });
@@ -92,7 +157,11 @@
         if (x === (level.left + level.right) / 2) add('rope', level.anchors[1][0], level.anchors[1][1], x, DECK);
       }
     }
-    if (level.style === 'hybrid') for (let i = 1; i < n; i++) add('rope', 480, 120, level.left + i * 80, DECK);
+    if (level.style === 'hybrid') for (let i = 1; i < n; i++) {
+      const x = level.left + i * 80;
+      const tower = level.anchors.filter(a => a[1] < DECK).reduce((near, a) => Math.hypot(a[0] - x, a[1] - DECK) < Math.hypot(near[0] - x, near[1] - DECK) ? a : near);
+      add('rope', ...tower, x, DECK);
+    }
     return edges;
   }
   function connected(level, edges) {
@@ -124,8 +193,8 @@
       nodes[a].mass += mass; nodes[b].mass += mass;
       return { a, b, type: e.type, length, lambda: 0, stress: 0, peak: 0, damage: 0, broken: false };
     });
-    return { level, nodes, edges, time: 0, accumulator: 0, status: 'running', reason: null, broken: 0, maxStress: 0, paused: false,
-      car: { x: level.left - 90, y: DECK - 13, vy: 0, angle: 0, air: 0, progress: 0, contacts: [] }, particles: [] };
+    return { level, nodes, edges, time: 0, waveTime: 0, wave: 0, completed: 0, loads: testLoads(level).slice(), progress: 0, wind: 0,
+      accumulator: 0, status: 'running', reason: null, broken: 0, maxStress: 0, paused: false, car: newCar(level), particles: [] };
   }
   function surface(sim, x, nearY) {
     const { level, nodes } = sim;
@@ -146,17 +215,20 @@
     const { nodes, edges, car, level } = sim;
     const dt = DT, gravity = 260;
     sim.time += dt;
+    sim.waveTime += dt;
+    sim.wind = windAt(level, sim.time);
     nodes.forEach(n => { n.load = 0; });
     for (const hit of car.contacts) {
       if (hit?.edge && !hit.edge.broken) {
-        nodes[hit.edge.a].load += level.mass * 0.5 * (1 - hit.t);
-        nodes[hit.edge.b].load += level.mass * 0.5 * hit.t;
+        nodes[hit.edge.a].load += sim.loads[sim.wave] * 0.5 * (1 - hit.t);
+        nodes[hit.edge.b].load += sim.loads[sim.wave] * 0.5 * hit.t;
       }
     }
     nodes.forEach(n => {
       n.px = n.x; n.py = n.y;
       if (n.fixed) return;
       n.vx *= 0.992; n.vy *= 0.992;
+      n.vx += sim.wind * dt;
       n.vy += gravity * (1 + n.load / n.mass) * dt;
       n.x += n.vx * dt; n.y += n.vy * dt;
     });
@@ -193,7 +265,7 @@
       e.damage = ratio > 1 ? e.damage + dt * (ratio - 0.85) : Math.max(0, e.damage - dt * 0.5);
       if (e.damage > 0.13 || distance(nodes[e.a], nodes[e.b]) > e.length * 1.22) { e.broken = true; sim.broken++; }
     }
-    if (sim.time > 0.65) car.x += level.speed * dt * (car.air > 0.2 ? 0.6 : 1);
+    if (sim.waveTime > 0.65) car.x += level.speed * dt * (car.air > 0.2 ? 0.6 : 1);
     const left = surface(sim, car.x - 20, car.y + 13), right = surface(sim, car.x + 20, car.y + 13);
     car.contacts = [left, right];
     if (left && right && Math.abs(left.y - right.y) < 32) {
@@ -205,9 +277,18 @@
       car.angle += dt * 0.7;
     }
     car.progress = Math.max(0, Math.min(1, (car.x - level.left) / (level.right - level.left)));
-    if (car.y > 485 || car.air > 0.7 || sim.time > 24) {
+    sim.progress = (sim.completed + car.progress) / sim.loads.length;
+    if (car.y > 485 || car.air > 0.7 || sim.waveTime > 24) {
       sim.status = 'lost'; sim.reason = sim.broken ? 'broken' : 'fall';
-    } else if (car.x > level.right + 65 && car.air < 0.05) sim.status = 'won';
+    } else if (car.x > level.right + 65 && car.air < 0.05) {
+      sim.completed++;
+      sim.progress = sim.completed / sim.loads.length;
+      if (sim.completed === sim.loads.length) sim.status = 'won';
+      else {
+        // The same bridge takes every load: deformation and broken members persist.
+        sim.wave++; sim.waveTime = 0; sim.car = newCar(level);
+      }
+    }
   }
   function advance(sim, seconds) {
     if (sim.paused || sim.status !== 'running') return sim;
@@ -228,5 +309,5 @@
     }
     return result;
   }
-  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, LEVELS, snap, freeLevel, anchors, cost, usage, validate, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
+  return { WIDTH, HEIGHT, GRID, DECK, DT, MAX_MEMBERS, MATERIALS, LEVELS, snap, freeLevel, testLoads, windAt, anchors, allowedPoint, cost, usage, validate, planConnection, moveNode, example, connected, createSimulation, advance, stars, sanitizeDesign, distance };
 });

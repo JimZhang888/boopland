@@ -5,37 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pipeWorkshop.pageTitle">管线工坊 · Boopland</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261211">
+  <link rel="stylesheet" href="workshop.css?v=20261211">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <main class="game-shell">
     <header class="topbar">
       <a id="back" class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
-      <h1 data-i18n="pipeWorkshop.title">管线工坊</h1>
+      <div class="brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 26h11V12h19M16 26h13v9"/><circle cx="16" cy="20" r="9"/><path d="M16 14v12m-6-6h12"/><circle cx="16" cy="20" r="2"/></svg><h1 data-i18n="pipeWorkshop.title">管线工坊</h1></div>
       <button id="help" class="help-button" data-i18n-label="pipeWorkshop.help" data-i18n-title="pipeWorkshop.help">?</button>
     </header>
     <section class="workspace" data-i18n-label="pipeWorkshop.workspace">
       <section class="blueprint">
-        <div class="board-heading"><span id="level-caption"></span><span id="size-caption"></span></div>
+        <div class="board-heading"><span class="sheet-caption"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2h10l4 4v14H3zM13 2v5h4M6 11h8M6 15h5"/></svg><span id="level-caption"></span></span><span id="size-caption"></span></div>
         <div id="board-stage" class="board-stage">
+          <img class="stage-vignette" src="assets/workshop-watercolor.png" width="1536" height="1024" alt="" draggable="false">
           <div id="board" class="board" role="group" data-i18n-label="pipeWorkshop.board"></div>
         </div>
         <div class="legend" aria-hidden="true"><span class="source-key"></span><span data-i18n="pipeWorkshop.source">中心水源</span><span class="terminal-key"></span><span data-i18n="pipeWorkshop.terminal">终端</span><span class="flow-key"></span><span data-i18n="pipeWorkshop.connected">已连通</span></div>
       </section>
       <aside class="tools">
-        <div class="work-note"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div>
+        <div class="work-note"><img class="workshop-art" src="assets/workshop-watercolor.png" width="1536" height="1024" alt="" draggable="false"><div class="note-copy"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div></div>
         <div class="meters">
           <div><span data-i18n="pipeWorkshop.network">连通</span><strong id="connected-value">0/9</strong></div>
           <div><span data-i18n="pipeWorkshop.turns">转动</span><strong id="moves-value">0</strong></div>
           <div><span data-i18n="pipeWorkshop.time">用时</span><strong id="time-value">0:00</strong></div>
         </div>
+        <div class="flow-track" aria-hidden="true"><span id="flow-progress"></span></div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <div class="actions">
-          <button id="undo"><span aria-hidden="true" class="tool-icon">↶</span><span data-i18n="pipeWorkshop.undo">撤销</span></button>
-          <button id="hint"><span aria-hidden="true" class="tool-icon">✧</span><span data-i18n="pipeWorkshop.hint">提示</span></button>
-          <button id="lock-mode" aria-pressed="false"><span aria-hidden="true" class="tool-icon">⌑</span><span data-i18n="pipeWorkshop.mark">锁定</span></button>
-          <button id="check" class="primary"><span aria-hidden="true" class="tool-icon">✓</span><span data-i18n="pipeWorkshop.check">检查</span></button>
+          <button id="undo"><svg aria-hidden="true" class="tool-icon" viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h10a6 6 0 0 1 0 12" transform="translate(1 -2)"/></svg><span data-i18n="pipeWorkshop.undo">撤销</span></button>
+          <button id="hint"><svg aria-hidden="true" class="tool-icon" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-8a7 7 0 0 1 14 0c0 4-4 4-4 8Zm0 4h6M10 17v-5l-2-2m6 7v-5l2-2"/></svg><span data-i18n="pipeWorkshop.hint">提示</span></button>
+          <button id="lock-mode" aria-pressed="false"><svg aria-hidden="true" class="tool-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="12" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v3"/></svg><span data-i18n="pipeWorkshop.mark">锁定</span></button>
+          <button id="check" class="primary"><svg aria-hidden="true" class="tool-icon" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6M20 13v7H3V4h10"/></svg><span data-i18n="pipeWorkshop.check">检查</span></button>
         </div>
         <div class="secondary-actions"><button id="levels" data-i18n="pipeWorkshop.levels">关卡</button><button id="reverse-mode" aria-pressed="false" data-i18n-label="pipeWorkshop.reverseMode" data-i18n-title="pipeWorkshop.reverseMode">↺</button><button id="restart" data-i18n="pipeWorkshop.restart">重开</button></div>
         <p class="input-note" data-i18n="pipeWorkshop.quickHelp">点击旋转 · 右键锁定 · 方向键移动</p>
@@ -64,12 +67,13 @@
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
     <div class="dialog-heading"><h2 id="win-title" data-i18n="pipeWorkshop.winTitle">管网通水了！</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
-    <div class="dialog-body"><div class="stamp" aria-hidden="true">✓</div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
+    <div class="dialog-body"><div class="win-illustration" aria-hidden="true"><img src="assets/workshop-watercolor.png" width="1536" height="1024" alt=""><div class="stamp">✓</div></div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
     <div class="dialog-footer"><button id="win-replay" data-i18n="pipeWorkshop.replay">再铺一次</button><button id="next-level" class="primary">下一关</button></div>
   </dialog>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
-  <script src="game.js"></script>
+  <script src="art.js?v=20261211"></script>
+  <script src="game.js?v=20261211"></script>
 </body>
 </html>

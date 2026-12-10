@@ -2,6 +2,21 @@
 
 第 17/30 款新增小游戏，分类「益智」。入口 `index.html`。运行代码独立位于 `games/pipe-workshop/`。2026-12-09 的体验优化及大厅同口径复评见[优化报告](../../docs/game-rating-reports/puzzle-upgrade-2026-12-09.md)，未提交或发布。
 
+## 2026-12-11 美术更新
+
+延续纸张、铅笔与低饱和水彩风格，重绘铜色管件、弧形弯头、套箍、金色水源阀轮和终端；通水后以灰绿色管路、浅色水迹和格子底色共同反馈。添加 180ms 旋转过渡、700ms 单次通水动效和连通进度条，遵循 `prefers-reduced-motion`。
+
+工坊插画使用内置 `image_gen` 生成，保存为 [assets/workshop-watercolor.png](./assets/workshop-watercolor.png)；完整生成提示词与工具记录见 [assets/art-direction.json](./assets/art-direction.json)。插画用于桌面手记、宽裕的手机竖屏留白和通关纸卡；矮屏自动收起装饰。纸纹保存在本游戏的 SVG 素材中，管件几何由 `art.js` 绘制，视觉样式集中于 `workshop.css`。所有运行资源均为本地相对路径。
+
+本次验证：
+
+- `node --test games/pipe-workshop/engine.test.cjs`：31 项全部通过。
+- `node games/pipe-workshop/browser.test.cjs`：原 10 组交互流程及八语言 × 九视口的 72 组检查通过；无脚本异常或资源加载失败。保留文件直开、静态 HTTP、旋转、锁定、提示、撤销、续玩与通关覆盖。
+- `node games/pipe-workshop/browser.test.cjs --art`：3×3、5×5、7×7 在五种视口的 15 组补充布局检查，以及插画加载、动效结束、减少动画、进度条数值和实际触摸通关检查全部通过。结果见 [qa/art-results.json](./qa/art-results.json)。
+- 人工查看桌面、手机竖屏、短横屏与通关截图。320×568 下最大棋盘为 242px；568×320 下为 204px，主操作按钮保持至少 44px 高。未进行手机实机或 Safari / Firefox 验证。
+
+预览：[桌面 5×5](./qa/art-level-13-1280x720.png)、[手机竖屏](./qa/art-level-1-390x844.png)、[通关画面](./qa/art-completed-390x844.png)。本次仅修改本游戏目录，未提交、未发布。
+
 ## 玩法
 
 经典 Net 旋转连通谜题。金色圆点是中心水源，空心小圆是终端。每次把一个管件旋转 90°，让所有管件与所有终端组成连向水源的完整网络。
@@ -57,7 +72,7 @@
 
 ## 文件
 
-- `index.html`、`style.css`、`game.js`：静态界面、布局及交互。
+- `index.html`、`style.css`、`workshop.css`、`art.js`、`game.js`：静态界面、布局、管件绘制及交互。
 - `engine.js`：不依赖 DOM 的纯引擎，同时导出浏览器全局和 CommonJS。
 - `translations.js`：八语言词典，支持 Node 检查。
 - `engine.test.cjs`：规则、生成、状态、存档及完整性测试。
@@ -118,7 +133,7 @@ node games/pipe-workshop/browser.test.cjs
 ## 限制与未验证事项
 
 - 浏览器验证使用桌面 Chromium 的真实输入事件和视口/触摸模拟；没有实机验证 iOS Safari、Firefox、设备缺口或屏幕阅读器。安全区使用 CSS `env(safe-area-inset-*)`，并未假称实机测试。
-- 在 568×320 的 7×7 棋盘中，每格约 31 CSS 像素；主要操作按钮保持 44 像素。极小屏幕可使用浏览器缩放或键盘操作，极端尺寸允许页面受控滚动。
+- 当前在 568×320 的 7×7 棋盘中，每格约 29 CSS 像素；主要操作按钮保持 44 像素。极小屏幕可使用浏览器缩放或键盘操作，极端尺寸允许页面受控滚动。
 - 关卡没有承诺唯一解，所有满足规则的完整管网都可通关。
 - 2026-12-09 已补充大厅评分同步、全部分页排序、搜索/分类及八语言往返验证；未发布到线上。
 - 当前没有已知的阻断性玩法问题。

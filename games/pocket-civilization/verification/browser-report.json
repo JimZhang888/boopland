@@ -509,6 +509,8 @@
     }
   ],
   "checks": [
+    "Local WebP atlas and opening illustration decode; illustrated setup keeps submit visible on desktop, portrait and short landscape",
+    "From fresh game using real clicks: all-grey worker options explain terrain and technology; research Agriculture, move, build farm for 12 gold, spend moves, gain 2 actual city food, undo/rebuild and reload exactly; reasons fit 16 multilingual small-screen dialogs",
     "72 city layout checks plus 64 unit/resting panels: 8 languages, 9 viewports, no document/inspector scroll",
     "Policy tradeoffs, once-per-turn lock, exact undo, actionable agenda and 32 small-screen policy/agenda dialogs across all 8 languages",
     "Mouse and keyboard movement, research, production, undo, AI round end and exact reload continuation",
@@ -522,15 +524,24 @@
     "Victory and defeat dialogs from legal full campaigns; same-map restart resets progress",
     "Damaged save safely ignored; fresh game remains playable",
     "Blocked localStorage: game and AI work; French return URL is preserved",
+    "Pixel comparison: changing unexplored terrain, ruins and improvements leaves the atlas identical",
+    "Sprite atlas transparency survives WebP compression",
+    "Unavailable atlas: pencil fallback renders, exact saved state resumes and turns remain playable",
     "Local HTTP server: actual lobby card entry, policy and turn play, exact reload continuation, return to lobby with language retained"
   ],
   "screenshots": [
+    "intro-1280x720.png",
+    "intro-390x844.png",
+    "worker-blocked-1280x720.png",
+    "worker-blocked-390x844.png",
+    "worker-ready-1280x720.png",
     "desktop-1280x720.png",
     "civic-policy-1280x720.png",
     "portrait-390x844.png",
     "landscape-568x320.png",
     "late-campaign-1280x720.png",
-    "science-victory.png"
+    "science-victory.png",
+    "fallback-1280x720.png"
   ],
   "errors": [],
   "status": "passed",

@@ -86,6 +86,44 @@ async function main(){
     }
     await c.size(1280,720);await c.nav(url+'?lang=zh-CN');
     assert.equal(await c.val('document.querySelectorAll(".tile").length'),9);assert.equal((await save()).state.status,'playing');
+    if(process.argv.includes('--art')){
+      const artResult={date:'2026-12-11',checks:[],screenshots:[],viewports:[],errors:[]};
+      const capture=async name=>{
+        await sleep(250);
+        const shot=await c.call('Page.captureScreenshot',{format:'png'});
+        fs.writeFileSync(path.join(output,name),Buffer.from(shot.data,'base64'));artResult.screenshots.push(name);
+      };
+      assert.equal(await c.val(()=>[...document.images].every(img=>img.complete&&img.naturalWidth>0)),true);
+      for(const id of [0,12,98]){
+        await chooseLevel(id);
+        for(const [w,h] of [[320,568],[390,844],[568,320],[768,1024],[1280,720]]){
+          await c.size(w,h);const measurement=await c.val(layout);
+          assert.deepEqual(measurement.scroll,[w,h]);assert.deepEqual(measurement.bad,[]);
+          artResult.viewports.push({level:id+1,...measurement});
+          if(id===0&&[390,1280].includes(w)||id===12&&w===1280)await capture('art-level-'+(id+1)+'-'+w+'x'+h+'.png');
+        }
+      }
+      await chooseLevel(0);
+      await c.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+      await c.click('.tile[data-index="0"]');
+      assert.ok(await c.val('document.querySelector(".tile .pipe-assembly").getAnimations().length')>0,'rotation has a visible animation');
+      await sleep(850);assert.equal(await c.val('document.getAnimations().filter(a=>a.playState==="running").length'),0,'visual feedback settles instead of looping');
+      const report=E.report((await save()).state);
+      const displayed=await c.val('parseFloat(document.querySelector("#flow-progress").style.width)');
+      assert.ok(Math.abs(displayed-100*report.connected/report.total)<.01);
+      await c.click('#undo');
+      await c.call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+      await c.click('.tile[data-index="0"]');assert.equal(await c.val('document.getAnimations().length'),0,'reduced motion suppresses all new effects');
+      await c.click('#undo');
+      await c.call('Emulation.setEmulatedMedia',{features:[]});
+      await finishByTouch();await capture('art-completed-1280x720.png');
+      await c.size(390,844);await capture('art-completed-390x844.png');
+      assert.equal(await c.val(()=>{const r=document.querySelector('#win-dialog').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}),true);
+      artResult.checks.push('all illustration images loaded from local files','3×3, 5×5 and 7×7 layouts across five viewport sizes','rotation animation settles; progress agrees with the water network','reduced motion disables rotation and flow animations','real touch completion and illustrated result dialog');
+      artResult.errors=c.errors();assert.deepEqual(artResult.errors,[]);
+      fs.writeFileSync(path.join(output,'art-results.json'),JSON.stringify(artResult,null,2));
+      console.log(JSON.stringify(artResult,null,2));return;
+    }
     const before=(await save()).state;
     await c.click('.tile[data-index="0"]');assert.equal((await save()).state.moves,1);
     await c.click('#undo');assert.deepEqual((await save()).state.cells,before.cells);

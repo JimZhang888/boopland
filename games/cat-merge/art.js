@@ -1,7 +1,14 @@
 (function (root) {
   'use strict';
-  const colors = ['#ece3cf', '#e8c49f', '#bdcbd0', '#c9b8a6', '#c3cfb2', '#b1c6cf', '#e8d7b6', '#cbbfd0', '#d4b895', '#e9dfbb'];
+  const colors = ['#eee0cb', '#e6b17d', '#aab8d0', '#b99a83', '#c1c6ad', '#9daabd', '#dec6aa', '#c3b2bf', '#cfab7f', '#ead6ad'];
   const ink = '#626452';
+  const atlas = new Image();
+  let loaded = false;
+  const ready = new Promise(resolve => {
+    atlas.onload = () => { loaded = atlas.naturalWidth > 0; resolve(loaded); };
+    atlas.onerror = () => resolve(false);
+  });
+  atlas.src = new URL('assets/fluffy-kittens-v1.png', document.currentScript.src).href;
 
   function path(ctx, points, close = false) {
     ctx.beginPath();
@@ -10,7 +17,8 @@
     ctx.stroke();
   }
 
-  function cat(ctx, x, y, r, level, angle = 0, opacity = 1, pop = 1) {
+  // Local vector fallback keeps the game playable while the atlas loads or if it is unavailable.
+  function pencilCat(ctx, x, y, r, level, angle = 0, opacity = 1, pop = 1) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(r * pop, r * pop);
     ctx.globalAlpha *= opacity; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.fillStyle = colors[level]; ctx.strokeStyle = ink; ctx.lineWidth = .033;
@@ -71,5 +79,25 @@
     ctx.restore();
   }
 
-  root.CatMergeArt = { cat, colors };
+  function cat(ctx, x, y, r, level, angle = 0, opacity = 1, pop = 1, showLevel = true) {
+    if (!loaded) return pencilCat(ctx, x, y, r, level, angle, opacity, pop);
+    const cellWidth = atlas.naturalWidth / 5, cellHeight = atlas.naturalHeight / 2;
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(angle); ctx.scale(r * pop, r * pop);
+    ctx.globalAlpha *= opacity;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    // Fractional source rectangles preserve all five columns without accumulating rounding error.
+    ctx.drawImage(atlas, (level % 5) * cellWidth, Math.floor(level / 5) * cellHeight,
+      cellWidth, cellHeight, -1.06, -1.09, 2.12, 2.12);
+    if (showLevel) {
+      // A small paper tag keeps levels legible without covering the face or recoloring the fur.
+      ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = '#b6a48b'; ctx.lineWidth = .018;
+      ctx.beginPath(); ctx.arc(.62, .69, .23, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#665744'; ctx.font = '600 .29px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(level + 1), .62, .705);
+    }
+    ctx.restore();
+  }
+
+  root.CatMergeArt = { cat, colors, ready, get loaded() { return loaded; } };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

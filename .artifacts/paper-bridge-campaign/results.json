@@ -1,0 +1,615 @@
+{
+  "checks": [
+    "legacy designs, stars, best costs and undo history survive the eighteen-level upgrade",
+    "three-round free trial, increasing mass, pause/resume, 2× speed and separate progress",
+    "budget completion awards three stars, preserves best cost, and restores chapter progress",
+    "late-load failure grants no stars; restart and undo recover the entire bridge",
+    "75 building/running viewport/language/mode layouts have no page overflow, clipped controls or missing text",
+    "small-screen chapter picker, localized help, running HUD and language-preserving lobby return",
+    "touch selects the final chapter and switches challenge mode",
+    "direct file opening and HTTP assets work without browser errors"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "en",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ja",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ja",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "ko",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "ko",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "fr",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "fr",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "de",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "de",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "es",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "es",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "free",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "pt-BR",
+      "mode": "challenge",
+      "testing": true,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "lang": "zh-CN",
+      "mode": "free",
+      "testing": false,
+      "issues": []
+    }
+  ],
+  "errors": []
+}

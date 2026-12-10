@@ -7,7 +7,8 @@
   <meta name="description" data-i18n-content="catMerge.description" content="投下一只小猫，让相同的猫咪碰一碰，合成满纸箱的快乐。">
   <title data-i18n="catMerge.pageTitle">合成小猫 · Boopland</title>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="preload" href="assets/fluffy-kittens-v1.png" as="image">
+  <link rel="stylesheet" href="style.css?v=4">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -26,7 +27,7 @@
       <aside class="margin left-margin" aria-hidden="true">
         <span class="eyebrow">BOOPLAND / CAT CLUB</span>
         <h2 data-i18n="catMerge.marginTitle">把小小的快乐，\n养得大一点。</h2>
-        <svg class="margin-doodle" viewBox="0 0 200 150"><path d="M34 99c-9-23-5-46 8-57l-1-24 26 15c18-7 39-7 55 0l24-17-1 29c25 30 13 65-18 72-21 8-64 3-81-6"/><path d="M64 65q7-7 14 0m28 0q7-7 14 0M88 80l7 4 7-4m-7 4q-2 10-10 6m10-6q2 10 10 6M48 80l-21-3m20 12-19 3m111-12 22-4m-21 13 20 4m-93 11 3 12m44-12-3 14M43 113c-39 5-29 30-4 21m108-2c12-2 29-10 31-24"/><path d="m160 35 6-7m6 14 9-2m-14 12 7 3" stroke="#ab987c"/></svg>
+        <div class="kitten-portrait"><canvas id="portrait-cat" width="480" height="480"></canvas><span class="portrait-heart">♡</span></div>
         <p data-i18n="catMerge.marginCopy">一只、两只、挤一挤。\n今天也被可爱填满。</p>
         <span class="pencil-line"></span>
         <small data-i18n="catMerge.marginFoot">不着急，猫咪会自己找到彼此。</small>
@@ -45,6 +46,7 @@
           <div class="feedback" id="feedback" role="status" hidden></div>
           <section class="overlay" id="overlay" aria-labelledby="overlay-title">
             <div class="overlay-card">
+              <canvas id="welcome-cat" class="welcome-cat" width="240" height="240" aria-hidden="true"></canvas>
               <span class="eyebrow" id="overlay-kicker" data-i18n="catMerge.kicker">小猫碰一碰，快乐大一号</span>
               <h2 id="overlay-title" data-i18n="catMerge.name">合成小猫</h2>
               <p id="overlay-copy" data-i18n="catMerge.intro">投下一只小猫。让相同的猫咪靠在一起，看看能养到多大？</p>
@@ -92,7 +94,7 @@
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
-  <script src="art.js"></script>
-  <script src="game.js"></script>
+  <script src="art.js?v=2"></script>
+  <script src="game.js?v=2"></script>
 </body>
 </html>

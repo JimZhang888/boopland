@@ -145,6 +145,49 @@ test('worker spending, technology, terrain, ownership and one-improvement restri
   s.units.find(v=>v.id===u.id).tile=E.idx(10,2);assert.equal(E.act(s,{type:'improve',unit:u.id,improvement:'farm'}).ok,false);
 });
 
+test('worker blockers explain every unmet requirement without changing state',()=>{
+  const original=E.create({seed:20261201,difficulty:'calm'}),id=original.units.find(u=>u.owner===0&&u.kind==='worker').id;
+  assert.deepEqual(E.improvementBlockers(original,original.units.find(u=>u.id===id),'farm'),['terrain','technology']);
+  const cases=[
+    ['technology',s=>{s.units.find(u=>u.id===id).tile=E.idx(3,3);}],
+    ['terrain',s=>{s.players[0].tech=['agriculture'];}],
+    ['moves',s=>{s.players[0].tech=['agriculture'];const u=s.units.find(u=>u.id===id);u.tile=E.idx(3,3);u.moves=0;}],
+    ['city',s=>{s.players[0].tech=['agriculture'];s.units.find(u=>u.id===id).tile=E.idx(2,4);}],
+    ['territory',s=>{s.players[0].tech=['agriculture'];s.units.find(u=>u.id===id).tile=E.idx(6,4);}],
+    ['improved',s=>{s.players[0].tech=['agriculture'];s.units.find(u=>u.id===id).tile=E.idx(3,3);s.tiles[E.idx(3,3)].improvement='farm';}],
+    ['gold',s=>{s.players[0].tech=['agriculture'];s.units.find(u=>u.id===id).tile=E.idx(3,3);s.players[0].gold=11;}]
+  ];
+  for(const [reason,prepare] of cases){const s=E.clone(original);prepare(s);const before=E.clone(s),u=s.units.find(v=>v.id===id);assert.deepEqual(E.improvementBlockers(s,u,'farm'),[reason]);assert.equal(E.act(s,{type:'improve',unit:id,improvement:'farm'}).ok,false);assert.deepEqual(s,before);}
+  assert.deepEqual(E.improvementBlockers(original,null,'farm'),['worker']);
+});
+
+test('48 fresh campaigns legally research, move and construct all four improvements',()=>{
+  for(const scenario of E.SCENARIOS)for(const seed of [1,17,33,20261201])for(const [kind,d] of Object.entries(E.IMPROVEMENTS)) {
+    let s=E.create({seed,scenario,difficulty:'calm'});const workerId=s.units.find(u=>u.owner===0&&u.kind==='worker').id;
+    // Use legal research and defensive rest while waiting, so an exploring
+    // rival scout cannot kill the worker before Currency is finished.
+    s=doAction(s,{type:'policy',policy:'scholarship'});
+    s=doAction(s,{type:'wait',unit:workerId});
+    const learn=id=>{if(s.players[0].tech.includes(id))return;for(const prerequisite of E.TECH[id].requires)learn(prerequisite);s=doAction(s,{type:'research',tech:id});while(!s.players[0].tech.includes(id)&&!s.result)s=next(s);assert(!s.result,'research available from a fresh game');};
+    learn(d.tech);if(kind!=='mine')s=doAction(s,{type:'move',unit:workerId,to:E.idx(3,3)});
+    const worker=s.units.find(u=>u.id===workerId),before=E.clone(s),yieldBefore=E.tileYield(s,worker.tile);
+    assert.deepEqual(E.improvementBlockers(s,worker,kind),[]);
+    s=doAction(s,{type:'improve',unit:workerId,improvement:kind});
+    assert.equal(s.tiles[worker.tile].improvement,kind);assert.equal(s.players[0].gold,before.players[0].gold-d.gold);assert.equal(s.units.find(u=>u.id===workerId).moves,0);
+    const resource={farm:'food',mine:'production',academy:'science',market:'gold'}[kind];assert.equal(E.tileYield(s,worker.tile)[resource]-yieldBefore[resource],kind==='farm'||kind==='mine'?2:3);
+    assert.deepEqual(E.deserialize(E.serialize(s)),s);assert.equal(before.tiles[worker.tile].improvement,null);independentAudit(s);
+  }
+});
+
+test('a worker that spends both moves must wait one turn before farming; worked farm increases real city yield',()=>{
+  let s=E.create({seed:20261201,difficulty:'calm'});const id=s.units.find(u=>u.owner===0&&u.kind==='worker').id;
+  s=doAction(s,{type:'research',tech:'agriculture'});while(!s.players[0].tech.includes('agriculture'))s=next(s);
+  s=doAction(s,{type:'move',unit:id,to:E.idx(1,4)});assert.equal(s.units.find(u=>u.id===id).moves,0);
+  assert.deepEqual(E.improvementBlockers(s,s.units.find(u=>u.id===id),'farm'),['moves']);
+  s=next(s);const c=s.cities.find(c=>c.owner===0),before=E.cityYield(s,c);s=doAction(s,{type:'improve',unit:id,improvement:'farm'});const after=E.cityYield(s,s.cities.find(v=>v.id===c.id));
+  assert(after.worked.includes(E.idx(1,4)));assert.equal(after.food,before.food+2);
+});
+
 test('production switching preserves separate progress without transferring investment',()=>{
   let s=plain(),c=s.cities[0];s=doAction(s,{type:'queue',city:c.id,project:'scout'});s=next(s);
   s=doAction(s,{type:'queue',city:c.id,project:'worker'});s=next(s);c=s.cities[0];assert.equal(c.progress.scout,3);assert.equal(c.progress.worker,3);
@@ -326,9 +369,9 @@ test('30 full deterministic AI matches reach science and expansion wins for both
   for(const ending of ['science-0','science-1','expansion-0','expansion-1'])assert(endings.has(ending),ending+' reachable from a fresh map');
 });
 
-test('all eight localizations contain the same 226 keys and interpolation variables',()=>{
+test('all eight localizations contain the same 239 keys and interpolation variables',()=>{
   assert.deepEqual(Object.keys(locales).sort(),['zh-CN','en','ja','ko','fr','de','es','pt-BR'].sort());
-  const keys=Object.keys(locales.en).sort();assert.equal(keys.length,226);
+  const keys=Object.keys(locales.en).sort();assert.equal(keys.length,239);
   for(const [lang,dict] of Object.entries(locales)){
     assert.deepEqual(Object.keys(dict).sort(),keys);
     for(const key of keys){assert.equal(typeof dict[key],'string');assert(dict[key].trim());assert.deepEqual((dict[key].match(/\{\w+\}/g)||[]).sort(),(locales.en[key].match(/\{\w+\}/g)||[]).sort(),lang+' '+key);assert(!/<\/?[a-z]/i.test(dict[key]));}

@@ -129,7 +129,7 @@
       const bounds=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
       const width=Math.max(1,bounds.width),height=Math.max(1,bounds.height);
       if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
-      const {level,design,simulation,selected,cursor,grid,tool}=model;
+      const {level,design,simulation,selected,cursor,tool}=model;
       const narrow=width<600;
       const frame=narrow?{left:level.left-145,top:60,width:level.right-level.left+290,height:480}:{left:0,top:0,width:E.WIDTH,height:E.HEIGHT};
       const scale=Math.min(width/frame.width,height/frame.height);
@@ -137,7 +137,7 @@
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(view.x,view.y);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
       terrain(level,model.time,model.reduced);
       if(!simulation) {
-        if(grid)for(let x=level.left;x<=level.right;x+=40)for(let y=80;y<=440;y+=40){if((x===level.left||x===level.right)&&y>320)continue;circle(x,y,1.25,'#a9b29a88',null);}
+        for(let x=level.left;x<=level.right;x+=40)for(let y=80;y<=440;y+=40){if((x===level.left||x===level.right)&&y>320)continue;circle(x,y,2.5,'#8c9d77aa',null);}
         design.forEach((e,i)=>member(e.a,e.b,e.type,{hover:i===model.hoverEdge&&tool==='erase'}));
         const unique=new Map();design.forEach(e=>[e.a,e.b].forEach(p=>unique.set(`${p.x},${p.y}`,p)));
         unique.forEach(p=>circle(p.x,p.y,tool==='move'?7:4,'#fffaf0',tool==='move'?'#6d8d98':'#737d62',1.3));
@@ -153,15 +153,31 @@
         line([[level.left-11,333],[level.left-29,361],[level.left-86,361]],'#a1aa93',.9);
         text(translate('anchor'),level.left-82,375,10,'#8d977f');
       }
-      if(simulation)car(simulation.car.x,simulation.car.y,simulation.car.angle,level.mass>=5,simulation.time);
-      else car(level.left-90,E.DECK-13,0,level.mass>=5,0);
+      if(simulation)car(simulation.car.x,simulation.car.y,simulation.car.angle,simulation.loads[simulation.wave]>=5,simulation.time);
+      else car(level.left-90,E.DECK-13,0,E.testLoads(level)[0]>=5,0);
+      if(level.wind) {
+        const gust=simulation?simulation.wind:E.windAt(level,model.reduced?1:model.time);
+        const direction=gust<0?-1:1;
+        for(let i=0;i<3;i++) {
+          const x=430+i*32,y=92+i*12,end=x+direction*(18+Math.abs(gust)*.35);
+          line([[x,y],[end,y]],'#91a8a2',1.2);
+          line([[end-direction*5,y-3],[end,y],[end-direction*5,y+3]],'#91a8a2',1.2);
+        }
+      }
       if(!simulation&&cursor) {
         if(selected&&tool!=='erase'&&tool!=='move'&&E.distance(selected,cursor)>1) {
-          const e={a:selected,b:cursor,type:tool};const error=E.validate(level,design,e);
-          line([[selected.x,selected.y],[cursor.x,cursor.y]],error?'#b77660':'#71835c',2.5,[5,4]);
+          const e={a:selected,b:cursor,type:tool}, planned=E.planConnection(level,design,e), error=planned.error;
+          const pieces=error?[e]:planned.pieces;
+          for(const piece of pieces){
+            line([[piece.a.x,piece.a.y],[piece.b.x,piece.b.y]],error?'#b77660':'#71835c',2.5,[5,4]);
+            if(!error)circle(piece.b.x,piece.b.y,4,'#eef2e3','#71835c',1.2);
+          }
           const mx=(selected.x+cursor.x)/2,my=(selected.y+cursor.y)/2-18;
-          ctx.fillStyle='#fffdf5ed';ctx.fillRect(mx-65,my-12,130,24);
-          text(translate('previewCost',{length:(E.distance(selected,cursor)/40).toFixed(1),cost:E.cost(e)}),mx,my,12,error?'#a76450':GREEN);
+          const label=translate(pieces.length>1?'previewSegments':'previewCost',{length:(pieces.reduce((sum,p)=>sum+E.distance(p.a,p.b),0)/40).toFixed(1),count:pieces.length,cost:E.usage(pieces).spent});
+          ctx.font='12px "Segoe UI", "Microsoft YaHei", sans-serif';
+          const labelWidth=ctx.measureText(label).width+18;
+          ctx.fillStyle='#fffdf5ed';ctx.fillRect(mx-labelWidth/2,my-12,labelWidth,24);
+          text(label,mx,my,12,error?'#a76450':GREEN);
         }
         if(tool==='move'&&selected)line([[selected.x,selected.y],[cursor.x,cursor.y]],model.moveError?'#b77660':'#6d8d98',1.5,[3,4]);
         circle(cursor.x,cursor.y,tool==='erase'?12:8,tool==='erase'?'#d4a68c33':'#adc49333',tool==='erase'?'#b37c63':'#809768',1.2);

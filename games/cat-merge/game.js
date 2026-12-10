@@ -41,18 +41,27 @@
     const context = target.getContext('2d');
     target.width = size * 2; target.height = size * 2;
     context.setTransform(2, 0, 0, 2, 0, 0);
-    A.cat(context, size / 2, size / 2, size * .39, level);
+    A.cat(context, size / 2, size / 2, size * .43, level, 0, 1, 1, false);
   }
   for (let level = 0; level < E.RADII.length; level++) {
     const item = document.createElement('canvas');
     item.setAttribute('role', 'img'); icon(item, level);
     $('growth-cats').appendChild(item); growth.push(item);
   }
-  const recipe = $('recipe').getContext('2d');
-  recipe.scale(2, 2);
-  A.cat(recipe, 28, 49, 20, 0, -.12); A.cat(recipe, 91, 49, 20, 0, .12); A.cat(recipe, 183, 48, 32, 1);
-  recipe.fillStyle = '#8b927a'; recipe.font = '18px Georgia'; recipe.textAlign = 'center';
-  recipe.fillText('+', 60, 55); recipe.fillText('→', 132, 55);
+  function illustrations() {
+    growth.forEach((item, level) => icon(item, level));
+    icon($('portrait-cat'), 0, 240);
+    icon($('welcome-cat'), 0, 120);
+    const recipe = $('recipe').getContext('2d');
+    recipe.setTransform(1, 0, 0, 1, 0, 0); recipe.clearRect(0, 0, 440, 180);
+    recipe.setTransform(2, 0, 0, 2, 0, 0);
+    A.cat(recipe, 28, 49, 22, 0, -.08, 1, 1, false);
+    A.cat(recipe, 91, 49, 22, 0, .08, 1, 1, false);
+    A.cat(recipe, 183, 48, 32, 1, 0, 1, 1, false);
+    recipe.fillStyle = '#8b927a'; recipe.font = '18px Georgia'; recipe.textAlign = 'center';
+    recipe.fillText('+', 60, 55); recipe.fillText('→', 132, 55);
+  }
+  illustrations();
 
   function updateUI(force = false) {
     const mode = game.mode, cooling = game.cooldown > 0;
@@ -85,6 +94,7 @@
     setText('overlay-copy', t(mode === 'ready' ? 'intro' : mode === 'paused' ? 'pauseCopy' : game.score > startBest ? 'newBest' : 'overCopy'));
     setText('overlay-action-label', t(mode === 'paused' ? 'resume' : mode === 'over' ? 'again' : 'start'));
     $('overlay-kicker').hidden = mode !== 'ready';
+    $('welcome-cat').hidden = mode !== 'ready';
     $('restart').hidden = mode !== 'paused';
     $('result').hidden = mode !== 'over';
     if (mode === 'over') {
@@ -315,5 +325,6 @@
   window.addEventListener('storage',event=>{if(event.key==='boopland-cat-merge-best'||event.key===null){best=Math.max(best,readBest());updateUI(true);}});
   window.addEventListener('boopland:languagechange',()=>{updateUI(true);render();});
   new ResizeObserver(resize).observe($('stage'));
+  A.ready.then(() => { illustrations(); updateUI(true); render(); });
   updateUI(true);resize();wake();
 })();
