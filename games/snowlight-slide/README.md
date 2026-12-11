@@ -1,6 +1,6 @@
 # 雪庭寻光 · Snowlight Slide
 
-原生 HTML / CSS / JavaScript 静态解谜游戏。入口为 `index.html`，不需要安装、构建、服务器或网络素材。所有原创图形位于 `art.js` 与 `assets/cover.svg`。
+原生 HTML / CSS / JavaScript 静态解谜游戏。入口为 `index.html`，不需要安装、构建、服务器或网络素材。棋盘图形位于 `art.js`，雪庭插画和大厅封面使用 `winter-garden.webp`。
 
 ## 玩法
 

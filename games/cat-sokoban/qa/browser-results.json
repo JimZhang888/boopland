@@ -5,8 +5,11 @@
     "Touch direction buttons, bell activation, reload preservation, exact gate undo",
     "Native touch swipe and undo",
     "Adjacent-tile mouse input and in-place language / orientation changes preserve progress",
+    "Click walking: shortest detour, per-step animation/save/undo, retargeting, keyboard/dpad/Esc takeover, restart, dialogs, level changes, blur and mid-route reload",
+    "Native touch destination walking, adjacent crate pushes and completion/undo, reduced-motion preference",
+    "Destination walking through cat tunnels and open gates, with closed gates and crates treated as obstacles",
     "Nine viewport sizes and all eight languages in small portrait and short landscape; hints remain localized",
-    "HTTP subdirectory deployment, updated catalogue, cover, and round trip to lobby with language",
+    "Offline sprite and illustration decoding, HTTP subdirectory deployment, catalogue search and cover, round trip with language",
     "Corrupt saves, v1 save migration, and play with blocked storage"
   ],
   "levels": [

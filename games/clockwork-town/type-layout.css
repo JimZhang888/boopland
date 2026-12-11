@@ -186,3 +186,15 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.5}
   .repair-play{max-height:calc(100dvh - 106px);grid-template-rows:minmax(0,1fr) auto}
   .repair-instructions{max-height:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
 }
+
+/* On tall phones the current objective fits beneath the scene as a journal slip. */
+@media (min-height: 735px) and (max-width: 500px) and (orientation: portrait) {
+  .adventure {grid-template-rows: minmax(0, 1fr) auto; gap: 8px}
+  .adventure .field-notes {
+    display: block; padding: 9px 14px; border: 1px solid #d3d2c0;
+    border-left: 3px solid #9baa91; border-radius: 3px 7px 5px 3px;
+  }
+  .adventure .field-notes > :not(.objective) {display: none}
+  .adventure .field-notes .objective {margin: 0; padding: 0; border: 0}
+  .adventure .field-notes .objective p {margin: 2px 0 0; font: 13px/1.45 var(--sans)}
+}

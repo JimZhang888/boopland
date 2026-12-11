@@ -46,7 +46,7 @@
 - `engine.js`：确定性随机、航路、货舱、战斗、经济、存档校验；同时支持普通脚本和 Node 单元测试。
 - `locales.js`：八语言静态、动态和事件文字；注册全局 `BooplandI18n`。
 - `app.js` / `style.css`：界面、交互、音效、自动存档、导入导出。
-- `art.js` / `assets/cover.svg`：原创空艇、敌舰、浮岛、模块图标与封面线稿。`asset-builder.cjs` 可重建封面。
+- `art.js` 绘制卡牌与模块图标，并选取船只、敌方和航点插画。`assets/harbor.webp` 用于开场与大厅封面，其他 WebP 素材用于航行、战斗和港口。
 - `solver.cjs`：开发验证用的有界搜索策略，不在游戏中加载。
 
 开发环境检查命令（浏览器测试使用本机已有 Playwright 与 Chrome）：

@@ -61,8 +61,7 @@
       let node = nodes.get(tile.id);
       if (!node) {
         node = document.createElement('button'); node.type = 'button'; node.className = 'tile';
-        node.innerHTML = `<span class="animal">${A.svg(tile.type)}</span>`;
-        node.style.setProperty('--wash', A.washes[tile.type]);
+        node.innerHTML = `<span class="animal">${A.portrait(tile.type)}</span>`;
         node.style.setProperty('--tilt', `${(tile.id % 5 - 2) * 1.2}deg`);
         node.dataset.id = tile.id; nodes.set(tile.id, node); $('board').append(node);
         if (newRows.has(tile.id)) { node.style.transition = 'none'; place(node, index, newRows.get(tile.id)); }
@@ -182,8 +181,9 @@
   }
   function renderDialog() {
     const mode = dialogMode;
-    $('dialog-art').innerHTML = mode === 'result' ? A.svg(0) + A.svg(2) + A.svg(4) : A.svg(mode === 'help' ? 3 : 5);
-    $('dialog-eyebrow').textContent = t('resultEyebrow');
+    $('dialog-art').innerHTML = mode === 'result' ? A.portrait(0) + A.portrait(2) + A.portrait(4) : A.portrait(mode === 'help' ? 3 : 5);
+    $('friend-list').hidden = mode !== 'help';
+    $('dialog-art').hidden = mode === 'help';
     $('rules').hidden = mode !== 'help'; $('result-stars').hidden = mode !== 'result';
     $('dialog-secondary').hidden = mode === 'help';
     if (mode === 'help') {
@@ -213,8 +213,7 @@
   }
   function localize() {
     document.title = t('pageTitle');
-    $('friend-list').innerHTML = animalKeys.map((key, i) => `<div class="friend" style="--tilt:${i % 2 ? 4 : -4}deg">${A.svg(i)}<span>${t(key)}</span></div>`).join('');
-    $('sample-animals').innerHTML = A.svg(0) + A.svg(0) + A.svg(0);
+    $('friend-list').innerHTML = animalKeys.map((key, i) => `<div class="friend">${A.portrait(i)}<span>${t(key)}</span></div>`).join('');
     updateStats(); render(); setStatus(statusKey, statusValues); if ($('dialog').open) renderDialog();
   }
   function resize() {

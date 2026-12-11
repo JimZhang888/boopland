@@ -36,7 +36,7 @@ function buildBoard(){
  for(const id of ['map','route'])$(id).setAttribute('viewBox',`0 0 ${level.n*80} ${level.n*80}`);
  $('map').innerHTML=A.map(level);
  $('couriers').innerHTML=level.start.map((_,i)=>`<button class="courier" data-courier="${i}">${A.courier(i)}</button>`).join('');
- $('selectors').innerHTML=level.start.map((_,i)=>`<button data-select="${i}">${A.courier(i)}<span></span></button>`).join('');
+ $('selectors').innerHTML=level.start.map((_,i)=>`<button data-select="${i}">${A.courier(i,false)}<span></span></button>`).join('');
 }
 function render(){
  document.title=t('title')+' · Boopland';$('level-title').textContent=title();$('chapter').textContent=t('chapter'+chapter());
@@ -48,14 +48,14 @@ function render(){
  for(const button of $('couriers').children){
   const i=Number(button.dataset.courier),p=state.positions[i];position(button,p);button.classList.toggle('selected',i===state.selected);button.classList.toggle('arrived',p===level.goals[i]);button.setAttribute('aria-pressed',String(i===state.selected));button.setAttribute('aria-label',t('courier',{name:A.marks[i],row:Math.floor(p/level.n)+1,col:p%level.n+1}));
  }
- for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':' ·');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
+ for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':'');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
  for(const box of $('map').querySelectorAll('[data-mailbox]')){const i=Number(box.dataset.mailbox);box.classList.toggle('delivered',state.positions[i]===level.goals[i]);}
  const b=E.prepare(level),p=state.positions[state.selected],x=p%level.n*80+40,y=Math.floor(p/level.n)*80+40;let paths='',landings='';
  for(let d=0;d<4;d++){
   const end=E.slide(b,state.positions,state.selected,d),disabled=end===p||E.solved(level,state.positions);document.querySelector(`[data-dir="${d}"]`).disabled=disabled;if(disabled)continue;
   const ex=end%level.n*80+40,ey=Math.floor(end/level.n)*80+40,highlight=hintMove&&hintMove.who===state.selected&&hintMove.dir===d;
-  paths+=`<path d="M${x} ${y}L${ex} ${ey}" fill="none" stroke="${highlight?'#af8140':'#7e9872'}" stroke-opacity=".6" stroke-width="${highlight?3:2}" stroke-dasharray="4 6"/>`;
-  landings+=`<button class="landing${highlight?' hinted':''}" data-land="${d}" style="left:${end%level.n/level.n*100}%;top:${Math.floor(end/level.n)/level.n*100}%;" aria-label="${t('landing',{name:A.marks[state.selected],direction:t(directions[d]),row:Math.floor(end/level.n)+1,col:end%level.n+1})}">${arrows[d]}</button>`;
+  paths+=`<path class="trail${highlight?' hinted':''}" d="M${x} ${y}L${ex} ${ey}"/>`;
+  landings+=`<button class="landing${highlight?' hinted':''}${level.goals.includes(end)?' on-mailbox':''}" data-land="${d}" style="left:${end%level.n/level.n*100}%;top:${Math.floor(end/level.n)/level.n*100}%;" aria-label="${t('landing',{name:A.marks[state.selected],direction:t(directions[d]),row:Math.floor(end/level.n)+1,col:end%level.n+1})}"><span><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></span></button>`;
  }
  $('route').innerHTML=paths;$('landings').innerHTML=landings;
  if(notice)$('status').textContent=t(notice,noticeArgs);
@@ -101,8 +101,15 @@ function openDialog(kind){
 function action(id,key,primary=false){return `<button id="${id}"${primary?' class="primary"':''}>${t(key)}</button>`;}
 function fillDialog(){
  let html='';
+ $('dialog').dataset.kind=dialogKind;
  if(dialogKind==='help'){
-  $('dialog-title').textContent=t('helpTitle');html=`<img class="welcome-art" src="./cover.svg" alt=""><p class="dialog-copy">${t('helpText')}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('begin','start',true)}</div>`;
+  $('dialog-title').textContent=t('helpTitle');
+  const lines=t('helpText').split('\n');
+  const steps=lines.slice(0,3).map(line=>`<li>${line.replace(/^[①②③]\s*/, '')}</li>`).join('');
+  html=`<div class="help-layout"><div class="welcome-picture"><img class="welcome-art" src="./cover.svg" alt=""></div>
+   <ol class="help-steps">${steps}</ol></div>
+   <p class="keyboard-note">${lines.slice(3).join(' ')}</p>
+   <p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('begin','start',true)}</div>`;
  }else if(dialogKind==='journey'){
   $('dialog-title').textContent=t('journey');html=`<p class="tiny">${t('switchNote')}</p><div class="mode-buttons">${action('daily','daily')}${action('random','random')}</div>`;
   for(let ch=0;ch<4;ch++){html+=`<h3 class="chapter-heading">${t('chapter'+ch)}</h3><div class="level-grid">`;for(let i=ch*12;i<ch*12+12;i++)html+=`<button data-level="${i}" class="${state.id==='c:'+i?'current':''}" aria-label="${t('level',{n:i+1})}${records['c:'+i]?' · '+records['c:'+i].stars+' ★':''}">${String(i+1).padStart(2,'0')}<small>${records['c:'+i]?'★'.repeat(records['c:'+i].stars)+'☆'.repeat(3-records['c:'+i].stars):'· · ·'}</small></button>`;html+='</div>';}
@@ -113,7 +120,7 @@ function fillDialog(){
   $('dialog-title').textContent=t(all&&state.id[0]==='c'?'allDone':'win');
   html=`<div class="result-stamp" aria-label="${stars} / 3">${'★'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="result-copy">${stars===3?t('winPerfect'):title()}<br><strong>${state.moves}</strong> / ${level.par}<br>${t('winText',{moves:state.moves,par:level.par,hints:state.hints})}</p><p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('retry','retry')}${action('next',state.id[0]==='c'&&state.id!=='c:47'?'next':state.id[0]==='r'?'newPuzzle':'daily',true)}</div><p class="tiny">${records[state.id]?t('best',{n:records[state.id].best}):''}</p><button id="view-board">${t('viewBoard')}</button>`;
  }
- if(dialogKind==='win')html=`<div class="delivered-portrait" aria-hidden="true">${state.positions.map((_,i)=>A.courier(i)).join('')}</div>`+html;
+ if(dialogKind==='win')html=`<div class="delivered-portrait" aria-hidden="true">${state.positions.map((_,i)=>A.courier(i,false)).join('')}</div>`+html;
  $('dialog-body').innerHTML=html;I.apply($('dialog'));
 }
 $('dialog-body').addEventListener('click',event=>{

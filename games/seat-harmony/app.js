@@ -126,6 +126,10 @@
   }
   function showGuide(intro=false){
     dialog(intro?'intro':'help',t('helpTitle'));
+    if(intro){
+      const cover=node('img',undefined,'journey-cover');cover.src='./assets/window-seat.webp';cover.alt='';
+      $('modal-body').append(cover);
+    }
     const diagram=node('div',undefined,'guide-art');diagram.innerHTML=art.portrait(0)+'<span>→</span>'+art.portrait(3)+'<span>✓</span>';$('modal-body').append(diagram);
     ['helpIntro','helpControls','helpDistance','helpHazards','helpHints','helpStars','helpSave'].forEach((k,i)=>{
       const p=node('p',undefined,'guide-text');if(i>0)p.append(node('span',String(i),'guide-number'));p.append(document.createTextNode(t(k)));$('modal-body').append(p);

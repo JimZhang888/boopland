@@ -10,6 +10,42 @@
   try { game = E.Game.restore(JSON.parse(localStorage.getItem(storageKey))); } catch { storageOK = false; }
   function save() { try { localStorage.setItem(storageKey, JSON.stringify(game.snapshot())); storageOK = true; } catch { storageOK = false; } }
   function notify(key, values = {}, warning = false) { message = { key, values, warning }; }
+  const routeOptions = E.ROUTES.map(route => {
+    const button = document.createElement('button'), name = document.createElement('strong'), marks = document.createElement('small');
+    button.className = 'route-option'; button.id = 'route-' + route; button.append(name, marks);
+    button.addEventListener('click', () => { if (game.chooseRoute(route)) { save(); render(); } });
+    $('route-options').append(button);
+    return { route, button, name, marks };
+  });
+  const menuOptions = E.SPECIALS.map(recipe => {
+    const button = document.createElement('button'), name = document.createElement('strong'), detail = document.createElement('small');
+    button.className = 'menu-option';
+    button.append(name, detail);
+    button.addEventListener('click', () => { if (game.chooseSpecial(recipe.id)) { save(); render(); } });
+    $('special-options').append(button);
+    return { recipe, button, name, detail };
+  });
+  function renderMenu(ready) {
+    const { special, stamps } = game.profile;
+    write($('special-heading'), t(ready ? 'menuToday' : 'menuTomorrow') + ' · ' + t('stampCount', { n: stamps.length }));
+    for (const { recipe, button, name, detail } of menuOptions) {
+      button.setAttribute('aria-pressed', String(special === recipe.id));
+      write(name, (stamps.includes(recipe.id) ? '✓ ' : '') + t(recipe.id));
+      const tasting = game.profile.route === 'gold' && game.profile.book.gold > 0;
+      write(detail, (tasting ? t('perTicket') : recipe.band.join('–') + '%') + ' · +' + money(recipe.bonus + (tasting ? 20 : 0)));
+    }
+    write($('special-detail'), t('menuHint'));
+    const { book, route } = game.profile;
+    write($('route-heading'), t('routeBook') + ' · ' + Object.values(book).reduce((a,b) => a+b, 0) + '/9');
+    for (const option of routeOptions) {
+      const level = book[option.route], label = t('route_' + option.route);
+      write(option.name, label); write(option.marks, '●'.repeat(level) + '○'.repeat(3-level));
+      option.button.setAttribute('aria-pressed', String(route === option.route));
+      option.button.setAttribute('aria-label', label + ' ' + level + '/3');
+    }
+    const goal = game.routeGoal(route);
+    write($('route-detail'), t('goal_' + route, { n: goal }) + ' · ' + t('grant') + ' ' + money(goal * 80) + ' / ' + t('perk_' + route));
+  }
   const orderViews = Array.from({ length: 3 }, (_, index) => {
     const button = document.createElement('button'); button.className = 'order';
     button.innerHTML = '<span class="order-avatar"></span><strong class="order-title"></strong><span class="order-clock"></span><small class="order-label"></small><span class="patience" aria-hidden="true"><i></i></span>';
@@ -20,7 +56,7 @@
   const ingredientViews = Object.keys(E.ITEMS).map((item, index) => {
     const button = document.createElement('button'); button.className = 'ingredient' + (item === 'espresso' ? ' extract-button' : ''); button.id = 'add-' + item;
     button.innerHTML = '<kbd aria-hidden="true">' + (index + 1) + '</kbd>' + art.icon(item) + '<span class="ingredient-copy"><span></span><small></small></span>';
-    button.addEventListener('click', () => perform(() => item === 'espresso' && game.shift?.cup?.extracting ? game.stopExtraction() : game.add(item)));
+    button.addEventListener('click', () => perform(() => item === 'espresso' && (game.machineOrder || game.shift?.cup?.extracting) ? game.stopExtraction() : game.add(item)));
     $('ingredients').append(button); return { item, button, label: button.querySelector('.ingredient-copy>span'), stock: button.querySelector('small') };
   });
   function perform(action) {
@@ -33,17 +69,27 @@
     const s = game.shift;
     orderViews.forEach((view, index) => {
       const order = s?.orders[index];
-      view.button.disabled = !game.active || !order || !!s?.cup?.extracting;
+      view.button.disabled = !game.active || !order;
       view.button.className = 'order' + (!order ? ' empty-order' : order.id === s.selected ? ' selected' : '') + (order && order.patience / order.total < .25 ? ' urgent' : '');
       for (const el of [view.avatar, view.clock, view.label, view.fill.parentElement]) el.hidden = !order;
       if (!order) { write(view.title, t(s && s.arrived >= s.target ? 'noMore' : 'waiting')); view.button.removeAttribute('aria-pressed'); view.button.removeAttribute('aria-label'); return; }
-      if (view.id !== order.id) { view.avatar.innerHTML = art.guest(order.id - 1); view.id = order.id; }
+      if (view.id !== order.id) {
+        const portrait = (order.id - 1) % 6;
+        view.avatar.style.backgroundPosition = (portrait % 3) * 50 + '% ' + Math.floor(portrait / 3) * 100 + '%';
+        view.id = order.id;
+      }
       const seconds = Math.ceil(order.patience / 1000), name = t(E.RECIPES[order.recipe].id);
-      write(view.title, name); write(view.clock, seconds + 's');
-      write(view.label, t(order.id === s.selected ? 'acceptedOrder' : 'acceptOrder', { n: order.id }));
+      write(view.title, (E.RECIPES[order.recipe].band ? '★ ' : '') + name); write(view.clock, seconds + 's');
+      const held = game.cupFor(order);
+      let label = t(order.id === s.selected ? 'acceptedOrder' : 'acceptOrder', { n: order.id });
+      if (held) label = '#' + order.id + ' ' + t(held.rejected ? 'cup_rejected' : held.extracting ? 'cup_extracting' : held.parts.includes('lid') ? 'cup_ready' : 'cup_making');
+      if (s.pair?.id === order.id) label = t('pairClock', { n: Math.ceil((s.pair.until - s.elapsed) / 1000) });
+      write(view.label, (order.express ? '⚡ ' : '') + label);
+      view.button.classList.toggle('on-machine', !!held?.extracting);
+      view.button.classList.toggle('pair-clock', s.pair?.id === order.id);
       view.fill.style.transform = 'scaleX(' + (order.patience / order.total) + ')';
       view.button.setAttribute('aria-pressed', String(order.id === s.selected));
-      view.button.setAttribute('aria-label', t('orderLabel', { n: order.id, drink: name, seconds }));
+      view.button.setAttribute('aria-label', (order.express ? t('express') + ' · ' : '') + t('orderLabel', { n: order.id, drink: name, seconds }) + ' · ' + label);
     });
   }
   function renderOverlay(changedLanguage) {
@@ -54,16 +100,23 @@
     const stateChanged = signature.split(':')[0] !== overlaySignature.split(':')[0]; overlaySignature = signature;
     if (state === 'playing') return;
     const ready = state === 'ready', closed = state === 'closed';
+    $('day-card').dataset.state = state;
+    $('route-panel').hidden = $('special-panel').hidden = !ready && !closed;
+    const shift = game.shift;
+    $('route-receipt').hidden = !shift?.route;
+    if (shift?.route) write($('route-receipt'), t('route_' + shift.route) + ' · ' + shift.progress + '/' + shift.goal + (closed ? ' · ' + t('grant') + ' ' + money(shift.grant) : ' · ' + t('goal_' + shift.route, { n: shift.goal })));
+    if (ready || closed) renderMenu(ready);
     $('intro-cover').hidden = !ready; $('intro-guide').hidden = !ready; $('results').hidden = !closed; $('upgrade-panel').hidden = !closed;
     $('close-day').hidden = state !== 'paused'; $('new-shop').hidden = ready && game.profile.day === 1 && game.profile.cash === E.CONFIG.startingCash;
     write($('ticket-day'), t('day', { n: game.profile.day }));
-    write($('overlay-eyebrow'), t(closed ? 'closedKicker' : 'introKicker'));
+    $('overlay-eyebrow').hidden = !closed;
+    write($('overlay-eyebrow'), t('closedKicker'));
     write($('overlay-title'), t(closed ? 'closedTitle' : ready ? 'name' : 'pausedTitle'));
     write($('overlay-description'), t(closed ? 'closedDescription' : ready ? 'introDescription' : 'pausedDescription', { n: game.shift?.served || 0, missed: game.shift?.missed || 0 }));
     write($('start'), t(closed ? 'nextDay' : ready ? 'startDay' : 'resume', { n: closed ? game.profile.day + 1 : game.profile.day }));
     if (closed) {
       const s = game.shift;
-      const stats = [['sales', money(s.revenue)], ['tips', money(s.tips)], ['cost', money(s.cost + s.delivery)], ['profit', money(s.revenue + s.tips - s.cost - s.delivery)], ['mistakes', s.mistakes], ['waste', s.waste]];
+      const stats = [['sales', money(s.revenue)], ['tips', money(s.tips)], ['cost', money(s.cost + s.delivery)], ['profit', money(s.revenue + s.tips + s.grant - s.cost - s.delivery)], ['mistakes', s.mistakes], ['waste', s.waste]];
       $('results').replaceChildren(...stats.map(([key, value]) => { const div = document.createElement('div'), strong = document.createElement('strong'), label = document.createElement('span'); div.className = key; strong.textContent = value; label.textContent = t(key); div.append(strong, label); return div; }));
       write($('upgrade-wallet'), money(game.profile.cash));
       $('upgrades').replaceChildren(...Object.entries(E.UPGRADES).map(([key, price]) => {
@@ -78,37 +131,59 @@
   function render() {
     const languageChanged = renderedLanguage !== BooplandI18n.language; renderedLanguage = BooplandI18n.language;
     const s = game.shift, cup = s?.cup, selected = game.selected;
+    const recipe = selected ? E.RECIPES[selected.recipe] : null;
+    const machine = game.machineOrder;
+    const meterCup = machine ? game.cupFor(machine) : cup;
+    const meterRecipe = machine ? E.RECIPES[machine.recipe] : recipe;
+    write($('bench-menu'), t('houseSpecial', { drink: t(game.profile.special) }));
     write($('day'), t('day', { n: game.profile.day })); write($('day-progress'), t('progress', { n: s?.served || 0, total: s?.target || game.target }));
     write($('revenue'), money((s?.revenue || 0) + (s?.tips || 0))); write($('cost'), money((s?.cost || 0) + (s?.delivery || 0))); write($('wallet'), money(game.profile.cash));
     write($('queue-note'), t('queue', { n: s?.orders.length || 0, total: (s?.target || game.target) - (s?.arrived || 0) }));
     $('pause').disabled = game.state !== 'playing'; $('pause').setAttribute('aria-label', t(game.paused ? 'resume' : 'pause')); $('pause').textContent = game.paused ? '▷' : 'Ⅱ';
     renderOrders();
     const compact = window.matchMedia('(max-width:650px) and (min-height:501px)').matches;
-    const signature = JSON.stringify([cup?.parts, cup?.extracting, compact]);
-    if (signature !== artSignature) { $('counter-art').innerHTML = art.counter(cup, compact); artSignature = signature; }
+    const parkedCups = (s?.orders || []).filter(order => order.parked).map(order => order.parked);
+    const signature = JSON.stringify([cup?.parts, !!machine, parkedCups.map(c => c.parts), game.profile.book, compact]);
+    if (signature !== artSignature) { $('counter-art').innerHTML = art.counter(cup, compact, parkedCups, !!machine, game.profile.book); artSignature = signature; }
     const cupStage = !cup ? 'empty' : cup.rejected ? 'rejected' : cup.parts.includes('lid') ? 'ready' : cup.extracting ? 'extracting' : 'making';
     write($('cup-state'), t(compact ? 'cup_' + cupStage : cupStage + 'Cup'));
-    write($('cup-parts'), cup ? cup.parts.map(item => t(item)).join(' · ') : t('cupHint'));
+    write($('cup-parts'), cup ? cup.parts.map(item => t(item)).join(' · ') : selected ? t('action_cup') : t('cupHint'));
     const [low, high] = game.zone;
-    $('safe-zone').style.left = low + '%'; $('safe-zone').style.width = high - low + '%'; $('needle').style.left = (cup?.extraction || 0) + '%';
-    $('meter').setAttribute('aria-valuenow', Math.round(cup?.extraction || 0));
-    write($('extraction-label'), t('extraction')); write($('extraction-value'), Math.round(cup?.extraction || 0) + '%');
-    write($('extraction-tip'), cup?.quality ? t('quality_' + cup.quality) : t('extractionHint', { low, high }));
-    const recipe = selected ? E.RECIPES[selected.recipe] : null;
+    const extraction = meterCup?.extraction || 0;
+    $('safe-zone').style.left = low + '%'; $('safe-zone').style.width = high - low + '%'; $('needle').style.left = extraction + '%';
+    $('meter').setAttribute('aria-valuenow', Math.round(extraction));
+    write($('extraction-label'), t('extraction') + (machine ? ' · #' + machine.id : ''));
+    write($('extraction-value'), (meterRecipe?.band ? extraction.toFixed(1) : Math.round(extraction)) + '%');
+    const band = game.shotBand(machine || selected);
+    $('bonus-zone').hidden = !band;
+    if (band) {
+      $('bonus-zone').style.left = band[0] + '%';
+      $('bonus-zone').style.width = (band[1] - band[0]) + '%';
+    }
+    const inBand = band && extraction >= band[0] && extraction <= band[1];
+    let tip = t('extractionHint', { low, high });
+    if (band) tip = t('bonusHint', { band: band.join('–'), bonus: money(game.shotBonus(meterRecipe)) });
+    if (meterCup?.quality) tip = inBand && meterCup.quality === 'good' ? t('signatureShot') : t('quality_' + meterCup.quality);
+    write($('extraction-tip'), tip);
+    const nextItem = recipe?.parts.find(item => !cup?.parts.includes(item));
     const rs = (recipe?.id || '') + ':' + (cup?.parts.join(',') || '');
     if (recipeSignature !== rs || languageChanged) {
-      recipeSignature = rs; write($('recipe-name'), recipe ? t(recipe.id) : t('chooseOrder')); write($('recipe-price'), recipe ? money(recipe.price) : '');
+      recipeSignature = rs; write($('recipe-name'), recipe ? t(recipe.id) : t('chooseOrder'));
       $('recipe-steps').replaceChildren(...(recipe?.parts || []).map(item => { const span = document.createElement('span'); span.textContent = (cup?.parts.includes(item) ? '✓ ' : '') + t(item); span.className = cup?.parts.includes(item) ? 'done' : ''; return span; }));
     }
+    write($('recipe-price'), [s?.route ? t('route_' + s.route) + ' ' + s.progress + '/' + s.goal : '', recipe ? money(recipe.price) : ''].filter(Boolean).join(' · '));
     for (const view of ingredientViews) {
-      const running = view.item === 'espresso' && cup?.extracting;
-      view.button.disabled = !game.active || (!running && (!selected || (view.item === 'cup' ? !!cup : !cup || cup.extracting || cup.parts.includes('lid') || cup.parts.includes(view.item)) || !s.stock[view.item]));
+      const running = view.item === 'espresso' && (machine || cup?.extracting);
+      view.button.disabled = !game.active || (!running && (!selected || (view.item === 'cup' ? !!cup || game.cupsInUse >= 2 : !cup || cup.extracting || cup.parts.includes('lid') || cup.parts.includes(view.item)) || !s.stock[view.item]));
       view.button.classList.toggle('running', !!running); view.button.classList.toggle('taken', !!cup?.parts.includes(view.item));
-      write(view.label, t(running ? 'stopExtraction' : view.item === 'espresso' ? 'startExtraction' : 'action_' + view.item));
+      view.button.classList.toggle('next-item', !view.button.disabled && !running && view.item === nextItem);
+      write(view.label, t(running ? 'stopExtraction' : view.item === 'espresso' ? 'startExtraction' : 'action_' + view.item) + (running && machine ? ' #' + machine.id : ''));
       write(view.stock, running ? t('stopHint') : t('stock', { n: s?.stock[view.item] || 0 }));
     }
     $('serve').disabled = !game.active || !selected || !cup?.parts.includes('lid') || cup.rejected;
     $('discard').disabled = !game.active || !cup; $('restock').disabled = !game.active || Object.values(s?.stock || {}).every(n => n >= 4);
+    $('call-guest').disabled = !game.canCall;
+    write($('call-guest'), t('callGuest', { seconds: E.EXPRESS.patience / 1000 + (game.profile.upgrades.seats ? 25 : 0), bonus: money(E.EXPRESS.tip) }));
     const values = { ...message.values }; if (values.item) values.item = t(values.item); if (values.earned !== undefined) values.earned = money(values.earned); if (values.tip !== undefined) values.tip = money(values.tip);
     write($('message'), t(message.key, values)); $('message').className = message.warning ? 'warning' : '';
     write($('save-status'), t(storageOK ? 'saved' : 'memoryOnly')); write($('overlay-save'), t(storageOK ? 'saved' : 'memoryOnly'));
@@ -117,6 +192,7 @@
   function pause(value = true) { game.pause(value); lastFrame = 0; save(); render(); }
   $('start').addEventListener('click', () => { if (game.state === 'closed') game.nextDay(); else if (game.state === 'ready') game.start(); else game.pause(false); notify('welcome'); lastFrame = 0; save(); render(); });
   $('pause').addEventListener('click', () => pause(!game.paused));
+  $('call-guest').addEventListener('click', () => perform(() => game.callGuest()));
   $('discard').addEventListener('click', () => perform(() => game.discard())); $('serve').addEventListener('click', () => perform(() => game.serve())); $('restock').addEventListener('click', () => perform(() => game.restock()));
   $('help').addEventListener('click', () => { pause(); $('help-dialog').showModal(); });
   for (const id of ['help-close', 'help-done']) $(id).addEventListener('click', () => $('help-dialog').close());
@@ -133,6 +209,8 @@
     if (key === 'p' || key === 'escape') { event.preventDefault(); pause(!game.paused); return; }
     if (!game.active) return;
     if (/^[1-7]$/.test(key)) { event.preventDefault(); ingredientViews[Number(key) - 1].button.click(); }
+    else if (['q', 'w', 'e'].includes(key)) { event.preventDefault(); orderViews[['q', 'w', 'e'].indexOf(key)].button.click(); }
+    else if (key === 's') { event.preventDefault(); $('serve').click(); }
     else if (key === 'x') { event.preventDefault(); $('discard').click(); }
     else if (key === 'enter' && event.target === document.body) { event.preventDefault(); $('serve').click(); }
   });

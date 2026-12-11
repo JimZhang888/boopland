@@ -4,7 +4,7 @@
   "path": "./games/pocket-civilization/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/pocket-civilization/assets/paper-island.svg",
+  "cover": "./games/pocket-civilization/assets/survey-table.webp",
   "locales": {
     "en": { "title": "Pocket Civilization", "description": "Explore, settle and research on a paper island. Complete a Star Atlas or a five-city union in 80 turns." },
     "ja": { "title": "ポケット文明", "description": "紙の島を探索し、都市と技術を育てよう。80ターン以内に星図計画か五都市連盟を完成。" },

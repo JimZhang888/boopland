@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pipeWorkshop.pageTitle">管线工坊 · Boopland</title>
   <link rel="stylesheet" href="style.css?v=20261211">
-  <link rel="stylesheet" href="workshop.css?v=20261211">
+  <link rel="stylesheet" href="workshop.css?v=valve-bench">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -20,13 +20,13 @@
       <section class="blueprint">
         <div class="board-heading"><span class="sheet-caption"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2h10l4 4v14H3zM13 2v5h4M6 11h8M6 15h5"/></svg><span id="level-caption"></span></span><span id="size-caption"></span></div>
         <div id="board-stage" class="board-stage">
-          <img class="stage-vignette" src="assets/workshop-watercolor.png" width="1536" height="1024" alt="" draggable="false">
+          <img class="stage-vignette" src="assets/valve-bench.webp" width="960" height="640" alt="" draggable="false">
           <div id="board" class="board" role="group" data-i18n-label="pipeWorkshop.board"></div>
         </div>
         <div class="legend" aria-hidden="true"><span class="source-key"></span><span data-i18n="pipeWorkshop.source">中心水源</span><span class="terminal-key"></span><span data-i18n="pipeWorkshop.terminal">终端</span><span class="flow-key"></span><span data-i18n="pipeWorkshop.connected">已连通</span></div>
       </section>
       <aside class="tools">
-        <div class="work-note"><img class="workshop-art" src="assets/workshop-watercolor.png" width="1536" height="1024" alt="" draggable="false"><div class="note-copy"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div></div>
+        <div class="work-note"><img class="workshop-art" src="assets/valve-bench.webp" width="960" height="640" alt="" draggable="false"><div class="note-copy"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div></div>
         <div class="meters">
           <div><span data-i18n="pipeWorkshop.network">连通</span><strong id="connected-value">0/9</strong></div>
           <div><span data-i18n="pipeWorkshop.turns">转动</span><strong id="moves-value">0</strong></div>
@@ -49,7 +49,7 @@
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><h2 id="help-title" data-i18n="pipeWorkshop.help">玩法与操作</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
     <div class="dialog-body">
-      <div class="help-sketch" aria-hidden="true"><svg viewBox="0 0 220 82"><path d="M15 40h72V17h48v46h64M15 42h74V19h44v46h66"/><circle cx="15" cy="41" r="10"/><circle cx="199" cy="64" r="7"/><path d="m161 16 6 6 12-14M161 32l22-3"/></svg></div>
+      <div class="help-sketch" aria-hidden="true"><svg viewBox="0 0 220 82"><path d="M21 41h65V18h48v45h60" style="fill:none;stroke:#83a491;stroke-width:7"/><circle cx="21" cy="41" r="13" style="fill:#e8cfaa;stroke:#aa6851;stroke-width:4"/><path d="m21 41 0-11m0 11 11-4m-11 4 7 9m-7-9-7 9m7-9-11-4" style="stroke:#aa6851"/><circle cx="195" cy="63" r="12" style="fill:#fff1d8;stroke:#82755e"/><path d="m195 63 6-6" style="stroke:#596e5f"/></svg></div>
       <p data-i18n="pipeWorkshop.ruleGoal"></p><p data-i18n="pipeWorkshop.ruleWin"></p>
       <ul><li data-i18n="pipeWorkshop.ruleRotate"></li><li data-i18n="pipeWorkshop.ruleLock"></li><li data-i18n="pipeWorkshop.ruleHint"></li><li data-i18n="pipeWorkshop.ruleCheck"></li><li data-i18n="pipeWorkshop.ruleSave"></li><li data-i18n="pipeWorkshop.ruleKeys"></li></ul>
       <p class="quiet" data-i18n="pipeWorkshop.ruleJourney"></p>
@@ -67,13 +67,13 @@
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
     <div class="dialog-heading"><h2 id="win-title" data-i18n="pipeWorkshop.winTitle">管网通水了！</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
-    <div class="dialog-body"><div class="win-illustration" aria-hidden="true"><img src="assets/workshop-watercolor.png" width="1536" height="1024" alt=""><div class="stamp">✓</div></div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
+    <div class="dialog-body"><div class="win-illustration" aria-hidden="true"><img src="assets/valve-bench.webp" width="960" height="640" alt=""><div class="stamp">✓</div></div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
     <div class="dialog-footer"><button id="win-replay" data-i18n="pipeWorkshop.replay">再铺一次</button><button id="next-level" class="primary">下一关</button></div>
   </dialog>
   <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
+  <script src="translations.js?v=valve-bench"></script>
   <script src="engine.js"></script>
-  <script src="art.js?v=20261211"></script>
+  <script src="art.js?v=valve-bench"></script>
   <script src="game.js?v=20261211"></script>
 </body>
 </html>

@@ -10,26 +10,48 @@
     syrup: '<path fill="#dbc195" d="M17 15h14l3 6v15H14V21Zm3 0V8h8v7M21 8V4h14v4"/><path d="M17 25h14v6H17"/>',
     lid: '<path fill="#b5b9a4" d="m10 16 3-6h23l3 6 3 4v4H7v-4Zm0 0h29M18 13h11"/>'
   };
-  function guest(index) {
-    const colors = ['#c6d0b7', '#ddc8b5', '#bdccd0', '#d7c4c2', '#d8d4ac', '#b9c6ad'];
-    return wrap('<path fill="' + colors[index % 6] + '" d="M6 47c0-19 36-19 36 0"/><path fill="#efe0c8" d="M13 14c0-17 25-16 25 1l-2 15c-3 10-19 10-22-1Z"/><path fill="#776957" d="M12 19C6-1 40-3 39 19l-8-9c-4 8-11 7-19 9Z"/><path d="M19 23h1m10 0h1m-9 7q4 3 7 0"/>', '0 0 48 48');
-  }
-  function counter(cup, compact) {
-    const has = key => cup?.parts.includes(key), fill = has('milk') ? '#c8a781' : has('espresso') ? '#826246' : '#c6d8d4';
-    const fluid = cup ? Math.min(113, (has('espresso') ? 27 : 0) + (has('water') || has('milk') ? 65 : 0) + (has('ice') ? 15 : 0) + (has('syrup') ? 6 : 0)) : 0;
-    const machine = '<path fill="#d7ddcb" d="m30 49 136-2 2 147-138-2Z"/><path fill="#f7f4e8" d="m43 62 110 1-1 43-109-1Z"/><circle cx="130" cy="83" r="11" fill="#b7c3a7"/><path d="m130 76 2 8 6 3M52 80h45m-44 9h32M52 115h84m-45 0v17m-17 0h36M43 175h110m-103 7h95"/><path d="m34 53 128-2m-129 8v125" opacity=".25"/>';
-    let drink = '<path d="M215 196h109m-88 7h68" stroke-dasharray="3 5"/><path d="m248 148 14-5 14 5m-14-5v26" opacity=".4"/>';
-    if (cup) {
-      drink = '<defs><clipPath id="cup-clip"><path d="m219 55 105 1-10 141-84-1Z"/></clipPath></defs><path fill="#fffdf3" d="m219 55 105 1-10 141-84-1Z"/>';
-      if (fluid) drink += '<g clip-path="url(#cup-clip)"><path fill="' + fill + '" stroke="none" d="M215 ' + (195-fluid) + 'q54-6 112 0v150H215Z"/>' + (has('syrup') ? '<path stroke="#ad793f" stroke-width="6" opacity=".6" d="m235 73 5 112m55-118-5 118"/>' : '') + '</g>';
-      if (has('ice')) drink += '<g fill="#e6eeec" fill-opacity=".75" stroke="#8da6a0"><path d="m238 76 23-4 5 23-24 5Zm37 18 22-3 3 23-22 2Zm-35 19 22-1 3 21-24 2Z"/></g>';
-      drink += '<path fill="#dce3ca" d="m224 126 96 1-3 39-90-1Z"/><path d="M260 139c19-13 31 13 9 20-18 1-20-13-9-20Zm-1 16 15-12" fill="#98aa80"/>';
-      if (has('lid')) drink += '<path fill="#b6bba6" d="m214 55 4-11 110 1 4 12v7l-118-1Z"/><path d="m218 55 110 1m-50-6h24"/>';
-      if (has('water') && !has('ice') && !has('lid')) drink += '<path d="m246 43c-13-17 12-19 0-34m30 34c-12-17 12-20 0-34" opacity=".45"/>';
-      if (cup.extracting) drink += '<path d="m91 135 2 29m5-29v28" stroke="#805b3a" stroke-width="3"/>';
+  function drawCup(cup, placement, id) {
+    const has = item => cup.parts.includes(item);
+    const body = 'M-32 9Q0 15 32 9L25 85Q0 93-25 85Z';
+    const liquid = (has('espresso') ? 22 : 0) + (has('milk') || has('water') ? 37 : 0);
+    const surface = 86 - liquid;
+    const baseFill = has('milk') ? '#f5ebd4' : '#cbdad5';
+    const coffeeFill = has('milk') ? '#c69e74' : '#88684e';
+    const fill = has('espresso') ? coffeeFill : baseFill;
+    let contents = '';
+    if (liquid) {
+      contents += '<path fill="' + fill + '" stroke="none" d="M-33 ' + surface + 'q33-4 67 0v85h-67Z"/>';
+      contents += '<ellipse cx="0" cy="' + surface + '" rx="32" ry="3" fill="' + (has('espresso') ? '#d6ab78' : '#e4ece4') + '"/>';
     }
-    const plant = '<path d="m377 162-2-54m0 29-18-18m18 5 17-18"/><path fill="#b2c1a0" d="M375 122c-18-2-24-13-21-21 13 0 21 8 21 21Zm0-10c-1-19 6-31 15-31 6 13-2 26-15 31Zm2 28c17-1 24-11 23-19-15-1-23 9-23 19Z"/><path fill="#ded1b7" d="m353 155 48 1-6 41-36-1Z"/><path d="m361 163 31 1m-29 6 27 1" opacity=".35"/>';
-    return wrap('<path fill="#e7d7b9" stroke="#b1a386" d="M13 194h414v18H13Z"/><path d="m21 204 397 2" opacity=".25"/>' + machine + drink + plant, compact ? '195 0 150 225' : '0 0 440 225');
+    if (has('syrup')) contents += '<path d="M-22 27q4 12 3 24t4 27m32-51q-5 10-3 26t-3 19" fill="none" stroke="#a87343" stroke-width="2.4"/>';
+    if (has('ice')) {
+      const y = Math.min(71, surface + 1);
+      contents += '<g transform="translate(0 ' + y + ')" stroke="#92a9a4" fill="#e0ece7" fill-opacity=".87"><rect x="-20" y="-7" width="13" height="12" rx="2" transform="rotate(-12)"/><rect x="4" y="-6" width="13" height="12" rx="2" transform="rotate(10)"/></g>';
+    }
+    const steam = has('espresso') && !has('ice') && !has('lid') ? '<path d="M-7-3q-5-5 0-10t0-9m10 18q5-5 1-9" fill="none" stroke="#fff9e9" stroke-width="2.5"/>' : '';
+    const lid = has('lid') ? '<path d="M-35 9l3-7q32-6 64 0l3 7v4q-34 6-70 0Z" fill="#b2b49c"/><path d="M-32 7q30 4 64 0m-17-4 7 0" fill="none"/>' : '';
+    return `<g transform="${placement}" stroke="#76674f" stroke-width="1.1">
+      <ellipse cx="2" cy="88" rx="31" ry="4" fill="#af9267" opacity=".27" stroke="none"/>
+      <defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>
+      <path fill="#fbf5e6" d="${body}"/><g clip-path="url(#${id})">${contents}</g>
+      <ellipse cx="0" cy="8" rx="32" ry="4" fill="#eee4cf"/>
+      <path d="M-30 41q30 5 60 0l-2 20q-27 5-56 0Z" fill="#e0bd8f"/>
+      <path d="M-26 44l1 14m45-13 2 12" stroke="#b3926a" stroke-dasharray="2 2"/>
+      <path d="M-4 49q8-5 10 1t-6 8q-8 0-4-9Zm0 6 7-6" fill="#a6b195"/>
+      ${steam}${lid}</g>`;
   }
-  window.CoffeeArt = { icon: key => wrap(icons[key]), guest, counter };
+
+  function counter(cup, compact, parkedCups, brewing, book) {
+    const scene = '<image href="workbench.webp" width="440" height="220"/>';
+    const drink = cup ? drawCup(cup, 'translate(260 106)', 'cup-active') :
+      '<g stroke="#a78d6c" opacity=".75" fill="none"><ellipse cx="260" cy="196" rx="32" ry="5" stroke-dasharray="3 3"/><path d="M256 194h8m-4-3v6"/></g>';
+    const tray = parkedCups.map((parked, i) => drawCup(parked,
+      'translate(' + (parkedCups.length === 1 ? 194 : 167 + i * 42) + ' 136) scale(.62)', 'cup-parked-' + i)).join('');
+    const stream = brewing ? '<g><path class="coffee-stream" d="M69 140v11" stroke="#895f40" stroke-width="1.8"/><path fill="#faf1d9" stroke="#89785b" d="M63 152h14l-2 8H65Zm14 1q6-2 3 3l-4 1"/></g>' : '';
+    const tokens = { pairs:'<path d="M0 0v-7m0 6-4-2" stroke="#7c9376"/><g fill="#faf0d6"><circle cy="-9" r="3"/><circle cx="-3" cy="-6" r="3"/><circle cx="3" cy="-6" r="3"/></g><circle cy="-7" r="2" fill="#d8af68"/>', rush:'<path fill="#b5cbd0" d="m-8-5 8 2 7-5-1 6 5-1-5 4-5 1-7-3Z"/>', gold:'<path d="m0-10 2 5 6 1-4 4 1 5-5-3-5 3 1-5-4-4 6-1Z" fill="#e2c98f"/>' };
+    const keepsakes = Object.keys(tokens).map((route, row) => Array.from({length: book[route]}, (_, i) =>
+      '<g transform="translate(' + (165 + i * 13 + row * 51) + ' 74)" stroke="#8c8d77" stroke-width=".9">' + tokens[route] + '</g>').join('')).join('');
+    return wrap(scene + keepsakes + stream + tray + drink, compact ? '144 58 177 158' : '0 0 440 220');
+  }
+  window.CoffeeArt = { icon: key => wrap(icons[key]), counter };
 })();

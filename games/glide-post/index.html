@@ -3,36 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f7f1e4">
   <title>Glide Post</title>
-  <link rel="icon" href="./cover.svg" type="image/svg+xml">
+  <link rel="icon" href="./postmark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="arrow-ink" viewBox="0 0 24 24"><path d="M4 12q8 .4 15-.3m-6.2-6.2 6.8 6.3-6.6 6.5"/></symbol>
+  <symbol id="journey-ink" viewBox="0 0 24 24"><path d="m2 6 6-2.5 8 2.8 6-2v14.5l-6 2-8-2.8L2 20.6Zm6-2.5v14.3m8-11.5v14.3"/></symbol>
+  <symbol id="help-ink" viewBox="0 0 24 24"><path d="M11.8 2.8C6 2.7 2.5 7 2.8 12.3s4.2 9 9.6 8.8c5.6-.1 9-4.3 8.8-9.5S17.8 2.9 11.8 2.8Z"/><path d="M9 9a3.1 3.1 0 0 1 6 .6c0 2.4-3 2.6-3 4.7m0 2.6h.1"/></symbol>
+</svg>
 <main class="shell">
   <header class="topbar">
-    <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a>
-    <div class="brand-stamp" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 18L7 5Q10 1 14 6L18 16M28 16L33 4Q38 1 38 7L35 21" fill="#fff8e8" stroke="#817966" stroke-width="1.3"/><path d="M8 24Q7 13 23 14Q39 13 40 26Q41 38 23 38Q6 38 8 24" fill="#fff8e8" stroke="#817966" stroke-width="1.3"/><circle cx="17" cy="25" r="1.5" fill="#665f53"/><circle cx="30" cy="25" r="1.5" fill="#665f53"/><path d="M21 29L24 31L27 29" fill="none" stroke="#b28173"/><path d="M15 35H36V46H15ZM15 35L25 41L36 35" fill="#d9ad9e" stroke="#927466" stroke-width="1.2"/></svg></div>
+    <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg class="icon back-arrow" aria-hidden="true"><use href="#arrow-ink"/></svg></a>
+    <img class="brand-stamp" src="./postmark.svg" alt="">
     <div class="brand"><h1 data-i18n="glide.title">Glide Post</h1><span data-i18n="glide.subtitle">A little help goes a long way.</span></div>
-    <nav><button id="journey" data-i18n="glide.journey">Journey</button><button id="help" data-i18n="glide.help">How to play</button></nav>
+    <nav>
+      <button id="journey"><svg class="icon" aria-hidden="true"><use href="#journey-ink"/></svg><span data-i18n="glide.journey">Journey</span></button>
+      <button id="help"><svg class="icon" aria-hidden="true"><use href="#help-ink"/></svg><span data-i18n="glide.help">How to play</span></button>
+    </nav>
   </header>
   <section class="workspace">
-    <div class="board-wrap"><div class="board" id="board" role="group" data-i18n-label="glide.board"><svg id="map" aria-hidden="true"></svg><svg id="route" aria-hidden="true"></svg><div id="landings"></div><div id="couriers"></div></div></div>
+    <div class="board-wrap"><div class="board" id="board" role="group" data-i18n-label="glide.board">
+      <svg id="map" aria-hidden="true"></svg><svg id="route" aria-hidden="true"></svg><div id="landings"></div><div id="couriers"></div>
+    </div></div>
     <aside class="desk">
-      <div class="chapter-line"><span id="chapter"></span><span class="postmark" aria-hidden="true">✉</span></div>
-      <div class="route-title"><h2 id="level-title"></h2><span id="collection"></span></div>
-      <div class="stats"><div><span data-i18n="glide.moves">Moves</span><strong id="moves">0</strong></div><div><span data-i18n="glide.par">Perfect route</span><strong id="par">2</strong></div><div><span data-i18n="glide.delivered">At home</span><strong id="delivered">0/1</strong></div></div>
+      <div class="route-heading">
+        <span id="chapter"></span><h2 id="level-title"></h2><span id="collection"></span>
+        <div class="postage" aria-hidden="true"><img src="./cover.svg" alt=""></div>
+      </div>
+      <div class="stats">
+        <div><span data-i18n="glide.moves">Moves</span><strong id="moves">0</strong></div>
+        <div><span data-i18n="glide.par">Perfect route</span><strong id="par">2</strong></div>
+        <div><span data-i18n="glide.delivered">At home</span><strong id="delivered">0/1</strong></div>
+      </div>
       <p class="tip" id="tip"></p>
       <div id="selectors" class="selectors" role="group" data-i18n-label="glide.select"></div>
-      <div class="control-row"><div class="dpad" role="group" data-i18n-label="glide.directions"><button data-dir="0" data-i18n-label="glide.up">↑</button><button data-dir="3" data-i18n-label="glide.left">←</button><span aria-hidden="true">✉</span><button data-dir="1" data-i18n-label="glide.right">→</button><button data-dir="2" data-i18n-label="glide.down">↓</button></div><div class="tools"><button id="undo" data-i18n="glide.undo">Undo</button><button id="hint" data-i18n="glide.hint">Hint</button><button id="restart" data-i18n="glide.restart">Restart</button></div></div>
+      <div class="control-row">
+        <div class="dpad" role="group" data-i18n-label="glide.directions">
+          <button data-dir="0" data-i18n-label="glide.up"><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></button>
+          <button data-dir="3" data-i18n-label="glide.left"><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></button>
+          <img src="./postmark.svg" alt="">
+          <button data-dir="1" data-i18n-label="glide.right"><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></button>
+          <button data-dir="2" data-i18n-label="glide.down"><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></button>
+        </div>
+        <div class="tools"><button id="undo" data-i18n="glide.undo">Undo</button><button id="hint" data-i18n="glide.hint">Hint</button><button id="restart" data-i18n="glide.restart">Restart</button></div>
+      </div>
       <p id="status" class="status" role="status" aria-live="polite"></p>
       <span id="storage-note" class="storage-note" role="status"></span>
     </aside>
   </section>
   <footer><span data-i18n="glide.footer">No rush. Every letter finds its way.</span><span id="mode-label"></span></footer>
 </main>
-<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><a href="../../games.html" data-i18n-label="common.back">←</a><h2 id="dialog-title"></h2><button id="close" data-i18n-label="glide.close">×</button></div><div id="dialog-body"></div></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><a href="../../games.html" data-i18n-label="common.back"><svg class="icon back-arrow" aria-hidden="true"><use href="#arrow-ink"/></svg></a><h2 id="dialog-title"></h2><button id="close" data-i18n-label="glide.close">×</button></div>
+  <div id="dialog-body"></div>
+</dialog>
 <script src="../../i18n.js"></script><script src="./engine.js"></script><script src="./levels.js"></script><script src="./locales.js"></script><script src="./art.js"></script><script src="./game.js"></script>
 </body>
 </html>

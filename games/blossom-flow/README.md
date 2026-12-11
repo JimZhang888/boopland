@@ -6,7 +6,7 @@
 
 直接打开 `index.html`，或把仓库交给任意普通静态服务器。无构建、包安装、请求数据、CDN 或联网素材依赖。公共脚本使用 `../../i18n.js`、`../../analytics.js`。本地文件和回环 HTTP 不发送分析请求；返回大厅保留语言参数。
 
-运行时文件为 `index.html`、`style.css`、`engine.js`、`levels.js`、`locales.js`、`art.js`、`game.js`、`paper.svg`、`cover.svg`。`tests/`、`tools/`、`qa/` 仅用于开发与验收。
+运行时文件为 `index.html`、`style.css`、`engine.js`、`levels.js`、`locales.js`、`art.js`、`game.js`、`paper.svg`、`cover.svg` 和花溪插画 `water-garden.webp`。`tests/`、`tools/`、`qa/` 仅用于开发与验收。
 
 ## 操作与流程
 

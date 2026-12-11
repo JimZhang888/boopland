@@ -3,11 +3,23 @@
   const ink='#556052',green='#a7ba97',blue='#a8bdc2',ochre='#d9bd8c',rose='#c9a190',paper='#f9f5e7';
   const p=(d,f='none',extra='')=>`<path d="${d}" fill="${f}" ${extra}/>`;
   const circle=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-  const tree=p('M48 12 29 37h10L22 58h22v22h9V58h23L59 37h10Z',green)+p('M48 24v34m0-13-9-6m9-4 9-7');
+  const tree=p('M45 79V51h8l1 28Z','#bb9e76')+p('M24 60q-8-6 3-18 2-9 10-10 1-8 11-18 9 8 12 18 10 3 12 13 11 12 3 16-15 6-25 0-12 5-26-1Z',green)+p('M49 26v36m0-13-11-9m11 2 8-8m0 19 9-5m-34 5 6 2','none','opacity=".7"');
   const rock=p('m20 69 9-27 24-11 25 18 4 24-29 9Z','#bdc2b5')+p('m29 42 23 9 1 31m-1-31 26-2M32 62l9 2m19 3 12-4');
   function person(type){
     const guard=type==='guard',ranger=type==='ranger';
-    return p('m34 79 3-22 24-1 6 23-10 3-7-18-4 18Z',blue)+p('m29 57 6-22 24-1 12 23-18 6Z',guard?blue:ranger?green:rose)+circle(48,24,11,'#e6ceb0')+p('m36 25-3-5 5-12 20 1 6 15-7-7-18 1Z',guard?'#a9b4af':green)+p('M43 25h1m10 0h1m-11 7 7 1')+p('m38 36 12 5 9-5-5 12-14-5Z',ochre)+(guard?p('M76 84V16m-6 4 6-15 6 15Z','#c5c8ba')+p('m26 45 13 4-1 19-11 7-11-10 1-19Z',green)+p('M27 50v18m-7-11 15 2'):ranger?p('M75 21q24 28-2 53l-1-53M67 47h23m-5-3 6 3-6 3'):p('M23 41 18 68m-3-3 8 2m-4 1-2 13'));
+    const hair=p('M36 27q-5-7 1-14 6-9 16-7 10 2 12 14l-7-2-5-5q-5 6-13 7l-1 8Z',guard?'#a9b4af':ranger?'#706352':'#917354')+
+      p('M40 15q5-7 13-6m3 3 4 4','none','opacity=".65"');
+    const features=p('M45 25v1m10-2v1','none','stroke-width="2.3"')+
+      p('m50 27-1 3 2 0m-6 3q5 2 8-1')+p('m42 30 2 0m11-1 2-1','none','stroke="#b88571"');
+    const clothing=p('m34 79 3-22 24-1 6 23-10 3-7-18-4 18Z',blue)+
+      p('m29 57 6-22 24-1 12 23-18 6Z',guard?blue:ranger?green:rose)+
+      p('m37 46-3 10m25-12 5 11m-25 3 16 2','none','opacity=".65"');
+    const gear=guard?p('M76 84V16m-6 4 6-15 6 15Z','#c5c8ba')+
+      p('m26 45 13 4-1 19-11 7-11-10 1-19Z',green)+p('M27 50v18m-7-11 15 2'):
+      ranger?p('M75 21q24 28-2 53l-1-53M67 47h23m-5-3 6 3-6 3'):
+      p('M23 41 18 68m-3-3 8 2m-4 1-2 13');
+    return clothing+circle(50,25,12,'#edd2ad')+hair+features+
+      p('m38 36 12 5 9-5-5 12-14-5Z',ochre)+p('m43 41 8 3','none','opacity=".6"')+gear;
   }
   function house(kind){
     const mill=kind==='mill',tower=kind==='tower',beacon=kind==='beacon';

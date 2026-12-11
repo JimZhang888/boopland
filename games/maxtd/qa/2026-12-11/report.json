@@ -445,7 +445,7 @@
   "runs": [
     {
       "strategy": "maze-support",
-      "elapsedSeconds": 27.55,
+      "elapsedSeconds": 28.216,
       "setup": {
         "version": 1,
         "money": 199,
@@ -864,12 +864,12 @@
       },
       "cleared": 9,
       "reached": 10,
-      "kills": 172,
-      "simulationSeconds": 264.2550000003268
+      "kills": 170,
+      "simulationSeconds": 268.8596666667505
     },
     {
       "strategy": "gunline",
-      "elapsedSeconds": 23.899,
+      "elapsedSeconds": 24.14,
       "setup": {
         "version": 1,
         "money": 50,
@@ -1109,7 +1109,7 @@
       "cleared": 10,
       "reached": 11,
       "kills": 213,
-      "simulationSeconds": 226.4496666668574
+      "simulationSeconds": 226.9870000003106
     }
   ],
   "limitations": [

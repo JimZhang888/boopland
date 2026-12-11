@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f3efe3">
   <meta name="description" content="拼接森林、河流与村庄，慢慢长出一幅小风景。" data-i18n-content="description">
   <title data-i18n="pageTitle">六角小田园 · Boopland</title>
   <link rel="stylesheet" href="./style.css">
@@ -14,25 +14,24 @@
   <div class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
-      <h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 14 8v15l-14 8-14-8V11Z"/><path d="m10 23 5-10 5 10Zm14-5v9m-5-8 5-9 5 9"/></svg><span data-i18n="name">六角小田园</span></h1>
+      <h1><svg viewBox="0 0 42 42" aria-hidden="true"><path d="m2.5 21 9-15 18-.3L39 21l-9 15-18 .2Z" fill="#e4e7cf" stroke="#879076"/><path d="m8 26 9-3 6 3 11-5M11 29l9-3 9 3" fill="none" stroke="#9ea77c"/><path d="m17 28 2-14h4l2 13-4 2Z" fill="#f6e8cd" stroke="#85795e"/><path d="m15 12 1-2 5 6 7-6 1 2-7 5 6 7-2 1-5-7-6 6-1-2 6-5Z" fill="#cca37c" stroke="#8e785f"/><circle cx="21" cy="17" r="1.5" fill="#80684d"/></svg><span data-i18n="name">六角小田园</span></h1>
       <div class="tools"><button id="sound" class="icon-button" aria-pressed="false"></button><button id="help" class="icon-button" data-i18n-label="help" data-i18n-title="help">?</button><button id="restart" class="icon-button" data-i18n-label="restart" data-i18n-title="restart">↻</button></div>
     </header>
     <main class="workspace">
       <section class="landscape" data-i18n-label="landscape">
-        <div class="map-heading"><div><span class="eyebrow" data-i18n="eyebrow">一块地，一点点小美好</span><p data-i18n="tagline">把日子，拼成喜欢的模样。</p></div><div class="map-stamps"><span id="chapter-badge"></span><span id="mode-badge" class="mode-badge"></span></div></div>
+        <div class="map-heading"><div class="map-title"><span data-i18n="landscape">田园地图</span></div><div class="map-stamps"><span id="chapter-badge"></span><span id="mode-badge" class="mode-badge"></span></div></div>
         <div class="stage" id="stage">
-          <svg class="field-sketch" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M-40 440Q110 380 210 437T430 452M-40 453Q104 393 209 452T431 466M780 131Q891 65 1050 139M792 145Q900 81 1050 152"/><path d="m76 380 8-5 8 5m15-14 7-5 7 5m684-130 8-5 8 5m19 10 6-4 6 4"/><path d="M65 520q11-33 3-59m0 28q-24-1-22-18 18 2 22 18m1 9q24-6 24-22-21 4-24 22m852-234q-12-33-4-59m0 28q24-1 22-18-18 2-22 18m-1 9q-24-6-24-22 21 4 24 22"/></g></svg>
+
           <svg id="board" tabindex="0" role="group" data-i18n-label="boardLabel"><defs id="board-defs"></defs><g id="world"><g id="slots"></g><g id="tiles"></g><g id="ghost" pointer-events="none"></g></g></svg>
-          <div id="onboarding" class="onboarding"><span><b>01</b><i data-i18n="stepSelect">选一处空地</i></span><span><b>02</b><i data-i18n="stepRotate">转一转方向</i></span><span><b>03</b><i data-i18n="stepPlace">种下一片风景</i></span></div>
           <div id="preview-card" class="preview-card" hidden aria-hidden="true"></div>
           <button id="postcard" class="postcard-button icon-button" data-i18n-label="postcard" data-i18n-title="postcard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3ZM3 16l5-6 5 6 3-3 5 5"/><circle cx="16" cy="9" r="2"/></svg></button>
           <div class="zoom-tools"><button id="zoom-out" class="icon-button" data-i18n-label="zoomOut">−</button><button id="fit" class="icon-button" data-i18n-label="fit" data-i18n-title="fit">⌖</button><button id="zoom-in" class="icon-button" data-i18n-label="zoomIn">+</button></div>
           <div id="floating-score" class="floating-score" aria-hidden="true"></div>
         </div>
-        <div class="map-footer"><span class="map-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p><span class="map-number" id="map-number"></span></div>
+        <div class="map-footer"><span class="map-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite"></p><div id="onboarding" class="onboarding"><span><b>01</b><i data-i18n="stepSelect">选一处空地</i></span><span><b>02</b><i data-i18n="stepRotate">转一转方向</i></span><span><b>03</b><i data-i18n="stepPlace">种下一片风景</i></span></div><span class="map-number" id="map-number"></span></div>
       </section>
       <aside class="journal">
-        <div class="journal-heading"><span class="eyebrow" data-i18n="journal">田园手记</span><span aria-hidden="true">✳</span></div>
+        <div class="journal-heading"><span class="eyebrow" data-i18n="journal">田园手记</span><svg class="journal-sprig" viewBox="0 0 36 32" aria-hidden="true"><path d="M6 28Q21 18 27 3" fill="none" stroke="#7d8465"/><g stroke="#85906e" fill="#b5bf96" stroke-width=".8"><path d="M12 24Q4 22 3 15q9 0 9 9Zm5-5q-9-3-8-10 8 2 8 10Zm4-6q-5-4-3-10 6 3 3 10Zm-7 9q5-8 14-7-3 8-14 7Zm9-12q4-8 10-8-1 7-10 8Z"/></g></svg></div>
         <div class="stats"><div><span class="stat-long" data-i18n="score">风景分</span><span class="stat-short" data-i18n="scoreShort">分数</span><strong id="score">0</strong></div><div><span class="stat-long" data-i18n="remaining">剩余地块</span><span class="stat-short" data-i18n="remainingShort">余块</span><strong id="remaining">36<small>▱</small></strong></div></div>
         <div class="quests-heading"><h2 data-i18n="quests">三个小心愿</h2><span id="completed"></span></div>
         <div id="quests" class="quests"></div>
@@ -43,13 +42,13 @@
     <section class="tile-tray" data-i18n-label="tray">
       <div class="current-tile"><div id="tile-preview" class="tile-preview"></div><div class="tile-name"><span class="eyebrow" data-i18n="current">手中的地块</span><strong id="tile-name"></strong><strong id="tile-short-name"></strong><span id="rotation-label"></span></div></div>
       <div class="next-tiles"><span class="eyebrow" data-i18n="next">接下来</span><div id="next-previews"></div></div>
-      <div class="placement-controls"><div class="rotate-controls"><button id="hint" data-i18n-label="hint" data-i18n-title="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 3h4M12 1V0M3 3 1 1m20 2 2-2M1 10h1m20 0h1"/></svg></button><button id="rotate-left" data-i18n-label="rotateLeft" data-i18n-title="rotateLeft">↶</button><span data-i18n="rotate">旋转</span><button id="rotate-right" data-i18n-label="rotateRight" data-i18n-title="rotateRight">↷</button></div><button id="place" class="primary" disabled><span data-i18n="place">放在这里</span><span aria-hidden="true">↗</span></button></div>
+      <div class="placement-controls"><div class="rotate-controls"><button id="hint" data-i18n-label="hint" data-i18n-title="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 3h4M12 1V0M3 3 1 1m20 2 2-2M1 10h1m20 0h1"/></svg></button><button id="rotate-left" data-i18n-label="rotateLeft" data-i18n-title="rotateLeft">↶</button><span data-i18n="rotate">旋转</span><button id="rotate-right" data-i18n-label="rotateRight" data-i18n-title="rotateRight">↷</button></div><button id="place" class="primary" disabled><span data-i18n="place">放在这里</span><svg class="plant-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21q2-6-1-12m2 7q2-3 5-6M4 20q7-1 14 1"/><path d="M11 12Q3 12 3 4q8 0 8 8Zm3 1q0-7 8-8-1 8-8 8Z"/></svg></button></div>
       <div class="secondary-controls"><button id="undo" data-i18n-label="undo" data-i18n-title="undo"><span aria-hidden="true">↶</span><span data-i18n="undo">撤回一步</span></button><button id="swap"><span aria-hidden="true">⇄</span><span id="swap-label"></span></button></div>
     </section>
     <footer class="bottom-line"><span id="save-status"></span><span data-i18n="controls">拖动看风景 · 滚轮缩放 · Q / E 旋转</span><span aria-hidden="true">BOOPLAND · HEX MEADOW</span></footer>
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></div><div id="dialog-content"></div><div class="dialog-footer"><a href="../../games.html" data-i18n="common.back">返回大厅</a><span data-i18n="noRushShort">小世界，慢慢来。</span></div></dialog>
   <noscript>请开启 JavaScript 以游玩。 / Please enable JavaScript to play.</noscript>
-  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./art.js"></script><script src="./game.js"></script>
+  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./assets/landmarks.js"></script><script src="./art.js"></script><script src="./game.js"></script>
 </body>
 </html>

@@ -34,5 +34,5 @@
       "description": "Explore quinze andares, antecipe ataques e use equipamentos, poções e fogueiras para derrotar o Rei Origami."
     }
   },
-  "cover": "./games/dungeon-expedition/cover.svg"
+  "cover": "./games/dungeon-expedition/assets/lantern-arch.webp"
 }

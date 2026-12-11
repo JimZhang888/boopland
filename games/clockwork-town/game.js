@@ -8,7 +8,7 @@
   const roomStarts = {yard:395,workshop:551,tower:430,greenhouse:340,bridge:265,station:570};
   J.levels.forEach(l=>roomStarts[l.id]=330);
   const continuationGoals={garden:'goalGarden',water:'waterPrompt',key:'keyHelp',balance:'goalBridge',lower:'bridgeBalanced',spring:'springHelp',signal:'signalPrompt',depart:'routeSet',done:'journeyDone'};
-  // Include the full layered paper rim, keeping hotspot coordinates in scene units.
+  // Keep illustration plates and interactive targets in the same scene coordinates.
   const sceneBounds = Object.fromEntries(rooms.map(room=>[room,[40,78,920,505]]));
   const dialog = $('dialog'), content = $('dialog-content');
   let state = E.fresh(), statusKey = 'arrive_yard', modal = '', returnFocus = null;

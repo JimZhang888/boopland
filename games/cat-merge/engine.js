@@ -7,7 +7,7 @@
   'use strict';
 
   const WIDTH = 440, HEIGHT = 580, LEFT = 22, RIGHT = 418, FLOOR = 548;
-  const DANGER = 112, SPAWN_Y = 57, STEP = 1 / 120, GRAVITY = 1050;
+  const DANGER = 112, SPAWN_Y = 57, STEP = 1 / 120, GRAVITY = 1700;
   const RADII = Object.freeze([18, 24, 31, 39, 48, 59, 71, 85, 101, 119]);
   const DROP_DELAY = .46, DANGER_TIME = 2;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -26,7 +26,9 @@
   function makeCat(game, level, x, y, extra = {}) {
     const radius = RADII[level];
     if (!radius) throw new RangeError('Unknown cat level');
-    return { id: game.nextId++, level, r: radius, x: clamp(x, LEFT + radius, RIGHT - radius),
+    return { id: game.nextId++, level, r: radius, rx: radius, ry: radius,
+      mass: (radius / RADII[0]) ** 2, load: 0, loadImpulse: 0,
+      x: clamp(x, LEFT + radius, RIGHT - radius),
       y, vx: 0, vy: 0, angle: 0, age: 0, mergeWait: .12, ...extra };
   }
 
@@ -45,7 +47,8 @@
     if (game.mode !== 'playing' || game.cooldown > 0) return null;
     const target = aimX(game, x), radius = RADII[game.current];
     // Do not insert a cat inside an existing one at the mouth of the box.
-    if (game.cats.some(cat => Math.hypot(cat.x - target, cat.y - SPAWN_Y) < cat.r + radius - 2)) {
+    if (game.cats.some(cat => Math.hypot((cat.x - target) / (cat.rx + radius - 2),
+      (cat.y - SPAWN_Y) / (cat.ry + radius - 2)) < 1)) {
       game.events.push({ type: 'blocked' });
       return null;
     }
@@ -61,33 +64,42 @@
   }
 
   function constrain(cat) {
-    if (cat.x < LEFT + cat.r) { cat.x = LEFT + cat.r; if (cat.vx < 0) cat.vx *= -.23; }
-    if (cat.x > RIGHT - cat.r) { cat.x = RIGHT - cat.r; if (cat.vx > 0) cat.vx *= -.23; }
-    if (cat.y > FLOOR - cat.r) {
-      cat.y = FLOOR - cat.r;
-      if (cat.vy > 0) cat.vy = cat.vy > 65 ? -cat.vy * .18 : 0;
+    if (cat.x < LEFT + cat.rx) { cat.x = LEFT + cat.rx; if (cat.vx < 0) cat.vx *= -.18; }
+    if (cat.x > RIGHT - cat.rx) { cat.x = RIGHT - cat.rx; if (cat.vx > 0) cat.vx *= -.18; }
+    if (cat.y > FLOOR - cat.ry) {
+      cat.y = FLOOR - cat.ry;
+      if (cat.vy > 85) cat.loadImpulse += cat.mass * cat.vy;
+      if (cat.vy > 0) cat.vy = cat.vy > 85 ? -cat.vy * .10 : 0;
       cat.vx *= .965;
     }
   }
 
   function collide(a, b) {
-    let dx = b.x - a.x, dy = b.y - a.y;
-    const distance = Math.hypot(dx, dy), overlap = a.r + b.r - distance;
-    if (overlap <= 0) return;
-    // A deterministic normal also handles exactly coincident centers.
-    if (distance < .0001) { dx = 0; dy = -1; }
-    else { dx /= distance; dy /= distance; }
-    const invA = 1 / (a.r * a.r), invB = 1 / (b.r * b.r), mass = invA + invB;
-    const correction = Math.max(0, overlap - .03) * .85 / mass;
-    a.x -= dx * correction * invA; a.y -= dy * correction * invA;
-    b.x += dx * correction * invB; b.y += dy * correction * invB;
+    const width = a.rx + b.rx, height = a.ry + b.ry;
+    const u = (b.x - a.x) / width, v = (b.y - a.y) / height;
+    const distance = Math.hypot(u, v);
+    if (distance >= 1) return;
+    const gradient = Math.hypot(u / width, v / height);
+    const dx = gradient ? u / width / gradient : 0;
+    const dy = gradient ? v / height / gradient : -1;
+    const overlap = gradient ? (1 - distance) * distance / gradient : height;
+    const invA = 1 / a.mass, invB = 1 / b.mass;
+    // The floor carries the downward impulse while leaving sideways motion free.
+    const ay = dy < 0 && a.y + a.ry >= FLOOR - .05 && a.vy >= 0 ? 0 : invA;
+    const by = dy > 0 && b.y + b.ry >= FLOOR - .05 && b.vy >= 0 ? 0 : invB;
+    const mobility = dx * dx * (invA + invB) + dy * dy * (ay + by);
+    const correction = Math.max(0, overlap - .025) * .9 / mobility;
+    a.x -= dx * correction * invA; a.y -= dy * correction * ay;
+    b.x += dx * correction * invB; b.y += dy * correction * by;
     const velocity = (b.vx - a.vx) * dx + (b.vy - a.vy) * dy;
     if (velocity >= 0) return;
-    const impulse = -(1 + (velocity < -90 ? .13 : 0)) * velocity / mass;
-    a.vx -= impulse * dx * invA; a.vy -= impulse * dy * invA;
-    b.vx += impulse * dx * invB; b.vy += impulse * dy * invB;
+    const impulse = -(1 + (velocity < -110 ? .06 : 0)) * velocity / mobility;
+    a.vx -= impulse * dx * invA; a.vy -= impulse * dy * ay;
+    b.vx += impulse * dx * invB; b.vy += impulse * dy * by;
+    const lower = dy < 0 ? a : b;
+    lower.loadImpulse += Math.abs(dy) * impulse;
     const tangent = (b.vx - a.vx) * -dy + (b.vy - a.vy) * dx;
-    const friction = clamp(-tangent / mass, -impulse * .16, impulse * .16);
+    const friction = clamp(-tangent / (invA + invB), -impulse * .16, impulse * .16);
     a.vx -= friction * -dy * invA; a.vy -= friction * dx * invA;
     b.vx += friction * -dy * invB; b.vy += friction * dx * invB;
   }
@@ -117,7 +129,17 @@
     for (const cat of game.cats) {
       cat.age += STEP;
       cat.mergeWait = Math.max(0, cat.mergeWait - STEP);
-      cat.vy = Math.min(950, cat.vy + GRAVITY * STEP);
+      // Average contact impulses before converting to strain so a brief loss of
+      // contact as the lower cat changes height does not make a stack vibrate.
+      const load = cat.loadImpulse / (cat.mass * GRAVITY * STEP);
+      cat.load += (Math.min(load, 100) - cat.load) * .075;
+      const compression = .18 * cat.load / (1.5 + cat.load);
+      const onFloor = cat.y + cat.ry >= FLOOR - .05 && cat.vy >= 0;
+      cat.ry = cat.r * (1 - compression);
+      cat.rx = cat.r * (1 + .45 * compression);
+      if (onFloor) cat.y = FLOOR - cat.ry;
+      cat.loadImpulse = 0;
+      cat.vy = Math.min(1320, cat.vy + GRAVITY * STEP);
       cat.vx *= .999;
       cat.x += cat.vx * STEP; cat.y += cat.vy * STEP;
       cat.angle = clamp(cat.angle + cat.vx * STEP / cat.r * .18, -.45, .45);
@@ -131,7 +153,7 @@
       for (let j = i + 1; j < game.cats.length; j++) {
         const b = game.cats[j];
         if (removed.has(b.id) || b.mergeWait > 0 || a.level !== b.level) continue;
-        if (Math.hypot(a.x - b.x, a.y - b.y) <= a.r + b.r + .4) {
+        if (Math.hypot((a.x - b.x) / (a.rx + b.rx + .4), (a.y - b.y) / (a.ry + b.ry + .4)) <= 1) {
           removed.add(a.id); removed.add(b.id); pairs.push([a, b]); break;
         }
       }
@@ -146,14 +168,14 @@
         const a = game.cats[i];
         for (let j = i + 1; j < game.cats.length; j++) {
           const b = game.cats[j];
-          if (Math.abs(a.x - b.x) < a.r + b.r && Math.abs(a.y - b.y) < a.r + b.r) collide(a, b);
+          if (Math.abs(a.x - b.x) < a.rx + b.rx && Math.abs(a.y - b.y) < a.ry + b.ry) collide(a, b);
         }
       }
       for (const cat of game.cats) constrain(cat);
     }
 
     // New drops may pass the line. Only cats that remain above it cause a loss.
-    const crowded = game.cats.some(cat => cat.age > 1.25 && cat.y - cat.r < DANGER);
+    const crowded = game.cats.some(cat => cat.age > 1.25 && cat.y - cat.ry < DANGER);
     game.danger = crowded ? Math.min(DANGER_TIME, game.danger + STEP) : 0;
     if (game.danger >= DANGER_TIME) {
       game.mode = 'over';

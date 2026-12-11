@@ -4,7 +4,7 @@
   "path": "./games/paper-spire/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/paper-spire/cover.svg",
+  "cover": "./games/paper-spire/assets/cover.webp",
   "locales": {
     "en": {"title":"Paper Spire","description":"Build a deck across three cloudborne book towers. Read enemy intentions, choose branching paths, and spend your energy wisely."},
     "ja": {"title":"紙塔のカード旅","description":"雲の上の三つの書塔へ。分かれ道でデッキを育て、敵の予告を読み、エネルギーを使いこなそう。"},

@@ -3,7 +3,7 @@
   "description": "牵起同形花朵，让小溪铺满每一格。在六册植物图鉴中解开72张花园图纸。",
   "category": "解谜",
   "path": "./games/blossom-flow/index.html",
-  "cover": "./games/blossom-flow/cover.svg",
+  "cover": "./games/blossom-flow/water-garden.webp",
   "color": "#e3e9d9",
   "locales": {
     "en": {"title":"Blossom Flow","description":"Join matching flowers and fill every square with streams. Explore 72 garden plans in six botanical notebooks."},

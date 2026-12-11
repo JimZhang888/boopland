@@ -1,64 +1,61 @@
-/* Embossed, layered paper-cut edition. Geometry and hit areas stay in the base CSS. */
-:root{
-  --paper:#eee4cd;--card:#faf0da;--ink:#3f513b;--muted:#697257;--line:#c6c5a8;
-  --green:#596f45;--sage:#c6d0ad;--ochre:#b78d58;
-  --fiber:url('./assets/embossed-paper.png');
-  --cut-shadow:0 1px 0 #fff6df inset,0 3px 0 #c8b99b,0 6px 9px #5c50351a;
-  --pressed:inset 0 2px 4px #665b3b1c,inset 0 -1px 0 #fff8e3;
+/* A clockmaker’s field journal, drawn in graphite on warm book paper. */
+:root {
+  --paper: #f5f2e9;
+  --card: #fffdf6;
+  --ink: #424b40;
+  --muted: #687362;
+  --line: #d3d5c6;
+  --green: #546e58;
+  --sage: #dce6d8;
+  --ochre: #a47944;
+  --paper-shadow: 1px 2px 3px #51473716;
 }
-html,body{background-color:var(--paper);background-image:linear-gradient(#eee3cb8c,#f3e7cf8c),var(--fiber);background-size:auto,370px 370px}
-.paper-grain{display:none}
-.topbar{border-color:#b8b89b;box-shadow:0 1px 0 #fff6e1;color:#4b6243}
-h1,.room-heading h2,.dialog-heading h2,.note-title{text-shadow:0 1px 0 #fff9e6}
-.topbar h1>svg{fill:#d1c293;stroke:#8a8e64;filter:drop-shadow(0 2px 1px #62543a30)}
-.topbar .icon-button{border-radius:9px 12px 9px 11px;color:#506644}
-.topbar .icon-button:hover,.topbar .icon-button[aria-pressed=true]{background:#d2d5b7;box-shadow:var(--pressed)}
-.play-sheet{background-color:var(--card);background-image:linear-gradient(#fcf6e1b0,#fbf0d8b0),var(--fiber);background-size:auto,300px 300px;border-color:#c9bea2;border-radius:13px 17px 12px 16px;box-shadow:0 1px 0 #fff9e8 inset,0 3px 0 #ded1b6,0 5px 0 #c9bda1,2px 10px 18px #6653351b}
-.room-heading{border-radius:12px 16px 0 0}.room-number{color:#8a8d66}.room-heading h2{color:#40553c}
-.notebook-toggle{color:#61724a;filter:drop-shadow(0 1px 0 #fffae7)}
-.stage{isolation:isolate}.scene-frame{border-radius:8px 12px 9px 11px;box-shadow:0 1px 2px #77664c18;overflow:visible}.scene-frame>svg{border-radius:inherit}
-.hotspot::after{width:9px;height:9px;background:#f7eacb;border:1px solid #74865d;box-shadow:0 1px 0 #fff9e4 inset,0 2px 2px #38482d3d;opacity:1}
-.hotspot:focus-visible{outline:2px solid #536e44!important;background:#fff5d220}.hotspot:hover::after{background:#6c8954}
-.object-label{background:#fbefcf;border-color:#c5b58d;box-shadow:0 2px 0 #d4c49e,0 4px 7px #584b2b20;border-radius:5px 8px 4px 7px;color:#3f563a}
-.scene-caption{border-top-color:#c8c6a8}.speech-mark{color:#a6b08b}.scene-nav button:not(:disabled):hover{background:#dce1c6;box-shadow:var(--pressed)}
-.scene-nav #posture[aria-pressed=true]{background:#e0dcc0;box-shadow:var(--pressed);border-radius:6px}
-.field-notes{background-image:linear-gradient(#f8efd987,#f8efd987),var(--fiber);background-size:auto,320px 320px;border-radius:4px 8px 6px 3px;box-shadow:6px 0 0 -5px #c0b89e,12px 0 0 -10px #ede2c8}
-.note-star{color:#a18a56;text-shadow:0 1px 0 #fff3ce}.small-label,.eyebrow{color:#6d7658}.objective{border-top-color:#c1c4a8}
-.milestones .mark{background:#e5dcc0;box-shadow:var(--pressed);border-color:#babd9d}.milestones .done .mark{background:#aabb8a;border-color:#7f9865;color:#334b2c;box-shadow:0 1px 0 #eaf0ce inset,0 2px 2px #5963422a}
-.hint-button,.mobile-hint{background-color:#d4dbb7;background-image:var(--fiber);background-size:220px;background-blend-mode:multiply;border-color:#a9b38a;border-radius:7px 11px 6px 9px;box-shadow:var(--cut-shadow);color:#405c36}
-.hint-button:hover{background-color:#c7d2a9}.clue-note{background-color:#e4d4ac;background-image:var(--fiber);background-size:220px;background-blend-mode:multiply;box-shadow:0 1px 0 #fff3d8 inset,1px 4px 0 #c9b991,2px 6px 7px #74613a21;border-radius:3px 6px 4px 5px}
-.inventory-bar{border-top-color:#c5bfa2}.item-slot{background-color:#e4dcc4;background-image:linear-gradient(#e7dec593,#e7dec593),var(--fiber);background-size:auto,220px;border:1px dashed #b8baa1;border-radius:7px 11px 6px 9px;box-shadow:var(--pressed);color:#536249}
-.item-slot.occupied{background-color:#f9edcf;background-image:var(--fiber);background-blend-mode:multiply;border-color:#c6bd9d;box-shadow:var(--cut-shadow)}
-.item-slot.selected{background-color:#c5d4a5;border-color:#627e46;box-shadow:0 1px 0 #f3f5d7 inset,0 3px 0 #93a975,0 0 0 2px #e9ecd7}
-.item-slot>svg{overflow:visible}.bottom-line{color:#788067}.item-slot .slot-number{opacity:.8}
-dialog,#repairs-dialog{background-color:#fcf1d8;background-image:linear-gradient(#fff8e5b3,#fff8e5b3),var(--fiber);background-size:auto,300px 300px;border-color:#c5b89b;border-radius:11px 17px 9px 14px;box-shadow:0 1px 0 #fff9e9 inset,0 4px 0 #d3c3a2,0 7px 0 #b5a685,0 19px 45px #4a432938}
-dialog::backdrop{background:#414b355e;backdrop-filter:blur(2px)}.dialog-heading{color:#40543a}.dialog-footer{border-color:#c8bc9a;color:#687254}
-.primary{background-color:#667c4b;background-image:var(--fiber);background-size:230px;background-blend-mode:multiply;border-color:#5b7144;box-shadow:0 1px 0 #b2bd87 inset,0 3px 0 #425b32,0 5px 6px #3e4d3026;color:#fff8e4}
-.secondary,.chapter-map button,.repair-tabs button,.repair-actions button,.repair-list button,.repair-transfers button,.transfer-controls button,.signal-keys button{background-color:#e5dec0;background-image:var(--fiber);background-size:250px;background-blend-mode:multiply;border-color:#b9b899;border-radius:6px 10px 5px 8px;box-shadow:var(--cut-shadow);color:#42563b}
-.repair-list button{background-color:#eeE4c6}.repair-list strong{color:#9b743c;text-shadow:0 1px 0 #fff6d3}.repair-list button>span{color:#5d7149}
-.chapter-map button[aria-current],.repair-tabs button[aria-pressed=true],.repair-actions button[data-repair-action=next]{background-color:#6e8451;background-image:var(--fiber);background-blend-mode:multiply;border-color:#5f7547;color:#fff6dd;box-shadow:0 1px 0 #b6bf8f inset,0 3px 0 #4b6536,0 5px 6px #44582d28}
-.chapter-map button[aria-current]>span{color:#eef1cb}.repair-actions button:disabled,.repair-list button:disabled{box-shadow:var(--pressed)}
-.pipe,.repair-pipes .pipe{background-color:#d5d4b5;background-image:var(--fiber);background-size:180px;background-blend-mode:multiply;border-color:#aeb492;border-radius:5px 8px 5px 7px;box-shadow:0 1px 0 #f4f1d8 inset,0 2px 0 #acb18d,0 3px 5px #5766412b}
-.pipe svg{overflow:visible}.repair-pipes .pinned{background-color:#b7b79b;box-shadow:var(--pressed)}.flow-reached{background-color:#b6c59a!important;background-image:var(--fiber)!important}.flow-leak{outline-color:#9a7137}
-.lock-dials,.mirror-board,.water-board,.repair-tanks,.symbol-clue,.signal-entry{background-color:#d8d6b8;background-image:var(--fiber);background-size:260px;background-blend-mode:multiply;border-color:#b8b89b;box-shadow:var(--pressed);border-radius:8px 12px 7px 9px}
-.dial{background-color:#efdfb9;background-image:var(--fiber);background-size:220px;background-blend-mode:multiply;color:#66734c;border-color:#beb58f;box-shadow:0 1px 0 #fff1d1 inset,0 4px 0 #b2a780,1px 6px 6px #69593238;text-shadow:0 1px 0 #fff7d8}
-.clue-art{background-color:#e4d5ad;background-image:var(--fiber);background-blend-mode:multiply;background-size:240px;box-shadow:var(--cut-shadow);border-color:#c3b48d;color:#6e6947}
-.water-meter{background-color:#f1e4c3;background-image:var(--fiber);background-size:240px;background-blend-mode:multiply;border-color:#a8b098;box-shadow:inset 2px 2px 4px #62765235,1px 1px 0 #fffae0}
-.water-fill{background-color:#8ab2b6;background-image:var(--fiber);background-size:220px;background-blend-mode:multiply;border-top-color:#d7e0c5;box-shadow:0 -2px 3px #647e6652}
-.water-target{border-top-color:#8e6c37}.water-column{color:#536749}
-.weight-board button,.repair-weights button{background-color:#dfd4b5;background-image:var(--fiber);background-size:220px;background-blend-mode:multiply;border-color:#beb18d;box-shadow:var(--cut-shadow)}
-.weight-board strong,.repair-weights strong{background-color:#cfb180;background-image:var(--fiber);background-size:180px;background-blend-mode:multiply;color:#6c5a39;box-shadow:0 1px 0 #f9e8bc inset,0 3px 0 #a58b5e,0 5px 5px #6f583c28;border:1px solid #b8a16f;border-radius:7px 7px 4px 5px;min-width:29px;line-height:1.4}
-.weight-board button[aria-pressed=true],.repair-weights button[aria-pressed=true]{background-color:#becb9c;outline-color:#6f8750;box-shadow:var(--pressed)}
-.repair-scales section>p{border-color:#9eac80}.drain-sketch{background-color:#ddd5b7;background-image:var(--fiber);background-size:260px;background-blend-mode:multiply;border-color:#b8bc9b;box-shadow:var(--pressed)}
-.drain-tool,.pickup-art{background-color:#d7dfb6;background-image:var(--fiber);background-size:200px;background-blend-mode:multiply;border-color:#aeb994;box-shadow:var(--pressed)}
-.balance-beam{filter:drop-shadow(1px 3px 1px #655a4033)}
-button:focus-visible,a:focus-visible{outline-color:#466337;outline-offset:3px}
-@media(max-width:760px){.play-sheet{box-shadow:0 2px 0 #d7c9ac,0 4px 0 #bfb394,0 7px 9px #6653351a}.field-notes{background:none;box-shadow:none}.item-slot.occupied{box-shadow:0 1px 0 #fff6df inset,0 2px 0 #c8b99b,0 4px 5px #5c50351a}}
-@media(max-height:480px){dialog,#repairs-dialog{box-shadow:0 2px 0 #d3c3a2,0 4px 0 #b5a685,0 10px 24px #4a43292b}.scene-frame{box-shadow:none}}
-@media(prefers-reduced-motion:reduce){.paper-cut{transition:none}}
-/* All chapters share the courtyard's quiet paper surround and clear interaction marks. */
-body[data-current-room]{--relief:url('./assets/pressed-leaf-paper.png');background-color:#f3e8d0;background-image:var(--relief);background-size:400px;background-blend-mode:soft-light}
-body[data-current-room] .play-sheet{background-color:#fcf1dc;background-image:var(--relief);background-size:440px;background-blend-mode:soft-light}
-body[data-current-room] .scene-frame{box-shadow:none}
-body[data-current-room] .hotspot::after{background:#fff8dc;border-color:#496d54;box-shadow:0 0 0 2px #fff4d999,0 2px 3px #405d3c50}
-body[data-current-room] .hotspot:hover::after,body[data-current-room] .hotspot:focus-visible::after{background:#537b5e}
+.paper-grain {opacity: .09}
+.topbar {border-color: #c7ccbb}
+.topbar h1 > svg {fill: #dec59a; stroke: #706b55}
+.play-sheet, dialog, #repairs-dialog {
+  background: var(--card);
+  border: 1px solid #c6c8b7;
+  border-radius: 9px 14px 8px 12px;
+  box-shadow: var(--paper-shadow);
+}
+.room-heading h2, .note-title {color: #3e5146}
+.scene-frame > svg {overflow: hidden; border-radius: 4px 7px 5px 3px}
+.scene-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid #635d4a50; border-radius: 4px 7px 5px 3px;
+}
+.hotspot::after {
+  background: #fff9dc; border: 1.5px solid #415d4f; width: 9px; height: 9px;
+  box-shadow: 0 0 0 2px #fff8dd9c;
+}
+.hotspot:hover::after, .hotspot:focus-visible::after {background: #476956}
+.hotspot:focus-visible {outline: 2px dashed #435e4c !important}
+.object-label {background: #fffbed; border: 1px solid #adac91; box-shadow: var(--paper-shadow)}
+.scene-caption {border-top-color: #cfcebb}
+.scene-nav button:not(:disabled):hover, .scene-nav #posture[aria-pressed=true] {background: #e1e9dc; border-radius: 6px}
+.field-notes {
+  border-radius: 3px 8px 5px 3px; background-color: #f7f4e8;
+  background-image: repeating-linear-gradient(0deg, transparent 0 24px, #7e92780d 24px 25px);
+}
+.note-star, .speech-mark {color: #9c8258}
+.milestones .mark {background: #f7f3e7; border-color: #b2b8a6}
+.milestones .done .mark {background: #d5e4d0; color: #395740; border-color: #849c81}
+.item-slot, .item-slot.occupied, .hint-button, .clue-note, .dial {
+  border-radius: 5px 8px 6px 5px;
+}
+.item-slot {background: #efece2; border: 1px dashed #b8bcae}
+.item-slot.occupied {background: #fffaf0; border: 1px solid #adae99; box-shadow: var(--paper-shadow)}
+.item-slot.selected {background: #e0ebdb; border: 2px solid #55725b}
+.hint-button, .mobile-hint {background: #e1eada; border-color: #afbea7; color: #385640}
+.clue-note, .clue-art {background: #fbefcf; border-color: #ccba94}
+dialog::backdrop {background: #38443a65}
+.primary {background: #55745c; border-color: #4b6550; color: #fffdf6}
+.secondary, .chapter-map button, .repair-list button {background: #f1f1e6; border-color: #c2c8b7}
+.chapter-map button[aria-current], .repair-tabs button[aria-pressed=true] {background: #526f58; color: #fffdf5}
+.pipe, .repair-pipes .pipe, .dial, .lock-dials, .mirror-board, .water-board, .repair-tanks {
+  border-color: #adbaa8; box-shadow: var(--paper-shadow);
+}
+.dial {color: #525e47; background: #f5ead0}
+.paper-pipe {overflow: visible}
+button:focus-visible, a:focus-visible {outline-color: #44644f; outline-offset: 2px}

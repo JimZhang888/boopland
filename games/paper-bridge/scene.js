@@ -4,6 +4,9 @@
   const INK = '#59614e', GREEN = '#6c805d';
   function create(canvas, translate) {
     const ctx = canvas.getContext('2d');
+    const bankArt = new Image(), vanArt = new Image();
+    bankArt.src = 'riverbank.webp';
+    vanArt.src = 'mail-van.webp';
     let view = { scale: 1, x: 0, y: 0, width: 960, height: 560, dpr: 1 };
     const line = (points, color = INK, width = 1.3, dash = []) => {
       ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
@@ -22,68 +25,80 @@
       ctx.font = `${hand ? 'italic ' : ''}${size}px ${hand ? '"KaiTi", Georgia, serif' : '"Segoe UI", "Microsoft YaHei", sans-serif'}`;
       ctx.fillText(value, x, y);
     }
-    function tree(x, y, size = 1) {
-      ctx.save(); ctx.translate(x, y); ctx.scale(size, size);
-      line([[0,0],[-1,-54]],'#8a977b',1.2);
-      polygon([[-18,-15],[-6,-31],[-13,-29],[-2,-48],[0,-64],[13,-39],[8,-39],[20,-18]],'#dce3cd','#9ca88d',1);
-      line([[-12,-23],[-1,-27],[13,-21]],'#a6b095',.8); line([[0,-53],[2,-14]],'#97a387',.8);
+    const DECK = E.DECK;
+    function bank(edge, right) {
+      const outside = right ? (view.width - view.x) / view.scale - edge : edge + view.x / view.scale;
+      ctx.save();
+      ctx.translate(edge, DECK);
+      if (right) ctx.scale(-1, 1);
+      if (bankArt.complete && bankArt.naturalWidth) {
+        // Keep the masonry at the anchor undistorted. Extend only the outer earth bank.
+        const split = Math.round(bankArt.naturalWidth * .57);
+        const h = bankArt.naturalHeight;
+        const cap = 180, reach = Math.max(cap + 2, outside + 4);
+        ctx.drawImage(bankArt, 0, 0, split, h, -reach, -24, reach - cap + .5, 188);
+        ctx.drawImage(bankArt, split, 0, bankArt.naturalWidth - split, h, -cap, -24, cap + 1, 188);
+      } else {
+        polygon([[-outside-4,0],[1,0],[-1,126],[-22,145],[-outside-4,154]], '#ded0af', '#91836c');
+        line([[-outside-4,1],[0,1]], '#7a735b', 3);
+      }
       ctx.restore();
     }
-    function terrain(level, time, reduced) {
-      const l = level.left, r = level.right;
-      // Quiet pencil scenery; the grid remains unobstructed where construction happens.
-      ctx.globalAlpha = .52;
-      polygon([[-100,320],[30,260],[110,285],[180,247],[275,282],[365,308],[480,270],[585,300],[705,257],[780,273],[885,236],[1060,300],[1060,410],[-100,410]],'#e5e9d9',null);
-      line([[-80,315],[32,263],[110,288],[180,250],[277,285]],'#ccd4bc',1);
-      line([[683,279],[780,276],[884,239],[1000,288]],'#c8d0b8',1);
-      ctx.globalAlpha = 1;
-      polygon([[l-20,450],[l+62,437],[l+137,449],[l+240,438],[r-35,445],[r+55,454],[r+45,560],[l-40,560]],'#e6eeeb',null);
-      const drift = reduced ? 0 : Math.sin(time * .5) * 8;
-      for (let row = 0; row < 4; row++) {
-        const y = 472 + row * 22;
-        for (let x = l + 20 + row % 2 * 35; x < r - 25; x += 90) {
-          ctx.beginPath(); ctx.moveTo(x + drift, y); ctx.quadraticCurveTo(x + 17 + drift, y - 4, x + 36 + drift, y - 1); ctx.strokeStyle = '#bdcfca'; ctx.lineWidth = .9; ctx.stroke();
-        }
+    function pier(x, top, atBank) {
+      const bottom = atBank ? DECK : 466;
+      polygon([[x-11,bottom],[x-5,top-5],[x+5,top-5],[x+12,bottom]], '#d1c6ad', '#8c836f');
+      polygon([[x+2,top],[x+5,top],[x+12,bottom],[x+4,bottom]], '#b9b29a', null);
+      for (let y=top+15, row=0; y<bottom-10; y+=18, row++) {
+        const width = 5 + (y-top)/(bottom-top)*6;
+        line([[x-width,y],[x+width,y+1]],'#9a907a',.9);
+        const joint=x+(row%2?2:-2);
+        line([[joint,y+1],[joint-.5,y+16]],'#a19981',.8);
       }
-      polygon([[-100,320],[l-13,319],[l+3,324],[l-5,350],[l+10,378],[l-1,411],[l+14,440],[l+4,467],[l-26,490],[-100,530]],'#e9e5d5','#b4b39d',1.3);
-      polygon([[r+2,321],[1060,320],[1060,530],[r+30,494],[r-7,467],[r+2,441],[r-9,411],[r+4,377],[r-5,347]],'#e9e5d5','#b4b39d',1.3);
-      polygon([[-100,316],[l-15,315],[l+2,320],[l-8,329],[-100,327]],'#dce5ce','#a2b18e',.8);
-      polygon([[r-1,319],[r+13,315],[1060,316],[1060,328],[r+7,328]],'#dce5ce','#a2b18e',.8);
-      for (let i=0; i<16; i++) {
-        const y = 347 + i * 8, offset = i % 3 * 5;
-        line([[l-35-offset,y],[l-18-offset,y-11]],'#c6c3ac',.8);
-        line([[r+21+offset,y],[r+39+offset,y-10]],'#c6c3ac',.8);
-      }
-      line([[-60,319],[l-4,321]],'#6e775f',1.5); line([[r+5,321],[1010,319]],'#6e775f',1.5);
-      line([[l-120,333],[l-47,333]],'#c1c7af',.8); line([[r+45,334],[r+114,334]],'#c1c7af',.8);
-      tree(l-143,315,.85); tree(l-173,317,.55); tree(r+155,315,.9); tree(r+187,316,.6);
-      for (const [x,y] of level.anchors.filter(a=>a[1]<E.DECK)) {
-        polygon([[x-9,DECK],[x-5,y-9],[x+5,y-9],[x+10,DECK]],'#e8e5d5','#a5a894',1.2);
-        line([[x-5,DECK-10],[x+4,y+16]],'#b5b39e',.8); line([[x-4,y+52],[x+6,y+96],[x-5,y+136]],'#b2b29d',1);
-        line([[x-14,DECK],[x+15,DECK]],INK,1.5);
-      }
-      if(level.anchors.some(a=>a[1]>DECK)) {
-        polygon([[421,405],[438,398],[519,399],[535,406],[547,467],[525,484],[423,481],[410,465]],'#e4e2d0','#aeb49d',1.2);
-        polygon([[420,406],[437,396],[522,398],[535,406]],'#d9e1c9','#a7b297',1);
-        for(let i=0;i<7;i++) line([[427+i*14,437],[437+i*14,422]],'#c0c3ad',.8);
-      }
-      // Span ruler, kept well below the lowest buildable row.
-      line([[l,521],[r,521]],'#9da998',.8,[4,5]); line([[l,515],[l,527]],'#9da998',.8); line([[r,515],[r,527]],'#9da998',.8);
-      ctx.fillStyle='#e6eeeb'; ctx.fillRect((l+r)/2-31,511,62,20); text(`${(r-l)/40} m`,(l+r)/2,521,12,'#7a8c7d','center',true);
-      flag(r+67,DECK,translate('finishFlag'),true); flag(l-97,DECK,translate('startFlag'),false);
+      polygon([[x-9,top-7],[x+8,top-7],[x+9,top+2],[x-9,top+3]], '#e8d9b9', '#8c836f');
+      polygon([[x-15,bottom-3],[x+14,bottom-4],[x+17,bottom+3],[x-17,bottom+4]], '#c6b99b', '#91856c');
     }
-    const DECK = E.DECK;
+    function terrain(level) {
+      bank(level.left, false);
+      bank(level.right, true);
+      for (const [x,y] of level.anchors) {
+        if (y < DECK) pier(x,y,x === level.left || x === level.right);
+      }
+      const low = level.anchors.filter(a => a[1] > DECK);
+      if (low.length) {
+        const left = Math.min(...low.map(a=>a[0]))-12, right = Math.max(...low.map(a=>a[0]))+12;
+        const y = low[0][1];
+        polygon([[left,y],[left+15,y-4],[right-11,y-3],[right,y],[right+11,y+43],[right-3,y+56],[left+8,y+57],[left-10,y+46]], '#c9bf9f','#878470');
+        polygon([[left,y],[left+12,y-6],[right-8,y-5],[right,y],[right-6,y+4],[left+2,y+4]], '#c3c59a','#92987c');
+        line([[left+5,y+25],[left+22,y+22],[left+29,y+27],[right-2,y+19]],'#9e997e');
+        line([[left+22,y+22],[left+24,y+9]],'#a29d83');
+      }
+      const l = level.left, r = level.right, mid = (l+r)/2, y = 515;
+      line([[l,y],[r,y]], '#636e63', 1, [3,4]);
+      for (const x of [l,r]) line([[x-2,y+5],[x+2,y-5]], '#5f6859', 1.5);
+      const size = Math.max(14, 10/view.scale);
+      ctx.fillStyle='#fcf5df';ctx.fillRect(mid-size*1.8,y-size*.7,size*3.6,size*1.4);
+      text(`${(r-l)/E.GRID} m`,mid,y,size,'#526755','center',true);
+      flag(r+62,DECK,translate('finishFlag'),true);
+      flag(l-95,DECK,translate('startFlag'),false);
+    }
     function flag(x,y,label,end) {
-      line([[x,y-2],[x-1,y-76]],'#7e886e',1.5);
-      polygon([[x,y-76],[x+28,y-70],[x+25,y-50],[x,y-55]],end?'#bccca4':'#e4d3aa','#8d9c7b',1);
-      line([[x+3,y-73],[x+25,y-68]],'#fffdf188',.8);
-      if(end) { line([[x+8,y-65],[x+13,y-60],[x+22,y-68]],'#648058',1.7); }
-      text(label,x+3,y-88,11,'#7f8b72','center',true);
+      const mast = end ? 69 : 78;
+      line([[x,y-1],[x-1,y-mast-3]],'#655e4c',2.6);
+      const top = y-mast;
+      polygon([[x,top],[x+13,top+1],[x+29,top+6],[x+20,top+13],[x+26,top+20],[x+13,top+16],[x,top+16]],end?'#738862':'#c68a61','#695e48',1.1);
+      line([[x+2,top+2],[x+2,top+14]],'#eee1bd',1);
+      if(end) line([[x+5,top+8],[x+9,top+12],[x+16,top+6]],'#fff7dd',1.7);
+      circle(x-1,top-3,2.4,'#bbaa7e','#625c49',.9);
+      const size = Math.max(12,9/view.scale);
+      ctx.font = `italic ${size}px "KaiTi", Georgia, serif`;
+      const w = ctx.measureText(label).width + 9;
+      ctx.fillStyle = '#fff7e6e8';ctx.fillRect(x-w/2+3,top-size*1.9,w,size*1.25);
+      text(label,x+3,top-size*1.27,size,'#515e4d','center',true);
     }
     function member(a,b,type,options={}) {
       const dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy)||1;
       const normal={x:-dy/length,y:dx/length};
-      let color=type==='rope'?'#7f9697':type==='road'?'#9e8562':'#b29369';
+      let color=type==='rope'?'#698783':type==='road'?'#cb9b68':'#d7b67d';
       if(options.stress!==undefined) color=options.stress>.83?'#b56b55':options.stress>.56?'#b6a161':'#82956d';
       if(options.broken) {
         const m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
@@ -94,11 +109,12 @@
       }
       if(type==='rope') {
         const slack=options.rest?Math.max(0,options.rest-length):0;
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+Math.min(35,Math.sqrt(slack)*3)+2,b.x,b.y);ctx.strokeStyle=color;ctx.lineWidth=2.1;ctx.stroke();
-        line([[a.x+normal.x*2,a.y+normal.y*2],[b.x+normal.x*2,b.y+normal.y*2]],'#fffdf366',.6,[2,8]);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+Math.min(35,Math.sqrt(slack)*3)+2,b.x,b.y);ctx.strokeStyle='#4e615b';ctx.lineWidth=4;ctx.stroke();
+        ctx.strokeStyle=color;ctx.lineWidth=2.6;ctx.stroke();
+        ctx.strokeStyle='#f5e1b6';ctx.lineWidth=1;ctx.setLineDash([1.4,5]);ctx.stroke();ctx.setLineDash([]);
       } else {
-        const w=type==='road'?8:5;
-        line([[a.x,a.y],[b.x,b.y]],'#776f5d',w+1.6);
+        const w=type==='road'?9:6;
+        line([[a.x,a.y],[b.x,b.y]],'#655642',w+2);
         line([[a.x,a.y],[b.x,b.y]],color,w);
         line([[a.x+normal.x*1.5,a.y+normal.y*1.5],[b.x+normal.x*1.5,b.y+normal.y*1.5]],'#fff9e68c',.8);
         if(type==='road') for(let t=.2;t<.95;t+=.2) {
@@ -110,6 +126,19 @@
     }
     function car(x,y,angle,heavy,time) {
       ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+      if (vanArt.complete && vanArt.naturalWidth) {
+        // The two painted tyres line up with the solver's contacts at x ± 20.
+        ctx.drawImage(vanArt,-35,-36,73,49);
+        const rotation=x/7;
+        for (const hub of [-20, 20]) {
+          line([[hub,6],[hub+Math.cos(rotation)*2.2,6+Math.sin(rotation)*2.2]],'#998363',.8);
+        }
+        if (heavy) {
+          polygon([[-4,-38],[6,-38],[7,-30],[-4,-30]],'#c89f6c','#726148',.9);
+          line([[1,-38],[1,-30]],'#f3ddb0',1.3);
+        }
+        ctx.restore(); return;
+      }
       ctx.fillStyle='#6b775916';ctx.beginPath();ctx.ellipse(1,15,34,4,0,0,Math.PI*2);ctx.fill();
       const fill=heavy?'#c1cba9':'#b6c8ac';
       polygon([[-33,4],[-34,-11],[-27,-12],[-22,-27],[7,-28],[18,-13],[29,-10],[32,3]],fill,INK,1.4);
@@ -135,9 +164,9 @@
       const scale=Math.min(width/frame.width,height/frame.height);
       view={width,height,scale,x:(width-frame.width*scale)/2-frame.left*scale,y:(height-frame.height*scale)/2-frame.top*scale,dpr};
       ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.save();ctx.translate(view.x,view.y);ctx.scale(scale,scale);ctx.lineCap='round';ctx.lineJoin='round';
-      terrain(level,model.time,model.reduced);
+      terrain(level);
       if(!simulation) {
-        for(let x=level.left;x<=level.right;x+=40)for(let y=80;y<=440;y+=40){if((x===level.left||x===level.right)&&y>320)continue;circle(x,y,2.5,'#8c9d77aa',null);}
+        for(let x=level.left;x<=level.right;x+=40)for(let y=80;y<=440;y+=40){if((x===level.left||x===level.right)&&y>320)continue;circle(x,y,Math.max(2.4,1.6/scale),'#73806c','#fff6e2',Math.max(1,1/scale));}
         design.forEach((e,i)=>member(e.a,e.b,e.type,{hover:i===model.hoverEdge&&tool==='erase'}));
         const unique=new Map();design.forEach(e=>[e.a,e.b].forEach(p=>unique.set(`${p.x},${p.y}`,p)));
         unique.forEach(p=>circle(p.x,p.y,tool==='move'?7:4,'#fffaf0',tool==='move'?'#6d8d98':'#737d62',1.3));
@@ -146,12 +175,19 @@
         simulation.nodes.forEach(p=>circle(p.x,p.y,3.4,'#fffaf0','#7c876f',1));
       }
       for(const a of E.anchors(level)) {
-        circle(a.x,a.y,9,'#faf8eb','#708160',1.5);circle(a.x,a.y,4,'#849773',null);
-        line([[a.x-2,a.y-13],[a.x+3,a.y-12]],'#8b9b78',.8);
+        const radius=Math.max(8.5,4.8/scale);
+        circle(a.x,a.y,radius+1,'#fff8e7','#5b594a',1.6);
+        circle(a.x,a.y,radius*.68,'#d6b57e','#746446',1);
+        circle(a.x,a.y,radius*.28,'#554e40',null);
       }
       if(!simulation&&!design.length) {
-        line([[level.left-11,333],[level.left-29,361],[level.left-86,361]],'#a1aa93',.9);
-        text(translate('anchor'),level.left-82,375,10,'#8d977f');
+        const label=translate('anchor'), size=Math.max(12,9/scale);
+        const x=level.left-62, y=362;
+        line([[level.left-6,330],[level.left-19,y],[x,y]],'#675b46',1.3);
+        ctx.font=`${size}px "Segoe UI", "Microsoft YaHei", sans-serif`;
+        const w=ctx.measureText(label).width+10;
+        ctx.fillStyle='#fff6df';ctx.fillRect(x-w/2,y-size*.72,w,size*1.44);
+        text(label,x,y,size,'#5c523e');
       }
       if(simulation)car(simulation.car.x,simulation.car.y,simulation.car.angle,simulation.loads[simulation.wave]>=5,simulation.time);
       else car(level.left-90,E.DECK-13,0,E.testLoads(level)[0]>=5,0);

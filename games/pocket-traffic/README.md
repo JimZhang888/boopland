@@ -2,6 +2,25 @@
 
 第 15/30 款新增小游戏，分类「解谜」。入口为 `index.html`，所有代码、数据和验证材料都在本目录。打开入口文件即可离线游玩，也支持普通静态服务器，无需安装、构建、联网或 fetch 本地数据。
 
+## 噗通风格插画
+
+桌面棋盘是有岗亭、道闸和树影的街角停车场。较高的手机竖屏使用单独构图，把挥手的管理员放到棋盘上方。六款车辆各有独立的透明画稿，车顶字母始终朝向玩家。[桌面场景](./art/courtyard.webp) · [竖屏场景](./art/courtyard-portrait.webp) · [车辆画稿](./art/)
+
+大厅封面和游戏手记使用[岗亭近景](./gatehouse.webp)，通关后展示小车驶离的[街角出口](./street-exit.webp)。
+
+街角出口使用内置图像生成工具绘制，生成提示词如下。
+
+> 暖白纸上的街角停车场。粉色复古小车车门标着 X，司机望向出口，在抬起的栏杆下向右驶出。草木绿岗亭与远处停放的灰蓝色小车作陪衬。横幅近景，灰褐铅笔细线、低饱和水彩色块和短阴影，留白从容，缩小后仍能认出小车。除 X 与停车标志 P 外无文字。
+
+棋盘和车辆用内置 image_gen 对照《街角咖啡店》G 版绘制。车辆图稿使用俯视角，分别描绘双色小轿车、掀背车、旅行车、面包车、厢式货车和载着木箱的皮卡。场景提示要求用暖灰褐铅笔线画树荫、围石、岗亭和挥手的人物，留出连续的浅色铺地，供游戏叠加车位线。
+
+<details>
+<summary>岗亭近景生成提示词（内置 image_gen）</summary>
+
+Use case: illustration-story. Landscape 3:2 full-bleed cover for a small Chinese puzzle game. Use the provided Corner Coffee reference as a STYLE reference only: warm ivory drawing paper, confidently shaped thin gray-brown pencil outlines, restrained flat colored-pencil and gouache fills, delicate directional hatching, soft daylight, unhurried illustrated comic mood. Single scene, no typography, no logo, no border. Strong foreground silhouette and simple quiet background for legibility at thumbnail size. A close, slightly elevated three-quarter view of a tiny terracotta vintage compact car with ivory roof nosing right through a raised striped parking barrier; the driver looking ahead through the side window. Foreground focus on rounded hood, warm headlights, slim bumper, hand-drawn tire treads. Two muted sage and dusty blue parked cars clearly visible behind, perpendicular to the lead car, cream painted bays, an attendant's small booth, one leafy tree drawn loosely behind. Give the red car and its clear exit most of the frame. Charming small neighborhood lot, minimal clutter.
+
+</details>
+
 ## 规则与内容
 
 - 在 6×6 停车场里移动挡路车辆，让粉色、标有 **X** 的目标车从第三行右侧出口完全驶出。

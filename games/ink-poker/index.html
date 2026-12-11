@@ -3,47 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e7e9dc">
+  <meta name="theme-color" content="#f5f1e5">
   <title>Ink &amp; Cards</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+  <svg class="symbol-sheet" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="i-back"><path d="m10 5-7 7 7 7M4 12h16"/></g>
+      <g id="i-book"><path d="M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-5-3-9-2zM12 6v15M6 8l3 1m6 0 3-1"/></g>
+      <g id="i-help"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 5 .8c-.6 1.4-2.5 1.5-2.5 4M12 17v.1"/></g>
+      <g id="i-undo"><path d="M5 6v5h5M5 11a7.6 7.6 0 1 1 .9 6"/></g>
+      <g id="i-cards"><path d="m4 6 7-2 2 5M7 20l-2 1-4-14 2-1M10 6h11v15H10z"/><path d="m15.5 10 2.5 3.5-2.5 3.5-2.5-3.5z"/></g>
+      <g id="i-money"><path d="m2 6 19-1 1 12-19 1zM5 9l2-.3M17 14l2-.2"/><ellipse cx="12" cy="11.5" rx="2.5" ry="3.2"/></g>
+      <g id="i-seal"><path d="M5 16q2-3 6-3l-.4-4a3.5 3.5 0 1 1 3-.1L13 13q4 .1 6 3v2H5zM4 21h16"/></g>
+      <g id="s-graphite"><path d="m4 20 1.5-5.5L16 4q1.5-1.5 3.1.1l1 1q1.4 1.6-.1 3L9.5 18.5zM6 14l4.3 4m3.9-12 4 4M5 19l2.4-.6"/></g>
+      <g id="s-petal"><path d="M12 9c-6-10-11-1-5 2-9 3-2 10 3 4 0 10 9 6 6.5 0 9 3 10-7 1.5-6 4-8-6-10-6 0z"/><circle cx="12" cy="12" r="2.5"/></g>
+      <g id="s-charcoal"><path d="m4 17 9-13 7 4-10 13-6-1zM13 4l1 4 6 .2M7 17l7-9M3 22h12"/></g>
+      <g id="s-sprout"><path d="M12 21V12C6 13 3 9 3 5q9-1 10 8 0-8 8-10 1 8-8 11"/></g>
+      <g id="s-portrait"><path d="M4 3h16v18H4zM7 18q5-6 10 0"/><ellipse cx="12" cy="10" rx="3.2" ry="4"/></g>
+      <g id="s-palette"><path d="M12 3c8 0 12 9 6 11-2 1-5-2-6 1s4 5-1 6C0 21 0 4 12 3z"/><path d="M7 10h.5M11 7h.5M16 8h.5"/></g>
+      <g id="s-stitch"><path d="m3 19 4-2L19 4q1-2-1-1L5 15zM15 6q6 1 6 7t-7 5"/></g>
+      <g id="s-ruler"><path d="m2 15 15-13 5 6L7 21zM7 12l2 2m1-5 2 2m1-5 2 2"/></g>
+      <g id="s-margin"><path d="M5 3h15v18H5zM9 3v18m3-13h5m-5 4h5m-5 4h3"/></g>
+      <g id="s-rose"><path d="M12 13q-7 0-7-7l5 1 2-4 3 3 4-1q2 9-7 8zm0 0v8m0-3q4-5 8-4-3 5-8 4"/></g>
+      <g id="s-raven"><path d="M2 19q4-4 7-10c2-6 7-7 9-3l4 2-4 1q-1 9-11 10l-4 2 2-4M10 15l5-5m-3 9-1 3"/></g>
+      <g id="s-twins"><path d="M3 5h8v13H3zm11 1h7v13h-7zM6 9l2 4m9-2 1 4"/></g>
+      <g id="s-trio"><path d="m2 6 5-2 2 14-5 2zm7-3h6v15H9zm8 1 5 2-2 14-5-2z"/></g>
+      <g id="s-odd"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 7h.5m9.5 0h.5M12 12h.5M7 17h.5m9.5 0h.5"/></g>
+      <g id="s-miniature"><path d="M3 4h18v16H3zM5 17l5-6 3 3 3-4 3 7"/><circle cx="7" cy="8" r="1"/></g>
+      <g id="s-echo"><circle cx="12" cy="12" r="2"/><path d="M8 6q-7 6 0 12m8-12q7 6 0 12M5 3q-10 9 0 18m14-18q10 9 0 18"/></g>
+      <g id="s-dawn"><path d="M2 16h20M5 19h14M7 15a5 5 0 0 1 10 0M12 3v3M3 8l3 2m15-2-3 2"/></g>
+      <g id="s-vault"><path d="M5 7h14v14H5zM4 3h16v4H4zm4 8h8v6H8z"/></g>
+      <g id="s-press"><path d="M3 21h18M6 20V6h12v14M3 4h18M12 2v11m-4 1h8m-9 3h10"/></g>
+      <g id="s-prism"><path d="m12 3 10 16-15 2-5-4zM12 3 7 21m0 0 15-2"/></g>
+      <g id="s-velvet"><path d="M3 5q5-4 9 0t9 0v14q-5 4-9 0t-9 0zM5 10q3-3 7 0t6 1"/></g>
+      <g id="s-folio"><use href="#i-book"/></g>
+      <g id="s-patience"><path d="M5 3h14M6 21h12M7 4c0 5 3 7 5 8-2 1-5 4-5 8m10-16c0 5-3 7-5 8 2 1 5 4 5 8M8 7h8m-6 11 2-3 2 3z"/></g>
+      <g id="s-binding"><ellipse cx="8" cy="12" rx="5" ry="7" transform="rotate(29 8 12)"/><ellipse cx="16" cy="12" rx="5" ry="7" transform="rotate(29 16 12)"/></g>
+      <g id="s-tip"><use href="#i-money"/></g>
+      <g id="s-pocket"><path d="m5 5 14-1 1 15-7 3-8-4zM5 8l14-1m-7 4 2 1"/></g>
+    </defs>
+  </svg>
   <main class="shell">
     <header class="topbar">
-      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↖</span><span class="back-text" data-i18n="common.back"></span></a>
-      <h1 data-i18n="ink.title"></h1>
-      <button id="book" class="icon-button" data-i18n-label="ink.collection" title=""><span aria-hidden="true">▤</span></button>
-      <button id="guide" class="icon-button" data-i18n-label="ink.guide"><span aria-hidden="true">?</span></button>
-      <button id="new" class="icon-button" data-i18n-label="ink.newRun"><span aria-hidden="true">↻</span></button>
+      <a class="back icon-button" href="../../games.html" data-i18n-label="common.back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg><span class="back-text" data-i18n="common.back"></span></a>
+      <img class="brand-mark" src="./icon.svg" alt=""><h1 data-i18n="ink.title"></h1>
+      <button id="book" class="icon-button" data-i18n-label="ink.collection"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg></button>
+      <button id="guide" class="icon-button" data-i18n-label="ink.guide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-help"/></svg></button>
+      <button id="new" class="icon-button" data-i18n-label="ink.newRun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg></button>
     </header>
-    <section class="workshop" aria-label="">
+    <section class="workshop">
       <aside class="dashboard">
         <div class="chapter"><span id="chapter"></span><span id="round"></span></div>
         <div class="route" id="route" aria-hidden="true"></div>
         <div class="scoreboard">
           <div><small data-i18n="ink.score"></small><strong id="score">0</strong></div>
-          <div><small data-i18n="ink.target"></small><strong id="target">300</strong></div>
+          <div><small data-i18n="ink.target"></small><strong id="target"></strong></div>
         </div>
         <div class="progress"><div id="progress"></div></div>
         <div class="resources">
-          <div><span aria-hidden="true">▣</span> <b id="hands"></b><small data-i18n="ink.hands"></small></div>
-          <div><span aria-hidden="true">↺</span> <b id="discards"></b><small data-i18n="ink.discards"></small></div>
-          <div><span aria-hidden="true">◉</span> <b id="money"></b><small data-i18n="ink.coins"></small></div>
+          <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg><b id="hands"></b><small data-i18n="ink.hands"></small></div>
+          <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg><b id="discards"></b><small data-i18n="ink.discards"></small></div>
+          <div><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-money"/></svg><b id="money"></b><small data-i18n="ink.coins"></small></div>
         </div>
         <div class="seed-tag" id="seedTag"></div>
       </aside>
-      <section id="stampbar" class="stampbar" data-i18n-label="ink.stampsTitle"></section>
+      <section class="rack" data-i18n-label="ink.stampsTitle">
+        <h2><span data-i18n="ink.stampsTitle"></span><span id="stampCount"></span></h2>
+        <div id="stampbar" class="stampbar"></div>
+      </section>
       <section class="arena">
-        <div class="ink-doodle" aria-hidden="true"><svg viewBox="0 0 170 115"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M18 92q64-7 140 0M32 91l7-16h80l7 16M50 74v-9q26-10 53 0v9M65 63l3-26q-9-10-4-20 14-14 29 0 6 11-5 21l4 25" stroke-width="2"/><path d="m46 79 65 1m-40-60q7-6 15 0M22 64l-6-7m12-3-2-8m97 13 7-7m-4 16 10-2M35 102l84 1"/><path d="m133 90 7-27 14 3-7 27zM140 63l5-14 9 3-1 13M145 49l7-15 2 18" fill="#c0cbb6"/></g></svg></div>
-        <div class="challenge-tag" id="challengeTag"></div>
-        <div class="preview" id="preview" aria-live="polite">
-          <div id="handType"></div><div class="equation"><b id="chips">—</b><span>×</span><b id="mult">—</b><span>=</span><strong id="forecast">0</strong></div>
-          <button id="details" class="text-button" data-i18n="ink.details"></button>
+        <div class="arena-head"><div class="challenge-tag" id="challengeTag"></div><div class="deck-counter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg><span id="deckCount"></span></div></div>
+        <div class="press-bed">
+          <div class="studio-print" aria-hidden="true"><img src="./cover.svg" alt=""></div>
+          <div class="preview" id="preview" aria-live="polite">
+            <div id="handType"></div>
+            <div id="proofCards" class="proof-cards" aria-hidden="true"></div>
+            <div class="equation">
+              <div><b id="chips">—</b><small data-i18n="ink.chipsLabel"></small></div><span>×</span>
+              <div><b id="mult">—</b><small data-i18n="ink.multLabel"></small></div><span>=</span>
+              <div><strong id="forecast">0</strong><small data-i18n="ink.proofScore"></small></div>
+            </div>
+            <button id="details" class="text-button" data-i18n="ink.details"></button>
+          </div>
         </div>
         <div id="message" class="message" role="status"></div>
-        <div class="deck-counter"><span class="deck-drawing" aria-hidden="true">♧</span><span id="deckCount"></span></div>
       </section>
       <section id="hand" class="hand" data-i18n-label="ink.hand"></section>
       <div class="actions">

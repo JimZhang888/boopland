@@ -76,7 +76,7 @@ async function paperMain(){
       const data=await c.val(()=>({pageOverflow:document.documentElement.scrollWidth>innerWidth+1||document.documentElement.scrollHeight>innerHeight+1,
         w:innerWidth,h:innerHeight,pieces:document.querySelectorAll('#scene .paper-cut').length,
         overflow:[...document.querySelectorAll('#hotspots button')].filter(e=>{const r=e.getBoundingClientRect();return r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight;}).map(e=>e.dataset.object),
-        loaded:[...document.images].every(i=>i.complete),paperImage:document.querySelector('#scene pattern image')?.getAttribute('href')
+        loaded:[...document.images].every(i=>i.complete),paperImage:document.querySelector('#scene > image')?.getAttribute('href')
       }));
       result.layouts.push({label,...data});assert.equal(data.pageOverflow,false,label);assert.deepEqual(data.overflow,[],label);assert.ok(data.pieces>15,label);
     };
@@ -141,7 +141,7 @@ async function paperMain(){
     // Render exports in a script-free document so the game's ResizeObserver
     // never receives a synthetic removal of its live stage.
     const art=await c.val(frames=>({
-      cover:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" style="display:block;width:100%;height:100%">'+ClockworkArt.scene(ClockworkTown.fresh(),395)+'</svg>',
+      cover:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 78 920 505" style="display:block;width:100%;height:100%">'+ClockworkArt.scene(ClockworkTown.fresh(),395)+'</svg>',
       gallery:frames.map(({room,first},i)=>'<figure><svg viewBox="40 78 920 505">'+ClockworkArt.scene(ClockworkTown.restore(first))+'</svg><figcaption>0'+(i+1)+' · '+BooplandI18n.t('clockwork.'+room)+'</figcaption></figure>').join('')
     }),frames);
     const preview=path.join(profile,'preview.html');
@@ -149,16 +149,17 @@ async function paperMain(){
       fs.writeFileSync(preview,'<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="'+url+'"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}'+css+'</style></head><body>'+body+'</body></html>');
       await c.nav(pathToFileURL(preview).href);
     };
-    await c.size(1000,620);await exportPage(art.cover,'');
+    await c.size(920,505);await exportPage(art.cover,'');
     await sleep(180);const capture=await c.call('Page.captureScreenshot',{format:'png'}),buffer=Buffer.from(capture.data,'base64');
     fs.writeFileSync(path.join(__dirname,'assets/cover-paper.png'),buffer);
-    fs.writeFileSync(path.join(__dirname,'cover.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620"><title>Clockwork Town — embossed paper diorama</title><image width="1000" height="620" href="data:image/png;base64,'+capture.data+'"/></svg>\n');
+    const webp=await c.call('Page.captureScreenshot',{format:'webp',quality:88});
+    fs.writeFileSync(path.join(__dirname,'cover.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 505"><title>Clockwork Town</title><image width="920" height="505" href="data:image/webp;base64,'+webp.data+'"/></svg>\n');
     await exportPage('<img src="./cover.svg" alt="Clockwork Town" style="display:block;width:100%;height:100%">','');
     result.coverImageLoaded=await c.val(()=>document.images[0].complete&&document.images[0].naturalWidth>0);
     assert.equal(result.coverImageLoaded,true,'self-contained cover loads through an image element');
     // A code-rendered contact sheet of all six scenes, for visual review.
-    await c.size(1600,1320);await exportPage('<main class="paper-gallery"><h1>发条小镇<span>层叠压纹纸雕 · 六章旅程</span></h1><div class="paper-gallery-grid">'+art.gallery+'</div></main>',
-      '@font-face{font-family:GalleryHuiwen;src:url(./assets/huiwen-clockwork-titles.woff2)}body{background:#f3e8d0 url(./assets/pressed-leaf-paper.png);background-size:400px;background-blend-mode:soft-light}.paper-gallery{padding:30px 40px}.paper-gallery h1{display:flex;align-items:center;justify-content:space-between;font:28px/1.4 GalleryHuiwen,serif;margin:0 0 22px;color:#40543a}.paper-gallery h1 span{font:16px/1.5 system-ui,sans-serif;letter-spacing:2px}.paper-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}.paper-gallery figure{margin:0}.paper-gallery svg{display:block;width:100%;height:340px}.paper-gallery figcaption{text-align:center;font:20px/1.5 GalleryHuiwen,serif;margin-top:8px;color:#536649}');
+    await c.size(1600,1320);await exportPage('<main class="paper-gallery"><h1>发条小镇<span>淡彩手绘 · 六章旅程</span></h1><div class="paper-gallery-grid">'+art.gallery+'</div></main>',
+      '@font-face{font-family:GalleryHuiwen;src:url(./assets/huiwen-clockwork-titles.woff2)}body{background:#f5f2e9}.paper-gallery{padding:30px 40px}.paper-gallery h1{display:flex;align-items:center;justify-content:space-between;font:28px/1.4 GalleryHuiwen,serif;margin:0 0 22px;color:#40543a}.paper-gallery h1 span{font:16px/1.5 system-ui,sans-serif;letter-spacing:2px}.paper-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}.paper-gallery figure{margin:0}.paper-gallery svg{display:block;width:100%;height:340px}.paper-gallery figcaption{text-align:center;font:20px/1.5 GalleryHuiwen,serif;margin-top:8px;color:#536649}');
     assert.equal(await c.val(()=>document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight),false,'contact sheet fits its export canvas');await shot('six-chapters');
     result.coverBytes=buffer.length;result.errors=c.errors();assert.deepEqual(result.errors,[]);
     console.log(JSON.stringify(result,null,2));

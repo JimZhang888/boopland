@@ -2,7 +2,6 @@
   'use strict';
   const E=window.PocketTraffic, levels=window.PocketTrafficLevels, Save=window.PocketTrafficSave, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t(`pocketTraffic.${key}`,values);
-  const colors=['#dba99b','#b9c9b1','#bdcbd4','#dbc9a3','#ccc0d0','#a9c9bd','#d4bba9','#b9c5d7','#d4d5aa','#c7bcad','#b2c7c9','#d2b9bf','#c3cda7','#c6c6dc'];
   let storage; try { storage=window.localStorage; } catch { storage=null; }
   const loaded=Save.read(storage,levels);
   let progress=loaded.progress, storageAvailable=loaded.available;
@@ -35,13 +34,15 @@
   }
   function buildCars() {
     $('vehicles').replaceChildren();
+    const modelCounts = {2:0, 3:0};
     level().vehicles.forEach((v,i)=>{
       const node=document.createElement('button'); node.type='button'; node.id=`car-${v.id}`; node.dataset.car=v.id;
       node.className=`vehicle ${v.axis==='v'?'vertical':'horizontal'}${i===0?' target':''}`;
-      node.style.setProperty('--car-color',colors[i%colors.length]);
+      node.style.setProperty('--length',v.length);
+      const modelNumber = v.id === 'X' ? 0 : modelCounts[v.length]++;
+      node.append(window.PocketTrafficArt.drawing(v,modelNumber));
       const label=document.createElement('span'); label.className='car-label'; label.textContent=v.id; label.setAttribute('aria-hidden','true');
-      const wheels=document.createElement('span'); wheels.className='wheels'; wheels.setAttribute('aria-hidden','true');
-      node.append(label,wheels);
+      node.append(label);
       node.addEventListener('focus',()=>{if(selected!==v.id&&!E.won(level(),session().positions))select(v.id);});
       node.addEventListener('click',()=>{if(performance.now()>suppressClickUntil)select(v.id);});
       node.addEventListener('pointerdown',event=>startDrag(event,v.id));
@@ -99,7 +100,7 @@
     $('positive').setAttribute('aria-label',t('directionLabel',{direction:t(v?.axis==='v'?'down':'right')}));
     $('undo').disabled=!s.history.length;
     $('hint').disabled=done||searching;
-    $('hint').textContent=t(searching?'thinking':hintAction?'hintApply':'hint');
+    $('hint-label').textContent=t(searching?'thinking':hintAction?'hintApply':'hint');
     $('ghost').hidden=!a||previewTo===6||done||!!drag;
     if(a&&previewTo!==6&&v)setGeometry($('ghost'),v,previewTo);
     const canExit=selected==='X'&&opts.includes(6)&&!done;

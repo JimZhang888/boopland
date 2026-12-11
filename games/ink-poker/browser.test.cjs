@@ -50,9 +50,13 @@ for(const locale of ['zh-CN','de'])for(const size of [[320,568],[568,320],[1280,
       await page.screenshot({path:path.join(OUT,locale+'-'+size.join('x')+'-intro.png')});
       await start(page);await bounds(page,['.topbar','.dashboard','.arena','#hand .playing-card','.actions button','.back']);
       const before=await state(page);const id=before.hand[0];const card=page.locator('#hand [data-card="'+id+'"]');if(size[0]<700)await card.tap();else await card.click();assert.equal(await page.locator('#hand [data-card="'+id+'"]').getAttribute('aria-pressed'),'true');
+      const proof=page.locator('#proofCards .filled');
+      assert.equal(await proof.count(),1);
+      assert.equal(await proof.textContent(),await card.locator('.corner').textContent());
       const prediction=E.preview(before,[id]);assert.equal(await page.locator('#forecast').textContent(),new Intl.NumberFormat(locale,{maximumFractionDigits:2}).format(prediction.score));
       await page.locator('#details').click();assert.ok(await page.locator('.trace-row').count()>=4);await bounds(page,['.modal footer button','.modal footer a']);await page.keyboard.press('Escape');
       await page.locator('#discard').click();const after=await state(page);assert.equal(after.discardsLeft,before.discardsLeft-1);assert.ok(!after.hand.includes(id));
+      assert.equal(await proof.count(),0);
       await page.screenshot({path:path.join(OUT,locale+'-'+size.join('x')+'-play.png')});
       await winTrial(page);await bounds(page,['.modal','.modal footer','#nextTrial','#modalFooter a']);
       await page.screenshot({path:path.join(OUT,locale+'-'+size.join('x')+'-shop.png')});

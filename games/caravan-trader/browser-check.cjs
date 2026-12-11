@@ -3,22 +3,24 @@
 'use strict';
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const assert = require('node:assert/strict');
 const E = require('./engine.js');
-const ROOT = __dirname, PROFILE = path.resolve(ROOT, '.browser-check-profile'), OUT = path.join(ROOT, 'verification');
+const ROOT = __dirname, OUT = path.join(ROOT, 'verification');
 const executable = process.env.CARAVAN_BROWSER || ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(fs.existsSync);
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const KEY = 'boopland-caravan-trader-v1';
 const base = pathToFileURL(path.join(ROOT, 'index.html')).href;
 async function run() {
   if (!executable) throw new Error('No Chromium browser found. Set CARAVAN_BROWSER to an executable path.');
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'caravan-trader-qa-'));
   fs.mkdirSync(OUT, { recursive: true });
-  const child = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0', '--user-data-dir=' + PROFILE, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+  const child = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
   let endpoint, stderr = '', socket, seq = 0, session;
   const pending = new Map(), errors = [], failures = [], checks = [];
-  child.stderr.on('data', chunk => { stderr += chunk.toString(); endpoint = stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1]; });
+  child.stderr.on('data', chunk => { stderr += chunk.toString(); endpoint ||= stderr.match(/DevTools listening on (ws:\/\/[^\s]+)/)?.[1]; });
   child.on('error', error => failures.push(error.message));
   function call(method, params = {}, onTarget = true) {
     return new Promise((resolve, reject) => {
@@ -44,7 +46,14 @@ async function run() {
   const resize = (width, height) => call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
   const screenshot = async name => { const shot = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(shot.data, 'base64')); };
   try {
-    for (let i = 0; !endpoint && i < 150; i++) await delay(100);
+    const portFile = path.join(profile, 'DevToolsActivePort');
+    for (let i = 0; !endpoint && i < 150; i++) {
+      await delay(100);
+      if (fs.existsSync(portFile)) {
+        const [port, uri] = fs.readFileSync(portFile, 'utf8').trim().split(/\r?\n/);
+        if (port && uri) endpoint = 'ws://127.0.0.1:' + port + uri;
+      }
+    }
     if (!endpoint) throw new Error('Browser did not start: ' + stderr.slice(-1000));
     socket = new WebSocket(endpoint); await new Promise((resolve, reject) => { socket.addEventListener('open', resolve, { once: true }); socket.addEventListener('error', reject, { once: true }); });
     socket.addEventListener('message', event => {
@@ -55,13 +64,16 @@ async function run() {
     const target = await call('Target.createTarget', { url: 'about:blank' }, false); session = (await call('Target.attachToTarget', { targetId: target.targetId, flatten: true }, false)).sessionId;
     await call('Page.enable'); await call('Runtime.enable'); const browserInfo=await call('Browser.getVersion',{},false);await resize(1280, 720); await navigate(base + '?lang=zh-CN');
     await evaluate('localStorage.clear()'); await navigate(base + '?lang=zh-CN');
-    assert.equal(await evaluate('document.getElementById("dialog").open'), true); await screenshot('desktop-start');
+    assert.equal(await evaluate('document.getElementById("dialog").open'), true);
+    await evaluate('Promise.all(Array.from(document.images, image => image.decode())).then(() => true)');
+    await screenshot('desktop-start');
     await click('.modal-buttons .primary'); const first = await saveState(); assert.equal(first.turn, 0); assert.equal(first.cash, 1200); checks.push('New game via actual mouse input');
     assert.equal(await evaluate('document.querySelectorAll(".specialty-badge").length'),2);
     assert.equal(await evaluate('document.querySelectorAll(".good-prices strong").length'),12);
     await click('#plan-route'); assert.equal(await evaluate('document.getElementById("map").hidden'),false);
     const initialRoute=await evaluate('document.getElementById("route-line").getAttribute("d")');
     await click('[data-city="2"]');assert.notEqual(await evaluate('document.getElementById("route-line").getAttribute("d")'),initialRoute);
+    assert.equal(await evaluate('document.getElementById("destination-scene").getAttribute("src")'), './assets/pine.webp');
     assert.deepEqual(await saveState(),first);await click('[data-view="market"]');
     checks.push('Specialties and separate buy/sell quotes; route shortcut and route line update without consuming a turn');
     await click('[data-good="2"]'); await click('#buy'); const bought = await saveState(); assert.equal(bought.cargo[2], 5); assert.ok(bought.cash < first.cash);
@@ -82,6 +94,19 @@ async function run() {
           await click('[data-view="' + tab + '"]');
           const issues = await evaluate(`(()=>{ const w=innerWidth,h=innerHeight;const issues=[];if(document.documentElement.scrollWidth>w+1||document.documentElement.scrollHeight>h+1)issues.push('page overflow '+document.documentElement.scrollWidth+'x'+document.documentElement.scrollHeight);for(const b of document.querySelectorAll('.game-shell button,.game-shell a')){if(!b.getClientRects().length)continue;const r=b.getBoundingClientRect();if(r.width&&r.height&&(r.left< -1||r.right>w+1||r.top< -1||r.bottom>h+1))issues.push('offscreen '+(b.id||b.dataset.city||b.textContent.slice(0,22)));}for(const p of document.querySelectorAll('.pane:not([hidden]),.pane:not([hidden]) .goods-grid,.pane:not([hidden]) .service-list:not([hidden]),.pane:not([hidden]) .service-list:not([hidden]) .service-card')){if(p.scrollHeight>p.clientHeight+2)issues.push('panel overflow '+(p.id||p.className)+': '+p.scrollHeight+'/'+p.clientHeight);}return issues;})()`);
           for (const issue of issues) failures.push(`${width}x${height} ${lang} ${tab}: ${issue}`);
+          if (tab === 'market') {
+            const clipped = await evaluate(`Array.from(document.querySelectorAll('.good')).flatMap(card => {
+              const bounds = card.getBoundingClientRect();
+              return Array.from(card.querySelectorAll('.good-name,.good-prices,.good-stock')).filter(label => {
+                const range = document.createRange();
+                range.selectNodeContents(label);
+                return Array.from(range.getClientRects()).some(r => r.width && (
+                  r.left < bounds.left - 1 || r.right > bounds.right + 1 ||
+                  r.top < bounds.top - 1 || r.bottom > bounds.bottom + 1));
+              }).map(label => card.dataset.good + '/' + label.className);
+            })`);
+            for (const item of clipped) failures.push(`${width}x${height} ${lang} market: clipped ${item}`);
+          }
           if(width===320&&lang==='es'&&tab==='market')await screenshot('320x568-es-market');
           if(tab==='caravan'){
             await click('[data-service="upgrades"]');
@@ -102,7 +127,11 @@ async function run() {
     for(let city=0;city<6;city++){
       const scenic=E.create({seed:27});scenic.city=city;scenic.visited[city]=true;
       await inject(scenic);await delay(500);
-      assert.equal(await evaluate('document.querySelectorAll("#city-scene svg").length'),1);
+      assert.equal(await evaluate(`(async () => {
+        const scene = document.getElementById('city-scene');
+        await scene.decode();
+        return scene.getAttribute('src');
+      })()`), './assets/' + E.CITIES[city] + '.webp');
       assert.ok((await evaluate('document.getElementById("city-story").textContent')).length>3);
       await screenshot('art-city-'+E.CITIES[city]);
     }
@@ -115,7 +144,7 @@ async function run() {
     await click('[data-service="upgrades"]');await screenshot('desktop-upgrades');
     await click('#goal');assert.equal(await evaluate('document.querySelectorAll(".goal-row").length'),3);await screenshot('desktop-goals');await click('#dialog-back');
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-    assert.equal(await evaluate('getComputedStyle(document.getElementById("route-line")).animationName'),'none');
+    assert.equal(await evaluate('getComputedStyle(document.querySelector(".route-trail")).animationName'),'none');
     await call('Emulation.setEmulatedMedia',{features:[]});
     checks.push('Six city illustrations, order route shortcut, three explicit goal meters and reduced-motion preference');
     await resize(390,844); await call('Emulation.setTouchEmulationEnabled',{enabled:true}); await click('[data-view="market"]',true); await click('[data-good="0"]',true); assert.equal(await evaluate(`document.querySelector('[data-good="0"]').getAttribute('aria-pressed')`),'true'); await call('Emulation.setTouchEmulationEnabled',{enabled:false}); checks.push('Touch input selects a good');
@@ -141,7 +170,9 @@ async function run() {
     await delay(700);
     if(child.exitCode===null)child.kill();
     // Only remove this checker’s own, resolved profile, never another browser profile.
-    if(path.dirname(PROFILE)===path.resolve(ROOT)&&path.basename(PROFILE)==='.browser-check-profile')for(let n=0;n<8;n++){try{fs.rmSync(PROFILE,{recursive:true,force:true});break;}catch{await delay(300);}}
+    if (path.dirname(profile) === path.resolve(os.tmpdir()) && path.basename(profile).startsWith('caravan-trader-qa-')) {
+      fs.rmSync(profile, { recursive: true, force: true, maxRetries: 8, retryDelay: 300 });
+    }
   }
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

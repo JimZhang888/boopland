@@ -18,6 +18,9 @@ test('all eight dictionaries cover the UI, engine feedback and matching placehol
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'), script = fs.readFileSync(path.join(__dirname, 'game.js'), 'utf8'), engine = fs.readFileSync(path.join(__dirname, 'engine.js'), 'utf8');
   const references = [...[...html.matchAll(/data-i18n(?:-label)?="coffee\.([^"]+)"/g)].map(m => m[1]), ...[...script.matchAll(/\bt\('([a-zA-Z_]+)'/g)].map(m => m[1]), ...[...engine.matchAll(/result\('([a-zA-Z]+)'/g)].map(m => 'msg_' + m[1]).filter(k => k !== 'msg_inactive' && k !== 'msg_arrived'), ...Object.keys(E.ITEMS), ...Object.keys(E.UPGRADES).flatMap(k => [k, k + 'Description'])];
   for (const key of references.filter(key => !key.endsWith('_'))) assert.ok(translations.en[key], key);
+  for (const route of E.ROUTES) {
+    for (const prefix of ['route_', 'goal_', 'perk_']) assert.ok(translations.en[prefix + route], prefix + route);
+  }
   for (const key of ['quality_good', 'quality_weak', 'quality_bitter', 'msg_good', 'msg_weak', 'msg_bitter', ...Object.keys(E.ITEMS).filter(k => k !== 'espresso').map(k => 'action_' + k)]) assert.ok(translations.en[key], key);
 });
 test('all page resources are relative, exist, and language and analytics follow project conventions', () => {

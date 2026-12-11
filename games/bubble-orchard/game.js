@@ -10,8 +10,16 @@
   let state = progress.game || E.createGame(), angle = 0, flight = null, particles = [];
   let dialogType = null, helpReturn = 'home', lastTime = 0, frameId = 0, toastTimer = 0, aimHold = 0, pointerId = null;
   let toastKey = null, toastValues = {}, scale = 1, pixelRatio = 1;
-  const colors = ['#d79788', '#ddcc7d', '#b19eb8', '#94adbf', '#dfb195', '#a6bd88'];
+  const colors = ['#d39785', '#dcc482', '#ac96b0', '#91acbb', '#ddb094', '#a7b98d'];
   const outlines = ['#8f554c', '#8c793a', '#715b7c', '#526d84', '#996445', '#637c46'];
+  const fruitShapes = [
+    'M0-5C-9-12-13-1-8 6Q-4 12 0 9Q5 13 9 5C14-4 8-11 0-5Z',
+    'M0-11C5-11 4-5 8 0C17 12-15 15-8 1C-6-4-6-11 0-11Z',
+    'M-1-10C7-12 12-6 10 2Q8 11 0 11C-8 11-13 4-10-4Q-8-10-1-10Z',
+    'M-4-9a4 4 0 1 1 0 8a4 4 0 1 1 0-8M4-8a4 4 0 1 1 0 8a4 4 0 1 1 0-8M0-1a5 5 0 1 1 0 10a5 5 0 1 1 0-10',
+    'M0-7Q9-12 11-3C13 5 6 10 0 12C-8 9-13 2-10-4Q-6-12 0-7Z',
+    'M0-12Q10-6 11 0Q11 11 0 11Q-11 11-11 0Q-10-6 0-12Z'
+  ].map(d => new Path2D(d));
   function save() {
     if (!hasGame) return;
     progress = S.record(progress, state);
@@ -66,7 +74,11 @@
     const body = $('dialog-body'), actions = $('dialog-actions'); body.replaceChildren(); actions.replaceChildren();
     let title = '';
     if (type === 'home') {
-      title = t('title'); body.append(node('p', t('intro')));
+      title = t('title');
+      const artwork = node('img', '', 'menu-study');
+      artwork.src = 'harvest.webp';
+      artwork.alt = '';
+      body.append(artwork, node('p', t('intro')));
       body.append(node('p', t('progress', { count: progress.stars.filter(Boolean).length, stars: progress.stars.reduce((a, b) => a + b, 0) }), 'dialog-body-summary'));
       body.append(node('p', t('timeNote'), 'small'));
       body.append(node('p', t(storageIssue || 'saveReady'), storageIssue ? 'save-warning' : 'small'));
@@ -174,19 +186,23 @@
       const a = i * Math.PI / 20, r = 16.6 + Math.sin(a * 3 + color) * .55;
       const px = Math.cos(a) * r, py = Math.sin(a) * r; if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
-    ctx.closePath(); ctx.fillStyle = colors[color]; ctx.fill(); ctx.strokeStyle = outlines[color]; ctx.lineWidth = 1.15; ctx.stroke();
-    ctx.strokeStyle = '#fffef770'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(-.4, -.5, 13.7, 3.5, 5.1); ctx.stroke();
-    ctx.strokeStyle = '#49513de0'; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(1, -10); ctx.quadraticCurveTo(-2, -15, 3, -17); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(6, -12, 4, 2, -.5, 0, Math.PI * 2); ctx.fillStyle = '#7c9369'; ctx.fill(); ctx.stroke();
+    ctx.closePath(); ctx.fillStyle = colors[color] + '57'; ctx.fill();
+    ctx.strokeStyle = outlines[color]; ctx.lineWidth = 1.15; ctx.stroke();
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.fillStyle = colors[color]; ctx.fill(fruitShapes[color]);
+    ctx.lineWidth = .9; ctx.stroke(fruitShapes[color]);
     ctx.beginPath();
-    if (color === 0) { ctx.moveTo(0, 7); ctx.bezierCurveTo(-14, -1, -5, -10, 0, -3); ctx.bezierCurveTo(5, -10, 14, -1, 0, 7); }
-    else if (color === 1) { ctx.moveTo(0, -8); ctx.lineTo(7, 0); ctx.lineTo(0, 9); ctx.lineTo(-7, 0); ctx.closePath(); ctx.moveTo(0, -4); ctx.lineTo(0, 5); }
-    else if (color === 2) { [[-4, -3], [4, -3], [0, 5]].forEach(([cx, cy]) => { ctx.moveTo(cx + 4, cy); ctx.arc(cx, cy, 4, 0, Math.PI * 2); }); }
-    else if (color === 3) { for (let i = 0; i <= 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? 3 : 8; i ? ctx.lineTo(Math.sin(a) * r, Math.cos(a) * r) : ctx.moveTo(0, r); } }
-    else if (color === 4) { for (let i = -1; i < 2; i++) { ctx.moveTo(-7, i * 5); ctx.bezierCurveTo(-2, i * 5 - 5, 2, i * 5 + 5, 7, i * 5); } }
-    else { ctx.moveTo(0, -8); ctx.lineTo(8, 7); ctx.lineTo(-8, 7); ctx.closePath(); }
-    ctx.stroke(); ctx.restore();
+    if (color === 2) { ctx.moveTo(3, -7); ctx.quadraticCurveTo(7, 1, 2, 8); }
+    if (color === 4) { ctx.moveTo(0, -5); ctx.bezierCurveTo(-4, -1, 4, 5, 0, 10); }
+    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-1, -8); ctx.quadraticCurveTo(-2, -12, 1, -14);
+    ctx.strokeStyle = '#62684c'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(4, -12, 3.5, 1.6, -.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#9dab84'; ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#fffef7bd'; ctx.beginPath(); ctx.arc(0, 0, 13.5, 3.5, 4.12); ctx.stroke();
+    ctx.strokeStyle = outlines[color] + '8c'; ctx.lineWidth = .65; ctx.beginPath();
+    ctx.arc(0, 0, 14.4, .22, .8); ctx.stroke();
+    ctx.restore();
   }
   function flightPoint() {
     let left = flight.distance;
@@ -219,9 +235,17 @@
     }
     for (const p of E.cells(state.grid, state.phase)) { const q = E.center(p.r, p.c, state.phase); fruit(q.x, q.y, p.color); }
     for (const p of particles) fruit(p.x + p.vx * p.age, p.y + (p.fall ? 180 * p.age * p.age : -40 * p.age), p.color, p.fall ? E.R : E.R * (1 - p.age * .8), Math.max(0, 1 - p.age * 1.7));
-    ctx.strokeStyle = '#697c55'; ctx.lineWidth = 1.4; ctx.fillStyle = '#e5e9da';
+    ctx.strokeStyle = '#817252'; ctx.lineWidth = 1.4; ctx.fillStyle = '#e1cfaa';
     ctx.beginPath(); ctx.moveTo(147, 491); ctx.quadraticCurveTo(180, 479, 213, 491); ctx.lineTo(207, 527); ctx.quadraticCurveTo(180, 532, 153, 527); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(154, 503); ctx.lineTo(207, 503); ctx.moveTo(153, 516); ctx.lineTo(207, 516); ctx.moveTo(166, 488); ctx.lineTo(168, 529); ctx.moveTo(192, 488); ctx.lineTo(191, 529); ctx.stroke();
+    ctx.strokeStyle = '#9b8968'; ctx.lineWidth = .9;
+    ctx.beginPath();
+    for (let y = 499; y < 526; y += 5) {
+      ctx.moveTo(153, y); ctx.quadraticCurveTo(180, y + 5, 207, y);
+    }
+    for (let x = 161; x < 204; x += 9) {
+      ctx.moveTo(x, 493); ctx.quadraticCurveTo(x, 512, 180 + (x - 180) * .87, 528);
+    }
+    ctx.stroke();
     ctx.save(); ctx.translate(E.SHOOTER.x, E.SHOOTER.y); ctx.rotate(angle); ctx.strokeStyle = '#667d53'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(-6, -25); ctx.lineTo(0, -36); ctx.lineTo(6, -25); ctx.stroke(); ctx.restore();
     if (!flight) fruit(E.SHOOTER.x, E.SHOOTER.y, state.current, 20);

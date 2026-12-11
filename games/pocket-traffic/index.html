@@ -5,17 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pocketTraffic.pageTitle">口袋停车场 · Boopland</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=painted-court-20261212">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="book-icon" viewBox="0 0 24 24"><path d="m5 4 13-1 1 16-13 1q-2 0-2-2V6q0-2 2-2Zm2 0 1 16m3-11 4-.3m-4 3.5 4-.3"/></symbol>
+      <symbol id="help-icon" viewBox="0 0 24 24"><path d="M21 12c0 5-4 9-9 9s-9-3.8-9-9 4-9 9-9 9 4 9 9ZM9.5 9a2.6 2.6 0 0 1 5 .5c0 2-2.6 2-2.6 4M12 16.5h.1"/></symbol>
+      <symbol id="undo-icon" viewBox="0 0 24 24"><path d="m9 5-5 5 5 4m-4-4h9a5 5 0 0 1 0 10"/></symbol>
+      <symbol id="restart-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></symbol>
+      <symbol id="hint-icon" viewBox="0 0 24 24"><path d="M8 14a6 6 0 1 1 8 0q-2 1.5-2 4h-4q0-2.5-2-4Zm2 7h4m-2-4v-5l-2-2m2 2 2-2"/></symbol>
+      <symbol id="route-icon" viewBox="0 0 24 24"><path d="M6 16V8a3 3 0 0 1 6 0v7a3 3 0 0 0 6 0V7m-3 2 3-3 3 3"/><circle cx="6" cy="19" r="2"/></symbol>
+    </defs>
+  </svg>
   <main class="game-shell">
     <header class="topbar">
       <a class="back" href="../../games.html" data-i18n="common.back">返回大厅</a>
-      <h1 data-i18n="pocketTraffic.title">口袋停车场</h1>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="m5 7 29-1 1 27-30 1Z" fill="#647d71" stroke="#536354"/><path d="m8 10 23-1 1 21-24 1Z" fill="none" stroke="#e9e2cc"/><path d="M16 27V13h5q7 0 6 5t-10 3" fill="none" stroke="#fff3cf" stroke-width="2.8" stroke-linecap="round"/></svg>
+        <h1 data-i18n="pocketTraffic.title">口袋停车场</h1>
+      </div>
       <nav class="top-actions" data-i18n-label="pocketTraffic.menuLabel">
-        <button id="open-levels" class="icon-button" data-i18n-label="pocketTraffic.levels" data-i18n-title="pocketTraffic.levels"><span aria-hidden="true">▦</span></button>
-        <button id="open-help" class="icon-button" data-i18n-label="pocketTraffic.help" data-i18n-title="pocketTraffic.help"><span aria-hidden="true">?</span></button>
+        <button id="open-levels" class="icon-button" data-i18n-label="pocketTraffic.levels" data-i18n-title="pocketTraffic.levels"><svg class="control-icon" aria-hidden="true"><use href="#book-icon"/></svg></button>
+        <button id="open-help" class="icon-button" data-i18n-label="pocketTraffic.help" data-i18n-title="pocketTraffic.help"><svg class="control-icon" aria-hidden="true"><use href="#help-icon"/></svg></button>
       </nav>
     </header>
     <div class="workspace">
@@ -28,23 +41,32 @@
         </div>
         <div id="arena" class="arena">
           <div class="board-wrap" id="board-wrap">
-            <span class="tape tape-one" aria-hidden="true"></span><span class="tape tape-two" aria-hidden="true"></span>
             <div id="board" class="board" role="group" data-i18n-label="pocketTraffic.boardLabel">
+              <svg class="lot-markings" viewBox="0 0 600 600" aria-hidden="true">
+                <defs><pattern id="bay" width="100" height="100" patternUnits="userSpaceOnUse">
+                  <path d="M1 99Q1.8 55 1 1Q52 2 100 1" fill="none" stroke="#918369" opacity=".52" stroke-width="1.2" stroke-dasharray="6 4"/>
+                  <path d="m3 12 .2-8.5 10-.5" fill="none" stroke="#fff5d9" stroke-width="2.5" stroke-linecap="round"/>
+                </pattern></defs>
+                <rect width="600" height="600" fill="url(#bay)"/>
+                <path d="M598 199 598 4Q430 2 301 3T3 3Q1 181 2 300T3 597Q178 599 301 597T598 597L598 302" fill="none" stroke="#91836a" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
               <div class="exit-lane" aria-hidden="true"></div>
               <div id="ghost" class="ghost" hidden aria-hidden="true"></div>
               <div id="destinations" class="destinations"></div>
               <div id="vehicles" class="vehicles"></div>
             </div>
-            <button id="exit" class="exit-button" data-i18n-label="pocketTraffic.exitLabel" data-i18n-title="pocketTraffic.exitLabel" disabled><span aria-hidden="true">⇢</span></button>
+            <button id="exit" class="exit-button" data-i18n-label="pocketTraffic.exitLabel" data-i18n-title="pocketTraffic.exitLabel" disabled><span aria-hidden="true">➜</span></button>
           </div>
         </div>
       </section>
       <aside class="control-panel">
         <div class="side-note">
-          <p class="eyebrow" id="chapter"></p>
-          <h2 data-i18n="pocketTraffic.tagline">给小车，让一点路。</h2>
-          <svg class="doodle" viewBox="0 0 200 60" aria-hidden="true"><path d="M7 45c25 13 33-29 64-20s-4 29-12 14 42-24 77-19M128 12l12 7-10 8M152 43V22l7-8h22l7 8v21m-35-18 35 1m-29-12 2 12m19-12-1 12M156 43v6h7v-6m17 0v6h6v-6m-34-16 37 1m-32 8 8 1m13 0h7"/></svg>
-          <p id="progress-note"></p>
+          <img class="parking-scene" src="gatehouse.webp" width="960" height="640" alt="" draggable="false">
+          <div class="note-copy">
+            <p class="eyebrow" id="chapter"></p>
+            <h2 data-i18n="pocketTraffic.tagline">给小车，让一点路。</h2>
+            <p id="progress-note"></p>
+          </div>
         </div>
         <div class="selection-line"><strong id="selection"></strong><button id="cancel-preview" class="text-button" data-i18n="pocketTraffic.cancelPreview" hidden>取消预览</button></div>
         <div class="move-controls">
@@ -53,10 +75,10 @@
           <button id="positive" class="direction-button" disabled><span aria-hidden="true">→</span></button>
         </div>
         <div class="actions">
-          <button id="undo" data-i18n="pocketTraffic.undo" disabled>撤销</button>
-          <button id="restart" data-i18n="pocketTraffic.restart">重来</button>
-          <button id="hint" data-i18n="pocketTraffic.hint">提示</button>
-          <button id="route" data-i18n="pocketTraffic.route">路线</button>
+          <button id="undo" disabled><svg class="control-icon" aria-hidden="true"><use href="#undo-icon"/></svg><span data-i18n="pocketTraffic.undo">撤销</span></button>
+          <button id="restart"><svg class="control-icon" aria-hidden="true"><use href="#restart-icon"/></svg><span data-i18n="pocketTraffic.restart">重来</span></button>
+          <button id="hint"><svg class="control-icon" aria-hidden="true"><use href="#hint-icon"/></svg><span id="hint-label" data-i18n="pocketTraffic.hint">提示</span></button>
+          <button id="route"><svg class="control-icon" aria-hidden="true"><use href="#route-icon"/></svg><span data-i18n="pocketTraffic.route">路线</span></button>
         </div>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <p id="save-status" class="save-status"></p>
@@ -73,6 +95,7 @@
   <script src="engine.js"></script>
   <script src="levels.js"></script>
   <script src="persistence.js"></script>
-  <script src="game.js"></script>
+  <script src="cars.js?v=painted-court-20261212"></script>
+  <script src="game.js?v=painted-court-20261212"></script>
 </body>
 </html>

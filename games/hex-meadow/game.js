@@ -20,9 +20,9 @@
   if (!state) state = E.create();
   $('board-defs').innerHTML = A.defs;
   const questIcons = {
-    f:'<path d="M15 31V9M5 24l6-10H8l7-11 7 11h-3l6 10ZM9 30h12"/>',
-    v:'<path d="m3 16 12-10 12 10M6 14v15h18V14M12 29V19h6v10M20 8V4h3v7"/>',
-    w:'<path d="M7 3c21 6-16 10 5 16s13 9 5 13M15 2c21 6-16 10 5 16s13 9 5 13M2 13h4m-1 13h4"/>'
+    f: A.landmark('wood', 15, 31, 28),
+    v: A.landmark('cottage', 15, 30, 28),
+    w: '<path d="M3 6c29-3 30 8 15 14S3 28 7 33" fill="none" stroke="#95bfc0" stroke-width="5"/><path d="M4 6c29-3 30 8 15 14S4 28 8 33" fill="none" stroke="#f5f2d9" stroke-dasharray="4 3" stroke-width="1"/>'
   };
   function setStatus(key, values = {}) { statusKey = key; statusValues = values; $('status').textContent = t(key, values); }
   function save() {
@@ -110,7 +110,7 @@
     $('chapter-title').textContent = t(`chapter${chapter}`);
     $('chapter-next').textContent = nextChapter ? t('chapterNext',{n:nextChapter-state.placed,name:t(`chapter${chapter+1}`)}) : t('chapterFull');
     $('chapter-progress').style.width = `${nextChapter ? (state.placed-chapters[chapter])/(nextChapter-chapters[chapter])*100 : 100}%`;
-    $('chapter-art').innerHTML = `<svg viewBox="-65 -60 130 108">${A.art({type:chapter > 0 ? 'village':'meadow',edges:[...'mmmmmm'],variant:chapter*31})}</svg>`;
+    $('chapter-art').innerHTML = A.chapterArt(chapter);
     $('remaining').classList.toggle('low-supply',state.mode==='classic' && state.remaining<=6);
     $('tile-preview').innerHTML = A.preview(E.current(state, rotation));
     $('tile-name').textContent = t(E.current(state).type); $('rotation-label').textContent = t('rotation', { n: rotation + 1 });

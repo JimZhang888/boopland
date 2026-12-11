@@ -7,56 +7,57 @@
     "8 languages × 9 viewports; live language changes preserve state; translated hints/help/menu and return links",
     "Daily route completes; generated random route resumes with identical seed and positions",
     "Malformed JSON, out-of-range save and denied localStorage recover safely without blocking gameplay",
-    "HTTP under a site subdirectory; game input and return to lobby preserve language"
+    "HTTP under a site subdirectory; game input and return to lobby preserve language",
+    "Search finds the illustrated card; its cover decodes, and the card reopens the saved route and rules artwork"
   ],
   "viewports": [
     {
       "label": "zh-CN",
       "width": 320,
       "height": 568,
-      "board": 203
+      "board": 266
     },
     {
       "label": "zh-CN",
       "width": 375,
       "height": 667,
-      "board": 302
+      "board": 331
     },
     {
       "label": "zh-CN",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "zh-CN",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "zh-CN",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "zh-CN",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "zh-CN",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "zh-CN",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "zh-CN",
@@ -68,49 +69,49 @@
       "label": "en",
       "width": 320,
       "height": 568,
-      "board": 175
+      "board": 241
     },
     {
       "label": "en",
       "width": 375,
       "height": 667,
-      "board": 290
+      "board": 331
     },
     {
       "label": "en",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "en",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "en",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "en",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "en",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "en",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "en",
@@ -122,49 +123,49 @@
       "label": "ja",
       "width": 320,
       "height": 568,
-      "board": 187
+      "board": 248
     },
     {
       "label": "ja",
       "width": 375,
       "height": 667,
-      "board": 302
+      "board": 331
     },
     {
       "label": "ja",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "ja",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "ja",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "ja",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "ja",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "ja",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "ja",
@@ -176,49 +177,49 @@
       "label": "ko",
       "width": 320,
       "height": 568,
-      "board": 179
+      "board": 248
     },
     {
       "label": "ko",
       "width": 375,
       "height": 667,
-      "board": 288
+      "board": 331
     },
     {
       "label": "ko",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "ko",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "ko",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "ko",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "ko",
       "width": 1024,
       "height": 768,
-      "board": 573
+      "board": 563
     },
     {
       "label": "ko",
       "width": 1280,
       "height": 720,
-      "board": 525
+      "board": 552
     },
     {
       "label": "ko",
@@ -230,49 +231,49 @@
       "label": "fr",
       "width": 320,
       "height": 568,
-      "board": 187
+      "board": 248
     },
     {
       "label": "fr",
       "width": 375,
       "height": 667,
-      "board": 284
+      "board": 331
     },
     {
       "label": "fr",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "fr",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "fr",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "fr",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "fr",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "fr",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "fr",
@@ -284,49 +285,49 @@
       "label": "de",
       "width": 320,
       "height": 568,
-      "board": 177
+      "board": 245
     },
     {
       "label": "de",
       "width": 375,
       "height": 667,
-      "board": 276
+      "board": 331
     },
     {
       "label": "de",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "de",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "de",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "de",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "de",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "de",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "de",
@@ -338,49 +339,49 @@
       "label": "es",
       "width": 320,
       "height": 568,
-      "board": 187
+      "board": 248
     },
     {
       "label": "es",
       "width": 375,
       "height": 667,
-      "board": 298
+      "board": 331
     },
     {
       "label": "es",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "es",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "es",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "es",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "es",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "es",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "es",
@@ -392,49 +393,49 @@
       "label": "pt-BR",
       "width": 320,
       "height": 568,
-      "board": 175
+      "board": 248
     },
     {
       "label": "pt-BR",
       "width": 375,
       "height": 667,
-      "board": 284
+      "board": 331
     },
     {
       "label": "pt-BR",
       "width": 390,
       "height": 844,
-      "board": 338
+      "board": 346
     },
     {
       "label": "pt-BR",
       "width": 568,
       "height": 320,
-      "board": 227
+      "board": 229
     },
     {
       "label": "pt-BR",
       "width": 844,
       "height": 390,
-      "board": 297
+      "board": 299
     },
     {
       "label": "pt-BR",
       "width": 768,
       "height": 1024,
-      "board": 320
+      "board": 610
     },
     {
       "label": "pt-BR",
       "width": 1024,
       "height": 768,
-      "board": 576
+      "board": 563
     },
     {
       "label": "pt-BR",
       "width": 1280,
       "height": 720,
-      "board": 530
+      "board": 552
     },
     {
       "label": "pt-BR",
@@ -450,9 +451,11 @@
     "phone-win.png",
     "desktop-game.png",
     "short-landscape-de.png",
-    "small-phone-de.png"
+    "small-phone-de.png",
+    "lobby-desktop.png",
+    "lobby-phone.png"
   ],
   "errors": [],
   "browser": "Chrome/158.0.8127.108",
-  "elapsedSeconds": 16
+  "elapsedSeconds": 17
 }

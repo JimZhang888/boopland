@@ -1,6 +1,6 @@
 # 滑行邮差 · Glide Post
 
-绘本花园风的协作滑行益智游戏。选择兔子邮差，让它一直滑到边缘、花盆或同伴，再借彼此停到同字母邮筒。所有邮差同时到站即可完成；邮筒本身不会让邮差停下，已经到站的邮差仍能移动。
+噗通纸感漫画风的协作滑行益智游戏。选择兔子邮差，让它一直滑到边缘、花盆或同伴，再借彼此停到同字母邮筒。所有邮差同时到站即可完成；邮筒本身不会让邮差停下，已经到站的邮差仍能移动。
 
 ## 游玩
 
@@ -34,11 +34,26 @@
 
 存档键 `boopland-glide-post-v1`，保存当前关卡 / 生成种子、位置、选择、步数、提示次数、撤销历史、教程状态和最佳记录。48 关记录永久保留，另保留最近 90 条每日 / 随机记录。读取时验证版本、位置、重复占位、障碍、计数和历史合法移动；异常数据安全回退，存储不可用时提示并继续游玩。
 
-兔子、邮筒、花盆、花园背景、纸纹与封面为本游戏原创 SVG。编号 A/B/C 与勾号同时表达身份和状态，不依赖颜色区分。默认遵循系统减少动画设置。无声音功能，因此无需实时暂停；切到后台保存进度，无计时或后台循环。
+棋盘与插画采用项目的噗通艺术风格，以《街角咖啡店》G 版「人物精修」为参考。封面聚焦邮差把信塞进投递口的一刻。三位邮差分别戴砖红便帽、系蓝围巾、戴叶饰贝雷帽，目标邮筒分别为圆柱形、带旗立式、屋顶形。实心字母标记邮差，浅底字母标记邮筒，到站另显示勾号。花盆、同伴和落点的点击区域与棋盘格对齐。滑行动画遵循系统减少动画设置。
 
-2026-12-10 美术更新：三位圆脸兔子分别戴邮差帽、蓝色围巾和带叶子的贝雷帽，配有信封、挎包及字母徽章。棋盘改为淡彩石板花园，花盆有鲜花、绿叶和浅紫小花三种造型；背景加入手绘草坡、花草与小屋，操作面板采用航空信笺边饰。四册路线使用轻微不同的地面配色。滑行与到站反馈使用短暂动画，结算展示本关邮差合影；减少动画模式下取消动画。
+大厅、玩法说明和关卡信笺共用自包含的 `cover.svg`。内置图像生成工具绘制主插画、九宫格透明图集和街景底图，已压缩为本地资源。`art.js` 从 `tokens.webp` 截取邮差、邮筒和花盆，叠加字母与格线。`lane.webp` 为游戏背景，`postmark.svg` 用于页签和界面图标。需要替换封面时，使用 `node games/glide-post/author-cover.cjs <封面图.webp>` 重新封装横幅。游戏运行无需执行这一步。
 
-角色与场景图形集中在 `art.js`，背景在 `garden.svg`。`node games/glide-post/author-cover.cjs` 从同一套角色图形重新生成静态 `cover.svg`，保持大厅、玩法弹窗与游戏内角色一致，无需联网或构建即可游玩。
+<details>
+<summary>插画生成提示词</summary>
+
+**封面精修**　第一张参考图为兔子投信初稿，第二张为项目 G 版画风参考。
+
+Refine image 1 (rabbit delivering mail) into the exact graphic language of reference image 2 (the cafe drawing). Keep image 1's subject, pose, single ivory rabbit and terracotta pillar postbox, paw delivering the envelope into the mail slot, ear angles, warm friendly feeling and local streetscape. Use image 2 as a strong STYLE reference: clean, soft brown pencil outline, large FLAT matte color fields, simplified botanical and architectural outlines and rounded facial features; far fewer interior strokes and very soft short shadows. Remove dense all-over hatching and distressed speckles. The paper is warm ivory, light and luminous like image 2, the foreground sage jacket, ochre leather satchel and dusty red cap and postbox are softly colored. Natural picture-book character with a little cheek color, two or three subtle construction lines on the satchel, sleeve cuff and brass slot. Reframe as a slightly wider medium shot, showing both ear tips and both feet in comfortable margins; envelope/slot in the central third. A soft simplified receding lane and a single plant, with background subdued toward the edges. No text or logos. 3:2 landscape cover.
+
+**棋子图集**　参考图为定稿封面。
+
+Derive a 3 by 3 GAME SPRITE SHEET from the supplied rabbit postal illustration as the style and character reference. Create precisely nine SEPARATE illustrated objects on a genuinely transparent background, aligned to a perfectly regular 3x3 grid in a SQUARE canvas. Each object entirely contained and centered in its own cell with clear transparent margins. No grid lines, no text, numbers, letters, badges, sheets, floor, borders, cast shadows or enclosing shapes. Each silhouette reads clearly at 45 px. Row 1: THREE full-body ivory rabbit mail couriers in charming compact mid-glide poses, each with a cream envelope and little leather satchel, puffy tail, long ears, one heel trailing: left sunny courier with terracotta peaked cap and olive jacket facing right; middle pale smoky gray rabbit with folded ear, teal-blue neckerchief and blue postal jacket looking to the left; right pale biscuit rabbit with ochre beret with a little leaf and mustard coat facing right. Faces attentive, ears and poses distinct, all full body, roughly the same apparent height. Row 2: THREE different freestanding SMALL POSTBOXES shown from a slight three-quarter angle; left terracotta cylindrical pillar post box with domed top, brass horizontal mail slot like reference, middle grey teal-blue rectangular rounded rural postbox on short tan wooden post with raised flag, right ochre mustard house-shaped mail pillar with pitched roof and horizontal slot. Row 3: THREE terracotta POTTED PLANTS, all physically blocked by squat heavy planters: a loose cluster of white daisies with ochre centers; broad sage-green leafy plant in a ribbed red clay pot; a little cluster of lavender spikes in a light ochre flowerpot. Match the style of the reference: flat softened colored pencil shapes, fine but readable warm umber outlines, soft cheek color, simple silhouettes and a few material seams. Same scale within each row, arranged with uniform spacing so each tile can be cropped as an individual transparent asset.
+
+**街景底图**　参考图为定稿封面。
+
+Create a companion background illustration for the supplied postal game cover, the same warm delicately pencilled town. Very wide landscape 16:9 panoramic airy visual, printed on a nearly plain ivory sheet of uncoated stationery. Compose as a light, delicate pencil-and-wash marginal sketch expanding in from the bottom corners of an otherwise empty page. Leftmost edge, a cropped two-story village post office facade with muted sage shutters, a gently striped awning, a planter at its doorstep and thin cobblestone marks. Far right edge a smaller narrow pair of rooftops with clay tiles, a slim tree and a garden wall. Quiet warm cream page fills the ENTIRE center 65% and upper two thirds, almost all loose linework and faint washes. Buildings predominantly at the OUTERMOST edges and along bottom, readable but intended to stay behind a puzzle board. Gently receding curb and a few tiny quiet roof silhouettes along bottom only. Warm-gray pencil lines, understated pale sage, light biscuit, dusty apricot, soft patches of warm afternoon shade. Match simple clean shapes and sensitive outlines of the reference, much lighter with more white paper. No text, symbols, mailboxes, players, people, animals, game interface, board, logos or picture frame.
+
+</details>
 
 ## 验证
 
@@ -47,6 +62,6 @@
 - 8 种语言 × 9 种视口：320×568、375×667、390×844、568×320、844×390、768×1024、1024×768、1280×720、1920×1080。游玩主操作不发生页面溢出；规则与关卡菜单允许弹窗内部滚动。
 - 证据见 `qa/engine-results.json`、`qa/browser-results.json` 与该目录截图。测试脚本使用现有 Chrome / Edge 和 Node 22+，不增加网站运行依赖；仅关闭自己创建的浏览器。
 - 未实测实体手机、Safari、Firefox，未做八语言母语审校。浏览器触摸模拟不等于实体手机性能验收。
-- 2026-12-10 美术更新后重新运行以上引擎与浏览器检查：48 关及生成路线验证通过，Chrome 158 下 72 组语言 / 视口组合通过，控制台和资源请求无错误。已人工查看桌面、手机、小竖屏、短横屏、玩法弹窗和手机结算截图；最新证据覆盖于上述 `qa/` 文件。
+- 本次噗通美术更新通过 48 关最短解、90 条生成路线和 Chrome 158 下全部 72 组语言与视口检查。浏览器实测了大厅搜索、封面加载、开局、提示、撤销、重开、结算与存档续玩。已查看桌面、手机、小竖屏、短横屏、玩法弹窗、结算和大厅卡片截图。
 
 大厅编号 154，分类“益智”。91.3 为与大厅相同 v1 四维口径的编辑评价，不是玩家投票或外部商店分数；详细依据见 `../../docs/game-rating-reports/glide-post-2026-12-09.md`。

@@ -66,6 +66,25 @@ async function main(){
   const root=path.resolve(__dirname,'../..');server=http.createServer((req,res)=>{let p;try{p=decodeURIComponent(new URL(req.url,'http://local').pathname).replace(/^\/preview\//,'');}catch{res.writeHead(400);return res.end();}const f=path.resolve(root,p);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);return res.end();}const type={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'}[path.extname(f)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type});fs.createReadStream(f).pipe(res);});await new Promise(r=>server.listen(0,'127.0.0.1',r));
   const base='http://127.0.0.1:'+server.address().port+'/preview/';await c.nav(base+'games/glide-post/index.html?lang=zh-CN');await c.click('#begin');await c.key('ArrowRight','ArrowRight');assert.equal((await save()).state.moves,1);await c.click('.back');for(let i=0;i<100;i++){if((await c.val('location.href')).includes('/preview/games.html?lang=zh-CN'))break;await sleep(30);}assert.ok((await c.val('location.href')).includes('/preview/games.html?lang=zh-CN'),await c.val(()=>JSON.stringify({url:location.href,link:document.querySelector('.back')?.href,dialog:document.querySelector('#dialog')?.open,hit:document.elementFromPoint(34,37)?.outerHTML})));
   result.checks.push('HTTP under a site subdirectory; game input and return to lobby preserve language');
+  await c.click('#search');
+  await c.call('Input.insertText',{text:'滑行邮差'});
+  const card = '.game-card[href*="/glide-post/"]';
+  await c.val(async selector => {
+   const cover = document.querySelector(selector + ' .cover img');
+   await cover.decode();
+  }, card);
+  assert.equal(await c.val('document.querySelectorAll(".game-card").length'),1);
+  await shot('lobby-desktop');
+  await c.size(390,844);
+  await shot('lobby-phone');
+  await c.click(card);
+  for(let i=0;i<100 && !await c.val('!!document.querySelector("#board")');i++) await sleep(30);
+  assert.ok((await c.val('location.href')).includes('/glide-post/index.html?lang=zh-CN'));
+  await c.click('#help');
+  await c.val('document.querySelector(".welcome-art").decode()');
+  await c.click('#close');
+  assert.equal((await save()).state.moves,1);
+  result.checks.push('Search finds the illustrated card; its cover decodes, and the card reopens the saved route and rules artwork');
   result.errors=c.errors();assert.deepEqual(result.errors,[]);result.elapsedSeconds=Math.round((Date.now()-started)/1000);fs.writeFileSync(path.join(output,'browser-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify({browser:result.browser,checks:result.checks,viewports:result.viewports.length,elapsedSeconds:result.elapsedSeconds,errors:result.errors},null,2));
  }finally{if(server)server.close();try{await c.call('Browser.close');}catch{}socket.close();child.kill();await sleep(400);const resolved=path.resolve(profile);if(resolved.startsWith(path.resolve(output)+path.sep)&&path.basename(resolved).startsWith('profile-')){try{fs.rmSync(resolved,{recursive:true,force:true,maxRetries:5,retryDelay:100});}catch{}}}
 }

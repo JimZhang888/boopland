@@ -1,6 +1,6 @@
 # 纸上台球 · Paper Billiards
 
-偏写实的俯视 2D 台球游戏：深绿台呢、木质球桌、六袋口、球体高光和阴影。外围保留 Boopland 的暖纸色界面。纯 HTML、CSS、JavaScript、Canvas 和 SVG，无联网素材、依赖安装或构建步骤。
+俯视 2D 台球游戏，采用噗通艺术风格。灰绿色台呢、浅木球杆和缝线皮袋口以铅笔轮廓勾出。桌面的纸质记分卡配有球手擦巧粉的插画，手机竖屏时收成桌边的窄条。所有资源均随游戏提供，可直接打开。
 
 从大厅搜索「纸上台球」进入，入口为 `games/paper-billiards/index.html`。
 
@@ -29,7 +29,7 @@
 - `scene.js`：缓存的木纹和台呢、球体与球杆、瞄准线、落袋动画、横竖屏坐标变换。绘图设备像素比最多为 2。
 - `game.js`：鼠标 / 触摸 / 键盘输入、暂停、弹窗、音效、成绩、界面与模拟同步。闲置时仅在画面变化时重绘，后台暂停动画帧。
 - `translations.js`：中、英、日、韩、法、德、西、巴西葡语，接入 `../../i18n.js`。语言入口仅在欢迎页，返回大厅链接保留语言参数。
-- `cover.svg`：大厅封面与图标；所有资源使用相对路径与普通脚本，不使用模块或 `fetch` 读取本地数据。
+- `club-room.webp` 用于大厅封面与游戏记分卡，以《街角咖啡店》G 版为风格参考，表现球手在午后球房给杆头擦巧粉。`cover.svg` 是八球球杆徽章，`paper-grain.svg` 提供界面的纸面纹理。
 - 存储键 `boopland-paper-billiards-v1`：最佳清台杆数及音效开关。刷新后重新摆球，不恢复未完成的一局。存储不可用不阻止游戏。
 - 使用全站 `../../analytics.js`；本地文件及回环地址不发送统计请求。
 
@@ -54,3 +54,14 @@ node --test games/paper-billiards/engine.test.cjs
 - 大厅字体子集补充了新文案所需字符，字体缓存版本同步更新。
 
 杆法改动在 Chrome 中直接打开本地游戏入口，实测触摸选点、键盘微调、按钮及拖杆出杆、暂停和杆后回中。桌面、平板、手机横竖屏共检查十种视口，另在 320×568 和 568×320 检查了八种语言的击点面板。触摸操作使用浏览器模拟，完整清台和双人胜负由引擎测试覆盖。
+
+本次美术改版使用 Chrome 检查了上述九种尺寸。八种语言均在 320×568 和 568×320 检查了双人模式和击点面板，未发现页面溢出或主要按钮受遮挡。鼠标击球、模拟触摸拖杆、转屏续局、暂停和重新摆球均已操作验证。另从单球残局击入最后一球，检查了短横屏的清台结算、最佳成绩和再开一局。大厅搜索、封面加载、带语言参数往返和直接打开本地文件均通过检查。
+
+<details>
+<summary>球房插画的 ImageGen 提示词</summary>
+
+使用内置 ImageGen，风格参考图为 `docs/art-reference/boopland-style-corner-coffee-g.png`，成品为本目录的 `club-room.webp`。
+
+> Use case: illustration-story. Create a NEW full-bleed, landscape 3:2 storybook illustration for the Boopland Paper Billiards game. Reference image 1 supplies only the house drawing style, the finely observed but simplified human features and hands, warm cream paper, pencil contours, muted opaque gouache fills and very delicate paper grain. Depict a neighborhood billiards club on a warm pale afternoon. A distinctive young adult woman with a wavy dark chestnut bob tucked behind one ear, warm ivory rolled-sleeve shirt and rust-clay waistcoat with two small horn buttons chalks a cue, eyes gently focused on the small dusty blue chalk cube in one hand touching the tip of the nearly upright slim maple cue held steadily in her other hand. Natural fingers, no gloves. She is the main event, shown from waist up, centered just left of middle so her entire head, hands and chalk are legible in a centered square crop. A prominent sage-jade felt billiards table crosses the bottom foreground diagonally, near pocket with saddle leather trim and a few recognizable solid and striped billiard balls on its surface, including a dark ink 8-ball. Honey-oak trim. In the background a simple hanging green enamel billiard lamp and softly indicated window. Prioritize the face and chalking gesture, clear silhouette and quiet background, like the art in a neighborhood club handbook. Gentle natural light. Tactile colored-pencil and small areas of watercolor on textured paper with warm grey-brown linework, flat editorial picture-book composition. No text, captions, signage, borders, paper frames, UI, logos or watermark. Do not depict coffee or a cafe.
+
+</details>

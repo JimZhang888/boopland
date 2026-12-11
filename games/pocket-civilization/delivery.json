@@ -16,13 +16,11 @@
     "smallScreenDialogChecks": 16
   },
   "visualUpdate": {
-    "edition": "Boopland paper sketch",
-    "assets": ["assets/paper-miniatures.svg", "assets/paper-island.svg"],
-    "authoringSource": "assets/paper-art.cjs",
-    "previousAssetsRetained": ["assets/miniatures.webp", "assets/island-journal.webp", "assets/generation.json"],
-    "totalImageBytes": 66254,
+    "edition": "Boopland illustrated island atlas",
+    "assets": ["assets/survey-table.webp", "assets/island-tiles.webp", "assets/islanders.webp"],
+    "totalImageBytes": 624404,
     "browserReport": "verification/browser-report.json",
-    "verified": ["8 languages, 9 viewports", "intro submit remains visible", "all 12 SVG frames render with transparent gutters", "unexplored terrain pixel isolation", "missing atlas fallback", "file and HTTP gameplay"]
+    "verified": ["8 languages, 9 viewports", "intro submit remains visible", "12 island frames and 6 character frames with transparent gutters", "unexplored terrain pixel isolation", "missing atlas fallback", "file and HTTP gameplay", "lobby search and illustrated cover"]
   },
   "verificationLimits": [
     "No physical touch device, Safari, or Firefox testing",

@@ -4,7 +4,7 @@
   "path": "./games/backpack-frontier/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/backpack-frontier/cover.svg",
+  "cover": "./games/backpack-frontier/trail-pack.webp",
   "locales": {
     "en": { "title": "Backpack Frontier", "description": "Rotate gear, connect star bonuses and craft trail treasures across sixteen offline battles." },
     "ja": { "title": "リュックの遠征", "description": "道具を回し、星をつなぎ、山の装備を合成。16駅のオフライン遠征へ。" },

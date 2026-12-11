@@ -4,7 +4,7 @@
   "path": "./games/seat-harmony/index.html",
   "category": "益智",
   "color": "#dce5d8",
-  "cover": "./games/seat-harmony/cover.svg",
+  "cover": "./games/seat-harmony/assets/window-seat.webp",
   "locales": {
     "en": { "title": "Little Seat Wishes", "description": "Arrange neighbours, window seats and tablemates across four little journeys and 32 thoughtful seating puzzles." },
     "ja": { "title": "となりの小さな願い", "description": "隣席、窓側、同じ卓。4つの小さな旅で、32の座席図にみんなの願いを叶えよう。" },

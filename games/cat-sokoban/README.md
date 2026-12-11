@@ -1,6 +1,6 @@
 # 猫咪推箱子 · 纸箱手记
 
-24 个原创关卡，四章可以自由选择的手绘小屋。延续纸纹、铅笔线稿和低饱和配色，加入猫洞、铜铃、栅门、逐关思路提示、三花挑战与章节纪念章。
+24 个原创关卡，四章可以自由选择的手绘小屋。画风取自噗通《街角咖啡店》G 版。戴草绿领巾的橘猫在木地板上推纸箱，缝线爪印垫标出目标，归位的纸箱会盖上绿勾。房间里还有猫洞、铜铃、栅门、逐关思路提示、三花挑战与章节纪念章。
 
 ## 四章与机关
 
@@ -58,4 +58,4 @@ node games/cat-sokoban/browser.test.cjs
 
 证据见 `qa/browser-results.json`、`qa/font-results.json` 与同目录截图。未在实体手机、Safari 或 Firefox 实测；极端小窗口允许受控滚动以保证操作可达。
 
-`author-cover.cjs` 使用本游戏 SVG 图形重建封面；游戏运行不依赖此脚本。浏览器检查使用本地 Chrome / Edge 和 Node 内置 CDP 客户端，不依赖 npm 包。
+棋盘角色和家具共用透明图集 `art/room-pieces.webp`，地板、墙纸与机关由 `art.js` 绘制。大厅封面和游戏内的小幅插画共用 `cover.svg`。更新插画时，在本目录运行 `node author-cover.cjs <插画.webp>` 可将图片嵌入封面。浏览器检查使用本地 Chrome / Edge 和 Node 内置 CDP 客户端。

@@ -7,3 +7,29 @@
 @media(max-width:649px) and (orientation:portrait){.panel .turn-note{display:none}.enemy-hud{padding:3px;gap:4px}.enemy-stat{font-size:11px;gap:5px;padding:3px}.enemy-stat b{font-size:11px}}
 @media(max-height:430px) and (orientation:landscape){.panel .turn-note{display:none}.enemy-hud{padding:2px}.enemy-stat{font-size:11px;gap:5px;padding:3px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* The stitched rail and inventory slips sit around the wooden pegboard. */
+.stage {
+  background: repeating-linear-gradient(1deg, transparent 0 18px, #9a8e7310 18px 19px),
+    #ebe9dd;
+  box-shadow: inset 0 0 0 1px #b9baa6;
+  border-radius: 8px 11px 6px 10px;
+}
+.statusbar { border-color: #b6bca3; }
+.panel .eyebrow {
+  color: #51654f;
+  border-bottom: 1px dashed #b4baa4;
+  padding-bottom: 5px;
+}
+.choice, .orb { border-radius: 8px 5px 9px 5px; }
+.choice-icon { color: #61785d; }
+.aim-controls input { accent-color: #556e52; }
+.dialog-body .cover {
+  display: block;
+  height: clamp(112px, 32dvh, 222px);
+  object-position: 50% 55%;
+  border-radius: 6px 10px 5px 8px;
+}
+@media (max-height: 430px) and (orientation: landscape) {
+  .dialog-body .cover { float: right; width: 34%; height: 110px; margin: 0 0 6px 14px; }
+}

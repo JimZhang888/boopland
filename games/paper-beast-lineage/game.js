@@ -5,6 +5,7 @@
   const t = (key, vars) => I.t('paper-beast.' + key, vars);
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SAVE_KEY = 'boopland-paper-beast-v1';
+  const coverPath = './assets/family-album.webp';
   let saved = null, badSave = false, storageOK = true;
   try { const raw = localStorage.getItem(SAVE_KEY); if (raw) { saved = E.restore(raw); badSave = !saved; } } catch { storageOK = false; }
   let state = saved || E.newGame(20261201), selected = state.roster[0], mode = 'move', chosenSkill = '', rewardChoice = '', pairing = 1;
@@ -66,7 +67,7 @@
     requestAnimationFrame(sizeBoard);
   }
   function picture(title, subtitle) {
-    return `<div class="camp-picture"><img src="cover.svg" alt=""><div class="chapter-slip"><p>${esc(subtitle || t('chapter' + state.generation))}</p><h2>${esc(title)}</h2><p>${t('generation', { n: state.generation })}</p></div></div>`;
+    return `<div class="camp-picture"><img src="${coverPath}" alt=""><div class="chapter-slip"><p>${esc(subtitle || t('chapter' + state.generation))}</p><h2>${esc(title)}</h2><p>${t('generation', { n: state.generation })}</p></div></div>`;
   }
   function campCard(u, child = false) {
     const st = E.stats(u);
@@ -145,7 +146,7 @@
     let title = '', html = '', actionLabel = t('close'); modalCallback = () => $('modal').close();
     if (kind === 'intro' || kind === 'help') {
       title = t('tutTitle');
-      html = `<img class="welcome-art" src="cover.svg" alt=""><p>${t('tagline')}</p>${badSave && kind === 'intro' ? `<p>${t('corrupt')}</p>` : ''}${[1,2,3,4,5,6].map(n => `<div class="tutorial-row"><b>${n}</b><p>${t('tut' + n)}</p></div>`).join('')}`;
+      html = `${kind === 'intro' ? `<img class="welcome-art" src="${coverPath}" alt="">` : ''}<p>${t('tagline')}</p>${badSave && kind === 'intro' ? `<p>${t('corrupt')}</p>` : ''}${[1,2,3,4,5,6].map(n => `<div class="tutorial-row"><b>${n}</b><p>${t('tut' + n)}</p></div>`).join('')}`;
       if (kind === 'intro') {
         html += `<label class="seed-field">${t('seed')}<input id="seed-input" value="20261201" maxlength="32" inputmode="text"></label>`;
         actionLabel = t('start'); modalCallback = () => { const seed = $('seed-input').value || '20261201'; state = E.newGame(/^\d+$/.test(seed) ? Number(seed) : seed); selected = 1; $('modal').close(); act(() => E.startBattle(state)); };

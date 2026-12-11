@@ -304,7 +304,7 @@
     document.querySelector('.wave-progress').classList.toggle('visible', game.status === 'wave');
     $('wave-progress-fill').style.width = `${game.totalInWave ? (game.totalInWave - game.queue.length - game.enemies.length) / game.totalInWave * 100 : 0}%`;
     const b = game.buildings.find(b => b.id === selectedId);
-    $('board-instruction').innerHTML = Art.icon('info') + escapeHTML(selectedType ? tr('buildingHint', { unit: unit(selectedType).name, action: tr(selectedType === 'wall' ? 'dragWalls' : 'clickPlace') }) : b ? tr('selectedHint', { unit: unit(b.type).name }) : tr('deployHint'));
+    $('board-instruction').innerHTML = Art.icon('info') + escapeHTML(selectedType ? tr('buildingHint', { unit: unit(selectedType).name, action: tr(selectedType === 'wall' ? 'dragWalls' : 'clickPlace') }) : b ? tr('selectedHint', { unit: unit(b.type).name }) : `${COLS} × ${ROWS} · ${tr('freeBuild')}`);
     $('roster-hint').textContent = selectedType ? tr('rosterSelected', { unit: unit(selectedType).name }) : tr('rosterHint');
     document.querySelectorAll('[data-type]').forEach(button => {
       const active = button.dataset.type === selectedType;
@@ -384,33 +384,28 @@
 
   const background = document.createElement('canvas'); background.width = W; background.height = H;
   const bg = background.getContext('2d');
-  function random(seed) { const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  const mapPaper = new Image();
+  mapPaper.addEventListener('load', makeBackground);
+  mapPaper.src = 'assets/field-map.webp';
+
   function makeBackground() {
-    bg.fillStyle = '#eeecdc'; bg.fillRect(0, 0, W, H);
-    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-      const seed = y * COLS + x;
-      bg.fillStyle = ['#edeada', '#efeede', '#e8e9d6', '#f0eedf', '#e9ead8'][Math.floor(random(seed) * 5)];
-      bg.globalAlpha = .65; bg.fillRect(x * CELL, y * CELL, CELL, CELL);
-      if (random(seed + 19) > .52) {
-        bg.strokeStyle = '#bec7a3'; bg.lineWidth = 1.1; bg.globalAlpha = .38;
-        const px = (x + .2 + random(seed + 7) * .55) * CELL, py = (y + .25 + random(seed + 8) * .5) * CELL;
-        bg.beginPath(); bg.moveTo(px - 4, py); bg.lineTo(px - 6, py - 5); bg.moveTo(px - 3, py + 1); bg.lineTo(px - 1, py - 6); bg.moveTo(px + 1, py + 1); bg.lineTo(px + 4, py - 3); bg.stroke();
+    bg.fillStyle = '#f8f1dc';
+    bg.fillRect(0, 0, W, H);
+    if (mapPaper.complete && mapPaper.naturalWidth) bg.drawImage(mapPaper, 0, 0, W, H);
+
+    // Keep the map wash beneath a regular, legible pencil grid.
+    for (let i = 0; i <= Math.max(COLS, ROWS); i++) {
+      bg.lineWidth = i % 5 === 0 ? 1.6 : 1.1;
+      bg.strokeStyle = i % 5 === 0 ? '#8d987f99' : '#98a18b80';
+      bg.beginPath();
+      if (i <= COLS) {
+        bg.moveTo(i * CELL, 0); bg.lineTo(i * CELL + .45, H * .51); bg.lineTo(i * CELL, H);
       }
+      if (i <= ROWS) {
+        bg.moveTo(0, i * CELL); bg.lineTo(W * .46, i * CELL + .45); bg.lineTo(W, i * CELL);
+      }
+      bg.stroke();
     }
-    bg.globalAlpha = 1; bg.strokeStyle = '#b7c29f70'; bg.lineWidth = .9;
-    for (let x = 0; x <= COLS; x++) { bg.beginPath(); bg.moveTo(x * CELL, 0); bg.lineTo(x * CELL + .5, H * .47); bg.lineTo(x * CELL, H); bg.stroke(); }
-    for (let y = 0; y <= ROWS; y++) { bg.beginPath(); bg.moveTo(0, y * CELL); bg.lineTo(W * .6, y * CELL + .4); bg.lineTo(W, y * CELL); bg.stroke(); }
-    for (let i = 0; i < 2300; i++) { bg.fillStyle = `rgba(96,106,68,${random(i + 470) * .05})`; bg.fillRect(random(i + 71) * W, random(i + 85) * H, 1, 1); }
-    // Faint pencil landmarks are traversable ground, not obstacles.
-    bg.save(); bg.globalAlpha = .32; bg.strokeStyle = '#9eaa86'; bg.lineWidth = 1.2;
-    for (const [x, y] of [[2.4, 2.3], [16.5, 2.2], [3.6, 9.8], [16.3, 10.9], [9.3, 1.3]]) {
-      bg.beginPath(); bg.ellipse(x * CELL, y * CELL, 13, 5, -.2, 0, Math.PI * 2); bg.stroke();
-      bg.beginPath(); bg.moveTo((x - .18) * CELL, y * CELL); bg.lineTo(x * CELL, (y - .17) * CELL); bg.lineTo((x + .2) * CELL, y * CELL); bg.stroke();
-    }
-    bg.translate(CELL * 1.45, CELL * 11.4); bg.strokeStyle = '#7b8967';
-    bg.beginPath(); bg.moveTo(0, -18); bg.lineTo(5, 5); bg.lineTo(0, 1); bg.lineTo(-5, 5); bg.closePath(); bg.stroke(); bg.moveTo(0, -13); bg.lineTo(0, 18); bg.moveTo(-14, 0); bg.lineTo(14, 0); bg.stroke();
-    bg.font = '11px Georgia'; bg.fillStyle = '#7b8967'; bg.textAlign = 'center'; bg.fillText('N', 0, -24); bg.restore();
-    bg.save(); bg.fillStyle = '#a0ac8b'; bg.globalAlpha = .43; bg.font = 'italic 11px "Segoe UI", sans-serif'; bg.translate(CELL * 14.5, CELL * 12.45); bg.rotate(-.03); bg.direction = locale.direction; bg.textAlign = 'left'; bg.fillText(tr('mapMotto'), 0, 0, CELL * 4.8); bg.restore();
   }
   function resizeCanvas() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -422,7 +417,7 @@
   }
   new ResizeObserver(resizeCanvas).observe(canvas);
   // Fit the whole 20 × 13 map into the remaining space in either orientation.
-  const stage = document.querySelector('.board-stage');
+  const stage = document.querySelector('.map-space');
   function fitBoard() {
     const scale = Math.min(stage.clientWidth / W, stage.clientHeight / H);
     $('canvas-wrap').style.width = Math.max(1, Math.floor(W * scale)) + 'px';
@@ -434,27 +429,32 @@
   function drawPath(points, preview = false) {
     if (points.length < 2) return;
     ctx.save(); ctx.beginPath(); points.forEach((p, i) => { const x = (p.x + .5) * CELL, y = (p.y + .5) * CELL; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.lineWidth = preview ? 13 : 20; ctx.strokeStyle = preview ? '#98ab7830' : '#c8bf9740'; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
-    ctx.lineWidth = preview ? 1.8 : 1.7; ctx.strokeStyle = preview ? '#718c55b0' : '#b39e75aa'; ctx.setLineDash([5, 7]); ctx.lineDashOffset = -game.time * 6; ctx.stroke();
+    ctx.lineWidth = preview ? 13 : 17; ctx.strokeStyle = preview ? '#82966d30' : '#cf9b632c'; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.lineWidth = preview ? 2.4 : 2.8; ctx.strokeStyle = preview ? '#617f5b' : '#ad7746'; ctx.setLineDash(preview ? [3, 7] : [9, 8]); ctx.lineDashOffset = -game.time * 6; ctx.stroke();
     ctx.setLineDash([]);
     if (!preview) for (let i = 3; i < points.length - 1; i += 5) {
       const p = points[i], next = points[i + 1]; ctx.save(); ctx.translate((p.x + .5) * CELL, (p.y + .5) * CELL); ctx.rotate(Math.atan2(next.y - p.y, next.x - p.x));
-      ctx.strokeStyle = '#b29a69'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-3, -4); ctx.lineTo(2, 0); ctx.lineTo(-3, 4); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = '#97683e'; ctx.beginPath(); ctx.moveTo(-4, -6); ctx.lineTo(4, 0); ctx.lineTo(-4, 6); ctx.closePath(); ctx.fill(); ctx.restore();
     }
     ctx.restore();
   }
+  const endpoints = [
+    [ENTRY, Art.markers.entry, '#c88a5036', 'entryMap'],
+    [EXIT, Art.markers.home, '#93a27557', 'homeMap']
+  ];
   function drawEndpoints() {
-    ctx.save(); ctx.translate(CELL * .5, CELL * 6.5);
-    ctx.fillStyle = '#dec7a078'; ctx.fillRect(-CELL / 2, -CELL / 2, CELL, CELL); ctx.strokeStyle = '#b28459'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(-19, -20); ctx.lineTo(-14, -23); ctx.lineTo(-11, 20); ctx.lineTo(-18, 21); ctx.closePath(); ctx.fillStyle = '#cbb390'; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-9, -8); ctx.lineTo(14, -8); ctx.lineTo(14, -15); ctx.lineTo(25, -2); ctx.lineTo(14, 11); ctx.lineTo(14, 4); ctx.lineTo(-9, 4); ctx.closePath(); ctx.fillStyle = '#b9895f'; ctx.fill();
-    ctx.font = 'bold 7px "Segoe UI"'; ctx.fillStyle = '#98734e'; ctx.textAlign = 'center'; ctx.direction = locale.direction; ctx.fillText(tr('entryMap'), 2, 22, CELL * .85); ctx.restore();
-    ctx.save(); ctx.translate(CELL * 19.5, CELL * 6.5);
-    ctx.fillStyle = '#c5d2ac80'; ctx.fillRect(-CELL / 2, -CELL / 2, CELL, CELL); ctx.strokeStyle = '#576d48'; ctx.lineWidth = 1.8;
-    ctx.fillStyle = '#92a37b'; ctx.beginPath(); ctx.moveTo(-20, 14); ctx.lineTo(-21, -6); ctx.lineTo(-12, -16); ctx.lineTo(15, -15); ctx.lineTo(23, -6); ctx.lineTo(21, 16); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-23, -5); ctx.lineTo(23, -5); ctx.stroke(); ctx.fillStyle = '#43573b'; ctx.fillRect(-5, 0, 12, 16); ctx.fillRect(-16, 0, 6, 5); ctx.fillRect(12, 0, 6, 5);
-    ctx.beginPath(); ctx.moveTo(5, -16); ctx.lineTo(5, -43); ctx.stroke(); ctx.fillStyle = '#829460'; ctx.beginPath(); ctx.moveTo(6, -42); ctx.lineTo(22, -38); ctx.lineTo(6, -32); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.font = 'bold 7px "Segoe UI"'; ctx.textAlign = 'center'; ctx.fillStyle = '#63784f'; ctx.direction = locale.direction; ctx.fillText(tr('homeMap'), 1, 25, CELL * .85); ctx.restore();
+    for (const [cell, marker, tint, label] of endpoints) {
+      ctx.save();
+      ctx.translate(cell.x * CELL, cell.y * CELL);
+      ctx.fillStyle = tint;
+      ctx.fillRect(0, 0, CELL, CELL);
+      if (marker.complete && marker.naturalWidth) ctx.drawImage(marker, 0, -3, CELL, CELL * .9);
+      ctx.font = '600 8px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#594f3b';
+      ctx.textAlign = 'center'; ctx.direction = locale.direction;
+      ctx.fillText(tr(label), CELL / 2, CELL - 2, CELL * .92);
+      ctx.restore();
+    }
   }
   function rangeCircle(x, y, range, color, dashed = true) {
     if (!range) return;

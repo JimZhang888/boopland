@@ -4,6 +4,7 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t('peg.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), panel = $('panel'), overlay = $('overlay');
   const SAVE_KEY = 'boopland-peg-expedition-v1';
+  const coverPath = './assets/marble-waystation.webp';
   const symbols = { stone: '●', needle: '✧', ward: '◇', bloom: '✿', comet: '★' };
   const colors = { stone: '#c9d2c2', needle: '#d7c999', ward: '#aebea0', bloom: '#d9b6b2', comet: '#b1c5d1' };
   let raw = null, canSave = true;
@@ -39,7 +40,7 @@
   function begin() { started = true; closeDialog(); save(); render(); }
   function introduction(initial) {
     dialog(t('title'), body => {
-      const cover = node('img', null, 'cover'); cover.src = './cover.svg'; cover.alt = ''; body.append(cover);
+      const cover = node('img', null, 'cover'); cover.src = coverPath; cover.alt = ''; body.append(cover);
       body.append(node('p', t(initial && loaded ? 'continueText' : 'subtitle')));
       if (initial && corrupt) body.append(node('p', t('corrupt'), 'notice'));
       const ul = node('ul'); for (let i = 1; i <= 5; i++) ul.append(node('li', t('intro' + i))); body.append(ul);
@@ -86,7 +87,7 @@
   }
   function endDialog() {
     const won = state.phase === 'won';
-    dialog(t(state.phase), body => { const img = node('img', null, 'cover'); img.src = './cover.svg'; img.alt = ''; body.append(img, node('p', t(won ? 'winText' : 'loseText'))); statNodes(body); }, [
+    dialog(t(state.phase), body => { const img = node('img', null, 'cover'); img.src = coverPath; img.alt = ''; body.append(img, node('p', t(won ? 'winText' : 'loseText'))); statNodes(body); }, [
       { text: t('restart'), fn: () => startNew(false), primary: true }, { text: t('retry'), fn: () => startNew(true) }, { text: t('close'), fn: closeDialog }
     ], 'end');
   }
@@ -208,9 +209,13 @@
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
     ctx.fillStyle = '#87917420'; ctx.beginPath(); ctx.ellipse(0, 34, 27, 5, 0, 0, Math.PI * 2); ctx.fill();
     line([[-7, 19], [-9, 32], [-16, 33]], '#596550', 3); line([[6, 19], [10, 31], [16, 32]], '#596550', 3);
-    path([[-13, -2], [12, -3], [17, 23], [-18, 22]], '#a9bda1', '#56674e', 1.7); circle(0, -12, 10, '#ead9b7');
-    path([[-16, -15], [-9, -29], [7, -28], [13, -15]], '#b4c69e'); line([[-21, -14], [19, -14]], '#56674e', 2);
-    circle(4, -10, 1, '#424c40', null); line([[-10, -1], [12, 20]], '#806d52', 2); path([[7, 7], [24, 9], [23, 23], [8, 22]], '#c8a57c'); line([[9, 10], [16, 16], [23, 11]], '#806d52');
+    path([[-13, -2], [12, -3], [17, 23], [-18, 22]], '#d2af7e', '#756249', 1.7);
+    circle(0, -12, 10, '#ead2af');
+    path([[-10, -8], [-12, -16], [-7, -22], [3, -23], [9, -18], [6, -15], [1, -17], [-4, -13], [-7, -13], [-7, -8]], '#876c52', '#655644');
+    line([[-9, -17], [-5, -19], [2, -20]], '#b29675', .9);
+    circle(5, -11, 1.1, '#424c40', null);line([[4, -6], [7, -7]], '#7b5d4e', 1);
+    path([[-10, -2], [0, -3], [8, -5], [11, 1], [4, 3], [5, 11], [-1, 10], [-3, 4], [-10, 3]], '#9db6c3', '#596f73');
+    line([[-10, 3], [12, 20]], '#806d52', 2); path([[7, 7], [24, 9], [23, 23], [8, 22]], '#c8a57c'); line([[9, 10], [16, 16], [23, 11]], '#806d52');
     line([[-13, 3], [-23, 11]], '#68745f', 3); circle(-25, 8, 5, '#e7cf91'); ctx.restore();
   }
   function creature(type, x, y, scale = 1) {
@@ -271,15 +276,27 @@
       text(e.hp + '/' + e.maxHp + (e.shield ? ' ◇' + e.shield : ''), x, 74, 9);
     });
     ctx.save(); ctx.translate(0, 80);
-    path([[7, 2], [351, 3], [354, 424], [7, 426]], '#fbf8ed', '#96a184', 1.8); line([[10, 5], [348, 7], [350, 420]], '#c6cbb6', .8);
-    for (let i = 0; i < 8; i++) line([[12, 66 + i * 43], [348, 68 + i * 43]], '#bcc4ac26', .8);
+    path([[3, 1], [355, 2], [357, 433], [4, 434]], '#d4b88e', '#918064', 1.5);
+    path([[9, 8], [349, 7], [351, 422], [9, 425]], '#fbf5e4', '#a39170', 1.4);
+    line([[12, 11], [346, 10], [348, 418]], '#c6b893', .8);
+    for (let i = 0; i < 8; i++) {
+      const y = 66 + i * 43;
+      line([[12, y], [66 + i * 5, y - 1], [232, y + 2], [348, y + 1.5]], '#a98d5f2c', .8);
+      line([[17 + i * 37, y + 5], [56 + i * 37, y + 4]], '#bfa57944', .65);
+    }
     sprig(22, 407, .7); sprig(339, 407, .8);
     text('↓', 180, 423, 16, 'center', '#879477');
     for (const p of state.pegs) {
       if (!p.active) { circle(p.x, p.y, 1.7, '#b7c0ab55', null); continue; }
-      circle(p.x + 1, p.y + 2, 7, '#68745f15', null);
-      circle(p.x, p.y, p.type === 'normal' ? 6.5 : 8.5, p.type === 'crit' ? '#e4cf91' : p.type === 'refresh' ? '#b4cbd0' : '#c7d3b5', '#6b7b5f', 1.15);
-      if (p.type !== 'normal') text(p.type === 'crit' ? '★' : '↻', p.x, p.y + .2, 11); else line([[p.x - 2, p.y - 2], [p.x + 1, p.y - 3]], '#f8f6e8', 1.2);
+      const special = p.type !== 'normal', radius = special ? 8.5 : 6.5;
+      const fill = p.type === 'crit' ? '#ead396' : p.type === 'refresh' ? '#b7cdd1' : '#cbd6b8';
+      circle(p.x + 1, p.y + 2, radius, '#73634828', null);
+      circle(p.x, p.y, radius, fill, '#657455', 1.2);
+      if (special) text(p.type === 'crit' ? '★' : '↻', p.x, p.y + .2, 11);
+      else {
+        line([[p.x - 4, p.y + 1], [p.x, p.y + 3.5], [p.x + 4, p.y + 1]], '#84916d', .8);
+        line([[p.x - 2.5, p.y - 2], [p.x, p.y - 3.1], [p.x + 2, p.y - 2.5]], '#fcfaec', 1);
+      }
     }
     if (state.phase === 'combat') {
       let x = 180, y = 26, vx = Math.sin(angle) * 430, vy = Math.cos(angle) * 430;

@@ -98,7 +98,6 @@
     $('test').querySelector('use').setAttribute('href', testing ? '#i-pencil' : '#i-play');
     $('running-controls').hidden = !testing || simulation.status !== 'running';
     $('test-hud').hidden = !testing;
-    $('scene-note').hidden = testing || design.length > 3;
     $('paused-banner').hidden = !testing || !simulation.paused || simulation.status !== 'running';
     $('pause').setAttribute('aria-label', t(testing && simulation.paused ? 'resume' : 'pause'));
     $('pause').querySelector('use').setAttribute('href', testing && simulation.paused ? '#i-play' : '#i-pause');
@@ -264,6 +263,10 @@
     const content = $('dialog-content'); content.replaceChildren();
     if (dialogMode === 'help') {
       content.append(title(t('helpTitle')));
+      const illustration = create('img', 'handbook-cover');
+      illustration.src = 'cover.svg';
+      illustration.alt = '';
+      content.append(illustration);
       const steps = create('div', 'help-steps');
       ['Build','Support','Test'].forEach((name,i) => {
         const row = create('div','help-step'), copy = create('p');

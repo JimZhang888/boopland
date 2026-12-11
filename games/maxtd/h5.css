@@ -225,7 +225,7 @@ html:not([lang="zh-CN"]) .brand-title { font: 650 20px var(--body-font); letter-
   .wave-banner > span:last-child { display: none; }
   .wave-banner strong { font-size: 20px; }
 }
-/* Inline SVG portraits use the same moving parts as the cached battlefield frames. */
+/* Small facility accents pause with the battle. */
 .factory-smoke { animation: factory-smoke 2s ease-out infinite; }
 .factory-fire { animation: factory-fire .8s ease-in-out infinite alternate; }
 .radar-sweep { transform-origin: 73px 16px; animation: radar-sweep 3s linear infinite; }
@@ -255,4 +255,152 @@ button, a { touch-action: manipulation; }
 @media (max-width: 700px) {
   .note-actions { min-width: 0; flex-shrink: 1; }
   .note-actions button { overflow-wrap: anywhere; }
+}
+
+/* The playable sheet sits on a scout's desk. The desk never receives board input. */
+:root {
+  --paper: #f6f2e8;
+  --card: #fffcf2;
+  --ink: #424c40;
+  --green: #526b4c;
+  --pencil-line: #c6bfa9;
+  --paper-shadow: 1px 2px 0 #877c5724;
+}
+body { background: var(--paper); }
+.masthead { border-color: #cbc6b4; }
+.header-actions .icon-button, .header-actions .text-button {
+  color: var(--green); background: #fffcf3; border: 1px solid #c5c8b7;
+  border-radius: 11px 9px 12px 8px; box-shadow: var(--paper-shadow);
+}
+.header-actions button:hover { background: #edf0e3; }
+.resource-label, .small-value, .best-resource small, .buff b { color: #646c5b; }
+.global-buffs { background: #e8eddf; border-color: #cdd4c0; color: #52634d; }
+.status-pill { border-radius: 3px 5px 4px 3px; color: #4f6647; }
+.status-pill.fighting { color: #805028; }
+.status-pill.ended { color: #894d39; }
+.board-paper, .roster, .modal {
+  background: var(--card); border-color: var(--pencil-line);
+  border-radius: 6px 10px 6px 8px; box-shadow: var(--paper-shadow);
+}
+.board-topline, .board-bottomline { color: #626a58; padding-inline: 4px; }
+.board-topline { align-items: center; }
+.board-topline strong { color: #535e49; font: 600 13px var(--body-font); }
+.board-stage {
+  position: relative; isolation: isolate; display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: stretch; justify-content: stretch; overflow: hidden;
+  padding: clamp(4px, 1.2vmin, 13px); border: 1px solid #c4ae87;
+  border-radius: 4px 6px 3px 5px;
+  background: #ecd5ae url("assets/field-desk.webp") center / cover no-repeat;
+}
+.map-space { display: flex; min-width: 0; min-height: 0; align-items: center; justify-content: center; }
+.canvas-wrap { border: 0; border-radius: 1px; outline: 1px solid #9e987c; box-shadow: 0 0 0 3px #fff8e6, 2px 4px 0 3px #6a533a38; }
+.route-button { color: #4f6548; font-weight: 600; }
+.field-note, .field-note.has-unit { background: #faf8ef; border-color: #c4c7b4; }
+.field-note strong { color: #435b41; }
+.selection-hint, #wave-preview, .next-wave .tiny-label { color: #606950; }
+.speed-control { border-color: #c9c6ad; background: #eeeadb; }
+.speed { color: #646953; }
+.speed.active { color: #344b37; background: #fffdf5; box-shadow: 0 1px 3px #70644835; }
+.primary-button { background: #536e50; border-color: #4b6042; border-radius: 5px 8px 4px 6px; box-shadow: 0 2px 0 #3b5039; }
+.primary-button:hover { background: #496246; }
+.primary-button.paused { background: #936d49; }
+.manual-illustration { width: 100%; height: clamp(84px, 20dvh, 160px); object-fit: cover; object-position: 50% 65%; display: block; margin-top: 14px; border: 1px solid var(--pencil-line); border-radius: 4px 7px 4px 5px; }
+.modal { box-shadow: 3px 5px 0 #31432c30; }
+.modal::backdrop { background: #41493970; backdrop-filter: blur(2px); }
+
+/* Keep the illustrated unit and its printed name together at every card size. */
+.roster::before { display: none; }
+.roster-header { border-bottom: 1px dashed #c9c8b4; }
+.roster-header h2 > span:first-child { margin: 0; color: #4c5d48; font: 650 17px var(--body-font); }
+.roster [data-type] {
+  position: relative; isolation: isolate; border: 1px solid #c9c4af;
+  border-radius: 5px 8px 5px 7px; background: #f9f3e5; gap: 3px;
+}
+.roster [data-type="sniper"], .roster [data-type="speed"] { background: #eef1e5; }
+.roster [data-type="rocket"], .roster [data-type="damage"] { background: #faf0df; }
+.roster [data-type="disruptor"], .roster [data-type="slow"] { background: #f5ede9; }
+.roster [data-type]::before { display: none; }
+.roster [data-type]:hover { border-color: #8b9779; box-shadow: var(--paper-shadow); }
+.roster [data-type].selected { border-color: #4c6947; background-color: #e6edda; box-shadow: inset 0 0 0 1.5px #58714e; }
+.roster [data-type].selected::after { content: "✓"; position: absolute; right: 2px; top: 2px; background: #506a49; border-radius: 50%; color: #fffdf3; width: 16px; height: 16px; font: 600 12px/16px var(--body-font); text-align: center; }
+.roster [data-type].unaffordable { opacity: 1; filter: none; }
+.roster [data-type].unaffordable .guide-portrait { opacity: .58; }
+.roster [data-type].unaffordable .unit-cost { color: #8b513b; }
+.roster .unit-cost { color: #80603c; }
+.coin-mini { color: #927244; }
+.unit-shortcut { color: #757866; font-variant-numeric: tabular-nums; }
+.guide-portrait {
+  display: block; aspect-ratio: 1; flex: none;
+  background-image: url("assets/field-guide.webp"); background-size: 400% 200%;
+  background-repeat: no-repeat; mix-blend-mode: multiply;
+}
+.roster .guide-portrait, .roster .wall-art {
+  width: auto; height: clamp(32px, 10dvh, 112px); max-width: 100%; min-height: 0;
+  aspect-ratio: 1; flex: 0 1 auto;
+}
+.roster .wall-art .guide-portrait, .note-art .guide-portrait, .unit-portrait .guide-portrait {
+  height: 100%; width: auto; margin-inline: auto;
+}
+.guide-portrait svg, .roster .guide-portrait svg {
+  position: static; display: block; width: 100%; height: 100%; margin: 0; transform: none;
+}
+.detail-modal .unit-portrait { width: auto; height: clamp(70px, 22dvh, 156px); }
+@media (min-width: 1001px) and (min-height: 601px) {
+  .app-shell { padding-inline: clamp(16px, 2.3vw, 38px); }
+  .game-layout { grid-template-columns: minmax(0, 1fr) clamp(260px, 24vw, 325px); gap: 14px; }
+  .battle-section { grid-template-rows: minmax(0, 1fr) 48px minmax(52px, auto); }
+  .board-paper { grid-template-rows: 24px minmax(0, 1fr) 28px; }
+  .header-actions .text-button { width: auto; padding-inline: 12px; }
+  .header-actions .text-button > span:not(.icon) { display: inline; }
+  .command-strip { gap: clamp(20px, 3.5vw, 60px); }
+  .roster { padding: 10px; }
+  .roster .unit-name, .roster .wall-card strong { font-size: 14px; }
+  .roster .unit-cost { font-size: 12px; }
+}
+@media (max-width: 700px) and (min-height: 501px) {
+  .board-stage { padding: 4px; container-type: size; }
+  .board-stage::before {
+    content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
+    width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg);
+    background: #ecd5ae url("assets/field-desk.webp") center / cover no-repeat;
+  }
+  .roster .guide-portrait, .roster .wall-art { height: 31px; }
+  .roster [data-type] { gap: 1px; }
+}
+@media (max-width: 700px) and (min-height: 501px) and (max-height: 620px) {
+  .roster .guide-portrait, .roster .wall-art { display: block; height: 20px; }
+}
+@media (max-height: 600px) and (min-width: 501px) {
+  .board-stage { padding: 3px; }
+  .roster .guide-portrait, .roster .wall-art { display: none; }
+}
+@media (min-width: 550px) and (min-height: 300px) and (max-height: 440px) {
+  .app-shell > main { grid-template-rows: 52px minmax(0, 1fr); }
+  .command-panel { grid-template-rows: 28px 22px; }
+  .game-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) 44px;
+    gap: 4px;
+  }
+  .battle-section { display: contents; }
+  .board-paper { grid-area: 1 / 1 / 2 / 8; }
+  .roster {
+    grid-area: 1 / 8 / 2 / -1; grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 3px;
+  }
+  .roster .wall-card { grid-column: span 2; }
+  .roster [data-type] { min-height: 0; gap: 1px; padding: 1px; }
+  .roster .wall-art { height: 26px; }
+  .battle-controls { grid-area: 2 / 1 / 3 / 7; gap: 4px; }
+  #wave-btn { flex: 1; height: 44px; min-width: 0; padding: 3px; line-height: 1.15; }
+  .field-note, .field-note.has-unit { grid-area: 2 / 7 / 3 / -1; }
+  .field-note .note-actions { max-width: 58%; }
+  .note-actions button { flex: 1 1 auto; white-space: normal; overflow-wrap: anywhere; line-height: 1.1; }
+}
+@media (min-width: 550px) and (max-width: 699px) and (max-height: 440px) {
+  #wave-btn > span:first-child { display: none; }
+}
+@media (min-width: 700px) and (min-height: 355px) and (max-height: 440px) {
+  .roster .guide-portrait, .roster .wall-art { display: block; height: 26px; }
 }

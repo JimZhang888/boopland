@@ -34,5 +34,5 @@
       "description": "Gire os canos de papel para ligar cada terminal à fonte. 99 plantas em cinco tamanhos de tabuleiro."
     }
   },
-  "cover": "./games/pipe-workshop/cover.svg"
+  "cover": "./games/pipe-workshop/assets/valve-bench.webp"
 }

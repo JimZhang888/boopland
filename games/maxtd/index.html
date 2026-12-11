@@ -49,12 +49,11 @@
         <section class="battle-section" aria-label="战场" data-i18n-label="maxtd.battleAria">
           <div class="section-heading"><div><span class="live-dot"></span><h2 data-i18n="maxtd.battleTitle">作战沙盘</h2><span class="english-label" data-i18n="maxtd.battleEyebrow">THE BATTLEFIELD</span></div><span class="map-size">20 × 13 <span data-i18n="maxtd.freeBuild">自由布防</span></span></div>
           <div class="board-paper">
-            <div class="board-topline"><span><span class="orange-dot"></span> <span data-i18n="maxtd.entryNote">敌军由西侧进入</span></span><span><span data-i18n="maxtd.homeNote">守住东侧指挥部</span> <span class="green-dot"></span></span></div>
-            <div class="board-stage"><div class="canvas-wrap" id="canvas-wrap">
+            <div class="board-topline"><span><span class="orange-dot"></span> <span data-i18n="maxtd.entryNote">敌军由西侧进入</span></span><strong data-i18n="maxtd.battleTitle">作战沙盘</strong><span><span data-i18n="maxtd.homeNote">守住东侧指挥部</span> <span class="green-dot"></span></span></div>
+            <div class="board-stage"><div class="map-space"><div class="canvas-wrap" id="canvas-wrap">
               <canvas id="battlefield" width="1040" height="676" tabindex="0" aria-label="20列13行塔防战场。选中单位后点击格子部署；可用方向键移动光标，回车部署或选中。" data-i18n-label="maxtd.canvasAria"></canvas>
               <div class="wave-banner" id="wave-banner" hidden><span class="tiny-label" data-i18n="maxtd.incoming">敌军来袭</span><strong id="wave-banner-text">第 01 波</strong><span data-i18n="maxtd.holdLine">守好你的防线！</span></div>
-            </div>
-            </div>
+            </div></div></div>
             <div class="board-bottomline"><span id="board-instruction"><span data-icon="info"></span> 选择单位，再点击方格部署</span><button id="path-btn" class="route-button active" aria-pressed="true"><span data-icon="path"></span> <span data-i18n="maxtd.route">行军路线</span> <span class="switch-dot"></span></button></div>
             <div class="paper-corner"></div>
           </div>
@@ -97,6 +96,7 @@
     <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
     <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button>
     <span class="tiny-label" data-i18n="maxtd.manualEyebrow"></span><h2 data-i18n="maxtd.manualTitle"></h2><p class="modal-intro" data-i18n="maxtd.manualIntro"></p>
+    <img class="manual-illustration" src="assets/field-manual.webp" alt="" width="1008" height="672" loading="lazy">
     <div class="manual-steps">
       <article><b>01</b><div><h3 data-i18n="maxtd.manualMazeTitle"></h3><p data-i18n="maxtd.manualMazeBody"></p></div></article>
       <article><b>02</b><div><h3 data-i18n="maxtd.manualTeamTitle"></h3><p data-i18n="maxtd.manualTeamBody"></p></div></article>

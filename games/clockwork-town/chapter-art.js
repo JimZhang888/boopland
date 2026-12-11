@@ -1,28 +1,13 @@
-/* Chapters 02–06: the courtyard's paper stocks, upper-left light and character master. */
+/* Chapters 02–06: painted settings and interactive machinery. */
 (function(root){
   'use strict';
   const P=typeof module==='object'&&module.exports?require('./paper-surface.js'):root.ClockworkPaper;
-  const prefix='chapter-',paper={texture:'./assets/pressed-leaf-paper.png',scale:420,emboss:true,materials:true};
-  const cloud=(x,y,scale=1)=>`<path data-paper="cotton" transform="translate(${x} ${y}) scale(${scale})" d="M0 22q-3-14 12-15 7-21 24-9 14-12 24 7 16-2 20 17Z" fill="#fff7e3"/>`;
+  const prefix='chapter-';
   const tag=(x,y,n)=>`<path data-paper="note" d="M${x-25} ${y-15}h50l5 26h-60Z" fill="#ead6a9"/><text x="${x}" y="${y+4}" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#526b55">${n}</text>`;
-  const tube=(d,color='#719481',width=11)=>`<g filter="url(#chapter-lift-card)" fill="none"><path d="${d}" stroke="${color}" stroke-width="${width}"/><path d="${d}" stroke="#c4d5b9" stroke-width="${width*.34}" transform="translate(-1 -1)"/></g>`;
+  const tube=(d,color='#719481',width=11)=>`<g fill="none"><path d="${d}" stroke="${color}" stroke-width="${width}"/><path d="${d}" stroke="#c4d5b9" stroke-width="${width*.34}" transform="translate(-1 -1)"/></g>`;
   const bolts=(x,y,w,h)=>[[x+8,y+8],[x+w-8,y+8],[x+8,y+h-8],[x+w-8,y+h-8]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.3" fill="#647e65"/>`).join('');
   function plant(x,y,scale=1,color='#7b9d76'){
     return `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 0q-5-35 7-70" fill="none" stroke="#617f5a" stroke-width="2"/><path data-paper="wall" d="M1-21q-27 1-28-23Q-7-47 1-21ZM3-37q25 0 29-25Q9-62 3-37ZM6-53q-19-6-16-25Q9-74 6-53Z" fill="${color}"/><path d="m-20-39 21 18m23-33L3-37" stroke="#c4d3a5" stroke-width="1" fill="none"/></g>`;
-  }
-  function skyline(lit=false){
-    return `<g data-layer="distant" clip-path="url(#chapter-window)"><path data-paper="distant" d="M82 366V239l41-25 42 25v77h28V205l40-28 40 28v112h28V250l39-24 39 24v65h31V190l39-34 40 34v126h31v-88l42-27 42 27v88h30V261l42-30 41 30v54h31v-94l43-26 43 26v95h27v-67l42-28 43 28v118Z" fill="#c3d2c2"/><path data-paper="distant" d="M96 366V295h74v71m142 0v-91h61v91m184 0v-84h68v84m166 0v-95h70v95" fill="#b4c7b5"/>${lit?[131,231,331,442,548,672,754,869].map((x,i)=>`<path data-paper="cotton" d="M${x} ${254+i%2*37}h8v14h-8Z" fill="#eddaa2"/>`).join(''):''}</g>`;
-  }
-  function frame(s){
-    const colors={workshop:'#e8e5d7',tower:'#e1e9df',greenhouse:'#e1ece3',bridge:'#dfeae5',station:'#e6ebe1'};
-    return `<path d="M57 536V192Q57 91 181 91H811Q944 91 944 192V536Q510 593 57 536Z" fill="#d6c6a6"/>
-      <path data-paper="cotton" d="M66 528V194Q66 104 183 104H809Q931 104 931 194V528Q510 579 66 528Z" fill="#fff4dd"/>
-      <path data-paper="sky" d="M82 510V198Q82 119 187 119H805Q915 119 915 198V510Z" fill="${colors[s.room]||'#e1e9df'}"/>`;
-  }
-  function floor(color='#b5c5a1'){
-    return `<path d="M67 484Q488 452 937 484l-23 73q-431 40-840-2Z" fill="#8fa78c"/>
-      <path d="M67 478Q488 448 937 478l-25 67q-431 40-838-2Z" fill="${color}"/>
-      <path d="M84 530q415 27 824-2" stroke="#e0e4c9" stroke-width="1" opacity=".6" fill="none"/>`;
   }
   function workshop(s,{gear,placed}){
     const f=s.flags;
@@ -31,10 +16,7 @@
       const d=[[1,0,-28],[2,30,0],[4,0,28],[8,-30,0]].filter(([bit])=>mask&bit).map(([,dx,dy])=>`M${cx} ${cy}l${dx} ${dy}`).join(' ');
       return `<rect data-paper="wall" x="${cx-27}" y="${cy-25}" width="54" height="50" rx="5" fill="#8ea98e"/>${tube(d,f.power?'#557f68':'#6b8a72',10)}<circle data-paper="cotton" cx="${cx}" cy="${cy}" r="5.5" fill="#dfc489"/>`;
     }).join('');
-    return `<path data-paper="wall" d="M90 199q405-106 818-7v291H90Z" fill="#efdfbf"/>
-      <path d="M90 200q405-107 818-8v13Q496 110 90 215Z" fill="#7e9b85"/>
-      <path d="M99 270h799M99 346h799M99 422h799m-698-150v37m92-39v38m154 39v37m102-112v37m126 39v37m102 40v31" stroke="#c2ad85" stroke-width="1" opacity=".28" fill="none"/>
-      ${floor()}
+    return `
       <path d="M108 470V218h12v252Zm778 0V213h12v257Z" fill="#72927a"/>
       <path data-paper="recess" d="M647 216v-57q43-29 89 0v57Z" fill="#839f90"/>
       <path data-paper="cotton" d="M656 207v-44q35-21 71 0v44Z" fill="#f4e7c5"/>
@@ -76,10 +58,7 @@
   }
   function tower(s,{gear}){
     const f=s.flags;
-    return `${skyline(!!f.won)}${cloud(119,162,.85)}${cloud(760,171,.9)}
-      <circle data-paper="cotton" cx="535" cy="173" r="34" fill="#eed7a5"/>
-      <path data-paper="distant" d="M85 427q175-85 344-7 184-105 478 2v75H85Z" fill="#b6c8ad"/>
-      ${floor()}
+    return `
       <path d="M98 421v65m67-72v66m66-72v66m68-70v67m482-65v68m67-64v68m66-57v62" stroke="#688f78" stroke-width="6" fill="none"/>
       <path d="M88 418q104-21 230-18m453 4q82 3 152 24" stroke="#9db796" stroke-width="9" fill="none"/>
       <path d="M590 484V223h150v261Z" fill="#779780"/>
@@ -113,7 +92,7 @@
   }
   function greenhouse(s,{placed}){
     const f=s.flags;
-    return `${cloud(133,144,.8)}${cloud(755,143,.85)}${skyline(true)}
+    return `
       <path d="M102 480V263q0-130 389-135 393 5 393 135v217Z" fill="#789d85"/>
       <path data-paper="cotton" d="M114 477V264q0-117 377-122 381 5 381 122v213Z" fill="#eae5ca"/>
       <path data-paper="sky" d="M126 475V266q0-106 365-111 369 5 369 111v209Z" fill="#d8e5d8"/>
@@ -121,7 +100,7 @@
       <path d="M122 264h740m-740 104h740M286 169v306M492 145v330m206-306v306" stroke="#7fa087" stroke-width="7" fill="none"/>
       <path d="M125 261h736M283 173v296M489 151v318M695 173v296" stroke="#c6d6b9" stroke-width="2" fill="none"/>
       <path data-paper="cotton" d="m145 249 48-47-24 47Zm194 2 43-71-22 71Zm229 0 43-65-23 65Zm173-1 27-35-13 35Z" fill="#edf0df"/>
-      ${floor()}
+
       <path d="M122 360h205v17H122Zm18 17h9v101h-9Zm166 0h10v101h-10Z" fill="#78967a"/>
       <path data-paper="cotton" d="M116 355h218v11H116Z" fill="#dcc59a"/>
       <path d="M134 337h26l-4 18h-18Z" fill="#c29e74"/>${plant(147,338,.45)}
@@ -150,13 +129,7 @@
   }
   function bridge(s,{gear,placed}){
     const f=s.flags,angle=Math.max(-10,Math.min(10,(s.weights[2]+s.weights[3]*2-s.weights[0]*3-s.weights[1])*.9));
-    return `${skyline(true)}${cloud(129,159,.9)}${cloud(745,160,.9)}
-      <path data-paper="distant" d="M82 429q104-63 230-12 95-50 221-2 173-69 380 15v87H82Z" fill="#aac4aa"/>
-      <path d="M67 484Q488 452 937 484l-23 73q-431 40-840-2Z" fill="#7d9f91"/>
-      <path data-paper="wall" d="M69 459q425-32 865 0l-20 85q-415 40-840-2Z" fill="#a8c6ba"/>
-      <path data-paper="cotton" d="M114 504q147-17 278 0 151 16 296-4 85-12 183 0l-5 8q-99-8-184 5-145 19-292-1-134-14-278 1Z" fill="#dae4ce"/>
-      <path d="M134 535q163-14 304 0 170 11 403-6" stroke="#edf0d9" stroke-width="2" fill="none"/>
-      <path d="M75 443q236-26 458 4v40q-250 14-458-1Z" fill="#74957b"/>
+    return `<path d="M75 443q236-26 458 4v40q-250 14-458-1Z" fill="#74957b"/>
       <path data-paper="wall" d="M78 435q229-25 455 2v22q-224-17-457 10Z" fill="#bdc9a3"/>
       <path d="M793 444q61-17 131-5v49H793Z" fill="#74957b"/><path data-paper="wall" d="M793 435q62-15 132-2v24q-69-8-132 6Z" fill="#bdc9a3"/>
       <path d="M524 480V223h17v257Zm269 0V223h17v257Z" fill="#638b75"/>
@@ -184,10 +157,9 @@
   }
   function station(s,{gear,placed}){
     const f=s.flags;
-    return `${skyline(true)}${cloud(133,148,.8)}${cloud(780,158,.8)}
+    return `
       <path data-paper="wall" d="M114 243h502v238H114Z" fill="#eddfbf"/>
       <path d="M130 292h468m-468 63h468m-468 64h468m-385-125v31m98 31v31m122-94v31m81 32v31" stroke="#c0ad87" stroke-width="1" opacity=".3" fill="none"/>
-      ${floor('#c6c9a4')}
       <path d="M70 502q435 26 855-3M74 535q438 27 843-3" stroke="#698c7a" stroke-width="4" fill="none"/>
       ${Array.from({length:20},(_,i)=>`<path d="M${96+i*42} ${501+Math.sin(i/6)*9}l-8 33" stroke="#c2a87a" stroke-width="6"/>`).join('')}
       <path d="m89 224 44-67h450l43 67Z" fill="#719782"/>
@@ -232,9 +204,10 @@
   }
   function compose(s,x,helpers,scenery){
     const start={workshop:551,tower:430,greenhouse:340,bridge:265,station:570};
-    return helpers.defs+P.defs(prefix,paper)+`<defs><clipPath id="chapter-window"><path d="M82 510V198Q82 119 187 119H805Q915 119 915 198V510Z"/></clipPath><filter id="chapter-ground-soft" x="-25%" y="-80%" width="150%" height="260%"><feGaussianBlur stdDeviation="1.5"/></filter></defs><rect width="1000" height="620" fill="#f8ecd5"/><rect width="1000" height="620" fill="url(#chapter-cotton-fiber)" opacity=".2" style="mix-blend-mode:multiply"/>`+
-      '<g class="chapter-illustration" stroke-linecap="round" stroke-linejoin="round">'+P.cut(frame(s)+scenery,prefix,{...paper,keepStroke:true})+P.cut(helpers.hero(s,x??start[s.room]??330,helpers.robot,prefix),prefix,{...paper,keepStroke:true,stock:'hero'})+'</g>';
+    const figure=helpers.robot(x??start[s.room]??330,s.tall,prefix);
+    return helpers.defs+P.defs(prefix)+P.backdrop(s.room)+
+      '<g class="chapter-illustration" stroke-linecap="round" stroke-linejoin="round">'+P.cut(scenery+figure,prefix)+'</g>';
   }
-  const api={scene,compose,floor,plant,cloud,skyline,tag,tube};
+  const api={scene,compose,plant,tag,tube};
   if(typeof module==='object'&&module.exports)module.exports=api;else root.ClockworkChapters=api;
 })(typeof window!=='undefined'?window:globalThis);

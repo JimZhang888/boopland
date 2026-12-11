@@ -41,7 +41,7 @@
     const context = target.getContext('2d');
     target.width = size * 2; target.height = size * 2;
     context.setTransform(2, 0, 0, 2, 0, 0);
-    A.cat(context, size / 2, size / 2, size * .43, level, 0, 1, 1, false);
+    A.cat(context, size / 2, size / 2, size * .43, level, 0, 1, false);
   }
   for (let level = 0; level < E.RADII.length; level++) {
     const item = document.createElement('canvas');
@@ -55,9 +55,9 @@
     const recipe = $('recipe').getContext('2d');
     recipe.setTransform(1, 0, 0, 1, 0, 0); recipe.clearRect(0, 0, 440, 180);
     recipe.setTransform(2, 0, 0, 2, 0, 0);
-    A.cat(recipe, 28, 49, 22, 0, -.08, 1, 1, false);
-    A.cat(recipe, 91, 49, 22, 0, .08, 1, 1, false);
-    A.cat(recipe, 183, 48, 32, 1, 0, 1, 1, false);
+    A.cat(recipe, 28, 49, 22, 0, -.08, 1, false);
+    A.cat(recipe, 91, 49, 22, 0, .08, 1, false);
+    A.cat(recipe, 183, 48, 32, 1, 0, 1, false);
     recipe.fillStyle = '#8b927a'; recipe.font = '18px Georgia'; recipe.textAlign = 'center';
     recipe.fillText('+', 60, 55); recipe.fillText('→', 132, 55);
   }
@@ -207,8 +207,8 @@
     const radius = E.RADII[game.current], x = E.aimX(game, aim);
     let landing = E.FLOOR - radius;
     for (const cat of game.cats) {
-      const dx = cat.x - x, distance = radius + cat.r;
-      if (Math.abs(dx) < distance) landing = Math.min(landing, cat.y - Math.sqrt(distance * distance - dx * dx));
+      const offset = (cat.x - x) / (radius + cat.rx);
+      if (Math.abs(offset) < 1) landing = Math.min(landing, cat.y - (radius + cat.ry) * Math.sqrt(1 - offset * offset));
     }
     landing = Math.max(E.SPAWN_Y, landing);
     ctx.globalAlpha = game.cooldown > 0 ? .28 : .65;
@@ -230,8 +230,10 @@
       [[4,219,499,.1],[2,91,516,-.12],[1,350,524,.15],[0,145,526,0],[3,302,471,-.2],[0,191,436,-.2],[1,118,464,.25]].forEach(([level,x,y,angle])=>A.cat(ctx,x,y,E.RADII[level],level,angle));
     } else {
       for (const cat of game.cats) {
-        const pop = reduced || cat.age > .3 ? 1 : 1 + Math.sin(cat.age / .3 * Math.PI) * .065;
-        A.cat(ctx,cat.x,cat.y,cat.r,cat.level,cat.angle,1,pop);
+        ctx.save(); ctx.translate(cat.x, cat.y);
+        ctx.scale(cat.rx / cat.r, cat.ry / cat.r);
+        A.cat(ctx, 0, 0, cat.r, cat.level, cat.angle);
+        ctx.restore();
       }
     }
     if (game.mode === 'playing' || game.mode === 'ready') drawAim();

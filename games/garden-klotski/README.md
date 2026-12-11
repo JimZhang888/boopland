@@ -64,5 +64,5 @@ node tests/journey.cjs
 
 - `engine.js` 纯规则与求解；`model.js` 每日与存档验证。
 - `game.js` 原生界面与输入；`art.js` 原创插画；`style.css` 自适应样式；`locales.js` 八语言。
-- `cover.svg` 原创封面，可用 `node tools/make-cover.cjs` 重建。
+- `courtyard.webp` 为游戏内庭院插画与大厅封面。矢量预览 `cover.svg` 可用 `node tools/make-cover.cjs` 重建。
 - `delivery.json` 交付索引，`rating-evidence.md` 自评建议及边界；不含正式榜单分。

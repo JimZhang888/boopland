@@ -4,7 +4,7 @@
   "path": "./games/stack-village/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/stack-village/cover.svg",
+  "cover": "./games/stack-village/assets/river-table.webp",
   "locales": {
     "en": {"title":"Card Valley","description":"Stack people, resources and facilities to feed a village, repel raids and restore its beacon over twelve days."},
     "ja": {"title":"カードの集落","description":"人物・資源・施設を重ねて食料を作り、敵を退け、十二日間で谷の灯台を修復しよう。"},

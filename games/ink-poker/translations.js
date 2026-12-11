@@ -5,6 +5,8 @@
   function row(key,values){langs.forEach((l,i)=>D[l][key]=values[i]);}
   const rows=[
     ['title','墨牌工坊','Ink & Cards','インクとカードの工房','잉크 카드 공방','Cartes & Encre','Karten & Tinte','Taller de tinta','Ateliê de tinta'],
+    ['proofScore','预计得分','Projected score','予想得点','예상 점수','Score prévu','Erwartete Punkte','Puntos previstos','Pontos previstos'],
+    ['quickStart','挑 1–5 张牌试印，看看印章能为这手牌添多少分。印够目标分，就能添置新印章、改造自己的牌组。','Choose 1–5 cards for a proof and see what your stamps add. Print enough points to buy new stamps and reshape your deck.','1〜5枚を選んで試し刷りし、印章で得点がどう変わるか確かめよう。目標に届いたら、新しい印章を買ったりカードを加工したりできます。','카드 1~5장으로 시험 인쇄를 하고 인장이 더해 주는 점수를 확인하세요. 목표 점수에 도달하면 새 인장을 사거나 카드를 가공할 수 있어요.','Choisissez 1 à 5 cartes pour une épreuve et découvrez les points ajoutés par vos tampons. Atteignez l’objectif pour acheter des tampons ou retoucher vos cartes.','Wähle 1–5 Karten für einen Probedruck. Schau, wie deine Stempel die Wertung verändern. Erreiche das Punkteziel, um neue Stempel zu kaufen oder dein Deck zu bearbeiten.','Elige de 1 a 5 cartas para una prueba y mira cuántos puntos añaden tus sellos. Alcanza la meta para comprar sellos o modificar tu mazo.','Escolha de 1 a 5 cartas para uma prova e veja quantos pontos seus selos acrescentam. Atinja a meta para comprar selos ou modificar seu baralho.'],
     ['score','本场得分','Score','得点','점수','Score','Punkte','Puntos','Pontos'],
     ['target','目标','Target','目標','목표','Objectif','Ziel','Meta','Meta'],
     ['hands','出牌','Hands','プレイ','출전','Mains','Züge','Jugadas','Jogadas'],

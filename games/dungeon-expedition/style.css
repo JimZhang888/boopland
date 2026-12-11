@@ -16,3 +16,43 @@ dialog[open]{display:flex;flex-direction:column}
 #dialog-body{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .dialog-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .dialog-actions{flex-shrink:0}
+
+/* Linen over the expedition notebook, with a paper inset for the map. */
+body {
+  background-color: #f2eee2;
+  background-image: repeating-linear-gradient(96deg, transparent 0 8px, #776b4c09 8px 9px),
+    repeating-linear-gradient(5deg, transparent 0 13px, #776b4c07 13px 14px);
+}
+.topbar { border-bottom: 1px solid #c9c5b4; }
+.status, .notebook { background: #fffcf1; box-shadow: 2px 3px 0 #79694714; }
+.floor-badge {
+  color: #475641;
+  background: #e6e9d5;
+  border: 1px solid #bac2a8;
+  border-radius: 5px 8px 6px 4px;
+  padding: 3px 6px;
+}
+.board-wrap { background: #f6f0e0; border-color: #a19d86; }
+.board-top, .board-foot { background: #f6f1e4; }
+.notebook {
+  border: 1px solid #cbc5b1;
+  border-radius: 5px 10px 7px 4px;
+  padding: 12px;
+}
+.equipment, .legend { border-top: 1px dashed #c6c6ae; padding-top: 9px; }
+.legend b { color: #655c44; }
+.legend p:last-child b { color: #955f4d; }
+.primary { background: #607552; color: #fffaf0; }
+.primary:hover:not(:disabled) { background: #4d6345; }
+.expedition-cover {
+  display: block;
+  width: 100%;
+  height: clamp(95px, 27dvh, 202px);
+  object-fit: cover;
+  object-position: 50% 54%;
+  border: 1px solid #b6ae94;
+  border-radius: 5px 8px 4px 7px;
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .expedition-cover { float: right; width: 35%; height: 105px; margin: 0 4px 7px 12px; }
+}

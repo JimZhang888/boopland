@@ -79,6 +79,51 @@ test('early closing charges all used ingredients and counts remaining guests', (
   assert.equal(g.shift.missed, 6); assert.equal(g.shift.waste, 1); assert.equal(g.profile.cash, 285);
   assert.equal(E.Game.restore(g.snapshot()).state, 'closed');
 });
+test('each daily special rewards its own band, accepts regular green, and keeps one stamp per drink', () => {
+  for (const recipe of E.SPECIALS) {
+    const g = new E.Game(() => 0);
+    assert.equal(g.chooseSpecial(recipe.id), true);
+    g.start();
+    assert.equal(g.chooseSpecial('flatWhite'), false);
+    for (let id = 1; id <= 6; id++) {
+      g.accept(id);
+      const chosen = E.RECIPES[g.selected.recipe];
+      if (id === 4 || id === 6) assert.equal(chosen.id, recipe.id);
+      make(g, g.selected.recipe, chosen.band ? (id === 4 ? 45 : recipe.band[0] + 1) : 60);
+      const receipt = g.serve();
+      assert.equal(receipt.tip, 20 + (id === 6 ? recipe.bonus : 0));
+      if (id === 4) assert.deepEqual(g.profile.stamps, []);
+      advance(g, 1400);
+    }
+    assert.equal(g.state, 'closed');
+    assert.deepEqual(E.Game.restore(g.snapshot()).profile.stamps, [recipe.id]);
+    g.nextDay(); g.accept(1); make(g, g.selected.recipe, recipe.band[1] - 1);
+    assert.equal(g.serve().event, 'signature');
+    assert.deepEqual(g.profile.stamps, [recipe.id]);
+  }
+});
+test('express orders keep real-time patience and only pay a premium on successful delivery', () => {
+  const g = fresh();
+  assert.equal(g.callGuest().ok, true);
+  assert.equal(g.callGuest().ok, false);
+  const restored = E.Game.restore(g.snapshot()); restored.pause(false);
+  advance(restored, 1000);
+  assert.equal(restored.shift.orders[1].patience, 23000);
+  restored.accept(2); make(restored);
+  assert.equal(restored.serve().tip, 50);
+  restored.callGuest(); advance(restored, 24100);
+  assert.equal(restored.shift.missed, 1);
+  assert.equal(restored.shift.tips, 50);
+});
+test('legacy shifts keep their original ticket, cash and extraction when the menu is introduced', () => {
+  const old = fresh(); old.add('cup'); old.add('espresso'); advance(old, 1600);
+  const raw = old.snapshot(); delete raw.profile.special; delete raw.profile.stamps;
+  delete raw.shift.orders[0].express;
+  const g = E.Game.restore(raw);
+  assert.deepEqual(g.shift, raw.shift); assert.equal(g.paused, true);
+  assert.deepEqual(g.profile.stamps, []); assert.equal(g.profile.special, 'flatWhite');
+  g.pause(false); advance(g, 400); assert.equal(g.stopExtraction().event, 'good');
+});
 test('invalid or stale saves recover safely without trusting malformed values', () => {
   for (const raw of [null, {}, { version: 99 }, { version: 1, profile: { day: 'oops' } }]) assert.equal(E.Game.restore(raw).state, 'ready');
   const valid = fresh().snapshot();
@@ -86,4 +131,82 @@ test('invalid or stale saves recover safely without trusting malformed values', 
     const raw = structuredClone(valid); mutate(raw); assert.equal(E.Game.restore(raw).state, 'ready');
   }
   const restored = E.Game.restore(valid); restored.profile.cash++; assert.equal(valid.profile.cash, 300);
+});
+
+test('a running shot stays on its own ticket across switches, refresh, and global stop', () => {
+  let g = fresh(); g.callGuest(); g.add('cup'); g.add('espresso');
+  g.accept(2); g.add('cup'); g.add('ice'); assert.equal(g.add('espresso').event, 'stopFirst');
+  advance(g, 1500); const saved = g.snapshot(); g = E.Game.restore(saved);
+  advance(g, 5000); assert.deepEqual(g.snapshot(), saved);
+  g.pause(false); advance(g, 800); assert.equal(g.machineOrder.id, 1);
+  assert.equal(g.stopExtraction().event, 'good'); assert.deepEqual(g.shift.cup.parts, ['cup','ice']);
+  g.accept(1); assert.equal(g.shift.cup.quality, 'good');
+  advance(g, 14000); g.accept(3); assert.equal(g.add('cup').event, 'benchFull');
+  assert.equal(g.discard().ok, false); g.accept(2); g.discard(); g.accept(3); assert.equal(g.add('cup').ok, true);
+});
+
+test('expired parked cups are charged once; early closing counts both work spots', () => {
+  const g = fresh(); g.callGuest(); g.add('cup'); g.accept(2); g.add('cup'); g.add('espresso'); g.accept(1);
+  advance(g, 25000); assert.equal(g.shift.waste, 1); assert.equal(g.cupsInUse, 1); assert.equal(g.machineOrder, undefined);
+  g.close(); assert.equal(g.shift.waste, 2); assert.equal(g.shift.cost, 26);
+  const two = fresh(); two.callGuest(); two.add('cup'); two.accept(2); two.add('cup'); two.close(); assert.equal(two.shift.waste, 2);
+});
+
+test('pair bonus needs two sealed tickets, follows its ticket through a save, and expires', () => {
+  for (const wait of [6000, 6100]) {
+    let g = fresh(); g.callGuest(); make(g); g.accept(2); make(g); g.serve();
+    assert.equal(g.shift.pair.id, 1);
+    g = E.Game.restore(g.snapshot()); g.pause(false); g.accept(1); advance(g, wait);
+    assert.equal(g.serve().event, wait === 6000 ? 'paired' : 'served');
+    assert.equal(g.shift.progress, wait === 6000 ? 1 : 0);
+  }
+});
+
+test('nine neighborhood tiers can be won through service, claimed once and replayed at tier three', () => {
+  const g = new E.Game(() => .4);
+  const serveTicket = id => {
+    g.accept(id);
+    const band = g.shotBand(g.selected);
+    make(g, g.selected.recipe, band ? (band[0] + band[1]) / 2 : 55);
+  };
+  for (const route of [...E.ROUTES, 'gold']) {
+    const levels = g.profile.book[route] ? [3] : [1, 2, 3];
+    for (const tier of levels) {
+      assert.ok(g.chooseRoute(route));
+      if (g.state === 'ready') g.start(); else g.nextDay();
+      const s = g.shift;
+      assert.equal(s.goal, tier); assert.equal(g.chooseRoute('rush'), false);
+      if (route === 'pairs' && tier > 1) assert.equal(s.orders.length, 2);
+      if (route === 'rush' && tier > 1) { assert.ok(g.callGuest().ok); assert.ok(g.callGuest().ok); }
+      const bands = new Set();
+      while (g.active) {
+        if (!s.orders.length) { advance(g, 1400); continue; }
+        if (g.canCall && route !== 'gold') g.callGuest();
+        const [a,b] = s.orders;
+        if (route === 'pairs' && b) {
+          serveTicket(a.id); serveTicket(b.id); g.serve(); g.accept(a.id); assert.equal(g.serve().event, 'paired');
+        } else {
+          const o = s.orders.find(ticket=>ticket.express) || a;
+          serveTicket(o.id);
+          if (g.shotBand(o)) bands.add(g.shotBand(o).join('-'));
+          const receipt = g.serve(); assert.ok(receipt.ok);
+          if (route === 'gold' && tier > 1 && g.shotBand(o)) assert.equal(receipt.tip, 20 + 20 + E.RECIPES[o.recipe].bonus);
+        }
+      }
+      if (route === 'gold' && tier > 1) assert.ok(bands.size >= 2);
+      assert.equal(s.served, s.target); assert.equal(s.progress, tier); assert.equal(s.grant, tier * 80);
+      assert.equal(g.profile.book[route], tier); const saved = g.snapshot();
+      assert.equal(g.close(), false); assert.deepEqual(E.Game.restore(saved).snapshot(), saved);
+    }
+  }
+  assert.deepEqual(g.profile.book, {pairs:3,rush:3,gold:3});
+});
+
+test('older shifts settle with no retroactive contract, then opt into the new route book', () => {
+  const raw = fresh().snapshot();
+  for (const k of ['route','goal','grant','progress','pair']) delete raw.shift[k];
+  delete raw.profile.route; delete raw.profile.book;
+  const g = E.Game.restore(raw); g.pause(false); make(g); g.serve(); g.close();
+  assert.equal(g.shift.grant, 0); assert.deepEqual(g.profile.book, {pairs:0,rush:0,gold:0});
+  g.chooseRoute('rush'); g.nextDay(); assert.equal(g.shift.goal, 1);
 });

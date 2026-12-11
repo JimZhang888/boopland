@@ -18,24 +18,72 @@ async function tapCell(page,x,y){const b=await page.locator('#board [data-x="'+x
       await page.screenshot({path:path.join(output,lang+'-'+size.join('x')+'-intro.png')});
       await page.locator('#startButton').click();
       for(const selector of ['.back','#board','#fight','#recipes','#refresh','#rotate','#stow','#sell'])await reachable(page,selector);
+      const offerShape='[data-offer="0"] .shape-preview';
+      await reachable(page,offerShape);assert.equal(await page.locator(offerShape+' rect').count(),3);
       const overflow=await page.evaluate(()=>({x:document.documentElement.scrollWidth>innerWidth,y:document.documentElement.scrollHeight>innerHeight}));assert.deepEqual(overflow,{x:false,y:false});
       await page.screenshot({path:path.join(output,lang+'-'+size.join('x')+'-play.png')});
       assert((await page.locator('.back').getAttribute('href')).includes('lang='+lang));
       await page.locator('[data-offer="0"]').tap();await page.locator('#lockButton').tap();assert.equal((await page.evaluate(()=>FrontierApp.snapshot())).shop[0].locked,true);await page.locator('#modalClose').tap();
       const before=(await page.evaluate(()=>FrontierApp.snapshot()));await page.locator('#refresh').tap();const refreshed=await page.evaluate(()=>FrontierApp.snapshot());assert.equal(refreshed.gold,before.gold-2);assert.equal(refreshed.shop[0].type,before.shop[0].type);
       await page.locator('[data-offer="0"]').tap();await page.locator('#buyButton').tap();let s=await page.evaluate(()=>FrontierApp.snapshot()),item=s.items.at(-1);assert.equal(item.x,null);
+      await reachable(page,'.selected-footprint');
+      assert.equal(await page.locator('.selected-footprint span').textContent(),require('./texts.js')[lang].footprintSize.replace('{n}','3'));
+      assert.equal(await page.locator('#placementAnchors circle[cx="84"][cy="36"]').count(),0);
       await page.locator('#rotate').tap();s=await page.evaluate(()=>FrontierApp.snapshot());assert.equal(s.items.at(-1).rot,1);
-      const cell=page.locator('#board [data-x="0"][data-y="0"]');const point=await cell.boundingBox();await page.touchscreen.tap(point.x+point.width/2,point.y+point.height/2);
+      assert.equal(await page.locator('#placementAnchors circle[cx="84"][cy="36"]').count(),1);
+      assert.equal(await page.locator('#placementAnchors circle[cx="276"][cy="228"]').count(),0);
+      if(lang==='zh-CN'&&size[0]===320){
+        const point=await page.locator('#board [data-x="0"][data-y="0"]').boundingBox();
+        const input=await context.newCDPSession(page);
+        await input.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:point.x+point.width/2,y:point.y+point.height/2}]});
+        await page.locator('#placementPreview .drop-target').first().waitFor();
+        assert.equal(await page.locator('#placementPreview .drop-target').count(),3);
+        assert.equal((await page.evaluate(()=>FrontierApp.snapshot())).items.at(-1).x,null);
+        await page.screenshot({path:path.join(output,'zh-CN-320-footprint.png')});
+        await input.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+        await page.waitForFunction(()=>FrontierApp.snapshot().items.at(-1).x===0);
+        await input.detach();
+      }else await tapCell(page,0,0);
       s=await page.evaluate(()=>FrontierApp.snapshot());assert.equal(s.items.at(-1).x,0);assert.equal(s.items.at(-1).y,0);
       const saved=JSON.stringify(s);await page.reload();await page.locator('#startButton').click();assert.equal(JSON.stringify(await page.evaluate(()=>FrontierApp.snapshot())),saved);
       await page.locator('#fight').tap();await page.locator('#pauseButton').tap();const paused=await page.locator('#battleClock').textContent();await page.waitForTimeout(150);assert.equal(await page.locator('#battleClock').textContent(),paused);await page.locator('#skipButton').tap();await reachable(page,'#nextButton');
       const r=await page.evaluate(()=>FrontierApp.snapshot());assert.equal(r.phase,'report');assert.equal(r.history.length,1);await page.locator('#nextButton').tap();assert.equal((await page.evaluate(()=>FrontierApp.snapshot())).round,2);
-      results.push({lang,size:size.join('x'),intro:true,play:true,transactions:true,touch:true,pause:true,save:true,report:true});await context.close();
+      results.push({lang,size:size.join('x'),intro:true,play:true,transactions:true,touch:true,footprints:true,pause:true,save:true,report:true});await context.close();
     }
     // Every dictionary must render a modal, shop, item description and report without missing keys.
     for(const lang of ['en','ja','ko','fr','es','pt-BR']){
       const context=await browser.newContext({viewport:{width:768,height:1024}}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'?lang='+lang);await page.locator('#startButton').click();await page.locator('[data-offer="1"]').click();assert(!/backpack-frontier\./.test(await page.locator('body').innerText()));assert.equal(await page.locator('html').getAttribute('lang'),lang);await context.close();results.push({lang,size:'768x1024',dictionary:true});
+    }
+    {
+      const context=await browser.newContext({viewport:{width:1280,height:720}}),page=await context.newPage();
+      page.on('pageerror',e=>errors.push(e.message));
+      await page.goto(base+'?lang=zh-CN&seed=frontier');await page.locator('#startButton').click();
+      await page.locator('[data-offer="3"]').click();await page.locator('#buyButton').click();
+      const footprint=page.locator('.selected-footprint rect');
+      const coords=rects=>rects.evaluateAll(nodes=>nodes.map(node=>[Number(node.getAttribute('x')),Number(node.getAttribute('y'))]));
+      assert.deepEqual(await coords(footprint),[[0,0],[0,20],[20,20]]);
+      for(let i=0;i<3;i++)await page.locator('#rotate').click();
+      assert.deepEqual(await coords(footprint),[[0,20],[20,20],[20,0]]);
+      const cell=(x,y)=>page.locator(`#board [data-x="${x}"][data-y="${y}"]`);
+      const preview=page.locator('#placementPreview');
+      await cell(5,4).hover();
+      assert.equal(await preview.locator('.placement-symbol').textContent(),'×');
+      await cell(2,2).hover({force:true});
+      assert.equal(await preview.locator('.placement-symbol').textContent(),'✓');
+      assert.deepEqual(await coords(preview.locator('.drop-target')),[[109,157],[157,157],[157,109]]);
+      assert.equal((await page.evaluate(()=>FrontierApp.snapshot())).items.at(-1).x,null);
+      await page.screenshot({path:path.join(output,'zh-CN-1280-footprint.png')});
+      await cell(2,2).press('ArrowLeft');
+      assert.equal(await cell(1,2).evaluate(node=>node===document.activeElement),true);
+      assert.equal(await preview.locator('.placement-symbol').textContent(),'×');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await preview.locator('.placement-symbol').textContent(),'✓');
+      await page.keyboard.press('Enter');
+      const item=(await page.evaluate(()=>FrontierApp.snapshot())).items.at(-1);
+      assert.deepEqual([item.x,item.y,item.rot],[2,2,3]);
+      assert.equal(await preview.locator('.drop-target').count(),0);
+      results.push({rotatedFootprint:true,hoverPreview:true,keyboardPreview:true,packingFromHollowAnchor:true});await context.close();
     }
     {
       const context=await browser.newContext({viewport:{width:320,height:568},hasTouch:true}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});

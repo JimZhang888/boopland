@@ -6,7 +6,7 @@
   "version": "2026-12-10-local-delivery",
   "content": { "levels": 72, "books": 6, "minimumMovesRange": [2, 80], "independentlyVerifiedTotalMinimumMoves": 2116, "stars": 216, "daily": true },
   "catalogEntry": "games/garden-klotski/catalog-entry.json",
-  "cover": "games/garden-klotski/cover.svg",
+  "cover": "games/garden-klotski/courtyard.webp",
   "testCommands": [
     "node games/garden-klotski/tests/verify.cjs",
     "node games/garden-klotski/tests/async.cjs",

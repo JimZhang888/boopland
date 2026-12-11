@@ -111,7 +111,7 @@ window.GAME_LIST = [
     compositeScore: 88,
     category: "休闲",
     color: "#dce4d6",
-    cover: "./games/paper-billiards/cover.svg",
+    cover: "./games/paper-billiards/club-room.webp",
     locales: {
       en: { title: "Paper Billiards", description: "A quiet moment on green felt. Aim, set your power and sink each shot. Practice solo or play local 8-ball with a friend." },
       ja: { title: "紙のビリヤード", description: "緑のラシャでひと休み。狙って、引いて、ポケットへ。ひとりで練習、ふたりでエイトボール。" },
@@ -253,10 +253,10 @@ window.GAME_LIST = [
     title: "街角咖啡店",
     description: "接一张小票，亲手做一杯咖啡。照看排队的客人，打烊算账，让街角小店慢慢长大。",
     path: "./games/corner-coffee/index.html",
-    compositeScore: 84,
+    compositeScore: 93,
     category: "休闲",
     color: "#eae5d5",
-    cover: "./games/corner-coffee/cover.svg",
+    cover: "./games/corner-coffee/storefront.webp",
     locales: {
       en: { title: "Corner Coffee", description: "Take orders and craft each cup. Serve your waiting guests, settle the day and grow a little corner café." },
       ja: { title: "街角の喫茶店", description: "注文を受け、一杯ずつ手作り。待つお客さんをもてなし、閉店後に帳簿をつけて小さなお店を育てよう。" },
@@ -359,7 +359,7 @@ window.GAME_LIST = [
   },
   {
     title: "发条小镇",
-    description: "20章纸雕冒险，十八份机关委托与持续变化的新图纸。观察场景、组合道具，用更少步数修好小镇。",
+    description: "20章手绘冒险，十八份机关委托与持续变化的新图纸。观察场景、组合道具，用更少步数修好小镇。",
     path: "./games/clockwork-town/index.html",
     lobbyRank: 6,
     compositeScore: 91.3,
@@ -367,13 +367,13 @@ window.GAME_LIST = [
     color: "#e4e7d7",
     cover: "./games/clockwork-town/cover.svg",
     locales: {
-      en: { title: "Clockwork Town", description: "20 papercut chapters, 18 commissions and changing blueprints. Explore scenes, combine items and repair the town in fewer moves." },
-      ja: { title: "ぜんまいの街", description: "20章の切り絵冒険、18件の依頼と変化する設計図。場面を調べ、道具を組み合わせ、少ない手数で街を直そう。" },
-      ko: { title: "태엽 마을", description: "종이 공예 모험 20장, 의뢰 18개와 새로운 도면. 장면을 살피고 도구를 조합해 적은 수로 마을을 고쳐요." },
-      fr: { title: "La ville mécanique", description: "20 chapitres de papier, 18 missions et des plans variés. Explorez, assemblez les objets et réparez la ville en moins de coups." },
-      de: { title: "Uhrwerkstädtchen", description: "20 Papierkapitel, 18 Aufträge und wechselnde Baupläne. Erkunde Szenen, kombiniere Werkzeuge und repariere mit weniger Zügen." },
-      es: { title: "Pueblo de cuerda", description: "20 capítulos de papel, 18 encargos y planos variables. Explora, combina objetos y repara el pueblo en menos pasos." },
-      'pt-BR': { title: "Vila de corda", description: "20 capítulos de papel, 18 pedidos e projetos variados. Explore, combine itens e conserte a vila em menos passos." }
+      en: { title: "Clockwork Town", description: "20 illustrated chapters, 18 commissions and changing blueprints. Explore scenes, combine items and repair the town in fewer moves." },
+      ja: { title: "ぜんまいの街", description: "手描きの街を巡る20章の冒険、18件の依頼と変化する設計図。場面を調べ、道具を組み合わせ、少ない手数で街を直そう。" },
+      ko: { title: "태엽 마을", description: "손그림 마을 모험 20장, 의뢰 18개와 새로운 도면. 장면을 살피고 도구를 조합해 적은 수로 마을을 고쳐요." },
+      fr: { title: "La ville mécanique", description: "20 chapitres illustrés, 18 missions et des plans variés. Explorez, assemblez les objets et réparez la ville en moins de coups." },
+      de: { title: "Uhrwerkstädtchen", description: "20 illustrierte Kapitel, 18 Aufträge und wechselnde Baupläne. Erkunde Szenen, kombiniere Werkzeuge und repariere mit weniger Zügen." },
+      es: { title: "Pueblo de cuerda", description: "20 capítulos ilustrados, 18 encargos y planos variables. Explora, combina objetos y repara el pueblo en menos pasos." },
+      'pt-BR': { title: "Vila de corda", description: "20 capítulos ilustrados, 18 pedidos e projetos variados. Explore, combine itens e conserte a vila em menos passos." }
     }
   },
   {
@@ -384,7 +384,7 @@ window.GAME_LIST = [
     compositeScore: 92.5,
     category: "策略",
     color: "#e8ead9",
-    cover: "./games/maxtd/cover.svg",
+    cover: "./games/maxtd/assets/field-manual.webp",
     locales: {
       en: { title: "Paperline TD · MaxTD", description: "Deploy a squad, shape a maze, and hold the line through endless waves." },
       ja: { title: "紙の防衛線 · MaxTD", description: "部隊を配置して迷路を作り、手描きの戦場で迫る敵を迎え撃とう。" },
@@ -403,7 +403,7 @@ window.GAME_LIST = [
     compositeScore: 90.0,
     category: "益智",
     color: "#f2eddf",
-    cover: "./games/animal-match/cover.svg",
+    cover: "./games/animal-match/assets/woodland-picnic.webp",
     locales: {
       en: { title: "A Little Match", description: "Swap hand-drawn animal friends and line up three little joys." },
       ja: { title: "ちいさなマッチ", description: "手描きの動物たちを入れ替えて、同じ色の幸せを3つ並べよう。" },
@@ -1017,7 +1017,7 @@ window.GAME_LIST = [
     compositeScore: 91.3,
     category: "动作",
     color: "#dce5d2",
-    cover: "./games/chicken-crossing/cover.svg",
+    cover: "./games/chicken-crossing/country-lane.webp",
     locales: {
       en: { title: "Little Chicken Crossing", description: "Find a gap in traffic, wait for the train, and ride drifting logs. Just one more hop in a hand-drawn world." },
       ja: { title: "ひよこの道わたり", description: "車のすき間を見つけ、電車を待ち、丸太に乗ってもう一歩。手描きの世界で小さな冒険。" },
@@ -2548,7 +2548,7 @@ window.GAME_LIST = [
     "path": "./games/pocket-traffic/index.html",
     lobbyRank: 1,
     compositeScore: 96.3,
-    "cover": "./games/pocket-traffic/cover.svg",
+    "cover": "./games/pocket-traffic/gatehouse.webp",
     "color": "#dce5d8",
     "locales": {
       "en": {
@@ -2628,7 +2628,7 @@ window.GAME_LIST = [
     "path": "./games/pipe-workshop/index.html",
     lobbyRank: 2,
     compositeScore: 95.0,
-    "cover": "./games/pipe-workshop/cover.svg",
+    "cover": "./games/pipe-workshop/assets/valve-bench.webp",
     "category": "益智",
     "color": "#dce5d8",
     "locales": {
@@ -2948,7 +2948,7 @@ window.GAME_LIST = [
     "description": "瞄准、反弹、三连采收，让悬空果泡成串落下。漫游四季 24 关，或挑战无尽果园。",
     "path": "./games/bubble-orchard/index.html",
     compositeScore: 91.3,
-    "cover": "./games/bubble-orchard/cover.svg",
+    "cover": "./games/bubble-orchard/harvest.webp",
     "category": "休闲",
     "color": "#dce5d8",
     "locales": {
@@ -2988,7 +2988,7 @@ window.GAME_LIST = [
     "description": "提灯深入十五层纸城，在预告攻击间闪避，用装备、药剂与营火战胜折纸之王。",
     "path": "./games/dungeon-expedition/index.html",
     compositeScore: 89.3,
-    "cover": "./games/dungeon-expedition/cover.svg",
+    "cover": "./games/dungeon-expedition/assets/lantern-arch.webp",
     "category": "策略",
     "color": "#dce5d8",
     "locales": {
@@ -3029,7 +3029,7 @@ window.GAME_LIST = [
     "path": "./games/caravan-trader/index.html",
     lobbyRank: 9,
     compositeScore: 90,
-    "cover": "./games/caravan-trader/cover.svg",
+    "cover": "./games/caravan-trader/assets/departure.webp",
     "category": "策略",
     "color": "#dce5d8",
     "locales": {
@@ -3072,7 +3072,7 @@ window.GAME_LIST = [
     compositeScore: 91.5,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/pocket-civilization/assets/paper-island.svg",
+    "cover": "./games/pocket-civilization/assets/survey-table.webp",
     "locales": {
       "en": {
         "title": "Pocket Civilization",
@@ -3232,7 +3232,7 @@ window.GAME_LIST = [
     compositeScore: 94.3,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/paper-spire/cover.svg",
+    "cover": "./games/paper-spire/assets/cover.webp",
     "locales": {
       "en": {
         "title": "Paper Spire",
@@ -3272,7 +3272,7 @@ window.GAME_LIST = [
     compositeScore: 91,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/backpack-frontier/cover.svg",
+    "cover": "./games/backpack-frontier/trail-pack.webp",
     "locales": {
       "en": {
         "title": "Backpack Frontier",
@@ -3352,7 +3352,7 @@ window.GAME_LIST = [
     compositeScore: 89.3,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/peg-expedition/cover.svg",
+    "cover": "./games/peg-expedition/assets/marble-waystation.webp",
     "locales": {
       "en": {
         "title": "Peg Expedition",
@@ -3672,7 +3672,7 @@ window.GAME_LIST = [
     compositeScore: 89.3,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/stack-village/cover.svg",
+    "cover": "./games/stack-village/assets/river-table.webp",
     "locales": {
       "en": {
         "title": "Card Valley",
@@ -3832,7 +3832,7 @@ window.GAME_LIST = [
     compositeScore: 89.3,
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/paper-beast-lineage/cover.svg",
+    "cover": "./games/paper-beast-lineage/assets/family-album.webp",
     "locales": {
       "en": {
         "title": "Paper Beast Lineage",
@@ -3952,7 +3952,7 @@ window.GAME_LIST = [
     compositeScore: 89,
     "category": "益智",
     "color": "#dce5d8",
-    "cover": "./games/seat-harmony/cover.svg",
+    "cover": "./games/seat-harmony/assets/window-seat.webp",
     "locales": {
       "en": {
         "title": "Little Seat Wishes",
@@ -3991,7 +3991,7 @@ window.GAME_LIST = [
     "path": "./games/skybound-caravan/index.html",
     "category": "策略",
     "color": "#dce5d8",
-    "cover": "./games/skybound-caravan/assets/cover.svg",
+    "cover": "./games/skybound-caravan/assets/harbor.webp",
     "order": 151,
     "locales": {
       "en": {
@@ -4747,7 +4747,7 @@ window.GAME_LIST = [
     "path": "./games/garden-klotski/index.html",
     "category": "解谜",
     "color": "#dce3cc",
-    "cover": "./games/garden-klotski/cover.svg",
+    "cover": "./games/garden-klotski/courtyard.webp",
     "locales": {
       "en": {
         "title": "Garden Klotski",
@@ -4786,7 +4786,7 @@ window.GAME_LIST = [
     "description": "牵起同形花朵，让小溪铺满每一格。在六册植物图鉴中解开72张花园图纸。",
     "category": "解谜",
     "path": "./games/blossom-flow/index.html",
-    "cover": "./games/blossom-flow/cover.svg",
+    "cover": "./games/blossom-flow/water-garden.webp",
     "color": "#e3e9d9",
     "locales": {
       "en": {
@@ -4827,7 +4827,7 @@ window.GAME_LIST = [
     "path": "./games/snowlight-slide/index.html",
     "category": "解谜",
     "color": "#d6e3e1",
-    "cover": "./games/snowlight-slide/assets/cover.svg",
+    "cover": "./games/snowlight-slide/winter-garden.webp",
     "locales": {
       "en": {
         "title": "Snowlight Slide",

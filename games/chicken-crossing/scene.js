@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const ink = '#59624e';
-  const paints = ['#aabcb0', '#d1a28a', '#d6c084', '#a3b9c0'];
+  const paints = ['#a5b5a3', '#c48c79', '#d4bb80', '#9eb3bc'];
   const noise = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   class Scene {
     constructor(canvas) {
@@ -44,7 +44,7 @@
     }
     ground(row, lane, time) {
       const c = this.ctx, s = this.unit, type = lane?.type || 'grass', seed = lane?.seed || row * 17;
-      let fill = type === 'road' ? '#c7ccbd' : type === 'river' ? '#b4d1c7' : type === 'rail' ? '#ded8c5' : row % 2 ? '#dce5cb' : '#d5e0c3';
+      const fill = type === 'road' ? '#cfcbbf' : type === 'river' ? '#b4cdd0' : type === 'rail' ? '#e4d7c0' : row % 2 ? '#dfe4cb' : '#d5ddbf';
       this.path([this.point(-12, row + 0.5), this.point(23, row + 0.5), this.point(23, row - 0.5), this.point(-12, row - 0.5)], fill, null);
       if (type === 'grass') {
         for (let i = -6; i < 17; i++) {
@@ -61,7 +61,11 @@
         this.line([this.point(-7, row + .48), this.point(18, row + .48)], '#bac9a44a', .8);
       }
       if (type === 'road') {
-        this.line([this.point(-8, row + .48), this.point(18, row + .48)], '#a7b09a', 1);
+        this.line([this.point(-8, row + .48), this.point(18, row + .48)], '#a79e85', 1);
+        for (let x = -8; x < 19; x += .34) {
+          const offset = (noise(seed + x) - .5) * .06;
+          this.line([this.point(x, row + .35 + offset), this.point(x + .11, row + .45)], '#81786460', .7);
+        }
         this.line([this.point(-8, row - .47), this.point(18, row - .47)], '#e7e8d9', 1.5);
         for (let x = -7; x < 18; x += 1.5) this.line([this.point(x, row - .02), this.point(x + .65, row - .02)], '#eeeedc', Math.max(1.5, s * .035));
         for (let i = 0; i < 8; i++) {
@@ -151,7 +155,10 @@
       }
       this.line([[w - .06, -.27], [w - .06, -.15]], '#fff7cd', .06);
       this.line([[-w + .035, -.23], [-w + .035, -.14]], '#b67e68', .045);
-      this.line([[-.04, -.22], [.08, -.22]], '#7a856e', .025);
+      this.line([[-.04, -.22], [.08, -.22]], '#6f705f', .025);
+      this.line([[.24, -.39], [.21, -.09], [.28, .017]], '#645e4f62', .019);
+      this.line([[-w + .26, -.31], [w - .24, -.3]], '#fff4db78', .02);
+      this.line([[-w + .49, -.03], [-w + .62, -.06]], '#645e4f70', .02);
       this.line([[-w + .12, -.36], [-w + .27, -.37]], '#fffbed99', .02); c.restore();
     }
     signal(lane, x) {
@@ -202,8 +209,21 @@
       this.ellipse(.12, -.62, .25, .25, '#f7e7b4', ink);
       this.path([[.03, -.85], [-.02, -1], [.07, -1.02], [.13, -.89], [.18, -1.01], [.27, -.98], [.25, -.82]], '#c78e70', ink, .019);
       this.path([[.34, -.66], [.51, -.58], [.34, -.53]], '#d2a35c', '#9d885b', .019);
-      this.ellipse(.24, -.67, .031, .037, '#414c3c');
+      this.ellipse(.24, -.67, .033, .041, '#414c3c');
+      this.ellipse(.229, -.684, .011, .012, '#fff9e7');
+      this.line([[.19, -.727], [.212, -.739], [.242, -.735]], '#867850', .018);
+      for (const y of [-.36, -.31, -.25]) {
+        this.line([[-.283, y], [-.25, y + .038]], '#a8925a99', .014);
+      }
       this.ellipse(.23, -.52, .06, .032, '#dfb890');
+      c.beginPath();
+      c.moveTo(-.11, -.49); c.quadraticCurveTo(.03, -.39, .28, -.47);
+      c.lineTo(.27, -.37); c.quadraticCurveTo(.09, -.29, -.13, -.38);
+      c.quadraticCurveTo(-.2, -.23, -.31, -.18); c.lineTo(-.37, -.29);
+      c.quadraticCurveTo(-.19, -.36, -.17, -.46); c.closePath();
+      c.fillStyle = '#9eb3bc'; c.fill(); c.strokeStyle = '#637f86'; c.lineWidth = .016; c.stroke();
+      this.line([[-.32, -.245], [-.28, -.22]], '#e4e9de', .014);
+      this.line([[-.28, -.275], [-.24, -.25]], '#e4e9de', .014);
       c.beginPath(); c.moveTo(-.23, -.3); c.bezierCurveTo(-.02, -.51, .16, -.24, -.02, -.12); c.bezierCurveTo(-.1, -.08, -.21, -.1, -.25, -.16); c.strokeStyle = '#a99c66'; c.lineWidth = .022; c.stroke();
       this.line([[-.15, -.22], [-.07, -.28]], '#c2ae70', .018); this.line([[-.13, -.16], [-.05, -.22]], '#c2ae70', .018);
       c.restore();

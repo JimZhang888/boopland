@@ -1,4 +1,4 @@
-/* Live layered paper dioramas, with local embossed fiber material. */
+/* Live clockwork drawings over illustrated town settings. */
 (function (root) {
   'use strict';
   const P=typeof module==='object'&&module.exports?require('./paper-surface.js'):root.ClockworkPaper;
@@ -17,21 +17,32 @@
     <radialGradient id="lampGlow"><stop stop-color="#eee0a5" stop-opacity=".65"/><stop offset="1" stop-color="#eee0a5" stop-opacity="0"/></radialGradient>
     <filter id="pencilShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#657155" flood-opacity=".12"/></filter>
   </defs>`;
-  function robot(x=410, tall=false) {
+  function robot(x=410, tall=false, prefix='yard-') {
     const lift=tall?42:0;
-    return `<g class="scene-robot" style="transform:translate(${x}px, 478px)">
-      <ellipse cx="0" cy="17" rx="52" ry="9" fill="#b7bfa5" opacity=".23"/>
-      <g stroke="#65715c" stroke-width="2" fill="#b9c4aa"><path d="M-25-38v43m50-43v43" stroke-width="9"/><path d="M-25-38v43m50-43v43" stroke="#eef1df" stroke-width="3"/><path d="M-36 3h18l6 10h-33q-2-8 9-10M18 3h18q11 2 9 10H12Z" fill="#8e9d7e"/></g>
-      ${tall?'<path d="M-25-35v-44m50 44v-44" fill="none" stroke="#7c8a6d" stroke-width="7"/><path d="M-25-42v-29m50 29v-29" stroke="#e3e6d4" stroke-width="2"/>':''}
-      <g class="robot-upper" style="transform:translateY(-${lift}px)"><g class="robot-body" stroke="#65715c" stroke-width="1.8">
-        <path d="M-38-86q-20 15-17 40m93-40q17 13 18 34" fill="none" stroke-width="6"/><path d="M-56-47l-7 8 7 5 6-9M56-54l6 8-6 6-6-9" fill="#d8ddc3"/>
-        <path d="M-35-103q34-9 69 0l5 61q-37 14-79-2Z" fill="#c6d1b3" filter="url(#pencilShadow)"/><path d="M-32-97q30-8 59-1l4 46q-34 10-63-1Z" fill="url(#hatch)" stroke="none"/>
-        <rect x="-26" y="-89" width="51" height="27" rx="12" fill="#edf0df"/><g fill="#53634e" stroke="none"><circle cx="-13" cy="-76" r="4"/><circle cx="12" cy="-76" r="4"/></g><path d="M-7-55q7 5 14 0" fill="none"/>
-        <path d="M-10-108h18l-3-10h-12z" fill="#aebc99"/><path d="M-1-118v-16" fill="none"/><circle cx="-1" cy="-138" r="4" fill="#d3b57c"/>
-        <path d="M-39-48q38 12 77-1l-2 9q-38 10-74-1Z" fill="#a5b6bd"/><path d="M25-41l7 23 13-4-9-23" fill="#a5b6bd"/>
-        <circle cx="-30" cy="-99" r="1.5"/><circle cx="29" cy="-99" r="1.5"/>
-      </g></g>
-    </g>`;
+    return `<g class="scene-robot" style="transform:translate(${x}px, 478px)"><g transform="scale(1.12)" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="1" cy="14" rx="42" ry="6" fill="#665643" opacity=".19" filter="url(#${prefix}ground-soft)"/>
+      <g fill="none" stroke="#675f50" stroke-width="7"><path d="M-19-30  -22 4m40-34 4 34"/><path d="M-19-28-22 2m40-30 3 30" stroke="#c8ba90" stroke-width="3"/></g>
+      <path d="M-25 1q11-2 14 10l-29 1q-3-8 15-11ZM18 1q9-3 15 3 11 3 9 8l-28-1Z" fill="#818a76" stroke="#615f50" stroke-width="1.6"/>
+      ${tall?'<path d="M-18-29v-47m35 47v-47" stroke="#736f58" stroke-width="7"/><path d="M-19-33v-42m35 42v-42" stroke="#d6c9a4" stroke-width="2"/>':''}
+      <g class="robot-upper" style="transform:translateY(-${lift}px)"><g class="robot-body" stroke="#665d4e" stroke-width="1.65">
+        <path d="M-35-73q-12 5-16 27m84-27q12 1 17-13" fill="none" stroke-width="6"/>
+        <path d="M-35-73q-12 5-16 27m84-27q12 1 17-13" fill="none" stroke="#cbb58b" stroke-width="3"/>
+        <path d="m-51-49-6 5q-3 5 2 9l4-5 3 4q6-6 0-12ZM47-84q-7-10-2-15l4 6 6-6q5 5-2 14Z" fill="#d2ba91"/>
+        <path d="M-26-70q24-7 50-1l4 35q-23 9-56-1Z" fill="#acb49c"/>
+        <path d="M-15-54q12 3 25 0v13q-13 6-25 0Z" fill="#c9cbb1"/><path d="m-12-50 18 1" stroke="#93896b" stroke-dasharray="2 3"/>
+        <g transform="rotate(-4 0 -89)">
+          <path d="m-4-110 2-14m-9 4q-11-4-7-12t14 3l4 6 3-7q5-7 10-2t-3 11l-10 1Z" fill="#d6b174"/>
+          <path d="M-37-107q2-8 12-9 24-3 50 0 10 1 12 11l2 29q0 9-11 11-25 4-56 0-9-1-10-10Z" fill="#c6ac68"/>
+          <path d="M-30-98q2-8 12-9l36 1q11 0 12 10v10q0 7-11 8l-38-1q-12-1-12-9Z" fill="#fff3d6"/>
+          <g fill="#514c40" stroke="none"><ellipse cx="-10" cy="-92" rx="2.9" ry="4.6"/><ellipse cx="14" cy="-92" rx="2.9" ry="4.6"/></g>
+          <path d="M-16-101q4-3 8-2m17 0q5-3 9-1M0-83q4 4 9-1" fill="none"/>
+          <path d="m-24-84 5 1m39-3 4-1" stroke="#dba586" stroke-width="3"/>
+          <path d="M-30-72l3-1m51 0 3-1" stroke="#846b4d" stroke-width="2"/>
+        </g>
+        <path d="M-28-69q27 7 56-2l-1 9q-26 10-55 1Z" fill="#679b9c"/>
+        <path d="M18-63q15 2 23 16l-9-1-4 6q-3-10-12-17Z" fill="#679b9c"/>
+        <path d="M-23-64q17 4 32 1m16 7 8 7" stroke="#d2dfc7" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
+      </g></g></g></g>`;
   }
   const iconParts = {
     cord:'<path d="M22 13v38m20-38v38" stroke="#9b8b6b" stroke-width="7"/><path d="M19 14h26M19 49h26" stroke="#747c64" stroke-width="4"/><path d="M22 21h20M22 27h20M22 33h20M22 39h20M22 45h20M42 36q19 1 11 18" fill="none" stroke="#b7a47d" stroke-width="3"/>',
@@ -67,8 +78,8 @@
   };
   function scene(s, x) {
     if(s.room==='yard')return Y.scene(s,x,{defs,gear,robot,placed});
-    if(J.get(s.room))return JA.scene(s,x,{defs,gear,robot,placed,hero:Y.hero});
-    return C.scene(s,x,{defs,gear,robot,placed,hero:Y.hero});
+    if(J.get(s.room))return JA.scene(s,x,{defs,gear,robot,placed});
+    return C.scene(s,x,{defs,gear,robot,placed});
   }
   Object.assign(spots,JA.spots);
   function sketch() { return P.decorate(`<svg viewBox="0 0 220 170" fill="none" stroke="${ink}"><path d="M24 147q84 11 172-4" stroke="#bdc5ad"/>${gear(91,98,39,'#d9d2ad')}${gear(145,69,26,'#cad4b9')}<path d="m41 41 5-12m10 17 8-3m92 74 12 5" stroke="#acb69b"/>${leaf(177,146,.6)}</svg>`); }

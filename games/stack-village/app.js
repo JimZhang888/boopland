@@ -67,7 +67,7 @@
     else if(st.cards.length>1&&!st.cards.every(x=>x.type===c.type))meta=st.cards.filter(x=>x.id!==c.id).map(x=>C(x.type)).join(' + ');
     else meta=base?C(base.type):'';
     const hasBase=base&&base.id!==c.id,summary=st.cards.map(x=>C(x.type)).join(', ');
-    return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}"><span class="card-name">${escape(C(c.type))}</span>${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}<span class="card-scene ${hasBase?'has-base':''}">${hasBase?CardArt(base.type):''}${CardArt(c.type)}</span><span class="stack-meta">${escape(meta)}</span>${job?`<span class="job-track"><span style="width:${Math.round(progress*100)}%"></span></span>`:''}</button>`;
+    return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" data-group="${group}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}"><span class="card-name">${escape(C(c.type))}</span>${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}<span class="card-scene ${hasBase?'has-base':''}">${hasBase?CardArt(base.type):''}${CardArt(c.type)}</span><span class="stack-meta">${escape(meta)}</span>${job?`<span class="job-track"><span style="width:${Math.round(progress*100)}%"></span></span>`:''}</button>`;
   }
   function moveCard(id,target){
     const result=E.move(state,id,target);
@@ -128,7 +128,13 @@
     E.pause(state,true);modalType=type;
     $('modal-close').hidden=!started||type==='night'||type==='result';
     let title='',html='',button=T('close');action=closeModal;
-    if(type==='help'){title=T('introTitle');html=tutorialHTML();if(!started){button=T(loaded?'continue':'start');action=begin;}}
+    if(type==='help'){
+      title=T('introTitle');html=tutorialHTML();
+      if(!started){
+        html='<img class="valley-cover" src="./assets/river-table.webp" alt="">'+html;
+        button=T(loaded?'continue':'start');action=begin;
+      }
+    }
     if(type==='book'){title=T('book');html=`<p>${escape(T('recipeIntro'))}</p><div class="recipe-legend"><span>${escape(T('kept'))}</span><span>${escape(T('spent'))}</span></div><div class="recipe-list">${E.RECIPES.map(recipeHTML).join('')}</div>`;}
     if(type==='goal'){title=T('goal');html=goalHTML();}
     if(type==='inspect'){title=selectedCard()?C(selectedCard().type):T('inspect');html=inspectorHTML();}

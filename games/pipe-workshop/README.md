@@ -4,9 +4,9 @@
 
 ## 2026-12-11 美术更新
 
-延续纸张、铅笔与低饱和水彩风格，重绘铜色管件、弧形弯头、套箍、金色水源阀轮和终端；通水后以灰绿色管路、浅色水迹和格子底色共同反馈。添加 180ms 旋转过渡、700ms 单次通水动效和连通进度条，遵循 `prefers-reduced-motion`。
+铜色管件绘在米白方格图纸上。中心水源用红陶色手轮标出，终端用带刻度的压力表标出。接通后，管路变成灰绿色，压力表的指针转向右上方。180ms 旋转过渡和 700ms 单次通水动效遵循 `prefers-reduced-motion`。
 
-工坊插画使用内置 `image_gen` 生成，保存为 [assets/workshop-watercolor.png](./assets/workshop-watercolor.png)；完整生成提示词与工具记录见 [assets/art-direction.json](./assets/art-direction.json)。插画用于桌面手记、宽裕的手机竖屏留白和通关纸卡；矮屏自动收起装饰。纸纹保存在本游戏的 SVG 素材中，管件几何由 `art.js` 绘制，视觉样式集中于 `workshop.css`。所有运行资源均为本地相对路径。
+工匠转动阀轮的插画以《街角咖啡店》G 版为参考，使用内置 `image_gen` 绘制。大厅封面、桌面手记、宽裕的手机竖屏和通关纸卡共用这张图。管件由 `art.js` 绘制，视觉样式集中于 `workshop.css`。[工坊插画](./assets/valve-bench.webp) · [生成提示词](./assets/art-direction.json)
 
 本次验证：
 
@@ -15,11 +15,11 @@
 - `node games/pipe-workshop/browser.test.cjs --art`：3×3、5×5、7×7 在五种视口的 15 组补充布局检查，以及插画加载、动效结束、减少动画、进度条数值和实际触摸通关检查全部通过。结果见 [qa/art-results.json](./qa/art-results.json)。
 - 人工查看桌面、手机竖屏、短横屏与通关截图。320×568 下最大棋盘为 242px；568×320 下为 204px，主操作按钮保持至少 44px 高。未进行手机实机或 Safari / Firefox 验证。
 
-预览：[桌面 5×5](./qa/art-level-13-1280x720.png)、[手机竖屏](./qa/art-level-1-390x844.png)、[通关画面](./qa/art-completed-390x844.png)。本次仅修改本游戏目录，未提交、未发布。
+画面预览见[桌面 5×5](./qa/art-level-13-1280x720.png)、[手机竖屏](./qa/art-level-1-390x844.png)和[通关纸卡](./qa/art-completed-390x844.png)。
 
 ## 玩法
 
-经典 Net 旋转连通谜题。金色圆点是中心水源，空心小圆是终端。每次把一个管件旋转 90°，让所有管件与所有终端组成连向水源的完整网络。
+经典 Net 旋转连通谜题。从中央手轮出发，每次把一个管件旋转 90°，让水流到每只压力表并接通整张管网。
 
 - 相邻管口必须双向对齐；棋盘四边不环绕。
 - 任何朝外的管口、对着相邻封闭面的管口都算断口。

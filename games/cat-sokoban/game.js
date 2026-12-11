@@ -50,11 +50,18 @@
 
   function buildBoard() {
     const level = state.level;
+    const width = level.width * 64, height = level.height * 64;
     document.body.dataset.theme = themes[maps[current].chapter];
-    board.setAttribute('viewBox', `-3 -3 ${level.width * 64 + 6} ${level.height * 64 + 6}`);
+    board.setAttribute('viewBox', `-3 -3 ${width + 6} ${height + 6}`);
     board.innerHTML = window.CatSokobanArt;
     const terrain = svg('g', { 'aria-hidden': 'true' });
-    terrain.append(svg('rect', { x: 3, y: 7, width: level.width * 64 - 6, height: level.height * 64 - 11, rx: 13, fill: 'var(--wall)', stroke: '#a1a48a', 'stroke-width': 1.2 }));
+    terrain.append(
+      svg('rect', { x: 1, y: 2, width: width - 2, height: height - 3, rx: 8, fill: '#c9ae86', stroke: '#88785f', 'stroke-width': 1.8 }),
+      svg('rect', { x: 6, y: 7, width: width - 12, height: height - 16, rx: 4, fill: 'url(#wallpaper)', stroke: '#a29073' }),
+      svg('rect', { x: 7, y: height - 59, width: width - 14, height: 49, fill: 'url(#wood-trim)', stroke: '#a98b69' }),
+      svg('path', { d: `M8 ${height - 55}h${width - 16}m-${width - 16} 39h${width - 16}`, fill: 'none', stroke: '#fff2d5', opacity: .65 }),
+      svg('rect', { x: 60, y: 60, width: width - 120, height: height - 120, rx: 2, fill: 'var(--wall)', stroke: '#9a8667', 'stroke-width': 1.4 })
+    );
     for (let y = 0; y < level.height; y++) for (let x = 0; x < level.width; x++) {
       const cell = y * level.width + x;
       if (level.floors.has(cell)) {
@@ -66,21 +73,21 @@
       } else if (x > 0 && y > 0 && x < level.width - 1 && y < level.height - 1) {
         terrain.append(svg('use', { href: (x + y) % 3 === 0 ? '#books-art' : '#wall-art', x: x * 64, y: y * 64, width: 64, height: 64 }));
         if ((x + y) % 4 === 1) terrain.append(svg('use', { href: '#plant-art', x: x * 64 + 9, y: y * 64 - 3, width: 48, height: 48 }));
-      } else {
-        terrain.append(svg('path', { d: `M${x * 64 + 10} ${y * 64 + 12}v38m12-38v38m12-38v38m12-38v38`, stroke: '#83927d', opacity: .13, 'stroke-width': .8 }));
       }
     }
-    terrain.append(svg('rect', { x: 59, y: 62, width: (level.width - 2) * 64 + 10, height: (level.height - 2) * 64 + 3, rx: 2, fill: 'none', stroke: '#748567', opacity: .3, 'stroke-width': 3 }));
-    terrain.append(svg('use', { href: '#window-art', x: level.width * 32 - 70, y: -1, width: 140, height: 70 }));
-    terrain.append(svg('use', { href: '#plant-art', x: 5, y: level.height * 64 - 66, width: 60, height: 60 }));
-    terrain.append(svg('use', { href: '#books-art', x: level.width * 64 - 61, y: level.height * 64 - 64, width: 54, height: 54 }));
-    terrain.append(svg('path', { d: `M${level.width * 32 - 52} ${level.height * 64 - 28}h104`, stroke: '#86967c', opacity: .4, 'stroke-width': 1 }));
+    terrain.append(
+      svg('rect', { x: 64, y: 64, width: width - 128, height: height - 128, fill: 'none', stroke: '#9d8a6b', 'stroke-width': 1.5 }),
+      svg('use', { href: '#clock-art', x: width / 2 - 108, y: 10, width: 34, height: 34 }),
+      svg('use', { href: '#window-art', x: width / 2 - 45, y: 1, width: 90, height: 62 }),
+      svg('use', { href: '#plant-art', x: 5, y: height - 65, width: 61, height: 61 }),
+      svg('use', { href: '#books-art', x: width - 60, y: height - 61, width: 53, height: 53 })
+    );
     board.append(terrain);
     board.append(svg('g', { id: 'footprint', class: 'footprint', 'aria-hidden': 'true' }, [svg('use', { href: '#paw-art', x: 18, y: 18, width: 28, height: 28, color: '#9c967e' })]));
     crates = state.boxes.map(cell => {
       const mark = svg('g', { class: 'check' }, [
-        svg('circle', { cx: 50, cy: 49, r: 8, fill: '#5b7352', stroke: '#fffdf5', 'stroke-width': 1.5 }),
-        svg('path', { d: 'M46 49l3 3 5-6', stroke: '#fffdf5', fill: 'none', 'stroke-width': 1.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
+        svg('circle', { cx: 49, cy: 48, r: 10.5, fill: '#516f53', stroke: '#fff5d9', 'stroke-width': 1.8 }),
+        svg('path', { d: 'M43.5 48l4 4 7-8', stroke: '#fff9e4', fill: 'none', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })
       ]);
       const crate = svg('g', { class: 'actor crate', 'aria-hidden': 'true' }, [use('crate-art'), mark]);
       position(crate, cell); board.append(crate); return crate;

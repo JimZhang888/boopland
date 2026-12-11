@@ -7,7 +7,7 @@ const out=path.join(__dirname,'verification');fs.mkdirSync(out,{recursive:true})
 const browserPath=process.env.POCKET_CIV_BROWSER||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>fs.existsSync(p));
 if(!browserPath)throw new Error('No Chromium browser found; set POCKET_CIV_BROWSER.');
 const profile=fs.mkdtempSync(path.join(out,'profile-'));
-const browser=spawn(browserPath,['--headless=new','--disable-gpu','--no-first-run','--disable-extensions','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
+const browser=spawn(browserPath,['--headless=new','--disable-gpu','--no-first-run','--disable-extensions','--disable-component-update','--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{windowsHide:true,stdio:['ignore','ignore','ignore','pipe','pipe']});
 let id=0,buffer='',sessionId;const pending=new Map(),events=[];
 browser.stdio[4].on('data',chunk=>{buffer+=chunk;let cut;while((cut=buffer.indexOf('\0'))>=0){const line=buffer.slice(0,cut);buffer=buffer.slice(cut+1);if(!line)continue;const m=JSON.parse(line);if(m.id){const p=pending.get(m.id);if(!p)continue;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(new Error(m.error.message)):p.resolve(m.result);}else events.push(m);}});
 function call(method,params={},session=sessionId){return new Promise((resolve,reject)=>{const n=++id,timer=setTimeout(()=>{pending.delete(n);reject(new Error('CDP timeout: '+method));},20000);pending.set(n,{resolve,reject,timer});browser.stdio[3].write(JSON.stringify({id:n,method,params,...(session?{sessionId:session}:{})})+'\0');});}
@@ -43,7 +43,7 @@ let succeeded=false;
     await resize(w,h);assert(await evaluate(()=>{const r=document.querySelector('#start-game').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;}),'intro submit stays visible '+w+'x'+h);
     if(w===390){await screen('intro-390x844.png');report.screenshots.push('intro-390x844.png');}
   }
-  report.checks.push('Local hand-drawn SVG atlas and opening illustration decode; illustrated setup keeps submit visible on desktop, portrait and short landscape');
+  report.checks.push('Local terrain, character and survey-table illustrations decode; illustrated setup keeps submit visible on desktop, portrait and short landscape');
   // Reproduce the player's grey options using real clicks from a new game.
   await resize(1280,720);await start(20261201);await tile(E.idx(2,3));await click('#improve-land');
   assert(await evaluate(()=>['farm','mine','academy','market'].every(id=>document.querySelector('#improve-'+id).disabled)),'new worker has no unlocked improvement');
@@ -128,7 +128,10 @@ let succeeded=false;
   try {
     const origin='http://127.0.0.1:'+server.address().port;await resize(1280,720);
     await call('Page.navigate',{url:origin+'/games.html?lang=zh-CN'});
+    await waitFor(()=>document.querySelector('#search')&&!document.querySelector('#search').disabled,'lobby search');
+    await evaluate(()=>{const search=document.querySelector('#search');search.value='袖珍文明';search.dispatchEvent(new Event('input'));});
     await waitFor(()=>!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'lobby game card');
+    await waitFor(()=>{const cover=document.querySelector('a[href*="pocket-civilization/index.html"] .cover img');return cover?.currentSrc.endsWith('/survey-table.webp')&&cover.naturalWidth>0;},'illustrated lobby cover');
     await click('a[href*="pocket-civilization/index.html"]');await waitFor(()=>!!window.PocketCivGame&&document.querySelector('#dialog')?.open,'HTTP game entry');await waitFor(()=>window.PocketCivArt.ready,'HTTP atlas');await start();
     assert(await evaluate(()=>{
       const original=window.PocketCivGame.snapshot(),changed=structuredClone(original),E=window.PocketCiv;
@@ -137,28 +140,29 @@ let succeeded=false;
       return render(original)===render(changed);
     }),'hidden terrain cannot change rendered atlas pixels');
     report.checks.push('Pixel comparison: changing unexplored terrain, ruins and improvements leaves the atlas identical');
-    const atlasPixels=await evaluate(async()=>{
-      const image=new Image();image.src='assets/paper-miniatures.svg';await image.decode();
-      const c=document.createElement('canvas');c.width=image.width;c.height=image.height;const g=c.getContext('2d');g.drawImage(image,0,0);
-      const transparent=[[0,0],[384,341],[768,682],[1535,1023]].every(([x,y])=>g.getImageData(x,y,1,1).data[3]<8);
-      const frames=Array.from({length:12},(_,i)=>{
-        const pixels=g.getImageData(i%4*384,Math.floor(Math.floor(i/4)*1024/3),384,341).data;
-        let opaque=0;for(let n=3;n<pixels.length;n+=4)if(pixels[n]>128)opaque++;
-        return opaque>1500&&opaque<384*341*.7;
-      });
-      return {transparent,frames,png:c.toDataURL('image/png').split(',')[1]};
-    });
-    assert(atlasPixels.transparent,'sprite atlas keeps transparent gutters');
-    assert(atlasPixels.frames.every(Boolean),'all 12 SVG frames contain visible art without a solid background');
-    fs.writeFileSync(path.join(out,'paper-miniatures.png'),Buffer.from(atlasPixels.png,'base64'));report.screenshots.push('paper-miniatures.png');
-    report.checks.push('All 12 SVG terrain/building frames render with transparent gutters; rendered atlas saved for visual inspection');
+    for(const [file,cols,rows] of [['island-tiles.webp',4,3],['islanders.webp',3,2]]){
+      const frames=await evaluate(async(file,cols,rows)=>{
+        const image=new Image();image.src='assets/'+file;await image.decode();
+        const c=document.createElement('canvas');c.width=image.width;c.height=image.height;
+        const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0);
+        const w=c.width/cols,h=c.height/rows;
+        return Array.from({length:cols*rows},(_,i)=>{
+          const pixels=g.getImageData(i%cols*w,Math.floor(i/cols)*h,w,h).data;
+          let opaque=0;for(let n=3;n<pixels.length;n+=4)if(pixels[n]>128)opaque++;
+          const clearCorners=[0,w-1,(h-1)*w,h*w-1].every(p=>pixels[p*4+3]<8);
+          return clearCorners&&opaque>w*h*.05&&opaque<w*h*.8;
+        });
+      },file,cols,rows);
+      assert(frames.every(Boolean),file+' has visible artwork and transparent gutters in every frame');
+    }
+    report.checks.push('All 12 island and 6 character frames contain visible artwork with transparent corners');
     await click('#policy');await click('#policy-growth');await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'HTTP turn');const httpSave=await snapshot();
     await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'HTTP persisted save');await click('#continue-game');assert.deepEqual(await snapshot(),httpSave);
-    const unavailable=await call('Page.addScriptToEvaluateOnNewDocument',{source:'window.Image=class extends Image{set src(value){if(value.includes("paper-miniatures.svg"))return;super.src=value;}get src(){return super.src;}};'});
+    const unavailable=await call('Page.addScriptToEvaluateOnNewDocument',{source:'window.Image=class extends Image{set src(value){if(value.endsWith("island-tiles.webp")||value.endsWith("islanders.webp"))return;super.src=value;}get src(){return super.src;}};'});
     await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'fallback continuation');await click('#continue-game');assert.equal(await evaluate(()=>window.PocketCivArt.ready),false);assert.deepEqual(await snapshot(),httpSave);
     await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===3,'fallback turn');await screen('fallback-1280x720.png');report.screenshots.push('fallback-1280x720.png');
     await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:unavailable.identifier});report.checks.push('Unavailable atlas: pencil fallback renders, exact saved state resumes and turns remain playable');
-    await click('.back');await waitFor(()=>location.pathname==='/games.html'&&!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'return to lobby');assert((await evaluate(()=>location.search)).includes('lang=zh-CN'));
+    await click('.back');await waitFor(()=>location.pathname==='/games.html'&&!!document.querySelector('a.game-card'),'return to lobby');assert((await evaluate(()=>location.search)).includes('lang=zh-CN'));
     await evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images,img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});})));});
     await call('Page.navigate',{url:'about:blank'});
     report.checks.push('Local HTTP server: actual lobby card entry, policy and turn play, exact reload continuation, return to lobby with language retained');

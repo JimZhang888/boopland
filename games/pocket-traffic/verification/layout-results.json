@@ -19,57 +19,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 36.5,
+        "y": 121.796875,
+        "right": 267.5,
+        "bottom": 352.796875,
+        "width": 231,
+        "height": 231
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 371.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 188.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 449.8125,
         "right": 79.75,
         "bottom": 500.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 449.8125,
         "right": 156.5,
         "bottom": 500.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 449.8125,
         "right": 233.25,
         "bottom": 500.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -102,57 +102,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 23,
+        "y": 124.296875,
+        "right": 321,
+        "bottom": 422.296875,
+        "width": 298,
+        "height": 298
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 443.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 188.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 521.8125,
         "right": 89.75,
         "bottom": 572.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 521.8125,
         "right": 176.5,
         "bottom": 572.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 521.8125,
         "right": 263.25,
         "bottom": 572.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -185,57 +185,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 380,
-        "bottom": 108.890625,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 369,
+        "bottom": 108.78125,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.140625,
-        "right": 352,
-        "bottom": 544.140625,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 242.390625,
+        "right": 351,
+        "bottom": 570.390625,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 619.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 216.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 725.8125,
         "right": 97.25,
         "bottom": 776.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 725.8125,
         "right": 191.5,
         "bottom": 776.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 725.8125,
         "right": 285.75,
         "bottom": 776.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -255,7 +255,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -268,21 +268,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -296,36 +296,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 170.5,
+        "y": 161.203125,
         "right": 387.75,
-        "bottom": 214.5,
+        "bottom": 211.796875,
         "width": 49.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 170.5,
+        "y": 161.203125,
         "right": 444.5,
-        "bottom": 214.5,
+        "bottom": 211.796875,
         "width": 49.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 170.5,
+        "y": 161.203125,
         "right": 501.25,
-        "bottom": 214.5,
+        "bottom": 211.796875,
         "width": 49.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 262.5,
+        "y": 271.796875,
         "right": 558,
-        "bottom": 276.5,
+        "bottom": 285.796875,
         "width": 220,
         "height": 14
       }
@@ -338,7 +338,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -351,21 +351,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -379,36 +379,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 206.703125,
+        "y": 203.40625,
         "right": 581.546875,
-        "bottom": 250.703125,
+        "bottom": 254,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 206.703125,
+        "y": 203.40625,
         "right": 665.703125,
-        "bottom": 250.703125,
+        "bottom": 254,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 206.703125,
+        "y": 203.40625,
         "right": 749.84375,
-        "bottom": 250.703125,
+        "bottom": 254,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 296.296875,
+        "y": 299.59375,
         "right": 834,
-        "bottom": 310.296875,
+        "bottom": 313.59375,
         "width": 329.59375,
         "height": 14
       }
@@ -425,74 +425,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 172.75,
+        "right": 656,
+        "bottom": 732.75,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 795.71875,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 212.28125
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 622.890625,
-        "right": 540.75,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 881.71875,
+        "right": 438.25,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 622.890625,
-        "right": 612.5,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 881.71875,
+        "right": 542.828125,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 622.890625,
-        "right": 684.25,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 881.71875,
+        "right": 647.40625,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 727.1875,
-        "right": 756,
-        "bottom": 742.578125,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -508,74 +508,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 140.046875,
+        "right": 1008,
+        "bottom": 681.953125,
+        "width": 287.671875,
+        "height": 541.90625
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 494.890625,
-        "right": 796.75,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 529.96875,
+        "right": 794.484375,
+        "bottom": 580.5625,
+        "width": 59.15625,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 494.890625,
-        "right": 868.5,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 529.96875,
+        "right": 860.65625,
+        "bottom": 580.5625,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 494.890625,
-        "right": 940.25,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 529.96875,
+        "right": 926.828125,
+        "bottom": 580.5625,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 599.1875,
-        "right": 1012,
-        "bottom": 614.578125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 651.5625,
+        "right": 993,
+        "bottom": 666.953125,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -591,74 +591,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 114.015625,
+        "right": 1219,
+        "bottom": 659.96875,
+        "width": 335.8125,
+        "height": 545.953125
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 470.890625,
-        "right": 972.75,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 518.6875,
+        "right": 969.390625,
+        "bottom": 569.28125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 470.890625,
-        "right": 1044.5,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 518.6875,
+        "right": 1047.59375,
+        "bottom": 569.28125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 470.890625,
-        "right": 1116.25,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 518.6875,
+        "right": 1125.796875,
+        "bottom": 569.28125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 575.1875,
-        "right": 1188,
-        "bottom": 590.578125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 629.578125,
+        "right": 1204,
+        "bottom": 644.96875,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -674,74 +674,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 285.34375,
+        "right": 1539,
+        "bottom": 848.640625,
+        "width": 335.8125,
+        "height": 563.296875
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 650.890625,
-        "right": 1292.75,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 707.359375,
+        "right": 1289.390625,
+        "bottom": 757.953125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 650.890625,
-        "right": 1364.5,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 707.359375,
+        "right": 1367.59375,
+        "bottom": 757.953125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 650.890625,
-        "right": 1436.25,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 707.359375,
+        "right": 1445.796875,
+        "bottom": 757.953125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 755.1875,
-        "right": 1508,
-        "bottom": 770.578125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 818.25,
+        "right": 1524,
+        "bottom": 833.640625,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -766,57 +766,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 42.5,
+        "y": 121.796875,
+        "right": 261.5,
+        "bottom": 340.796875,
+        "width": 219,
+        "height": 219
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 359.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 79.75,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 156.5,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 233.25,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -849,57 +849,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 26.5,
+        "y": 121.796875,
+        "right": 317.5,
+        "bottom": 412.796875,
+        "width": 291,
+        "height": 291
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 431.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 89.75,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 176.5,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 263.25,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -932,57 +932,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 380,
-        "bottom": 108.890625,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 369,
+        "bottom": 108.78125,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.140625,
-        "right": 352,
-        "bottom": 544.140625,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 236.390625,
+        "right": 351,
+        "bottom": 564.390625,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 607.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 228.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 97.25,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 191.5,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 285.75,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -1002,7 +1002,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -1015,21 +1015,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -1043,36 +1043,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 170.5,
+        "y": 161.203125,
         "right": 387.75,
-        "bottom": 214.5,
+        "bottom": 211.796875,
         "width": 49.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 170.5,
+        "y": 161.203125,
         "right": 444.5,
-        "bottom": 214.5,
+        "bottom": 211.796875,
         "width": 49.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 170.5,
+        "y": 161.203125,
         "right": 501.25,
-        "bottom": 214.5,
+        "bottom": 211.796875,
         "width": 49.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 262.5,
+        "y": 271.796875,
         "right": 558,
-        "bottom": 276.5,
+        "bottom": 285.796875,
         "width": 220,
         "height": 14
       }
@@ -1085,7 +1085,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -1098,21 +1098,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -1126,36 +1126,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 581.546875,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 665.703125,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 749.84375,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 297.5,
+        "y": 306.796875,
         "right": 834,
-        "bottom": 311.5,
+        "bottom": 320.796875,
         "width": 329.59375,
         "height": 14
       }
@@ -1172,74 +1172,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 172.75,
+        "right": 656,
+        "bottom": 732.75,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 795.71875,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 212.28125
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 622.890625,
-        "right": 540.75,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 881.71875,
+        "right": 438.25,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 622.890625,
-        "right": 612.5,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 881.71875,
+        "right": 542.828125,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 622.890625,
-        "right": 684.25,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 881.71875,
+        "right": 647.40625,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 727.1875,
-        "right": 756,
-        "bottom": 742.578125,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -1255,74 +1255,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 140.046875,
+        "right": 1008,
+        "bottom": 681.953125,
+        "width": 287.671875,
+        "height": 541.90625
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 494.890625,
-        "right": 796.75,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 529.96875,
+        "right": 794.484375,
+        "bottom": 580.5625,
+        "width": 59.15625,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 494.890625,
-        "right": 868.5,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 529.96875,
+        "right": 860.65625,
+        "bottom": 580.5625,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 494.890625,
-        "right": 940.25,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 529.96875,
+        "right": 926.828125,
+        "bottom": 580.5625,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 599.1875,
-        "right": 1012,
-        "bottom": 614.578125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 651.5625,
+        "right": 993,
+        "bottom": 666.953125,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -1338,74 +1338,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 108.671875,
+        "right": 1219,
+        "bottom": 665.328125,
+        "width": 335.8125,
+        "height": 556.65625
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 470.890625,
-        "right": 972.75,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 513.34375,
+        "right": 969.390625,
+        "bottom": 563.9375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 470.890625,
-        "right": 1044.5,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 513.34375,
+        "right": 1047.59375,
+        "bottom": 563.9375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 470.890625,
-        "right": 1116.25,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 513.34375,
+        "right": 1125.796875,
+        "bottom": 563.9375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 575.1875,
-        "right": 1188,
-        "bottom": 590.578125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 634.9375,
+        "right": 1204,
+        "bottom": 650.328125,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -1421,74 +1421,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 280,
+        "right": 1539,
+        "bottom": 854,
+        "width": 335.8125,
+        "height": 574
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 650.890625,
-        "right": 1292.75,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 702.015625,
+        "right": 1289.390625,
+        "bottom": 752.609375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 650.890625,
-        "right": 1364.5,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 702.015625,
+        "right": 1367.59375,
+        "bottom": 752.609375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 650.890625,
-        "right": 1436.25,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 702.015625,
+        "right": 1445.796875,
+        "bottom": 752.609375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 755.1875,
-        "right": 1508,
-        "bottom": 770.578125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 823.609375,
+        "right": 1524,
+        "bottom": 839,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -1513,57 +1513,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 36.5,
+        "y": 121.796875,
+        "right": 267.5,
+        "bottom": 352.796875,
+        "width": 231,
+        "height": 231
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 371.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 188.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 449.8125,
         "right": 79.75,
         "bottom": 500.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 449.8125,
         "right": 156.5,
         "bottom": 500.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 449.8125,
         "right": 233.25,
         "bottom": 500.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -1596,57 +1596,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 23,
+        "y": 124.296875,
+        "right": 321,
+        "bottom": 422.296875,
+        "width": 298,
+        "height": 298
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 443.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 188.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 521.8125,
         "right": 89.75,
         "bottom": 572.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 521.8125,
         "right": 176.5,
         "bottom": 572.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 521.8125,
         "right": 263.25,
         "bottom": 572.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -1679,57 +1679,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 380,
-        "bottom": 108.890625,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 369,
+        "bottom": 108.78125,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.140625,
-        "right": 352,
-        "bottom": 544.140625,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 242.390625,
+        "right": 351,
+        "bottom": 570.390625,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 619.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 216.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 725.8125,
         "right": 97.25,
         "bottom": 776.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 725.8125,
         "right": 191.5,
         "bottom": 776.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 725.8125,
         "right": 285.75,
         "bottom": 776.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -1749,7 +1749,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -1762,21 +1762,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -1790,36 +1790,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 387.75,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 444.5,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 501.25,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 265.6875,
+        "y": 279.59375,
         "right": 558,
-        "bottom": 279.6875,
+        "bottom": 293.59375,
         "width": 220,
         "height": 14
       }
@@ -1832,7 +1832,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -1845,21 +1845,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -1873,36 +1873,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 206.703125,
+        "y": 203.40625,
         "right": 581.546875,
-        "bottom": 250.703125,
+        "bottom": 254,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 206.703125,
+        "y": 203.40625,
         "right": 665.703125,
-        "bottom": 250.703125,
+        "bottom": 254,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 206.703125,
+        "y": 203.40625,
         "right": 749.84375,
-        "bottom": 250.703125,
+        "bottom": 254,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 296.296875,
+        "y": 299.59375,
         "right": 834,
-        "bottom": 310.296875,
+        "bottom": 313.59375,
         "width": 329.59375,
         "height": 14
       }
@@ -1919,74 +1919,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 172.75,
+        "right": 656,
+        "bottom": 732.75,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 795.71875,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 212.28125
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 622.890625,
-        "right": 540.75,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 881.71875,
+        "right": 438.25,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 622.890625,
-        "right": 612.5,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 881.71875,
+        "right": 542.828125,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 622.890625,
-        "right": 684.25,
-        "bottom": 666.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 881.71875,
+        "right": 647.40625,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 727.1875,
-        "right": 756,
-        "bottom": 742.578125,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -2002,74 +2002,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 132.25,
+        "right": 1008,
+        "bottom": 689.75,
+        "width": 287.671875,
+        "height": 557.5
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 494.890625,
-        "right": 796.75,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 522.171875,
+        "right": 794.484375,
+        "bottom": 588.359375,
+        "width": 59.15625,
+        "height": 66.1875
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 494.890625,
-        "right": 868.5,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 522.171875,
+        "right": 860.65625,
+        "bottom": 588.359375,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 494.890625,
-        "right": 940.25,
-        "bottom": 538.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 522.171875,
+        "right": 926.828125,
+        "bottom": 588.359375,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 599.1875,
-        "right": 1012,
-        "bottom": 614.578125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 659.359375,
+        "right": 993,
+        "bottom": 674.75,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -2085,74 +2085,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 114.015625,
+        "right": 1219,
+        "bottom": 659.96875,
+        "width": 335.8125,
+        "height": 545.953125
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 470.890625,
-        "right": 972.75,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 518.6875,
+        "right": 969.390625,
+        "bottom": 569.28125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 470.890625,
-        "right": 1044.5,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 518.6875,
+        "right": 1047.59375,
+        "bottom": 569.28125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 470.890625,
-        "right": 1116.25,
-        "bottom": 514.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 518.6875,
+        "right": 1125.796875,
+        "bottom": 569.28125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 575.1875,
-        "right": 1188,
-        "bottom": 590.578125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 629.578125,
+        "right": 1204,
+        "bottom": 644.96875,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -2168,74 +2168,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 285.34375,
+        "right": 1539,
+        "bottom": 848.640625,
+        "width": 335.8125,
+        "height": 563.296875
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 650.890625,
-        "right": 1292.75,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 707.359375,
+        "right": 1289.390625,
+        "bottom": 757.953125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 650.890625,
-        "right": 1364.5,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 707.359375,
+        "right": 1367.59375,
+        "bottom": 757.953125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 650.890625,
-        "right": 1436.25,
-        "bottom": 694.890625,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 707.359375,
+        "right": 1445.796875,
+        "bottom": 757.953125,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 755.1875,
-        "right": 1508,
-        "bottom": 770.578125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 818.25,
+        "right": 1524,
+        "bottom": 833.640625,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -2260,57 +2260,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 42.5,
+        "y": 121.796875,
+        "right": 261.5,
+        "bottom": 340.796875,
+        "width": 219,
+        "height": 219
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 359.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 79.75,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 156.5,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 233.25,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -2343,57 +2343,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 26.5,
+        "y": 121.796875,
+        "right": 317.5,
+        "bottom": 412.796875,
+        "width": 291,
+        "height": 291
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 431.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 89.75,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 176.5,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 263.25,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -2426,57 +2426,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 380,
-        "bottom": 108.890625,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 369,
+        "bottom": 108.78125,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.140625,
-        "right": 352,
-        "bottom": 544.140625,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 236.390625,
+        "right": 351,
+        "bottom": 564.390625,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 607.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 228.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 97.25,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 191.5,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 285.75,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -2496,7 +2496,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -2509,21 +2509,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -2537,36 +2537,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 387.75,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 444.5,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 501.25,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 265.6875,
+        "y": 279.59375,
         "right": 558,
-        "bottom": 279.6875,
+        "bottom": 293.59375,
         "width": 220,
         "height": 14
       }
@@ -2579,7 +2579,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -2592,21 +2592,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -2620,36 +2620,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 581.546875,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 665.703125,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 749.84375,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 297.5,
+        "y": 306.796875,
         "right": 834,
-        "bottom": 311.5,
+        "bottom": 320.796875,
         "width": 329.59375,
         "height": 14
       }
@@ -2666,75 +2666,75 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 169.703125,
+        "right": 656,
+        "bottom": 729.703125,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 789.625,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 218.375
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 637.84375,
-        "right": 540.75,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 878.0625,
+        "right": 438.25,
+        "bottom": 929.875,
+        "width": 97.578125,
+        "height": 51.8125
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 637.84375,
-        "right": 612.5,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 878.0625,
+        "right": 542.828125,
+        "bottom": 929.875,
+        "width": 97.578125,
+        "height": 51.8125
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 637.84375,
-        "right": 684.25,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 878.0625,
+        "right": 647.40625,
+        "bottom": 929.875,
+        "width": 97.578125,
+        "height": 51.8125
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 742.140625,
-        "right": 756,
-        "bottom": 757.53125,
-        "width": 280,
-        "height": 15.390625
+        "x": 340.671875,
+        "y": 991.390625,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
+        "height": 16.609375
       }
     ]
   },
@@ -2749,74 +2749,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 117.296875,
+        "right": 1008,
+        "bottom": 704.6875,
+        "width": 287.671875,
+        "height": 587.390625
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 509.84375,
-        "right": 796.75,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 537.109375,
+        "right": 794.484375,
+        "bottom": 603.296875,
+        "width": 59.15625,
+        "height": 66.1875
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 509.84375,
-        "right": 868.5,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 537.109375,
+        "right": 860.65625,
+        "bottom": 603.296875,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 509.84375,
-        "right": 940.25,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 537.109375,
+        "right": 926.828125,
+        "bottom": 603.296875,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 614.140625,
-        "right": 1012,
-        "bottom": 629.53125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 674.296875,
+        "right": 993,
+        "bottom": 689.6875,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -2832,74 +2832,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 93.71875,
+        "right": 1219,
+        "bottom": 680.265625,
+        "width": 335.8125,
+        "height": 586.546875
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 485.84375,
-        "right": 972.75,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 528.28125,
+        "right": 969.390625,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 485.84375,
-        "right": 1044.5,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 528.28125,
+        "right": 1047.59375,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 485.84375,
-        "right": 1116.25,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 528.28125,
+        "right": 1125.796875,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 590.140625,
-        "right": 1188,
-        "bottom": 605.53125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 649.875,
+        "right": 1204,
+        "bottom": 665.265625,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -2915,74 +2915,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 265.046875,
+        "right": 1539,
+        "bottom": 868.9375,
+        "width": 335.8125,
+        "height": 603.890625
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 665.84375,
-        "right": 1292.75,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 716.953125,
+        "right": 1289.390625,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 665.84375,
-        "right": 1364.5,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 716.953125,
+        "right": 1367.59375,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 665.84375,
-        "right": 1436.25,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 716.953125,
+        "right": 1445.796875,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 770.140625,
-        "right": 1508,
-        "bottom": 785.53125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 838.546875,
+        "right": 1524,
+        "bottom": 853.9375,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -3007,57 +3007,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 42.5,
+        "y": 121.796875,
+        "right": 261.5,
+        "bottom": 340.796875,
+        "width": 219,
+        "height": 219
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 359.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 79.75,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 156.5,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 233.25,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -3090,57 +3090,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 26.5,
+        "y": 121.796875,
+        "right": 317.5,
+        "bottom": 412.796875,
+        "width": 291,
+        "height": 291
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 431.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 89.75,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 176.5,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 263.25,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -3173,57 +3173,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 380,
-        "bottom": 108.890625,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 369,
+        "bottom": 108.78125,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.140625,
-        "right": 352,
-        "bottom": 544.140625,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 236.390625,
+        "right": 351,
+        "bottom": 564.390625,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 607.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 228.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 97.25,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 191.5,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 285.75,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -3243,7 +3243,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -3256,21 +3256,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -3284,36 +3284,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 387.75,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 444.5,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 501.25,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 274.6875,
+        "y": 288.59375,
         "right": 558,
-        "bottom": 288.6875,
+        "bottom": 302.59375,
         "width": 220,
         "height": 14
       }
@@ -3326,7 +3326,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -3339,21 +3339,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -3367,36 +3367,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 581.546875,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 665.703125,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 749.84375,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 297.5,
+        "y": 306.796875,
         "right": 834,
-        "bottom": 311.5,
+        "bottom": 320.796875,
         "width": 329.59375,
         "height": 14
       }
@@ -3413,74 +3413,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 167.40625,
+        "right": 656,
+        "bottom": 727.40625,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 785.015625,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 222.984375
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 637.84375,
-        "right": 540.75,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 871.015625,
+        "right": 438.25,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 637.84375,
-        "right": 612.5,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 871.015625,
+        "right": 542.828125,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 637.84375,
-        "right": 684.25,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 871.015625,
+        "right": 647.40625,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 742.140625,
-        "right": 756,
-        "bottom": 757.53125,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -3496,74 +3496,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 115.34375,
+        "right": 1008,
+        "bottom": 706.640625,
+        "width": 287.671875,
+        "height": 591.296875
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 509.84375,
-        "right": 796.75,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 535.15625,
+        "right": 794.484375,
+        "bottom": 585.75,
+        "width": 59.15625,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 509.84375,
-        "right": 868.5,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 535.15625,
+        "right": 860.65625,
+        "bottom": 585.75,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 509.84375,
-        "right": 940.25,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 535.15625,
+        "right": 926.828125,
+        "bottom": 585.75,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 614.140625,
-        "right": 1012,
-        "bottom": 629.53125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 676.25,
+        "right": 993,
+        "bottom": 691.640625,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -3579,74 +3579,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 93.71875,
+        "right": 1219,
+        "bottom": 680.265625,
+        "width": 335.8125,
+        "height": 586.546875
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 485.84375,
-        "right": 972.75,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 528.28125,
+        "right": 969.390625,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 485.84375,
-        "right": 1044.5,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 528.28125,
+        "right": 1047.59375,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 485.84375,
-        "right": 1116.25,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 528.28125,
+        "right": 1125.796875,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 590.140625,
-        "right": 1188,
-        "bottom": 605.53125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 649.875,
+        "right": 1204,
+        "bottom": 665.265625,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -3662,74 +3662,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 265.046875,
+        "right": 1539,
+        "bottom": 868.9375,
+        "width": 335.8125,
+        "height": 603.890625
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 665.84375,
-        "right": 1292.75,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 716.953125,
+        "right": 1289.390625,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 665.84375,
-        "right": 1364.5,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 716.953125,
+        "right": 1367.59375,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 665.84375,
-        "right": 1436.25,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 716.953125,
+        "right": 1445.796875,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 770.140625,
-        "right": 1508,
-        "bottom": 785.53125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 838.546875,
+        "right": 1524,
+        "bottom": 853.9375,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -3754,57 +3754,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 42.5,
+        "y": 121.796875,
+        "right": 261.5,
+        "bottom": 340.796875,
+        "width": 219,
+        "height": 219
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 359.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 79.75,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 156.5,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 233.25,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -3837,57 +3837,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 26.5,
+        "y": 121.796875,
+        "right": 317.5,
+        "bottom": 412.796875,
+        "width": 291,
+        "height": 291
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 431.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 89.75,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 176.5,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 263.25,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -3920,57 +3920,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 380,
-        "bottom": 108.890625,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 369,
+        "bottom": 108.78125,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.140625,
-        "right": 352,
-        "bottom": 544.140625,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 236.390625,
+        "right": 351,
+        "bottom": 564.390625,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 607.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 228.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 97.25,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 191.5,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 285.75,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -3990,7 +3990,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -4003,21 +4003,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -4031,36 +4031,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 387.75,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 444.5,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 501.25,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 274.6875,
+        "y": 288.59375,
         "right": 558,
-        "bottom": 288.6875,
+        "bottom": 302.59375,
         "width": 220,
         "height": 14
       }
@@ -4073,7 +4073,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -4086,21 +4086,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -4114,36 +4114,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 581.546875,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 665.703125,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 749.84375,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 297.5,
+        "y": 306.796875,
         "right": 834,
-        "bottom": 311.5,
+        "bottom": 320.796875,
         "width": 329.59375,
         "height": 14
       }
@@ -4160,74 +4160,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 167.40625,
+        "right": 656,
+        "bottom": 727.40625,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 785.015625,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 222.984375
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 637.84375,
-        "right": 540.75,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 871.015625,
+        "right": 438.25,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 637.84375,
-        "right": 612.5,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 871.015625,
+        "right": 542.828125,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 637.84375,
-        "right": 684.25,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 871.015625,
+        "right": 647.40625,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 742.140625,
-        "right": 756,
-        "bottom": 757.53125,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -4243,74 +4243,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 115.34375,
+        "right": 1008,
+        "bottom": 706.640625,
+        "width": 287.671875,
+        "height": 591.296875
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 509.84375,
-        "right": 796.75,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 535.15625,
+        "right": 794.484375,
+        "bottom": 585.75,
+        "width": 59.15625,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 509.84375,
-        "right": 868.5,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 535.15625,
+        "right": 860.65625,
+        "bottom": 585.75,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 509.84375,
-        "right": 940.25,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 535.15625,
+        "right": 926.828125,
+        "bottom": 585.75,
+        "width": 59.171875,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 614.140625,
-        "right": 1012,
-        "bottom": 629.53125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 676.25,
+        "right": 993,
+        "bottom": 691.640625,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -4326,74 +4326,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 93.71875,
+        "right": 1219,
+        "bottom": 680.265625,
+        "width": 335.8125,
+        "height": 586.546875
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 485.84375,
-        "right": 972.75,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 528.28125,
+        "right": 969.390625,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 485.84375,
-        "right": 1044.5,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 528.28125,
+        "right": 1047.59375,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 485.84375,
-        "right": 1116.25,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 528.28125,
+        "right": 1125.796875,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 590.140625,
-        "right": 1188,
-        "bottom": 605.53125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 649.875,
+        "right": 1204,
+        "bottom": 665.265625,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -4409,74 +4409,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 265.046875,
+        "right": 1539,
+        "bottom": 868.9375,
+        "width": 335.8125,
+        "height": 603.890625
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 665.84375,
-        "right": 1292.75,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 716.953125,
+        "right": 1289.390625,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 665.84375,
-        "right": 1364.5,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 716.953125,
+        "right": 1367.59375,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 665.84375,
-        "right": 1436.25,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 716.953125,
+        "right": 1445.796875,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 770.140625,
-        "right": 1508,
-        "bottom": 785.53125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 838.546875,
+        "right": 1524,
+        "bottom": 853.9375,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -4501,57 +4501,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 32.5,
-        "y": 121.65625,
-        "right": 271.5,
-        "bottom": 360.65625,
-        "width": 239,
-        "height": 239
+        "x": 42.5,
+        "y": 121.796875,
+        "right": 261.5,
+        "bottom": 340.796875,
+        "width": 219,
+        "height": 219
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 378.40625,
+        "y": 359.8125,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 79.75,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 156.5,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 456.40625,
+        "y": 437.8125,
         "right": 233.25,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -4584,57 +4584,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 26.5,
+        "y": 121.796875,
+        "right": 317.5,
+        "bottom": 412.796875,
+        "width": 291,
+        "height": 291
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 431.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 89.75,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 176.5,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 263.25,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -4667,57 +4667,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 57.59375,
-        "right": 380,
-        "bottom": 110.484375,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 58.59375,
+        "right": 369,
+        "bottom": 110.375,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.9375,
-        "right": 352,
-        "bottom": 544.9375,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 237.1875,
+        "right": 351,
+        "bottom": 565.1875,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 607.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 228.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 97.25,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 191.5,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 285.75,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -4737,7 +4737,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -4750,21 +4750,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -4778,36 +4778,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 387.75,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 444.5,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 158.3125,
+        "y": 144.40625,
         "right": 501.25,
-        "bottom": 208.6875,
+        "bottom": 210.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 274.6875,
+        "y": 288.59375,
         "right": 558,
-        "bottom": 288.6875,
+        "bottom": 302.59375,
         "width": 220,
         "height": 14
       }
@@ -4820,7 +4820,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -4833,21 +4833,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -4861,36 +4861,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 581.546875,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 665.703125,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 749.84375,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 297.5,
+        "y": 306.796875,
         "right": 834,
-        "bottom": 311.5,
+        "bottom": 320.796875,
         "width": 329.59375,
         "height": 14
       }
@@ -4907,74 +4907,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 167.40625,
+        "right": 656,
+        "bottom": 727.40625,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 785.015625,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 222.984375
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 637.84375,
-        "right": 540.75,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 340.671875,
+        "y": 871.015625,
+        "right": 438.25,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 637.84375,
-        "right": 612.5,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 445.25,
+        "y": 871.015625,
+        "right": 542.828125,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 637.84375,
-        "right": 684.25,
-        "bottom": 681.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 549.828125,
+        "y": 871.015625,
+        "right": 647.40625,
+        "bottom": 921.609375,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 742.140625,
-        "right": 756,
-        "bottom": 757.53125,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -4990,74 +4990,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 107.546875,
+        "right": 1008,
+        "bottom": 714.4375,
+        "width": 287.671875,
+        "height": 606.890625
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 509.84375,
-        "right": 796.75,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 735.328125,
+        "y": 527.359375,
+        "right": 794.484375,
+        "bottom": 593.546875,
+        "width": 59.15625,
+        "height": 66.1875
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 509.84375,
-        "right": 868.5,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 801.484375,
+        "y": 527.359375,
+        "right": 860.65625,
+        "bottom": 593.546875,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 509.84375,
-        "right": 940.25,
-        "bottom": 553.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 867.65625,
+        "y": 527.359375,
+        "right": 926.828125,
+        "bottom": 593.546875,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 614.140625,
-        "right": 1012,
-        "bottom": 629.53125,
-        "width": 280,
+        "x": 735.328125,
+        "y": 684.046875,
+        "right": 993,
+        "bottom": 699.4375,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -5073,74 +5073,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 93.71875,
+        "right": 1219,
+        "bottom": 680.265625,
+        "width": 335.8125,
+        "height": 586.546875
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 485.84375,
-        "right": 972.75,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 898.1875,
+        "y": 528.28125,
+        "right": 969.390625,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 485.84375,
-        "right": 1044.5,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 976.390625,
+        "y": 528.28125,
+        "right": 1047.59375,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 485.84375,
-        "right": 1116.25,
-        "bottom": 529.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1054.59375,
+        "y": 528.28125,
+        "right": 1125.796875,
+        "bottom": 578.875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 590.140625,
-        "right": 1188,
-        "bottom": 605.53125,
-        "width": 280,
+        "x": 898.1875,
+        "y": 649.875,
+        "right": 1204,
+        "bottom": 665.265625,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -5156,74 +5156,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 265.046875,
+        "right": 1539,
+        "bottom": 868.9375,
+        "width": 335.8125,
+        "height": 603.890625
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 665.84375,
-        "right": 1292.75,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1218.1875,
+        "y": 716.953125,
+        "right": 1289.390625,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 665.84375,
-        "right": 1364.5,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1296.390625,
+        "y": 716.953125,
+        "right": 1367.59375,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 665.84375,
-        "right": 1436.25,
-        "bottom": 709.84375,
-        "width": 64.75,
-        "height": 44
+        "x": 1374.59375,
+        "y": 716.953125,
+        "right": 1445.796875,
+        "bottom": 767.546875,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 770.140625,
-        "right": 1508,
-        "bottom": 785.53125,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 838.546875,
+        "right": 1524,
+        "bottom": 853.9375,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -5248,57 +5248,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 310,
-        "bottom": 108.890625,
-        "width": 300,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 299,
+        "bottom": 108.78125,
+        "width": 278,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 36,
-        "y": 121.953125,
-        "right": 268,
-        "bottom": 353.953125,
-        "width": 232,
-        "height": 232
+        "x": 50.5,
+        "y": 122,
+        "right": 253.5,
+        "bottom": 325,
+        "width": 203,
+        "height": 203
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 372.03125,
+        "y": 344.21875,
         "right": 310,
         "bottom": 560,
         "width": 300,
-        "height": 187.96875
+        "height": 215.78125
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 450.03125,
+        "y": 422.21875,
         "right": 79.75,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 86.75,
-        "y": 450.03125,
+        "y": 422.21875,
         "right": 156.5,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 163.5,
-        "y": 450.03125,
+        "y": 422.21875,
         "right": 233.25,
-        "bottom": 500.40625,
+        "bottom": 488.40625,
         "width": 69.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
@@ -5331,57 +5331,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 56,
-        "right": 350,
-        "bottom": 108.890625,
-        "width": 340,
-        "height": 52.890625
+        "x": 21,
+        "y": 57,
+        "right": 339,
+        "bottom": 108.78125,
+        "width": 318,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 127.140625,
-        "right": 322,
-        "bottom": 427.140625,
-        "width": 300,
-        "height": 300
+        "x": 26.5,
+        "y": 121.796875,
+        "right": 317.5,
+        "bottom": 412.796875,
+        "width": 291,
+        "height": 291
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 450.40625,
+        "y": 431.8125,
         "right": 350,
         "bottom": 632,
         "width": 340,
-        "height": 181.59375
+        "height": 200.1875
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 89.75,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 96.75,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 176.5,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 183.5,
-        "y": 528.40625,
+        "y": 509.8125,
         "right": 263.25,
-        "bottom": 572.40625,
+        "bottom": 560.40625,
         "width": 79.75,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -5414,57 +5414,57 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 57.59375,
-        "right": 380,
-        "bottom": 110.484375,
-        "width": 370,
-        "height": 52.890625
+        "x": 21,
+        "y": 58.59375,
+        "right": 369,
+        "bottom": 110.375,
+        "width": 348,
+        "height": 51.78125
       },
       {
         "selector": "#board-wrap",
-        "x": 22,
-        "y": 214.9375,
-        "right": 352,
-        "bottom": 544.9375,
-        "width": 330,
-        "height": 330
+        "x": 23,
+        "y": 237.1875,
+        "right": 351,
+        "bottom": 565.1875,
+        "width": 328,
+        "height": 328
       },
       {
         "selector": ".control-panel",
         "x": 10,
-        "y": 654.40625,
+        "y": 607.015625,
         "right": 380,
         "bottom": 836,
         "width": 370,
-        "height": 181.59375
+        "height": 228.984375
       },
       {
         "selector": "#undo",
         "x": 10,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 97.25,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 104.25,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 191.5,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 198.5,
-        "y": 732.40625,
+        "y": 713.8125,
         "right": 285.75,
-        "bottom": 776.40625,
+        "bottom": 764.40625,
         "width": 87.25,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
@@ -5484,7 +5484,7 @@
     "width": 568,
     "height": 320,
     "scrollW": 568,
-    "scrollH": 321,
+    "scrollH": 320,
     "boxes": [
       {
         "selector": ".topbar",
@@ -5497,21 +5497,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 326,
+        "x": 21,
+        "y": 56,
+        "right": 315,
         "bottom": 100,
-        "width": 316,
-        "height": 45
+        "width": 294,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 62,
+        "x": 62.5,
         "y": 110,
-        "right": 256,
-        "bottom": 304,
-        "width": 194,
-        "height": 194
+        "right": 255.5,
+        "bottom": 303,
+        "width": 193,
+        "height": 193
       },
       {
         "selector": ".control-panel",
@@ -5525,36 +5525,36 @@
       {
         "selector": "#undo",
         "x": 338,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 387.75,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#restart",
         "x": 394.75,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 444.5,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#hint",
         "x": 451.5,
-        "y": 167.3125,
+        "y": 153.40625,
         "right": 501.25,
-        "bottom": 217.6875,
+        "bottom": 219.59375,
         "width": 49.75,
-        "height": 50.375
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
         "x": 338,
-        "y": 265.6875,
+        "y": 279.59375,
         "right": 558,
-        "bottom": 279.6875,
+        "bottom": 293.59375,
         "width": 220,
         "height": 14
       }
@@ -5567,7 +5567,7 @@
     "width": 844,
     "height": 390,
     "scrollW": 844,
-    "scrollH": 391,
+    "scrollH": 390,
     "boxes": [
       {
         "selector": ".topbar",
@@ -5580,21 +5580,21 @@
       },
       {
         "selector": ".stats",
-        "x": 10,
-        "y": 55,
-        "right": 492.40625,
+        "x": 21,
+        "y": 56,
+        "right": 481.40625,
         "bottom": 100,
-        "width": 482.40625,
-        "height": 45
+        "width": 460.40625,
+        "height": 44
       },
       {
         "selector": "#board-wrap",
-        "x": 110.203125,
+        "x": 110.703125,
         "y": 110,
-        "right": 374.203125,
-        "bottom": 374,
-        "width": 264,
-        "height": 264
+        "right": 373.703125,
+        "bottom": 373,
+        "width": 263,
+        "height": 263
       },
       {
         "selector": ".control-panel",
@@ -5608,36 +5608,36 @@
       {
         "selector": "#undo",
         "x": 504.40625,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 581.546875,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#restart",
         "x": 588.546875,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 665.703125,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.15625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#hint",
         "x": 672.703125,
-        "y": 205.5,
+        "y": 196.203125,
         "right": 749.84375,
-        "bottom": 249.5,
+        "bottom": 246.796875,
         "width": 77.140625,
-        "height": 44
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
         "x": 504.40625,
-        "y": 297.5,
+        "y": 306.796875,
         "right": 834,
-        "bottom": 311.5,
+        "bottom": 320.796875,
         "width": 329.59375,
         "height": 14
       }
@@ -5654,74 +5654,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 756,
-        "bottom": 54,
-        "width": 744,
+        "x": 16,
+        "y": 12,
+        "right": 752,
+        "bottom": 56,
+        "width": 736,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 456,
-        "bottom": 133.046875,
-        "width": 444,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 741,
+        "bottom": 134.796875,
+        "width": 714,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 24,
-        "y": 371.515625,
-        "right": 428,
-        "bottom": 775.515625,
-        "width": 404,
-        "height": 404
+        "x": 96,
+        "y": 172.75,
+        "right": 656,
+        "bottom": 732.75,
+        "width": 560,
+        "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 476,
-        "y": 64,
-        "right": 756,
-        "bottom": 1014,
-        "width": 280,
-        "height": 950
+        "x": 16,
+        "y": 795.71875,
+        "right": 752,
+        "bottom": 1008,
+        "width": 736,
+        "height": 212.28125
       },
       {
         "selector": "#undo",
-        "x": 476,
-        "y": 634.65625,
-        "right": 540.75,
-        "bottom": 685.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 340.671875,
+        "y": 881.71875,
+        "right": 438.25,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 547.75,
-        "y": 634.65625,
-        "right": 612.5,
-        "bottom": 685.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 445.25,
+        "y": 881.71875,
+        "right": 542.828125,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 619.5,
-        "y": 634.65625,
-        "right": 684.25,
-        "bottom": 685.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 549.828125,
+        "y": 881.71875,
+        "right": 647.40625,
+        "bottom": 932.3125,
+        "width": 97.578125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 476,
-        "y": 745.328125,
-        "right": 756,
-        "bottom": 760.71875,
-        "width": 280,
+        "x": 340.671875,
+        "y": 992.609375,
+        "right": 752,
+        "bottom": 1008,
+        "width": 411.328125,
         "height": 15.390625
       }
     ]
@@ -5737,74 +5737,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 12,
-        "y": 10,
-        "right": 1012,
-        "bottom": 54,
-        "width": 1000,
+        "x": 16,
+        "y": 12,
+        "right": 1008,
+        "bottom": 56,
+        "width": 992,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 12,
-        "y": 64,
-        "right": 712,
-        "bottom": 133.046875,
-        "width": 700,
-        "height": 69.046875
+        "x": 27,
+        "y": 71,
+        "right": 685.328125,
+        "bottom": 134.796875,
+        "width": 658.328125,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 74,
-        "y": 165.515625,
-        "right": 634,
-        "bottom": 725.515625,
+        "x": 68.15625,
+        "y": 162.890625,
+        "right": 628.15625,
+        "bottom": 722.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 732,
-        "y": 64,
-        "right": 1012,
-        "bottom": 758,
-        "width": 280,
-        "height": 694
+        "x": 720.328125,
+        "y": 117.296875,
+        "right": 1008,
+        "bottom": 704.6875,
+        "width": 287.671875,
+        "height": 587.390625
       },
       {
         "selector": "#undo",
-        "x": 732,
-        "y": 506.65625,
-        "right": 796.75,
-        "bottom": 557.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 735.328125,
+        "y": 537.109375,
+        "right": 794.484375,
+        "bottom": 603.296875,
+        "width": 59.15625,
+        "height": 66.1875
       },
       {
         "selector": "#restart",
-        "x": 803.75,
-        "y": 506.65625,
-        "right": 868.5,
-        "bottom": 557.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 801.484375,
+        "y": 537.109375,
+        "right": 860.65625,
+        "bottom": 603.296875,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#hint",
-        "x": 875.5,
-        "y": 506.65625,
-        "right": 940.25,
-        "bottom": 557.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 867.65625,
+        "y": 537.109375,
+        "right": 926.828125,
+        "bottom": 603.296875,
+        "width": 59.171875,
+        "height": 66.1875
       },
       {
         "selector": "#save-status",
-        "x": 732,
-        "y": 617.328125,
-        "right": 1012,
-        "bottom": 632.71875,
-        "width": 280,
+        "x": 735.328125,
+        "y": 674.296875,
+        "right": 993,
+        "bottom": 689.6875,
+        "width": 257.671875,
         "height": 15.390625
       }
     ]
@@ -5820,74 +5820,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 92,
-        "y": 10,
-        "right": 1188,
-        "bottom": 54,
-        "width": 1096,
+        "x": 61,
+        "y": 12,
+        "right": 1219,
+        "bottom": 56,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 92,
-        "y": 64,
-        "right": 888,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 72,
+        "y": 71,
+        "right": 848.1875,
+        "bottom": 134.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 208.5,
-        "y": 148.03125,
-        "right": 755.5,
-        "bottom": 695.03125,
-        "width": 547,
-        "height": 547
+        "x": 190.09375,
+        "y": 156.890625,
+        "right": 714.09375,
+        "bottom": 680.890625,
+        "width": 524,
+        "height": 524
       },
       {
         "selector": ".control-panel",
-        "x": 908,
-        "y": 64,
-        "right": 1188,
-        "bottom": 710,
-        "width": 280,
-        "height": 646
+        "x": 883.1875,
+        "y": 108.671875,
+        "right": 1219,
+        "bottom": 665.328125,
+        "width": 335.8125,
+        "height": 556.65625
       },
       {
         "selector": "#undo",
-        "x": 908,
-        "y": 482.65625,
-        "right": 972.75,
-        "bottom": 533.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 898.1875,
+        "y": 513.34375,
+        "right": 969.390625,
+        "bottom": 563.9375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 979.75,
-        "y": 482.65625,
-        "right": 1044.5,
-        "bottom": 533.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 976.390625,
+        "y": 513.34375,
+        "right": 1047.59375,
+        "bottom": 563.9375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1051.5,
-        "y": 482.65625,
-        "right": 1116.25,
-        "bottom": 533.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 1054.59375,
+        "y": 513.34375,
+        "right": 1125.796875,
+        "bottom": 563.9375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 908,
-        "y": 593.328125,
-        "right": 1188,
-        "bottom": 608.71875,
-        "width": 280,
+        "x": 898.1875,
+        "y": 634.9375,
+        "right": 1204,
+        "bottom": 650.328125,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]
@@ -5903,74 +5903,74 @@
     "boxes": [
       {
         "selector": ".topbar",
-        "x": 412,
-        "y": 10,
-        "right": 1508,
-        "bottom": 54,
-        "width": 1096,
+        "x": 381,
+        "y": 112,
+        "right": 1539,
+        "bottom": 156,
+        "width": 1158,
         "height": 44
       },
       {
         "selector": ".stats",
-        "x": 412,
-        "y": 64,
-        "right": 1208,
-        "bottom": 133.046875,
-        "width": 796,
-        "height": 69.046875
+        "x": 392,
+        "y": 171,
+        "right": 1168.1875,
+        "bottom": 234.796875,
+        "width": 776.1875,
+        "height": 63.796875
       },
       {
         "selector": "#board-wrap",
-        "x": 522,
-        "y": 321.515625,
-        "right": 1082,
-        "bottom": 881.515625,
+        "x": 492.09375,
+        "y": 318.890625,
+        "right": 1052.09375,
+        "bottom": 878.890625,
         "width": 560,
         "height": 560
       },
       {
         "selector": ".control-panel",
-        "x": 1228,
-        "y": 64,
-        "right": 1508,
-        "bottom": 1070,
-        "width": 280,
-        "height": 1006
+        "x": 1203.1875,
+        "y": 280,
+        "right": 1539,
+        "bottom": 854,
+        "width": 335.8125,
+        "height": 574
       },
       {
         "selector": "#undo",
-        "x": 1228,
-        "y": 662.65625,
-        "right": 1292.75,
-        "bottom": 713.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 1218.1875,
+        "y": 702.015625,
+        "right": 1289.390625,
+        "bottom": 752.609375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#restart",
-        "x": 1299.75,
-        "y": 662.65625,
-        "right": 1364.5,
-        "bottom": 713.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 1296.390625,
+        "y": 702.015625,
+        "right": 1367.59375,
+        "bottom": 752.609375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#hint",
-        "x": 1371.5,
-        "y": 662.65625,
-        "right": 1436.25,
-        "bottom": 713.03125,
-        "width": 64.75,
-        "height": 50.375
+        "x": 1374.59375,
+        "y": 702.015625,
+        "right": 1445.796875,
+        "bottom": 752.609375,
+        "width": 71.203125,
+        "height": 50.59375
       },
       {
         "selector": "#save-status",
-        "x": 1228,
-        "y": 773.328125,
-        "right": 1508,
-        "bottom": 788.71875,
-        "width": 280,
+        "x": 1218.1875,
+        "y": 823.609375,
+        "right": 1524,
+        "bottom": 839,
+        "width": 305.8125,
         "height": 15.390625
       }
     ]

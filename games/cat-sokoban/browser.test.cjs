@@ -37,6 +37,12 @@ async function main() {
       assert.deepEqual(missing, [], 'Unlabelled buttons'); result.layouts.push({ label, width: r.width, height: r.height });
     }
     await c.size(1280, 800); await c.nav(url + '?lang=zh-CN');
+    await c.val(async () => {
+      const sprites = new Image();
+      sprites.src = document.querySelector('#room-pieces').href.baseVal;
+      await Promise.all([sprites.decode(), document.querySelector('.little-sketch img').decode()]);
+      return true;
+    });
     await layout('desktop first room'); await shot('desktop');
     if (process.argv.includes('--cover')) {
       await c.nav(pathToFileURL(path.join(__dirname, 'cover.svg')).href);
@@ -110,12 +116,15 @@ async function main() {
     await c.val('document.fonts.ready');
     const entry = await c.val('window.GAME_LIST.filter(g=>g.path.includes("/cat-sokoban/"))');
     assert.equal(entry.length, 1); assert.ok(entry[0].description.includes('24'));
+    await c.click('#search');
+    await c.call('Input.insertText', { text: entry[0].title });
     const links = await c.val(() => [...document.querySelectorAll('a[href]')].filter(a=>a.href.includes('/cat-sokoban/')).map(a=>a.getAttribute('href')));
     assert.ok(links.length > 0, 'Catalogue has the game link');
+    await c.val('document.querySelector(\'a[href*="/cat-sokoban/"] .cover img\').decode().then(() => true)');
     await c.click('a[href*="/cat-sokoban/"]');
     for(let i=0;i<100 && !(await c.val('location.href')).includes('cat-sokoban');i++) await sleep(20);
     assert.ok((await c.val('location.href')).includes('lang=zh-CN'));
-    result.checks.push('HTTP subdirectory deployment, updated catalogue, cover, and round trip to lobby with language');
+    result.checks.push('Offline sprite and illustration decoding, HTTP subdirectory deployment, catalogue search and cover, round trip with language');
     await c.nav(url + '?lang=zh-CN');
     await c.val(key => localStorage.setItem(key, '{bad json'), KEY); await c.nav(url + '?lang=zh-CN'); assert.equal(await c.val('document.querySelector("#moves").textContent'), '0');
     const legacy = { version: 1, level: 0, records: { 'first-paw': { moves: 2, pushes: 2 } }, replay: 'R' };

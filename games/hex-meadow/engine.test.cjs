@@ -179,6 +179,11 @@ test('illustrated edges follow rule directions and postcards escape text without
   const svg=A.postcard(Object.values(state.board),'A & B <garden>','"home"');
   assert.ok(svg.includes('A &amp; B &lt;garden&gt;'));
   assert.ok(svg.includes('&quot;home&quot;'));
-  assert.ok(!svg.includes('undefined')&&!svg.includes('NaN'));
+  const markup = svg.replace(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g, '');
+  assert.ok(!markup.includes('undefined') && !markup.includes('NaN'));
+  assert.equal((svg.match(/data:image\/webp;base64,/g) || []).length, 1);
+  for (const [, id] of svg.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(svg.includes(`id="${id}"`), `postcard contains ${id}`);
+  }
   assert.equal(JSON.stringify(state),before);
 });

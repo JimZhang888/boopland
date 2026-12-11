@@ -9,3 +9,47 @@ dialog{padding:0;border:1.5px solid #829277;border-radius:15px 9px 13px 8px;back
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
 .topbar .threat{background:#efddcf;border-color:#ad7968;color:#8a4e3d;font-size:18px}
+.table {
+  background-color: #e7dfca;
+  background-blend-mode: multiply;
+  border-color: #bdb097;
+  box-shadow: inset 0 1px 2px #76694924;
+}
+.stack {
+  --card-rule: #c2b493;
+  border-radius: 8px 5px 9px 6px;
+  background-color: #fffaf0;
+  box-shadow: 1px 3px 1px #645d4930;
+}
+.stack[data-group="person"] { --card-rule: #b78b75; }
+.stack[data-group="place"] { --card-rule: #8a9f79; }
+.stack[data-group="food"] { --card-rule: #ad955e; }
+.stack[data-group="resource"] { --card-rule: #a79981; }
+.stack[data-group="tool"] { --card-rule: #8099a4; }
+.stack[data-group="building"] { --card-rule: #9f9271; }
+.stack[data-group="enemy"] { --card-rule: #ad7467; }
+.stack::before {
+  border-color: #e6ddc9;
+}
+.stack::after {
+  border-color: #c1b49b;
+  background: #f3ebd9;
+}
+.stack.empty { box-shadow: none; border-color: #a99f85; }
+.stack .card-name {
+  padding-inline: 3px;
+  border-bottom: 2px solid var(--card-rule);
+}
+.valley-cover {
+  display: block;
+  width: 100%;
+  height: clamp(115px, 34dvh, 246px);
+  object-fit: cover;
+  object-position: 50% 44%;
+  border: 1px solid #c1b397;
+  border-radius: 7px 10px 5px 8px;
+  margin-bottom: 12px;
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .valley-cover { float: right; width: 34%; height: 104px; margin: 0 0 8px 14px; }
+}

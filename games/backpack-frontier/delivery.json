@@ -53,7 +53,7 @@
   "integration": {
     "entry": "./games/backpack-frontier/index.html",
     "catalog": "./games/backpack-frontier/catalog-entry.json",
-    "cover": "./games/backpack-frontier/cover.svg",
+    "cover": "./games/backpack-frontier/trail-pack.webp",
     "category": "策略",
     "publicFilesModified": false,
     "gitCommitted": false,

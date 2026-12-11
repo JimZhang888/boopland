@@ -19,12 +19,11 @@
   }
   function button(label, action, className = '') { const b = node('button', className, label); b.type = 'button'; b.addEventListener('click', action); return b; }
   function randomSeed() { try { return crypto.getRandomValues(new Uint32Array(1))[0] || 1; } catch { return (Date.now() >>> 0) || 1; } }
-  function artNode(markup) { const template = document.createElement('template'); template.innerHTML = markup; return template.content.firstElementChild; }
-  function icon(n) { return artNode(A.good(n)); }
-  function wagonArt() {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 200 80'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'modal-art');
-    svg.innerHTML = '<path fill="#e1e8d7" d="M49 48V22q36-26 66 0v26Z"/><path d="M49 48V22q36-26 66 0v26M55 47l5-26q20-15 45 0l3 27M46 48h73l-5 14H52Zm17-28 2 27m33-27-2 28m23 5 30 3M31 73q60-7 133 0m-128-7 5 6m99-4 6 5"/><circle cx="65" cy="64" r="10" fill="#fffef7"/><circle cx="104" cy="64" r="10" fill="#fffef7"/><path d="m59 58 12 12m-12 0 12-12m27 0 12 12m-12 0 12-12M139 56l-4-17 9-9 7 4 2 16-5 7m-9-17 13 1m-9 15-4 16m10-16 3 16m-9-39 2-9 4 11m-15 8-6 7"/>';
-    return svg;
+  function icon(n) {
+    const image = node('img', 'ware');
+    image.alt = '';
+    image.src = './assets/' + E.GOODS[n] + '.webp';
+    return image;
   }
   function say(key, values = {}) { messageKey = key; messageValues = values; messageLiteral = ''; renderMessage(); }
   function logText(entry) {
@@ -66,7 +65,10 @@
     $('cargo').parentElement.classList.toggle('full', E.load(state) === E.capacity(state));
   }
   function renderMarket() {
-    if (sceneCity !== state.city) { $('city-scene').innerHTML = A.scenery(state.city); sceneCity = state.city; }
+    if (sceneCity !== state.city) {
+      sceneCity = state.city;
+      $('city-scene').src = './assets/' + E.CITIES[sceneCity] + '.webp';
+    }
     $('city-name').textContent = city(state.city);
     $('city-story').textContent = t('story_' + E.CITIES[state.city]);
     $('city-specialty').textContent = t('specialties', { goods: E.GOODS.map((_, g) => E.FACTORS[state.city][g] < .9 ? good(g) : null).filter(Boolean).join(' · ') });
@@ -117,7 +119,10 @@
     }));
     $('map-caption').textContent = t('current') + ' · ' + city(state.city);
     $('destination').textContent = city(destination);
-    if (routeSceneCity !== destination) { $('destination-scene').innerHTML = A.scenery(destination); routeSceneCity = destination; }
+    if (routeSceneCity !== destination) {
+      routeSceneCity = destination;
+      $('destination-scene').src = './assets/' + E.CITIES[destination] + '.webp';
+    }
     const [sx, sy] = E.POINTS[state.city].map((n, i) => n * (i ? 3.5 : 6));
     const [dx, dy] = E.POINTS[destination].map((n, i) => n * (i ? 3.5 : 6));
     $('route-line').setAttribute('d', `M${sx} ${sy}Q${(sx + dx) / 2 + 18} ${(sy + dy) / 2 - 30} ${dx} ${dy}`);
@@ -161,7 +166,7 @@
       const b = button(cost ? t('upgrade') + ' · ' + number(cost) : t('maxed'), () => dispatch({ type: 'upgrade', upgrade: key }), 'primary');
       b.dataset.upgrade = key; b.disabled = isFinished() || !cost || state.cash < cost;
       b.setAttribute('aria-label', t(key) + ' · ' + (cost ? t('upgrade') + ' ' + number(cost) : t('maxed')));
-      card.append(artNode(A.symbol(key === 'wagon' ? 'caravan' : key)), copy, b); return card;
+      card.append(A.symbol(key === 'wagon' ? 'caravan' : key), copy, b); return card;
     }));
     $('service-hint').textContent = t(service === 'orders' ? 'orderTip' : 'upgradeHint');
     $('work').disabled = isFinished() || state.status === 'lastMarket';
@@ -186,7 +191,7 @@
   function feedback(title, detail, arrival = false) {
     clearTimeout(feedbackTimer);
     const notice = $('journey-feedback'); notice.replaceChildren();
-    if (arrival) notice.append(artNode(A.symbol('map')));
+    if (arrival) notice.append(A.symbol('map'));
     const copy = node('div'); copy.append(node('strong', '', title), node('span', '', detail)); notice.append(copy);
     notice.hidden = false;
     feedbackTimer = setTimeout(() => { notice.hidden = true; }, arrival ? 4400 : 2400);
@@ -227,22 +232,30 @@
     $('dialog-close').hidden = !started; $('dialog-back').hidden = !started;
     if (modal === 'setup') {
       $('dialog-title').textContent = t('choose');
-      const illustration = node('div', 'setup-scene'); illustration.innerHTML = A.scenery(0); illustration.setAttribute('aria-hidden', 'true'); body.append(illustration); addParagraph(body, 'intro');
-      if (!started && messageKey === 'corruptStart') addParagraph(body, 'corruptStart');
+      const plate = node('figure', 'setup-scene');
+      const cover = node('img'); cover.src = './assets/departure.webp'; cover.alt = '';
+      const caption = node('figcaption');
+      caption.append(node('strong', '', t('title')), node('span', '', t('subtitle')));
+      plate.append(cover, caption);
+      const choices = node('div', 'setup-choices');
+      body.append(plate, choices);
+      addParagraph(choices, 'intro');
+      if (!started && messageKey === 'corruptStart') addParagraph(choices, 'corruptStart');
       const options = node('div', 'mode-options');
       for (const mode of Object.keys(E.MODES)) {
         const target = E.MODES[mode], b = button('', () => { selectedMode = mode; renderModal(); document.querySelector('[data-mode="' + mode + '"]')?.focus(); }); b.className = 'mode-card'; b.dataset.mode = mode;
         b.setAttribute('aria-pressed', String(mode === selectedMode));
         b.append(node('strong', '', t(mode)), node('span', '', mode === 'free' ? t('freeDesc') : t('modeGoal', { money: number(target.wealth), orders: target.orders }))); options.append(b);
       }
-      body.append(options);
-      addParagraph(body, 'onboarding');
-      if (started) addParagraph(body, 'replaceNotice');
+      choices.append(options);
+      addParagraph(choices, 'onboarding');
+      if (started) addParagraph(choices, 'replaceNotice');
       const actions = node('div', 'modal-buttons'); actions.append(button(t('begin'), () => start(selectedMode, randomSeed()), 'primary'));
       if (started) actions.append(button(t('replay'), () => start(selectedMode, state.seed)));
       body.append(actions);
     } else if (modal === 'help') {
-      $('dialog-title').textContent = t('help'); body.append(wagonArt());
+      $('dialog-title').textContent = t('help');
+      const wagon = A.symbol('caravan'); wagon.classList.add('modal-art'); body.append(wagon);
       for (const [heading, key] of [['market', 'ruleTrade'], ['map', 'ruleRoute'], ['caravan', 'ruleOrders'], ['wealth', 'goalRule'], ['save', 'ruleSave']]) { body.append(node('h3', '', t(heading))); addParagraph(body, key); if (key === 'ruleTrade') addParagraph(body, 'warehouseRule'); if (key === 'ruleOrders') addParagraph(body, 'orderHint'); }
       addParagraph(body, 'controls');
     } else if (modal === 'risk') {
@@ -334,11 +347,10 @@
   if (!state) state = E.create({ seed: randomSeed() });
   document.querySelectorAll('[data-view]').forEach(b => {
     const label = node('span', '', t(b.dataset.view)); label.dataset.i18n = 'caravan.' + b.dataset.view;
-    b.removeAttribute('data-i18n'); b.replaceChildren(artNode(A.symbol(b.dataset.view)), label);
+    b.removeAttribute('data-i18n'); b.replaceChildren(A.symbol(b.dataset.view), label);
   });
   const cargoMeter = node('div', 'cargo-meter'); cargoMeter.setAttribute('aria-hidden', 'true');
   const cargoFill = node('i'); cargoFill.id = 'cargo-meter'; cargoMeter.append(cargoFill); $('cargo').parentElement.append(cargoMeter);
-  document.querySelector('.map-art').insertAdjacentHTML('beforeend', A.mapDetails());
   render();
   if (!started) showModal('setup');
   else if (isFinished()) showModal('result');

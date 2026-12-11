@@ -1,13 +1,42 @@
 # 纸上防线 · MaxTD
 
 从 `D:\WorkSpaceAI\Projects\MaxTD` 的 Paperline TD 1.2.2 移植到 Boopland。
-战斗引擎和原创矢量美术沿用源项目；保留 20 × 13 自由布防、八种单位、自动寻路、无限波次、升级/回收、加速、音效和本地战绩。
+在 20 × 13 的方格纸上部署八种单位，改变敌军的行进路线，守住东侧指挥部。游戏支持无限波次、升级、回收、加速、音效和本地战绩。
 
 ## 打开
 
 在根目录 `games.html` 搜索 **MaxTD** 或 **纸上防线**，点击卡片进入。
 也可直接打开本目录 `index.html`。所有运行资源均为本地相对路径，不需要安装依赖、构建、后端或联网。
 普通静态服务器及网站子目录部署同样可用。
+
+## 噗通美术
+
+以[《街角咖啡店》G 版](../../docs/art-reference/boopland-style-corner-coffee-g.png)为画风参考。木桌与地形纸分开绘制，格线、动态路线和射程覆盖在地形纸上。战场保留八向单位与设施动画，部署卡和单位档案共用一张图鉴。
+
+<details>
+<summary>插画素材与生成提示词</summary>
+
+四张插画使用内置图像生成工具，并导出为本地 WebP。桌面、图鉴和封面使用同一段风格提示。
+
+> Use the supplied coffee illustration ONLY as a draftsmanship, color and surface reference: refined warm Boopland picture-book cartoon, delicate warm-gray/brown colored-pencil outlines, restrained flat gouache washes, tangible ivory paper grain, short soft shadows, crisp equipment details, breathing room. No lettering, typography, watermarks or border.
+
+**[布防桌](assets/field-desk.webp)**
+
+> Landscape 3:2 full-bleed illustrated backdrop for an actual playable tower-defense tabletop. Strict bird's-eye view, no vanishing point. A quietly sunlit light honey-colored wooden field-desk, faint horizontal grain and plank joints. Central 2/3 of the table must be completely empty as a paper game board will be laid over it in software. Treat peripheral objects as an art-directed still life: at far left middle (x=9%) a handsome open round brass pocket compass on a softly folded sage-green canvas pouch, with real readable needle shape but no text; at bottom left corner a little orange pencil and curling paper shaving; at top right edge the corner of a closed moss green notebook with elastic strap; at far right lower corner two deeply detailed miniature hand-sewn sandbags and small dry sprig. Place these peripheral objects well apart, keep them in the outermost 15% of the composition. Emphasize the crafted objects and soft contrasting washes. NO center map, NO handwriting, NO UI, no characters, no weapons, no grid, no lettering. This is a whole illustration.
+
+**[单位图鉴](assets/field-guide.webp)**
+
+> An exact uniform 4 columns by 2 rows contact sheet, landscape 2:1 ratio, of eight standalone icon illustrations for a friendly tabletop tower defense field journal. Each occupies the exact center of its own identical square tile, good margins, generously filling its tile, with completely plain warm ivory paper background (identical tint on all, #faf4e5). No text, no lines dividing tiles, no collage, no numbering, no shadows joining tiles, no cut-off heads. TOP ROW in strict order: 1 portrait waist up smiling alert young scout in rounded sage helmet and leafy green scarf holding a short stylized wooden toy blaster close to chest, looking right. 2 portrait waist up thoughtful scout with deep teal hood and goggles pushed above brow, a long wooden toy spyglass over one shoulder, looking left. 3 portrait waist up freckled stout scout with orange headband and rolled cuff carrying a comically chunky cardboard tube on shoulder. 4 portrait waist up young female communications scout with brown tied-back hair, plum work shirt and sage radio headset, adjusting a tiny field radio, looking down at the device. BOTTOM ROW in strict order: 1 a miniature stack of three to five chubby ochre stitched canvas sandbags with folded seams, no people. 2 a tiny warm clay-orange timber workshop, tilted tiled shed roof, little chimney, warm window, no people. 3 a tiny teal-roofed green radio hut with single delicate antenna dish and luminous cream window, no people. 4 a small lilac domed observatory with protruding short telescope, stones around base, no people. Figures have natural faces, kind eyes, a few individual hair strands, hat seams and separate fabric tones, not vector emoji or rigid geometric cartoons. Approved for a children's board game. Objects in bottom row drawn in matching three-quarter view. Make portraits thoughtfully individual, unified pencil line quality. No badges or discs behind characters.
+
+**[大厅封面与战地手册插画](assets/field-manual.webp)**
+
+> Create a 3:2 landscape, edge-to-edge narrative key artwork for a cozy tabletop tower-defense game. At the center, the instant a young brown-haired girl in a sage-green rolled-sleeve field scout shirt and cream scarf carefully lowers one little sandbag game piece onto a large squared-paper map with fingertip and thumb. A second friendly scout at left wearing muted slate-blue clothes leans in to watch the move. The map in the foreground has a hand-plotted amber winding dashed route bending around a few sandbag miniatures toward a charming green-roofed miniature field headquarters with little swallowtail flag. A few small terra-cotta toy beetle counters at the opposite end establish playful tower-defense. Medium close framing, gentle oblique overhead view so faces, hands, grid and destination make a strong triangular composition readable on a small card thumbnail. Distant background is a soft open canvas scout tent and hints of greenery. Warm paper, atmospheric space, sharply observed fabric, folds and eyes. No actual weapons, no typography or emblems, no borders. Maintain the supplied reference's natural character proportions and warm narrative mood.
+
+**[地形纸](assets/field-map.webp)**
+
+> Create a NEW landscape 3:2 map illustration, a very quiet light-colored pencil-and-watercolor survey map substrate for a tile game. Use the coffee illustration solely as a reference for quality and delicacy of the tiny illustrations and paper texture. Perfectly flat full-bleed straight-on view of one sheet of pale ivory drawing paper, no outer frame or desk. A soft hand-tinted sketch of grassland with broken pale sage patches, especially close to the far corners, thin soft undulating topographic contour lines on the northwest and southeast, tiny loose grass/pebble motifs at the lower left, far upper right. Like small colored-pencil marginalia in a field notebook. Rest of the picture at least 70% visibly empty opening of continuous cream paper with subtle natural fiber texture, including the whole middle horizontal third, to be overprinted by a 20 × 13 playing grid and moving game pieces in software. Fine low-contrast thumb-sized marginal drawings of ridges, little tufts and leaf shadows. The background MUST be quieter and lighter than typical art and never look like scenery viewed from an angle. No stands of forests, water, rocks which feel like physical barriers, roads, grid lines, lettering, numbers, buildings, flags, people, roads, borders, compass, frames, fold marks or game pieces. This is a softly illustrated completely traversable field map.
+
+</details>
 
 ## 操作
 

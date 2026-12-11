@@ -4,7 +4,7 @@
   "path": "./games/snowlight-slide/index.html",
   "category": "解谜",
   "color": "#d6e3e1",
-  "cover": "./games/snowlight-slide/assets/cover.svg",
+  "cover": "./games/snowlight-slide/winter-garden.webp",
   "locales": {
     "en": {"title": "Snowlight Slide", "description": "Guide a little penguin across 72 snowy gardens. Gather every light seed, plan your stops, and find the way home."},
     "ja": {"title": "雪庭のひかり", "description": "小さなペンギンと七十二の雪庭へ。光の種を集め、止まる場所を考えて、灯りの待つ家へ帰ろう。"},

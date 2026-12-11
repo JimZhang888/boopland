@@ -119,9 +119,38 @@ test('all 8 languages fit 9 portrait and landscape viewports, with translated la
   }
   fs.writeFileSync(path.join(evidence,'layout-results.json'),JSON.stringify(results,null,2));
   await page.evaluate(()=>BooplandI18n.setLanguage('zh-CN',false));await fit(page,1280,720);await page.screenshot({path:path.join(evidence,'desktop-1280x720.png')});
+  await fit(page,390,844);await page.screenshot({path:path.join(evidence,'phone-390x844.png')});
   await fit(page,320,568);await page.screenshot({path:path.join(evidence,'phone-320x568.png')});
   await page.evaluate(()=>BooplandI18n.setLanguage('de',false));await fit(page,568,320);await page.screenshot({path:path.join(evidence,'landscape-de-568x320.png')});
   await page.evaluate(()=>BooplandI18n.setLanguage('pt-BR',false));await fit(page,390,844);await page.screenshot({path:path.join(evidence,'phone-pt-390x844.png')});
+});
+test('painted vehicles fit their interactive bounds and the courtyard loads in both layouts',async()=>{
+  await fresh();
+  await page.locator('#open-levels').click();
+  await page.locator('[data-level="98"]').click();
+  for(const [width,height,scene] of [[1280,720,'courtyard.webp'],[390,844,'courtyard-portrait.webp']]){
+    await fit(page,width,height);
+    const art=await page.evaluate(async()=>{
+      const wrap=document.getElementById('board-wrap');
+      const sceneURL=getComputedStyle(wrap,'::before').borderImageSource;
+      const background=new Image();
+      background.src=sceneURL.slice(5,-2);
+      await background.decode();
+      const vehicles=[...document.querySelectorAll('.vehicle')];
+      const models=new Set();
+      for(const vehicle of vehicles){
+        const img=vehicle.querySelector('img');
+        await img.decode();
+        models.add(img.currentSrc);
+        const drawing=img.getBoundingClientRect(),button=vehicle.getBoundingClientRect();
+        if(Math.abs(drawing.width-button.width)>1 || Math.abs(drawing.height-button.height)>1)
+          throw new Error('Misaligned vehicle '+vehicle.dataset.car);
+      }
+      return {scene:background.src,models:models.size};
+    });
+    assert.ok(art.scene.endsWith('/'+scene));
+    assert.equal(art.models,6);
+  }
 });
 test('help and 99-level dialogs scroll internally and retain reachable close and lobby controls',async()=>{
   await fresh();await fit(page,320,568);await page.locator('#open-levels').click();

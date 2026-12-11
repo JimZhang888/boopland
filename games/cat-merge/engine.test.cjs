@@ -17,7 +17,7 @@ test('first two drops match, drop cooldown and wall bounds hold', () => {
   advance(g, .5);
   const b = E.drop(g, 10000); assert.equal(b.level, 0); assert.equal(b.x, E.RIGHT - b.r - 1);
   advance(g, 2); assert.equal(g.danger, 0); assert.equal(g.mode, 'playing');
-  for (const cat of g.cats) assert.ok(cat.y + cat.r <= E.FLOOR + .01);
+  for (const cat of g.cats) assert.ok(cat.y + cat.ry <= E.FLOOR + .01);
 });
 
 test('one collision consumes two cats and awards one larger cat exactly once', () => {
@@ -42,8 +42,38 @@ test('different levels collide and settle without fusing or crossing walls', () 
   advance(g, 3);
   assert.equal(g.cats.length, 2); assert.equal(g.score, 0);
   const [a, b] = g.cats;
-  assert.ok(Math.hypot(a.x - b.x, a.y - b.y) >= a.r + b.r - .6);
-  for (const cat of g.cats) assert.ok(cat.x >= E.LEFT + cat.r - .01 && cat.x <= E.RIGHT - cat.r + .01);
+  assert.ok(Math.hypot((a.x - b.x) / (a.rx + b.rx), (a.y - b.y) / (a.ry + b.ry)) >= .99);
+  for (const cat of g.cats) assert.ok(cat.x >= E.LEFT + cat.rx - .01 && cat.x <= E.RIGHT - cat.rx + .01);
+});
+
+test('larger loads flatten the supporting cat, lower the stack and release cleanly', () => {
+  function stack(level) {
+    const g = fresh(), base = add(g, 1, 220, E.FLOOR - E.RADII[1]);
+    const top = add(g, level, 220, 200);
+    advance(g, 3);
+    assert.ok(Math.abs(base.y - top.y - base.ry - top.ry) < .5);
+    assert.ok(Math.abs(base.y + base.ry - E.FLOOR) < .01);
+    return { g, base, top };
+  }
+  const light = stack(0), heavy = stack(6);
+  assert.ok(heavy.top.mass > light.top.mass);
+  assert.ok(heavy.base.ry < light.base.ry - 1 && heavy.base.ry < .88 * heavy.base.r);
+  assert.ok(heavy.base.rx > light.base.rx);
+  assert.ok(E.FLOOR - (heavy.top.y - heavy.top.ry) < 2 * (heavy.base.r + heavy.top.r) - 4);
+  heavy.g.cats.pop();
+  advance(heavy.g, 2);
+  assert.ok(Math.abs(heavy.base.ry - heavy.base.r) < .01);
+  assert.ok(Math.abs(heavy.base.rx - heavy.base.r) < .01);
+});
+
+test('an off-center heavy drop pushes a lighter cat farther sideways', () => {
+  function displacement(level) {
+    const g = fresh(), base = add(g, 1, 220, E.FLOOR - E.RADII[1]);
+    add(g, level, 227, 200);
+    advance(g, 4);
+    return 220 - base.x;
+  }
+  assert.ok(displacement(6) > displacement(0) + 35);
 });
 
 test('a grown cat can trigger another merge with a chain score', () => {
@@ -126,9 +156,9 @@ test('seeded full games remain finite with bounded crowds and reproducible resul
       if (frame % 43 === 0) E.drop(g, 40 + random() * 360);
       E.advance(g, 1 / 60); E.drainEvents(g);
       if (frame % 60 === 0) for (const cat of g.cats) {
-        assert.ok([cat.x, cat.y, cat.vx, cat.vy, cat.angle].every(Number.isFinite));
-        assert.ok(cat.x >= E.LEFT + cat.r - .01 && cat.x <= E.RIGHT - cat.r + .01);
-        assert.ok(cat.y <= E.FLOOR - cat.r + .01); assert.ok(cat.y > -500);
+        assert.ok([cat.x, cat.y, cat.vx, cat.vy, cat.angle, cat.rx, cat.ry].every(Number.isFinite));
+        assert.ok(cat.x >= E.LEFT + cat.rx - .01 && cat.x <= E.RIGHT - cat.rx + .01);
+        assert.ok(cat.y <= E.FLOOR - cat.ry + .01); assert.ok(cat.y > -500);
       }
       assert.ok(g.cats.length < 110);
     }

@@ -5,7 +5,7 @@
   const t=(key,values)=>I.t('pocketCiv.'+key,values);
   const SAVE_KEY='boopland-pocket-civilization-v1';
   const canvas=$('map'), ctx=canvas.getContext('2d'), dialog=$('dialog'), body=$('dialog-body');
-  const drawSymbol=window.PocketCivArt.symbol;
+  const drawSymbol=window.PocketCivArt.illustration;
   let stored=null, storageOK=true, corrupt=false;
   try { const raw=localStorage.getItem(SAVE_KEY); if(raw) {stored=E.deserialize(raw);corrupt=!stored;} } catch {storageOK=false;}
   function freshSeed() { try {return crypto.getRandomValues(new Uint32Array(1))[0];} catch {return Date.now()>>>0;} }
@@ -21,13 +21,19 @@
     return effects?t('policyEffect',{effects}):t('policyBalancedDesc');
   }
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
-  function resource(id,glyph,value,rate) {
-    const node=$(id);node.replaceChildren(el('span',glyph,'resource-icon'),el('span',t(id),'resource-label'),el('b',String(value),'resource-value'),el('small','('+sign(rate)+')','resource-rate'));
-    node.firstElementChild.setAttribute('aria-hidden','true');
+  function resource(id,value,rate) {
+    const node=$(id);
+    node.querySelector('.resource-value').textContent=value;
+    node.querySelector('.resource-rate').textContent='('+sign(rate)+')';
+  }
+  function paintIllustration(art) {
+    const c=art.getContext('2d');
+    c.clearRect(0,0,art.width,art.height);
+    drawSymbol(c,art.dataset.art,art.width/2,art.height/2,Math.min(art.width,art.height)*.94);
   }
   function optionArt(node,kind) {
     const art=el('canvas',undefined,'option-art');art.width=112;art.height=96;art.dataset.art=kind;art.setAttribute('aria-hidden','true');
-    drawSymbol(art.getContext('2d'),kind,56,48,72);node.classList.add('illustrated-option');node.prepend(art);
+    paintIllustration(art);node.classList.add('illustrated-option');node.prepend(art);
   }
   function workReason(reason,u,id) {
     const d=E.IMPROVEMENTS[id],tile=state.tiles[u.tile];
@@ -112,8 +118,8 @@
     document.title=t('pageTitle');
     const p=state.players[0],e=E.forecast(state,0);
     $('round').textContent=t('turnLabel',{turn:state.turn});
-    resource('gold','◇',p.gold,e.gold);$('gold').title=$('gold').ariaLabel=t('goldStat',{value:p.gold,rate:sign(e.gold)});
-    resource('science','✧',p.science,e.science);$('science').title=$('science').ariaLabel=t('scienceStat',{value:p.science,rate:e.science});
+    resource('gold',p.gold,e.gold);$('gold').title=$('gold').ariaLabel=t('goldStat',{value:p.gold,rate:sign(e.gold)});
+    resource('science',p.science,e.science);$('science').title=$('science').ariaLabel=t('scienceStat',{value:p.science,rate:e.science});
     $('empire').textContent=t('cityStat',{cities:e.cities,pop:e.pop});$('empire').title=t('empire');
     const researchLabel=p.research?t('researchStat',{name:t(p.research),value:p.science,cost:E.TECH[p.research].cost})+' · '+estimate(E.TECH[p.research].cost-p.science,e.science):t(p.tech.length===8?'allResearched':'noResearch');
     $('research-name').textContent=researchLabel;$('research').ariaLabel=t('research')+': '+researchLabel;
@@ -163,7 +169,7 @@
     const art=$('selection-art');art.replaceChildren();
     const portrait=el('canvas');portrait.width=536;portrait.height=208;art.append(portrait);
     const artCtx=portrait.getContext('2d');
-    const kind=selectedKind==='unit'&&unit?unit.kind:city?'city':known?(tile.ruin?'ruin':tile.terrain):'scout';
+    const kind=selectedKind==='unit'&&unit?unit.kind:city?'city':known?(tile.ruin?'ruin':tile.improvement||tile.terrain):'hidden';
     window.PocketCivArt.portrait(artCtx,kind,city?.pop||1,unit?.owner===1||city?.owner===1);
     if(selectedKind==='unit'&&unit) {
       head.append(el('h2',t(unit.kind)));
@@ -222,7 +228,7 @@
     $('dialog-title').textContent=t(titles[kind]||'title');
     if(kind==='intro') {
       const form=el('form');form.id='setup';const scroll=el('div',undefined,'intro-scroll');
-      const art=el('img',undefined,'intro-art');art.src='assets/paper-island.svg';art.alt='';art.width=1536;art.height=576;art.decoding='async';
+      const art=el('img',undefined,'intro-art');art.src='assets/survey-table.webp';art.alt='';art.width=1536;art.height=614;art.decoding='async';
       scroll.append(art,paragraph('tagline',null,'eyebrow'),paragraph('intro'));
       if(corrupt)scroll.append(paragraph('saveCorrupt',null,'small-note'));
       if(!storageOK)scroll.append(paragraph('saveFailed',null,'small-note'));
@@ -313,7 +319,11 @@
     } else if(kind==='restart') {
       body.append(paragraph('restartAsk'));const row=el('div',undefined,'button-row');row.append(button(t('cancel'),()=>openDialog('menu')),button(t('confirmRestart'),()=>{state=E.create({seed:state.seed,scenario:state.scenario,difficulty:state.difficulty});goLive();},'primary',false,'confirm-restart'));body.append(row);
     } else if(kind==='result'&&state.result) {
-      const r=state.result,e=E.empire(state,0);body.append(el('div',r.winner===0?'✧':'❧','result-emblem'));
+      const r=state.result,e=E.empire(state,0);
+      const emblem=el('canvas',undefined,'result-emblem');
+      emblem.dataset.art={science:'beacon',expansion:'capital',conquest:'guard',deadline:'scout'}[r.reason];
+      emblem.width=240;emblem.height=196;emblem.setAttribute('aria-hidden','true');
+      paintIllustration(emblem);body.append(emblem);
       const key=r.winner===-1&&r.reason==='expansion'?'resultTie':{science:'resultScience',expansion:'resultExpansion',conquest:'resultConquest',deadline:'resultDeadline'}[r.reason];
       body.append(paragraph(key,{owner:ownerName(r.winner)}),paragraph('resultStats',{turn:r.turn,cities:e.cities,pop:e.pop,tech:state.players[0].tech.length},'result-goals'));
       const row=el('div',undefined,'button-row');row.append(button(t('restart'),()=>openDialog('restart'),'primary'),button(t('newGame'),newIsland),button(t('resumeMap'),closeDialog));body.append(row);
@@ -351,7 +361,7 @@
   new ResizeObserver(draw).observe($('map-stage'));
   window.addEventListener('pocketciv:artready',()=>{
     render();
-    for(const art of document.querySelectorAll('.option-art')){const c=art.getContext('2d');c.clearRect(0,0,art.width,art.height);drawSymbol(c,art.dataset.art,56,48,72);}
+    document.querySelectorAll('canvas[data-art]').forEach(paintIllustration);
   });
   window.addEventListener('boopland:languagechange',()=>{I.apply();render();if(modal)renderDialog();});
   window.addEventListener('pagehide',()=>{if(active)save();});

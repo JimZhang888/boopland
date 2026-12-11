@@ -4,3 +4,75 @@
 @media (max-height:420px){.game-shell{grid-template-rows:32px 25px minmax(0,1fr) 40px;gap:4px;padding:4px 7px}.topbar{gap:6px}h1{font-size:19px}.back{max-width:30%;font-size:11px}.icon-button{width:32px;min-width:32px;min-height:30px;font-size:18px}.statusbar{font-size:11px}.workbench{grid-template-columns:125px minmax(0,1fr) 148px;gap:5px}.shop-panel{padding:4px;gap:4px;overflow:auto}.panel-heading{gap:2px;justify-content:center}.panel-heading h2{font-size:11px;display:none}.panel-heading button{min-height:28px;font-size:10px;width:100%;padding:3px}.offers{gap:4px}.offer{padding:2px;gap:0;min-height:66px}.offer .item-icon{width:31px;height:31px}.offer-name{font-size:9px;min-height:20px;max-height:20px;overflow:hidden}.offer-price{font-size:10px}.pack-panel{padding:3px;gap:0;grid-template-rows:25px minmax(0,1fr) 28px}.pack-heading h2{font-size:11px}.pack-heading button{font-size:9px;min-height:24px;padding:2px 3px}.pack-body{gap:0}.stash{width:31px;font-size:9px;padding-top:0}.stash-item{width:28px;height:28px;min-height:28px;padding:1px}.stash-item .item-icon{width:24px;height:24px}.pack-summary{font-size:9px;line-height:1.4}.inspector{padding:5px;gap:3px;overflow:auto}.item-detail{gap:2px;align-items:stretch}.selected-copy{text-align:left}#selectedIcon{height:37px}#selectedIcon .item-icon{width:37px;height:37px}#selectedName{font-size:12px;line-height:1.2}#selectedDesc{font-size:10px;line-height:1.3;max-height:39px;overflow:hidden;margin-top:3px}.selection-tools{gap:3px;flex-wrap:nowrap;margin-top:auto}.selection-tools button{font-size:9px;min-width:0;flex:1;padding:3px 2px;min-height:32px;overflow-wrap:anywhere}.notice{font-size:9px;line-height:1.2;padding-top:3px;min-height:21px;max-height:28px;overflow:hidden}.main-actions button{min-height:38px;min-width:0;font-size:12px;max-width:230px}.modal-head{padding:6px 10px}.modal-head h2{font-size:17px}.modal-body{padding:8px 12px;font-size:12px}.modal-actions{padding:5px 10px}.modal-actions button{min-height:35px;padding:4px 8px;font-size:12px}.modal-back{font-size:10px;padding-bottom:4px}.intro-art{height:100px}.enemy-board{height:160px}.battle-scene{height:85px}.traveller{height:80px;width:60px}.result-banner{font-size:20px}.passport{grid-template-columns:repeat(8,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}@media (max-height:260px){.game-shell{min-height:260px}dialog{max-height:95vh}}
 .recipe-entry{padding-bottom:10px;border-bottom:1px dashed var(--line)}.recipe-entry .recipe-row{border:0}.recipe-entry .fine{line-height:1.5;padding:0 4px}@media (max-height:420px){.game-shell{grid-template-rows:32px 25px minmax(0,1fr) 44px}.main-actions button{min-height:44px}}
+
+.trail-study {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-top: auto;
+  border: 1px solid #b5ae94;
+  border-radius: 7px 5px 8px 4px;
+  box-shadow: 2px 3px 0 #bcaf9255;
+}
+.trail-study + .notice { margin-top: 0; }
+@media (max-width: 1000px), (max-height: 620px) {
+  .trail-study { display: none; }
+  .trail-study + .notice { margin-top: auto; }
+}
+
+.offer-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+.offer-art .item-icon { width: min(62%, 66px); height: 66px; }
+.offer-art .shape-preview { width: 32px; height: 32px; }
+.selected-footprint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.selected-footprint .shape-preview { width: 64px; height: 64px; }
+
+.placement-layer { pointer-events: none; }
+.placement-dot { fill: #5d7a48; stroke: #fffbea; stroke-width: 1.5; }
+.placement-anchor { fill: #507047; stroke: #fffbea; stroke-width: 1.5; }
+.placement-anchor.invalid { fill: #944c36; }
+.placement-symbol { fill: #fffef7; font: bold 15px "Segoe UI", sans-serif; }
+.placement-star rect {
+  fill: #d7ba5730;
+  stroke: #927237;
+  stroke-width: 2;
+  stroke-dasharray: 5 3;
+}
+.placement-star text { font-size: 26px; fill: #8b6626; stroke: #fff9df; stroke-width: .6; }
+.placement-star.live rect { fill: #88a66e35; stroke: #5e7c48; }
+.placement-star.live text { fill: #4c753b; }
+
+@media (max-width: 850px) and (min-height: 421px) {
+  .offer { grid-template-columns: minmax(0, 1fr) 14px; }
+  .offer-art .item-icon { width: min(50%, 29px); height: 29px; }
+  .offer-art .shape-preview { width: min(46%, 25px); height: 25px; }
+  .selected-footprint { flex-direction: row; font-size: 10px; }
+  .selected-footprint .shape-preview { width: 30px; height: 30px; }
+}
+@media (max-width: 350px) and (min-height: 421px) {
+  .offer-art .item-icon { height: 26px; }
+}
+@media (max-height: 420px) {
+  .offer-art { gap: 1px; }
+  .offer-art .item-icon { width: min(50%, 26px); height: 29px; }
+  .offer-art .shape-preview { width: min(48%, 24px); height: 24px; }
+  .selected-footprint { flex-direction: row; font-size: 10px; }
+  .selected-footprint .shape-preview { width: 35px; height: 35px; }
+}

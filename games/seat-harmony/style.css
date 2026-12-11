@@ -7,3 +7,42 @@
 html:not([lang="zh-CN"]):not([lang="ja"]) .topbar h1,html:not([lang="zh-CN"]):not([lang="ja"]) .dialog-header h2{font-family:Georgia,"Segoe UI",serif;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-height:500px) and (orientation:portrait){.game-shell{height:auto;min-height:100dvh;grid-template-rows:42px 38px 368px 44px}.play-area{grid-template-rows:138px 224px}}
+
+/* Carriage fittings and passenger cards use the same pencil and paper colors. */
+.board-panel {
+  background: #efe7d4;
+  border-color: #ab9d81;
+  box-shadow: 2px 3px 0 #88755721;
+}
+.seat {
+  background-color: #fffbeb;
+  border-color: #7a7b67;
+  border-radius: 11px 8px 10px 7px;
+  box-shadow: 2px 4px 0 #7569512b, inset 0 3px 0 #dacfaf;
+}
+.seat::before { border-color: #8d80676e; }
+.seat.is-happy {
+  background-color: #e6efdc;
+  box-shadow: 2px 4px 0 #7569512b, inset 0 3px 0 #b7c9a2;
+}
+.seat.is-unhappy {
+  background-color: #f3e6d9;
+  box-shadow: 2px 4px 0 #7569512b, inset 0 3px 0 #d4af94;
+}
+.guest-card, .inspector { border-color: #bdb097; }
+.guest-card { border-radius: 7px 5px 8px 6px; }
+.inspector { background: #fffcf0; }
+.guide-art { background: #eeecdc; border-color: #bbbaa3; }
+.journey-cover {
+  display: block;
+  width: 100%;
+  height: clamp(115px, 31dvh, 221px);
+  object-fit: cover;
+  object-position: 50% 58%;
+  border: 1px solid #b8aa8a;
+  border-radius: 6px 9px 5px 7px;
+  margin-bottom: 13px;
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  .journey-cover { float: right; width: 34%; height: 104px; margin: 0 0 7px 12px; }
+}
