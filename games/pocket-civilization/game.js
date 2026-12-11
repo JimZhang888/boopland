@@ -5,13 +5,18 @@
   const t=(key,values)=>I.t('pocketCiv.'+key,values);
   const SAVE_KEY='boopland-pocket-civilization-v1';
   const canvas=$('map'), ctx=canvas.getContext('2d'), dialog=$('dialog'), body=$('dialog-body');
+  const zoomButton=$('zoom');
+  const compactMap=window.matchMedia('(max-width: 700px), (max-width: 950px) and (max-height: 500px)');
+  const detailView={compact:true,wide:false};
+  const layout=()=>compactMap.matches?'compact':'wide';
   const drawSymbol=window.PocketCivArt.illustration;
   let stored=null, storageOK=true, corrupt=false;
   try { const raw=localStorage.getItem(SAVE_KEY); if(raw) {stored=E.deserialize(raw);corrupt=!stored;} } catch {storageOK=false;}
   function freshSeed() { try {return crypto.getRandomValues(new Uint32Array(1))[0];} catch {return Date.now()>>>0;} }
   let state=stored||E.create({seed:freshSeed(),difficulty:'calm'}), active=false, busy=false;
   let selected=state.cities.find(c=>c.owner===0)?.tile??E.idx(2,4), cursor=selected, selectedKind='city', aim=null, history=[];
-  let zoom=1, geometry={cell:1,x:0,y:0,width:0,height:0}, modal=null, priorFocus=null, noticeTimer;
+  let mapCenter=null, gesture=null, geometry={cell:1,x:0,y:0,width:0,height:0};
+  let modal=null, priorFocus=null, noticeTimer;
   const ownerName=p=>t(p===0?'player':p===1?'rival':'neutral');
   const sign=n=>(n>=0?'+':'')+n;
   const policyKey=id=>'policy'+id[0].toUpperCase()+id.slice(1);
@@ -56,7 +61,7 @@
     try {const raw=E.serialize(state);localStorage.setItem(SAVE_KEY,raw);stored=E.clone(state);storageOK=true;}
     catch {storageOK=false;}
   }
-  function resetSelection() { selected=E.ownCities(state,0)[0]?.tile??state.cities[0]?.tile??E.idx(2,4);cursor=selected;selectedKind='city';aim=null; }
+  function resetSelection() { selected=E.ownCities(state,0)[0]?.tile??state.cities[0]?.tile??E.idx(2,4);cursor=selected;selectedKind='city';aim=null;mapCenter=null; }
   function commit(action) {
     if(!active||busy) return false;
     const result=E.act(state,action);
@@ -79,7 +84,7 @@
   function undo() { if(!history.length||busy)return;state=history.pop();aim=null;save();render();announce(t('undo')); }
   function nextUnit() {
     const units=E.ownUnits(state,0).filter(u=>u.moves>0);if(!units.length){toast(t('noMoves'));return;}
-    const current=units.findIndex(u=>u.tile===selected);const u=units[(current+1)%units.length];selected=cursor=u.tile;selectedKind='unit';aim=null;render();
+    const current=units.findIndex(u=>u.tile===selected);const u=units[(current+1)%units.length];selected=cursor=u.tile;selectedKind='unit';aim=null;mapCenter=null;render();
     canvas.focus({preventScroll:true});announce(tileLabel(cursor));
   }
   function selectTile(n,act=true) {
@@ -137,7 +142,7 @@
   function tasks() {
     const rows=[],idle=E.ownCities(state,0).filter(c=>!c.project),units=E.ownUnits(state,0).filter(u=>u.moves>0);
     if(!state.players[0].research&&state.players[0].tech.length<8)rows.push({label:t('agendaResearch'),symbol:'✧',action:()=>openDialog('tech')});
-    if(idle.length)rows.push({label:t('agendaCities',{count:idle.length}),symbol:'⌂',action:()=>{selected=cursor=idle[0].tile;selectedKind='city';render();openDialog('city',idle[0].id);}});
+    if(idle.length)rows.push({label:t('agendaCities',{count:idle.length}),symbol:'⌂',action:()=>{selected=cursor=idle[0].tile;selectedKind='city';mapCenter=null;render();openDialog('city',idle[0].id);}});
     if(units.length)rows.push({label:t('agendaUnits',{count:units.length}),symbol:'⚑',action:()=>{closeDialog();nextUnit();}});
     return rows;
   }
@@ -212,10 +217,25 @@
   function draw() {
     const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
     const dpr=Math.min(2,window.devicePixelRatio||1),width=rect.width,height=rect.height;
+    const detail=detailView[layout()],largeTiles=detail&&compactMap.matches;
+    const zoom=detail?(largeTiles?1.25:1.8):1;
+    zoomButton.textContent=detail?'−':'＋';
+    zoomButton.setAttribute('aria-pressed',detail);
     if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);}
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    geometry=window.PocketCivArt.draw(ctx,{state,selected,selectedKind,cursor,aim,zoom,width,height});
+    geometry=window.PocketCivArt.draw(ctx,{state,selected,selectedKind,cursor,aim,zoom,minCell:largeTiles?48:0,center:mapCenter,width,height});
     canvas.setAttribute('aria-label',t('mapLabel')+' '+tileLabel(cursor));
+  }
+  function panMap(dx,dy) {
+    const {x,y,cell,width,height}=geometry;
+    mapCenter={x:(width/2-x+dx)/cell,y:(height/2-y+dy)/cell};
+  }
+  function keepTileInView(n) {
+    const {x,y,cell,width,height}=geometry,q=E.xy(n);
+    const px=x+(q.x+.5)*cell,py=y+(q.y+.5)*cell;
+    // Keep an adjacent tile in view when selecting near an edge.
+    const marginX=Math.min(width/2,cell*1.5),marginY=Math.min(height/2,cell*1.5);
+    panMap(px-Math.min(width-marginX,Math.max(marginX,px)),py-Math.min(height-marginY,Math.max(marginY,py)));
   }
   function openDialog(kind,payload) {if(!dialog.open)priorFocus=document.activeElement;modal={kind,payload};renderDialog();if(!dialog.open)dialog.showModal();}
   function newIsland() {let seed=freshSeed();if(seed===state.seed)seed=(seed+1)>>>0;openDialog('intro',{seed});}
@@ -312,7 +332,7 @@
       body.append(paragraph('goalScience',null,'result-goals'));
       for(let p=0;p<2;p++) {
         const e=E.empire(state,p),card=el('section',undefined,'empire-card');card.append(el('h3',ownerName(p)),paragraph('goalProgress',{cities:e.cities,pop:e.pop,streak:state.players[p].union}));
-        if(p===0){card.append(paragraph('goldStat',{value:state.players[p].gold,rate:sign(e.gold)}),paragraph('scienceStat',{value:state.players[p].science,rate:e.science}));const list=el('div',undefined,'city-list');for(const c of E.ownCities(state,p))list.append(button(t('cityName',{owner:ownerName(p),n:c.name}),()=>{selected=cursor=c.tile;selectedKind='city';aim=null;closeDialog();render();}));card.append(list);}body.append(card);
+        if(p===0){card.append(paragraph('goldStat',{value:state.players[p].gold,rate:sign(e.gold)}),paragraph('scienceStat',{value:state.players[p].science,rate:e.science}));const list=el('div',undefined,'city-list');for(const c of E.ownCities(state,p))list.append(button(t('cityName',{owner:ownerName(p),n:c.name}),()=>{selected=cursor=c.tile;selectedKind='city';aim=null;mapCenter=null;closeDialog();render();}));card.append(list);}body.append(card);
       }
     } else if(kind==='log') {
       const list=el('ol',undefined,'chronicle');for(const entry of state.log.slice().reverse())list.append(el('li',t('logLine',{turn:entry.turn,message:logText(entry)})));body.append(list);
@@ -341,12 +361,45 @@
     try {const value=file.size<=150000?E.deserialize(await file.text()):null;if(!value)throw new Error();goLive(value);toast(t('imported'));}
     catch {const p=paragraph('saveCorrupt',null,'small-note');if(dialog.open)body.prepend(p);else toast(t('saveCorrupt'));}
   });
-  canvas.addEventListener('click',event=>{if(!active||busy)return;const rect=canvas.getBoundingClientRect(),x=Math.floor((event.clientX-rect.left-geometry.x)/geometry.cell),y=Math.floor((event.clientY-rect.top-geometry.y)/geometry.cell);if(x>=0&&x<E.W&&y>=0&&y<E.H)selectTile(E.idx(x,y));});
+  canvas.addEventListener('pointerdown',event=>{
+    if(event.isPrimary&&event.button===0&&active&&!busy)gesture={id:event.pointerId,x:event.clientX,y:event.clientY,moved:false};
+  });
+  canvas.addEventListener('pointermove',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+    if(!gesture.moved) {
+      if(Math.hypot(dx,dy)<8)return;
+      gesture.moved=true;
+      canvas.setPointerCapture(event.pointerId);
+    }
+    if(detailView[layout()]){panMap(-dx,-dy);draw();}
+    gesture.x=event.clientX;gesture.y=event.clientY;
+  });
+  function clearGesture(event) {if(gesture?.id===event.pointerId)gesture=null;}
+  canvas.addEventListener('pointercancel',clearGesture);
+  canvas.addEventListener('lostpointercapture',clearGesture);
+  canvas.addEventListener('pointerleave',event=>{if(!canvas.hasPointerCapture(event.pointerId))clearGesture(event);});
+  canvas.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const tapped=!gesture.moved&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)<8;
+    gesture=null;
+    if(!tapped||!active||busy)return;
+    const rect=canvas.getBoundingClientRect();
+    const px=event.clientX-rect.left,py=event.clientY-rect.top;
+    if(px<0||px>=rect.width||py<0||py>=rect.height)return;
+    const x=Math.floor((px-geometry.x)/geometry.cell),y=Math.floor((py-geometry.y)/geometry.cell);
+    if(x<0||x>=E.W||y<0||y>=E.H)return;
+    const n=E.idx(x,y);
+    if(compactMap.matches&&detailView.compact)keepTileInView(n);
+    selectTile(n);
+  });
   canvas.addEventListener('keydown',event=>{
     if(!active||busy)return;
     const {x,y}=E.xy(cursor);let n=cursor;
     if(event.key==='ArrowLeft')n=E.idx(Math.max(0,x-1),y);else if(event.key==='ArrowRight')n=E.idx(Math.min(E.W-1,x+1),y);else if(event.key==='ArrowUp')n=E.idx(x,Math.max(0,y-1));else if(event.key==='ArrowDown')n=E.idx(x,Math.min(E.H-1,y+1));else if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTile(cursor);return;}else return;
-    event.preventDefault();cursor=n;draw();announce(tileLabel(n));
+    event.preventDefault();cursor=n;
+    if(compactMap.matches&&detailView.compact)keepTileInView(n);else mapCenter=null;
+    draw();announce(tileLabel(n));
   });
   document.addEventListener('keydown',event=>{
     if(dialog.open||!active||event.repeat||['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName)||event.ctrlKey||event.metaKey||event.altKey)return;
@@ -356,7 +409,8 @@
   $('policy').addEventListener('click',()=>openDialog('policy'));$('agenda').addEventListener('click',()=>openDialog('agenda'));
   $('help').addEventListener('click',()=>openDialog('help'));$('menu').addEventListener('click',()=>openDialog('menu'));
   $('undo').addEventListener('click',undo);$('next-unit').addEventListener('click',nextUnit);$('end-turn').addEventListener('click',finishTurn);
-  $('zoom').addEventListener('click',()=>{zoom=zoom===1?1.8:1;$('zoom').textContent=zoom===1?'＋':'−';$('zoom').setAttribute('aria-pressed',zoom!==1);draw();});
+  zoomButton.addEventListener('click',()=>{const key=layout();detailView[key]=!detailView[key];mapCenter=null;draw();});
+  compactMap.addEventListener('change',()=>{mapCenter=null;draw();});
   $('dialog-close').addEventListener('click',closeDialog);dialog.addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
   new ResizeObserver(draw).observe($('map-stage'));
   window.addEventListener('pocketciv:artready',()=>{

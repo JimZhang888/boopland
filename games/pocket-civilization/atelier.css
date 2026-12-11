@@ -19,6 +19,18 @@ button.primary:hover:not(:disabled){background:#496341}
 #explored{font-variant-numeric:tabular-nums;color:#536552}.tip-strip{color:#6b6959;padding-top:5px;font-size:12px}.tip-strip>span{color:#a1784d}
 .map-stage{background-image:radial-gradient(ellipse at center,#faf6e61f 45%,#e8dfc23b),radial-gradient(#85785518 .7px,transparent .8px);background-size:auto,7px 7px}
 .zoom-button{background:#fffdf0f5;border-color:#b8c3a5;box-shadow:1px 2px 4px #59653e10}
+@media(max-width:700px), (max-width:950px) and (max-height:500px){
+  .zoom-button{width:44px;height:44px;min-width:44px;min-height:44px}
+}
+@media(max-width:700px) and (min-height:501px){
+  .map-wrap{grid-template-rows:44px minmax(0,1fr)}
+  .atlas-heading{padding-right:60px}
+  .zoom-button{top:-44px;right:4px}
+}
+@media(max-width:950px) and (max-height:500px){
+  .map-stage{padding-right:48px}
+  .zoom-button{top:4px;right:2px}
+}
 .map-stamp{display:none}
 .inspector{background:var(--card);border-color:#c6bfa9;box-shadow:0 2px 0 #ded7c5}
 .selection-head h2{color:#485c3e;letter-spacing:.035em}.selection-meta{color:#76805f}.selection-info{color:#4e5d43}

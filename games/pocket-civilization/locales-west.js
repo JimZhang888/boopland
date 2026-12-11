@@ -33,6 +33,17 @@
   }
   const attacks={'zh-CN':'确认攻击',en:'Confirm attack',ja:'攻撃する',ko:'공격 확인',fr:'Confirmer l’attaque',de:'Angriff bestätigen',es:'Confirmar ataque','pt-BR':'Confirmar ataque'};
   for(const code of Object.keys(catalog))catalog[code].attackAction=attacks[code];
+  const mapDrag={
+    'zh-CN':'放大后可拖动地图，点 ＋ 或 − 切换视图。',
+    en:'Drag the zoomed map to look around. Use ＋ or − to switch views.',
+    ja:'拡大した地図はドラッグで移動できます。＋ または − で表示を切り替えます。',
+    ko:'확대한 지도를 끌어 둘러보세요. ＋ 또는 −로 보기를 전환합니다.',
+    fr:'Faites glisser la carte agrandie pour l’explorer. Utilisez ＋ ou − pour changer de vue.',
+    de:'Ziehe die vergrößerte Karte, um dich umzusehen. Mit ＋ oder − wechselst du die Ansicht.',
+    es:'Arrastra el mapa ampliado para explorarlo. Usa ＋ o − para cambiar de vista.',
+    'pt-BR':'Arraste o mapa ampliado para explorá-lo. Use ＋ ou − para mudar de vista.'
+  };
+  for(const [code,text] of Object.entries(mapDrag))catalog[code].mapKeys+=' '+text;
   const settlementLimit={
     'zh-CN':'新建城市上限为本方控制 6 城；占领可超出此限。全岛最多 12 城。',
     en:'You may found cities while controlling fewer than 6; conquests can exceed this. The island holds at most 12 cities.',

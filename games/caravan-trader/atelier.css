@@ -82,6 +82,7 @@ body {
 }
 .good { background: #fcf9ef; border-color: #d8cfb9; }
 .good[aria-pressed=true] { background: #ecf0df; border-color: #7a8e6a; }
+.good-details { display: contents; }
 .good-prices { min-width: 0; max-width: 100%; flex-wrap: wrap; row-gap: 1px; }
 .good-prices small, .good-stock { color: #686451; }
 .good-prices .price-sell strong { color: #895b3e; }
@@ -147,11 +148,113 @@ dialog::backdrop { background: #44463864; backdrop-filter: blur(3px); }
   .good-stock { grid-column: 2; justify-self: start; }
   .good-prices { gap: 10px; }
 }
+@media (max-width: 700px) and (min-height: 481px), (max-width: 479px) {
+  .game-shell {
+    --shell-gutter: 10px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-right: max(var(--shell-gutter), env(safe-area-inset-right));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding-left: max(var(--shell-gutter), env(safe-area-inset-left));
+  }
+  .market-pane {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, .42fr) minmax(min-content, 1fr) max-content;
+    gap: 7px;
+    padding-block: 8px;
+    overflow-y: auto;
+  }
+  .city-postcard {
+    --label-width: 44%;
+    display: grid;
+    grid-template-columns: minmax(0, var(--label-width)) minmax(0, 1fr);
+  }
+  html:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)) .city-postcard { --label-width: 53%; }
+  .city-copy, html:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)) .city-copy {
+    grid-area: 1 / 1;
+    width: auto;
+    height: auto;
+    padding: 6px 10px;
+    gap: 3px;
+    overflow-wrap: anywhere;
+  }
+  .city-copy p { display: none; }
+  .specialty-note { padding-top: 4px; }
+  .city-postcard > #atlas {
+    position: static;
+    grid-area: 1 / 2;
+    place-self: end end;
+    min-height: 36px;
+    max-width: calc(100% - 12px);
+    margin: 6px;
+    padding: 4px 8px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .goods-grid { grid-template-rows: repeat(3, minmax(min-content, 1fr)); gap: 6px; }
+  .good-name, .good-stock { overflow-wrap: anywhere; }
+  .trade-box { grid-area: 3 / 1; }
+}
+@media (min-width: 371px) and (max-width: 700px) and (min-height: 481px), (min-width: 371px) and (max-width: 479px) {
+  .good {
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 1px 5px;
+    min-height: 44px;
+    padding: 5px 6px;
+  }
+  .good[aria-pressed=true] { padding: 4px 5px; }
+  .good .ware { grid-area: 1 / 1; width: 25px; height: 21px; }
+  .good-name { padding-right: 10px; }
+  .good-prices { grid-area: 2 / 1 / 3 / -1; justify-self: center; justify-content: center; column-gap: 6px; }
+  :is(:lang(zh-CN), :lang(ja), :lang(ko)) .good .ware { grid-row: 1 / 3; width: 32px; height: 32px; }
+  :is(:lang(zh-CN), :lang(ja), :lang(ko)) .good-prices { grid-column: 2; justify-self: start; justify-content: start; }
+  .good-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 1px 6px;
+    grid-area: 3 / 1 / 4 / -1;
+    justify-self: stretch;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .specialty-badge { position: static; letter-spacing: 0; }
+}
+@media (max-width: 370px) and (min-height: 481px) {
+  .game-shell { --shell-gutter: 8px; }
+  .market-pane {
+    grid-template-rows: minmax(min-content, .25fr) minmax(min-content, 1fr) max-content;
+    padding-bottom: 4px;
+  }
+  .city-postcard { min-height: 59px; }
+  .goods-grid { grid-template-rows: repeat(2, minmax(min-content, 1fr)); gap: 5px; }
+  .good-stock { line-height: 1.2; }
+}
+@media (min-width: 371px) and (max-width: 700px) and (min-height: 481px) and (max-height: 680px) {
+  .trade-title, .trade-hint-full, .trade-box .route-link { display: none; }
+  .trade-hint-short { display: inline; }
+  .trade-box { gap: 5px; }
+}
+@media (max-width: 479px) and (max-height: 480px) {
+  .game-shell { grid-template-columns: minmax(0, 1fr); }
+  .stat { padding-inline: 8px; }
+  .tabs { gap: 4px; }
+  .tabs button { min-width: 0; gap: 4px; font-size: 11px; letter-spacing: 0; overflow-wrap: anywhere; }
+  .tabs svg { width: 16px; height: 16px; }
+  #city-name { font-size: 21px; letter-spacing: 1px; }
+  .city-copy .eyebrow { font-size: 9px; }
+  .specialty-note, .specialty-badge { display: none; }
+  .goods-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(min-content, 1fr)); }
+  .good { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .good .ware { display: none; }
+  .good-name, .good-prices, :is(:lang(zh-CN), :lang(ja), :lang(ko)) .good-prices { grid-column: 1; justify-self: center; }
+  .good-name { padding: 0; }
+  .good-prices { justify-content: center; }
+  .trade-box { border-left: 0; border-top: 1px dashed var(--line); padding: 7px 0 0; gap: 5px; }
+  .trade-box .hint { min-height: 0; }
+}
 @media (max-width: 700px) and (min-height: 481px) {
-  .city-postcard { --label-width: 32%; }
-  html:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)) .city-postcard { --label-width: 44%; }
-  .city-copy, html:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)) .city-copy { width: var(--label-width); }
-  .city-scene { object-position: 58% 50%; }
   .setup-scene { display: flex; height: clamp(85px, 20vh, 155px); min-height: 0; }
   .setup-scene img { width: 63%; object-position: 49% 55%; }
   .setup-scene figcaption { padding: 8px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -166,10 +269,6 @@ dialog::backdrop { background: #44463864; backdrop-filter: blur(3px); }
   .good .ware { display: block; grid-area: 1 / 1; justify-self: end; width: 20px; height: 20px; }
   .good-name { grid-area: 1 / 2; justify-self: start; overflow-wrap: anywhere; }
   .good-prices, .good-stock { grid-column: 1 / -1; justify-self: center; }
-}
-@media (min-width: 371px) and (max-width: 700px) and (min-height: 760px) {
-  .city-copy, html:not(:lang(zh-CN)):not(:lang(ja)):not(:lang(ko)) .city-copy { padding-bottom: 35px; }
-  .city-postcard > #atlas { top: auto; bottom: 6px; left: 12px; right: auto; min-height: 26px; }
 }
 /* Take advantage of tall screens to show both the route and the upcoming market. */
 @media (max-width: 900px) and (min-height: 760px) and (orientation: portrait) {

@@ -79,10 +79,14 @@
       const b = button('', () => { selectedGood = g; render(); }); b.className = 'good'; b.dataset.good = g; b.setAttribute('aria-pressed', String(g === selectedGood));
       const prices = node('span', 'good-prices');
       for (const side of ['buy', 'sell']) { const item = node('span', 'price-' + side); item.append(node('small', '', t(side)), node('strong', '', number(p[side]))); prices.append(item); }
-      b.append(icon(g), node('span', 'good-name', good(g)), prices, node('span', 'good-stock', t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] })));
+      const stock = t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] });
+      const local = E.FACTORS[state.city][g] < .9 ? t('specialty') : '';
+      const details = node('span', 'good-details');
+      details.append(node('span', 'good-stock', stock));
+      if (local) details.append(node('span', 'specialty-badge', local));
+      b.append(icon(g), node('span', 'good-name', good(g)), prices, details);
       b.classList.toggle('has-cargo', state.cargo[g] > 0);
-      if (E.FACTORS[state.city][g] < .9) { const badge = node('span', 'specialty-badge', t('specialty')); b.append(badge); }
-      b.setAttribute('aria-label', good(g) + ' · ' + (E.FACTORS[state.city][g] < .9 ? t('specialty') + ' · ' : '') + t('prices', { buy: number(p.buy), sell: number(p.sell) }) + ' · ' + t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] }));
+      b.setAttribute('aria-label', [good(g), local, t('prices', { buy: number(p.buy), sell: number(p.sell) }), stock].filter(Boolean).join(' · '));
       return b;
     }));
     $('selected-good').textContent = good(selectedGood);

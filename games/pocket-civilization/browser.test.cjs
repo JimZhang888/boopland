@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),http=require('node:http');
 const {spawn}=require('node:child_process'),{pathToFileURL}=require('node:url');
 const E=require('./engine.js'),L=require('./locales-west.js');
-const out=path.join(__dirname,'verification');fs.mkdirSync(out,{recursive:true});
+const out=path.resolve(process.env.POCKET_CIV_TEST_OUTPUT||path.join(__dirname,'verification'));fs.mkdirSync(out,{recursive:true});
 const browserPath=process.env.POCKET_CIV_BROWSER||['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>fs.existsSync(p));
 if(!browserPath)throw new Error('No Chromium browser found; set POCKET_CIV_BROWSER.');
 const profile=fs.mkdtempSync(path.join(out,'profile-'));
@@ -19,6 +19,21 @@ async function resize(w,h){await call('Emulation.setDeviceMetricsOverride',{widt
 async function click(selector,touch=false){const r=await evaluate(sel=>{const e=document.querySelector(sel);if(!e)throw Error('Missing '+sel);e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,disabled:e.disabled};},selector);assert(!r.disabled,selector+' enabled');await point(r,touch);}
 async function point(p,touch=false){if(touch){await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}else{await call('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});}await sleep(25);}
 async function tile(n,touch=false){await point(await evaluate(n=>window.PocketCivGame.tilePoint(n),n),touch);}
+async function swipeMap(from,to){
+  const [start,end]=await evaluate((from,to)=>{
+    const r=document.querySelector('#map').getBoundingClientRect();
+    return [from,to].map(x=>({x:r.left+r.width*x,y:r.top+r.height/2}));
+  },from,to);
+  await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[start]});
+  for(let step=1;step<=4;step++)await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:start.x+(end.x-start.x)*step/4,y:start.y}]});
+  await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await sleep(25);
+}
+async function mapView(){return evaluate(()=>{
+  const {tilePoint}=window.PocketCivGame, E=window.PocketCiv;
+  const r=document.querySelector('#map').getBoundingClientRect(),button=document.querySelector('#zoom');
+  const first=tilePoint(0),last=tilePoint(E.idx(E.W-1,E.H-1));
+  return {cell:tilePoint(1).x-first.x,first,last,left:r.left,right:r.right,top:r.top,bottom:r.bottom,detail:button.getAttribute('aria-pressed')==='true'};
+});}
 const snapshot=()=>evaluate(()=>window.PocketCivGame.snapshot());
 async function start(seed=20261201){await evaluate(seed=>{document.querySelector('#setup-seed').value=seed;document.querySelector('#setup-difficulty').value='calm';},seed);await click('#start-game');await waitFor(()=>!document.querySelector('#dialog').open,'game started');}
 async function screen(file){await evaluate(async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,file),Buffer.from(r.data,'base64'));}
@@ -100,9 +115,30 @@ let succeeded=false;
   await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'AI round ended');assert(await evaluate(()=>document.querySelector('#undo').disabled));const resume=await snapshot();
   await navigate('zh-CN');await click('#continue-game');assert.deepEqual(await snapshot(),resume);report.checks.push('Mouse and keyboard movement, research, production, undo, AI round end and exact reload continuation');
   await evaluate(()=>window.BooplandI18n.setLanguage('ja',false));assert.deepEqual(await snapshot(),resume);assert.equal((await bounds()).title,L.ja.pageTitle);assert((await bounds()).back.includes('lang=ja'));await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));report.checks.push('Global language change updates labels and return URL without resetting progress');
-  await resize(390,844);await tile(E.idx(4,4),true);await tile(E.idx(5,4),true);assert.equal((await snapshot()).units[0].tile,E.idx(5,4));await click('#zoom',true);assert.equal(await evaluate(()=>document.querySelector('#zoom').getAttribute('aria-pressed')),'true');await screen('portrait-390x844.png');report.screenshots.push('portrait-390x844.png');await click('#zoom',true);
+  for(const [w,h] of [[320,568],[390,844],[568,320],[844,390]]){
+    await resize(w,h);const view=await mapView();
+    assert(view.detail&&view.cell>=48,w+'x'+h+' defaults to large tiles');
+    assert(await evaluate(()=>{
+      const map=document.querySelector('#map').getBoundingClientRect(),zoom=document.querySelector('#zoom').getBoundingClientRect();
+      return zoom.width>=44&&zoom.height>=44&&(zoom.bottom<=map.top||zoom.left>=map.right);
+    }),w+'x'+h+' zoom control does not cover tiles');
+  }
+  await resize(390,844);await tile(E.idx(4,4),true);
+  const scoutLabel=await evaluate(()=>document.querySelector('#selection-head h2').textContent),beforeDrag=await snapshot(),beforePan=await mapView();
+  await swipeMap(.84,.16);await swipeMap(.84,.16);
+  const afterPan=await mapView();
+  assert(afterPan.first.x<beforePan.first.x&&afterPan.last.x<=afterPan.right,'drag reveals the eastern edge');
+  assert.deepEqual(await snapshot(),beforeDrag,'drag does not move the unit');
+  assert.equal(await evaluate(()=>document.querySelector('#selection-head h2').textContent),scoutLabel,'drag preserves selection');
+  await swipeMap(.16,.84);await swipeMap(.16,.84);await tile(E.idx(5,4),true);
+  assert.equal((await snapshot()).units[0].tile,E.idx(5,4),'tap after panning still moves to the intended tile');
+  await screen('portrait-390x844.png');report.screenshots.push('portrait-390x844.png');
+  await click('#zoom',true);const overview=await mapView();
+  assert(!overview.detail&&overview.cell<beforePan.cell&&overview.first.x>=overview.left&&overview.first.y>=overview.top&&overview.last.x<=overview.right&&overview.last.y<=overview.bottom,'overview fits the full island');
+  await click('#zoom',true);assert.equal((await mapView()).cell,beforePan.cell);
   await resize(568,320);await screen('landscape-568x320.png');report.screenshots.push('landscape-568x320.png');
-  await click('#help');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].help);await evaluate(()=>document.querySelector('#dialog-body').scrollTop=99999);assert(await evaluate(()=>{const r=document.querySelector('#dialog-close').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));await click('#dialog-close');report.checks.push('Real touch movement, zoom, landscape resize and scrollable handbook with visible close/back controls');
+  await click('#help');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].help);await evaluate(()=>document.querySelector('#dialog-body').scrollTop=99999);assert(await evaluate(()=>{const r=document.querySelector('#dialog-close').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));await click('#dialog-close');report.checks.push('Default 48px or larger tiles on phones, real touch pans and taps, full island overview, landscape resize and scrollable handbook');
+  await resize(1280,720);assert.equal((await mapView()).detail,false,'desktop retains the whole-island default');
   await resize(1280,720);await click('#menu');const exportName='pocket-civilization-'+(await snapshot()).seed+'-t'+(await snapshot()).turn+'.json',exportPath=path.join(out,exportName);assert.equal(path.dirname(exportPath),out);if(fs.existsSync(exportPath))fs.unlinkSync(exportPath);await click('#menu-exportSave');for(let i=0;i<30&&!fs.existsSync(exportPath);i++)await sleep(50);assert.deepEqual(E.deserialize(fs.readFileSync(exportPath,'utf8')),await snapshot());await click('#dialog-close');report.checks.push('Exported JSON matches complete live state');
   let farm=E.create({seed:33,difficulty:'calm'});farm=E.act(farm,{type:'research',tech:'agriculture'}).state;while(!farm.players[0].tech.includes('agriculture'))farm=E.endTurn(farm).state;const farmFile=path.join(out,'fixture-worker.json');fs.writeFileSync(farmFile,E.serialize(farm));await importState(farmFile);await tile(E.idx(2,3));await tile(E.idx(3,3));const gold=(await snapshot()).players[0].gold;await click('#improve-land');await click('#improve-farm');assert.equal((await snapshot()).tiles[E.idx(3,3)].improvement,'farm');assert.equal((await snapshot()).players[0].gold,gold-12);report.checks.push('Imported legal campaign state; real worker movement and farm spending');
   let battle=E.create({seed:2,scenario:'orchard',difficulty:'bold'}),attack=null;

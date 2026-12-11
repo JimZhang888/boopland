@@ -8,7 +8,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const assert = require('node:assert/strict');
 const E = require('./engine.js');
-const ROOT = __dirname, OUT = path.join(ROOT, 'verification');
+const ROOT = __dirname, OUT = process.env.CARAVAN_QA_OUT || path.join(ROOT, 'verification');
 const executable = process.env.CARAVAN_BROWSER || ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe'].find(fs.existsSync);
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 const KEY = 'boopland-caravan-trader-v1';
@@ -43,7 +43,7 @@ async function run() {
   };
   const saveState = () => evaluate(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).state`);
   const inject = async state => { await evaluate(`localStorage.setItem(${JSON.stringify(KEY)}, ${JSON.stringify(E.serialize(state))})`); await navigate(base + '?lang=zh-CN'); };
-  const resize = (width, height) => call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+  const resize = (width, height, mobile = false) => call('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: mobile ? 3 : 1, mobile });
   const screenshot = async name => { const shot = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false }); fs.writeFileSync(path.join(OUT, name + '.png'), Buffer.from(shot.data, 'base64')); };
   try {
     const portFile = path.join(profile, 'DevToolsActivePort');
@@ -123,6 +123,68 @@ async function run() {
       await click('[data-view="map"]'); if ([320,390,568,1280].includes(width)) await screenshot(width + 'x' + height + '-map');
     }
     assert.deepEqual(await saveState(), beforeLanguage); checks.push('9 viewports × 8 languages × 4 panels plus upgrades: viewport containment; language changes preserve state');
+    for (const [width, height] of [[390, 650], [393, 700], [412, 760]]) {
+      await resize(width, height, true);
+      await inject(E.create({ seed: 27 }));
+      for (const lang of langs) {
+        await evaluate(`BooplandI18n.setLanguage(${JSON.stringify(lang)},false)`);
+        const issues = await evaluate(`(() => {
+          const issues = [];
+          const inside = (rect, box) => rect.left >= box.left - 1 && rect.right <= box.right + 1 &&
+            rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1;
+          const check = (container, selectors) => {
+            const box = container.getBoundingClientRect();
+            for (const label of container.querySelectorAll(selectors)) {
+              const range = document.createRange();
+              range.selectNodeContents(label);
+              if (Array.from(range.getClientRects()).some(rect => rect.width && !inside(rect, box))) {
+                issues.push((container.dataset.good ?? container.className) + '/' + (label.id || label.className));
+              }
+            }
+          };
+          check(document.querySelector('.city-copy'), '#season, #city-name, #city-specialty');
+          check(document.getElementById('trade-hint'), 'span');
+          for (const card of document.querySelectorAll('.good')) {
+            check(card, '.good-name, .good-prices, .good-stock, .specialty-badge');
+          }
+          const market = document.getElementById('market');
+          if (!inside(document.getElementById('sell').getBoundingClientRect(), market.getBoundingClientRect())) {
+            issues.push('trade controls below the fold');
+          }
+          if (innerWidth === 393 && document.documentElement.lang === 'zh-CN' &&
+              !inside(document.getElementById('plan-route').getBoundingClientRect(), market.getBoundingClientRect())) {
+            issues.push('route shortcut below the fold');
+          }
+          return issues;
+        })()`);
+        for (const issue of issues) failures.push(`${width}x${height} ${lang} mobile market: ${issue}`);
+      }
+      if (width === 393) {
+        await evaluate('BooplandI18n.setLanguage("zh-CN",false)');
+        await screenshot('393x700-mobile-market');
+        await call('Emulation.setTouchEmulationEnabled', { enabled: true });
+        await click('#atlas', true);
+        assert.equal(await evaluate('document.getElementById("dialog").open'), true);
+        await click('#dialog-back', true);
+        await click('[data-good="5"]', true);
+        await click('#buy', true);
+        assert.equal((await saveState()).cargo[5], 5);
+        await call('Emulation.setTouchEmulationEnabled', { enabled: false });
+      }
+    }
+    checks.push('Mobile emulation checks city text, three-digit prices, specialty labels and visible trade controls');
+    await resize(390, 450, true);
+    await inject(E.create({ seed: 27 }));
+    await evaluate('BooplandI18n.setLanguage("de",false)');
+    assert.equal(await evaluate('document.documentElement.scrollWidth'), 390);
+    await call('Emulation.setTouchEmulationEnabled', { enabled: true });
+    await click('[data-good="0"]', true);
+    await evaluate('document.getElementById("buy").scrollIntoView({ block: "nearest" })');
+    assert.ok(await evaluate('document.getElementById("market").scrollTop > 0 && window.scrollY === 0'));
+    await click('#buy', true);
+    assert.equal((await saveState()).cargo[0], 5);
+    await call('Emulation.setTouchEmulationEnabled', { enabled: false });
+    checks.push('Extra-short mobile viewport scrolls within the market and keeps touch trading available');
     await resize(1280,720);
     for(let city=0;city<6;city++){
       const scenic=E.create({seed:27});scenic.city=city;scenic.visited[city]=true;

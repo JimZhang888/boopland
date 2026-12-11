@@ -140,11 +140,16 @@
     }
     c.globalAlpha=.28;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,536,208);c.restore();
   }
-  function draw(c,{state,selected,selectedKind,cursor,aim,zoom,width,height}) {
+  function mapOrigin(size,span,focus) {
+    if(span<=size-24)return (size-span)/2;
+    return Math.min(12,Math.max(size-span-12,size/2-focus));
+  }
+  function draw(c,{state,selected,selectedKind,cursor,aim,zoom,minCell=0,center,width,height}) {
     c.clearRect(0,0,width,height);c.lineCap='round';c.lineJoin='round';
-    const cell=Math.min((width-24)/E.W,(height-24)/E.H)*zoom,totalW=cell*E.W,totalH=cell*E.H,coord=E.xy(cursor);
-    const x=zoom===1?(width-totalW)/2:Math.min(12,Math.max(width-totalW-12,width/2-(coord.x+.5)*cell));
-    const y=zoom===1?(height-totalH)/2:Math.min(12,Math.max(height-totalH-12,height/2-(coord.y+.5)*cell));
+    const fit=Math.min((width-24)/E.W,(height-24)/E.H);
+    const cell=Math.max(1,fit*zoom,minCell),totalW=cell*E.W,totalH=cell*E.H,coord=E.xy(cursor);
+    const x=mapOrigin(width,totalW,(center?.x??(coord.x+.5))*cell);
+    const y=mapOrigin(height,totalH,(center?.y??(coord.y+.5))*cell);
     const seen=E.visible(state,0),known=state.explored[0],u=selectedKind==='unit'?E.unitAt(state,selected):null;
     const moves=new Map(u?.owner===0&&!state.result?E.reachable(state,u).map(v=>[v.tile,v.cost]):[]);
     const attacks=new Set(u?.owner===0&&!state.result?E.attackTargets(state,u).map(v=>v.tile):[]);
