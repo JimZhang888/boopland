@@ -64,7 +64,8 @@ class Renderer{
   }else{
    this.poly([[x,y+3],[x+width-2,y],[x+width,y+h-3],[x+2,y+h]],index<6?'#ded1b7':'#cbd3bd','#8c8e78');
    this.line([[x+8,y+5],[x+8,y+h-4]],'#a4a58d',2);this.line([[x+13,y+h-7],[x+width-6,y+h-9]],'#fffaf0',3);
-   for(let i=0;i<3;i++)this.line([[x+width*.3,y+12+i*5],[x+width*.75,y+12+i*5]],'#878e755a',.8);
+   for(let i=0;i<3;i++)this.line([[x+width*.3,y+12+i*5],[x+width*.48,y+11.6+i*5],[x+width*.75,y+12+i*5]],'#878e7567',.85);
+   this.line([[x+width*.83,y+3],[x+width*.83,y+11],[x+width*.76,y+10]],'#786a4e65',.65);
    this.line([[x+2,y+5],[x+width-4,y+2]],'#868a7030',.7);
   }
  }
@@ -75,7 +76,11 @@ class Renderer{
  }
  player(p,dead){const c=this.ctx;c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.fillStyle='#556b5018';c.beginPath();c.ellipse(-2,4,17,11,0,0,7);c.fill();
   this.poly([[-12,-10],[8,-12],[18,0],[7,13],[-12,9],[-6,0]],dead?'#d9bbb0':'#c3d6ba','#526c56',1.7);
-  this.line([[-12,-10],[5,0],[-12,9]],'#70846a');this.line([[5,0],[18,0]],'#70846a');
+  this.poly([[-11,-9],[6,-10],[5,0]],'#d5dfc0','#718368',.8);
+  this.line([[-12,-10],[5,0],[-12,9]],'#70846a');
+  this.line([[5,0],[18,0]],'#70846a');
+  this.line([[-9,-7],[-4,-7],[-1,-6]],'#f6efce',.7);
+  this.line([[-9,7],[-6,3],[-2,2]],'#7c8d6c',.65);
   this.circle(8,-4,1.5,'#424c40','#424c40',.5);this.poly([[-7,8],[-20,17],[-14,4]],'#e1c5a7','#8f8a73',1);
   if(p.held)this.line([[0,13],[19,13]],p.held==='pencil'?'#998665':'#ac877a',4);
   c.restore();
@@ -85,6 +90,7 @@ class Renderer{
    this.poly([[-13,-11],[5,-12],[12,0],[5,12],[-13,11]],fill,outline);
    this.poly([[1,-6],[22,0],[1,6],[6,0]],'#e8d9ba',outline,1.3);this.circle(-6,-4,2,'#80554c',outline,1);this.circle(-6,5,2,'#80554c',outline,1);
    this.line([[-11,-9],[-11,8]],'#fff4dd',1);
+   this.line([[5,-5],[16,-1],[8,2]],'#b98d73',.8);
   }else if(e.type==='snip'){
    this.circle(-9,-10,8,'#dfc0b6',outline,2);this.circle(-9,10,8,'#dfc0b6',outline,2);
    this.poly([[-2,-6],[23,-13],[8,0],[23,13],[-2,6]],'#c7c9bf','#777c70',1.5);this.circle(0,0,2,'#aa8472',outline,1);

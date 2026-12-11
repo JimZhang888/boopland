@@ -4,7 +4,7 @@
   "description": "经营街角花铺的七天。看晴雨备花，按订单扎束，赶在花谢前把生意做好。",
   "category": "策略",
   "path": "./games/weather-florist/index.html",
-  "cover": "./games/weather-florist/cover.svg",
+  "cover": "./games/weather-florist/cover-boop.webp",
   "color": "#eae2cf",
   "locales": {
     "zh-CN": {

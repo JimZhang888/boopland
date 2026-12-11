@@ -26,7 +26,7 @@
 - `scene.js`：Canvas 手绘场景、汽车、火车、木头、小鸡与纸纹；按 DPR 绘制，窗口改变时保留本局。
 - `game.js`：键盘与指针输入、弹层、音效、存储、语言刷新及页面生命周期。
 - `translations.js`：八国语言的静态文案、动态状态与辅助标签。
-- `country-lane.webp` 用于大厅封面和游戏插画。小鸡徽记和纸纹使用本地资源 `chicken.svg`、`paper.svg`。
+- `country-lane-boop.webp` 用于大厅封面和游戏插画，画布内的小鸡使用 `little-chick.webp`。小鸡徽记和纸纹使用本地资源 `chicken.svg`、`paper.svg`。
 
 ## 验证
 

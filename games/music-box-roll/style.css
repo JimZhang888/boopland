@@ -552,16 +552,17 @@ h1 {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: #a29d8c;
+  background: #a39b86;
   transform: translate(-50%,-50%);
 }
 
 .cell[aria-pressed=true]:before {
   width: clamp(12px,2.1vh,20px);
   height: clamp(12px,2.1vh,20px);
-  border-radius: 46% 50% 49% 48%;
-  background: var(--blue);
-  box-shadow: inset 1px 2px #2f414d,0 1px 0 1px #faf5df;
+  border-radius: 42% 53% 48% 51%;
+  background: #566e77;
+  box-shadow: inset 1px 2px #35474f, 0 1px 0 1px #faf5df;
+  transform: translate(-50%,-50%) rotate(-11deg);
 }
 
 .cell:hover {
@@ -1454,3 +1455,5 @@ dialog::backdrop {
     grid-template-rows: 21px repeat(5,clamp(46px,6dvh,56px));
   }
 }
+
+.mechanism { filter: drop-shadow(1px 2px 0 #69553b3b); }

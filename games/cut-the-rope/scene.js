@@ -2,6 +2,11 @@
   'use strict';
   const E = window.RopeGarden;
   const ink = '#69725c', sage = '#b7c6a2', gold = '#d6b76a', rose = '#d5a58f';
+  const sprites = new Map(['candy', 'rabbit-idle', 'rabbit-near', 'rabbit-won'].map(name => {
+    const sprite = new Image();
+    sprite.src = './assets/' + name + '.webp';
+    return [name, sprite];
+  }));
   class Scene {
     constructor(canvas) {
       this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.particles = []; this.trail = [];
@@ -78,6 +83,13 @@
         this.path(p => { p.moveTo(-43, 51); p.lineTo(45, 51); }, '#c0caaa', 1);
       }
       c.translate(0, bob);
+      const sprite = sprites.get(won ? 'rabbit-won' : near ? 'rabbit-near' : 'rabbit-idle');
+      if (sprite.naturalWidth) c.drawImage(sprite, -52, -49, 104, 95);
+      else this.rabbitOutline(won, near, clock);
+      if (won) { this.star(-58, -42, 8, '#e9d697', -.3); this.star(59, -31, 6, '#e9d697', .3); }
+      c.restore();
+    }
+    rabbitOutline(won, near, clock) {
       this.ellipse(-22, -45, 12, 34, '#c8d5b3', ink, -.25);
       this.ellipse(21, -46, 12, 33, '#c8d5b3', ink, .24);
       this.path(p => { p.moveTo(-22, -28); p.quadraticCurveTo(-34, -63, -28, -68); p.moveTo(21, -29); p.quadraticCurveTo(33, -62, 27, -68); }, '#9caa88', 1.3);
@@ -96,9 +108,11 @@
         this.ellipse(0, 3, near ? 16 : 10, near ? 15 : 10, '#61654e', '#596347');
         this.ellipse(0, near ? 12 : 9, near ? 9 : 6, 3, '#d4ac99', null);
       }
+      this.path(p => {
+        p.moveTo(-34, -5); p.lineTo(-29, -2); p.moveTo(-34, 0); p.lineTo(-28, 2);
+        p.moveTo(34, -5); p.lineTo(29, -2); p.moveTo(34, 0); p.lineTo(28, 2);
+      }, '#b88e7b', .95);
       this.path(p => { p.moveTo(-41, 18); p.quadraticCurveTo(-29, 24, -25, 15); p.moveTo(41, 18); p.quadraticCurveTo(29, 24, 25, 15); }, '#7e8e6b', 1.2);
-      if (won) { this.star(-58, -42, 8, '#e9d697', -.3); this.star(59, -31, 6, '#e9d697', .3); }
-      c.restore();
     }
     ropes(state) {
       const c = this.ctx;
@@ -107,7 +121,8 @@
           const end = state.candy, d = Math.hypot(r.x - end.x, r.y - end.y), slack = Math.max(0, r.length - d);
           const middle = { x: (r.x + end.x) / 2, y: (r.y + end.y) / 2 + Math.min(28, slack * .6) };
           this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#94836a', 4.5);
-          c.save(); c.setLineDash([3, 6]); this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#ddd1ad', 2.1); c.restore();
+          c.save(); c.setLineDash([3, 6]); this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#ead6a9', 1.7); c.restore();
+          this.path(p => { p.moveTo(r.x + 1.5, r.y); p.quadraticCurveTo(middle.x + 1.5, middle.y, end.x + 1.5, end.y); }, '#674f3961', .9);
         }
         c.save(); if (r.cut) c.globalAlpha = .42;
         this.ellipse(r.x, r.y, 17, 16, '#eee7d2', '#92977d');
@@ -128,11 +143,25 @@
         this.ellipse(12, -22, 3, 2, '#fffef7', null, .4);
       }
       c.rotate(b.vx * .002 + b.vy * .0004);
+      const sprite = sprites.get('candy');
+      if (sprite.naturalWidth) {
+        c.drawImage(sprite, -32, -17, 64, 34);
+        c.restore();
+        return;
+      }
       this.path(p => { p.moveTo(-14, -7); p.lineTo(-29, -14); p.lineTo(-26, 1); p.lineTo(-29, 13); p.lineTo(-14, 7); p.moveTo(14, -7); p.lineTo(29, -13); p.lineTo(26, 1); p.lineTo(29, 14); p.lineTo(14, 7); }, '#a0816c', 1.5, '#dbb69e');
-      this.ellipse(0, 0, 19, 18, '#e3bba5', '#957c69');
+      this.ellipse(0, 0, 19, 18, '#d9a48e', '#8e7060');
       c.save(); c.beginPath(); c.ellipse(0, 0, 17.8, 16.8, 0, 0, Math.PI * 2); c.clip();
       this.path(p => { p.moveTo(-10, -22); p.bezierCurveTo(5, -6, -17, 6, -6, 24); p.moveTo(5, -24); p.bezierCurveTo(21, -7, -2, 7, 10, 24); }, '#f6dfc3', 6);
-      c.restore(); this.path(p => { p.moveTo(-11, -10); p.quadraticCurveTo(-2, -16, 5, -12); }, '#fff4da', 1.5);
+      c.restore();
+      this.path(p => {
+        p.moveTo(-11, -10); p.quadraticCurveTo(-2, -16, 5, -12);
+        p.moveTo(-6, -12); p.lineTo(-4, -9); p.moveTo(-1, -13); p.lineTo(1, -10);
+      }, '#fff0d4', 1.1);
+      this.path(p => {
+        p.moveTo(-9, 13); p.lineTo(-4, 15); p.moveTo(4, 15); p.quadraticCurveTo(9, 13, 11, 9);
+        p.moveTo(10, 12); p.lineTo(14, 7);
+      }, '#9066577d', .9);
       this.path(p => { p.moveTo(-24, -7); p.lineTo(-19, -3); p.moveTo(23, 7); p.lineTo(19, 3); }, '#b98e77', 1);
       c.restore();
     }

@@ -2,6 +2,10 @@
   'use strict';
   const E = SlingshotPost;
   const ink = '#6e7763', green = '#708763', light = '#dce5d0', paper = '#fffdf5';
+  const parcelSprite = new Image();
+  parcelSprite.src = './assets/parcel.webp';
+  const slingSprite = new Image();
+  slingSprite.src = './assets/slingshot.webp';
   class Scene {
     constructor(canvas, stage) {
       this.canvas = canvas; this.stage = stage; this.ctx = canvas.getContext('2d'); this.particles = [];
@@ -78,24 +82,40 @@
     }
     parcel(x, y, rotation = 0, size = 27) {
       const c=this.ctx; c.save(); c.translate(x,y); c.rotate(rotation); const s=size/2;
+      if (parcelSprite.naturalWidth) {
+        c.drawImage(parcelSprite, -s, -s, size, size);
+        c.restore();
+        return;
+      }
       this.round(-s,-s,size,size,2,'#d9bd91','#8c795c',1.6);
       this.path([[-s+3,-s+3],[s-2,-s+2],[s-3,s-3]],'#b79a70',.6);
       c.fillStyle='#f3e6c4'; c.fillRect(-3,-s,6,size); this.path([[-3,-s],[-3,s]],'#bbab85',.6);
-      this.round(3,-5,8,8,1,'#faf5e8',null); this.path([[5,-2],[9,-2]],'#b1aa94',.7); c.restore();
+      this.round(3,-5,8,8,1,'#faf5e8',null); this.path([[5,-2],[9,-2]],'#b1aa94',.7);
+      this.path([[-s+1,-s+1],[-5,-5],[-s+3,s-2]],'#836b4f',.7);
+      this.path([[-s+3,s-3],[-9,s-3],[-6,s-6]],'#f8e9bf',.9);
+      c.restore();
     }
     sling(aim, dragging, phase) {
       const c=this.ctx, o=E.ORIGIN;
       c.save(); c.beginPath(); c.ellipse(o.x,501,47,8,0,0,Math.PI*2); c.fillStyle='#d6dcc6'; c.fill();
-      this.path([[o.x,495],[o.x+1,430],[o.x-24,394]],'#81775b',15); this.path([[o.x+1,432],[o.x+28,388]],'#81775b',13);
-      this.path([[o.x-2,493],[o.x-2,430],[o.x-26,394]],'#b7a37c',10); this.path([[o.x+2,431],[o.x+28,388]],'#c0ab83',8);
-      this.path([[o.x-4,482],[o.x-3,439]],'#8f8266',.8); this.path([[o.x+10,419],[o.x+21,401]],'#8f8266',.7);
-      for(let i=0;i<4;i++){this.path([[o.x-30,396+i*3],[o.x-19,392+i*3]],'#a09373',1);this.path([[o.x+21,390+i*3],[o.x+32,392+i*3]],'#96876a',1);}
+      const illustratedSling = slingSprite.naturalWidth > 0;
+      if (illustratedSling) c.drawImage(slingSprite, o.x - 37, 382, 75, 117);
+      else this.slingOutline(o);
       const rad=aim.angle*Math.PI/180, stretch=dragging?aim.power*.92:0;
       const p={x:o.x-Math.cos(rad)*stretch,y:o.y+Math.sin(rad)*stretch};
       this.path([[o.x-23,397],[p.x,p.y]],'#8d7965',4);
       if(phase==='ready') this.parcel(p.x,p.y,-.12,29);
       this.path([[p.x,p.y+3],[o.x+28,390]],'#a48b70',3);
       this.path([[p.x-8,p.y+8],[p.x+9,p.y+8]],'#7f7159',4); c.restore();
+    }
+    slingOutline(o) {
+      this.path([[o.x,495],[o.x+1,430],[o.x-24,394]],'#81775b',15); this.path([[o.x+1,432],[o.x+28,388]],'#81775b',13);
+      this.path([[o.x-2,493],[o.x-2,430],[o.x-26,394]],'#b7a37c',10); this.path([[o.x+2,431],[o.x+28,388]],'#c0ab83',8);
+      this.path([[o.x-4,482],[o.x-3,439]],'#8f8266',.8); this.path([[o.x+10,419],[o.x+21,401]],'#8f8266',.7);
+      for(let i=0;i<4;i++){this.path([[o.x-30,396+i*3],[o.x-19,392+i*3]],'#a09373',1);this.path([[o.x+21,390+i*3],[o.x+32,392+i*3]],'#96876a',1);}
+      this.path([[o.x-5,480],[o.x-4,460],[o.x-1,449]],'#e3cda0',1.3);
+      this.path([[o.x+1,476],[o.x-3,469],[o.x-4,462],[o.x+1,459],[o.x+3,468]],'#947656',.8);
+      this.path([[o.x-11,413],[o.x-18,400],[o.x-23,397]],'#ead5aa',1.2);
     }
     obstacle(r, shutter = false) {
       const c=this.ctx;
@@ -122,6 +142,9 @@
       this.round(t.x-41,t.y-27,82,59,[9,11,3,4],eligible?'#465e45':'#7a8067','#5c7051',1.4);
       c.save();c.globalAlpha=.3;this.path([[t.x-34,t.y+24],[t.x-34,t.y-15],[t.x+31,t.y-15]],'#d1dbbc',1);c.restore();
       this.path([[t.x-47,t.y+37],[t.x+47,t.y+37]],'#a8b897',3);
+      this.path([[t.x-39,t.y-26],[t.x-33,t.y-39],[t.x-22,t.y-43]],'#d4dec0',1.2);
+      this.path([[t.x+37,t.y+25],[t.x+41,t.y+17]],'#d1dcc0',1.15);
+      this.path([[t.x+33,t.y+28],[t.x+37,t.y+21]],'#677954',.65);
       this.round(t.x-20,t.y-41,40,11,1,'#e9eddb',null);this.path([[t.x-12,t.y-36],[t.x+12,t.y-36]],'#839475',.8);
       this.path([[t.x+47,t.y-15],[t.x+47,t.y-65]],'#8d8063',2); this.path([[t.x+47,t.y-65],[t.x+71,t.y-63],[t.x+69,t.y-48],[t.x+47,t.y-49]],'#ae7e65',1,'#c69e86',true);
       if(!eligible){this.circle(t.x,t.y,13,'#d8d9b8','#b7bea1',1); this.path([[t.x-5,t.y-2],[t.x-5,t.y-7],[t.x+5,t.y-7],[t.x+5,t.y-2]],'#858d70',2);this.round(t.x-7,t.y-2,14,10,2,'#9aa384',null);}

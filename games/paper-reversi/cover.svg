@@ -4,10 +4,10 @@
     <pattern id="ruling" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 29.5h30" stroke="#aaa894" stroke-width="1" opacity=".35"/></pattern>
     <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M1 0v7" stroke="#73816c" stroke-width="1"/></pattern>
     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
-    <g id="b"><path d="M-12-1c0-7 6-11 13-11 7 0 12 5 12 11v3c-1 8-9 12-15 11-6-1-10-5-10-11Z" fill="#364439" stroke="#364439"/><ellipse cy="-2" rx="12" ry="11" fill="#4b5949" stroke="#374437"/><path d="M-9-6q3-4 8-4m4 16q4-1 6-4" stroke="#99a48a" fill="none" stroke-width=".9"/></g>
-    <g id="w"><ellipse cy="2" rx="12" ry="11.5" fill="#b4b69d" stroke="#5c6654"/><ellipse cy="-1" rx="12" ry="11.5" fill="#fbf5dc" stroke="#5c6654"/><path d="M-9-5q2-4 8-5m4 16 4-2" stroke="#c0bfa8" fill="none"/></g>
+    <g id="b"><path d="M-12-1c0-7 6-11 13-11 7 0 12 5 12 11v3c-1 8-9 12-15 11-6-1-10-5-10-11Z" fill="#364439" stroke="#364439"/><ellipse cy="-2" rx="12" ry="11" fill="#4b5949" stroke="#374437"/><path d="M-9-6q3-4 8-4m4 16q4-1 6-4M-9-2l2-2m-1 4 2-2m9 7 3-3" stroke="#99a48a" fill="none" stroke-width=".9"/></g>
+    <g id="w"><ellipse cy="2" rx="12" ry="11.5" fill="#b4b69d" stroke="#5c6654"/><ellipse cy="-1" rx="12" ry="11.5" fill="#fbf5dc" stroke="#5c6654"/><path d="M-9-5q2-4 8-5m4 16 4-2m-16-2 2-2m-1 4 3-2" stroke="#c0bfa8" fill="none"/></g>
   </defs>
-  <rect width="640" height="390" fill="#ece7d6"/><rect width="640" height="390" fill="url(#ruling)"/>
+  <rect width="640" height="390" fill="#f0ebdc"/><rect width="640" height="390" fill="url(#ruling)"/>
   <path d="M27 0v390m4-390v390" stroke="#bd9684" opacity=".42"/>
   <g transform="translate(80 61) rotate(-6.5 128 128)">
     <rect x="-16" y="-16" width="294" height="293" rx="3" fill="#a9ad95" opacity=".48"/>
@@ -49,5 +49,6 @@
     <path d="m568 310 9 .3v14l-9-.2z" fill="#d8d3b7"/><path d="m577 310 9 .2q8 5 1 14l-10-.2z" fill="#ba9d87"/>
   </g>
   <g fill="none" stroke="#79826a" stroke-width="2" stroke-linecap="round"><path d="m546 69 12-9m-9 18 15-2m-23-17 5-10m-166 241 9-4m-6 10 12-6m-7 9 7-4"/></g>
+  <path d="M543 279q14-6 29-6m-21 11 19-4m-138 51 24-2m42 3 26-2" fill="none" stroke="#b4a884" stroke-width="1.1" stroke-linecap="round" opacity=".6"/>
   <rect width="640" height="390" filter="url(#grain)" opacity=".07" pointer-events="none"/>
 </svg>

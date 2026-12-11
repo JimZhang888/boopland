@@ -4,7 +4,7 @@
   "description": "翻开草鞋、茶壶和渡船的速写，用尽量少的翻牌次数集齐一本水乡相册。",
   "category": "益智",
   "path": "./games/memory-album/index.html",
-  "cover": "./games/memory-album/cover.svg",
+  "cover": "./games/memory-album/cover-boop.webp",
   "color": "#dfdfcd",
   "locales": {
     "zh-CN": {

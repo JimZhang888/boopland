@@ -4,7 +4,7 @@
   "path": "./games/room-drafts/index.html",
   "category": "解谜",
   "color": "#dce5d8",
-  "cover": "./games/room-drafts/cover.svg",
+  "cover": "./games/room-drafts/cover-boop.webp",
   "locales": {
     "en": { "title": "Moving-door Manor", "description": "Build a manor one room at a time from three rotating plans. Manage keys and steps, and restore three wings with clues found across rooms." },
     "ja": { "title": "移ろう扉の屋敷", "description": "回転できる3枚の設計図から部屋を選び、屋敷を建てよう。鍵と歩数を管理し、部屋をまたぐ手掛かりで3つの棟を修復。" },

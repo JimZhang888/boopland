@@ -4,7 +4,7 @@
   "description": "翻开三天的预订，为六间山中客房安排日出、清静与结伴而来的旅人。",
   "category": "策略",
   "path": "./games/hillside-inn/index.html",
-  "cover": "./games/hillside-inn/cover.svg",
+  "cover": "./games/hillside-inn/cover-boop.webp",
   "color": "#c7d0ba",
   "locales": {
     "zh-CN": {

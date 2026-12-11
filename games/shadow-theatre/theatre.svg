@@ -11,6 +11,7 @@
     <path d="M8 21h184q-13 13-29 21-10 14-26 17-12 16-28 18-20 25-62 56 8 44 2 67-9 8-18-4-10 11-20 1Z" fill="url(#brocade)"/>
     <path d="M22 23q4 59 11 104M51 22q-3 49-14 103M91 22q-12 45-50 104M134 23q-23 41-78 83M166 25q-17 19-40 32M38 140q-4 35-7 52m11-51q4 27 1 46" fill="none" stroke="#714f48" opacity=".82" stroke-width="2"/>
     <path d="M26 28q2 42 6 61M59 24q-1 22-10 49m49-48q-11 33-34 56m81-56-24 20M13 189q9 10 17 2 7 10 17 4" fill="none" stroke="#c79b80" stroke-width="2.2"/>
+    <path d="M19 112q12 11 25 12m-22-8q8 7 17 9m-4 16q-5 18-5 35m9-36q5 12 5 25m61-95 10-9m-5 11 13-12" fill="none" stroke="#d9ae8a" stroke-width="1" opacity=".7"/>
     <path d="M193 24q-14 12-30 21-11 12-26 17-15 15-27 17-30 34-63 57" fill="none" stroke="#d5b480" stroke-width="3"/>
     <path d="m13 122 36 8-2 8-35-9Z" fill="#c3a36a" stroke="#6f5b40"/><path d="M42 132q23 17 14 32m0-3-5 15 8 1-3-16" fill="#c4a269" stroke="#887046"/>
     <use xlink:href="#lantern" transform="translate(76 97) scale(.72)"/>

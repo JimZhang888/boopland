@@ -115,3 +115,13 @@ h2 { font: 25px/1.3 var(--hand); font-weight: normal; margin: 12px 25px; }
 @media (max-height: 500px) and (max-width: 700px) { .notebook { grid-template-columns: minmax(0, 1fr) 142px; } .scorebar { gap: 9px; } .stat { flex-direction: column; gap: 0; } .stat strong { font-size: 15px; } .difficulty-button { max-width: 42%; font-size: 10px; padding: 3px 5px; } .column-heading { font-size: 10px; } }
 @media (max-width: 440px) and (max-height: 499px) { .notebook { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(170px, 1fr) auto auto auto; } .scorebar, .tableau, .status-line, .collection-row, .tools { grid-column: 1; grid-row: auto; } .tableau { overflow-x: auto; grid-template-columns: repeat(10, 44px); } .collection-row, .collection { flex-direction: row; } .collection-row { border: 0; } .foundations { display: flex; } .tools { justify-content: center; } .game-shell { height: auto; min-height: 100dvh; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+.card:not(.back) {
+  background-image: repeating-linear-gradient(128deg, transparent 0 5px, #9e8a7018 5px 5.7px), url('./paper.svg');
+}
+.card.back {
+  background-image: repeating-linear-gradient(91deg, transparent 0 4px, #58714a19 4px 4.7px), url('./paper.svg');
+}
+.card:not(.back) .pip {
+  text-shadow: 1px 1px 0 #fffff3, 2px 2px 0 #9a896c54;
+}

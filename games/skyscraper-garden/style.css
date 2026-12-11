@@ -128,3 +128,12 @@ h2 { font:500 26px KaiTi,STKaiti,Georgia,serif; margin:0; }
 }
 @media (max-width:480px) and (max-height:500px) { .game-shell { min-height:510px; } .workspace { grid-template-columns:1fr; grid-template-rows:minmax(180px,1fr) auto; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important; } }
+
+.board-paper::before {
+  background: repeating-linear-gradient(155deg, transparent 0 7px, #8c795a14 7px 8px), #fcf7e8;
+  box-shadow: 2px 3px 0 #e3d9bc, 4px 5px 0 #746e5532;
+}
+.cell:not(.related):not(.same):not(.selected):not(.conflict) {
+  background-image: repeating-linear-gradient(119deg, transparent 0 8px, #a48a6312 8px 9px);
+}
+.cell.fixed { background-color: #e6ecdb; }

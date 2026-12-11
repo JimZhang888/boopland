@@ -62,6 +62,7 @@ function createFoldCatMap(onFold) {
       for (const x of [6, 14, 22, 30]) {
         g.append(line('M' + x + ' -8l-2 7m2 3 2 7', '#586f68', .85, { opacity: .62 }));
       }
+      g.append(line('M1 -9q14 .8 34 .2m-33 18q14 -.8 32 -.2', '#dbe1cf', .65, { opacity: .7 }));
       tile.append(g);
     }
     for (const dir of arms) {
@@ -79,6 +80,7 @@ function createFoldCatMap(onFold) {
     group.append(rect(0, 0, 74.15, 74.15, water ? '#c7dcd6' : '#f4ecd6'));
     if (water) {
       group.append(stamp('water', 37, 25 + seed, .85), stamp('water', 14, 63, .45));
+      group.append(line('M7 11q9-4 19-2m17 47q12-5 23-4m-17 9q4-2 9-2', '#8faeaa', .8, { opacity: .56 }));
       if ((number === 0 && x === 2 && y === 0) || (number > 0 && seed === 7)) {
         group.append(stamp('paperboat', 38, 29, .78));
       }

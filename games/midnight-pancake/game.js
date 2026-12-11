@@ -13,7 +13,6 @@
   const write = (node, value) => { const next = String(value); if (node.textContent !== next) node.textContent = next; };
   try { best = E.cleanBest(JSON.parse(localStorage.getItem(storageKey))); } catch { storageOK = false; }
 
-  $('intro-art').innerHTML = art.pan();
   const pans = Array.from({ length: 2 }, (_, index) => {
     const button = document.createElement('button');
     button.className = 'pan'; button.dataset.stage = 'empty';

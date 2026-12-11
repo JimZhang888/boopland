@@ -235,6 +235,11 @@
     ctx.strokeStyle = '#64715b'; ctx.lineWidth = 1.6; ctx.stroke();
     ctx.save(); ctx.clip(); ctx.strokeStyle = '#99a28b'; ctx.lineWidth = 0.75;
     for (let i = -3; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-a.radius, i * 7); ctx.lineTo(a.radius * 0.2, i * 7 - a.radius * 0.6); ctx.stroke(); }
+    const r = a.radius;
+    pencilPath([[-r*.28,-r*.57],[r*.1,-r*.23],[r*.3,-r*.29],[r*.52,-r*.03]]);
+    ctx.strokeStyle = '#68705a82'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(r*.19, r*.28, r*.2, r*.11, -.4, 0, Math.PI * 2);
+    ctx.fillStyle = '#78826c45'; ctx.fill(); ctx.stroke();
     ctx.restore(); ctx.scale(0.92, 0.95); ctx.translate(0.7, -0.6);
     pencilPath(points, true); ctx.lineWidth = 0.65; ctx.strokeStyle = '#7d88726b'; ctx.stroke(); ctx.restore();
   }
@@ -258,8 +263,12 @@
       const extra = reducedMotion.matches ? 8 : 6 + Math.sin(s.elapsed * 35) * 4;
       pencilPath([[-5, 10], [0, 18 + extra], [5, 10]]); ctx.strokeStyle = '#9a8450'; ctx.lineWidth = 2; ctx.stroke();
     }
-    pencilPath([[0,-17],[12,14],[0,8],[-12,14]],true); ctx.fillStyle = '#cadac1'; ctx.fill(); ctx.strokeStyle = '#475f43'; ctx.lineWidth = 2; ctx.stroke();
-    pencilPath([[0,-11],[0,8],[8,11]]); ctx.lineWidth = 0.8; ctx.stroke(); ctx.restore();
+    pencilPath([[0,-17],[12,14],[0,8],[-12,14]],true); ctx.fillStyle = '#e6dfba'; ctx.fill(); ctx.strokeStyle = '#475f43'; ctx.lineWidth = 2; ctx.stroke();
+    pencilPath([[0,-15],[10,12],[0,8]],true); ctx.fillStyle = '#a7bc9d'; ctx.fill();
+    pencilPath([[0,-11],[0,8],[8,11]]); ctx.lineWidth = 0.8; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0,-.8,2.6,3.8,0,0,Math.PI*2); ctx.fillStyle='#809fa4'; ctx.fill(); ctx.stroke();
+    pencilPath([[-7,9],[-5,6],[-3,7]]); ctx.strokeStyle='#a99662'; ctx.stroke();
+    ctx.restore();
   }
   function wrapped(a, s, paint) {
     const margin = a.radius + 18;

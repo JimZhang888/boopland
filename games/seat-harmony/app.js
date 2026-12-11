@@ -32,9 +32,11 @@
     return t('seatFeatures',{seat:t('seat',{n:at+1}),features:features.join(' · ')});
   }
   function renderBoard(result){
-    const l=level();
-    $('board').dataset.scene=String(l.scene);
-    $('scenery').innerHTML=art.scenery(l.scene);
+    const l=level(), board=$('board'), scene=String(l.scene);
+    if(board.dataset.scene!==scene){
+      board.dataset.scene=scene;
+      $('scenery').innerHTML=art.scenery(l.scene);
+    }
     $('seats').replaceChildren();
     l.seats.forEach((s,at)=>{
       const b=node('button',undefined,'seat'+(l.scene===2?' ferry':'')+(s.window?' window':'')+(s.aisle?' aisle':''));

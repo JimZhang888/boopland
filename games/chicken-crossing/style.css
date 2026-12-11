@@ -46,6 +46,7 @@ canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .field-notes h2 { font: 27px/1.5 var(--hand); margin: 0; }
 .terrain-note { display: flex; gap: 11px; align-items: flex-start; margin-bottom: 22px; }
 .terrain-symbol { width: 34px; height: 34px; flex-shrink: 0; border: 1px solid #bdc6b6; border-radius: 6px 3px 7px 4px; display: grid; place-items: center; font-size: 22px; transform: rotate(-3deg); }
+.terrain-symbol svg { width: 24px; height: 24px; fill: none; stroke: #686e5d; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round; }
 .road-symbol { background: #e1e2d9; }.rail-symbol { background: #e9dfcf; }.water-symbol { background: #d3e4df; }
 .terrain-note h3 { font: 16px/1.4 var(--hand); margin: 0 0 5px; }
 .terrain-note p { font-size: 11px; line-height: 1.7; color: var(--muted); margin: 0; }

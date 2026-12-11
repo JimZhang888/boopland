@@ -10,18 +10,32 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({version:1,...progre
 function opponent(){return t(names[E.config(state.level,state.mode).style]);}
 function who(actor){return actor===0?t('you'):opponent();}
 function eventText(e){const v=e.values;return t(e.key,{...v,who:who(v.actor),target:who(v.target),kind:t(v.round?'confetti':'blank')});}
-const wrapSvg=content=>'<svg viewBox="0 0 140 155" aria-hidden="true"><g stroke="#65725f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+content+'</g></svg>';
+const wrapSvg=(content,creases)=>'<svg viewBox="0 0 140 155" aria-hidden="true"><ellipse cx="69" cy="142" rx="46" ry="6" fill="#86795927"/><g stroke="#65725f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+content+'<path d="'+creases+'" fill="none" stroke="#88755c" stroke-width=".85" opacity=".64"/></g></svg>';
 const art={
-  bunny:wrapSvg('<path fill="#e3e8dd" d="M40 74Q21 23 35 17Q48 9 58 63L73 62Q78 13 92 17Q111 19 94 74L104 115 88 138 44 137 28 111Z"/><path fill="#fffaf0" d="M37 77L68 93 98 76 89 120 49 120Z"/><path fill="none" d="M35 30l17 38m34-36-8 34M31 110l22-17 15 27 18-29 18 23M45 138l21-17 21 17"/><circle fill="#65725f" cx="52" cy="85" r="2"/><circle fill="#65725f" cx="83" cy="85" r="2"/><path fill="#d7a9a0" d="M63 94h10l-5 5Z"/><path fill="none" d="M57 103q11 7 22 0"/><path stroke="#9ca78e" d="M22 144q46 5 88-1"/>'),
-  robin:wrapSvg('<path fill="#dce4e4" d="M36 71L44 34 71 20 101 46 108 103 82 135 38 120 22 98Z"/><path fill="#deb7a7" d="M41 71L79 59 99 90 82 125 45 114Z"/><path fill="#e2cf9f" d="M96 52l23 14-22 8Z"/><path fill="none" d="M43 36l27 30 30-20M26 97l34-9-13 29m18 13-3 14m18-11 4 11m-32 0h18m6 0h17"/><circle fill="#65725f" cx="85" cy="49" r="2.5"/><path stroke="#9ca78e" d="M23 147q45 3 85-2"/>'),
-  turtle:wrapSvg('<path fill="#cbd9c2" d="M28 110Q20 58 70 47Q117 46 112 113L86 129 41 125Z"/><path fill="#e4e8d6" d="M96 82l10-24 21 4 7 22-11 22-19-4Z"/><path fill="#dce5d8" d="M40 117l-7 25 20 1 10-21m22-2 2 21 18-1-9-22"/><path fill="none" d="M29 100l31-37 28 2 22 42M59 64l6 37-26 23m25-24 22-35m-21 36 35 19"/><circle fill="#65725f" cx="122" cy="76" r="2"/><path fill="none" d="M120 90l8-1M24 146q48 3 88-1"/>'),
-  fox:wrapSvg('<path fill="#e3c7a8" d="M28 24L61 44 78 42 112 22 105 83 88 102 96 135 45 137 37 105 29 81Z"/><path fill="#fff8e9" d="M30 69l38 15 37-16-17 33-19 10-28-17Z"/><path fill="#dce5d8" d="M49 110l20 11 20-13 6 27-49 1Z"/><path fill="none" d="M34 33l10 26m57-27-7 26M48 72l10 4m21 0 11-5m-36 52 13 9 16-10M27 144q42 3 80-1"/><path fill="#65725f" d="M62 88h12l-6 7Z"/>')
+  bunny:wrapSvg('<path fill="#e3e8dd" d="M40 74Q21 23 35 17Q48 9 58 63L73 62Q78 13 92 17Q111 19 94 74L104 115 88 138 44 137 28 111Z"/><path fill="#fffaf0" d="M37 77L68 93 98 76 89 120 49 120Z"/><path fill="none" d="M35 30l17 38m34-36-8 34M31 110l22-17 15 27 18-29 18 23M45 138l21-17 21 17"/><circle fill="#65725f" cx="52" cy="85" r="2"/><circle fill="#65725f" cx="83" cy="85" r="2"/><path fill="#d7a9a0" d="M63 94h10l-5 5Z"/><path fill="none" d="M57 103q11 7 22 0"/><path stroke="#9ca78e" d="M22 144q46 5 88-1"/>','M37 46l10 15m-8-8 5 10m8 40 5 5m30-9-5 6m-31 25 7-2m18 3 8 1'),
+  robin:wrapSvg('<path fill="#dce4e4" d="M36 71L44 34 71 20 101 46 108 103 82 135 38 120 22 98Z"/><path fill="#deb7a7" d="M41 71L79 59 99 90 82 125 45 114Z"/><path fill="#e2cf9f" d="M96 52l23 14-22 8Z"/><path fill="none" d="M43 36l27 30 30-20M26 97l34-9-13 29m18 13-3 14m18-11 4 11m-32 0h18m6 0h17"/><circle fill="#65725f" cx="85" cy="49" r="2.5"/><path stroke="#9ca78e" d="M23 147q45 3 85-2"/>','M47 42l9 8m-7-2 7 7m-12 22 11-3m-8 8 14-3m11 40 15-9'),
+  turtle:wrapSvg('<path fill="#cbd9c2" d="M28 110Q20 58 70 47Q117 46 112 113L86 129 41 125Z"/><path fill="#e4e8d6" d="M96 82l10-24 21 4 7 22-11 22-19-4Z"/><path fill="#dce5d8" d="M40 117l-7 25 20 1 10-21m22-2 2 21 18-1-9-22"/><path fill="none" d="M29 100l31-37 28 2 22 42M59 64l6 37-26 23m25-24 22-35m-21 36 35 19"/><circle fill="#65725f" cx="122" cy="76" r="2"/><path fill="none" d="M120 90l8-1M24 146q48 3 88-1"/>','M49 80l5-7m-7 11 5-7m18 13 11-17m-8 23 9-8m16 17 6-3'),
+  fox:wrapSvg('<path fill="#e3c7a8" d="M28 24L61 44 78 42 112 22 105 83 88 102 96 135 45 137 37 105 29 81Z"/><path fill="#fff8e9" d="M30 69l38 15 37-16-17 33-19 10-28-17Z"/><path fill="#dce5d8" d="M49 110l20 11 20-13 6 27-49 1Z"/><path fill="none" d="M34 33l10 26m57-27-7 26M48 72l10 4m21 0 11-5m-36 52 13 9 16-10M27 144q42 3 80-1"/><path fill="#65725f" d="M62 88h12l-6 7Z"/>','M38 48l4 10m-1-13 5 10m48-5 5-8m-52 54 9 6m30-4 9-10m-18 36 8 3')
 };
-$('player-art').innerHTML=art.bunny;
+const puppetImages={bunny:'rabbit-fold',turtle:'turtle-fold',fox:'fox-fold'};
+function renderPuppet(host,kind){
+  if(host.dataset.puppet===kind)return;
+  host.dataset.puppet=kind;
+  const file=puppetImages[kind];
+  if(!file){host.innerHTML=art[kind];return;}
+  const img=document.createElement('img');
+  img.alt='';
+  img.addEventListener('error',()=>{
+    if(host.dataset.puppet===kind)host.innerHTML=art[kind];
+  },{once:true});
+  img.src='art/'+file+'.webp';
+  host.replaceChildren(img);
+}
+renderPuppet($('player-art'),'bunny');
 function render(){
   document.title=t('title');const v=E.view(state,0),c=E.config(state.level,state.mode),active=!paused&&state.status==='playing',enabled=active&&state.actor===0;
   $('mode-label').textContent=t(state.mode);$('level-label').textContent=t('level',{n:state.level});$('turn-label').textContent=state.status==='playing'?(paused?t('paused'):state.actor===0?t('yourTurn'):t('theirTurn',{name:opponent()})):t(state.status==='won'?'win':'loss');
-  $('opponent-name').textContent=opponent();$('opponent-art').innerHTML=art[names[c.style]];
+  $('opponent-name').textContent=opponent();renderPuppet($('opponent-art'),names[c.style]);
   for(const [idx,id] of [[0,'player'],[1,'opponent']]){const el=$(id+'-hp');el.textContent='✿'.repeat(state.hp[idx])+'○'.repeat(c.hp-state.hp[idx]);el.setAttribute('aria-label',t('status',{n:state.hp[idx],max:c.hp}));$(id+'-card').classList.toggle('active',active&&state.actor===idx);}
   $('batch-label').textContent=t('batch',{n:state.batch});$('initial-label').textContent=t('initial',{live:state.initial[0],blank:state.initial[1]});$('live-count').textContent=v.live;$('blank-count').textContent=v.blank;
   $('probability').textContent=Number.isFinite(v.probability)?Math.round(v.probability*100)+'%':'—';

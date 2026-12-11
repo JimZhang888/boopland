@@ -3,7 +3,7 @@
   "description": "在六张手绘田图上按数字落笔，把田埂连成一圈围栏。",
   "category": "益智",
   "path": "./games/pencil-fences/index.html",
-  "cover": "./games/pencil-fences/cover.svg",
+  "cover": "./games/pencil-fences/cover-boop.webp",
   "color": "#e3e6cf",
   "order": 75,
   "locales": {

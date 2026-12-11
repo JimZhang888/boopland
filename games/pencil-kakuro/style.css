@@ -12,3 +12,13 @@ dialog{width:min(500px,calc(100% - 28px));max-height:calc(100vh - 30px);max-heig
 @media(min-width:501px) and (max-height:500px){.game-shell{grid-template-columns:minmax(0,1fr) 245px;grid-template-rows:36px minmax(0,1fr) 32px;column-gap:12px;row-gap:3px}.topbar{grid-column:1/-1;grid-row:1}.workspace{display:contents}.board-stage{grid-column:1;grid-row:2/4}.meta{grid-column:2;grid-row:2;align-self:start;height:30px;gap:4px;font-size:11px}.meta .puzzle-button{font-size:11px;padding:0;gap:3px}.meta .route-label{font-size:9px}.meta .pause-button{width:26px;flex-shrink:0}.tools{grid-column:2;grid-row:2;align-self:end}.status{grid-column:2;grid-row:3;align-self:center;line-height:1.35}}
 @media(max-width:380px) and (max-height:500px){.game-shell{height:auto;min-height:100dvh;grid-template-rows:40px 34px auto 36px}.workspace{grid-template-columns:1fr;grid-template-rows:270px auto}.tools{max-width:330px;margin:auto;width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}dialog::backdrop{backdrop-filter:none}}
+
+.board-paper {
+  background-color: #fff9e8;
+  background-image: repeating-linear-gradient(138deg, transparent 0 9px, #a2895e15 9px 10px);
+  box-shadow: 2px 3px 0 #e5d9ba, 4px 5px 0 #93886a39;
+}
+.cell.block {
+  background-image: repeating-linear-gradient(126deg, transparent 0 5px, #6f745522 5px 6px);
+}
+.clue { text-shadow: .5px .5px #8a7b5759; }

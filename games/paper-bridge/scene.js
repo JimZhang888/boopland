@@ -117,6 +117,12 @@
         line([[a.x,a.y],[b.x,b.y]],'#655642',w+2);
         line([[a.x,a.y],[b.x,b.y]],color,w);
         line([[a.x+normal.x*1.5,a.y+normal.y*1.5],[b.x+normal.x*1.5,b.y+normal.y*1.5]],'#fff9e68c',.8);
+        if (length > 26) {
+          const centerX = a.x + dx * .59 + normal.x * .55;
+          const centerY = a.y + dy * .59 + normal.y * .55;
+          ctx.beginPath(); ctx.ellipse(centerX, centerY, type === 'road' ? 3.7 : 2.7, 1.05, Math.atan2(dy, dx), 0, Math.PI * 1.7);
+          ctx.strokeStyle = '#78644573'; ctx.lineWidth = .6; ctx.stroke();
+        }
         if(type==='road') for(let t=.2;t<.95;t+=.2) {
           const x=a.x+dx*t,y=a.y+dy*t;
           line([[x-normal.x*2.7,y-normal.y*2.7],[x+normal.x*3,y+normal.y*3]],'#7d715c',.7);

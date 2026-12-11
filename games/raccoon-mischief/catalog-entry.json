@@ -4,7 +4,7 @@
   "path": "./games/raccoon-mischief/index.html",
   "category": "解谜",
   "color": "#dce5d8",
-  "cover": "./games/raccoon-mischief/cover.svg",
+  "cover": "./games/raccoon-mischief/cover-boop.webp",
   "locales": {
     "en": { "title": "Raccoon Mischief", "description": "Move little objects around a market, garden and laundry lane. Tease neighbours who search, chase and tidy up, and fill a notebook with 18 pranks." },
     "ja": { "title": "いたずらアライグマ", "description": "朝市、庭、洗濯小路で物を動かそう。探したり追いかけたり片づけたりする住民と、18のいたずらを楽しもう。" },

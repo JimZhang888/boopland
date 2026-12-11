@@ -13,3 +13,13 @@
 @media(max-width:370px) and (min-height:501px){.topbar{height:52px}.stat>div{flex-direction:row;align-items:baseline;gap:5px}.scorebar{padding-block:5px}.stat strong{font-size:20px}.stat span:not(.best-star){font-size:8px}.board-space{padding-block:8px}.status-line{min-height:18px}}
 @media(max-height:350px){.difficulty .level-number,.difficulty .level-check{display:none}.difficulty{gap:0}.difficulty b{font-size:13px;line-height:1.2}.difficulty small{line-height:1.3}}
 @media(max-width:370px) and (min-height:501px){html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .notebook h1{font-size:22px;letter-spacing:0}.notebook-heading>div{min-width:0}}@media(max-height:500px){html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .notebook h1{font-family:Georgia,serif;font-size:18px;letter-spacing:0;overflow-wrap:normal}}
+.cell:not(.is-open) {
+  background-image: repeating-linear-gradient(128deg, transparent 0 4px, #74846019 4px 4.7px, transparent 5px 8px);
+  box-shadow: inset 0 1px #fff7dfbd, inset 0 -1px #87967638;
+}
+.cell.is-open:not(.is-mine) {
+  background-image: repeating-linear-gradient(101deg, transparent 0 6px, #aa957b12 6px 6.6px);
+}
+.cell.is-flagged .icon {
+  filter: drop-shadow(1px 1px 0 #927c5e33);
+}

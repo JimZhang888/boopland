@@ -34,12 +34,12 @@
   };
   function house(index, linked) {
     const roof = ['#c7a18e','#bdc7a5','#cfbb8d','#aebfc0'][index % 4];
-    return `<ellipse cy="25" rx="29" ry="6" fill="#e4e4d0" opacity=".7"/><path d="m-22-6 1 30 43-1V-7" fill="#f3ead6" stroke="#858571" stroke-width="1.5"/><path d="M10-24v-11h7v16" fill="#d6c6ac" stroke="#8a8873" stroke-width="1.4"/><path d="m-29-5 28-25 30 25-6 5L-1-20-24 0Z" fill="${roof}" stroke="#858571" stroke-width="1.6" stroke-linejoin="round"/><path d="m-25-8 24-20 25 21" fill="none" stroke="#fff8e8" stroke-opacity=".6"/><path d="M-5 24V5H6v19" fill="${linked ? '#98ac7f' : '#c5c6ad'}" stroke="#8c927a" stroke-width="1.1"/><path d="M-17 3h8v9h-8Zm29 0h7v9h-7Z" fill="${linked ? '#e2ca83' : '#e8e9dd'}" stroke="#959984" stroke-width="1.1"/><path d="M-19 20h10m6 7h12" stroke="#b7b59c" fill="none"/>${linked ? '<circle cx="24" cy="-23" r="9" fill="#6f885b" stroke="#fffef7" stroke-width="2"/><path d="m20-23 3 3 5-6" fill="none" stroke="#fffef7" stroke-width="1.5" stroke-linecap="round"/>' : ''}`;
+    return `<ellipse cy="25" rx="29" ry="6" fill="#e4e4d0" opacity=".7"/><path d="m-22-6 1 30 43-1V-7" fill="#f5ebd5" stroke="#858571" stroke-width="1.5"/><path d="M10-24v-11h7v16" fill="#d6c6ac" stroke="#8a8873" stroke-width="1.4"/><path d="m-29-5 28-25 30 25-6 5L-1-20-24 0Z" fill="${roof}" stroke="#858571" stroke-width="1.6" stroke-linejoin="round"/><path d="m-25-8 24-20 25 21" fill="none" stroke="#fff8e8" stroke-opacity=".6"/><path d="M-5 24V5H6v19" fill="${linked ? '#98ac7f' : '#c5c6ad'}" stroke="#8c927a" stroke-width="1.1"/><path d="M-17 3h8v9h-8Zm29 0h7v9h-7Z" fill="${linked ? '#e2ca83' : '#e8e9dd'}" stroke="#959984" stroke-width="1.1"/><path d="M-19 20h10m6 7h12m-13-8 8-2m11 1 9-2m-6 7 5-1M-13-11l-4 5m9-8-4 6m13-9 6 5m0-2 5 5" stroke="#a99b7c" stroke-width=".8" fill="none"/>${linked ? '<circle cx="24" cy="-23" r="9" fill="#6f885b" stroke="#fffef7" stroke-width="2"/><path d="m20-23 3 3 5-6" fill="none" stroke="#fffef7" stroke-width="1.5" stroke-linecap="round"/>' : ''}`;
   }
   function renderBoard() {
     const level = state.level;
     const fragment = document.createDocumentFragment();
-    const lattice = svg('g', { fill: 'none', stroke: '#d7ddc9', 'stroke-width': 1, 'stroke-dasharray': '2 7', opacity: .65 });
+    const lattice = svg('g', { fill: 'none', stroke: '#c9c8b1', 'stroke-width': 1, 'stroke-dasharray': '2 7', opacity: .65 });
     for (let i = 0; i < level.size; i++) {
       const v = pos([i, i])[0];
       lattice.append(svg('path', { d: `M72 ${v}H528M${v} 72V528` }));
@@ -65,7 +65,7 @@
         const artwork = svg('g', { transform:`scale(${iconScale})`, 'aria-hidden':true });
         artwork.innerHTML = houseIndex >= 0 ? house(houseIndex, visited) : art[type];
         cell.append(artwork);
-      } else cell.append(svg('circle', { r:visited ? 2.5 : 3.2, fill:visited ? '#eef0d9' : '#bdc8ab' }));
+      } else cell.append(svg('circle', { r:visited ? 2.5 : 3.2, fill:visited ? '#f3ecda' : '#aeb99a' }));
       if (E.same(state.path.at(-1), p) && !state.won) cell.append(svg('circle', { r:level.size < 6 ? 35 : 30, class:'current-ring', 'aria-hidden':true }));
       cell.append(svg('rect', { x:-spacing()/2, y:-spacing()/2, width:spacing(), height:spacing(), class:'node-target', 'aria-hidden':true }));
       fragment.append(cell);

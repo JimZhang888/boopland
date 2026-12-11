@@ -1,14 +1,25 @@
-/* All artwork is drawn locally: soft paper shapes and steady pencil lines. */
+/* Local hand-drawn paper scenery and illustrated collectible sprites. */
 (() => {
   'use strict';
   const { WIDTH, HEIGHT, PIVOT } = GoldMiner;
   const ink = '#7e7d65';
+  const oreSprites = new Map();
+  for (const kind of ['gold', 'rock', 'diamond', 'bag']) {
+    const sprite = new Image();
+    sprite.src = './assets/' + kind + '.webp';
+    oreSprites.set(kind, sprite);
+  }
   class Scene {
     constructor(canvas) {
       this.canvas = canvas; this.ctx = canvas.getContext('2d');
       this.background = document.createElement('canvas'); this.effects = [];
       this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
       this.width = 0; this.height = 0; this.scale = 1; this.dpr = 1;
+      for (const sprite of oreSprites.values()) {
+        if (!sprite.complete) sprite.addEventListener('load', () => {
+          if (this.game) this.draw(this.game);
+        }, { once: true });
+      }
     }
     resize() {
       const box = this.canvas.getBoundingClientRect();
@@ -78,6 +89,8 @@
       this.path(c, [[380, 181], [405, 113], [488, 111], [516, 181]], null, '#8b805f', 5);
       this.line(c, 'M397 179l93-2M408 117l73 57M485 116l-74 62', '#a99b75', 2.4);
       this.path(c, [[400, 104], [491, 104], [493, 117], [398, 118]], '#c5b38b', '#8b805f', 1.5);
+      this.line(c, 'M406 111q20-2 42 0m13 0 18-2m-68 13q20 2 39 30m-55 6 7-13m89-10 16 38', '#e3cea0', 1.4);
+      this.line(c, 'M413 112q9 2 15-1m36 2q8-3 16-1m-31 5q7-2 14-1M415 128l30 29m52-11 9 23', '#99845f', .85);
       // The miner, with a soft hat, pencil beard, and tiny boots.
       this.ellipse(c, 340, 177, 42, 5, '#b6b79c44');
       this.path(c, [[326, 133], [346, 132], [351, 167], [341, 169], [334, 145], [329, 169], [317, 168]], '#899f94', '#6f837b', 1.5);
@@ -92,12 +105,26 @@
       this.line(c, 'M314 76Q312 53 335 52Q356 54 355 77', '#978357', 1.5);
       this.path(c, [[308, 76], [362, 74], [365, 81], [310, 83]], '#d6bf86', '#978357');
       this.ellipse(c, 350, 67, 7, 7, '#f7edc8', '#a99567');
-      this.line(c, 'M324 58l-2 14', '#e4cf9d', 2);
+      this.line(c, 'M324 58l-2 14m4-11-1 7m2-7 5-5m-13 52 4 5m18 2 6-5', '#e4cf9d', 1.4);
+      this.line(c, 'M324 97l5 5m-3-7 9 9m7-6 5-3M329 125l1 7m3-8 1 8', '#998568', .8);
     }
     ore(c, item, x = item.x, y = item.y) {
       c.save(); c.translate(x, y); c.rotate(item.rotation); const r = item.radius;
-      const shape = [[-.92, -.23], [-.56, -.8], [.05, -.94], [.72, -.64], [1, .15], [.48, .84], [-.48, .85], [-1, .3]].map(([a, b]) => [a * r, b * r]);
+      const sprite = oreSprites.get(item.kind) || oreSprites.get('gold');
       this.ellipse(c, 2, r * .83, r * .88, r * .17, '#9d927122');
+      if (sprite?.naturalWidth) {
+        const scale = r * 2 / Math.max(sprite.naturalWidth, sprite.naturalHeight);
+        const width = sprite.naturalWidth * scale, height = sprite.naturalHeight * scale;
+        c.drawImage(sprite, -width / 2, -height / 2, width, height);
+      } else {
+        this.oreOutline(c, item, r);
+      }
+      c.restore();
+      c.fillStyle = item.kind === 'rock' ? '#89907d' : item.kind === 'diamond' ? '#648a80' : '#967c47';
+      c.textAlign = 'center'; c.font = '17px Georgia, serif';
+      c.fillText(item.kind === 'bag' ? '?' : item.value, x, y + r + 23);
+    }
+    oreOutline(c, item, r) {
       if (item.kind === 'diamond') {
         this.path(c, [[-r, -r * .25], [-r * .5, -r * .85], [r * .5, -r * .85], [r, -r * .25], [0, r]], '#bcd5cb', '#6b928b', 1.8);
         this.path(c, [[0, r], [r * .4, -r * .25], [r, -r * .25]], '#9bbfb4', null);
@@ -109,19 +136,18 @@
         c.fillStyle = '#967d56'; c.font = '24px Georgia'; c.textAlign = 'center'; c.fillText('?', 1, 14);
       } else {
         const rock = item.kind === 'rock';
+        const shape = [[-.92, -.23], [-.56, -.8], [.05, -.94], [.72, -.64], [1, .15], [.48, .84], [-.48, .85], [-1, .3]].map(([a, b]) => [a * r, b * r]);
         this.path(c, shape, rock ? '#bfc3b6' : '#e0c784', rock ? '#858b7b' : '#a0874f', 1.7);
         this.path(c, [[r * -.48, r * .85], [r * -.1, r * .25], [r, r * .15], [r * .48, r * .84]], rock ? '#a8b09e' : '#c9ad69', null);
         this.line(c, `M${r * -.72} ${r * -.18}L${r * -.4} ${r * -.58} ${r * .06} ${r * -.68}M${r * -.44} ${r * .14}L${r * -.17} ${r * .3} ${r * .3} ${r * -.08}`, rock ? '#d6d8cc' : '#f4e3b0', 2);
+        this.line(c, 'M'+(-r*.52)+' '+(r*.52)+'l'+(r*.22)+' '+(-r*.11)+'m'+(-r*.12)+' '+(r*.2)+'l'+(r*.22)+' '+(-r*.1)+'m'+(r*.38)+' '+(-r*.04)+'l'+(r*.15)+' '+(-r*.08), rock ? '#81908090' : '#a183508f', .9);
         if (rock) this.line(c, `M${r * -.1} ${r * -.7}l${r * .2} ${r * .5} ${r * .4} ${r * .2}`, '#8e9685', 1);
       }
-      c.restore();
-      c.fillStyle = item.kind === 'rock' ? '#89907d' : item.kind === 'diamond' ? '#648a80' : '#967c47';
-      c.textAlign = 'center'; c.font = '17px Georgia, serif';
-      c.fillText(item.kind === 'bag' ? '?' : item.value, x, y + r + 23);
     }
     effect(event) { if (['collect', 'blast'].includes(event.type)) this.effects.push({ ...event, age: 0 }); }
     clearEffects() { this.effects = []; }
     draw(game, dt = 0) {
+      this.game = game;
       const c = this.ctx; if (!c || !this.width || !this.height) return;
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.canvas.width, this.canvas.height); c.drawImage(this.background, 0, 0);
       this.world(c);

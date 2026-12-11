@@ -6,7 +6,12 @@
   const SAVE_KEY = 'boopland-peg-expedition-v1';
   const coverPath = './assets/marble-waystation.webp';
   const symbols = { stone: '●', needle: '✧', ward: '◇', bloom: '✿', comet: '★' };
-  const colors = { stone: '#c9d2c2', needle: '#d7c999', ward: '#aebea0', bloom: '#d9b6b2', comet: '#b1c5d1' };
+  const colors = { stone: '#cdd6c5', needle: '#e3cb95', ward: '#b3c39d', bloom: '#debcb5', comet: '#b8ced7' };
+  const pegColors = { normal: '#c4cfa9', crit: '#ecd298', refresh: '#bfd5d8' };
+  const mapArt = ['moss-post-valley', 'wind-letter-slope', 'star-box-summit'].map(loadArt);
+  const castArt = loadArt('expedition-cast');
+  const castCells = { traveler: 0, mossling: 1, inkwing: 2, bramble: 3, sentinel: 4, stag: 5, moth: 6, golem: 7 };
+  const routePositions = [[109, 443], [217, 391], [124, 340], [239, 287], [144, 233], [220, 182], [162, 128], [262, 76]];
   let raw = null, canSave = true;
   try { raw = localStorage.getItem(SAVE_KEY); } catch (_) { canSave = false; }
   const loaded = E.restore(raw), corrupt = !!raw && !loaded;
@@ -63,7 +68,12 @@
     dialog(t('inventory'), body => {
       body.append(node('h3', t('deck') + ' · ' + state.deck.length + '/8'));
       const list = node('div', null, 'inventory-list');
-      for (const o of state.deck) { const item = node('div', null, 'inventory-item'); item.append(node('b', symbols[o.type] + ' ' + t(o.type) + ' · ' + t('level', { n: o.level })), node('small', orbDescription(o))); list.append(item); } body.append(list);
+      for (const o of state.deck) {
+        const item = node('div', null, 'inventory-item'), detail = node('div');
+        detail.append(node('b', t(o.type) + ' · ' + t('level', { n: o.level })), node('small', orbDescription(o)));
+        item.append(marbleToken(o.type), detail); list.append(item);
+      }
+      body.append(list);
       body.append(node('h3', t('relics')));
       if (!state.relics.length) body.append(node('p', t('noRelics')));
       for (const r of state.relics) { const item = node('div', null, 'inventory-item'); item.append(node('b', '✧ ' + t(r)), node('small', t(r + 'Desc'))); body.append(item); }
@@ -74,14 +84,20 @@
       if (mode === 'remove') body.append(node('p', t('removeDesc')));
       const list = node('div', null, 'inventory-list');
       for (const orb of state.deck) {
-        const b = button(symbols[orb.type] + ' ' + t(orb.type) + ' · ' + t('level', { n: orb.level }), () => { if (callback(orb.id) !== false) { closeDialog(); save(); render(); } }, 'choice', mode === 'upgrade' && orb.level === 3 || mode === 'remove' && state.deck.length <= 2);
+        const b = button('', () => { if (callback(orb.id) !== false) { closeDialog(); save(); render(); } }, 'inventory-item', mode === 'upgrade' && orb.level === 3 || mode === 'remove' && state.deck.length <= 2);
+        b.append(marbleToken(orb.type), node('span', t(orb.type) + ' · ' + t('level', { n: orb.level })));
         b.dataset.orbId = orb.id; list.append(b);
       } body.append(list);
     }, [{ text: t('close'), fn: closeDialog }], 'orbAction', { mode, callback });
   }
   function offer(type, isRelic, callback, cost) {
     dialog(t(type), body => {
-      body.append(node('p', isRelic ? t(type + 'Desc') : orbDescription({ type, level: 1 })));
+      const description = node('p', isRelic ? t(type + 'Desc') : orbDescription({ type, level: 1 }));
+      if (isRelic) body.append(description);
+      else {
+        const item = node('div', null, 'inventory-item');
+        item.append(marbleToken(type), description); body.append(item);
+      }
       if (cost) body.append(node('p', t('price', { name: t(type), n: cost })));
     }, [{ text: t('claim'), fn: () => { if (callback() !== false) { closeDialog(); save(); render(); } }, primary: true }, { text: t('close'), fn: closeDialog }], 'offer', { type, isRelic, callback, cost });
   }
@@ -92,7 +108,8 @@
     ], 'end');
   }
   function choice(icon, name, desc, fn, disabled) {
-    const b = button('', fn, 'choice', disabled); b.append(node('span', icon, 'choice-icon'));
+    const b = button('', fn, 'choice', disabled), stamp = node('span', icon, 'choice-icon');
+    stamp.setAttribute('aria-hidden', 'true'); b.append(stamp);
     const detail = node('span'); detail.append(node('strong', name)); if (desc) detail.append(node('small', desc)); b.append(detail); return b;
   }
   function renderStatus() {
@@ -111,7 +128,7 @@
       hud.append(item);
     }
   }
-  function heading(title, hint) { panel.append(node('p', t('chapter' + state.act), 'eyebrow'), node('h2', title)); if (hint) panel.append(node('p', hint, 'map-tip')); }
+  function heading(title, hint) { panel.append(node('p', t('chapter' + state.act), 'chapter-label'), node('h2', title)); if (hint) panel.append(node('p', hint, 'map-tip')); }
   function renderPanel() {
     panel.replaceChildren(); panel.dataset.phase = state.phase;
     if (['combat', 'shot', 'enemy'].includes(state.phase)) {
@@ -119,15 +136,22 @@
       const live = node('p', state.shot ? t('live', { hits: state.shot.hits, damage: E.shotDamage(state) }) : state.last ? t('live', { hits: state.last.hits, damage: state.last.damage }) : t('aimNote')); live.id = 'shot-live'; panel.append(live);
       const row = node('div', null, 'orb-row');
       state.hand.forEach((id, index) => {
-        const orb = E.orbFor(state, id), b = button('', () => { selected = index; renderPanel(); }, 'orb' + (selected === index ? ' selected' : ''), state.phase !== 'combat');
+        const orb = E.orbFor(state, id), b = button('', () => { selected = index; renderPanel(); draw(); }, 'orb' + (selected === index ? ' selected' : ''), state.phase !== 'combat');
         b.dataset.handIndex = index; b.setAttribute('aria-pressed', String(selected === index)); b.setAttribute('aria-label', t(orb.type) + ', ' + t('level', { n: orb.level }) + ', ' + orbDescription(orb));
-        const marble = node('span', symbols[orb.type], 'marble'); marble.style.background = colors[orb.type]; b.append(marble, node('span', t(orb.type) + ' ' + t('level', { n: orb.level }))); row.append(b);
+        const marble = marbleToken(orb.type); b.append(marble, node('span', t(orb.type) + ' ' + t('level', { n: orb.level }))); row.append(b);
       }); panel.append(row);
       const selectedOrb = state.shot?.orb || E.orbFor(state, state.hand[selected]);
       panel.append(node('p', selectedOrb ? orbDescription(selectedOrb) : '', 'orb-desc'));
-      const controls = node('div', null, 'aim-controls'), slider = node('input'); slider.type = 'range'; slider.min = '-112'; slider.max = '112'; slider.step = '1'; slider.value = String(Math.round(angle * 100)); slider.id = 'aim'; slider.setAttribute('aria-label', t('aim')); slider.disabled = state.phase !== 'combat'; slider.addEventListener('input', () => angle = +slider.value / 100);
+      const controls = node('div', null, 'aim-controls'), slider = node('input'); slider.type = 'range'; slider.min = '-112'; slider.max = '112'; slider.step = '1'; slider.value = String(Math.round(angle * 100)); slider.id = 'aim'; slider.setAttribute('aria-label', t('aim')); slider.disabled = state.phase !== 'combat'; slider.addEventListener('input', () => setAim(+slider.value / 100));
       const fire = button(t(state.phase === 'combat' ? 'fire' : state.phase), fireShot, 'primary', state.phase !== 'combat'); fire.id = 'fire'; controls.append(slider, fire); panel.append(controls);
-      const legend = node('div', null, 'legend'); for (const [icon, key] of [['●', 'normal'], ['★', 'critical'], ['↻', 'refresh']]) legend.append(node('span', icon + ' ' + t(key))); panel.append(legend);
+      const legend = node('div', null, 'legend');
+      for (const [kind, icon, key] of [['normal', '·', 'normal'], ['crit', '★', 'critical'], ['refresh', '↻', 'refresh']]) {
+        const token = node('i', icon);
+        token.style.setProperty('--token-color', pegColors[kind]);
+        token.setAttribute('aria-hidden', 'true');
+        const label = node('span'); label.append(token, t(key)); legend.append(label);
+      }
+      panel.append(legend);
       if (state.last) panel.append(node('p', t('last', { damage: state.last.damage, hurt: state.last.enemyDamage, block: state.last.blocked }), 'turn-note'));
       panel.append(node('p', t('intro3'), 'wide-only turn-note'));
       return;
@@ -136,7 +160,7 @@
       heading(t('map'), t('routeNote')); const list = node('div', null, 'choices');
       E.routeOptions(state).forEach((r, i) => {
         const icon = { battle: '⚔', elite: '♜', rest: '⌂', shop: '✦', event: '✉', boss: '♜' }[r.kind];
-        const desc = r.kind === 'elite' ? 'eliteDesc' : r.path + 'Desc'; const b = choice(icon, t(r.path), t(desc), () => perform(() => E.chooseRoute(state, i))); b.dataset.route = i; list.append(b);
+        const desc = r.kind === 'elite' ? 'eliteDesc' : r.path + 'Desc'; const b = choice(icon, t(r.path), t(desc), () => perform(() => E.chooseRoute(state, i))); b.dataset.route = i; b.dataset.kind = r.kind; list.append(b);
       }); panel.append(list); panel.append(node('p', t('duration'), 'wide-only turn-note')); return;
     }
     if (state.phase === 'reward') {
@@ -145,7 +169,7 @@
         const icon = { upgrade: '↑', recruit: symbols[r.type], heal: '♡', relic: '✧', gold: '✦' }[r.kind];
         const name = r.kind === 'gold' ? t('gainGold', { n: 30 }) : t(r.kind);
         const desc = r.kind === 'upgrade' ? t('upgradeDesc') : r.kind === 'heal' ? t('healDesc', { n: 30 }) : r.kind === 'recruit' || r.kind === 'relic' ? t(r.type) : '';
-        const b = choice(icon, name, desc, () => r.kind === 'upgrade' ? chooseOrbAction('upgrade', id => E.takeReward(state, i, id)) : ['relic', 'recruit'].includes(r.kind) ? offer(r.type, r.kind === 'relic', () => E.takeReward(state, i)) : perform(() => E.takeReward(state, i))); b.dataset.reward = i; list.append(b);
+        const b = choice(icon, name, desc, () => r.kind === 'upgrade' ? chooseOrbAction('upgrade', id => E.takeReward(state, i, id)) : ['relic', 'recruit'].includes(r.kind) ? offer(r.type, r.kind === 'relic', () => E.takeReward(state, i)) : perform(() => E.takeReward(state, i))); b.dataset.reward = i; b.dataset.kind = r.kind; list.append(b);
       }); panel.append(list); return;
     }
     if (state.phase === 'rest') {
@@ -167,12 +191,23 @@
     }
     heading(t(state.phase), t(state.phase === 'won' ? 'winText' : 'loseText')); panel.append(button(t('restart'), () => startNew(false), 'primary'), button(t('retry'), () => startNew(true)));
   }
+  function marbleToken(type) {
+    const marble = node('span', symbols[type], 'marble');
+    marble.style.setProperty('--token-color', colors[type]);
+    marble.setAttribute('aria-hidden', 'true');
+    return marble;
+  }
   function render() { I.apply(); renderStatus(); renderPanel(); draw(); if (started && ['won', 'lost'].includes(state.phase) && overlay.hidden) endDialog(); }
   function fireShot() { if (!overlay.hidden || !started || state.phase !== 'combat') return; trail = []; lastShotTime = -1; perform(() => E.launch(state, angle, selected)); selected = 0; }
+  function setAim(value) {
+    angle = Math.max(-1.12, Math.min(1.12, value));
+    $('aim').value = Math.round(angle * 100);
+    draw();
+  }
   function aimAt(event) {
     if (state.phase !== 'combat' || !overlay.hidden) return;
     const r = canvas.getBoundingClientRect(), x = (event.clientX - r.left) * 360 / r.width, y = (event.clientY - r.top) * 520 / r.height - 80;
-    angle = Math.max(-1.12, Math.min(1.12, Math.atan2(x - 180, Math.max(25, y - 26)))); if ($('aim')) $('aim').value = Math.round(angle * 100);
+    setAim(Math.atan2(x - 180, Math.max(25, y - 26)));
   }
   canvas.addEventListener('pointerdown', event => { if (state.phase !== 'combat') return; dragging = true; canvas.setPointerCapture(event.pointerId); aimAt(event); });
   canvas.addEventListener('pointermove', event => { if (dragging) aimAt(event); });
@@ -185,7 +220,7 @@
       return;
     }
     if (e.key === 'Escape' || e.key.toLowerCase() === 'p') { e.preventDefault(); pauseMenu(); return; }
-    if (['ArrowLeft', 'ArrowRight'].includes(e.key) && state.phase === 'combat') { e.preventDefault(); angle = Math.max(-1.12, Math.min(1.12, angle + (e.key === 'ArrowRight' ? .035 : -.035))); if ($('aim')) $('aim').value = Math.round(angle * 100); }
+    if (['ArrowLeft', 'ArrowRight'].includes(e.key) && state.phase === 'combat') { e.preventDefault(); setAim(angle + (e.key === 'ArrowRight' ? .035 : -.035)); }
     if (e.code === 'Space' && !['BUTTON', 'A'].includes(document.activeElement.tagName)) { e.preventDefault(); fireShot(); }
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden && started && overlay.hidden) pauseMenu(); lastTime = 0; });
@@ -194,125 +229,198 @@
     const mode = dialogKind, data = dialogData; render();
     if (mode === 'intro') introduction(true); else if (mode === 'help') introduction(false); else if (mode === 'inventory') inventory(); else if (mode === 'pause') pauseMenu(); else if (mode === 'restart') restartConfirm(); else if (mode === 'end') endDialog(); else if (mode === 'orbAction') chooseOrbAction(data.mode, data.callback); else if (mode === 'offer') offer(data.type, data.isRelic, data.callback, data.cost);
   });
-  // Canvas art uses the same 360 × 520 coordinates on every screen.
-  function path(points, fill, stroke = '#68745f', width = 1.4, close = true) { ctx.beginPath(); points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); if (close) ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); } }
-  function circle(x, y, r, fill, stroke = '#68745f', width = 1.2) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); } }
-  function line(points, color = '#8c967f', width = 1) { path(points, null, color, width, false); }
-  function text(str, x, y, size = 12, align = 'center', color = '#424c40') { ctx.fillStyle = color; ctx.font = `500 ${size}px "Segoe UI","Microsoft YaHei",sans-serif`; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(str, x, y); }
-  function paper() {
-    ctx.fillStyle = '#f8f5e9'; ctx.fillRect(0, 0, 360, 520);
-    ctx.strokeStyle = '#968b6b0c'; ctx.lineWidth = .6; for (let y = 7; y < 520; y += 7) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(360, y + 1.5); ctx.stroke(); }
-    for (let i = 0; i < 130; i++) { const x = (i * 73 + 13) % 360, y = (i * 47 + 9) % 520; line([[x, y], [x + 2, y - 1]], '#8a806414', .6); }
+  // The illustrated board shares its coordinates with pointer input and physics.
+  function loadArt(filename) {
+    const image = new Image();
+    image.addEventListener('load', draw);
+    image.src = './assets/' + filename + '.webp';
+    return image;
   }
-  function sprig(x, y, scale = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); line([[0, 0], [0, -28]], '#819476'); path([[0, -10], [-9, -17], [-6, -22], [0, -16]], '#bbc8a8'); path([[0, -18], [8, -27], [10, -20], [0, -13]], '#b3c3a4'); ctx.restore(); }
-  function traveler(x, y, scale = 1) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
-    ctx.fillStyle = '#87917420'; ctx.beginPath(); ctx.ellipse(0, 34, 27, 5, 0, 0, Math.PI * 2); ctx.fill();
-    line([[-7, 19], [-9, 32], [-16, 33]], '#596550', 3); line([[6, 19], [10, 31], [16, 32]], '#596550', 3);
-    path([[-13, -2], [12, -3], [17, 23], [-18, 22]], '#d2af7e', '#756249', 1.7);
-    circle(0, -12, 10, '#ead2af');
-    path([[-10, -8], [-12, -16], [-7, -22], [3, -23], [9, -18], [6, -15], [1, -17], [-4, -13], [-7, -13], [-7, -8]], '#876c52', '#655644');
-    line([[-9, -17], [-5, -19], [2, -20]], '#b29675', .9);
-    circle(5, -11, 1.1, '#424c40', null);line([[4, -6], [7, -7]], '#7b5d4e', 1);
-    path([[-10, -2], [0, -3], [8, -5], [11, 1], [4, 3], [5, 11], [-1, 10], [-3, 4], [-10, 3]], '#9db6c3', '#596f73');
-    line([[-10, 3], [12, 20]], '#806d52', 2); path([[7, 7], [24, 9], [23, 23], [8, 22]], '#c8a57c'); line([[9, 10], [16, 16], [23, 11]], '#806d52');
-    line([[-13, 3], [-23, 11]], '#68745f', 3); circle(-25, 8, 5, '#e7cf91'); ctx.restore();
+
+  function paint(shape, fill, stroke, width = 1) {
+    if (fill) { ctx.fillStyle = fill; ctx.fill(shape); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(shape); }
   }
-  function creature(type, x, y, scale = 1) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale); ctx.lineJoin = 'round';
-    if (type === 'mossling' || type === 'bramble') {
-      path([[-24, 12], [-28, 0], [-23, -13], [-16, -24], [-4, -27], [5, -31], [15, -22], [25, -16], [29, 0], [23, 15]], type === 'bramble' ? '#c5b8a0' : '#b0c09e');
-      for (let i = 0; i < 4; i++) sprig(-18 + i * 12, -19, .45);
-      line([[-17, 14], [-20, 20], [-11, 20]]); line([[12, 14], [18, 20], [24, 20]]);
-    } else if (type === 'inkwing' || type === 'moth') {
-      path([[-3, -10], [-32, -30], [-44, -18], [-28, 7], [-8, 10]], '#b4c5ca'); path([[3, -10], [32, -30], [44, -18], [28, 7], [8, 10]], '#d3d0b8');
-      line([[-7, -6], [-32, -20], [-27, 2]], '#7a8d91'); line([[7, -6], [32, -20], [27, 2]], '#8f9479'); circle(0, -2, 12, '#a7b7b6'); line([[-5, -11], [-8, -24], [-13, -28]]); line([[5, -11], [8, -24], [13, -28]]);
-    } else if (type === 'stag') {
-      path([[-18, 13], [-23, -11], [-13, -25], [13, -25], [25, -10], [18, 13]], '#c9bb95');
-      for (const d of [-1, 1]) { line([[d * 12, -22], [d * 23, -39], [d * 20, -53]], '#7e8863', 3); line([[d * 23, -37], [d * 35, -45], [d * 36, -54]], '#7e8863', 2); sprig(d * 21, -38, .55); }
-      path([[-19, -18], [-32, -26], [-29, -13]], '#b3c2a1'); path([[19, -18], [32, -26], [29, -13]], '#b3c2a1');
-    } else {
-      path([[-24, -28], [23, -27], [27, 15], [-26, 17]], type === 'golem' ? '#b9c3b9' : '#d4c9ad');
-      path([[-19, -21], [19, -20], [16, 8], [-18, 9]], '#e9e1c7'); line([[-17, -19], [0, -4], [17, -19]]); line([[-23, -2], [-34, 9], [-31, 18]], '#78836a', 4); line([[24, -2], [33, 9], [31, 18]], '#78836a', 4);
-      line([[-13, 17], [-14, 24]], '#78836a', 4); line([[13, 17], [14, 24]], '#78836a', 4);
-      if (type === 'golem') { circle(0, -35, 10, '#dec88a'); text('✧', 0, -35, 17); }
-    }
-    circle(-7, -7, 1.8, '#4d5948', null); circle(7, -7, 1.8, '#4d5948', null); line([[-3, 2], [0, 4], [4, 1]], '#65735c'); ctx.restore();
+
+  function pencil(points, stroke, width = 1) {
+    const shape = new Path2D();
+    shape.moveTo(...points[0]);
+    for (const point of points.slice(1)) shape.lineTo(...point);
+    paint(shape, null, stroke, width);
   }
-  function scenery() {
-    path([[0, 169], [42, 111], [71, 138], [123, 60], [172, 122], [209, 76], [263, 124], [310, 70], [360, 127], [360, 520], [0, 520]], ['#e0e6d5', '#dfe5e2', '#dde0e5'][state.act], '#b5c0a8');
-    path([[0, 262], [57, 210], [119, 244], [168, 184], [233, 231], [289, 177], [360, 241], [360, 520], [0, 520]], ['#cedbbf', '#d4dfcf', '#d1d8d6'][state.act], '#bbc8ac');
-    path([[0, 369], [73, 310], [147, 358], [230, 299], [298, 326], [360, 290], [360, 520], [0, 520]], '#e0dfc4', '#bbc4a5');
-    for (let i = 0; i < 12; i++) sprig(15 + (i * 63) % 330, 190 + (i * 37) % 306, .5 + i % 3 * .2);
-    circle(313, 42, 19, '#e8d39a', null); line([[20, 46], [67, 44], [81, 46]], '#b5bca9'); line([[241, 31], [268, 30]], '#b5bca9');
+
+  function disc(x, y, r, fill, stroke, width) {
+    const shape = new Path2D();
+    shape.arc(x, y, r, 0, Math.PI * 2);
+    paint(shape, fill, stroke, width);
   }
+
+  function mark(value, x, y, size, color = '#434c3d') {
+    ctx.fillStyle = color;
+    ctx.font = '600 ' + size + 'px "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(value, x, y);
+  }
+
+  function portrait(type, x, base, size, mirror = false) {
+    if (!castArt.naturalWidth) return;
+    const cell = castCells[type], side = castArt.naturalWidth / 4;
+    ctx.save();
+    ctx.translate(x, base - size);
+    if (mirror) ctx.scale(-1, 1);
+    ctx.drawImage(castArt, cell % 4 * side, Math.floor(cell / 4) * side, side, side, -size / 2, 0, size, size);
+    ctx.restore();
+  }
+
   function drawMap() {
-    scenery();
-    const positions = [[80, 441], [237, 388], [110, 335], [250, 281], [105, 230], [239, 178], [111, 121], [234, 66]];
-    ctx.setLineDash([5, 5]); line(positions, '#9b9f85', 2.5); ctx.setLineDash([]);
-    if (state.node > 0) line(positions.slice(0, state.node + 1), '#738969', 3);
-    positions.forEach(([x, y], i) => {
-      if (i === state.node) circle(x, y, 25, '#fffdf0', '#a28c5e', 2);
-      circle(x, y, i === 7 ? 19 : 16, i < state.node ? '#a6b996' : '#f3efda', '#7e8c6e', 1.5);
-      text(i < state.node ? '✓' : i === 7 ? '★' : String(i + 1), x, y, 16);
-      if (i === 2) { line([[x + 23, y + 7], [x + 35, y - 13], [x + 48, y + 7]], '#8c977a', 1.3); }
-      if (i === 4) { path([[x - 48, y - 12], [x - 25, y - 12], [x - 25, y + 3], [x - 48, y + 3]], '#f5e4bc'); line([[x - 48, y - 12], [x - 36, y - 2], [x - 25, y - 12]]); }
+    const image = mapArt[state.act];
+    const page = new Path2D('M7 5 Q167 0 352 6 L356 511 Q170 521 5 514 Z');
+    paint(page, '#efe5ce');
+    if (image.naturalWidth) {
+      ctx.save();
+      ctx.clip(page);
+      ctx.drawImage(image, 3, 1, 355, 518);
+      ctx.restore();
+    }
+    paint(page, null, '#786d56', 1);
+    const route = new Path2D(), walked = new Path2D();
+    route.moveTo(...routePositions[0]);
+    walked.moveTo(...routePositions[0]);
+    for (let i = 1; i < routePositions.length; i++) {
+      const [x, y] = routePositions[i - 1], [nextX, nextY] = routePositions[i];
+      const mid = (y + nextY) / 2;
+      route.bezierCurveTo(x + 8, mid, nextX - 8, mid, nextX, nextY);
+      if (i <= state.node) walked.bezierCurveTo(x + 8, mid, nextX - 8, mid, nextX, nextY);
+    }
+    paint(route, null, '#fffbecce', 7);
+    ctx.setLineDash([4, 5]);
+    paint(route, null, '#625e49', 2);
+    ctx.setLineDash([]);
+    paint(walked, null, '#526442', 3);
+    routePositions.forEach(([x, y], i) => {
+      const current = i === state.node, passed = i < state.node, boss = i === 7;
+      disc(x + 1.3, y + 2.5, 15, '#49422b38');
+      if (current) disc(x, y, 22, '#fff8e4d9', '#9c7044', 1.3);
+      disc(x, y, 15, current ? '#efd19a' : passed ? '#c7d4ad' : '#f9f3df', '#6f7054', 1.4);
+      disc(x, y, 12, null, '#8a775b60', .65);
+      mark(passed ? '✓' : boss ? '★' : String(i + 1), x, y + .5, 15);
     });
-    traveler(40, 460, .9);
-    path([[208, 471], [244, 412], [289, 469]], '#b9c4a5', '#748363'); path([[245, 414], [277, 473], [315, 471], [282, 414]], '#d2c7a4'); line([[246, 434], [231, 471], [265, 471]], '#748363');
-    line([[325, 420], [325, 475]], '#7a8065', 2); path([[317, 426], [334, 426], [332, 442], [319, 442]], '#e2ce99');
-    text(t('chapter' + state.act), 180, 505, 14);
+    const [x, y] = routePositions[state.node];
+    const facesRight = x < 180;
+    portrait('traveler', x + (facesRight ? -50 : 50), y + 23, 62, !facesRight);
   }
-  function drawBattle() {
-    const living = state.enemies.filter(e => e.hp > 0);
-    path([[0, 64], [58, 54], [110, 65], [182, 53], [254, 61], [308, 49], [360, 61], [360, 79], [0, 79]], '#dae2cd', '#b8c4a6');
-    traveler(38, 43, .63);
-    const enemyXs = living.length > 1 ? [209, 302] : [260];
-    living.forEach((e, i) => {
-      const x = enemyXs[i]; creature(e.type, x, 37, ['stag', 'moth', 'golem'].includes(e.type) ? .57 : .66);
-      const move = E.intent(e, state.act); text((move.kind === 'guard' ? '◇ ' : '⚔ ') + move.amount, x - 46, 21, 12, 'center');
-      text(t(e.type), x, 8, 9);
-      ctx.fillStyle = '#d1d5c4'; ctx.fillRect(x - 37, 61, 74, 5); ctx.fillStyle = '#a47d6a'; ctx.fillRect(x - 37, 61, 74 * e.hp / e.maxHp, 5);
-      text(e.hp + '/' + e.maxHp + (e.shield ? ' ◇' + e.shield : ''), x, 74, 9);
-    });
-    ctx.save(); ctx.translate(0, 80);
-    path([[3, 1], [355, 2], [357, 433], [4, 434]], '#d4b88e', '#918064', 1.5);
-    path([[9, 8], [349, 7], [351, 422], [9, 425]], '#fbf5e4', '#a39170', 1.4);
-    line([[12, 11], [346, 10], [348, 418]], '#c6b893', .8);
+
+  const boardFrame = new Path2D('M5 4 Q174 0 355 4 L358 420 Q358 432 345 434 Q185 439 11 434 Q3 433 3 424 Z');
+  const boardSheet = new Path2D('M13 13 Q194 9 347 13 L348 419 Q192 426 12 422 Z');
+  const boardGrain = new Path2D();
+  for (let i = 0; i < 64; i++) {
+    const x = 16 + (i * 73) % 328, y = 18 + (i * 91) % 397;
+    boardGrain.moveTo(x, y);
+    boardGrain.lineTo(x + 1.7, y - .7);
+  }
+
+  function drawBoard() {
+    paint(boardFrame, '#c8a477', '#786349', 1.5);
+    pencil([[6, 10], [98, 7], [223, 8], [351, 7]], '#f3dcb2', 1.2);
+    pencil([[345, 428], [266, 431], [144, 432], [12, 429]], '#8067488c', 1.4);
+    pencil([[6, 19], [7, 128], [6, 277], [7, 413]], '#825f3f70');
+    pencil([[352, 22], [352, 152], [354, 292], [352, 406]], '#846a4c88');
+    paint(boardSheet, '#fbf4e1', '#8e7757', 1.25);
+    pencil([[16, 17], [122, 14], [266, 16], [344, 16], [345, 409]], '#c6ae8280');
     for (let i = 0; i < 8; i++) {
-      const y = 66 + i * 43;
-      line([[12, y], [66 + i * 5, y - 1], [232, y + 2], [348, y + 1.5]], '#a98d5f2c', .8);
-      line([[17 + i * 37, y + 5], [56 + i * 37, y + 4]], '#bfa57944', .65);
+      const y = 63 + i * 43;
+      pencil([[15, y], [106, y + .6], [241, y - .6], [345, y]], '#a4835732', .75);
+      pencil([[18 + i * 4, y + 11], [28 + i * 4, y + 10.5]], '#b49a6740', .7);
     }
-    sprig(22, 407, .7); sprig(339, 407, .8);
-    text('↓', 180, 423, 16, 'center', '#879477');
-    for (const p of state.pegs) {
-      if (!p.active) { circle(p.x, p.y, 1.7, '#b7c0ab55', null); continue; }
-      const special = p.type !== 'normal', radius = special ? 8.5 : 6.5;
-      const fill = p.type === 'crit' ? '#ead396' : p.type === 'refresh' ? '#b7cdd1' : '#cbd6b8';
-      circle(p.x + 1, p.y + 2, radius, '#73634828', null);
-      circle(p.x, p.y, radius, fill, '#657455', 1.2);
-      if (special) text(p.type === 'crit' ? '★' : '↻', p.x, p.y + .2, 11);
-      else {
-        line([[p.x - 4, p.y + 1], [p.x, p.y + 3.5], [p.x + 4, p.y + 1]], '#84916d', .8);
-        line([[p.x - 2.5, p.y - 2], [p.x, p.y - 3.1], [p.x + 2, p.y - 2.5]], '#fcfaec', 1);
-      }
+    paint(boardGrain, null, '#8e77571d', .7);
+    for (const x of [9, 351]) for (const y of [10, 426]) {
+      disc(x, y, 2.1, '#a58255', '#785f44', .7);
+      pencil([[x - .9, y + .6], [x + .9, y - .6]], '#765a3d', .65);
     }
+    paint(new Path2D('M166 20 Q180 11 194 20 M169 23 Q180 16 191 23'), null, '#a99161', 1.2);
+    paint(new Path2D('M150 420 Q159 407 180 407 Q201 407 210 420'), '#e0c99b', '#ad9067', 1.05);
+    mark('↓', 180, 416, 12, '#745e43');
+  }
+
+  function marble(x, y, r, type) {
+    disc(x + 1, y + 1.7, r, '#68533740');
+    disc(x, y, r, colors[type], '#515d49', 1.35);
+    const shading = new Path2D();
+    shading.moveTo(x - r * .68, y + r * .2);
+    shading.quadraticCurveTo(x - r * .04, y + r * 1.2, x + r * .67, y + r * .25);
+    paint(shading, null, '#525d4966', .85);
+    disc(x - r * .35, y - r * .4, r * .21, '#fff9e8');
+  }
+
+  function drawPeg(peg) {
+    const { x, y, type, active } = peg;
+    if (!active) {
+      disc(x, y, 2.1, '#b8a37a45', '#a4896160', .65);
+      return;
+    }
+    const special = type !== 'normal', radius = special ? 9 : 6.6;
+    disc(x + .9, y + 1.9, radius, '#765b3852');
+    disc(x, y, radius, pegColors[type], '#606b50', 1.25);
+    pencil([[x - 3, y - 2.1], [x - 1.8, y - 3.3], [x + .4, y - 3.9]], '#fff8e4c9', .85);
+    if (special) mark(type === 'crit' ? '★' : '↻', x, y + .5, 13, '#3e4d45');
+    else disc(x + .9, y + .8, 1.25, '#637252');
+  }
+
+  function drawBattle() {
+    const art = mapArt[state.act];
+    ctx.fillStyle = '#e6e7d5';
+    ctx.fillRect(0, 0, 360, 80);
+    if (art.naturalWidth) {
+      ctx.drawImage(art, 0, art.naturalHeight * .12, art.naturalWidth, art.naturalWidth * 2 / 9, 0, 0, 360, 80);
+      ctx.fillStyle = '#fff6dd78';
+      ctx.fillRect(0, 0, 360, 80);
+    }
+    paint(new Path2D('M0 65 Q46 69 82 63 Q115 60 158 68 Q248 74 288 63 Q329 56 360 65 V81 H0 Z'), '#e8dfc3', '#a0a185', 1.2);
+    portrait('traveler', 66, 79, 81);
+    const living = state.enemies.filter(enemy => enemy.hp > 0);
+    for (const [i, enemy] of living.entries()) {
+      const x = living.length === 1 ? 259 : 226 + 82 * i;
+      portrait(enemy.type, x, 75, 79, enemy.type === 'inkwing' || enemy.type === 'stag');
+    }
+
+    ctx.save();
+    ctx.translate(0, 80);
+    drawBoard();
+    for (const peg of state.pegs) drawPeg(peg);
     if (state.phase === 'combat') {
       let x = 180, y = 26, vx = Math.sin(angle) * 430, vy = Math.cos(angle) * 430;
-      for (let i = 0; i < 30; i++) { const dt = .018; x += vx * dt; vy += 420 * dt; y += vy * dt; if (x < 10 || x > 350) vx *= -1; if (i % 2 === 0) circle(x, y, 1.4, '#758764', null); if (state.pegs.some(p => p.active && Math.hypot(p.x - x, p.y - y) < 15)) break; }
-      circle(180, 26, 7, colors[E.orbFor(state, state.hand[selected])?.type || 'stone'], '#65765b', 1.5);
+      for (let i = 0; i < 30; i++) {
+        const dt = .018;
+        x += vx * dt; vy += 420 * dt; y += vy * dt;
+        if (x < 10 || x > 350) vx *= -1;
+        if (i % 2 === 0) disc(x, y, 2, '#647653', '#fff5df', .6);
+        if (state.pegs.some(peg => peg.active && Math.hypot(peg.x - x, peg.y - y) < 15)) break;
+      }
+      marble(180, 26, 7.2, E.orbFor(state, state.hand[selected])?.type || 'stone');
     }
     if (state.shot) {
-      const b = state.shot;
-      if (b.time !== lastShotTime) { trail.push([b.x, b.y]); if (trail.length > 15) trail.shift(); lastShotTime = b.time; }
-      if (trail.length > 1) line(trail, '#b7ac8645', 3);
-      circle(b.x, b.y, 6, colors[b.orb.type], '#596d50', 1.5); circle(b.x - 2, b.y - 2, 1.5, '#fffdf1', null);
-      if (b.crit) circle(b.x, b.y, 10, null, '#b99e5a', .8);
+      const ball = state.shot;
+      if (ball.time !== lastShotTime) {
+        trail.push([ball.x, ball.y]);
+        if (trail.length > 15) trail.shift();
+        lastShotTime = ball.time;
+      }
+      if (trail.length > 1) pencil(trail, '#94743b55', 2.4);
+      marble(ball.x, ball.y, 6.4, ball.orb.type);
+      if (ball.crit) disc(ball.x, ball.y, 10, null, '#9f7034', 1);
     }
     ctx.restore();
   }
-  function draw() { ctx.setTransform(canvas.width / 360, 0, 0, canvas.height / 520, 0, 0); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; paper(); if (['combat', 'shot', 'enemy', 'reward'].includes(state.phase) && state.pegs.length) drawBattle(); else drawMap(); }
+
+  function draw() {
+    ctx.setTransform(canvas.width / 360, 0, 0, canvas.height / 520, 0, 0);
+    ctx.clearRect(0, 0, 360, 520);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (['combat', 'shot', 'enemy', 'reward'].includes(state.phase) && state.pegs.length) drawBattle();
+    else drawMap();
+  }
   function resize() { const box = $('canvas-wrap').getBoundingClientRect(), scale = Math.min(box.width / 360, box.height / 520), dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.style.width = Math.max(1, 360 * scale) + 'px'; canvas.style.height = Math.max(1, 520 * scale) + 'px'; canvas.width = Math.max(360, Math.round(360 * scale * dpr)); canvas.height = Math.max(520, Math.round(520 * scale * dpr)); draw(); }
   new ResizeObserver(resize).observe($('canvas-wrap'));
   function frame(now) {
@@ -320,10 +428,13 @@
     if (started && overlay.hidden && !document.hidden) {
       const oldPhase = state.phase; E.advance(state, dt); saveClock += dt;
       if (oldPhase !== state.phase) { save(); render(); }
-      else if (state.shot && $('shot-live')) $('shot-live').textContent = t('live', { hits: state.shot.hits, damage: E.shotDamage(state) }) + (state.shot.crit ? ' ★' : '');
+      else if (state.shot) {
+        $('shot-live').textContent = t('live', { hits: state.shot.hits, damage: E.shotDamage(state) }) + (state.shot.crit ? ' ★' : '');
+        draw();
+      }
       if (saveClock > .6) { if (['shot', 'enemy'].includes(state.phase)) save(); saveClock = 0; }
     }
-    draw(); requestAnimationFrame(frame);
+    requestAnimationFrame(frame);
   }
   // Read-only inspection hook for browser verification and assistive integrations.
   window.PegGame = Object.freeze({ snapshot: () => E.clone(state), saveKey: SAVE_KEY });

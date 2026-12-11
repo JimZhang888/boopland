@@ -36,7 +36,7 @@ function drawGarden(){
   if(symbol)terrain+=`<g data-cell="${p}">${A.use(symbol,q.x-c*.49,q.y-c*.49,c*.98)}</g>`;
  }
  level.seeds.forEach((p,i)=>{const q=point(p);seeds+=`<g id="seed-${i}" data-seed="${i}">${A.use('seed',q.x-c*.43,q.y-c*.43,c*.86)}</g>`;});
- $('board').innerHTML=A.defs+A.scenery()+`<g filter="url(#paper)"><path d="M68 83Q65 69 81 70L597 70Q615 69 612 84L612 600Q613 615 598 614L82 614Q67 616 68 601Z" fill="#dce6e4" stroke="#889fa0" stroke-width="1.8"/><path d="M73 86 74 598Q74 609 88 608M605 88v505" fill="none" stroke="#f5faf3" stroke-width="2"/><rect x="70" y="72" width="540" height="540" rx="12" fill="url(#ice-lines)"/><g stroke="#8aa4a6" stroke-width="1" opacity=".53">${grid}</g></g><g id="trail"></g><g>${terrain}</g><g id="seed-layer">${seeds}</g><g id="preview"></g><g id="endpoints"></g><g class="garden-glow"><circle cx="41" cy="102" r="42" fill="url(#glow)"/><circle cx="632" cy="115" r="45" fill="url(#glow)"/><circle cx="635" cy="581" r="40" fill="url(#glow)"/></g><g id="penguin" class="penguin">${A.use('penguin',0,0,80,90)}</g>`;
+ $('board').innerHTML=A.defs+A.scenery()+`<g filter="url(#paper)"><path d="M68 83Q65 69 81 70L597 70Q615 69 612 84L612 600Q613 615 598 614L82 614Q67 616 68 601Z" fill="#dee9e7" stroke="#7b9395" stroke-width="1.8"/><path d="M73 86 74 598Q74 609 88 608M605 88v505" fill="none" stroke="#f5faf3" stroke-width="2"/><rect x="70" y="72" width="540" height="540" rx="12" fill="url(#ice-lines)"/><g stroke="#8aa4a6" stroke-width="1" opacity=".53">${grid}</g></g><g id="trail"></g><g>${terrain}</g><g id="seed-layer">${seeds}</g><g id="preview"></g><g id="endpoints"></g><g class="garden-glow"><circle cx="41" cy="102" r="42" fill="url(#glow)"/><circle cx="632" cy="115" r="45" fill="url(#glow)"/><circle cx="635" cy="581" r="40" fill="url(#glow)"/></g><g id="penguin" class="penguin">${A.use('bird-painted',0,0,80,90)}</g>`;
 }
 function pathSvg(from,path,cls='preview'){
  let q=point(from),d=`M${q.x} ${q.y}`;
@@ -92,7 +92,7 @@ function show(kind,title,html,buttons=[]){
  for(const [label,action,primary,buttonId] of buttons){const b=document.createElement('button');b.textContent=t(label);if(primary)b.className='primary';if(buttonId)b.id=buttonId;b.onclick=action;$('dialog-actions').append(b);}
  if(!$('dialog').open)$('dialog').showModal();$('close').focus({preventScroll:true});
 }
-function help(){show('help','help',`<p>${t('goal')}</p>`+[['penguin','ruleSlide'],['snow','ruleSnow'],['cave','ruleCave']].map(([art,k])=>`<div class="help-row"><svg viewBox="0 0 80 90" aria-hidden="true">${A.use(art,0,0,80,90)}</svg><p>${t(k)}</p></div>`).join('')+`<p>${t('ruleHint')}</p><p>${t('medals')}</p><p>${t('ruleSave')}</p><p class="quiet">${t('keys')}</p>`,[['play',closeDialog,true]]);}
+function help(){show('help','help',`<p>${t('goal')}</p>`+[['bird-painted','ruleSlide'],['snow','ruleSnow'],['cave','ruleCave']].map(([art,k])=>`<div class="help-row"><svg viewBox="0 0 80 90" aria-hidden="true">${A.use(art,0,0,80,90)}</svg><p>${t(k)}</p></div>`).join('')+`<p>${t('ruleHint')}</p><p>${t('medals')}</p><p>${t('ruleSave')}</p><p class="quiet">${t('keys')}</p>`,[['play',closeDialog,true]]);}
 function restart(){show('restart','restart',`<p>${t('restartAsk')}</p>`,[['cancel',closeDialog,false],['restart',()=>{closeDialog();load(id,true);},true,'confirm-restart']]);}
 function journey(chapter=level.chapter){
  book=chapter;const total=Object.keys(save.records).filter(k=>k.startsWith('c:')).length;
@@ -105,7 +105,7 @@ function journey(chapter=level.chapter){
 }
 function win(){
  if(!E.won(board,state))return;const stars=E.stars(session.actions.length,session.hints,level.par),all=DATA.levels.every((_,i)=>save.records['c:'+i]),bookDone=DATA.levels.every((l,i)=>l.chapter!==level.chapter||save.records['c:'+i]);
- const winArt=`<svg class="win-art" viewBox="0 0 360 170" aria-hidden="true"><path d="M12 146Q74 126 142 141Q231 119 348 143" fill="#e3e8dc" stroke="#bdcbbd"/>${A.use('pine',24,33,61,106)}${A.use('pine',286,28,66,115)}<circle cx="211" cy="90" r="83" fill="url(#glow)"/>${A.use('home',160,41,116)}${A.use('penguin',103,64,74,83)}<path d="M94 26v10m-5-5h10m169 8v8m-4-4h8m-125-34v6m-3-3h6" stroke="#bda26c" stroke-width="1.5"/></svg>`;
+ const winArt=`<svg class="win-art" viewBox="0 0 360 170" aria-hidden="true"><path d="M12 146Q74 126 142 141Q231 119 348 143" fill="#e3e8dc" stroke="#bdcbbd"/>${A.use('pine',24,33,61,106)}${A.use('pine',286,28,66,115)}<circle cx="211" cy="90" r="83" fill="url(#glow)"/>${A.use('home',160,41,116)}${A.use('bird-painted',103,64,74,83)}<path d="M94 26v10m-5-5h10m169 8v8m-4-4h8m-125-34v6m-3-3h6" stroke="#bda26c" stroke-width="1.5"/></svg>`;
  const buttons=[['view',closeDialog,false,'view-board'],[id.startsWith('d:')?'journey':Number(id.slice(2))===71?'journey':'next',()=>{const current=id;closeDialog();if(current.startsWith('d:')||Number(current.slice(2))===71)journey();else load('c:'+(Number(current.slice(2))+1));},true,'next']];
  show('win',all?'allWin':'win',winArt+`<div class="win-copy"><div class="win-stars">${'✦'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="win-number">${t('winLine',{moves:session.actions.length,par:level.par})}</p>${bookDone?`<p>${t('bookDone')}</p>`:''}<p class="quiet">${t('medals')}</p><button id="win-replay">${t('replay')}</button></div>`,buttons);
  $('win-replay').onclick=()=>{closeDialog();load(id,true);};

@@ -10,35 +10,49 @@ dialog{padding:0;border:1.5px solid #829277;border-radius:15px 9px 13px 8px;back
 [hidden]{display:none!important}
 .topbar .threat{background:#efddcf;border-color:#ad7968;color:#8a4e3d;font-size:18px}
 .table {
-  background-color: #e7dfca;
-  background-blend-mode: multiply;
-  border-color: #bdb097;
-  box-shadow: inset 0 1px 2px #76694924;
+  background:
+    repeating-linear-gradient(94deg, #9d82560b 0 1px, transparent 1px 11px),
+    #eee4cf;
+  border-color: #b9a98d;
+  box-shadow: inset 0 0 0 4px #fff8e747, 2px 3px 0 #9b896722;
 }
 .stack {
   --card-rule: #c2b493;
+  --card-wash: #f4ecdc;
   border-radius: 8px 5px 9px 6px;
-  background-color: #fffaf0;
+  background-image: radial-gradient(ellipse at 48% 52%, var(--card-wash), transparent 71%);
   box-shadow: 1px 3px 1px #645d4930;
 }
-.stack[data-group="person"] { --card-rule: #b78b75; }
-.stack[data-group="place"] { --card-rule: #8a9f79; }
-.stack[data-group="food"] { --card-rule: #ad955e; }
+.stack[data-group="person"] { --card-rule: #b78b75; --card-wash: #f3e6d7; }
+.stack[data-group="place"] { --card-rule: #8a9f79; --card-wash: #e8ebd9; }
+.stack[data-group="food"] { --card-rule: #ad955e; --card-wash: #f7ebcb; }
 .stack[data-group="resource"] { --card-rule: #a79981; }
-.stack[data-group="tool"] { --card-rule: #8099a4; }
+.stack[data-group="tool"] { --card-rule: #8099a4; --card-wash: #e5ecea; }
 .stack[data-group="building"] { --card-rule: #9f9271; }
-.stack[data-group="enemy"] { --card-rule: #ad7467; }
+.stack[data-group="enemy"] { --card-rule: #ad7467; --card-wash: #edd4c9; }
 .stack::before {
   border-color: #e6ddc9;
 }
 .stack::after {
   border-color: #c1b49b;
-  background: #f3ebd9;
+  background: #f9f1df;
 }
-.stack.empty { box-shadow: none; border-color: #a99f85; }
+.stack.empty { box-shadow: none; border-color: #a99f85; background-image: none; }
 .stack .card-name {
   padding-inline: 3px;
-  border-bottom: 2px solid var(--card-rule);
+  border-bottom: 1px solid var(--card-rule);
+}
+.card-scene.has-base > .card-art:first-child { opacity: .87; }
+.card-scene.has-base > .card-art:last-child { z-index: 1; }
+.stack-meta { z-index: 1; }
+.stack.selected, .stack.drop-target { --card-wash: #dbe7cf; }
+.recipe-row, .inspect-grid button, .mini-card {
+  border-color: #c6bda6;
+  background-color: #fffaf0;
+}
+@media (min-width: 610px) and (min-height: 570px) {
+  .card-scene > .card-art { max-width: 142px; max-height: 136px; }
+  .card-scene.has-base > .card-art { max-width: 118px; }
 }
 .valley-cover {
   display: block;

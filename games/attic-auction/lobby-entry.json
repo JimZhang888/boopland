@@ -4,7 +4,7 @@
   "description": "翻看旧相机的落款与补痕，查一查同款成交价。在六场竞拍中，决定何时举牌、何时收手。",
   "category": "策略",
   "path": "./games/attic-auction/index.html",
-  "cover": "./games/attic-auction/cover.svg",
+  "cover": "./games/attic-auction/cover-boop.webp",
   "color": "#cdd6c1",
   "locales": {
     "zh-CN": {

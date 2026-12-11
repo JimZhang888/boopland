@@ -3,7 +3,7 @@
   "description": "收放风筝线，借阵风带燕子纸鸢穿过三道高低不同的风标。",
   "category": "动作",
   "path": "./games/kite-on-the-wind/index.html",
-  "cover": "./games/kite-on-the-wind/cover.svg",
+  "cover": "./games/kite-on-the-wind/cover-boop.webp",
   "order": 78,
   "color": "#dbe5da",
   "locales": {

@@ -136,7 +136,7 @@
     }
     $('dialogBody').append(tutorial);
   }
-  function appendCover() { const img = node('img', undefined, 'dialog-cover'); img.src = './cover.svg'; img.alt = ''; $('dialogBody').append(img); }
+  function appendCover() { const img = node('img', undefined, 'dialog-cover'); img.src = './cover-boop.webp'; img.alt = ''; $('dialogBody').append(img); }
   function appendPacks() {
     $('dialogBody').append(node('h3', t('pack')));
     const list = node('div', undefined, 'pack-choices'), description = node('p', undefined, 'pack-description');
@@ -261,6 +261,13 @@
     path([...left,...right],palette[3],'#829077',1.2);
     const strip=[]; for(let y=topY;y>=lowY;y-=55){let q=screen({x:214+Math.sin(y*.013+state.pitch)*22,y});strip.unshift([q.x,q.y]);}
     path([...left,...strip],palette[4],'#a5ae90',.7);
+    for (let y = Math.floor(lowY / 125) * 125; y < topY; y += 125) {
+      const start = screen({x:142 + Math.sin(y * .014 + state.pitch) * 15, y});
+      const ledge = screen({x:216 + Math.sin(y * .013 + state.pitch) * 16, y:y - 15});
+      const edge = screen({x:331 + Math.sin(y * .018 + state.pitch) * 11, y:y - 39});
+      line([[start.x,start.y],[ledge.x,ledge.y],[edge.x,edge.y]],'#8b795544',1.1);
+      line([[start.x+4,start.y+2],[ledge.x-2,ledge.y+3],[edge.x-5,edge.y+4]],'#f7efcf8f',1);
+    }
     ctx.globalAlpha=.5;
     const start = Math.floor(lowY/70)*70;
     for(let y=start;y<topY;y+=70){
@@ -343,6 +350,9 @@
     circle(head.x,head.y,8.5*scale,'#e3c7a4','#5c614d',1.1);
     path([[head.x-9*scale,head.y-1*scale],[head.x-7*scale,head.y-8*scale],[head.x+4*scale,head.y-11*scale],[head.x+11*scale,head.y-3*scale]],'#e0d2a9','#6f755a',1.1);
     line([[head.x-10*scale,head.y-1*scale],[head.x+11*scale,head.y-3*scale]],'#8f936d',1);
+    circle(head.x+3.8*scale,head.y+1.4*scale,1.15*scale,'#594e42',null);
+    line([[head.x+4*scale,head.y+2*scale],[head.x+6*scale,head.y+4*scale],[head.x+4.3*scale,head.y+5.2*scale]],'#946d59',.75);
+    line([[shoulder.x+2*scale,shoulder.y+7*scale],[shoulder.x+6*scale,shoulder.y+12*scale],[hip.x+4*scale,hip.y-7*scale]],'#8e6754',.75);
     line([[hip.x-9*scale,hip.y],[hip.x+10*scale,hip.y-2*scale]],'#526858',2.6*scale);
     circle(left.x,left.y,3.6*scale,'#efe0c1','#77755c',.7);circle(right.x,right.y,3.6*scale,'#efe0c1','#77755c',.7);
   }

@@ -34,5 +34,5 @@
       "description": "Conecte 21 peças pelos cantos, enfrente três níveis de IA e complete um caderno de três rodadas."
     }
   },
-  "cover": "./games/corner-polyomino/cover.svg"
+  "cover": "./games/corner-polyomino/cover-boop.webp"
 }

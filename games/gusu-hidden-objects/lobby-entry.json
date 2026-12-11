@@ -4,7 +4,7 @@
   "category": "解谜",
   "order": 67,
   "path": "./games/gusu-hidden-objects/index.html",
-  "cover": "./games/gusu-hidden-objects/cover.svg",
+  "cover": "./games/gusu-hidden-objects/cover-boop.webp",
   "color": "#d9dfcc",
   "locales": {
     "zh-CN": {

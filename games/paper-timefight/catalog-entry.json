@@ -4,7 +4,7 @@
   "path": "./games/paper-timefight/index.html",
   "category": "动作",
   "color": "#dce5d8",
-  "cover": "./games/paper-timefight/cover.svg",
+  "cover": "./games/paper-timefight/cover-boop.webp",
   "locales": {
     "en": { "title": "Paper Timefight", "description": "Stop to read the ink, move to advance time. Dodge, throw and deflect through three paper chapters, then replay your own fight." },
     "ja": { "title": "紙の時止めバトル", "description": "止まって軌道を読み、動いて時を進める。三章の紙の戦場で避け、投げ、はね返し、自分の戦いを再生しよう。" },

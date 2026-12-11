@@ -114,3 +114,12 @@ dialog p { font-size:14px; line-height:1.6; }
   .stage { min-height:190px; }
 }
 @media (prefers-reduced-motion:no-preference) { button { transition:background .12s,transform .12s; } }
+
+.board {
+  background-image: repeating-linear-gradient(119deg, transparent 0 7px, #99805811 7px 8px);
+}
+.tile {
+  background-image: repeating-linear-gradient(143deg, transparent 0 6px, #626d4e1d 6px 7px);
+  box-shadow: inset 0 -2px 0 #8e947337, inset 0 0 0 2px #fffaf197, 1px 2px 0 #69665236;
+}
+.tile::after { border-style: dashed; }

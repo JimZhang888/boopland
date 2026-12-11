@@ -4,7 +4,7 @@
   "description": "读六封来自小镇的信，用方向和地标邮戳排出邮路，集齐六枚纪念戳。",
   "category": "解谜",
   "path": "./games/post-office-99/index.html",
-  "cover": "./games/post-office-99/cover.svg",
+  "cover": "./games/post-office-99/cover-boop.webp",
   "color": "#e3e6d6",
   "locales": {
     "zh-CN": {

@@ -5,7 +5,7 @@
   "path": "./games/color-code/index.html",
   "category": "益智",
   "color": "#e4d9c3",
-  "cover": "./games/color-code/cover.svg",
+  "cover": "./games/color-code/cover-boop.webp",
   "locales": {
     "zh-CN": {
       "title": "猜色密码",

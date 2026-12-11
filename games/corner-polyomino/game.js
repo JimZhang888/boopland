@@ -117,13 +117,34 @@
   }
   function drawCells(cells, player, preview, valid = true) {
     const c = size / E.SIZE, set = new Set(cells.map(([x, y]) => `${x},${y}`));
-    const color = preview && !valid ? '#b97963' : player === 0 ? '#97b081' : '#91afbd';
+    const color = preview && !valid ? '#b97963' : player === 0 ? '#a7b88c' : '#9eb2b9';
     ctx.save();
     if (preview) ctx.globalAlpha = .67;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
     for (const [x, y] of cells) {
       if (x < 0 || y < 0 || x >= E.SIZE || y >= E.SIZE) continue;
       const px = x * c, py = y * c;
-      ctx.fillStyle = color; ctx.fillRect(px + 1.5, py + 1.5, c - 3, c - 3);
+      const variation = ((x * 7 + y * 11) % 5) * .13;
+      if (!preview) {
+        ctx.fillStyle = '#50433020';
+        ctx.fillRect(px + 2.2, py + 3, c - 2.5, c - 2.9);
+      }
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(px + 1.4, py + 1.8);
+      ctx.lineTo(px + c - 1.6, py + 1.4 + variation);
+      ctx.lineTo(px + c - 1.4 - variation, py + c - 1.8);
+      ctx.lineTo(px + 1.7, py + c - 1.4);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#faf5d9a0';
+      ctx.lineWidth = .75;
+      ctx.beginPath();
+      ctx.moveTo(px + c * .16, py + c * .48);
+      ctx.lineTo(px + c * .20, py + c * .22);
+      ctx.lineTo(px + c * .56, py + c * .18 + variation);
+      ctx.stroke();
       if (player === 1 || (preview && !valid)) {
         ctx.save(); ctx.beginPath(); ctx.rect(px + 2, py + 2, c - 4, c - 4); ctx.clip();
         ctx.strokeStyle = player === 1 ? '#476e815c' : '#843f3766'; ctx.lineWidth = .8;
@@ -146,7 +167,17 @@
   }
   function draw() {
     const game = session.game, c = size / E.SIZE;
-    ctx.clearRect(0, 0, size, size); ctx.fillStyle = '#fffef7'; ctx.fillRect(0, 0, size, size);
+    ctx.clearRect(0, 0, size, size); ctx.fillStyle = '#fcf8eb'; ctx.fillRect(0, 0, size, size);
+    ctx.strokeStyle = '#7e6e5319'; ctx.lineWidth = .7;
+    for (let row = 0; row < E.SIZE; row++) {
+      ctx.beginPath();
+      for (let col = 0; col < E.SIZE; col++) {
+        const x = c * (col + .16 + ((row + col * 3) % 7) * .071);
+        const y = c * (row + .14 + ((row * 5 + col) % 8) * .09);
+        ctx.moveTo(x, y); ctx.lineTo(x + 1.8, y - .35);
+      }
+      ctx.stroke();
+    }
     ctx.lineWidth = .65; ctx.strokeStyle = '#b7c0ac';
     for (let i = 0; i <= E.SIZE; i++) {
       ctx.beginPath(); ctx.moveTo(i * c, 0); ctx.lineTo(i * c, size); ctx.stroke();

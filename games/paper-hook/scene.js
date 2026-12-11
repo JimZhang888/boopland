@@ -45,7 +45,7 @@
     }
     background(time, level) {
       const c = this.ctx, camera = this.camera;
-      c.fillStyle = '#fffef7'; c.fillRect(0, 0, this.view, E.HEIGHT);
+      c.fillStyle = '#faf7eb'; c.fillRect(0, 0, this.view, E.HEIGHT);
       for (let y = 45; y < E.HEIGHT; y += 42) this.line([[0, y], [this.view, y + .5]], '#e8ecdf', .6);
       for (let i = -1; i < this.view / 350 + 2; i++) {
         const x = i * 350 - (camera * .16 % 350);
@@ -97,12 +97,29 @@
       const c = this.ctx, speed = Math.hypot(s.vx, s.vy), flying = s.status === 'playing' && !s.rope;
       const angle = s.rope ? Math.atan2(s.x - s.rope.x, s.rope.y - s.y) + Math.PI : flying ? Math.atan2(s.vy, s.vx) * .38 : -.12;
       c.save(); c.translate(s.x, s.y); c.rotate(angle);
-      this.circle(0, -19, 10, '#fffdf2', '#4e5f45', 2.5);
-      this.line([[0, -8], [1, 12]], '#4e5f45', 3);
-      if (s.rope) { this.line([[0, -3], [-11, -16], [-4, -34]], '#4e5f45', 2.8); this.line([[1, -2], [10, -17], [1, -34]], '#4e5f45', 2.8); }
-      else { this.line([[0, -3], [-13, 1], [-23, -7]], '#4e5f45', 2.8); this.line([[1, -3], [14, -10], [23, -19]], '#4e5f45', 2.8); }
+      const leftArm = s.rope ? [[-4, -6], [-11, -16], [-4, -33]] : [[-4, -5], [-13, 1], [-22, -7]];
+      const rightArm = s.rope ? [[4, -6], [10, -17], [2, -33]] : [[4, -5], [14, -10], [23, -19]];
+      for (const arm of [leftArm, rightArm]) {
+        this.line(arm, '#586954', 6);
+        this.line(arm, '#a8b596', 3.8);
+        this.circle(...arm[2], 2.6, '#e9c6a1', '#665a47', 1);
+      }
       const kick = flying ? Math.sin(time * 12) * 5 : 0;
-      this.line([[1, 12], [-10, 22], [-17 - kick, 30]], '#4e5f45', 3); this.line([[1, 12], [13, 20], [17 + kick, 31]], '#4e5f45', 3);
+      this.line([[1, 10], [-10, 22], [-17 - kick, 30]], '#687b78', 5);
+      this.line([[1, 10], [13, 20], [17 + kick, 31]], '#687b78', 5);
+      this.line([[-16-kick, 29], [-22-kick, 31]], '#625645', 3.4);
+      this.line([[17+kick, 30], [22+kick, 30]], '#625645', 3.4);
+      c.beginPath(); c.moveTo(-6, -9); c.quadraticCurveTo(1, -11, 7, -7); c.lineTo(8, 10);
+      c.quadraticCurveTo(2, 14, -7, 10); c.closePath(); c.fillStyle = '#bac7a6'; c.fill();
+      c.strokeStyle = '#586954'; c.lineWidth = 1.3; c.stroke();
+      this.line([[3, 1], [5, 1], [5, 5], [3, 6]], '#77886e', .8);
+      this.circle(1, -19, 9.5, '#ebcaa7', '#665a47', 1.3);
+      c.beginPath(); c.moveTo(-9, -20); c.quadraticCurveTo(-12, -32, 1, -32);
+      c.quadraticCurveTo(10, -32, 12, -23); c.lineTo(14, -21); c.quadraticCurveTo(3, -22, -9, -20);
+      c.closePath(); c.fillStyle = '#8e9f80'; c.fill(); c.stroke();
+      this.line([[-6, -23], [-2, -24], [5, -24]], '#c8d2b8', .8);
+      this.circle(6, -18, 1.1, '#514e40', null);
+      this.line([[4, -13], [7, -14]], '#846151', .85);
       c.beginPath(); c.moveTo(-3, -9); c.lineTo(-18, -7); c.quadraticCurveTo(-24, -6 - speed / 100, -30, -13); c.lineTo(-24, -5); c.quadraticCurveTo(-16, 0, 1, -6); c.closePath(); c.fillStyle = rose; c.fill(); this.line([[-5, -8], [5, -8]], '#ae735f', 3.5);
       c.restore();
     }

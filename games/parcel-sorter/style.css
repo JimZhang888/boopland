@@ -6,3 +6,14 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.running .belt-surface{animation:none!important}}
 .stats-row{scroll-margin-top:18px}
 
+
+/* The parcel's paper folds stay legible at the smallest conveyor scale. */
+.parcel {
+  background-image:
+    linear-gradient(148deg, transparent 0 15%, #775d3d50 15.4% 16%, #f7e5bb77 16.4% 17.4%, transparent 17.8%),
+    repeating-linear-gradient(97deg, transparent 0 4px, #785e4220 4px 4.7px);
+  box-shadow: inset 0 -4px #956f4938, inset 2px 2px #fff0d391, 2px 3px 0 #665b3d21;
+}
+.parcel .shipping-label {
+  background-image: repeating-linear-gradient(178deg, transparent 0 5px, #ac9a7c22 5px 5.6px);
+}

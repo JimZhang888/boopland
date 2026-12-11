@@ -65,6 +65,21 @@
       c.beginPath(); c.ellipse(r * .1, r * .32, r * .94, r * .18, -.04, 0, TAU); c.fill();
       c.strokeStyle = '#4a696528'; c.lineWidth = Math.max(.55, r * .008);
       for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo((- .48 + i * .15) * r, -r * .18); c.lineTo((-.65 + i * .15) * r, r * .16); c.stroke(); }
+      // Broken scale arcs read as light graphite on the large fish without cluttering prey.
+      if (r >= 20) {
+        c.strokeStyle = '#566a5d5a';
+        c.lineWidth = Math.max(.6, r * .012);
+        c.beginPath();
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 4; col++) {
+            const sx = (col * .17 - .46 + (row % 2) * .08) * r;
+            const sy = (row * .15 - .28) * r;
+            c.moveTo(sx - r * .04, sy - r * .06);
+            c.quadraticCurveTo(sx + r * .12, sy, sx - r * .03, sy + r * .06);
+          }
+        }
+        c.stroke();
+      }
       c.restore();
       c.fillStyle = fill; c.strokeStyle = player ? '#45686a' : '#667d77';
       c.beginPath(); c.moveTo(r * .1, r * .15); c.quadraticCurveTo(-r * .1, r * (whale ? 1.03 : .58), -r * .48, r * (whale ? .82 : .38)); c.lineTo(-r * .2, r * .02); c.fill(); c.stroke();
@@ -93,7 +108,7 @@
     draw(dt = 0) {
       const c = this.ctx, g = this.game, w = this.width, h = this.height;
       this.updateCamera(dt); c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, w, h);
-      const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, '#ecf0e5'); wash.addColorStop(.65, '#dfebe2'); wash.addColorStop(1, g.won ? '#c9ded8' : '#d2e2d9'); c.fillStyle = wash; c.fillRect(0, 0, w, h);
+      const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, '#f1efe1'); wash.addColorStop(.65, '#dfebe0'); wash.addColorStop(1, g.won ? '#c4dbd3' : '#cfded4'); c.fillStyle = wash; c.fillRect(0, 0, w, h);
       // Wide, very pale watercolour shafts; no high contrast or flashing.
       c.fillStyle = '#fffcef20';
       for (let i = 0; i < 4; i++) { const x = w * (.05 + i * .3); c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 55, 0); c.lineTo(x + 160, h); c.lineTo(x + 40, h); c.closePath(); c.fill(); }
@@ -105,6 +120,8 @@
           const seed = gx * 71 + gy * 371, x = gx * 240 + noise(seed) * 150, y = gy * 220 + noise(seed + 1) * 150;
           c.strokeStyle = '#9bb8aa45'; c.lineWidth = 1 / this.scale;
           c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 12, y - 7, x + 26, y + 5, x + 40, y - 2); c.stroke();
+          c.strokeStyle = '#f8f5e6a0';
+          c.beginPath(); c.moveTo(x + 14, y + 6); c.quadraticCurveTo(x + 28, y + 10, x + 49, y + 4); c.stroke();
           if (noise(seed + 2) > .72) this.plant(x + 80, y + 65, seed);
           c.strokeStyle = '#729c8b30';
           for (let b = 0; b < 2; b++) { c.beginPath(); c.arc(x + b * 21, y - 65 + Math.sin(g.time * .4 + seed + b) * 5, 2.5 + b, 0, TAU); c.stroke(); }

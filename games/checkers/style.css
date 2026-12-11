@@ -28,3 +28,11 @@ dialog{padding:0;border:1px solid #89957e;border-radius:9px 6px 8px 7px;backgrou
 @media(max-width:400px){#setup-dialog .setup-actions{grid-template-columns:1fr}}
 @media(max-height:500px){#setup-dialog .dialog-paper{padding:10px 14px}#setup-dialog .setup-actions{padding-top:8px}#setup-dialog .setup-scroll h2{font-size:20px}#setup-dialog .setup-scroll .settings{margin:8px 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}dialog::backdrop{backdrop-filter:none}}
+
+.board { box-shadow: 2px 4px 0 #c6b695, 5px 7px 0 #4b594029; }
+.cell.light { background-image: repeating-linear-gradient(28deg, transparent 0 8px, #836d5016 8px 9px); }
+.piece { box-shadow: inset 0 -2px 0 #28302466, 1px 3px 0 #524a3d66; }
+.piece::before { border-style: dashed; transform: rotate(-8deg); }
+.piece.black,.piece.red {
+  background-image: repeating-linear-gradient(119deg, transparent 0 4px, #fff7dc23 4px 5px);
+}

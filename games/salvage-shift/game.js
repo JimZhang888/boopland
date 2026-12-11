@@ -2,6 +2,8 @@
   'use strict';
   const E = window.SalvageEngine, I = window.BooplandI18n, $ = id => document.getElementById(id), t = (key, values) => I.t('salvage.' + key, values);
   const canvas = $('world'), ctx = canvas.getContext('2d'), KEY = 'boopland-salvage-shift-v1';
+  const cart = new Image();
+  cart.src = './cart-boop.webp';
   let state, storageFailed = false, corrupted = false, saved;
   try { saved = localStorage.getItem(KEY); } catch { storageFailed = true; }
   if (saved) { state = E.restore(saved); corrupted = !state; }
@@ -28,6 +30,12 @@
     const paragraph = (key, cls) => body.append(el('p', t(key), cls));
     if (mode === 'welcome' || mode === 'help') {
       $('modal-title').textContent = t('welcome');
+      if (mode === 'welcome') {
+        const cover = el('img', undefined, 'salvage-cover');
+        cover.src = './cover-boop.webp';
+        cover.alt = '';
+        body.append(cover);
+      }
       const list = el('div', undefined, 'guide-list');
       ['⌖', '♧', '▤', '◉', '☾'].forEach((icon, i) => { list.append(el('span', icon), el('p', t('guide' + (i + 1)))); }); body.append(list);
       body.append(el('hr')); paragraph('keyHint', 'small'); paragraph('saveInfo', 'small');
@@ -192,6 +200,9 @@
         if(x>1&&x<23&&y>1&&y<17&&!state.partitions.xs.includes(x)&&!state.partitions.ys.includes(y)){rect(px+8,py+9,31,18,'#b79c7d','#8f7a63');line([[px+9,py+16],[px+38,py+17]],'#dec9a5');rect(px+17,py+11,9,7,'#e4d8b7','#a48f72');}
       }else{
         rect(px,py,48,48,roomColors[(room+Math.floor(x/8))%3],'#727b6b19',.7);
+        const grain = (x * 11 + y * 7) % 16;
+        line([[px+10+grain,py+8],[px+17+grain,py+7]],'#92917b31',.65);
+        if ((x + y) % 3 === 0) line([[px+7,py+42],[px+27,py+40],[px+34,py+41]],'#a99c823c',.75);
         if((x+y)%4===0)line([[px+8,py+35],[px+18,py+34]],'#7c866a24',.8);
         if(v===2){ellipse(px+24,py+27,19,12,'#acc6cd7a');line([[px+10,py+24],[px+23,py+22],[px+35,py+25]],'#799fa4',1);line([[px+19,py+31],[px+31,py+30]],'#f4f7e7',1);}
         if(v===3){rect(px+7,py+8,34,32,'#c5c3ae','#a0a28d',1);for(let k=11;k<38;k+=6)line([[px+k,py+11],[px+k,py+37]],'#929b87',1.3);}
@@ -215,10 +226,22 @@
     const p=state.player,c=state.cart;
     line([[p.x,p.y],[c.x,c.y]],'#8a775c',3);
     const angle=Math.atan2(c.vy,c.vx);ctx.save();ctx.translate(c.x,c.y);ctx.rotate(Math.hypot(c.vx,c.vy)>3?angle:0);
-    ellipse(2,8,23,12,'#7c80632a');rect(-17,-19,30,7,'#64735e','#495d4d');rect(-17,12,30,7,'#64735e','#495d4d');rect(-19,-14,38,28,'#c6ad83','#71694f',2);rect(-14,-10,28,20,'#e3d8b2','#9b8a6a');line([[-18,-16],[-26,-16],[-26,16],[-18,16]],'#75806a',2);ctx.restore();
+    ellipse(2,8,23,12,'#7c80632a');
+    if (cart.complete && cart.naturalWidth) {
+      const h=42,w=h*cart.naturalWidth/cart.naturalHeight;
+      ctx.drawImage(cart,-w*.58,-h/2,w,h);
+    } else {
+      rect(-17,-19,30,7,'#64735e','#495d4d');rect(-17,12,30,7,'#64735e','#495d4d');rect(-19,-14,38,28,'#c6ad83','#71694f',2);rect(-14,-10,28,20,'#e3d8b2','#9b8a6a');
+      for (const y of [-5, 2, 8]) line([[-12,y],[2,y-.8],[13,y+.2]],'#9e875f77',.7);
+      for (const x of [-16, 16]) { ellipse(x,-11,1.2,1.2,'#776c52');ellipse(x,11,1.2,1.2,'#776c52'); }
+      line([[-18,-16],[-26,-16],[-26,16],[-18,16]],'#75806a',2);
+    }
+    ctx.restore();
     E.cargo(state).slice(0,4).forEach((i,n)=>object(i.type,c.x+(n%2)*14-7,c.y+Math.floor(n/2)*10-4,true,i.condition));
     ellipse(p.x+1,p.y+12,11,4,'#6a76572c');ellipse(p.x-6,p.y+8,4,7,'#586b64','#4f6055');ellipse(p.x+6,p.y+8,4,7,'#586b64','#4f6055');
     ellipse(p.x,p.y,12,14,'#b48972','#716754');line([[p.x-10,p.y+2],[p.x+10,p.y+2]],'#ead9ab',2);ellipse(p.x,p.y-11,9,8,'#e1c7a3','#887359');ellipse(p.x,p.y-16,13,5,'#839a7a','#586e52');ellipse(p.x,p.y-18,9,6,'#9bac87','#657958');
+    line([[p.x-8,p.y+6],[p.x-5,p.y+10],[p.x-1,p.y+11]],'#8d715b',.8);
+    line([[p.x-4,p.y-17],[p.x-2,p.y-20],[p.x+4,p.y-21]],'#c8d1a8',.9);
     if(state.effect>0){ellipse(p.x,p.y,(1.1-state.effect)*240,(1.1-state.effect)*240,null,'#759aa3');}
     if(mapMode){ellipse(p.x,p.y,22,22,'#fff3c4','#5f7758');ellipse(p.x,p.y,9,9,'#617a59');}
     ctx.restore();

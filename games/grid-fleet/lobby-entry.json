@@ -4,7 +4,7 @@
   "description": "在方格海图上藏好三艘舰船，循着命中的坐标，抢先找出并击沉对方舰队。",
   "category": "策略",
   "path": "./games/grid-fleet/index.html",
-  "cover": "./games/grid-fleet/cover.svg",
+  "cover": "./games/grid-fleet/cover-boop.webp",
   "color": "#d6e4df",
   "locales": {
     "zh-CN": {

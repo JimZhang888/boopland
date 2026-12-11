@@ -181,12 +181,22 @@
     points.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke(); ctx.setLineDash([]);
   }
   function backdrop() {
-    ctx.fillStyle = '#f0e7d333'; ctx.fillRect(21, E.DANGER + 9, 398, E.FLOOR - E.DANGER - 9);
+    ctx.fillStyle = '#ebdfc842'; ctx.fillRect(21, E.DANGER + 9, 398, E.FLOOR - E.DANGER - 9);
+    // Sparse paper fibers sit below the kitten sprites and the danger mark.
+    for (let i = 0; i < 40; i++) {
+      const x = 30 + i * 103 % 374, y = E.DANGER + 14 + i * 71 % (E.FLOOR - E.DANGER - 23);
+      pencil([[x, y], [x + 2 + i % 3, y - .8]], '#a9957229', .85);
+    }
+    pencil([[29, 179], [43, 184], [40, 527]], '#c7b79b6b', .85);
+    pencil([[408, 181], [396, 187], [397, 531]], '#c7b79b6b', .85);
     ctx.fillStyle = '#e6d9bf8c';
     ctx.beginPath(); ctx.moveTo(20, 529); ctx.lineTo(419, 529); ctx.lineTo(425, 557); ctx.lineTo(14, 557); ctx.closePath(); ctx.fill();
     pencil([[19,122],[18,382],[20,549],[150,552],[419,550],[422,323],[420,121]], '#a69d86', 2);
     pencil([[24,133],[25,539],[158,542],[413,540],[415,135]], '#b7ad9580', .9);
-    for (let x = 29; x < 420; x += 14) pencil([[x,550],[x+4,558]], '#b5a88d80', .8);
+    for (let x = 29; x < 420; x += 14) {
+      pencil([[x, 550], [x + 4, 558]], '#aa997b90', .8);
+      pencil([[x + 2, 551], [x + 5, 555]], '#fbefd3ad', .65);
+    }
     pencil([[190,559],[190,570],[249,568],[248,557]], '#b3a68c80', .8);
     const danger = game.danger > .08;
     pencil([[17,E.DANGER],[424,E.DANGER]], danger ? '#b67456' : '#b8b7a3', danger ? 2 : 1, [5,7]);

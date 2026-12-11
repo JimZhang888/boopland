@@ -37,9 +37,11 @@ const KiteSky = (() => {
   function sky(t) {
     const w=width,h=height,scale=Math.min(w/1000,h/510,1.35);
     const sunX=w*.84,sunY=h*.21,r=Math.max(15,Math.min(39,h*.08));
-    ellipse(sunX,sunY,r,r,'#e4c799','#d1b583');
+    ellipse(sunX,sunY,r,r,'#e3c18e','#c9ac7b');
     ctx.save();ctx.translate(sunX,sunY);ctx.rotate(-.18);
-    path('M'+(-r-9)+' '+(r*.83)+'q'+r+' -1 '+(r*1.9)+' 0m-13 4h22',null,'#d3c6a9');ctx.restore();
+    path(`M${-r-9} ${r*.83}q${r} -1 ${r*1.9} 0m-13 4h22`,null,'#cbbda0');
+    path(`M${-r*.72} ${-r*.23}q${r*.1} ${-r*.38} ${r*.46} ${-r*.49}m${r*.27} ${-r*.08}h${r*.19}`,null,'#f6e3ba',.8);
+    ctx.restore();
     const drift=quiet.matches?0:Math.sin(t*.09)*5;
     cloud(w*.15+drift,h*.15,Math.max(.38,scale*.88));
     cloud(w*.50-drift*.6,h*.22,Math.max(.38,scale*.77));
@@ -89,7 +91,8 @@ const KiteSky = (() => {
     for(let j=1;j<=4;j++){
       const n=j/4.5,[bx,by]=at(n),[nx,ny]=at(n+.02),s=Math.min(8,length*.075)*(1-n*.35);
       ctx.save();ctx.translate(bx,by);ctx.rotate(Math.atan2(ny-by,nx-bx)-Math.PI/2+.2);
-      path(`M0 0l${-s} ${-s*.62}l0 ${s}Z M0 0l${s} ${-s*.43}l-1 ${s*1.12}Z`,j%2?'#c78e78':'#d5bc86','#6b7365',.8);
+      path(`M0 0l${-s} ${-s*.62}l0 ${s}Z M0 0l${s} ${-s*.43}l-1 ${s*1.12}Z`,j%2?'#b7816b':'#d4b883','#6b7365',.8);
+      path(`M${-s*.68} ${-s*.25} 0 0 ${s*.62} ${-s*.12}`,null,'#f8e5c9',.62);
       ctx.restore();
     }
   }

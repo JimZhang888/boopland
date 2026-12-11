@@ -113,7 +113,7 @@
     const button = (key, fn, primary = true) => ({ key, fn, primary });
     if (kind === 'help' || kind === 'welcome') {
       title = t('help');
-      html = `<img src="cover.svg" alt=""><p>${esc(t('tutorialIntro'))}</p><ol>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('rule' + i))}</li>`).join('')}</ol><p class="rule-note">${esc(t('effect' + state.day))}</p>`;
+      html = `<img src="cover-boop.webp" alt=""><p>${esc(t('tutorialIntro'))}</p><ol>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('rule' + i))}</li>`).join('')}</ol><p class="rule-note">${esc(t('effect' + state.day))}</p>`;
       actions = [button(state.phase === 'ready' ? 'start' : 'resume', () => { closeModal(); if (state.phase === 'ready') act({ type: 'start' }); })];
     } else if (kind === 'restart') {
       title = t('newGame'); html = `<p>${esc(t('restartConfirm'))}</p>`;

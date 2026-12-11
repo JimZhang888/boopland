@@ -4,7 +4,7 @@
   "description": "街角只剩一块招牌亮着。轻点星灯，让最后一盏也变成弯月。",
   "category": "益智",
   "path": "./games/lights-out/index.html",
-  "cover": "./games/lights-out/cover.svg",
+  "cover": "./games/lights-out/cover-boop.webp",
   "color": "#c9d2ca",
   "locales": {
     "zh-CN": { "title": "熄灯之后", "description": "街角只剩一块招牌亮着。轻点星灯，让最后一盏也变成弯月。" },

@@ -137,7 +137,7 @@
     ellipse(x, y, r * .34, r * .34, '#c5ac73');
   }
   function scenery() {
-    ctx.fillStyle = '#e8eddb'; ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#ecebd8'; ctx.fillRect(0, 0, width, height);
     const p = game.player, halfW = width / scale / 2, halfH = height / scale / 2;
     ctx.save(); ctx.translate(width / 2 - p.x * scale, height / 2 - p.y * scale); ctx.scale(scale, scale);
     const left = p.x - halfW, top = p.y - halfH;
@@ -188,7 +188,13 @@
     path([[p.dx * 2 - 1, -3], [p.dx * 2 + 2, -3]], '#a68d70');
     ellipse(0, -19, 18, 5, '#d4c58e', '#807e5c', -.07);
     ctx.beginPath(); ctx.moveTo(-11, -20); ctx.quadraticCurveTo(-13, -37, 4, -33); ctx.quadraticCurveTo(12, -30, 11, -20); ctx.fillStyle = '#dfd3a4'; ctx.fill(); ctx.strokeStyle = '#807e5c'; ctx.stroke();
-    path([[-10, -23], [1, -22], [10, -24]], '#92a079', 3); leaf(10, -29, -.7, 8);
+    path([[-10, -23], [1, -22], [10, -24]], '#7c906d', 3); leaf(10, -29, -.7, 8);
+    for (let stitch = -8; stitch < 9; stitch += 3) {
+      path([[stitch, -26], [stitch + 2, -28]], '#967e5288', .8);
+      path([[stitch, -17], [stitch + 2, -17.5]], '#eee0ac', .9);
+    }
+    ellipse(-7, -5, 1.9, 1.1, '#d3a181a0'); ellipse(7, -5, 1.9, 1.1, '#d3a181a0');
+    path([[-.5,1],[0,9],[5,10],[7,5]], '#586e4e', .85);
     path([[11, 1], [18, 5], [24, -6]], '#7f8465', 2); ellipse(24, -7, 3, 5, '#cbbb87', '#7f8465', .3);
     ctx.restore();
   }

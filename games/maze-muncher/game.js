@@ -155,12 +155,13 @@
     } ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   function drawMaze() {
-    ctx.fillStyle = '#fffdf3'; ctx.fillRect(0, 0, 23, 23);
+    ctx.fillStyle = '#fff9e9'; ctx.fillRect(0, 0, 23, 23);
     for (let y = 0; y < 23; y++) for (let x = 0; x < 23; x++) {
       const wall = state.map.grid[y][x] === '#';
       if (wall) {
-        ctx.fillStyle = (x + y) % 3 ? '#e0e6d6' : '#dce3d1'; ctx.fillRect(x, y, 1, 1);
+        ctx.fillStyle = (x + y) % 3 ? '#d8e2cd' : '#d1dcc7'; ctx.fillRect(x, y, 1, 1);
         if ((x * 3 + y) % 5 === 0) line([[x + .22, y + .74], [x + .71, y + .24]], '#a7b39466', .028);
+        if ((x + y * 3) % 4 === 0) line([[x + .27, y + .83], [x + .54, y + .56], [x + .72, y + .47]], '#80916c5b', .028);
         const edges = [[0,-1,[[x,y+.07],[x+1,y+.04]]],[0,1,[[x,y+.94],[x+1,y+.97]]],[-1,0,[[x+.06,y],[x+.04,y+1]]],[1,0,[[x+.94,y],[x+.97,y+1]]]];
         for (const [dx, dy, points] of edges) if (E.walkable(state.map, x + dx, y + dy)) {
           line(points, '#778669', .055);
@@ -169,7 +170,8 @@
       } else {
         const pellet = state.pellets[E.index(x, y)];
         if (pellet === 1) {
-          ctx.fillStyle = '#9b8d63'; ctx.beginPath(); ctx.ellipse(x + .5, y + .5, .105, .075, -.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#9d8051'; ctx.beginPath(); ctx.ellipse(x + .5, y + .5, .105, .075, -.6, 0, Math.PI * 2); ctx.fill();
+          line([[x + .47, y + .47], [x + .53, y + .45]], '#f9e6ba', .027);
         } else if (pellet === 2) {
           const r = reducedMotion.matches ? .28 : .275 + Math.sin(state.totalMs / 230) * .025;
           star(x + .5, y + .5, r, '#d7bf77');
@@ -201,6 +203,8 @@
     ctx.fillStyle = state.powerMs > 0 ? '#dfcb7d' : '#e5d4a3'; ctx.strokeStyle = '#706848'; ctx.lineWidth = .055;
     ctx.beginPath(); ctx.moveTo(-.26,-.31);ctx.bezierCurveTo(.02,-.51,.40,-.28,.38,.07);ctx.bezierCurveTo(.38,.37,.00,.48,-.28,.29);ctx.bezierCurveTo(-.49,.10,-.12,.04,-.26,-.31);ctx.closePath();ctx.fill();ctx.stroke();
     line([[-.25,.25],[-.10,.10],[-.14,-.12]],'#9f8d55',.035);
+    line([[-.17,-.30],[-.04,-.34],[.06,-.31]],'#fff0c4',.04);
+    line([[-.22,.25],[-.14,.20],[-.07,.17]],'#b29055',.027);
     ctx.fillStyle='#424c40';ctx.beginPath();ctx.arc(.15,-.14,.048,0,Math.PI*2);ctx.arc(.19,.10,.048,0,Math.PI*2);ctx.fill();
     line([[.28,-.02],[.30,.025]],'#424c40',.04);
     ctx.restore();
@@ -218,6 +222,7 @@
     ctx.strokeStyle = frightened ? '#567482' : '#626958'; ctx.lineWidth=.05;
     ctx.beginPath();ctx.moveTo(-.35,-.27);ctx.lineTo(.05,-.39);ctx.lineTo(.35,-.23);ctx.lineTo(.31,.12);ctx.lineTo(.35,.32);ctx.lineTo(.10,.28);ctx.lineTo(-.10,.36);ctx.lineTo(-.36,.23);ctx.closePath();ctx.fill();ctx.stroke();
     line([[-.30,-.20],[-.21,-.27],[-.12,-.29]],'#fffef788',.04);
+    line([[.08,.28],[.24,.23],[.26,.16]],'#53584761',.026);
     ctx.fillStyle='#354532';ctx.beginPath();ctx.arc(-.12,-.02,.047,0,Math.PI*2);ctx.arc(.12,-.02,.047,0,Math.PI*2);ctx.fill();
     if (frightened) {
       line([[-.16,.17],[-.07,.11],[.02,.18],[.12,.12]],'#486575',.045);

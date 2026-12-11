@@ -54,6 +54,8 @@
   function resize(){const rect=stage.getBoundingClientRect();width=Math.max(80,rect.width);height=Math.max(80,rect.height);svg.setAttribute('viewBox',`0 0 ${width} ${height}`);mapVersion='';stationVersion='';
     const river=`M${width*.53},-20 C${width*.61},${height*.2} ${width*.39},${height*.32} ${width*.51},${height*.51} S${width*.69},${height*.77} ${width*.61},${height+20}`;
     $('terrain').innerHTML=`<path d="M${width*.02},${height*.33}Q${width*.04},${height*.18} ${width*.2},${height*.14}T${width*.31},${height*.32}Q${width*.25},${height*.45} ${width*.12},${height*.43}Z" fill="#dce5d8" opacity=".38"/><path d="M${width*.67},${height*.74}q${width*.1},${-height*.16} ${width*.26},${-height*.04}l${-width*.02},${height*.23}q${-width*.18},${height*.04} ${-width*.24},${-height*.1}" fill="#e6e8d5" opacity=".55"/><path d="${river}" fill="none" stroke="#dae5e1" stroke-width="${Math.max(18,width*.035)}"/><path d="${river}" fill="none" stroke="#bdcfc7" stroke-width=".8" stroke-dasharray="8 10" opacity=".8"/><path d="M${width*.08},${height*.4}l7 -13 8 13m-7 -4v13M${width*.87},${height*.78}l7 -13 8 13m-7 -4v13" fill="none" stroke="#acb99c" stroke-width="1.1"/>`;
+    const parkDetails=[[.16,.23,.82],[.114,.3,.64],[.235,.27,.72],[.763,.752,.84],[.812,.69,.72]];
+    $('terrain').insertAdjacentHTML('beforeend', parkDetails.map(([x,y,s])=>`<g transform="translate(${x*width} ${y*height}) scale(${s})" fill="none" stroke="#8e9b80" stroke-width="1" stroke-linecap="round" opacity=".62"><path d="M-7 1-1-11 5 1Z" fill="#c5cfb4"/><path d="M-1-6v10m-9 1 3-.5m11 0 6-1"/></g>`).join(''));
     renderMap();}
   function renderMap(){
     const version=game.revision+':'+selected+':'+JSON.stringify(draft)+':'+width+':'+height;

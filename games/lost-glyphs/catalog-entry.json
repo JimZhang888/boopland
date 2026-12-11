@@ -4,7 +4,7 @@
   "path": "./games/lost-glyphs/index.html",
   "category": "解谜",
   "color": "#dce5d8",
-  "cover": "./games/lost-glyphs/cover.svg",
+  "cover": "./games/lost-glyphs/cover-boop.webp",
   "locales": {
     "en": { "title": "Lost Glyph Notebook", "description": "Read murals and silent conversations, decipher 24 original symbols across three garden chapters, and solve a connected finale." },
     "ja": { "title": "失われた文字帳", "description": "壁画と静かな会話から24のオリジナル記号を解読。庭を巡る3章を進み、すべてを結ぶ最後の仕掛けを解こう。" },

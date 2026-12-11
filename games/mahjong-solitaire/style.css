@@ -100,3 +100,11 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
 #menu-dialog .dialog-nav{position:static}
 #menu-dialog .dialog-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #menu-dialog .dialog-actions{margin-top:10px}
+
+.tile:not(.is-selected):not(.is-hint):not(.is-blocked) {
+  background-color: #fff9e9;
+  background-image: repeating-linear-gradient(114deg, transparent 0 7px, #806a4910 7px 8px);
+  box-shadow: inset -1px -2px 0 #b8a87a39, 1px 2px 0 #d9d0b6, 2px 4px 0 #9ea68b;
+}
+.tile .motif { filter: drop-shadow(.45px .65px 0 #87765438); }
+.tile .motif .fill { fill-opacity: .24; }

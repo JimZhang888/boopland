@@ -42,6 +42,8 @@
     <g fill="none" stroke="#8c9d79" stroke-width="4"><path d="M602 25q-63-1-87 52t-14 95m94-142q-71 8-102 67t-29 86m94-144q-71 15-90 70t-27 73m76-136q-57 26-66 62t-19 55m61-110q-63 18-71 61t-21 37m185-95q-49 31-54 80t-22 84m91-149q-43 30-46 74t-19 67m76-127q-40 35-41 91t-14 74"/></g>
     <path d="M410 71q-5-16 10-31 17-20 32-16 15-16 38-11 18-13 44-7 21-11 43-5l41-6v50q-35-3-52 7-27-3-47 11-25-4-46 11-15-4-35 12-19 9-28-15Z" fill="#a2ad88" stroke="#8d9b7a"/>
     <g fill="none" stroke="#a1ad85" stroke-width="2"><path d="M438 66q-18 21-20 42t-12 29m41-72q-14 27-15 53t-9 31m49-90q-6 32-10 49t-12 45m39-96q-17 27-14 56t-11 45m41-113q-17 28-19 60t-13 65m52-119q-13 27-15 49t-13 59m52-119q-24 59-18 74t-11 65m42-134q-14 34-12 65t-12 60m43-129q-19 38-18 79t-12 66"/></g>
+    <path d="M479 321q8-56 26-81m-20 72q6-31 18-51m18-66q9-20 20-34" fill="none" stroke="#c1af88" stroke-width="1.35" opacity=".68"/>
+    <path d="M52 231q25 4 43 1m-33 6q19 1 31-1m286 40q19-1 39 2m-26 4q12-1 24 1" fill="none" stroke="#b8d0bf" stroke-width="1" opacity=".6"/>
     <rect x="15" y="15" width="570" height="330" fill="url(#grain)" stroke="none"/>
   </g>
   <path d="M15 15h570v330H15z" fill="none" stroke="#898e79"/><g transform="translate(32 291) rotate(-4)" fill="none" stroke="#a45b49" stroke-width="2"><rect width="29" height="35"/><path d="m5 5 18 0v8H5zm4 3h11m-5-3v8M6 17v13m5-13v10m6-11v15m6-14v13M4 23h9m2-1h10"/></g>

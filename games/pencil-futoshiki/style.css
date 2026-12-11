@@ -136,3 +136,13 @@ h2 { margin:0; font:500 24px "KaiTi","STKaiti",Georgia,serif; }
 #modal .dialog-actions { flex:1 1 0; min-width:0; margin-top:0; }
 #modal .dialog-actions button { flex:1 1 auto; min-width:0; min-height:44px; line-height:1.3; overflow-wrap:anywhere; }
 @media (max-height:500px) { #modal .dialog-header h2 { font-size:21px; } #modal[open] { gap:8px; } #modal .dialog-footer { padding-top:8px; } }
+
+.cell:not(.given):not(.peer):not(.selected):not(.conflict):not(.complete) {
+  background-color: #fffbed;
+  background-image: repeating-linear-gradient(96deg, transparent 0 7px, #9a855610 7px 8px);
+}
+.cell.given {
+  background-image: repeating-linear-gradient(133deg, transparent 0 5px, #687f5b13 5px 6px);
+  box-shadow: inset -1px -2px 0 #a8ad8f3d;
+}
+.cell:before { border-top-color: #8d7c492b; }

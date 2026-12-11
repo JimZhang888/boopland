@@ -17,7 +17,7 @@
     q:'<path d="m15 15 9 8 6-13 6 13 9-8-6 21H21Z"/><circle cx="14" cy="12" r="3"/><circle cx="30" cy="7" r="3"/><circle cx="46" cy="12" r="3"/><path d="M22 36h16l3 8H19Z"/><path d="M17 44h26l3 7H14Z"/><path class="detail" d="M23 30h14M22 39h16M21 47h18"/>',
     k:'<path d="M27 5h6v5h5v5h-5v6h-6v-6h-5v-5h5Z"/><path d="M30 24c-9-12-20-3-15 6l8 9h14l8-9c5-9-6-18-15-6Z"/><path d="M22 38h16l4 7H18Z"/><path d="M17 45h26l3 6H14Z"/><path class="detail" d="M30 25v10M22 47h16"/>'
   };
-  function pieceSvg(p){return `<svg class="piece ${E.color(p)==='w'?'white':'black'}" viewBox="0 0 60 58" aria-hidden="true">${shapes[p.toLowerCase()]}<path class="hatch" d="m18 49 5-2m0 3 5-3m0 3 5-3"/></svg>`;}
+  function pieceSvg(p){return `<svg class="piece ${E.color(p)==='w'?'white':'black'}" viewBox="0 0 60 58" aria-hidden="true">${shapes[p.toLowerCase()]}<path class="hatch" d="m18 49 5-2m0 3 5-3m0 3 5-3m1 3 4-2m0 2 3-1"/></svg>`;}
   function el(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
   function button(key,fn,cls){const b=el('button',t(key),cls);b.type='button';b.addEventListener('click',fn);return b;}
   function paragraph(key,cls,values){content.append(el('p',t(key,values),cls));}
@@ -160,5 +160,6 @@
   orient();render();
   if(loaded.message==='ready'||loaded.message==='corrupt')openDialog('new');
   else if(match.status().over)openDialog('result');else scheduleAI();
+  fit();
   if(loaded.message==='corrupt')notify('corrupt');
 })();

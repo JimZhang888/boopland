@@ -40,7 +40,7 @@
   },
   "entry": "./games/card-shop-notebook/index.html",
   "catalogEntry": "catalog-entry.json",
-  "cover": "cover.svg",
+  "cover": "cover-boop.webp",
   "durationDesignTargetMinutes": [25, 45],
   "humanPlayDurationMeasured": false
 }

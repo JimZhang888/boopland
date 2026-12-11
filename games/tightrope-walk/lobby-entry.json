@@ -4,7 +4,7 @@
   "category": "动作",
   "order": 80,
   "path": "./games/tightrope-walk/index.html",
-  "cover": "./games/tightrope-walk/cover.svg",
+  "cover": "./games/tightrope-walk/cover-boop.webp",
   "color": "#dce5d8",
   "locales": {
     "zh-CN": {

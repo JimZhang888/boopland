@@ -7,7 +7,7 @@
   const dialog = $('dialog');
   const unlockKey = 'boopland-dots-and-boxes-large-v1';
   const ink = ['#536e56', '#986650'];
-  const paper = ['#dce7d4', '#eddbcc'];
+  const paper = ['#d6e2ca', '#eddbcc'];
   let board = newBoard(3);
   let unlocked = false;
   try { unlocked = localStorage.getItem(unlockKey) === '1'; } catch { /* Keep playing in memory. */ }
@@ -44,7 +44,7 @@
       const x = (i % board.size) * 100;
       const y = Math.floor(i / board.size) * 100;
       const group = make(cells, 'g', { transform: `translate(${x} ${y})`, visibility: 'hidden' });
-      const wash = make(group, 'path', { d: 'M0 1 100 0 99.6 100 0 99.6Z' });
+      const wash = make(group, 'path', { d: 'M.8 2 Q49-.8 99 1.6L98.7 97.5Q46 100 1.6 98Z' });
       const hatch = make(group, 'rect', { x: 4, y: 4, width: 92, height: 92 });
       const mark = make(group, 'path', { class: 'mark' });
       return { group, wash, hatch, mark };
@@ -75,7 +75,11 @@
         const center = { cx: x * 100, cy: y * 100 };
         const hit = make(dots, 'circle', { ...center, r: 15, class: 'node-hit', 'data-dot': id });
         const ring = make(dots, 'circle', { ...center, r: 10, class: 'node-ring' });
-        make(dots, 'circle', { ...center, r: 5.8, class: 'graph-dot' });
+        make(dots, 'path', {
+          transform: 'translate(' + center.cx + ' ' + center.cy + ') rotate(' + ((id * 17) % 57 - 28) + ')',
+          d: 'M-5.7.5C-6.5-3.8-1.8-6.8 2.3-5.1 6.8-3.7 6.9 1.7 3.5 4.6-.5 7-5 5.4-5.7.5Z',
+          class: 'graph-dot'
+        });
         dotViews.push({ hit, ring });
       }
     }

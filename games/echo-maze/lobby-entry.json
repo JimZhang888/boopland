@@ -4,7 +4,7 @@
   "category": "解谜",
   "order": 86,
   "path": "./games/echo-maze/index.html",
-  "cover": "./games/echo-maze/cover.svg",
+  "cover": "./games/echo-maze/cover-boop.webp",
   "color": "#d8c9a9",
   "locales": {
     "zh-CN": {

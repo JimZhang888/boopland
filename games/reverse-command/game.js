@@ -7,8 +7,8 @@
   const storageKey = 'boopland-reverse-command';
   const palette = { red: '#c58076', blue: '#7897b4', yellow: '#d4b86e', green: '#7a9d82' };
   const turns = { right: 0, down: 90, left: 180, up: 270 };
-  const arrow = id => `<svg viewBox="0 0 140 100" aria-hidden="true"><g transform="rotate(${turns[id] || 0} 70 50)"><path d="m17 40 73-1-2-23 38 33-36 35 1-23-75 2Z" fill="#dce5d8"/><path class="pencil-echo" d="m22 43 72-1-2-18 27 26-26 26 2-18-75 1Z"/><path d="m29 45 10-2m-9 10 18-2" opacity=".4"/></g></svg>`;
-  const introArt = '<svg class="intro-art" viewBox="0 0 140 100" aria-hidden="true"><path class="fill" d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m125 76-28-23v15l-77-1 1 21 76 2v14Z" fill="#e9dfcc"/><path class="echo" d="m22 30 17-16v12l75 1v15l-77-3v12Zm98 47L101 61v11l-76-1v13l77 2v10Z"/></svg>';
+  const arrow = id => `<svg viewBox="0 0 140 100" aria-hidden="true"><g transform="rotate(${turns[id] || 0} 70 50)"><path d="m17 40 73-1-2-23 38 33-36 35 1-23-75 2Z" fill="#dce5d8"/><path class="pencil-echo" d="m22 43 72-1-2-18 27 26-26 26 2-18-75 1Z"/><path d="m29 47 7-5m-4 12 11-8m-8 10 12-8m47 1 15-10m-11 14 12-8" stroke-width=".9" opacity=".5"/><path d="m45 44 35-1m-22 9 24-1m16 9 5-4" stroke="#fbf5df" stroke-width="1.7"/></g></svg>`;
+  const introArt = '<svg class="intro-art" viewBox="0 0 140 100" aria-hidden="true"><path class="fill" d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m125 76-28-23v15l-77-1 1 21 76 2v14Z" fill="#ead2bc"/><path d="m29 27 8-6m66 56 9 1m-13 4 6 1" stroke-width=".85" opacity=".55"/><path class="echo" d="m22 30 17-16v12l75 1v15l-77-3v12Zm98 47L101 61v11l-76-1v13l77 2v10Z"/></svg>';
   let mode = 'direction';
   let game = E.newGame(mode);
   let phase = 'ready';

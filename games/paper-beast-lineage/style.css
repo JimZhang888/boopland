@@ -6,24 +6,42 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-height:480px){.breed-command h2{display:none}.breed-command .partner-select{font-size:0;line-height:0}.breed-command .partner-select select{font-size:12px;line-height:normal;margin-top:0}.breed-command .offspring-grid{flex-shrink:0;gap:4px}.breed-command .camp-unit{min-height:44px;padding:1px}.breed-command .preview-button{flex-shrink:0}}
 .board-area, .family-chart {
-  background: repeating-linear-gradient(9deg, transparent 0 12px, #8e7a5610 12px 13px),
-    #f0e9d7;
+  background: repeating-linear-gradient(0deg, transparent 0 18px, #8e7a5610 18px 19px),
+    #eee5d2;
   border-color: #b9ad90;
+  box-shadow: inset 0 0 0 3px #fff9e77a;
 }
 .board {
   border-color: #9a9072;
   background: #c0b99c;
-  box-shadow: 2px 3px 0 #c4b797, 4px 6px 0 #776d4e20;
+  box-shadow: 2px 2px 0 #f9f0db, 3px 3px 0 #b2a688, 5px 6px 0 #776d4e20;
 }
-.cell { background-color: #f2ecd9; }
-.cell:nth-child(2n) { background-color: #fcf6e7; }
-.cell.reachable {
+.board .cell {
+  background-color: #f7f1df;
+  background-image: repeating-linear-gradient(105deg, #79694f0b 0 1px, transparent 1px 7px);
+}
+.board .cell:nth-child(even) { background-color: #fff9eb; }
+.board .cell[data-terrain="#"] { background-color: #e8e1d2; }
+.board .cell[data-terrain="i"] { background-color: #e5dfea; }
+.board .cell[data-terrain="c"] { background-color: #e5ebd8; }
+.board .cell[data-terrain="n"] { background-color: #eae9cf; }
+.board .cell.reachable {
   background-color: #dbe7cc;
-  background-image: radial-gradient(circle, #67834f95 .9px, transparent 1px);
+  background-image: radial-gradient(circle, #67834f85 .85px, transparent 1px);
   background-size: 10px 10px;
 }
-.cell.reachable:hover { background-color: #cfdcb9; }
-.command { background: #fffcf0; border-color: #c8bfa9; }
+.board .cell.reachable:hover { background-color: #cfdcb9; }
+.board .cell:focus-visible { outline-offset: -3px; z-index: 5; }
+.cell .terrain-art { inset: 4%; width: 92%; height: 92%; }
+.cell:has(.beast-art) .terrain-art { opacity: .55; }
+.cell .beast-art { filter: drop-shadow(0 1px 1px #50463838); }
+.command {
+  background-color: #fffcf0;
+  border-color: #c8bfa9;
+  box-shadow: 2px 3px 0 #776d4e19;
+}
+.portrait { background-color: #faf4e4; }
+.detail-skills > div { background: #faf4e4; border-radius: 5px 8px 4px 6px; }
 .camp-picture { border-color: #a89c80; border-radius: 7px 13px 6px 9px; }
 .camp-picture>img { opacity: 1; object-position: 50% 54%; }
 .chapter-slip {

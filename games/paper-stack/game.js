@@ -2,7 +2,7 @@
   'use strict';
   const E=window.PaperStack,$=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
   const t=(key,values)=>BooplandI18n.t('paperStack.'+key,values);
-  const palette=[['#d6dfc3','#b6c6a2','#c3d0b1'],['#dce5d6','#b5c9b1','#c9d7c0'],['#d5e3df','#a8c4bd','#bdd2cc'],['#d8e3e8','#b1c8d0','#c2d6db'],['#e5dce1','#c9b8c0','#d7c9d0'],['#ecdccf','#d3b9a3','#e0cbb8'],['#e8e1bd','#d0c594','#dfd5a8']];
+  const palette=[['#d6dfc3','#b6c6a2','#c3d0b1'],['#dce5d6','#b5c9b1','#c9d7c0'],['#d5e3df','#a8c4bd','#bdd2cc'],['#d8e3e8','#b1c8d0','#c2d6db'],['#e9ddd4','#c8ad9c','#dbc6b8'],['#ecdccf','#d3b9a3','#e0cbb8'],['#eadbb3','#cbb887','#ddcc9f']];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let game=E.createGame(),mode='ready',best=readBest(),startBest=best,sound=read('boopland-stack-sound')==='on';
   let audio=null,particles=[],debris=[],landing=null,settle=0,camera=0,feedback=null,feedbackTime=0;
@@ -77,15 +77,29 @@
     polygon([l,c,down(c),down(l)],p[2],'#77806c',opacity);polygon([r,c,down(c),down(r)],p[1],'#77806c',opacity);polygon([a,r,c,l],p[0],'#738069',opacity);
     ctx.save();ctx.globalAlpha=.2*opacity;
     line([{x:a.x+2,y:a.y+3},{x:r.x-3,y:r.y+3},{x:c.x-2,y:c.y-2},{x:l.x+3,y:l.y-2}], '#536047');
-    // Fixed, slightly irregular pencil marks; the texture never jitters between frames.
-    for(let j=1;j<5;j++){const f=j/6;const v={x:r.x+(c.x-r.x)*f,y:r.y+(c.y-r.y)*f};line([{x:v.x,y:v.y+4*scale},{x:v.x-4*scale,y:v.y+16*scale}], '#637154');}
-    if(b.w>50&&b.d>50){const x=b.x+b.w*.2,z=b.z+b.d*.25;line([project(x,z,b.y+.5),project(x+b.w*.33,z+1,b.y+.5)],'#97a28a');}
+    // Cut paper edges have a pale rim and short, fixed graphite hatching.
+    ctx.globalAlpha = .53 * opacity;
+    for (const fraction of [.18, .43, .7]) {
+      const start = project(b.x + b.w * fraction, b.z + b.d, b.y - E.STEP * .28);
+      const end = project(b.x + b.w * (fraction + .1), b.z + b.d, b.y - E.STEP * .3);
+      line([start, end], '#fff8df');
+    }
+    ctx.globalAlpha = .4 * opacity;
+    for (const fraction of [.19, .31, .48, .65, .81]) {
+      const start = project(b.x + b.w, b.z + b.d * fraction, b.y - E.STEP * .45);
+      const end = project(b.x + b.w, b.z + b.d * (fraction + .07), b.y - E.STEP * .78);
+      line([start, end], '#65745d');
+    }
+    if (b.w > 50 && b.d > 50) {
+      const x = b.x + b.w * .2, z = b.z + b.d * .25;
+      line([project(x, z, b.y + .5), project(x + b.w * .33, z + 1, b.y + .5)], '#97a28a');
+    }
     ctx.restore();ctx.globalAlpha=1;
   }
   function cloud(x,y,size){ctx.save();ctx.translate(x,y);ctx.scale(size,size);ctx.strokeStyle='#b6beac';ctx.fillStyle='#f7f8ee90';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-35,10);ctx.bezierCurveTo(-53,8,-48,-14,-31,-13);ctx.bezierCurveTo(-28,-39,8,-39,13,-15);ctx.bezierCurveTo(34,-24,47,3,27,10);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-33,14);ctx.quadraticCurveTo(0,17,28,13);ctx.stroke();ctx.restore();}
   function backdrop(){
     ctx.clearRect(0,0,width,height);
-    ctx.strokeStyle='#e9ecdf';ctx.lineWidth=.65;
+    ctx.strokeStyle='#e9e4d3';ctx.lineWidth=.65;
     for(let y=25;y<height;y+=34){ctx.beginPath();ctx.moveTo(18,y);ctx.lineTo(width-18,y);ctx.stroke();}
     const drift=reduced?0:Math.sin(clock*.18)*5;
     cloud(width*.19+drift,height*.33,Math.min(.8,scale));cloud(width*.82-drift,height*.17,Math.min(.65,scale));

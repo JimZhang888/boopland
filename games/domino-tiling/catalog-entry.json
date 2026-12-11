@@ -34,5 +34,5 @@
       "description": "Divida a grade em dominós e use cada combinação uma única vez. Explore 24 desafios a lápis com solução única."
     }
   },
-  "cover": "./games/domino-tiling/cover.svg"
+  "cover": "./games/domino-tiling/cover-boop.webp"
 }

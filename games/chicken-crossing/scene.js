@@ -1,13 +1,15 @@
 /* All artwork is drawn locally: paper washes, pencil lines, and little cut-out travellers. */
 (() => {
   'use strict';
-  const ink = '#59624e';
-  const paints = ['#a5b5a3', '#c48c79', '#d4bb80', '#9eb3bc'];
+  const ink = '#625e4d';
+  const paints = ['#a8b49a', '#c48c79', '#d4b77d', '#a0b4bc'];
   const noise = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   class Scene {
     constructor(canvas) {
       this.canvas = canvas; this.ctx = canvas.getContext('2d'); this.width = 0; this.height = 0;
       this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.chick = new Image();
+      this.chick.src = 'little-chick.webp';
       const paper = document.createElement('canvas'); paper.width = paper.height = 160;
       const pen = paper.getContext('2d');
       for (let i = 0; i < 1300; i++) {
@@ -42,9 +44,14 @@
       const c = this.ctx; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = color; c.fill();
       if (outline) { c.strokeStyle = outline; c.lineWidth = 0.025; c.stroke(); }
     }
+    paintedShape(draw, fill, outline, width) {
+      const c = this.ctx;
+      c.beginPath(); draw(c); c.closePath();
+      c.fillStyle = fill; c.fill(); c.strokeStyle = outline; c.lineWidth = width; c.stroke();
+    }
     ground(row, lane, time) {
       const c = this.ctx, s = this.unit, type = lane?.type || 'grass', seed = lane?.seed || row * 17;
-      const fill = type === 'road' ? '#cfcbbf' : type === 'river' ? '#b4cdd0' : type === 'rail' ? '#e4d7c0' : row % 2 ? '#dfe4cb' : '#d5ddbf';
+      const fill = type === 'road' ? '#c8c3b7' : type === 'river' ? '#b6ced0' : type === 'rail' ? '#e0cfb3' : row % 2 ? '#e2e5ca' : '#d9dfbf';
       this.path([this.point(-12, row + 0.5), this.point(23, row + 0.5), this.point(23, row - 0.5), this.point(-12, row - 0.5)], fill, null);
       if (type === 'grass') {
         for (let i = -6; i < 17; i++) {
@@ -53,9 +60,13 @@
           if (f < 0.6) {
             this.line([[x - s * .07, y], [x - s * .1, y - s * .08]], '#a5b791', .7);
             this.line([[x, y], [x + s * .035, y - s * .11]], '#a5b791', .7);
-          } else if (f > .86) {
-            c.fillStyle = '#f3f1d5'; c.beginPath(); c.arc(x, y, s * .04, 0, 7); c.fill();
-            c.fillStyle = '#c4ad6c'; c.beginPath(); c.arc(x, y, s * .017, 0, 7); c.fill();
+          } else if (f > .82) {
+            this.line([[x, y + s * .11], [x - s * .024, y + s * .034]], '#89976f', .9);
+            for (let p = 0; p < 5; p++) {
+              const a = p * 2 * Math.PI / 5;
+              this.ellipse(x + Math.sin(a) * s * .038, y + Math.cos(a) * s * .033, s * .029, s * .025, '#fbf1d6');
+            }
+            this.ellipse(x, y, s * .025, s * .022, '#bb9352');
           }
         }
         this.line([this.point(-7, row + .48), this.point(18, row + .48)], '#bac9a44a', .8);
@@ -74,10 +85,11 @@
         }
       }
       if (type === 'river') {
-        this.line([this.point(-9, row + .48), this.point(19, row + .48)], '#92b3a4', 1);
+        this.line([this.point(-9, row + .48), this.point(19, row + .48)], '#7f9f97', 1);
         for (let i = -5; i < 17; i++) {
           const x = i + noise(seed + i) + (this.reduced ? 0 : Math.sin(time * .7 + i) * .1), r = row + noise(seed + i * 3) * .65 - .35;
           this.line([this.point(x, r), this.point(x + .15, r + .015), this.point(x + .4, r)], '#e6eee29e', Math.max(1, s * .022));
+          if (i % 3 === 0) this.line([this.point(x + .14, r - .075), this.point(x + .32, r - .065)], '#71999d70', .8);
         }
       }
       if (type === 'rail') {
@@ -107,7 +119,12 @@
       this.ellipse(.12, .08, .4, .12, '#596c4020');
       this.path([[-.08, .03], [.08, .04], [.07, -.55], [-.04, -.59]], '#b4a183', '#7a7c62', .018);
       const paint = noise(seed) > .5 ? '#a6bb91' : '#bbca9c';
-      this.path([[-.42, -.42], [-.33, -.7], [-.39, -.85], [-.22, -1.06], [.03, -1.12], [.32, -.95], [.33, -.75], [.43, -.53], [.24, -.34], [-.08, -.3]], paint, '#829371', .022);
+      this.paintedShape(p => {
+        p.moveTo(-.4, -.48); p.quadraticCurveTo(-.48, -.62, -.35, -.75);
+        p.quadraticCurveTo(-.45, -.99, -.2, -1.03); p.quadraticCurveTo(-.06, -1.2, .12, -1.08);
+        p.quadraticCurveTo(.34, -1.11, .35, -.85); p.quadraticCurveTo(.5, -.69, .36, -.53);
+        p.quadraticCurveTo(.45, -.33, .2, -.34); p.quadraticCurveTo(-.03, -.24, -.4, -.48);
+      }, paint, '#7b8a69', .022);
       this.line([[-.34, -.48], [-.28, -.68], [-.31, -.83], [-.15, -1.01]], '#edf0cf88', .025);
       for (let i = 0; i < 5; i++) {
         const xx = -.25 + i * .1, yy = -.54 - noise(seed + i) * .27;
@@ -142,16 +159,24 @@
       this.ellipse(.07, .17, w + .07, .26, '#52604825');
       this.ellipse(-w + .24, .1, .14, .17, '#636a5b'); this.ellipse(w - .23, .1, .14, .17, '#636a5b');
       this.ellipse(-w + .24, .11, .055, .08, '#bfc2b1'); this.ellipse(w - .23, .11, .055, .08, '#bfc2b1');
-      this.path([[-w, -.28], [-w + .06, -.42], [w - .14, -.42], [w, -.28], [w, .02], [w - .07, .09], [-w + .04, .09]], paints[o.color], '#77806b', .022);
+      this.paintedShape(p => {
+        p.moveTo(-w, -.15); p.quadraticCurveTo(-w - .02, -.39, -w + .13, -.42);
+        p.lineTo(w - .22, -.42); p.quadraticCurveTo(w, -.43, w, -.23);
+        p.lineTo(w, .01); p.quadraticCurveTo(w, .09, w - .1, .09); p.lineTo(-w + .1, .09);
+        p.quadraticCurveTo(-w, .07, -w, -.03);
+      }, paints[o.color], '#706f59', .024);
       this.path([[-w, -.03], [w, -.03], [w, .03], [w - .07, .09], [-w + .04, .09]], '#71826926', null);
       if (o.width > 1.8) {
         this.path([[-w + .04, -.4], [-w + .04, -.75], [w - .55, -.75], [w - .46, -.42]], '#e3ddc7', '#8c927b', .023);
         for (let i = -w + .22; i < w - .55; i += .16) this.line([[i, -.68], [i, -.45]], '#a9ad9566', .015);
         this.path([[w - .45, -.43], [w - .5, -.68], [w - .24, -.65], [w - .06, -.43]], '#d7e3dd', '#7c8e83', .019);
       } else {
-        this.path([[-w + .2, -.41], [-w + .35, -.66], [w - .36, -.64], [w - .13, -.41]], '#d9e4dc', '#768b7b', .022);
+        this.paintedShape(p => {
+          p.moveTo(-w + .18, -.41); p.quadraticCurveTo(-w + .28, -.7, -w + .46, -.69);
+          p.lineTo(w - .45, -.69); p.quadraticCurveTo(w - .31, -.68, w - .13, -.41);
+        }, '#d9e3d8', '#707d6b', .023);
         this.line([[-.02, -.63], [.04, -.42]], '#839180', .023);
-        this.line([[-w + .34, -.69], [w - .36, -.67]], paints[o.color], .07);
+        this.line([[-w + .43, -.69], [w - .43, -.69]], paints[o.color], .055);
       }
       this.line([[w - .06, -.27], [w - .06, -.15]], '#fff7cd', .06);
       this.line([[-w + .035, -.23], [-w + .035, -.14]], '#b67e68', .045);
@@ -159,6 +184,10 @@
       this.line([[.24, -.39], [.21, -.09], [.28, .017]], '#645e4f62', .019);
       this.line([[-w + .26, -.31], [w - .24, -.3]], '#fff4db78', .02);
       this.line([[-w + .49, -.03], [-w + .62, -.06]], '#645e4f70', .02);
+      for (let i = 0; i < 3; i++) {
+        const stripe = -w + .2 + i * .065;
+        this.line([[stripe, -.25], [stripe + .035, -.06]], '#726d5545', .012);
+      }
       this.line([[-w + .12, -.36], [-w + .27, -.37]], '#fffbed99', .02); c.restore();
     }
     signal(lane, x) {
@@ -183,7 +212,7 @@
         c.save(); c.translate(px, py); c.transform(s, -s * .105, 0, s, 0, 0); c.scale(lane.dir, 1);
         this.ellipse(.1, .13, 1, .22, '#58644728');
         for (const wheel of [-.64, .62]) this.ellipse(wheel, .1, .16, .16, '#666f60');
-        this.path([[-.97, -.58], [-.86, -.81], [.76, -.81], [.97, -.54], [.97, .02], [-.97, .02]], i ? '#aab9aa' : '#b3bd9e', '#69765f', .025);
+        this.path([[-.97, -.58], [-.86, -.81], [.76, -.81], [.97, -.54], [.97, .02], [-.97, .02]], i ? '#b7bca4' : '#b88170', '#6f6954', .025);
         this.line([[-.94, -.14], [.96, -.14]], '#e9deaf', .09);
         for (let j = 0; j < 3; j++) this.path([[-.7 + j * .5, -.62], [-.35 + j * .5, -.62], [-.35 + j * .5, -.32], [-.7 + j * .5, -.32]], '#dce4d9', '#819383', .018);
         if (!i) { this.line([[.95, -.45], [.95, -.3]], '#f3edc0', .08); this.path([[.2, -.82], [.48, -.82], [.48, -.94], [.2, -.94]], '#8c9980', '#69765f', .02); }
@@ -202,6 +231,12 @@
       }
       c.translate(0, -jumping * .3); c.scale(p.facing === 'left' ? -1 : 1, 1);
       if (game.status === 'dead' && ['car', 'train'].includes(game.reason)) { c.rotate(-.5); c.scale(1.1, .7); }
+      if (this.chick.naturalWidth) {
+        const height = 1.15, width = height * this.chick.naturalWidth / this.chick.naturalHeight;
+        c.drawImage(this.chick, -width / 2, .15 - height, width, height);
+        c.restore();
+        return;
+      }
       this.line([[-.12, -.02], [-.14, .15], [-.23, .15]], '#ae8850', .035);
       this.line([[.09, -.02], [.14, .13], [.23, .13]], '#ae8850', .035);
       this.path([[-.24, -.21], [-.45, -.43], [-.44, -.13], [-.22, -.04]], '#eee0a9', ink, .022);

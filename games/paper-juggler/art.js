@@ -1,6 +1,6 @@
 /* The stage is printed in layers so the cut-paper joints can move independently. */
 const PaperTheatre = (() => {
-  const ink = '#473e35', red = '#ae6255', cream = '#f7ecd1', gold = '#cda458', blue = '#667f80';
+  const ink = '#51463a', red = '#a77261', cream = '#f9eed6', gold = '#c6a46c', blue = '#7c9188';
   const defs = `<defs>
     <pattern id="fibers" width="31" height="27" patternUnits="userSpaceOnUse">
       <path d="m2 7 2-.4m8 11 1.4.3m11-14 2 .4m-5 18 2 .2m-16 1 .8-.2" stroke="#756751" stroke-width=".65" opacity=".26"/>
@@ -38,6 +38,7 @@ const PaperTheatre = (() => {
       <path d="M-31-75q28-21 62-4c9 16 7 47-1 60Q20-3 3 1q-18-2-29-17-9-14-9-33Z" fill="#edcfaa"/>
       <path d="M-32-53q-2 36 22 47-15-2-22-20l-4-21Z" fill="url(#shade)" stroke="none"/>
       <path d="M-34-56q-4-14 2-25 16-16 45-10l22 8q4 11 1 25l-6-10-5 1-3-7q-13 6-24 1-6 9-18 8l-6 9-3-9Z" fill="#514638"/>
+      <path d="M-29-68q15-3 21-12m-13 13q13-4 19-13m8 4q9 1 17-3m-1 5 4 4" fill="none" stroke="#a08668" stroke-width="1.15" opacity=".76"/>
       <path d="M-21-48q5-6 12-3m19-1q7-5 15-1" fill="none" stroke-width="2.4"/>
       <g fill="${ink}" stroke="none"><ellipse cx="-14" cy="-42" rx="2.3" ry="3.5"/><ellipse cx="17" cy="-44" rx="2.3" ry="3.5"/></g>
       <g fill="#c37b67" stroke="none"><ellipse cx="-23" cy="-31" rx="6.8" ry="4" transform="rotate(14 -23 -31)"/><ellipse cx="27" cy="-34" rx="5.7" ry="3.6" transform="rotate(-20 27 -34)"/></g>
@@ -108,11 +109,11 @@ const PaperTheatre = (() => {
       const x=i*w/14;
       boards+=`<path d="M${x} ${foot}l${(x-cx)*.12} ${h-foot}" fill="none" stroke="#95866d" stroke-width="1"/>`;
     }
-    return `<rect width="${w}" height="${h}" fill="#f4e9cc"/><path d="${rays}" fill="#eadbb4" opacity=".33"/>
+    return `<rect width="${w}" height="${h}" fill="#f7edda"/><path d="${rays}" fill="#e7d4ae" opacity=".31"/>
       <rect width="${w}" height="${h}" fill="url(#fibers)"/>
       <g fill="#ad905e" opacity=".8">${stars}</g>
       <path d="M0 ${foot}Q${cx} ${foot-1.5} ${w} ${foot}V${h}H0Z" fill="#d8c5a3" stroke="#655849"/>
-      ${boards}<path d="M0 ${h*.977}Q${cx} ${h*.97} ${w} ${h*.978}" fill="none" stroke="#ab977e"/>
+      ${boards}<path d="M0 ${h*.977}Q${cx} ${h*.97} ${w} ${h*.978}M${w*.08} ${h*.951}q${w*.19} -1 ${w*.24} 0m${w*.52} 1q${w*.07} 1 ${w*.17} -1" fill="none" stroke="#ab9679"/>
       ${use('drape',`scale(${curtainX} ${curtainY})`)}${use('drape',`translate(${w} 0) scale(${-curtainX} ${curtainY})`)}${drapery}`;
   }
 
@@ -156,7 +157,7 @@ const PaperTheatre = (() => {
     const a=p(t0),b=p(t1),mid=p((t0+t1)/2);
     return `M${f(a[0])} ${f(a[1])}Q${f(2*mid[0]-(a[0]+b[0])/2)} ${f(2*mid[1]-(a[1]+b[1])/2)} ${f(b[0])} ${f(b[1])}`;
   }
-  const palette=['#a15d52','#56797c','#a37e37'];
+  const palette=['#966152','#597572','#8c713c'];
   function preview(L) {
     const ball={id:0,from:0,startY:.704};
     const ts=[.16,.5,.84], ids=[0,2,1];

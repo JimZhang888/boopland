@@ -103,3 +103,9 @@ dialog::backdrop{background:#35413966}
 @media(max-height:390px) and (orientation:landscape){#scores{grid-template-columns:1fr 1fr;gap:4px 9px}#scores div{font-size:12px;gap:2px}#scores b{white-space:nowrap}.result-heading h3{font-size:16px}.result-actions{gap:4px}.result-actions button{padding:3px 7px}}
 @media(prefers-reduced-motion:no-preference){.plate,.swatch,.primary{transition:background-color .12s,box-shadow .12s}.edition.fresh .sheet{animation:press .28s ease-out}@keyframes press{0%{transform:translateY(2px);filter:brightness(.94)}100%{transform:translateY(0)}}}
 
+
+.sample .sheet, .edition .sheet { background-image: url("grain.svg"); }
+.plate {
+  background-image: repeating-linear-gradient(3deg, #8d785b20 0 1px, transparent 1px 6px), url("grain.svg");
+  border-radius: 4px 5px 3px 5px;
+}

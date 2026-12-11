@@ -10,3 +10,7 @@
 @media(max-width:380px) and (min-height:551px){.center-note>span:last-child{display:none}.center-note{margin-top:8px}.trick-label{display:none}.trick-cards{min-height:0;height:50px}.trick-cards .card{height:50px;width:34px}.trick-cards .card-rank{font-size:15px;top:4px;left:3px}.trick-cards .card-suit{font-size:11px;left:3px;top:23px}.trick-cards .card-center{font-size:18px}.trick-cards .joker .card-rank{font-size:7px}.player-action{font-size:10px;margin-top:3px}}
 dialog{overflow:hidden}.dialog-sheet{max-height:calc(100dvh - 28px)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.card:not(.back-card) { background-image: url('./paper.svg'), linear-gradient(147deg,#fffef8 45%,#f3ead7); }
+.card .card-center { text-shadow:.9px .6px #99855e4a; }
+.card.back-card { background-image:repeating-linear-gradient(55deg,transparent 0 4px,#6c805745 4px 4.8px),repeating-linear-gradient(125deg,#e9e7cf 0 5px,#d3dfc5 5px 6px); }

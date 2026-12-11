@@ -91,7 +91,9 @@
   function drawTile(tile){
     let {x,y,w,h}=tile;const hit=tile.hit>0?tile.hit/.1:0;ctx.save();if(hit&&!reduced.matches){ctx.translate(x+w/2,y+h/2);ctx.scale(1+hit*.035,1-hit*.03);ctx.translate(-x-w/2,-y-h/2);}
     tilePath(x+1.5,y+2.5,w,h);ctx.fillStyle='#5663430d';ctx.fill();tilePath(x,y,w,h);ctx.fillStyle=tile.type==='bomb'?'#e7c6b3':palette[tile.color];ctx.fill();ctx.strokeStyle=tile.type==='bomb'?'#ac795e':outlines[tile.color];ctx.lineWidth=1.3;ctx.stroke();
-    ctx.globalAlpha=.27;tilePath(x+2.2,y+1.8,w-4,h-4,.5);ctx.lineWidth=.7;ctx.stroke();
+    ctx.globalAlpha=.35;tilePath(x+2.2,y+1.8,w-4,h-4,.5);ctx.lineWidth=.7;ctx.stroke();
+    line(x+6,y+4,x+w-8,y+4,'#fff7e7',1.1);
+    line(x+5,y+h-2,x+w-7,y+h-2,'#817154',.85);
     ctx.save();ctx.clip();for(let j=0;j<4;j++)line(x+5+j*7,y+h-5,x+14+j*7,y+h-12,ctx.strokeStyle,.7);ctx.restore();ctx.globalAlpha=1;
     if(hit){tilePath(x,y,w,h);ctx.fillStyle=`rgba(255,254,247,${hit*.5})`;ctx.fill();}
     if(tile.type==='bomb'){ctx.save();ctx.translate(x+w/2,y+22);ctx.rotate(tile.id*.17);for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);line(0,-6,0,-15,'#955c43',2.8);}circle(0,0,5,'#955c43');ctx.restore();text(tile.hp,x+w/2,y+46,13,'#895339',600);}
@@ -113,6 +115,7 @@
       b.trail??=[];if(game.state==='volley')b.trail.push({x:b.x,y:b.y});if(b.trail.length>4)b.trail.shift();
       if(!reduced.matches){ctx.beginPath();b.trail.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=game.fury?'#c78e6255':'#8b9e6a40';ctx.lineWidth=6;ctx.lineCap='round';ctx.stroke();}
       circle(b.x+1,b.y+1,5.5,'#4b60481c');circle(b.x,b.y,b.r,game.fury?'#d5a36f':'#a5bc8a',game.fury?'#a47041':'#566e44',1.1);circle(b.x-1.6,b.y-1.8,1.6,'#fffef7');
+      ctx.beginPath();ctx.arc(b.x+.3,b.y+.3,b.r*.68,.05,1.6);ctx.strokeStyle='#526b46a0';ctx.lineWidth=.7;ctx.stroke();
     }
     for(const ring of rings){ctx.globalAlpha=Math.max(0,ring.life/.4);circle(ring.x,ring.y,ring.r,null,ring.color,2);ctx.globalAlpha=1;}
     for(const p of particles){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.min(1,p.life*3);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);ctx.strokeStyle='#67705255';ctx.lineWidth=.7;ctx.strokeRect(-p.size/2,-p.size/2,p.size,p.size*.65);ctx.restore();}

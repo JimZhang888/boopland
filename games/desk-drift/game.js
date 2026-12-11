@@ -173,7 +173,7 @@
     for(let x=0;x<E.WIDTH;x+=32) line(b,x,0,x,E.HEIGHT,'#819a9c10');
     for(let y=0;y<E.HEIGHT;y+=32) line(b,0,y,E.WIDTH,y,'#819a9c10');
     // Sparse fixed grain and faint doubled outlines keep the sheet quiet and hand drawn.
-    for(let i=0;i<2400;i++){const x=(i*137.27)%E.WIDTH,y=(i*81.71)%E.HEIGHT;b.fillStyle=i%2?'#827f6810':'#ffffff60';b.fillRect(x,y,.8,.8);}
+    for(let i=0;i<2400;i++){const x=(i*137.27)%E.WIDTH,y=(i*81.71)%E.HEIGHT;b.fillStyle=i%2?'#827f681a':'#ffffff70';b.fillRect(x,y,i%7===0?2.2:.8,.65);}
     b.lineCap='round'; b.lineJoin='round';
     path(b,E.points,true); b.strokeStyle='#65705518'; b.lineWidth=E.ROAD+9; b.stroke();
     path(b,E.points,true); b.strokeStyle='#9aa28d'; b.lineWidth=E.ROAD+3; b.stroke();
@@ -210,6 +210,14 @@
     for(const x of [-12,9])for(const y of [-12,8]){c.save();c.translate(x,y+2);if(x>0&&!ghost)c.rotate(car.steer*.35);round(c,-4,-2,8,4,1);c.fill();c.restore();}
     round(c,-17,-9,34,18,5);c.fillStyle=ghost?'#b2d3d8':'#8da678';c.fill();c.strokeStyle=ghost?'#487e94':'#4f6245';c.lineWidth=1.4;c.stroke();
     round(c,-3,-7,11,14,2);c.fillStyle=ghost?'#d5e9e8':'#e6eddc';c.fill();c.stroke();
+    if (!ghost) {
+      line(c,-.5,-6,-.5,6,'#748c72',.8);
+      line(c,4,-5,7,-2,'#fcfae8',.9);
+      line(c,9,-7,12,-5,'#dae0be',1.05);
+      line(c,9,6,12,4,'#627952',.85);
+      line(c,-13,-5,-8,-5,'#d4dbb4',1.1);
+      line(c,-13,5,-8,5,'#60754e',.85);
+    }
     line(c,-12,-6,-12,6,ghost?'#5d91a5':'#c2d1ad',2);line(c,14,-6,14,-2,'#fffde3',2.5);line(c,14,2,14,6,'#fffde3',2.5);
     if(!ghost){line(c,-16,-5,-16,-2,'#b88373',2);line(c,-16,2,-16,5,'#b88373',2);}
     c.restore();

@@ -57,9 +57,10 @@
       const halo = svg('circle', { class: 'node-halo' });
       const face = svg('circle', { class: 'node-face', fill: palette[color] });
       const stitches = svg('path', { class: 'node-thread' });
-      group.append(hit, halo, face, stitches);
+      const twist = svg('path', { class: 'node-twist' });
+      group.append(hit, halo, face, twist, stitches);
       $('node-layer').append(group);
-      return { group, hit, halo, face, stitches, color };
+      return { group, hit, halo, face, twist, stitches, color };
     });
   }
   function loadLevel(index, resume = null) {
@@ -110,13 +111,14 @@
       paths.forEach(path => path.setAttribute('d', d));
     });
     const crowded = new Set(result.crowded.flat());
-    nodeElements.forEach(({ group, hit, halo, face, stitches, color }, id) => {
+    nodeElements.forEach(({ group, hit, halo, face, twist, stitches, color }, id) => {
       const p = positions[id]; group.setAttribute('transform', `translate(${p.x} ${p.y})`);
       const nearest = Math.min(...positions.filter((_, other) => other !== id).map(q => E.distance(p, q)));
       // Keep neighboring knots visually separate on a small screen. The generous
       // pointer target stays unchanged, and nearest-node picking resolves overlaps.
       const knotRadius = Math.min(radius, Math.max(8, nearest * .38));
       hit.setAttribute('r', hitRadius); face.setAttribute('r', knotRadius); halo.setAttribute('r', knotRadius + 9 / k);
+      twist.setAttribute('d', `M${-.71*knotRadius},${-.27*knotRadius}Q0,${-.83*knotRadius} ${.59*knotRadius},${-.42*knotRadius}M${-.54*knotRadius},${.53*knotRadius}Q0,${.77*knotRadius} ${.55*knotRadius},${.43*knotRadius}`);
       group.classList.toggle('selected', drag?.id === id || hint?.id === id);
       group.classList.toggle('crowded', crowded.has(id) && !won);
       group.style.opacity = won ? '.8' : '1';

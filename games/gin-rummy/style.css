@@ -10,3 +10,7 @@
 @media(max-width:360px) and (orientation:portrait){h1{font-size:21px;white-space:nowrap}.title-art{display:none}.topbar{gap:6px}}
 @media(orientation:landscape) and (max-height:540px){.notebook{grid-template-columns:132px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.card:not(.selected), .discard-pile { background-image: url('./paper.svg'), linear-gradient(148deg,#fffef8 48%,#f4ead5); }
+.card .center-suit, .pile .center-suit { text-shadow: 1px .6px #ab9b7a45; }
+.card::after { border-color:#b4a48260; border-bottom-style:dashed; }

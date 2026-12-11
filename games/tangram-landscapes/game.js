@@ -6,8 +6,8 @@
   const board=$('board'), layer=$('pieces'), dialog=$('dialog');
   const atlas=$('atlas'), atlasButton=$('atlas-button');
   const kind=['large','large','medium','square','para','small','small'];
-  const colors=['#8ca899','#c69779','#b0b787','#d7bc86','#83a5af','#b8a7b4','#a9b9a5'];
-  const inks=['#526f61','#86694f','#747c54','#8c7852','#587682','#816d7c','#6e826b'];
+  const colors=['#829a83','#c18f77','#bac193','#d8ba80','#8ba7ac','#b8a4a8','#a8b8a6'];
+  const inks=['#526957','#805e4f','#697452','#806b46','#506f77','#775d68','#5b735e'];
   // Small woodcut-like marks are fixed to the paper as it turns.
   const engravings=[
     'M-.30 .13 -.07-.14 .06 .02 .14-.07 .31 .13m-.47 .04 .33 .002m-.22 .055 .12 .003',
@@ -107,7 +107,7 @@
     const edge=' stroke-linejoin="round" vector-effect="non-scaling-stroke"';
     g.innerHTML='<path d="'+d+'" fill="'+colors[id]+'" stroke="'+inks[id]+'" stroke-width="1.5" filter="url(#shadow)"'+edge+'/>'+
       '<path d="'+d+'" fill="url(#tangrain)" pointer-events="none"/>'+
-      '<path transform="scale(.929)" d="'+d+'" fill="none" stroke="#fffae3" opacity=".55" stroke-width=".8"'+edge+'/>'+
+      '<path transform="scale(.947)" d="'+d+'" fill="none" stroke="#faf1d6" opacity=".68" stroke-width=".9" pointer-events="none"'+edge+'/>'+
       '<path d="'+engravings[id]+'" fill="none" stroke="'+inks[id]+'" stroke-width=".018" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
       '<path class="selection" d="'+d+'" fill="none" stroke="#344f45" stroke-width="2.8" visibility="hidden"'+edge+'/>';
     g.addEventListener('focus',()=>select(id));groups[id]=g;layer.append(g);
@@ -172,7 +172,7 @@
   function drawTarget(){
     const {tx,ty,unit}=layout, node=$('target');
     node.setAttribute('transform','translate('+tx+' '+ty+') scale('+unit+')');
-    node.innerHTML='<path d="'+scene.path+'" fill="#b2beaa" fill-rule="evenodd" stroke="#627a68" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'+
+    node.innerHTML='<path d="'+scene.path+'" fill="#c0c6aebb" fill-rule="evenodd" stroke="#627665" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'+
       '<path d="'+scene.path+'" fill="url(#tangrain)" opacity=".85" fill-rule="evenodd"/>'+
       scene.tiles.slice(0,Math.max(0,2-current)).map(p=>'<path d="'+path(p)+'" transform="translate('+G.center(p).map(x=>x*.014).join(' ')+') scale(.986)" fill="none" stroke="#f2f1df" stroke-width="1.55" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>').join('');
   }

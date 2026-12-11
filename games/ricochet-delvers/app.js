@@ -11,6 +11,8 @@
   let pointerFire = false, stickPointer = null, aimPointer = null, input = { moveX: 0, moveY: 0 };
   const keys = new Set(), field = $('field'), ctx = field.getContext('2d');
   const overlay = $('overlay'), body = $('modal-body'), actions = $('modal-actions');
+  const sentinel = new Image();
+  sentinel.src = './hero-boop.webp';
   function el(tag, text, className) {
     const node = document.createElement(tag); if (text !== undefined && text !== null) node.textContent = text;
     if (className) node.className = className; return node;
@@ -60,7 +62,7 @@
   function instruction(number, key) { const item = el('div', null, 'instruction'); item.append(el('b', number), el('p', t(key))); body.append(item); }
   function drawGuide(isWelcome) {
     $('modal-title').textContent = t(isWelcome ? 'introHeading' : 'help');
-    if (isWelcome) { const image = el('img', null, 'welcome-cover'); image.src = './cover.svg'; image.alt = ''; body.append(image); }
+    if (isWelcome) { const image = el('img', null, 'welcome-cover'); image.src = './cover-boop.webp'; image.alt = ''; body.append(image); }
     body.append(el('p', t('introLead'), 'lead'));
     ['howMove', 'howAim', 'howPulse', 'howBuild', 'howGoal'].forEach((key, index) => instruction(String(index + 1).padStart(2, '0'), key));
     body.append(el('p', t('duration'), 'muted'));
@@ -139,7 +141,7 @@
     }
     if (mode === 'victory' || mode === 'defeat') {
       const victory = mode === 'victory'; $('modal-title').textContent = t(victory ? 'victoryTitle' : 'defeatTitle');
-      const image = el('img', null, 'result-art'); image.src = './cover.svg'; image.alt = '';
+      const image = el('img', null, 'result-art'); image.src = './cover-boop.webp'; image.alt = '';
       body.append(image, el('p', t(victory ? 'victoryLead' : 'defeatLead'), 'lead'), el('p', resultText(), 'result-stats'), el('p', t('elapsed', { time: timeText() })), el('p', t('seedLabel', { n: state.seed }), 'muted'));
       actions.append(action(t('arsenal'), () => showAuxiliary('arsenal'), 'secondary', 'arsenal'), action(t('newSeed'), freshRun, 'primary', 'new-run'));
     }
@@ -224,7 +226,12 @@
     ctx.fillStyle = '#ddd9c4'; ctx.fillRect(23, 405, 554, 49);
     for (let x = 30; x < 575; x += 48) line([[x, 412], [x + 30, 412], [x + 31, 441], [x + 3, 443]], '#b4b49d60', 1);
     path([[2, 460], [599, 460], [600, 480], [0, 480]], '#bbc2a9');
-    for (let x = 4; x < 600; x += 42) { path([[x, 462], [x, 449], [x + 24, 448], [x + 26, 461]], '#c9cfb7'); line([[x + 4, 452], [x + 20, 452]], '#e8ead9'); }
+    for (let x = 4; x < 600; x += 42) {
+      path([[x, 462], [x, 449], [x + 24, 448], [x + 26, 461]], '#c9cfb7');
+      path([[x + 17, 451], [x + 24, 448], [x + 26, 461], [x + 19, 462]], '#aeb9a1', '#a2ae96', .6);
+      line([[x + 3, 456], [x + 5, 452], [x + 18, 451]], '#e8ead9', 1);
+      line([[x + 11, 459], [x + 15, 456]], '#899780', .65);
+    }
     line([[0, 466], [600, 466]], '#89937b', 1.2);
     for (let x = 13; x < 600; x += 31) line([[x, 469], [x + 12, 468]], '#9ba58c', .7);
     for (const x of [49, 550]) {
@@ -271,13 +278,25 @@
     const p = state.hero;
     if (p.invulnerable && Math.floor(p.invulnerable / 9) % 2 === 0) ctx.globalAlpha = .65;
     ctx.fillStyle = '#7e8b6b30'; ctx.beginPath(); ctx.ellipse(p.x, p.y + 9, 15, 5, 0, 0, Math.PI * 2); ctx.fill();
-    line([[p.x - 5, p.y + 3], [p.x - 7, p.y + 11]], '#716b55', 4); line([[p.x + 5, p.y + 3], [p.x + 7, p.y + 11]], '#716b55', 4);
-    path([[p.x - 9, p.y - 10], [p.x, p.y - 15], [p.x + 10, p.y - 9], [p.x + 13, p.y + 6], [p.x - 13, p.y + 6]], '#98af88', '#5e7155', 1.4);
-    circle(p.x, p.y - 18, 8, '#ddcba9', '#7c7962');
-    path([[p.x - 12, p.y - 19], [p.x - 5, p.y - 31], [p.x + 5, p.y - 28], [p.x + 13, p.y - 19]], '#789470');
-    line([[p.x - 8, p.y - 20], [p.x + 9, p.y - 21]], '#becdb0');
+    const facing = state.aim.x < p.x ? -1 : 1;
+    if (sentinel.complete && sentinel.naturalWidth) {
+      const h = 52, w = h * sentinel.naturalWidth / sentinel.naturalHeight;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.scale(facing,1);
+      ctx.drawImage(sentinel,-w/2,12-h,w,h); ctx.restore();
+    } else {
+      line([[p.x - 5, p.y + 3], [p.x - 7, p.y + 11]], '#716b55', 4); line([[p.x + 5, p.y + 3], [p.x + 7, p.y + 11]], '#716b55', 4);
+      path([[p.x - 9, p.y - 10], [p.x, p.y - 15], [p.x + 10, p.y - 9], [p.x + 13, p.y + 6], [p.x - 13, p.y + 6]], '#98af88', '#5e7155', 1.4);
+      circle(p.x, p.y - 18, 8, '#ddcba9', '#7c7962');
+      line([[p.x - 5, p.y - 23], [p.x - 1, p.y - 20], [p.x - 3, p.y - 17]], '#8b755d', 1.1);
+      circle(p.x + 3, p.y - 16, 1, '#564f40', null);
+      line([[p.x + 1, p.y - 13], [p.x + 4, p.y - 12]], '#9d7660', .8);
+      path([[p.x - 12, p.y - 19], [p.x - 5, p.y - 31], [p.x + 5, p.y - 28], [p.x + 13, p.y - 19]], '#789470');
+      line([[p.x - 8, p.y - 20], [p.x + 9, p.y - 21]], '#becdb0');
+      line([[p.x - 6, p.y - 5], [p.x - 7, p.y + 1], [p.x - 11, p.y + 2]], '#6c8667', .8);
+      line([[p.x - 6, p.y + 3], [p.x + 7, p.y + 2]], '#bacc9d', .8);
+    }
     const angle = Math.atan2(state.aim.y - p.y, state.aim.x - p.x), ex = p.x + Math.cos(angle) * 23, ey = p.y + Math.sin(angle) * 23;
-    line([[p.x + 5, p.y - 5], [ex, ey]], '#867453', 4); circle(ex, ey, 5.3, '#d6b880', '#806f50');
+    line([[p.x + 5 * facing, p.y - 5], [ex, ey]], '#867453', 4); circle(ex, ey, 5.3, '#d6b880', '#806f50');
     ctx.globalAlpha = 1;
     if (!mode && state.phase === 'battle') {
       const dx = Math.cos(angle), dy = Math.sin(angle); ctx.setLineDash([3, 6]); line([[p.x + dx * 30, p.y + dy * 30], [p.x + dx * 105, p.y + dy * 105]], '#849b75', 1.2); ctx.setLineDash([]);

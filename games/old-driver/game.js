@@ -252,7 +252,10 @@
     roundRect(-l / 2, -w / 2, l, w, 4, active ? '#d4dfc4' : '#eeeade', active ? '#7c9469' : '#d0cdbf', active ? 2 : 1.5);
     if (active) {
       ctx.setLineDash([5, 4]); roundRect(-E.LENGTH / 2, -E.WIDTH / 2, E.LENGTH, E.WIDTH, 6, null, '#90a27d', 1); ctx.setLineDash([]);
-      ctx.fillStyle = '#869b6f'; ctx.font = 'bold 25px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('P', -10, 0);
+      for (const offset of [-4, 2, 8]) {
+        path([[-l / 2 + 7, w / 2 - 9 + offset], [-l / 2 + 13, w / 2 - 14 + offset]], '#788e654d', .85);
+      }
+      ctx.fillStyle = '#5f784e'; ctx.font = 'bold 25px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('P', -10, 0);
       arrow(22, 0, 0, 22, '#758b60');
       path([[-l / 2 - 3, -w / 2 + 8], [-l / 2 - 3, -w / 2 - 3], [-l / 2 + 9, -w / 2 - 3]], '#839471');
       path([[l / 2 + 3, w / 2 - 8], [l / 2 + 3, w / 2 + 3], [l / 2 - 9, w / 2 + 3]], '#839471');
@@ -262,7 +265,7 @@
   function drawCar(car, player = false) {
     ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.angle);
     const l = car.length || E.LENGTH, w = car.width || E.WIDTH, x = -l / 2, y = -w / 2;
-    const fill = player ? '#b8c99e' : car.color || '#c0cad0';
+    const fill = player ? '#b6c49b' : car.color || '#bec8ca';
     roundRect(x + 3, y + 4, l, w, 7, '#48523f18');
     for (const side of [-1, 1]) for (const axle of [-1, 1]) {
       ctx.save(); ctx.translate(axle * l * 0.3, side * (w / 2 + 1)); if (player && axle === 1) ctx.rotate(game.car.steer);
@@ -273,6 +276,9 @@
     path([[9, -w / 2 + 5], [13, -w / 2 + 6], [15, w / 2 - 6], [10, w / 2 - 5]], '#647869', 1.1, true);
     path([[-12, -w / 2 + 6], [-17, -w / 2 + 7], [-17, w / 2 - 7], [-12, w / 2 - 6]], '#88978b', 1, true);
     path([[18, -w / 2 + 4], [l / 2 - 5, -w / 2 + 5], [l / 2 - 3, w / 2 - 5], [18, w / 2 - 4]], '#7d8e6e66', 0.8);
+    path([[19, y + 6], [l / 2 - 6, y + 8]], '#f5f1d8bb', 1.1);
+    path([[x + 7, y + 8], [x + 9, y + 12], [x + 11, y + 8]], '#776c554d', .8);
+    path([[x + 11, w / 2 - 7], [x + 16, w / 2 - 10], [x + 21, w / 2 - 9]], '#75694c66', .8);
     for (const side of [-1, 1]) {
       roundRect(l / 2 - 4, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, '#fcf4cb', '#b2ae87', 0.6);
       roundRect(x + 1, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, player && input().brake ? '#b57465' : '#b89883');
@@ -307,8 +313,8 @@
   }
   function draw() {
     ctx.setTransform(canvas.width / E.W, 0, 0, canvas.height / E.H, 0, 0); ctx.clearRect(0, 0, E.W, E.H);
-    roundRect(8, 8, E.W - 16, E.H - 16, 13, '#e4e1d5', '#c7c8b6');
-    roundRect(27, 27, E.W - 54, E.H - 54, 10, '#efede3', '#d0cfc0');
+    roundRect(8, 8, E.W - 16, E.H - 16, 13, '#e5dccb', '#bab5a0');
+    roundRect(27, 27, E.W - 54, E.H - 54, 10, '#f2edde', '#d0c8b2');
     for (let i = 0; i < 290; i++) {
       const x = 35 + ((i * 117.7) % 730), y = 35 + ((i * 71.3) % 490);
       path([[x, y], [x + 1.5 + (i % 3), y - 0.5]], '#a4a38d18', 0.7);

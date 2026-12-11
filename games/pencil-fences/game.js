@@ -70,7 +70,8 @@
     board.setAttribute('viewBox', [-29,-29,width+58,height+58].join(' '));
     const land = svg('g', { 'aria-hidden': true }, board);
     // A fine paper lip frames the grid without looking like an extra playable edge.
-    svg('rect', { x:-5, y:-5, width:width+10, height:height+10, fill:'#f8f5e5', stroke:'#c6c8af', 'stroke-width':1.1 }, land);
+    svg('rect', { x:-4, y:-3, width:width+10, height:height+10, rx:2, fill:'#b8af94', opacity:.58 }, land);
+    svg('rect', { x:-5, y:-5, width:width+10, height:height+10, rx:2, fill:'#f8f3de', stroke:'#b7b498', 'stroke-width':1.1 }, land);
     cellNodes = grid.cells.map(({row, col, clue}, i) => {
       const x = col * step, y = row * step, cx = x + step/2, cy = y + step/2;
       const shade = (row*7 + col*3 + Math.floor((row+col)/2) + current) % 4;

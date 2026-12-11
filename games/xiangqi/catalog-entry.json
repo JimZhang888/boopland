@@ -34,5 +34,5 @@
       "description": "Enfrente o computador num tabuleiro de papel, pratique finais e complete três partidas."
     }
   },
-  "cover": "./games/xiangqi/cover.svg"
+  "cover": "./games/xiangqi/cover-boop.webp"
 }

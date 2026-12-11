@@ -4,7 +4,7 @@
   "path": "./games/paper-storyteller/index.html",
   "category": "解谜",
   "color": "#dce5d8",
-  "cover": "./games/paper-storyteller/cover.svg",
+  "cover": "./games/paper-storyteller/cover-boop.webp",
   "locales": {
     "en": { "title": "Paper Storyteller", "description": "Arrange people and settings as friendships, memories and objects carry through eighteen causal comic puzzles in three chapters." },
     "ja": { "title": "紙の物語作家", "description": "人物と場面を並べ、友情・記憶・持ち物を次のコマへ。3章18話の小さな町の物語を完成させよう。" },

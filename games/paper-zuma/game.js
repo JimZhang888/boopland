@@ -137,7 +137,13 @@
     ctx.fillStyle = '#bfcea9'; ctx.beginPath();
     ctx.ellipse(-28, 22, 14, 9, -.5, 0, Math.PI*2); ctx.ellipse(28, 22, 14, 9, .5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(0, 5, 29, 35, 0, 0, Math.PI * 2); ctx.fillStyle='#cbd9b7';ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.ellipse(0,13,19,21,0,0,Math.PI*2);ctx.fillStyle='#e2e9ce';ctx.fill();
+    ctx.beginPath();ctx.ellipse(0,13,19,21,0,0,Math.PI*2);ctx.fillStyle='#e7e9cc';ctx.fill();
+    ctx.strokeStyle='#7b8d6776';ctx.lineWidth=.85;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();ctx.moveTo(side*22, 15);ctx.quadraticCurveTo(side*15, 18, side*18, 27);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(side*20, 24);ctx.lineTo(side*17, 29);ctx.stroke();
+    }
+    ctx.strokeStyle='#66755c';
     ctx.beginPath();ctx.roundRect(-12,-43,24,25,7);ctx.fillStyle='#a9bc91';ctx.fill();ctx.stroke();
     for(const side of [-1,1]) {
       ctx.beginPath();ctx.arc(side*21,-17,12,0,Math.PI*2);ctx.fillStyle='#dce6c8';ctx.fill();ctx.stroke();
@@ -145,6 +151,11 @@
       ctx.beginPath();ctx.moveTo(side*24,2);ctx.lineTo(side*19,5);ctx.strokeStyle='#93a77f';ctx.stroke();ctx.strokeStyle='#66755c';
     }
     ctx.beginPath();ctx.moveTo(-10,-6);ctx.quadraticCurveTo(0,0,10,-6);ctx.stroke();
+    ctx.strokeStyle='#a07f668a';ctx.lineWidth=.8;
+    for (const side of [-1, 1]) {
+      ctx.beginPath();ctx.moveTo(side*19,-1);ctx.lineTo(side*23,-3);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(side*21,1);ctx.lineTo(side*25,-1);ctx.stroke();
+    }
     marble(ctx,0,-43,game.current,15.5);
     marble(ctx,0,18,game.next,8.5);
     ctx.restore();

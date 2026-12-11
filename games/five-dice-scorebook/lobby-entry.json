@@ -4,7 +4,7 @@
   "description": "摇动五枚骰子，留下喜欢的点数。八轮里，每个组合只有一次落笔的机会。",
   "category": "棋牌",
   "path": "./games/five-dice-scorebook/index.html",
-  "cover": "./games/five-dice-scorebook/cover.svg",
+  "cover": "./games/five-dice-scorebook/cover-boop.webp",
   "color": "#c7d3c3",
   "locales": {
     "zh-CN": { "title": "五骰记分簿", "description": "摇动五枚骰子，留下喜欢的点数。八轮里，每个组合只有一次落笔的机会。" },

@@ -126,8 +126,9 @@
       line('M19-53l6 11',dark,3.4)+line('M10-43l12-7',dark,4)+line('M10-43q-6 10-13 10m12-9q-2 8-7 13',robe,1.9)+'</g>';
     const head = path('M-12-96q8-10 18-2l5 8-1 5 4 4-4 2-1 5-7 2-9-6-4-8Z','#debea0',hand)+
       line('M5-87l5 .8m-6 10 4-.6',dark,1.4)+
+      line('M3-90q2-.8 5-.3m-4 8 2 1','#926a56',.85)+
       (hat ? path('M-31-88q11-6 24-18l6-5 4 1 24 17-2 3q-23-1-55 4Z',style==='pine'?'#a49876':'#aba98b',hand)+line('M-24-89l23-17-9 13m10-14 12 13m-26 3 13-14m18 13 6 .4','#6d6b56',1)+line('M-15-87q4 26 20 15','#6d6654',1.2)
-      : path('M-13-85q-8-13 3-19 11-6 21 3l1 8-12 1-4 8-3 2-1-7-3 4Z','#404b45',hand)+path('M-13-99q-10-3-6-9 5-6 11-2 5 3 4 9Z','#414b45',hand)+line('M-21-106l20 3','#ba9a79',2.5))+
+      : path('M-13-85q-8-13 3-19 11-6 21 3l1 8-12 1-4 8-3 2-1-7-3 4Z','#404b45',hand)+path('M-13-99q-10-3-6-9 5-6 11-2 5 3 4 9Z','#414b45',hand)+line('M-21-106l20 3','#ba9a79',2.5)+line('M-12-100q7-5 16-2m-16 4q4-3 12-3','#8d9882',.85))+
       path('M-13-92q-6 13-16 15l-7 6q17-3 22-11l-6 17q9-7 12-21Z',dark,hand);
     // The settled silhouette follows the bridge deck, with a bent knee and the blade at rest.
     const fallen = '<g class="fallen" opacity="0">'+
@@ -155,7 +156,8 @@
       path('M-9-69l6-3 9 5-6 7Z',light,hand)+
       path('M-10-64q6-7 14 3l6 9 9-4 5 8-15 10q-8-2-14-11l-5-8Z',light,hand)+
       blade+path('M16-51l4-4 6 1 2 3-4 3-6 1Z','#d9b89a',hand)+
-      line('M-8-60l10 15m3 1 5 3m-23-8 5-10','#515d50',1)+'</g></g>'+fallen+
+      line('M-8-60l10 15m3 1 5 3m-23-8 5-10','#515d50',1)+
+      line('M-10-65q4-2 8 2m20 11-6 7m-31 7 8-3m-7 6 7-3m18 9 5 4','#e1d4b4',.85)+'</g></g>'+fallen+
       '<g class="landing-dust" opacity="0">'+line('M-53 0l-7-3m11-1-3-4m88 7 6-3','#877c67',1.4)+'</g>';
   }
 

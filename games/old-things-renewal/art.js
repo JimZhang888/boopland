@@ -21,7 +21,18 @@ const details=[
  `<path fill="#9db5bc" d="M119 282 Q306 310 469 278 L445 310 Q299 355 152 311Z"/><path d="M150 298 Q300 339 448 298" fill="none"/><path fill="#d8bda0" d="M273 130 L273 251 L144 241Z"/><path fill="#a6b69c" d="M314 145 L423 238 L314 247Z"/><path d="M225 170 L225 246 M183 210 L183 243 M317 174 L390 242 M317 207 L354 245" fill="none" stroke="#f3ebd6" stroke-width="6"/><path fill="#c79a8b" d="M300 80 L344 87 L301 102Z"/><g fill="#f1e6cc"><circle cx="211" cy="310" r="8"/><circle cx="292" cy="319" r="8"/><circle cx="376" cy="310" r="8"/></g>`,
  `<path fill="#c4cfad" d="M177 200 L296 117 L412 202 L410 313 L177 313Z"/><path fill="#a1b6bd" d="M134 182 L293 73 L453 181 L445 192 L295 88 L145 194Z"/><path d="M198 188 L198 309 M237 163 L237 311 M353 163 L353 312 M391 190 L391 309" fill="none" stroke="#a7b398"/><circle cx="295" cy="209" r="39" fill="#778779"/><circle cx="295" cy="209" r="31" fill="#505d51"/><path fill="#cda286" d="M267 224 Q275 202 291 207 Q305 189 315 207 L331 209 L317 218 Q308 237 281 236Z"/><circle cx="310" cy="206" r="2.5" fill="#424c40"/><path d="M216 284 Q232 265 247 284 Q234 298 216 284 M355 287 Q371 267 383 285 Q370 301 355 287" fill="#869f7d"/>`
 ];
+const surfaceMarks=[
+ 'M130 236q47 19 95 12m12-1 30-7m45-51 23 12m-19-7 18 10M172 318q11-10 29-2m-25 14q11 6 20 0m125 2 17-3',
+ 'M174 199q10-9 23-10m-22 19 8-8m160 68q23-6 31-15m-9 12 11-5',
+ 'M218 164l7 11m-2-18 8 11m103 67q10-7 15-21m-29 75 13-8m-105 21 12-8',
+ 'M138 244l49-1m-39 17 39-1m140-19 23-1m-20 7 19-1m31 67q19-14 32 0',
+ 'M193 226q4 16 14 30m1-16 6 11m126 28 21-9m-25 16 18-8',
+ 'M211 191l16-42m-12 57 10-25m139 87q13-20 18-44m-68 92 32-7',
+ 'M142 204q54-11 103-15m48-20 21 3m12 5 17 4m-108 92 5 24m13 9 15 6',
+ 'M137 288q67 18 137 16m-44-103 15-14m88 23 30 11m18 80 22-10',
+ 'M177 273v16m7-10 1 21m162-33 1 20m28-13 1 14m-176-135 19-16m130 22 19 14'
+];
 const colors=['#c2cdd0','#d9d4b9','#d6b497','#dbccb1','#bec9b1','#cfbf9d','#d7c5a8','#c6c7b0','#d6ceb3'];
-function svg(id){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440"><defs><clipPath id="object"><path d="${shapes[id]}"/></clipPath><pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M1 8 L4 6 M8 2 L10 1" stroke="#424c40" stroke-width=".6" opacity=".12"/></pattern></defs><g stroke="#65715e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[id]}" fill="${colors[id]}"/>${details[id]}<path d="${shapes[id]}" fill="url(#grain)"/><path d="${shapes[id]}" fill="none" stroke-width=".7" transform="translate(2 -1)" opacity=".4"/></g></svg>`;}
+function svg(id){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440"><defs><clipPath id="object"><path d="${shapes[id]}"/></clipPath><pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M1 8 L4 6 M8 2 L10 1" stroke="#6e604e" stroke-width=".8" opacity=".19"/></pattern></defs><g stroke="#65715e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[id]}" fill="${colors[id]}"/>${details[id]}<g clip-path="url(#object)"><path d="${surfaceMarks[id]}" fill="none" stroke="#786951" stroke-width="1.2" opacity=".62"/><path d="${shapes[id]}" fill="url(#grain)"/></g><path d="${shapes[id]}" fill="none" stroke-width=".7" transform="translate(2 -1)" opacity=".4"/></g></svg>`;}
 const api={shapes,svg,uri:id=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id))};if(typeof module!=='undefined')module.exports=api;else root.RenewalArt=api;
 })(typeof window==='undefined'?globalThis:window);

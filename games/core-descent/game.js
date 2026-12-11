@@ -64,6 +64,8 @@
       const fill=platform.type==='crumble'?'#e1d4bb':platform.type==='belt'?'#c9c9b3':platform.row===MAX_FLOORS?'#d8ad7f':'#d5cdb9';
       line([[x,y+1],[x+w*.34,y-1],[x+w,y],[x+w-2,y+12],[x+3,y+14]],ink,1.4,platform.id,true,fill);
       hatch(x+4,y+4,w-8,8,'#8e816360',8);
+      line([[x+5,y+9],[x+w*.31,y+7.5],[x+w*.58,y+9],[x+w-6,y+8]], '#b0a084', .8);
+      line([[x+w*.45,y+10],[x+w*.6,y+11.5],[x+w*.83,y+10]], '#f6ead2', .8);
       if(platform.type==='crumble'){
         line([[x+w*.4,y],[x+w*.35,y+6],[x+w*.49,y+8],[x+w*.43,y+14]],'#897a5d',1.2);
         line([[x+w*.73,y],[x+w*.67,y+8]],'#897a5d',.8);
@@ -92,6 +94,9 @@
     line([[5,-18],[5,-16]],ink,1.8);line([[5,-11],[8,-12]],ink,.8);
     ctx.beginPath();ctx.moveTo(-12,-21);ctx.bezierCurveTo(-13,-38,12,-38,13,-21);ctx.closePath();ctx.fillStyle='#c6976c';ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=1.4;ctx.stroke();
     line([[-15,-21],[16,-22]],ink,1.7);hatch(-9,-30,10,7,'#8b705550',4);
+    line([[-9,-25],[-6,-30],[-2,-31]], '#ebc49b', .9);
+    line([[-9,-5],[-7,3],[-5,7]], '#7d795c', .9);
+    ellipse(4,-13,2,1.2,'#c7977a','#d0a182',.5);
     ellipse(8,-26,4,4,ink,'#f9efc7',1);line([[-13,-1],[-16,1]],'#6d725b',1);
     if(!reduced && p.standing===null&&p.vy>150){line([[-9,-45],[-9,-39]],'#9e947955',.8);line([[9,-49],[9,-43]],'#9e947955',.8);}
     ctx.restore();

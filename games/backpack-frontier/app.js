@@ -11,7 +11,7 @@
   const loaded=E.restore(raw,requestedSeed||Date.now());
   let state=loaded.state,selected=null,rotation=0,noticeKey=loaded.recovered?'recovered':storageOK?'saved':'saveUnavailable',noticeValues={},noticeError=loaded.recovered;
   let modalKind=null,modalData=null,lastFocus=null,replay=null,frameRequest=0,lastFrame=0,pointerCell=null;
-  const colors={weapon:'#d9c6b2',armor:'#c7d1b9',food:'#d8d9b4',tool:'#c7d6d1'};
+  const colors={weapon:'#eddbc6',armor:'#d9e1cb',food:'#ebdfb8',tool:'#d6e1df'};
   const mutateSave=()=>{try{localStorage.setItem(KEY,E.serialize(state));}catch{storageOK=false;noticeKey='saveUnavailable';noticeError=true;}};
   function notify(key,values={},error=false){noticeKey=key;noticeValues=values;noticeError=error;renderNotice();}
   function renderNotice(){$('notice').textContent=t(noticeKey,noticeValues);$('notice').classList.toggle('error',noticeError);$('notice').title=t(noticeKey,noticeValues);}
@@ -35,19 +35,30 @@
     return '<svg class="shape-preview" viewBox="'+viewBox.join(' ')+'" aria-hidden="true">'+cells.map(([x,y])=>'<rect x="'+x*20+'" y="'+y*20+'" width="18" height="18" rx="2" fill="'+colors[E.ITEMS[type].tag]+'" stroke="#657658"/>').join('')+visibleStars.map(([x,y])=>'<text x="'+(x*20+9)+'" y="'+(y*20+15)+'" text-anchor="middle" font-size="16" fill="#926d2d">★</text>').join('')+'</svg>';
   }
   function boardMarkup(items,highlight=null,interactive=false){
-    let html='<defs><pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 2h7M2 0v7M5 0v2M0 5h2" stroke="#928b70" stroke-width=".5" opacity=".29"/></pattern></defs><path d="M8 9Q156 3 304 9l2 244Q158 262 7 254Z" fill="#dfd3b7" stroke="#908168" stroke-width="1.5"/><path d="M11 11Q160 7 301 12L302 251Q161 257 11 251Z" fill="none" stroke="#82775d" stroke-width=".9" stroke-dasharray="2 2.8"/><rect x="12" y="12" width="288" height="240" fill="url(#weave)"/>';
-    for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++)html+='<rect class="cell" '+(interactive?'data-x="'+x+'" data-y="'+y+'" role="button" tabindex="0" aria-label="'+String.fromCharCode(65+x)+(y+1)+'"':'')+' x="'+(12+x*48)+'" y="'+(12+y*48)+'" width="48" height="48" rx="5" fill="#faf5e567" stroke="#a4987f" stroke-width=".85"/>';
-    const centres={};
+    const weave=interactive?'pack-weave':'enemy-weave';
+    const seam='M15 5Q86 2 152 4L294 5Q308 5 308 19L307 247Q307 260 292 260L24 259Q4 260 4 246L5 20Q4 7 15 5Z';
+    let html=`<defs><pattern id="${weave}" width="8" height="8" patternUnits="userSpaceOnUse">
+      <path class="linen-fibers" d="M0 1.5h8M0 5.5h8M2 0v8M6 0v8"/>
+      </pattern></defs><path class="canvas-rim" d="${seam}"/><path d="${seam}" fill="url(#${weave})"/>
+      <rect class="canvas-seam" x="8" y="8" width="296" height="248" rx="10"/><rect class="canvas-lining" x="12" y="12" width="288" height="240" rx="5"/>`;
+    for(let y=0;y<E.H;y++)for(let x=0;x<E.W;x++)html+='<rect class="cell" '+(interactive?'data-x="'+x+'" data-y="'+y+'" role="button" tabindex="0" aria-label="'+cellName(x,y)+'"':'')+' x="'+(12+x*48)+'" y="'+(12+y*48)+'" width="48" height="48" rx="4"/>';
     for(const item of items.filter(i=>i.x!==null)){
       const cells=E.cells(item),set=new Set(cells.map(c=>c.join(','))),xmin=Math.min(...cells.map(c=>c[0])),ymin=Math.min(...cells.map(c=>c[1])),xmax=Math.max(...cells.map(c=>c[0])),ymax=Math.max(...cells.map(c=>c[1]));
-      const cx=12+(xmin+xmax+1)*24,cy=12+(ymin+ymax+1)*24;centres[item.uid]=[cx,cy];
-      html+='<g data-uid="'+item.uid+'" '+(interactive?'role="button" tabindex="0" aria-label="'+esc(name(item.type))+'"':'')+'>';
-      html+=cells.map(([x,y])=>'<rect x="'+(13+x*48)+'" y="'+(13+y*48)+'" width="46" height="46" rx="4" fill="'+colors[E.ITEMS[item.type].tag]+'"/>').join('');
+      const cx=12+(xmin+xmax+1)*24,cy=12+(ymin+ymax+1)*24;
+      const width=xmax-xmin+1,height=ymax-ymin+1;
+      const rectangular=width*height===cells.length;
+      const [artX,artY]=cells.reduce((closest,cell)=>{
+        const distance=([x,y])=>Math.abs(x-(xmin+xmax)/2)+Math.abs(y-(ymin+ymax)/2);
+        return distance(cell)<distance(closest)?cell:closest;
+      });
+      const size=rectangular?Math.min(width,height)*48-5:43;
+      const iconX=(rectangular?cx:36+artX*48)-size/2,iconY=(rectangular?cy:36+artY*48)-size/2;
+      html+='<g class="board-piece'+(highlight===item.uid?' selected':'')+'" data-uid="'+item.uid+'" '+(interactive?'role="button" tabindex="0" aria-label="'+esc(name(item.type))+'"':'')+'>';
+      html+=cells.map(([x,y])=>`<rect x="${12+x*48}" y="${12+y*48}" width="48" height="48" fill="${colors[E.ITEMS[item.type].tag]}"/>`).join('');
+      html+=cells.map(([x,y])=>`<rect class="piece-fibers" x="${12+x*48}" y="${12+y*48}" width="48" height="48" fill="url(#${weave})"/>`).join('');
       let path='';for(const [x,y]of cells){const xx=12+x*48,yy=12+y*48;if(!set.has([x,y-1].join(',')))path+='M'+xx+' '+yy+'h48';if(!set.has([x+1,y].join(',')))path+='M'+(xx+48)+' '+yy+'v48';if(!set.has([x,y+1].join(',')))path+='M'+(xx+48)+' '+(yy+48)+'h-48';if(!set.has([x-1,y].join(',')))path+='M'+xx+' '+(yy+48)+'v-48';}
-      html+='<path d="'+path+'" fill="none" stroke="'+(highlight===item.uid?'#527244':'#8a947d')+'" stroke-width="'+(highlight===item.uid?3:1.5)+'" stroke-linejoin="round"/>';
-      const iw=Math.min((xmax-xmin+1)*48-8,116),ih=Math.min((ymax-ymin+1)*48-8,126),iconX=cx-iw/2,iconY=cy-ih/2;
-      html+='<g pointer-events="none" transform="translate('+iconX+' '+iconY+') scale('+iw/64+' '+ih/64+')">'+A.inner(item.type)+'</g>';
-      if(highlight===item.uid)html+='<circle cx="'+(13+xmin*48+7)+'" cy="'+(13+ymin*48+7)+'" r="4" fill="#4f7147"/>';
+      html+=`<path class="piece-edge" d="${path}"/><image href="${A.source(item.type)}" x="${iconX}" y="${iconY}" width="${size}" height="${size}" pointer-events="none"/>`;
+      if(highlight===item.uid)html+=`<circle class="piece-pin" cx="${20+cells[0][0]*48}" cy="${20+cells[0][1]*48}" r="4"/>`;
       html+='</g>';
     }
     return html;
@@ -110,7 +121,7 @@
     $('stash').innerHTML=state.items.filter(i=>i.x===null).map(i=>'<button class="stash-item '+(selected===i.uid?'active':'')+'" data-stash="'+i.uid+'" aria-label="'+esc(name(i.type)+' · '+footprintSize(i.type))+'">'+A.icon(i.type)+'</button>').join('')||'<span class="stash-empty" aria-label="'+esc(t('emptyStash'))+'">—</span>';
     const p=E.profile(state.items,state.round);$('packStats').textContent=t('stats',{hp:p.hp,shield:p.shield,links:p.links.length});$('budget').textContent=t('budget',{s:fmt(p.regen),d:fmt(p.demand)});$('budget').classList.toggle('over',p.demand>p.regen);$('budget').title=t(p.demand>p.regen?'overload':'balanced');
     const item=state.items.find(i=>i.uid===selected);if(!item)selected=null;
-    $('selectedIcon').innerHTML=item?'<div class="selected-footprint">'+shapePreview(item.type,rotation)+'<span>'+esc(footprintSize(item.type))+'</span></div>':A.icon('map');
+    $('selectedIcon').innerHTML=item?'<div class="selection-art">'+A.icon(item.type)+'<div class="selected-footprint">'+shapePreview(item.type,rotation)+'<span>'+esc(footprintSize(item.type))+'</span></div></div>':A.icon('map');
     $('selectedName').textContent=item?name(item.type):t('stage'+Math.floor((state.round-1)/4));$('selectedDesc').textContent=item?itemDescription(item.type):t('selectPrompt');$('selectedDesc').title=$('selectedDesc').textContent;
     $('rotate').disabled=!item||state.phase!=='shop';$('stow').disabled=!item||item.x===null||state.phase!=='shop';$('sell').disabled=!item||state.phase!=='shop';$('sell').textContent=item?t('sell',{n:Math.max(1,Math.floor(E.ITEMS[item.type].price/2))}):t('sell',{n:'—'});
     $('fight').textContent=t(state.phase==='shop'?'fight':state.phase==='report'?'report':'finish');renderNotice();
@@ -152,11 +163,10 @@
     $('modalBody').querySelectorAll('[data-craft]').forEach(btn=>btn.addEventListener('click',()=>{const result=E.craft(state,Number(btn.dataset.craft));if(!result.ok){notify(result.error,{},true);return;}selected=result.uid;rotation=state.items.find(i=>i.uid===result.uid).rot;mutateSave();notify('crafted',{item:name(result.type)});render();showRecipes();}));
   }
   function showEnemy(){const enemy=state.enemy,p=E.profile(enemy.items,state.round);openModal('enemy',t('rival'+enemy.kind),'<p>'+esc(t('enemyNote'))+'</p><svg class="enemy-board" viewBox="0 0 312 264" role="img" aria-label="'+esc(t('opponent'))+'">'+boardMarkup(enemy.items)+'</svg><p>'+esc(t('stats',{hp:p.hp,shield:p.shield,links:p.links.length}))+'</p><p>'+esc(t('budget',{s:fmt(p.regen),d:fmt(p.demand)}))+'</p><div class="enemy-items">'+enemy.items.map(i=>'<div class="enemy-item">'+A.icon(i.type)+'<span>'+esc(name(i.type))+'<br>'+esc(itemDescription(i.type))+'</span></div>').join('')+'</div>'+linksHtml(p.links),[{text:t('close'),run:closeModal}]);}
-  function hiker(color){return '<svg viewBox="0 0 90 130" aria-hidden="true"><g stroke="#56614e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 120 68-1" opacity=".3"/><path d="m25 115 9-41 15 0 10 39-10 2-10-26-5 28Z" fill="#91a096"/><path d="m31 77-9-37 25-6 16 40Z" fill="'+color+'"/><path d="m25 43-13 0-4 28 19 3Z" fill="#c6ba92"/><path d="m13 50 9 1-2 16-9-2" fill="#b1aa83"/><circle cx="41" cy="24" r="13" fill="#dec9a8"/><path d="m23 20 9-16 14-1 14 15-35 5Z" fill="#9bb18d"/><path d="m38 12 9 1m-7 15 2 0m5 0 2 0m-5 7 6-1m-20 15 9 22 17-12" fill="none"/><path d="m59 40 7 75" stroke="#9a8468" stroke-width="4"/><path d="m58 44 6-3m-35 73-3 5 13 0m15-8 7 6-13 1" fill="#8a8e76"/><path d="m30 55 16-3m-17 10 19-3" stroke="#67785e"/><path d="m28 40 11-2m-7 5 12-3m-29 9 7 2m-6 3 5 1m-7 5 5 1m24 14 8 26m-19-3-2 10" fill="none" stroke="#716b54" opacity=".56" stroke-width=".7"/><path d="M36 26q3-5 11-6l6-1q-2 5-8 6" fill="#7a684e" stroke-width="1"/></g></svg>';}
   function eventText(e){return t('log_'+e.type,{side:t(e.side===0?'player':'opponent'),item:e.item?name(e.item):'',n:fmt(e.amount)});}
   function showBattle(){
     stopReplay();const r=state.report;replay={time:0,running:true};
-    let body='<div class="battle-scene"><div class="traveller left">'+hiker('#b3c39d')+'</div><div class="traveller right">'+hiker('#c5a38c')+'</div><span class="battle-clock" id="battleClock">0.0s</span></div><div class="combatants">';
+    let body='<div class="battle-scene"><img class="traveller left" src="assets/traveller.webp" alt=""><img class="traveller right" src="assets/rival.webp" alt=""><span class="battle-clock" id="battleClock">0.0s</span></div><div class="combatants">';
     for(let i=0;i<2;i++)body+='<div><div class="fighter-name"><strong>'+esc(i===0?t('player'):t('rival'+state.enemy.kind))+'</strong><span id="hpText'+i+'"></span></div><div class="bar"><i id="hpBar'+i+'"></i></div><div class="bar shield"><i id="shieldBar'+i+'"></i></div><div class="bar stamina"><i id="staminaBar'+i+'"></i></div><div class="battle-mini" id="combatMini'+i+'"></div></div>';
     body+='</div><div class="replay-log" id="replayLog"></div>';
     openModal('battle',t('round',{n:state.round})+' · '+t('report'),body,[{text:t('pause'),id:'pauseButton',run:()=>{if(!replay)return;replay.running=!replay.running;$('pauseButton').textContent=t(replay.running?'pause':'play');lastFrame=0;}},{text:t('skip'),primary:true,id:'skipButton',run:showResult}]);

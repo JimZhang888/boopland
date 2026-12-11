@@ -24,18 +24,19 @@ test('all static scripts, stylesheet and illustrations are local and exist', () 
   assert.equal(refs.filter(r => r.endsWith('analytics.js')).length, 1);
   assert.ok(refs.includes('../../games.html'));
   for (const ref of refs) { assert.ok(!/^https?:|^\//.test(ref)); assert.ok(fs.existsSync(path.join(__dirname, ref)), ref); }
-  for (const file of ['cover.svg', 'neighborhood.svg']) {
-    const svg = fs.readFileSync(path.join(__dirname, file), 'utf8');
-    assert.ok(svg.includes('viewBox="0 0 660 400"'));
-    assert.ok(!svg.includes('<image'), 'Illustrations must not rely on external bitmaps');
-  }
+  const map = fs.readFileSync(path.join(__dirname, 'neighborhood.svg'), 'utf8');
+  assert.ok(map.includes('viewBox="0 0 660 400"'));
+  assert.ok(!map.includes('<image'), 'The map draws without image requests');
+  const cover = fs.readFileSync(path.join(__dirname, 'cover-boop.webp'));
+  assert.equal(cover.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
 });
 test('catalog entry uses the assigned paths and all seven non-Chinese localizations', () => {
   const entry = JSON.parse(fs.readFileSync(path.join(__dirname, 'catalog-entry.json'), 'utf8'));
   assert.equal(entry.title, dictionaries['zh-CN'].title);
   assert.equal(entry.category, '策略');
   assert.equal(entry.path, './games/rescue-dispatch/index.html');
-  assert.equal(entry.cover, './games/rescue-dispatch/cover.svg');
+  assert.equal(entry.cover, './games/rescue-dispatch/cover-boop.webp');
   assert.match(entry.color, /^#[a-fA-F0-9]{6}$/);
   for (const lang of Object.keys(dictionaries).filter(lang => lang !== 'zh-CN')) {
     assert.equal(entry.locales[lang].title, dictionaries[lang].title);

@@ -4,10 +4,10 @@
   const tau = Math.PI * 2;
   const ink = '#494b3e';
   const colors = {
-    drive: ['#b39361', '#e2cc98', '#715e41'],
-    low: ['#a9b6a1', '#d5deca', '#667664'],
-    high: ['#a2b8b3', '#d8e3d8', '#516d68'],
-    hand: ['#c9ac79', '#e9d6aa', '#806b47']
+    drive: ['#b2936a', '#e1cb9b', '#715d43'],
+    low: ['#adb59b', '#d9dec3', '#687761'],
+    high: ['#a2b5b1', '#dae2d5', '#536d67'],
+    hand: ['#c7a77a', '#ead8ab', '#806a4a']
   };
   const fmt = n => +n.toFixed(3);
   function circle(r, fill, stroke = ink, w = 1, x = 0, y = 0) {
@@ -47,7 +47,9 @@
         + 'A' + outer + ' ' + outer + ' 0 0 1 ' + polar(outer,b-.16)
         + 'L' + polar(inner,b-.22) + 'A' + inner + ' ' + inner + ' 0 0 0 ' + polar(inner,a+.23) + 'Z';
     }
-    return path(outline + 'Z' + holes, body, ink, Math.max(.6,unit*.28),'fill-rule="evenodd" stroke-linejoin="round"')
+    const shape = outline + 'Z' + holes;
+    return path(shape, body, ink, Math.max(.6,unit*.28),'fill-rule="evenodd" stroke-linejoin="round"')
+      + path(shape, 'url(#micro)', 'none', 0, 'fill-rule="evenodd" opacity=".58"')
       + circle(rim, 'none', light, Math.max(.7, unit*.36))
       + circle(rim - unit*.67, 'none', shade,.65)
       + circle(hub*1.18, 'none',shade,.8)
@@ -85,7 +87,8 @@
       + path('M-12-168q-4-5-3-13q1-6 15-8q14 1 15 8q1 8-3 13Z','url(#knurl)','none')
       + path('M-11-168h22m-23 3h24','none',ink,1.5)
       + circle(164,'#cfbf9a',ink,1.9) + circle(161.8,'none','#756b54',.8) + path(bezel,'none','#756f5c',.9)
-      + circle(155.6,'#e2d9bc',ink,1.4) + circle(153.3,'#f2ecd9','#847f6b',.85)
+      + circle(155.6,'#e2d9bc',ink,1.4) + circle(153.3,'#f3ead5','#847f6b',.85)
+      + path('M-131-74q21-38 53-56m-48 54q18-31 40-46m166 248q36-21 53-57','none','#fff6de',1)
       + ticks(149.2,152,120,5,'#706c5d',.76) + numerals
       + circle(137.2,'#bab495','#777561',.8) + circle(134.6,'#d7d0b4',ink,1.25)
       + circle(131.9,'url(#micro)','#ad9f7e',.85)

@@ -4,7 +4,7 @@
   "category": "解谜",
   "order": 82,
   "path": "./games/mirror-lighthouse/index.html",
-  "cover": "./games/mirror-lighthouse/cover.svg",
+  "cover": "./games/mirror-lighthouse/cover-boop.webp",
   "color": "#ceddd8",
   "locales": {
     "zh-CN": {

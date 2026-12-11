@@ -36,10 +36,11 @@ window.PostMap = (() => {
       art+=path('M'+x+' '+y+'l-2-3m3 4 2-5m2 4 2-2');
     }
     art+='</g>';
+    art+=fit+fields.map(([d])=>path(d,'none','stroke="#8d9a7f" stroke-width=".8" stroke-dasharray="9 2 4 2" opacity=".45"')).join('')+'</g>';
     const riverX=level.river?(xy.F[0]+xy.G[0])/2:null;
     if(riverX!==null){
       const d='M'+(riverX+4)+' -15 Q'+(riverX-12)+' '+h*.20+' '+riverX+' '+h*.37+' T'+(riverX+1)+' '+h*.67+' T'+(riverX-4)+' '+(h+18);
-      art+=path(d,'none','stroke="#a4b7a6" stroke-width="52"')+path(d,'none','stroke="#bbd0c8" stroke-width="47"');
+      art+=path(d,'none','stroke="#a4b7a6" stroke-width="52"')+path(d,'none','stroke="#bdcfc9" stroke-width="47"');
       art+='<g stroke="#8aa69e" fill="none" opacity=".75">';
       for(let n=0;n<17;n++){
         const x=riverX+(rnd()-.5)*15,y=(n+.5)*h/17;

@@ -268,6 +268,13 @@
     ctx.clearRect(0, 0, width, height); ctx.lineCap = 'round';
     ctx.fillStyle = '#dce5d81a'; ctx.fillRect(width * 0.1, 0, width * 0.38, height);
     ctx.fillStyle = '#dde7e922'; ctx.fillRect(width * 0.52, 0, width * 0.38, height);
+    // Light, offset pencil strokes bind the margins like a music notebook.
+    line(width * .1, 0, width * .1 + 1.3, height, '#a7b38f65');
+    line(width * .9, 0, width * .9 - 1.1, height, '#9eafb465');
+    for (let row = 18; row < height - 8; row += 26) {
+      line(width * .04, row, width * .085, row + .5, '#b3b69870', .8);
+      line(width * .916, row + .8, width * .96, row, '#a6b1b16d', .8);
+    }
     ctx.setLineDash([4, 7]); line(width / 2, 0, width / 2, height, '#ccd2c1'); ctx.setLineDash([]);
     line(width * 0.1, hitY + 1, width * 0.9, hitY - 1, '#7f8c74', 1.7);
     line(width * 0.1 + 3, hitY + 4, width * 0.9 - 2, hitY + 2, '#a0ab9255');
@@ -297,6 +304,9 @@
         ctx.globalAlpha = 1;
       }
       ellipse(x, y, radius, radius * 0.8, fill, stroke);
+      ctx.beginPath(); ctx.moveTo(x - radius * .62, y - radius * .18);
+      ctx.quadraticCurveTo(x - radius * .33, y - radius * .63, x + radius * .16, y - radius * .5);
+      ctx.strokeStyle = '#fff9e8'; ctx.lineWidth = 1.25; ctx.stroke();
       line(x + radius * 0.82, y - 2, x + radius * 0.82, y - radius * 1.65, stroke, 1.6);
       if (!note.hold) { ctx.beginPath(); ctx.moveTo(x + radius * 0.82, y - radius * 1.65); ctx.quadraticCurveTo(x + radius * 1.8, y - radius * 1.3, x + radius * 1.3, y - radius * 0.75); ctx.stroke(); }
       if (note.state === 'holding') { ctx.beginPath(); ctx.arc(x, y, radius + 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, (songTime - note.time) / (note.end - note.time))); ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }

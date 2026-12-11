@@ -118,7 +118,7 @@
     button.className = 'point' + (top ? '' : ' bottom') + (i % 2 ? ' warm' : '');
     button.style.gridColumn = String(slot + 1 + (slot >= 6 ? 1 : 0));
     button.style.gridRow = top ? '1' : '2'; button.dataset.point = String(i);
-    button.innerHTML = '<svg viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true"><polygon points="7,3 94,5 50,390 46,390"></polygon><path d="M12 9 L49 374 M87 12 L54 357"></path></svg><span class="number"></span><span class="pieces"></span>';
+    button.innerHTML = '<svg viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true"><polygon points="7,3 94,5 50,390 46,390"></polygon><path d="M12 9 L49 374 M87 12 L54 357 M18 64l15 56m1 17 3 14m34-22-3 42m-1 21-3 10"></path></svg><span class="number"></span><span class="pieces"></span>';
     button.querySelector('.number').textContent = i + 1;
     button.addEventListener('click', event => pointClick(i, event.detail === 0));
     $('board').append(button); pointButtons.push(button);

@@ -34,5 +34,5 @@
       "description": "Pilote uma nave com inércia por uma galáxia de papel. Quebre asteroides, desvie dos discos voadores e vença doze ondas ou patrulhe sem fim."
     }
   },
-  "cover": "./games/asteroid-patrol/cover.svg"
+  "cover": "./games/asteroid-patrol/cover-boop.webp"
 }

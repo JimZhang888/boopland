@@ -144,7 +144,7 @@
     $('dialog-eyebrow').textContent = t('duty', { n: state.shift + 1 }) + ' · ' + t('shift' + state.shift);
     if (mode === 'intro' || mode === 'help') {
       $('dialog-title').textContent = t(mode === 'intro' ? 'introTitle' : 'help');
-      const cover = element('img', '', 'intro-art'); cover.src = './cover.svg'; cover.alt = ''; body.append(cover);
+      const cover = element('img', '', 'intro-art'); cover.src = './cover-boop.webp'; cover.alt = ''; body.append(cover);
       if (mode === 'intro') body.append(element('p', t('introLead')));
       if (storageNote || restored && mode === 'intro') body.append(element('p', t(storageNote || 'saveRestored'), 'save-note'));
       body.append(element('p', t('brief' + state.shift), 'brief')); addRules(body);
@@ -271,7 +271,13 @@
       ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.heading + Math.PI / 2); ctx.scale(size, size);
       ctx.beginPath(); ctx.moveTo(0, -18); ctx.bezierCurveTo(4, -16, 3, -8, 4, -4); ctx.lineTo(18, 5); ctx.lineTo(18, 8); ctx.lineTo(3, 4); ctx.lineTo(3, 14); ctx.lineTo(8, 18); ctx.lineTo(0, 15); ctx.lineTo(-8, 18); ctx.lineTo(-3, 14); ctx.lineTo(-3, 4); ctx.lineTo(-18, 8); ctx.lineTo(-18, 5); ctx.lineTo(-4, -4); ctx.bezierCurveTo(-3, -8, -4, -16, 0, -18); ctx.closePath();
       ctx.fillStyle = a.phase === 'queued' ? '#e7d4b4' : a.urgent ? '#ead3b5' : a.type === 'heron' ? '#cddbd8' : '#fffae7'; ctx.fill(); ctx.strokeStyle = '#476366'; ctx.lineWidth = 1.6; ctx.stroke();
-      line([{ x: 0, y: -11 }, { x: 0, y: 12 }], '#86a09a', .6); ctx.restore();
+      ctx.beginPath();
+      ctx.moveTo(0,-17); ctx.lineTo(3,-4); ctx.lineTo(17,7); ctx.lineTo(3,4); ctx.lineTo(2,14);
+      ctx.closePath(); ctx.fillStyle = '#8da69b61'; ctx.fill();
+      line([{x:0,y:-11},{x:0,y:12}], '#738f88', .6);
+      line([{x:-12,y:5},{x:-8,y:2},{x:-5,y:1}], '#94a89a', .8);
+      line([{x:-11,y:7},{x:-7,y:4}], '#94a89a', .65);
+      ctx.restore();
       const textY = a.y < 65 ? a.y + 23 / scale : a.y - 22 / scale;
       const textX = Math.max(28 / scale, Math.min(E.W - 28 / scale, a.x));
       ctx.font = `${11 / scale}px Segoe UI`; const width = ctx.measureText(a.id).width + 8 / scale;

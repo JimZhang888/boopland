@@ -6,4 +6,4 @@
   <text x="384" y="222" font-family="Georgia,serif" font-size="44" fill="#7f906d">=</text><text x="439" y="224" font-family="Georgia,serif" font-style="italic" font-size="88" fill="#526e4c">24</text>
   <path d="M435 246q55 13 115-3" fill="none" stroke="#a6b791" stroke-width="3" stroke-linecap="round"/><path d="m552 146 4-12 4 12 12 4-12 4-4 12-4-12-12-4Z" fill="none" stroke="#a68e56" stroke-width="2"/>
   <text x="207" y="208" text-anchor="middle" font-family="Georgia,serif" font-size="37" fill="#7f906d">×</text>
-</svg>
+<g transform="translate(310 296) rotate(-8)" fill="none" stroke-linecap="round"><path d="M-133 10q63-9 124 1m-83 8 54-5m97 1q31 2 65-3m-39 9 23-5" stroke="#9ca681" stroke-width="1.4"/><path d="M-182-43l18-12m-12 19 17-13m311-53 15 8" stroke="#a9956e" stroke-width="1.05"/></g></svg>

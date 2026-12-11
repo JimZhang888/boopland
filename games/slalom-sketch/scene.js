@@ -55,7 +55,7 @@
   }
   function terrain(ctx,c,top,bottom,half) {
     const polygon = (pts,fill) => path(ctx,pts,null,fill,1,true);
-    ctx.fillStyle='#eef2e9';ctx.fillRect(-half,top,half*2,bottom-top);
+    ctx.fillStyle='#f4f0e3';ctx.fillRect(-half,top,half*2,bottom-top);
     for(const side of [-1,1]) {
       // Each contour follows the piste, with more relief farther into the forest.
       for(let band=0;band<7;band++) {
@@ -65,8 +65,8 @@
           const undulation=Math.sin(y/38+side*.8+band*.27)*(3+band*1.8)+Math.sin(y/17+band)*1.3;
           pts.push([edge+side*(band*11+undulation),y]);
         }
-        if(band===0||band===2||band===5) polygon([...pts,[side*(half+130),pts.at(-1)[1]],[side*(half+130),pts[0][1]]],['#dae5db','','#d0dfd4','','','#bdcfc2'][band]);
-        path(ctx,pts,band===0?'#98aea2':'#a5b9ac',null,band===0?1.05:.56);
+        if(band===0||band===2||band===5) polygon([...pts,[side*(half+130),pts.at(-1)[1]],[side*(half+130),pts[0][1]]],['#dfe7da','','#d3dfd0','','','#c5d3bf'][band]);
+        path(ctx,pts,band===0?'#849e8c':'#9dad9d',null,band===0?1.05:.56);
       }
     }
     // Flecks are seeded by world position, so every retry and camera movement agrees.
@@ -74,8 +74,8 @@
       for(let col=-Math.ceil(half/32);col<=Math.ceil(half/32);col++) {
         const seed=row*311+col*7, x=col*32+noise(seed)*29, y=row*18+noise(seed+1)*17;
         const a=noise(seed+2);
-        path(ctx,[[x,y],[x+2+a*5,y-.35-a*.6]],a<.45?'#b4c5ba70':'#ffffffa0',null,.6);
-        if(a>.88) path(ctx,[[x+2,y+2],[x+5,y+1.6]],'#b8c8be8a',null,.55);
+        path(ctx,[[x,y],[x+2+a*5,y-.35-a*.6]],a<.45?'#869a897a':'#fffdf5cf',null,.6);
+        if(a>.88) path(ctx,[[x+2,y+2],[x+5,y+1.6]],'#9bab9b8a',null,.55);
       }
     }
     const objects=[];
@@ -102,6 +102,7 @@
     const a=x+dir*.8;
     path(ctx,[[a,y-17],[a+dir*8.9,y-16.6],[a+dir*12,y-13.2],[a+dir*9,y-10],[a+dir*.3,y-10.6]],color,color,.7,true);
     path(ctx,[[a+dir*2,y-15.3],[a+dir*8,y-15]],'#fff6e1',null,.65);
+    path(ctx,[[a+dir*2,y-12.1],[a+dir*6,y-11.8],[a+dir*8,y-12]],'#fff6e1bf',null,.6);
   }
   function gate(ctx,g,i,status,next) {
     const left=g.x-g.width/2, right=g.x+g.width/2;

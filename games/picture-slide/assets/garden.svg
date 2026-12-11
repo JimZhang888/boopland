@@ -27,4 +27,5 @@
 <g stroke="#8d8a72" stroke-width="1.8" stroke-linejoin="round"><path d="M53 395q2-43 37-38 35 5 33 42 21-4 24 9-8 21-63 17-36-4-31-30Z" fill="#d5c29f"/><path d="M60 363q-11-20-4-27l20 16m20 0 20-15 1 31" fill="#d5c29f"/><path d="M64 379q6 6 12 0m18 0q6 6 12 0m-24 8 5 3 4-3m-37-1-13-3m13 11-13 2m71-9 12-3m-13 11 14 2" fill="none"/><path d="M118 404q-2 13-31 7" fill="none"/></g>
 <g stroke="#b1a88a" stroke-width="1.7" fill="none" stroke-linecap="round"><path d="m101 504 31 8m-17-18-5 27M469 478l16 4m-8-10-3 16M216 552l22 4m-10-12-5 20"/></g>
 <path fill="url(#grain)" d="M0 0h600v600H0z"/>
+<g stroke="#a48e6d" stroke-width="1.45" stroke-linecap="round" fill="none" opacity=".53"><path d="M168 418q28-5 65-4m-31 11 35-4m87-53 29-5m-19 11 25-4m-103 149 45-3m-24 9 26-3m130-70 16-4m-114-58 21-2"/></g>
 </svg>

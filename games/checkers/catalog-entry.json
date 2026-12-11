@@ -34,5 +34,5 @@
       "description": "Enfrente três níveis de IA nas damas inglesas: capturas obrigatórias, coroação e três partidas num caderno desenhado a lápis."
     }
   },
-  "cover": "./games/checkers/cover.svg"
+  "cover": "./games/checkers/cover-boop.webp"
 }

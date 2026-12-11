@@ -114,6 +114,12 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
 }
 @media (hover:none) and (min-width:701px) { .buttons kbd {display:none}.bat svg {display:block}.spring svg {margin:0} }
 @media (max-width:350px) { .buttons button svg {display:none}.buttons button {font-size:12px} }
-@media (max-width:900px) and (orientation:portrait) { .topbar {grid-template-columns:44px 1fr auto}.tools {gap:0}h1 {justify-self:center}.bat svg {display:block} }
+@media (max-width:900px) and (orientation:portrait) { .topbar {grid-template-columns:44px minmax(0,1fr) auto}.tools {gap:0}h1 {justify-self:center;text-wrap:balance;text-align:center}.bat svg {display:block} }
 @media (max-height:300px) { .shell {min-height:300px} }
 
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .buttons { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); }
+  .buttons button span { overflow-wrap: anywhere; }
+}

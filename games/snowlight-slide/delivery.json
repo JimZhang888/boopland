@@ -6,7 +6,7 @@
   "reviewStatus": "Ready for the parent chat to review, integrate and score",
   "entry": "games/snowlight-slide/index.html",
   "catalogEntry": "catalog-entry.json",
-  "cover": "winter-garden.webp",
+  "cover": "winter-garden-boop.webp",
   "scope": "Only games/snowlight-slide/ was written. No commit, deployment, lobby change or other-game change.",
   "content": {
     "chapters": 6,

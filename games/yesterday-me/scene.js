@@ -17,8 +17,10 @@
       for (let i = 0; i < 9; i++) { const a = i * Math.PI * 2 / 9; this.line([[762+Math.cos(a)*46,104+Math.sin(a)*46],[762+Math.cos(a)*52,104+Math.sin(a)*52]], '#d6d1b2', 1); }
       const drift = this.reduced ? 0 : Math.sin(time / 11000) * 5;
       this.cloud(196 + drift, 116, .82); this.cloud(526 - drift, 72, .55); this.cloud(850 + drift, 185, .47);
-      c.beginPath(); c.moveTo(0, 360); c.bezierCurveTo(90, 327, 156, 258, 241, 291); c.bezierCurveTo(330, 322, 399, 264, 486, 302); c.bezierCurveTo(598, 354, 666, 275, 750, 303); c.bezierCurveTo(835, 329, 907, 293, 960, 312); c.lineTo(960, 540); c.lineTo(0, 540); c.fillStyle = '#e5e9d84f'; c.fill();
+      c.beginPath(); c.moveTo(0, 360); c.bezierCurveTo(90, 327, 156, 258, 241, 291); c.bezierCurveTo(330, 322, 399, 264, 486, 302); c.bezierCurveTo(598, 354, 666, 275, 750, 303); c.bezierCurveTo(835, 329, 907, 293, 960, 312); c.lineTo(960, 540); c.lineTo(0, 540); c.fillStyle = '#dde5d0b0'; c.fill();
       c.beginPath(); c.moveTo(0, 393); c.bezierCurveTo(154, 326, 242, 384, 360, 349); c.bezierCurveTo(531, 299, 565, 386, 740, 357); c.bezierCurveTo(840, 341, 904, 365, 960, 348); c.strokeStyle = '#cbd4bb70'; c.lineWidth = 1; c.stroke();
+      c.beginPath();c.moveTo(0,410);c.bezierCurveTo(145,351,228,407,366,381);c.bezierCurveTo(520,352,615,417,760,387);c.bezierCurveTo(855,363,916,409,960,377);c.lineTo(960,H);c.lineTo(0,H);c.closePath();
+      c.fillStyle='#d3ddc6a0';c.fill();c.strokeStyle='#a7b69672';c.lineWidth=.9;c.stroke();
       // A small pencil wind mark and a paper bird, fixed when reduced motion is requested.
       this.line([[339,155],[363,151],[377,154]], '#c3ccb5', 1); this.line([[348,161],[371,158]], '#d3d9c9', 1);
       this.line([[608,143],[617,139],[625,144],[633,140],[642,145]], '#b6c0a8', 1.2);
@@ -27,6 +29,7 @@
         this.shape([[r.x,r.y+1],[r.x+r.w,r.y],[r.x+r.w,r.y+12],[r.x+r.w*.63,r.y+15],[r.x+r.w*.22,r.y+12],[r.x,r.y+15]], '#d9e0c6', null);
         this.line([[r.x,r.y+1],[r.x+r.w*.37,r.y-1],[r.x+r.w*.71,r.y+1],[r.x+r.w,r.y]], '#7c8c67', 2);
         for (let x = r.x + 12; x < r.x + r.w - 6; x += 23) { const yy = r.y + 25 + Math.sin(x * .19) * 5; this.line([[x,yy+6],[x+7,yy]], '#cbc7b14f', 1); }
+        this.line([[r.x + 7,r.y + 17],[r.x + r.w * .37,r.y + 19],[r.x + r.w * .65,r.y + 16],[r.x + r.w - 6,r.y + 18]], '#b6a586a0', .88);
         for (let x = r.x + 36; x < r.x + r.w - 10; x += 109) this.grass(x, r.y - 1, .65 + (Math.sin(x) + 1) * .17);
       }
       for (const p of game.plates) {

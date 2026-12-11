@@ -1,6 +1,6 @@
 /* Original relief-print motifs. An open cut in a block lets earlier ink show through. */
 const WoodArt = (() => {
-  const inks = { jade: '#728b74', clay: '#bf7060', soot: '#344b49', ochre: '#c5a066' };
+  const inks = { jade: '#778971', clay: '#ad6f60', soot: '#3e5048', ochre: '#bd9d67' };
   const path = d => '<path fill-rule="evenodd" d="' + d + '"/>';
   const line = (d, w = 1) => '<path fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/>';
   const at = (x, y, scale, angle, content) => '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+')">'+content+'</g>';
@@ -25,14 +25,16 @@ const WoodArt = (() => {
   const seal = at(199,234,1,0,path('M0 0L14 -.3L14.4 18L.3 18.3Z M2 2L2 16L12 16L12 2Z')+line('M4 4v4h2V4m2 0v5h3M4 10h6v4H8v-2H6v2H4z',1));
   const lotus = [
     line('M102 252Q89 194 73 161M124 255Q119 218 164 180M99 254Q113 229 59 208M143 246q1 -14 9 -20',2.5)+at(164,183,.83,-11,lotusPad)+at(73,164,.81,12,lotusPad)+at(59,209,.54,8,lotusPad)+at(151,228,.49,-15,lotusPad)+water,
-    at(122,125,.83,-13,flower)+at(177,149,.49,11,bud)+seal,
+    at(122,125,.83,-13,flower)+at(177,149,.49,11,bud)+
+      lines(['M87 116q6 6 15 9m-9-14 8 8m30 6q11-6 20-13','M168 147l4 6m7-1 6-6'],.95)+seal,
     lines(['M121 124Q115 174 112 208Q112 230 106 252','M176 149Q169 183 154 213Q145 232 141 248','M115 125q7 6 16 -3m-13 4 3 4 8 -5','M173 150q4 5 10 -2','M30 231q21 -1 38 1m81 -5q17 -2 30 0'],1.9)+at(67,80,.75,-12,dragonfly)+at(118,110,.65,-13,lines(['M-24 -13l8 9m-5 -14 9 12','M18 -23q-2 8 -7 12','M-33 -19l5 4'],1.2))
   ];
   const twig = path('M9 207Q48 197 78 171Q110 146 143 116Q166 91 194 75Q172 84 158 96L177 56L172 61Q160 89 146 103Q135 117 120 124Q130 100 128 84Q126 107 110 132Q88 151 70 160Q77 147 76 135L73 139Q69 157 56 166Q33 183 10 191Z M17 197Q56 181 79 160Q61 180 17 198Z M35 193Q58 182 72 170Q56 184 35 194Z M97 147L123 124Q113 137 97 148Z');
   const persimmon = [
     twig+line('M110 134q35 8 83 -17m-45 15q11 -9 18 -25M92 152q22 13 43 13m28 -65q25 -6 39 -20',2.6)+at(140,105,.83,-9,bird)+at(68,158,.69,12,'<g transform="scale(-1 1)">'+bird+'</g>'),
     at(180,73,.39,55,leaf)+at(169,90,.64,81,leaf)+at(150,132,.62,80,leaf)+at(117,132,.57,-42,leaf)+at(52,175,.48,-31,leaf)+at(94,153,.64,153,leaf)+at(182,65,.44,20,leaf)+at(132,148,.32,138,leaf),
-    at(140,162,1.05,14,fruit)+at(184,125,.79,-12,fruit)+at(98,178,.71,8,fruit)+line('M140 148q-4 -8 -1 -16m46 -18q-1 -6 3 -10m-90 63 2 -8',1.7)+seal
+    at(140,162,1.05,14,fruit)+at(184,125,.79,-12,fruit)+at(98,178,.71,8,fruit)+
+      lines(['M134 166l6 4m1-5 6 4m30-41 4 4M96 181l5 3'],.9)+line('M140 148q-4 -8 -1 -16m46 -18q-1 -6 3 -10m-90 63 2 -8',1.7)+seal
   ];
   // Ink solids share real areas, so changing the order breaks banks, hulls and window bars.
   const river = [

@@ -30,7 +30,13 @@
       ctx.save();ctx.rotate(i*Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);
       if(item.shape==='circle'){ctx.lineTo(0,-r);ctx.arc(0,0,r,-Math.PI/2,0);}
       else{ctx.lineTo(0,-r*.9);ctx.lineTo(r*.9,-r*.9);ctx.lineTo(r*.9,0);}
-      ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+      ctx.closePath();ctx.fill();ctx.stroke();
+      ctx.save();ctx.clip();
+      for (let mark = 0; mark < 3; mark++) {
+        const offset = (mark * .17 + .17) * r;
+        line(ctx, [[offset, -r * .19], [offset + r * .22, -r * .53]], '#fff9e6a0', Math.max(.6, r * .055));
+      }
+      ctx.restore();ctx.restore();
     }
     ctx.restore();
   }
@@ -55,7 +61,7 @@
     draw(state,options){
       const ctx=this.ctx,c=this.cell;
       ctx.clearRect(0,0,this.width,this.height);ctx.lineCap='round';ctx.lineJoin='round';
-      ctx.fillStyle='#f2f2e8';ctx.fillRect(0,0,this.width,this.height);
+      ctx.fillStyle='#f4efe1';ctx.fillRect(0,0,this.width,this.height);
       for(let x=0;x<=this.cols;x++)line(ctx,[[x*c,0],[x*c,this.height]],'#dfe1d2',.6);
       for(let y=0;y<=this.rows;y++)line(ctx,[[0,y*c],[this.width,y*c]],'#dfe1d2',.6);
       for(let x=0;x<this.cols;x++)for(let y=0;y<this.rows;y++){
@@ -95,6 +101,9 @@
       ctx.fillStyle=fills[tile.type];ctx.strokeStyle=tile.type==='belt'?'#a4ac96':'#879276';ctx.lineWidth=1;
       ctx.beginPath();ctx.roundRect(-r,-r,r*2,r*2,[5,3,6,3]);if(!ghost){ctx.save();ctx.shadowColor='#65764a16';ctx.shadowOffsetY=2;ctx.fill();ctx.restore();}else ctx.fill();ctx.stroke();
       line(ctx,[[-r+3,-r+2],[r-4,-r+1]],'#fffdf5',.8);
+      line(ctx, [[-r + 4,r - 4],[r - 5,r - 5]], '#81796063', .75);
+      line(ctx, [[-r + 5,r - 2],[-r + 11,r - 7]], '#8d7c5d78', .8);
+      line(ctx, [[-r + 8,r - 2],[-r + 14,r - 7]], '#8d7c5d55', .7);
       if(tile.type==='belt'){
         ctx.save();ctx.rotate(dir*Math.PI/2);line(ctx,[[-r+4,-r*.72],[r-4,-r*.72]],'#9fa88d',1);line(ctx,[[-r+4,r*.72],[r-4,r*.72]],'#9fa88d',1);
         ctx.beginPath();ctx.rect(-r+3,-r*.6,r*2-6,r*1.2);ctx.clip();const shift=(time*14)%(c*.28);

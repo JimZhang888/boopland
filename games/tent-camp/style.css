@@ -13,3 +13,8 @@ dialog[open]{display:flex;flex-direction:column}
 #dialog-content{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .dialog-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1 1 auto}
 .dialog-actions{flex-shrink:0}
+
+.cell[data-state="tree"], .cell[data-state="tent"], .cell[data-state="grass"] {
+  background-image: repeating-linear-gradient(142deg, transparent 0 6px, #6f82541c 6px 7px);
+}
+.cell svg { filter: drop-shadow(.75px 1.25px 0 #5d614637); }

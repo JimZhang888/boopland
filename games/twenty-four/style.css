@@ -188,3 +188,8 @@ dialog::backdrop { background: #303e315c; }
   .original { max-width: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
+
+.number-card { background-image: repeating-linear-gradient(99deg,#b7ab881d 0 1px,transparent 1px 6px), linear-gradient(146deg,#fffdf4 55%,#eee6ce); }
+.number-card::after { border-color:#aaa07a52; border-bottom-style:dashed; }
+.number-card[aria-pressed='true'] { background-image: repeating-linear-gradient(125deg,#82947124 0 1px,transparent 1px 7px); }
+.card-value { text-shadow:1px 1px #a5916650; }

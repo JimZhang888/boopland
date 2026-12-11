@@ -173,6 +173,14 @@
     const n = (id % 5 - 2) * 0.35;
     ctx.fillStyle = fill; ctx.strokeStyle = '#66715d'; ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.moveTo(x + 1, y + 1); ctx.lineTo(x + w - 1, y + n); ctx.lineTo(x + w + n, y + h - 1); ctx.lineTo(x + 1, y + h); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.save(); ctx.clip();
+    ctx.strokeStyle = '#fff1cb9c'; ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let p = x + 5; p < x + w; p += 6) {
+      ctx.moveTo(p - 2, y + h - 1); ctx.lineTo(p + 3, y + h - 7);
+    }
+    ctx.stroke();
+    ctx.restore();
     ctx.strokeStyle = '#75816a55'; ctx.lineWidth = 0.7;
     ctx.beginPath(); ctx.moveTo(x + 4, y + 4); ctx.lineTo(x + w - 5, y + 3.5); ctx.moveTo(x + 4, y + h - 2); ctx.lineTo(x + w - 2, y + h - 3); ctx.stroke();
   }
@@ -199,6 +207,8 @@
     ctx.fillStyle = state.effects.wide > 0 ? '#c7d6b7' : '#dfd1a3'; ctx.strokeStyle = '#57614e'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(x + 8, p.y); ctx.lineTo(x + p.w - 15, p.y - 1); ctx.lineTo(x + p.w, p.y + p.h / 2); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.lineTo(x + 8, p.y + p.h + 1); ctx.lineTo(x, p.y + p.h / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x + 13, p.y + 4); ctx.lineTo(x + p.w - 16, p.y + 3.5); ctx.moveTo(x + p.w - 15, p.y); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.stroke();
+    ctx.strokeStyle = '#9b80546b'; ctx.lineWidth = .8;
+    ctx.beginPath(); ctx.moveTo(x + 14, p.y + p.h - 3); ctx.quadraticCurveTo(x + p.w / 2, p.y + p.h - 5, x + p.w - 16, p.y + p.h - 3); ctx.stroke();
     ctx.fillStyle = '#57614e'; ctx.beginPath(); ctx.moveTo(x + p.w - 5, p.y + 3); ctx.lineTo(x + p.w, p.y + p.h / 2); ctx.lineTo(x + p.w - 5, p.y + p.h - 3); ctx.fill();
     for (const b of state.balls) {
       const path = trails.get(b.id) || [];

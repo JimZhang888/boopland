@@ -83,7 +83,7 @@ h1 { font: 600 clamp(30px, 3.5vw, 47px)/1.13 var(--serif); letter-spacing: -.035
 #board {
   position: absolute; inset: 6.9% 4.6% 4.6% 6.9%; display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr);
   border: 1.5px solid #586b51; outline: 1px solid #7f896d99; outline-offset: 2px;
-  background: url("paper.svg"), radial-gradient(ellipse at top left, #d1dcc1, transparent 85%), #c4d3b3;
+  background: url("paper.svg"), repeating-linear-gradient(118deg, #f3efcb35 0 1px, transparent 1px 8px), #c8d3b5;
 }
 .square {
   appearance: none; position: relative; padding: 0; border: 0; border-right: 1px solid #748467b3; border-bottom: 1px solid #748467b3;
@@ -101,7 +101,8 @@ h1 { font: 600 clamp(30px, 3.5vw, 47px)/1.13 var(--serif); letter-spacing: -.035
   border: 1.5px solid #404e3d; box-shadow: 0 2px 0 #7b896f, 1px 3px 1px #44523d2b;
 }
 .stone.dark, .stone.light { display: block; }
-.stone.dark { background: url("paper.svg"), repeating-linear-gradient(136deg, #414d40 0 3px, #4a5547 3.5px 4.2px); box-shadow: 0 2px 0 #343e32, 1px 3px 1px #44523d2b; }
+.stone.dark { background: url("paper.svg"), repeating-linear-gradient(136deg, #414d40 0 3px, #4a5547 3.5px 4.2px); box-shadow: inset 2px -2px 0 #2c382d, 0 2px 0 #343e32, 1px 3px 1px #44523d2b; }
+.stone.light { box-shadow: inset 2px -2px 0 #d9d3b6, 0 2px 0 #7b896f, 1px 3px 1px #44523d2b; }
 .stone::before { content: ""; position: absolute; inset: 6%; border: 1px solid transparent; border-top-color: #9aa28a; border-radius: 50%; transform: rotate(-34deg); }
 .stone.light::before { border-color: transparent transparent #c2c5ac #d1d0b8; transform: rotate(-3deg); }
 .square.latest .stone::after { content: ""; width: 15%; aspect-ratio: 1; position: absolute; right: 42.5%; bottom: 42%; border-radius: 50%; border: 1.5px solid #4d5b41; }
@@ -184,3 +185,11 @@ dialog p { font-size: .96rem; margin-top: .9em; }
   .owner { font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .topbar { gap: 8px; }
+  .brand { display: none; }
+  .settings { grid-template-columns: minmax(0, 1.55fr) minmax(90px, 1fr); }
+  .levels label span { font-size: .79rem; overflow-wrap: anywhere; }
+}

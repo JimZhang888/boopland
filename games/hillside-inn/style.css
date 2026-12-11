@@ -226,3 +226,13 @@ dialog::backdrop { background:#273b30a6 }
 @media (prefers-reduced-motion:no-preference) { .card,.primary,.secondary { transition:background-color .13s,box-shadow .13s } }
 
 @media(max-width:600px){header{grid-template-columns:minmax(0,1fr) auto}header h1{display:none}#quality-forecast{max-width:100px;white-space:normal;font-size:12px;line-height:1.2;padding:4px 7px}.tools{gap:3px}}
+
+:root { --paper: #f5f3eb; --card: #fffcf0; }
+.room {
+  background-image: repeating-linear-gradient(174deg, #997e5412 0 1px, transparent 1px 9px),
+    linear-gradient(0deg, #ddccaa 0 28%, #f4e8d1 29% 100%);
+}
+.room.assigned {
+  background-image: repeating-linear-gradient(174deg, #72846818 0 1px, transparent 1px 9px),
+    linear-gradient(0deg, #c0c6a9 0%, #d2d4b9 29%, #e1e6d2 31%, #e8e9d7 100%);
+}

@@ -14,3 +14,5 @@ body{background-image:radial-gradient(#737c6d12 .7px,transparent .8px);backgroun
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 @media(max-height:700px) and (max-width:480px){.card[data-panel="menu"] .intro-art,.card[data-panel="menu"] .eyebrow{display:none!important}.card[data-panel="menu"]{padding:16px 14px}.card[data-panel="menu"] .description{margin-bottom:12px}.card[data-panel="menu"] .panel-foot{font-size:10px;line-height:1.4}}
 @media(max-height:500px) and (min-width:480px){.card[data-panel="menu"] .eyebrow,.card[data-panel="menu"] .panel-foot{display:none}.card[data-panel="menu"] .panel-actions{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+
+img.intro-art { object-fit: cover; border: 1px solid #ad9d7c70; border-radius: 3px 5px 4px 5px; }

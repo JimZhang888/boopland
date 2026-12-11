@@ -44,7 +44,7 @@ h1 { font: 600 clamp(32px, 4.1vw, 55px)/1.12 var(--serif); letter-spacing: -.045
 .bat-print img { width: 100%; display: block; transform: rotate(-5deg); }
 .spread { min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 28%); gap: clamp(18px, 3vw, 40px); }
 .plate {
-  --plate-ink: #e9e4ce; display: grid; grid-template-rows: auto minmax(0,1fr) auto; position: relative; isolation: isolate;
+  --plate-ink: #e9e4ce; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0,1fr) auto; position: relative; isolation: isolate;
   min-width: 0; min-height: 0; color: var(--plate-ink); background: var(--night); border: 1px solid #242b24;
   border-radius: 3px 6px 5px 2px; box-shadow: 3px 4px 0 #c8c4ae;
 }
@@ -166,3 +166,11 @@ dialog[open] { display: flex; flex-direction: column; }
 }
 @media (max-height: 420px) and (max-aspect-ratio: 6/5) { .shell { height: auto; min-height: 570px; } }
 @media (max-height: 295px) and (min-aspect-ratio: 6/5) { .shell { min-height: 300px; } }
+
+:root { --paper: #f5f3eb; --night: #37413a; --rule: #b7ae97; }
+.plate { border-radius: 7px 4px 8px 5px; box-shadow: 2px 3px 0 #6f644527; }
+
+@media (max-width: 360px) and (orientation: portrait) {
+  .legends { flex-wrap: wrap; gap: 2px 7px; padding-block: 3px; }
+  .legends .icon, .steps .icon { width: 15px; height: 15px; }
+}

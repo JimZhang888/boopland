@@ -170,3 +170,6 @@ dialog p { white-space:pre-line; font-size:15px; line-height:1.6; margin:14px 0 
 @media(prefers-reduced-motion:no-preference) {
   .tools button,.primary,.ship-card { transition:background-color .14s ease; }
 }
+
+.chart { background-color: #f9f6ea; box-shadow: 2px 3px 0 #6f81762a, inset 0 0 0 3px #fffdf450; }
+.logbook { background-color: #fffcf1; border-radius: 5px 3px 6px 4px; }

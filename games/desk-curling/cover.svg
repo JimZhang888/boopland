@@ -6,6 +6,7 @@
       <ellipse cx="2" cy="5" rx="32" ry="30" fill="#5c5944" opacity=".22"/>
       <path d="m0-32 5 3 6-2 4 5 6 0 2 6 6 2-1 6 5 4-2 6 3 5-4 5v6l-6 3-2 6-6 1-4 5-6-2-5 4-5-3-6 1-4-5-6-1-2-6-6-2v-6l-4-4 2-6-2-6 4-4v-6l6-2 3-6 6-1 3-5 6 1z" fill="currentColor" stroke="#625d4f" stroke-width="1.6"/>
       <circle r="24" fill="none" stroke="#f6e6c8" stroke-width="1.7"/>
+      <path d="M-19-20q-9 6-10 20m2 9 4 4m6 5q5 3 9 4m17-1q9-3 14-11m-7-26 5 5" fill="none" stroke="#f9efd6" opacity=".58" stroke-width="1" stroke-linecap="round"/>
     </g>
     <g id="sun"><use href="#cap" color="#bc7758"/><circle r="8" fill="none" stroke="#ffedc8" stroke-width="2"/><path d="M0-18v5m0 26v5m-18-18h5m26 0h5M-13-13l4 4m18 18 4 4m0-26-4 4M-9 9l-4 4" fill="none" stroke="#ffedc8" stroke-width="2.5" stroke-linecap="round"/></g>
     <g id="moon"><use href="#cap" color="#719894"/><path d="M5-15C-4-16-13-10-13-1c0 10 9 17 18 14 5-2 8-6 10-10C7 6 0 2-2-3c-1-5 1-9 7-12Z" fill="#fff0cd"/></g>
@@ -19,6 +20,7 @@
     <path d="m58 68 596-3m4 6 1 294m-597 3 584-4" fill="none" stroke="#a7aa99"/>
     <path d="M177 66v304" stroke="#b27862" stroke-width="2" stroke-dasharray="6 6"/>
     <path d="m56 219 605-4" stroke="#92a59a" stroke-dasharray="4 7"/>
+    <path d="M380 76q-11 19-13 33m9-25-3 12m255 172q-1 29-17 49m11-42-4 14m-206 54q14 9 34 11" fill="none" stroke="#aba186" opacity=".68" stroke-linecap="round"/>
     <g transform="translate(504 218)" stroke="#78847c">
       <circle r="106" fill="#c2d4d2" stroke-width="2.2"/><ellipse rx="103" ry="104" fill="none" stroke="#94a59c"/>
       <circle r="77" fill="#f7f1df"/><circle r="50" fill="#dfaf90"/><circle r="25" fill="#f8eed9"/>

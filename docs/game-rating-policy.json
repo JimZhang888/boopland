@@ -121,26 +121,7 @@
       }
     ]
   },
-  "lobbyPreferenceOverrides": [
-    {
-      "slug": "paper-2048",
-      "title": "纸上 2048",
-      "date": "2026-12-10",
-      "baseRuleVersion": "v1",
-      "preferenceDeduction": 3,
-      "reason": "用户指定：纸上2048是经典游戏，降低3分",
-      "application": "当前大厅百分制基础分减 3 分，只执行一次，保留原始四维分项；这是该游戏的总偏好扣分，不推广到其他经典游戏。"
-    },
-    {
-      "slug": "tetris",
-      "title": "俄罗斯方块",
-      "date": "2026-12-10",
-      "baseRuleVersion": "v1",
-      "preferenceDeduction": 3,
-      "reason": "用户指定：俄罗斯方块是经典游戏，降低3分",
-      "application": "当前大厅百分制基础分减 3 分，只执行一次，保留原始四维分项；这是该游戏的总偏好扣分，不推广到其他未指定的经典游戏。"
-    }
-  ],
+  "lobbyPreferenceOverrides": [],
   "lobbyPlacementOverrides": [
     {
       "slug": "cloud-vow",
@@ -154,7 +135,7 @@
   "calculation": "base = sum(score_i * weight_i / 10) / 96 * 100; rankingScore = roundHalfUp(max(0, base - penalty), 1); preserve raw precision until final rounding",
   "eligibility": "All nine dimensions and strict coverage completed; no unresolved P0/P1; D1,D2,D5,D9 >= 6",
   "ties": "Preserve registry order for equal displayed ranking scores",
-  "lobbyRuleVersion": "v1+traditional-2+paper-2048-3+tetris-3+instant-play+3",
+  "lobbyRuleVersion": "v1+traditional-2+instant-play+3",
   "lobbyPreferenceBonuses": [
     {
       "id": "low-text-instant-play",
@@ -165,9 +146,9 @@
       "criteria": [
         "正常游玩主要依靠图形、颜色、位置或动作反馈，不需要持续阅读剧情、卡牌或订单文本。",
         "核心目标和输入可用一两句短提示说明，点按、拖动、滑动或方向操作即可开始。",
-        "本批从已有有效榜单分的游戏中保守选取 32 款；不是对全部游戏的穷尽分类，待评游戏不补造分数。"
+        "当前名单包含 30 款已有有效榜单分的游戏。"
       ],
-      "application": "当前大厅百分制榜单分加 3 分，每款只执行一次；基础分及四维分项不变。与已有传统牌棋、纸上2048和俄罗斯方块扣分独立叠加，compositeScore 保存最终结果。这是用户偏好调整，不是九维质量复评。",
+      "application": "当前大厅为名单中的游戏各加 3 分，每款只执行一次。偏好加分与传统牌棋扣分独立计算，compositeScore 保存最终结果，四维基础分及分项沿用已有评分。",
       "games": [
         {
           "slug": "little-kun",
@@ -216,12 +197,6 @@
           "title": "弹珠派对",
           "reason": "拖动瞄准、松手发射弹珠，砖块数字和底线呈现目标。",
           "evidence": "games/marble-rush/README.md"
-        },
-        {
-          "slug": "tetris",
-          "title": "俄罗斯方块",
-          "reason": "移动、旋转方块填满一行，落点预览与消行结果直观。",
-          "evidence": "games/tetris/README.md"
         },
         {
           "slug": "paper-flight",
@@ -336,12 +311,6 @@
           "title": "管线工坊",
           "reason": "点击旋转管件接通水源，连通颜色和断口标记直接反馈。",
           "evidence": "games/pipe-workshop/README.md"
-        },
-        {
-          "slug": "paper-2048",
-          "title": "纸上 2048",
-          "reason": "滑动合并相同数字，棋盘直接呈现每一步结果。",
-          "evidence": "games/paper-2048/README.md"
         },
         {
           "slug": "brick-breaker",

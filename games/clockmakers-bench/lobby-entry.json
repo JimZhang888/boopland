@@ -3,7 +3,7 @@
   "description": "挑选齿轮，接起指针，让六只老钟按顾客指定的方向和速度走动。",
   "category": "解谜",
   "path": "./games/clockmakers-bench/index.html",
-  "cover": "./games/clockmakers-bench/cover.svg",
+  "cover": "./games/clockmakers-bench/cover-boop.webp",
   "color": "#dce1d2",
   "order": 85,
   "locales": {

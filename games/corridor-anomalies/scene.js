@@ -78,7 +78,7 @@
   }
   function render(s, opts={}) {
     const p=opts.prefix||'corridor';
-    const palettes=[['#e6e7d5','#d4ddce','#ede6d1'],['#e1e8d5','#cbdccc','#dfdfc3'],['#e0e7df','#cad9d7','#e0ddca'],['#eae2d4','#dcd3c3','#e5dac3']];
+    const palettes=[['#eae8d7','#d7dfd0','#eae0c9'],['#e7ead8','#d0dccb','#e3dfc7'],['#e5e8e2','#cbd9d7','#e4decc'],['#eae0d1','#ded2c2','#e8d9c3']];
     const [wall,side,floor]=palettes[s.chapter];
     let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opts.viewBox||'0 0 900 540'}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">`;
     out+=`<defs><pattern id="${p}-grain" width="39" height="31" patternUnits="userSpaceOnUse"><path d="M3 7h2m14 11h1m8-13h2m-20 23h2m25-8h1" stroke="#847d65" stroke-width=".8" opacity=".18"/></pattern><pattern id="${p}-hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#7b8875" stroke-width=".8" opacity=".15"/></pattern></defs>`;
@@ -86,7 +86,8 @@
     out+=path('M0 0H900L584 134H316Z','#eae8d8')+path('M0 0 316 134V332L0 540Z',side)+path('M900 0 584 134V332L900 540Z',wall)+rect(316,134,268,198,wall)+path('M0 540 316 332H584L900 540Z',floor);
     out+=path('M0 27 308 149V328L0 519M900 26 593 147V329L900 520M320 138h260v191H320Z','none','stroke="#7b8674" stroke-width=".8" opacity=".5"');
     out+=path('M0 394 316 291M900 395 584 291M316 291H584','none','stroke="#9fab95" stroke-width="3"');
-    out+=path('M230 540 382 332M670 540 518 332M450 540V332M119 462H781M217 398H683M279 359H621','none','stroke="#b1b69e" stroke-width="1.1"');
+    out+=path('M230 540 382 332M670 540 518 332M450 540V332M119 462H781M217 398H683M279 359H621','none','stroke="#aaa58c" stroke-width="1.1"');
+    out+=path('M222 540 381 334M682 540 520 335M119 466Q421 463 781 465M218 401Q427 398 686 401M274 361q166-2 350 0','none','stroke="#f8efd7" stroke-width="1.4" opacity=".7"');
     out+=path('M20 530 316 337H584L881 530M28 533 319 340','none','stroke="#959c87" stroke-width="1.1"');
     if(s.chapter===0){
       out+=path('M11 355 302 262M596 263 886 354','none','stroke="#b0baa3" stroke-width="1"');
@@ -112,6 +113,7 @@
       out+=path('M591 218h39m-37-6v12m8-12v6m8-6v9m8-9v6m8-6v12','none','stroke="#a09578" stroke-width="1.2"');
     }
     out+=rect(397,169,104,163,'#b7bba2')+path('M406 330V179h86v151Z','#d4d5bd')+rect(417,187,64,48,'#c0cebd')+path('M409 242h79m-76 79h73M447 188v46','none','stroke="#9fa88e"');
+    out+=path('M400 326v-151h98m-87 107q2 12 0 29m4-46q2 12 0 29m67-30l-1 28m4-45q-2 16-1 26M422 190h53m-51 5h17','none','stroke="#8b947b" stroke-width=".9" opacity=".54"');
     out+=path('M351 128 305 89h290l-46 39Z','#e0d8bb')+path('M365 113 347 98h206l-17 15Z','#f7efce')+path('M365 118h170','none','stroke="#aca98b" stroke-width="1"');
     out+=path('M10 15 308 141v185L10 518Z',`url(#${p}-hatch)`,'stroke="none" opacity=".5"');
     out+=[post,glass,tide,paper][s.chapter](s);

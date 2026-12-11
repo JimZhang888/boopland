@@ -129,11 +129,15 @@ h2 { font-size: clamp(19px, 2.05vw, 28px); font-weight: 600; line-height: 1.16; 
   background: var(--grain), repeating-linear-gradient(34deg,transparent 0 3px,#cbd2b715 3px 4px), #788975;
   border: 1px solid #657760; border-radius: 2px 3px 2px 2px;
 }
-.print::after { content: ''; position: absolute; inset: 4px; border: 1px solid #d9dfc195; border-radius: 3px 1px 3px 1px; }
+.print::after { content: ''; position: absolute; inset: 4px; border: 1px solid #d9dfc195; border-radius: 3px 1px 3px 1px; pointer-events: none; }
 .print svg { position: absolute; width: 82%; height: 82%; }
 .photo:enabled:hover .back { border-color: #869178; }
 @media (hover:hover) { .photo:enabled:hover .print { background-color: #6e826d; } }
 .front .image, .album-print .image { width: 100%; height: 100%; display: grid; place-items: center; min-height: 0; background: var(--grain), var(--tone); border: 1px solid #7d806d3d; position: relative; }
+.front .image::after, .album-print .image::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 16V0h17M85 0h15v15m0 69v16H84m-69 0H0V85' stroke='%23f5ecd5' stroke-width='5' fill='none'/%3E%3Cpath d='M1 15 15 1m70 0 14 14m0 70-14 14m-70 0L1 85' stroke='%23a59a7d' stroke-width='1.2' fill='none' opacity='.58'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
 .image svg { width: 89%; height: 89%; position: absolute; }
 .photo.up .front { border-color: #a88965; }
 .photo.match .front { box-shadow: 0 0 0 2px #809476; }

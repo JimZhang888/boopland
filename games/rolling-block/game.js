@@ -166,6 +166,8 @@
     const skew=((x*17+y*11)%5-2)*.16;
     polygon([[x0,y0+skew],[x1,y0],[x1+skew,y1],[x0,y1-1]],color,'#899277',1);
     line(x0+2,y0+3,x1-3,y0+2,'#fffef799',.7);
+    line(x0+s*.11,y0+s*.18,x0+s*.22,y0+s*.13,'#88937170',.75);
+    line(x1-s*.22,y1-s*.11,x1-s*.12,y1-s*.17,'#88937170',.75);
     if (type==='~') {
       for (let k=0;k<3;k++) { const d=s*.16*k; line(x0+s*.1+d,y1-s*.12,x1-s*.12,y0+s*.12+d,'#b49866aa',.8); }
       line(x0+s*.2,y0+s*.2,x1-s*.2,y1-s*.2,'#b49866aa',.8);
@@ -206,6 +208,8 @@
     polygon([[x,y-z],[x+slant,y-z-slant],[x+w+slant,y-z-slant],[x+w,y-z]],'#d5ddc9','#4e5d46',1.1);
     polygon([[x,y-z],[x+w,y-z],[x+w,y+h-z],[x,y+h-z]],'#b8c5aa','#4e5d46',1.5);
     line(x+s*.12,y-z+s*.09,x+w-s*.07,y-z+s*.07,'#e8eddf',1.1);
+    line(x+s*.12,y-z+s*.15,x+s*.25,y-z+s*.14,'#7b8d6d',.9);
+    line(x+w-s*.25,y+h-z-s*.09,x+w-s*.1,y+h-z-s*.15,'#758569',.9);
     for(let k=0;k<4;k++){const xx=x+w*.55+k*s*.07;line(xx,y+h-z+s*.04,xx-s*.08,y+h-s*.04,'#65785c88',.8);}
     if(p.o==='X')line(px+s,py+s*.27-z,px+s,py+fh-s*.27-z,'#788b6a',1);
     if(p.o==='Y')line(px+s*.27,py+s-z,px+fw-s*.27,py+s-z,'#788b6a',1);

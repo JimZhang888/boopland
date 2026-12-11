@@ -4,7 +4,7 @@
   "path": "./games/paper-rounds/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/paper-rounds/cover.svg",
+  "cover": "./games/paper-rounds/cover-boop.webp",
   "locales": {
     "en": {
       "title": "Paper Rounds",

@@ -33,18 +33,24 @@
       <path d="M102 310q-4 8-14 10-6 7 5 9h31l-1-15Zm43 3-1 16h34q9-7-8-12l-6-6Z" fill="#726f61" stroke-width="1.8"/>
       ${traces[g.trace]}
       <path d="M99 158q-24 7-30 30l-11 57 19 7 18-51-8 77q44 14 91-1l-10-79 16 50 20-9-15-53q-7-24-31-29Z" fill="${coat}" stroke-width="1.9"/>
+      <path d="M96 177q-21 12-23 42l-7 22 8 3 13-41Zm72 23 10 65q-9 5-17 7l3-26Zm-57-28q6 23 18 31l-1 66 4 4 3-78Z" fill="#596c5e" opacity=".2" stroke="none"/>
       <path d="m92 187-8 64m86-63 7 69m-45-95-1 116m-26-42 18 1m19 0 19-1m-62 28 16 2m29-1 16-1" stroke-width="1"/>
+      <path d="m64 241 12 4m1-25 5-8m-8 3 5-8m106 25 13-4m-14 3 3-7m-37 45 12-2m-46 3 10 1" stroke="#5f6c5f" opacity=".6" stroke-width="1"/>
       <path d="M99 163q28 15 61-2l-17 39-12-21-14 17Z" fill="#d2c5a3"/>
       <path d="m87 251 87 3 3 20q-45 12-89 1Z" fill="url(#hatch)" stroke="none"/>
       <path d="M114 143v20q17 11 31-2v-18Z" fill="#d7bf9f"/>
       <path d="M101 107q-7 46 28 50 35 0 33-48l-22-17-30 3Z" fill="#e2c9ac" stroke-width="1.7"/>
-      <path d="m114 124 5 0m25 0h5m-18 4-2 8 5 0m-10 8q9 4 16-1" stroke-width="1.8"/>
+      <path d="M106 139q3 6 10 4m29 0q9 3 12-5" stroke="#b98f7d" opacity=".75" stroke-width="1.6"/>
+      <path d="m114 118 6-1m23 0 6 1m-18 10-2 8 5 0m-10 8q9 4 16-1" stroke-width="1.4"/>
+      <ellipse cx="117" cy="125" rx="1.5" ry="2.2" fill="#524b42" stroke="none"/>
+      <ellipse cx="147" cy="125" rx="1.5" ry="2.2" fill="#524b42" stroke="none"/>
       ${g.style.hair===1?'<path d="M100 116q-7 13 3 31m58-32q9 12 1 26" stroke="#746f62" stroke-width="5"/>':''}
       ${g.style.hair===2?'<path d="M109 138q21 26 42 0l-6 16-19 7-14-11Z" fill="#98927f"/>':''}
       ${hats[g.style.hat]}
       <path d="m60 245-4 9q-1 9 9 9l10-13m111-9 4 11q8 6 13-4l-5-10" fill="#dfc5a8"/>
       <path d="M57 262q-4-14-14-3l-7 31m0-1-10 39h50l-19-42Z" fill="#b8aa8d" stroke-width="1.5"/><path d="m35 294 27 0m-18 5-6 23m15-23 10 24m-38 8h50" stroke="#8e8872"/>
       <path d="m179 243 26-9 17 23-28 10Z" fill="#f5eedb" stroke-width="1.3"/><path d="m187 246 12-4m-7 10 15-5m-10 10 14-6" stroke="#b5bba8"/>
+      <path d="m188 261 7 4 26-8m-18-19 8 9" stroke="#a39577" opacity=".56" stroke-width=".8"/>
       <path d="M42 43v287m194-282v282" stroke="#e7eadb" opacity=".5"/>
     </svg>`;
   }

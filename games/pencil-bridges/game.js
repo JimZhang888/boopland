@@ -65,6 +65,8 @@
       node.append(svgElement('circle', { r: Math.min(gap * .47, Math.max(22, r + 3)), class: 'touch-target' }));
       node.append(svgElement('path', { d: shore(r), class: 'shore' }));
       node.append(svgElement('path', { d: shore(r - 2.5), class: 'pencil', transform: 'rotate(5)' }));
+      node.append(svgElement('path', { d: 'M-18 4q2 2 4 2m25-17 4 1m-2 23 5-2', class: 'shore-marks', 'aria-hidden': 'true', transform: 'scale(' + (r / 23) + ')' }));
+      node.append(svgElement('path', { d: 'M-22 16q3 2 7 1m28-38q5 1 7 4', class: 'coast-marks', 'aria-hidden': 'true', transform: 'scale(' + (r / 23) + ')' }));
       node.append(svgElement('circle', { r: r + 4, class: 'focus-ring' }));
       node.append(svgElement('text', { x: 0, y: 1, style: `font-size:${Math.min(23, r * 1.1)}px` }, n.need));
       node.append(svgElement('text', { x: -r * .56, y: -r * .62, style: `font-size:${Math.max(7, r * .34)}px;font-weight:400;fill:#67715c` }, islandName(n.id)));

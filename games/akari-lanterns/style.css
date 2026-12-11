@@ -7,3 +7,15 @@
 @media(max-width:380px) and (min-height:501px){.game-shell{padding:6px 9px;gap:5px}.topbar h1{font-size:19px}.topbar h1 svg{display:none}.back{max-width:90px}.side-panel{gap:5px}.feedback{min-height:31px;font-size:11px}.time{font-size:11px}.mode-switch button{min-height:42px;font-size:13px}.game-area{gap:5px}dialog{padding:16px}.level-grid{gap:4px}}
 .chapter-note p{white-space:pre-line}.topbar h1{min-width:0;text-align:center;line-height:1.15}.topbar h1 svg{flex-shrink:0}html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) h1,html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) h2{font-family:"Segoe UI",sans-serif;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
+.notebook {
+  background-image: repeating-linear-gradient(157deg, transparent 0 10px, #806b4110 10px 11px);
+}
+.cell.lit:not(.conflict) {
+  background-image: radial-gradient(ellipse at 50% 52%, #fff6d7b0, transparent 82%);
+}
+.cell.wall {
+  background-image: repeating-linear-gradient(129deg, transparent 0 6px, #f8edcf23 6px 7px),
+    repeating-linear-gradient(23deg, transparent 0 9px, #43473322 9px 10px);
+}
+.cell.lamp .lamp-icon { filter: drop-shadow(0 2px 0 #b394536b); }

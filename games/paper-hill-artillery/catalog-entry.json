@@ -4,7 +4,7 @@
   "path": "./games/paper-hill-artillery/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/paper-hill-artillery/cover.svg",
+  "cover": "./games/paper-hill-artillery/cover-boop.webp",
   "locales": {
     "en": { "title": "Paper Hill Artillery", "description": "Lead paper scouts through twelve turn-based battles. Read the wind, reshape the hills and choose between five distinct tools." },
     "ja": { "title": "紙の丘の砲撃戦", "description": "紙の小隊と12のターン制対戦へ。風を読み、丘を掘り、5種類の装備を使い分けよう。" },

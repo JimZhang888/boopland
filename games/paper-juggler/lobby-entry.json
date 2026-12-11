@@ -4,7 +4,7 @@
   "description": "在纸戏台上交替抛接三只花球，接得越连贯，每球得分越高。",
   "category": "动作",
   "path": "./games/paper-juggler/index.html",
-  "cover": "./games/paper-juggler/cover.svg",
+  "cover": "./games/paper-juggler/cover-boop.webp",
   "color": "#eadbbf",
   "locales": {
     "zh-CN": {

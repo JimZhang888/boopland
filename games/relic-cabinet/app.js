@@ -110,12 +110,12 @@
     let title = '', body = '';
     if (type === 'help' || type === 'welcome') {
       title = t(type === 'welcome' ? 'welcome' : 'help');
-      body = `<img class="welcome-art" src="cover.svg" alt=""><div>${Array.from({length:5}, (_,i) => `<div class="help-step"><span class="step-number" aria-hidden="true">${i+1}</span><p>${text('help'+i)}</p></div>`).join('')}</div>`;
+      body = `<img class="welcome-art" src="cover-boop.webp" alt=""><div>${Array.from({length:5}, (_,i) => `<div class="help-step"><span class="step-number" aria-hidden="true">${i+1}</span><p>${text('help'+i)}</p></div>`).join('')}</div>`;
       if (loaded.recovered && type === 'welcome') body = `<p>${text('recovered')}</p>` + body;
       actionButton(type === 'welcome' ? 'begin' : 'resume', () => { save(); closeModal(); if (type === 'welcome') { setPane('request'); show('day'); } }, true);
     } else if (type === 'day') {
       const n = Math.min(6, Math.floor(state.index/4)+1); title = t('day',{n});
-      body = `<img class="welcome-art" src="cover.svg" alt=""><p>${text('story'+(n-1))}</p>`;
+      body = `<img class="welcome-art" src="cover-boop.webp" alt=""><p>${text('story'+(n-1))}</p>`;
       actionButton('begin', () => { closeModal(); setPane('request'); }, true);
     } else if (type === 'notes') {
       title = t('notes'); body = `<textarea id="note-input" class="notes-area" maxlength="4000" aria-label="${text('notes')}" placeholder="${text('notePlaceholder')}"></textarea><p class="small note-count" id="note-count"></p>`;

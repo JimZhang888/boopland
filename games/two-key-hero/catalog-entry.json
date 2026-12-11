@@ -4,7 +4,7 @@
   "path": "./games/two-key-hero/index.html",
   "category": "动作",
   "color": "#dce5d8",
-  "cover": "./games/two-key-hero/cover.svg",
+  "cover": "./games/two-key-hero/cover-boop.webp",
   "locales": {
     "en": { "title": "Two Key Hero", "description": "Two moves, a paper hero and a lantern-lit lane. Read the range, break guards and return paper wheels across three chapters and 24 stages." },
     "ja": { "title": "ふたつボタンの小侠", "description": "間合いを読んで左右に一撃。紙の小侠と三章二十四の路地へ。防御を崩し、飛び越えを追い、紙風車を打ち返そう。" },

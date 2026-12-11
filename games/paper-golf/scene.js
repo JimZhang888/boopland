@@ -29,6 +29,12 @@
       c.restore();this.cloud(210,130,.8);this.cloud(547,87,.58);this.cloud(897,159,.68);
       c.beginPath();c.moveTo(left,355);c.lineTo(-20,355);c.bezierCurveTo(100,306,173,306,267,337);c.bezierCurveTo(395,248,509,254,617,316);c.bezierCurveTo(759,267,861,265,1020,325);c.lineTo(right,325);c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();c.fillStyle='#edf0e3';c.fill();c.strokeStyle='#d9e0cd';c.lineWidth=1.2;c.stroke();
       c.beginPath();c.moveTo(left,393);c.lineTo(-20,393);c.bezierCurveTo(160,341,241,360,366,392);c.bezierCurveTo(540,327,643,352,766,386);c.bezierCurveTo(861,344,930,347,1020,364);c.lineTo(right,364);c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();c.fillStyle='#e3e9d7';c.fill();c.strokeStyle='#cbd5bc';c.stroke();
+      // Distant tree crowns and their pencil trunks sit behind the playable cut-paper edge.
+      for(const [x,y,h] of [[141,375,38],[164,373,30],[434,376,35],[464,374,42],[845,371,35],[873,374,27]]){
+        this.path([[x,y],[x+1,y-h*.67]],null,'#a8af92',.85);
+        this.ellipse(x+1,y-h*.77,h*.32,h*.28,'#d2dbc1','#a9b697',.85);
+        this.path([[x-h*.12,y-h*.73],[x,y-h*.6],[x+h*.14,y-h*.8]],null,'#aeb999',.7);
+      }
       const surface=[[left,l.terrain[0][1]],...l.terrain,[right,l.terrain[l.terrain.length-1][1]]];
       const points=[...surface,[right,bottom],[left,bottom]];this.path(points,'#dce5cb',null,1,true);
       c.save();c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.clip();
@@ -46,6 +52,8 @@
       const ty=E.groundAt(l,l.tee).y;this.path([[l.tee-17,ty+6],[l.tee+17,ty+6]],null,'#9cac88',1);this.path([[l.tee-12,ty+11],[l.tee+10,ty+11]],null,'#adb999',.7);
       const hy=E.groundAt(l,l.hole).y;this.ellipse(l.hole,hy+2,20,5,'#59684c','#526245',1.4);this.ellipse(l.hole,hy+1,15,2.4,'#3d4b36',null);this.path([[l.hole+5,hy-2],[l.hole+6,hy-109]],null,'#67795a',2.1);
       const wave=this.reduced?0:Math.sin(game.time*2)*2;this.path([[l.hole+7,hy-107],[l.hole+62,hy-96+wave],[l.hole+8,hy-78]],'#cc9e82','#a97e65',1.5,true);this.path([[l.hole+12,hy-102],[l.hole+49,hy-95+wave]],null,'#e5bea2',.8);
+      this.path([[l.hole+11,hy-101],[l.hole+12,hy-83]],null,'#f1d7b8',1);
+      this.path([[l.hole+31,hy-88],[l.hole+50,hy-95+wave*.8]],null,'#ba8b72',.75);
       c.font='17px Georgia';c.textAlign='center';c.fillStyle='#fff5df';c.fillText(String(game.index+1),l.hole+27,hy-88);
       if(l.switch&&!game.switched){this.ellipse(l.hole-25,hy-24,8,8,'#f5ebd5','#ad9366',1);this.path([[l.hole-27,hy-25],[l.hole-23,hy-25]],null,'#ad9366',2);}
       if(game.previousTrail.length){c.save();c.globalAlpha=.25;c.setLineDash([2,7]);this.path(game.previousTrail.map(p=>[p.x,p.y]),null,'#839477',1.4);c.restore();}

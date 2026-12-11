@@ -34,5 +34,5 @@
       "description": "Semeie num tabuleiro de papel, combine capturas e turnos extras e desafie três níveis do computador em três rodadas."
     }
   },
-  "cover": "./games/mancala/cover.svg"
+  "cover": "./games/mancala/cover-boop.webp"
 }

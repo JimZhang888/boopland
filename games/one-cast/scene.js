@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const ink='#64705b';
+  const fishingCat = new Image();
+  fishingCat.src = './assets/fishing-cat.webp';
   function fishSVG(fish, locked=false) {
     const i=OneCast.FISH.indexOf(fish), color=locked?'#d0d6c7':fish.color;
     const body=i===5?'M20 22Q33 0 48 21Q35 44 20 22Z':'M16 22Q33 5 51 20Q36 39 16 22Z';
@@ -20,12 +22,13 @@
       c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#f9f8ef';c.fillRect(0,0,w,h);
       // Keep the complete illustration visible in tall and short viewports.
       const scale=Math.min(w/950,h/560);c.translate((w-950*scale)/2,(h-560*scale)/2);c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';
-      this.ellipse(730,112,37,35,'#efe7cd',null);
+      this.ellipse(730,112,37,35,'#efe4c6',null);
+      this.path('M695 112q10 34 43 35M678 153q52 10 106-5',null,'#e1d4b1',1);
       this.path('M40 267Q105 229 150 240T256 220Q324 191 406 234T546 226Q633 193 735 222T910 241L910 337H40Z','#e6e9dc',null);
       this.path('M40 266Q109 231 154 241M195 237Q270 201 324 214M580 221Q657 196 715 218',null,'#c2cab8',1);
       this.path('M36 298Q128 274 204 287T360 277Q462 259 536 285T704 271Q815 252 916 288L916 351H36Z','#d8e1d1',null);
       this.path('M41 299Q114 280 199 291M397 283Q463 267 523 284M707 275Q804 258 899 285',null,'#b7c5ad',1.1);
-      this.path('M61 335Q176 292 367 306T658 300Q829 300 902 347Q962 416 857 474Q724 522 486 509Q276 525 113 465Q30 435 61 335Z','#e0ebe5','#b5c9ba',1);
+      this.path('M61 335Q176 292 367 306T658 300Q829 300 902 347Q962 416 857 474Q724 522 486 509Q276 525 113 465Q30 435 61 335Z','#dce7e1','#aebfb3',1);
       this.path('M67 344Q195 303 368 316T671 311Q811 305 894 348M117 472Q304 536 508 517',null,'#c1d3c7',.7);
       // Faint pencil strokes across the lake, never in front of the controls.
       c.save();c.globalAlpha=.55;
@@ -46,10 +49,23 @@
       this.path('M139 406 388 367M148 429 403 385M168 400 178 426M204 394 218 420M245 387 259 412M288 380 302 405M330 374 345 397M368 367 384 389',null,'#9b967b',1);
       this.path('M192 428v38l9 3 2-43M364 397v40l9-3 2-38','#c3b795','#8c8c71',1.4);
       this.path('M160 414 184 410M226 403 242 401M269 397 293 392M310 386 328 383M345 382l19-4',null,'#b2a88c',1);
+      this.path('M160 421q16 0 31-7m19 1q13-1 21-6m56-12q15 0 26-5m31-5q11-2 24-8',null,'#775f491f',1.4);
+      this.path('M178 422q-3 7 5 6 11-2 5-7-3-3-10 1m161-35q-8 5 1 6 9 0 10-5-1-4-11-1',null,'#aa9475',.9);
       // Bucket, with a small curved handle.
       this.path('M199 376q0-28 21-24t20 20',null,'#8f9c83',1.5);
       this.path('M196 373 203 401q18 10 34-3l6-29Z','#b4c3af','#788b71',1.7);this.ellipse(219,372,24,7,'#dbe0cd','#788b71',1.3);this.path('M205 382 208 395M211 384l1 11M216 384v10',null,'#90a288',1);
-      // Cat: curved tail, soft body, little paws and a linen scarf.
+      // Place the illustrated paw where the independently animated rod begins.
+      const illustratedCat = fishingCat.naturalWidth > 0;
+      if (illustratedCat) c.drawImage(fishingCat, 221, 229, 133, 150);
+      else this.catOutline();
+      const active=['casting','waiting','bite'].includes(game.state), cast=game.state==='casting'?Math.min(1,game.elapsed/650):1;
+      const tipX=active?485:462,tipY=active?211:185;
+      const [gripX, gripY] = illustratedCat ? [342, 324] : [313, 345];
+      this.path(`M${gripX} ${gripY}Q395 228 ${tipX} ${tipY}M${gripX+2} ${gripY+3}Q396 235 ${tipX} ${tipY}`,null,'#7b8063',2);
+      if (!illustratedCat) this.path('M304 333q7-9 17 1l7 9q-6 9-16 2Z','#ede1bf','#79816b',1.7);
+      this.bobber(game, t, active, cast, tipX, tipY);
+    }
+    catOutline() {
       this.path('M286 372q-55 18-61-12-4-22 11-19 10 2 7 12-4 14 30 6','#e4d6b5','#7c806a',2);
       this.path('M275 302Q254 330 264 370q11 18 48 6 29-16 3-70Z','#e9ddbd','#79816b',2);
       this.path('M266 348q13 12 8 26m34-20q-3 18 9 18M279 374q22 4 33-2',null,'#a69f82',1.4);
@@ -58,13 +74,13 @@
       this.path('M284 292q4-4 8 0M315 292q4-4 8 0M300 298l4 2 4-3m-4 3v4m0-1q-7 6-11 1m11-1q6 5 10 0M275 298l-13-2m14 7-12 3M330 298l13-3m-12 8 12 3',null,'#71795f',1.3);
       this.ellipse(283,301,5,2.5,'#d9b6a0',null);this.ellipse(324,301,5,2.5,'#d9b6a0',null);
       this.path('M276 313q25 12 49-1l-4 14q-24 11-42-2Z','#9cac8c','#78896d',1.2);this.path('M280 322 271 347l15-5 6-17','#9cac8c','#78896d',1);
+      this.path('M276 277q9 7 15 4m-8-7q8 5 15 4m15-3q6 4 14-2m-8 7q8 1 15-5',null,'#b39877',1.1);
+      this.path('M280 318q21 9 41-1m-39 12-6 12m9-11-5 9',null,'#d4dec3',.9);
       // Straw hat, with deliberately doubled pencil outlines.
       this.path('M267 268q7-30 30-33 25-1 37 32Z','#ddc99d','#8c896b',1.6);this.ellipse(300,271,57,8,'#e9d7ad','#8c896b',1.7);this.path('M271 259q28 10 59-1l3 8q-31 10-64 1Z','#a5b394','#7d8b70',1);this.path('M279 246 285 255m2-13 6 14m7-16 2 17m9-15 1 14m8-8 2 7M251 271q43 10 97 0',null,'#a99b75',.7);
-      // A paw holding the rod.
-      const active=['casting','waiting','bite'].includes(game.state), cast=game.state==='casting'?Math.min(1,game.elapsed/650):1;
-      const tipX=active?485:462,tipY=active?211:185;
-      this.path(`M313 345Q395 228 ${tipX} ${tipY}M315 348Q396 235 ${tipX} ${tipY}`,null,'#7b8063',2);
-      this.path('M304 333q7-9 17 1l7 9q-6 9-16 2Z','#ede1bf','#79816b',1.7);
+    }
+    bobber(game, t, active, cast, tipX, tipY) {
+      const c = this.ctx;
       const bx=active?tipX+(608-tipX)*cast:496, by=active?tipY+(378-tipY)*cast-Math.sin(cast*Math.PI)*90:270;
       const bob=game.state==='bite'?Math.sin(t*21)*5:Math.sin(t*2)*2;
       this.path(`M${tipX} ${tipY}Q${tipX+28} ${tipY+80} ${bx} ${by+bob}`,null,'#8c9881',1);
@@ -74,7 +90,8 @@
         this.ellipse(bx,by+13,r+14+Math.sin(t*2)*4,10,null,'#c3d4c7',.9);
       }
       this.path(`M${bx} ${by-10+bob}v8`,null,'#8b8a6d',1.3);
-      this.ellipse(bx,by+bob,4,8,'#bd8c71','#7e8268',1);this.path(`M${bx-3.7} ${by+bob+1}h7.4`,null,'#f7f1dc',2.5);
+      this.ellipse(bx,by+bob,4,8,'#bf8a74','#766f5e',1);
+      this.path('M'+(bx-1.8)+' '+(by+bob-4)+'q-1.5 3-.8 5',null,'#ead1b0',.7);this.path(`M${bx-3.7} ${by+bob+1}h7.4`,null,'#f7f1dc',2.5);
       if(game.state==='bite'){for(let i=0;i<4;i++){const sx=bx-27+i*17;this.path(`M${sx} ${by-14}l${i<2?-4:4} -7`,null,'#8fae98',1.5);}}
       // Caught fish springs out of the water then rests above the pier.
       if(game.result?.type==='catch') {

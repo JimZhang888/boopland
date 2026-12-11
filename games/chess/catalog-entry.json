@@ -34,5 +34,5 @@
       "description": "Jogue três partidas contra o computador em um tabuleiro desenhado, com dois níveis, desfazer e salvamento automático."
     }
   },
-  "cover": "./games/chess/cover.svg"
+  "cover": "./games/chess/cover-boop.webp"
 }

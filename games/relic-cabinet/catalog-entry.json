@@ -4,7 +4,7 @@
   "path": "./games/relic-cabinet/index.html",
   "category": "解谜",
   "color": "#c6d4c3",
-  "cover": "./games/relic-cabinet/cover.svg",
+  "cover": "./games/relic-cabinet/cover-boop.webp",
   "locales": {
     "en": {
       "title": "The Relic Cabinet",

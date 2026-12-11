@@ -65,15 +65,16 @@ h1 { font-weight: 600; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; l
   --n:4; display:grid; grid-template-columns:repeat(var(--n),1fr); grid-template-rows:repeat(var(--n),1fr);
   container-type:inline-size; width:min(100cqw,100cqh); aspect-ratio:1;
   border:2.2px solid #505645; border-radius:3px 2px 4px 2px; padding:0;
-  background:#fbf9ef; box-shadow:2px 2px 0 #9fa38e5c;
+  background:#faf6e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='31' height='23'%3E%3Cpath d='m2 5 2-.4m9 4q2 .2 4-.3m7-5 1 .2m-5 15 3-.3m-17-1 1.4-.4' fill='none' stroke='%237d745c' stroke-opacity='.26' stroke-width='.63' stroke-linecap='round'/%3E%3C/svg%3E");
+  box-shadow:0 2px 0 #dfd3b9, 1px 3px 0 #a8a185, 2px 5px 6px #514c3b25;
 }
 .cell { position:relative; display:grid; place-items:center; padding:0; margin:0; border:none; border-right:1px solid #a8ac99; border-bottom:1px solid #a8ac99; border-radius:0; background:transparent; font:italic 500 33px/1 var(--serif); font-size:calc(60cqi / var(--n)); color:#476540; }
-.cell.given { font-style:normal; font-weight:600; color:#404737; }
+.cell.given { font-style:normal; font-weight:600; color:#424839; text-shadow:.28px .25px #54524152; }
 .cell.box-right { border-right:2.2px solid #5d6453; }
 .cell.box-bottom { border-bottom:2.2px solid #5d6453; }
 .cell.end-col { border-right:0; } .cell.end-row { border-bottom:0; }
-.cell.peer { background:#e8eddf; } .cell.same { background:#cfddc2; }
-.cell.selected { z-index:1; background:#c0d2af; box-shadow:inset 0 0 0 2px #6b835d; }
+.cell.peer { background:#d7e2cd77; } .cell.same { background:#cddab9b0; }
+.cell.selected { z-index:1; background:#c0d2afe0; box-shadow:inset 0 0 0 2px #6b835d; }
 .cell:focus-visible { outline-offset:-4px; z-index:2; }
 .cell.bad { color:#984e3d; }
 .cell.bad::after { content:''; position:absolute; width:35%; left:32.5%; bottom:9%; height:4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='m0 3 3-2 4 2' fill='none' stroke='%23984e3d' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x; }

@@ -136,3 +136,9 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#333
   .ledgerrow{line-height:1.15;padding:2px 1px}.trend{line-height:1}.chart{height:17px}
   .skybar{flex-wrap:wrap;gap:1px}.skybar #sky{flex-wrap:wrap}
 }
+
+.picture { background-color: #f5eedf; box-shadow: 1px 2px 0 #75695129; }
+.flowerrow.picked {
+  background-image: repeating-linear-gradient(128deg, #96a68923 0 1px, transparent 1px 6px);
+  border-radius: 2px 4px 3px 2px;
+}

@@ -34,5 +34,5 @@
       "description": "Organize as cartas com quatro células livres. Três partidas, sementes, dicas, desfazer e progresso salvo."
     }
   },
-  "cover": "./games/freecell/cover.svg"
+  "cover": "./games/freecell/cover-boop.webp"
 }

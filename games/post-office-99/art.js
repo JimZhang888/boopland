@@ -10,7 +10,7 @@ window.PostArt = (() => {
     paw:path('M13 45c1-6 9-9 13-17 4-6 12-6 16 1 3 6 12 10 13 16 2 9-7 12-16 8-6-2-9-2-14 0-8 3-14-1-12-8Z',clay)+
       '<g fill="'+clay+'"><ellipse cx="11" cy="27" rx="5" ry="8" transform="rotate(-24 11 27)"/><ellipse cx="24" cy="16" rx="5.5" ry="9" transform="rotate(-10 24 16)"/><ellipse cx="39" cy="15" rx="5.5" ry="9" transform="rotate(13 39 15)"/><ellipse cx="53" cy="27" rx="5" ry="8" transform="rotate(23 53 27)"/></g>'+lines('m19 44 4-4','m22 47 4-4'),
     cross:path('M30 12h4l.5 43h-5Z',timber)+path('m13 17 30-1 8 5-8 5-30 1Z',paper)+path('m20 31 24-1v9l-24 1-7-5Z',teal)+lines('m20 21 16-1','m23 35 12-1','m23 56 17-1'),
-    tree:path('M28 53l1-19h6l2 19Z',timber)+path('M12 37c-9-9-1-15 3-17-1-9 7-16 15-13 7-5 18-1 19 8 10 0 15 15 4 21-9 5-12-1-19 2-8 4-13-1-22-1Z',leaf)+lines('m17 31 5 2m3-16 3-3m14 7 4-3','m31 43 1-15m0 9 8-7','m22 55 22-1'),
+    tree:path('M28 53l1-19h6l2 19Z',timber)+path('M12 37c-9-9-1-15 3-17-1-9 7-16 15-13 7-5 18-1 19 8 10 0 15 15 4 21-9 5-12-1-19 2-8 4-13-1-22-1Z',leaf)+lines('m17 31 5 2m3-16 3-3m14 7 4-3','m31 43 1-15m0 9 8-7','m22 55 22-1','M20 24l3-2m13-9 4-1m3 22 5-2m-33 0 3 2'),
     fountain:path('M7 48q24-8 50 0l-4 6q-23 6-43-1Z',teal)+path('M29 46l1-14h5l2 14',paper)+path('M15 29q17 4 34-1-3 12-17 12-14-1-17-11Z',blue)+lines('M33 28V12m-1 6c-9-15-17-5-15 4m17-4c9-16 17-8 15 1','m14 49 12 2m11 0 10-1')+circ(33,9,2,teal),
     bell:path('m14 49 4-23 25-1 5 25Z',paper)+path('m12 25 20-17 20 16Z',teal)+path('M25 36c0-9 11-9 12 0l3 6H22Z',gold)+circ(31,44,2,timber)+lines('m9 52 45-1','m31 4 1 6','m17 46 3-14m23 0 2 13'),
     flower:path('M14 38 48 37 44 54 20 55Z',clay)+lines('m22 48-1-6m8 8-1-8','M31 38V19m0 13Q19 32 17 23q11 0 14 9m0-6q6-10 14-10-3 8-14 10')+
@@ -26,7 +26,7 @@ window.PostArt = (() => {
       path('m14 53 7 3-6 4-10-1q0-4 9-6Zm29 2 6-3 8 5-1 4-11-2Z','#665e4f')+
       path('M24 26q4-5 11-5l5 5 2 15-21 1Z',teal)+path('M27 12q2-7 10-6 8 0 8 9l3 4-4 1q0 8-9 8-10-2-8-16Z','#dfc0a0')+
       path('M24 13q-1-10 12-11 8-1 11 8l5 3-11 1-4-2-12 4Z',teal)+path('M26 14q8-5 18-4l7 3-13 2Z','#556b5c')+
-      path('m36 25 7 8 9-6 3 4-11 10-12-9',teal)+path('m44 26 13-5 3 8-13 5Z',paper)+lines('m45 26 8 2 4-6','M26 25l11 15')+
+      path('m36 25 7 8 9-6 3 4-11 10-12-9',teal)+path('m44 26 13-5 3 8-13 5Z',paper)+lines('m45 26 8 2 4-6','M26 25l11 15','m22 35 2 4m1-4 2 4m9-18 3 1')+
       path('m14 30 14 2-1 12-15-2Z',clay)+path('m14 31 13 1-2 5-12-2Z','#c1876b')+circ(41,16,1,'#535849')
   };
   const icon = (name,x=0,y=0,size=64) => '<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 64 64" aria-hidden="true" overflow="visible"><g fill="none" stroke="#4c5548" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[name]+'</g></svg>';

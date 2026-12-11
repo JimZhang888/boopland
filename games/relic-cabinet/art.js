@@ -41,7 +41,14 @@
     eye: '<path d="M-22 0Q0-25 22 0 0 25-22 0Z"/><circle r="7"/>'
   };
   function item(id, extra = '') {
-    return `<svg viewBox="0 0 122 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" ${extra}><ellipse cx="61" cy="113" rx="40" ry="4" fill="#6d7566" opacity=".12"/><g fill="${colors[Math.floor(id / 5)]}" stroke="#526154" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${shapes[id] || ''}</g><path d="M12 115h18m64 2h13" stroke="#a4a48d" stroke-width=".8"/></svg>`;
+    const shape = shapes[id] || '';
+    const tint = colors[Math.floor(id / 5)];
+    return `<svg viewBox="0 0 122 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" ${extra}>
+      <ellipse cx="61" cy="113" rx="40" ry="4" fill="#6d7566" opacity=".12"/>
+      <g fill="${tint}" stroke="#526154" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">${shape}</g>
+      <g pointer-events="none" fill="none" stroke="#fff6d9" stroke-width=".5" stroke-linecap="round" opacity=".48" transform="translate(.45 -.65)">${shape}</g>
+      <path d="M12 115h18m64 2h13M15 112l5-1m81 3 7-1m-45 2 12-.6" stroke="#a4a48d" stroke-linecap="round" stroke-width=".8"/>
+    </svg>`;
   }
   function glyph(mark) { return `<svg viewBox="-27 -27 54 54" aria-hidden="true"><g stroke="#566957" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">${glyphs[mark]}</g></svg>`; }
   function portrait(kind) {

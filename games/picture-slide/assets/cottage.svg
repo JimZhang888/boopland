@@ -5,7 +5,7 @@
   <g id="pine" stroke="#697c5c" stroke-width="1.6" stroke-linejoin="round"><path d="M0 0v114" fill="none"/><path d="M0 0-23 36h11l-23 33h15l-23 33H43L19 69h15L12 36h11Z" fill="#a8b798"/><path d="M0 8v86M-23 84l23 5 22-5M-12 56l12 4 14-5" fill="none" opacity=".5"/></g>
   <g id="flower" stroke="#859073" stroke-width="1.4" stroke-linecap="round"><path d="M0 0q5 14 1 28m1-11-9-6m10 11 8-9" fill="none"/><path d="M0-3c-13-12-17 7-4 7-7 14 10 15 8 2 13 0 7-15-4-9Z" fill="#fff9df"/><circle cy="2" r="3.5" fill="#cfb766" stroke="none"/></g>
 </defs>
-<path fill="#e7eddf" d="M0 0h600v600H0z"/>
+<path fill="#e8eddf" d="M0 0h600v600H0z"/>
 <g stroke="#adb7a2" stroke-width="1.7" fill="#f6f5e8" stroke-linecap="round">
   <path d="M39 113c-8-16 7-29 22-24 2-31 50-36 59-7 19-9 41 8 31 25 19 1 20 17 3 19H42c-14-1-16-11-3-13Z"/>
   <path d="M339 68c-6-10 6-18 16-15 4-24 36-26 44-4 15-6 29 9 20 19Z"/>
@@ -43,4 +43,5 @@
 <g><use href="#flower" x="446" y="506"/><use href="#flower" x="477" y="540" transform="rotate(12 477 540)"/><use href="#flower" x="536" y="493" transform="scale(.8) translate(120 122)"/><use href="#flower" x="183" y="538"/><use href="#flower" x="213" y="565" transform="rotate(-14 213 565)"/></g>
 <g fill="#b5b79a" stroke="#939b7d" stroke-width="1.2"><path d="M357 460q10-12 19 1Z"/><path d="M322 513q8-9 16 1Z"/><path d="M293 570q10-11 20 0Z"/></g>
 <path fill="url(#paper)" d="M0 0h600v600H0z"/>
+<g stroke="#798d68" stroke-width="1.35" stroke-linecap="round" fill="none" opacity=".62"><path d="M29 449q26-8 53-6m-11 15 27-6m435-215 13-15m-32 7 15-22m-95 305q27-11 56-9m-51 16 21-4m-350 12q14-8 28-10m-23 20 16-6"/></g>
 </svg>

@@ -4,7 +4,7 @@
   "path": "./games/corridor-anomalies/index.html",
   "category": "解谜",
   "color": "#dce5d8",
-  "cover": "./games/corridor-anomalies/cover.svg",
+  "cover": "./games/corridor-anomalies/cover-boop.webp",
   "locales": {
     "en": {
       "title": "The Odd Passage",

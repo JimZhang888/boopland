@@ -4,7 +4,7 @@
   "description": "每天三枚骰子，取水、觅食、拾木、修船。看准天气，在第七天日落前乘筏离岛。",
   "category": "策略",
   "path": "./games/seven-day-island/index.html",
-  "cover": "./games/seven-day-island/cover.svg",
+  "cover": "./games/seven-day-island/cover-boop.webp",
   "color": "#c9dcd5",
   "locales": {
     "zh-CN": {

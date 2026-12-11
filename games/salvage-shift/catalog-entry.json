@@ -4,7 +4,7 @@
   "path": "./games/salvage-shift/index.html",
   "category": "动作",
   "color": "#dce5d8",
-  "cover": "./games/salvage-shift/cover.svg",
+  "cover": "./games/salvage-shift/cover-boop.webp",
   "locales": {
     "en": {
       "title": "Salvage Shift",

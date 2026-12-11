@@ -4,7 +4,7 @@
   "path": "./games/herbal-alchemy/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/herbal-alchemy/cover.svg",
+  "cover": "./games/herbal-alchemy/cover-boop.webp",
   "locales": {
     "en": { "title": "Herbal Alchemy", "description": "Follow curved herb trails to discover twelve original potions, record recipes and run a little wind-and-dew shop." },
     "ja": { "title": "草花の錬金店", "description": "草が描く曲線で錬金地図を探索。12種の薬を発見し、処方を記録して風と露のお店を営もう。" },

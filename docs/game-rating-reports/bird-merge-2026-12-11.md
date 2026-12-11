@@ -27,7 +27,7 @@
 - HTTP与`file://`正常运行；大厅搜索、图片、进入及返回的语言参数已验证；缺图、禁用存储、减少动态效果仍可游玩。
 - 新字库从已核验哈希的原版汇文明朝体补齐字形，并重新拆分为大厅按需加载子集。
 
-结构化记录保存在 [基础浏览器验收](../../games/bird-merge/qa/browser-2026-12-11.json)、[扩展浏览器验收](../../games/bird-merge/qa/extended-2026-12-11.json)。图集及封面使用内置image_gen生成，完整提示词与路径见 [美术记录](../../games/bird-merge/assets/ART-NOTES.txt)。
+基础和扩展浏览器验收原存于 `games/bird-merge/qa/`。图集及封面使用内置 ImageGen 生成，完整提示词原存于 `games/bird-merge/assets/ART-NOTES.txt`。游戏于 2026-12-12 从大厅移除，这些文件可在项目历史中查阅。
 
 ## 验证范围
 

@@ -4,7 +4,7 @@
   "path": "./games/night-guestbook/index.html",
   "category": "解谜",
   "color": "#d8e2db",
-  "cover": "./games/night-guestbook/cover.svg",
+  "cover": "./games/night-guestbook/cover-boop.webp",
   "locales": {
     "en": {"title": "The Night Guestbook", "description": "Keep watch for ten nights. Check fifty visitors’ seals, passwords and tickets while balancing beds and hearth warmth."},
     "ja": {"title": "夜の来客帳", "description": "十夜の宿守になり、五十人の印・合言葉・券番号を照合。限られた炉火と寝床を配ろう。"},

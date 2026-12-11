@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 500">
 <defs>
   <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v6" stroke="#596250" opacity=".23" stroke-width="1.1"/></pattern>
-  <pattern id="wall" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M3 2v8m6-7v3" stroke="#788474" stroke-width=".65" opacity=".23"/></pattern>
+  <pattern id="wall" width="32" height="23" patternUnits="userSpaceOnUse"><path d="M3 3q.5 4-.4 7m10-5 .3 3m6 8 .1 3m10-13-.6 4" stroke="#8c896f" stroke-width=".65" stroke-linecap="round" fill="none" opacity=".38"/><path d="m5 15 .3 2m4-8 1 5m12-8 .2 6" stroke="#fcf5e1" stroke-width=".8" opacity=".73"/></pattern>
   <pattern id="mesh" width="12" height="18" patternUnits="userSpaceOnUse"><path d="m0 0 12 18m0-18L0 18" stroke="#8f9a81" fill="none" stroke-width="1.5"/></pattern>
   <g id="window" stroke="#768070" stroke-width="1.4"><path d="M0 0h56v45H0z" fill="#e5e9db"/><path d="M3 3h50v38H3z" fill="#cedbd2"/><path d="m5 24 5-11m-2 15 7-15m28 14 4-9" stroke="#f1f0de"/><path d="M27 2v40M3 16h50m-56 27h62v4H-3z" fill="#dee1cd"/></g>
   <g id="plant" fill="#829680" stroke="#5b6b5b" stroke-width="1.6"><path d="M1-13q-7-25-2-38m4 39q-1-19 11-27m-12 24q-11-16-18-18" fill="none"/><path d="M-1-32q-13-8-9-17 10 4 9 17zm0-5q-4-16 4-20 5 11-4 20zm4 9q1-16 13-17 1 10-13 17zm-12 5q-12 1-15-12 12 0 15 12zm11 4q8-15 18-11-4 10-18 11z"/><path d="m-11-16 23 1-4 15H-7z" fill="#c49d83"/><path d="m-13-17 27 1v4l-26-1z" fill="#d4b69a"/></g>

@@ -34,6 +34,7 @@
       shape('ellipse', { cx:1, cy:2.9, rx:19, ry:17.8, fill:'#544b3940' }),
       shape('path', { d:rim, fill:sun ? '#cb8765' : '#80a8a4', stroke:sun ? '#82513d' : '#456967', 'stroke-width':1.6 }),
       shape('circle', { r:13.5, fill:sun ? '#a7593d' : '#4f7f7e', stroke:'#f5e9cf', 'stroke-width':1.2 }),
+      shape('path', { d:'M-13-8l3 2m-5 2 2 1m22 11 3 2m-5 1 2 2m-15 0 4 1', fill:'none', stroke:'#f3dbb4', opacity:.65, 'stroke-width':.7, 'stroke-linecap':'round' }),
       shape('use', { href:sun ? '#sunmark' : '#moonmark', color:'#fff0cd' })
     );
     layer.append(node);

@@ -107,7 +107,7 @@
     let title = '', body = '', footer = '';
     if (modalKind === 'welcome' || modalKind === 'help') {
       title = t(modalKind === 'welcome' ? 'welcome' : 'help');
-      body = '<img class="welcome-banner" src="cover.svg" alt=""><p>' + text('intro') + '</p>' + (badSave && modalKind === 'welcome' ? '<p class="save-warning">' + text('badSave') + '</p>' : '') + (!storageAvailable ? '<p class="save-warning">' + text('cannotSave') + '</p>' : '')
+      body = '<img class="welcome-banner" src="cover-boop.webp" alt=""><p>' + text('intro') + '</p>' + (badSave && modalKind === 'welcome' ? '<p class="save-warning">' + text('badSave') + '</p>' : '') + (!storageAvailable ? '<p class="save-warning">' + text('cannotSave') + '</p>' : '')
         + (modalKind === 'welcome' && !oldSave ? goalChoices() : '<p class="badge">' + text(state.goal === 'shop' ? 'goalShop' : 'goalAlbum') + '</p>') + rules();
       footer = (oldSave || modalKind === 'help' ? btn(text('restart'), 'restartAsk') : '') + btn(text(modalKind === 'help' ? 'close' : oldSave ? 'continue' : 'start'), modalKind === 'help' ? 'dismiss' : 'begin', '', false, 'primary');
     } else if (modalKind === 'restart') {

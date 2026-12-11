@@ -26,4 +26,5 @@
 <g stroke="#9fa284" fill="none" stroke-width="1.3"><path d="M286 424q10-7 18 1m-39 17 10 1m247 54 10 2m-299 75 9-2m90-34 9 2"/></g>
 <g stroke="#ad9d83" stroke-width="1.4" fill="#e1cbbb"><path d="M326 483q7-20 17 1l-9 4Z"/><path d="m330 481 4 7 3-10" fill="none"/><path d="M367 561q3-9 12-5l4 8Z"/></g>
 <path fill="url(#grain)" d="M0 0h600v600H0z"/>
+<g stroke="#f8f0db" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".72"><path d="M27 333q30-8 53-4m17 3 16 1m45 54q29 2 58-5m27-4 19-5m180-46q31 3 61 0m15 0 16-3m-63 72q28 0 54-3m-399 43 18-4"/></g>
 </svg>

@@ -166,6 +166,10 @@ function island(p,isTarget) {
   line([[-r*.7,depth*.27],[-r*.5,depth*.34],[-r*.44,depth*.6]],'#b5b496',1);line([[r*.65,depth*.29],[r*.49,depth*.34]],'#949e81',1);
   ellipse(0,4,r,ry,'#83976b');ellipse(0,0,r,ry,'#b7c590');ellipse(-2,-3,r-4,ry-4,'#c8d3a1');
   ctx.beginPath();ctx.ellipse(0,-1,r-2,ry-2,0,.1,Math.PI-.1);ctx.strokeStyle='#9bae79';ctx.lineWidth=4;ctx.stroke();
+  for (let i = 0; i < 7; i++) {
+    const x = r * (-.6 + i * .17), y = depth * (.3 + (i % 3) * .095);
+    line([[x - 5,y - 3],[x,y + 1],[x + 4,y + 2]], i < 4 ? '#958e70' : '#808d73', .85);
+  }
   // Ragged moss edges and fine grass keep the little islands handmade.
   for(let i=0;i<13;i++){let a=i/12*Math.PI,x=Math.cos(a)*(r-3),y=Math.sin(a)*(ry-1);ellipse(x,y+2,3+(i%3),3+(i%4),'#9cb37c');}
   for(let i=0;i<8;i++){const a=p.seed+i*14.2,x=Math.sin(a)*(r-13),y=Math.cos(a*1.3)*(ry-9);if(Math.abs(x)>24)grass(x,y,.65);}
@@ -210,7 +214,11 @@ function girl(x,y,z,charge=0) {
   // Round face, chestnut bangs, and a wind-touched cheek.
   ctx.translate(0,idle);ellipse(0,-76,17,20,'#4b4438');ellipse(3,-73,14,16,'#efd0a8');ellipse(15,-72,3,4,'#e8bf97');
   ctx.beginPath();ctx.moveTo(-15,-76);ctx.bezierCurveTo(-17,-98,12,-99,17,-81);ctx.lineTo(17,-71);ctx.lineTo(11,-79);ctx.lineTo(8,-86);ctx.lineTo(4,-78);ctx.lineTo(-1,-84);ctx.lineTo(-6,-76);ctx.lineTo(-10,-80);ctx.lineTo(-11,-65);ctx.closePath();ctx.fillStyle='#4a4337';ctx.fill();
-  line([[-12,-87],[-7,-91],[2,-92]],'#655d49',1.5);ellipse(7,-73,1.3,2,'#4e4d3b');ellipse(-1,-73,1.2,1.8,'#4e4d3b');ellipse(11,-68,3,1.6,'#db9e8160');
+  line([[-12,-87],[-7,-91],[2,-92]],'#796a51',1.5);
+  line([[-6,-86],[-2,-90],[4,-90]],'#8a765a',.8);
+  line([[5,-89],[10,-87],[13,-82]],'#867258',.85);
+  line([[-10,-60],[-8,-49],[-10,-39]],'#8f8c73',.95);
+  line([[6,-45],[11,-46],[13,-48]],'#d4dbc2',.95);ellipse(7,-73,1.3,2,'#4e4d3b');ellipse(-1,-73,1.2,1.8,'#4e4d3b');ellipse(11,-68,3,1.6,'#db9e8160');
   line([[5,-65],[8,-65.5]],'#b5886a',.8);ctx.restore();
 }
 function foreground(t){

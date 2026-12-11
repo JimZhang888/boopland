@@ -21,3 +21,14 @@ dialog[open]{display:flex;flex-direction:column}
 #modal-content{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
 .dialog-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1 1 auto}
 .dialog-actions{flex-shrink:0}
+
+.board-frame {
+  background: repeating-linear-gradient(169deg, transparent 0 9px, #796d4d16 9px 10px), #f4ead2;
+  box-shadow: 1px 3px 0 #d9ccb0, 3px 5px 0 #77765a28;
+}
+.square:not(.selected):not(.check):not(:hover) {
+  background-image: repeating-linear-gradient(37deg, transparent 0 9px, #71674913 9px 10px);
+}
+.piece.white { --piece-fill: #fff4d7; }
+.piece.black { --piece-fill: #526350; }
+.piece { filter: drop-shadow(1px 1.5px 0 #45413050); }

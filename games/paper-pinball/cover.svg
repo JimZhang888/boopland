@@ -37,6 +37,10 @@
  <path d="m544 401 13-5-16-5 16-5-16-5 16-5-16-5 16-5-13-5" stroke="#707e70" stroke-width="2"/><path d="M538 358h22m-21 44h21" stroke="#7f937f" stroke-width="6"/>
  <use href="#spark" x="182" y="217"/><use href="#spark" x="365" y="284"/><use href="#spark" x="475" y="128"/><use href="#spark" transform="translate(251 281) scale(.65)"/>
 </g>
+<g fill="none" stroke="#ad9e7a" stroke-width="1.25" opacity=".64">
+  <path d="m203 128 11-10m-6 16 8-9m258 27 9 6m-16-1 13 8m-294 195 12-17m-6 19 11-13m268 17 12 11m-8-16 13 11"/>
+  <path d="M23 378q30 10 65 6m539-303q29 7 62 0"/>
+</g>
 <path d="M0 0h720v440H0z" fill="url(#grain)" opacity=".62"/>
 <g stroke="#86927e" stroke-width="1.2"><path d="M33 38h18m-9-9v18m630 343h18m-9-9v18m-26-301 13-9 15 5" stroke-dasharray="3 3"/></g>
 </svg>

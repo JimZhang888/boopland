@@ -13,7 +13,7 @@
   // Plumage, head, breast, wing, rump, and bill for each species.
   const plumage = [
     ['#a48e6f','#a18c70','#bf7655','#8b795f','#e1d3b2',10],
-    ['#699695','#628e90','#b87d55','#507d83','#d3ac80',21],
+    ['#749591','#648a8c','#ba845f','#567c82','#d8b688',21],
     ['#536059','#606962','#e0d7bb','#4a544f','#c47b66',15],
     ['#929c94','#566158','#e7e1cd','#687970','#e1dcca',10],
     ['#82979b','#81979b','#cfaa82','#6b8283','#d4ba92',13],
@@ -35,13 +35,15 @@
     if (index===4) art += path('M2 -12 Q13 -16 27 -13 l-2 3 Q12 -11 2 -8Z','#414d49');
     if (index===5) art += path('M5 -17 Q12 -27 22 -20 l2 2 Q14 -20 7 -15Z','#728c96') + path('M5 -12 q7 -7 19 -4 l2 5 -7 6 -10 -1Z','#eee9d7') + path('M4 -12 q11 -1 21 -3 l1 2 -12 4 -6 2Z','#475b58');
     const wingDrawing = path('M5 -5 C-1 -12 -13 -8 -19 0 L-'+(27+lean)+' 8 Q-16 9 -8 5 Q-2 7 5 -5Z',wing,ink,1.05)
-      + path('M0 -5 Q-8 -4 -16 3 M1 -2 Q-5 2 -11 4 M-8 -3 l-11 8 M-12 -1 l-10 7','none','#c7c7af',.85);
+      + path('M0 -5 Q-8 -4 -16 3 M1 -2 Q-5 2 -11 4 M-8 -3 l-11 8 M-12 -1 l-10 7','none','#d4ccb0',.85)
+      + path('M-3 -6q-4 1-6 3m1 2-2 1.8m-3 .2-3.2 2.1m.2 1.4-2.7 1.4m-4-.1 2.1-1.4','none','#454c415e',.55);
     art += group(wingDrawing,'rotate('+f((p.wing||0)*63)+' 0 -5)');
     if(index===2) art += path('M-5 -5 l3 0 m-10 3 3 -1 m-8 4 3 -1 m3 1 3 -1','none','#e9e5d2',2.2);
     if(index===5 || index===3) art += path('M-11 -5 l7 2 -9 1Z','#e1ddc6');
     art += path('M25 -14 l'+bill+' '+f(1-open*2)+' -'+(bill-1)+' 3Z','#655e50',ink,.8);
     if(open>.03) art += path('M25 -11 l9 '+f(1+open*2)+' -9 0Z','#8a715c',ink,.7);
     art += ellipse(20,-15,2.25,2.25,'#2d372f','#e4d9c1',.65) + ellipse(20.55,-15.7,.63,.63,'#f9f3df');
+    art += path('M9 -13q3 -3 6-3 m-4 4.1 3-1.3m-3 17 2.5-1.1m-7 5 2.9-1.7','none','#f0ddbb',.66);
     art += path('M4 8 l1 1 m1 -3 2 1 m-10 5 2 1 m6 -2 1 1 m11 -16 2 0 m-8 -13 2 -1','none','#716e5e',.7);
     return art;
   }

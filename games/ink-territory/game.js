@@ -243,6 +243,14 @@
         c.strokeStyle = '#afc39d'; c.lineWidth = .035; c.beginPath();
         c.moveTo(x + .1, y + .77); c.lineTo(x + .8, y + .17); c.stroke();
       }
+      if (!edge && (x * 7 + y * 13) % 37 === 0) {
+        c.strokeStyle = '#739263'; c.lineWidth = .044; c.beginPath();
+        c.moveTo(x + .56, y + .78); c.quadraticCurveTo(x + .48, y + .65, x + .55, y + .35);
+        c.moveTo(x + .52, y + .58); c.quadraticCurveTo(x + .38, y + .61, x + .34, y + .46);
+        c.stroke();
+        c.fillStyle = '#f6e7bf'; c.beginPath();
+        c.ellipse(x + .55, y + .32, .13, .10, -.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      }
       c.strokeStyle = edge ? '#758b65' : '#8fa47c'; c.lineWidth = .055; c.beginPath();
       if (x > 0 && !game.cells[y * w + x - 1]) { c.moveTo(x, y); c.lineTo(x, y + 1); }
       if (x < w - 1 && !game.cells[y * w + x + 1]) { c.moveTo(x + 1, y); c.lineTo(x + 1, y + 1); }
@@ -284,6 +292,8 @@
       }
       ctx.closePath(); ctx.fillStyle = ['#708491', '#78848a', '#857d89'][i % 3]; ctx.fill();
       ctx.strokeStyle = '#4a5e68'; ctx.lineWidth = .06; ctx.stroke();
+      ctx.strokeStyle = '#c2d3ce80'; ctx.lineWidth = .035;
+      ctx.beginPath(); ctx.moveTo(-.32,.24); ctx.quadraticCurveTo(-.13,.44,.18,.32); ctx.stroke();
       ctx.fillStyle = '#fffef7'; ctx.beginPath(); ctx.arc(-.15, -.06, .095, 0, Math.PI * 2); ctx.arc(.14, -.06, .095, 0, Math.PI * 2); ctx.fill();
       ctx.restore();
     });
@@ -295,6 +305,8 @@
     ctx.beginPath(); ctx.arc(0, 0, .63, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     ctx.rotate(-.62); ctx.fillStyle = '#dbc497'; ctx.strokeStyle = '#5b624d'; ctx.lineWidth = .055;
     ctx.beginPath(); ctx.moveTo(-.19, -.68); ctx.lineTo(.19, -.68); ctx.lineTo(.19, .27); ctx.lineTo(0, .55); ctx.lineTo(-.19, .27); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#b36755'; ctx.lineWidth = .1; ctx.beginPath(); ctx.moveTo(-.13,-.55); ctx.lineTo(.13,-.55); ctx.stroke();
+    ctx.strokeStyle = '#926b48'; ctx.lineWidth = .04; ctx.beginPath(); ctx.moveTo(.05,-.39); ctx.lineTo(.06,.22); ctx.stroke();
     ctx.fillStyle = '#556046'; ctx.beginPath(); ctx.moveTo(-.08, .43); ctx.lineTo(0, .56); ctx.lineTo(.08, .43); ctx.fill();
     ctx.restore();
   }

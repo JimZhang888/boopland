@@ -3,7 +3,7 @@
   "description": "对照参考谱，在纸带上打孔，摇出四段小曲，也可以谱一首自己的旋律。",
   "category": "益智",
   "path": "./games/music-box-roll/index.html",
-  "cover": "./games/music-box-roll/cover.svg",
+  "cover": "./games/music-box-roll/cover-boop.webp",
   "color": "#e9e6d8",
   "order": 98,
   "locales": {

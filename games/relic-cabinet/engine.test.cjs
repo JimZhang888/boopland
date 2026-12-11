@@ -160,7 +160,8 @@ test('static package has local resources, both shared scripts and a complete int
   }
   assert.ok(html.includes('../../i18n.js'));assert.ok(html.includes('../../analytics.js'));
   const entry=require('./catalog-entry.json');assert.equal(entry.category,'解谜');assert.match(entry.color,/^#[0-9a-f]{6}$/i);
-  assert.equal(entry.path,'./games/relic-cabinet/index.html');assert.equal(entry.cover,'./games/relic-cabinet/cover.svg');
+  assert.equal(entry.path,'./games/relic-cabinet/index.html');assert.equal(entry.cover,'./games/relic-cabinet/cover-boop.webp');
   assert.equal(Object.keys(entry.locales).length,7);for(const locale of Object.values(entry.locales)){assert.ok(locale.title.length>2);assert.ok(locale.description.length>20);}
-  const cover=fs.readFileSync(path.join(__dirname,'cover.svg'),'utf8');assert.ok(cover.includes('viewBox="0 0 660 400"'));assert.ok((cover.match(/<path/g)||[]).length>=60);
+  const cover=fs.readFileSync(path.join(__dirname,'cover-boop.webp'));
+  assert.equal(cover.toString('ascii',0,4),'RIFF');assert.equal(cover.toString('ascii',8,12),'WEBP');
 });

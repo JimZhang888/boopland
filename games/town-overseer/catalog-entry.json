@@ -4,7 +4,7 @@
   "path": "./games/town-overseer/index.html",
   "category": "策略",
   "color": "#dce5d8",
-  "cover": "./games/town-overseer/cover.svg",
+  "cover": "./games/town-overseer/cover-boop.webp",
   "locales": {
     "en": { "title": "Town Overseer", "description": "Move your gaze between farms, workshops and defences. Protect a little town through three journals and a random challenge." },
     "ja": { "title": "小さな町の見守り役", "description": "視線を畑、工房、防衛へ配り、3つの見守り日記とランダムな試練で町を守ろう。" },

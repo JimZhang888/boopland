@@ -5,7 +5,7 @@
   "path": "./games/school-goalkeeper/index.html",
   "category": "动作",
   "color": "#d9e3ce",
-  "cover": "./games/school-goalkeeper/cover.svg",
+  "cover": "./games/school-goalkeeper/cover-boop.webp",
   "locales": {
     "zh-CN": {
       "title": "放学守门员",

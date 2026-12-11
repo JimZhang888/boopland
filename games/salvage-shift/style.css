@@ -11,3 +11,13 @@ button,a{font:inherit}button{min-height:44px;border:1px solid #9ba995;border-rad
 .heading strong,.heading span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.actions button{overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:380px){.move-pad{grid-template:repeat(2,44px)/repeat(3,44px)}.move-pad button{width:44px}.actions{grid-template-columns:repeat(2,minmax(0,1fr))}.actions button{font-size:12px;overflow-wrap:normal}.actions #extract{grid-column:1/3}.dashboard span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.salvage-cover {
+  display: block;
+  width: 100%;
+  height: clamp(75px, 21vh, 150px);
+  margin-bottom: 11px;
+  object-fit: cover;
+  object-position: center 53%;
+  border: 1px solid #b6b99f;
+  border-radius: 4px 8px 5px 6px;
+}

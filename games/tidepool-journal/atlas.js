@@ -49,8 +49,8 @@ const ShoreMap = (() => {
     const coast=seaEdges[zone];
     let base = '<defs><pattern id="sandGrain" width="33" height="27" patternUnits="userSpaceOnUse">'+
       '<g fill="#756954" opacity=".30"><circle cx="4" cy="6" r=".8"/><circle cx="23" cy="19" r=".65"/><circle cx="11" cy="24" r=".5"/></g></pattern>'+
-      '<pattern id="seaStrokes" width="71" height="42" patternUnits="userSpaceOnUse"><path d="M4 12 q8 2 15 -1 m5 -1 l5 -1 M39 33 q8 2 17 -1" fill="none" stroke="#628b86" stroke-opacity=".42" stroke-width="1"/></pattern></defs>'+
-      '<g transform="scale('+sx+' '+sy+')"><rect width="840" height="480" fill="'+['#eaddba','#e3d9ba','#dbd6b9'][zone]+'"/>';
+      '<pattern id="seaStrokes" width="71" height="42" patternUnits="userSpaceOnUse"><path d="M4 12 q8 2 15 -1 m5 -1 l5 -1 M39 33 q8 2 17 -1" fill="none" stroke="#628b86" stroke-opacity=".36" stroke-width="1"/><path d="M10 15q8 1 12-1m6 0 4-1m15 20q7-1 12-2m5 0 2-1" fill="none" stroke="#f7f1d9" stroke-linecap="round" stroke-opacity=".73" stroke-width="1.3"/></pattern></defs>'+
+      '<g transform="scale('+sx+' '+sy+')"><rect width="840" height="480" fill="'+['#eadfc4','#e5dac0','#ddd8be'][zone]+'"/>';
     // Shallow water, strandline and parallel chart contours.
     base+=wash('M-20 290 Q93 256 175 289 T356 296 T541 341 Q637 352 723 301 Q623 407 492 387 T248 348 T-20 357Z','#e4d5b2')+
       wash('M-10 425 Q89 361 164 390 T374 423 T572 435 Q409 466 270 443 T0 479Z','#d8caa9');

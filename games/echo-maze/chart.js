@@ -31,7 +31,9 @@ class CaveChart {
     const { w, h, cell, x, y } = this;
     let seed = 567833;
     const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-    p.fillStyle = '#25302d'; p.fillRect(0, 0, w, h);
+    // Warm cut-paper strata frame the graphite darkness concealing the maze.
+    p.fillStyle = '#37413a'; p.fillRect(0, 0, w, h);
+    p.lineCap = 'round'; p.lineJoin = 'round';
     // Folded strata and pencil hatching at the four cut edges of the cave.
     for (let corner = 0; corner < 4; corner++) {
       p.save();
@@ -44,10 +46,10 @@ class CaveChart {
         p.beginPath(); p.moveTo(-8,-8);
         for (const [a,b] of ridge) p.lineTo(a * wide * scale + (random()-.5)*5, b * high * scale + offset);
         p.lineTo(wide * 1.4,-8); p.closePath();
-        p.fillStyle = ['#444c41','#39453d','#344037','#303c35','#2c3831'][band]; p.fill();
-        p.strokeStyle = ['#70735f','#596451','#505b4e','#465449','#3b493f'][band]; p.lineWidth = .85; p.stroke();
+        p.fillStyle = ['#777665','#696b5d','#5d6458','#535d52','#48574d'][band]; p.fill();
+        p.strokeStyle = ['#b1a085','#a18d73','#88836e','#717c67','#6c7664'][band]; p.lineWidth = .85; p.stroke();
       }
-      p.strokeStyle = '#71736177'; p.lineWidth = .8;
+      p.strokeStyle = '#dfcaa054'; p.lineWidth = .8;
       for (let i = 0; i < 95; i++) {
         const a = random(), b = random() * (1-a)**1.7;
         const xx = a * wide*.9, yy = b * high*.85, len = 2 + random()*10;
@@ -82,7 +84,7 @@ class CaveChart {
       p.fillRect(xx, yy, random()*1.6+.35, .7);
     }
     // A printed survey grid indicates scale without giving away walls.
-    p.fillStyle = '#1c2726aa'; p.fillRect(x, y, cols*cell, rows*cell);
+    p.fillStyle = '#2c3631'; p.fillRect(x, y, cols*cell, rows*cell);
     p.lineWidth = .9; p.strokeStyle = '#82917b75'; p.setLineDash([1.2,3]);
     p.beginPath();
     for (let c = 0; c <= cols; c++) { p.moveTo(x+c*cell,y); p.lineTo(x+c*cell,y+rows*cell); }
@@ -107,11 +109,11 @@ class CaveChart {
     g.globalAlpha = strength;
     if (wall) {
       const v = ((c*19+r*13)%7)*.009;
-      g.fillStyle = local ? '#9b9178' : '#abac91';
+      g.fillStyle = local ? '#c1aa88' : '#b6ae8e';
       g.strokeStyle = local ? '#c3b399' : '#d1cfaa'; g.lineWidth = .017;
       g.beginPath(); g.moveTo(.035,.06+v); g.lineTo(.78,.035); g.lineTo(.96,.12);
       g.lineTo(.95,.82+v); g.lineTo(.86,.95); g.lineTo(.08,.94); g.lineTo(.03,.80); g.closePath(); g.fill(); g.stroke();
-      g.save(); g.clip(); g.strokeStyle='#535d50'; g.lineWidth=.022;
+      g.save(); g.clip(); g.strokeStyle='#535d50'; g.lineWidth=.017;
       for (let i=-2;i<8;i++) {
         const a = i*.18+v, b=.18+((i+9+c+r)%4)*.09;
         g.beginPath(); g.moveTo(a,1); g.lineTo(a+b,.99-b*1.3); g.stroke();
@@ -151,7 +153,15 @@ class CaveChart {
     g.fillStyle='#f1dec0';g.beginPath();g.moveTo(-.40,-.12);
     g.quadraticCurveTo(-.20,-.28,-.055,-.06);g.lineTo(-.04,-.18);g.lineTo(.015,-.13);g.lineTo(.07,-.19);g.lineTo(.08,-.06);
     g.quadraticCurveTo(.25,-.30,.41,-.16);g.quadraticCurveTo(.29,-.12,.29,.025);g.quadraticCurveTo(.17,-.01,.13,.11);
-    g.quadraticCurveTo(.05,.09,0,.24);g.quadraticCurveTo(-.055,.10,-.135,.12);g.quadraticCurveTo(-.18,0,-.27,.04);g.quadraticCurveTo(-.27,-.09,-.40,-.12);g.fill();g.restore();
+    g.quadraticCurveTo(.05,.09,0,.24);g.quadraticCurveTo(-.055,.10,-.135,.12);g.quadraticCurveTo(-.18,0,-.27,.04);g.quadraticCurveTo(-.27,-.09,-.40,-.12);g.fill();
+    g.strokeStyle='#b99a75'; g.lineWidth=.018; g.lineCap='round';
+    g.beginPath(); g.moveTo(-.28,-.13); g.quadraticCurveTo(-.16,-.14,-.09,-.05);
+    g.moveTo(.11,-.06); g.quadraticCurveTo(.19,-.16,.30,-.17); g.stroke();
+    g.fillStyle='#554e41';
+    for (const eye of [-.028,.037]) {
+      g.beginPath(); g.arc(eye,-.04,.017,0,Math.PI*2); g.fill();
+    }
+    g.restore();
   }
 
   draw(game, age, still, bump) {

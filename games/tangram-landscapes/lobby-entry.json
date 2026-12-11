@@ -4,7 +4,7 @@
   "description": "把七块纸板拼成八幅山水剪影。",
   "category": "益智",
   "path": "./games/tangram-landscapes/index.html",
-  "cover": "./games/tangram-landscapes/cover.svg",
+  "cover": "./games/tangram-landscapes/cover-boop.webp",
   "color": "#dbe0ce",
   "locales": {
     "zh-CN": {

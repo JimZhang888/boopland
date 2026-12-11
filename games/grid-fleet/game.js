@@ -26,7 +26,9 @@
       <rect x="${mid-4}" y="13" width="6" height="13" rx="1.3" fill="${ink}"/>
       <rect x="${aft-6}" y="16" width="10" height="8.5" rx="3" fill="#d5dcca"/>
       <path d="M${aft+2} 20h10M${mid-11} 17h4m-4 4h4" fill="none"/>
-      <circle cx="24" cy="20" r="4" fill="#dce1cf"/><path d="M24 20H13" stroke-width="1.6"/>
+      <circle cx="24" cy="20" r="4" fill="#e7e1cc"/><path d="M24 20H13" stroke-width="1.6"/>
+      <path d="M12 22q5 3.4 12 4.8m8 1.3 10 1m5 .3 4 .2" fill="none" stroke="#f5ead0" stroke-width=".8" opacity=".75"/>
+      <path d="M32 12.4l2 2.3m2.7-2 2 2.4m3-2.4 2 2.2" fill="none" stroke-width=".7" opacity=".65"/>
       ${index === 0 ? '<path d="M96 14h15v12H96z" fill="#bdcdc1"/><path d="M101 16v8m4-8v8"/>' : ''}
       <g stroke-width="1.5">${portholes}</g>
     </g>`;

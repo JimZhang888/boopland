@@ -154,3 +154,8 @@ dialog form button { width: 100%; }
 
 @media(max-width:720px) and (min-height:521px){#levels{grid-template-columns:repeat(4,1fr)}.level{min-height:44px}.heading{padding:5px 0}}
 @media(min-width:521px) and (max-height:520px){.level{flex-basis:23%;min-height:44px}.sidebar{gap:3px}.actions{gap:2px}}
+
+.plate {
+  background-image: url("grain.svg");
+  box-shadow: 2px 3px 0 #76674e26;
+}
