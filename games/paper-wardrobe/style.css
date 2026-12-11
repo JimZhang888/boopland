@@ -8,3 +8,6 @@
 .brand{min-width:0;flex:1;justify-content:center}.brand>div{min-width:0}.brand h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.header-actions{flex-shrink:0}.category-tabs span{max-width:100%;overflow-wrap:anywhere;line-height:1.15}.dialog-heading h2{flex:1;min-width:0;overflow-wrap:anywhere}.dialog-back{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;text-decoration:none;font-size:24px;border-radius:50%}.dialog-back:hover{background:var(--sage)}
 @media(max-width:380px) and (min-height:501px){.workspace{grid-template-rows:minmax(135px,.65fr) minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .16s,border-color .16s,transform .16s}.stage>svg{animation:unfold .22s ease-out}@keyframes unfold{from{opacity:.65}to{opacity:1}}}
+
+.game-shell { grid-template-columns: minmax(0, 1fr); }
+.wardrobe-actions .primary { min-width: 0; text-wrap: balance; }

@@ -108,7 +108,20 @@
     edgeElements.forEach((paths, i) => {
       const edge = level.edges[i], a = positions[edge.a], b = positions[edge.b];
       const d = `M${a.x},${a.y} L${b.x},${b.y}`;
-      paths.forEach(path => path.setAttribute('d', d));
+      const [outline, body, stitches, fiber] = paths;
+      outline.setAttribute('d', d);
+      body.setAttribute('d', d);
+      const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      const ux = (b.x - a.x) / length, uy = (b.y - a.y) / length;
+      const width = Math.max(10, 4.5 / k);
+      fiber.setAttribute('d', `M${a.x - uy * width * .23},${a.y + ux * width * .23} L${b.x - uy * width * .23},${b.y + ux * width * .23}`);
+      let stitchPath = '';
+      for (let step = radius * .8; step < length - radius * .8; step += width * .84) {
+        const x = a.x + ux * step, y = a.y + uy * step;
+        const side = width * .29;
+        stitchPath += `M${x - uy * side},${y + ux * side}q${ux * side},${uy * side} ${ux * side + uy * width * .54},${uy * side - ux * width * .54}`;
+      }
+      stitches.setAttribute('d', stitchPath);
     });
     const crowded = new Set(result.crowded.flat());
     nodeElements.forEach(({ group, hit, halo, face, twist, stitches, color }, id) => {
@@ -118,7 +131,8 @@
       // pointer target stays unchanged, and nearest-node picking resolves overlaps.
       const knotRadius = Math.min(radius, Math.max(8, nearest * .38));
       hit.setAttribute('r', hitRadius); face.setAttribute('r', knotRadius); halo.setAttribute('r', knotRadius + 9 / k);
-      twist.setAttribute('d', `M${-.71*knotRadius},${-.27*knotRadius}Q0,${-.83*knotRadius} ${.59*knotRadius},${-.42*knotRadius}M${-.54*knotRadius},${.53*knotRadius}Q0,${.77*knotRadius} ${.55*knotRadius},${.43*knotRadius}`);
+      const r = knotRadius;
+      twist.setAttribute('d', `M${-.78*r},${-.22*r}Q0,${-.94*r} ${.64*r},${-.44*r}M${-.78*r},${-.02*r}Q0,${-.62*r} ${.81*r},${-.16*r}M${-.74*r},${.22*r}Q0,${.63*r} ${.7*r},${.17*r}M${-.57*r},${.53*r}Q0,${.85*r} ${.58*r},${.45*r}`);
       group.classList.toggle('selected', drag?.id === id || hint?.id === id);
       group.classList.toggle('crowded', crowded.has(id) && !won);
       group.style.opacity = won ? '.8' : '1';

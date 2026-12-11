@@ -5,6 +5,8 @@
     constructor(canvas,stage){
       this.canvas=canvas;this.stage=stage;this.ctx=canvas.getContext('2d');this.scale=1;this.ox=0;this.oy=0;this.particles=[];
       this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.landscape = new Image();
+      this.landscape.src = './landscape-boop.webp';
       this.resize();
     }
     resize(){const r=this.stage.getBoundingClientRect();this.width=r.width;this.height=r.height;const dpr=Math.min(devicePixelRatio||1,2);this.canvas.width=Math.max(1,Math.round(r.width*dpr));this.canvas.height=Math.max(1,Math.round(r.height*dpr));this.dpr=dpr;this.scale=Math.min(r.width/E.WIDTH,r.height/E.HEIGHT);this.ox=(r.width-E.WIDTH*this.scale)/2;this.oy=(r.height-E.HEIGHT*this.scale)*.5;}
@@ -23,17 +25,26 @@
       const c=this.ctx,l=game.level,s=this.scale;if(!s)return;
       c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.width,this.height);c.save();c.translate(this.ox,this.oy);c.scale(s,s);c.lineCap='round';c.lineJoin='round';
       const bottom=(this.height-this.oy)/s+1,left=-this.ox/s-1,right=(this.width-this.ox)/s+1;
-      // Quiet layers of paper hills, with a second pencil contour.
-      c.save();c.globalAlpha=.8;this.ellipse(758,99,35,35,'#ede0b4',null);this.ellipse(757,99,29,29,null,'#dac88f',.8);
-      for(let i=0;i<9;i++){const a=i*Math.PI*2/9;this.path([[758+Math.cos(a)*43,99+Math.sin(a)*43],[758+Math.cos(a)*48,99+Math.sin(a)*48]],null,'#d9cb9e',1);}
-      c.restore();this.cloud(210,130,.8);this.cloud(547,87,.58);this.cloud(897,159,.68);
-      c.beginPath();c.moveTo(left,355);c.lineTo(-20,355);c.bezierCurveTo(100,306,173,306,267,337);c.bezierCurveTo(395,248,509,254,617,316);c.bezierCurveTo(759,267,861,265,1020,325);c.lineTo(right,325);c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();c.fillStyle='#edf0e3';c.fill();c.strokeStyle='#d9e0cd';c.lineWidth=1.2;c.stroke();
-      c.beginPath();c.moveTo(left,393);c.lineTo(-20,393);c.bezierCurveTo(160,341,241,360,366,392);c.bezierCurveTo(540,327,643,352,766,386);c.bezierCurveTo(861,344,930,347,1020,364);c.lineTo(right,364);c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();c.fillStyle='#e3e9d7';c.fill();c.strokeStyle='#cbd5bc';c.stroke();
-      // Distant tree crowns and their pencil trunks sit behind the playable cut-paper edge.
-      for(const [x,y,h] of [[141,375,38],[164,373,30],[434,376,35],[464,374,42],[845,371,35],[873,374,27]]){
-        this.path([[x,y],[x+1,y-h*.67]],null,'#a8af92',.85);
-        this.ellipse(x+1,y-h*.77,h*.32,h*.28,'#d2dbc1','#a9b697',.85);
-        this.path([[x-h*.12,y-h*.73],[x,y-h*.6],[x+h*.14,y-h*.8]],null,'#aeb999',.7);
+      if (this.landscape.complete && this.landscape.naturalWidth) {
+        const w = Math.max(right - left, E.WIDTH);
+        const h = w * this.landscape.naturalHeight / this.landscape.naturalWidth;
+        const sky = c.createLinearGradient(0, top - 100, 0, 190);
+        sky.addColorStop(0, '#faf7eb'); sky.addColorStop(1, '#f4ebd5');
+        c.fillStyle = sky; c.fillRect(left, top - 100, w, bottom - top + 100);
+        c.drawImage(this.landscape, left, 346 - h * .65, w, h);
+      } else {
+        // Quiet layers of paper hills, with a second pencil contour.
+        c.save();c.globalAlpha=.8;this.ellipse(758,99,35,35,'#ede0b4',null);this.ellipse(757,99,29,29,null,'#dac88f',.8);
+        for(let i=0;i<9;i++){const a=i*Math.PI*2/9;this.path([[758+Math.cos(a)*43,99+Math.sin(a)*43],[758+Math.cos(a)*48,99+Math.sin(a)*48]],null,'#d9cb9e',1);}
+        c.restore();this.cloud(210,130,.8);this.cloud(547,87,.58);this.cloud(897,159,.68);
+        c.beginPath();c.moveTo(left,355);c.lineTo(-20,355);c.bezierCurveTo(100,306,173,306,267,337);c.bezierCurveTo(395,248,509,254,617,316);c.bezierCurveTo(759,267,861,265,1020,325);c.lineTo(right,325);c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();c.fillStyle='#edf0e3';c.fill();c.strokeStyle='#d9e0cd';c.lineWidth=1.2;c.stroke();
+        c.beginPath();c.moveTo(left,393);c.lineTo(-20,393);c.bezierCurveTo(160,341,241,360,366,392);c.bezierCurveTo(540,327,643,352,766,386);c.bezierCurveTo(861,344,930,347,1020,364);c.lineTo(right,364);c.lineTo(right,bottom);c.lineTo(left,bottom);c.closePath();c.fillStyle='#e3e9d7';c.fill();c.strokeStyle='#cbd5bc';c.stroke();
+        // Distant tree crowns and their pencil trunks sit behind the playable cut-paper edge.
+        for(const [x,y,h] of [[141,375,38],[164,373,30],[434,376,35],[464,374,42],[845,371,35],[873,374,27]]){
+          this.path([[x,y],[x+1,y-h*.67]],null,'#a8af92',.85);
+          this.ellipse(x+1,y-h*.77,h*.32,h*.28,'#d2dbc1','#a9b697',.85);
+          this.path([[x-h*.12,y-h*.73],[x,y-h*.6],[x+h*.14,y-h*.8]],null,'#aeb999',.7);
+        }
       }
       const surface=[[left,l.terrain[0][1]],...l.terrain,[right,l.terrain[l.terrain.length-1][1]]];
       const points=[...surface,[right,bottom],[left,bottom]];this.path(points,'#dce5cb',null,1,true);

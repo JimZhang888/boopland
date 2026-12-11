@@ -14,3 +14,7 @@ dialog{border:1px solid #cbd2bf;border-radius:7px 13px 8px 12px;background:var(-
 @media(max-height:820px) and (min-width:701px){.yarn-doodle{display:none}}
 .yarn-outline{stroke-width:calc(var(--yarn-width,10) + 3)}.yarn-body{stroke-width:var(--yarn-width,10)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.yarn-stitch{stroke:#fff5d9;stroke-width:1.25;stroke-dasharray:none;opacity:.7}
+.yarn-fiber{stroke:#514c3a;stroke-width:1.15;opacity:.31}
+.node-twist{stroke:#fff7d6;opacity:.62}

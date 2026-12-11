@@ -10,3 +10,13 @@
 @media(max-height:500px) and (min-width:500px){.field-notes .recent-note,.field-notes.combat .event-desc:not(.danger){display:none}}
 
 @media(max-width:650px){.field-notes.event-active .recent-note{display:none}.field-notes.event-active .event-eyebrow{display:none}}
+
+.tile {
+  background-image: repeating-linear-gradient(118deg, #75795716 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 30% 15%, #fffaf2af, transparent 70%);
+}
+.tile.open, .tile.boss, .tile.camp {
+  background-image: repeating-linear-gradient(118deg, #8e815716 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 20% 10%, #fffaf2bc, transparent 74%);
+}
+.tile-art { filter: drop-shadow(1px 1px 0 #4b44271f); }

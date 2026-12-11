@@ -91,8 +91,13 @@
     background.width = canvas.width; background.height = canvas.height;
     const c = background.getContext('2d'), ratio = canvas.width / size, cell = size / game.size;
     c.scale(ratio, ratio);
-    c.fillStyle = '#f8f6eb'; c.fillRect(0, 0, size, size);
-    c.strokeStyle = '#a6b4a32b'; c.lineWidth = .65;
+    const paper = c.createLinearGradient(0,0,size,size);
+    paper.addColorStop(0,'#fff9ea');
+    paper.addColorStop(.54,'#f7f2e3');
+    paper.addColorStop(1,'#efe6cf');
+    c.fillStyle = paper;
+    c.fillRect(0,0,size,size);
+    c.strokeStyle = '#a093703c'; c.lineWidth = .65;
     for (let i = 1; i < game.size; i++) {
       c.beginPath(); c.moveTo(i * cell, 0); c.lineTo(i * cell, size); c.stroke();
       c.beginPath(); c.moveTo(0, i * cell); c.lineTo(size, i * cell); c.stroke();
@@ -124,7 +129,13 @@
       c.beginPath(); c.moveTo(0,-7); c.bezierCurveTo(-13,-17,-17,-1,-9,10);
       c.bezierCurveTo(-4,17,0,10,3,12); c.bezierCurveTo(12,15,19,-8,9,-10); c.quadraticCurveTo(4,-12,0,-7); c.closePath();
     };
-    shape(); c.fillStyle='#c7836ec0'; c.fill(); c.strokeStyle='#8f6250'; c.lineWidth=1.35; c.stroke();
+    c.beginPath(); c.ellipse(2,10,13,5,.06,0,Math.PI*2);
+    c.fillStyle = '#806a4935'; c.fill();
+    const pigment = c.createRadialGradient(-6,-6,1,0,1,17);
+    pigment.addColorStop(0,'#edb69b');
+    pigment.addColorStop(.55,'#c97c65');
+    pigment.addColorStop(1,'#a65f4d');
+    shape(); c.fillStyle=pigment; c.fill(); c.strokeStyle='#8f6250'; c.lineWidth=1.35; c.stroke();
     c.save(); shape(); c.clip(); c.lineWidth=.6; c.strokeStyle='#9b5e4b85';
     for(let i=-20;i<20;i+=3){c.beginPath();c.moveTo(i,-13);c.lineTo(i-13,15);c.stroke();} c.restore();
     c.beginPath(); c.moveTo(0,-7); c.quadraticCurveTo(-2,-15,3,-18); c.strokeStyle='#706b4e'; c.lineWidth=1.5; c.stroke();
@@ -140,22 +151,40 @@
       });
     };
     c.lineCap='round'; c.lineJoin='round';
+    line(cell * .059,cell * .085); c.strokeStyle='#76654c46'; c.lineWidth=radius*2+1.9; c.stroke();
     line(); c.strokeStyle='#59604ee0'; c.lineWidth=radius*2+1.7; c.stroke();
     line(); c.strokeStyle='#b6bf9e'; c.lineWidth=radius*2-.7; c.stroke();
     line(cell * .045, -cell * .045); c.strokeStyle='#e8e5be95'; c.lineWidth=radius*1.5; c.stroke();
     for (let index = 0; index < points.length; index++) {
       const p = points[index], x=(p.x+.5)*cell, y=(p.y+.5)*cell;
       c.save(); c.beginPath(); c.arc(x,y,radius-.8,0,Math.PI*2); c.clip();
+      const fold = c.createLinearGradient(x-radius,y-radius,x+radius,y+radius);
+      fold.addColorStop(0,'#f5ebbf8c');
+      fold.addColorStop(.51,'#dddcaa79');
+      fold.addColorStop(.53,'#81926742');
+      fold.addColorStop(1,'#64765348');
+      c.fillStyle = fold;
+      c.fillRect(x-radius,y-radius,2*radius,2*radius);
       c.strokeStyle='#6571506b'; c.lineWidth=.7;
       for (let i=-4; i<=4; i++) {
         const shift=i*cell*.15+noise(index)*1.3;
         c.beginPath(); c.moveTo(x+shift-cell*.3,y-cell*.44); c.lineTo(x+shift+cell*.2,y+cell*.44); c.stroke();
       }
+      c.beginPath();
+      c.moveTo(x-radius + 1,y+radius*.52);
+      c.lineTo(x+radius*.53,y-radius + 1);
+      c.strokeStyle = '#f9f2cc80';
+      c.lineWidth = .85;
+      c.stroke();
       c.restore();
     }
     const head=points[0], x=(head.x+.5)*cell, y=(head.y+.5)*cell;
     c.save(); c.translate(x,y); c.rotate({right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[direction]);
-    c.fillStyle='#bdc7a3';c.strokeStyle='#5c634f';c.lineWidth=1.1;
+    const headPigment = c.createLinearGradient(-cell*.25,-cell*.36,cell*.35,cell*.40);
+    headPigment.addColorStop(0,'#e6e5b9');
+    headPigment.addColorStop(.5,'#bfcb9b');
+    headPigment.addColorStop(1,'#92a179');
+    c.fillStyle=headPigment;c.strokeStyle='#5c634f';c.lineWidth=1.1;
     c.beginPath();c.ellipse(0,0,cell*.44,cell*.41,-.08,0,Math.PI*2);c.fill();c.stroke();
     c.strokeStyle='#5e664a70'; c.lineWidth=.6;
     for(let i=0;i<4;i++){c.beginPath();c.moveTo(-cell*.26+i*cell*.1,-cell*.24);c.lineTo(-cell*.32+i*cell*.1,cell*.22);c.stroke();}

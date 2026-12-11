@@ -4,6 +4,8 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('paperZuma.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), space = $('board-space'), wrap = $('board-wrap');
+  const frog = new Image();
+  frog.src = './assets/boop-frog.webp';
   const game = new E.Game(), keys = new Set(), effects = [];
   const colors = [
     { fill:'#d49b87', edge:'#805f53', mark:'◇' }, { fill:'#adc09a', edge:'#5c7452', mark:'○' },
@@ -71,16 +73,24 @@
     background.width = Math.ceil(E.WIDTH * pixelScale); background.height = Math.ceil(E.HEIGHT * pixelScale);
     const c = background.getContext('2d'); c.scale(pixelScale, pixelScale);
     c.lineCap = 'round'; c.lineJoin = 'round';
-    c.fillStyle = '#fffef7'; c.fillRect(0, 0, E.WIDTH, E.HEIGHT);
+
+    const boardPaper = c.createLinearGradient(82, 23, E.WIDTH-120, E.HEIGHT-24);
+    boardPaper.addColorStop(0, '#fff5dc');
+    boardPaper.addColorStop(.52, '#fcf2dc');
+    boardPaper.addColorStop(1, '#f0e4c9');
+    c.fillStyle = boardPaper; c.fillRect(0, 0, E.WIDTH, E.HEIGHT);
     // A fixed grain and pencil hatching, so the paper never flickers.
     for (let i = 0; i < 1400; i++) {
       const x = (i * 317.71) % E.WIDTH, y = (i * 173.93) % E.HEIGHT;
       c.fillStyle = i % 3 ? '#7d816606' : '#7d816610'; c.fillRect(x, y, 1.1, 0.7);
     }
     const path = game.path.samples;
-    pencilPath(c, path, 53, '#9caa8e25');
-    pencilPath(c, path, 49, '#c8d2b785');
-    pencilPath(c, path, 42, '#e6e9d8');
+    pencilPath(c, path, 58, '#ab88594f');
+    pencilPath(c, path, 54, '#ae9168');
+    pencilPath(c, path, 51, '#e7d1a5');
+    pencilPath(c, path, 45, '#ab8b64');
+    pencilPath(c, path, 42, '#cfb38b');
+    pencilPath(c, path, 33, '#e1c9a2');
     c.setLineDash([2, 11]); pencilPath(c, path, 1.5, '#a6b09490'); c.setLineDash([]);
     const edge = side => path.filter((_, i) => i % 3 === 0).map(p => {
       const v = game.path.at(p.s); return { x:p.x - v.ty * 25 * side, y:p.y + v.tx * 25 * side };
@@ -116,7 +126,12 @@
     const paint = colors[color];
     c.save(); c.globalAlpha = alpha; c.translate(x, y); c.scale(radius / 18, radius / 18);
     c.beginPath(); c.ellipse(1, 2, 18, 18, 0, 0, Math.PI * 2); c.fillStyle = '#52624412'; c.fill();
-    c.beginPath(); c.ellipse(0, 0, 17.6, 18, -0.2, 0, Math.PI * 2); c.fillStyle = paint.fill; c.fill();
+    c.beginPath(); c.ellipse(0, 0, 17.6, 18, -0.2, 0, Math.PI * 2);
+    const pigment = c.createRadialGradient(-5, -7, 1, 0, 1, 21);
+    pigment.addColorStop(0, paint.fill + '94');
+    pigment.addColorStop(.62, paint.fill);
+    pigment.addColorStop(1, paint.edge);
+    c.fillStyle = pigment; c.fill();
     c.strokeStyle = paint.edge; c.lineWidth = 1.4; c.stroke();
     c.beginPath(); c.arc(-0.5, -0.7, 15.1, -2.7, -1.0); c.strokeStyle = '#fffef790'; c.lineWidth = 2.2; c.stroke();
     c.save(); c.beginPath(); c.arc(0, 0, 16, 0, Math.PI*2); c.clip();
@@ -134,6 +149,20 @@
     const { x, y } = game.origin;
     ctx.save(); ctx.translate(x, y); ctx.rotate(angle + Math.PI / 2);
     ctx.translate(0, recoil * 3); ctx.strokeStyle = '#66755c'; ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
+
+    if (frog.complete && frog.naturalWidth) {
+      ctx.save();
+      ctx.rotate(-Math.PI / 2);
+      const width = 89, height = width * frog.naturalHeight / frog.naturalWidth;
+      ctx.drawImage(frog, -width * .49, -height / 2, width, height);
+      ctx.restore();
+    } else drawFrogOutline();
+    marble(ctx,0,-43,game.current,15.5);
+    marble(ctx,0,18,game.next,8.5);
+    ctx.restore();
+  }
+
+  function drawFrogOutline() {
     ctx.fillStyle = '#bfcea9'; ctx.beginPath();
     ctx.ellipse(-28, 22, 14, 9, -.5, 0, Math.PI*2); ctx.ellipse(28, 22, 14, 9, .5, 0, Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.ellipse(0, 5, 29, 35, 0, 0, Math.PI * 2); ctx.fillStyle='#cbd9b7';ctx.fill();ctx.stroke();
@@ -156,9 +185,6 @@
       ctx.beginPath();ctx.moveTo(side*19,-1);ctx.lineTo(side*23,-3);ctx.stroke();
       ctx.beginPath();ctx.moveTo(side*21,1);ctx.lineTo(side*25,-1);ctx.stroke();
     }
-    marble(ctx,0,-43,game.current,15.5);
-    marble(ctx,0,18,game.next,8.5);
-    ctx.restore();
   }
   function drawGuide() {
     const dx = Math.cos(angle), dy = Math.sin(angle), x = game.origin.x + dx*48, y = game.origin.y + dy*48;

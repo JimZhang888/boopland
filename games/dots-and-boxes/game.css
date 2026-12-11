@@ -167,5 +167,6 @@ li + li { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { .just-closed { animation: none; } }
 
 .graph-dot { fill: #4a5140; stroke: #fffae8; stroke-width: 1.1; }
-.drawn { stroke-width: 5.2; }
+.drawn { stroke-width: 4.6; }
 .echo { stroke-width: 1.35; opacity: .59; }
+.pencil-flecks { fill: none; stroke-width: 1.15; stroke-linecap: round; opacity: .72; }

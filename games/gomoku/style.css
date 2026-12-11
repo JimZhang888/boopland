@@ -132,3 +132,21 @@ dialog::backdrop { background:#46503c45; }
 }
 @media (max-width:480px) and (max-height:500px) { .game-shell { height:auto; min-height:100dvh; }.workspace { grid-template-columns:1fr; }.board-stage { height:230px; }.sidebar { max-height:none; }.board-panel { height:250px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+.board-paper {
+  background: #efdbad url('./board-grain.svg') center / 100% 100%;
+  border-color: #ab8860;
+  box-shadow: inset 1px 1px #fff2d6, inset -1px -1px #9f794970, 2px 4px #bd9468, 3px 5px #9b7958, 3px 10px 15px #5a472a22;
+}
+.board-paper::after { border-color: #99765055; box-shadow: inset 1px 1px #fff4d87a; }
+.grid-art .grid-line { stroke: #715d42; opacity: .75; }
+.grid-art .star { fill: #766147; }
+.intersection.black::before, .stone.black {
+  background: radial-gradient(ellipse at 32% 22%, #8e8d79, #575d4d 28%, #333a32 72%, #2d342e);
+  box-shadow: inset 1px 1px #eeebcf36, 1px 2px 2px #46382260;
+}
+.intersection.white::before, .stone.white {
+  background: radial-gradient(ellipse at 32% 24%, #fffdf5, #f6ead1 39%, #dfcfaf 76%, #c2af90);
+  border-color: #a09174;
+  box-shadow: inset 1px 1px #fffff7b0, 1px 2px 2px #68513b55;
+}

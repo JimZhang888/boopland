@@ -27,15 +27,25 @@
     const r = i % 4 === 0 || i % 4 === 3 ? 19 : 17.1;
     return (i ? 'L' : 'M') + (Math.cos(theta) * r).toFixed(2) + ',' + (Math.sin(theta) * r).toFixed(2);
   }).join(' ') + 'Z';
+  const crimps = Array.from({ length:16 }, (_, i) => {
+    const angle = i * Math.PI / 8 + Math.PI / 32;
+    const x = Math.cos(angle), y = Math.sin(angle);
+    return `M${(x*14.6).toFixed(2)},${(y*14.6).toFixed(2)}L${(x*17.7).toFixed(2)},${(y*17.7).toFixed(2)}`;
+  }).join(' ');
 
   function capNode(team) {
     const sun = team === 0, node = shape('g', {});
     node.append(
-      shape('ellipse', { cx:1, cy:2.9, rx:19, ry:17.8, fill:'#544b3940' }),
-      shape('path', { d:rim, fill:sun ? '#cb8765' : '#80a8a4', stroke:sun ? '#82513d' : '#456967', 'stroke-width':1.6 }),
-      shape('circle', { r:13.5, fill:sun ? '#a7593d' : '#4f7f7e', stroke:'#f5e9cf', 'stroke-width':1.2 }),
+      shape('ellipse', { cx:2.2, cy:4.5, rx:21, ry:17.8, fill:'#544b3946' }),
+      shape('path', { d:rim, transform:'translate(.7 2.8)', fill:sun ? '#87634d' : '#4d6762', stroke:'#574f40', 'stroke-width':1.1 }),
+      shape('path', { d:rim, fill:sun ? '#c99571' : '#90afaa', stroke:sun ? '#805641' : '#4b6a65', 'stroke-width':1.4 }),
+      shape('path', { d:crimps, fill:'none', stroke:'#faf1d4', 'stroke-width':.95, opacity:.82, 'stroke-linecap':'round' }),
+      shape('circle', { r:13.8, fill:sun ? 'url(#sun-enamel)' : 'url(#moon-enamel)', stroke:'#f5e9cf', 'stroke-width':1.1 }),
+      shape('circle', { r:11.6, fill:'none', stroke:'#3b3c305c', 'stroke-width':.46, 'stroke-dasharray':'1 1.8' }),
       shape('path', { d:'M-13-8l3 2m-5 2 2 1m22 11 3 2m-5 1 2 2m-15 0 4 1', fill:'none', stroke:'#f3dbb4', opacity:.65, 'stroke-width':.7, 'stroke-linecap':'round' }),
-      shape('use', { href:sun ? '#sunmark' : '#moonmark', color:'#fff0cd' })
+      shape('use', { href:sun ? '#sunmark' : '#moonmark', color:'#4b4c426f', transform:'translate(.5 .55)' }),
+      shape('use', { href:sun ? '#sunmark' : '#moonmark', color:'#fff0cd' }),
+      shape('path', { d:sun ? 'M-3.7 1q1.1-3.3 4.2-3.5m-5 7 2 2' : 'M-5-4q-2.7 4.1 0 7.4m0 1.3 2 1.5M5-6v5m-2.5-2.5h5', fill:'none', stroke:'#f5daa3', 'stroke-width':.62, 'stroke-linecap':'round' })
     );
     layer.append(node);
     return node;

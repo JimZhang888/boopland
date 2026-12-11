@@ -52,6 +52,13 @@
     return t('card', { column: column + 1, rank: ranks[card.rank], suit: t(`suit${card.suit}`), n: state.columns[column].length - index });
   }
 
+  const suitShapes = [
+    'M24 5C20 13 8 17 8 26c0 8 9 10 14 5l-3 10h10l-3-10c5 5 14 3 14-5 0-9-12-13-16-21Z',
+    'M24 39 9 24C-1 12 15 4 24 15c9-11 25-3 15 9Z',
+    'M24 9a7 7 0 0 1 5 12 8 8 0 1 1-2 13l2 7H19l2-7a8 8 0 1 1-2-13 7 7 0 0 1 5-12Z',
+    'm24 6 15 18-15 18L9 24Z'
+  ];
+
   function cardElement(card, column, index) {
     const element = makeElement(card.faceUp ? 'button' : 'div', `card${card.faceUp ? card.suit % 2 ? ' red' : '' : ' back'}`);
     element.dataset.index = index;
@@ -64,7 +71,13 @@
     corner.append(makeElement('small', '', E.SUITS[card.suit]));
     corner.setAttribute('aria-hidden', 'true');
     const bottom = corner.cloneNode(true); bottom.classList.add('bottom');
-    const pip = makeElement('span', 'pip', E.SUITS[card.suit]); pip.setAttribute('aria-hidden', 'true');
+
+    const pip = makeElement('span', 'pip');
+    pip.setAttribute('aria-hidden', 'true');
+    pip.innerHTML = `<svg viewBox="0 0 48 48" fill="currentColor">
+      <path d="${suitShapes[card.suit]}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="m16 25 4-4m-2 8 4-4m5 7 5-5m-2 6 4-4" fill="none" stroke="#f8edcb" stroke-width=".8" stroke-linecap="round" opacity=".48"/>
+    </svg>`;
     element.append(corner, pip, bottom);
     return element;
   }

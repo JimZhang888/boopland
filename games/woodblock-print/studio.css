@@ -36,7 +36,7 @@ figcaption{font-size:14px;font-weight:600;display:flex;align-items:center;justif
 .zoom{position:absolute;inset:0;background:transparent;border:0;z-index:2;cursor:zoom-in}.zoom:hover:enabled{background:transparent}.sheet .zoom svg{position:absolute;right:5%;top:4%;width:17px;height:17px;opacity:.6}.large-proof{max-width:100%;margin:auto;width:min(350px,46vh);background:#faf4e5 url(grain.svg);border:1px solid var(--rule)}.large-proof svg{width:100%}
 .sample .sheet{transform:rotate(-2.7deg);background:#f6efdd}
 .sample .sheet:before{position:absolute;content:"";width:27%;height:5%;background:#d1c7a3b5;left:37%;top:-2.4%;transform:rotate(-3deg);z-index:1;clip-path:polygon(0 4%,99% 0,97% 28%,100% 51%,97% 77%,99% 98%,0 94%,3% 61%,0 40%,2% 22%)}
-.edition .sheet{box-shadow:2px 2px 0 #eee7d7,3px 3px 0 #b0aa98,4px 5px 0 #d5cfbd,5px 6px 0 #a8a68f}
+.edition .sheet{box-shadow:2px 2px 0 #eee7d7,3px 3px 0 #b0aa98,4px 5px 0 #d5cfbd,5px 8px 7px #65533b29}
 #surface{touch-action:none;cursor:grab;user-select:none;position:relative}
 #surface.dragging{cursor:grabbing}
 .desk-note{display:flex;align-items:center;justify-content:center;gap:8px;color:#3f5346;min-height:52px;text-align:center;font-size:14px;padding:8px 16px 14px}
@@ -105,6 +105,7 @@ dialog::backdrop{background:#35413966}
 
 
 .sample .sheet, .edition .sheet { background-image: url("grain.svg"); }
+.printed-ink { filter: url(#print-grain); }
 .plate {
   background-image: repeating-linear-gradient(3deg, #8d785b20 0 1px, transparent 1px 6px), url("grain.svg");
   border-radius: 4px 5px 3px 5px;

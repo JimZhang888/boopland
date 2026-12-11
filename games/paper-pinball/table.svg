@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 540">
 <defs>
+  <linearGradient id="moon-wash" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#f3d89d"/><stop offset=".57" stop-color="#ddbd81"/><stop offset="1" stop-color="#b98f61"/></linearGradient>
+  <pattern id="moon-fiber" width="9" height="8" patternUnits="userSpaceOnUse"><path d="M-1 7 5 2m-2 7 6-5m-1 5 3-3" fill="none" stroke="#785e4780" stroke-width=".53" stroke-linecap="round"/></pattern>
   <pattern id="grain" width="13" height="17" patternUnits="userSpaceOnUse"><path d="m1 4 1.6-.4m6 6 .9.2m-4 5 .7-.2" stroke="#746c54" stroke-width=".7" opacity=".27"/></pattern>
   <pattern id="hatch" width="4.5" height="5" patternUnits="userSpaceOnUse"><path d="m-1 4 5-5m-1 7 4-4" stroke="#4b5353" stroke-width=".65" opacity=".56"/></pattern>
   <pattern id="apron" width="7" height="7" patternUnits="userSpaceOnUse"><path d="m0 7 7-7" stroke="#f9e6b6" stroke-width=".55" opacity=".27"/></pattern>
@@ -50,7 +52,9 @@
 <g transform="translate(200 325)" stroke-linecap="round" stroke-linejoin="round">
  <path d="M-59 2q6-44 47-54m32 1q37 12 44 47M-60 10q5 21 18 32m95-11 8-15" fill="none" stroke="#a5aa96" stroke-width=".95" stroke-dasharray="2 4"/>
  <g fill="none" stroke="#929982"><path d="m-47-24-6-3m10-6-5-4m13-2-3-5m85 16 5-4m-9-3 3-5m-12 1 2-5m-73 66-5 3m93-4 6 3" stroke-width="1.1"/></g>
- <path d="M-6-40C-25-30-27-8-15 4-4 16 13 17 27 7 20 33-7 43-29 28-53 12-51-25-22-38q10-4 16-2Z" fill="#dfc38b" stroke="#52625c" stroke-width="2"/>
+ <path id="crescent" d="M-6-40C-25-30-27-8-15 4-4 16 13 17 27 7 20 33-7 43-29 28-53 12-51-25-22-38q10-4 16-2Z" fill="url(#moon-wash)" stroke="#52625c" stroke-width="2"/>
+ <path d="M-19-37q-23 8-24 33 1 30 25 36-14-11-18-29-2-23 17-40Zm32 58-9 7-15 5q23 2 35-19Z" fill="url(#moon-fiber)" opacity=".7"/>
+ <path d="M-38-15q-5 13-.7 25m5-33q6-9 13-11m5 62q12 1 21-3" fill="none" stroke="#faf0bb" stroke-width="1.6" opacity=".69"/>
  <path d="M-9-38c-23 13-24 34-10 47 10 10 26 14 42 3" fill="none" stroke="#a8946c" stroke-width=".9"/>
  <path d="M-37-15q-6 18 4 32m-7-17 4-1m-4 7 5-1m-4 7 5-2m-1 7 4-2m0 6 4-2m1 5 4-2" fill="none" stroke="#9a8965" stroke-width="1"/>
  <path d="M-27-9q4 4 9 0m-7-2 1 1m7 2 3 8-4 1m3 5q3 3 6 1" fill="none" stroke="#535c51" stroke-width="1.35"/>
@@ -77,7 +81,10 @@
 <!-- Bottom apron and the open drain. -->
 <path d="M18 407q18 22 49 42l82 48 14 22-144-1Z" fill="#c5ceba" stroke="#677368" stroke-width="1.3"/>
 <path d="M378 408q-17 21-49 41l-82 48-14 22h143Z" fill="#c5ceba" stroke="#677368" stroke-width="1.3"/>
+<path d="M19 415q14 17 45 38l81 47 10 16-135-1Zm357 0q-14 17-45 38l-81 47-10 16h135Z" fill="url(#apron)"/>
 <path d="m22 420 5 87 125 3-10-11-76-44m308-36-3 87-127 3 10-11 76-44" fill="none" stroke="#eff0d9" stroke-width="1.6"/>
+<use href="#sprig" transform="translate(70 490) rotate(21) scale(.82)"/>
+<use href="#sprig" transform="translate(328 490) scale(-.82 .82) rotate(21)"/>
 <path d="m30 491 70 1-40-24Zm335 0-70 1 40-24Z" fill="url(#hatch)" opacity=".65"/>
 <path d="M23 506q81 0 126 3l10 10h77l12-10 127-3v15l-351-1Z" fill="#45575a" stroke="#475153"/>
 <path d="M162 517h72l-8 6h-57Z" fill="#454e4c"/>

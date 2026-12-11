@@ -84,3 +84,26 @@ dialog::backdrop { background: #444e403b; }dialog h2 { font: 28px/1.3 var(--hand
 .swatch {
   background-image: repeating-linear-gradient(118deg, transparent 0 3px, #594c3933 3px 3.5px);
 }
+
+.prompt-art { position: relative; isolation: isolate; }
+.prompt-art::before {
+  content: "";
+  position: absolute;
+  inset: 4% 5%;
+  z-index: -1;
+  border: 1px solid #a38f70;
+  border-radius: 9% 7% 10% 7% / 9% 10% 8% 9%;
+  background:
+    radial-gradient(ellipse at 18% 9%, #ffffee, transparent 70%),
+    repeating-linear-gradient(3deg, #fff5db 0 9px, #b69e772f 10px, #fff5db 11px 12px);
+  box-shadow: 2px 3px #ddd0ad, 3px 4px #a9957859, 5px 8px 13px #6e5d382c;
+  transform: rotate(-4deg);
+}
+.prompt-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12% auto 12% 15%;
+  border-left: 1px solid #af7b6348;
+  transform: rotate(-4deg);
+}

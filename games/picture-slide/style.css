@@ -14,3 +14,19 @@ dialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overfl
 .tile,.board[data-won="true"] .blank{background-origin:border-box}
 @media(max-height:500px) and (min-width:501px){dialog{padding:16px}dialog h2{font-size:24px;margin:0 27px 8px 0}dialog p{font-size:12px;line-height:1.5}.win-mark{display:none}.win-stats{margin-top:12px;padding:8px 0}.win-stats strong{font-size:24px}dialog .dialog-actions{margin-top:12px}.dialog-back{min-height:32px;margin-top:4px}.dialog-picture{max-height:32dvh}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.board-frame {
+  background: repeating-linear-gradient(174deg, #a8794533 0 1px, transparent 1px 4px),
+    linear-gradient(126deg, #e8d2af, #c1a781 79%, #bca07c);
+  border-color: #9a8161;
+  box-shadow: inset 1px 2px 0 #fff3d7b0, 3px 5px 0 #836a492f, 6px 10px 16px #725a3222;
+}
+.board-frame::before { border-color: #a0815990; }
+.board {
+  background: linear-gradient(135deg, #dacbb3, #f7eddb);
+  box-shadow: inset 0 2px 4px #5f4e3a4d;
+}
+
+.tile, .tile:hover:not(:disabled) { border-color: #ebdfc6; }
+.tile { box-shadow: inset 0 0 0 1px #705b403d, 0 1px 1px #68523923; }
+.tile.movable:hover { box-shadow: inset 0 0 0 2px #6c825c; }

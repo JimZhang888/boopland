@@ -3,7 +3,7 @@
   const E = window.PictureSlide, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('pictureSlide.' + key, values);
   const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1';
-  const pictures = { cottage: './assets/cottage.svg', coast: './assets/coast.svg', garden: './assets/garden.svg' };
+  const pictures = { cottage: './assets/cottage-boop.webp', coast: './assets/coast-boop.webp', garden: './assets/garden-boop.webp' };
   let records = {}, showNumbers = true, size = 3;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));

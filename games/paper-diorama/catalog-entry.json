@@ -4,7 +4,7 @@
   "path": "./games/paper-diorama/index.html",
   "category": "休闲",
   "color": "#dce5d8",
-  "cover": "./games/paper-diorama/cover.svg",
+  "cover": "./games/paper-diorama/cover-boop.webp",
   "locales": {
     "en": { "title": "Paper Diorama", "description": "Draw cottages, walls and paths in a paper meadow. Shape roofs, grow gardens, save four landscapes and export your own postcards." },
     "ja": { "title": "紙の小さな風景", "description": "紙の草原に家や塀、小道を描こう。屋根と庭を自由に作り、4つの風景を保存して絵はがきに。" },

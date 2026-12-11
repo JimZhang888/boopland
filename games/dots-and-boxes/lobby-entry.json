@@ -4,7 +4,7 @@
   "description": "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。",
   "category": "棋牌",
   "path": "./games/dots-and-boxes/index.html",
-  "cover": "./games/dots-and-boxes/cover.svg",
+  "cover": "./games/dots-and-boxes/cover-boop.webp",
   "color": "#dce4d8",
   "locales": {
     "zh-CN": { "title": "点格成方", "description": "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。" },

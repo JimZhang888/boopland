@@ -4,7 +4,7 @@
   "description": "在铅笔画的棋盘上，让青豆一颗跳过一颗。从四道小残局到经典十字盘，试着留下最后一颗。",
   "category": "益智",
   "path": "./games/peg-solitaire/index.html",
-  "cover": "./games/peg-solitaire/cover.svg",
+  "cover": "./games/peg-solitaire/cover-boop.webp",
   "color": "#dce4d0",
   "locales": {
     "zh-CN": { "title": "孤子跳棋", "description": "在铅笔画的棋盘上，让青豆一颗跳过一颗。从四道小残局到经典十字盘，试着留下最后一颗。" },

@@ -75,26 +75,34 @@
     if(Math.max(a.y,c.y)<-80||Math.min(a.y,c.y)>height+100)return;
     const down=v=>({x:v.x,y:v.y+E.STEP*scale});
     polygon([l,c,down(c),down(l)],p[2],'#77806c',opacity);polygon([r,c,down(c),down(r)],p[1],'#77806c',opacity);polygon([a,r,c,l],p[0],'#738069',opacity);
-    ctx.save();ctx.globalAlpha=.2*opacity;
-    line([{x:a.x+2,y:a.y+3},{x:r.x-3,y:r.y+3},{x:c.x-2,y:c.y-2},{x:l.x+3,y:l.y-2}], '#536047');
-    // Cut paper edges have a pale rim and short, fixed graphite hatching.
-    ctx.globalAlpha = .53 * opacity;
-    for (const fraction of [.18, .43, .7]) {
-      const start = project(b.x + b.w * fraction, b.z + b.d, b.y - E.STEP * .28);
-      const end = project(b.x + b.w * (fraction + .1), b.z + b.d, b.y - E.STEP * .3);
-      line([start, end], '#fff8df');
+
+    const front = (along, layer) => project(b.x+b.w*along, b.z+b.d, b.y-E.STEP*layer);
+    const side = (along, layer) => project(b.x+b.w, b.z+b.d*along, b.y-E.STEP*layer);
+    const top = (across, depth) => project(b.x+b.w*across, b.z+b.d*depth, b.y);
+    ctx.save();
+    ctx.globalAlpha = .67 * opacity;
+    for (const face of [front, side]) {
+      line([face(.02,.23), face(.44,.24), face(.96,.2)], '#fff3d2');
+      line([face(.025,.52), face(.43,.49), face(.97,.5)], '#7c6c56');
+      line([face(.03,.72), face(.67,.7), face(.98,.75)], '#fff2d9');
+      line([face(.02,.91), face(.51,.9), face(.97,.91)], '#776d52');
     }
-    ctx.globalAlpha = .4 * opacity;
-    for (const fraction of [.19, .31, .48, .65, .81]) {
-      const start = project(b.x + b.w, b.z + b.d * fraction, b.y - E.STEP * .45);
-      const end = project(b.x + b.w, b.z + b.d * (fraction + .07), b.y - E.STEP * .78);
-      line([start, end], '#65745d');
+    ctx.globalAlpha = .35 * opacity;
+    for (let i = 1; i < 17; i++) {
+      const along = i / 18;
+      const layer = i % 3 * .23 + .22;
+      line([front(along, layer), front(along + .028, layer + .18)], '#6c624c');
+      line([side(along, layer + .13), side(along + .034, layer)], '#6c624c');
     }
-    if (b.w > 50 && b.d > 50) {
-      const x = b.x + b.w * .2, z = b.z + b.d * .25;
-      line([project(x, z, b.y + .5), project(x + b.w * .33, z + 1, b.y + .5)], '#97a28a');
+    ctx.globalAlpha = .52 * opacity;
+    line([top(.035,.06), top(.95,.06), top(.965,.91), top(.09,.945)], '#fff3d5');
+    ctx.globalAlpha = .26 * opacity;
+    for (let i = 1; i < 14; i++) {
+      const x = .06 + (i % 5) * .16;
+      const z = .08 + (i % 7) * .12;
+      line([top(x,z), top(x+.07,z+.015), top(x+.13,z+.012)], '#645d4e');
     }
-    ctx.restore();ctx.globalAlpha=1;
+    ctx.restore();
   }
   function cloud(x,y,size){ctx.save();ctx.translate(x,y);ctx.scale(size,size);ctx.strokeStyle='#b6beac';ctx.fillStyle='#f7f8ee90';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-35,10);ctx.bezierCurveTo(-53,8,-48,-14,-31,-13);ctx.bezierCurveTo(-28,-39,8,-39,13,-15);ctx.bezierCurveTo(34,-24,47,3,27,10);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-33,14);ctx.quadraticCurveTo(0,17,28,13);ctx.stroke();ctx.restore();}
   function backdrop(){

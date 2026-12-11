@@ -21,9 +21,19 @@
         <div class="paper-heading"><div><span class="eyebrow" data-i18n="eyebrow">慢慢理，慢慢来</span><h2 id="level-title"></h2></div><span class="page-number" id="page-number" aria-hidden="true"></span></div>
         <div class="board-space" id="board-space">
           <svg id="board" viewBox="0 0 1000 1000" role="group" data-i18n-label="boardLabel" aria-label="拖动毛线节点，让所有线段分开" aria-describedby="status">
-            <defs><pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="1.4" fill="#858b73" opacity=".16"/></pattern></defs>
+            <defs>
+              <pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="1.4" fill="#858b73" opacity=".16"/></pattern>
+              <radialGradient id="wool-wash" cx=".31" cy=".23" r=".77"><stop stop-color="#e2d9ae"/><stop offset=".58" stop-color="#bbc99f"/><stop offset="1" stop-color="#899a78"/></radialGradient>
+            </defs>
             <rect x="25" y="25" width="950" height="950" rx="28" fill="url(#dots)"/>
             <path class="corner-mark" d="M22 76V24h52M925 24h51v52M24 925v51h52M926 976h50v-52"/>
+            <g aria-hidden="true" pointer-events="none" transform="translate(122 875) rotate(-12)" opacity=".82" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M-41 39c-22 16-17 40 2 31 12-7 12-23 25-19 7 2 6 11 15 8 6-2 9-8 21-3" fill="none" stroke="#889672" stroke-width="3.4"/>
+              <ellipse rx="50" ry="6" cy="45" fill="#b9ae8d" opacity=".25"/>
+              <path d="M-43 24c-12-24 2-56 24-66 30-16 65 7 69 31 8 30-15 54-47 57-20 3-38-6-46-22Z" fill="url(#wool-wash)" stroke="#75846a" stroke-width="2.7"/>
+              <path d="M-44 8q22-44 72-44M-45 15q29-42 81-43M-38 26q26-42 82-43M-31 34q31-36 79-40M-21 39q26-29 72-33M-9 43q24-26 56-24M2 45q16-14 35-14M-37-10q15-25 50-31M-23-24q4-7 10-10M19-7q12 17 7 35" fill="none" stroke="#7b8d71" stroke-width="1.8"/>
+              <path d="M-42 15q25-41 76-44M-25 34q30-34 71-35M-11 41q26-26 59-27" fill="none" stroke="#fbefd0" stroke-width="1.6"/>
+            </g>
             <g id="hint-layer" aria-hidden="true"></g>
             <g id="yarn-layer" aria-hidden="true"></g>
             <g id="cross-layer" aria-hidden="true"></g>

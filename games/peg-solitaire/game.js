@@ -58,6 +58,7 @@
       '<path d="'+path+'" transform="translate(1.6 4.1)" fill="#d0c7a8" stroke="#a99e7d" stroke-width="1.3"/>'+
       '<path d="'+path+'" transform="translate(1 3.8)" fill="url(#hatch)"/>'+
       '<path d="'+path+'" fill="#eadfc5" stroke="#736f54" stroke-width="1.65"/>'+
+      '<path d="'+path+'" fill="url(#stock-fleck)"/>'+
       '<path d="'+path+'" fill="url(#fibres)"/>'+
       '<path d="'+path+'" transform="translate(132 132) scale(.976) translate(-132 -132)" fill="none" stroke="#9c8c6e" stroke-width=".65" stroke-dasharray="3 1.6 8 1.2"/>';
     $('holes').innerHTML = board.cells.map(cell => {

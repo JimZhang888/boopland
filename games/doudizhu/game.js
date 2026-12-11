@@ -6,6 +6,20 @@
   const suits = ['♠', '♥', '♣', '♦'], suitKeys = ['spades', 'hearts', 'clubs', 'diamonds'];
   let state = null, total = 0, credited = false, selected = new Set(), timer = null, dialogKind = null;
   let notice = null, hintIndex = 0, hintKey = '', hintMoves = [];
+
+  const pipContours = {
+    '♧': ['M23 11c-5-7-16-3-17 5-1 5 2 9 6 10-5 6-3 15 4 16 5 1 8-4 9-8 3 8 12 9 16 2 3-5 0-10-5-13 5-3 6-10 0-14-5-4-10-2-13 2ZM24 30l-3 14','M11 17q3-5 7-4m11 1 4-1m-1 21 5-5'],
+    '♣': ['M24 9c-6 0-10 6-7 11-5-3-11 0-12 6-1 7 5 11 11 10 3 0 5-2 7-4-1 5-3 8-7 10h16c-4-2-6-6-7-10 2 2 5 4 8 4 7 1 12-4 10-10-1-6-7-9-12-6 3-5-1-11-7-11Z','M19 18q-1-5 4-6m-13 15q3-4 7-3m12 7 6-5m-4 8 6-5'],
+    '♦': ['M23 5c7 9 13 15 20 20-7 5-14 12-19 20-5-8-13-15-19-20 7-6 13-13 18-20Z','m12 25 11-13m3 28 11-13m-13 9 11-12m-13 10 7-8'],
+    '♥': ['M24 43C20 37 4 27 5 17 6 7 16 6 23 14c6-9 18-9 20 1 3 11-12 22-19 28Z','M9 18q0-6 6-7m16 22 7-8m-10 6 8-9m-12 10 8-9'],
+    '♠': ['M24 6c5 8 19 17 19 26-1 8-12 10-17 3 0 5 2 8 6 10H16c4-2 6-6 6-10-5 7-16 4-17-3C4 23 18 15 24 6Z','M9 30q2-5 9-10m12 12 7-7m-4 11 6-6m-19-3 4-5']
+  };
+
+  function pipDrawing(symbol) {
+    const [shape, marks] = pipContours[symbol];
+    return `<svg class="ink-pip" viewBox="0 0 48 48" aria-hidden="true"><path d="${shape}" fill="currentColor" fill-opacity=".81" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="${marks}" fill="none" stroke="#fffbef" stroke-opacity=".70" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+  }
+
   const playerName = index => t(index === 0 ? 'you' : `player${index}`);
   const rankText = id => ({ 11:'J',12:'Q',13:'K',14:'A',15:'2',16:'JOKER',17:'JOKER' })[E.rank(id)] || String(E.rank(id));
   const cardLabel = id => id >= 52 ? t(id === 52 ? 'smallJoker' : 'bigJoker') : t('cardLabel', { rank:rankText(id), suit:t(suitKeys[id % 4]) });
@@ -28,7 +42,12 @@
     el.className = `card${id >= 52 ? ' joker' : ''}${id === 53 || (id < 52 && [1,3].includes(id % 4)) ? ' red' : ''}`;
     el.setAttribute('aria-label', cardLabel(id));
     for (const [className, text] of [['card-rank',rankText(id)],['card-suit',suits[id % 4]],['card-center',id >= 52 ? '♧' : suits[id % 4]],['card-corner',id >= 52 ? '✧' : rankText(id)]]) {
-      const span = document.createElement('span'); span.className = className; span.textContent = text; span.setAttribute('aria-hidden','true'); el.append(span);
+      const span = document.createElement('span');
+      span.className = className;
+      if (className === 'card-center') span.innerHTML = pipDrawing(text);
+      else span.textContent = text;
+      span.setAttribute('aria-hidden','true');
+      el.append(span);
     }
     if (interactive) {
       el.type = 'button'; el.dataset.card = id;

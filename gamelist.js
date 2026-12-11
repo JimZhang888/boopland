@@ -238,7 +238,7 @@ window.GAME_LIST = [
     compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e5e9dc",
-    cover: "./games/gin-rummy/cover.svg",
+    cover: "./games/gin-rummy/cover-boop.webp",
     locales: {
       en: { title: "Gin Rummy", description: "Ten cards and a computer friend. Collect runs and sets, choose when to knock, and race to 100 points." },
       ja: { title: "ジンラミー", description: "10枚の札とコンピューターの友だち。連番と同じ数字を集め、ノックの時機を選んで100点を目指そう。" },
@@ -268,13 +268,14 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "纸间升级 · 拖拉机",
+    title: "纸间升级",
+    searchAliases: ["纸间升级 · 拖拉机"],
     description: "与电脑队友搭档，亮主、扣底、连对争分。双副牌的一桌默契，从 2 打到 A。",
     path: "./games/tractor/index.html",
     compositeScore: 84.8, // v1 基础分 86.8；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e4e9dc",
-    cover: "./games/tractor/cover.svg",
+    cover: "./games/tractor/cover-boop.webp",
     locales: {
       en: { title: "Paper Tractor · Shengji", description: "Team up with a computer, declare trumps and capture points with pairs and tractors. Two decks, from 2 to ace." },
       ja: { title: "紙のトラクター · 升級", description: "コンピューターの相棒と切り札を宣言し、連続ペアで得点を集めよう。2組のカードで2からAへ。" },
@@ -292,7 +293,7 @@ window.GAME_LIST = [
     compositeScore: 87.3, // v1 基础分 89.3；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e4e9da",
-    cover: "./games/doudizhu/cover.svg",
+    cover: "./games/doudizhu/cover-boop.webp",
     locales: {
       en: { title: "Dou Dizhu", description: "A deck of cards and two computer friends. Bid, play clever combinations, and enjoy a quiet round." },
       ja: { title: "闘地主", description: "一組のカードと二人の友だち。宣言して、札を組み合わせて、ゆっくり一局。" },
@@ -310,7 +311,7 @@ window.GAME_LIST = [
     compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e9e8dc",
-    cover: "./games/hearts/cover.svg",
+    cover: "./games/hearts/cover-boop.webp",
     locales: {
       en: { title: "Hearts", description: "One paper table, three friends. Dodge hearts and the queen of spades, and keep your score light." },
       ja: { title: "ハーツ", description: "紙のテーブルで三人の仲間と。ハートとスペードのQを避けて、点数を軽く。" },
@@ -346,7 +347,7 @@ window.GAME_LIST = [
     compositeScore: 87,
     category: "休闲",
     color: "#e4e8d8",
-    cover: "./games/paper-wardrobe/cover.svg",
+    cover: "./games/paper-wardrobe/cover-boop.webp",
     locales: {
       en: { title: "Paper Wardrobe", description: "Style a hand-drawn paper doll, explore themed scenes and little commissions, and save your favorite looks as postcards." },
       ja: { title: "紙のクローゼット", description: "手描きの紙人形を自由に着せ替え。シーンへの挑戦や小さな依頼を楽しみ、お気に入りをポストカードに。" },
@@ -377,7 +378,8 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "纸上防线 · MaxTD",
+    title: "纸上防线",
+    searchAliases: ["纸上防线 · MaxTD", "Paperline TD · MaxTD", "紙の防衛線 · MaxTD", "종이 방어선 · MaxTD"],
     description: "部署小队、搭起迷宫，在手绘沙盘上守住一波又一波。",
     path: "./games/maxtd/index.html",
     lobbyRank: 7,
@@ -386,13 +388,13 @@ window.GAME_LIST = [
     color: "#e8ead9",
     cover: "./games/maxtd/assets/field-manual.webp",
     locales: {
-      en: { title: "Paperline TD · MaxTD", description: "Deploy a squad, shape a maze, and hold the line through endless waves." },
-      ja: { title: "紙の防衛線 · MaxTD", description: "部隊を配置して迷路を作り、手描きの戦場で迫る敵を迎え撃とう。" },
-      ko: { title: "종이 방어선 · MaxTD", description: "부대를 배치하고 미로를 만들어 끝없이 밀려오는 적을 막아 보세요." },
-      fr: { title: "Paperline TD · MaxTD", description: "Déployez votre équipe, tracez un labyrinthe et résistez à des vagues sans fin." },
-      de: { title: "Paperline TD · MaxTD", description: "Platziere dein Team, baue ein Labyrinth und halte endlose Gegnerwellen auf." },
-      es: { title: "Paperline TD · MaxTD", description: "Despliega tu equipo, crea un laberinto y resiste oleadas sin fin." },
-      'pt-BR': { title: "Paperline TD · MaxTD", description: "Posicione sua equipe, construa um labirinto e resista a ondas sem fim." }
+      en: { title: "Paperline TD", description: "Deploy a squad, shape a maze, and hold the line through endless waves." },
+      ja: { title: "紙の防衛線", description: "部隊を配置して迷路を作り、手描きの戦場で迫る敵を迎え撃とう。" },
+      ko: { title: "종이 방어선", description: "부대를 배치하고 미로를 만들어 끝없이 밀려오는 적을 막아 보세요." },
+      fr: { title: "Paperline TD", description: "Déployez votre équipe, tracez un labyrinthe et résistez à des vagues sans fin." },
+      de: { title: "Paperline TD", description: "Platziere dein Team, baue ein Labyrinth und halte endlose Gegnerwellen auf." },
+      es: { title: "Paperline TD", description: "Despliega tu equipo, crea un laberinto y resiste oleadas sin fin." },
+      'pt-BR': { title: "Paperline TD", description: "Posicione sua equipe, construa um labirinto e resista a ondas sem fim." }
     }
   },
   {
@@ -421,7 +423,7 @@ window.GAME_LIST = [
     compositeScore: 84.5,
     category: "解谜",
     color: "#e3e9dc",
-    cover: "./games/suitcase-story/cover.svg",
+    cover: "./games/suitcase-story/cover-boop.webp",
     locales: {
       en: { title: "Suitcase Stories", description: "Turn, tuck, and find a just-right place for every travel essential. Six little journeys, six stamps to collect." },
       ja: { title: "スーツケースの物語", description: "回して、並べて、旅の小物をぴったり収納。6つの旅で出発スタンプを集めよう。" },
@@ -439,7 +441,7 @@ window.GAME_LIST = [
     compositeScore: 88.3,
     category: "益智",
     color: "#e6eadb",
-    cover: "./games/animal-link/cover.svg",
+    cover: "./games/animal-link/cover-boop.webp",
     locales: {
       en: { title: "Animal Links", description: "A little detour brings matching friends together. Connect hand-drawn animals and fruit at your own pace." },
       ja: { title: "どうぶつ四川省", description: "すこし遠回りして、同じ仲間と出会おう。手描きのどうぶつとくだものを、ゆっくりつなぐパズル。" },
@@ -451,13 +453,14 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "纸间拼图 · 图片华容道",
+    title: "纸间拼图",
+    searchAliases: ["纸间拼图 · 图片华容道"],
     description: "滑动纸片，把风景慢慢拼回来。三种难度，也能用自己的照片挑战数字滑块。",
     path: "./games/picture-slide/index.html",
     compositeScore: 88.3,
     category: "益智",
     color: "#e7e9dc",
-    cover: "./games/picture-slide/cover.svg",
+    cover: "./games/picture-slide/cover-boop.webp",
     locales: {
       en: { title: "Paper Pieces · Sliding Puzzle", description: "Slide little paper tiles to restore a landscape. Three sizes, number hints, and your own photographs." },
       ja: { title: "紙のパズル · スライドパズル", description: "紙のピースを動かして風景を元どおりに。3つの難しさと番号ヒント、自分の写真でも遊べます。" },
@@ -488,7 +491,8 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "云间来信 · 跳一跳",
+    title: "云间来信",
+    searchAliases: ["云间来信 · 跳一跳"],
     description: "和小夏一起，按住蓄力、松开起跳，在花朵与薄雾间走向下一座浮岛。",
     path: "./games/cloud-leap/index.html",
     compositeScore: 85.8,
@@ -524,13 +528,14 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "九宫格探险·迷雾篇",
+    title: "九宫格探险",
+    searchAliases: ["九宫格探险·迷雾篇"],
     description: "翻开迷雾中的九宫格，在战斗、补给和奇遇之间取舍，闯过五层手绘秘境。",
     path: "./games/ninefold-quest/index.html",
     compositeScore: 87,
     category: "策略",
     color: "#e5e9dc",
-    cover: "./games/ninefold-quest/cover.svg",
+    cover: "./games/ninefold-quest/cover-boop.webp",
     locales: {
       en: { title: "Ninefold Quest", description: "Reveal misty tiles, weigh battles against supplies, and explore five hand-drawn realms." },
       ja: { title: "九マスの冒険・霧の章", description: "霧のマスをめくり、戦闘と補給を選びながら、手描きの五つの秘境を進もう。" },
@@ -548,7 +553,7 @@ window.GAME_LIST = [
     compositeScore: 87.0,
     category: "休闲",
     color: "#e5e7d8",
-    cover: "./games/marble-rush/cover.svg",
+    cover: "./games/marble-rush/cover-boop.webp",
     locales: {
       en: { title: "Marble Party", description: "Aim and release a shower of marbles. Chain explosions and charge a piercing burst!" },
       ja: { title: "ビー玉パーティー", description: "狙って離してビー玉連射！爆弾を連鎖させ、エネルギーをためて貫こう。" },
@@ -585,7 +590,7 @@ window.GAME_LIST = [
     compositeScore: 80.8, // v1 基础分 82.8；传统牌棋偏好 -2。
     category: "益智",
     color: "#e5e9d9",
-    cover: "./games/twenty-four/cover.svg",
+    cover: "./games/twenty-four/cover-boop.webp",
     locales: {
       en: { title: "Make 24", description: "Four number cards and a little arithmetic. Can you make 24?" },
       ja: { title: "24 パズル", description: "4枚の数字カードと四則演算で、ぴったり24をつくろう。" },
@@ -604,7 +609,7 @@ window.GAME_LIST = [
     compositeScore: 83.3,
     category: "动作",
     color: "#f4f1e6",
-    cover: "./games/paper-flight/cover.svg",
+    cover: "./games/paper-flight/cover-boop.webp",
     locales: {
       en: { title: "Paper Flight", description: "Fly a pencil-drawn paper plane. Dodge and shoot across a notebook sky." },
       ja: { title: "紙飛行機", description: "鉛筆で描いた紙飛行機で、ノートの空をよけて撃って飛ぼう。" },
@@ -642,7 +647,7 @@ window.GAME_LIST = [
     compositeScore: 88.3,
     category: "休闲",
     color: "#f2eee3",
-    cover: "./games/paper-snake/cover.svg",
+    cover: "./games/paper-snake/cover-boop.webp",
     locales: {
       en: { title: "Paper Snake", description: "Eat little apples and grow a pencil-drawn snake on graph paper." },
       ja: { title: "紙のヘビ", description: "方眼紙の上でリンゴを食べて、鉛筆のヘビを少しずつ育てよう。" },
@@ -661,7 +666,7 @@ window.GAME_LIST = [
     compositeScore: 92.3, // v1 基础分 91.3；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e9e8da",
-    cover: "./games/gomoku/cover.svg",
+    cover: "./games/gomoku/cover-boop.webp",
     locales: {
       en: { title: "Gomoku", description: "Place a stone on paper and challenge three levels of AI." },
       ja: { title: "五目並べ", description: "紙の盤に石を打ち、3段階の AI とゆっくり対局。" },
@@ -680,7 +685,7 @@ window.GAME_LIST = [
     compositeScore: 82.8,
     category: "休闲",
     color: "#e5e8d6",
-    cover: "./games/paper-stack/cover.svg",
+    cover: "./games/paper-stack/cover-boop.webp",
     locales: {
       en: { title: "Paper Stack", description: "Time each tap and stack little paper blocks up toward the clouds." },
       ja: { title: "つみつみタワー", description: "タイミングを合わせて紙のブロックを積み、雲に近づこう。" },
@@ -737,7 +742,7 @@ window.GAME_LIST = [
     compositeScore: 81.5,
     category: "益智",
     color: "#e6ebdb",
-    cover: "./games/one-road/cover.svg",
+    cover: "./games/one-road/cover-boop.webp",
     locales: {
       en: { title: "One Road", description: "Connect every home with one unbroken road. Wind around trees, rocks and ponds without crossing your path." },
       ja: { title: "ひと筆の道", description: "木、岩、池を避けながら、交差しない一本の道ですべての家をつなごう。" },
@@ -756,7 +761,7 @@ window.GAME_LIST = [
     compositeScore: 82,
     category: "策略",
     color: "#e7e9da",
-    cover: "./games/nine-grid/cover.svg",
+    cover: "./games/nine-grid/cover-boop.webp",
     locales: {
       en: { title: "Nine Little Steps", description: "Plan a path through nine woodland tiles, balancing battles, treasure and supplies." },
       ja: { title: "九マスの旅", description: "食料と勇気を持って、怪物・宝箱・補給の九マスを歩こう。" },
@@ -775,7 +780,7 @@ window.GAME_LIST = [
     compositeScore: 78.5,
     category: "休闲",
     color: "#e4e8d8",
-    cover: "./games/parcel-sorter/cover.svg",
+    cover: "./games/parcel-sorter/cover-boop.webp",
     locales: {
       en: { title: "Parcel Club", description: "Read the labels, sort parcels into matching stations and build a delivery streak." },
       ja: { title: "小包仕分け局", description: "ラベルを見て、小包を正しい届け先へ。連続お届けに挑戦しよう。" },
@@ -794,7 +799,7 @@ window.GAME_LIST = [
     compositeScore: 79.8,
     category: "益智",
     color: "#e6ebde",
-    cover: "./games/reverse-command/cover.svg",
+    cover: "./games/reverse-command/cover-boop.webp",
     locales: {
       en: { title: "Do the Opposite", description: "Your brain says left. You go right. Reverse directions and colors in a 60-second reflex challenge." },
       ja: { title: "あべこべ", description: "頭が左と言ったら右へ。方向と色を反対に選ぶ、60秒の反射神経チャレンジ。" },
@@ -813,7 +818,7 @@ window.GAME_LIST = [
     compositeScore: 92.0,
     category: "益智",
     color: "#e9ecdf",
-    cover: "./games/water-sort/cover.svg",
+    cover: "./games/water-sort/cover-boop.webp",
     locales: {
       en: { title: "Watercolor Sort", description: "Pour between little glass bottles and bring matching colors together through 24 gentle puzzles." },
       ja: { title: "水彩ソート", description: "小さな瓶の水を注いで、同じ色をひとつに。24ページの色のパズル。" },
@@ -832,7 +837,7 @@ window.GAME_LIST = [
     compositeScore: 88.3,
     category: "益智",
     color: "#e2e7d5",
-    cover: "./games/pencil-mines/cover.svg",
+    cover: "./games/pencil-mines/cover-boop.webp",
     locales: {
       en: { title: "Pencil Mines", description: "Follow the numbers, sketch little flags, and clear a minefield on squared paper." },
       ja: { title: "えんぴつマイン", description: "方眼紙の数字を読み、小さな旗を描いて地雷を探そう。" },
@@ -909,7 +914,7 @@ window.GAME_LIST = [
     compositeScore: 89.3,
     category: "休闲",
     color: "#e5ead9",
-    cover: "./games/paper-zuma/cover.svg",
+    cover: "./games/paper-zuma/cover-boop.webp",
     locales: {
       en: { title: "Paper Zuma", description: "Aim a little frog, match three colorful marbles and set off joyful chains across six paper gardens." },
       ja: { title: "紙のズーマ", description: "小さなカエルで同じ色を三つつなごう。六つの紙の庭で、連鎖の花を咲かせて。" },
@@ -928,7 +933,7 @@ window.GAME_LIST = [
     compositeScore: 88.5, // v1 基础分 90.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e4eadb",
-    cover: "./games/spider-solitaire/cover.svg",
+    cover: "./games/spider-solitaire/cover-boop.webp",
     locales: {
       en: { title: "Spider Solitaire", description: "Collect eight suited runs from King to Ace in a quiet, hand-drawn card game." },
       ja: { title: "スパイダー", description: "同じマークをKからAまで並べて8組を完成。紙の風合いで楽しむ定番カードゲーム。" },
@@ -978,7 +983,8 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "纸上迷你高尔夫",
+    title: "纸上高尔夫",
+    searchAliases: ["纸上迷你高尔夫"],
     description: "轻轻拖动，松手挥杆。越过斜坡、沙坑和纸上机关，用最少的杆数走完九洞小旅程。",
     path: "./games/paper-golf/index.html",
     order: 55,
@@ -1061,7 +1067,7 @@ window.GAME_LIST = [
     compositeScore: 84.5,
     category: "益智",
     color: "#e7eadc",
-    cover: "./games/pencil-nonogram/cover.svg",
+    cover: "./games/pencil-nonogram/cover-boop.webp",
     locales: {
       en: { title: "Pencil Nonogram", description: "Follow number clues to reveal cats, plants and coffee cups. Collect twelve little pictures in your album." },
       ja: { title: "えんぴつノノグラム", description: "行と列の数字を頼りに猫や鉢植え、コーヒーカップを描こう。12枚の絵を図鑑に集めよう。" },
@@ -1100,7 +1106,7 @@ window.GAME_LIST = [
     compositeScore: 85.5, // v1 基础分 87.5；传统牌棋偏好 -2。
     category: "棋牌",
     color: "#e6eadc",
-    cover: "./games/climb-up/cover.svg",
+    cover: "./games/climb-up/cover-boop.webp",
     locales: {
       en: { title: "Climb Up", description: "A friendly card game for three. Make combinations and empty your hand first." },
       ja: { title: "争上游", description: "紙の友だち2人とカード遊び。手札を組み合わせ、先に出し切ろう。" },
@@ -1119,7 +1125,7 @@ window.GAME_LIST = [
     compositeScore: 80.8,
     category: "休闲",
     color: "#e6eadc",
-    cover: "./games/paper-beat/cover.svg",
+    cover: "./games/paper-beat/cover-boop.webp",
     locales: {
       en: { title: "Paper Beat", description: "Tap, clap and catch the rhythm. Hold long notes and alternate hands through three little desk concerts." },
       ja: { title: "紙のビート", description: "左でトン、右でパン。長い音を伸ばし、左右交互にリズムを刻む、机の上の小さな音楽会。" },
@@ -1138,7 +1144,7 @@ window.GAME_LIST = [
     compositeScore: 84.5,
     category: "解谜",
     color: "#e8ebdd",
-    cover: "./games/yarn-untangle/cover.svg",
+    cover: "./games/yarn-untangle/cover-boop.webp",
     locales: {
       en: { title: "Yarn Untangle", description: "Gently move yarn ends and dots to untangle twelve little puzzles. Undo the last crossing and watch the threads unfold." },
       ja: { title: "毛糸ほどき", description: "糸の端や丸い点をそっと動かして、12玉の毛糸をほどこう。最後の交差が消えると、糸がのびのび広がります。" },
@@ -1176,7 +1182,7 @@ window.GAME_LIST = [
     compositeScore: 79,
     category: "解谜",
     color: "#e5e7d6",
-    cover: "./games/fold-cat/cover.svg",
+    cover: "./games/fold-cat/cover-boop.webp",
     locales: {
       en: { title: "Fold & Find the Cat", description: "Fold the page to join two broken paths. Let the cat cross, then unfold the next stretch of its way home." },
       ja: { title: "折り紙の猫さがし", description: "折り目に沿って紙を折り、途切れた道をつなごう。猫が渡ったら、紙を開いて帰り道の続きを探そう。" },
@@ -1195,7 +1201,7 @@ window.GAME_LIST = [
     compositeScore: 85.0,
     category: "休闲",
     color: "#e8dfce",
-    cover: "./games/desk-curling/cover.svg",
+    cover: "./games/desk-curling/cover-boop.webp",
     locales: {
       en: { title: "Desk Curling", description: "Take turns flicking three bottle caps each. Nudge your rival aside and leave your cap closest to the center." },
       ja: { title: "机の上のカーリング", description: "一人三つのボトルキャップを交互にはじこう。相手を押しのけ、最後に中心に一番近いキャップを残せるかな。" },
@@ -1214,7 +1220,7 @@ window.GAME_LIST = [
     compositeScore: 85.5,
     category: "动作",
     color: "#e4ddc5",
-    cover: "./games/paper-pinball/cover.svg",
+    cover: "./games/paper-pinball/cover-boop.webp",
     locales: {
       "zh-CN": { title: "纸上弹珠台", description: "拨动铅笔挡板，让弹珠敲响三枚星铃，点亮 LUNA，追逐十五秒双倍分。" },
       "en": { title: "Paper Pinball", description: "Flip a marble into three star bells and light up LUNA for fifteen seconds of double scoring." },
@@ -1234,7 +1240,7 @@ window.GAME_LIST = [
     compositeScore: 82.8,
     category: "策略",
     color: "#e8e3ca",
-    cover: "./games/one-more-card/cover.svg",
+    cover: "./games/one-more-card/cover-boop.webp",
     locales: {
       "zh-CN": { title: "再翻一张", description: "再翻一张，还是见好就收？五轮寻宝里，留意余牌，在同类陷阱再现前把宝物装进口袋。" },
       "en": { title: "One More Card", description: "Draw again or pocket your finds? Read the remaining deck and bank your treasure before a trap repeats across five rounds." },
@@ -1274,7 +1280,7 @@ window.GAME_LIST = [
     compositeScore: 79.3,
     category: "解谜",
     color: "#e8d7b7",
-    cover: "./games/shadow-theatre/cover.svg",
+    cover: "./games/shadow-theatre/cover-boop.webp",
     locales: {
       "zh-CN": { title: "皮影戏班", description: "拨动影偶、灯距与关节，在一方小戏台上拼出六幕皮影短戏。" },
       "en": { title: "Shadow Theatre", description: "Move, layer and light paper puppets to bring six shadow plays to life." },
@@ -1294,7 +1300,7 @@ window.GAME_LIST = [
     compositeScore: 83.8,
     category: "策略",
     color: "#dbe0cf",
-    cover: "./games/three-move-duel/cover.svg",
+    cover: "./games/three-move-duel/cover-boop.webp",
     locales: {
       "zh-CN": { title: "三招定胜负", description: "五格短桥上，看破对手起手，将进、退、刺、挡排成三招，逐拍过招。" },
       "en": { title: "Three-Move Duel", description: "On a five-space bridge, read your rival’s opening and line up three moves. Advance, retreat, thrust or guard as each beat unfolds." },
@@ -1701,7 +1707,7 @@ window.GAME_LIST = [
     "category": "益智",
     "path": "./games/woodblock-print/index.html",
     compositeScore: 76.5,
-    "cover": "./games/woodblock-print/cover.svg",
+    "cover": "./games/woodblock-print/cover-boop.webp",
     "color": "#d9e2d5",
     "locales": {
       "zh-CN": {
@@ -1765,7 +1771,7 @@ window.GAME_LIST = [
     "category": "棋牌",
     "path": "./games/paper-reversi/index.html",
     compositeScore: 86.3, // v1 基础分 88.3；传统牌棋偏好 -2。
-    "cover": "./games/paper-reversi/cover.svg",
+    "cover": "./games/paper-reversi/cover-boop.webp",
     "color": "#ced8bd",
     "locales": {
       "zh-CN": { "title": "纸间黑白棋", "description": "在铅笔点上落下黑子，翻转两枚黑子之间的白子。选好难度，和电脑争一争棋盘四角。" },
@@ -1805,7 +1811,7 @@ window.GAME_LIST = [
     category: "棋牌",
     path: "./games/dots-and-boxes/index.html",
     compositeScore: 84,
-    cover: "./games/dots-and-boxes/cover.svg",
+    cover: "./games/dots-and-boxes/cover-boop.webp",
     color: "#dce4d8",
     locales: {
       "zh-CN": { title: "点格成方", description: "和电脑轮流在点间画线。封上最后一条边，收下一格，再走一笔。" },
@@ -1825,7 +1831,7 @@ window.GAME_LIST = [
     "category": "益智",
     "path": "./games/peg-solitaire/index.html",
     compositeScore: 78.3, // v1 基础分 80.3；传统牌棋偏好 -2。
-    "cover": "./games/peg-solitaire/cover.svg",
+    "cover": "./games/peg-solitaire/cover-boop.webp",
     "color": "#dce4d0",
     "locales": {
       "zh-CN": { "title": "孤子跳棋", "description": "在铅笔画的棋盘上，让青豆一颗跳过一颗。从四道小残局到经典十字盘，试着留下最后一颗。" },
@@ -3943,7 +3949,8 @@ window.GAME_LIST = [
     "order": 149
   },
   {
-    "title": "纸上远征：浮岛商旅",
+    "title": "浮岛商旅",
+    "searchAliases": ["纸上远征：浮岛商旅"],
     "description": "在浮岛之间规划航线、交易货物、拼装货舱，用模块组成卡牌，挑战三幕天空与风暴舰队。",
     "path": "./games/skybound-caravan/index.html",
     "category": "策略",
@@ -3983,7 +3990,8 @@ window.GAME_LIST = [
     "compositeScore": 94.3
   },
   {
-    title: "我穿越到大乾当诗圣",
+    title: "大乾诗圣",
+    searchAliases: ["我穿越到大乾当诗圣"],
     description: "带着唐宋诗词闯入大乾，以一首名篇惊艳诗宴。结识两位知己，迎接女帝与帝师的微服考校。",
     path: "./games/daqian-poet/index.html",
     order: 153,
@@ -4001,7 +4009,8 @@ window.GAME_LIST = [
     }
   },
   {
-    title: "小美勇闯女巫宫",
+    title: "小美闯女巫宫",
+    searchAliases: ["小美勇闯女巫宫"],
     description: "戴上兔耳，走进月光宫殿。陪小美找回外婆与女巫的约定，解开24关故事与18个机关试炼。",
     path: "./games/xiaomei-witch-palace/index.html",
     order: 154,
@@ -4260,7 +4269,7 @@ window.GAME_LIST = [
     "path": "./games/deep-lamp-keeper/index.html",
     "category": "动作",
     "color": "#dce5d8",
-    "cover": "./games/deep-lamp-keeper/cover.svg",
+    "cover": "./games/deep-lamp-keeper/cover-boop.webp",
     "locales": {
       "en": {
         "title": "Deep Lamp Keeper",
@@ -4416,7 +4425,7 @@ window.GAME_LIST = [
     "path": "./games/paper-diorama/index.html",
     "category": "休闲",
     "color": "#dce5d8",
-    "cover": "./games/paper-diorama/cover.svg",
+    "cover": "./games/paper-diorama/cover-boop.webp",
     "locales": {
       "en": {
         "title": "Paper Diorama",
@@ -4689,7 +4698,7 @@ window.GAME_LIST = [
     path: "./games/tidal-table/index.html",
     category: "策略",
     color: "#dce8de",
-    cover: "./games/tidal-table/cover.svg",
+    cover: "./games/tidal-table/cover-boop.webp",
     order: 172,
     locales: {
       en: { title: "Tide & Table", description: "Turn an old pier into a seaside café. Arrange your kitchen, plan seasonal menus and welcome guests through fourteen summer days." },

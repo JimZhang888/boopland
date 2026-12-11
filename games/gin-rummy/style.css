@@ -14,3 +14,19 @@
 .card:not(.selected), .discard-pile { background-image: url('./paper.svg'), linear-gradient(148deg,#fffef8 48%,#f4ead5); }
 .card .center-suit, .pile .center-suit { text-shadow: 1px .6px #ab9b7a45; }
 .card::after { border-color:#b4a48260; border-bottom-style:dashed; }
+
+.ink-pip {
+  display: block;
+  width: .97em;
+  height: 1em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.table-ring {
+  background: url('./card-table.svg') center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+}
+.table-ring::after { display: none; }
+.card-face .ink-pip { transform: rotate(-3deg); }

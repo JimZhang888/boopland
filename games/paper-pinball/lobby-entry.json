@@ -4,7 +4,7 @@
   "description": "拨动铅笔挡板，让弹珠敲响三枚星铃，点亮 LUNA，追逐十五秒双倍分。",
   "category": "动作",
   "path": "./games/paper-pinball/index.html",
-  "cover": "./games/paper-pinball/cover.svg",
+  "cover": "./games/paper-pinball/cover-boop.webp",
   "color": "#e4ddc5",
   "locales": {
     "zh-CN": {

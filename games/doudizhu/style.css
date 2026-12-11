@@ -14,3 +14,16 @@ dialog{overflow:hidden}.dialog-sheet{max-height:calc(100dvh - 28px)}
 .card:not(.back-card) { background-image: url('./paper.svg'), linear-gradient(147deg,#fffef8 45%,#f3ead7); }
 .card .card-center { text-shadow:.9px .6px #99855e4a; }
 .card.back-card { background-image:repeating-linear-gradient(55deg,transparent 0 4px,#6c805745 4px 4.8px),repeating-linear-gradient(125deg,#e9e7cf 0 5px,#d3dfc5 5px 6px); }
+
+.ink-pip {
+  display: block;
+  width: .97em;
+  height: 1em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.arena {
+  background: url('./card-table.svg') center 67% / 91% 82% no-repeat;
+}
+.card-center .ink-pip { transform: rotate(-3deg); }

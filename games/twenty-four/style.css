@@ -193,3 +193,28 @@ dialog::backdrop { background: #303e315c; }
 .number-card::after { border-color:#aaa07a52; border-bottom-style:dashed; }
 .number-card[aria-pressed='true'] { background-image: repeating-linear-gradient(125deg,#82947124 0 1px,transparent 1px 7px); }
 .card-value { text-shadow:1px 1px #a5916650; }
+
+.cards {
+  background: radial-gradient(ellipse at 50% 50%, #c7ceab69 30%, #dce2bd5c 53%, transparent 74%);
+}
+.number-card {
+  --card-tint: #f0e2c8;
+  background: url('./card-print.svg') center / 100% 100% no-repeat,
+    repeating-linear-gradient(117deg, #8d825415 0 1px, transparent 1px 5px),
+    linear-gradient(134deg, #fff9eb 39%, var(--card-tint));
+  border-color: #b9ad8d;
+  box-shadow: 1px 2px 0 #faf5e6, 3px 5px 0 #bead873d;
+}
+.number-card:nth-child(4n + 2) { --card-tint: #e0e6cd; }
+.number-card:nth-child(4n + 3) { --card-tint: #e6e5d0; }
+.number-card:nth-child(4n + 4) { --card-tint: #efdfd1; }
+.number-card::after { border-color: #a99b704a; border-bottom-style: solid; }
+.number-card[aria-pressed='true'] {
+  background: url('./card-print.svg') center / 100% 100% no-repeat,
+    repeating-linear-gradient(117deg, #7b905b25 0 1px, transparent 1px 5px),
+    linear-gradient(137deg, #f2f3e3, #d8e1c8);
+}
+.notebook {
+  background-image: repeating-linear-gradient(0deg, #8e967223 0 1px, transparent 1px 22px),
+    linear-gradient(127deg, #faf7e8, #eeebdb);
+}

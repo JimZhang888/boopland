@@ -3,7 +3,7 @@
   "description": "五格短桥上，看破对手起手，将进、退、刺、挡排成三招，逐拍过招。",
   "category": "策略",
   "path": "./games/three-move-duel/index.html",
-  "cover": "./games/three-move-duel/cover.svg",
+  "cover": "./games/three-move-duel/cover-boop.webp",
   "color": "#dbe0cf",
   "order": 69,
   "locales": {

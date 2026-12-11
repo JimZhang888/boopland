@@ -35,6 +35,17 @@
     const span = board.size * 100 + 36;
     svg.setAttribute('viewBox', `-18 -18 ${span} ${span}`);
     const defs = make(svg, 'defs', {});
+    const grid = make(defs, 'pattern', {
+      id: 'notebook-rule', width: 20, height: 20, patternUnits: 'userSpaceOnUse',
+      patternTransform: 'translate(-.5 .5)'
+    });
+    make(grid, 'path', {
+      d: 'M20 0H0V20', fill: 'none', stroke: '#a5b0a4', 'stroke-width': .62, opacity: .48
+    });
+    make(svg, 'rect', {
+      x: -18, y: -18, width: span, height: span, fill: 'url(#notebook-rule)',
+      'pointer-events': 'none', 'aria-hidden': 'true'
+    });
     for (let side = 0; side < 2; side++) {
       const pattern = make(defs, 'pattern', { id: `grain-${side}`, width: 9, height: 9, patternUnits: 'userSpaceOnUse' });
       make(pattern, 'path', { d: side ? 'M-2 2 7 11 M7 2l4 4' : 'M-2 7 7-2 M6 9l4-4', fill: 'none', stroke: ink[side], 'stroke-width': .8, opacity: .34 });
@@ -59,13 +70,18 @@
       const line = `M0 0 Q24 ${offset} 50 ${-offset} T${length} 0`;
       const drawn = make(group, 'path', { class: 'drawn', d: line, visibility: 'hidden' });
       const echo = make(group, 'path', { class: 'echo', d: `M2 2.7 Q35 ${offset + 3.4} 66 2.6 T98 2.1`, visibility: 'hidden' });
+      const flecks = make(group, 'path', {
+        class: 'pencil-flecks',
+        d: `M7 -2.6l9 -.5 M23 ${offset - 2.1}l7 .3 M47 -2.2l18 -.2 M77 -2.65l6 .5 M91 -.62l5 .52`,
+        visibility: 'hidden'
+      });
       const hitGroup = make(inputs, 'g', { transform: edgeTransform(edge) });
       const hit = make(hitGroup, 'path', {
         class: 'edge-hit', d: 'M0 0 48-40 52-40 100 0 52 40 48 40Z',
         role: 'button', tabindex: -1, 'data-edge': edge.id
       });
       make(hitGroup, 'path', { class: 'ghost', d: 'M7 0Q52-.8 93 0' });
-      return { guide, drawn, echo, hit };
+      return { guide, drawn, echo, flecks, hit };
     });
     const dots = make(svg, 'g', { 'aria-hidden': 'true' });
     dotViews = [];
@@ -114,11 +130,11 @@
     const hint = human && board.size === 3 ? board.edges.find(e => legal(board, e.id) && e.cells.some(i => board.boxes[i].sides === 3)) : null;
     if (!legal(board, focusedEdge)) focusedEdge = board.edges.find(e => legal(board, e.id))?.id ?? -1;
     for (const edge of board.edges) {
-      const { guide, drawn, echo, hit } = edgeViews[edge.id];
+      const { guide, drawn, echo, flecks, hit } = edgeViews[edge.id];
       const taken = edge.owner !== null;
       guide.style.visibility = taken ? 'hidden' : 'visible';
       guide.classList.toggle('hint', edge === hint);
-      for (const path of [drawn, echo]) {
+      for (const path of [drawn, echo, flecks]) {
         path.style.visibility = taken ? 'visible' : 'hidden';
         if (taken) path.setAttribute('stroke', ink[edge.owner]);
       }

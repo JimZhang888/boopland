@@ -37,12 +37,28 @@ function compareShadowMasks(target, targetArea, actual) {
     ctx.translate(joint[0],joint[1]);
     ctx.rotate(rad(actor.angle));
   }
+  const cutHatch = new Path2D();
+  for (let row = -88; row <= 88; row += 5) {
+    for (let col = -85; col <= 85; col += 9) {
+      const offset = Math.sin(row * 2.1 + col * .7) * 2;
+      cutHatch.moveTo(col + offset, row);
+      cutHatch.quadraticCurveTo(col + 3, row - 2, col + 6 + offset, row - 3);
+    }
+  }
   function drawCut(ctx, cut, painted) {
     ctx.fillStyle = painted ? cut.color : '#333c32';
     ctx.fill(cut.shape, 'evenodd');
     if (!painted) return;
     ctx.save();
     ctx.clip(cut.shape,'evenodd');
+    const wash = ctx.createLinearGradient(-70, -55, 61, 67);
+    wash.addColorStop(0, '#fae2ae54');
+    wash.addColorStop(.42, '#e6c69b10');
+    wash.addColorStop(.75, '#794b2b19');
+    wash.addColorStop(1, '#482e2945');
+    ctx.fillStyle = wash;
+    ctx.fill(cut.shape, 'evenodd');
+    ctx.strokeStyle = '#52393236'; ctx.lineWidth = .48; ctx.stroke(cutHatch);
     ctx.lineCap='round'; ctx.lineJoin='round';
     ctx.lineWidth=1.5; ctx.strokeStyle='#433d35'; ctx.stroke(cut.shape);
     ctx.strokeStyle='#e2c89a'; ctx.lineWidth=1.05; ctx.stroke(cut.etch);

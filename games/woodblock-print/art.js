@@ -59,7 +59,7 @@ const WoodArt = (() => {
     {name:'window', blocks:windowScene, ink:['jade','clay','soot','ochre'], rack:[2,0,3,1], start:[[-12,10,-6],[9,-9,4],[11,7,5],[-8,-7,-4]]}
   ];
   function layer(work, id, ink, x=0, y=0, angle=0) {
-    return '<g color="'+inks[ink]+'" fill="'+inks[ink]+'" transform="translate('+x+' '+y+') rotate('+angle+' 120 140)">'+work.blocks[id]+'</g>';
+    return '<g class="printed-ink" color="'+inks[ink]+'" fill="'+inks[ink]+'" transform="translate('+x+' '+y+') rotate('+angle+' 120 140)">'+work.blocks[id]+'</g>';
   }
   const proof = work => work.blocks.map((_, i)=>layer(work,i,work.ink[i])).join('');
   return {inks, works, layer, proof};

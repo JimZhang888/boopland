@@ -18,5 +18,6 @@
     leaf: `<path d="M24 77Q9 28 77 19q6 55-47 57m-9 10 44-53M37 65l-6-21m19 9 18-2" fill="#ccd5ba" stroke-width="2.5"/>`,
     rune: `<path d="m50 12 27 39-26 38-28-39Z" fill="#d9cea5" stroke-width="2.5"/><path d="m50 29-14 22 15 22 13-22Zm0 0 1 44m-15-22h28" fill="none" stroke="#a59b72"/>`
   };
-  window.NineGridArt = (name, className = '') => `<svg class="${className}" viewBox="0 0 100 100" fill="none" stroke="#65715a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes[name] || shapes.leaf}</svg>`;
+  const sprites = new Set(['hero', 'slime', 'chest']);
+  window.NineGridArt = (name, className = '') => `<svg class="${className}" viewBox="0 0 100 100" fill="none" stroke="#65715a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sprites.has(name) ? `<image href="./assets/boop-${name}.webp" x="4" y="3" width="92" height="94"/>` : shapes[name] || shapes.leaf}</svg>`;
 })();

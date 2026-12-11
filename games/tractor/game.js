@@ -44,12 +44,26 @@
     if (c.s === 'j') return t(c.r === 15 ? 'smallJoker' : 'bigJoker');
     return t('cardLabel', { suit: t(suitNames[c.s]), rank: rankName(c.r), trump: E.suit(c, ctx()) === 't' && state?.phase !== 'bid' ? ' · ' + t('trump') : '' });
   }
+
+  const pipContours = {
+    '✦': ['M24 5c2 12 6 17 18 20-12 2-16 8-18 19-2-11-7-17-19-19 12-3 17-8 19-20Z','M24 13v16m-7-4h9m2 10 5-7'],
+    '♣': ['M24 9c-6 0-10 6-7 11-5-3-11 0-12 6-1 7 5 11 11 10 3 0 5-2 7-4-1 5-3 8-7 10h16c-4-2-6-6-7-10 2 2 5 4 8 4 7 1 12-4 10-10-1-6-7-9-12-6 3-5-1-11-7-11Z','M19 18q-1-5 4-6m-13 15q3-4 7-3m12 7 6-5m-4 8 6-5'],
+    '♦': ['M23 5c7 9 13 15 20 20-7 5-14 12-19 20-5-8-13-15-19-20 7-6 13-13 18-20Z','m12 25 11-13m3 28 11-13m-13 9 11-12m-13 10 7-8'],
+    '♥': ['M24 43C20 37 4 27 5 17 6 7 16 6 23 14c6-9 18-9 20 1 3 11-12 22-19 28Z','M9 18q0-6 6-7m16 22 7-8m-10 6 8-9m-12 10 8-9'],
+    '♠': ['M24 6c5 8 19 17 19 26-1 8-12 10-17 3 0 5 2 8 6 10H16c4-2 6-6 6-10-5 7-16 4-17-3C4 23 18 15 24 6Z','M9 30q2-5 9-10m12 12 7-7m-4 11 6-6m-19-3 4-5']
+  };
+
+  function pipDrawing(symbol) {
+    const [shape, marks] = pipContours[symbol];
+    return `<svg class="ink-pip" viewBox="0 0 48 48" aria-hidden="true"><path d="${shape}" fill="currentColor" fill-opacity=".81" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="${marks}" fill="none" stroke="#fffbef" stroke-opacity=".70" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+  }
+
   function card(c, interactive = false) {
     const el = document.createElement(interactive ? 'button' : 'span');
     const isTrump = state?.phase !== 'bid' && E.suit(c, ctx()) === 't';
     el.className = 'card' + (c.s === 'h' || c.s === 'd' || c.r === 16 ? ' red' : '') + (isTrump ? ' trump' : '') + (c.s === 'j' ? ' joker' : '');
     el.setAttribute('aria-label', cardLabel(c));
-    el.innerHTML = `<span class="corner" aria-hidden="true"><span>${c.s === 'j' ? (c.r === 16 ? '★' : '☆') : rankName(c.r)}</span><span>${symbols[c.s]}</span></span><span class="pip" aria-hidden="true">${symbols[c.s]}</span>${isTrump ? '<span class="trump-mark" aria-hidden="true">◆</span>' : ''}${E.points([c]) ? '<i class="point-dot" aria-hidden="true"></i>' : ''}`;
+    el.innerHTML = `<span class="corner" aria-hidden="true"><span>${c.s === 'j' ? (c.r === 16 ? '★' : '☆') : rankName(c.r)}</span><span>${symbols[c.s]}</span></span><span class="pip" aria-hidden="true">${pipDrawing(symbols[c.s])}</span>${isTrump ? '<span class="trump-mark" aria-hidden="true">◆</span>' : ''}${E.points([c]) ? '<i class="point-dot" aria-hidden="true"></i>' : ''}`;
     if (interactive) {
       el.dataset.card = c.id;
       el.setAttribute('aria-pressed', String(selected.has(c.id)));

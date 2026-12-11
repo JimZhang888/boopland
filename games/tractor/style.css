@@ -19,3 +19,18 @@
 .card { background-image: repeating-linear-gradient(108deg, #a5916c12 0 .65px, transparent .65px 5px), linear-gradient(150deg, #fffef8 42%, #f1e9d4); }
 .card .pip { text-shadow:.7px .85px #9f8c6655; }
 .card.trump { box-shadow:inset 0 1px #e3cf994d, 1px 2px 2px #45513b19; }
+
+.ink-pip {
+  display: block;
+  width: .97em;
+  height: 1em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.table-art { opacity: .82; }
+.table-art > path:first-child { fill: transparent; stroke-opacity: .25; }
+.table {
+  background: url('./card-table.svg') center / 88% 76% no-repeat;
+}
+.card .ink-pip { transform: rotate(2deg); }

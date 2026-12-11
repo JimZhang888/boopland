@@ -4,7 +4,7 @@
   "description": "再翻一张，还是见好就收？五轮寻宝里，留意余牌，在同类陷阱再现前把宝物装进口袋。",
   "category": "策略",
   "path": "./games/one-more-card/index.html",
-  "cover": "./games/one-more-card/cover.svg",
+  "cover": "./games/one-more-card/cover-boop.webp",
   "color": "#e8e3ca",
   "locales": {
     "zh-CN": {

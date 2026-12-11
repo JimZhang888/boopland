@@ -4,6 +4,9 @@
   const t = (key, values) => BooplandI18n.t('beat.' + key, values);
   const { TRACKS, Round } = PaperBeat;
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const rhythmArt = new Image();
+  rhythmArt.addEventListener('load', draw, { once: true });
+  rhythmArt.src = './rhythm-boop.webp';
   const pads = [$('pad-left'), $('pad-right')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey = 'boopland-paper-beat-v1';
@@ -258,7 +261,9 @@
     ctx.strokeStyle = color; ctx.lineWidth = lineWidth; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
   }
   function ellipse(x, y, rx, ry, fill, stroke) {
-    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, -0.14, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, -0.14, 0, Math.PI * 2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(x + 1, y - 0.5, rx + 1.4, ry + 0.4, -0.1, 0, Math.PI * 2); ctx.strokeStyle = stroke + '55'; ctx.lineWidth = 0.6; ctx.stroke();
   }
   function draw() {
@@ -266,6 +271,13 @@
     const time = now(), hitY = height * 0.78, xs = [width * 0.29, width * 0.71], radius = Math.max(10, Math.min(18, width * 0.037, height * 0.09));
     const lookahead = 2.3, speed = Math.max(35, (hitY - 25) / lookahead);
     ctx.clearRect(0, 0, width, height); ctx.lineCap = 'round';
+    if (rhythmArt.complete && rhythmArt.naturalWidth) {
+      const artWidth = Math.min(width * .74, height * 1.04, 440);
+      const artHeight = artWidth * rhythmArt.naturalHeight / rhythmArt.naturalWidth;
+      ctx.globalAlpha = .32;
+      ctx.drawImage(rhythmArt, (width - artWidth) / 2, height * .12, artWidth, artHeight);
+      ctx.globalAlpha = 1;
+    }
     ctx.fillStyle = '#dce5d81a'; ctx.fillRect(width * 0.1, 0, width * 0.38, height);
     ctx.fillStyle = '#dde7e922'; ctx.fillRect(width * 0.52, 0, width * 0.38, height);
     // Light, offset pencil strokes bind the margins like a music notebook.
@@ -280,7 +292,15 @@
     line(width * 0.1 + 3, hitY + 4, width * 0.9 - 2, hitY + 2, '#a0ab9255');
     for (let lane = 0; lane < 2; lane++) {
       const flash = Math.max(0, 1 - (time - flashes[lane]) / 0.18);
-      ellipse(xs[lane], hitY, radius + 6, radius + 5, activeInputs[lane].size ? (lane ? '#bfd4d9' : '#c5d8b9') : '#fffef7', lane ? '#8aa1a8' : '#92a180');
+      const padColor = lane ? '#8aa1a8' : '#92a180';
+      ellipse(xs[lane] + .8, hitY + 3.3, radius + 8, radius + 6, '#d6c29c', '#9a896c');
+      ellipse(xs[lane], hitY, radius + 7, radius + 6, activeInputs[lane].size ? (lane ? '#bfd4d9' : '#c5d8b9') : '#fffaf0', padColor);
+      ellipse(xs[lane], hitY, radius + 2, radius + 1, null, padColor);
+      for (let i = -2; i <= 2; i++) {
+        const x = xs[lane] + i * (radius + 4) * .38;
+        const y = hitY + (radius + 5) * (1 - Math.abs(i) * .10);
+        line(x, y, x + .2, y + 2.8, '#9a896c', .65);
+      }
       if (flash > 0) { ctx.globalAlpha = flash * 0.3; ellipse(xs[lane], hitY, radius + 12, radius + 11, lane ? '#8aa1a8' : '#92a180', lane ? '#8aa1a8' : '#92a180'); ctx.globalAlpha = 1; }
       ctx.fillStyle = '#79846e'; ctx.font = `11px ${getComputedStyle(document.body).fontFamily}`; ctx.textAlign = 'center'; ctx.fillText(lane ? 'J / →' : 'F / ←', xs[lane], Math.min(height - 8, hitY + radius + 25));
     }
@@ -303,7 +323,11 @@
         for (let yy = Math.max(-10, tailY + 7); yy < y - 5; yy += 9) line(x - radius * 0.4, yy, x + radius * 0.4, yy - 5, stroke);
         ctx.globalAlpha = 1;
       }
-      ellipse(x, y, radius, radius * 0.8, fill, stroke);
+      ellipse(x + 1.1, y + 1.9, radius, radius * .8, '#baa780', stroke);
+      ellipse(x, y, radius, radius * .8, fill, stroke);
+      for (let i = -2; i <= 2; i++) {
+        line(x + radius * i * .24 - 2, y + radius * .40, x + radius * i * .24 + 2, y + radius * .19, stroke, .55);
+      }
       ctx.beginPath(); ctx.moveTo(x - radius * .62, y - radius * .18);
       ctx.quadraticCurveTo(x - radius * .33, y - radius * .63, x + radius * .16, y - radius * .5);
       ctx.strokeStyle = '#fff9e8'; ctx.lineWidth = 1.25; ctx.stroke();

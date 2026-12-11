@@ -44,8 +44,17 @@
   function art(p, mystery = false) {
     if (mystery) return '<svg class="mystery-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M23 19 79 20 77 82 21 80Zm6 13h12m-12 7h8m29 29h8M29 62v9h10"/><path d="M41 41c0-14 24-12 21 1-1 5-12 5-11 14m0 8v1"/><path d="m34 15 35 1-1 10-35-1Z" fill="#dbddc9" stroke="none"/></svg>';
     const n = p.size;
-    const shapes = p.solution.flatMap((v, i) => v ? [`<rect x="${i % n * 10 + .6}" y="${Math.floor(i / n) * 10 + .6}" width="8.8" height="8.8" rx=".7"/>`] : []).join('');
-    return `<svg class="pixel-art" viewBox="0 0 ${n * 10} ${n * 10}" aria-hidden="true"><g fill="${p.color}">${shapes}</g><g stroke="#fffef7" stroke-width=".35" opacity=".35">${p.solution.flatMap((v, i) => v ? [`<path d="m${i % n * 10 + 2} ${Math.floor(i / n) * 10 + 7} 5-5m-4 6 5-5"/>`] : []).join('')}</g></svg>`;
+    const strokes = p.solution.flatMap((filled, i) => {
+      if (!filled) return [];
+      const x = i % n * 10, y = Math.floor(i / n) * 10;
+      const tilt = (i * 17 % 5 - 2) * 1.35;
+      return [`<g transform="translate(${x} ${y}) rotate(${tilt} 5 5)">
+        <path d="M1.1 1.2Q4.6.5 9.3 1L9.1 8.7Q5.9 9.5.9 8.8Z" fill="${p.color}" stroke="currentColor" stroke-width=".34"/>
+        <path d="M1.8 6.6q2-2.9 4.8-4.8M2 8l5.6-5.4M4.6 8.4 8.5 5" fill="none" stroke="#fff8da" stroke-width=".42" opacity=".63"/>
+        <path d="M2.1 8.8q3.9.5 6.5-.4M8.7 2l.1 4.6" fill="none" stroke="#4d473a" stroke-width=".35" opacity=".5"/>
+      </g>`];
+    }).join('');
+    return `<svg class="pixel-art" viewBox="0 0 ${n * 10} ${n * 10}" aria-hidden="true">${strokes}</svg>`;
   }
   function renderCollection() {
     const count = countCollected();

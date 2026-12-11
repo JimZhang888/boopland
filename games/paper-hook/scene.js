@@ -7,6 +7,8 @@
       this.canvas = canvas; this.stage = stage; this.ctx = canvas.getContext('2d');
       this.camera = 0; this.particles = []; this.trail = [];
       this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.landscape = new Image();
+      this.landscape.src = './landscape-boop.webp';
       this.resize();
     }
     resize() {
@@ -46,18 +48,25 @@
     background(time, level) {
       const c = this.ctx, camera = this.camera;
       c.fillStyle = '#faf7eb'; c.fillRect(0, 0, this.view, E.HEIGHT);
-      for (let y = 45; y < E.HEIGHT; y += 42) this.line([[0, y], [this.view, y + .5]], '#e8ecdf', .6);
-      for (let i = -1; i < this.view / 350 + 2; i++) {
-        const x = i * 350 - (camera * .16 % 350);
-        this.cloud(x + 170, 100 + Math.sin(i * 4) * 45, .65 + (i % 2) * .14);
-      }
-      const base = Math.floor(camera * .25 / 420);
-      for (let i = base - 1; i < base + this.view / 420 + 2; i++) {
-        const x = i * 420 - camera * .25, top = 430 - Math.sin(i * 8) * 52;
-        c.beginPath(); c.moveTo(x - 130, 620); c.lineTo(x + 105, top); c.lineTo(x + 190, top + 30); c.lineTo(x + 370, 620); c.closePath(); c.fillStyle = level.chapter === 2 ? '#e7ece5' : '#e9eddf'; c.fill();
-        this.line([[x - 130, 620], [x + 105, top], [x + 190, top + 30], [x + 370, 620]], '#d6decc', 1.2);
-        this.line([[x + 105, top], [x + 128, top + 85], [x + 160, 610]], '#d9e0d1', 1);
-        for (let n = 0; n < 8; n++) this.line([[x + 170 + n * 10, top + 100 + n * 10], [x + 185 + n * 10, top + 112 + n * 10]], '#d4ddc9', .7);
+      if (this.landscape.complete && this.landscape.naturalWidth) {
+        const w = Math.max(this.view * 1.12, E.HEIGHT * this.landscape.naturalWidth / this.landscape.naturalHeight);
+        const h = w * this.landscape.naturalHeight / this.landscape.naturalWidth;
+        const drift = .54 + Math.sin(camera * .00055) * .32;
+        c.drawImage(this.landscape, (this.view - w) * drift, E.HEIGHT - h, w, h);
+      } else {
+        for (let y = 45; y < E.HEIGHT; y += 42) this.line([[0, y], [this.view, y + .5]], '#e8ecdf', .6);
+        for (let i = -1; i < this.view / 350 + 2; i++) {
+          const x = i * 350 - (camera * .16 % 350);
+          this.cloud(x + 170, 100 + Math.sin(i * 4) * 45, .65 + (i % 2) * .14);
+        }
+        const base = Math.floor(camera * .25 / 420);
+        for (let i = base - 1; i < base + this.view / 420 + 2; i++) {
+          const x = i * 420 - camera * .25, top = 430 - Math.sin(i * 8) * 52;
+          c.beginPath(); c.moveTo(x - 130, 620); c.lineTo(x + 105, top); c.lineTo(x + 190, top + 30); c.lineTo(x + 370, 620); c.closePath(); c.fillStyle = level.chapter === 2 ? '#e7ece5' : '#e9eddf'; c.fill();
+          this.line([[x - 130, 620], [x + 105, top], [x + 190, top + 30], [x + 370, 620]], '#d6decc', 1.2);
+          this.line([[x + 105, top], [x + 128, top + 85], [x + 160, 610]], '#d9e0d1', 1);
+          for (let n = 0; n < 8; n++) this.line([[x + 170 + n * 10, top + 100 + n * 10], [x + 185 + n * 10, top + 112 + n * 10]], '#d4ddc9', .7);
+        }
       }
       // Two little paper birds follow the distant breeze.
       const bx = this.view - 150 - camera * .04 % 100, by = 155 + (this.reduced ? 0 : Math.sin(time * .7) * 6);
@@ -151,15 +160,15 @@
         if (a.x < this.camera - 40 || a.x > this.camera + this.view + 40) continue;
         const active = s.rope?.id === a.id, targetRing = selected?.id === a.id;
         this.line([[a.x - 2, 12], [a.x, a.y - 18]], '#dddccd', .9, [2, 5]);
-        if (targetRing || active) this.circle(a.x, a.y, 29 + (this.reduced ? 0 : Math.sin(time * 3) * 2), '#e7eedc', '#c2d0b4', 1);
-        this.circle(a.x, a.y, 17, active ? '#bfceab' : '#e7ebd9', targetRing || active ? '#688158' : '#9faa8d', 2);
+        if (targetRing || active) this.circle(a.x, a.y, 29 + (this.reduced ? 0 : Math.sin(time * 3) * 2), '#eff2dd', '#819574', 1.25);
+        this.circle(a.x, a.y, 17, active ? '#bfceab' : '#e7ebd9', targetRing || active ? '#57744d' : '#75876c', 2);
         this.circle(a.x, a.y, 9, '#fffef7', '#adb99c', 1.1);
         c.beginPath(); c.ellipse(a.x - .8, a.y + 1.5, 19, 17, -.2, .3, Math.PI * 1.4); c.strokeStyle = '#b8c2a3'; c.lineWidth = .6; c.stroke();
         if (targetRing) this.line([[a.x - 5, a.y - 42], [a.x, a.y - 36], [a.x + 5, a.y - 42]], '#8da276', 1.5);
       }
       for (const star of level.stars) if (!s.collected.includes(star.id)) {
         const yy = star.y + (this.reduced ? 0 : Math.sin(time * 2 + star.id) * 3);
-        this.circle(star.x, yy, 23, '#f4edcf55', null); this.star(star.x, yy, 14, '#ebd59a');
+        this.circle(star.x, yy, 22, '#fff4d1ae', null); this.star(star.x, yy, 14, '#ebd59a', '#9b773d');
       }
       for (const h of level.hazards) this.wheel(h, s.time);
       if (s.status === 'playing' && !this.reduced && dt > 0) { this.trail.push({ x: s.x, y: s.y }); if (this.trail.length > 23) this.trail.shift(); }

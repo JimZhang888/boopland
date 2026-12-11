@@ -48,11 +48,23 @@ class Renderer{
  else if(o.type==='lamp'){this.wl([[x,y,0],[x,y,o.h]],'#7e7865',2.5);const p=this.project(x,y,o.h);this.poly([[p[0]-5*this.scale,p[1]],[p[0]+5*this.scale,p[1]],[p[0]+4*this.scale,p[1]+10*this.scale],[p[0]-4*this.scale,p[1]+10*this.scale]],'#ecd7a1');this.poly([[p[0]-7*this.scale,p[1]],[p[0]+7*this.scale,p[1]],[p[0],p[1]-6*this.scale]],'#a6a18a');}
  else if(o.type==='rock')this.worldPoly([[x-.5*o.w,y,0],[x,y-.4*o.d,.3],[x+.4*o.w,y,.45],[x+.5*o.w,y+.25*o.d,0],[x,y+.4*o.d,0]],['#c5c6b7','#c9bbaa','#b4c1b6'][o.variant]);
  }
- render(scene,selected=null,postcard=false){const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.w,this.h);c.fillStyle='#faf9f1';c.fillRect(0,0,this.w,this.h);this.scale=Math.min(this.w/1030,this.h/680)*this.zoom;this.hits=[];
+ render(scene,selected=null,postcard=false){const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,this.w,this.h);this.scale=Math.min(this.w/1030,this.h/680)*this.zoom;this.hits=[];
+ if(postcard){c.fillStyle='#f8f1df';c.fillRect(0,0,this.w,this.h);}
  if(postcard){let minY=0,maxY=480,minX=-480,maxX=480;for(const o of scene.objects){const top=o.type==='tree'?o.h*o.w*1.3+o.w:o.type==='house'?o.h+o.pitch*1.5:o.type==='lamp'?o.h+.5:o.h;for(const p of this.footprint(o)){minY=Math.min(minY,(p[0]+p[1])*13-top*25);maxY=Math.max(maxY,(p[0]+p[1])*13);minX=Math.min(minX,(p[0]-p[1])*26-25);maxX=Math.max(maxX,(p[0]-p[1])*26+25);}}this.scale=Math.min((this.w-110)/(maxX-minX),(this.h-145)/(maxY-minY));this.pan.x=-(minX+maxX)/2*this.scale;this.pan.y=190*this.scale-(minY+maxY)/2*this.scale-20;}
- // Layered paper meadow and deterministic graphite grass strokes.
- this.worldPoly([[0,18,0],[18,18,0],[18,0,0],[18,0,-.35],[18,18,-.35],[0,18,-.35]],'#d0cdb9','#b9bbaa');this.worldPoly([[0,0,0],[18,0,0],[18,18,0],[0,18,0]],'#e3e8ce','#afb997');
- for(let i=0;i<170;i++){const x=(i*7.19)%17.7+.15,y=(i*3.71)%17.7+.15;this.wl([[x-.04,y,.01],[x,y,.11],[x+.05,y,.01]],i%3===0?'#9fae8055':'#acb88a55',.8);}
+ // Project the sheet edges, pigment and drawn marks together, including in exported postcards.
+ const meadow=[[0,0,0],[18,0,0],[18,18,0],[0,18,0]];
+ this.worldPoly(meadow.map(([x,y])=>[x+.22,y+.28,-.6]),'#74695332',null);
+ this.worldPoly([[0,18,0],[18,18,0],[18,0,0],[18,0,-.38],[18,18,-.38],[0,18,-.38]],'#c9c09c','#8e9478');
+ this.wl([[0,18,-.17],[18,18,-.18],[18,0,-.17]],'#faf0d3',1.5);
+ const [topX,topY]=this.project(0,0),[,bottomY]=this.project(18,18);
+ const pigment=c.createLinearGradient(topX,topY,topX,bottomY);
+ pigment.addColorStop(0,'#e9e7cc');pigment.addColorStop(.55,'#dbe0bb');pigment.addColorStop(1,'#c8d5aa');
+ this.worldPoly(meadow,pigment,'#959d7a');
+ for(let i=0;i<210;i++){
+  const x=(i*7.19)%17.6+.2,y=(i*3.71)%17.6+.2,lean=Math.sin(i*3.1)*.09;
+  this.wl([[x-.04,y,.01],[x+lean,y,.12],[x+lean+.09,y+.04,.02]],i%3===0?'#74885b78':'#8b986858',.86);
+  if(i%6===0)this.ellipse(x+.15,y+.1,.015,1.8,1.1,'#f6e3a9',null);
+ }
  for(const o of scene.objects.filter(o=>o.type==='path')){this.wl(o.points.map(p=>[...p,.03]),'#b9b6a1',16);this.wl(o.points.map(p=>[...p,.04]),'#e7d9b9',13);for(let i=1;i<o.points.length;i++){const a=o.points[i-1],b=o.points[i],n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*2);for(let j=0;j<n;j++){const t=j/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;this.wl([[x-.1,y,.05],[x+.1,y,.05]],'#b6ab8d88',.8);}}}
  for(const [a,b]of E.connections(scene)){this.wl([[a.x,a.y,.05],[b.x,b.y,.05]],'#c6b899',15);this.wl([[a.x,a.y,.06],[b.x,b.y,.06]],'#eee0c4',11);}
  for(const o of scene.objects.filter(o=>o.type==='pond')){const p=[];for(let i=0;i<36;i++){const a=i/36*Math.PI*2,r=1+Math.sin(i*1.7)*.035;p.push([o.x+Math.cos(a)*o.w*.5*r,o.y+Math.sin(a)*o.d*.5*r,.02]);}this.worldPoly(p,'#adc7c5','#9cae9a');this.worldPoly(p.map(v=>[o.x+(v[0]-o.x)*.87,o.y+(v[1]-o.y)*.87,.03]),'#bdd6cf','#d9e5d5');for(let i=0;i<4;i++){const x=o.x+(i-1.5)*o.w*.16,y=o.y+(i%2-.5)*o.d*.25;this.wl([[x-.2,y,.04],[x+.2,y,.04]],'#e6ede0',1.2);}this.ellipse(o.x+.3,o.y+.3,.05,5,2.5,'#93ad83');this.wl([[o.x+.19,o.y+.28,.053],[o.x+.31,o.y+.31,.053],[o.x+.37,o.y+.28,.053]],'#536d54',.65);}

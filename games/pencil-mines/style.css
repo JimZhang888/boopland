@@ -23,3 +23,20 @@
 .cell.is-flagged .icon {
   filter: drop-shadow(1px 1px 0 #927c5e33);
 }
+
+.board {
+  background: repeating-linear-gradient(0deg, #f1e5cb 0 13px, #e5d7b7 14px, #f3e6cc 15px);
+  border-color: #a99b78;
+  box-shadow: inset 1px 1px 5px #886e4940, 1px 2px #e3d6b9;
+}
+.board .cell:not(.is-open) {
+  background-image:
+    linear-gradient(164deg, #fff4ca9c 0%, #fff4cb1c 28%, transparent 50%, #69734638 100%),
+    repeating-linear-gradient(124deg, transparent 0 4px, #6c765634 4px 4.75px, transparent 5px 8px);
+  border-color: #8f997a;
+  box-shadow: inset 1px 1px #fff7dcbb, inset -1px -2px #737d574b, 0 1px 1px #6f604929;
+}
+.board .cell.is-open:not(.is-mine) {
+  background-image: repeating-linear-gradient(0deg, transparent 0 7px, #a99c7827 8px, transparent 9px 10px);
+  box-shadow: inset 0 1px 2px #8b75522b;
+}

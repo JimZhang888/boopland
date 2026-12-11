@@ -4,7 +4,7 @@
   "description": "选版、调墨，对准十字逐层落印，让荷花、飞鸟和江南窗景在纸上显现。",
   "category": "益智",
   "path": "./games/woodblock-print/index.html",
-  "cover": "./games/woodblock-print/cover.svg",
+  "cover": "./games/woodblock-print/cover-boop.webp",
   "color": "#d9e2d5",
   "locales": {
     "zh-CN": {"title": "木版套色", "description": "选版、调墨，对准十字逐层落印，让荷花、飞鸟和江南窗景在纸上显现。"},

@@ -4,7 +4,7 @@
   "path": "./games/deep-lamp-keeper/index.html",
   "category": "动作",
   "color": "#dce5d8",
-  "cover": "./games/deep-lamp-keeper/cover.svg",
+  "cover": "./games/deep-lamp-keeper/cover-boop.webp",
   "locales": {
     "en": { "title": "Deep Lamp Keeper", "description": "Explore three shifting mines, haul ore home to upgrade your lamp, repel night raids and recover lost relics." },
     "ja": { "title": "地底の灯守", "description": "毎回変わる3つの鉱区を掘り、鉱石を持ち帰って灯台を強化。自ら夜襲を撃退し、遺物を取り戻そう。" },

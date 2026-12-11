@@ -4,7 +4,7 @@
   "description": "在铅笔点上落下黑子，翻转两枚黑子之间的白子。选好难度，和电脑争一争棋盘四角。",
   "category": "棋牌",
   "path": "./games/paper-reversi/index.html",
-  "cover": "./games/paper-reversi/cover.svg",
+  "cover": "./games/paper-reversi/cover-boop.webp",
   "color": "#ced8bd",
   "locales": {
     "zh-CN": { "title": "纸间黑白棋", "description": "在铅笔点上落下黑子，翻转两枚黑子之间的白子。选好难度，和电脑争一争棋盘四角。" },

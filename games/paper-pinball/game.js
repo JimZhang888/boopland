@@ -20,10 +20,12 @@
       <g class="ring"><path d="m-31 -7-4-2m6-3-3-3m61 1 4-3m-3 9 4-1" fill="none" stroke="#9b895f" stroke-width="1.3"/></g>
       <circle cy="2" r="${r+2}" fill="#b1b099" stroke="#53615b" stroke-width="1.6"/>
       <circle r="${r}" fill="${color}" stroke="#475751" stroke-width="1.8"/>
+      <circle r="${r-3.5}" fill="none" stroke="#f5edd0" stroke-width="1" stroke-dasharray="1.5 2.5" opacity=".83"/>
       <path d="M${-r+.8} 3Q-20 29 6 ${r-2}Q21 17 ${r-.8} 3Q17 13 0 14T${-r+.8} 3Z" fill="url(#bell-shade)" stroke="#758071" stroke-width=".8"/>
       <path d="M-17-7q3-9 15-11m8 1 4 2M-16 6q2 3 5 4" fill="none" stroke="#fff5d8" stroke-width="1.65"/>
       <path d="M-7-5Q0-11 7-5q1 4-7 6-8-2-7-6Z" fill="#f4e2b4" stroke="#566258" stroke-width="1.15"/>
       <path d="m-2-6 3-.6" stroke="#a49068" stroke-width="1"/>
+      <path d="m-12-3-1-4 3 2m-1 13-3-2 4-.5m20-10 2-3 1 3m-1 13 3-2-4-.5M-6-13l2-2m9 2 2 1" stroke="#f4e7c5" stroke-width="1" stroke-linecap="round" fill="none"/>
       <text x="0" y="9.5" text-anchor="middle" fill="#49594f" font-size="7.5" font-family="Georgia,serif" font-weight="bold">100</text>
     </g>`).join('');
   const rails=f.tracks.slice(0,2).map(p=>`
@@ -41,6 +43,7 @@
     <g transform="translate(${f.pivots[i]} ${f.pivotY})"><g id="bat-${i}">
       <path d="M0-7.4 60-6.7q8 .1 8.1 6.7 0 6.2-7.6 6.8L0 7.4q-8 0-8-7.4T0-7.4Z" fill="${i?'#c29c85':'#8ca398'}" stroke="#414f4e" stroke-width="2.2"/>
       <path d="M11-3.4 58-3q4 0 5 2.3M13 3.2l38-.2" fill="none" stroke="#f5e9c9" stroke-width="1.3"/>
+      <path d="M16-1.5q11 2 28 .5m-29 3q15-1 23-.3m8-2q5 .3 10-.9m-18-1.1 10-.1" fill="none" stroke="#4b5d56" stroke-width=".55" opacity=".68"/>
       <circle r="4.7" fill="#ead8ae" stroke="#4e5b54" stroke-width="1"/><path d="m-1.6 1.1 3-2.2" stroke="#656954" stroke-width="1"/>
     </g></g>`).join('');
   hw.innerHTML=`<defs>

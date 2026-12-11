@@ -12,3 +12,18 @@
 .card { background-image: url('./paper.svg'), linear-gradient(155deg,#fffef8 41%,#f5e6df); }
 .card .pip { text-shadow:1px .5px #ac786459; }
 .card:before { border-color:#a8877961; border-bottom-style:dashed; }
+
+.ink-pip {
+  display: block;
+  width: .97em;
+  height: 1em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.table-outline {
+  background: url('./card-table.svg') center / 100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+}
+.card .ink-pip { transform: rotate(-3deg); }

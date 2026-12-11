@@ -66,6 +66,9 @@
       const x=centers[i], y=deck[i];
       stones+=path('M'+(x-54)+' '+(y+1)+'l9-10 95 1 5 9-6 13-98-1Z',i%2?'#d7d1b9':'#ded9c3',hand)+
         line('M'+(x-51)+' '+(y+2)+'q49 2 101-1','#8c8c78',1.3)+
+        '<g transform="translate('+x+' '+y+')" opacity=".79">'+
+        line('M-41-4l10-1 9 1m-14 12 8 1m-13 1 7 1m57-16 14 .5m-5 11 10-1m-13 4 11-1m-61-16-4 3-5 .5m64 2 5 4 7 1','#9b9077',.74)+
+        line('M-46-6l25-1m41 0 10 1m9 13 6-1m-90 3 9 .6','#eee6cd',.9)+'</g>'+
         '<g class="cell-mark" data-cell="'+i+'" transform="translate('+x+' '+(y+8)+')"><rect x="-17" y="-8" width="34" height="16" rx="6" fill="#ebe6d4"/><text y="4.3" text-anchor="middle" fill="#5c6053" font-family="Georgia,serif" font-size="13">'+['I','II','III','IV','V'][i]+'</text></g>';
     }
     const rand=random(33);
@@ -123,6 +126,7 @@
     const [robe, light, dark]=colors[style];
     const hat=style==='pine' || style==='swallow';
     const blade = '<g class="sword">'+path('M22-49L70-72L75-74L70-68L24-46Z','#e2e3d8',hand)+line('M28-49l39-18','#929b91',.9)+
+      line('M26-50l21-10m5-3 14-7','#fff8df',.83)+line('M15-47l2 2m-4-1 2 2m-4-1 2 2','#b39668',.8)+
       line('M19-53l6 11',dark,3.4)+line('M10-43l12-7',dark,4)+line('M10-43q-6 10-13 10m12-9q-2 8-7 13',robe,1.9)+'</g>';
     const head = path('M-12-96q8-10 18-2l5 8-1 5 4 4-4 2-1 5-7 2-9-6-4-8Z','#debea0',hand)+
       line('M5-87l5 .8m-6 10 4-.6',dark,1.4)+
@@ -150,6 +154,7 @@
       path('M1-67l7-1 7 24 9 18-11-4-4 5-9-17 6-13Z',light,hand)+
       line('M-5-61l-7 16-17 20m26-14-14 19m-11-8 12-10m22 1 7 10','#414c44',1.2)+
       path('M-16-45q12 3 27-2l1 6-28 3Z',dark,hand)+
+      line('M-13-43l2 3m2-3 2 3m2-3 2 2m2-3 2 2m2-3 2 2m2-3 2 3',light,.62)+
       path('M-13-42q-12 0-21 8l-14-1 12 5q12-5 23-8',light,hand)+
       path('M-7-78l12-1 1 12-8 7-8-8Z','#d1b59a',hand)+
       head+
@@ -157,6 +162,7 @@
       path('M-10-64q6-7 14 3l6 9 9-4 5 8-15 10q-8-2-14-11l-5-8Z',light,hand)+
       blade+path('M16-51l4-4 6 1 2 3-4 3-6 1Z','#d9b89a',hand)+
       line('M-8-60l10 15m3 1 5 3m-23-8 5-10','#515d50',1)+
+      line('M-24-30q5-2 8-6m-10 9q5-2 8-5m-10 9 6-4m28 4 4-2m-3 4 4-2m-16-36 4 4m17 9 1 3m2-4 1 3m2-4 1 3',dark,.66)+
       line('M-10-65q4-2 8 2m20 11-6 7m-31 7 8-3m-7 6 7-3m18 9 5 4','#e1d4b4',.85)+'</g></g>'+fallen+
       '<g class="landing-dust" opacity="0">'+line('M-53 0l-7-3m11-1-3-4m88 7 6-3','#877c67',1.4)+'</g>';
   }

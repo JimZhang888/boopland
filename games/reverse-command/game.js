@@ -7,7 +7,15 @@
   const storageKey = 'boopland-reverse-command';
   const palette = { red: '#c58076', blue: '#7897b4', yellow: '#d4b86e', green: '#7a9d82' };
   const turns = { right: 0, down: 90, left: 180, up: 270 };
-  const arrow = id => `<svg viewBox="0 0 140 100" aria-hidden="true"><g transform="rotate(${turns[id] || 0} 70 50)"><path d="m17 40 73-1-2-23 38 33-36 35 1-23-75 2Z" fill="#dce5d8"/><path class="pencil-echo" d="m22 43 72-1-2-18 27 26-26 26 2-18-75 1Z"/><path d="m29 47 7-5m-4 12 11-8m-8 10 12-8m47 1 15-10m-11 14 12-8" stroke-width=".9" opacity=".5"/><path d="m45 44 35-1m-22 9 24-1m16 9 5-4" stroke="#fbf5df" stroke-width="1.7"/></g></svg>`;
+
+  const arrow = id => `<svg viewBox="0 0 140 100" aria-hidden="true">
+    <g transform="rotate(${turns[id] || 0} 70 50)">
+      <path d="m35 43 45-1-1-20 34 28-31 30-1-19-46 2Z" fill="#c8c8aa" stroke="#796f57"/>
+      <path d="m33 38 46 1-1-20 33 28-31 30-1-19-46 2Z" fill="#aab998" stroke="#586751"/>
+      <path d="m78 19 3 10 23 19-25 24 1 5 31-30Z" fill="#8e9c80" stroke="none"/>
+      <path d="m37 41 42 1 2-12m-44 25 42-1m-36-6 15-1m3 3 14-1m10 8 12-10m-8 14 11-10" fill="none" stroke="#edf0d0" stroke-width="1.1"/>
+    </g>
+  </svg>`;
   const introArt = '<svg class="intro-art" viewBox="0 0 140 100" aria-hidden="true"><path class="fill" d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m125 76-28-23v15l-77-1 1 21 76 2v14Z" fill="#ead2bc"/><path d="m29 27 8-6m66 56 9 1m-13 4 6 1" stroke-width=".85" opacity=".55"/><path class="echo" d="m22 30 17-16v12l75 1v15l-77-3v12Zm98 47L101 61v11l-76-1v13l77 2v10Z"/></svg>';
   let mode = 'direction';
   let game = E.newGame(mode);
@@ -96,7 +104,7 @@
     if (!game.current) return;
     const q = game.current;
     $('command').textContent = t(q.id);
-    $('prompt-art').innerHTML = q.type === 'direction' ? arrow(q.id) : `<svg viewBox="0 0 140 100" aria-hidden="true"><path d="M37 12 108 16 104 88 31 83Z" fill="${palette[q.id]}" stroke-width="1.3"/><path d="m41 17 62 3-4 63-63-5Z" stroke-width=".6" opacity=".45"/><path d="m41 67 15-3m-13 10 20-5" opacity=".45"/></svg>`;
+    $('prompt-art').innerHTML = q.type === 'direction' ? arrow(q.id) : `<svg viewBox="0 0 140 100" aria-hidden="true"><path d="m40 24 13-4 42 3 10 6-4 47-12 7-51-6-4-12Z" fill="${palette[q.id]}" stroke-width=".8"/><path d="m45 31 26-4m-30 13 56-9m-58 17 53-8m-45 18 40-5m-43 14 24-4m9 5 19-2m-43 9 28-4" stroke="#ffefd6" stroke-width="1.5" opacity=".63"/></svg>`;
   }
 
   function renderOverlay() {
