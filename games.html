@@ -18,13 +18,13 @@
     @font-face { font-family: "Huiwen Lobby"; src: url("./assets/fonts/huiwen-lobby-titles.woff2?v=513200254fd4") format("woff2"); font-display: swap; unicode-range: U+4E00, U+4E0A-4E0B, U+4E0D, U+4E16, U+4E2A, U+4E2D, U+4E50, U+4E5F, U+4E91, U+4E9B, U+4EF6, U+4EFD, U+4F11, U+4F1A, U+4F53, U+4F59, U+4F5C, U+4F60, U+4FA6, U+5075, U+513F, U+5149, U+5165, U+5168, U+516D, U+5173, U+518D, U+519C, U+5206-5207, U+5217, U+521A, U+5230, U+5237, U+524D, U+52A8, U+5316, U+5355, U+5385, U+53BB, U+53E3, U+53F0, U+54AA, U+54EA, U+559C, U+5657, U+56DE, U+56ED, U+5712, U+5728, U+5730, U+573A, U+5750, U+5834, U+5909, U+591A, U+5927, U+5929, U+597D, U+5B50, U+5C0F, U+5C11, U+5C31, U+5C71, U+5CAB, U+5E16, U+5E78, U+5F00, U+5F85, U+5F88, U+5FC3, U+5FC5, U+5FEB, U+6162, U+61A9, U+620F, U+6211, U+6216, U+623B, U+6240, U+624B, U+6253, U+627E, U+629E, U+62B5, U+62E9, U+6362, U+63A2, U+641C, U+6536, U+6587, U+65B0, U+65C5, U+65E5, U+65F6, U+6628, U+663E, U+667A, U+6682, U+66F4, U+66FF, U+6709, U+672C-672D, U+673A, U+6765, U+679A, U+684C, U+68CB, U+691C, U+6B21-6B22, U+6B3E, U+6C17, U+6C34, U+6C5F, U+6CA1, U+6D41, U+6E05, U+6E38, U+6E56, U+6F02, U+6F5C, U+70B9, U+724C, U+732B, U+73A9, U+7403, U+751F, U+7523, U+7528, U+7530, U+754C, U+7565, U+767D, U+7684, U+76CA, U+770B, U+7740, U+7801, U+793A, U+79FB, U+7B2C, U+7B49, U+7B56, U+7B80, U+7C7B, U+7D19, U+7D22, U+7EB8, U+7EBF, U+7FFB, U+8005, U+82D4, U+8449, U+884C, U+8868, U+888B, U+88C5, U+898B, U+89A7, U+89D2, U+89E3, U+8A00, U+8A93, U+8A9E, U+8AAD, U+8B0E, U+8BA9, U+8BB0, U+8BCD, U+8BED, U+8BF7, U+8C1C, U+8C37, U+8DEF, U+8F7B, U+8FB2, U+8FB9, U+8FBC, U+8FBE, U+8FD4, U+8FD8-8FD9, U+8FDB, U+9009, U+9014, U+901A, U+904A, U+9078, U+90E8, U+91CC, U+952E, U+958B, U+95EE-95EF, U+95F2, U+95F4, U+9690, U+96C6, U+96F2, U+9762, U+9875, U+9996, U+9AB0, U+9B5A, U+9BE4, U+9C7C, U+9CB2; }
     :root {
       color-scheme: light;
-      --paper: #f5f3eb;
-      --ink: #514638;
-      --muted: #786b59;
-      --line: #d9d1c2;
-      --control-line: #beb39f;
-      --green: #5b7352;
-      --sage: #879079;
+      --paper: #f1ece0;
+      --ink: #514437;
+      --muted: #756550;
+      --line: #d3c7b1;
+      --control-line: #bbab8f;
+      --green: #5d7056;
+      --sage: #828b72;
       --system-hand: "KaiTi", "STKaiti", "Kaiti SC", "楷体", cursive;
       --system-body: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       --system-serif: Georgia, serif;
@@ -43,11 +43,27 @@
       margin: 0;
       min-width: 280px;
       min-height: 100vh;
+      position: relative;
+      isolation: isolate;
       color: var(--ink);
       background: var(--paper);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath opacity='.055' filter='url(%23paper)' d='M0 0h220v220H0z'/%3E%3Cpath d='m18 31 7-2m46 29 5 1m67-37 8-1m37 62 6 2M29 119l8-1m56 35 6 1m63 40 9-2M15 197l5 1m123-86 7-1m42 45 5 1M91 93l4-1m18 116 7-1' fill='none' stroke='%238c806b' stroke-opacity='.09' stroke-width='.6' stroke-linecap='round'/%3E%3C/svg%3E");
       font: 14px/1.6 var(--body);
       -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: -1;
+      height: clamp(420px, 54vw, 660px);
+      max-height: 100%;
+      background: url("./assets/lobby-afternoon-light.webp") right -32px top / max(100%, 880px) auto no-repeat;
+      mask-image: linear-gradient(#000 20%, transparent),
+        linear-gradient(to right, #0006, #0009 50%, #000 86%);
+      mask-composite: intersect;
+      opacity: .70;
+      pointer-events: none;
     }
     button, input, select { font: inherit; }
     button, a { -webkit-tap-highlight-color: transparent; }
@@ -79,7 +95,7 @@
     .filter-label { font: 15px var(--hand); white-space: nowrap; }
     .category-filter select {
       min-width: 0; width: 176px; max-width: 100%; min-height: 44px; padding: 8px 30px 8px 12px;
-      color: var(--ink); background: #fffdf5; border: 1px solid var(--control-line);
+      color: var(--ink); background: #fcf8ed; border: 1px solid var(--control-line);
       border-radius: 4px 6px 4px 5px; font-size: 13px; cursor: pointer;
     }
     .search-box { display: flex; align-items: center; width: 244px; border-bottom: 1px solid var(--control-line); gap: 9px; }
@@ -94,7 +110,7 @@
     .page-status { color: var(--ink); font-weight: 600; }
     .page-range { color: var(--muted); font-size: 12px; }
     .pagination-controls, .page-numbers { display: flex; align-items: center; justify-content: center; gap: 6px; }
-    .page-button, .page-select { min-width: 44px; min-height: 44px; padding: 9px 12px; border: 1px solid var(--control-line); border-radius: 4px 7px 4px 6px; color: var(--ink); background: #fffdf5; font: 14px/1.4 var(--system-body); touch-action: manipulation; }
+    .page-button, .page-select { min-width: 44px; min-height: 44px; padding: 9px 12px; border: 1px solid var(--control-line); border-radius: 4px 7px 4px 6px; color: var(--ink); background: #fcf8ed; font: 14px/1.4 var(--system-body); touch-action: manipulation; }
     .page-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .page-button:hover:not(:disabled) { border-color: var(--green); background: #e8eddf; }
     .page-button[aria-current="page"] { color: #fffef7; background: var(--green); border-color: var(--green); font-weight: 700; box-shadow: 1px 2px 0 #5b735224; }
@@ -107,43 +123,42 @@
     .shelf { min-height: 355px; position: relative; }
     .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 30px 25px; }
     .game-card {
-      --kraft-paper: #efe6d6;
-      --kraft-edge: #d9cfbd;
-      --kraft-ink: #4f3b29;
-      --kraft-muted: #654b33;
-      --kraft-accent: #614329;
+      --frame-paper: #fcf7eb;
+      --frame-edge: #c8b99f;
+      --card-ink: #4e4233;
+      --card-muted: #6f5e49;
+      --card-accent: #53644e;
       position: relative; display: block; text-decoration: none; min-width: 0;
-      color: var(--kraft-ink); background-color: var(--kraft-paper);
+      color: var(--card-ink); background-color: var(--frame-paper);
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='kraft'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath opacity='.06' filter='url(%23kraft)' d='M0 0h180v180H0z'/%3E%3Cpath d='m12 24 8-2m38 21 5 1m49-28 7-1m25 53 9 2M29 96l7-2m49 34 6 1m43 25 8-2M15 158l6 1m89-67 6-1' fill='none' stroke='%23866b44' stroke-opacity='.065' stroke-width='.7'/%3E%3C/svg%3E");
-      padding: 12px 12px 0; border: 1px solid var(--kraft-edge);
+      padding: 12px 12px 0; border: 1px solid var(--frame-edge);
       border-radius: 3px 5px 3px 4px;
-      box-shadow: inset 0 1px 0 #fffdf67a, 1px 2px 0 #c4b69c1a, 0 3px 8px #77654906;
+      box-shadow: 0 1px 2px #634a2b16, 0 4px 8px #634a2b0a;
       transition: transform .2s, box-shadow .2s, border-color .2s;
     }
-    .game-card:hover { transform: translateY(-5px) rotate(-.4deg); border-color: #c4b69d; box-shadow: inset 0 1px 0 #fffdf67a, 1px 3px 0 #c4b69c1f, 0 5px 12px #7765490a; }
-    .game-card:focus-visible { outline-color: var(--kraft-accent); }
-    .game-card::before { content: ""; position: absolute; width: 66px; height: 21px; background: #ebe3cfb3; top: -9px; left: calc(50% - 33px); transform: rotate(-4deg); z-index: 1; border-left: 1px dashed #cfc2a680; border-right: 1px dashed #cfc2a680; }
+    .game-card:hover { transform: translateY(-5px) rotate(-.4deg); border-color: #b3a182; box-shadow: 0 2px 4px #634a2b1c, 0 6px 12px #634a2b0e; }
+    .game-card:focus-visible { outline-color: var(--card-accent); }
     .cover { position: relative; aspect-ratio: 1.65; background: var(--cover, #dce5d8); display: grid; place-items: center; overflow: hidden; }
-    .cover::after { content: ""; position: absolute; inset: 9px; border: 1px solid #ffffff69; pointer-events: none; }
+    .cover::after { content: ""; position: absolute; inset: 0; border: 1px solid #745b3b42; pointer-events: none; }
     .cover img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-    .cover-mark { font: 38px var(--hand); color: var(--kraft-ink); opacity: .77; letter-spacing: 8px; padding-left: 8px; max-width: 90%; overflow-wrap: anywhere; text-align: center; }
-    .cover-note { position: absolute; bottom: 15px; max-width: calc(100% - 24px); text-align: center; font: italic 12px var(--serif); letter-spacing: .8px; color: var(--kraft-ink); opacity: .8; }
+    .cover-mark { font: 38px var(--hand); color: var(--card-ink); opacity: .77; letter-spacing: 8px; padding-left: 8px; max-width: 90%; overflow-wrap: anywhere; text-align: center; }
+    .cover-note { position: absolute; bottom: 15px; max-width: calc(100% - 24px); text-align: center; font: italic 12px var(--serif); letter-spacing: .8px; color: var(--card-ink); opacity: .8; }
     .card-body { padding: 17px 8px 15px; }
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .card-title { margin: 0; font: 23px/1.4 var(--hand); letter-spacing: 1px; overflow-wrap: anywhere; }
-    .card-number { font: italic 12px var(--serif); color: var(--kraft-muted); }
-    .card-description { font-size: 12px; line-height: 1.8; color: var(--kraft-muted); margin: 8px 0 18px; overflow-wrap: anywhere; }
+    .card-number { font: italic 12px var(--serif); color: var(--card-muted); }
+    .card-description { font-size: 12px; line-height: 1.8; color: var(--card-muted); margin: 8px 0 18px; overflow-wrap: anywhere; }
     .game-card[data-deferred] {
       --hand: var(--system-hand);
       --body: var(--system-body);
       --serif: var(--system-serif);
       font-family: var(--body);
     }
-    .card-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--kraft-edge); }
-    .category { color: var(--kraft-muted); font-size: 11px; letter-spacing: .6px; }
+    .card-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--frame-edge); }
+    .category { color: var(--card-muted); font-size: 11px; letter-spacing: .6px; }
     .cover-note, .card-number, .card-description, .category { font-family: var(--system-body); }
-    .play { display: flex; align-items: center; gap: 7px; font: 16px var(--hand); color: var(--kraft-accent); white-space: nowrap; }
+    .play { display: flex; align-items: center; gap: 7px; font: 16px var(--hand); color: var(--card-accent); white-space: nowrap; }
     .play svg { width: 25px; height: 17px; transition: transform .2s; }
     .game-card:hover .play svg { transform: translateX(3px); }
     .margin-note { position: absolute; left: 51%; top: 46px; right: 0; display: flex; align-items: center; justify-content: center; gap: 24px; color: var(--muted); pointer-events: none; }
@@ -171,6 +186,10 @@
       .flower { width: 64px; }
     }
     @media (max-width: 767px) {
+      body::before {
+        background-position: right -58px top;
+        opacity: .50;
+      }
       .page { width: calc(100% - 40px); }
       .home-link { font-size: 14px; white-space: nowrap; }
       .collection-bar { gap: 6px 12px; margin-bottom: 8px; }
@@ -205,9 +224,7 @@
       .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; align-items: stretch; }
       .game-card { display: flex; flex-direction: column; aspect-ratio: 1; gap: 0; padding: 7px 7px 0; }
       .game-card:hover { transform: none; }
-      .game-card::before { width: 42px; height: 14px; top: -6px; left: calc(50% - 21px); }
       .cover { flex: 1; height: auto; min-height: 32px; aspect-ratio: auto; }
-      .cover::after { inset: 5px; }
       .cover-mark { font-size: 22px; letter-spacing: 3px; padding-left: 3px; }
       .cover-note, .card-number, .card-description, .play, .margin-note { display: none; }
       .card-body { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(50%); align-items: baseline; gap: 6px; padding: 6px 2px 8px; }
