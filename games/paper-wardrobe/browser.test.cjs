@@ -350,9 +350,108 @@ async function check(browser){
   await click('[data-delete="0"]');
   assert.equal((await read()).album.length,23);
   await click('#close-dialog');
+  await checkSeries(p,home,click,read);
   await context.close();
   assert.deepEqual(errors,[]);
   console.log('PASS: file, HTTP subdirectory, lobby round trips, 8 languages × 9 viewports, sync, touch, drag, history, album, challenge, rewards, PNG');
+}
+async function checkSeries(p,home,click,read){
+  // Start a separate, empty wardrobe after the album capacity exercise.
+  await p.evaluate(()=>localStorage.removeItem('boopland-paper-wardrobe-v1'));
+  await p.goto(home+pagePath+'?lang=zh-CN');
+  const choose=async(category,id)=>{
+    await click('[data-category='+category+']');
+    await click('[data-item='+id+']');
+  };
+  const layout=async()=>{
+    const issues=await p.evaluate(()=>{
+      const bad=[];
+      for(const el of document.querySelectorAll('html,dialog[open],dialog[open] #dialog-content,dialog[open] button,#criteria,#choose,.brief,#album,#help,#categories')){
+        if(!el.offsetWidth)continue;
+        const r=el.getBoundingClientRect();
+        if(el.scrollWidth>el.clientWidth+2||r.left<0||r.right>innerWidth+1)bad.push(el.id||el.tagName);
+      }
+      if(document.documentElement.scrollHeight>innerHeight)bad.push('page height');
+      if(document.body.innerText.match(/wardrobe\.|undefined|\{name\}/))bad.push('missing translation');
+      return bad;
+    });
+    assert.deepEqual(issues,[],[await p.evaluate(()=>document.documentElement.lang),p.viewportSize().width,issues].join(' '));
+  };
+  await p.setViewportSize({width:568,height:320});
+  await p.tap('#submit');
+  await p.tap('#album');await capture(p,'short-album');
+  assert.equal(await p.locator('[data-restore]').count(),1);
+  await p.tap('[data-restore]');
+  await p.tap('#help');await p.tap('#close-dialog');
+  await p.setViewportSize({width:320,height:568});
+  for(const language of ['fr','de','pt-BR']){
+    await p.evaluate(lang=>BooplandI18n.setLanguage(lang),language);
+    await p.tap('#help');await p.tap('#close-dialog');
+    await p.tap('[data-category=scene]');await p.tap('[data-item=night]');
+    await layout();
+    if(language==='de')await capture(p,'de-small');
+  }
+  await p.evaluate(()=>BooplandI18n.setLanguage('zh-CN'));
+  await p.setViewportSize({width:390,height:844});
+  await click('[data-mode=challenge]');await click('[data-series]');
+  await capture(p,'daily');
+  const ids=await p.locator('[data-round]').evaluateAll(nodes=>nodes.map(n=>n.dataset.round));
+  assert.equal(ids.length,3);
+  for(const [i,id] of ids.entries()){
+    await p.tap('[data-round='+id+']');
+    const initial=await read();
+    assert.equal(initial.mode,'series');
+    if(i===0){
+      await choose('dress','teaDress');
+      await click('#submit');await click('[data-suggest]');
+      assert.equal((await read()).outfit.top,initial.outfit.top);
+      await click('#undo');assert.equal((await read()).outfit.dress,'teaDress');
+      await click('#redo');
+    }else{
+      assert.ok(await p.locator('.used:visible').count()>=1);
+      await click('#submit');
+      assert.equal(Object.keys((await read()).series.looks).length,i);
+      await click('[data-bottom]');
+    }
+    const pieces={
+      rain:[['bottom','roseSkirt']],
+      gallery:[['bottom','denimCulottes'],['feet','canvasShoes']],
+      seaside:[['bottom','creamShorts'],['feet','sandals']],
+      picnic:[['bottom','sagePleats'],['feet','sandals'],['accessory','softScarf']],
+      concert:[['bottom','cocoaTrousers'],['feet','ankleBoots'],['coat','woolCoat'],['feet','darkTights']],
+      stars:[['bottom','cocoaTrousers'],['coat','woolCoat'],['feet','darkTights']]
+    }[id];
+    for(const pair of pieces)await choose(...pair);
+    if(i===1)await capture(p,'daily-edit');
+    await click('#submit');
+    const s=await read();
+    assert.deepEqual(s.series.looks[id],s.outfit);
+    assert.deepEqual(s.scores,{});assert.deepEqual(s.unlocked,[]);assert.equal(s.album.length,1);
+    await p.reload();assert.deepEqual(await read(),s);
+    await click('#choose');
+  }
+  assert.match(await p.textContent('.series-total'),/300 \/ 300/);
+  await capture(p,'daily-finished');
+  await click('[data-round='+ids[0]+']');
+  await choose('dress','teaDress');
+  for(const [width,height] of [[320,568],[568,320],[390,844]]){
+    await p.setViewportSize({width,height});
+    for(const language of langs){
+      await p.evaluate(lang=>BooplandI18n.setLanguage(lang),language);
+      await layout();await click('#criteria');await layout();await click('#close-dialog');
+      await click('#choose');await layout();await click('#close-dialog');
+    }
+  }
+  await p.evaluate(()=>BooplandI18n.setLanguage('zh-CN'));
+  await click('[data-mode=free]');await click('#reset');
+  await click('[data-mode=order]');await click('[data-task=cyclist]');
+  await click('#criteria');await capture(p,'advice');
+  await click('[data-suggest=clearUmbrella]');
+  assert.equal((await read()).outfit.prop,null);
+  await click('#criteria');await click('[data-suggest=sageCardigan]');
+  await click('#criteria');await click('[data-suggest=cocoaTrousers]');
+  await click('#submit');assert.equal((await read()).scores.cyclist,100);
+  console.log('PASS: short landscape album and help, narrow translated controls, daily trio, refresh, duplicate rejection, tips, '+p.context().browser().version());
 }
 (async()=>{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));

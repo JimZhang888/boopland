@@ -196,7 +196,7 @@ window.GAME_LIST = [
     title: "六角小田园",
     description: "拼接森林、河流与村庄，完成相邻组合的小心愿，让一块块地长成喜欢的风景。",
     path: "./games/hex-meadow/index.html",
-    lobbyRank: 12,
+    lobbyRank: 14,
     compositeScore: 91.3,
     category: "策略",
     color: "#dce5c9",
@@ -324,10 +324,11 @@ window.GAME_LIST = [
     title: "纸间衣橱",
     description: "给手绘纸娃娃搭一身日常：自由穿搭、场景挑战与小店委托，把喜欢的造型存成明信片。",
     path: "./games/paper-wardrobe/index.html",
-    compositeScore: 87,
+    lobbyRank: 12,
+    compositeScore: 90,
     category: "休闲",
     color: "#fcf2df",
-    cover: "./games/paper-wardrobe/cover-play.webp",
+    cover: "./games/paper-wardrobe/cover-featured.webp",
     locales: {
       en: { title: "Paper Wardrobe", description: "Style a hand-drawn paper doll, explore themed scenes and little commissions, and save your favorite looks as postcards." },
       ja: { title: "紙のクローゼット", description: "手描きの紙人形を自由に着せ替え。シーンへの挑戦や小さな依頼を楽しみ、お気に入りをポストカードに。" },
@@ -346,7 +347,7 @@ window.GAME_LIST = [
     compositeScore: 91.3,
     category: "解谜",
     color: "#fcf2df",
-    cover: "./games/clockwork-town/cover-card.webp",
+    cover: "./games/clockwork-town/cover-featured.webp",
     locales: {
       en: { title: "Clockwork Town", description: "20 illustrated chapters, 18 commissions and changing blueprints. Explore scenes, combine items and repair the town in fewer moves." },
       ja: { title: "ぜんまいの街", description: "手描きの街を巡る20章の冒険、18件の依頼と変化する設計図。場面を調べ、道具を組み合わせ、少ない手数で街を直そう。" },
@@ -365,8 +366,8 @@ window.GAME_LIST = [
     lobbyRank: 7,
     compositeScore: 92.5,
     category: "策略",
-    color: "#e8ead9",
-    cover: "./games/maxtd/cover-card.webp",
+    color: "#fcf2df",
+    cover: "./games/maxtd/cover-featured.webp",
     locales: {
       en: { title: "Paperline TD", description: "Deploy a squad, shape a maze, and hold the line through endless waves." },
       ja: { title: "紙の防衛線", description: "部隊を配置して迷路を作り、手描きの戦場で迫る敵を迎え撃とう。" },
@@ -384,8 +385,8 @@ window.GAME_LIST = [
     lobbyRank: 8,
     compositeScore: 90.0,
     category: "益智",
-    color: "#f2eddf",
-    cover: "./games/animal-match/cover-card.webp",
+    color: "#fcf2df",
+    cover: "./games/animal-match/cover-featured.webp",
     locales: {
       en: { title: "A Little Match", description: "Swap hand-drawn animal friends and line up three little joys." },
       ja: { title: "ちいさなマッチ", description: "手描きの動物たちを入れ替えて、同じ色の幸せを3つ並べよう。" },
@@ -458,8 +459,8 @@ window.GAME_LIST = [
     lobbyRank: 10,
     compositeScore: 87.5,
     category: "益智",
-    color: "#eeeede",
-    cover: "./games/cat-sokoban/cover-card.webp",
+    color: "#fcf2df",
+    cover: "./games/cat-sokoban/cover-featured.webp",
     locales: {
       en: { title: "Cat & Crates", description: "24 hand-drawn rooms. Slip through cat flaps, ring bells with crates, and make a cozy home." },
       ja: { title: "ねこの箱運び", description: "24の手描きの小部屋。ねこ専用の抜け道と箱で鳴らす鈴を使って、おうちを片づけよう。" },
@@ -855,8 +856,8 @@ window.GAME_LIST = [
     lobbyRank: 4,
     compositeScore: 91.3,
     category: "休闲",
-    color: "#e7e8d8",
-    cover: "./games/cat-merge/cover-card.webp",
+    color: "#fcf2df",
+    cover: "./games/cat-merge/cover-featured.webp",
     locales: {
       en: { title: "Kitty Merge", description: "Drop little cats, merge matching pairs and build scoring chains in a cozy cardboard box." },
       ja: { title: "ねこ合体", description: "小さなねこを落として、同じ子同士を合体。連鎖で箱いっぱいの幸せを育てよう。" },
@@ -1066,8 +1067,8 @@ window.GAME_LIST = [
     lobbyRank: 11,
     compositeScore: 86.8,
     category: "益智",
-    color: "#e5e9d8",
-    cover: "./games/paper-bridge/cover-card.webp",
+    color: "#fcf2df",
+    cover: "./games/paper-bridge/cover-featured.webp",
     locales: {
       en: { title: "Paper Bridge", description: "Build with limited timber, rope and a little budget. Test your bridge with a car across thirty hand-drawn crossings." },
       ja: { title: "紙の橋づくり", description: "限られた木材、ロープ、予算で両岸をつなごう。車で試運転して、30の橋づくりノートに星を集めよう。" },
@@ -2531,8 +2532,8 @@ window.GAME_LIST = [
     "path": "./games/pocket-traffic/index.html",
     lobbyRank: 1,
     compositeScore: 96.3,
-    "cover": "./games/pocket-traffic/cover-card.webp",
-    "color": "#dce5d8",
+    "cover": "./games/pocket-traffic/cover-featured.webp",
+    "color": "#fcf2df",
     "locales": {
       "en": {
         "title": "Pocket Traffic",
@@ -2611,9 +2612,9 @@ window.GAME_LIST = [
     "path": "./games/pipe-workshop/index.html",
     lobbyRank: 2,
     compositeScore: 95.0,
-    "cover": "./games/pipe-workshop/cover-card.webp",
+    "cover": "./games/pipe-workshop/cover-featured.webp",
     "category": "益智",
-    "color": "#dce5d8",
+    "color": "#fcf2df",
     "locales": {
       "en": {
         "title": "Pipe Workshop",
@@ -2972,9 +2973,9 @@ window.GAME_LIST = [
     "path": "./games/caravan-trader/index.html",
     lobbyRank: 9,
     compositeScore: 90,
-    "cover": "./games/caravan-trader/cover-card.webp",
+    "cover": "./games/caravan-trader/cover-featured.webp",
     "category": "策略",
-    "color": "#dce5d8",
+    "color": "#fcf2df",
     "locales": {
       "en": {
         "title": "Caravan Trader",
@@ -3014,8 +3015,8 @@ window.GAME_LIST = [
     lobbyRank: 5,
     compositeScore: 91.5,
     "category": "策略",
-    "color": "#dce5d8",
-    "cover": "./games/pocket-civilization/cover-card.webp",
+    "color": "#fcf2df",
+    "cover": "./games/pocket-civilization/cover-featured.webp",
     "locales": {
       "en": {
         "title": "Pocket Civilization",
@@ -3996,8 +3997,8 @@ window.GAME_LIST = [
     lobbyRank: 3,
     "compositeScore": 91.3,
     "category": "益智",
-    "color": "#e1e6d4",
-    "cover": "./games/glide-post/cover-card.webp",
+    "color": "#fcf2df",
+    "cover": "./games/glide-post/cover-featured.webp",
     "locales": {
       "en": {
         "title": "Glide Post",

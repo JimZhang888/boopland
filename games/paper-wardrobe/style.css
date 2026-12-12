@@ -1,5 +1,4 @@
-@font-face{font-family:Huiwen;src:url(../../assets/fonts/huiwen-lobby-later-titles.woff2) format('woff2');font-display:swap;unicode-range:U+8863,U+6A71}
-@font-face{font-family:Huiwen;unicode-range:U+7EB8,U+95F4;src:url(../../assets/fonts/huiwen-lobby-titles.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Huiwen;unicode-range:U+7EB8,U+95F4,U+8863,U+6A71;src:url(../../assets/fonts/huiwen-lobby-titles.woff2?v=cc6882582272) format('woff2');font-display:swap}
 :root{
   --ink:#494538;--muted:#766c58;--green:#536e50;--leaf:#e1e9d4;--linen:#fffaf0;
   --edge:#d8cbb2;--stitch:#cabda4;--grain:url(../../assets/game-grain.svg);
@@ -177,6 +176,21 @@ dialog::backdrop{background:#40351f61}
 .score-header strong{display:block;font:600 36px Georgia,serif;color:var(--green)}
 .score-header strong small{display:inline!important}
 .score-row{padding:9px 0;border-top:1px dashed var(--edge)}
+.score-row .check{display:inline-block;margin:4px 12px 0 0;color:#874a2f;font-size:13px}
+.score-row .met{color:#3c6038}
+.suggestion,.series-note button{background:#fbf3df;border-color:var(--edge);font-weight:600;font-size:14px;margin-top:6px}
+.suggestion .thumb{width:38px;height:38px;flex:none}
+.series-card,.series-note{background:var(--grain),#edf1df;border:1px solid #b8c6a7;width:100%;margin-bottom:10px}
+.series-note{padding:10px;border-radius:6px 11px;display:flex;flex-direction:column;align-items:flex-start}
+.series-intro{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.series-intro .thumb{flex:none;width:18%;max-height:86px}
+.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(4px,1.5vw,12px)}
+.series-grid button{flex-direction:column;padding:5px;border-color:var(--edge);background:var(--grain),#fffdf6;box-shadow:var(--shadow)}
+.series-grid button:hover{background-color:var(--leaf)}
+.series-grid svg{width:100%;aspect-ratio:520/640}
+.series-grid strong{margin-top:auto;color:var(--green)}
+.series-total{text-align:center;font-size:19px;color:var(--green);font-weight:600;padding-top:9px}
+.used{position:absolute;left:3px;top:3px;background:#f3e4cd;color:#774521;font-size:11px;padding:2px 4px;border-radius:5px;max-width:75%}
 .reward-box{margin:10px 0;background:#f2ead2}
 .reward-box .thumb{width:72px;height:76px;flex-shrink:0}
 .reward-box button{flex:none;max-width:32%;margin-left:auto}
@@ -318,6 +332,9 @@ dialog[data-kind=zoom] #dialog-content svg{width:100%;display:block}
   #items{--cols:3}
 }
 @media(max-height:500px){
+  .album-grid:has(.album-card:only-child){grid-template-columns:minmax(0,1fr)}
+  .album-grid .album-card{max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+  .album-card svg{grid-row:1 / span 3;max-height:52dvh}
   .game-shell{max-width:965px;padding:max(1px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));gap:5px}
   .topbar{padding:0;gap:1px;border:0}
   h1,h1:lang(zh){display:none}

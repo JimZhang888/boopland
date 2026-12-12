@@ -156,7 +156,18 @@
   const slots = ['hair','top','bottom','dress','coat','shoes','socks','hat','neck','bracelet','watch','glasses','bag','prop','background','sticker'];
   const defaultOutfit = {hair:'honeyBob',top:'oatKnit',bottom:'sagePleats',dress:null,coat:null,shoes:'rainBoots',socks:'creamSocks',hat:null,neck:null,bracelet:null,watch:null,glasses:null,bag:'bookBag',prop:'clearUmbrella',background:'bookshop',sticker:'pressedFlowers',skin:0,hairColor:0,lipColor:0};
   const unlocked = state => items.filter(item => !rewards.has(item.id) || state.unlocked.includes(item.id));
-  function freshState(){return {version:1,outfit:{...defaultOutfit},unlocked:[],scores:{},album:[],mode:'free',task:'rain'};}
+  // Convert local calendar dates to day numbers without daylight-saving offsets.
+  const localDay=(date=new Date())=>Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000;
+  const seriesTops=items.filter(item=>item.slot==='top'&&!rewards.has(item.id)&&item.warmth<=1);
+  function seriesPlan(day){
+    // Pick one daytime outing, one outdoor scene and one cold evening.
+    const variant=day%8;
+    return {
+      top:seriesTops[day%seriesTops.length].id,
+      ids:[variant&1?'gallery':'rain',variant&2?'seaside':'picnic',variant&4?'stars':'concert']
+    };
+  }
+  function freshState(){return {version:1,outfit:{...defaultOutfit},unlocked:[],scores:{},album:[],mode:'free',task:'rain',series:{day:localDay(),looks:{}}};}
   function cleanOutfit(raw, state) {
     const result = {...defaultOutfit};
     if (!raw || typeof raw !== 'object') return result;
@@ -180,6 +191,16 @@
     state.mode=['free','challenge','order'].includes(raw.mode)?raw.mode:'free';
     state.task=tasks.some(t=>t.id===raw.task)?raw.task:'rain';
     if(state.mode!=='free'&&!tasks.some(t=>t.id===state.task&&t.type===state.mode))state.task=tasks.find(t=>t.type===state.mode).id;
+    if(raw.series?.day===state.series.day){
+      const plan=seriesPlan(state.series.day);
+      for(const id of plan.ids){
+        const look=raw.series.looks?.[id];
+        if(!look?.bottom||look.top!==plan.top)continue;
+        const outfit=cleanOutfit(look,state);
+        if(seriesResult(state.series,outfit,tasks.find(task=>task.id===id)).pass)state.series.looks[id]=outfit;
+      }
+      if(raw.mode==='series'&&plan.ids.includes(state.task))state.mode='series';
+    }
     if(Array.isArray(raw.album)) state.album=raw.album.slice(0,24).filter(x=>x&&typeof x==='object'&&typeof x.date==='string'&&!Number.isNaN(Date.parse(x.date))).map((x,i)=>({id:typeof x.id==='string'?x.id:'restored-'+i,date:x.date,outfit:cleanOutfit(x.outfit,state),task:tasks.some(t=>t.id===x.task)?x.task:null}));
     return state;
   }
@@ -201,43 +222,96 @@
     }
     return next;
   }
+  function cycleChecks(outfit){
+    const lower=byId[outfit.dress||outfit.bottom];
+    return {
+      bottom:lower?.mobility>=2&&lower.kind!=='swim',
+      feet:byId[outfit.shoes]?.comfort>=2,
+      hands:!outfit.prop
+    };
+  }
   function evaluate(outfit,task) {
     const worn = slots.filter(s=>!['hair','background','sticker'].includes(s)).map(s=>byId[outfit[s]]).filter(Boolean);
     const major = ['top','bottom','dress','coat'].map(s=>byId[outfit[s]]).filter(Boolean);
     const shoe=byId[outfit.shoes], lower=byId[outfit.dress||outfit.bottom];
     const warmth=worn.reduce((sum,item)=>sum+item.warmth,0);
-    const styleCount=worn.filter(item=>item.tags.some(tag=>task.style.includes(tag))).length;
+    const matchesStyle=item=>item.tags.some(tag=>task.style.includes(tag));
+    const styleCount=worn.filter(matchesStyle).length;
     const rows=[];
     if(task.color){
       const matches=major.some(item=>item.color===task.color);
       const accent=worn.some(item=>item.color===task.color);
-      rows.push({key:'color',points:matches?40:accent?20:0,max:40,message:matches?'colorGood':'colorNeed',values:{color:task.color}});
+      rows.push({key:'color',points:matches?40:accent?10:0,max:40,message:matches?'colorGood':'colorNeed',values:{color:task.color}});
     }else{
       let points=0;
-      if(task.weather==='rain')points=(shoe?.rain?20:0)+(byId[outfit.prop]?.rain||byId[outfit.coat]?.rain?20:0);
-      if(task.weather==='cold')points=warmth>=6?40:warmth>=4?25:10;
-      if(task.weather==='mild')points=warmth>=2&&warmth<=6?40:25;
-      if(task.weather==='sun')points=warmth<=3?40:warmth<=5?25:10;
+      if(task.weather==='rain'){
+        const cover=byId[outfit.prop]?.rain||byId[outfit.coat]?.rain;
+        points=shoe?.rain&&cover?40:shoe?.rain||cover?10:0;
+      }
+      if(task.weather==='cold')points=warmth>=6?40:warmth>=4?10:0;
+      if(task.weather==='mild')points=warmth>=2&&warmth<=4?40:warmth===1||warmth===5?25:10;
+      if(task.weather==='sun')points=warmth<=3?40:warmth<=5?10:0;
       rows.push({key:'weather',points,max:40,message:task.weather+(points===40?'Good':'Need'),values:{warmth}});
     }
-    const stylePoints=styleCount>=2?30:styleCount===1?20:0;
-    rows.push({key:'style',points:stylePoints,max:30,message:stylePoints===30?'styleGood':'styleNeed',values:{style:task.style[0]}});
+    const stylePoints=major.some(matchesStyle)?(styleCount>=2?30:20):0;
+    rows.push({key:'style',points:stylePoints,max:30,message:stylePoints===30?'styleGood':'styleNeed',values:{style:task.style}});
     let activityPoints=0;
     if(task.activity==='walk')activityPoints=shoe?.comfort>=2?30:15;
     if(task.activity==='picnic')activityPoints=(shoe?.comfort>=2?15:0)+(lower?.mobility>=1?15:0);
     // A cycling outfit must actually leave both hands free and allow pedaling.
     // Otherwise color and decorative accessories alone could clear the request.
-    if(task.activity==='cycle')activityPoints=shoe?.comfort>=2&&lower?.mobility>=2&&!outfit.prop?30:0;
+    if(task.activity==='cycle')activityPoints=Object.values(cycleChecks(outfit)).every(Boolean)?30:0;
     if(task.activity==='formal')activityPoints=(shoe?.formal?15:0)+(major.some(item=>item.tags.includes('elegant'))?15:0);
     rows.push({key:'activity',points:activityPoints,max:30,message:task.activity+(activityPoints===30?'Good':'Need'),values:{}});
     const score=rows.reduce((s,r)=>s+r.points,0);
     return {score,pass:score>=75,rows};
+  }
+  // Suggest a single change that helps the selected criterion without losing
+  // points elsewhere. Cycling has three prerequisites with no partial score.
+  function suggest(state,task,rowIndex){
+    const {outfit,series}=state,base=evaluate(outfit,task);
+    const row=base.rows[rowIndex];
+    if(row.points===row.max)return null;
+    if(row.key==='activity'&&task.activity==='cycle'){
+      const checks=cycleChecks(outfit);
+      if(!checks.hands)return outfit.prop;
+      if(!checks.feet)return 'maryJanes';
+      // Keep the requested green when the current skirt is its only source.
+      const trousers=equip(outfit,'cocoaTrousers',state);
+      if(evaluate(trousers,task).rows[0].points<base.rows[0].points)return 'forestJacket';
+      return 'cocoaTrousers';
+    }
+    const candidates=[];
+    for(const item of unlocked(state)){
+      if(['hair','scene'].includes(item.category))continue;
+      const next=equip(outfit,item.id,state);
+      const result=state.mode==='series'?seriesResult(series,next,task):evaluate(next,task);
+      if(result.issue||result.rows[rowIndex].points<=row.points)continue;
+      if(result.rows.some((r,i)=>r.points<base.rows[i].points))continue;
+      candidates.push({id:item.id,gain:result.rows[rowIndex].points-row.points});
+    }
+    return candidates.sort((a,b)=>b.gain-a.gain)[0]?.id||null;
   }
   function complete(state,task) {
     const result=evaluate(state.outfit,task);
     state.scores[task.id]=Math.max(state.scores[task.id]||0,result.score);
     result.newReward=result.pass&&!state.unlocked.includes(task.reward)?task.reward:null;
     if(result.newReward)state.unlocked.push(result.newReward);
+    return result;
+  }
+  function seriesResult(series,outfit,task){
+    const plan=seriesPlan(series.day);
+    const result=evaluate(outfit,task);
+    const used=plan.ids.find(id=>id!==task.id&&series.looks[id]?.bottom===outfit.bottom);
+    result.issue=outfit.top!==plan.top?'seriesTop':used?'seriesUsed':null;
+    result.pass=plan.ids.includes(task.id)&&!result.issue&&result.score>=90;
+    return result;
+  }
+  function completeSeries(state,task){
+    const {series,outfit}=state;
+    const result=seriesResult(series,outfit,task);
+    const previous=series.looks[task.id];
+    if(result.pass&&(!previous||result.score>=evaluate(previous,task).score))series.looks[task.id]={...outfit};
     return result;
   }
   const inspirations = [
@@ -266,5 +340,5 @@
     state.album.unshift({id, date:new Date().toISOString(), outfit:{...state.outfit}, task:state.mode==='free'?null:state.task});
     return 'saved';
   }
-  window.PaperWardrobe = {items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook};
+  window.PaperWardrobe = {items,byId,tasks,categories,slots,defaultOutfit,freshState,sanitize,cleanOutfit,equip,evaluate,complete,unlocked,inspiration,saveLook,localDay,seriesPlan,seriesResult,completeSeries,suggest,cycleChecks};
 })();

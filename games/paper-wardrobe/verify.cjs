@@ -44,7 +44,7 @@ for(const item of E.items){
   if(!['background','sticker'].includes(item.slot))assert.ok(svg.includes('data-worn="'+item.id+'"'),item.id);
 }
 const looks={
-  rain:{},picnic:{prop:null},concert:{dress:'nightDress',top:null,bottom:null,coat:'woolCoat',socks:'darkTights',shoes:'ankleBoots',prop:null},
+  rain:{},picnic:{prop:null,socks:null},concert:{dress:'nightDress',top:null,bottom:null,coat:'woolCoat',socks:'darkTights',shoes:'ankleBoots',prop:null},
   gallery:{top:'linenShirt',bottom:'denimCulottes',shoes:'canvasShoes',hat:'beret',prop:null},
   seaside:{dress:'linenDress',top:null,bottom:null,coat:null,socks:null,shoes:'sandals',prop:null},
   stars:{coat:'woolCoat',socks:'darkTights',prop:null},
@@ -69,6 +69,70 @@ const goodCycle={...E.defaultOutfit,...looks.cyclist},cycle=E.tasks.find(t=>t.id
 assert.equal(E.evaluate({...goodCycle,prop:'clearUmbrella'},cycle).rows[2].points,0);
 assert.equal(E.evaluate({...goodCycle,prop:'clearUmbrella'},cycle).pass,false,'Color and style cannot excuse occupied hands on a bicycle');
 assert.equal(E.evaluate({...goodCycle,bottom:'sagePleats'},cycle).pass,false,'Cycling requires practical bottoms');
+assert.equal(E.evaluate(E.equip(goodCycle,'surfSuit',state),cycle).rows[2].points,0);
+assert.equal(E.evaluate({...goodCycle,top:'daisyTank',bottom:'creamShorts',hat:'beret',neck:'softScarf'},cycle).pass,false,'Accessories alone cannot satisfy the style');
+assert.equal(E.evaluate({...goodCycle,top:'cocoaVest',hat:'leafClip'},cycle).pass,false,'Accent color alone cannot complete a commission');
+assert.equal(E.tasks.filter(t=>E.evaluate(E.defaultOutfit,t).pass).length,3);
+assert.equal(E.suggest(state,cycle,2),'clearUmbrella');
+assert.equal(E.suggest(state,rain,0),null);
+for(const task of E.tasks){
+  const result=E.evaluate(state.outfit,task);
+  result.rows.forEach((row,index)=>{
+    const id=E.suggest(state,task,index);
+    if(!id||task.activity==='cycle'&&index===2)return;
+    const next=E.evaluate(E.equip(state.outfit,id,state),task);
+    assert.ok(next.rows[index].points>row.points&&next.rows.every((r,i)=>r.points>=result.rows[i].points));
+  });
+}
+// At least three distinct starter bottoms can earn 100 in every scene, even
+// if two of them have already been used in a different order.
+const plans=new Set(),starterIds=new Set(E.unlocked(state).map(item=>item.id));
+for(let day=20000;day<20152;day++){
+  const {top,ids}=E.seriesPlan(day);
+  plans.add([top,...ids].join('/'));
+  const s=E.freshState();s.series.day=day;s.mode='series';
+  for(const id of ids){
+    const task=E.tasks.find(t=>t.id===id);
+    const [bottoms,pieces]=({
+      rain:[['roseSkirt','roseMini','checkSkirt'],{}],
+      gallery:[['denimCulottes','graphiteYoga','slimJeans'],{shoes:'canvasShoes'}],
+      picnic:[['sagePleats','denimShorts','creamShorts'],{shoes:'sandals',neck:'softScarf'}],
+      seaside:[['sagePleats','denimShorts','creamShorts'],{shoes:'sandals'}],
+      stars:[['cocoaTrousers','cargoJeans','trackPants'],{coat:'woolCoat',socks:'darkTights'}],
+      concert:[['cocoaTrousers','cargoJeans','trackPants'],{coat:'woolCoat',socks:'darkTights'}]
+    })[id];
+    for(const bottom of bottoms){
+      s.outfit={...E.defaultOutfit,top,bottom,...pieces};
+      assert.ok(Object.values(s.outfit).every(piece=>typeof piece!=='string'||starterIds.has(piece)));
+      const result=E.completeSeries(s,task);
+      assert.ok(result.pass&&result.score===100,day+' '+id+' '+bottom);
+    }
+    const wrong=E.seriesResult(s.series,{...s.outfit,top:'oatKnit'},task);
+    assert.ok(!wrong.pass&&wrong.issue==='seriesTop');
+  }
+  assert.equal(Object.keys(s.series.looks).length,3);
+  assert.equal(E.completeSeries(s,E.tasks.find(t=>t.id===ids[0])).issue,'seriesUsed');
+  assert.equal(Object.keys(s.scores).length+s.unlocked.length+s.album.length,0);
+}
+assert.equal(plans.size,152);
+const daily=E.freshState();
+daily.mode='series';daily.task='rain';
+daily.series.day=20000;
+daily.outfit={...daily.outfit,top:E.seriesPlan(daily.series.day).top,bottom:'roseSkirt'};
+assert.equal(E.completeSeries(daily,rain).score,100);
+const bestLook={...daily.outfit};
+daily.outfit.shoes='canvasShoes';
+assert.equal(E.completeSeries(daily,rain).pass,false);
+assert.deepEqual({...daily.series.looks.rain},bestLook);
+daily.outfit={...bestLook,hair:'inkBraid'};
+E.completeSeries(daily,rain);
+assert.equal(daily.series.looks.rain.hair,'inkBraid');
+const expired=E.freshState();
+expired.mode='series';expired.series.day--;
+expired.series.looks.rain=expired.outfit;
+assert.equal(E.sanitize(expired).mode,'free');
+assert.equal(Object.keys(E.sanitize(expired).series.looks).length,0);
+console.log('PASS: 152 daily sets × 3 scenes × 3 distinct starter bottoms, style and color checks, tips, daily reset.');
 assert.equal(E.evaluate({...goodCycle,hair:'shortAsh',skin:2,background:'night',sticker:'littleCat'},cycle).score,E.evaluate(goodCycle,cycle).score,'Cosmetic choices do not affect score');
 // Many legitimate combinations pass; the system is not a single-answer puzzle.
 let passes=0;
@@ -97,6 +161,7 @@ assert.ok(!/type="module"|https?:\/\//.test(html));
 for(const task of E.tasks){const report=E.evaluate(E.defaultOutfit,task);for(const row of report.rows)assert.ok(c.messages.en[row.message]);}
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../../gamelist.js'),'utf8'),c);
 const records=c.window.GAME_LIST.filter(x=>x.path==='./games/paper-wardrobe/index.html');assert.equal(records.length,1);assert.equal(records[0].category,'休闲');
+assert.ok(fs.existsSync(path.resolve(__dirname,'../..',records[0].cover)),'Lobby cover is present');
 for(const lang of ['en','ja','ko','fr','de','es','pt-BR'])assert.ok(records[0].locales[lang].title&&records[0].locales[lang].description);
 
 {
