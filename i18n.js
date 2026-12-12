@@ -132,3 +132,41 @@
     else updatePage();
   });
 })();
+
+// This script runs on every game entry, including bookmarks and shared links.
+(() => {
+  'use strict';
+  const root = new URL('./games/', document.currentScript.src).pathname;
+  const key = 'boopland-play-history:' + root;
+  function gameId(url) {
+    const path = new URL(url).pathname;
+    if (!path.startsWith(root)) return null;
+    return /^([a-z0-9-]+)(?:\/(?:index\.html)?)?$/.exec(path.slice(root.length))?.[1];
+  }
+  function read() {
+    try {
+      const data = JSON.parse(localStorage.getItem(key));
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        for (const [id, time] of Object.entries(data)) {
+          if (!Number.isSafeInteger(time) || time <= 0 || !Number.isFinite(new Date(time).getTime())) delete data[id];
+        }
+        return data;
+      }
+    } catch { /* Storage may be unavailable or damaged. */ }
+    return {};
+  }
+  function record(url) {
+    const id = gameId(url);
+    if (!id) return;
+    const data = read();
+    data[id] = Date.now();
+    try { localStorage.setItem(key, JSON.stringify(data)); } catch { /* Playing still works. */ }
+  }
+  window.BooplandHistory = Object.freeze({ key, gameId, read, record });
+  if (gameId(location.href)) {
+    const visit = () => record(location.href);
+    if (document.prerendering) document.addEventListener('prerenderingchange', visit, { once: true });
+    else visit();
+    window.addEventListener('pageshow', event => { if (event.persisted) visit(); });
+  }
+})();
