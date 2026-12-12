@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="button-boards">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fcf3e3">
+  <title data-i18n="title">纽扣拆拆屋</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main id="app">
+    <header>
+      <a class="round" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg></a>
+      <h1 data-i18n="title"></h1>
+      <button id="sound" class="round"></button>
+      <button id="help" class="round" data-i18n-label="help" data-i18n-title="help"><svg><use href="#ask"/></svg></button>
+    </header>
+    <section id="meta">
+      <button id="level" data-i18n-title="album"><svg><use href="#grid"/></svg><b></b></button>
+      <div class="line"><i></i></div>
+      <strong id="score"></strong>
+    </section>
+    <div id="rack"><canvas id="tray" role="img"></canvas></div>
+    <div id="stage"><div id="mat"><canvas id="toy"></canvas><div id="pins"></div></div></div>
+    <div id="status" role="status"></div>
+    <nav>
+      <button id="undo"><svg><use href="#undoIcon"/></svg><span data-i18n="undo"></span></button>
+      <button id="look"><svg><use href="#eye"/></svg><span data-i18n="look"></span></button>
+      <button id="hint"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span></button>
+      <button id="again"><svg><use href="#reset"/></svg><span data-i18n="again"></span></button>
+    </nav>
+  </main>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <dialog aria-labelledby="heading">
+    <div class="top"><a class="round" data-i18n-label="common.back" data-i18n-title="common.back" href="../../games.html"><svg><use href="#back"/></svg></a>
+    <h2 id="heading"></h2><button id="close" class="round" data-i18n-label="close"><svg><use href="#cross"/></svg></button></div>
+    <div id="content"></div>
+  </dialog>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <symbol id="back" viewBox="0 0 32 32"><path d="M14 6 4 16l10 10 M5 16Q17 15 28 16"/></symbol>
+    <symbol id="ask" viewBox="0 0 32 32"><path d="M10 11C10 1 30 5 20 15Q16 17 16 20M16 25v1" stroke-width="3"/></symbol>
+    <symbol id="cross" viewBox="0 0 32 32"><path d="M8 8 24 24M24 8 8 24"/></symbol>
+    <symbol id="grid" viewBox="0 0 32 32"><rect x="4" y="4" width="9" height="9" rx="2" fill="#e2ad65"/><rect x="19" y="4" width="9" height="9" rx="2" fill="#ffecbe"/><rect x="4" y="19" width="9" height="9" rx="2" fill="#ffecbe"/><rect x="19" y="19" width="9" height="9" rx="2" fill="#93b497"/></symbol>
+    <symbol id="undoIcon" viewBox="0 0 32 32"><path fill="#e6a787" d="M13 4 3 13l10 9v-6q14 -1 12 11C36 10 18 9 13 10Z"/></symbol>
+    <symbol id="eye" viewBox="0 0 32 32"><path fill="#fff9e9" d="M2 16Q15 -3 30 16Q16 34 2 16Z"/><circle cx="16" cy="16" r="6" fill="#96c0b3"/><circle cx="16" cy="16" r="2" fill="currentColor"/><path d="M16 2v2M6 5l2 2M26 5l-2 2"/></symbol>
+    <symbol id="bulb" viewBox="0 0 32 32"><path fill="#ffce63" d="M12 23C12 18 7 18 7 12a9 9 0 1 1 18 0C25 18 20 18 20 23Z"/><path d="M13 26h6M15 29h2M16 23v-8l3-3M16 15l-3-3M2 10l2 1M28 11l2-1"/></symbol>
+    <symbol id="reset" viewBox="0 0 32 32"><path d="M25 9A11 11 0 1 0 27 20" stroke-width="3"/><path d="M26 3v9l-9-1Z" fill="#87a7ba"/></symbol>
+    <symbol id="on" viewBox="0 0 32 32"><path fill="#e8c386" d="M4 12v8h6l8 6V6l-8 6Z"/><path d="M22 11q4 5 0 10M26 7q7 9 0 18"/></symbol>
+    <symbol id="off" viewBox="0 0 32 32"><path d="M4 12v8h6l8 6V6l-8 6Z M23 12l7 8M30 12l-7 8"/></symbol>
+  </svg>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="puzzles.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

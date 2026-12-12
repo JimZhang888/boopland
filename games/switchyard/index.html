@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="switchyard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="switchyard.title">Town Switchyard</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-icon="back"></a>
+    <h1 data-i18n="switchyard.title"></h1>
+    <button id="levels" data-i18n-label="switchyard.shifts" data-i18n-title="switchyard.shifts"><i data-icon="grid"></i><span id="number"></span></button>
+    <span class="grow"></span>
+    <div id="good" class="value"><i data-icon="check"></i><b></b></div>
+    <div id="cost" class="value"><i data-icon="fork"></i><b></b></div>
+    <span class="grow"></span>
+    <button id="help" data-i18n-label="switchyard.help" data-i18n-title="switchyard.help" data-icon="help"></button>
+    <button id="reset" data-i18n-label="switchyard.retry" data-i18n-title="switchyard.retry" data-icon="retry"></button>
+  </header>
+  <section id="stage">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div id="points"></div>
+  </section>
+  <footer>
+    <div id="strip">
+      <i data-icon="train"></i>
+      <div id="queue" role="img"></div>
+    </div>
+    <span id="hint"></span>
+    <div id="actions">
+      <button id="speed" data-i18n-label="switchyard.speed" data-i18n-title="switchyard.speed">1×</button>
+      <button class="primary" id="go"><i data-icon="play"></i><span data-i18n="switchyard.go"></span></button>
+    </div>
+  </footer>
+  <div id="overlay" hidden>
+    <section id="panel" role="dialog" aria-labelledby="heading">
+      <button id="close" data-icon="close" data-i18n-label="switchyard.close"></button>
+      <h2 id="heading"></h2>
+      <div id="body"></div>
+      <div id="buttons"></div>
+    </section>
+  </div>
+</main>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./yard.js"></script>
+<script src="./art.js"></script>
+<script src="./scene.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

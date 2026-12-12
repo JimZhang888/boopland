@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="paint-recipes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="paint-recipes.title">调色小画室</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5Q7 3 12 6Q17 3 22 5V20Q17 18 12 21Q7 18 2 20ZM12 6V20M5 9l4 1M5 13l4 1M15 10l4 -1M15 14l3 -1"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4L3 10l6 6M4 10h11Q25 11 19 19Q17 21 12 20"/></symbol>
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 9L6 21H18L20 9ZM9 6Q6 3 10 2M15 6Q12 4 16 2M5 13q4 -2 7 0t7 0"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M8 14Q19 1 22 2Q23 5 11 17M8 14Q4 13 4 17Q4 20 2 21Q11 23 11 17ZM11 11l3 3"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17Q9 15 6 12A7 7 0 1 1 18 12Q15 15 15 17ZM10 21h4M9 9l3 3l3 -3M12 12v5"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16L18 10M3 16V21H21V16"/></symbol>
+<symbol id="i-fill" viewBox="0 0 24 24"><path d="M8 2l5 9M10 4l9 9l-8 8l-9 -9ZM4 13h14M21 16q-4 6 0 6q4 0 0 -6Z"/></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+<a href="../../games.html" data-i18n-label="common.back"><span>‹</span><span data-i18n="common.back"></span></a>
+<h1 data-i18n="paint-recipes.title"></h1>
+<button id="album" data-i18n-label="paint-recipes.album"><svg><use href="#i-book"/></svg><span data-i18n="paint-recipes.album"></span></button>
+<button id="help" data-i18n-label="paint-recipes.help">?</button>
+</header>
+<main>
+<section id="paper">
+<div class="tape"></div>
+<div class="scene">
+<canvas id="picture" width="1250" height="950"></canvas>
+</div>
+<div id="strip"></div>
+</section>
+<section id="desk">
+<div id="compare">
+<div id="sample"><b data-i18n="paint-recipes.target"></b><canvas width="450" height="300"></canvas></div>
+<div id="meter" aria-live="polite"></div>
+<div id="mix"><b data-i18n="paint-recipes.mix"></b><canvas width="450" height="300"></canvas></div>
+</div>
+<div id="advice">
+<span id="tip" aria-live="polite"></span>
+<div id="recents"></div>
+<button id="hint"><svg><use href="#i-bulb"/></svg><span data-i18n="paint-recipes.hint"></span></button>
+</div>
+<div id="tubes"></div>
+<div class="tools">
+<button id="undo"><svg><use href="#i-undo"/></svg><small data-i18n="paint-recipes.undo"></small></button>
+<button id="clear"><svg><use href="#i-clear"/></svg><small data-i18n="paint-recipes.clear"></small></button>
+<button id="apply" class="primary"><svg><use href="#i-pen"/></svg><span></span></button>
+</div>
+<button id="mode"></button>
+</section>
+<section id="result" hidden>
+<div id="award"></div>
+<h2 id="congrats"></h2>
+<div id="ratings"></div>
+<button id="next" class="primary"></button>
+<div class="row"><button id="save"></button><button id="again" data-i18n="paint-recipes.again"></button></div>
+<button id="remix"></button>
+</section>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="heading">
+<div class="top"><h2 id="heading"></h2><button id="close" data-i18n-label="paint-recipes.close">×</button></div>
+<div id="inside"></div>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="colors.js"></script>
+<script src="art.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

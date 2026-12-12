@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="ceiling-run">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="ceiling-run.title">翻转小快递</title>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9 9a3.1 3.1 0 1 1 4.4 2.8Q12 12.5 12 14m0 3v.1"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 6 6m0-6-6 6"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="flip" viewBox="0 0 24 24"><path d="M3 14V9a5 5 0 0 1 5-5h6m-3-3 3 3-3 3m10 3v5a5 5 0 0 1-5 5h-6m3-3-3 3 3 3"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M4 17C-1 3 16 7 20 3q2 22-16 14ZM2 22q3-8 12-11"/></symbol>
+ <symbol id="loop" viewBox="0 0 24 24"><path d="M12 12C1 -6 -4 27 9 16l6-8c13-11 8 22-3 4Z"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-2v16l-7 3-6-3-7 2ZM9 2v17m6-14v17"/></symbol>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3M5 4C11 0 13 7 21 3L20 14C13 17 13 10 5 14Z" fill="#ed956b"/></symbol>
+ <symbol id="retry" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+</svg>
+<main>
+ <header>
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+  <h1><canvas width="132" height="84" id="logo"></canvas><span data-i18n="ceiling-run.title"></span></h1>
+  <div><button id="audio"><svg><use href="#sound"/></svg></button><button id="how" data-i18n-label="ceiling-run.help" data-i18n-title="ceiling-run.help"><svg><use href="#help"/></svg></button></div>
+ </header>
+ <section class="hud">
+  <button id="mapBtn" data-i18n-title="ceiling-run.map"><svg><use href="#map"/></svg><strong></strong><span></span>⌄</button>
+  <div id="meter"><div id="track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><svg><use href="#flag"/></svg></div>
+  <b id="meters" hidden></b>
+  <div id="goods"><canvas id="mini" width="104" height="80"></canvas><b></b></div>
+  <button id="stop" data-i18n-label="ceiling-run.pause" data-i18n-title="ceiling-run.pause"><svg><use href="#pause"/></svg></button>
+ </section>
+ <div id="scene">
+  <canvas id="game" tabindex="0" role="button" data-i18n-label="ceiling-run.flip"></canvas>
+  <div id="cue"></div>
+  <div id="combo"></div>
+ </div>
+ <footer>
+   <button id="train" class="mode"><svg><use href="#leaf"/></svg><span></span></button>
+   <button id="act" class="main"><svg><use href="#flip"/></svg><span data-i18n="ceiling-run.flip"></span><kbd data-i18n="ceiling-run.space"></kbd></button>
+   <button id="infinite" class="mode"><svg><use href="#loop"/></svg><span></span></button>
+ </footer>
+ <div id="veil" hidden>
+   <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="caption">
+    <button id="close" data-i18n-label="ceiling-run.close" data-i18n-title="ceiling-run.close"><svg><use href="#x"/></svg></button>
+    <canvas width="320" height="156" id="picture"></canvas>
+    <h2 id="caption"></h2><div id="body"></div><div id="actions"></div>
+   </section>
+ </div>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="routes.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body></html>

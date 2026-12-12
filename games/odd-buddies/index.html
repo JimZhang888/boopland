@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7efdc">
+<title data-i18n="odd-buddies.title">谁不一样</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="../../analytics.js"></script>
+<script src="../../i18n.js"></script>
+<script defer src="words.js"></script>
+<script defer src="art.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="leaf" viewBox="0 0 32 32"><path d="M7 23Q1 7 28 4Q27 30 9 24" fill="#a4b985"/><path d="M4 29Q10 20 21 12M13 18L14 12M11 21L19 20"/></symbol>
+    <symbol id="watch" viewBox="0 0 32 32"><path d="M13 3h7m-4 1v4m8 4l3-4M5 18C5 4 27 3 27 18S5 34 5 18Z" fill="#f9d58e"/><path d="M16 12v7l5 2"/></symbol>
+    <symbol id="book" viewBox="0 0 32 32"><path d="M4 7Q5 4 9 5L25 3L28 26L8 29Q5 29 5 25Z" fill="#a8bb9a"/><path d="M27 23L8 25Q3 26 8 29L28 26Z" fill="#fff8dc"/><path d="M8 5l2 19"/><path fill="#fff3ce" d="M17 19Q9 13 14 11Q16 10 17 13Q21 7 22 13Q22 15 17 19Z" stroke-width="1.3"/></symbol>
+    <symbol id="lamp" viewBox="0 0 32 32"><path d="M12 22C11 17 7 17 8 11C9 2 24 3 24 13Q24 17 20 21L19 24H13Z" fill="#ffdc82"/><path d="M13 27h6m-4 2h2M16 22v-7l-2-2m2 2l3-3M3 6l2 2m24-3l-2 3m1 7l2 1M4 15l-2 1"/></symbol>
+    <symbol id="pawprint" viewBox="0 0 32 32" stroke="none"><path d="M6 23C5 19 9 18 11 14Q16 8 21 14C23 18 28 19 26 24Q24 29 16 26Q7 29 6 23Z"/><ellipse cx="5" cy="14" rx="3" ry="4" transform="rotate(-23 5 14)"/><ellipse cx="12" cy="7" rx="3" ry="4.4"/><ellipse cx="21" cy="7" rx="3" ry="4.4"/><ellipse cx="27" cy="14" rx="3" ry="4" transform="rotate(22 27 14)"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path d="M16 2L21 11L31 12L23 20L25 29L16 25L6 29L8 19L2 12L12 11Z" fill="#f6c65e"/></symbol>
+    <symbol id="garden" viewBox="0 0 120 80" stroke-width="1.35" stroke="#777a50">
+      <path d="M8 73Q41 62 98 72M30 69Q21 57 14 58Q18 67 30 69M29 66Q24 40 34 40Q39 45 29 66M32 68Q39 53 47 57Q48 62 32 68M74 68q-2-8-9-9q0 7 9 9M76 69q3-14 10-11q0 6-10 11" fill="#a3b57c"/>
+      <path d="M47 69Q53 54 49 38M50 64Q55 49 64 51Q62 60 50 64" fill="#b8c48c"/>
+      <path d="M46 30C41 14 58 12 54 30C68 16 75 36 57 36C68 51 49 55 49 40C44 56 29 44 42 36C24 32 34 19 46 30Z" fill="#fffef2"/>
+      <path d="M12 53l-4-5m10-1l1-6M90 66l3-4m5 4l3-2M32 74l17 1m9-2l11 1" opacity=".7"/>
+      <circle cx="50" cy="34" r="6" fill="#f6c05b"/><circle cx="78" cy="42" r="3" fill="#ed9966"/>
+    </symbol>
+  </defs>
+</svg>
+<main>
+<header>
+  <a href="../../games.html" class="round" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 32 32"><path d="M26 16Q12 15 5 16L15 6M5 16L15 26"/></svg></a>
+  <h1 data-i18n="odd-buddies.title"></h1>
+  <button id="help" class="round" data-i18n-label="odd-buddies.help" data-i18n-title="odd-buddies.help">?</button>
+</header>
+<section id="paper">
+  <svg class="sprig left"><use href="#garden"/></svg><svg class="sprig right"><use href="#garden"/></svg>
+  <div id="stats">
+    <button id="album"><svg><use href="#book"/></svg><span></span></button>
+    <div id="prints"></div>
+    <button id="hint" class="round"><svg><use href="#lamp"/></svg></button>
+    <div id="clock" hidden><svg><use href="#watch"/></svg><b></b><div><i></i></div></div>
+    <div id="run" hidden><svg><use href="#pawprint" fill="#b96041"/></svg><b></b></div>
+    <button id="pause" class="round" hidden data-i18n-label="odd-buddies.pause" data-i18n-title="odd-buddies.pause"><svg viewBox="0 0 32 32"><path d="M11 8v16M21 8v16" stroke-width="5"/></svg></button>
+  </div>
+  <div id="prompt" role="status"></div>
+  <div id="field"><div id="board"></div></div>
+</section>
+<nav>
+  <button id="calm"><svg><use href="#leaf"/></svg><span data-i18n="odd-buddies.calm"></span></button>
+  <button id="rush"><svg><use href="#watch"/></svg><span data-i18n="odd-buddies.rush"></span></button>
+</nav>
+</main>
+<dialog aria-labelledby="headline">
+  <button class="close" id="close" data-i18n-label="odd-buddies.close"><svg viewBox="0 0 32 32"><path d="M7 7l17 18M24 7L7 25"/></svg></button>
+  <div id="picture"></div>
+  <h2 id="headline"></h2>
+  <div id="description"></div>
+  <div id="actions"></div>
+</dialog>
+<script>
+  // The low-contrast tooth of the paper also runs over the painted pieces.
+  const grain=document.createElement('canvas');grain.width=grain.height=200;
+  const ctx=grain.getContext('2d'),dots=ctx.createImageData(200,200);
+  for(let i=0;i<dots.data.length;i+=4){
+    const v=Math.random()<.45?255:52;
+    dots.data.set([v,v,v,Math.random()*11.5],i);
+  }
+  ctx.putImageData(dots,0,0);
+  document.body.style.setProperty('--tooth','url('+grain.toDataURL()+')')
+</script>
+</body></html>

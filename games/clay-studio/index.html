@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="clay-studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="clay-studio.title">指尖陶坊</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="../../analytics.js"></script>
+  <script src="../../i18n.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-icon="left"><span data-i18n="common.back"></span></a>
+      <h1><i data-icon="vase"></i><span data-i18n="clay-studio.title"></span></h1>
+      <nav>
+        <button id="shelf" data-icon="shelf" data-i18n-label="shelf"><span data-i18n="shelf"></span></button>
+        <button id="help" data-icon="help" data-i18n-label="help"></button>
+      </nav>
+    </header>
+    <section id="info">
+      <button id="order" data-i18n-label="orders"><canvas width="112" height="94"></canvas><span></span><i data-icon="down"></i></button>
+      <div id="meter"><strong></strong><div class="stars"></div></div>
+      <label id="height" hidden><i data-icon="height"></i><input type="range" min="105" max="258" data-i18n-label="height"></label>
+    </section>
+    <div id="space">
+      <canvas id="stage" tabindex="0" data-i18n-label="trace"></canvas>
+      <output id="notice" role="status"></output>
+    </div>
+    <footer>
+      <div id="hint" aria-live="polite"></div>
+      <div id="palette" hidden>
+        <div id="colors"></div>
+        <div id="motifs"></div>
+        <div id="pens" hidden></div>
+      </div>
+      <div id="dock"></div>
+    </footer>
+  </main>
+  <dialog aria-labelledby="heading">
+    <div class="bar"><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="close"></button></div>
+    <div id="pages"></div>
+  </dialog>
+  <script src="words.js"></script>
+  <script src="model.js"></script>
+  <script src="art.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

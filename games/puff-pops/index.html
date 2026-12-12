@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="puff-pops">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">绒球碰碰消</title>
+<script defer src="../../analytics.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M5 12q9-1 16 0"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M7 8c0-6 11-6 10 0-.3 4-5 3-5 7"/><circle cx="12" cy="19" r=".7"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q3 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 5M4 10c9 0 15-2 17 9"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6l6-1"/></symbol>
+<symbol id="i-hint" viewBox="0 0 24 24"><path fill="#ffdb79" d="M9 16c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Z"/><path d="M10 19h4m-3 3h2M12 16v-5l-2-2m2 2 2-2"/></symbol>
+<symbol id="i-random" viewBox="0 0 24 24"><g transform="rotate(12 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.3" d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/></g></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+</defs>
+</svg>
+<main>
+<header>
+<a class="circle" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<button class="circle" id="sound" data-i18n-label="sound" data-i18n-title="sound"><svg><use href="#i-sound"/></svg></button>
+<button class="circle" id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#i-help"/></svg></button>
+</header>
+<section class="hud">
+<button id="levels" data-i18n-title="levels"><svg><use href="#i-grid"/></svg><span></span></button>
+<div class="score"><small data-i18n="score"></small><b id="score">0</b></div>
+<div class="goals" id="goals"></div>
+</section>
+<div class="stage">
+<div class="cloth"><canvas id="game" tabindex="0" role="application" data-i18n-label="board"></canvas></div>
+</div>
+<div id="note" role="status"></div>
+<nav>
+<button id="undo"><svg><use href="#i-undo"/></svg><span data-i18n="undo"></span></button>
+<button id="hint"><svg><use href="#i-hint"/></svg><span data-i18n="hint"></span></button>
+<button id="retry"><svg><use href="#i-reset"/></svg><span data-i18n="retry"></span></button>
+<button id="random"><svg><use href="#i-random"/></svg><span data-i18n="free"></span></button>
+</nav>
+</main>
+<dialog aria-labelledby="heading">
+<button id="close" class="circle" data-i18n-label="close"><svg><use href="#i-close"/></svg></button>
+<div id="panel"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="rules.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

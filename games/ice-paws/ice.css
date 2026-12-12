@@ -1,0 +1,125 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root { --tea:#356f6b; --coral:#a95142; --pencil:#504638; --grain:url("../../assets/game-grain.svg") }
+body { margin:0; color:var(--pencil); background:var(--grain),radial-gradient(ellipse at 50% 40%,#fffcf2 12%,#fbf1df 90%); font:500 16px/1.36 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+main { margin:auto; max-width:660px; height:100vh; height:100dvh; min-height:350px; padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); display:grid; grid-template-rows:44px auto minmax(0,1fr) auto auto; justify-items:center; align-items:center; gap:clamp(3px,1vh,11px); user-select:none; -webkit-user-select:none }
+h1,h2,p,figure { margin:0 }
+h1,h2 { font:700 clamp(19px,5vw,27px)/1.2 Georgia,var(--paper-title); text-align:center; text-wrap:balance }
+h1 { pointer-events:none; grid-area:1/1; max-width:calc(100% - 146px); transform:translateX(-16px) }
+nav,footer { display:flex; gap:5px; align-items:center }
+nav { width:100%; grid-area:1/1 }
+nav a { margin-right:auto }
+button,a { font:inherit; text-decoration:none; color:inherit; border:0; background:transparent; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; min-height:44px; -webkit-tap-highlight-color:transparent; transition:background-color .14s, transform .15s }
+button:active,a:active { transform:translateY(1.5px) }
+:focus-visible { outline:3px solid #ce8839; outline-offset:1px }
+.icon { min-width:44px; border-radius:50%; padding:0; flex:none }
+#help { border:1px solid #afa590; font:700 22px Georgia; background:var(--grain),#fffaed; box-shadow:0 2px #9c714220 }
+svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; flex:none }
+#score { width:100%; max-width:432px; display:flex; align-items:center; justify-content:center; gap:clamp(5px,2vw,14px); text-align:center }
+figure { width:24%; display:grid; justify-items:center; color:var(--tea) }
+figure canvas { width:clamp(46px,8.5vh,92px); max-width:100%; height:auto; aspect-ratio:1 }
+figcaption { font-size:14px; font-weight:650; line-height:1.2; overflow-wrap:anywhere }
+figure:last-child,#away { color:var(--coral) }
+b { font:700 clamp(32px,6vh,54px)/1 Georgia,serif; color:var(--tea); font-variant-numeric:lining-nums tabular-nums }
+#target { font-size:14px; max-width:27%; line-height:1.25; color:#766351; font-weight:600; text-wrap:balance }
+#stage { min-height:0; min-width:0; width:100%; height:100%; position:relative; display:flex; justify-content:center; align-items:center }
+#ice { display:block; flex:none; touch-action:none; cursor:grab; -webkit-touch-callout:none; border-radius:12% }
+#ice:active { cursor:grabbing }
+#call { pointer-events:none; position:absolute; max-width:86%; background:var(--grain),#fff9ea; font-weight:750; color:var(--tea); font-size:clamp(21px,4vmin,32px); padding:7px 19px; transform:rotate(-4deg); text-align:center; border:1.5px solid; border-radius:22px 13px 16px 12px; box-shadow:1px 4px #60493319 }
+#call.save { top:3%; left:5%; font-size:16px; padding:3px 9px; transform:rotate(-2deg) }
+#call.rival { color:var(--coral); transform:rotate(4deg) }
+#mode { gap:11px; padding:3px 15px; background:var(--grain),#e3ebda; border:1.4px solid #849982; box-shadow:0 2px #45684625; border-radius:16px 19px 17px 14px; color:#365947; font-weight:650; line-height:1.2 }
+#mode svg:last-child { width:18px }
+footer { max-width:100%; gap:12px }
+#tip { font-size:14px; color:#665f50; text-align:center; text-wrap:balance; max-width:96% }
+dialog { width:min(380px,95%); max-width:95%; max-height:94vh; max-height:94dvh; padding:20px 19px 4px; border:1.5px solid #ac9171; border-radius:20px 15px 24px 16px; color:inherit; text-align:center; overscroll-behavior:contain }
+dialog::backdrop { background:#594c3e62 }
+#dismiss { position:absolute; right:3px; top:3px }
+#heading { font-size:24px; margin:0 24px 13px; overflow-wrap:anywhere }
+#panel { display:grid; gap:10px }
+#panel p { font-size:15px; text-wrap:pretty }
+#panel canvas { height:86px; width:86px; margin:-8px auto 0 }
+.return { color:#756655; text-decoration:underline; text-underline-offset:4px; font-size:14px }
+.row { display:flex; align-items:stretch; gap:5px; justify-content:center }
+.row button { flex:1; padding:4px; font-size:14px; line-height:1.15; overflow-wrap:anywhere }
+.choice,.go,.minor { border:1px solid #c4b69e; border-radius:12px 10px 14px 10px; background:var(--grain),#faf2e2; font-weight:600; box-shadow:0 2px #85643f17 }
+.choice[aria-pressed=true] { border-color:var(--tea); color:#24574b; background:var(--grain),#dbeadf; box-shadow:inset 0 -3px #6a9887 }
+.go { padding:6px 14px; background:var(--grain),#416f61; color:#fffcef; border-color:#345744; min-height:47px }
+.minor { padding:5px 11px }
+#panel .rule { font-size:14px; color:#706454 }
+#panel .numbers { font:700 33px/1.1 Georgia; font-variant-numeric:lining-nums tabular-nums; color:var(--tea) }
+#panel .steps { display:flex; justify-content:center; gap:9px; align-items:center }
+#panel .steps canvas { width:52px; height:52px; margin:0 }
+.steps span { border:1px dashed #d5bfa7; border-radius:48%; padding:3px; display:grid }
+.steps .now { border:2px solid var(--tea); background:#dceae0 }
+.steps .later { opacity:.54 }
+#panel .grid { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.grid button { gap:5px; font-size:14px; line-height:1.15; padding:4px 2px }
+#panel .grid canvas { height:33px; width:33px; margin:0; flex:none }
+#panel .how { display:grid; gap:9px; text-align:left; font-size:15px }
+.how div { display:flex; gap:12px; align-items:center }
+#panel .how canvas { width:51px; height:51px; flex:none; margin:0 }
+@media (max-aspect-ratio:23/20) and (max-width:438px) {
+  #tip:lang(es),#tip:lang(pt-BR),#tip:lang(de),#tip:lang(fr),#tip:lang(en),#tip:lang(ko),#tip:lang(ja) { min-height:2.72em; align-content:center }
+}
+@media (hover:hover) {
+  .icon:hover,.minor:hover,.choice:hover { background-color:#ece4cc }
+  #mode:hover { background-color:#d4e3c8 }
+  .go:hover { background-color:#345c50 }
+}
+@media(max-height:690px) {
+  main { gap:3px }
+  figure canvas { width:48px }
+  figcaption,#tip,#target { font-size:13px }
+}
+@media (min-aspect-ratio: 23/20) {
+  main { max-width:1460px; min-height:268px; grid-template-rows:1fr auto auto auto auto 1fr; align-content:center; grid-template-columns:minmax(0,1fr) clamp(175px,23vw,256px); gap:clamp(6px,3vh,25px) clamp(8px,2vw,34px); padding-inline:max(2.4vw,env(safe-area-inset-left)) max(2.4vw,env(safe-area-inset-right)) }
+  #stage { grid-area:1/1/7/2 }
+  main { position:relative }
+  nav,h1,#score,footer,#tip { grid-column:2 }
+  nav { justify-content:space-between; align-self:end }
+  nav a { margin:0 }
+  h1 { grid-row:2; transform:none; max-width:100%; font-size:clamp(21px,2.45vw,32px) }
+  #score { grid-row:3; display:grid; grid-template-columns:1fr 1fr; gap:7px; padding:12px 0; border-block:1px dashed #cabca2 }
+  figure { width:100% }
+  #score figure:last-of-type { grid-area:1/2 }
+  #target { grid-area:3/1/4/3; max-width:100% }
+  footer { grid-row:4; gap:5px }
+  #mode { font-size:15px; padding:3px 7px; gap:5px }
+  #mode svg:last-child { display:none }
+  #tip { grid-row:5; align-self:start }
+}
+@media(min-aspect-ratio:23/20) and (max-height:530px) {
+  main { gap:5px 9px; padding-block:max(3px,env(safe-area-inset-top)) max(3px,env(safe-area-inset-bottom)) }
+  #score { gap:3px; padding:5px 0 }
+  #mode { font-size:14px }
+  h1 { font-size:19px }
+  #tip { line-height:1.18 }
+}
+@media(min-aspect-ratio:23/20) and (max-height:365px) {
+  h1 { display:none }
+  main { grid-template-rows:1fr 0 auto auto auto 1fr }
+  #score { padding:1px 0; gap:2px; border:none }
+  #mode svg { display:none }
+}
+@media(max-height:455px) {
+  dialog { width:min(93%,620px); padding:10px 16px 2px }
+  #heading { font-size:21px; margin-bottom:0 }
+  #panel { gap:6px }
+  #panel .grid { grid-template-columns:repeat(4,1fr) }
+  #panel .grid canvas { width:26px; height:26px }
+  #panel>canvas { display:none }
+  .return { min-height:34px }
+}
+@media(max-height:365px) and (min-width:540px) {
+  dialog { padding-block:8px 2px }
+  #panel { gap:4px }
+  #panel .steps canvas { width:34px; height:34px }
+  #panel .how { font-size:14px; gap:4px }
+  #panel .how canvas { width:34px; height:34px }
+  #panel .rule { font-size:13px }
+  #panel p { font-size:14px }
+  #panel .go { min-height:44px }
+  #panel .numbers { font-size:28px }
+}
+@media(prefers-reduced-motion:reduce){ * {transition:none!important} }

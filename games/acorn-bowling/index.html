@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="acorn-bowling">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">Acorn Bowling</title>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../../analytics.js"></script>
+<script src="../../i18n.js"></script>
+<script defer src="words.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="art.js"></script>
+<script defer src="play.js"></script>
+</head>
+<body>
+<main>
+ <canvas id="woods" aria-hidden="true"></canvas>
+ <canvas id="field" tabindex="0" data-i18n-label="swipe"></canvas>
+ <header>
+ <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12h17"/></svg><span data-i18n="common.back"></span></a>
+ <nav><button id="puzzle" data-i18n="puzzle"></button><button id="ten" data-i18n="ten"></button></nav>
+ <button id="help" data-i18n-label="help">?</button>
+ </header>
+ <button id="status"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b id="number"></b><span id="objective"></span><strong id="points"></strong></button>
+ <div id="message" role="status"></div>
+ <div id="cue"></div>
+ <footer>
+ <button id="reset" data-i18n-label="reset" data-i18n-title="reset"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .8 6"/></svg></button>
+ <nav id="curves" data-i18n-label="bend"></nav>
+ <button id="audio" data-i18n-label="audio" data-i18n-title="audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+ </footer>
+</main>
+<dialog class="paper-panel" aria-labelledby="heading">
+<button id="close" data-i18n-label="close">×</button>
+<canvas id="badge" width="420" height="172" aria-hidden="true"></canvas>
+<h2 id="heading"></h2>
+<div id="content"></div>
+<div id="actions"></div>
+</dialog>
+</body>
+</html>

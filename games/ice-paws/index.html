@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="ice-paws">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="ice-paws.title">Ice Paws</title>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="ice.css">
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M20 12Q13 11 4 12M11 5 4 12l7 7"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 9q3 3 0 6M19 6q5 6 0 12"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="menuIcon" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h11m4 0h3"/><circle cx="9" cy="7" r="2.3"/><circle cx="16" cy="17" r="2.3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+<main>
+  <nav>
+    <a class="icon" data-i18n-label="common.back" data-i18n-title="common.back" href="../../games.html"><svg><use href="#back"/></svg></a>
+    <button id="audio" class="icon"><svg><use href="#sound"/></svg></button>
+    <button id="pause" class="icon" data-i18n-label="ice-paws.pause" data-i18n-title="ice-paws.pause"><svg><use href="#pauseIcon"/></svg></button>
+  </nav>
+  <h1 data-i18n="ice-paws.title"></h1>
+  <section id="score" aria-live="polite">
+    <figure><canvas width="264" height="264"></canvas><figcaption></figcaption></figure>
+    <b id="home">0</b><span id="target"></span><b id="away">0</b>
+    <figure><canvas width="264" height="264"></canvas><figcaption></figcaption></figure>
+  </section>
+  <div id="stage">
+    <canvas id="ice" tabindex="0" role="application" data-i18n-label="ice-paws.drag"></canvas>
+    <div role="status" hidden id="call"></div>
+  </div>
+  <footer>
+    <button id="mode"><svg><use href="#menuIcon"/></svg><span></span><svg><use href="#down"/></svg></button>
+    <button class="icon" id="help" data-i18n-label="ice-paws.help" data-i18n-title="ice-paws.help">?</button>
+  </footer>
+  <div id="tip"></div>
+</main>
+<dialog aria-labelledby="heading">
+  <form method="dialog"><button class="icon" id="dismiss" data-i18n-label="ice-paws.close"><svg><use href="#close"/></svg></button></form>
+  <div id="panel"></div>
+  <a class="return" href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="rink.js"></script>
+<script src="match.js"></script>
+<script src="ice.js"></script>
+</body>
+</html>

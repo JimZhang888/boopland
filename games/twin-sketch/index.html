@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="twin.title">Spot the Difference</title>
+<link rel="stylesheet" href="paper.css">
+<script defer src="../../analytics.js"></script>
+<script src="../../i18n.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M4 12h11q6 0 6 6"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="twin.title"></h1>
+    <button id="book" data-i18n-label="twin.album" data-i18n-title="twin.album"><svg viewBox="0 0 24 24"><path fill="#edc786" d="M4 3h15q2 0 2 2v16H4Z"/><path d="M8 3v18M2 7h4M2 12h4M2 17h4"/><path fill="#fff9ea" d="M11 7h7v6h-7z"/></svg><span data-i18n="twin.album"></span></button>
+  </header>
+  <section id="status">
+    <div id="caption"><b id="num"></b><span id="name"></span></div>
+    <div id="progress" role="status"></div>
+  </section>
+  <div id="stage">
+    <div id="pair">
+      <div class="sheet" tabindex="0" role="group" data-i18n-label="twin.a"><div class="paper"><div class="view"><img draggable="false" alt=""><svg class="ink" viewBox="0 0 480 360"></svg></div></div></div>
+      <div class="sheet" tabindex="0" role="group" data-i18n-label="twin.b"><div class="paper"><div class="view"><img draggable="false" alt=""><svg class="ink" viewBox="0 0 480 360"></svg></div></div></div>
+    </div>
+  </div>
+  <footer>
+    <div id="message" aria-live="polite"></div>
+    <div class="row" id="tools">
+      <button id="zoom" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.2" fill="#cce0d9"/><path d="m15 15 7 7M6.5 10h7M10 6.5v7"/></svg><span data-i18n="twin.zoom"></span></button>
+      <button id="hint"><svg viewBox="0 0 24 24"><path fill="#f6c764" d="M9 16C9 13 5 13 5 8a7 7 0 0 1 14 0c0 4-4 6-4 8z"/><path d="M9 19h6m-5 3h4M12 16v-5l-2-2m2 2 2-2"/></svg><span data-i18n="twin.hint"></span></button>
+    </div>
+    <div class="row" id="done" hidden>
+      <button id="again"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 0 6"/></svg><span data-i18n="twin.again"></span></button>
+      <button id="next"><span></span><svg viewBox="0 0 24 24"><path d="M2 12h19M14 5l7 7-7 7"/></svg></button>
+    </div>
+  </footer>
+</main>
+<dialog aria-labelledby="albumTitle">
+  <div class="top"><h2 id="albumTitle" data-i18n="twin.album"></h2><strong id="total"></strong><button id="close" data-i18n-label="twin.close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+  <div id="pages"></div>
+  <div id="legend" data-i18n="twin.gold"></div>
+</dialog>
+<script src="words.js"></script>
+<script src="sketch.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

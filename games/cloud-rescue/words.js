@@ -1,0 +1,58 @@
+(()=>{
+  const keys='title levels pause resume again next all clear miss guide tilt aim move gust pair bank retry tapped lost rescue clean collect best on off total extra'.split(' ')
+  const strings={
+    'zh-CN':[
+      '云朵救援队','选关','暂停','继续','再来一次','下一关','全部到家啦！','安全到家！','再接一次吧',
+      '沿虚线斜着画云，弹回小屋','在脚下画云，向哪边低就往哪边弹','按住慢瞄，松手成云','瞄准虚线圈，浮岛会移动','风会吹弯弹道','两只一起落，提前画两朵云','借两侧反弹，绕路摘星',
+      '再画一朵云，接住它！','划一小段，画出弹力云','落空了 · 还剩 {n} 次机会',
+      '全部到家','每只只弹一次，不能落空','摘齐星星','最少弹跳 {n}','开启声音','关闭声音','星星 {n} / 72','一次最多留三朵云，落空三次就重试。'
+    ],
+    en:[
+      'Cloud Rescue','Levels','Pause','Resume','Retry','Next','Everyone’s home!','Safe at home!','Give it another go',
+      'Trace the tilted cloud to bounce home','Draw below the paws. Bounce to the lower side','Hold to aim, release to draw','Aim for the dotted ring as the island moves','Wind bends the flight path','Two at once! Draw two clouds ahead','Bounce off the sides to reach stars',
+      'Catch them with another cloud!','Swipe to draw a springy cloud','Missed! {n} tries left',
+      'Bring everyone home','One bounce each, no misses','Collect every star','Fewest bounces · {n}','Sound on','Mute','Stars {n} / 72','Up to three clouds at once. Three misses end the round.'
+    ],
+    ja:[
+      '雲の救助隊','ステージ','一時停止','続ける','もう一度','次へ','みんなおかえり！','無事に到着！','もう一度挑戦',
+      '点線に沿って雲を描いて、おうちへ','足元に雲を描こう。低い方に跳ねるよ','長押しで狙い、離すと雲ができるよ','島が動くよ。点線の輪を狙おう','風で軌道が曲がるよ','一緒に落ちるよ。先に雲を２つ描こう','壁で跳ね返って星を取ろう',
+      'もう一度雲で受け止めよう！','指を滑らせて雲を描こう','落ちちゃった！ あと{n}回',
+      '全員おうちへ','落とさず１匹１回で','星を全部集める','最少バウンド数 {n}','音をオン','音をオフ','星 {n} / 72','雲は同時に３つまで。３回落とすとやり直し。'
+    ],
+    ko:[
+      '구름 구조대','단계 선택','일시 정지','계속','다시 하기','다음','모두 집에 왔어요!','무사히 도착!','한 번 더 도전해요',
+      '점선을 따라 구름을 그려 집으로 보내요','발밑에 구름을 그리면 낮은 쪽으로 튀어요','꾹 눌러 조준하고 놓으면 구름이 생겨요','섬이 움직여요. 점선 원을 노려요','바람이 경로를 바꿔요','둘이 함께 와요. 구름 두 개를 미리 그려요','벽에 튕겨 별을 모아요',
+      '구름을 다시 그려 받아 주세요!','쓱 그리면 구름이 생겨요','놓쳤어요! 기회 {n}번 남음',
+      '모두 집으로','놓치지 않고 한 마리당 한 번씩','별 모두 모으기','최소 튕긴 횟수 {n}','소리 켜기','소리 끄기','별 {n} / 72','구름은 최대 세 개까지 그려요. 세 번 놓치면 다시 시작해요.'
+    ],
+    fr:[
+      'Secours des nuages','Niveaux','Pause','Reprendre','Rejouer','Suite','Tous à la maison !','Bien arrivés !','Encore un essai ?',
+      'Suis le pointillé pour rebondir vers la maison','Trace sous les pattes. Le côté bas donne la direction','Maintiens pour viser, relâche pour tracer','L’île bouge. Vise le cercle en pointillé','Le vent dévie la trajectoire','Deux à la fois ! Prépare deux nuages','Rebondis sur les bords pour les étoiles',
+      'Dessine vite un autre nuage !','Glisse pour tracer un nuage','Raté ! Essais restants · {n}',
+      'Ramener tout le monde','Un rebond chacun, aucun raté','Toutes les étoiles','Record de rebonds · {n}','Activer le son','Couper le son','Étoiles {n} / 72','Trois nuages à la fois. Après trois chutes, il faut recommencer.'
+    ],
+    de:[
+      'Wolkenrettung','Level','Pause','Weiter','Nochmal','Nächstes','Alle sind zu Hause!','Gut gelandet!','Noch ein Versuch',
+      'Zeichne die schräge Wolke nach und spring heim','Male unter den Pfoten. Die tiefere Seite gibt die Richtung an','Halte zum Zielen, lass für die Wolke los','Die Insel bewegt sich. Ziele auf den gestrichelten Ring','Der Wind krümmt die Flugbahn','Zwei auf einmal! Zeichne zwei Wolken vor','Pralle für die Sterne am Rand ab',
+      'Fang sie mit einer neuen Wolke!','Wische für eine Sprungwolke','Verpasst! Versuche übrig · {n}',
+      'Alle nach Hause bringen','Je ein Sprung, kein Absturz','Alle Sterne sammeln','Wenigste Sprünge · {n}','Ton an','Ton aus','Sterne {n} / 72','Bis zu drei Wolken gleichzeitig. Nach drei Abstürzen geht es von vorn los.'
+    ],
+    es:[
+      'Rescate en las nubes','Niveles','Pausa','Seguir','Reintentar','Siguiente','¡Todos en casa!','¡A salvo!','Inténtalo otra vez',
+      'Sigue la línea para saltar a casa','Dibuja bajo las patas. Saltan hacia el lado bajo','Mantén para apuntar y suelta para dibujar','La isla se mueve. Apunta al círculo punteado','El viento desvía el salto','¡Caen dos! Prepara dos nubes','Rebota en los bordes para llegar a las estrellas',
+      '¡Dibuja otra nube para atraparlos!','Desliza para dibujar una nube','¡Se cayó! Intentos restantes · {n}',
+      'Todos en casa','Un salto por animal, sin caídas','Todas las estrellas','Mínimo de saltos · {n}','Activar sonido','Silenciar','Estrellas {n} / 72','Hasta tres nubes a la vez. Tras tres caídas, vuelve a empezar.'
+    ],
+    'pt-BR':[
+      'Resgate nas nuvens','Fases','Pausa','Continuar','Tentar de novo','Avançar','Todos em casa!','A salvo!','Tente outra vez',
+      'Siga o tracejado para pular até a casa','Desenhe sob as patas. O pulo vai para o lado mais baixo','Segure para mirar e solte para desenhar','A ilha se move. Mire no círculo pontilhado','O vento desvia o salto','Dois de uma vez! Prepare duas nuvens','Rebata nas bordas para pegar as estrelas',
+      'Desenhe outra nuvem para pegar o bichinho!','Deslize para desenhar uma nuvem','Caiu! Tentativas restantes · {n}',
+      'Todos em casa','Um salto por bichinho, sem quedas','Todas as estrelas','Menos saltos · {n}','Ativar som','Silenciar','Estrelas {n} / 72','Até três nuvens por vez. Depois de três quedas, tente de novo.'
+    ]
+  }
+  const dict={}
+  for(const [language,rows] of Object.entries(strings)){
+    dict[language]=Object.fromEntries(keys.map((key,i)=>[key,rows[i]]))
+  }
+  BooplandI18n.register('cloud-rescue',dict)
+})()

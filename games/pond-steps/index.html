@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="pond-steps">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcf2df">
+<title data-i18n="pond-steps.title">Pond Steps</title>
+<script defer src="../../analytics.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 24 24"><path d="M11 5 4 12l7 7M5 12q9-1 16 0"/></svg><span data-i18n="common.back"></span>
+    </a>
+    <h1><span data-i18n="pond-steps.title"></span><canvas id="dragon" width="116" height="96" aria-hidden="true"></canvas></h1>
+    <nav>
+      <button id="audio" data-i18n-label="pond-steps.sound" data-i18n-title="pond-steps.sound" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg>
+      </button>
+      <button id="help" data-i18n-label="pond-steps.help" data-i18n-title="pond-steps.help"><svg viewBox="0 0 24 24"><path d="M3 12C3 0 22 0 21 12C21 24 3 24 3 12ZM9 9C9 4 18 6 14 11Q12 12 12 14M12 17v.3"/></svg></button>
+    </nav>
+  </header>
+  <section id="stats">
+    <button id="map" data-i18n-title="pond-steps.map">
+      <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      <span id="level"></span>
+      <svg viewBox="0 0 24 24" class="down"><path d="M5 9l7 6 7-6"/></svg>
+    </button>
+    <div id="count"><canvas id="leaf" width="88" height="70"></canvas><span id="left"></span></div>
+    <button id="collection" data-i18n-title="pond-steps.collection"><canvas id="fly" width="76" height="74"></canvas><span id="total"></span></button>
+  </section>
+  <div id="stage" role="group" data-i18n-label="pond-steps.title">
+    <canvas id="water"></canvas><canvas id="game" aria-hidden="true"></canvas><div id="pads"></div>
+  </div>
+  <footer>
+    <div id="cue" aria-live="polite"></div>
+    <div id="tools">
+      <button id="restart" data-i18n-title="pond-steps.restart"><svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M3 4l1 7 7-1"/></svg><span data-i18n="pond-steps.restart"></span></button>
+      <button id="undo" class="green" data-i18n-title="pond-steps.undo"><svg viewBox="0 0 24 24"><path d="M10 5 3 11l7 6M4 11q17-3 17 8"/></svg><span data-i18n="pond-steps.undo"></span></button>
+      <button id="hint" data-i18n-title="pond-steps.hint"><svg viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8C5 0 19 0 19 9c0 4-4 5-4 8zM10 21h4M12 16l-1-6 3 1"/></svg><span data-i18n="pond-steps.hint"></span></button>
+    </div>
+  </footer>
+</main>
+<dialog id="popup" aria-labelledby="caption">
+  <button id="close" data-i18n-label="pond-steps.close"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M6 18 18 6"/></svg></button>
+  <h2 id="caption"></h2>
+  <section id="rules">
+    <div><canvas width="128" height="98"></canvas><p data-i18n="pond-steps.basic"></p></div>
+    <div><canvas width="128" height="98"></canvas><p data-i18n="pond-steps.goal"></p></div>
+    <div><canvas width="128" height="98"></canvas><p data-i18n="pond-steps.double"></p></div>
+    <div><canvas width="128" height="98"></canvas><p data-i18n="pond-steps.eddy"></p></div>
+    <div><canvas width="128" height="98"></canvas><p data-i18n="pond-steps.arrow"></p></div>
+    <div><canvas width="128" height="98"></canvas><p data-i18n="pond-steps.perfect"></p></div>
+  </section>
+  <section id="atlas">
+    <div id="book"><button id="prev" data-i18n-label="pond-steps.prev">‹</button><strong id="pack"></strong><button id="next" data-i18n-label="pond-steps.next">›</button></div>
+    <div id="grid"></div>
+    <button id="wardrobe"><canvas width="70" height="74"></canvas><span></span></button>
+  </section>
+  <section id="closet">
+    <p id="caught"></p><p data-i18n="pond-steps.perfect"></p>
+    <div id="hats"></div>
+    <p data-i18n="pond-steps.unlock"></p>
+    <button id="levels" class="green" data-i18n="pond-steps.map"></button>
+  </section>
+  <section id="prize">
+    <canvas id="celebrate" width="580" height="304"></canvas>
+    <p id="achievement"></p><p id="progress"></p>
+    <button id="gift"><canvas width="90" height="88"></canvas><span data-i18n="pond-steps.gift"></span></button>
+    <div id="again">
+      <button id="replay" data-i18n="pond-steps.replay"></button>
+      <button class="green" id="continue"></button>
+    </div>
+  </section>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="locale.js"></script>
+<script src="pond.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

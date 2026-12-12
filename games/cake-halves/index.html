@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cake-halves">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="cake-halves.title">蛋糕分一分</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3.5 10 3 10 10 3 10ZM14 3 21 3 21 10 14 10ZM3 14 10 14 10 21 3 21ZM14 14 21 14 21 21 14 21Z"/></symbol>
+    <symbol id="mix" viewBox="0 0 24 24"><path d="M2 6 Q8 5 11 11 T21 18 M17 14 21 18 17 22M2 18 Q7 18 9 15 M13 9 Q16 5 21 6 M17 2 21 6 17 10"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 10 A9 9 0 1 1 4 17 M3 3 3 10 10 9"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12 Q13 11 21 12 M14 5 21 12 14 19"/></symbol>
+    <symbol id="prize" viewBox="0 0 24 24"><path d="M12 1 15.5 8 23 9 17.6 14.4 19 22 12 18.3 5 22 6.4 14.4 1 9 8.5 8Z"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5 19 19 M19 5 5 19"/></symbol>
+    <symbol id="albumIcon" viewBox="0 0 24 24"><path d="M2 7 Q1 3 7 3 L21 3 21 21 6 21 Q2 21 2 17Z M2 17 Q2 14 6 14 H21 M6 18 H21 M9 3 V11 L12 8 15 11 V3"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><path d="M5 10 19 10 19 21 5 21Z M8 10 V7 C8 1 16 1 16 7 V10 M12 14V17"/></symbol>
+  </defs>
+</svg>
+<div class="shell">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg class="back"><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="cake-halves.title"></h1>
+    <nav>
+      <button id="audio" class="icon"><svg><path d="M3 9 7 9 13 4 13 20 7 15 3 15Z"/><path class="on" d="M16 8 Q20 12 16 16 M19 5 Q25 12 19 19"/><path class="off" d="M16 9 22 15 M16 15 22 9"/></svg></button>
+      <button class="icon" id="help" data-i18n-title="cake-halves.help" data-i18n-label="cake-halves.help"><svg><path d="M8 9 Q8 5 12 5 Q17 5 16 10 C15 12 12 11 12 15 M12 18v.3"/><circle cx="12" cy="12" r="11"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <section class="order">
+      <div class="pair">
+        <svg class="friend bunny" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M21 39 C2 -3 26 -10 32 31 Q37 30 43 31 C43 -10 68 -3 55 36 C79 64 56 72 36 71 C8 72 3 55 21 39Z" fill="#fffaf0"/>
+          <path d="M21 13 Q20 23 25 30 M52 12 50 27" stroke="#edb4a2" stroke-width="5"/>
+          <path d="M17 64 Q34 74 58 62 Q47 74 24 69Z" fill="#e7c9a4" stroke="none"/>
+          <path class="eyes" d="M25 49v2 M50 48v2" stroke-width="3.7"/>
+          <path class="joy" d="M21 51q4 -8 8 0 M46 50q4 -8 8 0" stroke-width="3"/>
+          <path d="M34 53q3 5 5 0q3 5 5 0 M38 51h2"/>
+          <path d="M17 56l6 -1 M53 55l5 -1" stroke-width="6" stroke="#f3b5a2"/>
+          <path d="M26 69 Q27 63 32 65 Q35 68 32 72 Q25 75 26 69 M47 69 Q48 63 53 65 Q57 69 53 72 Q46 74 47 69" fill="#fff8e9"/>
+        </svg>
+        <strong id="a"></strong><i></i><strong id="b"></strong>
+        <svg class="friend" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M18 39 C1 27 15 12 28 23 L31 28 Q40 25 51 29 C58 9 82 26 65 40 C82 67 60 71 39 71 C13 71 5 57 18 39Z" fill="#e4b077"/>
+          <path d="M19 63 Q42 72 63 62 Q54 74 29 69Z" fill="#ca9056" stroke="none"/>
+          <path d="M19 33 Q16 26 23 29 M58 30 Q65 26 63 34 M17 39 Q21 31 31 28 M51 29 Q61 33 65 40" stroke="#93613f"/>
+          <ellipse cx="40" cy="55" rx="11" ry="9" fill="#fff2d2" stroke="none"/>
+          <path class="eyes" d="M27 47V49 M53 47V49" stroke-width="3.7"/>
+          <path class="joy" d="M23 49q4 -8 8 0 M49 49q4 -8 8 0" stroke-width="3"/>
+          <path d="M38 51h4q-1 5-4 0 M40 53v2 M35 55q2 5 5 0q3 5 5 0"/>
+          <path d="M19 54l5 1 M56 55l5 -1" stroke-width="6" stroke="#f29578"/>
+          <path d="M24 69 Q25 63 30 65 Q33 68 30 72 Q23 75 24 69 M46 69 Q47 63 52 65 Q56 69 52 72 Q45 74 46 69" fill="#ecc18c"/>
+        </svg>
+      </div>
+      <div class="goal"><span id="margin"></span><span id="protect"><svg class="gold"><use href="#prize"/></svg><span data-i18n="cake-halves.avoid"></span></span></div>
+    </section>
+    <div id="stage">
+      <canvas id="table" tabindex="0" data-i18n-label="cake-halves.swipe"></canvas>
+      <div class="label" hidden></div><div class="label" hidden></div>
+    </div>
+    <section class="bottom">
+      <div id="message" role="status" aria-live="polite"></div>
+      <div class="actions">
+        <button id="book"><svg><use href="#grid"/></svg><span></span></button>
+        <button id="mode"><svg><use href="#mix"/></svg><span></span></button>
+        <button id="retry" hidden><svg><use href="#again"/></svg><span></span></button>
+        <button id="next" hidden><span></span><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="best"></div>
+    </section>
+  </main>
+</div>
+<dialog id="guide" aria-labelledby="helpTitle">
+  <section class="dialog-head"><h2 id="helpTitle" data-i18n="cake-halves.help"></h2><button class="icon close" data-i18n-label="cake-halves.close"><svg><use href="#cross"/></svg></button></section>
+  <p data-i18n="cake-halves.how"></p>
+  <p data-i18n="cake-halves.rules"></p>
+  <div id="scale"></div>
+  <p data-i18n="cake-halves.run"></p>
+  <p class="keys" data-i18n="cake-halves.keys"></p>
+</dialog>
+<dialog id="album" aria-labelledby="albumTitle">
+  <section class="dialog-head"><h2 id="albumTitle" data-i18n="cake-halves.book"></h2><b id="sum"></b><button class="icon close" data-i18n-label="cake-halves.close"><svg><use href="#cross"/></svg></button></section>
+  <div id="pages"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="cakes.js"></script>
+<script src="bakery.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

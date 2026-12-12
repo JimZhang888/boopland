@@ -1,0 +1,46 @@
+(() => {
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const rows={
+    title:['圈块菜园','Garden Plots','しかく畑','네모 텃밭','Carrés potagers','Beet für Beet','Huerto a cuadros','Horta em blocos'],
+    board:['菜园','Garden','畑','텃밭','Potager','Garten','Huerto','Horta'],
+    help:['种菜方法','How to plant','遊び方','게임 방법','Comment jouer','Spielregeln','Cómo jugar','Como jogar'],
+    close:['关闭','Close','閉じる','닫기','Fermer','Schließen','Cerrar','Fechar'],
+    levels:['选择菜园','Choose a garden','畑を選ぶ','텃밭 선택','Les potagers','Garten wählen','Elige un huerto','Escolha a horta'],
+    level:['第 {n} 关','Level {n}','第{n}問','{n}단계','Niveau {n}','Garten {n}','Nivel {n}','Fase {n}'],
+    prev:['上一页','Previous page','前のページ','이전 페이지','Page précédente','Vorige Seite','Página anterior','Página anterior'],
+    forward:['下一页','Next page','次のページ','다음 페이지','Page suivante','Nächste Seite','Página siguiente','Próxima página'],
+    daily:['今日菜园','Daily garden','今日の畑','오늘의 텃밭','Défi du jour','Tagesbeet','Huerto diario','Horta do dia'],
+    undo:['撤销','Undo','戻す','실행 취소','Annuler','Zurück','Deshacer','Desfazer'],
+    reset:['重种','Reset','やり直す','초기화','Effacer','Neustart','Reiniciar','Reiniciar'],
+    hint:['提示','Hint','ヒント','힌트','Indice','Tipp','Pista','Dica'],
+    again:['再种一次','Replay','もう一度','다시 하기','Rejouer','Nochmal','Repetir','Repetir'],
+    next:['下一关','Next level','次の畑','다음 단계','Suite','Weiter','Siguiente','Próxima'],
+    sure:['清空这块菜园，重新开始吗？','Clear this garden and start over?','この畑を空にしてやり直しますか？','텃밭을 비우고 다시 시작할까요?','Vider ce potager et recommencer ?','Dieses Feld leeren und neu beginnen?','¿Vaciar el huerto y volver a empezar?','Limpar a horta e recomeçar?'],
+    start:['拖出长方形，种满菜园','Drag rectangles to fill the garden','長方形で畑を埋めよう','직사각형으로 텃밭을 채워요','Trace des rectangles','Ziehe Rechtecke auf','Traza rectángulos','Desenhe retângulos'],
+    sub:['每块一张牌，格数等于数字','One sign per plot. Match its number of cells.','1区画に札は1枚。数字と同じマス数に','한 구역에 팻말 하나, 숫자만큼 칸을 넣어요','Une pancarte par parcelle. Le nombre indique sa taille en cases.','Ein Schild pro Beet. Die Zahl gibt die Anzahl der Kästchen an.','Un letrero por parcela. El número indica cuántas casillas ocupa.','Uma placa por canteiro. O número indica quantas casas ele ocupa.'],
+    rules:['从一角拖到对角，或依次点两角。每块恰有一张牌，面积等于牌上数字。种满所有格子。','Drag between opposite corners or tap them in turn. Cover every cell. Each rectangle needs one sign and exactly that many cells.','対角の2マスをドラッグか順にタップ。札1枚と、その数字と同じ数のマスを囲み、畑を埋めよう。','대각선 두 모서리를 잇거나 차례로 눌러요. 팻말 하나와 그 숫자만큼의 칸을 직사각형으로 묶어 텃밭을 채워요.','Relie deux coins opposés en glissant ou touche-les un à un. Couvre toute la grille. Chaque rectangle contient une pancarte et autant de cases qu’indiqué.','Ziehe von Ecke zu Ecke oder tippe beide nacheinander an. Fülle das Feld mit Rechtecken. Jedes enthält ein Schild und so viele Kästchen, wie die Zahl angibt.','Arrastra entre dos esquinas opuestas o tócalas en orden. Llena todo el huerto. Cada rectángulo lleva un solo letrero y tantas casillas como indique.','Arraste entre cantos opostos ou toque em um de cada vez. Preencha a horta. Cada retângulo tem uma placa e o número de casas indicado nela.'],
+    controls:['点已种的菜畦可移除。提示会先给线索，再点一次看边框。','Tap a planted plot to remove it. Tap Hint for a clue, then again for an outline.','植えた区画をタップで消去。ヒントは1回で手がかり、2回で枠を表示。','심은 곳을 누르면 지워져요. 힌트를 한 번 더 누르면 테두리가 보여요.','Touche une parcelle pour l’effacer. Un indice te guide, un deuxième montre le contour.','Tippe auf ein Beet, um es zu entfernen. Der erste Tipp hilft, der zweite zeigt den Umriss.','Toca una parcela para borrarla. Pide otra pista para ver el contorno.','Toque no canteiro para apagá-lo. Peça outra dica para ver o contorno.'],
+    award:['不用提示收获一朵小雏菊。','Finish without hints to earn a daisy.','ヒントなしでクリアすると花が咲くよ。','힌트 없이 끝내면 데이지를 받아요.','Termine sans indice pour gagner une fleur.','Ohne Tipp gibt es eine Blume.','Gana una flor al resolver sin pistas.','Ganhe uma flor ao concluir sem dicas.'],
+    keys:['方向键移动，回车选角，Esc 取消，Z 撤销。','Arrows move, Enter selects, Esc cancels, Z undoes.','矢印で移動、Enterで選択、Escで解除、Zで戻す。','방향키로 이동, Enter 선택, Esc 취소, Z 되돌리기.','Flèches pour bouger, Entrée pour choisir, Échap pour quitter la sélection, Z pour annuler.','Pfeile bewegen, Enter wählt, Esc bricht ab, Z nimmt zurück.','Flechas para mover, Intro para elegir, Esc para cancelar, Z para deshacer.','Setas movem, Enter seleciona, Esc cancela, Z desfaz.'],
+    corner:['再点对角','Tap the opposite corner','対角のマスをタップ','반대 모서리를 눌러요','Touche le coin opposé','Gegenecke antippen','Toca la esquina opuesta','Toque no canto oposto'],
+    ready:['松手种下','Release to plant','離して植える','놓아서 심기','Relâche pour planter','Zum Pflanzen loslassen','Suelta para plantar','Solte para plantar'],
+    tap:['点一下移除菜畦','Tap to remove this plot','タップで区画を消す','눌러서 지우기','Touche pour effacer','Zum Entfernen tippen','Toca para borrar','Toque para apagar'],
+    overlap:['和已种的菜畦重叠了','Plots cannot overlap','他の区画と重なっているよ','이미 심은 곳과 겹쳐요','Les parcelles se chevauchent','Beete dürfen sich nicht überlappen','Las parcelas se solapan','Os canteiros se sobrepõem'],
+    empty:['要圈进一张数字牌','Include a sign','札を入れよう','팻말을 넣어 주세요','Inclus une pancarte','Ein Schild fehlt','Incluye un letrero','Inclua uma placa'],
+    many:['一块只能有一张牌','Only one sign per plot','札は1区画に1枚だけ','팻말은 하나만 넣어요','Une seule pancarte par parcelle','Nur ein Schild pro Beet','Solo un letrero por parcela','Só uma placa por canteiro'],
+    area:['需要 {n} 格','Needs {n} cells','{n}マス必要','{n}칸이 필요해요','Il faut {n} cases','{n} Kästchen nötig','Necesitas {n} casillas','São necessárias {n} casas'],
+    planted:['种好了！','Planted!','植えたよ！','심었어요!','C’est planté !','Gepflanzt!','¡Plantado!','Plantado!'],
+    blocked:['有格子种不了，试试调整菜畦','A cell is cut off.','埋まらないマスがあるよ','빈칸이 막혔어요. 구역을 바꿔 보세요','Une case est isolée.','Ein Feld ist blockiert.','Queda una casilla aislada.','Uma casa ficou isolada.'],
+    wrong:['这块挡路了，点它移除','This plot blocks a solution. Tap to remove.','この区画をタップして消そう','여기가 막혀 있어요. 눌러서 지워요','Cette parcelle bloque la solution. Touche-la pour l’effacer.','Dieses Beet steht im Weg. Zum Entfernen antippen.','Esta parcela bloquea el paso. Tócala para borrarla.','Este canteiro bloqueia a solução. Toque para apagar.'],
+    only:['这张牌只有一种圈法','Only one shape fits this sign','この札の囲み方は1通り','이 팻말은 한 가지 방법만 가능해요','Un seul tracé pour cette pancarte','Hier passt nur ein Rechteck','Solo una forma encaja aquí','Só uma forma cabe aqui'],
+    reach:['只有一块菜畦能盖住这里','Only one plot can cover this cell','ここを囲める区画は1つだけ','여기를 덮는 구역은 하나뿐이에요','Une seule parcelle peut couvrir cette case','Nur ein Beet kann dieses Feld bedecken','Solo una parcela cubre esta casilla','Só um canteiro cobre esta casa'],
+    try:['从这张牌推一推','Try this sign first','この札から考えよう','이 팻말부터 시작해요','Essaie cette pancarte','Versuche dieses Schild','Prueba con este letrero','Comece por esta placa'],
+    more:['再点提示看边框','Hint again for an outline','もう一度で枠を表示','힌트를 다시 눌러 테두리 보기','Un autre indice pour le contour','Noch ein Tipp zeigt den Umriss','Otra pista muestra el contorno','Outra dica mostra o contorno'],
+    trace:['沿虚线圈出菜畦','Follow the dashed outline','点線に沿って囲もう','점선을 따라 그려요','Suis les pointillés','Folge der gestrichelten Linie','Sigue la línea discontinua','Siga o contorno pontilhado'],
+    win:['丰收啦！','Harvest time!','大収穫！','수확 성공!','Belle récolte !','Erntezeit!','¡Buena cosecha!','Bela colheita!'],
+    all:['72 块菜园大丰收！','All 72 gardens complete!','全72問クリア！','텃밭 72개 완성!','72 potagers terminés !','Alle 72 Gärten fertig!','¡72 huertos completos!','72 hortas completas!'],
+    daisy:['独立种满，收获雏菊','A daisy for solving without hints','ヒントなしでお花を獲得','힌트 없이 성공해 데이지 획득','Une fleur pour ta solution sans indice','Eine Blume fürs Lösen ohne Tipp','Una flor por resolver sin pistas','Uma flor por concluir sem dicas']
+  };
+  BooplandI18n.register('garden-plots', Object.fromEntries(langs.map((lang,i)=>
+    [lang,Object.fromEntries(Object.entries(rows).map(([key,row])=>[key,row[i]]))])));
+})();

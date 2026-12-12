@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="garden-plots">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="garden-plots.title">Garden Plots</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="garden.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 32 32"><path d="M14 6 4 16l10 10M5 16q13-1 23 0"/></svg>
+      </a>
+      <h1 data-i18n="garden-plots.title"></h1>
+      <button id="help" data-i18n-label="garden-plots.help" data-i18n-title="garden-plots.help">
+        <svg viewBox="0 0 32 32"><path d="M10 11c0-7 13-8 12 0-.5 5-6 4-6 10M16 26v.3"/></svg>
+      </button>
+    </header>
+    <canvas id="basket" width="600" height="396" aria-hidden="true"></canvas>
+    <section id="stats">
+      <button id="choose" data-i18n-title="garden-plots.levels">
+        <svg viewBox="0 0 32 32"><path d="M4 5h9v9H4zm15 0h9v9h-9zM4 19h9v9H4zm15 0h9v9h-9z"/></svg>
+        <span id="level"></span>
+        <svg viewBox="0 0 32 32"><path d="m8 13 8 8 8-8"/></svg>
+      </button>
+      <div id="counter">
+        <svg viewBox="0 0 32 32"><path fill="#b5cd82" d="M16 20Q3 21 3 8q13 1 13 12Zm0-3Q16 3 30 3q-2 14-14 14Z"/><path d="m9 14 7 6 7-10m-7 10v7M7 28q8-3 18 0"/></svg>
+        <strong id="number"></strong>
+        <div id="bar"><i></i></div>
+      </div>
+    </section>
+    <section id="stage">
+      <canvas id="board" tabindex="0" role="application" aria-describedby="note" data-i18n-label="garden-plots.board"></canvas>
+    </section>
+    <div id="note" role="status"><b></b><div><canvas id="bloom" width="96" height="96" hidden></canvas><span></span></div></div>
+    <nav>
+      <button id="undo" data-i18n-title="garden-plots.undo">
+        <svg viewBox="0 0 32 32"><path d="M12 5 4 13l8 8M5 13c12-1 22-2 22 7q0 7-12 7"/></svg>
+        <span data-i18n="garden-plots.undo"></span>
+      </button>
+      <button id="clear" data-i18n-title="garden-plots.reset">
+        <svg viewBox="0 0 32 32"><path d="M6 12a11 11 0 1 1 0 9M5 4v9l9-1"/></svg>
+        <span data-i18n="garden-plots.reset"></span>
+      </button>
+      <button id="hint" class="green">
+        <svg viewBox="0 0 32 32"><path fill="#ffdf91" d="M12 22c0-4-6-5-5-12 1-9 17-10 18 0 1 7-5 8-5 12Z"/><path d="M13 26h6m-5 3h4M12 11q0-3 4-4"/></svg>
+        <span data-i18n="garden-plots.hint"></span>
+      </button>
+      <button id="again" data-i18n="garden-plots.again"></button>
+      <button id="next" class="green"></button>
+    </nav>
+  </main>
+  <dialog id="book" aria-labelledby="heading">
+    <button id="close" data-i18n-label="garden-plots.close">
+      <svg viewBox="0 0 32 32"><path d="M7 7l18 18M7 25 25 7"/></svg>
+    </button>
+    <h2 id="heading"></h2>
+    <section id="manual">
+      <canvas width="560" height="244" aria-hidden="true"></canvas>
+      <p data-i18n="garden-plots.rules"></p>
+      <p data-i18n="garden-plots.controls"></p>
+      <p data-i18n="garden-plots.award"></p>
+      <p id="keys" data-i18n="garden-plots.keys"></p>
+    </section>
+    <section id="picker">
+      <button id="daily"></button>
+      <div id="pages">
+        <button id="prev" data-i18n-label="garden-plots.prev">‹</button>
+        <strong></strong>
+        <button id="forward" data-i18n-label="garden-plots.forward">›</button>
+      </div>
+      <div id="list"></div>
+      <footer><span></span><canvas width="80" height="80"></canvas><span></span></footer>
+    </section>
+    <section id="confirm">
+      <p data-i18n="garden-plots.sure"></p>
+      <button class="green" data-i18n="garden-plots.reset"></button>
+    </section>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="words.js"></script>
+  <script src="levels.js"></script>
+  <script src="puzzle.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

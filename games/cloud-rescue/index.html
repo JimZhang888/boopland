@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cloud-rescue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">云朵救援队</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="field" data-i18n-label="guide" tabindex="0"></canvas>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 28 28"><path d="M12 6 4 14l8 8M5 14q9 -1 19 0"/></svg><span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="title"></h1>
+    <button id="map" data-i18n-label="levels" data-i18n-title="levels">
+      <svg viewBox="0 0 28 28"><path d="M4 5h8v8H4zM17 5h7v8h-7zM4 17h8v7H4zM17 17h7v7h-7z"/></svg>
+      <b id="stage"></b>
+    </button>
+    <div class="counter" aria-live="polite">
+      <svg viewBox="0 0 28 28" class="paw"><path d="M6 21q-1-4 5-9q3-3 6 0q8 6 5 10q-2 3-6 1q-2-1-4 0q-5 2-6-2"/><ellipse cx="4" cy="12" rx="2.3" ry="3.3"/><ellipse cx="10" cy="6" rx="2.4" ry="3.5"/><ellipse cx="18" cy="6" rx="2.4" ry="3.5"/><ellipse cx="24" cy="12" rx="2.3" ry="3.3"/></svg>
+      <b id="saved"></b>
+      <span class="gold">★</span><b id="picked"></b>
+    </div>
+    <div id="right">
+    <button id="sound"><svg viewBox="0 0 28 28"><path d="M4 11h5l6-6v18l-6-6H4Z"/><path id="waves" d="M19 10q4 4 0 8m3-12q7 8 0 16"/><path id="muted" d="m19 11 6 6m-6 0 6-6"/></svg></button>
+    <button id="reset" data-i18n-label="again" data-i18n-title="again"><svg viewBox="0 0 28 28"><path d="M5 11a10 10 0 1 1 1 9 M5 4v8l8 -1"/></svg></button>
+    <button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 28 28"><path d="M10 6v16M18 6v16" stroke-width="4"/></svg></button>
+    </div>
+  </header>
+  <aside id="hint" role="status"></aside>
+  <section id="veil" hidden>
+    <article role="dialog" aria-labelledby="heading">
+      <h2 id="heading"></h2>
+      <div id="content"></div>
+      <footer></footer>
+    </article>
+  </section>
+  <canvas id="paper" aria-hidden="true"></canvas>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="flight.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

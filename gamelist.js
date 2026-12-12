@@ -4847,6 +4847,546 @@ window.GAME_LIST = [
       'pt-BR': { title: "Closet da deusa", description: "Escolha penteado, maquiagem e roupas e tire fotos em oito cenários de aquarela." }
     }
   },
+  {
+    title: "小鸟让一让",
+    description: "看鸟喙指向哪儿，点一下，让前方空着的小鸟先飞走。",
+    searchAliases: ["单指精选", "One-Touch Picks", "小鸟飞走", "箭头"],
+    path: "./games/bird-parade/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/bird-parade/cover-play.webp",
+    compositeScore: 90.8,
+    order: 180,
+    locales: {
+      en: { title: "Bird Parade", description: "Follow the beaks. Tap a bird with a clear path to let it fly away." },
+      ja: { title: "小鳥のパレード", description: "くちばしの向きを見て、前が空いている小鳥からタップして飛ばそう。" },
+      ko: { title: "새들의 행진", description: "부리가 향한 쪽이 비어 있는 새부터 톡톡 눌러 날려 보내세요." },
+      fr: { title: "Volée d’oiseaux", description: "Suivez les becs du regard et touchez les oiseaux qui ont le champ libre." },
+      de: { title: "Vogelparade", description: "Wohin zeigt der Schnabel? Tippe Vögel mit freier Flugbahn an." },
+      es: { title: "Desfile de aves", description: "Fíjate en los picos y toca los pájaros que tengan el camino libre." },
+      'pt-BR': { title: "Desfile de aves", description: "Siga a direção dos bicos e toque nos passarinhos com o caminho livre." }
+    }
+  },
+  {
+    title: "染色花田",
+    description: "轻点色印，让花田一圈圈铺开。试试几步能让满园花朵同色。",
+    searchAliases: ["单指精选", "One-Touch Picks", "染色", "漫水填充"],
+    path: "./games/ink-bloom/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/ink-bloom/cover-play.webp",
+    compositeScore: 90.8,
+    order: 181,
+    locales: {
+      en: { title: "Ink Bloom", description: "Tap a color to spread it to neighboring flowers. How few taps can tint the whole garden?" },
+      ja: { title: "花畑染め", description: "色を選んで隣の花へ広げよう。何手で花畑を一色にできるかな？" },
+      ko: { title: "꽃밭 물들이기", description: "색을 골라 이웃한 꽃까지 물들여 보세요. 몇 번 만에 한 색으로 만들 수 있을까요?" },
+      fr: { title: "Fleurs d’encre", description: "Touchez une couleur pour la répandre de fleur en fleur. Unifiez le jardin en un minimum de coups." },
+      de: { title: "Blütenfarben", description: "Wähle eine Farbe und färbe die Nachbarblüten mit. Wie wenige Züge brauchst du für den ganzen Garten?" },
+      es: { title: "Flores de tinta", description: "Elige un color y extiéndelo de flor en flor. Tiñe el jardín en el menor número de pasos." },
+      'pt-BR': { title: "Flores de tinta", description: "Escolha uma cor e espalhe-a de flor em flor. Pinte o jardim com o mínimo de toques." }
+    }
+  },
+  {
+    title: "莓果圈圈",
+    description: "划过相邻的同种莓果，围成一圈，就能收走整盘同款。",
+    searchAliases: ["单指精选", "One-Touch Picks", "连线消除"],
+    path: "./games/berry-loop/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/berry-loop/cover-play.webp",
+    compositeScore: 92.0,
+    order: 182,
+    locales: {
+      en: { title: "Berry Loop", description: "Link neighboring berries of one kind. Close a loop to pick every berry of that kind." },
+      ja: { title: "ベリーのわっか", description: "同じベリーを隣どうしつなごう。輪にすれば、同じ種類をまとめて収穫！" },
+      ko: { title: "베리 고리", description: "같은 열매를 이웃끼리 이으세요. 고리를 만들면 그 열매를 전부 딸 수 있어요." },
+      fr: { title: "Boucle de baies", description: "Reliez les baies voisines de même sorte. Fermez la boucle pour les cueillir toutes." },
+      de: { title: "Beerenkreis", description: "Verbinde gleiche Beeren nebeneinander. Schließe den Kreis und pflücke alle dieser Sorte." },
+      es: { title: "Aro de bayas", description: "Une bayas iguales que estén juntas. Cierra el círculo para recoger todas las de ese tipo." },
+      'pt-BR': { title: "Laço de frutas", description: "Ligue as frutinhas iguais que estão lado a lado. Feche o círculo e colha todas daquele tipo." }
+    }
+  },
+  {
+    title: "沙丘引泉",
+    description: "用手指在沙里挖条水渠，把清泉引到花盆里，看小花绽放。",
+    searchAliases: ["单指精选", "One-Touch Picks", "挖沙", "引水"],
+    path: "./games/sand-springs/index.html",
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/sand-springs/cover-play.webp",
+    compositeScore: 91.8,
+    order: 183,
+    locales: {
+      en: { title: "Dune Springs", description: "Dig channels in the sand and guide spring water to the pots to make the flowers bloom." },
+      ja: { title: "砂丘の泉", description: "指で砂に水路を掘り、植木鉢まで水を届けて花を咲かせよう。" },
+      ko: { title: "모래 언덕의 샘", description: "모래에 물길을 파서 화분까지 샘물을 보내고 꽃을 피워 보세요." },
+      fr: { title: "Sources des dunes", description: "Creusez des rigoles dans le sable pour arroser les pots et faire éclore les fleurs." },
+      de: { title: "Dünenquellen", description: "Grabe Rinnen in den Sand und leite das Wasser zu den Töpfen, bis die Blumen blühen." },
+      es: { title: "Manantial de las dunas", description: "Cava canales en la arena y lleva el agua a las macetas para que florezcan." },
+      'pt-BR': { title: "Nascentes nas dunas", description: "Abra canais na areia e leve a água até os vasos para as flores desabrocharem." }
+    }
+  },
+  {
+    title: "巷口投篮",
+    description: "朝篮筐轻轻一划，擦板也好，空心也好，看看能连进几球。",
+    searchAliases: ["单指精选", "One-Touch Picks", "篮球"],
+    path: "./games/hoop-alley/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/hoop-alley/cover-play.webp",
+    compositeScore: 91.3,
+    order: 184,
+    locales: {
+      en: { title: "Alley Hoops", description: "Swipe toward the hoop. Bank it in or hit a clean swish to keep the streak going." },
+      ja: { title: "路地裏バスケ", description: "リングに向かってスワイプ。ボードを使う？ 直接決める？ 連続ゴールに挑戦しよう。" },
+      ko: { title: "골목 농구", description: "골대를 향해 손끝을 밀어 보세요. 백보드를 맞히거나 깔끔하게 넣어 연속 골에 도전하세요." },
+      fr: { title: "Paniers de rue", description: "Glissez vers le panier. Avec ou sans la planche, enchaînez les tirs réussis." },
+      de: { title: "Gassenbasketball", description: "Wische zum Korb. Triff direkt oder über das Brett. Wie lang wird deine Serie?" },
+      es: { title: "Canastas de calle", description: "Desliza hacia el aro. Con tablero o sin él, ¿cuántas seguidas puedes encestar?" },
+      'pt-BR': { title: "Basquete de rua", description: "Deslize em direção à cesta. Com ou sem tabela, quantas você acerta em sequência?" }
+    }
+  },
+  {
+    title: "小镇道岔",
+    description: "轻点道岔改变路线，把一列列小火车送到标记相同的车站。",
+    searchAliases: ["单指精选", "One-Touch Picks", "铁路", "火车"],
+    path: "./games/switchyard/index.html",
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/switchyard/cover-play.webp",
+    compositeScore: 90.0,
+    order: 185,
+    locales: {
+      en: { title: "Town Switchyard", description: "Tap the switches to guide each little train to the station with its matching symbol." },
+      ja: { title: "町の分岐線", description: "分岐をタップして線路を切り替え、列車を同じ印の駅へ導こう。" },
+      ko: { title: "마을 기찻길", description: "분기점을 눌러 선로를 바꾸고 열차를 같은 표식의 역으로 보내세요." },
+      fr: { title: "Aiguillages du village", description: "Touchez les aiguillages pour guider chaque train vers la gare portant le même symbole." },
+      de: { title: "Kleine Weichenstadt", description: "Tippe auf die Weichen und leite jeden Zug zum Bahnhof mit dem passenden Zeichen." },
+      es: { title: "Vías del pueblo", description: "Toca los desvíos para guiar cada tren a la estación con el mismo símbolo." },
+      'pt-BR': { title: "Trilhos da vila", description: "Toque nos desvios para guiar cada trem até a estação com o mesmo símbolo." }
+    }
+  },
+  {
+    title: "指尖陶坊",
+    description: "指尖推一推，拉出喜欢的器形。挑好釉色，开窑收藏自己的陶器。",
+    searchAliases: ["单指精选", "One-Touch Picks", "陶艺", "拉坯"],
+    path: "./games/clay-studio/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/clay-studio/cover-play.webp",
+    compositeScore: 93.0,
+    order: 186,
+    locales: {
+      en: { title: "Clay Studio", description: "Shape clay with your fingertip, pick a glaze and fire a new piece for your collection." },
+      ja: { title: "指先の陶房", description: "指先で器の形を整え、釉薬を選んで焼き上げよう。作品は自分の棚へ。" },
+      ko: { title: "손끝 도예실", description: "손끝으로 그릇을 빚고 유약을 골라 구워 보세요. 완성한 작품을 선반에 모아 보세요." },
+      fr: { title: "Atelier de poterie", description: "Modelez l’argile du bout du doigt, choisissez un émail et faites cuire votre création." },
+      de: { title: "Töpferstube", description: "Forme den Ton mit dem Finger, wähle eine Glasur und brenne dein eigenes Stück." },
+      es: { title: "Taller de barro", description: "Moldea el barro con el dedo, elige un esmalte y hornea una pieza para tu colección." },
+      'pt-BR': { title: "Ateliê de barro", description: "Molde a argila com o dedo, escolha um esmalte e leve sua peça ao forno para a coleção." }
+    }
+  },
+  {
+    title: "拼布小铺",
+    description: "把布片拖进绣框，拼满整行或整列就能消去。试试一次缝出十字。",
+    searchAliases: ["单指精选", "One-Touch Picks", "方块消除"],
+    path: "./games/quilt-patches/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/quilt-patches/cover-play.webp",
+    compositeScore: 92.0,
+    order: 187,
+    locales: {
+      en: { title: "Quilt Shop", description: "Drag patches into the frame. Fill rows or columns to clear them, or stitch a cross to clear both." },
+      ja: { title: "キルト工房", description: "布を枠にはめて、縦か横の一列をそろえて消そう。十字なら一度に両方！" },
+      ko: { title: "퀼트 공방", description: "천 조각을 끌어다 가로나 세로 한 줄을 채워 없애세요. 십자로 맞추면 두 줄이 한꺼번에 사라져요." },
+      fr: { title: "Atelier quilt", description: "Glissez les chutes dans le cadre. Complétez une ligne ou une colonne, ou les deux en croix." },
+      de: { title: "Quiltstube", description: "Ziehe Stoffstücke in den Rahmen. Fülle Reihen oder Spalten und löse mit einem Kreuz beide auf." },
+      es: { title: "Taller de retales", description: "Arrastra retales al bastidor. Completa filas o columnas para borrarlas, o forma una cruz." },
+      'pt-BR': { title: "Ateliê de quilt", description: "Arraste retalhos para o bastidor. Complete linhas ou colunas para removê-las, ou faça uma cruz." }
+    }
+  },
+  {
+    title: "画里找不同",
+    description: "两幅小画看起来一样？点出悄悄变了样的地方。",
+    searchAliases: ["单指精选", "One-Touch Picks", "找茬"],
+    path: "./games/twin-sketch/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/twin-sketch/cover-play.webp",
+    compositeScore: 90.0,
+    order: 188,
+    locales: {
+      en: { title: "Spot the Difference", description: "These two sketches look alike. Tap the little details that changed." },
+      ja: { title: "絵のまちがい探し", description: "そっくりな二枚の絵。こっそり変わったところをタップしよう。" },
+      ko: { title: "그림 속 다른 곳 찾기", description: "똑같아 보이는 두 그림에서 살짝 달라진 곳을 찾아 눌러 보세요." },
+      fr: { title: "Jeu des différences", description: "Deux dessins presque identiques. Touchez les petits détails qui ont changé." },
+      de: { title: "Finde die Unterschiede", description: "Zwei fast gleiche Bilder. Tippe auf die kleinen Unterschiede." },
+      es: { title: "Busca las diferencias", description: "Dos dibujos casi idénticos. Toca los detalles que han cambiado." },
+      'pt-BR': { title: "Jogo das diferenças", description: "Dois desenhos quase iguais. Toque nos detalhes que mudaram." }
+    }
+  },
+  {
+    title: "海豚逐浪",
+    description: "按住下潜，松手跃出海面。带小海豚一口气穿过星环。",
+    searchAliases: ["单指精选", "One-Touch Picks", "跳跃"],
+    path: "./games/dolphin-bay/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/dolphin-bay/cover-play.webp",
+    compositeScore: 91.3,
+    order: 189,
+    locales: {
+      en: { title: "Dolphin Bay", description: "Hold to dive and release to leap. Guide your dolphin through a string of star rings." },
+      ja: { title: "イルカの波乗り", description: "長押しで潜り、離してジャンプ。イルカと一緒に星の輪をくぐろう。" },
+      ko: { title: "돌고래의 파도 타기", description: "꾹 눌러 잠수하고 손을 떼서 뛰어올라요. 돌고래와 함께 별 고리를 통과하세요." },
+      fr: { title: "Dauphin sur la vague", description: "Maintenez pour plonger, relâchez pour bondir et traversez les anneaux étoilés." },
+      de: { title: "Delfinritt", description: "Halte zum Tauchen gedrückt und lass zum Springen los. Gleite durch die Sternenringe." },
+      es: { title: "Delfín sobre las olas", description: "Mantén pulsado para bucear y suelta para saltar. Atraviesa los aros de estrellas." },
+      'pt-BR': { title: "Golfinho nas ondas", description: "Segure para mergulhar e solte para saltar. Passe pelos aros de estrelas." }
+    }
+  },
+  {
+    title: "纽扣拆拆屋",
+    description: "点下螺钉，按花色装进盒子。留好空位，让木片一层层落下。",
+    searchAliases: ["单指新作", "One-Touch 17", "拆螺丝", "螺钉"],
+    path: "./games/button-boards/index.html",
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/button-boards/cover-play.webp",
+    compositeScore: 93.8,
+    order: 190,
+    locales: {
+      en: { title: "Button Workshop", description: "Tap screws to sort them into matching boxes. Save a few spaces as the boards tumble away." },
+      ja: { title: "ボタン工房", description: "ネジをタップして同じ印の箱へ。空きを残しながら板を一枚ずつ外そう。" },
+      ko: { title: "단추 공방", description: "나사를 눌러 같은 무늬 상자에 담으세요. 빈칸을 남기며 나무판을 하나씩 떼어 내요." },
+      fr: { title: "Atelier de boutons", description: "Touchez les vis pour les ranger par motif. Gardez de la place pour libérer chaque planche." },
+      de: { title: "Knopfwerkstatt", description: "Tippe Schrauben an und sortiere sie nach Muster. Lass Platz, bis alle Brettchen fallen." },
+      es: { title: "Taller de botones", description: "Toca los tornillos y guárdalos por dibujo. Deja huecos libres para soltar las tablas." },
+      'pt-BR': { title: "Ateliê de botões", description: "Toque nos parafusos e separe por estampa. Deixe espaços livres para soltar as tábuas." }
+    }
+  },
+  {
+    title: "零食整理铺",
+    description: "挪一挪架上的零食，凑齐三件同款就打包。看看后排还藏着什么。",
+    searchAliases: ["单指新作", "One-Touch 17", "整理货架", "收纳"],
+    path: "./games/snack-shelves/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/snack-shelves/cover-play.webp",
+    compositeScore: 93.0,
+    order: 191,
+    locales: {
+      en: { title: "Snack Shelves", description: "Move snacks between shelves. Pack three of a kind together to uncover the next row." },
+      ja: { title: "おやつ整理店", description: "おやつを移して、同じものを三つそろえよう。奥には何が隠れているかな？" },
+      ko: { title: "간식 정리 가게", description: "간식을 옮겨 같은 종류 세 개를 모아 포장하세요. 뒤에는 뭐가 숨어 있을까요?" },
+      fr: { title: "Pause goûter", description: "Déplacez les goûters pour en emballer trois identiques et révéler la rangée suivante." },
+      de: { title: "Naschladen", description: "Schiebe die Snacks ins Regal. Packe drei gleiche zusammen und entdecke, was dahinter liegt." },
+      es: { title: "Dulce orden", description: "Mueve los dulces. Reúne tres iguales para empaquetarlos y descubrir la fila de atrás." },
+      'pt-BR': { title: "Loja de lanches", description: "Mova os doces. Junte três iguais para embalar e revelar o que ficou atrás." }
+    }
+  },
+  {
+    title: "郊游小巴",
+    description: "看看谁排在队首，点一辆小巴来接。车位有限，坐满一车再走。",
+    searchAliases: ["单指新作", "One-Touch 17", "巴士", "乘车"],
+    path: "./games/picnic-bus/index.html",
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/picnic-bus/cover-play.webp",
+    compositeScore: 93.0,
+    order: 192,
+    locales: {
+      en: { title: "Picnic Bus", description: "Check the front of the queue and call a matching bus. Parking is tight, and only full buses leave." },
+      ja: { title: "遠足バス", description: "先頭の動物に合うバスを呼ぼう。乗り場の数に気をつけて、満員で出発！" },
+      ko: { title: "소풍 버스", description: "줄 맨 앞 동물에 맞는 버스를 부르세요. 정류장은 좁고 버스는 꽉 차야 출발해요." },
+      fr: { title: "Bus pique-nique", description: "Appelez le bon bus pour le premier animal de la file. Les places sont rares et le bus part une fois plein." },
+      de: { title: "Picknickbus", description: "Wer steht vorne? Hol den passenden Bus. Der Platz ist knapp und nur volle Busse fahren ab." },
+      es: { title: "Bus de excursión", description: "Llama al autobús que necesita el primero de la fila. Hay pocas plazas y solo salen los autobuses llenos." },
+      'pt-BR': { title: "Ônibus de passeio", description: "Chame o ônibus certo para o primeiro da fila. Há poucas vagas e o ônibus só sai quando lota." }
+    }
+  },
+  {
+    title: "圈块菜园",
+    description: "拖出长方形菜畦，每块只留一张数字牌。格数对上了，蔬菜就长出来。",
+    searchAliases: ["单指新作", "One-Touch 17", "矩形分割", "菜地"],
+    path: "./games/garden-plots/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/garden-plots/cover-play.webp",
+    compositeScore: 93.8,
+    order: 193,
+    locales: {
+      en: { title: "Garden Plots", description: "Draw rectangular beds with one sign each. Match the number of squares to the sign to grow vegetables." },
+      ja: { title: "しかく畑", description: "一つの札を長方形で囲もう。マスの数を札の数字に合わせて野菜を育てよう。" },
+      ko: { title: "네모 텃밭", description: "표지판이 하나씩 들어가게 직사각형 밭을 그리세요. 숫자와 칸 수가 맞으면 채소가 자라요." },
+      fr: { title: "Carrés potagers", description: "Tracez des rectangles avec un seul panneau chacun. Faites correspondre le nombre de cases au chiffre indiqué." },
+      de: { title: "Beet für Beet", description: "Ziehe rechteckige Beete mit je einem Schild. Stimmt die Zahl der Felder, wächst Gemüse." },
+      es: { title: "Huerto a cuadros", description: "Traza rectángulos con un solo cartel. Haz que el número de casillas coincida con el del cartel." },
+      'pt-BR': { title: "Horta em blocos", description: "Desenhe canteiros retangulares com uma placa em cada. O número da placa indica quantas casas usar." }
+    }
+  },
+  {
+    title: "小蛙踏荷",
+    description: "点荷叶，让小蛙跳过去。跳走后叶片会沉，踏遍荷塘再去找荷花。",
+    searchAliases: ["单指新作", "One-Touch 17", "青蛙", "荷叶"],
+    path: "./games/pond-steps/index.html",
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/pond-steps/cover-play.webp",
+    compositeScore: 92.0,
+    order: 194,
+    locales: {
+      en: { title: "Pond Steps", description: "Tap a lily pad to jump. Each pad sinks behind you. Visit them all before landing on the lotus." },
+      ja: { title: "カエルの蓮渡り", description: "葉をタップしてジャンプ。離れた葉は沈むよ。全部の葉を渡ってハスの花へ行こう。" },
+      ko: { title: "개구리의 연잎 여행", description: "연잎을 눌러 뛰어가세요. 떠난 잎은 가라앉아요. 모든 잎을 밟고 연꽃에 도착하세요." },
+      fr: { title: "De feuille en feuille", description: "Touchez une feuille pour sauter. Elle coule après votre départ. Passez sur toutes les feuilles avant de rejoindre le lotus." },
+      de: { title: "Frosch am Teich", description: "Tippe ein Blatt zum Springen an. Hinter dir sinkt es. Besuche alle Blätter und erreiche die Lotusblüte." },
+      es: { title: "Saltos en el estanque", description: "Toca una hoja para saltar. Se hundirá al dejarla. Pasa por todas antes de llegar al loto." },
+      'pt-BR': { title: "Saltos na lagoa", description: "Toque numa folha para pular. Ela afunda quando você sai. Passe por todas antes de chegar à flor de lótus." }
+    }
+  },
+  {
+    title: "萤火回声",
+    description: "看萤火虫把灯笼一盏盏点亮，再按刚才的顺序点一遍。",
+    searchAliases: ["单指新作", "One-Touch 17", "记忆", "顺序"],
+    path: "./games/lantern-echo/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/lantern-echo/cover-play.webp",
+    compositeScore: 90.3,
+    order: 195,
+    locales: {
+      en: { title: "Firefly Echo", description: "Watch the fireflies light the lanterns. Tap them in the same order." },
+      ja: { title: "ホタルのこだま", description: "ホタルが灯すちょうちんを見て、同じ順番にタップしよう。" },
+      ko: { title: "반딧불 메아리", description: "반딧불이가 등을 밝히는 순서를 보고 그대로 눌러 보세요." },
+      fr: { title: "Écho de luciole", description: "Regardez les lucioles allumer les lanternes, puis touchez-les dans le même ordre." },
+      de: { title: "Leuchtecho", description: "Merke dir, wie die Glühwürmchen die Laternen anzünden. Tippe sie in derselben Reihenfolge an." },
+      es: { title: "Eco de luciérnaga", description: "Mira cómo las luciérnagas encienden los faroles y tócalos en el mismo orden." },
+      'pt-BR': { title: "Eco do vagalume", description: "Veja os vaga-lumes acenderem as lanternas e toque nelas na mesma ordem." }
+    }
+  },
+  {
+    title: "松果保龄球",
+    description: "向前一划，滚出一记弧线球。挑战林间残局，试试一球全倒。",
+    searchAliases: ["单指新作", "One-Touch 17", "保龄球", "全中"],
+    path: "./games/acorn-bowling/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/acorn-bowling/cover-play.webp",
+    compositeScore: 94.3,
+    order: 196,
+    locales: {
+      en: { title: "Acorn Bowling", description: "Swipe to roll a curve through the forest lanes. Clear tricky pin layouts in one shot." },
+      ja: { title: "どんぐりボウリング", description: "スワイプでカーブをかけよう。森のレーンに並んだピンを一投で倒せるかな？" },
+      ko: { title: "도토리 볼링", description: "손끝으로 공을 휘어 굴리세요. 숲속 레인의 핀을 한 번에 모두 쓰러뜨려 보세요." },
+      fr: { title: "Bowling des bois", description: "Glissez pour donner de l’effet à la boule. Faites tomber toutes les quilles de la forêt en un lancer." },
+      de: { title: "Eichel-Bowling", description: "Gib der Kugel mit einem Wisch etwas Drall. Triff alle Kegel auf der Waldbahn mit einem Wurf." },
+      es: { title: "Bolos de bellota", description: "Desliza para lanzar con efecto y derriba todos los bolos del bosque de una sola tirada." },
+      'pt-BR': { title: "Boliche de bolotas", description: "Deslize para fazer uma curva e derrube todos os pinos da floresta de uma só vez." }
+    }
+  },
+  {
+    title: "猫爪冰球",
+    description: "拖动猫爪守住球门，借边墙反弹，把冰球送进对面的球门。",
+    searchAliases: ["单指新作", "One-Touch 17", "空气曲棍球", "冰球"],
+    path: "./games/ice-paws/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/ice-paws/cover-play.webp",
+    compositeScore: 94.3,
+    order: 197,
+    locales: {
+      en: { title: "Ice Paws", description: "Drag your paw to defend the goal. Bank the puck off the sides to score." },
+      ja: { title: "肉球ホッケー", description: "猫の手を動かしてゴールを守り、壁の跳ね返りを使ってシュート！" },
+      ko: { title: "냥발 하키", description: "고양이 발을 끌어 골대를 지키고 벽에 퍽을 튕겨 득점하세요." },
+      fr: { title: "Pattes sur glace", description: "Glissez la patte pour défendre le but et faites rebondir le palet sur les côtés pour marquer." },
+      de: { title: "Pfotenhockey", description: "Ziehe die Pfote vor dein Tor und spiele den Puck über die Bande ins gegnerische Tor." },
+      es: { title: "Hockey gatuno", description: "Arrastra la patita para defender y haz rebotar el disco en los laterales para marcar." },
+      'pt-BR': { title: "Hóquei felino", description: "Arraste a patinha para defender e rebata o disco nas laterais para fazer gol." }
+    }
+  },
+  {
+    title: "翻转小快递",
+    description: "点一下就能跑上天花板。上下翻转躲过路障，收齐沿路的小包裹。",
+    searchAliases: ["单指新作", "One-Touch 17", "重力", "跑酷"],
+    path: "./games/ceiling-run/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/ceiling-run/cover-play.webp",
+    compositeScore: 92.0,
+    order: 198,
+    locales: {
+      en: { title: "Flip Courier", description: "Tap to run on the ceiling. Flip between floor and ceiling to dodge obstacles and collect parcels." },
+      ja: { title: "くるりん配達便", description: "タップで天井へ。床と天井を行き来して障害物をよけ、荷物を集めよう。" },
+      ko: { title: "뒤집기 택배", description: "한 번 눌러 천장을 달려요. 위아래로 뒤집어 장애물을 피하고 소포를 모으세요." },
+      fr: { title: "Livraison salto", description: "Touchez pour courir au plafond. Changez de côté pour éviter les obstacles et ramasser les colis." },
+      de: { title: "Salto-Kurier", description: "Tippe, um an der Decke zu laufen. Wechsle die Seite, weiche Hindernissen aus und sammle Pakete." },
+      es: { title: "Correo al revés", description: "Toca para correr por el techo. Cambia de lado, esquiva obstáculos y recoge paquetes." },
+      'pt-BR': { title: "Entrega de ponta-cabeça", description: "Toque para correr no teto. Alterne entre chão e teto para desviar dos obstáculos e coletar pacotes." }
+    }
+  },
+  {
+    title: "云朵救援队",
+    description: "在小动物脚下划一道软云，调好角度，把它弹回浮岛上的家。",
+    searchAliases: ["单指新作", "One-Touch 17", "弹跳", "画线"],
+    path: "./games/cloud-rescue/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/cloud-rescue/cover-play.webp",
+    compositeScore: 91.8,
+    order: 199,
+    locales: {
+      en: { title: "Cloud Rescue", description: "Draw a bouncy cloud beneath each falling friend. Angle it just right to bounce them home." },
+      ja: { title: "雲の救助隊", description: "落ちてくる動物の下に雲を描こう。角度を合わせて、空に浮かぶ家まで弾ませてね。" },
+      ko: { title: "구름 구조대", description: "떨어지는 동물 아래에 구름을 그리세요. 각도를 맞춰 집까지 튕겨 보내세요." },
+      fr: { title: "Secours des nuages", description: "Dessinez un nuage sous chaque animal. Inclinez-le pour le faire rebondir jusqu’à sa maison." },
+      de: { title: "Wolkenrettung", description: "Zeichne unter jedem Tier eine federnde Wolke. Mit dem richtigen Winkel springt es nach Hause." },
+      es: { title: "Rescate en las nubes", description: "Dibuja una nube bajo cada animalito. Ajusta el ángulo para que rebote hasta su casa." },
+      'pt-BR': { title: "Resgate nas nuvens", description: "Desenhe uma nuvem sob cada bichinho. Acerte o ângulo para que ele quique até em casa." }
+    }
+  },
+  {
+    title: "小小剪纸铺",
+    description: "沿折好的纸画一道剪口，展开看窗花。也可以自己设计，收进作品册。",
+    searchAliases: ["单指新作", "One-Touch 17", "窗花", "对称"],
+    path: "./games/paper-lace/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/paper-lace/cover-play.webp",
+    compositeScore: 94.3,
+    order: 200,
+    locales: {
+      en: { title: "Little Paper Cuts", description: "Trace a cut on folded paper and unfold a symmetrical design. Save your creations in an album." },
+      ja: { title: "ちいさな切り絵屋", description: "折った紙に切り込みを描いて広げよう。オリジナルの切り紙も作品帳に残せるよ。" },
+      ko: { title: "작은 종이 공방", description: "접은 종이에 자를 선을 그리고 펼쳐 보세요. 직접 만든 무늬도 작품집에 담아 보세요." },
+      fr: { title: "Atelier de découpe", description: "Tracez une découpe sur le papier plié et dépliez le motif. Conservez vos créations dans un album." },
+      de: { title: "Kleine Papierkunst", description: "Zeichne einen Schnitt ins gefaltete Papier und klappe das Muster auf. Sammle eigene Entwürfe im Album." },
+      es: { title: "Taller de papel", description: "Traza un corte en el papel doblado y despliega el dibujo. Guarda tus diseños en el álbum." },
+      'pt-BR': { title: "Ateliê de papel", description: "Trace um recorte no papel dobrado e abra para ver o desenho. Guarde suas criações no álbum." }
+    }
+  },
+  {
+    title: "蛋糕分一分",
+    description: "先试试一刀平分，再按指定比例切出大小两块。小心别碰到糖星！",
+    searchAliases: ["单指新作", "One-Touch 17", "平分", "一刀切"],
+    path: "./games/cake-halves/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/cake-halves/cover-play.webp",
+    compositeScore: 92.0,
+    order: 201,
+    locales: {
+      en: { title: "Cake for Two", description: "Start with equal halves, then slice to match the target proportions. Watch out for sugar stars!" },
+      ja: { title: "ケーキわけっこ", description: "まずは半分こ。次はお手本の割合に合わせてひと切り。お砂糖の星はよけてね！" },
+      ko: { title: "케이크 나누기", description: "처음엔 반으로, 다음엔 주어진 비율에 맞춰 한 번에 잘라요. 별사탕을 피해 보세요!" },
+      fr: { title: "Gâteau à deux", description: "D’abord deux parts égales, puis des proportions à respecter. Évitez les étoiles en sucre !" },
+      de: { title: "Kuchen für zwei", description: "Halbiere den Kuchen und triff dann die vorgegebenen Anteile mit einem Schnitt. Lass die Zuckersterne ganz!" },
+      es: { title: "Pastel para dos", description: "Primero parte el pastel por la mitad. Luego sigue las proporciones indicadas sin cortar las estrellas de azúcar." },
+      'pt-BR': { title: "Bolo para dois", description: "Primeiro divida o bolo ao meio. Depois siga as proporções indicadas sem cortar as estrelas de açúcar." }
+    }
+  },
+  {
+    title: "滚珠木迷宫",
+    description: "拖动手指倾斜木盘，让玻璃珠滚过弯道，松手刹车，稳稳进洞。",
+    searchAliases: ["单指新作", "One-Touch 17", "滚珠", "倾斜"],
+    path: "./games/marble-maze/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/marble-maze/cover-play.webp",
+    compositeScore: 93.0,
+    order: 202,
+    locales: {
+      en: { title: "Marble Maze", description: "Drag to tilt the wooden board, release to brake and guide the marble around bends to the goal." },
+      ja: { title: "木の玉ころがし", description: "ドラッグで木の板を傾け、離してブレーキ。ビー玉をゴールまで転がそう。" },
+      ko: { title: "구슬 미로", description: "끌어서 나무판을 기울이고 손을 떼서 멈추세요. 구슬을 굴려 골인하세요." },
+      fr: { title: "Labyrinthe à bille", description: "Glissez pour incliner le plateau et relâchez pour freiner. Guidez la bille jusqu’à l’arrivée." },
+      de: { title: "Kugellabyrinth", description: "Ziehe zum Neigen und lass zum Bremsen los. Rolle die Murmel durch die Kurven ins Ziel." },
+      es: { title: "Laberinto de canicas", description: "Arrastra para inclinar el tablero y suelta para frenar. Lleva la canica hasta la meta." },
+      'pt-BR': { title: "Labirinto de bolinhas", description: "Arraste para inclinar o tabuleiro e solte para frear. Guie a bolinha até a chegada." }
+    }
+  },
+  {
+    title: "绒球碰碰消",
+    description: "点一点收走相邻的同款绒球。看准落点，凑出更大一团再消。",
+    searchAliases: ["单指新作", "One-Touch 17", "消除", "绒球"],
+    path: "./games/puff-pops/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/puff-pops/cover-play.webp",
+    compositeScore: 93.8,
+    order: 203,
+    locales: {
+      en: { title: "Puff Pops", description: "Tap a group of matching puffs to clear it. Plan how the others will fall to build bigger groups." },
+      ja: { title: "もふもふポン", description: "同じ毛玉が集まったところをタップ。落ち方を読んで大きなかたまりを作ろう。" },
+      ko: { title: "솜뭉치 팡팡", description: "같은 털뭉치가 모인 곳을 눌러 없애세요. 떨어지는 위치를 생각해 더 크게 모아 보세요." },
+      fr: { title: "Pompons pop", description: "Touchez un groupe de pompons identiques pour le retirer. Anticipez les chutes pour former de grands groupes." },
+      de: { title: "Wollknäuel", description: "Tippe gleiche Fellknäuel in Gruppen weg. Plane, wie die anderen fallen, und bilde größere Gruppen." },
+      es: { title: "Bolas de lana", description: "Toca un grupo de pompones iguales para quitarlo. Anticipa cómo caerán los demás y forma grupos más grandes." },
+      'pt-BR': { title: "Pompom Pop", description: "Toque em grupos de pompons iguais para removê-los. Preveja onde os outros vão cair e forme grupos maiores." }
+    }
+  },
+  {
+    title: "调色小画室",
+    description: "挤几滴颜料，调出色样里的颜色，给一幅幅小画添上最后一笔。",
+    searchAliases: ["单指新作", "One-Touch 17", "颜料", "配色"],
+    path: "./games/paint-recipes/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/paint-recipes/cover-play.webp",
+    compositeScore: 93.3,
+    order: 204,
+    locales: {
+      en: { title: "Little Paint Studio", description: "Mix drops of paint to match the swatch and add the finishing touches to each picture." },
+      ja: { title: "小さなアトリエ", description: "絵の具を一滴ずつ混ぜて見本と同じ色を作り、小さな絵を仕上げよう。" },
+      ko: { title: "작은 물감 공방", description: "물감을 한 방울씩 섞어 보기와 같은 색을 만들고 그림을 완성하세요." },
+      fr: { title: "Petit atelier", description: "Mélangez quelques gouttes de peinture pour retrouver la couleur du modèle et terminer chaque dessin." },
+      de: { title: "Kleines Atelier", description: "Mische die Farbe Tropfen für Tropfen nach der Vorlage und gib jedem Bild den letzten Pinselstrich." },
+      es: { title: "Mi taller de color", description: "Mezcla gotas de pintura hasta igualar la muestra y da el toque final a cada dibujo." },
+      'pt-BR': { title: "Ateliê de cores", description: "Misture gotas de tinta até chegar à cor da amostra e dê o toque final a cada desenho." }
+    }
+  },
+  {
+    title: "星球接力",
+    description: "看准飞船的朝向，点一下飞离轨道，借下一颗星球的引力继续旅行。",
+    searchAliases: ["单指新作", "One-Touch 17", "太空", "轨道"],
+    path: "./games/orbit-hopper/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/orbit-hopper/cover-play.webp",
+    compositeScore: 92.0,
+    order: 205,
+    locales: {
+      en: { title: "Orbit Hopper", description: "Watch your ship turn. Tap to leave orbit and catch a ride around the next planet." },
+      ja: { title: "星めぐりリレー", description: "宇宙船の向きを見てタップ。軌道を離れ、次の星の引力に乗ろう。" },
+      ko: { title: "별빛 릴레이", description: "우주선이 향하는 쪽을 보고 눌러 궤도를 벗어나세요. 다음 행성의 중력을 타고 떠나요." },
+      fr: { title: "Relais spatial", description: "Observez la direction du vaisseau. Touchez pour quitter l’orbite et rejoindre la planète suivante." },
+      de: { title: "Planetenstaffel", description: "Achte auf die Flugrichtung. Tippe, um die Umlaufbahn zu verlassen und den nächsten Planeten zu erreichen." },
+      es: { title: "Relevo estelar", description: "Observa el rumbo de la nave. Toca para salir de la órbita y dejar que te atraiga el siguiente planeta." },
+      'pt-BR': { title: "Salto orbital", description: "Observe a direção da nave. Toque para sair da órbita e aproveitar a gravidade do próximo planeta." }
+    }
+  },
+  {
+    title: "谁不一样",
+    description: "耳朵翘起来了，还是尾巴打了个卷？点出那只与众不同的小动物。",
+    searchAliases: ["单指新作", "One-Touch 17", "找不同", "找异类"],
+    path: "./games/odd-buddies/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/odd-buddies/cover-play.webp",
+    compositeScore: 90.8,
+    order: 206,
+    locales: {
+      en: { title: "Odd Buddies", description: "A crooked ear or a curly tail? Tap the one animal that looks different from the rest." },
+      ja: { title: "どの子が違う？", description: "耳の向きかな、しっぽの形かな？ 一匹だけ違う動物をタップしよう。" },
+      ko: { title: "누가 다를까?", description: "쫑긋한 귀일까요, 꼬불꼬불한 꼬리일까요? 혼자만 다른 동물을 눌러 보세요." },
+      fr: { title: "Qui est différent ?", description: "Une oreille dressée ou une queue en boucle ? Touchez le seul animal différent des autres." },
+      de: { title: "Wer ist anders?", description: "Ein schiefes Ohr oder ein Ringelschwanz? Tippe das eine Tier an, das anders aussieht." },
+      es: { title: "¿Quién es diferente?", description: "¿Una oreja levantada o una cola rizada? Toca el único animal distinto de los demás." },
+      'pt-BR': { title: "Quem é diferente?", description: "Uma orelha em pé ou um rabo enrolado? Toque no único bichinho diferente dos outros." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

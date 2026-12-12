@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="quilt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf2df">
+  <title data-i18n="quilt.title">Quilt Shop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='4' fill='%23d57667'/%3E%3Crect x='4' y='4' width='16' height='16' rx='2' fill='none' stroke='%23ffefcd' stroke-dasharray='2 1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="restart" viewBox="0 0 24 24"><path d="M5 7a9 9 0 1 1-1.4 8M4 2v6l6 .2"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><path d="M7 8C7 1 18 1 17 8c-.4 3-5 3-5 7M12 20v.3" stroke-width="2.6"/></symbol>
+  <symbol id="undo" viewBox="0 0 24 24"><path d="M9 4 3 10l6 5m-5-5q18-3 17 10Q17 15 12 17"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M3 9q3-8 15-4l3 3m0-6v6h-6M21 15q-3 8-15 4l-3-3m0 6v-6h6"/></symbol>
+  <symbol id="idea" viewBox="0 0 24 24"><path d="M9 17C9 13 5 13 5 8a7 7 0 0 1 14 0c0 4-4 5-4 9Zm0 3h6m-4 2h2m-1-6v-5L9 8m3 3 3-3"/></symbol>
+  <symbol id="loop" viewBox="0 0 24 24"><path d="M12 12C1-6-3 24 7 17C11 15 14 5 18 6c8 0 4 22-6 6Z"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 3h16v18H5q-2-1-1-4ZM7 3v18m4-13 5 5m0-5-5 5"/></symbol>
+  <symbol id="prize" viewBox="0 0 24 24"><path d="M6 3h12q1 13-6 13T6 3ZM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 4v5m-5 0h10"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<div class="shell">
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
+    <h1><canvas id="logo" aria-hidden="true"></canvas><span data-i18n="quilt.title"></span></h1>
+    <div class="tools">
+      <button id="reset" data-i18n-label="quilt.restart" data-i18n-title="quilt.restart"><svg><use href="#restart"/></svg></button>
+      <button id="rules" data-i18n-label="quilt.help" data-i18n-title="quilt.help"><svg><use href="#help"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section id="frame">
+      <canvas id="board" role="application" tabindex="0" data-i18n-label="quilt.board"></canvas>
+      <canvas id="effects" aria-hidden="true"></canvas>
+    </section>
+    <nav>
+      <button id="endless"><svg><use href="#loop"/></svg><span data-i18n="quilt.endless"></span></button>
+      <button id="orders"><svg><use href="#book"/></svg><span id="orderName"></span></button>
+    </nav>
+    <section id="stats">
+      <canvas id="design"></canvas>
+      <div><span id="key1"></span><strong id="val1"></strong></div>
+      <div><span id="key2"></span><strong id="val2"></strong></div>
+      <div><span id="key3"></span><strong id="val3"></strong></div>
+    </section>
+    <div role="status" id="status"></div>
+    <section id="rack">
+      <button><canvas></canvas></button>
+      <button><canvas></canvas></button>
+      <button><canvas></canvas></button>
+    </section>
+    <section class="actions">
+      <button id="revert"><svg><use href="#undo"/></svg><span data-i18n="quilt.undo"></span></button>
+      <button id="tip"><svg><use href="#idea"/></svg><span data-i18n="quilt.hint"></span></button>
+      <button id="trade"><svg><use href="#swap"/></svg><span data-i18n="quilt.swap"></span><b></b><i></i></button>
+    </section>
+    <canvas id="sewing" aria-hidden="true"></canvas>
+  </main>
+</div>
+<canvas id="lift" aria-hidden="true"></canvas>
+<dialog aria-labelledby="heading">
+  <button id="dismiss" data-i18n-label="quilt.close"><svg><use href="#close"/></svg></button>
+  <h2 id="heading"></h2>
+  <div id="content"></div>
+  <div id="buttons"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="loom.js"></script>
+<script src="fabric.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

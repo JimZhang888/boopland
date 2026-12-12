@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="snack-shelves">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">零食整理铺</title>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="shop.css">
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <a class="round" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"></a>
+  <h1 data-i18n="title"></h1>
+  <button class="round" id="sound"></button>
+  <button class="round" id="help" data-icon="help" data-i18n-label="help" data-i18n-title="help"></button>
+</header>
+<section id="shop">
+  <div id="stats">
+    <button id="levels" data-icon="grid" data-i18n-label="levels" data-i18n-title="levels"><span id="number"></span></button>
+    <div id="packages"><div id="track"><div></div></div><strong></strong></div>
+    <div id="steps" data-icon="foot"><b></b></div>
+  </div>
+  <div id="stage">
+    <div id="stand">
+      <div id="awning"></div>
+      <div id="board"></div>
+      <svg id="guide" aria-hidden="true"></svg>
+    </div>
+  </div>
+  <div id="message" role="status"></div>
+</section>
+<footer>
+  <button id="undo" data-icon="undo"><span data-i18n="undo"></span></button>
+  <button id="hint" data-icon="hint"><span data-i18n="hint"></span></button>
+  <button id="reset" data-icon="reset"><span data-i18n="reset"></span></button>
+</footer>
+</main>
+<dialog aria-labelledby="heading" class="paper-panel">
+  <button id="close" class="round" data-icon="close" data-i18n-label="close"></button>
+  <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="levels.js"></script>
+<script src="sort.js"></script>
+<script src="shop.js"></script>
+</body></html>

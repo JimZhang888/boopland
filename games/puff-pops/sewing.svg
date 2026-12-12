@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 950" fill="none" stroke="#956851" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+<defs>
+ <g id="leaf" stroke="#798762">
+  <path d="M0 0q-30-18-31-49Q-4-42 0 0" fill="#c4ce98"/>
+  <path d="M-1 0l-21-34m11 17-1-12m2 14-9-4" stroke-width="1.3"/>
+ </g>
+ <g id="blossom">
+  <path fill="#fffdf0" d="M0-10C-13-49-39-23-13-5C-54-15-39 19-11 10C-41 41 1 47 3 14C24 51 47 16 15 6C49-8 27-34 9-13C24-43-6-47 0-10Z"/>
+  <circle r="10" fill="#f7c56b"/>
+  <path d="M-3-3l2-1m6 3 1 1m-9 4 1 2m4-2 1-2"/>
+ </g>
+ <g id="button">
+  <ellipse cy="4" rx="23" ry="22" fill="#caa587"/>
+  <ellipse rx="23" ry="22" fill="currentColor"/>
+  <ellipse rx="17" ry="16" stroke-width="1.3"/>
+  <path d="M-18-7q6-14 22-12" stroke="#ffefda" stroke-width="2.5"/>
+  <path d="M-6-6 6 6m0-12L-6 6" stroke="#8a594c" stroke-width="6"/>
+  <path d="M-5-5 5 5m0-10L-5 5" stroke="#fff5e5" stroke-width="3"/>
+ </g>
+</defs>
+<g opacity=".82">
+ <path d="M-10 597Q110 585 197 696M126 640L120 562M100 625L35 649" stroke="#788862" stroke-width="3"/>
+ <use href="#leaf" transform="translate(61 604) rotate(15)"/>
+ <use href="#leaf" transform="translate(126 614) rotate(74) scale(.77)"/>
+ <use href="#leaf" transform="translate(133 644) rotate(-60) scale(.75)"/>
+ <use href="#blossom" x="117" y="554"/><use href="#blossom" transform="translate(37 653) scale(.6)"/>
+ <path d="M182 739C243 823 307 786 323 766S317 722 293 741C251 774 300 860 308 843S428 942 356 972" stroke="#c98573" stroke-width="4"/>
+ <ellipse cx="174" cy="763" rx="100" ry="11" fill="#b77f4d" opacity=".13" stroke="none"/>
+ <g transform="translate(167 690) rotate(-15)" stroke="#995948">
+  <path d="M-41-27L-86-134Q-87-140-80-136L-35-32Z" fill="#daa16f"/>
+  <circle cx="-84" cy="-136" r="9" fill="#bc8059"/>
+  <path d="M10-39L61-154Q64-159 67-152L14-36Z" fill="#daa16f"/>
+  <circle cx="65" cy="-155" r="9" fill="#bc8059"/>
+  <circle r="77" fill="#f2afa0"/>
+  <path d="M-65-39Q-39-34 6-71M-73-28Q-35-27 15-73M-76-19Q-30-22 24-73M-76-9Q-31-11 34-69M-78 2Q-25-4 40-66M-76 12Q-13 2 51-58M-71 26Q-15 14 56-52M-70 35Q-20 33 62-45M-64 44Q-2 32 69-34" stroke-width="2.5"/>
+  <path d="M-24-73Q55-71 76-8M-40-65Q44-64 77 8M-48-59Q36-59 74 24M-56-52Q28-53 71 36M-61-44Q23-43 62 45M-69-36Q25-31 54 55" fill="#eda28d" stroke-width="2.7"/>
+  <path d="M-62 46Q-33-4 3-19Q9 3 58 51Q-6 106-62 46" fill="#f4b2a4"/>
+  <path d="M-53 53Q-22 1 6-12M-47 60Q-15 5 11-5M-36 65Q-9 16 16 4M-24 72Q-6 28 24 11M-13 75Q6 35 32 21M1 76Q12 45 39 28M14 74Q25 47 44 38M29 71L50 46" stroke-width="2.6"/>
+  <path d="M-48-48Q-14-46 1-38M-30-61L-17-60M-61 29L-39 23M-41 58L-19 28" stroke="#ffdfc5" stroke-width="3"/>
+ </g>
+ <use href="#button" transform="translate(79 775) rotate(-20)" color="#afc7ab"/>
+ <use href="#button" transform="translate(222 802) scale(.7)" color="#f5ce81"/>
+ <g transform="translate(1430 243) rotate(-41)" stroke="#728660">
+  <path d="M0 0Q-132-72-271-51M-134-47L-198-111M-72-31L-133 9"/>
+  <use href="#leaf" transform="translate(-59 -21) rotate(-12)"/>
+  <use href="#leaf" transform="translate(-104 -40) rotate(5)"/>
+  <use href="#leaf" transform="translate(-161 -52) rotate(-76)"/>
+  <use href="#leaf" transform="translate(-207 -55) rotate(-21)"/>
+  <use href="#blossom" x="-269" y="-52"/>
+  <use href="#blossom" transform="translate(-196 -110) scale(.7)"/>
+  <use href="#blossom" transform="translate(-133 9) scale(.58)"/>
+ </g>
+ <path d="M1459 527C1401 461 1288 547 1268 480S1371 437 1332 480S1147 499 1187 436" stroke="#92a985" stroke-width="4"/>
+ <use href="#button" transform="translate(1193 408) rotate(22)" color="#edb095"/>
+ <use href="#button" transform="translate(1240 416) scale(.78)" color="#c3d5da"/>
+</g></svg>
