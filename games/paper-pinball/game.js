@@ -10,7 +10,7 @@
   const lamps=f.lamps.map(({x,y,letter},i)=>`
     <g transform="translate(${x} ${y})" class="lamp" id="lamp-${i}">
       <path d="M-15 4q0-19 15-20 15 0 15 18v9q-15 7-30 0Z" fill="#899986" stroke="#50685b" stroke-width="1.4"/>
-      <path class="lens" d="M-12 4q0-17 12-17T12 3v6q-12 4-24 0Z" fill="#e0e5ce" stroke="#747f6e" stroke-width=".9"/>
+      <path class="lens" d="M-12 4q0-17 12-17T12 3v6q-12 4-24 0Z" fill="#c5d8c3" stroke="#747f6e" stroke-width=".9"/>
       <path d="m-8-5 2-3m11 16 3-.8" stroke="#faf7df" stroke-width="1.4"/>
       <text x="0" y="5.5" text-anchor="middle" fill="#46584d" font-family="Georgia,serif" font-size="17.5" font-weight="bold" font-style="italic">${letter}</text>
       <path class="lamp-rays" d="m-9-18-1-3m10 3v-5m9 5 1-3" fill="none" stroke="#a47b3e" stroke-width="1.7" opacity="0"/>
@@ -18,19 +18,18 @@
   const bells=f.bells.map(({x,y,r,color},i)=>`
     <g transform="translate(${x} ${y})" id="bell-${i}">
       <g class="ring"><path d="m-31 -7-4-2m6-3-3-3m61 1 4-3m-3 9 4-1" fill="none" stroke="#9b895f" stroke-width="1.3"/></g>
-      <circle cy="2" r="${r+2}" fill="#b1b099" stroke="#53615b" stroke-width="1.6"/>
-      <circle r="${r}" fill="${color}" stroke="#475751" stroke-width="1.8"/>
+      <circle cy="2" r="${r+2}" fill="#a38b64" stroke="#53615b" stroke-width="1.6"/>
+      <circle r="${r}" fill="${['#80acbd', '#dd9064', '#ebbd56'][i] || color}" stroke="#574d3b" stroke-width="1.8"/>
       <circle r="${r-3.5}" fill="none" stroke="#f5edd0" stroke-width="1" stroke-dasharray="1.5 2.5" opacity=".83"/>
       <path d="M${-r+.8} 3Q-20 29 6 ${r-2}Q21 17 ${r-.8} 3Q17 13 0 14T${-r+.8} 3Z" fill="url(#bell-shade)" stroke="#758071" stroke-width=".8"/>
       <path d="M-17-7q3-9 15-11m8 1 4 2M-16 6q2 3 5 4" fill="none" stroke="#fff5d8" stroke-width="1.65"/>
-      <path d="M-7-5Q0-11 7-5q1 4-7 6-8-2-7-6Z" fill="#f4e2b4" stroke="#566258" stroke-width="1.15"/>
-      <path d="m-2-6 3-.6" stroke="#a49068" stroke-width="1"/>
-      <path d="m-12-3-1-4 3 2m-1 13-3-2 4-.5m20-10 2-3 1 3m-1 13 3-2-4-.5M-6-13l2-2m9 2 2 1" stroke="#f4e7c5" stroke-width="1" stroke-linecap="round" fill="none"/>
-      <text x="0" y="9.5" text-anchor="middle" fill="#49594f" font-size="7.5" font-family="Georgia,serif" font-weight="bold">100</text>
+      <path d="M0-15L3-8 11-7 5-2 7 4 0 1 -7 4 -5-2 -11-7 -3-8Z" fill="#fff1b2" stroke="#755739" stroke-width="1.15"/>
+      <path d="m-12-3-1-4 3 2m-1 13-3-2 4-.5m20-10 2-3 1 3m-1 13 3-2-4-.5M-6-13l2-2m9 2 2 1" stroke="#fff1be" stroke-width="1" stroke-linecap="round" fill="none"/>
+      <text x="0" y="12" text-anchor="middle" fill="#49594f" font-size="7.5" font-family="Georgia,serif" font-weight="bold">100</text>
     </g>`).join('');
   const rails=f.tracks.slice(0,2).map(p=>`
     <polyline points="${coords(p)}" stroke="#485858" stroke-width="6"/>
-    <polyline points="${coords(p)}" stroke="#b7c2ab" stroke-width="3.15"/>
+    <polyline points="${coords(p)}" stroke="#8db4a7" stroke-width="3.15"/>
     <polyline points="${coords(p)}" stroke="#f5eed7" stroke-width=".75" transform="translate(-.5 -.65)"/>`).join('');
   const sling=f.tracks.slice(2).map((p,i)=>`
     <polygon points="${coords(p)}" stroke="#4b5956" stroke-width="5" fill="#82968b"/>
@@ -250,7 +249,7 @@
     if (visibleLights!==table.lights || force) {
       lampEls.forEach((el,i)=>{
         const on=!!(table.lights&(1<<i));
-        attr(el.querySelector('.lens'),'fill',on?'#eac174':'#e0e5ce');
+        attr(el.querySelector('.lens'),'fill',on?'#eac174':'#c5d8c3');
         attr(el.querySelector('.lamp-rays'),'opacity',on?'1':'0');
         letters[i].classList.toggle('on',on);
       });

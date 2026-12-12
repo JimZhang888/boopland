@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{--paper:#f5f3eb;--white:#fffef7;--ink:#424c40;--muted:#737c6d;--line:#d8dccd;--green:#5b7352;--soft:#e3e9db;--red:#ac6159;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
 *{box-sizing:border-box}body{margin:0}body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.24' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
 button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.43}button:focus-visible,a:focus-visible{outline:3px solid #7d9270;outline-offset:3px}a{color:inherit;text-decoration:none}button{min-height:44px;border:1px solid #bfc7b5;background:var(--white);border-radius:7px 10px 6px 9px;transition:background .15s,transform .15s}button:hover:not(:disabled){background:#edf0e4}button:active:not(:disabled){transform:translateY(1px)}
@@ -17,3 +18,35 @@ dialog{color:var(--ink);background:var(--white);border:1px solid #b9c2ad;border-
 
 .card-suit svg{display:block;width:1.1em;height:1.05em;overflow:visible}
 .card.red .card-suit{color:#a25d49}
+
+/* 争上游 · 噗通纸绘 */
+.sheet, .dialog-sheet {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.card:not(.selected,.trump,.joker,[aria-pressed="true"]) { background: url("../../assets/game-grain.svg"), #fff9e9; border-color: #a58a65; box-shadow: inset 0 0 0 2px #fff6dc, inset 0 0 0 3px #bf9d6c40, 1px 2px 0 #6f4a292b; }
+.card.red { color: #b24937; }
+.card.selected, .card[aria-pressed="true"] { border-color: #647736; background-color: #ffecb5; box-shadow: inset 0 0 0 1px #8e9d53, 1px 3px #66553430; }
+.card .ink-pip { filter: drop-shadow(.5px 1px 0 #67402421); }
+
+.table { background-color: #e9edcf; border-color: #aeb486; }
+.table .opponent.active { background-color: #ffedbc; border-color: #b08a51; }
+.card.joker { border-color: #bc8e49; background-color: #fff2c9; }
+
+.table {
+  background:url("../../assets/desk-linen.svg"), radial-gradient(ellipse at 50% 40%, #fffcde82, transparent 75%), #c8d9a6;
+  border-radius:10px 8px 11px 7px;
+  box-shadow:inset 0 0 0 1px #70532f77, inset 0 0 0 5px #fffbdf40, inset 0 0 0 6px #70482b27;
+ }
+ .hand-area { background:url("../../assets/desk-timber.svg"),#f8e6bf; border-color:#b28d56; border-radius:6px; }
+ .hand .card:not(.selected,.locked,.drawn,.trump) { background-image: url("../../assets/game-grain.svg"),linear-gradient(140deg,#fffdec73,transparent 67%,#d091592b); background-color:#fff9eb; border-color:#896c46; box-shadow:inset 0 0 0 2px #fdefd1, 0 2px 0 #b79a69,1px 3px 2px #875f3936; }
+ .card .ink-pip {filter:drop-shadow(0 1px #a0764444);}
+ .hand .card.red:not(.selected) {color:#ac3d29;}
+ .hand .card.selected {background-color:#ffdc87; border-color:#a55c23;}
+ .card-rank,.card-suit,.corner { font-weight:700; }
+ .mini-back {background:url("../../assets/desk-linen.svg"),#92ad78;border-color:#506738;}
+ .table-outline, .table-ring { border-color:#715a3469; }
+ .seat.active { background-color:#ffedb5; border-color:#936622; }
+ .table-note {color:#59482e;}

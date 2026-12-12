@@ -73,7 +73,8 @@
       $('result-kicker').textContent = t(complete ? 'kickerComplete' : win ? 'kickerWin' : loss ? 'kickerLose' : 'kickerPause');
       $('result-message').textContent = t(complete ? 'completeNote' : win ? 'winNote' : loss ? 'loseNote' : 'pauseNote', { n: complete ? totalStars() : stars });
       $('result-stars').hidden = !win; $('result-stars').textContent = starText(stars);
-      $('result-mark').textContent = win ? '✿' : loss ? '↻' : '☕';
+      $('result-mark').classList.toggle('won', win);
+      $('result-mark').textContent = win ? '' : loss ? '↻' : 'Ⅱ';
       $('result-main').textContent = t(complete ? 'levels' : win ? 'next' : loss ? 'retry' : 'resume');
       $('result-retry').hidden = loss;
     }

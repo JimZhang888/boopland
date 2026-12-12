@@ -79,7 +79,7 @@
         cell.setAttribute('aria-pressed', String(index === state.selected));
         const noteValues = Array.from({ length: n }, (_, j) => j + 1).filter(v => state.notes[index] & (1 << v));
         cell.setAttribute('aria-label', t('cellLabel', { row: r + 1, col: c + 1, value: value ? t('height', { value }) : noteValues.length ? t('noteValues', { values: noteValues.join(', ') }) : t('empty'), extra: (level.givens[index] ? t('fixed') : '') + (conflicts.has(index) ? t('conflict') : '') }));
-        if (value) cell.textContent = value;
+        if (value) { cell.textContent = value; cell.dataset.height = value; }
         else if (noteValues.length) {
           const notes = document.createElement('span'); notes.className = 'note-grid'; notes.setAttribute('aria-hidden', 'true');
           for (let v = 1; v <= n; v++) { const note = document.createElement('span'); note.textContent = noteValues.includes(v) ? v : ''; notes.append(note); }

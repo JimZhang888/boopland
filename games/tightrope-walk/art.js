@@ -107,7 +107,8 @@ const RopeArt = (() => {
       use('bird',w*.57,67,.46)+use('bird',w*.60,59,.32)+use('bird',w*.54,76,.23)+
       ridge(w+120,206,2+stage,'#c4d6ca',55)+ridge(w+120,218,4+stage,'#b6cabc',36)+distant+
       '<g id="farTown">'+landmarks+mid+river+water+move(w*.52,309,sail,.74)+move(w*.57,295,sail,.44)+
-      move(w*.80,289,bridge,Math.min(1,w/630))+'</g><g id="nearTown">'+near+'</g>';
+      move(w*.80,289,bridge,Math.min(1,w/630))+
+      '<image href="./roofs.webp" width="'+(w+22)+'" height="410" preserveAspectRatio="none" opacity=".86" pointer-events="none"/></g><g id="nearTown" opacity=".24">'+near+'</g>';
   }
   function ledge(left) {
     const flip=left?-1:1;

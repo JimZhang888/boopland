@@ -4,8 +4,8 @@
   "description": "暮色里还剩一条小船。安排谁掌舵、谁留岸，把六处渡口的旅客和行李送过河。",
   "category": "解谜",
   "path": "./games/last-ferry/index.html",
-  "cover": "./games/last-ferry/cover-boop.webp",
-  "color": "#cbd8cd",
+  "cover": "./games/last-ferry/cover-play.webp",
+  "color": "#fcf2df",
   "locales": {
     "zh-CN": { "title": "最后一班渡船", "description": "暮色里还剩一条小船。安排谁掌舵、谁留岸，把六处渡口的旅客和行李送过河。" },
     "en": { "title": "The Last Ferry", "description": "One boat is left at dusk. Choose who rows and who waits to ferry passengers and luggage across six crossings." },

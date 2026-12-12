@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{--ink:#37483e;--pencil:#747967;--line:#c6c7b3;--paper:#fcf8e9;--green:#45675a;--red:#9d5848;--serif:Georgia,"Songti SC","SimSun","Yu Mincho",serif;--sans:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);font-family:var(--sans);background:#eeede1}
 body{margin:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.07' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -66,3 +67,15 @@ dialog{border:0;background:transparent;color:inherit;padding:0;width:min(500px,c
   #clues{gap:5px;padding-top:6px}#clues li{font-size:14px;line-height:1.4}
   .dir,.send{min-height:44px}.counter{padding:8px 11px;gap:6px}
 }
+
+/* Pencil illustration */
+.counter { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.brand > svg { background: url("./piece.webp") center / contain no-repeat; }
+.brand > svg > * { visibility: hidden; }
+.dir svg, .slot svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.slot.selected { outline: 2px dashed #a45541; outline-offset: -4px; }
+
+/* Play surface */
+.envelope { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+.route-sheet { background-image: linear-gradient(#fff7e2cb, #fff7e2cb), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.map-frame { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }

@@ -188,7 +188,7 @@
       if(state.ending) {
         const key=state.ending[0].toUpperCase()+state.ending.slice(1);
         $('dialog-title').textContent=t('ending'+key);
-        const img=node('img',null,{src:'./cover-boop.webp',alt:'',class:'ending-illustration'});$('dialog-body').append(img);
+        const img=node('img',null,{src:'./cover-play.webp',alt:'',class:'ending-illustration'});$('dialog-body').append(img);
         paragraph(state.ending+'Text'); paragraph('endingStats',{n:state.reports.length,saved:state.saved,mistakes:state.mistakes});
         addReport();paragraph('seedLabel',{seed:state.seed},'seed');
         modalButton('sameRoute',()=>restart(true),true,'modal-primary');modalButton('newRoute',()=>restart(false));

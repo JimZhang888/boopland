@@ -8,7 +8,7 @@
   },
   "browserVerified": true,
   "knownIssues": [],
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "workerVerification": {
     "freshConstructionCases": 48,
     "blockedReasonsLocalized": true,
@@ -16,11 +16,11 @@
     "smallScreenDialogChecks": 16
   },
   "visualUpdate": {
-    "edition": "Boopland illustrated island atlas",
-    "assets": ["assets/survey-table.webp", "assets/island-tiles.webp", "assets/islanders.webp"],
-    "totalImageBytes": 624404,
+    "edition": "Boopland colored pencil tiles, compact faces and production cards",
+    "assets": ["cover-play.webp", "assets/archipelago.webp", "assets/island-tiles.webp", "assets/islanders.webp", "assets/islander-faces.webp"],
+    "totalImageBytes": 771214,
     "browserReport": "verification/browser-report.json",
-    "verified": ["8 languages, 9 viewports", "intro submit remains visible", "12 island frames and 6 character frames with transparent gutters", "unexplored terrain pixel isolation", "missing atlas fallback", "file and HTTP gameplay", "lobby search and illustrated cover"]
+    "verified": ["8 languages, 9 viewports", "production cards across 8 languages and 5 sizes", "intro submit remains visible", "12 island frames, 6 portrait and 6 face frames with transparent gutters", "unexplored terrain pixel isolation", "missing atlas fallback", "file and HTTP gameplay", "lobby search and illustrated cover"]
   },
   "verificationLimits": [
     "No physical touch device, Safari, or Firefox testing",

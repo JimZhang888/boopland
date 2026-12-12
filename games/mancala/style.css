@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{color-scheme:light;--paper:#f5f3eb;--sheet:#fffef7;--ink:#424c40;--muted:#687061;--line:#b4b9a7;--green:#5b7352;--sage:#dce5d8;--blue:#dce4e5;--clay:#b37b5b;--pencil:#7d856f}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;width:100%}body{color:var(--ink);font:15px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);background-image:repeating-linear-gradient(0deg,transparent 0 3px,#6d725007 3px 4px),radial-gradient(ellipse at 12% 25%,#dce5d852,transparent 50%)}
 button,select,a{ -webkit-tap-highlight-color:transparent}button,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button,select,.back{min-height:44px;border:1px solid var(--line);background:var(--sheet);border-radius:8px 11px 7px 10px;padding:8px 14px}button{cursor:pointer;box-shadow:0 2px 0 #424c400d}button:disabled{cursor:default;opacity:.45}button:not(:disabled):hover,.back:hover{background:#e9eddf}button:not(:disabled):active{transform:translateY(1px)}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:3px solid var(--green);outline-offset:3px}.primary{background:var(--green);color:#fffef7;border-color:var(--green)}.primary:not(:disabled):hover{background:#496242}.icon-button{width:44px;padding:4px;font-size:23px;flex:none}h1,h2,p{margin:0}h1,h2{font-family:"KaiTi","STKaiti",Georgia,serif;font-weight:600}h1{font-size:27px;white-space:nowrap}h2{font-size:27px;line-height:1.2}small,.small-note{font-size:13px;color:var(--muted)}[hidden]{display:none!important}
@@ -32,3 +33,26 @@ dialog[open]{display:flex;flex-direction:column}
 .seed {
   background-image: linear-gradient(134deg, #fff0c2b8 0 29%, transparent 31% 72%, #69594375 74%);
 }
+
+/* 播种棋 · 噗通纸绘 */
+.dialog-scroll {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.board-stage .board { background: url("../../assets/game-grain.svg"), repeating-linear-gradient(177deg,#ebc896 0 7px,#e6c18d 7px 8px); border-color: #a67547; }
+.pits .pit:not(.sown,.hinted,.last), .board .store { background-color: #ffedc7; border-color: #a57544; }
+.seed-bed .seed { border-color: #805237; box-shadow: inset -1px -1px #764b2a33, 1px 1px 0 #643c2433; }
+.seed-bed .seed:nth-child(3n+1) { background-color: #e79861; }
+.seed-bed .seed:nth-child(3n+2) { background-color: #b4bb72; }
+.seed-bed .seed:nth-child(3n) { background-color: #edc053; }
+.pit-count { color: #52391f; }
+
+.board-stage .board {
+ background: url("../../assets/desk-timber.svg"),#d69e58; border-color:#795932;
+ box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+}
+.board .pits .pit:not(.sown,.hinted,.last) {background:url("../../assets/desk-timber.svg"),#f6d8a1;box-shadow:inset 0 4px 0 #9d662e,inset 1px 7px 7px #53240945,0 2px 0 #fff0c6; border-color:#824c25;}
+.board .seed-bed .seed {background-image:radial-gradient(circle at 30% 26%,#fffad9 0 9%,transparent 17%,#77441c55 86%);border:1px solid #75431e;box-shadow:0 1px 0 #91642e;}
+.pit-count {color:#4f301a;text-shadow:1px 1px 0 #fff5cd;}

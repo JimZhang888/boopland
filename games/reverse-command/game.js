@@ -8,12 +8,9 @@
   const palette = { red: '#c58076', blue: '#7897b4', yellow: '#d4b86e', green: '#7a9d82' };
   const turns = { right: 0, down: 90, left: 180, up: 270 };
 
-  const arrow = id => `<svg viewBox="0 0 140 100" aria-hidden="true">
+  const arrow = (id, asset = 'piece') => `<svg viewBox="0 0 140 100" aria-hidden="true">
     <g transform="rotate(${turns[id] || 0} 70 50)">
-      <path d="m35 43 45-1-1-20 34 28-31 30-1-19-46 2Z" fill="#c8c8aa" stroke="#796f57"/>
-      <path d="m33 38 46 1-1-20 33 28-31 30-1-19-46 2Z" fill="#aab998" stroke="#586751"/>
-      <path d="m78 19 3 10 23 19-25 24 1 5 31-30Z" fill="#8e9c80" stroke="none"/>
-      <path d="m37 41 42 1 2-12m-44 25 42-1m-36-6 15-1m3 3 14-1m10 8 12-10m-8 14 11-10" fill="none" stroke="#edf0d0" stroke-width="1.1"/>
+      <image href="./${asset}.webp" x="21" y="22" width="98" height="56" pointer-events="none"/>
     </g>
   </svg>`;
   const introArt = '<svg class="intro-art" viewBox="0 0 140 100" aria-hidden="true"><path class="fill" d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m125 76-28-23v15l-77-1 1 21 76 2v14Z" fill="#ead2bc"/><path d="m29 27 8-6m66 56 9 1m-13 4 6 1" stroke-width=".85" opacity=".55"/><path class="echo" d="m22 30 17-16v12l75 1v15l-77-3v12Zm98 47L101 61v11l-76-1v13l77 2v10Z"/></svg>';
@@ -95,7 +92,7 @@
   function renderAnswers() {
     const type = game.current?.type || (mode === 'color' ? 'color' : 'direction');
     const items = type === 'direction' ? E.DIRECTIONS : E.COLORS;
-    $('answers').innerHTML = items.map(item => `<button class="answer" data-answer="${item.id}" aria-label="${t('choose', { value: t(item.id) })}" ${phase !== 'playing' || transition ? 'disabled' : ''}>${item.color ? `<span class="swatch" style="background:${palette[item.id]}" aria-hidden="true"></span>` : arrow(item.id)}<span class="answer-text"><span class="answer-name">${t(item.id)}</span><kbd>${item.key}</kbd></span></button>`).join('');
+    $('answers').innerHTML = items.map(item => `<button class="answer" data-answer="${item.id}" aria-label="${t('choose', { value: t(item.id) })}" ${phase !== 'playing' || transition ? 'disabled' : ''}>${item.color ? `<span class="swatch" style="background:${palette[item.id]}" aria-hidden="true"></span>` : arrow(item.id, 'red')}<span class="answer-text"><span class="answer-name">${t(item.id)}</span><kbd>${item.key}</kbd></span></button>`).join('');
     $('keyboard-hint').textContent = t(type === 'direction' ? 'keyboardDirections' : 'keyboardColors');
   }
 

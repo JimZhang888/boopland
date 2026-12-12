@@ -33,7 +33,7 @@ function position(node,p){node.style.transform=`translate(${p%level.n*100}%, ${M
 function buildBoard(){
  document.body.dataset.chapter=chapter();
  $('board').style.setProperty('--n',level.n);
- for(const id of ['map','route'])$(id).setAttribute('viewBox',`0 0 ${level.n*80} ${level.n*80}`);
+ $('map').setAttribute('viewBox',`0 0 ${level.n*80} ${level.n*80}`);
  $('map').innerHTML=A.map(level);
  $('couriers').innerHTML=level.start.map((_,i)=>`<button class="courier" data-courier="${i}">${A.courier(i)}</button>`).join('');
  $('selectors').innerHTML=level.start.map((_,i)=>`<button data-select="${i}">${A.courier(i,false)}<span></span></button>`).join('');
@@ -46,15 +46,23 @@ function render(){
  $('undo').disabled=!state.history.length;$('hint').disabled=busy||E.solved(level,state.positions);
  $('storage-note').textContent=storageMessage?t(storageMessage):'';
  for(const button of $('couriers').children){
-  const i=Number(button.dataset.courier),p=state.positions[i];position(button,p);button.classList.toggle('selected',i===state.selected);button.classList.toggle('arrived',p===level.goals[i]);button.setAttribute('aria-pressed',String(i===state.selected));button.setAttribute('aria-label',t('courier',{name:A.marks[i],row:Math.floor(p/level.n)+1,col:p%level.n+1}));
+  const i=Number(button.dataset.courier),p=state.positions[i];position(button,p);
+  button.classList.toggle('selected',i===state.selected);
+  button.classList.toggle('arrived',p===level.goals[i]);
+  button.classList.toggle('on-mailbox',level.goals.includes(p));
+  button.setAttribute('aria-pressed',String(i===state.selected));button.setAttribute('aria-label',t('courier',{name:A.marks[i],row:Math.floor(p/level.n)+1,col:p%level.n+1}));
  }
  for(const button of $('selectors').children){const i=Number(button.dataset.select),home=state.positions[i]===level.goals[i];button.setAttribute('aria-pressed',String(i===state.selected));button.querySelector('span').textContent=A.marks[i]+(home?' ✓':'');button.setAttribute('aria-label',A.marks[i]+' · '+t(home?'atHome':'onWay'));}
- for(const box of $('map').querySelectorAll('[data-mailbox]')){const i=Number(box.dataset.mailbox);box.classList.toggle('delivered',state.positions[i]===level.goals[i]);}
+ for(const box of $('map').querySelectorAll('[data-mailbox]')){
+  const goal=level.goals[Number(box.dataset.mailbox)];
+  box.classList.toggle('occupied',state.positions.includes(goal));
+ }
  const b=E.prepare(level),p=state.positions[state.selected],x=p%level.n*80+40,y=Math.floor(p/level.n)*80+40;let paths='',landings='';
  for(let d=0;d<4;d++){
   const end=E.slide(b,state.positions,state.selected,d),disabled=end===p||E.solved(level,state.positions);document.querySelector(`[data-dir="${d}"]`).disabled=disabled;if(disabled)continue;
   const ex=end%level.n*80+40,ey=Math.floor(end/level.n)*80+40,highlight=hintMove&&hintMove.who===state.selected&&hintMove.dir===d;
-  paths+=`<path class="trail${highlight?' hinted':''}" d="M${x} ${y}L${ex} ${ey}"/>`;
+  const line=`M${x} ${y}L${ex} ${ey}`;
+  paths+=`<g class="trail${highlight?' hinted':''}"><path class="wash" d="${line}"/><path class="dashes" d="${line}"/></g>`;
   landings+=`<button class="landing${highlight?' hinted':''}${level.goals.includes(end)?' on-mailbox':''}" data-land="${d}" style="left:${end%level.n/level.n*100}%;top:${Math.floor(end/level.n)/level.n*100}%;" aria-label="${t('landing',{name:A.marks[state.selected],direction:t(directions[d]),row:Math.floor(end/level.n)+1,col:end%level.n+1})}"><span><svg class="icon" aria-hidden="true"><use href="#arrow-ink"/></svg></span></button>`;
  }
  $('route').innerHTML=paths;$('landings').innerHTML=landings;
@@ -106,7 +114,7 @@ function fillDialog(){
   $('dialog-title').textContent=t('helpTitle');
   const lines=t('helpText').split('\n');
   const steps=lines.slice(0,3).map(line=>`<li>${line.replace(/^[①②③]\s*/, '')}</li>`).join('');
-  html=`<div class="help-layout"><div class="welcome-picture"><img class="welcome-art" src="./cover.svg" alt=""></div>
+  html=`<div class="help-layout"><div class="welcome-picture"><img class="welcome-art" src="./cover-play.webp" alt=""></div>
    <ol class="help-steps">${steps}</ol></div>
    <p class="keyboard-note">${lines.slice(3).join(' ')}</p>
    <p class="tiny">${t('starsRule')}</p><div class="dialog-actions">${action('begin','start',true)}</div>`;

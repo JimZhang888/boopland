@@ -32,3 +32,16 @@ dialog[open]{display:flex;flex-direction:column}
 .piece.white { --piece-fill: #fff4d7; }
 .piece.black { --piece-fill: #526350; }
 .piece { filter: drop-shadow(1px 1.5px 0 #45413050); }
+
+.board-frame { border-color: #a6895e; }
+.square:not(.selected,.check,:hover) {
+  background-color: #fff1d6; background-image: repeating-linear-gradient(140deg, transparent 0 4px, #8464480c 4px 5px);
+}
+.square.dark:not(.selected,.check,:hover) { background-color: #b4c69a; }
+.square.legal.occupied::after { border-color: #b95432; }
+.piece :is(path,circle) { stroke: #493f32; }
+.piece.white { --piece-fill: url(#ivory-piece) #fff3cf; }
+.piece.black { --piece-fill: url(#pine-piece) #526350; }
+.piece.white circle[cx="28"] { fill: #493f32; }
+.piece.black .hatch { stroke: #f9dfae; }
+.turn-note { background-color: #f5edd8; border-color: #c7b597; }

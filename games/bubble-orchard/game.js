@@ -10,7 +10,7 @@
   let state = progress.game || E.createGame(), angle = 0, flight = null, particles = [];
   let dialogType = null, helpReturn = 'home', lastTime = 0, frameId = 0, toastTimer = 0, aimHold = 0, pointerId = null;
   let toastKey = null, toastValues = {}, scale = 1, pixelRatio = 1;
-  const colors = ['#d39785', '#dcc482', '#ac96b0', '#91acbb', '#ddb094', '#a7b98d'];
+  const colors = ['#da8a77', '#e1c364', '#ae91ba', '#82acca', '#eaa776', '#9dbb7b'];
   const outlines = ['#8f554c', '#8c793a', '#715b7c', '#526d84', '#996445', '#637c46'];
   const fruitShapes = [
     'M0-5C-9-12-13-1-8 6Q-4 12 0 9Q5 13 9 5C14-4 8-11 0-5Z',
@@ -76,7 +76,7 @@
     if (type === 'home') {
       title = t('title');
       const artwork = node('img', '', 'menu-study');
-      artwork.src = 'harvest.webp';
+      artwork.src = 'cover-play.webp';
       artwork.alt = '';
       body.append(artwork, node('p', t('intro')));
       body.append(node('p', t('progress', { count: progress.stars.filter(Boolean).length, stars: progress.stars.reduce((a, b) => a + b, 0) }), 'dialog-body-summary'));
@@ -187,10 +187,13 @@
       const px = Math.cos(a) * r, py = Math.sin(a) * r; if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.closePath(); ctx.fillStyle = colors[color] + '57'; ctx.fill();
-    ctx.strokeStyle = outlines[color]; ctx.lineWidth = 1.15; ctx.stroke();
+    ctx.strokeStyle = outlines[color]; ctx.lineWidth = 1.05; ctx.stroke();
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.fillStyle = colors[color]; ctx.fill(fruitShapes[color]);
     ctx.lineWidth = .9; ctx.stroke(fruitShapes[color]);
+    ctx.beginPath(); ctx.moveTo(-6, -2); ctx.lineTo(-5, -3.5);
+    ctx.lineWidth = 1.15; ctx.strokeStyle = '#fff9e3b0'; ctx.stroke();
+    ctx.strokeStyle = outlines[color]; ctx.lineWidth = .9;
     ctx.beginPath();
     if (color === 2) { ctx.moveTo(3, -7); ctx.quadraticCurveTo(7, 1, 2, 8); }
     if (color === 4) { ctx.moveTo(0, -5); ctx.bezierCurveTo(-4, -1, 4, 5, 0, 10); }
@@ -218,7 +221,7 @@
   function draw() {
     ctx.setTransform(canvas.width / E.WIDTH, 0, 0, canvas.height / E.HEIGHT, 0, 0);
     ctx.clearRect(0, 0, E.WIDTH, E.HEIGHT);
-    ctx.fillStyle = '#fffef7'; ctx.fillRect(0, 0, E.WIDTH, E.HEIGHT);
+    ctx.fillStyle = '#fff9ec'; ctx.fillRect(0, 0, E.WIDTH, E.HEIGHT);
     ctx.lineWidth = .6; ctx.strokeStyle = '#a2ac8c16';
     for (let y = 13; y < E.HEIGHT; y += 22) { ctx.beginPath(); ctx.moveTo(8, y); ctx.lineTo(E.WIDTH - 8, y + .4); ctx.stroke(); }
     ctx.strokeStyle = '#a4b18d'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(6, 10); ctx.quadraticCurveTo(173, 4, 354, 10); ctx.stroke();
@@ -229,13 +232,13 @@
     ctx.font = '10px "Segoe UI",sans-serif'; ctx.textAlign = 'right'; ctx.fillStyle = '#8e6757'; ctx.fillText(t('danger'), 347, dangerY + 14);
     const trace = !flight && !dialogType && state.status === 'playing' ? E.traceShot(state, angle) : null;
     if (trace?.cell) {
-      ctx.strokeStyle = '#6e815a91'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 9]); ctx.lineCap = 'round';
+      ctx.strokeStyle = outlines[state.current]; ctx.lineWidth = 1.8; ctx.setLineDash([3, 7]); ctx.lineCap = 'round';
       ctx.beginPath(); trace.points.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke(); ctx.setLineDash([]);
       const ghost = E.center(trace.cell.r, trace.cell.c, state.phase); fruit(ghost.x, ghost.y, state.current, E.R, .28);
     }
     for (const p of E.cells(state.grid, state.phase)) { const q = E.center(p.r, p.c, state.phase); fruit(q.x, q.y, p.color); }
     for (const p of particles) fruit(p.x + p.vx * p.age, p.y + (p.fall ? 180 * p.age * p.age : -40 * p.age), p.color, p.fall ? E.R : E.R * (1 - p.age * .8), Math.max(0, 1 - p.age * 1.7));
-    ctx.strokeStyle = '#817252'; ctx.lineWidth = 1.4; ctx.fillStyle = '#e1cfaa';
+    ctx.strokeStyle = '#817252'; ctx.lineWidth = 1.4; ctx.fillStyle = '#e3b676';
     ctx.beginPath(); ctx.moveTo(147, 491); ctx.quadraticCurveTo(180, 479, 213, 491); ctx.lineTo(207, 527); ctx.quadraticCurveTo(180, 532, 153, 527); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#9b8968'; ctx.lineWidth = .9;
     ctx.beginPath();

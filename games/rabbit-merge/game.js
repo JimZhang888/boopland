@@ -89,8 +89,7 @@
     art.paint(ctx, game, engine.aimX(game, aim), sparks, reducedMotion.matches);
   }
 
-  function resize() {
-    const bounds = field.getBoundingClientRect();
+  function resize([{ contentRect: bounds }]) {
     const scale = Math.min(2, window.devicePixelRatio || 1);
     const width = Math.max(1, Math.round(bounds.width * scale));
     const height = Math.max(1, Math.round(bounds.height * scale));
@@ -302,6 +301,11 @@
   }
 
   newGame();
+  if (!CSS.supports('width', '1cqh')) {
+    new ResizeObserver(([entry]) => {
+      stage.style.setProperty('--arena-height', entry.contentRect.height + 'px');
+    }).observe(stage.parentElement);
+  }
   new ResizeObserver(resize).observe(stage);
   art.atlas.addEventListener('load', redrawArt);
   reducedMotion.addEventListener('change', draw);

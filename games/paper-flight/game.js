@@ -16,7 +16,7 @@
   let particles = [], labels = [], toast = null, eraseGlow = 0, shake = 0, previousHUD = '';
   let target = null, pointerId = null, audio = null, soundEnabled = false, lastShotSound = 0;
   const keys = new Set();
-  const graphite = '#626359', sage = '#607654', red = '#a97767';
+  const graphite = '#4e503f', sage = '#627a42', red = '#b45f44';
   const paintedSky = new Image();
   paintedSky.src = './sky-boop.webp';
   const airframes = Object.fromEntries(['player', 'dart', 'wing', 'heavy'].map(name => {
@@ -58,17 +58,23 @@
       if (flash) context.globalAlpha *= .65;
       context.drawImage(image, -drawWidth / 2, -height / 2 - 3, drawWidth, height);
     } else {
-      line(points, color, 1.25, true, flash ? '#d0c4ae' : enemy ? '#eeece1' : '#e2e7d7');
+      line(points, color, 1.25, true, flash ? '#c9ad7e' : enemy ? '#eeece1' : '#e2e7d7');
       hatch([[0, -30], [0, 13], [type === 'dart' ? 25 : 35, type === 'dart' ? 24 : 15]], color);
       line([[0, -31], [0, 13], [-7, 21], [0, -31]], color, .8);
     }
-    if (!enemy) { context.globalAlpha *= .32; line([[-7, 32], [-9, 42], [-7, 52]], sage, .9); line([[7, 32], [9, 47]], sage, .9); }
+    if (!enemy) {
+      context.globalAlpha *= .55;
+      line([[-8, 28], [-10, 42], [-8, 52]], '#627a72', 1.25);
+      line([[8, 28], [10, 42], [9, 49]], '#627a72', 1.25);
+      line([[-5, 35], [-5, 47]], '#fff7d2', 1.4);
+      line([[6, 33], [7, 44]], '#fff7d2', 1.4);
+    }
     context.restore();
   }
   function cloud(x, y, size) {
-    context.save(); context.translate(x, y); context.scale(size, size); context.strokeStyle = '#b8bcad'; context.lineWidth = .9;
+    context.save(); context.translate(x, y); context.scale(size, size); context.strokeStyle = '#9eac9e'; context.lineWidth = .9;
     context.beginPath(); context.moveTo(-38, 10); context.bezierCurveTo(-60, 7, -50, -15, -29, -9); context.bezierCurveTo(-26, -38, 10, -38, 15, -12); context.bezierCurveTo(41, -22, 58, 14, 32, 14); context.bezierCurveTo(10, 16, -17, 12, -38, 10); context.stroke();
-    context.globalAlpha *= .35; line([[-33, 18], [-8, 19], [16, 18]], '#b8bcad', .8); context.restore();
+    context.globalAlpha *= .35; line([[-33, 18], [-8, 19], [16, 18]], '#9eac9e', .8); context.restore();
   }
   function background() {
     const w = flight.width, h = flight.height;
@@ -102,8 +108,18 @@
     }
     for (const item of flight.pickups) {
       context.save(); context.translate(item.x, item.y); context.rotate(Math.sin(item.age * 3) * .1);
-      line([[-15, -15], [14, -16], [16, 15], [-14, 16]], sage, 1, true, '#ecf0e1');
-      context.fillStyle = sage; context.font = '23px Georgia, serif'; context.textAlign = 'center'; context.fillText({ power: '↑', shield: '◇', heart: '+' }[item.type], 0, 8); context.restore();
+      const accent = { power: '#d5a34c', shield: '#75a1a0', heart: '#cd7255' }[item.type];
+      line([[-15,-14],[12,-16],[16,-11],[14,15],[-14,16]], '#6c5942', 1.3, true, '#fff6de');
+      line([[-12,9],[-9,12],[-4,12]], '#b9a17c', .8);
+      context.fillStyle = accent; context.strokeStyle = '#704d37'; context.lineWidth = 1.2;
+      const stamp = new Path2D({
+        power: 'M-8 1L0-10 9 1 4 0 5 9 -4 9 -4 0Z',
+        shield:'M0-10L9-6Q10 6 0 11Q-9 6-9-6Z',
+        heart:'M0 9C-20-3-6-14 0-6C6-15 19-3 0 9Z'
+      }[item.type]);
+      context.fill(stamp); context.stroke(stamp);
+      line([[-4,-3],[-2,-5]],'#fff8e7',1.6);
+      context.restore();
     }
     const p = flight.player;
     if (p.lives > 0) {

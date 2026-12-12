@@ -429,12 +429,12 @@
   function drawPath(points, preview = false) {
     if (points.length < 2) return;
     ctx.save(); ctx.beginPath(); points.forEach((p, i) => { const x = (p.x + .5) * CELL, y = (p.y + .5) * CELL; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.lineWidth = preview ? 13 : 17; ctx.strokeStyle = preview ? '#82966d30' : '#cf9b632c'; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
-    ctx.lineWidth = preview ? 2.4 : 2.8; ctx.strokeStyle = preview ? '#617f5b' : '#ad7746'; ctx.setLineDash(preview ? [3, 7] : [9, 8]); ctx.lineDashOffset = -game.time * 6; ctx.stroke();
+    ctx.lineWidth = preview ? 13 : 17; ctx.strokeStyle = preview ? '#82966d30' : '#f1b56426'; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.lineWidth = preview ? 2.4 : 3.6; ctx.strokeStyle = preview ? '#617f5b' : '#cb7736'; ctx.setLineDash(preview ? [3, 7] : [10, 8]); ctx.lineDashOffset = -game.time * 6; ctx.stroke();
     ctx.setLineDash([]);
     if (!preview) for (let i = 3; i < points.length - 1; i += 5) {
       const p = points[i], next = points[i + 1]; ctx.save(); ctx.translate((p.x + .5) * CELL, (p.y + .5) * CELL); ctx.rotate(Math.atan2(next.y - p.y, next.x - p.x));
-      ctx.fillStyle = '#97683e'; ctx.beginPath(); ctx.moveTo(-4, -6); ctx.lineTo(4, 0); ctx.lineTo(-4, 6); ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = '#b75f2b'; ctx.beginPath(); ctx.moveTo(-4, -6); ctx.lineTo(3, 0); ctx.lineTo(-4, 6); ctx.stroke(); ctx.restore();
     }
     ctx.restore();
   }

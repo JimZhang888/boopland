@@ -1,6 +1,12 @@
 # 纸城地牢 · Dungeon Expedition
 
-第 26/30 款新增小游戏，分类「策略」。入口为 `index.html`。仅本目录包含新增和修改内容；大厅清单由主会话合并 `catalog-entry.json`，本任务未修改公共文件、Git 状态，也未提交、发布或创建工作树。
+分类「策略」，入口为 `index.html`。大厅沿用 `gamelist.js` 中的原条目、排序和封面路径。
+
+## 噗通风格美术
+
+- 大厅封面 `cover-play.webp` 画行者提灯走向下行石阶。开场使用 `assets/lantern-arch.webp`，续玩菜单回到封面的石阶。
+- 地图用 `assets/ruins.webp` 作纸面远景。`map-art.js` 负责画石墙、灯光、预警和状态图标。角色、装备和营火共用 `assets/expedition-sprites.webp`。
+- 结算插图 `assets/dawn.webp` 和 `assets/embers.webp` 分别对应胜利和失败。图片是静态资源，无需在线生成。
 
 ## 运行
 
@@ -67,7 +73,9 @@ node games/dungeon-expedition/tests/browser-check.cjs
 
 已查看小竖屏、短横屏、桌面与德语长说明截图。说明弹层允许内部滚动。浏览器报告及截图保存在 `test-results/`。浏览器测试未捕获脚本异常或资源加载失败。
 
-限制：未在实体手机、iOS Safari、Firefox 或真实辅助技术中实测；未执行真人完整计时或大厅登记联调。大厅登记、卡片字体与整站联调由主会话统一完成。
+另用本地静态服务器在 Chrome 中检查八语言欢迎页、搜索、进入游戏及返回大厅，核对同源标签页语言同步与进度保留。检查过桌面和手机大厅第三页的封面裁切。开场短横屏优先显示行者、难度和地图种子，长说明可在弹窗内滚动。开场查看手记或切换语言会保留已选设置。
+
+限制：未在实体手机、iOS Safari、Firefox、真实软键盘或辅助技术中实测，未进行真人完整计时。
 
 ## 文件
 

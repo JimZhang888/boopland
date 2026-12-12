@@ -19,7 +19,7 @@
 - `engine.js`：可独立测试的打乱、移动、撤销、重来和完成判定。
 - `game.js`：交互、计时、弹层、本机图片处理与纪录。
 - `translations.js`：八国语言，64 个文案键。
-- `assets/`、`cover.svg`：三张插画和大厅封面。
+- `assets/`、`cover-play.webp`：三张插画和大厅封面。
 
 ## 验证
 

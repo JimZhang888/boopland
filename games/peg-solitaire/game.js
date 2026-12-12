@@ -58,6 +58,8 @@
       '<path d="'+path+'" transform="translate(1.6 4.1)" fill="#d0c7a8" stroke="#a99e7d" stroke-width="1.3"/>'+
       '<path d="'+path+'" transform="translate(1 3.8)" fill="url(#hatch)"/>'+
       '<path d="'+path+'" fill="#eadfc5" stroke="#736f54" stroke-width="1.65"/>'+
+      '<defs><pattern id="wood-block" width="1" height="1" patternContentUnits="objectBoundingBox"><image x="0" y="0" width="1" height="1" preserveAspectRatio="none" href="./../../assets/paper-play/oak.webp" pointer-events="none"/></pattern></defs>'+
+      '<path d="'+path+'" fill="url(#wood-block)" opacity=".57"/>'+
       '<path d="'+path+'" fill="url(#stock-fleck)"/>'+
       '<path d="'+path+'" fill="url(#fibres)"/>'+
       '<path d="'+path+'" transform="translate(132 132) scale(.976) translate(-132 -132)" fill="none" stroke="#9c8c6e" stroke-width=".65" stroke-dasharray="3 1.6 8 1.2"/>';

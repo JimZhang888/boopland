@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root { color-scheme: light; --paper:#f5f3eb; --sheet:#fffef7; --ink:#424c40; --muted:#687262; --line:#d8dccd; --green:#5b7352; --sage:#dce5d8; --rose:#eddbd7; --pencil:#697560; }
 * { box-sizing:border-box; }
 html,body { margin:0; width:100%; color:var(--ink); background:var(--paper); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
@@ -123,3 +124,29 @@ dialog p { font-size:14px; line-height:1.6; }
   box-shadow: inset 0 -2px 0 #8e947337, inset 0 0 0 2px #fffaf197, 1px 2px 0 #69665236;
 }
 .tile::after { border-style: dashed; }
+
+/* 多米诺数阵 · 噗通纸绘 */
+.stage, .ledger {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.board { background: url("../../assets/game-grain.svg"), #fff9e7; border-color: #997549; }
+.tile:not(.duplicate) { border-color: #70834d; background-color: #dce7b9; }
+.tile:nth-child(2n):not(.duplicate) { background-color: #fbe2a8; }
+.tile:nth-child(3n):not(.duplicate) { background-color: #d6e8de; }
+.cells .cell.selected { background-color: #ffda89; box-shadow: inset 0 0 0 2px #ae5f31; }
+.pair-chip { border-color: #bfa17c; }
+
+.stage {
+ background: url("../../assets/game-grain.svg"),#ede6d3; border-color:#795932;
+ box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+}
+.stage .board {
+ background: url("../../assets/desk-timber.svg"),#fff1ce; border-color:#795932;
+ box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+}
+.cells .cell { color:#393e2d; font-weight:600; text-shadow:1px 1px #fffadc; }
+.cells .cell.selected {background-color:#f3b54e91;}
+.tile-layer .tile {background-image:url("../../assets/game-grain.svg");box-shadow:inset 0 0 0 3px #fffbde82,0 2px #784c2c88;}

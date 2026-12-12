@@ -57,7 +57,7 @@
 - `engine.js`：浏览器 / Node 共用的纯 JS 规则、状态、求解器、提示和存档验证。
 - `levels.js`：32 关静态数据；不含预存解。
 - `app.js` / `index.html` / `style.css`：原生界面、触摸与鼠标交互、弹窗、响应式布局。
-- `art.js` / `paper.svg` / `cover.svg`：原创程序化 SVG 人物与四套场景、纸纹及 660×400 横幅插画。
+- `art.js` 组合 `assets/` 中的乘客肖像与四套场景。大厅使用 `cover-play.webp`，开场保留 `assets/window-seat.webp`。
 - `locales.js` / `catalog-entry.json`：八语文本和供主会话集成的清单条目；未修改公共清单。
 - `solver-oracle.cjs` / `engine.test.cjs` / `browser.test.cjs`：独立穷举验证与真实浏览器测试。
 

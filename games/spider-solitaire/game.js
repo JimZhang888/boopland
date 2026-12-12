@@ -74,9 +74,9 @@
 
     const pip = makeElement('span', 'pip');
     pip.setAttribute('aria-hidden', 'true');
-    pip.innerHTML = `<svg viewBox="0 0 48 48" fill="currentColor">
+    pip.innerHTML = `<svg viewBox="0 0 48 48" fill="currentColor" stroke-linejoin="round">
       <path d="${suitShapes[card.suit]}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="m16 25 4-4m-2 8 4-4m5 7 5-5m-2 6 4-4" fill="none" stroke="#f8edcb" stroke-width=".8" stroke-linecap="round" opacity=".48"/>
+      <path d="m16 25 4-4m-2 8 4-4m5 7 5-5m-2 6 4-4" fill="none" stroke="#f8edcb" stroke-width="1" stroke-linecap="round" opacity=".64"/>
     </svg>`;
     element.append(corner, pip, bottom);
     return element;
@@ -240,6 +240,8 @@
     const title = { help: 'help', new: 'newTitle', pause: 'pauseTitle', win: 'winTitle', inspect: 'inspect' }[dialogMode];
     $('dialog-title').textContent = t(title, { n: dialogColumn + 1 });
     if (dialogMode === 'help') {
+      const sample = ranks.slice(1, 4).reverse().map(rank => makeElement('span', 'run-card', rank + E.SUITS[0]));
+      $('dialog-art').replaceChildren(...sample);
       const list = makeElement('ol');
       for (let i = 1; i <= 5; i++) list.append(makeElement('li', '', t(`rule${i}`)));
       $('dialog-copy').append(list); paragraph('keyboard'); dialogButton('resume', closeDialog, true);

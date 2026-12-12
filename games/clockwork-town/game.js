@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t('clockwork.' + key, values);
   const esc = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const storageKey = 'boopland-clockwork-town-v1', rooms = E.rooms;
-  const roomStarts = {yard:395,workshop:551,tower:430,greenhouse:340,bridge:265,station:570};
+  const roomStarts = {yard:395,workshop:618,tower:430,greenhouse:340,bridge:265,station:587};
   J.levels.forEach(l=>roomStarts[l.id]=330);
   const continuationGoals={garden:'goalGarden',water:'waterPrompt',key:'keyHelp',balance:'goalBridge',lower:'bridgeBalanced',spring:'springHelp',signal:'signalPrompt',depart:'routeSet',done:'journeyDone'};
   // Keep illustration plates and interactive targets in the same scene coordinates.
@@ -63,7 +63,8 @@
   }
   function walkingX(x) {
     const [left,,width] = sceneBounds[state.room];
-    return Math.max(left + 65, Math.min(left + width - 65, x));
+    // Leave room on the right for the outstretched claw and hanging magnet.
+    return Math.max(left + 70, Math.min(left + width - 108, x));
   }
   function visibleSpots(){return A.spots[state.room].filter(([id])=>!(id==='jPart'&&J.run(state).taken)&&!(['cord','magnet','oil','arm','grip'].includes(id)&&state.flags[id]));}
   function renderScene(oldX) {
@@ -167,7 +168,7 @@
       else if(hasMagnet&&hasCord) html+=`<div class="combine-recipe"><span>${A.icon('magnet')}${esc(t('magnet'))}</span><b aria-hidden="true">+</b><span>${A.icon('cord')}${esc(t('cord'))}</span></div><div class="dialog-actions">${actionButton('tieLine','makeLine')}${actionButton('close','close',false)}</div>`;
       else html+=`<div class="dialog-actions">${actionButton('close','keepLooking')}${actionButton('hint','hint',false)}</div>`;
     }
-    if (modal === 'gearFound') html=`<div class="pickup-art">${A.icon('gear')}<span class="pickup-check" aria-hidden="true">✓</span></div>`+paragraph('gearInPocket')+`<div class="dialog-actions">${actionButton('fitGear','goToGate')}${actionButton('close','close',false)}</div>`;
+    if (modal === 'gearFound') html=`<div class="pickup-art">${A.pickup()}<span class="pickup-check" aria-hidden="true">✓</span></div>`+paragraph('gearInPocket')+`<div class="dialog-actions">${actionButton('fitGear','goToGate')}${actionButton('close','close',false)}</div>`;
     if (modal === 'gate') {
       const hasGear = state.items.includes('gear');
       html = `<div class="hint-illustration">${A.icon('gear')}</div>`+paragraph(hasGear?'gearReady':'gateNeedsGear')+`<div class="dialog-actions">${hasGear?actionButton('fitGear','fitGear'):actionButton('close','keepLooking')}${hasGear?actionButton('close','close',false):actionButton('hint','hint',false)}</div>`;

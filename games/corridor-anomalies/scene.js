@@ -4,33 +4,33 @@
   else root.CorridorScene = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function() {
   'use strict';
-  const ink = '#566054';
+  const ink = '#624332';
   const path = (d, fill = 'none', extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
   const rect = (x,y,w,h,fill,extra='') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${fill}" ${extra}/>`;
   const circle = (x,y,r,fill,extra='') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${extra}/>`;
   const group = (x,y,inner,extra='') => `<g transform="translate(${x} ${y})" ${extra}>${inner}</g>`;
-  function leaf(x,y,angle=0,color='#9caf8c') {
+  function leaf(x,y,angle=0,color='#8bad66') {
     return `<g transform="translate(${x} ${y}) rotate(${angle})">${path('M0 0Q-23-24 0-40Q23-22 0 0',color)}${path('M0 0V-31','none','stroke-width="1"')}</g>`;
   }
   function pot(x,y,w=40) {
-    return group(x,y,path(`M${-w/2} 0h${w}l-6 35h${-w+12}Z`,'#c9a78b')+rect(-w/2-3,-5,w+6,9,'#ddbea0')+path(`M${-w/2+8} 9l3 19m7-17 2 17`,'none','stroke="#a8836d" stroke-width="1"'));
+    return group(x,y,path(`M${-w/2} 0h${w}l-6 35h${-w+12}Z`,'#c0834a')+rect(-w/2-3,-5,w+6,9,'#f0b479')+path(`M${-w/2+8} 9l3 19m7-17 2 17`,'none','stroke="#996141" stroke-width="1"'));
   }
   function fish(x,y,scale=1,bone=false) {
-    let s=bone ? path('M-37 0H31M-26-13l10 13-10 13m15-18 8 5-8 13m15-26 7 13-7 13m17-26 8 13-8 13','none','stroke-width="4"')+path('M28 0l17-17v34Z','#e3ddd0')+circle(-32,-2,12,'#eee9da')+circle(-35,-5,2,ink) : path('M-43 0Q-8-35 26 0Q-6 32-43 0M26 0l22-21v42Z','#c8a276')+circle(-27,-5,3,ink)+path('M-8-13q-10 12 0 26m8-12 12 1','none','stroke-width="1.4"');
+    let s=bone ? path('M-37 0H31M-26-13l10 13-10 13m15-18 8 5-8 13m15-26 7 13-7 13m17-26 8 13-8 13','none','stroke-width="4"')+path('M28 0l17-17v34Z','#eed5ad')+circle(-32,-2,12,'#faebca')+circle(-35,-5,2,ink) : path('M-43 0Q-8-35 26 0Q-6 32-43 0M26 0l22-21v42Z','#b7814d')+circle(-27,-5,3,ink)+path('M-8-13q-10 12 0 26m8-12 12 1','none','stroke-width="1.4"');
     return `<g transform="translate(${x} ${y}) scale(${scale})">${s}</g>`;
   }
   function clock(x,y,left) {
-    return group(x,y,circle(0,0,39,'#d0bd97')+circle(0,0,33,'#faf6e8')+Array.from({length:12},(_,i)=>`<path d="M0-27v4" transform="rotate(${i*30})"/>`).join('')+path(`M0-22V0H${left?-21:21}`,'none','stroke-width="4"')+circle(0,0,3,ink));
+    return group(x,y,circle(0,0,39,'#e4aa55')+circle(0,0,33,'#faf6e8')+Array.from({length:12},(_,i)=>`<path d="M0-27v4" transform="rotate(${i*30})"/>`).join('')+path(`M0-22V0H${left?-21:21}`,'none','stroke-width="4"')+circle(0,0,3,ink));
   }
   function post(s) {
     let out=clock(254,96,s.clockLeft);
-    out+=group(54,190,rect(0,0,130,131,'#c7d2c3')+Array.from({length:s.missingSlot?5:6},(_,i)=>{
+    out+=group(54,190,rect(0,0,130,131,'#8fc1b4')+Array.from({length:s.missingSlot?5:6},(_,i)=>{
       const x=10+(i%2)*61,y=12+Math.floor(i/2)*41;
-      return rect(x,y,49,31,'#e9e4d1')+path(`M${x+7} ${y+12}h35`,'none','stroke-width="4"')+circle(x+24,y+24,2,'#a9b69e');
+      return rect(x,y,49,31,'#ffeabd')+path(`M${x+7} ${y+12}h35`,'none','stroke-width="4"')+circle(x+24,y+24,2,'#89ac90');
     }).join('')+path('M-4 136h138M5 4h116','none','stroke-width="1"'));
-    const bird=path('M-52 0Q-30-7-18-20L2-11Q24-35 54-36Q38-6 9 4L2 24-10 7-38 17-23 0Z','#708979')+circle(1,-8,2,'#f8f2de')+path('M-11-8q20-7 33-15','none','stroke="#b7c6af"');
-    out+=group(738,141,rect(-87,-62,174,124,'#d8c5a7')+rect(-78,-53,156,106,'#eae9d9')+`<g transform="rotate(${s.invertedBird?180:0})">${bird}</g>`+path('M-69 39q46-7 136-2','none','stroke="#b3bca7"'));
-    out+=group(240,392,path('M-57 14q54-21 110 0l-16 9h-79Z','#cbc7b6','stroke="none"')+`<g transform="translate(0 ${s.floatingParcel?-43:0})">`+path('M-46-50 5-66 52-48 1-30Z','#e0caa5')+path('M-46-50 1-30v47l-47-17Z','#cfb087')+path('M1-30 51-48v48L1 17Z','#b99b78')+path('M-27-56 19-39v50m-65-42 47 17 50-17','none','stroke="#786c53"')+rect(-23,-24,15,13,'#f3e6c6','transform="skewY(18)"')+'</g>');
+    const bird=path('M-52 0Q-30-7-18-20L2-11Q24-35 54-36Q38-6 9 4L2 24-10 7-38 17-23 0Z','#4d8175')+circle(1,-8,2,'#f8f2de')+path('M-11-8q20-7 33-15','none','stroke="#8fb796"');
+    out+=group(738,141,rect(-87,-62,174,124,'#cea26e')+rect(-78,-53,156,106,'#eae9d9')+`<g transform="rotate(${s.invertedBird?180:0})">${bird}</g>`+path('M-69 39q46-7 136-2','none','stroke="#b3bca7"'));
+    out+=group(240,392,path('M-57 14q54-21 110 0l-16 9h-79Z','#cbc7b6','stroke="none"')+`<g transform="translate(0 ${s.floatingParcel?-43:0})">`+path('M-46-50 5-66 52-48 1-30Z','#e7af6c')+path('M-46-50 1-30v47l-47-17Z','#cfb087')+path('M1-30 51-48v48L1 17Z','#b99b78')+path('M-27-56 19-39v50m-65-42 47 17 50-17','none','stroke="#786c53"')+rect(-23,-24,15,13,'#f3e6c6','transform="skewY(18)"')+'</g>');
     out+=group(765,366,path('M-36 40q41-11 71 2l-6 9h-57Z','#c6c6b6','stroke="none"')+path('M-28-1h56l-6 45h-44Z','#b1c0b3')+path('M-18 8v26m15-26v30m14-30v30','none','stroke-width="1"')+path('M0 9v-86q0-15 13-12q10 5 2 15','none','stroke-width="5"')+path('M-32-35Q-30-83 0-93Q27-81 32-35Q16-43 0-35Q-17-43-32-35Z',s.stripedUmbrella?'#b78070':'#95ad9c')+(s.stripedUmbrella?path('M-28-48h56m-51-14h46m-35-14h25','none','stroke="#f7e7ca" stroke-width="6"'):path('M0-90v53m0-52q-20 21-20 50m20-50q20 21 20 50','none','stroke-width="1"')));
     out+=group(113,376,rect(-34,-41,68,76,'#95ac99')+rect(-29,-37,58,12,'#7d9582')+path('M-34 4h68m-28 12h-12','none','stroke-width="3"')+(s.openBox?path('M-31-20h62V1h-62Z','#525d51')+path('M-31 1l-21 23h64L31 1Z','#aabca6'):path('M-21-17h42','none','stroke-width="6"'))+path('M-20 36v23m40-23v23','none','stroke-width="5"'));
     if(s.ceilingTracks) out+=group(442,61,[-34,0,34].map((x,i)=>`<g transform="translate(${x} ${i%2?10:-4}) rotate(-24)">${path('M-6-12q14-4 13 12l-2 12H-7Z','#727b6a')}${circle(-1,17,6,'#727b6a')}</g>`).join(''));
@@ -40,12 +40,12 @@
     return out;
   }
   function glass(s) {
-    let out=group(449,213,rect(-41,-46,82,105,'#adc5bb')+path('M-40 8q27-25 42 0l18-12 20 28v34h-80Z','#8ea891')+ (s.nightWindow?path('M15-36Q-5-19 17-9Q-17-6-13-27Q-8-39 15-36Z','#f8e9b1')+circle(27,-25,2,'#f8e9b1'):circle(0,-23,16,'#e0c17f'))+path('M0-46V59m-40-2h80','none','stroke-width="4"'));
+    let out=group(449,213,rect(-41,-46,82,105,'#adc5bb')+path('M-40 8q27-25 42 0l18-12 20 28v34h-80Z','#8ea891')+ (s.nightWindow?path('M15-36Q-5-19 17-9Q-17-6-13-27Q-8-39 15-36Z','#ffe097')+circle(27,-25,2,'#ffe097'):circle(0,-23,16,'#e0c17f'))+path('M0-46V59m-40-2h80','none','stroke-width="4"'));
     out+=group(127,290,path('M0 41V-35','none','stroke-width="4"')+leaf(0,9,-60)+leaf(1,28,60)+Array.from({length:10},(_,i)=>`<ellipse cx="0" cy="-53" rx="13" ry="26" fill="#d6bd72" transform="rotate(${i*36} 0 -22)"/>`).join('')+circle(0,-22,24,'#a18b61')+(s.eyeFlower?path('M-20-22q20-22 40 0q-20 22-40 0Z','#f9f4de')+circle(0,-22,9,'#5e766a'):Array.from({length:9},(_,i)=>circle((i%3-1)*10,-32+Math.floor(i/3)*10,2,'#6e654d')).join('')))+pot(127,333,64);
     out+=group(252,122,path('M-6-35q-31 43-3 85q26 38-9 70','none','stroke-width="5" stroke="#8c9470"')+(s.dryVine?path('M-10-7l-20-7m20 33 24-9m-21 27-24-7m31 28 23-4m-21 28-24-5','none','stroke-width="3" stroke="#a9906e"'):leaf(-12,-7,-75)+leaf(-8,18,70)+leaf(-11,47,-80)+leaf(1,70,65)+leaf(-2,98,-70)));
     const hanging=pot(0,10,65)+path('M-26 4-9-50m35 54L9-50M-9-50h18','none','stroke="#9b9578"')+leaf(0,6,-45)+leaf(0,6,35)+leaf(0,9,85);
     out+=group(707,97,path('M0-88v31','none','stroke-width="2"')+`<g transform="rotate(${s.invertedPot?180:0} 0 0)">${hanging}</g>`);
-    const watering=group(770,403,path('M-35-25q-25-10-25 15q0 16 24 14','none','stroke-width="7"')+path('M-33-29h57l-3 57h-50Z','#9bb9b7')+path('M21-18 52-42l10 8-38 45Z','#9bb9b7')+path('M51-43l17 3-6 11-14-7Z','#becdc1')+path('M-34-32h59v9h-59Z','#b8ccbe')+(s.doubleSpout?path('M-32-19-63-43l-10 9 40 46Z','#9bb9b7')+path('M-63-44l-17 3 6 11 14-7Z','#becdc1'):'')+path('M-21-16v32m8-33v33','none','stroke="#c9d8c6"'));
+    const watering=group(770,403,path('M-35-25q-25-10-25 15q0 16 24 14','none','stroke-width="7"')+path('M-33-29h57l-3 57h-50Z','#87aaa1')+path('M21-18 52-42l10 8-38 45Z','#87aaa1')+path('M51-43l17 3-6 11-14-7Z','#becdc1')+path('M-34-32h59v9h-59Z','#b8ccbe')+(s.doubleSpout?path('M-32-19-63-43l-10 9 40 46Z','#87aaa1')+path('M-63-44l-17 3 6 11 14-7Z','#becdc1'):'')+path('M-21-16v32m8-33v33','none','stroke="#c9d8c6"'));
     out+=group(450,431,path('M-84-3Q-58-42 6-32Q81-42 93-2Q61 36-6 26Q-77 36-84-3Z','#a7c4ba')+path('M-65 0q22-8 39-3m18 15h43m9-22h24','none','stroke="#dbe5d4"')+path('M-37-15q-24-11-31 4q10 18 31 4l-14-5Z','#8caa81')+(s.pondFish?fish(30,-3,.62):''));
     out+=group(237,363,(s.mushroomCactus?path('M-12 1v-40h24V1Z','#e8ddbf')+path('M-37-39q9-52 39-45q31 4 35 45Z','#b48978')+circle(-18,-49,5,'#eee5cd')+circle(14,-65,6,'#eee5cd'):path('M-14 1v-60q1-27 23-19q11 4 10 19V1M-14-24q-25 5-28-14v-22q5-14 16-4v23h12M19-36h15v-22q8-13 17 0v29q-2 14-32 11','#8da98d')+path('M-3-67V-7m10-58V-7','none','stroke="#d0d8b9"')))+pot(237,367,60);
     out+=group(646,343,path('M-66 36q63-12 138 3l-19 9h-109Z','#c6ccb9','stroke="none"')+`<g transform="translate(0 ${s.floatingBench?-43:0})">`+path('M-57-7 38-24 75-1-23 18Z','#c9b996')+path('M-57-7v10l34 22 98-18V-1M-45 13v33m33-22v32m73-44v24','none','stroke-width="5"')+path('M-39-4 41-17m-26 6 36 21','none','stroke="#9c9074"')+'</g>');
@@ -78,7 +78,7 @@
   }
   function render(s, opts={}) {
     const p=opts.prefix||'corridor';
-    const palettes=[['#eae8d7','#d7dfd0','#eae0c9'],['#e7ead8','#d0dccb','#e3dfc7'],['#e5e8e2','#cbd9d7','#e4decc'],['#eae0d1','#ded2c2','#e8d9c3']];
+    const palettes=[['#fff5dd','#dae7ce','#efdab8'],['#eef1d1','#c8dcad','#ede2bb'],['#ddede7','#b1d3d2','#ecdebd'],['#f8e6d8','#e2c1a6','#f3dbaf']];
     const [wall,side,floor]=palettes[s.chapter];
     let out=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${opts.viewBox||'0 0 900 540'}" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet">`;
     out+=`<defs><pattern id="${p}-grain" width="39" height="31" patternUnits="userSpaceOnUse"><path d="M3 7h2m14 11h1m8-13h2m-20 23h2m25-8h1" stroke="#847d65" stroke-width=".8" opacity=".18"/></pattern><pattern id="${p}-hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" stroke="#7b8875" stroke-width=".8" opacity=".15"/></pattern></defs>`;

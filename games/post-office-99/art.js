@@ -6,11 +6,11 @@ window.PostArt = (() => {
   const lines=(...ds) => ds.map(d=>path(d)).join('');
   const icons={
     post: path('M7 31 24 14 48 15 57 31Z',clay)+path('M11 31 51 30 51 54 11 54Z',paper)+path('M30 54V37h11v17',teal)+path('M16 36h9v9h-9Z',blue)+path('M29 13V6l16 1-4 4 4 3-16-1',clay)+lines('M5 55l51 1','M15 26l7-8m0 9 8-9m0 9 7-9m1 9 6-8'),
-    roof:path('m4 36 17-19 23-7 16 24-19 5-16-3-11 7Z',clay)+path('M12 40 24 28l16 12 14-5-1 16-26 6-15-6Z',paper)+path('m23 17 1 11 17 12 3-30Z','#d5b994')+lines('m6 36 18-8','m29 52-1-9 7-1 1 10','m45 44 5-1','m17 47 4 1','m42 31 3-10'),
+    roof:'<image x="2" y="2" width="60" height="60" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/house.webp" pointer-events="none"/>',
     paw:path('M13 45c1-6 9-9 13-17 4-6 12-6 16 1 3 6 12 10 13 16 2 9-7 12-16 8-6-2-9-2-14 0-8 3-14-1-12-8Z',clay)+
       '<g fill="'+clay+'"><ellipse cx="11" cy="27" rx="5" ry="8" transform="rotate(-24 11 27)"/><ellipse cx="24" cy="16" rx="5.5" ry="9" transform="rotate(-10 24 16)"/><ellipse cx="39" cy="15" rx="5.5" ry="9" transform="rotate(13 39 15)"/><ellipse cx="53" cy="27" rx="5" ry="8" transform="rotate(23 53 27)"/></g>'+lines('m19 44 4-4','m22 47 4-4'),
     cross:path('M30 12h4l.5 43h-5Z',timber)+path('m13 17 30-1 8 5-8 5-30 1Z',paper)+path('m20 31 24-1v9l-24 1-7-5Z',teal)+lines('m20 21 16-1','m23 35 12-1','m23 56 17-1'),
-    tree:path('M28 53l1-19h6l2 19Z',timber)+path('M12 37c-9-9-1-15 3-17-1-9 7-16 15-13 7-5 18-1 19 8 10 0 15 15 4 21-9 5-12-1-19 2-8 4-13-1-22-1Z',leaf)+lines('m17 31 5 2m3-16 3-3m14 7 4-3','m31 43 1-15m0 9 8-7','m22 55 22-1','M20 24l3-2m13-9 4-1m3 22 5-2m-33 0 3 2'),
+    tree:'<image x="2" y="2" width="60" height="60" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/tree.webp" pointer-events="none"/>',
     fountain:path('M7 48q24-8 50 0l-4 6q-23 6-43-1Z',teal)+path('M29 46l1-14h5l2 14',paper)+path('M15 29q17 4 34-1-3 12-17 12-14-1-17-11Z',blue)+lines('M33 28V12m-1 6c-9-15-17-5-15 4m17-4c9-16 17-8 15 1','m14 49 12 2m11 0 10-1')+circ(33,9,2,teal),
     bell:path('m14 49 4-23 25-1 5 25Z',paper)+path('m12 25 20-17 20 16Z',teal)+path('M25 36c0-9 11-9 12 0l3 6H22Z',gold)+circ(31,44,2,timber)+lines('m9 52 45-1','m31 4 1 6','m17 46 3-14m23 0 2 13'),
     flower:path('M14 38 48 37 44 54 20 55Z',clay)+lines('m22 48-1-6m8 8-1-8','M31 38V19m0 13Q19 32 17 23q11 0 14 9m0-6q6-10 14-10-3 8-14 10')+

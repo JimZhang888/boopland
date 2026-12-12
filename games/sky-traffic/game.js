@@ -1,5 +1,15 @@
 (function () {
   'use strict';
+  const airport = Object.create(null);
+  if (typeof Image === 'function') {
+    for (const key of 'windsock tower'.split(' ')) {
+      const image = new Image();
+      image.src = './' + key + '.webp';
+      airport[key] = image;
+    }
+  }
+  const biplaneArt = typeof Image === 'function' ? new Image() : null;
+  if (biplaneArt) biplaneArt.src = './biplane.webp';
   const E = window.SkyTraffic, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t('sky.' + key, values);
   const SAVE_KEY = 'boopland-sky-traffic-v1';
@@ -144,7 +154,7 @@
     $('dialog-eyebrow').textContent = t('duty', { n: state.shift + 1 }) + ' · ' + t('shift' + state.shift);
     if (mode === 'intro' || mode === 'help') {
       $('dialog-title').textContent = t(mode === 'intro' ? 'introTitle' : 'help');
-      const cover = element('img', '', 'intro-art'); cover.src = './cover-boop.webp'; cover.alt = ''; body.append(cover);
+      const cover = element('img', '', 'intro-art'); cover.src = './cover-play.webp'; cover.alt = ''; body.append(cover);
       if (mode === 'intro') body.append(element('p', t('introLead')));
       if (storageNote || restored && mode === 'intro') body.append(element('p', t(storageNote || 'saveRestored'), 'save-note'));
       body.append(element('p', t('brief' + state.shift), 'brief')); addRules(body);
@@ -212,25 +222,30 @@
   function draw() {
     ctx.clearRect(0, 0, E.W, E.H);
     if (mapImage.complete && mapImage.naturalWidth) ctx.drawImage(mapImage, 0, 0, E.W, E.H);
-    else { ctx.fillStyle = '#dfe9e6'; ctx.fillRect(0, 0, E.W, E.H); }
+    else { ctx.fillStyle = '#badad5'; ctx.fillRect(0, 0, E.W, E.H); }
     for (let i = 0; i < E.HOLDS.length; i++) {
-      const h = E.HOLDS[i]; ctx.setLineDash([5, 7]); circle(h.x, h.y, 55, null, '#9bab91', 1.2); ctx.setLineDash([]);
-      label('0' + (i + 1), h.x, h.y, '#819483', 8);
+      const h = E.HOLDS[i]; ctx.setLineDash([5, 7]); circle(h.x, h.y, 55, null, '#61847a', 1.2); ctx.setLineDash([]);
+      label('0' + (i + 1), h.x, h.y, '#4e6c60', 8);
     }
     for (const z of state.zones) {
       ctx.save(); ctx.beginPath(); ctx.arc(z.x, z.y, z.r, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = '#dec9b377'; ctx.fillRect(z.x - z.r, z.y - z.r, z.r * 2, z.r * 2);
       for (let n = -z.r * 2; n < z.r * 2; n += 11) line([{ x: z.x + n, y: z.y - z.r }, { x: z.x + n + z.r * 2, y: z.y + z.r }], '#a97c6555', 1.2);
-      ctx.restore(); ctx.setLineDash([6, 5]); circle(z.x, z.y, z.r, null, '#a57863', 1.8); ctx.setLineDash([]);
+      ctx.restore(); ctx.setLineDash([6, 5]); circle(z.x, z.y, z.r, null, '#b55833', 1.8); ctx.setLineDash([]);
       label('×', z.x, z.y, '#9b6956', 22);
     }
     for (const [id, y] of [['A', 240], ['B', 460]]) {
       const r = E.runway(state, id), busy = r && (r.owner || r.cooldown > 0);
-      ctx.fillStyle = !r ? '#bcc5b1' : busy ? '#c8b99b' : '#a7b4a4'; ctx.strokeStyle = '#697c6b'; ctx.lineWidth = 1.8;
+      ctx.fillStyle = !r ? '#bcc5b1' : busy ? '#c18d54' : '#54716a'; ctx.strokeStyle = '#4c5846'; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(510, y - 14); ctx.lineTo(676, y - 13); ctx.lineTo(677, y + 14); ctx.lineTo(510, y + 13); ctx.closePath(); ctx.fill(); ctx.stroke();
       line([{ x: 531, y }, { x: 654, y }], '#f8f5df', 2.1, [12, 8]);
       for (const x of [516, 523, 663, 670]) line([{ x, y: y - 9 }, { x, y: y + 9 }], '#f6f2dc', 2);
       circle(502, y, 4, !r ? '#a0aa99' : busy ? '#b7845e' : '#6b8b63');
       const dir = E.SHIFTS[state.shift].dir;
+      if (r && airport.windsock?.naturalWidth) {
+        ctx.save(); ctx.translate(538,y-41); ctx.scale(dir,1);
+        ctx.drawImage(airport.windsock,-11,-17,32,37); ctx.restore();
+      }
+      if (r && airport.tower?.naturalWidth) ctx.drawImage(airport.tower,639,y-59,27,41);
       label(id + (r ? dir === 1 ? ' →' : ' ←' : ' ×'), 594, y - 29, '#4d6755', 11);
       if (r) {
         const app = E.approach(state, id);
@@ -269,14 +284,18 @@
       if (isSelected) circle(a.x, a.y, r + 6, '#eef4d955', '#64805f', 1.4 / scale);
       if (dangerous.has(a.id)) circle(a.x, a.y, r + 2, null, '#b06751', 1.6 / scale);
       ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.heading + Math.PI / 2); ctx.scale(size, size);
-      ctx.beginPath(); ctx.moveTo(0, -18); ctx.bezierCurveTo(4, -16, 3, -8, 4, -4); ctx.lineTo(18, 5); ctx.lineTo(18, 8); ctx.lineTo(3, 4); ctx.lineTo(3, 14); ctx.lineTo(8, 18); ctx.lineTo(0, 15); ctx.lineTo(-8, 18); ctx.lineTo(-3, 14); ctx.lineTo(-3, 4); ctx.lineTo(-18, 8); ctx.lineTo(-18, 5); ctx.lineTo(-4, -4); ctx.bezierCurveTo(-3, -8, -4, -16, 0, -18); ctx.closePath();
-      ctx.fillStyle = a.phase === 'queued' ? '#e7d4b4' : a.urgent ? '#ead3b5' : a.type === 'heron' ? '#cddbd8' : '#fffae7'; ctx.fill(); ctx.strokeStyle = '#476366'; ctx.lineWidth = 1.6; ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(0,-17); ctx.lineTo(3,-4); ctx.lineTo(17,7); ctx.lineTo(3,4); ctx.lineTo(2,14);
-      ctx.closePath(); ctx.fillStyle = '#8da69b61'; ctx.fill();
-      line([{x:0,y:-11},{x:0,y:12}], '#738f88', .6);
-      line([{x:-12,y:5},{x:-8,y:2},{x:-5,y:1}], '#94a89a', .8);
-      line([{x:-11,y:7},{x:-7,y:4}], '#94a89a', .65);
+      if (biplaneArt?.naturalWidth && !a.urgent && a.phase !== 'queued' && a.type !== 'heron') {
+        ctx.drawImage(biplaneArt, -20, -19, 40, 38);
+      } else {
+        ctx.beginPath(); ctx.moveTo(0, -18); ctx.bezierCurveTo(4, -16, 3, -8, 4, -4); ctx.lineTo(18, 5); ctx.lineTo(18, 8); ctx.lineTo(3, 4); ctx.lineTo(3, 14); ctx.lineTo(8, 18); ctx.lineTo(0, 15); ctx.lineTo(-8, 18); ctx.lineTo(-3, 14); ctx.lineTo(-3, 4); ctx.lineTo(-18, 8); ctx.lineTo(-18, 5); ctx.lineTo(-4, -4); ctx.bezierCurveTo(-3, -8, -4, -16, 0, -18); ctx.closePath();
+        ctx.fillStyle = a.phase === 'queued' ? '#e7d4b4' : a.urgent ? '#ead3b5' : a.type === 'heron' ? '#cddbd8' : '#fffae7'; ctx.fill(); ctx.strokeStyle = '#476366'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0,-17); ctx.lineTo(3,-4); ctx.lineTo(17,7); ctx.lineTo(3,4); ctx.lineTo(2,14);
+        ctx.closePath(); ctx.fillStyle = '#8da69b61'; ctx.fill();
+        line([{x:0,y:-11},{x:0,y:12}], '#738f88', .6);
+        line([{x:-12,y:5},{x:-8,y:2},{x:-5,y:1}], '#94a89a', .8);
+        line([{x:-11,y:7},{x:-7,y:4}], '#94a89a', .65);
+      }
       ctx.restore();
       const textY = a.y < 65 ? a.y + 23 / scale : a.y - 22 / scale;
       const textX = Math.max(28 / scale, Math.min(E.W - 28 / scale, a.x));

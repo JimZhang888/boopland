@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{color-scheme:light;--paper:#f6f3e9;--card:#fcfaf2;--ink:#323d32;--mid:#58604f;--line:#c9cbbc;--olive:#425c46;--rust:#945c47;--serif:Georgia,"Palatino Linotype","Kaiti SC",KaiTi,STKaiti,"Yu Mincho","Noto Serif CJK SC",serif;--sans:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
 body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}
@@ -152,3 +153,14 @@ dialog::backdrop{background:#25382d55}
  .reveal-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-content:start}
  .reveal-lines .quote,.reveal-lines .outcome,.reveal-lines .link-row{grid-column:1/-1}
 }
+
+/* Pencil illustration */
+.sheet { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+#specimen { filter: drop-shadow(0 1.5px 0 #76593629); }
+.pin { border-radius: 48% 50% 53% 47%; box-shadow: 1px 1px #70512b3d; }
+.tile.current img { filter: none; }
+
+/* Play surface */
+#plate { background-image: linear-gradient(#fff0d8ab, #fff0d8ab), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.exhibit { background: radial-gradient(ellipse at center, #fff7eace 5%, #fff2d71a 65%); } .sequence .tile.current { background-color: #fff9e3; border-radius:6px 4px; box-shadow:0 2px #8c6a47; }
+#plate { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }

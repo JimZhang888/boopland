@@ -26,3 +26,19 @@ dialog{width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 30px);paddin
 }
 .card.back-card::after { border-style: dashed; }
 .card.selected:not(.back-card) { background-image: linear-gradient(153deg, #f4f8e7, #e2ebd3); }
+
+/* Play illustration · 纸间接龙 */
+:root { --paper: #f8f2e6; --sheet: #fffaf0; --card: #fffcf3; --line: #d9cbb5; --ink: #484739; --muted: #716959; }
+body { background: var(--paper) url('../../assets/game-grain.svg'); }
+dialog { background-color: #fffcf3; background-image: url('../../assets/game-grain.svg'); border-color: #cfbfa6; box-shadow: 1px 3px 0 #79563415; }
+:focus-visible { outline-color: #487052; }
+
+:root { --red:#b64736; }
+.desk { background-color:#e6ead3; background-image:url('../../assets/game-grain.svg'),repeating-linear-gradient(50deg,transparent 0 9px,#87986a0c 9px 10px); border-color:#a7ac83; }
+.stock:not(.empty), .card.back-card { background:#83946b url('sprig.svg') center / 100% 100%; border-color:#606d50; }
+.stock:not(.empty) .stock-icon { visibility:hidden; }
+.stock:not(.empty) .stock-count { color:#fff8df; background:#445a39; border-radius:8px; width:fit-content; margin:auto; padding:1px 4px; }
+.card:not(.back-card) { background-image:url('../../assets/game-grain.svg'); border-color:#9d835f; box-shadow:inset 0 0 0 2px #fff9e8,inset 0 0 0 3px #e6d6b6,0 2px 1px #71512a28; }
+.card .pip { transform:none; }
+.card .pip svg { width:53%; height:auto; pointer-events:none; }
+.card.selected:not(.back-card), .card.hinted:not(.back-card) { border-color:#61743f; background:#f4e2af; }

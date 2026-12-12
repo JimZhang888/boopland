@@ -73,7 +73,9 @@ async function run() {
     await click('#plan-route'); assert.equal(await evaluate('document.getElementById("map").hidden'),false);
     const initialRoute=await evaluate('document.getElementById("route-line").getAttribute("d")');
     await click('[data-city="2"]');assert.notEqual(await evaluate('document.getElementById("route-line").getAttribute("d")'),initialRoute);
-    assert.equal(await evaluate('document.getElementById("destination-scene").getAttribute("src")'), './assets/pine.webp');
+    assert.equal(await evaluate('document.getElementById("destination-scene").getAttribute("src")'), './assets/landscapes/pine.webp');
+    assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.map-city img'), img => img.getAttribute('src'))`),
+      E.CITIES.map(name => './assets/journal/' + name + '.webp'));
     assert.deepEqual(await saveState(),first);await click('[data-view="market"]');
     checks.push('Specialties and separate buy/sell quotes; route shortcut and route line update without consuming a turn');
     await click('[data-good="2"]'); await click('#buy'); const bought = await saveState(); assert.equal(bought.cargo[2], 5); assert.ok(bought.cash < first.cash);
@@ -94,6 +96,13 @@ async function run() {
           await click('[data-view="' + tab + '"]');
           const issues = await evaluate(`(()=>{ const w=innerWidth,h=innerHeight;const issues=[];if(document.documentElement.scrollWidth>w+1||document.documentElement.scrollHeight>h+1)issues.push('page overflow '+document.documentElement.scrollWidth+'x'+document.documentElement.scrollHeight);for(const b of document.querySelectorAll('.game-shell button,.game-shell a')){if(!b.getClientRects().length)continue;const r=b.getBoundingClientRect();if(r.width&&r.height&&(r.left< -1||r.right>w+1||r.top< -1||r.bottom>h+1))issues.push('offscreen '+(b.id||b.dataset.city||b.textContent.slice(0,22)));}for(const p of document.querySelectorAll('.pane:not([hidden]),.pane:not([hidden]) .goods-grid,.pane:not([hidden]) .service-list:not([hidden]),.pane:not([hidden]) .service-list:not([hidden]) .service-card')){if(p.scrollHeight>p.clientHeight+2)issues.push('panel overflow '+(p.id||p.className)+': '+p.scrollHeight+'/'+p.clientHeight);}return issues;})()`);
           for (const issue of issues) failures.push(`${width}x${height} ${lang} ${tab}: ${issue}`);
+          if (tab === 'map') {
+            const obscured = await evaluate(`Array.from(document.querySelectorAll('.map-city')).filter(button => {
+              const label = button.querySelector('.town-label').getBoundingClientRect();
+              return !button.contains(document.elementFromPoint(label.x + label.width / 2, label.y + label.height / 2));
+            }).map(button => button.dataset.city)`);
+            for (const city of obscured) failures.push(`${width}x${height} ${lang} map: inaccessible town ${city}`);
+          }
           if (tab === 'market') {
             const clipped = await evaluate(`Array.from(document.querySelectorAll('.good')).flatMap(card => {
               const bounds = card.getBoundingClientRect();
@@ -193,7 +202,9 @@ async function run() {
         const scene = document.getElementById('city-scene');
         await scene.decode();
         return scene.getAttribute('src');
-      })()`), './assets/' + E.CITIES[city] + '.webp');
+      })()`), './assets/landscapes/' + E.CITIES[city] + '.webp');
+      assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#city-specialty img'), img => img.getAttribute('src'))`),
+        E.GOODS.filter((_, g) => E.FACTORS[city][g] < .9).map(good => './assets/' + good + '.webp'));
       assert.ok((await evaluate('document.getElementById("city-story").textContent')).length>3);
       await screenshot('art-city-'+E.CITIES[city]);
     }

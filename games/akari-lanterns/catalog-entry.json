@@ -3,7 +3,7 @@
   "description": "把纸灯放进方格，照亮每一片夜色。24 道原创灯光谜题，慢慢推敲，随时续玩。",
   "path": "./games/akari-lanterns/index.html",
   "category": "益智",
-  "color": "#eee1b8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Lantern Squares",
@@ -34,5 +34,5 @@
       "description": "Coloque lanternas de papel e ilumine cada casa. 24 desafios originais com notas, dicas e progresso salvo."
     }
   },
-  "cover": "./games/akari-lanterns/cover-boop.webp"
+  "cover": "./games/akari-lanterns/cover-play.webp"
 }

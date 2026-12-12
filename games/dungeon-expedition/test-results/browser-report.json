@@ -446,6 +446,8 @@
     }
   ],
   "checks": [
+    "setup controls",
+    "setup retained across help and language changes",
     "start",
     "move",
     "guard",

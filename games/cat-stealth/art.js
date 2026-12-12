@@ -1,5 +1,17 @@
 (() => {
   'use strict';
+  const sketches = Object.create(null);
+  if (typeof Image === 'function') {
+    for (const key of 'closet carton biscuit'.split(' ')) {
+      const image = new Image();
+      image.src = './' + key + '.webp';
+      sketches[key] = image;
+    }
+  }
+  const tabbyArt = typeof Image === 'function' ? new Image() : null;
+  if (tabbyArt) tabbyArt.src = './tabby.webp';
+  const catArt = typeof Image === 'function' ? new Image() : null;
+  if (catArt) catArt.src = './cat.webp';
   const E = CatStealth, ink = '#66705c';
   function paint(canvas, s, options) {
     const c = canvas.getContext('2d'), scale = canvas.width / E.WIDTH;
@@ -17,9 +29,9 @@
     const paw = (x, y, size, color) => { c.save(); c.translate(x, y); c.scale(size, size); ellipse(0, 3, 6, 5, color, null); for (const [a, b] of [[-6, -3], [-2, -7], [3, -7], [7, -2]]) ellipse(a, b, 2.5, 3, color, null); c.restore(); };
     c.fillStyle = '#f3f0e3'; c.fillRect(0, 0, E.WIDTH, E.HEIGHT);
     for (let y = 1; y < E.ROWS - 1; y++) for (let x = 1; x < E.COLS - 1; x++) {
-      c.fillStyle = (x + y) % 2 ? '#f2f0e5' : '#f7f5eb'; c.fillRect(x * 48, y * 48, 48, 48);
-      line([[x * 48 + 1, y * 48 + 48], [x * 48 + 47, y * 48 + 48]], '#e4e3d5', .65);
-      line([[x * 48, y * 48 + 1], [x * 48, y * 48 + 47]], '#e4e3d5', .65);
+      c.fillStyle = (x + y) % 2 ? '#edd7ad' : '#f7e7c9'; c.fillRect(x * 48, y * 48, 48, 48);
+      line([[x * 48 + 1, y * 48 + 48], [x * 48 + 47, y * 48 + 48]], '#b08b55', .65);
+      line([[x * 48, y * 48 + 1], [x * 48, y * 48 + 47]], '#b08b55', .65);
       if ((x * 13 + y * 7) % 5 === 0) line([[x * 48 + 8, y * 48 + 33], [x * 48 + 15, y * 48 + 32]], '#e5e3d4', .8);
     }
     // A double pencil outline and little crosshatches keep the room a drawn map.
@@ -29,7 +41,7 @@
     for (let y = 60; y < 520; y += 22) { line([[31, y], [41, y + 8]], '#c7cdb9', .8); line([[727, y], [736, y + 8]], '#c7cdb9', .8); }
     // The exit mat is the same location as the starting point.
     c.save(); c.translate(s.exit.x, s.exit.y);
-    line([[-25, -24], [25, -25], [26, 25], [-26, 24]], '#8e9e79', 1.3, true, '#dce6cd');
+    line([[-25, -24], [25, -25], [26, 25], [-26, 24]], '#61834c', 1.3, true, '#b8d698');
     paw(0, -1, 1.35, '#91a17b'); text(options.t('exit'), 0, 39, 10, '#7c8d6a'); c.restore();
     if (s.fish.every(f => f.taken)) {
       c.setLineDash([5, 5]); c.strokeStyle = '#7f9a6b'; c.lineWidth = 2; c.beginPath(); c.arc(s.exit.x, s.exit.y, 34, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
@@ -60,6 +72,10 @@
         line([[x + 3, y + row * 48 + 42], [x + w * 48 - 3, y + row * 48 + 41]], '#a5af94', 1.2);
         for (let col = 0; col < w; col++) {
           const jx = x + col * 48 + 24, jy = y + row * 48 + 25;
+          if (sketches.closet?.naturalWidth) {
+            c.drawImage(sketches.closet,jx-23,jy-24,46,46);
+            continue;
+          }
           if ((col + row + i) % 3 === 0) {
             ellipse(jx, jy + 1, 13, 13, '#eee6cc', '#b5aa88'); ellipse(jx, jy + 1, 8, 8, '#e7d9b5', '#cabd9d');
             line([[jx - 3, jy - 4], [jx + 5, jy + 3]], '#ad9f79', 1);
@@ -75,6 +91,17 @@
     // Cardboard folds and flaps; the cat's ears peek out while hidden.
     s.boxes.forEach((b, i) => {
       c.save(); c.translate(b.x, b.y);
+      if (s.player.hidden === i && catArt?.naturalWidth) {
+        c.drawImage(catArt, -29, -23, 58, 44);
+        c.restore();
+        return;
+      }
+      if (sketches.carton?.naturalWidth && s.player.hidden !== i) {
+        c.drawImage(sketches.carton,-26,-20,52,42);
+        if (s.status === 'playing' && E.nearbyBox(s) === i) text('E',0,-30,13,'#486335');
+        c.restore();
+        return;
+      }
       ellipse(2, 17, 24, 7, '#8e8a6120', null);
       line([[-19, -13], [17, -15], [21, 19], [-18, 21]], '#ad9873', 1.4, true, '#d9c59e');
       line([[-19, -13], [-6, -23], [6, -11], [17, -15], [29, -6], [11, 1], [-7, -1], [-28, -5]], '#a18d6b', 1.2, true, '#e6d5ae');
@@ -94,6 +121,11 @@
     for (const f of s.fish) if (!f.taken) {
       const bob = options.reduced ? 0 : Math.sin(s.time * 2.6 + f.x) * 2;
       c.save(); c.translate(f.x, f.y + bob); c.rotate(-.17);
+      if (sketches.biscuit?.naturalWidth) {
+        c.drawImage(sketches.biscuit,-22,-15,44,30);
+        c.restore();
+        continue;
+      }
       ellipse(1, 11, 18, 4, '#b0a17418', null);
       line([[-8, 0], [-20, -9], [-18, 10]], '#a68d58', 1.2, true, '#d8bc7d');
       c.beginPath(); c.moveTo(-9, 0); c.quadraticCurveTo(3, -18, 20, 0); c.quadraticCurveTo(3, 18, -9, 0); c.fillStyle = '#e0c486'; c.fill(); c.strokeStyle = '#a68d58'; c.stroke();
@@ -126,21 +158,26 @@
     if (s.player.hidden < 0) {
       const p = s.player;
       c.save(); c.translate(p.x, p.y); ellipse(0, 15, 20, 6, '#99835420', null);
-      // Keep the face upright, with a little lean toward the direction of travel.
-      const flip = Math.cos(p.angle) < -.2 ? -1 : 1; c.scale(flip, 1);
-      c.beginPath(); c.moveTo(12, 9); c.bezierCurveTo(32, 17, 33, -5, 23, -5); c.strokeStyle = '#b68b5e'; c.lineWidth = 6; c.stroke();
-      c.lineWidth = 1.2; ellipse(0, 6, 13, 16, '#d2ad7b'); ellipse(-8, 17, 5, 4, '#e4c795'); ellipse(8, 17, 5, 4, '#e4c795');
-      line([[-15, -8], [-15, -24], [-5, -17], [7, -17], [16, -25], [17, -6], [10, 3], [-8, 3]], '#927d59', 1.5, true, '#ddbb85');
-      line([[-11, -18], [-11, -12], [-6, -14]], '#bd9781', 1, true, '#d3a38c');
-      line([[12, -18], [8, -13], [13, -12]], '#bd9781', 1, true, '#d3a38c');
-      ellipse(-6, -7, 2, 2.5, '#555e47', null); ellipse(8, -7, 2, 2.5, '#555e47', null);
-      line([[0, -4], [3, -4], [1.5, -2]], '#a47766', 1, true, '#ba8d77');
-      line([[1, -1], [-2, 1], [-5, 0]], '#8e7756', 1); line([[2, -1], [5, 1], [8, 0]], '#8e7756', 1);
-      for (const side of [-1, 1]) { line([[side * 11, -3], [side * 22, -5]], '#9c8a63', .8); line([[side * 11, 0], [side * 21, 2]], '#9c8a63', .8); }
-      line([[-3, -16], [-1, -12]], '#b8905a', 2); line([[3, -17], [3, -13]], '#b8905a', 2);
-      line([[-11, 4], [4, 5], [11, 2], [10, 8], [4, 12], [-9, 9]], '#657b60', 1, true, '#a9b899');
-      line([[5, 8], [13, 8], [18, 16], [10, 15]], '#657b60', .9, true, '#8ea685');
-      ellipse(-9, -2, 2.2, 1.1, '#d89c82b0', null); ellipse(10, -2, 2, 1.1, '#d89c82b0', null);
+      if (tabbyArt?.naturalWidth) {
+        c.rotate(p.angle);
+        c.drawImage(tabbyArt, -26, -17, 49, 34);
+      } else {
+        // Keep the face upright, with a little lean toward the direction of travel.
+        const flip = Math.cos(p.angle) < -.2 ? -1 : 1; c.scale(flip, 1);
+        c.beginPath(); c.moveTo(12, 9); c.bezierCurveTo(32, 17, 33, -5, 23, -5); c.strokeStyle = '#b68b5e'; c.lineWidth = 6; c.stroke();
+        c.lineWidth = 1.2; ellipse(0, 6, 13, 16, '#d2ad7b'); ellipse(-8, 17, 5, 4, '#e4c795'); ellipse(8, 17, 5, 4, '#e4c795');
+        line([[-15, -8], [-15, -24], [-5, -17], [7, -17], [16, -25], [17, -6], [10, 3], [-8, 3]], '#927d59', 1.5, true, '#ddbb85');
+        line([[-11, -18], [-11, -12], [-6, -14]], '#bd9781', 1, true, '#d3a38c');
+        line([[12, -18], [8, -13], [13, -12]], '#bd9781', 1, true, '#d3a38c');
+        ellipse(-6, -7, 2, 2.5, '#555e47', null); ellipse(8, -7, 2, 2.5, '#555e47', null);
+        line([[0, -4], [3, -4], [1.5, -2]], '#a47766', 1, true, '#ba8d77');
+        line([[1, -1], [-2, 1], [-5, 0]], '#8e7756', 1); line([[2, -1], [5, 1], [8, 0]], '#8e7756', 1);
+        for (const side of [-1, 1]) { line([[side * 11, -3], [side * 22, -5]], '#9c8a63', .8); line([[side * 11, 0], [side * 21, 2]], '#9c8a63', .8); }
+        line([[-3, -16], [-1, -12]], '#b8905a', 2); line([[3, -17], [3, -13]], '#b8905a', 2);
+        line([[-11, 4], [4, 5], [11, 2], [10, 8], [4, 12], [-9, 9]], '#657b60', 1, true, '#a9b899');
+        line([[5, 8], [13, 8], [18, 16], [10, 15]], '#657b60', .9, true, '#8ea685');
+        ellipse(-9, -2, 2.2, 1.1, '#d89c82b0', null); ellipse(10, -2, 2, 1.1, '#d89c82b0', null);
+      }
       c.restore();
     }
     if (options.aim) {

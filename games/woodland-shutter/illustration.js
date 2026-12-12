@@ -20,6 +20,10 @@
     ['#8b9c78','#7d999f','#d3bd7b','#708b90','#d8ce9b',7]
   ];
   function bird(index, p={}) {
+    if (index === 0) {
+      const singing = p.beak > .3 ? path('M25 -19l6 -5m-4 8 7 -1m-7 5 5 3','none','#815c33',1.8) : '';
+      return '<image x="-30" y="-30" width="54" height="49" preserveAspectRatio="xMidYMid meet" href="./robin.webp" pointer-events="none"/>' + singing;
+    }
     const [back,head,chest,wing,rump,bill] = plumage[index], open = p.beak||0;
     const long = [0, -5, 2, 16, -5, -3][index], lean = [0,2,3,0,1,-2][index];
     let art = path('M-6 7 Q-6 14 -9 17 l-6 1 m6 -1 5 1 M3 8 Q3 14 1 17 l-5 2 m5 -2 5 1','none',ink,1.25);
@@ -124,6 +128,7 @@
       s+=leafTwig(x*w,y*h,k,rot,'#91a183');
     const perch=(i)=>F.anchor(i,{w,h});
     const b0=perch(0), b1=perch(1), b5=perch(5);
+    s += '<image href="./river.webp" width="'+w+'" height="'+h+'" opacity=".82" preserveAspectRatio="none" pointer-events="none"/>';
     s+=birch(.171,-.043,11,'#dad8c1')+birch(.84,.045,13,'#d6d2b9');
     function bough(d,weight) {return path(d,'none','#626c58',weight)+path(d,'none','#9c9a7e',weight*.51);}
     s+=bough('M'+pt(.14,.694)+' Q'+pt(.21,.565)+' '+f(b0.x+3)+' '+f(b0.y+15)+' q19 -4 32 -13',5.2);

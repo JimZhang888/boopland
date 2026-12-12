@@ -14,7 +14,7 @@
       this.choices = []; this.serial = 0;
       this.player = { x: 1200, y: 1000, r: 13, hp: 100, maxHp: 100, speed: 152,
         power: 1, haste: 1, leaves: 1, seeds: 1, pulse: 0, magnet: 76,
-        invincible: 0, dash: 0, dashCooldown: 0, dx: 1, dy: 0, walk: 0 };
+        invincible: 0, dash: 0, dashCooldown: 0, dx: 1, dy: 0 };
       this.upgrades = Object.fromEntries(UPGRADES.map(id => [id, 0]));
     }
     start() { this.reset(); this.mode = 'running'; }
@@ -96,7 +96,6 @@
       if (input.dash) this.dash();
       if (p.dash > 0) { x = p.dx * 3.4; y = p.dy * 3.4; p.dash -= dt; }
       p.x = clamp(p.x + x * p.speed * dt, 55, 2345); p.y = clamp(p.y + y * p.speed * dt, 55, 1945);
-      p.walk += Math.hypot(x, y) * dt * 12;
       this.spawnClock -= dt;
       if (this.spawnClock <= 0) {
         this.spawnClock = Math.max(.17, .8 - this.time * .0035);

@@ -44,11 +44,24 @@
   --green: #526c51;
 }
 .landscape {
-  background: #fbf2e2 url("./assets/field-paper.webp") center / 100% 100% no-repeat;
+  background: #fbf2e2;
   border-color: #c7bca1;
   box-shadow: 0 2px 0 #a6926d20;
 }
-.landscape::before, .landscape::after { display: none; }
+/* Show only the top strip of the paper at its original proportions. */
+.landscape::before {
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  max-height: 100%;
+  border: 0;
+  border-radius: inherit;
+  opacity: 1;
+  background: url("./assets/field-paper.webp") top right / 100% auto no-repeat;
+  mask-image: linear-gradient(black 60%, transparent);
+}
+.landscape::after { display: none; }
 .map-heading { align-items: flex-start; }
 .map-title {
   display: flex;
@@ -83,7 +96,9 @@
   border-radius: 0;
   padding: 1px 0 1px 8px;
 }
-.slot { fill: #fff9ea99; stroke: #9ba782; stroke-dasharray: 3 4; }
+.slot { fill: #fff9ea99; stroke: #99966c; stroke-width: 1.5; stroke-dasharray: 4 5; stroke-linecap: round; }
+.compact-map .river-detail, .compact-map .water-glint,
+.next-tiles .river-detail, .next-tiles .water-glint { display: none; }
 .slot:hover, .slot-selected .slot { fill: #e1e8c9bb; stroke: #66835e; }
 .slot-blocked { opacity: .45; }
 .map-footer { background: #fffaf0ee; border-radius: 0 0 11px 6px; }
@@ -104,9 +119,9 @@
 .quest-icon svg { overflow: visible; }
 .quest-line strong { font-variant-numeric: tabular-nums; }
 .progress { background: #e7e4d6; }
-.progress > i { background: #80966d; }
-.quest[data-type=v] .progress > i { background: #bb8c6e; }
-.quest[data-type=w] .progress > i { background: #7ca5a8; }
+.progress > i { background: #849d60; }
+.quest[data-type=v] .progress > i { background: #d6865d; }
+.quest[data-type=w] .progress > i { background: #689fa6; }
 .stats > div:last-child strong { color: #996f4e; }
 .tile-tray { border-color: #cbc2ab; background: #fffbef; }
 .tile-tray::before { background: #bd9671; }
@@ -125,7 +140,6 @@
   .journal::before { width: 53px; background: #ddd2a8aa; }
 }
 @media (max-width:720px) and (min-height:501px) {
-  .landscape { background-size: auto 100%; background-position: 21% center; }
   .map-title { font-size: 19px; }
   .map-stamps { flex-direction: column; align-items: flex-end; gap: 3px; }
   .map-stamps .mode-badge { border: 0; padding: 0; }
@@ -136,7 +150,6 @@
   .map-heading .map-stamps { width: auto; }
 }
 @media (max-height:500px) {
-  .landscape { background-size: 100% auto; background-position: center 65%; }
   .map-stamps { gap: 6px; padding: 2px 6px; }
 }
 @media (max-width:1100px), (max-height:500px) {

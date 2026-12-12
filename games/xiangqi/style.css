@@ -19,3 +19,15 @@ dialog{border:1px solid #a9ae99;border-radius:8px 12px 7px 10px;background:var(-
   box-shadow: inset 0 0 0 2px #fff1d7, inset .5px -3px 0 #97846673, 1px 3px 1px #665c3c4a;
 }
 .piece::after { border-style: dashed; opacity: .45; transform: rotate(-8deg); }
+
+:root { --red: #ac3927; }
+.board { background-color: #faeed4; border-color: #a68354; box-shadow: 1px 3px #c9a475, 2px 5px 7px #75502b29; }
+.cell:not(.selected) .piece, .sample {
+  background: url("../../assets/game-grain.svg"), radial-gradient(ellipse at 40% 20%, #fffdf0, #ffeec9 64%, #e2b678);
+}
+.piece { border-color: #795738; color: #38443b; }
+.piece::after { border-style: solid; opacity: .79; inset: 2px; }
+.cell:not(.in-check) .piece { box-shadow: inset 0 1px #fffdf2, 0 2px #b88954, 1px 3px 2px #65422250; }
+.legal.capture .piece { outline-color: #b45632; }
+.players .sample { box-shadow: 0 1px #c59a64; }
+.ledger, .move-note { border-color: #cbb79a; }

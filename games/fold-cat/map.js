@@ -18,9 +18,16 @@ function createFoldCatMap(onFold) {
   const line = (d, stroke, width, attrs = {}) => element('path', {
     d, fill: 'none', stroke, 'stroke-width': width, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attrs
   });
-  const stamp = (id, x, y, scale) => element('use', {
-    href: '#' + id, transform: 'translate(' + x + ' ' + y + ') scale(' + scale + ')'
-  });
+  const printed = {tree:'tree', cottage:'house', pebbles:'stone'};
+  const stamp = (id, x, y, scale) => {
+    const transform = 'translate(' + x + ' ' + y + ') scale(' + scale + ')';
+    if (printed[id]) {
+      const size = id === 'pebbles' ? 30 : 48;
+      return element('image', { href: '../../assets/paper-play/' + printed[id] + '.webp',
+        x: -size/2, y: -size/2, width:size, height:size, transform, 'pointer-events':'none' });
+    }
+    return element('use', { href: '#' + id, transform });
+  };
   function coords(x, y) { return turned ? [y, x] : [x, y]; }
   function vertical(fold) { return turned ? fold.axis === 'y' : fold.axis === 'x'; }
   function move(node, x, y, sx = 1, sy = 1) {

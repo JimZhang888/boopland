@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme: light;
   --ink: #39463b;
@@ -205,3 +206,31 @@ dialog form a { display: inline-flex; align-items: center; min-height: 44px; fon
   .counts img { width: 19px; height: 22px; }
   .kind { font-size: 12px; overflow-wrap: anywhere; }
 }
+
+/* 再翻一张 · 噗通纸绘 */
+.summary {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.table { border-color: #bfa06e; box-shadow: var(--paper-shadow); }
+.playing-card { border-color: #966333; box-shadow: 1px 3px #70402d38; }
+.face { background: url("../../assets/game-grain.svg"), #fff4d4; }
+.card-art { filter: drop-shadow(1px 2px 0 #81502e31); }
+.round-tab { background-color: #ffefc4; border-color: #af874d; }
+
+/* Pencil illustration */
+#card-art, #counts img { filter: drop-shadow(0 1.5px 0 #76593629); }
+.playing-card:focus-visible { outline: 3px dashed #686442; outline-offset: 5px; }
+
+.sheet { background:#efd3a2 url("../../assets/game-grain.svg"); border-color:#805b38; }
+.playing-card .face { background:#fff1cd url("../../assets/game-grain.svg"); border-color:#826039; }
+.map[data-event="trap"] .face, .map[data-event="bust"] .face { background-color:#ffdcc1; }
+.card-art { filter: drop-shadow(0 2px 0 #8e59222b); }
+
+/* Play surface */
+.card-space { background-image: linear-gradient(#fff4d8a6, #fff4d8a6), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.playing-card #face { background: url("./etching.webp") center / 100% 100% no-repeat #fff3dd; }
+.playing-card { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.inventory { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

@@ -59,7 +59,13 @@
   function imageFor(id) {
     const frame = part('span', 'image');
     frame.style.setProperty('--tone', art.color(id));
-    frame.append(art.picture(id));
+    if (id === 'teapot') {
+      const print = document.createElement('img');
+      print.src = './piece.webp';
+      print.alt = '';
+      print.style.cssText = 'width:100%;height:100%;object-fit:contain';
+      frame.append(print);
+    } else frame.append(art.picture(id));
     return frame;
   }
 

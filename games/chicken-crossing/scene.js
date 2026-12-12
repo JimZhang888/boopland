@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const ink = '#625e4d';
-  const paints = ['#a8b49a', '#c48c79', '#d4b77d', '#a0b4bc'];
+  const paints = ['#acb66c', '#da8a68', '#d5ae69', '#87aaba'];
   const noise = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   class Scene {
     constructor(canvas) {
@@ -51,7 +51,7 @@
     }
     ground(row, lane, time) {
       const c = this.ctx, s = this.unit, type = lane?.type || 'grass', seed = lane?.seed || row * 17;
-      const fill = type === 'road' ? '#c8c3b7' : type === 'river' ? '#b6ced0' : type === 'rail' ? '#e0cfb3' : row % 2 ? '#e2e5ca' : '#d9dfbf';
+      const fill = type === 'road' ? '#decebf' : type === 'river' ? '#b6ced0' : type === 'rail' ? '#e0cfb3' : row % 2 ? '#e2e5ca' : '#d9dfbf';
       this.path([this.point(-12, row + 0.5), this.point(23, row + 0.5), this.point(23, row - 0.5), this.point(-12, row - 0.5)], fill, null);
       if (type === 'grass') {
         for (let i = -6; i < 17; i++) {
@@ -174,7 +174,8 @@
         this.paintedShape(p => {
           p.moveTo(-w + .18, -.41); p.quadraticCurveTo(-w + .28, -.7, -w + .46, -.69);
           p.lineTo(w - .45, -.69); p.quadraticCurveTo(w - .31, -.68, w - .13, -.41);
-        }, '#d9e3d8', '#707d6b', .023);
+        }, '#b9d2cd', '#6c7767', .023);
+        this.line([[-w + .36, -.52], [-w + .44, -.61]], '#fff9dd', .035);
         this.line([[-.02, -.63], [.04, -.42]], '#839180', .023);
         this.line([[-w + .43, -.69], [w - .43, -.69]], paints[o.color], .055);
       }

@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme:light; --ink:#3d493e; --soft:#626c5e; --line:#cfcfbb; --green:#50694e;
   --page:#f4f1e7; --paper:#fffcf1; --rose:#8e5e5a;
@@ -142,3 +143,37 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#333
   background-image: repeating-linear-gradient(128deg, #96a68923 0 1px, transparent 1px 6px);
   border-radius: 2px 4px 3px 2px;
 }
+
+/* 晴雨花铺 · 噗通纸绘 */
+.paper, .street {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.picture { background: var(--paper-wash); border-color: #c6a27e; }
+.botanical { background-size: contain; background-position: center; }
+.flowerrow.picked { background-color: #e7edcd; }
+.flowerrow .botanical { filter: drop-shadow(.6px 1px #68422b29); }
+.flowers .price { color: #86532b; }
+.tickets > * { border-color: #c4af85; }
+
+/* Pencil illustration */
+.brand > svg { background: url("./piece.webp") center / contain no-repeat; }
+.brand > svg > * { visibility: hidden; }
+.ingredients img, .paper img { filter: drop-shadow(0 1.5px 0 #76593629); }
+.ticket { border-radius: 7px 4px 6px 3px; box-shadow: 1px 2px #8a624719; }
+
+.street .picture { background: linear-gradient(165deg,#fef7df 66%, #ebd2ab 66%); }
+.street .picture img { position:absolute; height:88%; width:61%; left:2%; bottom:8%; object-fit:contain; object-position:left bottom; }
+.street .picture .florist { width:58%; height:83%; left:auto; right:0; bottom:0; object-position:right bottom; }
+.ticket.reserved { border-color:#ad7c63; background-color:#ffe8d8; }
+.ticket.visitors { background-color:#e3edca; border-color:#86965b; }
+.receipt .wrapper { background: repeating-linear-gradient(69deg,#c98d4e 0 2px,#e6b26f 2px 10px); }
+.receipt .twine { border-color:#9e4737; }
+.posy .botanical { filter: drop-shadow(1px 1px .6px #56220e38); }
+
+/* Play surface */
+#paper { background-image: linear-gradient(#fffdf0ae, #fffdf0ae), url("../../assets/paper-play/botany.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.posy { background: url("./basket.webp") bottom center / auto 52% no-repeat; }
+.ticket { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }

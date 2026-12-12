@@ -17,7 +17,7 @@
   let routeShown = false, routeCells = [], routeStamp = '', currentDialog = '', previousDialog = '';
   let raf = 0, lastFrame = null, lastSave = 0, lastHud = 0, boardSize = 1, dpr = 1;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#c08c81', '#8fa9b3', '#aaa0b9', '#91a482'];
+  const colors = ['#ce8f78', '#8fa9b3', '#aaa0b9', '#91a482'];
   function save() {
     try { localStorage.setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
     catch { storageOkay = false; }
@@ -74,6 +74,11 @@
     const title = $('dialog-title'), body = $('dialog-body'), detail = $('dialog-detail');
     if (kind === 'ready') {
       title.textContent = t('introTitle'); body.textContent = badSave ? t('corrupted') : t('introBody');
+      const example = document.createElement('img');
+      example.className = 'route-example';
+      example.src = './cover-play.webp';
+      example.alt = '';
+      detail.append(example);
       const note = document.createElement('div'); note.className = 'start-note'; note.textContent = t('startNote'); detail.append(note);
       primary('start', resume); extra('secondary', 'help', openHelp);
     } else if (kind === 'pause') {
@@ -159,22 +164,22 @@
     for (let y = 0; y < 23; y++) for (let x = 0; x < 23; x++) {
       const wall = state.map.grid[y][x] === '#';
       if (wall) {
-        ctx.fillStyle = (x + y) % 3 ? '#d8e2cd' : '#d1dcc7'; ctx.fillRect(x, y, 1, 1);
+        ctx.fillStyle = (x + y) % 3 ? '#d0dcb4' : '#c6d4a9'; ctx.fillRect(x, y, 1, 1);
         if ((x * 3 + y) % 5 === 0) line([[x + .22, y + .74], [x + .71, y + .24]], '#a7b39466', .028);
         if ((x + y * 3) % 4 === 0) line([[x + .27, y + .83], [x + .54, y + .56], [x + .72, y + .47]], '#80916c5b', .028);
         const edges = [[0,-1,[[x,y+.07],[x+1,y+.04]]],[0,1,[[x,y+.94],[x+1,y+.97]]],[-1,0,[[x+.06,y],[x+.04,y+1]]],[1,0,[[x+.94,y],[x+.97,y+1]]]];
         for (const [dx, dy, points] of edges) if (E.walkable(state.map, x + dx, y + dy)) {
-          line(points, '#778669', .055);
+          line(points, '#74825e', .055);
           line(points.map(([px,py]) => [px + .045, py + .035]), '#a9b19966', .025);
         }
       } else {
         const pellet = state.pellets[E.index(x, y)];
         if (pellet === 1) {
-          ctx.fillStyle = '#9d8051'; ctx.beginPath(); ctx.ellipse(x + .5, y + .5, .105, .075, -.6, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#9f6434'; ctx.beginPath(); ctx.ellipse(x + .5, y + .5, .124, .088, -.6, 0, Math.PI * 2); ctx.fill();
           line([[x + .47, y + .47], [x + .53, y + .45]], '#f9e6ba', .027);
         } else if (pellet === 2) {
           const r = reducedMotion.matches ? .28 : .275 + Math.sin(state.totalMs / 230) * .025;
-          star(x + .5, y + .5, r, '#d7bf77');
+          star(x + .5, y + .5, r, '#f2bf5e');
           ctx.strokeStyle = '#c4b87977'; ctx.lineWidth = .025; ctx.beginPath(); ctx.arc(x+.5,y+.5,.37,0,Math.PI*2);ctx.stroke();
         }
       }
@@ -200,12 +205,13 @@
     if (state.invincibleMs > 0) {
       ctx.strokeStyle = '#7c9560'; ctx.lineWidth = .035; ctx.setLineDash([.10,.08]);ctx.beginPath();ctx.arc(0,0,.47,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
     }
-    ctx.fillStyle = state.powerMs > 0 ? '#dfcb7d' : '#e5d4a3'; ctx.strokeStyle = '#706848'; ctx.lineWidth = .055;
+    ctx.fillStyle = state.powerMs > 0 ? '#f6d978' : '#e8b65e'; ctx.strokeStyle = '#735534'; ctx.lineWidth = .055;
     ctx.beginPath(); ctx.moveTo(-.26,-.31);ctx.bezierCurveTo(.02,-.51,.40,-.28,.38,.07);ctx.bezierCurveTo(.38,.37,.00,.48,-.28,.29);ctx.bezierCurveTo(-.49,.10,-.12,.04,-.26,-.31);ctx.closePath();ctx.fill();ctx.stroke();
     line([[-.25,.25],[-.10,.10],[-.14,-.12]],'#9f8d55',.035);
     line([[-.17,-.30],[-.04,-.34],[.06,-.31]],'#fff0c4',.04);
     line([[-.22,.25],[-.14,.20],[-.07,.17]],'#b29055',.027);
-    ctx.fillStyle='#424c40';ctx.beginPath();ctx.arc(.15,-.14,.048,0,Math.PI*2);ctx.arc(.19,.10,.048,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#424c40';ctx.beginPath();ctx.arc(.15,-.14,.048,0,Math.PI*2);ctx.moveTo(.24,.10);ctx.arc(.19,.10,.048,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#d5874f';ctx.beginPath();ctx.ellipse(.055,.155,.062,.031,0,0,Math.PI*2);ctx.fill();
     line([[.28,-.02],[.30,.025]],'#424c40',.04);
     ctx.restore();
   }
@@ -223,7 +229,7 @@
     ctx.beginPath();ctx.moveTo(-.35,-.27);ctx.lineTo(.05,-.39);ctx.lineTo(.35,-.23);ctx.lineTo(.31,.12);ctx.lineTo(.35,.32);ctx.lineTo(.10,.28);ctx.lineTo(-.10,.36);ctx.lineTo(-.36,.23);ctx.closePath();ctx.fill();ctx.stroke();
     line([[-.30,-.20],[-.21,-.27],[-.12,-.29]],'#fffef788',.04);
     line([[.08,.28],[.24,.23],[.26,.16]],'#53584761',.026);
-    ctx.fillStyle='#354532';ctx.beginPath();ctx.arc(-.12,-.02,.047,0,Math.PI*2);ctx.arc(.12,-.02,.047,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#354532';ctx.beginPath();ctx.arc(-.12,-.02,.047,0,Math.PI*2);ctx.moveTo(.167,-.02);ctx.arc(.12,-.02,.047,0,Math.PI*2);ctx.fill();
     if (frightened) {
       line([[-.16,.17],[-.07,.11],[.02,.18],[.12,.12]],'#486575',.045);
       if (warning) line([[-.05,-.25],[-.05,-.14]],'#486575',.08);

@@ -1,5 +1,13 @@
 (() => {
   'use strict';
+  const sketches = Object.create(null);
+  if (typeof Image === 'function') {
+    for (const key of 'ink-blue ink-plum'.split(' ')) {
+      const image = new Image();
+      image.src = './' + key + '.webp';
+      sketches[key] = image;
+    }
+  }
   const E = window.InkTerritory, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('ink.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), terrain = document.createElement('canvas');
@@ -228,8 +236,8 @@
     const c = terrain.getContext('2d'), w = game.width, h = game.height;
     const sx = terrain.width / (w + 2), sy = terrain.height / (h + 2);
     c.setTransform(sx, 0, 0, sy, sx, sy);
-    c.fillStyle = '#f9f8ee'; c.fillRect(-1, -1, w + 2, h + 2);
-    c.strokeStyle = '#e0e3d4'; c.lineWidth = 0.025;
+    c.fillStyle = '#fff7e6'; c.fillRect(-1, -1, w + 2, h + 2);
+    c.strokeStyle = '#e6d7b9'; c.lineWidth = 0.025;
     c.beginPath();
     for (let x = 0; x <= w; x++) { c.moveTo(x, 0); c.lineTo(x, h); }
     for (let y = 0; y <= h; y++) { c.moveTo(0, y); c.lineTo(w, y); }
@@ -237,14 +245,14 @@
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (!game.cells[y * w + x]) continue;
       const edge = x === 0 || y === 0 || x === w - 1 || y === h - 1;
-      c.fillStyle = edge ? '#9db38d' : ((x + 2 * y) % 7 === 0 ? '#d1dfc3' : '#d7e2cd');
+      c.fillStyle = edge ? '#95ad61' : ((x + 2 * y) % 7 === 0 ? '#cadc9f' : '#dfe9bd');
       c.fillRect(x, y, 1.015, 1.015);
       if (!edge && (x + y) % 4 === 0) {
-        c.strokeStyle = '#afc39d'; c.lineWidth = .035; c.beginPath();
+        c.strokeStyle = '#a5bd78'; c.lineWidth = .035; c.beginPath();
         c.moveTo(x + .1, y + .77); c.lineTo(x + .8, y + .17); c.stroke();
       }
       if (!edge && (x * 7 + y * 13) % 37 === 0) {
-        c.strokeStyle = '#739263'; c.lineWidth = .044; c.beginPath();
+        c.strokeStyle = '#59793a'; c.lineWidth = .044; c.beginPath();
         c.moveTo(x + .56, y + .78); c.quadraticCurveTo(x + .48, y + .65, x + .55, y + .35);
         c.moveTo(x + .52, y + .58); c.quadraticCurveTo(x + .38, y + .61, x + .34, y + .46);
         c.stroke();
@@ -274,7 +282,7 @@
     const sx = canvas.width / (game.width + 2), sy = canvas.height / (game.height + 2);
     ctx.setTransform(sx, 0, 0, sy, sx, sy);
     if (game.trail.length) {
-      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#a76b53'; ctx.lineWidth = .33;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = '#c05533'; ctx.lineWidth = .33;
       ctx.beginPath(); ctx.moveTo(game.anchor % game.width + .5, Math.floor(game.anchor / game.width) + .5);
       for (const cell of game.trail) ctx.lineTo(cell % game.width + .5, Math.floor(cell / game.width) + .5);
       ctx.stroke(); ctx.setLineDash([.14, .46]); ctx.strokeStyle = '#f3e4cb'; ctx.lineWidth = .07; ctx.stroke(); ctx.setLineDash([]);
@@ -284,13 +292,19 @@
       // Keep hazards legible when the complete board fits a short phone screen.
       const blotScale = Math.max(1, 10 / (widthPx / (game.width + 2) * 1.16));
       ctx.scale(blotScale, blotScale);
+      const stain = sketches[i % 2 ? 'ink-plum' : 'ink-blue'];
+      if (stain?.naturalWidth) {
+        ctx.drawImage(stain, -.76, -.72, 1.52, 1.44);
+        ctx.restore();
+        return;
+      }
       ctx.beginPath();
       for (let k = 0; k < 16; k++) {
         const a = k * Math.PI / 8, r = k % 2 ? .43 : .58;
         if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
         else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
       }
-      ctx.closePath(); ctx.fillStyle = ['#708491', '#78848a', '#857d89'][i % 3]; ctx.fill();
+      ctx.closePath(); ctx.fillStyle = ['#4e7288', '#596571', '#786480'][i % 3]; ctx.fill();
       ctx.strokeStyle = '#4a5e68'; ctx.lineWidth = .06; ctx.stroke();
       ctx.strokeStyle = '#c2d3ce80'; ctx.lineWidth = .035;
       ctx.beginPath(); ctx.moveTo(-.32,.24); ctx.quadraticCurveTo(-.13,.44,.18,.32); ctx.stroke();
@@ -303,7 +317,7 @@
     ctx.scale(pencilScale, pencilScale);
     ctx.fillStyle = '#fffef7'; ctx.strokeStyle = game.armed ? '#a56c4f' : '#4e6744'; ctx.lineWidth = .12;
     ctx.beginPath(); ctx.arc(0, 0, .63, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.rotate(-.62); ctx.fillStyle = '#dbc497'; ctx.strokeStyle = '#5b624d'; ctx.lineWidth = .055;
+    ctx.rotate(-.62); ctx.fillStyle = '#e4ad48'; ctx.strokeStyle = '#5b624d'; ctx.lineWidth = .055;
     ctx.beginPath(); ctx.moveTo(-.19, -.68); ctx.lineTo(.19, -.68); ctx.lineTo(.19, .27); ctx.lineTo(0, .55); ctx.lineTo(-.19, .27); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#b36755'; ctx.lineWidth = .1; ctx.beginPath(); ctx.moveTo(-.13,-.55); ctx.lineTo(.13,-.55); ctx.stroke();
     ctx.strokeStyle = '#926b48'; ctx.lineWidth = .04; ctx.beginPath(); ctx.moveTo(.05,-.39); ctx.lineTo(.06,.22); ctx.stroke();

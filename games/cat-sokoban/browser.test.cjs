@@ -45,7 +45,7 @@ async function main() {
     });
     await layout('desktop first room'); await shot('desktop');
     if (process.argv.includes('--cover')) {
-      await c.nav(pathToFileURL(path.join(__dirname, 'cover.svg')).href);
+      await c.nav(pathToFileURL(path.join(__dirname, 'cover-lobby.webp')).href);
       await c.call('Emulation.setDeviceMetricsOverride', { width: 660, height: 400, deviceScaleFactor: 1, mobile: false });
       await shot('cover'); console.log('Cover preview written'); return;
     }
@@ -97,7 +97,7 @@ async function main() {
     await c.size(1280,800); await c.nav(url + '?lang=zh-CN'); await choose(20); await shot('bell-room');
     await c.click('#levels'); await shot('chapters'); await c.click('#close-dialog');
     await choose(12); await shot('moon-room');
-    await c.nav(pathToFileURL(path.join(__dirname, 'cover.svg')).href);
+    await c.nav(pathToFileURL(path.join(__dirname, 'cover-lobby.webp')).href);
     await c.call('Emulation.setDeviceMetricsOverride', { width: 660, height: 400, deviceScaleFactor: 1, mobile: false }); await shot('cover');
     const site = path.resolve(__dirname, '../..');
     server = http.createServer((req,res) => {

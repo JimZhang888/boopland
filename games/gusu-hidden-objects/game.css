@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{--ink:#353f3a;--muted:#5d6a5d;--line:#c9c4b2;--paper:#f6f2e6;--red:#a34c3e;--green:#435f53;--serif:Georgia,"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-family:var(--sans);background:#eeeadd}
 body{margin:0;background:radial-gradient(ellipse at 20% 13%,#fbf8ef 0,transparent 63%),repeating-linear-gradient(106deg,#95916e08 0 .7px,transparent .7px 5px),#f2efe4}
@@ -23,3 +24,14 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#343
 @media(max-height:325px) and (max-width:499px){.shell{min-height:320px}}
 @media(prefers-reduced-motion:no-preference){.boat.sailed{animation:sail .65s ease-out both}@keyframes sail{from{transform:translate(-177px,14px)}to{transform:translate(0,0)}}.discovery{animation:appear .45s ease-out}@keyframes appear{from{opacity:.15}to{opacity:1}}}
 
+/* Pencil illustration */
+.journal { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+#hint svg { background: url("./piece.webp") center / contain no-repeat; }
+#hint svg > * { visibility: hidden; }
+.entry svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.entry.selected { box-shadow: inset 3px 0 #99553b; }
+
+/* Play surface */
+.map-panel { background-image: linear-gradient(#fff2db96, #fff2db96), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.journal { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+.entry { background-color:#fff4d9; box-shadow:1px 2px #7651311f; }

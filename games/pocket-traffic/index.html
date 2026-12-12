@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pocketTraffic.pageTitle">口袋停车场 · Boopland</title>
-  <link rel="stylesheet" href="style.css?v=painted-court-20261212">
+  <link rel="stylesheet" href="style.css?v=paper-play-20261212">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -32,7 +33,7 @@
       </nav>
     </header>
     <div class="workspace">
-      <section class="board-section">
+      <section class="board-section paper-panel">
         <div class="stats">
           <div><span data-i18n="pocketTraffic.level">关卡</span><strong id="level-stat">01 / 99</strong></div>
           <div><span data-i18n="pocketTraffic.moves">步数</span><strong id="moves">0</strong></div>
@@ -44,7 +45,7 @@
             <div id="board" class="board" role="group" data-i18n-label="pocketTraffic.boardLabel">
               <svg class="lot-markings" viewBox="0 0 600 600" aria-hidden="true">
                 <defs><pattern id="bay" width="100" height="100" patternUnits="userSpaceOnUse">
-                  <path d="M1 99Q1.8 55 1 1Q52 2 100 1" fill="none" stroke="#918369" opacity=".52" stroke-width="1.2" stroke-dasharray="6 4"/>
+                  <path d="M1 99Q1.8 55 1 1Q52 2 100 1" fill="none" stroke="#967657" opacity=".64" stroke-width="1.55" stroke-dasharray="6 4"/>
                   <path d="m3 12 .2-8.5 10-.5" fill="none" stroke="#fff5d9" stroke-width="2.5" stroke-linecap="round"/>
                 </pattern></defs>
                 <rect width="600" height="600" fill="url(#bay)"/>
@@ -61,7 +62,7 @@
       </section>
       <aside class="control-panel">
         <div class="side-note">
-          <img class="parking-scene" src="gatehouse.webp" width="960" height="640" alt="" draggable="false">
+          <img class="parking-scene" src="art/drive.webp" width="720" height="480" alt="" draggable="false">
           <div class="note-copy">
             <p class="eyebrow" id="chapter"></p>
             <h2 data-i18n="pocketTraffic.tagline">给小车，让一点路。</h2>

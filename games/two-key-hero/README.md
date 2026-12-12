@@ -40,8 +40,9 @@
 
 ## 本地资源与原创性
 
-- `scene.js`：原创 Canvas 纸偶、护具、折扇、纸风轮、竹枝、街巷/桥/屋脊、出手/受击/翻身/击退姿态和点灯反馈。
-- `cover.svg`、`paper.svg`：原创矢量封面及纸纹，无远程图片或字体。
+- 大厅和开场共用 `cover-play.webp`。实战与招式说明共用 `puppets.webp`，其中每格 320 × 320，四列三行。`scene.js` 中的 `frames` 定义帧序号、锚点和绘制高度。
+- 横屏使用 `lane.webp`、`bridge.webp` 和 `roofs.webp`。窄屏使用 `portrait.webp` 中按章节横排的三幅竖景。背景按地面定位，画布尺寸或章节变化时重绘。
+- 角色与场景沿用封面和杏花巷的纸偶画风，新增插画使用内置图像生成工具制作。纸纹和字体均从本地加载。
 - 玩法只参考 [One Finger Death Punch 2 的双键精准出手体验](https://store.steampowered.com/app/980300/One_Finger_Death_Punch_2/)，未使用其角色、素材、招式数据、关卡或叙事。
 - 本版没有声音；项目 v2.2 已明确将声音排除在评分外。
 

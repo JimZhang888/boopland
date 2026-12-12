@@ -40,3 +40,15 @@
   background-image: repeating-linear-gradient(0deg, transparent 0 7px, #a99c7827 8px, transparent 9px 10px);
   box-shadow: inset 0 1px 2px #8b75522b;
 }
+
+.board .cell:not(.is-open,.is-flagged,.is-mine,:hover) {
+  background-color: #bdce9f; border-color: #859368;
+  box-shadow: inset 1px 1px #f7f6cd, inset -1px -2px #7b834859, 0 1px #776a4247;
+}
+.board .cell.is-open:not(.is-mine) { background-color: #fff6e3; border-color: #e1cca9; }
+.board .cell.is-flagged:not(.is-wrong) { background-color: #f7dfae; border-color: #a77d44; color: #75482d; }
+.board .cell[data-number="1"] { color: #406584; }
+.board .cell[data-number="2"] { color: #486735; }
+.mode-switch button[aria-pressed="true"] { border-color: #657b4e; color: #344931; background-color: #dbe6bf; }
+#flag-mode[aria-pressed="true"] { border-color: #a65a38; background-color: #f9e2be; color: #893d29; }
+.result-art { color: #967038; }

@@ -1,15 +1,48 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const c={window:{BooplandI18n:{register:(_,messages)=>c.messages=messages}}};vm.createContext(c);
-for(const file of ['engine.js','art.js','translations.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),c);
+for(const file of ['engine.js','scene-art.js','wardrobe-art.js','wear-art.js','model.js','art.js','translations.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),c);
 const E=c.window.PaperWardrobe,A=c.window.WardrobeArt,state=E.freshState();
-assert.equal(E.items.length,73);assert.equal(E.unlocked(state).length,61);assert.equal(E.tasks.length,12);
+assert.equal(E.items.length,122);assert.equal(E.unlocked(state).length,110);assert.equal(E.tasks.length,12);
 assert.equal(new Set(E.items.map(x=>x.id)).size,E.items.length);
 for(const item of E.items){assert.ok(E.categories.includes(item.category));assert.ok(E.slots.includes(item.slot));assert.ok(A.thumbnail(item).startsWith('<svg'));}
+const clothes=E.items.filter(item=>item.category!=='scene');
+const expected=clothes.map(x=>x.id).sort();
+const {WardrobeSprites:cards,WardrobeWear:wear,WardrobeSceneArt:scenes}=c.window;
+assert.equal(expected.length,112);
+assert.deepEqual(Object.keys(cards).sort(),Array.from(expected));
+assert.deepEqual(Object.keys(wear).sort(),Array.from(expected));
+assert.equal(new Set(Object.values(scenes)).size,6);
+for(const {id} of clothes){
+  assert.notEqual(cards[id][2],wear[id][2],id+' needs distinct art');
+  assert.ok(A.thumbnail(E.byId[id]).includes(cards[id][2]),id+' card');
+}
 assert.equal(E.equip(state.outfit,'starDress',state),null,'Locked rewards cannot be worn');
 let outfit=E.equip(state.outfit,'teaDress',state);assert.equal(outfit.top,null);assert.equal(outfit.bottom,null);
 outfit=E.equip(outfit,'teaDress',state);assert.equal(outfit.dress,null);assert.ok(outfit.top&&outfit.bottom);
 outfit=E.equip(state.outfit,'teaDress',state);outfit=E.equip(outfit,'blueStripe',state);assert.equal(outfit.dress,null);assert.equal(outfit.top,'blueStripe');assert.ok(outfit.bottom);
 outfit=E.equip(state.outfit,'beret',state);outfit=E.equip(outfit,'pearlCollar',state);assert.equal(outfit.hat,'beret');assert.equal(outfit.neck,'pearlCollar');assert.equal(outfit.bag,'bookBag');
+const styled=E.freshState();
+for(const id of ['straightLob','navyCrop','runShorts','jadeBangle','sportWatch','moonChain','roundSpecs']){
+  styled.outfit=E.equip(styled.outfit,id,styled);
+}
+for(const [slot,id] of Object.entries({top:'navyCrop',bottom:'runShorts',watch:'sportWatch',neck:'moonChain',bracelet:'jadeBangle',glasses:'roundSpecs'}))assert.equal(styled.outfit[slot],id);
+E.saveLook(styled);
+styled.outfit={...styled.outfit,hairColor:5,lipColor:3};
+E.saveLook(styled);
+assert.equal(styled.album.length,2);
+assert.deepEqual({...E.sanitize(JSON.parse(JSON.stringify(styled))).album[0].outfit},styled.outfit);
+assert.equal(E.cleanOutfit({hairColor:6,lipColor:-1},styled).hairColor,0);
+assert.equal(E.cleanOutfit({hairColor:2.1,lipColor:'3'},styled).lipColor,0);
+for(const item of E.items){
+  const look=styled.outfit[item.slot]===item.id?styled.outfit:E.equip(styled.outfit,item.id,{unlocked:[item.id]});
+  const svg=A.render(look,{stage:true});
+  if(item.category!=='scene'){
+    assert.ok(svg.includes(wear[item.id][2]),item.id+' worn');
+    assert.ok(!svg.includes(cards[item.id][2]),item.id+' card leaked into preview');
+  }
+  assert.ok(!/NaN|undefined/.test(svg.replace(/data:image[^"]+/g,'')),item.id);
+  if(!['background','sticker'].includes(item.slot))assert.ok(svg.includes('data-worn="'+item.id+'"'),item.id);
+}
 const looks={
   rain:{},picnic:{prop:null},concert:{dress:'nightDress',top:null,bottom:null,coat:'woolCoat',socks:'darkTights',shoes:'ankleBoots',prop:null},
   gallery:{top:'linenShirt',bottom:'denimCulottes',shoes:'canvasShoes',hat:'beret',prop:null},

@@ -5,3 +5,17 @@
 @media(max-height:440px) and (min-width:451px){.shell{grid-template-columns:minmax(0,1fr) 118px;grid-template-rows:42px 37px minmax(0,1fr);gap:4px 10px;padding:4px 9px}.topbar{grid-column:1/-1}.topbar h1{font-size:18px}.hud{grid-column:1;grid-row:2;padding:2px 3px;font-size:11px;gap:9px}.chapter-status,.formation-status{font-size:10px;gap:0}.chapter-status strong{font-size:12px}.wall-status>span{font-size:11px}.meter{height:6px;margin-top:2px}.main-stage{grid-column:1;grid-row:3;padding:0;display:block}.field-wrap{height:100%}.notebook{display:none}.controls{grid-column:2;grid-row:2/4;flex-direction:column;gap:5px;border-top:0;border-left:1px solid var(--line);padding:2px 0 0 6px;justify-content:space-evenly}.controls button{min-width:0;width:108px;padding:5px;font-size:11px;min-height:38px}.stick{width:52px;height:52px}.horn-button,.bag-button{gap:4px}.horn-button>span:first-child,.bag-button>span:first-child{font-size:19px}.deck-strip{position:absolute;left:14px;top:96px;flex-direction:column;gap:4px;z-index:2;max-width:90px}.deck-token{max-width:90px;min-height:28px;padding:2px 5px;background:#fffdf0e0;pointer-events:auto}.deck-token .orb-name{font-size:9px}.tier-dot{display:none}.deck-token .orb-dot{width:18px;height:18px;font-size:12px}.stage-caption{font-size:10px;top:2px}.overlay{inset:48px 0 0;padding:4px 12px 8px}.sheet{width:580px}.sheet-header{padding:7px 13px}.sheet-header h2{font-size:19px}.sheet-actions{padding:6px 12px}.sheet-actions button{min-height:40px}.sheet-body{padding:9px 15px}.welcome-cover{max-height:100px}.toast{bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(max-height:440px) and (min-width:451px){.controls button{min-height:44px}.deck-token{width:34px;min-height:32px;max-width:34px;justify-content:center}.deck-token .orb-name{display:none}.deck-token .orb-dot{width:22px;height:22px;font-size:15px}}
+
+/* Play illustration · 弹球小堡 */
+:root { --paper: #f8f2e6; --sheet: #fffaf0; --card: #fffcf3; --line: #d9cbb5; --ink: #484739; --muted: #716959; }
+body { background: var(--paper) url('../../assets/game-grain.svg'); }
+.sheet, .notebook { background-color: #fffcf3; background-image: url('../../assets/game-grain.svg'); border-color: #cfbfa6; box-shadow: 1px 3px 0 #79563415; }
+:focus-visible { outline-color: #487052; }
+
+.welcome-cover { object-fit:contain; background:#fcf2df; }
+.result-art { display:flex; align-items:center; justify-content:center; gap:14px; padding:6px; font:24px Georgia,serif; color:#a67031; background:#fbedd0; }
+.result-art img { height:74px; }
+@media (max-height:500px) { .result-art img { height:48px; } }
+.orb-dot { border:1px solid #876544; box-shadow:inset 2px 2px 0 #fff7; }
+.deck-token { background-color:#fff9e9; border-color:#bfa67e; }
+.field-wrap { border-color:#9d916e; }

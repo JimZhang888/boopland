@@ -7,3 +7,15 @@
 @media(max-width:500px){.topbar h1{display:none}.actions button{width:65px;min-width:65px;flex-direction:column;gap:0;padding:3px}.actions b{font-size:18px;line-height:18px}.actions span{line-height:16px}.hud{font-size:12px}}
 .controls .reset{min-width:44px;width:44px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Play illustration · 爆米花小径 */
+:root { --paper: #f8f2e6; --sheet: #fffaf0; --card: #fffcf3; --line: #d9cbb5; --ink: #484739; --muted: #716959; }
+body { background: var(--paper) url('../../assets/game-grain.svg'); }
+.notebook, .dialog { background-color: #fffcf3; background-image: url('../../assets/game-grain.svg'); border-color: #cfbfa6; box-shadow: 1px 3px 0 #79563415; }
+:focus-visible { outline-color: #487052; }
+
+.intro-cover { object-fit:contain; object-position:center; background:#fcf2df; }
+.ending-art img { height:85px; vertical-align:middle; }
+
+.bomb-choice[aria-pressed="true"] { border-color:#9f7238; background:#fbe3ad; }
+.blast.armed { background:#ac542c; color:#fff9ed; }

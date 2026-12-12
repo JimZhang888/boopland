@@ -34,7 +34,10 @@
   function personFigure(person) {
     const group = element('g');
     const title = element('title');
-    const body = element('use', {href:person.id % 2 ? '#person-case' : '#person-coat', color:colors[person.id % colors.length]});
+    const body = element('image', {
+      href: './rider-' + (person.id % 3) + '.webp',
+      x:-16, y:-47, width:32, height:47, preserveAspectRatio:'xMidYMax meet'
+    });
     const tag = element('rect', {x:-18,y:-72,width:36,height:23,rx:4,fill:'#fcf6df',stroke:'#737c68','stroke-width':1.4});
     const label = element('text', {x:0,y:-55,'font-family':'Arial,sans-serif','font-size':19,'font-weight':700,'text-anchor':'middle',fill:'#364b3c'});
     label.textContent = (person.to > person.from ? '↑' : '↓') + person.to;

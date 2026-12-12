@@ -18,7 +18,27 @@ async function evaluate(fn,...args){const expression=typeof fn==='string'?fn:'('
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 async function navigate(url){events.length=0;await call('Page.navigate',{url});for(let i=0;i<200;i++){await delay(20);if(events.some(e=>e.method==='Page.loadEventFired'))break;}assert.ok(events.some(e=>e.method==='Page.loadEventFired'),'navigation completed');await evaluate('document.fonts.ready.then(()=>true)');await delay(35);}
 async function size(w,h){await call('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:false});await delay(35);}
-async function click(selector,touch=false){const p=await evaluate(s=>{const e=document.querySelector(s);if(!e)throw Error('No element '+s);e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};},selector);if(touch){await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}else{await call('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});}await delay(10);}
+async function click(selector,touch=false){
+  const p=await evaluate(s=>{const e=document.querySelector(s);if(!e)throw Error('No element '+s);e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};},selector);
+  await clickPoint(p,touch);
+}
+async function clickPoint(p,touch=false){
+  if(touch){
+    await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+    await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});
+    await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else{
+    await call('Input.dispatchMouseEvent',{type:'mouseMoved',...p});
+    await call('Input.dispatchMouseEvent',{type:'mousePressed',...p,button:'left',clickCount:1});
+    await call('Input.dispatchMouseEvent',{type:'mouseReleased',...p,button:'left',clickCount:1});
+  }
+  await delay(10);
+}
+async function firstLevelGrid(){
+  const b=await evaluate('document.getElementById("board").getBoundingClientRect().toJSON()');
+  const s=Math.min((b.width-16)/(7+1.2),(b.height-26)/(6+1.45),70);
+  return (x,y)=>({x:b.x+b.width/2+(x-3)*s,y:b.y+b.height/2+(y-2.5+.26)*s});
+}
 async function key(key){const virtual={ArrowUp:38,ArrowDown:40,ArrowLeft:37,ArrowRight:39,Escape:27,Backspace:8}[key]||key.toUpperCase().charCodeAt(0);const params={key,code:key.length===1?'Key'+key.toUpperCase():key,windowsVirtualKeyCode:virtual,nativeVirtualKeyCode:virtual};await call('Input.dispatchKeyEvent',{type:'keyDown',...params});await call('Input.dispatchKeyEvent',{type:'keyUp',...params});}
 async function closeHelp(){if(await evaluate('document.getElementById("modal").open'))await click('#close');}
 async function selectLevel(n){await click('#levels');await click(`[data-level="${n}"]`);}
@@ -34,7 +54,7 @@ async function checkLayout(lang,w,h,phase){
   const entry={lang,viewport:`${w}x${h}`,phase,...info};report.viewportChecks.push(entry);
   assert.equal(info.outside.length,0,JSON.stringify(entry));assert.equal(info.clipped.length,0,JSON.stringify(entry));assert.equal(info.overlaps.length,0,JSON.stringify(entry));assert.ok(info.scrollW<=w+1&&info.scrollH<=h+1,JSON.stringify(entry));if(phase==='playing')assert.ok(info.minDirection>=44,JSON.stringify(entry));
 }
-const report={date:'2026-12-01',browser:'',viewportChecks:[],operationChecks:[],errors:[]};
+const report={date:new Date().toISOString().slice(0,10),browser:'',viewportChecks:[],operationChecks:[],errors:[]};
 let server;
 (async()=>{
   const version=await call('Browser.getVersion',{},true);report.browser=version.product;
@@ -50,6 +70,24 @@ let server;
   await click('#undo');assert.equal(await evaluate('document.getElementById("moves").textContent'),'0');report.operationChecks.push('keyboard movement, undo, reload continuation, undo after reload');
   await click('#hint');assert.ok((await evaluate('document.getElementById("status").textContent')).includes('下一步'));assert.equal(await evaluate('document.getElementById("moves").textContent'),'0');
   await click('#restart');report.operationChecks.push('one-step hint does not move; restart resets');
+  const cell=await firstLevelGrid();
+  for(const point of [cell(1,4),cell(2,3),cell(4,2)])await clickPoint(point);
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'0','block, gap and distant goal do not roll');
+  await clickPoint(cell(0,4));
+  assert.equal(await evaluate('document.getElementById("status").dataset.tone'),'error','one unsupported end still causes a fall');
+  await click('#undo');
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',...cell(1,4),button:'left',clickCount:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',...cell(2,4),buttons:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',...cell(2,4),button:'left',clickCount:1});
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'1','mouse drag rolls once');
+  await click('#undo');
+  const landings=[[3,4],[2,5],[1,5],[1,3],[1,2],[2,2],[4,2]];
+  for(const [i,coords] of landings.entries()){
+    await clickPoint(cell(...coords));
+    assert.equal(await evaluate('document.getElementById("moves").textContent'),String(i+1),'one roll per click');
+  }
+  assert.equal(await evaluate('document.getElementById("result").hidden'),false,'win by clicking tiles');
+  await click('#restart');report.operationChecks.push('mouse clicks on landing tiles solve level one in seven rolls');
   // Solve through actual key events, not by injecting game state.
   for(const d of first.solution)await key(keyMap[d]);assert.equal(await evaluate('document.getElementById("result").hidden'),false);
   assert.equal(await evaluate('document.getElementById("completed").textContent'),'1 / 24');report.operationChecks.push('first-level win, stars and next-level control');
@@ -62,12 +100,16 @@ let server;
   for(const lang of languages){await evaluate(l=>BooplandI18n.setLanguage(l,false),lang);for(const [w,h]of viewports){await size(w,h);await checkLayout(lang,w,h,'playing');}}
   await evaluate('BooplandI18n.setLanguage("zh-CN",false)');await size(1280,720);await capture('desktop');await size(390,844);await capture('portrait');await size(568,320);await capture('landscape');
   // A touch button and a real touch swipe both advance exactly once.
-  await size(390,844);await selectLevel(1);await click(`[data-direction="${first.solution[0]}"]`,true);assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
+  await size(390,844);await selectLevel(1);
+  const mobileCell=await firstLevelGrid();
+  await clickPoint(mobileCell(2,4),true);
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'1','tap a landing tile after resize');
+  await click('#restart');await click(`[data-direction="${first.solution[0]}"]`,true);assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');
   await click('#restart');
   const center=await evaluate(()=>{const r=document.getElementById('board').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};});
   const delta={up:[0,-65],down:[0,65],left:[-65,0],right:[65,0]}[first.solution[0]];
   await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[center]});await call('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:center.x+delta[0],y:center.y+delta[1]}]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');report.operationChecks.push('touch direction button and swipe each make one roll');
+  assert.equal(await evaluate('document.getElementById("moves").textContent'),'1');report.operationChecks.push('touch tile, direction button and swipe each make one roll');
   await click('#restart');await click('#help');await key('ArrowRight');assert.equal(await evaluate('document.getElementById("moves").textContent'),'0');await key('Escape');assert.equal(await evaluate('document.getElementById("modal").open'),false);report.operationChecks.push('help dialog prevents movement and Escape closes it');
   await click('#hint');for(const lang of languages){await evaluate(l=>BooplandI18n.setLanguage(l,false),lang);for(const [w,h]of viewports){await size(w,h);await checkLayout(lang,w,h,'hint');}}
   await size(320,568);await evaluate('BooplandI18n.setLanguage("de",false)');await capture('small-german-hint');

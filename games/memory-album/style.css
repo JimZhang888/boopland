@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 * { box-sizing: border-box; }
 :root {
   color-scheme: light;
@@ -216,3 +217,15 @@ dialog p { margin: 12px 0; } dialog button { margin-top: 16px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; } }
 
 @media(max-height:535px) and (min-aspect-ratio:7/6){.desk{grid-template-rows:44px minmax(0,1fr)}.nav-link{min-height:44px}.nav{min-height:44px}.quality-button{padding:4px 8px;font-size:12px}}
+
+/* Pencil illustration */
+@media (min-width: 740px) and (min-height: 560px) {
+  #collection-title::before { content: ""; display: inline-block; flex: none; width: 30px; height: 30px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+.photo .front { border-radius: 7px 4px 6px 5px; box-shadow: inset 0 0 0 3px #fffaec, 1px 2px #70583526; }
+.photo .front svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+
+/* Play surface */
+.left-page { background-image: linear-gradient(#fffaf1b3, #fffaf1b3), url("../../assets/paper-play/botany.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.photo .print { background: url("./album-back.webp") center / 100% 100% no-repeat; } .photo .print svg { display:none; } .photo .front { background-color:#fff0d4; box-shadow: inset 0 0 0 2px #fff9e9, 1px 2px 0 #8d663139; }
+.book { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }

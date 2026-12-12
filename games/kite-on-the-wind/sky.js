@@ -2,6 +2,8 @@ const KiteSky = (() => {
   'use strict';
   const canvas = document.getElementById('sky');
   const ctx = canvas.getContext('2d');
+  const lake = typeof Image === "function" ? new Image() : null;
+  if (lake) lake.src = "./lake.webp";
   const kite = new Image();
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   let width = 0, height = 0;
@@ -27,7 +29,8 @@ const KiteSky = (() => {
   }
   new ResizeObserver(size).observe(canvas);
   kite.onload = () => { if (last) draw(...last); };
-  kite.src = 'kite.svg';
+  lake.onload = kite.onload;
+  kite.src = 'swallow.webp';
   function cloud(x,y,k) {
     ctx.save(); ctx.translate(x,y); ctx.scale(k,k);
     path('M-69 10q6-5 22-5 5-13 18-11 10-17 27-12 10-14 26-5 10 4 12 15 14-4 22 7 18 0 25 7-33 2-63 1-24 4-51 3Z','#f5f4e8','#b9c8be',.9);
@@ -36,6 +39,12 @@ const KiteSky = (() => {
   }
   function sky(t) {
     const w=width,h=height,scale=Math.min(w/1000,h/510,1.35);
+    if (lake?.naturalWidth) {
+      ctx.drawImage(lake, 0, 0, w, h);
+      ctx.fillStyle = '#fff3db4a';
+      ctx.fillRect(0, 0, w, h);
+      return;
+    }
     const sunX=w*.84,sunY=h*.21,r=Math.max(15,Math.min(39,h*.08));
     ellipse(sunX,sunY,r,r,'#e3c18e','#c9ac7b');
     ctx.save();ctx.translate(sunX,sunY);ctx.rotate(-.18);

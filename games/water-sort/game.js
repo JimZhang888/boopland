@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`waterSort.${key}`, values);
   const storageKey = 'boopland-water-sort-v1';
-  const colors = ['#c98e87', '#84a7bb', '#8fa98a', '#d7b56d', '#a996b5', '#c39470', '#76aaa4'];
+  const colors = ['#d3887c', '#76a9c4', '#87ab7c', '#d7b56d', '#a996b5', '#c39470', '#76aaa4'];
   const symbols = ['●', '▲', '✳', '◆', '★', '■', '✚'];
   let saved;
   try {
@@ -34,7 +34,7 @@
       const y = 190 - (i + 1) * 33;
       return `<g><path d="M14 ${y + 1}Q32 ${y - 2} 50 ${y + 1}T86 ${y + 1}V${y + 35}H14Z" fill="${colors[color]}" opacity=".9"/><path d="M16 ${y + 1}Q33 ${y - 2} 50 ${y + 1}T84 ${y + 1}" stroke="${colors[color]}" stroke-width="1.2"/><path d="M19 ${y + 4}q19-2 44 0l17-1m-56 3q12-1 23 0m5 0 12-1m-37 23q11 2 22 1m9-1 8-1" fill="none" stroke="#fff8e5" stroke-width="1.25" opacity=".75"/><path d="M16 ${y + 28}q25 2 47-1l22-3v10H16Z" fill="#726356" opacity=".12"/><text class="bottle-mark" x="50" y="${y + 22}">${symbols[color]}</text></g>`;
     }).join('');
-    return `<svg viewBox="0 0 100 210" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath><pattern id="${id}-grain" width="17" height="19" patternUnits="userSpaceOnUse"><path d="m2 4 2-.7m8 7 1.5-.3m-7 5 2-.4" stroke="#fffef7" stroke-width="1" opacity=".25"/><circle cx="14" cy="3" r=".6" fill="#526346" opacity=".1"/></pattern></defs><ellipse cx="52" cy="200" rx="36" ry="5" fill="#726342" stroke="none" opacity=".18"/><ellipse cx="48" cy="198" rx="29" ry="2.5" fill="#fff8e3" stroke="none" opacity=".68"/><path d="${body}" fill="#e7eee1" fill-opacity=".15" stroke="none"/><g clip-path="url(#${id})" stroke="none">${water}<path d="M14 54h72v141H14Z" fill="url(#${id}-grain)"/></g><path d="${body}" stroke="#65715c" stroke-width="1.55"/><path d="M34 17v23q0 4-9 12-6 5-6 14v109q0 13 12 15m40-1q10-2 10-13V66" stroke="#9aa58e" stroke-width=".65" opacity=".65"/><path d="M28 13q22 3 44 0l-2 8q-20 3-40 0Z" fill="#e4e4cc" fill-opacity=".83" stroke="#788371" stroke-width="1.1"/><ellipse cx="50" cy="13" rx="22" ry="4" fill="#f7f5df" fill-opacity=".71" stroke="#77826d" stroke-width="1.15"/><ellipse cx="50" cy="13" rx="17" ry="2" fill="#c6ccaf" stroke="#88937a" stroke-width=".67"/><path d="M18 184q5 10 32 9 24 0 31-9-3 13-17 14H35q-15 0-17-14Z" fill="#b5bea5" fill-opacity=".5" stroke="#748070" stroke-width=".8"/><path d="M26 191q24 5 48-1" fill="none" stroke="#fff8df" stroke-width="1.3"/><path d="M26 55q-5 3-5 13l-.5 89m4-86v35m51-37q3 38 1 82" stroke="#fffef0" opacity=".76" stroke-width="2.2"/><path d="m17 165 4 10m60-2-5 8m-49 10 10 2" stroke="#819176" stroke-width=".8"/><path d="M9 157h4m-4-33h4m-4-33h4m-4-33h4m62 111-4 9m5-5-3 7m-48 1 10 4" stroke="#87977f" stroke-width=".8"/></svg>`;
+    return `<svg viewBox="0 0 100 210" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath><pattern id="${id}-grain" width="17" height="19" patternUnits="userSpaceOnUse"><path d="m2 4 2-.7m8 7 1.5-.3m-7 5 2-.4" stroke="#fffef7" stroke-width="1" opacity=".4"/><circle cx="14" cy="3" r=".6" fill="#526346" opacity=".1"/></pattern></defs><ellipse cx="52" cy="200" rx="36" ry="5" fill="#726342" stroke="none" opacity=".18"/><ellipse cx="48" cy="198" rx="29" ry="2.5" fill="#fff8e3" stroke="none" opacity=".68"/><path d="${body}" fill="#e7eee1" fill-opacity=".15" stroke="none"/><g clip-path="url(#${id})" stroke="none">${water}<path d="M14 54h72v141H14Z" fill="url(#${id}-grain)"/></g><path d="${body}" stroke="#606f59" stroke-width="1.8"/><path d="M34 17v23q0 4-9 12-6 5-6 14v109q0 13 12 15m40-1q10-2 10-13V66" stroke="#9aa58e" stroke-width=".65" opacity=".65"/><path d="M28 13q22 3 44 0l-2 8q-20 3-40 0Z" fill="#e4e4cc" fill-opacity=".83" stroke="#788371" stroke-width="1.1"/><ellipse cx="50" cy="13" rx="22" ry="4" fill="#f7f5df" fill-opacity=".71" stroke="#77826d" stroke-width="1.15"/><ellipse cx="50" cy="13" rx="17" ry="2" fill="#c6ccaf" stroke="#88937a" stroke-width=".67"/><path d="M18 184q5 10 32 9 24 0 31-9-3 13-17 14H35q-15 0-17-14Z" fill="#b5bea5" fill-opacity=".5" stroke="#748070" stroke-width=".8"/><path d="M26 191q24 5 48-1" fill="none" stroke="#fff8df" stroke-width="1.3"/><path d="M26 55q-5 3-5 13l-.5 89m4-86v35m51-37q3 38 1 82" stroke="#fffef0" opacity=".76" stroke-width="2.2"/><path d="m17 165 4 10m60-2-5 8m-49 10 10 2" stroke="#819176" stroke-width=".8"/><path d="M9 157h4m-4-33h4m-4-33h4m-4-33h4m62 111-4 9m5-5-3 7m-48 1 10 4" stroke="#87977f" stroke-width=".8"/></svg>`;
   }
 
   function bottleLabel(bottle, index) {
@@ -205,7 +205,16 @@
     dialogMode = mode;
     const copy = $('dialog-copy'), actions = $('dialog-actions'), grid = $('level-grid');
     copy.replaceChildren(); actions.replaceChildren(); grid.replaceChildren(); grid.hidden = mode !== 'levels';
-    $('dialog-art').textContent = mode === 'win' ? '✳ ✧ ✳' : mode === 'help' ? '◌' : '';
+    const art = $('dialog-art');
+    art.replaceChildren();
+    if (mode === 'help') {
+      const example = new Image();
+      example.src = 'cover-play.webp';
+      example.alt = '';
+      art.append(example);
+    } else if (mode === 'win') {
+      art.innerHTML = board.filter(bottle => E.complete(bottle)).map((bottle, i) => bottleArt(i, bottle, 'result-')).join('');
+    }
     const paragraph = (key, values) => { const p = document.createElement('p'); p.textContent = t(key, values); copy.append(p); };
     const action = (key, callback, primary = false) => {
       const button = document.createElement('button'); button.textContent = t(key); button.className = primary ? 'primary' : ''; button.addEventListener('click', callback); actions.append(button);

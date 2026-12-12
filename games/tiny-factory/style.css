@@ -9,3 +9,21 @@
 @media(max-width:359px) and (min-height:521px){.game-shell{padding-inline:6px;gap:6px}.toolbox{padding:5px;gap:5px}.tool-settings{gap:4px}.swatch{width:22px;min-width:22px}.palette{gap:4px}.rotate-button{padding:3px 5px}.play-button{min-width:73px;padding:4px 7px}.speed-button{width:30px}.tool-settings .icon-button{min-width:31px}.target-row h2{font-size:14px}.topbar h1{font-size:19px}}
 @media(max-height:360px) and (max-width:479px){.game-shell{min-height:480px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}dialog::backdrop{backdrop-filter:none}}
+
+.workbench, .order-sheet, .toolbox { background: url("../../assets/game-grain.svg"), #fff9e9; border-color: #c6ac80; box-shadow: var(--paper-shadow); }
+.target-art { background: url("../../assets/game-grain.svg"), #f5e7c9; border-color: #b79468; }
+.build-tool[aria-pressed="true"] { border-color: #88643f; background: #f4dfb2; color: #63482c; box-shadow: inset 0 -2px #d6af78; }
+#progress-fill { background-color: #738f54; }
+.order-note svg { stroke: #9b724b; }
+#direction-arrow { color: #8b532c; }
+
+@media (max-width: 390px) and (min-height: 521px) {
+  .game-shell { grid-template-columns: minmax(0, 1fr); }
+  .toolbox { grid-template-columns: minmax(0, 1fr) auto; gap: 4px; }
+  .palette { gap: 3px; }
+  .swatch { min-width: 21px; width: clamp(21px, 6.5vw, 25px); }
+  .play-button { padding-inline: 4px; }
+  .play-button > span:first-child { display: none; }
+  .play-tools, .tool-settings { gap: 3px; }
+  .bench-bottom { line-height: 1.25; }
+}

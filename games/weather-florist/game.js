@@ -30,7 +30,7 @@
   }
   function botanical(i) {
     const e = node('span','botanical');
-    e.style.backgroundPosition = (i * 25) + '% center';
+    e.style.backgroundImage = 'url("' + ['tulip','daisy','rose','iris','carnation'][i] + '.webp")';
     e.setAttribute('aria-hidden','true');
     return e;
   }

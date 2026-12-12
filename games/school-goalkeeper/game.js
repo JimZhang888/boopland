@@ -144,7 +144,7 @@
       const lean = direction * (dive.zone < 3 ? 49 : 69);
       const radians = lean * Math.PI / 180;
       // Anchor the outstretched glove, in the keeper drawing's coordinates, to the ball.
-      const handX = (direction || 1) * 30, handY = -27;
+      const handX = (direction || 1) * 30, handY = -13;
       const gloveX = Math.cos(radians) * handX - Math.sin(radians) * handY;
       const gloveY = Math.sin(radians) * handX + Math.cos(radians) * handY;
       angle = lean * reach;

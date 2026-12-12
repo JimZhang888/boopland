@@ -116,7 +116,15 @@
     for (const [cls, content] of [['corner', `${rankText(card)}${symbols[E.suit(card)]}`], ['pip', symbols[E.suit(card)]], ['foot', `${rankText(card)}${symbols[E.suit(card)]}`]]) {
       const span = document.createElement('span');
       span.className = cls;
-      span.textContent = content;
+      if (cls === 'pip') {
+        const shapes = [
+          'M0 -26C-10 -14 -30 -3 -22 11Q-14 23 -3 11L-8 24H9L3 11Q18 23 23 9C28 -5 9 -15 0 -26Z',
+          'M0 23C-8 13 -29 0 -24 -14Q-18 -30 0 -15Q16 -30 24 -14C30 -2 8 15 0 23Z',
+          'M-3 11Q-10 22 -21 15C-31 7 -24 -8 -10 -5C-22 -30 23 -30 10 -5C26 -9 31 10 20 16Q9 22 3 11L8 24H-8Z',
+          'M0 -26L19 0 0 25 -19 0Z'
+        ];
+        span.innerHTML = `<svg viewBox="-28 -28 56 56" fill="currentColor"><path d="${shapes[E.suit(card)]}"/><path d="M-11 4l-3 3m8-2-3 4m14 0 5-6" stroke="#fff2d5" opacity=".55"/></svg>`;
+      } else span.textContent = content;
       span.setAttribute('aria-hidden', 'true');
       element.append(span);
     }

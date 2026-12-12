@@ -28,7 +28,7 @@
   height: auto;
   aspect-ratio: 3 / 2;
 }
-.menu-study { width: 100%; height: clamp(68px, 18dvh, 140px); }
+.menu-study { width: 100%; height: clamp(80px, 23dvh, 175px); object-fit: contain; background: #fcf2df; }
 @media (max-width: 850px), (max-height: 500px) {
   .orchard-study { display: none; }
 }

@@ -132,7 +132,7 @@
       const cover=node('img',undefined,'journey-cover');cover.src='./assets/window-seat.webp';cover.alt='';
       $('modal-body').append(cover);
     }
-    const diagram=node('div',undefined,'guide-art');diagram.innerHTML=art.portrait(0)+'<span>→</span>'+art.portrait(3)+'<span>✓</span>';$('modal-body').append(diagram);
+    const diagram=node('div',undefined,'guide-art');diagram.innerHTML=art.portrait(2)+'<span>→</span><span class="example-seat">'+art.portrait(2)+'</span><span>✓</span>';$('modal-body').append(diagram);
     ['helpIntro','helpControls','helpDistance','helpHazards','helpHints','helpStars','helpSave'].forEach((k,i)=>{
       const p=node('p',undefined,'guide-text');if(i>0)p.append(node('span',String(i),'guide-number'));p.append(document.createTextNode(t(k)));$('modal-body').append(p);
     });
@@ -169,7 +169,7 @@
   function showWin(){
     const final=progress.current===31 && progress.stars.every(n=>n>0), score=E.stars(level(),state());
     dialog('win',t(final?'allTitle':'winTitle'));
-    const celebration=node('div',undefined,'guide-art');celebration.innerHTML=art.portrait(0)+art.portrait(4)+art.portrait(7);$('modal-body').append(celebration);
+    const celebration=node('div',undefined,'guide-art');celebration.innerHTML=level().people.map((person,i)=>art.portrait(i,person.noisy,person.scented)).join('');$('modal-body').append(celebration);
     $('modal-body').append(node('div','★'.repeat(score)+'☆'.repeat(3-score),'win-stars'));
     const detail=node('div',undefined,'win-detail');detail.append(node('p',t('winBody',{moves:state().moves,hints:state().hints})),node('p',t('totalStars',{n:progress.stars.reduce((a,b)=>a+b,0)})));
     if(final)detail.append(node('p',t('allBody')));$('modal-body').append(detail);

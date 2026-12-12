@@ -30,3 +30,19 @@ dialog{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 30px);paddin
   box-shadow: inset 0 1px 0 #fffaf0, 0 2px 0 #b9b09d88;
 }
 .tile:not(.selected):not(.hinted):not(.wrong):not(.clearing) .tile-face { border-bottom-color: #91876b9e; }
+
+.board-frame { background: url("../../assets/game-grain.svg"), #f2e4c8; border-color: #b79e74; }
+.tile:not(.selected,.hinted,.wrong,.clearing) .tile-face {
+  border-color: #bda382; background-color: color-mix(in srgb, var(--wash) 30%, #fffbf0);
+  box-shadow: inset 0 0 0 2px #fff8e8, 0 2px #ae835650;
+}
+.tile.selected .tile-face { background-color: #ffe3ad; border-color: #527449; }
+.tile.hinted .tile-face { border: 2px dashed #51734a; background-color: #e4edc5; }
+.line-pencil { stroke: #527742; stroke-width: .065; }
+.sample { gap: 26px; position: relative; }
+.sample::before {
+  content: ""; position: absolute; width: 32px; height: 10px; top: 45%;
+  border: 2px solid #668654; border-bottom: 0; border-radius: 5px 4px 0 0;
+}
+.sample svg { border: 1px solid #708b59; border-radius: 8px 6px; background: #ffe8bc; z-index: 1; }
+.rule-note, .score-paper { background-color: #fff8e7; border-color: #ccba98; }

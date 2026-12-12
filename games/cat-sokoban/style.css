@@ -1,5 +1,5 @@
 :root { color-scheme: light; --paper: #f4efdf; --sheet: #fffaf0; --ink: #49483b; --muted: #676c59; --line: #cfc9b4; --green: #536e50; --hand: "KaiTi", "STKaiti", "Kaiti SC", "Palatino Linotype", Georgia, serif; --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
-body { --floor: #f0dab5; --wall: #c6cfad; --skirting: #d6bc95; --day: block; --night: none; }
+body { --floor: #f7dfb9; --wall: #cbd4af; --skirting: #d6bc95; --day: block; --night: none; }
 body[data-theme="attic"] { --floor: #edd3b3; --wall: #ddc6b4; --skirting: #d4af8b; --paper: #f5ecdf; --green: #7b5e4b; }
 body[data-theme="moon"] { --floor: #e3dece; --wall: #b8c9c9; --skirting: #b0bab0; --paper: #eeefe6; --green: #526d70; --day: none; --night: block; }
 body[data-theme="garden"] { --floor: #e8dcc1; --wall: #b8c9a7; --skirting: #c7ba93; --paper: #f0f0e1; --green: #557148; }
@@ -121,7 +121,7 @@ dialog::backdrop { background: #424c4059; backdrop-filter: blur(3px); }.dialog-h
 @media (max-height: 500px) { .chapter-stamps, .challenge-row { display: none; }.board-tools { gap: 4px; }.board-tools .levels-button { width: 44px; padding: 0; }.board-tools .levels-button span { display: none; }.room-preview { width: 62px; height: 56px; }.win-medals { font-size: 25px; margin-top: 8px; }.win-art { width: 50px; height: 50px; }.win-copy { margin-block: 6px; }.win-stats { padding: 8px; }.chapter-tabs button { font-size: 12px; } }
 @media (max-width: 360px) { .room-name { font-size: 12px; }.room-preview { width: 66px; height: 64px; }dialog { padding: 18px 14px; }.chapter-tabs { gap: 4px; }.chapter-tabs button { font-size: 12px; }.level-grid { gap: 6px; } }
 @media (min-width: 360px) and (max-width: 700px) and (min-height: 740px) {
-  .board-heading::before { content: ""; flex: 0 0 clamp(64px, 21vw, 96px); aspect-ratio: 1.55; margin-right: 6px; background: #e9ddc4 url("./cover.svg") 50% 58% / cover; border: 3px solid #fffaf0; outline: 1px solid #d3c6ad; transform: rotate(-2deg); }
+  .board-heading::before { content: ""; flex: 0 0 clamp(64px, 21vw, 96px); aspect-ratio: 1.55; margin-right: 6px; background: #e9ddc4 url("./cover-play.webp") 50% 58% / cover; border: 3px solid #fffaf0; outline: 1px solid #d3c6ad; transform: rotate(-2deg); }
   .level-heading { margin-right: auto; }
   .eyebrow::before { display: none; }
 }

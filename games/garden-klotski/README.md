@@ -1,6 +1,6 @@
 # 花庭华容 · Garden Klotski
 
-经典矩形滑块华容道。所有花箱均可上下左右移动，不能旋转、穿块或越界；将 2×2 小熊猫移动到底边拱门，再走出庭院。全套原创 SVG 小熊猫、陶盆、木纹花箱、石凳、藤蔓与纸纹，不依赖网络素材。
+经典矩形滑块华容道。所有花箱均可上下左右移动，不能旋转、穿块或越界；将 2×2 小熊猫移动到底边拱门，再走出庭院。小熊猫、花箱、拱门和操作图标采用手绘 SVG，棋盘以浅暖纸色衬托可移动的棋子。全部美术资源随游戏本地加载。
 
 ## 运行
 
@@ -64,5 +64,5 @@ node tests/journey.cjs
 
 - `engine.js` 纯规则与求解；`model.js` 每日与存档验证。
 - `game.js` 原生界面与输入；`art.js` 原创插画；`style.css` 自适应样式；`locales.js` 八语言。
-- `courtyard-boop.webp` 为游戏内庭院插画与大厅封面。可移动的小熊猫棋子使用 `red-panda.webp`。矢量预览 `cover.svg` 可用 `node tools/make-cover.cjs` 重建。
+- 大厅封面 `cover-play.webp` 与预览 `cover.svg` 共用棋子绘制代码，在本目录运行 `node tools/make-cover.cjs` 可用本地 Chrome 重新导出。
 - `delivery.json` 交付索引，`rating-evidence.md` 自评建议及边界；不含正式榜单分。

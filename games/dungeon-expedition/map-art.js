@@ -42,7 +42,8 @@
   }
 
   function drawMark(ctx, kind, x, y, size) {
-    const slot = sprites.get(kind);
+    const sprite = kind === 'guard' ? 'armor' : kind === 'sweep' ? 'weapon' : kind;
+    const slot = sprites.get(sprite);
     if (slot !== undefined && atlas.naturalWidth) {
       const sx = slot % 4 * spriteSize;
       const sy = Math.floor(slot / 4) * spriteSize;
@@ -58,7 +59,43 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(size / 28, size / 28);
-    if (kind === 'gold') {
+    function ink(d, fill, stroke = '#705b41', width = 1.2) {
+      const path = new Path2D(d);
+      ctx.lineCap = ctx.lineJoin = 'round';
+      if (fill) { ctx.fillStyle = fill; ctx.fill(path); }
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = width;
+      ctx.stroke(path);
+    }
+    if (kind === 'lantern') {
+      ink('M10 7C7 0 21 0 18 7');
+      ink('M6 10Q13 0 22 10L21 23Q14 25 7 23Z','#cba262');
+      ink('M7 11L21 10.8L20 22H8Z','#ffe5a2');
+      ink('M9 21L19 11M19 21L9 11', null,'#bf8647',1);
+      ink('M14 12Q8 19 14 20Q19 19 14 12Z','#fffbea','#f7c973',.8);
+      ink('M5 11L23 10.5M6 23Q13 22 22 23L22 25Q14 26 6 25Z','#cda562');
+    } else if (kind === 'heart') {
+      ink('M14 8C6 -2 -4 10 14 24C32 11 22 -2 14 8Z','#c87d68','#925447',1.6);
+      ink('M6 12Q5 9 9 8',null,'#ffe2c5',2);
+    } else if (kind === 'focus' || kind === 'seal') {
+      if (kind === 'seal') ellipse(ctx,14,14,12,12,'#b66a51','#724735');
+      ink('M14 2L18 10L25 14L18 17L14 26L10 18L3 14L10 10Z',
+        kind === 'seal' ? '#f6d592' : '#91acb0', '#54676b');
+      ink('M14 7L13 14L9 14', null,'#fdf8e8',1.6);
+    } else if (kind === 'leaf') {
+      ink('M5 21Q3 9 24 4Q22 23 5 21Z','#a7b47d','#68784f');
+      ink('M3 24L17 12M11 17L11 13M14 15L18 15',null,'#68784f');
+    } else if (kind === 'book') {
+      ink('M3 7L19 4L24 21L8 25Q5 25 5 22Z','#f7e7c2');
+      ink('M6 22Q5 20 8 20L23 17L19 3L4 5Q2 6 3 9Z','#bf895b');
+      ink('M6 6L9 19M17 4L21 17M11 9L15 8',null,'#80583e');
+      ink('M14 20L15 26L17 24L19 25L18 19Z','#819566');
+    } else if (kind === 'map') {
+      ink('M2 6L10 3L18 6L26 4L25 22L17 25L10 22L2 24Z','#f2dfb7');
+      ink('M10 3L10 22M18 6L17 25',null,'#b89869',.9);
+      ink('M4 18L6 11L10 16L13 12L15 16Z','#91a081','#617455');
+      ink('M19 12L23 16M23 12L19 16',null,'#b15e41',1.6);
+    } else if (kind === 'gold') {
       ellipse(ctx, 12, 16, 7, 6, '#be9862', '#816547');
       ellipse(ctx, 16, 12, 7, 6, '#dfbb78', '#816547');
       ellipse(ctx, 16, 12, 3.8, 3, '#ecd198', '#a78253');
@@ -67,19 +104,12 @@
       pencil(ctx, [[3, 12], [20, 13], [24, 9], [17, 5], [5, 7]], '#806345', 1, '#e4c89b');
       pencil(ctx, [[20, 13], [20, 23]], '#806345', 1);
       pencil(ctx, [[10, 11], [15, 12], [15, 17], [10, 16]], '#806345', 0.9, '#efd499');
-    } else if (kind === 'guard') {
-      pencil(ctx, [[5, 7], [14, 4], [23, 7], [21, 17], [14, 24], [7, 17]], '#586a56', 1.35, '#c8d4b7');
-      pencil(ctx, [[14, 8], [14, 19]], '#78876b', 1.15);
-    } else if (kind === 'sweep') {
-      pencil(ctx, [[7, 21], [19, 6], [23, 5], [23, 9], [11, 23]], '#6e796e', 1.15, '#d2dad4');
-      pencil(ctx, [[5, 17], [13, 24]], '#94754e', 2);
-      pencil(ctx, [[3, 13], [6, 8], [11, 5]], '#8a9b8d', 1.2);
     } else {
       ctx.fillStyle = '#5f5545';
       ctx.font = '22px Georgia, serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(fallback[kind], 14, 14);
+      ctx.fillText(fallback[sprite] || '·', 14, 14);
     }
     ctx.restore();
   }
@@ -117,19 +147,41 @@
     return ctx.createPattern(paper, 'repeat');
   }
 
+  // Tile variants depend on world coordinates so the pencil marks stay put as the camera moves.
   function drawWall(ctx, x, y, cell, visible, variant) {
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(cell, cell);
-    const is = 0.035, fold = 0.57 + variant * 0.045;
-    const edge = visible ? '#6c725b' : '#9b9d88';
-    const caps = visible ? ['#a5ad92', '#afb299', '#a8af99', '#b4b5a0'] : ['#c8c8b3', '#c9c8b4', '#c3c7b3', '#cbcab6'];
-    pencil(ctx, [[is, 0.11], [0.91, is], [0.98, 0.18], [0.95, 0.92], [0.08, 0.98], [is, 0.82]], edge, 0.022, visible ? '#898f75' : '#b4b6a0');
-    pencil(ctx, [[is, 0.11], [0.91, is], [0.98, 0.18], [0.95, fold], [0.45, fold + 0.055], [is, fold]], edge, 0.02, caps[variant]);
-    if (cell >= 18) {
-      pencil(ctx, [[0.12, 0.17], [0.58, 0.12], [0.83, 0.13]], '#fff7df99', 0.023);
-      pencil(ctx, [[0.35 + variant * 0.10, 0.14], [0.39 + variant * 0.10, fold]], '#626b574e', 0.019);
-      pencil(ctx, [[0.15, 0.81], [0.38, 0.79], [0.56, 0.81]], '#5f674946', 0.023);
+    const edge = visible ? '#78745e' : '#a9a48d';
+    const top = ['#c4c5a7','#d4cbb0','#c1c3a6','#cfc9ac'][variant % 4];
+    const chip = .07 + .018 * (variant % 4);
+    pencil(ctx, [[.04,.18],[.95,.18],[.98,.82],[.91,.95],[.18,.97],[.03,.88]],
+      edge,.022,visible ? '#a39f83' : '#c2bfaa');
+    pencil(ctx, [[.025,.13],[chip,.04],[.83,.025],[.96,.11],[.98,.58],[1-chip,.72],
+      [.12,.74],[.02,.65]], edge,.021,visible ? top : '#d8d4c0');
+    if (cell >= 22) {
+      pencil(ctx, [[.075,.39],[.08,.15],[chip+.045,.085],[.62,.07]],'#fff9dbb3',.03);
+      pencil(ctx, [[.15,.78],[.77,.765],[.91,.71]],'#68634f66',.024);
+      for(let n=0;n<3;n++){
+        const u = .58 + n*.082;
+        pencil(ctx,[[u,.895],[u+.057,.804]],'#655b464d',.019);
+      }
+      if (variant % 3 === 0) {
+        pencil(ctx, [[.56,.03],[.48,.22],[.53,.29],[.39,.38]],'#776c547e',.02);
+      } else {
+        ellipse(ctx,.23,.55,.056,.021,'#7e724938');
+        ellipse(ctx,.33,.49,.025,.018,'#7e724942');
+      }
+      if (variant === 5 || variant === 8) {
+        pencil(ctx, [[.13,.20],[.21,.4],[.36,.58],[.36,.83]],'#596543',.026);
+        for (const [a,b,angle] of [[.18,.32,-1],[.28,.48,1],[.36,.68,-1]]) {
+          ctx.save();
+          ctx.translate(a,b);
+          ctx.scale(angle,1);
+          pencil(ctx,[[0,0],[.08,-.065],[.22,-.03],[.15,.075],[.05,.084],[0,0]],'#65704e',.018,visible?'#8c9e68':'#b1b597');
+          ctx.restore();
+        }
+      }
     }
     ctx.restore();
   }
@@ -138,25 +190,27 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(cell, cell);
-    const lit = ['#fff6dd', '#faf0d8', '#fff7e3', '#f9f0da'];
-    const ambient = ['#f7efd8', '#f0e8d2', '#f8f1de', '#f3ead5'];
-    const remembered = ['#e3ddc9', '#e8e0ce', '#e6dfcf', '#e9e3d3'];
-    const colors = !visible ? remembered : distance <= 2 ? lit : ambient;
-    const nudge = variant * 0.014;
-    pencil(ctx, [[0.03, 0.04 + nudge], [0.66, 0.03], [0.97, 0.06], [0.96, 0.97], [0.32, 0.94], [0.035, 0.98 - nudge]], '#b4a18a78', 0.016, colors[variant]);
-    if (cell >= 22 && variant === 2) {
-      pencil(ctx, [[0.08, 0.77], [0.20, 0.78], [0.25, 0.71], [0.39, 0.70]], '#9f8a694d', 0.015);
+    const paper = visible ? (distance <= 1 ? '#fff1c9' : distance <= 3 ? '#fff9e7' : '#f9efd9') : '#e5dfce';
+    ctx.fillStyle = '#c8b998';
+    ctx.fillRect(0,0,1,1);
+    const shift = .005 * variant;
+    pencil(ctx, [[.016,.06],[.07,.017],[.95,.01],[.987,.05+shift],[.98,.92],[.93,.973],
+      [.32,.975-shift/3],[.012,.98]],'#bba78099',.014,paper);
+    if (cell >= 25 && variant % 4 === 1) {
+      pencil(ctx, [[.1, .85], [.21, .73]], '#b0966266', .017);
+      pencil(ctx, [[.19, .85], [.27, .77]], '#b0966266', .017);
+    } else if (cell >= 25 && variant === 2) {
+      pencil(ctx, [[.74,.04],[.73,.16],[.64,.18],[.56,.28]], '#9f8a6966', .017);
     }
     ctx.restore();
   }
 
   function makeView(width, height, player, overview) {
-    const fit = (length, min, max) => {
-      const nearestOdd = 2 * Math.floor(length / 88) + 1;
-      return Math.min(max, Math.max(min, nearestOdd));
-    };
-    const cols = overview ? W : fit(width, 7, W);
-    const rows = overview ? H : fit(height, 5, H);
+    // Follow at room scale. A portrait view should not shrink the player's tile to fit the whole floor.
+    const target = Math.max(36, Math.min(78, height / 9, width / 9));
+    const fit = (length, min, max) => Math.min(max, Math.max(min, 2 * Math.floor(length / (target * 2)) + 1));
+    const cols = overview ? W : fit(width, 7, 17);
+    const rows = overview ? H : fit(height, 5, 13);
     const cell = Math.min(width / cols, height / rows);
     return {
       x0: overview ? 0 : player.x - Math.floor(cols / 2),
@@ -181,8 +235,7 @@
         canvas.height = pixelHeight;
       }
       ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
-      ctx.fillStyle = '#f1e9d7';
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
       const { player, map } = state;
       const view = makeView(width, height, player, overview);
@@ -201,9 +254,9 @@
       for (let y = Math.max(0, y0); y < Math.min(H, y0 + rows); y++) {
         for (let x = Math.max(0, x0); x < Math.min(W, x0 + cols); x++) {
           const i = index(x, y);
-          const px = left(x), py = top(y), variation = (x * 11 + y * 7 + x * y) % 4;
+          const px = left(x), py = top(y), variation = (x * 17 + y * 29 + x * y * 3) % 11;
           if (!map.seen[i]) {
-            ellipse(ctx, px + cell / 2, py + cell / 2, 0.7, 0.7, '#a9957166');
+            if (overview) ellipse(ctx, px + cell / 2, py + cell / 2, 0.85, 0.85, '#93764a77');
           } else if (map.tiles[i] === 1) {
             drawFloor(ctx, px, py, cell, visible[i], Math.hypot(x - player.x, y - player.y), variation);
           } else {
@@ -211,6 +264,17 @@
           }
         }
       }
+      // The lamp and ochre line locate the player even in a cleared room.
+      const playerX = left(player.x), playerY = top(player.y);
+      const glow = ctx.createRadialGradient(playerX+cell*.75, playerY+cell*.36,0,
+        playerX+cell*.75, playerY+cell*.36,cell*1.7);
+      glow.addColorStop(0,'#ffcb5480');
+      glow.addColorStop(1,'#ffce5800');
+      ctx.fillStyle = glow;
+      ctx.fillRect(playerX-cell,playerY-1.4*cell,3.5*cell,3.5*cell);
+      ctx.strokeStyle = '#ba8434';
+      ctx.lineWidth = Math.max(1,cell*.04);
+      ctx.strokeRect(playerX+.04*cell,playerY+.04*cell,.92*cell,.92*cell);
       ctx.fillStyle = grain;
       ctx.fillRect(0, 0, width, height);
 
@@ -230,7 +294,7 @@
         const i = index(item.x, item.y);
         if (!map.seen[i] || !inView(item.x, item.y)) continue;
         ctx.globalAlpha = visible[i] ? 1 : 0.55;
-        markOnTile(item.type, item.x, item.y, 0.72);
+        markOnTile(item.type, item.x, item.y, 0.8);
       }
       ctx.globalAlpha = 1;
       for (const enemy of enemies) {
@@ -251,7 +315,6 @@
           ctx.setLineDash([]);
         }
       }
-      const playerX = left(player.x), playerY = top(player.y);
       ellipse(ctx, playerX + cell * 0.5, playerY + cell * 0.79, cell * 0.34, cell * 0.12, '#ead096', '#937542');
       markOnTile('player', player.x, player.y, 1);
       return view;

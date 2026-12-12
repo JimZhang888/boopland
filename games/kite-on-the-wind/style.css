@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{--ink:#374742;--muted:#5d6c62;--line:#b8bdad;--cream:#fbf8ef;--pine:#3e6053;--rust:#9d5b49;--pencil:"KaiTi","STKaiti","Kaiti SC","Yu Mincho","Malgun Gothic","Georgia",serif}
 body{margin:0;color:var(--ink);font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f3f0e5 url("grain.svg")}
@@ -73,3 +74,18 @@ footer{padding:clamp(10px,2vh,20px) clamp(12px,3vw,44px);gap:clamp(14px,4vw,64px
 .shell{grid-template-columns:minmax(0,1fr)}
 .identity>div{min-width:0}.identity h1{overflow-wrap:anywhere}header{gap:8px}header nav,.logo{flex:none}
 @media(max-width:370px){h1{font-size:20px}.hold{gap:4px}.hold kbd{display:none}.route li{min-width:0;overflow-wrap:anywhere}}
+
+/* Pencil illustration */
+.instruments { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+@media (min-width: 740px) and (min-height: 560px) {
+  #sheetTitle::before { content: ""; display: inline-block; flex: none; width: 32px; height: 32px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+.route .token svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.hold:active { box-shadow: inset 0 3px #6545293d; }
+@media (min-width: 740px) and (min-height: 560px) {
+  .launch h2::before { content: ""; display: inline-block; flex: none; width: 30px; height: 30px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+
+/* Play surface */
+#field { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+#instruments { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

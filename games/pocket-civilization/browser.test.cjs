@@ -52,13 +52,13 @@ let succeeded=false;
   await call('Page.setInterceptFileChooserDialog',{enabled:true});
   await call('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:out},null);
   await resize(1280,720);await navigate('zh-CN');
-  await waitFor(()=>window.PocketCivArt.ready&&document.querySelector('.intro-art')?.complete&&document.querySelector('.intro-art')?.naturalWidth===1536,'local illustrated assets decoded');
+  await waitFor(()=>window.PocketCivArt.ready&&document.querySelector('.intro-art')?.complete&&document.querySelector('.intro-art')?.naturalWidth===1440,'local illustrated assets decoded');
   await screen('intro-1280x720.png');report.screenshots.push('intro-1280x720.png');
   for(const [w,h] of [[320,568],[390,844],[568,320]]){
     await resize(w,h);assert(await evaluate(()=>{const r=document.querySelector('#start-game').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;}),'intro submit stays visible '+w+'x'+h);
     if(w===390){await screen('intro-390x844.png');report.screenshots.push('intro-390x844.png');}
   }
-  report.checks.push('Local terrain, character and survey-table illustrations decode; illustrated setup keeps submit visible on desktop, portrait and short landscape');
+  report.checks.push('Local terrain, character and archipelago illustrations decode; illustrated setup keeps submit visible on desktop, portrait and short landscape');
   // Reproduce the player's grey options using real clicks from a new game.
   await resize(1280,720);await start(20261201);await tile(E.idx(2,3));await click('#improve-land');
   assert(await evaluate(()=>['farm','mine','academy','market'].every(id=>document.querySelector('#improve-'+id).disabled)),'new worker has no unlocked improvement');
@@ -109,7 +109,30 @@ let succeeded=false;
   await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));await resize(1280,720);
   report.checks.push('Policy tradeoffs, once-per-turn lock, exact undo, actionable agenda and 32 small-screen policy/agenda dialogs across all 8 languages');
   await click('#research');await click('#tech-agriculture');assert.equal((await snapshot()).players[0].research,'agriculture');
-  await click('#city-production');await click('#project-scout');assert.equal((await snapshot()).cities[0].project,'scout');
+  await click('#city-production');
+  await evaluate(async()=>{await Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{})));});
+  for(const lang of Object.keys(L)){
+    await evaluate(lang=>window.BooplandI18n.setLanguage(lang,false),lang);
+    for(const [w,h] of [[320,568],[390,844],[568,320],[768,1024],[1280,720]]){
+      await resize(w,h);
+      assert(await evaluate(()=>{
+        const body=document.querySelector('#dialog-body'),cards=[...body.querySelectorAll('.project-card')];
+        return cards.length===14&&body.scrollWidth<=body.clientWidth+1&&cards.every(card=>{
+          const art=card.querySelector('canvas'),text=card.querySelector('.project-copy');
+          return art.clientWidth>=68&&art.clientHeight>=68&&art.getBoundingClientRect().right<=text.getBoundingClientRect().left&&card.scrollWidth<=card.clientWidth+1&&card.scrollHeight<=card.clientHeight+1;
+        });
+      }),lang+' production illustrations and text fit '+w+'x'+h);
+      if(lang==='zh-CN'&&(w===390||w===1280)){
+        const file='production-'+w+'x'+h+'.png';await screen(file);report.screenshots.push(file);
+      }
+    }
+  }
+  await evaluate(()=>window.BooplandI18n.setLanguage('zh-CN',false));
+  assert(await evaluate(()=>['settler','archer','guard','study'].every(id=>document.querySelector('#project-'+id+':disabled .project-requirement'))));
+  await resize(390,844);await click('#project-scout',true);assert.equal((await snapshot()).cities[0].project,'scout');
+  await click('#city-production',true);assert(await evaluate(()=>document.querySelector('#project-scout').getAttribute('aria-pressed')==='true'));
+  await click('#dialog-close',true);await resize(1280,720);
+  report.checks.push('Production cards: 8 languages and 5 sizes, disabled requirements, touch selection and queue highlight');
   const before=await snapshot();await tile(E.idx(3,4));await tile(E.idx(4,4));assert.equal((await snapshot()).units[0].tile,E.idx(4,4));await click('#undo');assert.deepEqual(await snapshot(),before);
   await tile(E.idx(3,4));await call('Runtime.evaluate',{expression:'document.querySelector("#map").focus()'});await call('Input.dispatchKeyEvent',{type:'keyDown',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'ArrowRight',code:'ArrowRight',windowsVirtualKeyCode:39});await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});assert.equal((await snapshot()).units[0].tile,E.idx(4,4));
   await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'AI round ended');assert(await evaluate(()=>document.querySelector('#undo').disabled));const resume=await snapshot();
@@ -135,6 +158,7 @@ let succeeded=false;
   await screen('portrait-390x844.png');report.screenshots.push('portrait-390x844.png');
   await click('#zoom',true);const overview=await mapView();
   assert(!overview.detail&&overview.cell<beforePan.cell&&overview.first.x>=overview.left&&overview.first.y>=overview.top&&overview.last.x<=overview.right&&overview.last.y<=overview.bottom,'overview fits the full island');
+  await screen('overview-390x844.png');report.screenshots.push('overview-390x844.png');
   await click('#zoom',true);assert.equal((await mapView()).cell,beforePan.cell);
   await resize(568,320);await screen('landscape-568x320.png');report.screenshots.push('landscape-568x320.png');
   await click('#help');assert.equal(await evaluate(()=>document.querySelector('#dialog-title').textContent),L['zh-CN'].help);await evaluate(()=>document.querySelector('#dialog-body').scrollTop=99999);assert(await evaluate(()=>{const r=document.querySelector('#dialog-close').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));await click('#dialog-close');report.checks.push('Default 48px or larger tiles on phones, real touch pans and taps, full island overview, landscape resize and scrollable handbook');
@@ -167,7 +191,7 @@ let succeeded=false;
     await waitFor(()=>document.querySelector('#search')&&!document.querySelector('#search').disabled,'lobby search');
     await evaluate(()=>{const search=document.querySelector('#search');search.value='袖珍文明';search.dispatchEvent(new Event('input'));});
     await waitFor(()=>!!document.querySelector('a[href*="pocket-civilization/index.html"]'),'lobby game card');
-    await waitFor(()=>{const cover=document.querySelector('a[href*="pocket-civilization/index.html"] .cover img');return cover?.currentSrc.endsWith('/survey-table.webp')&&cover.naturalWidth>0;},'illustrated lobby cover');
+    await waitFor(()=>{const cover=document.querySelector('a[href*="pocket-civilization/index.html"] .cover img');return cover?.currentSrc.endsWith('/cover-play.webp')&&cover.naturalWidth>0;},'illustrated lobby cover');
     await click('a[href*="pocket-civilization/index.html"]');await waitFor(()=>!!window.PocketCivGame&&document.querySelector('#dialog')?.open,'HTTP game entry');await waitFor(()=>window.PocketCivArt.ready,'HTTP atlas');await start();
     assert(await evaluate(()=>{
       const original=window.PocketCivGame.snapshot(),changed=structuredClone(original),E=window.PocketCiv;
@@ -176,7 +200,22 @@ let succeeded=false;
       return render(original)===render(changed);
     }),'hidden terrain cannot change rendered atlas pixels');
     report.checks.push('Pixel comparison: changing unexplored terrain, ruins and improvements leaves the atlas identical');
-    for(const [file,cols,rows] of [['island-tiles.webp',4,3],['islanders.webp',3,2]]){
+    assert(await evaluate(()=>{
+      const icons=['plain','forest','hill','ruin','farm','mine','academy','market','hamlet','town','capital','beacon'];
+      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+      return [15,27,48].every(size=>{
+        canvas.width=canvas.height=size;
+        const empty=canvas.toDataURL();
+        const samples=icons.map(kind=>{
+          ctx.clearRect(0,0,size,size);
+          window.PocketCivArt.symbol(ctx,kind,size/2,size/2,size*.92);
+          return canvas.toDataURL();
+        });
+        return !samples.includes(empty)&&new Set(samples).size===icons.length;
+      });
+    }),'distinct non-empty terrain and building icons at phone overview and detail scales');
+    report.checks.push('12 distinct terrain and building icons at 15, 27 and 48 pixels');
+    for(const [file,cols,rows] of [['island-tiles.webp',4,3],['islanders.webp',3,2],['islander-faces.webp',3,2]]){
       const frames=await evaluate(async(file,cols,rows)=>{
         const image=new Image();image.src='assets/'+file;await image.decode();
         const c=document.createElement('canvas');c.width=image.width;c.height=image.height;
@@ -191,10 +230,10 @@ let succeeded=false;
       },file,cols,rows);
       assert(frames.every(Boolean),file+' has visible artwork and transparent gutters in every frame');
     }
-    report.checks.push('All 12 island and 6 character frames contain visible artwork with transparent corners');
+    report.checks.push('All 12 island frames, 6 portraits and 6 compact faces contain visible artwork with transparent corners');
     await click('#policy');await click('#policy-growth');await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===2,'HTTP turn');const httpSave=await snapshot();
     await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'HTTP persisted save');await click('#continue-game');assert.deepEqual(await snapshot(),httpSave);
-    const unavailable=await call('Page.addScriptToEvaluateOnNewDocument',{source:'window.Image=class extends Image{set src(value){if(value.endsWith("island-tiles.webp")||value.endsWith("islanders.webp"))return;super.src=value;}get src(){return super.src;}};'});
+    const unavailable=await call('Page.addScriptToEvaluateOnNewDocument',{source:'window.Image=class extends Image{set src(value){if(value.endsWith("island-tiles.webp")||value.endsWith("islanders.webp")||value.endsWith("islander-faces.webp"))return;super.src=value;}get src(){return super.src;}};'});
     await call('Page.reload');await waitFor(()=>!!document.querySelector('#continue-game'),'fallback continuation');await click('#continue-game');assert.equal(await evaluate(()=>window.PocketCivArt.ready),false);assert.deepEqual(await snapshot(),httpSave);
     await click('#end-turn');await waitFor(()=>window.PocketCivGame.snapshot().turn===3,'fallback turn');await screen('fallback-1280x720.png');report.screenshots.push('fallback-1280x720.png');
     await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:unavailable.identifier});report.checks.push('Unavailable atlas: pencil fallback renders, exact saved state resumes and turns remain playable');

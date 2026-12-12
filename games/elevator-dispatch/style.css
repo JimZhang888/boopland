@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 * { box-sizing:border-box }
 :root { color-scheme:light; --ink:#374c43; --soft:#616c60; --rule:#b9bca8; --paper:#f5f1e3; --green:#426558; --red:#985e48; --serif:Georgia,"Songti SC",SimSun,"Yu Mincho",serif; font-family:"Segoe UI","Microsoft YaHei",Arial,sans-serif; color:var(--ink); font-variant-numeric:tabular-nums; }
 body { margin:0; background-color:#ece9dc; background-image:repeating-linear-gradient(0deg,#7d765309 0px,#7d765309 1px,transparent 1px,transparent 4px),radial-gradient(ellipse at 35% 15%,#fcf9ef,transparent 70%); }
@@ -126,3 +127,18 @@ h2 { font:600 17px/1.18 var(--serif); }
 .shell{grid-template-columns:minmax(0,1fr)}
 .brand h1{overflow-wrap:anywhere}
 @media(max-width:440px){.back{min-width:44px}.back span:last-child{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}.brand-mark{display:none}}
+
+/* Pencil illustration */
+.shift-slip { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.cabin-box { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+@media (min-width: 740px) and (min-height: 560px) {
+  #shift-name::before { content: ""; display: inline-block; flex: none; width: 35px; height: 35px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+.floor-key { box-shadow: 1px 2px #78583636, inset 0 0 0 3px #fff8e878; border-radius: 49% 52% 47% 54%; }
+#people > g { filter: drop-shadow(0 1.5px 0 #76593629); }
+.seats > * { border-radius: 6px 4px 5px 3px; }
+
+/* Play surface */
+.blueprint { background-image: linear-gradient(#fff6d852, #fff6d852), url("../../assets/paper-play/vale.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.keys-box { background-image: linear-gradient(#fff5e3a3, #fff5e3a3), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.floor-key { border-radius:45% 52% 43% 55%; box-shadow:inset 0 0 0 2px #fff0bc; }

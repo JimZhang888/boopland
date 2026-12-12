@@ -5,7 +5,7 @@
   const rows = {
     planRoute: ['装好货，去下一城 →','Plan the next stop →','荷を積んで、次の街へ →','다음 도시로 떠나기 →','Préparer la prochaine étape →','Nächste Etappe planen →','Planear la próxima parada →','Planejar a próxima parada →'],
     specialty: ['当地特产','Local specialty','この街の特産','지역 특산품','Spécialité locale','Lokale Spezialität','Especialidad local','Especialidade local'],
-    specialties: ['此地盛产 · {goods}','Local goods · {goods}','特産品 · {goods}','지역 특산품 · {goods}','Spécialités · {goods}','Spezialitäten · {goods}','Especialidades · {goods}','Especialidades · {goods}'],
+    specialties: ['此地盛产','Local goods','特産品','지역 특산품','Spécialités','Spezialitäten','Especialidades','Especialidades'],
     story_willow: ['风过柳梢，船载盐来。','Willows sway. Salt boats return.','柳が揺れ、塩を積んだ舟が帰る。','버들잎 사이로 소금배가 돌아옵니다.','Les saules dansent, les barques de sel arrivent.','Weiden rauschen. Salzboote kehren heim.','El viento mece sauces; llegan barcos de sal.','O vento move os salgueiros; chegam barcos de sal.'],
     story_harvest: ['麦浪起伏，风车慢转。','Golden fields. A slowly turning mill.','麦の波と、ゆっくり回る風車。','밀밭이 일렁이고 풍차가 천천히 돕니다.','Les blés ondulent sous le vieux moulin.','Wogendes Korn und eine alte Windmühle.','Trigo al viento, un molino sin prisa.','Trigo ao vento, um moinho sem pressa.'],
     story_pine: ['山路入云，松香满车。','Mountain trails and the scent of pine.','雲へ続く山道、荷車に松の香り。','구름 속 산길, 수레 가득 솔향기.','Sentiers de montagne et parfum de pin.','Bergpfade und der Duft von Kiefern.','Senderos de montaña y aroma de pino.','Trilhas de montanha e perfume de pinho.'],

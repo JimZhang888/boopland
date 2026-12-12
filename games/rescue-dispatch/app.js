@@ -17,9 +17,9 @@
   const portrait = id => {
     const i = E.HEROES.findIndex(h => h.id === id), def = E.HEROES[i];
     const skin = ['#dfc5a6', '#c6a27f', '#e2c5a7', '#b18c6e', '#d5b798', '#d9b697'][i];
-    const hair = ['#78705d', '#746e5a', '#716957', '#5e6155', '#857460', '#857769'][i];
-    const hat = i === 1 ? '<path d="m10 21 6-12 19-1 8 14z" fill="#b7c2a0"/><path d="M8 23h37"/>' : i === 4 ? '<path d="m10 20 7-12 20 1 5 12z" fill="#b7b1c5"/><path d="M7 22h38"/>' : `<path d="M11 23q-3-17 14-18 19-1 18 18l-9-12-10 7-12-2z" fill="${hair}"/>`;
-    return `<svg class="portrait" viewBox="0 0 54 64" aria-hidden="true"><path d="M3 3h48v58H3z" fill="#e6ead8" stroke="#bbc5ad" stroke-width="1"/><g stroke="#65715f" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 60q1-23 19-23t20 23" fill="${def.color}"/><path d="M22 35v7l5 5 6-5v-8" fill="${skin}"/><ellipse cx="27" cy="24" rx="15" ry="17" fill="${skin}"/>${hat}<path d="M20 25h1m12 0h1m-9 9 7-1" fill="none"/><path d="m17 43 10 6 10-6" fill="none"/>${i === 0 ? '<path d="M24 54h7m-4-4v8" stroke="#f8f0d6" stroke-width="2.4"/>' : '<path d="m35 52 4-3 1 6-5 1z" fill="#e9dec1"/>'}</g></svg>`;
+    const hair = ['#684135', '#855538', '#553629', '#494039', '#9b643e', '#745943'][i];
+    const hat = i === 1 ? '<path d="m10 21 6-12 19-1 8 14z" fill="#a2bc6f"/><path d="M8 23h37"/>' : i === 4 ? '<path d="m10 20 7-12 20 1 5 12z" fill="#9890bc"/><path d="M7 22h38"/>' : `<path d="M11 23q-3-17 14-18 19-1 18 18l-9-12-10 7-12-2z" fill="${hair}"/>`;
+    return `<svg class="portrait" viewBox="0 0 54 64" aria-hidden="true"><path d="M3 3h48v58H3z" fill="#f8dfac" stroke="#b58a5c" stroke-width="1"/><g stroke="#664a37" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"><path d="M8 60q1-23 19-23t20 23" fill="${def.color}"/><path d="M22 35v7l5 5 6-5v-8" fill="${skin}"/><ellipse cx="27" cy="24" rx="15" ry="17" fill="${skin}"/>${hat}<path d="M20 25v1m13-1v1m-10 6q4 4 8 0" fill="none"/><path d="m17 43 10 6 10-6" fill="none"/>${i === 0 ? '<path d="M24 54h7m-4-4v8" stroke="#f8f0d6" stroke-width="2.4"/>' : '<path d="m35 52 4-3 1 6-5 1z" fill="#e9dec1"/>'}</g></svg>`;
   };
   function persist() {
     try { localStorage.setItem(STORE, E.serialize(state)); saveAvailable = true; }
@@ -113,7 +113,7 @@
     const button = (key, fn, primary = true) => ({ key, fn, primary });
     if (kind === 'help' || kind === 'welcome') {
       title = t('help');
-      html = `<img src="cover-boop.webp" alt=""><p>${esc(t('tutorialIntro'))}</p><ol>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('rule' + i))}</li>`).join('')}</ol><p class="rule-note">${esc(t('effect' + state.day))}</p>`;
+      html = `<img src="cover-play.webp" alt=""><p>${esc(t('tutorialIntro'))}</p><ol>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('rule' + i))}</li>`).join('')}</ol><p class="rule-note">${esc(t('effect' + state.day))}</p>`;
       actions = [button(state.phase === 'ready' ? 'start' : 'resume', () => { closeModal(); if (state.phase === 'ready') act({ type: 'start' }); })];
     } else if (kind === 'restart') {
       title = t('newGame'); html = `<p>${esc(t('restartConfirm'))}</p>`;

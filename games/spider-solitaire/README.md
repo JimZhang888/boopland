@@ -26,7 +26,7 @@
 - `engine.js`：无 DOM 的规则、确定性洗牌、提示与合法操作回放。
 - `game.js`：牌桌、指针与键盘输入、弹层、计时与存档。
 - `translations.js`：八国语言字典。
-- `style.css`、`paper.svg`、`cover.svg`：界面、纸纹和大厅封面。
+- `style.css`、`paper.svg`、`cover-play.webp`：界面、纸纹和大厅封面。
 - `engine.test.cjs`：规则与状态完整性测试。
 
 存储键为 `boopland-spider-solitaire-v1`。保存难度、初始牌局种子、合法操作序列和用时；恢复时重新执行并验证每一步，非法存档不会生成异常牌面。撤回历史随存档恢复。

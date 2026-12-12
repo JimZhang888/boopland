@@ -121,9 +121,8 @@
     canvas.width = canvas.height = Math.round(size * ratio);
     makeBackground(); draw();
   }
-  function apple(position, cell) {
+  function apple(position, cell, c = context) {
     if (!position) return;
-    const c = context;
     c.save(); c.translate((position.x + .5) * cell, (position.y + .5) * cell); c.scale(cell / 30, cell / 30);
     const shape = () => {
       c.beginPath(); c.moveTo(0,-7); c.bezierCurveTo(-13,-17,-17,-1,-9,10);
@@ -133,7 +132,7 @@
     c.fillStyle = '#806a4935'; c.fill();
     const pigment = c.createRadialGradient(-6,-6,1,0,1,17);
     pigment.addColorStop(0,'#edb69b');
-    pigment.addColorStop(.55,'#c97c65');
+    pigment.addColorStop(.55,'#d46c4f');
     pigment.addColorStop(1,'#a65f4d');
     shape(); c.fillStyle=pigment; c.fill(); c.strokeStyle='#8f6250'; c.lineWidth=1.35; c.stroke();
     c.save(); shape(); c.clip(); c.lineWidth=.6; c.strokeStyle='#9b5e4b85';
@@ -142,8 +141,8 @@
     c.beginPath(); c.moveTo(2,-12); c.quadraticCurveTo(11,-11,12,-18); c.quadraticCurveTo(5,-19,2,-12); c.fillStyle='#9aa276'; c.fill(); c.lineWidth=.75; c.stroke();
     c.beginPath(); c.moveTo(-8,-4); c.lineTo(-10,2); c.strokeStyle='#fcf4dfb0'; c.lineWidth=2; c.stroke(); c.restore();
   }
-  function snake(points, direction, cell) {
-    const c = context, radius = cell * .37;
+  function snake(points, direction, cell, c = context) {
+    const radius = cell * .37;
     const line = (offsetX = 0, offsetY = 0) => {
       c.beginPath(); points.forEach((p, i) => {
         const x = (p.x + .5) * cell + offsetX, y = (p.y + .5) * cell + offsetY;
@@ -153,8 +152,8 @@
     c.lineCap='round'; c.lineJoin='round';
     line(cell * .059,cell * .085); c.strokeStyle='#76654c46'; c.lineWidth=radius*2+1.9; c.stroke();
     line(); c.strokeStyle='#59604ee0'; c.lineWidth=radius*2+1.7; c.stroke();
-    line(); c.strokeStyle='#b6bf9e'; c.lineWidth=radius*2-.7; c.stroke();
-    line(cell * .045, -cell * .045); c.strokeStyle='#e8e5be95'; c.lineWidth=radius*1.5; c.stroke();
+    line(); c.strokeStyle='#a8bc81'; c.lineWidth=radius*2-.7; c.stroke();
+    line(cell * .045, -cell * .045); c.strokeStyle='#e5ebb486'; c.lineWidth=radius*1.5; c.stroke();
     for (let index = 0; index < points.length; index++) {
       const p = points[index], x=(p.x+.5)*cell, y=(p.y+.5)*cell;
       c.save(); c.beginPath(); c.arc(x,y,radius-.8,0,Math.PI*2); c.clip();
@@ -197,6 +196,11 @@
     }
     c.strokeStyle='#b46f61';c.lineWidth=1;c.beginPath();c.moveTo(cell*.43,0);c.lineTo(cell*.64,0);c.lineTo(cell*.72,-cell*.08);c.moveTo(cell*.64,0);c.lineTo(cell*.72,cell*.07);c.stroke();c.restore();
   }
+  // The intro and pause sheet use the same pencil marks as the moving pieces.
+  const sketch = document.querySelector('.snake-doodle').getContext('2d');
+  sketch.translate(14, 20);
+  snake([{x:4,y:1},{x:3,y:1},{x:3,y:0},{x:2,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}], 'right', 50, sketch);
+  apple({x:6,y:1}, 50, sketch);
   const demoSnake = [{x:16,y:15},{x:15,y:15},{x:14,y:15},{x:13,y:15},{x:12,y:15},{x:12,y:16},{x:12,y:17},{x:11,y:17},{x:10,y:17},{x:9,y:17},{x:8,y:17},{x:7,y:17},{x:6,y:17},{x:5,y:17},{x:4,y:17},{x:3,y:17},{x:3,y:16},{x:3,y:15},{x:3,y:14},{x:3,y:13}];
   function draw(now = performance.now()) {
     if (!size || !background) return;

@@ -141,6 +141,7 @@
   function renderDialog() {
     $('dialog-title').textContent = t(dialogKind === 'rules' ? 'rules' : 'restartTitle');
     $('confirm-actions').hidden = dialogKind !== 'restart';
+    dialog.querySelector('.five-example').hidden = dialogKind !== 'rules';
     const keys = dialogKind === 'rules' ? ['rule1', 'rule2', 'rule3', 'rule4'] : ['restartNote'];
     $('dialog-content').replaceChildren(...keys.map(key => {
       const p = document.createElement('p'); p.textContent = t(key); return p;

@@ -11,14 +11,8 @@ const ShoreArt = (() => {
   icons.razor = '<g transform="rotate(29 50 50)">'+path('M37 12 Q47 8 59 13 L62 78 Q60 90 49 91 Q38 91 36 79 Z',tan)+path('M45 14 Q51 10 57 14 L59 78 Q55 88 48 86 Z','#e9d6ae')+
     lines('M41 18 L40 77 Q41 84 46 86 M50 16 l2 66 M54 18 l2 54 M38 28 l8 -3 M38 38 l8 -3 M38 48 l8 -4 M38 60 l8 -3 M38 71 l8 -3 M43 79 l11 -3')+'</g>';
   icons.cockle = icons.shell;
-  icons.crab = path('M28 55 Q17 52 12 40 Q5 38 6 27 Q10 19 11 22 L13 30 L19 27 L21 19 Q29 28 23 37 L19 40 L31 45 M70 53 Q80 49 84 38 Q80 32 82 25 L88 18 L87 28 L92 31 L96 23 Q100 32 95 41 L90 43 Q85 57 74 59',coral)+
-    path('M28 56 L17 58 L9 52 M30 64 L18 69 L9 66 M33 68 L23 78 L14 81 M71 55 L81 57 L94 50 M70 61 L83 67 L93 62 M67 66 L79 77 L91 77','none','stroke-width="3.5"')+
-    path('M24 54 L27 48 L30 49 L31 44 Q48 35 66 43 L68 47 L72 47 L76 54 Q71 69 60 72 Q41 78 28 62 Z',coral)+
-    path('M36 43 L35 37 M61 42 L63 36','none','stroke-width="2.5"')+oval(35,36,2.2,2.2,ink)+oval(64,35,2.2,2.2,ink)+
-    lines('M33 50 q8 -7 15 -5 m6 0 q6 -2 11 4 M35 58 q6 4 13 4 m7 0 q6 -1 11 -5 M38 66 q12 5 23 0 M18 45 l-4 -3 M83 49 l3 -4 M31 54l3-1m3 1 3-1m20 5 3-1m2-2 4-2 M44 68l5 1m4 0 3-1');
-  icons.shrimp = path('M23 33 Q48 16 70 32 Q86 45 80 62 Q74 81 50 79 L40 86 L37 76 L28 73 L44 69 Q61 70 65 57 Q67 48 51 47 L36 52 L29 45 L15 45 L29 40 Z','#d3a389')+
-    lines('M29 34 Q11 10 3 20 M33 32 Q23 5 12 10 M24 37 L9 33 M47 28 q2 11 -4 19 M55 27 q6 12 -1 20 M66 30 q4 13 -3 19 M74 36 q3 11 -7 18 M80 47 q-3 9 -12 11 M78 63 q-4 4 -12 0 M70 73 l-9 -6 M40 50 l-13 9 M44 50 L33 65 M48 50 L41 64 M51 51 l-4 12')+
-    oval(33,37,2,2,ink)+lines('M40 30l2 3m3-4 2 2m7 6 2 3m6-2 2 3m-8 32 3 2m3-3 3 1');
+  icons.crab = '<image x="5" y="5" width="90" height="90" preserveAspectRatio="xMidYMid meet" href="./crab.webp" pointer-events="none"/>';
+  icons.shrimp = '<image x="5" y="5" width="90" height="90" preserveAspectRatio="xMidYMid meet" href="./shrimp.webp" pointer-events="none"/>';
   icons.hermit= path('M23 60 Q8 43 22 25 Q36 9 57 16 Q81 24 76 48 L70 64 L43 76 Z','#c7ab88')+
     path('M58 56 Q72 46 67 34 Q60 19 43 21 Q27 23 24 38 Q23 52 37 56 Q49 58 53 48 Q57 39 46 34 Q36 32 34 40 Q33 45 39 46')+
     lines('M21 29 l5 3 M18 38 l6 2 M18 47 l7 -2 M23 56 l7 -4 M30 63 l5 -6 M39 68 l3 -7 M48 68 l0 -7 M54 66 l-1 -6')+

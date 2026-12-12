@@ -42,12 +42,66 @@ test('floors 100 and 998 keep playing; only landing on floor 999 wins',()=>{
   for(const row of [100,998]){const g=landAtFloor(row);assert.equal(g.mode,'playing');assert.equal(g.floor,row);}
   const g=landAtFloor(999);assert.equal(g.mode,'won');assert.equal(g.floor,999);const before=JSON.stringify(g);g.update(.1);assert.equal(JSON.stringify(g),before);
 });
-test('generated routes remain bounded and always provide a non-spike route',()=>{
+function seededGame(seed) {
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const g=new Descent(random);
+  g.reset();
+  return g;
+}
+test('platform rows thin out at 100, 200 and 300 without orphan spikes or lost crystals',()=>{
   for(let seed=1;seed<=30;seed++){
-    let s=seed;const random=()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296);
-    const g=new Descent(random);g.camera=START+(MAX_FLOORS+2)*GAP;g.generate();
-    for(let row=1;row<=999;row++){const route=g.platforms.filter(p=>p.row===row&&p.type!=='spike');assert.equal(route.length,1);assert.ok(route[0].x>=30);assert.ok(route[0].x+route[0].w<=450.001);}
-    assert.ok(g.platforms.every(p=>p.row<=999));
+    const g=seededGame(seed);g.camera=START+(MAX_FLOORS+2)*GAP;g.generate();
+    const route=g.platforms.filter(p=>p.type!=='spike');
+    assert.equal(route[0].row,0);
+    for(let i=1;i<route.length;i++){
+      const prev=route[i-1], board=route[i];
+      const gap=board.row<=100?1:board.row<=200?2:board.row<=300?3:4;
+      assert.equal(board.row-prev.row,gap);
+      assert.equal(board.y-prev.y,gap*GAP);
+      assert.ok(board.x>=30 && board.x+board.w<=450.001);
+    }
+    assert.equal(route.at(-1).row,999);
+    assert.equal(route.filter(p=>p.gem).length,199);
+    const rows=new Set(route.map(p=>p.row));
+    assert.ok(g.platforms.every(p=>rows.has(p.row)));
     const final=g.platforms.filter(p=>p.row===999);assert.equal(final.length,1);assert.equal(final[0].type,'normal');assert.equal(final[0].w,210);
   }
+});
+test('steering alone can land on every safe platform from the start to 999',()=>{
+  for(let seed=1;seed<=30;seed++){
+    const g=seededGame(seed), p=g.player, dt=1/60;
+    let from=g.platforms[0];
+    while(g.mode==='playing' && g.time<600){
+      const to=g.platforms.find(b=>b.row>from.row && b.type!=='spike');
+      const centre=to.x+to.w/2;
+      // Clear the edge (including on a spring rebound) before crossing any
+      // adjacent spikes, then steer toward the next platform's centre.
+      const exit=centre>from.x+from.w/2 ? from.x+from.w+20 : from.x-20;
+      const target=p.y+p.height/2<=from.y+8 ? exit : centre;
+      const visible=to.y-g.camera<=H-8;
+      g.update(dt, visible && Math.abs(target-p.x)>=2 ? Math.sign(target-p.x) : 0);
+      assert.equal(g.hp,6);
+      assert.ok(p.y+p.height/2-g.camera<H);
+      if(g.landedRow!==from.row){
+        assert.equal(g.landedRow,to.row);
+        assert.ok(to.visited);
+        from=to;
+      }
+      g.events.length=0;
+    }
+    assert.equal(g.mode,'won',`seed ${seed} stopped at ${g.floor}`);
+    assert.equal(g.crystals,199);
+  }
+});
+test('missing the sparse platforms still results in a fall',()=>{
+  const g=seededGame(1);
+  g.floor=g.landedRow=303;
+  g.player.y=START+303*GAP-g.player.height/2;
+  g.camera=g.player.y-350;
+  g.player.standing=null;
+  g.platforms=[];
+  g.generate=()=>{};
+  for(let i=0;i<30 && g.mode==='playing';i++)g.update(.1);
+  assert.equal(g.mode,'over');
+  assert.equal(g.reason,'fall');
 });

@@ -6,8 +6,8 @@
   const SAVE_KEY = 'boopland-peg-expedition-v1';
   const coverPath = './assets/marble-waystation.webp';
   const symbols = { stone: '●', needle: '✧', ward: '◇', bloom: '✿', comet: '★' };
-  const colors = { stone: '#cdd6c5', needle: '#e3cb95', ward: '#b3c39d', bloom: '#debcb5', comet: '#b8ced7' };
-  const pegColors = { normal: '#c4cfa9', crit: '#ecd298', refresh: '#bfd5d8' };
+  const colors = { stone: '#8ca387', needle: '#e3cb95', ward: '#b3c39d', bloom: '#debcb5', comet: '#b8ced7' };
+  const pegColors = { normal: '#b4c398', crit: '#efc56c', refresh: '#acd0d7' };
   const mapArt = ['moss-post-valley', 'wind-letter-slope', 'star-box-summit'].map(loadArt);
   const castArt = loadArt('expedition-cast');
   const castCells = { traveler: 0, mossling: 1, inkwing: 2, bramble: 3, sentinel: 4, stag: 5, moth: 6, golem: 7 };
@@ -45,7 +45,7 @@
   function begin() { started = true; closeDialog(); save(); render(); }
   function introduction(initial) {
     dialog(t('title'), body => {
-      const cover = node('img', null, 'cover'); cover.src = coverPath; cover.alt = ''; body.append(cover);
+      const cover = node('img', null, 'cover aim-example'); cover.src = './study.webp'; cover.alt = ''; body.append(cover);
       body.append(node('p', t(initial && loaded ? 'continueText' : 'subtitle')));
       if (initial && corrupt) body.append(node('p', t('corrupt'), 'notice'));
       const ul = node('ul'); for (let i = 1; i <= 5; i++) ul.append(node('li', t('intro' + i))); body.append(ul);
@@ -321,7 +321,7 @@
   }
 
   function drawBoard() {
-    paint(boardFrame, '#c8a477', '#786349', 1.5);
+    paint(boardFrame, '#c59c6e', '#765333', 1.5);
     pencil([[6, 10], [98, 7], [223, 8], [351, 7]], '#f3dcb2', 1.2);
     pencil([[345, 428], [266, 431], [144, 432], [12, 429]], '#8067488c', 1.4);
     pencil([[6, 19], [7, 128], [6, 277], [7, 413]], '#825f3f70');
@@ -363,7 +363,7 @@
     disc(x + .9, y + 1.9, radius, '#765b3852');
     disc(x, y, radius, pegColors[type], '#606b50', 1.25);
     pencil([[x - 3, y - 2.1], [x - 1.8, y - 3.3], [x + .4, y - 3.9]], '#fff8e4c9', .85);
-    if (special) mark(type === 'crit' ? '★' : '↻', x, y + .5, 13, '#3e4d45');
+    if (special) mark(type === 'crit' ? '★' : '↻', x, y + .5, 13, type === 'crit' ? '#73512d' : '#345968');
     else disc(x + .9, y + .8, 1.25, '#637252');
   }
 

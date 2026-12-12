@@ -80,6 +80,8 @@
       const tile = tileNodes[value - 1], canMove = !state.won && movable.includes(index);
       position(tile, index); tile.dataset.index = index;
       tile.classList.toggle('movable', canMove);
+      if (canMove) tile.style.setProperty('--slide-angle', Math.abs(state.blank-index) === 1
+        ? (index < state.blank ? '0deg' : '180deg') : (index < state.blank ? '90deg' : '-90deg'));
       tile.setAttribute('aria-disabled', String(!canMove));
       tile.tabIndex = canMove ? 0 : -1;
       tile.setAttribute('aria-label', t('tileLabel', { value, row: Math.floor(index / state.size) + 1, col: index % state.size + 1 }) + ' ' + t(canMove ? 'movable' : 'notMovable'));

@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root { color-scheme: light; --paper: #f5f3eb; --sheet: #fffef7; --ink: #424c40; --muted: #737c6d; --green: #5b7352; --line: #d8dccd; --hand: "KaiTi", "STKaiti", "Kaiti SC", Georgia, serif; font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; min-height: 100%; }
@@ -107,3 +108,16 @@ dialog::backdrop { background: #444e403b; }dialog h2 { font: 28px/1.3 var(--hand
   border-left: 1px solid #af7b6348;
   transform: rotate(-4deg);
 }
+
+/* Pencil illustration */
+.notebook { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.intro-art { background: url("./cover-play.webp") center / contain no-repeat; border-radius: 5px; }
+.intro-art > * { visibility: hidden; }
+#prompt-art svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+
+/* Play surface */
+#prompt-art { background: url("./direction-dial.webp") center / contain no-repeat; } #prompt-art svg { width:72%; height:72%; } .answer { background-image: url("../../assets/game-grain.svg"); box-shadow:1px 2px 0 #a2885c59; }
+.notebook { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.input-area { background-image: linear-gradient(#fff4dcb6, #fff4dcb6), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+#prompt-art::before, #prompt-art::after { display: none; }

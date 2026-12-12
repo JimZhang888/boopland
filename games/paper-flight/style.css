@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root { color-scheme: light; --paper: #f3f0e7; --sheet: #fbf9f1; --ink: #4c4d46; --muted: #85867a; --green: #687e61; --line: #d8d6c9; --hand: "KaiTi", "STKaiti", "Kaiti SC", "Palatino Linotype", Georgia, serif; --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
 * { box-sizing: border-box; }
 html, body { margin: 0; width: 100%; min-height: 100%; }
@@ -72,3 +73,25 @@ h2 { font: 48px/1.2 var(--hand); letter-spacing: 5px; margin: 0; overflow-wrap: 
 @media (max-height: 600px) { .game-shell { gap: 8px; padding-block: max(5px, env(safe-area-inset-top)) max(5px, env(safe-area-inset-bottom)); } .page-foot { display: none; } .game-shell { grid-template-rows: auto minmax(0, 1fr); } .intro-art { width: 75px; } h2 { font-size: 35px; } .kicker { display: none; } .overlay-description { margin: 7px 0 12px; font-size: 11px; } .instructions { margin-top: 8px; font-size: 10px; } .instructions p { margin: 2px 0; } .instructions .pickups-help { margin-top: 5px; } }
 @media (max-height: 480px) and (min-width: 480px) { .game-shell { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); gap: 5px; } .desk { grid-template-columns: minmax(0, 1000px); justify-content: center; } .margin-note { display: none; } .topbar { min-height: 44px; } .notebook { grid-template-columns: 1fr 55px; grid-template-rows: 44px minmax(0, 1fr); } .notebook::before { display: none; } .hud { grid-column: 1 / -1; display: flex; justify-content: space-between; padding: 0 10px; gap: 16px; } .stat { flex-direction: row; align-items: center; gap: 10px; } .stat strong { font-size: 20px; } .stat .lives { font-size: 19px; } .hud .icon-button { border: 0; } .stage { grid-column: 1; } .controls { grid-column: 2; grid-row: 2; flex-direction: column; justify-content: center; gap: 15px; min-height: 0; padding: 4px; border-top: 0; border-left: 1px solid var(--line); } .flight-tip, .erase-button > span { display: none; } .erase-button { padding: 4px; gap: 4px; } .erase-button b { padding-left: 4px; } .erase-button svg { width: 16px; } .overlay { padding: 10px 18px; } .overlay-card { max-width: 620px; display: grid; grid-template-columns: 1fr 1.2fr; column-gap: 24px; align-items: center; } .intro-art { display: none; } h2 { font-size: 30px; grid-column: 1; } .overlay-description { grid-column: 1; margin: 5px 0 10px; font-size: 10px; } .primary { grid-column: 1; min-width: 0; min-height: 44px; font-size: 18px; padding: 7px 12px; } .instructions { grid-column: 2; grid-row: 1 / span 4; margin: 0; padding: 10px 0 10px 15px; border-top: 0; border-left: 1px dashed var(--line); font-size: 10px; } .instructions p { margin: 8px 0; justify-content: start; text-align: left; } .results { grid-column: 2; grid-row: 1 / span 3; margin: 0; font-size: 18px; } .text-button { grid-column: 2; grid-row: 1 / span 3; } .overlay[data-mode="paused"] .overlay-card { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .primary:hover { transform: none; } }
+
+/* 纸飞机 · 噗通纸绘 */
+.notebook {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.stage { border-color: #ad9b71; background-color: #fcf2df; }
+.overlay .intro-art { background: url("airframe-player.webp") center / contain no-repeat; transform: rotate(24deg); }
+.overlay .intro-art svg { visibility: hidden; }
+.hud .lives { color: #9b4e33; }
+.margin-note { color: #756747; }
+
+/* Pencil illustration */
+.margin-note.left-note svg { background: url("./piece.webp") center / contain no-repeat; }
+.margin-note.left-note svg > * { visibility: hidden; }
+.intro-art { filter: drop-shadow(0 1.5px 0 #76593629); }
+
+/* Play surface */
+.notebook { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.hud { background-image: linear-gradient(#fff8e8e0, #fff8e8e0), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }

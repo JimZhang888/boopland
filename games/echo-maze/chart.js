@@ -1,6 +1,11 @@
 /* All chart marks are drawn in logical pixels. The cached engraving stays still. */
 class CaveChart {
   constructor(canvas) {
+    this.exitArt = new Image();
+    this.exitArt.src = './piece.webp';
+    this.rock = new Image();
+    this.rock.src = '../../assets/paper-play/stone.webp';
+
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
     this.paper = document.createElement('canvas');
@@ -113,7 +118,12 @@ class CaveChart {
       g.strokeStyle = local ? '#c3b399' : '#d1cfaa'; g.lineWidth = .017;
       g.beginPath(); g.moveTo(.035,.06+v); g.lineTo(.78,.035); g.lineTo(.96,.12);
       g.lineTo(.95,.82+v); g.lineTo(.86,.95); g.lineTo(.08,.94); g.lineTo(.03,.80); g.closePath(); g.fill(); g.stroke();
-      g.save(); g.clip(); g.strokeStyle='#535d50'; g.lineWidth=.017;
+      g.save(); g.clip(); if (this.rock?.naturalWidth) {
+      g.save(); g.globalAlpha *= 0.84;
+      g.drawImage(this.rock,-.1,-.1,1.18,1.17);
+      g.restore();
+    }
+      g.strokeStyle='#535d50'; g.lineWidth=.017;
       for (let i=-2;i<8;i++) {
         const a = i*.18+v, b=.18+((i+9+c+r)%4)*.09;
         g.beginPath(); g.moveTo(a,1); g.lineTo(a+b,.99-b*1.3); g.stroke();
@@ -138,6 +148,11 @@ class CaveChart {
   gate(x, y) {
     const g=this.ctx, k=this.cell;
     g.save(); g.translate(this.x+(x+.5)*k,this.y+(y+.5)*k); g.scale(k,k);
+    if (this.exitArt.naturalWidth) {
+      g.drawImage(this.exitArt,-.45,-.44,.9,.9);
+      g.restore();
+      return;
+    }
     g.lineCap='round'; g.lineJoin='round'; g.fillStyle='#e3c38c'; g.strokeStyle='#f0d4a4'; g.lineWidth=.03;
     g.beginPath(); g.moveTo(-.27,.31); g.lineTo(-.27,-.07); g.bezierCurveTo(-.27,-.43,.27,-.43,.27,-.07);
     g.lineTo(.27,.31);g.closePath();g.fill();g.stroke();

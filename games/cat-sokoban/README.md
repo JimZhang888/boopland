@@ -58,4 +58,4 @@ node games/cat-sokoban/browser.test.cjs
 
 证据见 `qa/browser-results.json`、`qa/font-results.json` 与同目录截图。未在实体手机、Safari 或 Firefox 实测；极端小窗口允许受控滚动以保证操作可达。
 
-棋盘角色和家具共用透明图集 `art/room-pieces.webp`，地板、墙纸与机关由 `art.js` 绘制。大厅封面和游戏内的小幅插画共用 `cover.svg`。更新插画时，在本目录运行 `node author-cover.cjs <插画.webp>` 可将图片嵌入封面。浏览器检查使用本地 Chrome / Edge 和 Node 内置 CDP 客户端。
+棋盘小猫使用 `art/kitten.webp`，家具使用透明图集 `art/room-pieces.webp`，地板、墙纸与机关由 `art.js` 绘制。大厅封面为 `cover-lobby.webp`，游戏内的小幅插画为 `cover-play.webp`。浏览器检查使用本地 Chrome / Edge 和 Node 内置 CDP 客户端。

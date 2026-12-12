@@ -6,13 +6,13 @@
   const save=SiegeStorage.create(backend);let progress=save.read(),state=progress.state||E.create(0),selected=null,inspected=null,focusCell=27,aiTimer=null,fast=false,dialogKind=null,pendingAttack=null,finishedKey=null;
   const terrainNames={'.':'grass',f:'forest',h:'hill','~':'water','=':'bridge','#':'rock'};
   const art={
-    i:'<circle cx="24" cy="13" r="5"/><path d="M17 12q7-7 14 0M19 20l-5 15h20l-5-15zM19 35l-3 7m13-7 3 7M14 25l-5 7m24-7 6 6M20 24h8"/>',
+    i:'<image width="48" height="48" href="scout.webp"/>',
     t:'<path d="M9 29l4-9h23l4 9zM18 20v-8h13v8M30 14h13M10 30h28q6 5 0 10H10q-6-5 0-10z"/><circle cx="14" cy="35" r="2"/><circle cx="24" cy="35" r="2"/><circle cx="34" cy="35" r="2"/><path d="M15 25h18"/>',
     a:'<path d="M14 30l5-7 19-14 4 5-20 15-4 4M23 30l11 10M17 32 9 40M33 11l5 6"/><circle cx="19" cy="34" r="7"/><path d="M19 28v12m-6-6h12"/>'
   };
   const terrainArt={
     '.':'<path d="m8 37 2-5 2 5m24-25 2-4 1 5"/>',
-    f:'<path d="m12 6-9 17h6l-7 10h20l-7-10h6zM12 33v9m23-32-8 17h6l-7 9h18l-7-9h6zM35 36v7M12 11l-.8 18m-4-8 3-2m3 8 3 2m15 1 3-4 3 4"/>',
+    f:'<image x="2" y="2" width="44" height="44" href="pines.webp"/>',
     h:'<path d="m2 36 14-22 16 22M21 35 32 19l15 17M11 23l5 2 4-4M10 40h26"/>',
     '~':'<path d="M2 12q6-5 12 0t12 0 12 0 12 0M2 24q6-5 12 0t12 0 12 0 12 0M2 36q6-5 12 0t12 0 12 0 12 0"/>',
     '=':'<path d="M6 8h36v32H6zM6 14h36M6 20h36M6 26h36M6 32h36M10 5v38M38 5v38m-20-33 5 2m-5 5 8 1m-12 11 7 1m7 5 5 1"/>',
@@ -29,7 +29,7 @@
   function start(levelId,difficulty){pauseAI();state=E.create(levelId,difficulty,(levelId+1)*9127);selected=null;inspected=null;finishedKey=null;fast=false;close();persist();render();}
   function campaigns(){
     const content=show('campaigns',t('selectCampaign'));
-    const sketch=make('div');sketch.innerHTML='<svg class="cover-doodle" viewBox="0 0 540 80" aria-hidden="true"><path d="M15 64q70-26 135 0t135 0 135 0 105-8" fill="none" stroke-dasharray="4 4"/><path d="M42 57V12l31 7-31 10M465 58V11l31 8-31 10M207 53l18-29 21 29M272 53l19-32 21 32"/><path d="M115 50h38v16h-38zM125 50V39h18v11M141 42h22M369 50h38v16h-38zM379 50V39h18v11M395 42h22"/></svg>';content.append(sketch);
+    const sketch=make('div');sketch.innerHTML='<div class="cover-doodle" aria-hidden="true"><img src="scout.webp" alt=""><span>➜</span><img src="flag.webp" alt=""><img src="rival.webp" alt=""></div>';content.append(sketch);
     const summary=make('div',undefined,'campaign-summary');summary.append(make('span',t('campaignProgress',{n:progress.unlocked,stars:progress.medals.reduce((a,b)=>a+b,0)})));
     const label=make('label',t('difficulty'),'difficulty'),select=make('select');select.id='difficultySelect';select.setAttribute('aria-label',t('difficulty'));E.DIFFICULTIES.forEach(d=>{const op=make('option',t(d));op.value=d;select.append(op);});select.value=state.difficulty;label.append(select);summary.append(label);content.append(summary);
     if(progress.state)actionBar(content,[btn('continue',()=>{close();render();},'primary')]);
@@ -72,8 +72,11 @@
       let labelUnit=occupant?t('unitLabel',{side:sideName(occupant.side),type:t(occupant.type),hp:occupant.hp,ammo:occupant.ammo,ready:occupant.acted?t('wait'):t('ready',{n:1})}):t('empty');
       tile.setAttribute('aria-label',t('tileLabel',{col:x+1,row:y+1,terrain:t(terrainNames[code]),site:site?sideName(site.owner)+' '+t(site.hq?'hq':'site'):'',unit:labelUnit}));
       tile.innerHTML=svg(terrainArt[code],'terrain-art');
-      if(site){const flag=make('span',site.hq?'⚑':'⚐','site-marker '+(site.owner||''));flag.setAttribute('aria-hidden','true');tile.append(flag);}
-      if(occupant){const token=make('span',undefined,'unit '+occupant.side+(occupant.acted?' spent':''));token.innerHTML=svg(art[occupant.type]);tile.append(token);const hp=make('span',undefined,'health'+(occupant.side==='a'?' enemy':''));hp.innerHTML='<i></i>';hp.style.setProperty('--hp',occupant.hp*10+'%');hp.setAttribute('aria-hidden','true');tile.append(hp);const number=make('span',occupant.hp,'hp-number');number.setAttribute('aria-hidden','true');tile.append(number);}
+      if(site){const flag=make('span',site.hq?'⚑':'⚐','site-marker '+(site.owner||''));if(!site.owner && !occupant) flag.innerHTML='<img src="flag.webp" alt="">';
+        flag.setAttribute('aria-hidden','true');tile.append(flag);}
+      if(occupant){const token=make('span',undefined,'unit '+occupant.side+(occupant.acted?' spent':''));const drawing=occupant.type==='i' && occupant.side==='a'
+          ? '<image width="48" height="48" href="rival.webp"/>' : art[occupant.type];
+        token.innerHTML=svg(drawing);tile.append(token);const hp=make('span',undefined,'health'+(occupant.side==='a'?' enemy':''));hp.innerHTML='<i></i>';hp.style.setProperty('--hp',occupant.hp*10+'%');hp.setAttribute('aria-hidden','true');tile.append(hp);const number=make('span',occupant.hp,'hp-number');number.setAttribute('aria-hidden','true');tile.append(number);}
       tile.addEventListener('focus',()=>{focusCell=index;});tile.addEventListener('click',()=>choose(x,y));$('board').append(tile);
     }
     if(focusInside)$('board').children[focusCell]?.focus({preventScroll:true});

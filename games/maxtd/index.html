@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="h5.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script src="../../i18n.js" defer></script>
   <script src="engine.js" defer></script>
   <script src="art.js" defer></script>
@@ -48,7 +49,7 @@
       <div class="game-layout">
         <section class="battle-section" aria-label="战场" data-i18n-label="maxtd.battleAria">
           <div class="section-heading"><div><span class="live-dot"></span><h2 data-i18n="maxtd.battleTitle">作战沙盘</h2><span class="english-label" data-i18n="maxtd.battleEyebrow">THE BATTLEFIELD</span></div><span class="map-size">20 × 13 <span data-i18n="maxtd.freeBuild">自由布防</span></span></div>
-          <div class="board-paper">
+          <div class="board-paper paper-panel">
             <div class="board-topline"><span><span class="orange-dot"></span> <span data-i18n="maxtd.entryNote">敌军由西侧进入</span></span><strong data-i18n="maxtd.battleTitle">作战沙盘</strong><span><span data-i18n="maxtd.homeNote">守住东侧指挥部</span> <span class="green-dot"></span></span></div>
             <div class="board-stage"><div class="map-space"><div class="canvas-wrap" id="canvas-wrap">
               <canvas id="battlefield" width="1040" height="676" tabindex="0" aria-label="20列13行塔防战场。选中单位后点击格子部署；可用方向键移动光标，回车部署或选中。" data-i18n-label="maxtd.canvasAria"></canvas>
@@ -65,7 +66,7 @@
           <div class="field-note" id="field-note" hidden></div>
         </section>
 
-        <aside class="roster" aria-label="单位部署面板" data-i18n-label="maxtd.rosterAria">
+        <aside class="roster paper-panel" aria-label="单位部署面板" data-i18n-label="maxtd.rosterAria">
           <div class="roster-header"><div><span class="tiny-label" data-i18n="maxtd.rosterEyebrow">YOUR LITTLE ARMY</span><h2><span data-i18n="maxtd.rosterTitle">部署小队</span><span>＋</span></h2></div><span class="roster-stamp" data-i18n="maxtd.ready">战备就绪</span></div>
           <button id="wall-card" class="wall-card" data-type="wall"><span class="wall-art"></span><span><strong><span data-i18n="maxtd.unit.wall.name">沙袋墙</span> <kbd>1</kbd></strong><small data-i18n="maxtd.wallHint">造个迷宫 · 全额回收</small></span><span class="unit-cost">8 <span class="coin-mini">◉</span></span></button>
           <div class="roster-category"><span data-i18n="maxtd.attackUnits">攻击单位</span><span data-i18n="maxtd.fourTypes">4 种火力</span></div>
@@ -96,7 +97,7 @@
     <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
     <button class="modal-close icon-button" data-close data-i18n-label="maxtd.close" data-icon="close"></button>
     <span class="tiny-label" data-i18n="maxtd.manualEyebrow"></span><h2 data-i18n="maxtd.manualTitle"></h2><p class="modal-intro" data-i18n="maxtd.manualIntro"></p>
-    <img class="manual-illustration" src="assets/field-manual.webp" alt="" width="1008" height="672" loading="lazy">
+    <img class="manual-illustration" src="cover-play.webp" alt="" width="1056" height="704" loading="lazy">
     <div class="manual-steps">
       <article><b>01</b><div><h3 data-i18n="maxtd.manualMazeTitle"></h3><p data-i18n="maxtd.manualMazeBody"></p></div></article>
       <article><b>02</b><div><h3 data-i18n="maxtd.manualTeamTitle"></h3><p data-i18n="maxtd.manualTeamBody"></p></div></article>

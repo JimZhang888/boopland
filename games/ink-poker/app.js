@@ -98,7 +98,7 @@
   }
   function closeDialog(){if(!started)return;modalKind='';$('overlay').hidden=true;document.querySelector('.shell').inert=false;returnFocus?.focus?.({preventScroll:true});}
   function showGuide(initial=false){
-    const art=node('img','tutorial-art');art.src='./cover.svg';art.alt='';
+    const art=node('img','tutorial-art');art.src='./cover-play.webp';art.alt='';
     const intro=node('div','guide-spread'),copy=node('div','guide-copy');
     const seal=node('span','guide-seal');seal.append(illustration('i-seal'));
     copy.append(seal,h3(t('help1Title')),textBlock(t('quickStart')));

@@ -1,5 +1,41 @@
-const fs=require('node:fs'),path=require('node:path'),A=require('../art.js');
-const inner=s=>s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
-const b=(x,y,w,h,id,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${inner(A.piece(w,h,id))}</g>`;
-const art=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480"><defs><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="17"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".05"/></feComponentTransfer></filter></defs><rect width="720" height="480" fill="#f3f0e5"/><path d="M51 72Q37 50 69 45L418 43Q444 44 445 72L441 404Q442 431 420 430L70 428Q42 429 46 405Z" fill="#dce3cc" stroke="#a9b599" stroke-width="2"/><rect x="61" y="60" width="367" height="351" rx="12" fill="#e9e6d8" stroke="#b7bda9"/>${b(69,65,1,2,2,.82)}${b(153,65,2,1,3,.82)}${b(321,65,1,1,1,.82)}${b(153,150,1,1,4,.82)}${b(321,150,1,2,5,.82)}${b(70,236,1,2,6,.82)}${b(154,236,2,2,0,.82)}<g transform="translate(420 41) scale(1.05)" stroke="#657458" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${A.leaf(69,81,-40)}${A.leaf(111,60,30)}${A.flower(153,44,'#d4b3ad',1.2)}<path d="M45 103q68-16 110-47" fill="none"/></g><g transform="translate(448 310) scale(1.08)">${inner(A.gate())}</g><g transform="translate(446 118) scale(1.13)" stroke="#626951" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${A.panda()}</g><path d="M421 264q-25 10-38 35m-8-14 5 23 23-5" fill="none" stroke="#9b9c7a" stroke-width="2" stroke-dasharray="5 6"/><g stroke="#829171" fill="none" stroke-width="1" opacity=".6"><path d="M32 443q64 17 109 4M565 421q69-2 102-21"/></g><rect width="720" height="480" filter="url(#paper)" pointer-events="none"/></svg>`;
-fs.writeFileSync(path.resolve(__dirname,'../cover.svg'),art);
+// Reuse the live pieces so the lobby illustration stays in sync with the board.
+const fs = require('node:fs');
+const path = require('node:path');
+const A = require('../art.js');
+const {launch} = require('../tests/cdp.cjs');
+const root = path.resolve(__dirname,'..');
+const place = (x,y,s,art) => `<g transform="translate(${x} ${y}) scale(${s})">${art.replace(/^<svg[^>]*>/,'').replace('</svg>','')}</g>`;
+
+const cover = `<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="720" viewBox="0 0 720 450">
+  ${A.pencil}
+  <rect width="720" height="450" fill="#fcf2df"/>
+  ${place(250,24,1.1,A.piece(2,2,0))}
+  ${place(140,134,1.1,A.piece(1,2,2))}
+  ${place(470,134,1.1,A.piece(1,1,3))}
+  <path d="M360 253q-2 18 0 46m-22-16 22 23 23-23" fill="none" stroke="#617f4c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  ${place(250,324,1.1,A.gate(false))}
+  <image href="paper.svg" opacity=".3" width="720" height="450" preserveAspectRatio="none"/>
+</svg>`;
+fs.writeFileSync(path.join(root,'cover.svg'),cover);
+
+// Inline local images for the browser's sandboxed SVG decoder during export only.
+async function exportCover(){
+  const inline=cover.replace(/href="([^"]+)"/g,(_,file)=>{
+    return `href="data:image/svg+xml;base64,${fs.readFileSync(path.join(root,file)).toString('base64')}"`;
+  });
+  const run=await launch();
+  try {
+    const data=await run.cdp.eval(async src=>{
+      const image=new Image();
+      image.src=src;
+      await image.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=image.width;
+      canvas.height=image.height;
+      canvas.getContext('2d').drawImage(image,0,0);
+      return canvas.toDataURL('image/webp',.94).split(',')[1];
+    },'data:image/svg+xml;base64,'+Buffer.from(inline).toString('base64'));
+    fs.writeFileSync(path.join(root,'cover-play.webp'),Buffer.from(data,'base64'));
+  } finally { await run.close(); }
+}
+exportCover().catch(error=>{console.error(error);process.exitCode=1;});

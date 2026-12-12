@@ -7,6 +7,7 @@
   <title data-i18n="pageTitle">割绳子 · Boopland</title>
   <link rel="icon" type="image/svg+xml" href="./cover.svg">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -27,7 +28,7 @@
         <div class="sheet-footer"><span class="hint-mark" aria-hidden="true">✂</span><p id="hint" aria-live="polite"></p><span class="page-total" id="page-total">01 / 12</span></div>
       </div>
       <aside class="desk">
-        <section class="field-note"><span class="eyebrow" data-i18n="noteTitle">今日份的小甜蜜</span><svg class="candy-sketch" viewBox="0 0 200 125" aria-hidden="true"><path d="m52 52-24-12 4 27 24-3m91-10 24-13-3 29-26-5" fill="#d9b4a1"/><path d="M55 46q40-18 86 0l7 32q-44 17-96-1Z" fill="#e5c7b7"/><path d="m52 52-24-12 4 27 24-3m91-10 24-13-3 29-26-5M55 46q40-18 86 0l7 32q-44 17-96-1ZM62 45l-4 34m75-35 8 35m-58-36-9 39m39-40-9 42M18 89q13 7 28 2m112-63 9-8m13 13 10-3M92 20l5-9 5 9 10 2-8 7 1 10-8-5-9 5 2-10-8-7Z" fill="none"/><path d="M74 104q25 8 51 0" stroke-dasharray="3 5"/></svg><h3 data-i18n="mission">小兔子在等一颗糖。</h3><p data-i18n="intro">剪一剪，晃一晃。沿途拾起星星，让糖果落进小兔子的嘴里。</p><div class="best-line"><span data-i18n="best">本关最佳</span><strong id="best-stars">—</strong></div></section>
+        <section class="field-note"><span class="eyebrow" data-i18n="noteTitle">今日份的小甜蜜</span><img class="candy-sketch" src="./assets/candy.webp" alt=""><h3 data-i18n="mission">小兔子在等一颗糖。</h3><p data-i18n="intro">剪一剪，晃一晃。沿途拾起星星，让糖果落进小兔子的嘴里。</p><div class="best-line"><span data-i18n="best">本关最佳</span><strong id="best-stars">—</strong></div></section>
         <div class="manual-area"><div class="manual-heading"><span data-i18n="cutLabel">点编号，也能剪绳</span><span aria-hidden="true">✂</span></div><div class="rope-buttons" id="rope-buttons"></div><button class="bubble-button" id="pop-bubble" type="button" data-i18n="popBubble" hidden>戳破泡泡</button></div>
         <button class="primary play-button" id="play" type="button"><span id="play-label" data-i18n="start">开始这一关</span><span id="play-icon" aria-hidden="true">▷</span></button>
         <div class="desk-actions"><button id="levels" type="button"><span aria-hidden="true">▦</span><span data-i18n="levels">关卡手记</span><small id="total-stars">0 / 36</small></button><button id="restart" class="icon-button" type="button" data-i18n-label="restart"><span aria-hidden="true">↻</span></button></div>

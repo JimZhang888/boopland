@@ -49,6 +49,13 @@
     return svg;
   }
 
+  function portrait(id) {
+    const image = element('img', 'portrait');
+    image.src = 'art/' + id + '.webp';
+    image.alt = '';
+    return image;
+  }
+
   function renderBanks() {
     const focused = document.activeElement?.dataset.bit;
     const lists = [byId('west-list'), byId('east-list')];
@@ -66,11 +73,14 @@
       ticket.disabled = Boolean(moving) || complete() || !(dock(level(), state) & bit);
       ticket.setAttribute('aria-pressed', Boolean(state.selected & bit));
       ticket.setAttribute('aria-label', t('ticket', { who: t(id), w: items[id].weight, bank: t(onEast ? 'east' : 'west') }) + (pilot ? ' · ' + t('pilotTag') : ''));
-      ticket.append(icon(id, 'portrait'), element('span', 'person-name', t(id)),
+      ticket.append(portrait(id), element('span', 'person-name', t(id)),
         element('span', 'person-weight', items[id].weight + ' kg'), icon('check', 'tick'));
       if (pilot) ticket.append(icon('oar', 'row-icon'));
       lists[Number(onEast)].append(ticket);
     });
+    // Leave room for larger portraits when the banks need fewer rows.
+    const rows = lists.reduce((n, list) => n + Math.ceil(list.childElementCount / 3), 0);
+    document.querySelector('.banks').dataset.rows = rows;
     for (const list of lists) {
       if (!list.childElementCount) list.append(element('div', 'empty', t('vacant')));
     }
@@ -90,24 +100,39 @@
     return t(state.eastbound ? 'selectWest' : 'selectEast');
   }
 
+  // The puzzle state already points to the next departure during a crossing.
+  const facingWest = () => moving ? state.eastbound : !state.eastbound;
+
   function drawBoat() {
     vessel.classList.toggle('east', !state.eastbound);
-    byId('orientation').classList.toggle('facing-west', moving ? state.eastbound : !state.eastbound);
+    byId('orientation').classList.toggle('facing-west', facingWest());
     byId('west-sign').classList.toggle('active', !moving && state.eastbound);
     byId('east-sign').classList.toggle('active', !moving && !state.eastbound);
     const manifest = moving || state.selected;
     const passengers = level().pieces.filter((id, i) => manifest & (1 << i));
     const group = byId('aboard');
     group.replaceChildren();
-    // The open bow is to the left of the canopy in the boat drawing.
+    const course = byId('course');
+    course.classList.toggle('return', !state.eastbound);
+    course.classList.toggle('hidden', Boolean(moving) || complete());
+
+    if (!passengers.length) return;
+    // The first available pilot sits by the oar. Even an overweight
+    // preview must fit between the lantern and the rope at the bow.
+    const pilot = passengers.findIndex(id => level().rowers.includes(id));
+    if (pilot > 0) passengers.unshift(...passengers.splice(pilot, 1));
+    const seat = Math.min(98, 236 / passengers.length);
     passengers.forEach((id, i) => {
-      const use = document.createElementNS(svgNS, 'use');
-      use.setAttribute('href', '#glyph-' + id);
-      use.setAttribute('x', -85 + i * Math.min(10, 40 / passengers.length));
-      use.setAttribute('y', -49 + i % 2 * 2);
-      use.setAttribute('width', 33);
-      use.setAttribute('height', 29);
-      group.append(use);
+      const size = items[id].cargo ? seat * .72 : seat;
+      const center = (i - (passengers.length - 1) / 2) * seat;
+      const image = document.createElementNS(svgNS, 'image');
+      image.setAttribute('href', 'art/' + id + '.webp');
+      image.setAttribute('x', center - size / 2);
+      image.setAttribute('y', -8 - size);
+      image.setAttribute('width', size);
+      image.setAttribute('height', size);
+      image.setAttribute('preserveAspectRatio', 'xMidYMax meet');
+      group.append(image);
     });
   }
 
@@ -132,9 +157,10 @@
     document.querySelector('.feedback').classList.toggle('error', Boolean(error));
     text('message', status()+(state.assisted?' · '+GameQuality.t('assisted'):''));
     byId('quality-hint').disabled=!!moving||complete();
-    text('sail-text', t(complete() && !moving ? 'view' : state.eastbound ? 'out' : 'back'));
+    const showRoutes = !moving && complete();
+    text('sail-text', t(showRoutes ? 'view' : facingWest() ? 'back' : 'out'));
     byId('sail').disabled = Boolean(moving);
-    byId('sail').classList.toggle('returning', !state.eastbound && !complete());
+    byId('sail').classList.toggle('returning', !showRoutes && facingWest());
     byId('undo').disabled = state.history.length === 0;
   }
 
@@ -197,8 +223,18 @@
   }
 
   function panelContent() {
+    dialog.dataset.panel = panel;
     const body = byId('dialog-body');
     body.replaceChildren();
+    const mark = dialog.querySelector('.dialog-mark');
+    mark.replaceChildren();
+    if (panel === 'win') {
+      for (const id of level().pieces) mark.append(portrait(id));
+    } else if (panel === 'help') {
+      mark.append(portrait(level().rowers[0]), icon('arrow'), portrait('boat'), icon('arrow'), icon('east'));
+    } else {
+      mark.append(icon('map'));
+    }
     if (panel === 'help') {
       text('dialog-title', t('help'));
       for (const key of ['helpGoal', 'helpBoat', 'helpPair']) body.append(element('p', '', t(key)));
@@ -266,9 +302,13 @@
   function frameMap() {
     const { width, height } = map.getBoundingClientRect();
     if (!width || !height) return;
-    const viewHeight = Math.max(100, Math.min(490, 840 * height / width));
-    const top = Math.min(490 - viewHeight, Math.max(0, 383 - viewHeight * .73));
-    map.setAttribute('viewBox', '0 ' + top.toFixed(1) + ' 840 ' + viewHeight.toFixed(1));
+    const viewHeight = Math.max(164, Math.min(472, 840 * height / width));
+    const top = Math.min(472 - viewHeight, Math.max(0, 300 - viewHeight / 2));
+    map.setAttribute('viewBox', '0 ' + top + ' 840 ' + viewHeight);
+    // Keep both labels anchored above the piers as the sky is cropped.
+    const scale = Math.min(width / 840, height / viewHeight);
+    const signY = Math.max(23, (height - viewHeight * scale) / 2 + (245 - top) * scale);
+    map.parentElement.style.setProperty('--sign-y', signY + 'px');
   }
   new ResizeObserver(frameMap).observe(map);
   render();

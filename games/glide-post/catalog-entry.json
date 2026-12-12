@@ -4,8 +4,8 @@
   "path": "./games/glide-post/index.html",
   "compositeScore": 91.3,
   "category": "益智",
-  "color": "#e1e6d4",
-  "cover": "./games/glide-post/cover.svg",
+  "color": "#fcf2df",
+  "cover": "./games/glide-post/cover-play.webp",
   "locales": {
     "en": {"title": "Glide Post", "description": "Slide bunny couriers through paper lanes and use friends as stops. Deliver every letter across 48 puzzles, a daily letter and endless fresh routes."},
     "ja": {"title": "すべる郵便屋", "description": "うさぎの郵便屋を滑らせ、仲間に止めてもらって配達。48の段階的な謎、今日の手紙、新しい道が待っています。"},

@@ -37,6 +37,33 @@ test('all language titles, modal labels and lobby links are localized',async()=>
   await begin(page);await page.locator('#goal').click();await checkBox(page,'#modal-footer button');assert((await page.locator('#modal-body').textContent()).includes(messages[lang].goal11));await context.close();
  }
 });
+test('distant clicks and taps leave the miner at the same size and facing',async()=>{
+ const {page,context}=await pageFor({width:320,height:568});await begin(page);
+ const mine=page.locator('#mine'),b=await mine.boundingBox(),tile=b.width/10;
+ await mine.evaluate(canvas=>{
+  const ctx=canvas.getContext('2d'),drawImage=ctx.drawImage;
+  ctx.drawImage=function(image,...args){
+   if(image.src.endsWith('/miner.webp')){
+    const {a,d}=this.getTransform();
+    canvas.dataset.minerScale=String(a/d);
+   }
+   return drawImage.call(this,image,...args);
+  };
+ });
+ for(const direction of [1,-1]){
+  await page.keyboard.press(direction===1?'ArrowRight':'ArrowLeft');
+  const state=await read(page);
+  assert.equal(await mine.getAttribute('data-miner-scale'),String(direction));
+  for(const dx of [2*direction, -3*direction]){
+   const x=b.x+b.width/2+dx*tile,y=b.y+2.5*tile;
+   if(Math.abs(dx)===2)await page.mouse.click(x,y);else await page.touchscreen.tap(x,y);
+   assert.equal(await page.locator('#notice').textContent(),messages.en.adjacent);
+   assert.equal(await mine.getAttribute('data-miner-scale'),String(direction));
+   assert.deepEqual(await read(page),state);
+  }
+ }
+ await context.close();
+});
 test('actual touch, keyboard, pause, reload, restart and storage fallback work',async()=>{
  const {page,context}=await pageFor({width:320,height:568},'de');await begin(page);
  const tap=await page.evaluate(()=>{const c=document.getElementById('mine'),b=c.getBoundingClientRect(),tile=Math.max(29,Math.min(48,b.width/10,b.height/7.5)),cols=b.width/tile,rows=b.height/tile,cx=Math.max(0,Math.min(19-cols,9-cols/2+.5)),cy=Math.max(-2,Math.min(65-rows+1,-rows*.43));return {x:b.x+(9.5-cx)*tile,y:b.y+(1.5-cy)*tile};});

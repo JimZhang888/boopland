@@ -6,13 +6,16 @@
     leaf:'<path d="M11 31C4 13 24 5 34 8c0 17-10 29-23 23Z"/><path d="m10 35 17-20m-10 13-2-10m4 7 10-3"/>',
     bell:'<path d="M13 27c5-5 1-14 8-16 8-2 7 10 11 16Z"/><path d="M10 29h25m-16 3q4 7 7 0m-4-22V6"/>'
   };
-  function seal(kind){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="22" r="20" stroke-dasharray="2 2"/><circle cx="22" cy="22" r="17.5" opacity=".45"/>${seals[kind]||seals.reed}</svg>`;}
+  function seal(kind){
+    const motif = kind === 'leaf' ? 'sprout' : kind === 'pine' ? 'pine' : null;
+    const mark = motif ? '<image href="' + motif + '.webp" x="9" y="8" width="26" height="28"/>' : seals[kind] || seals.reed;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="22" cy="22" r="20" stroke-dasharray="2 2"/><circle cx="22" cy="22" r="17.5" opacity=".45"/>${mark}</svg>`;}
   function bed(occupied){return `<svg viewBox="0 0 46 28" fill="none" stroke="#66725f" stroke-linecap="round"><path d="M3 23V9m40 14V10M4 19h39M9 12h32v7H9Z" fill="${occupied?'#aab99c':'#eeeadd'}"/><path d="M5 11h12v7H5z" fill="#fffdf1"/><path d="m20 13 18 1m-17 3 16-1" stroke-width=".7"/></svg>`;}
   function person(g){
-    const coat = ['#9baea5','#b4a48c','#a8b9c1','#b8a6aa','#b4bb95'][g.style.coat];
+    const coat = ['#42958b','#dd8e3c','#638db3','#c56952','#8aa440'][g.style.coat];
     const hats = [
-      '<path d="M99 112q-2-43 33-45 35 1 35 42l-16 5-38-1Z" fill="#c2ad88"/><path d="m92 110 83-2-8 8-66 4Z" fill="#ad9877"/><path d="m109 82 13-5m25 4 9 11"/>',
-      '<path d="M100 107q-6-40 33-44 34 0 33 45l-15-6-38 5Z" fill="#7f9792"/><path d="M98 106q29-14 68-4l1 12-67 4Z" fill="#a1b4a6"/><path d="M109 76 103 96m18-23-3 26m15-27v25m12-20 4 20" stroke-width="1"/>',
+      '<path d="M99 112q-2-43 33-45 35 1 35 42l-16 5-38-1Z" fill="#e8b861"/><path d="m92 110 83-2-8 8-66 4Z" fill="#ad9877"/><path d="m109 82 13-5m25 4 9 11"/>',
+      '<path d="M100 107q-6-40 33-44 34 0 33 45l-15-6-38 5Z" fill="#4e7c73"/><path d="M98 106q29-14 68-4l1 12-67 4Z" fill="#a1b4a6"/><path d="M109 76 103 96m18-23-3 26m15-27v25m12-20 4 20" stroke-width="1"/>',
       '<path d="M101 108q-10-42 24-48 36 0 41 48l-17 5-27-6Z" fill="#9b9c88"/><path d="m96 108 82-1q-20 13-80 10Z" fill="#b5b297"/>',
       '<path d="M100 111q-4-37 19-42 28-12 43 25l1 18-19-14-22 5Z" fill="#746f62"/><path d="m110 89 13-7m11 0 12 7" stroke="#b5ad94"/>'
     ];
@@ -22,15 +25,18 @@
       pollen:'<g fill="#ddbd6f" stroke="none"><circle cx="100" cy="321" r="3"/><circle cx="110" cy="317" r="3"/><circle cx="119" cy="323" r="3"/><circle cx="154" cy="321" r="3"/><circle cx="164" cy="318" r="3"/><circle cx="170" cy="325" r="3"/></g>',
       thread:'<path d="M97 320q9-7 15 2t9-3m28 3q8-8 17 1l7-4" stroke="#dad1cb" stroke-width="2.3"/>'
     };
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 370" fill="none" stroke="#58665e" stroke-linecap="round" stroke-linejoin="round">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 370" fill="none" stroke="#4f402f" stroke-linecap="round" stroke-linejoin="round">
       <defs><pattern id="rain" width="34" height="39" patternUnits="userSpaceOnUse"><path d="m11 2-3 9m19 14-4 12" stroke="#839c9f" stroke-width="1" opacity=".6"/></pattern><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v5" stroke="#69786a" opacity=".13"/></pattern></defs>
-      <path d="M24 344V37Q130 6 246 37v307Z" fill="#bbcbd0" stroke-width="2"/><path d="M34 335V46Q133 21 237 46v290Z" fill="url(#rain)"/>
-      <path d="M29 260q67-29 107-17 60-25 105-5v96H29Z" fill="#adbbae" stroke="#a1b2a5"/><path d="m27 272 46-7m99-4 57-8m-170 49 49-6m62-4 53-8" stroke="#91a99f"/>
-      <path d="m16 347 237-1 8 12H10Z" fill="#c8b69a" stroke-width="1.6"/><path d="m23 350 223 1m-197 4 153-1" stroke="#a9997f"/><path d="M16 344V31Q133-3 254 31v315M23 340V36Q130 8 246 37v303" stroke="#7d8e7d" stroke-width="3"/>
-      <path d="M220 56v61m-12-1 23-1-3 35-19 1Z" fill="#e6d5aa"/><path d="m211 121 16-1m-9-4v35m-7-1-4 6 25-1-5-5"/><path d="m213 133 9 0" stroke="#f7edc9" stroke-width="8"/>
+      <path d="M24 344V37Q130 6 246 37v307Z" fill="#8eaead" stroke-width="2"/><path d="M34 335V46Q133 21 237 46v290Z" fill="url(#rain)"/>
+      <path d="M28 247l20-54 9 17 20-58 34 73 80-15 24-46 28 67v63H28Z" fill="#527470" stroke="none"/>
+      <path d="M29 260q67-29 107-17 60-25 105-5v96H29Z" fill="#799681" stroke="#648573"/><path d="m27 272 46-7m99-4 57-8m-170 49 49-6m62-4 53-8" stroke="#91a99f"/>
+      <path d="m16 347 237-1 8 12H10Z" fill="#bf824c" stroke-width="1.6"/><path d="m23 350 223 1m-197 4 153-1" stroke="#a9997f"/><path d="M16 344V31Q133-3 254 31v315M23 340V36Q130 8 246 37v303" stroke="#714c37" stroke-width="3"/>
+      <path d="M218 37v37" stroke="#675132" stroke-width="3"/>
+      <circle cx="218" cy="99" r="34" fill="#ffdc7a" stroke="none" opacity=".29"/>
+      <image href="glow.webp" x="198" y="66" width="40" height="64"/>
       <ellipse cx="133" cy="336" rx="69" ry="7" fill="#718a8224" stroke="none"/>
-      <path d="m104 260-1 54 19 6 10-52m9-2 4 51 19-1-4-58" fill="#778880" stroke-width="1.7"/>
-      <path d="M102 310q-4 8-14 10-6 7 5 9h31l-1-15Zm43 3-1 16h34q9-7-8-12l-6-6Z" fill="#726f61" stroke-width="1.8"/>
+      <path d="m104 260-1 54 19 6 10-52m9-2 4 51 19-1-4-58" fill="#475f63" stroke-width="1.7"/>
+      <path d="M102 310q-4 8-14 10-6 7 5 9h31l-1-15Zm43 3-1 16h34q9-7-8-12l-6-6Z" fill="#68432c" stroke-width="1.8"/>
       ${traces[g.trace]}
       <path d="M99 158q-24 7-30 30l-11 57 19 7 18-51-8 77q44 14 91-1l-10-79 16 50 20-9-15-53q-7-24-31-29Z" fill="${coat}" stroke-width="1.9"/>
       <path d="M96 177q-21 12-23 42l-7 22 8 3 13-41Zm72 23 10 65q-9 5-17 7l3-26Zm-57-28q6 23 18 31l-1 66 4 4 3-78Z" fill="#596c5e" opacity=".2" stroke="none"/>

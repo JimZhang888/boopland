@@ -10,7 +10,7 @@
   let screen = 'intro', priorScreen = null, restoreFocus = null, toastKey = null, toastValues = {}, toastUntil = 0;
   let keys = new Set(), hold = 0, dragging = false, previousFrame = null, particles = [], trails = new Map();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const color = ['#d6e2cf', '#cfdee2', '#e7d6c8', '#e1d7e4', '#e3dfbd', '#d7e1d6', '#d5dce8'];
+  const color = ['#afc79b', '#9dbdc7', '#e9ae84', '#c8b0c0', '#e3dfbd', '#d7e1d6', '#d5dce8'];
   const fmtTime = n => `${Math.floor(n / 60).toString().padStart(2, '0')}:${Math.floor(n % 60).toString().padStart(2, '0')}`;
   function persist() {
     try { localStorage.setItem(storeKey, JSON.stringify(E.save(state))); } catch { storageOK = false; }
@@ -171,7 +171,7 @@
   new ResizeObserver(resize).observe(stage);
   function roughRect(x, y, w, h, id, fill) {
     const n = (id % 5 - 2) * 0.35;
-    ctx.fillStyle = fill; ctx.strokeStyle = '#66715d'; ctx.lineWidth = 1.25;
+    ctx.fillStyle = fill; ctx.strokeStyle = '#76654b'; ctx.lineWidth = 1.25;
     ctx.beginPath(); ctx.moveTo(x + 1, y + 1); ctx.lineTo(x + w - 1, y + n); ctx.lineTo(x + w + n, y + h - 1); ctx.lineTo(x + 1, y + h); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.save(); ctx.clip();
     ctx.strokeStyle = '#fff1cb9c'; ctx.lineWidth = 0.8;
@@ -187,7 +187,7 @@
   function draw() {
     const w = state.width, h = state.height;
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#fffef7'; ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#fffaed'; ctx.fillRect(0, 0, w, h);
     ctx.lineWidth = 0.6; ctx.strokeStyle = '#c6d3c455';
     for (let y = 36; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(w - 10, y); ctx.stroke(); }
     ctx.strokeStyle = '#ddc3b777'; ctx.beginPath(); ctx.moveTo(22, 10); ctx.lineTo(22, h - 10); ctx.stroke();
@@ -204,9 +204,12 @@
       ctx.fillText(p.type === 'wide' ? '↔' : p.type === 'multi' ? '••' : '◷', p.x, p.y);
     }
     const p = state.paddle, x = p.x - p.w / 2;
-    ctx.fillStyle = state.effects.wide > 0 ? '#c7d6b7' : '#dfd1a3'; ctx.strokeStyle = '#57614e'; ctx.lineWidth = 1.5;
+    ctx.fillStyle = state.effects.wide > 0 ? '#c7d6b7' : '#e8b34e'; ctx.strokeStyle = '#57614e'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(x + 8, p.y); ctx.lineTo(x + p.w - 15, p.y - 1); ctx.lineTo(x + p.w, p.y + p.h / 2); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.lineTo(x + 8, p.y + p.h + 1); ctx.lineTo(x, p.y + p.h / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + 13, p.y + 4); ctx.lineTo(x + p.w - 16, p.y + 3.5); ctx.moveTo(x + p.w - 15, p.y); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.stroke();
+    ctx.fillStyle = '#efcc96';
+    ctx.beginPath(); ctx.moveTo(x + p.w - 15, p.y - 1); ctx.lineTo(x + p.w - 1, p.y + p.h / 2);
+    ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#fff2bf'; ctx.beginPath(); ctx.moveTo(x + 13, p.y + 4); ctx.lineTo(x + p.w - 16, p.y + 3.5); ctx.moveTo(x + p.w - 15, p.y); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.stroke();
     ctx.strokeStyle = '#9b80546b'; ctx.lineWidth = .8;
     ctx.beginPath(); ctx.moveTo(x + 14, p.y + p.h - 3); ctx.quadraticCurveTo(x + p.w / 2, p.y + p.h - 5, x + p.w - 16, p.y + p.h - 3); ctx.stroke();
     ctx.fillStyle = '#57614e'; ctx.beginPath(); ctx.moveTo(x + p.w - 5, p.y + 3); ctx.lineTo(x + p.w, p.y + p.h / 2); ctx.lineTo(x + p.w - 5, p.y + p.h - 3); ctx.fill();
@@ -214,7 +217,7 @@
       const path = trails.get(b.id) || [];
       if (!screen && state.status === 'playing' && !reducedMotion) { path.push({x:b.x,y:b.y}); if (path.length > 7) path.shift(); trails.set(b.id,path); }
       if (!reducedMotion && path.length) {
-        ctx.strokeStyle = '#747e6060'; ctx.lineWidth = 2; ctx.setLineDash([2,4]); ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); path.forEach(v => ctx.lineTo(v.x, v.y)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#747e608c'; ctx.lineWidth = 2; ctx.setLineDash([2,4]); ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); path.forEach(v => ctx.lineTo(v.x, v.y)); ctx.stroke(); ctx.setLineDash([]);
       }
       ctx.fillStyle = '#424c40'; ctx.beginPath(); ctx.arc(b.x, b.y, state.radius, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fffef7'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(b.x - 1, b.y - 1, 3, 3.5, 5.2); ctx.stroke();

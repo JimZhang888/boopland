@@ -1,6 +1,6 @@
 (function (root) {
   'use strict';
-  const palette = ['#b7c8bc','#d8b7a5','#c6c8a7','#bbc9d4','#dbcda9','#cdb9c8','#b8c9a6','#ddc1ad'];
+  const palette = ['#a1cfc6','#eead80','#d5df96','#93bfd5','#f6c774','#d99799','#b7d380','#f3b594'];
   const keepsakes = new Set([
     'camera', 'shirt', 'jacket', 'pouch', 'sandals', 'boots', 'journal', 'shell', 'glasses',
     'towel', 'scarf', 'bottle', 'hat', 'leaf', 'souvenir', 'passport', 'gloves'
@@ -36,7 +36,7 @@
       const px = x * 64, py = y * 64;
       return `<path d="M${px+9} ${py+50}l8 6m-5-11 10 7m24-42 6 5m-3-8 6 5m-13 42 7-3"/>`;
     }).join('');
-    return `<svg aria-hidden="true" viewBox="-3 -3 ${bounds.w*64+6} ${bounds.h*64+6}" xmlns="http://www.w3.org/2000/svg"><path class="piece-outline" d="${outline(cells)}" transform="scale(64)" fill="${palette[piece.color]}" stroke="#727d6c" stroke-width=".025" stroke-linejoin="round"/><g fill="none" stroke="#6f7869" stroke-width="1.1">${seams}<g opacity=".33" stroke-linecap="round">${grain}</g></g><image href="./keepsakes/${keepsake}.webp" x="${ix}" y="${iy}" width="${iconSize}" height="${iconSize}" />${thumbnail?'':`<path d="M9 5h17" stroke="#fffef7" opacity=".45" stroke-width="2"/>`}</svg>`;
+    return `<svg aria-hidden="true" viewBox="-3 -3 ${bounds.w*64+6} ${bounds.h*64+6}" xmlns="http://www.w3.org/2000/svg"><path class="piece-outline" d="${outline(cells)}" transform="scale(64)" fill="${palette[piece.color]}" stroke="#6d5832" stroke-width=".025" stroke-linejoin="round"/><g fill="none" stroke="#6f7869" stroke-width="1.1">${seams}<g opacity=".33" stroke-linecap="round">${grain}</g></g><image href="./keepsakes/${keepsake}.webp" x="${ix}" y="${iy}" width="${iconSize}" height="${iconSize}" />${thumbnail?'':`<path d="M9 5h17" stroke="#fffef7" opacity=".45" stroke-width="2"/>`}</svg>`;
   }
   const scenes = [
     '<path fill="#e9debc" d="M0 57q44-22 140 3v30H0Z"/><path fill="#a9c5c2" d="M0 41q55 12 140 0v19Q63 45 0 70Z"/><circle cx="104" cy="22" r="10" fill="#dfc68c"/><path d="M70 54v-29l-20 24h39ZM70 25l17 19H70M13 35h18m-8 40h17"/>',

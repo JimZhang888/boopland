@@ -21,7 +21,7 @@
       </nav>
     </header>
     <section class="scoreboard" data-i18n-label="billiards.scoreboard">
-      <img class="club-room" src="club-room.webp" alt="" width="1080" height="720">
+      <img class="club-room" src="study.webp" alt="" width="672" height="420">
       <div class="score-heading"><h2 data-i18n="billiards.scoreboard">记分板</h2><button id="restart" class="icon-button" data-i18n-label="billiards.restart" data-i18n-title="billiards.restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7.4 7.4 0 1 1 1 7M5 4.5V10h5.5"/></svg></button></div>
       <div class="mode-control"><label class="sr-only" for="mode" data-i18n="billiards.mode">玩法</label><select id="mode"><option value="solo" data-i18n="billiards.solo">清台练习</option><option value="versus" data-i18n="billiards.versus">双人八球</option></select><span id="mode-caption" class="mode-caption"></span></div>
       <div class="score-stats"><div><small data-i18n="billiards.pots">进球</small><strong><span id="pots">0</span><i>/15</i></strong></div><div><small data-i18n="billiards.shots">杆数</small><strong id="shots">0</strong></div><div class="best-stat"><small data-i18n="billiards.best">最佳杆数</small><strong id="best">—</strong></div></div>
@@ -55,7 +55,7 @@
       <p id="tip-help" data-i18n="billiards.tipHint"></p>
       <div class="dialog-actions"><button class="secondary" id="tip-reset" data-i18n="billiards.center">中心</button><button class="primary" id="tip-done" data-i18n="billiards.done">完成</button></div>
     </div>
-    <div id="help-content"><h3 data-i18n="billiards.controls"></h3><p data-i18n="billiards.helpAim"></p><p data-i18n="billiards.helpTip"></p><p data-i18n="billiards.helpKeys"></p><h3 data-i18n="billiards.solo"></h3><p data-i18n="billiards.helpSolo"></p><h3 data-i18n="billiards.versus"></h3><p data-i18n="billiards.helpVersus"></p><p data-i18n="billiards.helpFoul"></p><p data-i18n="billiards.helpEight"></p></div>
+    <div id="help-content"><img class="aim-example" src="cover-play.webp" alt=""><h3 data-i18n="billiards.controls"></h3><p data-i18n="billiards.helpAim"></p><p data-i18n="billiards.helpTip"></p><p data-i18n="billiards.helpKeys"></p><h3 data-i18n="billiards.solo"></h3><p data-i18n="billiards.helpSolo"></p><h3 data-i18n="billiards.versus"></h3><p data-i18n="billiards.helpVersus"></p><p data-i18n="billiards.helpFoul"></p><p data-i18n="billiards.helpEight"></p></div>
     <div id="confirm-content" hidden><p data-i18n="billiards.confirmText"></p><div class="dialog-actions"><button class="secondary" id="cancel" data-i18n="billiards.cancel"></button><button class="primary" id="confirm" data-i18n="billiards.newGame"></button></div></div>
   </dialog>
   <script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="scene.js"></script><script src="game.js"></script>

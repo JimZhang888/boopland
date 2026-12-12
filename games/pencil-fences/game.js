@@ -113,7 +113,7 @@
     postNodes = grid.vertices.map((_,v) => {
       const x = v % (grid.width+1)*step, y = Math.floor(v/(grid.width+1))*step;
       const ring=svg('circle',{cx:x,cy:y,r:7.2,fill:'#f8e6cf',stroke:'#a05a45','stroke-width':1.7},pins);
-      svg('path',{ d:'M-2.7-1.8q1.7-2.7 4.4-.9 2.4 2 .8 4.3-2.6 2.2-4.7-.1Z',transform:'translate('+x+' '+y+')',fill:'#53654e',stroke:'#4b5545','stroke-width':.65 },pins);
+      svg('image',{href:'./post.webp', x:x-5.6,y:y-5.6,width:11.2,height:11.2,'pointer-events':'none'},pins);
       return ring;
     });
     draw();

@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{
   --paper:#f5f2e8;--card:#f9f6eb;--ink:#343d35;--soft:#576257;--rule:#c8c9b9;--blue:#466462;--red:#9a5744;--serif:Georgia,"KaiTi","STKaiti","Noto Serif CJK SC","Songti SC","SimSun",serif;
   font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none
@@ -168,3 +169,15 @@ dialog::backdrop{background:#30382f63}
 @media(max-height:565px){.shell{padding-top:max(env(safe-area-inset-top),4px);padding-bottom:max(env(safe-area-inset-bottom),5px)}}
 @media(max-width:700px),(max-height:565px){@supports(padding:max(0px)){.shell{padding-left:max(env(safe-area-inset-left),8px);padding-right:max(env(safe-area-inset-right),8px)}}}
 
+/* 三招定胜负 · 噗通纸绘 */
+.techniques, .sequence {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.arena { border-color: #b4a177; box-shadow: var(--paper-shadow); }
+.intel { border-color: var(--pencil-edge); background-color: var(--paper-wash); background-image: url("../../assets/game-grain.svg"); }
+.move-card:enabled { border-color: #b6a47c; background-color: #fff6dd; }
+.slot.filled { background-color: #efe4b8; border-color: #997544; }
+.fighter-card { border-color: #b9ab87; }

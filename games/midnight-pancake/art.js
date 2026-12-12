@@ -1,12 +1,7 @@
 (() => {
   'use strict';
-  const paths = [
-    '<path fill="#fff8df" d="M8 22C1 12 14 3 21 8c12-7 23 2 18 11 7 12-4 21-14 16C12 43 3 32 8 22Z"/><path fill="#e0ba6b" d="M29 16c10 8-1 20-10 13-9-7 1-19 10-13Z"/>',
-    '<path fill="#dbb777" d="m8 12 29-6 4 26-28 8Z"/><path d="m15 14 19-4m-18 12 19-4m-17 12 19-4m-13-14 4 23m6-25 3 21" opacity=".45"/>',
-    '<path fill="#a9bd8b" d="M23 40C8 37 4 30 8 24 0 14 11 5 18 10 22 0 34 4 34 12c12-2 15 10 7 16 0 9-9 13-18 12Z"/><path d="m24 39 1-25m-1 16-10-9m11 5 9-9"/>',
-    '<path fill="#c99180" d="M10 35C1 27 24 5 33 6s14 8 6 17S18 43 10 35Z"/><path d="m13 24 6 6m1-14 6 6m1-14 6 6"/>',
-    '<path fill="#a8b895" d="m8 36 5 3L38 8l-6-3Z"/><path fill="#d4ddbc" d="m18 37 5 3L40 20l-6-4Z"/><path d="m14 28 5 3m7-17 5 3m-6 15 5 3"/>'
-  ];
+  const paths = ['egg', 'crisp', 'lettuce', 'sausage', 'onion'].map(name =>
+    '<image href="' + name + '.webp" x="2" y="2" width="44" height="44"/>');
   const ingredient = index => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#6c6755" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${paths[index]}</svg>`;
   function guest(index) {
     const colors = ['#a6b6a3', '#c9a494', '#a4b4c1', '#c4b383', '#b8a6bc', '#a6bcb5'];
@@ -40,14 +35,11 @@
   function pan() {
     return `<svg class="pan-art" viewBox="0 0 360 280" aria-hidden="true" fill="none" stroke="#676b5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="180" cy="242" rx="125" ry="12" fill="#b9b7a0" opacity=".15" stroke="none"/>
-      <path fill="#d4d4bf" d="m58 184 14 51c54 16 157 16 213-1l18-49Z"/><path d="m72 233 3 8m205-7-3 9"/>
+      <path fill="#d1aa74" d="m58 184 14 51c54 16 157 16 213-1l18-49Z"/><path d="m72 233 3 8m205-7-3 9"/>
       <path class="flame" stroke="#bc9167" stroke-width="3" d="m133 224 3-9m16 12 2-9m17 11 1-9m18 9v-9m18 8-1-9m18 6-2-8"/>
-      <path fill="#e9e7d9" d="m299 160 33 10 6 25-34-7m-245-27-32 10-5 25 33-9"/>
-      <ellipse cx="180" cy="154" rx="133" ry="79" fill="#9fa897"/><ellipse cx="180" cy="150" rx="131" ry="76" fill="#c2c8b6"/>
-      <ellipse cx="180" cy="150" rx="121" ry="68" stroke="#787e6b" opacity=".45"/>
-      <path opacity=".22" d="m82 135 36-26m-42 39 60-44m118 49 32-24m-55 40 60-43m-48 56 46-34m-196 5 32-23"/>
+      <image x="15" y="63" width="330" height="169" preserveAspectRatio="none" href="./skillet.webp" pointer-events="none"/>
       <g class="batter">
-        <path class="pancake-base" fill="#ecd3a0" d="M72 143c3-34 54-56 110-53 60-3 108 24 108 58 3 34-48 62-108 61-62 1-111-25-110-66Z"/>
+        <path class="pancake-base" fill="#f5ce88" d="M72 143c3-34 54-56 110-53 60-3 108 24 108 58 3 34-48 62-108 61-62 1-111-25-110-66Z"/>
         <path opacity=".35" d="M80 139c11-29 54-44 103-43 51-1 95 18 99 48M86 170c17 24 61 34 96 32"/>
         <g class="brown-spots" fill="#bc955c" stroke="none" opacity=".45"><ellipse cx="115" cy="132" rx="6" ry="3"/><ellipse cx="155" cy="112" rx="4" ry="2"/><ellipse cx="224" cy="126" rx="7" ry="4"/><ellipse cx="238" cy="171" rx="4" ry="3"/><ellipse cx="137" cy="179" rx="7" ry="3"/><ellipse cx="179" cy="165" rx="5" ry="3"/><ellipse cx="198" cy="193" rx="5" ry="2"/></g>
         <path d="M96 147q-2 9 5 16m3 4 5 3m7 6 5 2m132-55 7 5m2 4 2 4m-69 61 16-3" stroke="#af8a5c" stroke-width="1" opacity=".55"/>
@@ -58,7 +50,7 @@
         <g class="topping topping-3" transform="translate(130 140) rotate(-10) scale(1.5 .8)">${paths[3]}</g>
         <g class="topping topping-4" stroke="#6f8657" stroke-width="3.5"><path d="m120 145 4 3m39-19 4-3m53 28 4 3m-45 23 3-3m-36-13 4 2m76-31 4-3m-29 56 5-1"/></g>
       </g>
-      <g class="wrapped-art"><path fill="#d6b784" d="m118 116 112 11 16 53-124 1-13-47Z"/><path fill="#dce4c2" d="m121 119 6-13 15 7 13-10 10 12 16-7 9 14 16-5 12 11Z"/><path fill="#f2dfb7" d="m113 126 118 8 7 49-117-1Z"/><path fill="#f9f5e6" d="m146 128 51 4 5 52-53-1Z"/><path d="m159 146 29 2m-28 6 26 2m-23 10 20 1" opacity=".5"/><path d="m118 136 19 4m-14 12 14 3m73-5 19 2m-17 10 17 1" stroke="#ba9b68"/></g>
+      <g class="wrapped-art"><image href="wrap.webp" x="110" y="66" width="140" height="146"/></g>
       <g class="empty-art" stroke="#7a836c" opacity=".7"><path d="M170 139h20m-10-10v20"/><ellipse cx="180" cy="139" rx="29" ry="19" stroke-dasharray="3 5"/></g>
       <g class="steam" opacity=".6" stroke="#9ca28f"><path d="M142 83c-16-21 15-28 2-47m35 39c-13-21 16-25 4-47m35 57c-13-18 14-24 3-42"/></g>
       <g class="burn-marks" stroke="#58584b" stroke-width="3"><path d="m148 131 12 10m0-12-11 13m44-7 12 10m0-12-11 13m-34 23c8-10 18-9 28-2"/></g>

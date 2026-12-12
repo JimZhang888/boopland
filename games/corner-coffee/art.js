@@ -29,15 +29,16 @@
       contents += '<g transform="translate(0 ' + y + ')" stroke="#92a9a4" fill="#e0ece7" fill-opacity=".87"><rect x="-20" y="-7" width="13" height="12" rx="2" transform="rotate(-12)"/><rect x="4" y="-6" width="13" height="12" rx="2" transform="rotate(10)"/></g>';
     }
     const steam = has('espresso') && !has('ice') && !has('lid') ? '<path d="M-7-3q-5-5 0-10t0-9m10 18q5-5 1-9" fill="none" stroke="#fff9e9" stroke-width="2.5"/>' : '';
-    const lid = has('lid') ? '<path d="M-35 9l3-7q32-6 64 0l3 7v4q-34 6-70 0Z" fill="#b2b49c"/><path d="M-32 7q30 4 64 0m-17-4 7 0" fill="none"/>' : '';
+    const lid = has('lid') ? '<path d="M-35 9l3-7q32-6 64 0l3 7v4q-34 6-70 0Z" fill="#91704e"/><path d="M-32 7q30 4 64 0m-17-4 7 0" fill="none" stroke="#e6cba3"/>' : '';
     return `<g transform="${placement}" stroke="#76674f" stroke-width="1.1">
       <ellipse cx="2" cy="88" rx="31" ry="4" fill="#af9267" opacity=".27" stroke="none"/>
       <defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>
       <path fill="#fbf5e6" d="${body}"/><g clip-path="url(#${id})">${contents}</g>
+      <path d="M-27 19l4 17m-2 31 2 12" stroke="#fffdf2" stroke-width="2.3" fill="none"/>
       <ellipse cx="0" cy="8" rx="32" ry="4" fill="#eee4cf"/>
-      <path d="M-30 41q30 5 60 0l-2 20q-27 5-56 0Z" fill="#e0bd8f"/>
+      <path d="M-30 41q30 5 60 0l-2 20q-27 5-56 0Z" fill="#eabb80"/>
       <path d="M-26 44l1 14m45-13 2 12" stroke="#b3926a" stroke-dasharray="2 2"/>
-      <path d="M-4 49q8-5 10 1t-6 8q-8 0-4-9Zm0 6 7-6" fill="#a6b195"/>
+      <path d="M-4 49q8-5 10 1t-6 8q-8 0-4-9Zm0 6 7-6" fill="#987050"/>
       ${steam}${lid}</g>`;
   }
 

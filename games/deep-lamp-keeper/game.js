@@ -1,6 +1,11 @@
 (()=>{'use strict';
 const E=LampEngine,I=BooplandI18n,$=id=>document.getElementById(id),t=(k,v)=>I.t('lamp.'+k,v),canvas=$('world'),ctx=canvas.getContext('2d'),KEY='deep-lamp-keeper-v3';
-const surfaceArt=new Image(),keeperArt=new Image();
+const shale = typeof Image === "function" ? new Image() : null;
+  if (shale) shale.src = "./../../assets/paper-play/stone.webp";
+
+    const vein = typeof Image === "function" ? new Image() : null;
+  if (vein) vein.src = "./crystal.webp";
+  const surfaceArt=new Image(),keeperArt=new Image();
 surfaceArt.src='./surface-boop.webp';
 keeperArt.src='./keeper-boop.webp';
 let s=null,selected=0,view='menu',previousView='menu',saved=null,completed=[],storageOK=true,last=0,saveClock=0,noticeTime=0,noticeKey='',noticeData={},modalFocus=null,geometry={},drawX=5,drawY=0;
@@ -45,12 +50,32 @@ for(const e of a.enemies){const x=sx(e.x),y=sy(e.y),r=Math.max(6,Math.min(12,w/6
 if(a.y===0)circle(bx-16,by+3,5,'#d9af61');
 // Cutaway earth: a viewport follows the keeper; the whole mine remains in the mini-map.
 const mineH=h-sky-28,cell=Math.max(10,Math.min((w-34)/11,48,mineH/5)),colsW=cell*11,mx=(w-colsW)/2,rows=Math.max(2,Math.floor(mineH/cell)),depth=E.SCENES[a.scene].depth,cam=Math.max(1,Math.min(depth-rows+1,Math.floor(a.y-rows*.42))),my=sky+4;
-Object.assign(geometry,{cell,mx,my,cam,rows});ctx.fillStyle='#eeeade';ctx.fillRect(0,sky,w,h-sky);line([[mx-4,sky],[mx-5,h]],'#afb49f');line([[mx+colsW+5,sky],[mx+colsW+3,h]],'#afb49f');
+Object.assign(geometry,{cell,mx,my,cam,rows});ctx.fillStyle='#eeeade';ctx.fillRect(0,sky,w,h-sky);
+    if(shale?.naturalWidth){
+    ctx.save();ctx.globalAlpha=.26;
+    for(let side=0; side<2; side++){
+      const left=side===0?0:mx+colsW;
+      ctx.save();ctx.beginPath();ctx.rect(left,sky,mx,h-sky);ctx.clip();
+      for(let j=0;j<rows+1;j++){
+        const size=cell*(1.4+.25*Math.sin(j*5+side));
+        ctx.drawImage(shale,side?left-size*.12:left+mx-size*.87,sky+j*cell-size*.23,size,size);
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+    line([[mx-4,sky],[mx-5,h]],'#afb49f');line([[mx+colsW+5,sky],[mx+colsW+3,h]],'#afb49f');
 ctx.save();ctx.beginPath();ctx.rect(mx,sky,colsW,mineH+4);ctx.clip();
 for(let y=cam;y<=Math.min(depth,cam+rows);y++)for(let x=0;x<11;x++){const tile=a.map[y*11+x],px=mx+x*cell,py=my+(y-cam)*cell,layer=Math.min(2,Math.floor((y-1)/(depth/3)));
 ctx.fillStyle=tile?['#d4ba94','#b4b9a4','#97a3a1'][layer]:'#f2eee1';ctx.fillRect(px,py,cell,cell);
 if(tile){
  const grain=(x*7+y*13)%17/17;
+    if (shale?.naturalWidth) {
+      ctx.save(); ctx.globalAlpha *= ((x*13+y*7)%5===0 ? .44 : .19);
+      ctx.drawImage(shale,px+1,py+1,cell-2,cell-2);
+      ctx.restore();
+    }
+
  ctx.fillStyle=['#e6d0a8','#c5c9b3','#afb7aa'][layer];ctx.beginPath();
  ctx.moveTo(px,py);ctx.lineTo(px+cell,py);ctx.lineTo(px+cell,py+cell*.37);
  ctx.lineTo(px+cell*.62,py+cell*(.31+grain*.12));ctx.lineTo(px,py+cell*.61);ctx.fill();
@@ -64,7 +89,8 @@ if(tile){
 if(tile===2||tile===3){const cx=px+cell*.52,cy=py+cell*.47,r=cell*.2;ctx.fillStyle=tile===2?'#c89f69':'#91b4b5';ctx.strokeStyle=tile===2?'#92724f':'#617f83';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(cx-r,cy);ctx.lineTo(cx-r*.2,cy-r);ctx.lineTo(cx+r,cy-r*.2);ctx.lineTo(cx+r*.6,cy+r);ctx.lineTo(cx-r*.5,cy+r*.7);ctx.closePath();ctx.fill();ctx.stroke();line([[cx,cy-r],[cx+r*.2,cy+r*.5]],'#fff8dc90');
  line([[cx-r*.75,cy+r*.15],[cx-r*.3,cy+r*.4]],'#665b456e',.6);
  line([[cx+r*.38,cy-r*.33],[cx+r*.64,cy-r*.35]],'#fff8dcaa',.7);}
-if(tile===4){const cx=px+cell/2,cy=py+cell/2;circle(cx,cy,cell*.29,'#e7c77e','#9a814c');line([[cx,cy-cell*.18],[cx+cell*.16,cy],[cx,cy+cell*.18],[cx-cell*.16,cy],[cx,cy-cell*.18]],'#8a744d',1.4);}
+if(tile===3 && vein?.naturalWidth) ctx.drawImage(vein,px+cell*.17,py+cell*.15,cell*.65,cell*.65);
+  if(tile===4){const cx=px+cell/2,cy=py+cell/2;circle(cx,cy,cell*.29,'#e7c77e','#9a814c');line([[cx,cy-cell*.18],[cx+cell*.16,cy],[cx,cy+cell*.18],[cx-cell*.16,cy],[cx,cy-cell*.18]],'#8a744d',1.4);}
 if(a.dig?.idx===y*11+x){ctx.fillStyle='#71846155';ctx.fillRect(px,py+cell*.83,cell*Math.min(1,a.dig.progress/(.65*E.hardness(a,x,y))),cell*.17);}}
 drawX+=(a.x-drawX)*.45;drawY+=(a.y-drawY)*.45;
 if(a.y>0){

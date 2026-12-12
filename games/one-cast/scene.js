@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const ink='#64705b';
+  const willows = typeof Image === "function" ? new Image() : null;
+  if (willows) willows.src = "./willows.webp";
   const fishingCat = new Image();
   fishingCat.src = './assets/fishing-cat.webp';
   function fishSVG(fish, locked=false) {
@@ -20,9 +22,15 @@
       const c=this.ctx,w=this.width,h=this.height;if(!w||!h)return;
       const t=this.motion.matches?0:game.clock/1000;
       c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#f9f8ef';c.fillRect(0,0,w,h);
-      // Keep the complete illustration visible in tall and short viewports.
+      if (willows?.naturalWidth) {
+      c.save(); c.globalAlpha = .83;
+      c.drawImage(willows, 0, 0, w, h);
+      c.restore();
+    }
+    // Keep the complete illustration visible in tall and short viewports.
       const scale=Math.min(w/950,h/560);c.translate((w-950*scale)/2,(h-560*scale)/2);c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';
-      this.ellipse(730,112,37,35,'#efe4c6',null);
+      if (!willows?.naturalWidth) {
+    this.ellipse(730,112,37,35,'#efe4c6',null);
       this.path('M695 112q10 34 43 35M678 153q52 10 106-5',null,'#e1d4b1',1);
       this.path('M40 267Q105 229 150 240T256 220Q324 191 406 234T546 226Q633 193 735 222T910 241L910 337H40Z','#e6e9dc',null);
       this.path('M40 266Q109 231 154 241M195 237Q270 201 324 214M580 221Q657 196 715 218',null,'#c2cab8',1);
@@ -30,20 +38,21 @@
       this.path('M41 299Q114 280 199 291M397 283Q463 267 523 284M707 275Q804 258 899 285',null,'#b7c5ad',1.1);
       this.path('M61 335Q176 292 367 306T658 300Q829 300 902 347Q962 416 857 474Q724 522 486 509Q276 525 113 465Q30 435 61 335Z','#dce7e1','#aebfb3',1);
       this.path('M67 344Q195 303 368 316T671 311Q811 305 894 348M117 472Q304 536 508 517',null,'#c1d3c7',.7);
-      // Faint pencil strokes across the lake, never in front of the controls.
+      }
+    // Faint pencil strokes across the lake, never in front of the controls.
       c.save();c.globalAlpha=.55;
       for(let i=0;i<20;i++){const x=135+(i*137)%670,y=335+(i*43)%153,dx=Math.sin(t*.45+i)*4;this.path(`M${x+dx} ${y}q${12+(i%4)*6} ${i%2?2:-2} ${32+(i%5)*9} 0`,null,'#a9c1b0',.7);}
       c.restore();
-      // Far shore pines and a little cloud.
-      for(const [x,y,s] of [[110,262,.8],[139,266,.6],[813,267,.72],[843,271,.48]]){c.save();c.translate(x,y);c.scale(s,s);this.path('M0 21V-57',null,'#a1b293',1.3);this.path('M0-53-17-26-6-29-24-5-8-10-26 13H26L8-10 23-5 6-29 17-26Z','#c5d2ba','#8c9e7e',1);this.path('M-13-20 0-14 12-20M-18 1 0 9 18 1',null,'#a7b79a',.7);c.restore();}
-      this.path('M301 143q-9-10-19-2-4-23-28-17-12-13-25-2-13-5-22 7-19-5-24 11 49 6 118 3',null,'#ccd1c1',1.2);
-      const birdX=Math.sin(t*.09)*14;this.path(`M${473+birdX} 145q-8-9-16-4m16 4q6-10 15-6M${520+birdX} 168q-6-7-12-3m12 3q6-8 12-5`,null,'#9ca98f',1.5);
       // Distant lily pads and reed pencil hatching.
       [[776,399,20],[818,418,14],[712,460,17]].forEach(([x,y,r])=>{this.ellipse(x,y,r,r*.27,'#c2d3b8','#93ac88',.8);this.path(`M${x} ${y}l${r} -3`,null,'#e0ebe5',2);});
       this.path('M795 420q3-15 11-10-5 15-11 10','#dfc3b7','#ad998b',.8);
       c.save();c.globalAlpha=.12;this.fish(695+Math.sin(t*.35)*17,431,1.05,OneCast.FISH[2],true);this.fish(470+Math.sin(t*.2)*25,468,.7,OneCast.FISH[0]);c.restore();
       // Foreground island and the tilted, plank-built pier.
-      this.path('M39 371Q75 333 143 352Q203 358 239 401L213 439Q129 468 47 421Z','#e0e4ce','#b7c5a4',1);
+      this.path('M-12 427 159 400 167 434 -11 464Z','#c49a67','#896a4d',1.6);
+    for (let i=0;i<6;i++) {
+      const x=4+i*25, y=424-i*4;
+      this.path('M'+x+' '+y+'l8 34m-2-30 5 19',null,'#846347',1.4);
+    }
       this.path('M135 416 396 378 401 402 140 447Z','#c4b899','#8e896d',1.3);
       this.path('M139 403 389 363 406 387 146 433Z','#e2d5b8','#8b8b6f',1.7);
       this.path('M139 406 388 367M148 429 403 385M168 400 178 426M204 394 218 420M245 387 259 412M288 380 302 405M330 374 345 397M368 367 384 389',null,'#9b967b',1);
@@ -51,7 +60,8 @@
       this.path('M160 414 184 410M226 403 242 401M269 397 293 392M310 386 328 383M345 382l19-4',null,'#b2a88c',1);
       this.path('M160 421q16 0 31-7m19 1q13-1 21-6m56-12q15 0 26-5m31-5q11-2 24-8',null,'#775f491f',1.4);
       this.path('M178 422q-3 7 5 6 11-2 5-7-3-3-10 1m161-35q-8 5 1 6 9 0 10-5-1-4-11-1',null,'#aa9475',.9);
-      // Bucket, with a small curved handle.
+      this.path('M158 414l218-36m-160 37 151-27',null,'#a17c56',1.1);
+    // Bucket, with a small curved handle.
       this.path('M199 376q0-28 21-24t20 20',null,'#8f9c83',1.5);
       this.path('M196 373 203 401q18 10 34-3l6-29Z','#b4c3af','#788b71',1.7);this.ellipse(219,372,24,7,'#dbe0cd','#788b71',1.3);this.path('M205 382 208 395M211 384l1 11M216 384v10',null,'#90a288',1);
       // Place the illustrated paw where the independently animated rod begins.

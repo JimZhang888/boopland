@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{
   color-scheme:light; --paper:#f5f1e7;--sheet:#fcfaf2;--ink:#293f40;--muted:#586860;
   --rule:#c8c9ba;--teal:#315c59;--pine:#43615c;--rust:#ad5d42;
@@ -124,3 +125,22 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none}
 }
 @media(min-width:701px) and (min-height:561px) and (max-height:655px){.panorama{min-height:35px}.side-content{gap:7px;padding:12px}.route{min-height:46px}}
 @media(prefers-reduced-motion:no-preference){button:enabled,.back{transition:background-color .12s,color .12s}}
+
+/* Pencil illustration */
+.course-paper { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.route .indicator svg { background: url("./piece.webp") center / contain no-repeat; }
+.route .indicator svg > * { visibility: hidden; }
+@media (min-width: 740px) and (min-height: 560px) {
+  #state-title::before { content: ""; display: inline-block; flex: none; width: 33px; height: 33px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+.route svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.route[aria-pressed="true"] { box-shadow: inset 3px 0 #ad5a40; }
+.slip-icon svg { background: url("./piece.webp") center / contain no-repeat; }
+.slip-icon svg > * { visibility: hidden; }
+
+.course-paper .panorama { background: url("./ridge.webp") center 66% / cover; }
+.panorama > * { visibility: hidden; }
+
+/* Play surface */
+.race { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.course-paper { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

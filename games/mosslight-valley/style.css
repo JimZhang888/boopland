@@ -15,12 +15,87 @@
 .hotspot.place{background:#233b2ce8;border-color:#eed49c99;box-shadow:0 2px 5px #233b2c40;font-weight:500}
 .hotspot.place:hover{background:#476143f5;box-shadow:0 0 0 2px #edd49d55}
 .hotspot.plot.selected{outline:1px solid #fff1b1;box-shadow:0 0 0 2px #553c2570}
-.welcome .welcome-art{height:110px;background:linear-gradient(0deg,#26463545,transparent 70%),url('assets/farm-spring-v2.webp') center 42%/cover;border:2px solid #b4a06b;border-radius:5px;padding-bottom:8px;box-shadow:inset 0 0 22px #263d2c66;gap:18px}
-.welcome .welcome-art canvas{width:36px;height:36px;filter:drop-shadow(0 2px 2px #263d2c);image-rendering:auto}
+.welcome .welcome-art{height:clamp(120px,23dvh,184px);background:#fcf2df url('study.webp') center/contain no-repeat;border:1px solid #d9c7a4;border-radius:7px 11px 6px 8px}
+
 .item-icon{image-rendering:auto;filter:drop-shadow(0 1px 1px #70513228)}
 .energy{color:#344a34}
 .fish-cursor{transform:translateX(-50%)}
 .side-heading{border-bottom:1px solid #c4b77b40;padding-bottom:16px}
 .modal{border-color:#aa945f;box-shadow:0 0 0 1px #f0e0ad55,0 18px 65px #071d18aa}
-@media(max-width:650px){.welcome .welcome-art{height:82px}.welcome .welcome-art canvas{width:30px;height:30px}}
+@media(max-width:650px){.welcome .welcome-art{height:clamp(94px,18dvh,167px)}}
 @media(max-height:480px) and (min-width:500px){.welcome .welcome-art{display:none}}
+
+/* A field journal around the seasonal maps. Keep the location tags dark against leaves. */
+:root {
+  --ink: #3e503c;
+  --moss: #526e47;
+  --edge: #c6b897;
+  --grain: radial-gradient(#8b6e4510 .65px, transparent .9px) 0 0 / 6px 7px;
+}
+html, body { color: var(--ink); background: var(--grain), #f5f0e4; }
+.topbar, .toolbar { background: var(--grain), #fff9ec; border-color: var(--edge); }
+.toolbar { border-top: 1px dashed var(--edge); }
+.toolbar button, .top-actions button, .sidebar > button {
+  color: var(--ink);
+  border-radius: 6px 9px 5px 8px;
+}
+.top-actions button, .sidebar > button { background: #fffbef; border-color: var(--edge); }
+.top-actions button:hover, .sidebar button:hover, .toolbar button:hover { background: #e8ead6; }
+.toolbar button.active, button.primary { color: #fffdf1; background: var(--moss); border-color: #48623f; }
+button.primary:hover { background: #405d38; }
+button.danger { color: #8e4832; background: #fae7d5; }
+button:focus-visible, a:focus-visible { outline-color: #bc7835; }
+.brand strong, .side-heading h2, .welcome h1, .modal-head h2 {
+  font-family: Georgia, KaiTi, STKaiti, serif;
+}
+.leaf-mark, .side-note span, .side-heading small, .goal-card small { color: #916033; }
+.edition, .goal-card p, #daily-card p, .side-note, .save-status, .welcome .welcome-tip, .welcome .eyebrow { color: #616b54; }
+#daily-card h3 { color: #46583f; }
+.tool-divider, .goal-progress { background: #d8cdae; }
+.goal-progress i, .energy-track i { background: #829953; }
+.side-heading { border-color: #bfa982; border-bottom-style: dashed; }
+.sidebar .goal-card { background: var(--grain), #e9edd9; box-shadow: 2px 3px 0 #84683820; }
+.world-wrap { border: 2px solid #947d55; border-radius: 8px 13px 6px 10px; box-shadow: 2px 4px 0 #7e694128; }
+.weather-card, .purse, .energy, .sleep-button, .inspect {
+  background: #fff7e4f5; border: 1px solid #90774c;
+  box-shadow: 1px 2px 0 #523f2a40; border-radius: 5px 8px 4px 6px;
+}
+.sleep-button:hover { background: #e4ead0; }
+.energy-track { background: #e1dcc5; }
+.overlay { background: #3b443983; backdrop-filter: blur(2px); }
+.modal { background: var(--grain), #fffaf0; border: 1px solid #968566; border-radius: 9px 14px 8px 12px; box-shadow: 3px 5px 0 #51482d3b; }
+.modal-head, .modal-foot { background-color: #f1eddb; }
+.modal .muted, .keyboard-hint { color: #626d54; }
+.item-card { background: #fcf4e3; border-color: #d7c7a6; border-radius: 5px 8px 5px 7px; }
+
+.sidebar > * { flex-shrink: 0; }
+.sidebar { gap: 13px; }
+.side-heading h2 { max-width: none; line-height: 1.45; }
+#daily-card { border-top: 1px dashed #bfa982; }
+.location-chip {
+  max-width: 18%; background: #fdf5ddee; color: var(--ink);
+  border: 1px solid #917c56; border-radius: 4px 7px 4px 6px;
+  text-shadow: none; padding: 5px 7px; font-size: 12px;
+}
+@media (max-width: 1050px), (max-height: 550px) {
+  .location-chip { display: none; }
+  .weather-card { max-width: 63%; }
+}
+@media (max-height: 820px) {
+  .sidebar { padding-block: 6px; gap: 10px; }
+  .side-heading { padding-bottom: 8px; }
+  .side-heading h2 { font-size: 19px; }
+  .goal-card { padding: 10px 12px; }
+  .goal-card strong { margin: 4px 0; line-height: 1.45; }
+  #daily-card { padding-top: 8px; }
+  #daily-card h3, #daily-card p { margin: 3px 0; }
+  .side-note { line-height: 1.55; }
+  .save-status { padding-top: 0; }
+}
+
+@media (max-height: 480px) and (min-width: 500px) {
+  .weather-card { gap: 3px; padding: 3px 5px; max-width: 21%; }
+  .weather-card > span { display: none; }
+  .weather-card strong, .weather-card small { font-size: 11px; }
+  #toast { top: 9px; max-width: 48%; font-size: 12px; padding: 5px 8px; }
+}

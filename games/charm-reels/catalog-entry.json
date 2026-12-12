@@ -3,8 +3,8 @@
   "description": "保留纸符、改变抽取概率，用二十种符号与十八件饰物织出连锁，完成十二段墨点配额。",
   "path": "./games/charm-reels/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/charm-reels/cover-boop.webp",
+  "color": "#fcf2df",
+  "cover": "./games/charm-reels/cover-play.webp",
   "locales": {
     "en": {"title": "Charm Reels", "description": "Hold paper symbols and reshape the odds. Combine twenty symbols and eighteen charms to complete twelve ink quotas."},
     "ja": {"title": "紙符のからくり箱", "description": "紙符を固定し、抽選確率を変えよう。20種の紙符と18種の飾りを組み合わせ、12章の墨点目標を達成。"},

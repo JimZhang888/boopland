@@ -108,7 +108,7 @@
   $('repeat').onclick=()=>{if(E.repeat(state,selectedStack()?.id)){save();render();}};
   $('help').onclick=()=>{const foe=E.enemies(state)[0];if(foe){page=Math.floor(state.stacks.indexOf(E.locate(state,foe.id))/capacity);render();}else openModal('help');};
   $('book').onclick=()=>openModal('book');$('menu').onclick=()=>openModal('menu');$('mission').onclick=()=>openModal('goal');$('inspect').onclick=()=>openModal('inspect');
-  function tutorialHTML(){return `<div class="tutorial-picture"><span class="mini-card">${CardArt('forest')}</span><span class="mini-card">${CardArt('villager')}</span><span>→</span><span class="mini-card">${CardArt('wood')}</span></div>${[1,2,3,4].map(n=>`<p>${escape(T('intro'+n))}</p>`).join('')}<p class="tip">${escape(T('introTip'))}</p><p>${escape(T('controls'))}</p>${broken?`<p class="tip">${escape(T('storageBroken'))}</p>`:''}`;}
+  function tutorialHTML(){return `<img class="valley-cover" src="./cover-play.webp" alt="">${[1,2,3,4].map(n=>`<p>${escape(T('intro'+n))}</p>`).join('')}<p class="tip">${escape(T('introTip'))}</p><p>${escape(T('controls'))}</p>${broken?`<p class="tip">${escape(T('storageBroken'))}</p>`:''}`;}
   function recipeHTML(r){const note={explore:'exploreNote',expedition:'expeditionNote',heal:'healNote',recruit:'recruitNote'}[r.id];return `<article class="recipe-row" id="recipe-${r.id}"><h3>${escape(R(r.id))}<small>${escape(T('duration',{n:r.time}))}</small></h3><div class="recipe-parts">${Object.entries(r.need).map(([type,n])=>`<span class="recipe-part ${r.consume[type]?'consumed':''}" title="${escape(T(r.consume[type]?'spent':'kept'))}">${CardArt(type==='person'?'villager':type)}${escape(type==='person'?T('person'):C(type))} ×${n}</span>`).join('')}</div><div class="recipe-output">${escape(T('outputs'))}: ${escape(r.effect==='heal'?R('heal'):resourceList(r.out))}</div>${note?`<p class="meta-note">${escape(T(note))}</p>`:''}</article>`;}
   function goalHTML(){return `<p class="tip">${escape(T('mainGoal'))}</p><ol class="chapter-list">${Array.from({length:12},(_,i)=>`<li class="${state.day===i+1?'current':''}"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="chapter-name">${escape(T('chapter_'+(i+1)))}<div class="chapter-task">${escape(T('quest_'+(i+1)))}</div></div></li>`).join('')}</ol>`;}
   function inspectorHTML(){
@@ -131,7 +131,6 @@
     if(type==='help'){
       title=T('introTitle');html=tutorialHTML();
       if(!started){
-        html='<img class="valley-cover" src="./assets/river-table.webp" alt="">'+html;
         button=T(loaded?'continue':'start');action=begin;
       }
     }

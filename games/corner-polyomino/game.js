@@ -50,7 +50,7 @@
     const shape = piece.variants[0], width = Math.max(...shape.map(c => c[0])) + 1;
     const height = Math.max(...shape.map(c => c[1])) + 1, unit = 8, ox = (44 - width * unit) / 2, oy = (38 - height * unit) / 2;
     const cells = shape.map(([x, y]) => `<rect x="${ox + x * unit}" y="${oy + y * unit}" width="7.6" height="7.6" rx=".7"/>`).join('');
-    return `<svg viewBox="0 0 44 38" aria-hidden="true"><g fill="#b9cca9" stroke="#566a4a" stroke-width=".75">${cells}</g></svg>`;
+    return `<svg viewBox="0 0 44 38" aria-hidden="true"><g fill="#afc884" stroke="#4f672f" stroke-width=".75">${cells}</g></svg>`;
   }
   function buildPieces() {
     for (const piece of E.PIECES) {
@@ -117,7 +117,7 @@
   }
   function drawCells(cells, player, preview, valid = true) {
     const c = size / E.SIZE, set = new Set(cells.map(([x, y]) => `${x},${y}`));
-    const color = preview && !valid ? '#b97963' : player === 0 ? '#a7b88c' : '#9eb2b9';
+    const color = preview && !valid ? '#b97963' : player === 0 ? '#9ab765' : '#84adbb';
     ctx.save();
     if (preview) ctx.globalAlpha = .67;
     ctx.lineJoin = 'round';
@@ -167,7 +167,7 @@
   }
   function draw() {
     const game = session.game, c = size / E.SIZE;
-    ctx.clearRect(0, 0, size, size); ctx.fillStyle = '#fcf8eb'; ctx.fillRect(0, 0, size, size);
+    ctx.clearRect(0, 0, size, size); ctx.fillStyle = '#fff6df'; ctx.fillRect(0, 0, size, size);
     ctx.strokeStyle = '#7e6e5319'; ctx.lineWidth = .7;
     for (let row = 0; row < E.SIZE; row++) {
       ctx.beginPath();
@@ -178,7 +178,7 @@
       }
       ctx.stroke();
     }
-    ctx.lineWidth = .65; ctx.strokeStyle = '#b7c0ac';
+    ctx.lineWidth = .65; ctx.strokeStyle = '#cdb48b';
     for (let i = 0; i <= E.SIZE; i++) {
       ctx.beginPath(); ctx.moveTo(i * c, 0); ctx.lineTo(i * c, size); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(0, i * c); ctx.lineTo(size, i * c); ctx.stroke();

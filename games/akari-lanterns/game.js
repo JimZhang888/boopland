@@ -12,7 +12,7 @@
   let mode=E.LAMP,focusIndex=0,hintedIndex=null;
   let message=progress.sessions[progress.current].moves>0 ? {key:'resumed',values:{n:progress.current+1}} : null;
   const board=$('board');
-  const lampSVG='<svg class="lamp-icon" viewBox="0 0 40 44" aria-hidden="true"><path d="M15 10c0-10 10-10 10 0M10 12h20l4 22-9 5H15l-9-5Zm-1 4 22-1M7 32l26 1M17 15l-2 19m10-19 1 19M15 41h10"/><path d="m11 18 2 1m4 17 3 1m4-1 3-1m1-17 2 4m-17 3-1 5" fill="none" stroke="#a78c53" stroke-width=".65"/><path d="m3 10-3-3m37 3 3-3M20 1V-2" fill="none"/></svg>';
+  const lampSVG='<svg class="lamp-icon" viewBox="0 0 40 44" aria-hidden="true"><image href="lantern.svg" width="40" height="44"/></svg>';
   function level(){return levels[progress.current];}
   function state(){return progress.sessions[progress.current];}
   function analysis(){return E.analyze(level(),state().cells);}

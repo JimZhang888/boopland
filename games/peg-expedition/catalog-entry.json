@@ -3,8 +3,8 @@
   "description": "瞄准星光钉阵，用弹珠的每次碰撞结算战斗，构筑邮袋并穿过三幕山野。",
   "path": "./games/peg-expedition/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/peg-expedition/assets/marble-waystation.webp",
+  "color": "#fcf2df",
+  "cover": "./games/peg-expedition/cover-play.webp",
   "locales": {
     "en": {
       "title": "Peg Expedition",

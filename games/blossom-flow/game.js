@@ -27,7 +27,7 @@
   for(let v=0;v<n*n;v++){
    const x=v%n*100,y=(v/n|0)*100;
    if(blocked.has(v)){svg+=`<g><path d="M${x+10} ${y+43}Q${x+15} ${y+11} ${x+53} ${y+18}Q${x+87} ${y+9} ${x+91} ${y+53}Q${x+90} ${y+87} ${x+54} ${y+85}Q${x+9} ${y+92} ${x+10} ${y+43}Z" fill="#dbe0ce" stroke="#94a28c" stroke-width="1.1"/><ellipse cx="${x+55}" cy="${y+60}" rx="28" ry="19" fill="url(#hatch)"/><path d="M${x+25} ${y+36}Q${x+47} ${y+23} ${x+72} ${y+33}M${x+17} ${y+77}l-5 8m10-6 1 8" fill="none" stroke="#839678" stroke-width="1.5"/></g>`;}
-   else{svg+=`<rect x="${x+.5}" y="${y+.5}" width="99" height="99" fill="${(v*13+v/n|0)%4===0?'#e8dec12e':'transparent'}" stroke="#8d9d8380" stroke-width="1.1"/><circle cx="${x+50}" cy="${y+50}" r="1.6" fill="#bcc7b5" opacity=".55"/>`;}
+   else{svg+=`<rect x="${x+.5}" y="${y+.5}" width="99" height="99" fill="${(v*13+v/n|0)%4===0?'#e8dec12e':'transparent'}" stroke="#b69c7080" stroke-width="1.1"/><circle cx="${x+50}" cy="${y+50}" r="1.6" fill="#bcc7b5" opacity=".55"/>`;}
   }
   state.paths.forEach((p,c)=>{if(p.length<2)return;const done=level.pairs[c].includes(p.at(-1)),d=line(p),conflict=preview?.erase?.includes(c);svg+=A.stream(d,c);
    if(done)p.slice(1,-1).forEach((v,k)=>{if(ends.has(v))return;const[x,y]=xy(v);svg+=`<g ${c===bloom?`class="flow-leaf" style="animation-delay:${Math.min(k,14)*28}ms"`:''} transform="translate(${x} ${y}) rotate(${k%2?25:-25})"><path d="M0 1Q-19-20-24-10Q-24 6 0 1M1 2Q17-10 22 0Q14 15 1 2" fill="${A.pale[c]}" stroke="${A.colors[c]}" stroke-width="1.2"/></g>`;});
@@ -35,7 +35,7 @@
   });
   if(preview?.segment)svg+=`<path class="hint-edge" d="${line(preview.segment)}" fill="none" stroke="${A.colors[preview.color]}" stroke-width="9" stroke-dasharray="4 11" stroke-linecap="round"/>`;
   if(index===0&&!state.strokes&&!state.paths.some(p=>p.length>1)&&!preview){const s=E.solve(level).paths[0].slice(0,3);svg+=`<path class="first-guide" d="${line(s)}" fill="none" stroke="${A.colors[0]}" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round"/>`;}
-  level.pairs.forEach((p,c)=>p.forEach(v=>{const[x,y]=xy(v);svg+=A.paintedFlower(c,x,y,74);}));
+  level.pairs.forEach((p,c)=>p.forEach(v=>{const[x,y]=xy(v);svg+=A.paintedFlower(c,x,y,80);}));
   if(keyboard){const[x,y]=xy(cursor);svg+=`<rect x="${x-44}" y="${y-44}" width="88" height="88" rx="15" fill="none" stroke="#6b7850" stroke-width="3" stroke-dasharray="6 5"/>`;}
   $('drawing').setAttribute('viewBox',`0 0 ${size} ${size}`);$('drawing').innerHTML=svg;
   $('palette').innerHTML=level.pairs.map((p,c)=>`<button data-flower="${c}" class="${state.paths[c].length>1&&p.includes(state.paths[c].at(-1))?'done ':''}${stroke?.color===c?'selected':''}" aria-label="${t('selectFlower',{n:c+1})}" aria-pressed="${stroke?.color===c}"><svg viewBox="0 0 60 60" aria-hidden="true">${A.paintedFlower(c,30,30,52)}</svg></button>`).join('');

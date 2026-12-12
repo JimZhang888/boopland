@@ -1,5 +1,10 @@
 (() => {
   'use strict';
+  const forms = typeof Image !== 'function' ? [] : window.LittleKun.STAGES.map((_, index) => {
+    const image = new Image();
+    image.src = './fish' + index + '.webp';
+    return image;
+  });
   const TAU = Math.PI * 2;
   const noise = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   class KunScene {
@@ -49,6 +54,14 @@
       c.save(); c.translate(x, y);
       // The fish may face left, but its eye and fins never turn upside down.
       const flip = Math.cos(angle) < 0; c.rotate(flip ? angle - Math.PI : angle); c.scale(flip ? -1 : 1, 1);
+      const form = forms[shape];
+      if (player && form?.naturalWidth) {
+        const width = r * 2.7;
+        const height = width * form.naturalHeight / form.naturalWidth;
+        c.drawImage(form, -1.38 * r, -height / 2, width, height);
+        c.restore();
+        return;
+      }
       const tail = Math.sin(phase) * .13, whale = shape >= 4;
       c.lineWidth = Math.max(.9, r * .018); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = player ? '#45686a' : '#667d77';
       const fill = color; c.fillStyle = fill;
@@ -108,9 +121,9 @@
     draw(dt = 0) {
       const c = this.ctx, g = this.game, w = this.width, h = this.height;
       this.updateCamera(dt); c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, w, h);
-      const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, '#f1efe1'); wash.addColorStop(.65, '#dfebe0'); wash.addColorStop(1, g.won ? '#c4dbd3' : '#cfded4'); c.fillStyle = wash; c.fillRect(0, 0, w, h);
+      const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, '#f6eac8'); wash.addColorStop(.65, '#a2d4ce'); wash.addColorStop(1, g.won ? '#93c8bf' : '#72b0b6'); c.fillStyle = wash; c.fillRect(0, 0, w, h);
       // Wide, very pale watercolour shafts; no high contrast or flashing.
-      c.fillStyle = '#fffcef20';
+      c.fillStyle = '#fffcdd36';
       for (let i = 0; i < 4; i++) { const x = w * (.05 + i * .3); c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 55, 0); c.lineTo(x + 160, h); c.lineTo(x + 40, h); c.closePath(); c.fill(); }
       c.save(); c.translate(w / 2, h / 2); c.scale(this.scale, this.scale); c.translate(-this.camera.x, -this.camera.y);
       const left = this.camera.x - w / this.scale / 2, top = this.camera.y - h / this.scale / 2;
@@ -118,17 +131,17 @@
       for (let gx = Math.floor(left / 240); gx <= Math.ceil((left + w / this.scale) / 240); gx++) {
         for (let gy = Math.floor(top / 220); gy <= Math.ceil((top + h / this.scale) / 220); gy++) {
           const seed = gx * 71 + gy * 371, x = gx * 240 + noise(seed) * 150, y = gy * 220 + noise(seed + 1) * 150;
-          c.strokeStyle = '#9bb8aa45'; c.lineWidth = 1 / this.scale;
+          c.strokeStyle = '#477f8359'; c.lineWidth = 1 / this.scale;
           c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 12, y - 7, x + 26, y + 5, x + 40, y - 2); c.stroke();
           c.strokeStyle = '#f8f5e6a0';
           c.beginPath(); c.moveTo(x + 14, y + 6); c.quadraticCurveTo(x + 28, y + 10, x + 49, y + 4); c.stroke();
-          if (noise(seed + 2) > .72) this.plant(x + 80, y + 65, seed);
-          c.strokeStyle = '#729c8b30';
+          if (noise(seed + 2) > .57) this.plant(x + 80, y + 65, seed);
+          c.strokeStyle = '#38798073';
           for (let b = 0; b < 2; b++) { c.beginPath(); c.arc(x + b * 21, y - 65 + Math.sin(g.time * .4 + seed + b) * 5, 2.5 + b, 0, TAU); c.stroke(); }
         }
       }
       for (const pearl of g.pearls) {
-        c.save(); c.translate(pearl.x, pearl.y); c.strokeStyle = '#a89b67'; c.fillStyle = '#fff9dc'; c.lineWidth = 1.4;
+        c.save(); c.translate(pearl.x, pearl.y); c.strokeStyle = '#8a6430'; c.fillStyle = '#fff9dc'; c.lineWidth = 1.4;
         c.beginPath(); c.arc(0, 0, 12 + Math.sin(g.time * 2) * 1.5, 0, TAU); c.fill(); c.stroke();
         c.beginPath(); c.moveTo(-5, 0); c.lineTo(5, 0); c.moveTo(0, -5); c.lineTo(0, 5); c.stroke(); c.restore();
       }
@@ -162,7 +175,7 @@
       c.restore(); c.fillStyle = this.paper; c.fillRect(0, 0, w, h);
     }
     plant(x, y, seed) {
-      const c = this.ctx; c.save(); c.translate(x, y); c.globalAlpha = .37; c.strokeStyle = '#89a492'; c.lineWidth = 1.3;
+      const c = this.ctx; c.save(); c.translate(x, y); c.globalAlpha = .66; c.strokeStyle = '#3f7961'; c.lineWidth = 1.3;
       for (let i = 0; i < 4; i++) {
         const bend = Math.sin(seed + i) * 14, height = 20 + noise(seed + i) * 45;
         c.beginPath(); c.moveTo(i * 5, 0); c.quadraticCurveTo(i * 6 + bend, -height / 2, i * 5 + bend, -height); c.stroke();

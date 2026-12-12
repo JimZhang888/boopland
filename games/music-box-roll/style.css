@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 * {
   box-sizing: border-box;
 }
@@ -1457,3 +1458,18 @@ dialog::backdrop {
 }
 
 .mechanism { filter: drop-shadow(1px 2px 0 #69553b3b); }
+
+/* Pencil illustration */
+.work { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.side { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.brand-mark .icon { background: url("./piece.webp") center / contain no-repeat; }
+.brand-mark .icon > * { visibility: hidden; }
+.cell[aria-pressed="true"]::before { background: #42594e; border: 1px solid #695742; box-shadow: inset 1px 1px #28372f88, 0 1px 0 #fffdf5, 0 0 0 1px #d9bc87; border-radius: 48% 53% 46% 51%; }
+.cell.current[aria-pressed="true"]::before { background: #a64b2f; }
+.paper .perfs { opacity: .86; }
+.mechanism svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+
+/* Play surface */
+#instrument { background-image: linear-gradient(#fff3dca6, #fff3dca6), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.editor .paper { background: url("../../assets/game-grain.svg"), repeating-linear-gradient(0deg,#fff2d3 0 6px,#fff5de 7px 14px); box-shadow: 1px 4px 0 #a177433a, inset 0 0 0 2px #ebd7af; } .editor .cell[aria-pressed="true"]::before { box-shadow: inset 1px 2px 1px #2b251e87, 1px 1px 0 #fffcf7; }
+#reference { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }

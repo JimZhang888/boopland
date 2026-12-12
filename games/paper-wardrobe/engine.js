@@ -70,6 +70,55 @@
   add('moonUmbrella','accessory','prop','umbrella','#aebbc9','blue','elegant artistic',0,{rain:1});
   for (const [id,fill] of [['bookshop','#e4e9dc'],['meadow','#e4e8d1'],['concert','#d8dce6'],['gallery','#eee5d9'],['seaside','#e1ebe5'],['night','#d6dce2']]) add(id,'scene','background','background',fill,'','');
   for (const [id,fill] of [['pressedFlowers','#b8c6a2'],['postage','#a1b6b2'],['littleCat','#bfaa8e'],['sparkles','#c9b989']]) add(id,'scene','sticker',id,fill,'','');
+  add('straightLob','hair','hair','hair','#99664b','brown','gentle fresh');
+  add('collarWaves','hair','hair','hair','#99664b','brown','romantic natural');
+  add('pearlLob','hair','hair','hair','#99664b','brown','elegant minimal');
+  add('sportPony','hair','hair','hair','#99664b','brown','fresh minimal');
+  add('doubleBun','hair','hair','hair','#99664b','brown','fresh artistic');
+  add('braidedUpdo','hair','hair','hair','#99664b','brown','elegant romantic');
+  add('laceCami','top','top','cami','#f6e2bd','cream','gentle romantic');
+  add('coralCami','top','top','cami','#d48477','rose','romantic elegant');
+  add('daisyTank','top','top','cami','#92a787','green','natural fresh');
+  add('courtPolo','top','top','top','#7887aa','blue','fresh retro');
+  add('yogaTee','top','top','top','#b896c3','purple','gentle minimal');
+  add('trackZip','top','top','top','#d48477','rose','fresh retro',1);
+  add('sailorSwim','dress','dress','swim','#7887aa','blue','retro fresh',0,{mobility:2});
+  add('dotSwim','dress','dress','swim','#d48477','rose','romantic fresh',0,{mobility:2});
+  add('surfSuit','dress','dress','swim','#7887aa','blue','minimal fresh',0,{mobility:2});
+  add('denimMini','bottom','bottom','bottom','#7887aa','blue','retro natural',1,{mobility:1});
+  add('tierMini','bottom','bottom','bottom','#f6e2bd','cream','gentle romantic',0,{mobility:1});
+  add('roseMini','bottom','bottom','bottom','#d48477','rose','retro gentle',1,{mobility:1});
+  add('graphiteYoga','bottom','bottom','pants','#393742','black','minimal natural',1,{mobility:2});
+  add('lilacYoga','bottom','bottom','pants','#b896c3','purple','gentle fresh',1,{mobility:2});
+  add('trackPants','bottom','bottom','pants','#7887aa','blue','fresh cozy',2,{mobility:2});
+  add('courtSkirt','bottom','bottom','bottom','#f6e2bd','cream','fresh minimal',0,{mobility:2});
+  add('runShorts','bottom','bottom','bottom','#7887aa','blue','minimal fresh',0,{mobility:2});
+  add('latteMini','bottom','bottom','bottom','#99664b','brown','retro cozy',1,{mobility:1});
+  add('rubyGown','dress','dress','gown','#d48477','rose','elegant romantic');
+  add('ivyGown','dress','dress','gown','#92a787','green','elegant natural');
+  add('champagneGown','dress','dress','gown','#f6e2bd','cream','romantic elegant');
+  add('iceGown','dress','dress','gown','#7887aa','blue','artistic elegant');
+  add('violetGown','dress','dress','gown','#b896c3','purple','romantic elegant');
+  add('noirGown','dress','dress','gown','#393742','black','elegant retro');
+  add('rubyHeart','accessory','neck','neck','#d48477','rose','romantic retro');
+  add('jadeDrop','accessory','neck','neck','#92a787','green','natural elegant');
+  add('moonChain','accessory','neck','neck','#7887aa','blue','artistic elegant');
+  add('daisyChain','accessory','neck','neck','#f6e2bd','cream','natural gentle');
+  add('pearlBangle','accessory','bracelet','bracelet','#f6e2bd','cream','elegant gentle');
+  add('goldCuff','accessory','bracelet','bracelet','#99664b','brown','retro elegant');
+  add('jadeBangle','accessory','bracelet','bracelet','#92a787','green','gentle natural');
+  add('silkBand','accessory','bracelet','bracelet','#d48477','rose','romantic gentle');
+  add('leatherWatch','accessory','watch','watch','#99664b','brown','retro minimal');
+  add('petalWatch','accessory','watch','watch','#d48477','rose','natural romantic');
+  add('sportWatch','accessory','watch','watch','#7887aa','blue','fresh minimal');
+  add('goldWatch','accessory','watch','watch','#92a787','green','elegant retro');
+  add('crystalCrown','accessory','hat','hat','#7887aa','blue','elegant romantic');
+  add('daisyCrown','accessory','hat','hat','#f6e2bd','cream','natural gentle');
+  add('roundSpecs','accessory','glasses','glasses','#99664b','brown','artistic retro');
+  add('sunSpecs','accessory','glasses','glasses','#99664b','brown','minimal fresh');
+  add('mintCrop','top','top','crop','#92a787','green','natural fresh');
+  add('navyCrop','top','top','crop','#7887aa','blue','minimal fresh');
+  add('peachCrop','top','top','crop','#d48477','rose','gentle fresh');
   const byId = Object.fromEntries(items.map(item => [item.id, item]));
   const tasks = [
     {id:'rain',type:'challenge',background:'bookshop',weather:'rain',style:['gentle','retro'],activity:'walk',reward:'rainCape'},
@@ -87,8 +136,8 @@
   ];
   const rewards = new Set(tasks.map(task => task.reward));
   const categories = ['hair','top','bottom','dress','coat','feet','accessory','scene'];
-  const slots = ['hair','top','bottom','dress','coat','shoes','socks','hat','neck','bag','prop','background','sticker'];
-  const defaultOutfit = {hair:'honeyBob',top:'oatKnit',bottom:'sagePleats',dress:null,coat:null,shoes:'rainBoots',socks:'creamSocks',hat:null,neck:null,bag:'bookBag',prop:'clearUmbrella',background:'bookshop',sticker:'pressedFlowers',skin:0};
+  const slots = ['hair','top','bottom','dress','coat','shoes','socks','hat','neck','bracelet','watch','glasses','bag','prop','background','sticker'];
+  const defaultOutfit = {hair:'honeyBob',top:'oatKnit',bottom:'sagePleats',dress:null,coat:null,shoes:'rainBoots',socks:'creamSocks',hat:null,neck:null,bracelet:null,watch:null,glasses:null,bag:'bookBag',prop:'clearUmbrella',background:'bookshop',sticker:'pressedFlowers',skin:0,hairColor:0,lipColor:0};
   const unlocked = state => items.filter(item => !rewards.has(item.id) || state.unlocked.includes(item.id));
   function freshState(){return {version:1,outfit:{...defaultOutfit},unlocked:[],scores:{},album:[],mode:'free',task:'rain'};}
   function cleanOutfit(raw, state) {
@@ -102,6 +151,7 @@
     if(result.dress){result.top=null;result.bottom=null;}
     else {if(!result.top) result.top=defaultOutfit.top;if(!result.bottom)result.bottom=defaultOutfit.bottom;}
     result.skin=[0,1,2].includes(raw.skin)?raw.skin:0;
+    for(const key of ['hairColor','lipColor'])result[key]=Number.isInteger(raw[key])&&raw[key]>=0&&raw[key]<=5?raw[key]:0;
     return result;
   }
   function sanitize(raw) {
@@ -175,6 +225,10 @@
   }
   const inspirations = [
     {top:'sageCardigan',bottom:'cocoaTrousers',shoes:'maryJanes',hair:'inkBraid',hat:'beret',bag:'canvasTote',background:'meadow'},
+    {top:'mintCrop',bottom:'graphiteYoga',shoes:'canvasShoes',hair:'sportPony',watch:'sportWatch',background:'meadow'},
+    {dress:'ivyGown',shoes:'balletShoes',hair:'braidedUpdo',neck:'jadeDrop',bracelet:'goldCuff',background:'concert'},
+    {top:'laceCami',bottom:'denimMini',shoes:'sandals',hair:'straightLob',bracelet:'silkBand',watch:'petalWatch',background:'gallery'},
+    {dress:'sailorSwim',shoes:'sandals',hair:'collarWaves',glasses:'sunSpecs',background:'seaside'},
     {dress:'teaDress',shoes:'balletShoes',hair:'chestnutWaves',hat:'roseBow',neck:'pearlCollar',background:'gallery',prop:'daisies'},
     {top:'sailorShirt',bottom:'denimCulottes',shoes:'canvasShoes',hair:'shortAsh',background:'seaside',bag:'canvasTote'},
     {dress:'nightDress',shoes:'ankleBoots',socks:'darkTights',coat:'woolCoat',hair:'cloudBun',neck:'pearlCollar',background:'concert'},

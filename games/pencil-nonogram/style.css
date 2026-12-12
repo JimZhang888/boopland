@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{--paper:#f5f3eb;--sheet:#fffef7;--ink:#424c40;--muted:#737c6d;--line:#d8dccd;--green:#5b7352;--sage:#dce5d8;--ochre:#b39b67;--serif:"KaiTi","STKaiti","Kaiti SC","Iowan Old Style",Georgia,serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.38;cursor:default}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}.svg-library{position:absolute;width:0;height:0;overflow:hidden}.icon{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.paper-grain{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.32' d='M0 0h150v150H0z'/%3E%3C/svg%3E")}
 .game-shell{height:100vh;height:100dvh;min-height:300px;max-width:1440px;margin:auto;padding:0 max(32px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(32px,env(safe-area-inset-left));padding-top:env(safe-area-inset-top);display:grid;grid-template-rows:76px minmax(0,1fr) 36px;gap:22px}.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:15px;border-bottom:1px solid var(--line)}.back-link{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;color:#626c5e;font-size:12px}.back-link>span:first-child{font-size:26px}.wordmark{font:600 28px/1 Georgia,serif;letter-spacing:-1.4px}.wordmark span{color:#96a47c}.top-actions{justify-self:end;display:flex;align-items:center;gap:14px}.icon-button{width:44px;height:44px;border:1px solid var(--line);border-radius:50% 46% 49% 45%;background:transparent;display:grid;place-items:center;flex-shrink:0;font:23px var(--serif)}.album-button{display:flex;align-items:center;gap:9px;min-height:44px;padding:5px 0;border:0;background:none;font-size:12px}.album-button .icon{width:24px}#album-count{font:italic 13px Georgia,serif;color:var(--muted);font-variant-numeric:tabular-nums}.icon-button:hover,.album-button:hover{color:var(--green);background:#dce5d847}.desk{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,614px) minmax(190px,1fr);gap:clamp(24px,3.2vw,48px);align-items:center;min-height:0}.eyebrow{display:block;font-size:10px;font-weight:500;line-height:1.6;letter-spacing:1.5px;color:var(--muted);margin:0}.margin-note{max-width:187px;justify-self:center;transform:rotate(-3deg)}.hand-note{font:28px/1.8 var(--serif);white-space:pre-line;margin:18px 0 0}.note-arrow{width:155px;height:65px;fill:none;stroke:#9aa286;stroke-width:1.2;stroke-linecap:round}.mini-lesson{transform:rotate(3deg);padding:18px 0 0;margin-top:12px;border-top:1px dashed #c6cdbb}.mini-lesson strong{display:block;font:italic 24px Georgia,serif;margin:0 0 13px}.example-line{display:flex;align-items:center}.example-line i{width:29px;height:29px;display:grid;place-items:center;border:1px solid #a7b297;border-right:0;font:19px Georgia,serif;color:#919e82;position:relative;background:#fffef7}.example-line i:last-child{border-right:1px solid #a7b297}.example-line .inked:before{content:"";position:absolute;inset:3px;background:repeating-linear-gradient(135deg,#6f8265 0 2px,#899a7f 2px 3px);border-radius:2px 1px 3px 2px}.mini-lesson p{font:15px/1.8 var(--serif);white-space:pre-line;color:var(--muted);margin:13px 0 0}.cat-doodle{display:block;width:145px;height:122px;margin:28px 0 0 2px;color:#858b76;stroke-width:1.4;transform:rotate(3deg)}
@@ -28,3 +29,28 @@ dialog{color:var(--ink);background:var(--sheet);font-family:var(--sans);width:mi
 }
 .cell:nth-child(3n).is-filled::before{transform:rotate(1.7deg)}
 .cell:nth-child(5n).is-filled::before{transform:rotate(-2deg)}
+
+/* 铅笔数织 · 噗通纸绘 */
+.notebook, .tools-panel {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.board-frame { border-color: #b1976c; }
+.board .cell:not(.is-filled,.is-error,.is-hint,.is-hover) { background-color: #fffae9; }
+.cell.is-filled:not(.is-error) { background-image: var(--pencil-hatch); }
+.clue.is-active { background-color: #ffdf99; color: #68431e; }
+.tools-panel .selection { background-color: #f3dfb1; }
+.tape { background-color: #e0ba6b57; }
+
+.board-frame {
+ background: url("../../assets/game-grain.svg"),#e6eac0; border-color:#795932;
+ box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+}
+.board .cell:not(.is-filled,.is-error,.is-hint,.is-hover) { background:url("../../assets/game-grain.svg"),#fff9df; border-color:#ad8a57; }
+.board .cell.is-filled:not(.is-error) { background-image:url("../../assets/game-grain.svg"),repeating-linear-gradient(122deg,transparent 0 3px,#fff9dc4c 3px 4px); }
+.cell.group-right {border-right-color:#6b4b2c;}
+.cell.group-bottom {border-bottom-color:#6b4b2c;}
+.clue.is-active {color:#7a391c;background-color:#ffcd6e;}
+.pencil-case {background:url("../../assets/desk-timber.svg"),#fae6b9;}

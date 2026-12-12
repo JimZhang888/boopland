@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 * { box-sizing: border-box }
 :root {
   color-scheme: light;
@@ -120,3 +121,15 @@ dialog::backdrop { background: #37463754 }
 .shell{grid-template-columns:minmax(0,1fr)}
 .sheet,.caption{min-width:0}.brand h1,.caption h2{overflow-wrap:anywhere;hyphens:auto}.sheet-head .outline{flex:none}
 @media(max-width:400px){.brand svg{display:none}.brand h1{font-size:19px}.mast{gap:6px}.mast .quality-button{font-size:12px;padding-inline:6px}}
+
+/* Pencil illustration */
+.toolbox { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.postcard img { padding: 5px; object-fit: contain; background: #fcf2df; }
+@media (min-width: 740px) and (min-height: 560px) {
+  .tool-heading::before { content: ""; display: inline-block; flex: none; width: 31px; height: 31px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+#board text { filter: drop-shadow(0 1.5px 0 #76593629); }
+
+/* Play surface */
+#stage { background-image: linear-gradient(#fff8e68a, #fff8e68a), url("../../assets/paper-play/grass.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.toolbox { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

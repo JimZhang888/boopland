@@ -42,21 +42,21 @@
         needles+='M'+xx+' '+yy.toFixed(1)+'l'+(Math.cos(angle)*len).toFixed(1)+' '+(Math.sin(angle)*len).toFixed(1);
       }
     }
-    return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+path('M-41 1Q-38-7-29-7Q-29-14-15-13Q-3-23 7-16Q22-18 23-10Q42-10 39 0Q22 3 12 0Q-11 7-20 2Z','#a3af94')+line(needles,'#526654',.88)+'</g>';
+    return '<g transform="translate('+x+' '+y+') scale('+scale+')">'+path('M-41 1Q-38-7-29-7Q-29-14-15-13Q-3-23 7-16Q22-18 23-10Q42-10 39 0Q22 3 12 0Q-11 7-20 2Z','#90ad83')+line(needles,'#395a44',.88)+'</g>';
   }
   function pine(x,y,s,flip=1) {
     return '<g transform="translate('+x+' '+y+') scale('+s*flip+' '+s+')">'+
       path('M-13 6Q-3-5-2-26Q0-45 8-62Q9-78 5-105L10-113Q12-94 14-82Q21-90 31-94L43-111L47-112L36-92L18-78L12-60Q5-40 7-30L17-47L32-54L46-68L50-67L37-49L21-41L10-22L7-5L18 2L2 0Z','#7e806b',hand)+
       line('M0-25Q0-45 8-57M8-61L-9-69L-25-91M-7-68L-31-72L-47-85M11-88L-4-101L-18-108M31-94L57-94L70-103M29-53L60-55L72-66','#586450',3)+
-      line('M-4-6Q2-31 4-43M9-73L11-88','#c4c1a7',1.6)+
+      line('M-4-6Q2-31 4-43M9-73L11-88','#be9a71',1.6)+
       [[-28,-90,.7],[-53,-84,.65],[-22,-109,.74],[7,-115,.76],[47,-112,.67],[72,-103,.69],[76,-67,.76],[50,-70,.67]].map((a,i)=>pineCrown(...a,i+21)).join('')+'</g>';
   }
   function pavilion() {
     return '<g transform="translate(197 189) scale(.73)">'+
       path('M-29 2v-28l6-5v33m36 0v-33l6 4V3','#68776c')+
       path('M-68-31q26 1 46-19L-4-65l4-11 4 13q18 21 40 29l24 2-14 6h-104Z','#68786e','stroke="#57675f" stroke-width="1.6"')+
-      line('M-59-30q36-1 58-30q18 24 54 30M-43-32l25-15m-14 15 20-16m2 15 8-19m11 17-4-13m19 16-12-14','#bec4af',1.3)+
-      path('M-39 4h75l9 5h-92Z','#7d8979')+line('M-32-7h62m-53-5v15m12-15v15m12-15v15m12-15v15','#899381',2)+'</g>';
+      line('M-59-30q36-1 58-30q18 24 54 30M-43-32l25-15m-14 15 20-16m2 15 8-19m11 17-4-13m19 16-12-14','#9fb9a5',1.3)+
+      path('M-39 4h75l9 5h-92Z','#607c6c')+line('M-32-7h62m-53-5v15m12-15v15m12-15v15m12-15v15','#689186',2)+'</g>';
   }
 
   function bridge() {
@@ -64,12 +64,12 @@
     const walls = 'M151 287Q210 243 499 244Q787 242 849 288L854 333Q805 305 762 307Q711 311 697 352L660 353Q633 291 575 296Q526 295 513 354H485Q469 294 421 296Q364 292 338 354L300 353Q282 310 234 307Q182 305 148 332Z';
     for(let i=0;i<5;i++){
       const x=centers[i], y=deck[i];
-      stones+=path('M'+(x-54)+' '+(y+1)+'l9-10 95 1 5 9-6 13-98-1Z',i%2?'#d7d1b9':'#ded9c3',hand)+
-        line('M'+(x-51)+' '+(y+2)+'q49 2 101-1','#8c8c78',1.3)+
+      stones+=path('M'+(x-54)+' '+(y+1)+'l9-10 95 1 5 9-6 13-98-1Z',i%2?'#c3ccae':'#c6d8c5',hand)+
+        line('M'+(x-51)+' '+(y+2)+'q49 2 101-1','#85755d',1.3)+
         '<g transform="translate('+x+' '+y+')" opacity=".79">'+
-        line('M-41-4l10-1 9 1m-14 12 8 1m-13 1 7 1m57-16 14 .5m-5 11 10-1m-13 4 11-1m-61-16-4 3-5 .5m64 2 5 4 7 1','#9b9077',.74)+
-        line('M-46-6l25-1m41 0 10 1m9 13 6-1m-90 3 9 .6','#eee6cd',.9)+'</g>'+
-        '<g class="cell-mark" data-cell="'+i+'" transform="translate('+x+' '+(y+8)+')"><rect x="-17" y="-8" width="34" height="16" rx="6" fill="#ebe6d4"/><text y="4.3" text-anchor="middle" fill="#5c6053" font-family="Georgia,serif" font-size="13">'+['I','II','III','IV','V'][i]+'</text></g>';
+        line('M-41-4l10-1 9 1m-14 12 8 1m-13 1 7 1m57-16 14 .5m-5 11 10-1m-13 4 11-1m-61-16-4 3-5 .5m64 2 5 4 7 1','#967350',.74)+
+        line('M-46-6l25-1m41 0 10 1m9 13 6-1m-90 3 9 .6','#fae5b8',.9)+'</g>'+
+        '<g class="cell-mark" data-cell="'+i+'" transform="translate('+x+' '+(y+8)+')"><rect x="-17" y="-8" width="34" height="16" rx="6" fill="#faedcf"/><text y="4.3" text-anchor="middle" fill="#5c6053" font-family="Georgia,serif" font-size="13">'+['I','II','III','IV','V'][i]+'</text></g>';
     }
     const rand=random(33);
     for(let i=0;i<75;i++) {
@@ -77,7 +77,7 @@
       cracks+=line('M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(3+rand()*8).toFixed(1)+' -3','#8d9380',.8);
     }
     return '<defs><clipPath id="wall-clip">'+path(walls,'white')+'</clipPath></defs>'+
-      path(walls,'#b0b4a0',hand)+'<g clip-path="url(#wall-clip)">'+
+      path(walls,'#8ba58b',hand)+'<g clip-path="url(#wall-clip)">'+
       line('M140 281Q504 252 854 282M144 300Q502 271 850 301M279 290l-3-16m63-3-3 16m49-20-3 15m52 0-1-16m65 14 1-14m75 19-2-19m71 22-4-20m62 26-4-19m50 4 8 20m45-10 4 11','#89907e')+
       path('M134 331Q226 258 293 325L310 344Q330 282 404 279Q472 274 501 327Q528 272 600 280Q652 283 686 336Q745 264 856 307V364H138Z','#8e9a88')+
       cracks+'</g>'+stones+
@@ -145,6 +145,13 @@
       path('M-9-2L39 0l7 2-54-1Z','#e2e3d8',hand)+line('M-12-5l-1 7m-10-4 11 1',dark,2.6)+
       path('M-31-12q5-5 11 1l4 5 7 2-1 4-14-2-8-5Z',light,hand)+
       path('M-10-4l6 1 2 3-8-1Z','#d9b89a',hand)+'</g>';
+    if (hero || style === 'pine') {
+      const sprite = hero ? 'teal.webp' : 'straw.webp';
+      const flip = hero ? '' : ' transform="scale(-1 1)"';
+      return '<ellipse class="ground-shadow" cy="1" rx="30" ry="4" fill="#704820" opacity=".17"/>' +
+        '<g class="upright"><g class="pose"><image href="' + sprite + '" x="-51" y="-102" width="104" height="104" preserveAspectRatio="xMidYMax meet"' + flip + '/></g></g>' + fallen +
+        '<g class="landing-dust" opacity="0">' + line('M-53 0l-7-3m11-1-3-4m88 7 6-3','#877c67',1.4) + '</g>';
+    }
     return '<ellipse class="ground-shadow" cy="1" rx="28" ry="3.7" fill="#6f7869" opacity=".25"/>'+
       '<g class="upright"><g class="pose">'+
       path('M-8-34l11 3-14 24-13 5-2-4 11-10Z',dark,hand)+path('M2-35l10-1 14 27 8 5-2 4-16-3-6-12-15-11Z',dark,hand)+

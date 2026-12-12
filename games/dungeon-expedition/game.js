@@ -32,7 +32,7 @@
   function setText(id,key,values){$(id).textContent=t(key,values);}
   function render(){
     const p=state.player,st=E.stats(state);document.title=t('title');
-    setText('floor','floor',{n:state.floor});setText('key-state',state.key?'keyYes':'keyNo');$('hp').textContent=p.hp+' / '+st.maxHP;
+    setText('floor','floor',{n:state.floor});$('hp').textContent=p.hp+' / '+st.maxHP;
     $('health-fill').style.width=(p.hp/st.maxHP*100)+'%';$('health-fill').classList.toggle('low',p.hp<st.maxHP*.3);
     for(const key of ['attack','defense'])setText(key,key,{n:st[key]});setText('gold','gold',{n:p.gold});setText('focus','focus',{n:p.focus+'/'+st.maxFocus});
     setText('level','level',{n:p.level});setText('turn','turns',{n:state.turn});setText('position','position',{x:p.x+1,y:p.y+1});
@@ -48,44 +48,149 @@
     $('sweep').disabled=!started||state.status!=='playing'||p.focus<2||!state.enemies.some(e=>E.distance(e,p)===1);
     $('bomb').setAttribute('aria-label',t('bomb')+' · '+p.bombs+(near?' · '+t('target')+': '+t(near.type):''));
     $('potion').setAttribute('aria-label',t('potion')+' · '+p.potions+' · +'+st.heal);
-    setText('overview',overview?'mapBack':'map');
+    setText('view-label',overview?'mapBack':'map');
+    $('overview').setAttribute('aria-pressed',String(overview));
+    const threat = $('nearby').parentElement;
+    const symbol = near ? near.type : 'leaf';
+    threat.classList.toggle('warning', !!near?.intent);
+    updateMark(threat,symbol);
+    const goal = document.querySelector('.floor-badge');
+    goal.classList.toggle('acquired', state.key);
+    const finalFloor = state.floor === E.LAST;
+    setText('key-state',state.key ? 'keyYes' : finalFloor ? 'needBoss' : 'keyNo');
+    updateMark(goal,state.key ? 'seal' : finalFloor ? 'boss' : 'warden');
     board.setAttribute('aria-label',t('boardLabel')+' '+t('turnPosition',{turn:state.turn,x:p.x+1,y:p.y+1,hp:p.hp})+' '+$('nearby').textContent);
     draw();
+  }
+  function updateMark(container,kind){
+    const canvas=container.querySelector('canvas');
+    if(canvas.dataset.mark===kind)return;
+    canvas.dataset.mark=kind;
+    art.paintMarks(container);
   }
   function draw(){view=paintMap(state,overview,aim);}
   function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
   function button(key,fn,primary=false){const b=el('button',t(key),primary?'primary':'');b.addEventListener('click',fn);return b;}
-  function openDialog(title,kind,canClose=true){dialogView=kind;$('dialog-title').textContent=t(title);$('dialog-body').replaceChildren();$('dialog-close').disabled=!canClose;dialog.dataset.canClose=String(canClose);if(!dialog.open){lastFocus=document.activeElement;dialog.showModal();}return $('dialog-body');}
+  function openDialog(title,kind,canClose=true){
+    dialogView=kind;
+    dialog.dataset.page=kind;
+    dialog.dataset.canClose=String(canClose);
+    dialog.classList.toggle('intro',kind==='setup'&&!started);
+    $('dialog-title').textContent=t(title);
+    $('dialog-body').replaceChildren();
+    $('dialog-close').disabled=!canClose;
+    if(!dialog.open){
+      lastFocus=document.activeElement;
+      dialog.showModal();
+    }
+    return $('dialog-body');
+  }
   function closeDialog(){dialog.close();dialogView=null;if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});else board.focus({preventScroll:true});}
   function fitDialog(body){
     const scroll=el('div',undefined,'dialog-scroll');
     for(const node of [...body.children])if(!node.classList.contains('dialog-actions'))scroll.append(node);
     body.prepend(scroll);
+    $('dialog-title').focus({preventScroll:true});
   }
   function storageNote(body){body.append(el('p',t(!storageOK?'saveOff':badSave?'saveBad':'saveOk'),storageOK&&!badSave?'muted':'storage-note'));}
+  function icon(kind){
+    const mark=el('canvas');
+    mark.width=mark.height=96;
+    mark.dataset.mark=kind;
+    mark.setAttribute('aria-hidden','true');
+    return mark;
+  }
+  // Retain a pending selection across the field guide and live language changes.
+  let setupDraft;
+  function rememberSetup(){
+    if (dialogView==='setup') {
+      setupDraft={role:$('role-select').value,difficulty:$('difficulty-select').value,seed:$('seed-input').value};
+    }
+  }
   function showSetup(){
+    rememberSetup();
     const body=openDialog(started?'restartTitle':'title','setup',started);
-    const cover=el('img',undefined,'expedition-cover');cover.src='./assets/lantern-arch.webp';cover.alt='';
-    if(!started)body.append(cover);
     body.append(el('p',t(started?'restartText':'subtitle')));
     const row=el('div',undefined,'form-row'),roleLabel=el('label',t('role')),difficultyLabel=el('label',t('difficulty')),role=el('select'),difficulty=el('select');role.id='role-select';difficulty.id='difficulty-select';
     for(const k of Object.keys(E.ROLES)){const option=el('option',t(k));option.value=k;role.append(option);}for(const k of Object.keys(E.DIFFICULTIES)){const option=el('option',t(k));option.value=k;difficulty.append(option);}
-    role.value=started?state.role:'guardian';difficulty.value=started?state.difficulty:'normal';roleLabel.append(role);difficultyLabel.append(difficulty);row.append(roleLabel,difficultyLabel);body.append(row);
-    const roleNote=el('p',t(role.value+'Desc'),'role-note');role.addEventListener('change',()=>roleNote.textContent=t(role.value+'Desc'));body.append(roleNote,el('p',t('difficultyHelp'),'tiny'));
-    const seedLabel=el('label',t('seed'),'seed-field'),seed=el('input');seed.id='seed-input';seed.maxLength=40;seed.value=started?state.seed:freshSeed();seed.spellcheck=false;seed.autocomplete='off';seedLabel.append(seed);body.append(seedLabel);storageNote(body);
-    const actions=el('div',undefined,'dialog-actions');actions.append(button('start',()=>{state=E.newGame({seed:seed.value.trim()||freshSeed(),role:role.value,difficulty:difficulty.value});started=true;badSave=false;overview=false;aim=null;record.floor=Math.max(record.floor,1);persist();closeDialog();render();announce(t('enter',{floor:1}));board.focus({preventScroll:true});},true));actions.append(button(started?'cancel':'help',started?showMenu:showHelp));body.append(actions);fitDialog(body);
+    role.value=setupDraft?.role??state.role;
+    difficulty.value=setupDraft?.difficulty??state.difficulty;
+    roleLabel.append(role);
+    difficultyLabel.append(difficulty);
+    row.append(roleLabel,difficultyLabel);
+    body.append(row);
+    const roleNote=el('p',undefined,'role-note'), note=el('span');
+    const refreshRole=()=>{
+      note.textContent=t(role.value+'Desc');
+      roleNote.replaceChildren(icon({guardian:'armor',scout:'weapon',alchemist:'potion'}[role.value]),note);
+      art.paintMarks(roleNote);
+    };
+    role.addEventListener('change',refreshRole);refreshRole();
+    body.append(roleNote,el('p',t('difficultyHelp'),'tiny'));
+    const seedLabel=el('label',t('seed'),'seed-field'),seed=el('input');
+    seed.id='seed-input';
+    seed.maxLength=40;
+    seed.value=setupDraft?.seed??(started?state.seed:freshSeed());
+    setupDraft=null;
+    seed.spellcheck=false;
+    seed.autocomplete='off';
+    seedLabel.append(seed);
+    body.append(seedLabel);
+    storageNote(body);
+    const actions=el('div',undefined,'dialog-actions');
+    actions.append(button('start',()=>{
+      state=E.newGame({seed:seed.value.trim()||freshSeed(),role:role.value,difficulty:difficulty.value});
+      started=true;
+      document.body.classList.remove('opening');
+      badSave=false;
+      overview=false;
+      aim=null;
+      record.floor=Math.max(record.floor,1);
+      persist();
+      closeDialog();
+      render();
+      announce(t('enter',{floor:1}));
+      board.focus({preventScroll:true});
+    },true));
+    actions.append(button(started?'cancel':'help',started?showMenu:showHelp));
+    body.append(actions);
+    fitDialog(body);
   }
-  function showMenu(){if(!started){showSetup();return;}const body=openDialog('menu','menu');body.append(el('p',t('result',{floor:state.floor,turns:state.turn,kills:state.kills})),el('p',t('seed')+': '+state.seed),el('p',t('record',record)));storageNote(body);const actions=el('div',undefined,'dialog-actions');actions.append(button('continue',closeDialog,true),button('newRun',showSetup),button('help',showHelp));body.append(actions);fitDialog(body);}
-  function showHelp(){const body=openDialog('help','help',started);for(const key of ['rulesGoal','rulesMove','rulesCombat','rulesItems','rulesProgress','rulesSave'])body.append(el('p',t(key),'help-section'));const actions=el('div',undefined,'dialog-actions');actions.append(button(started?'close':'start',started?closeDialog:showSetup,true));body.append(actions);fitDialog(body);}
-  function showCamp(){const body=openDialog('camp','camp');body.append(el('p',t(state.map.campUsed?'usedCamp':'campHelp')));const actions=el('div',undefined,'dialog-actions');const rest=button('rest',()=>{closeDialog();act({type:'rest'});},true),forge=button('forge',()=>{closeDialog();act({type:'forge'});});forge.textContent=t('forgeCost',{n:18+state.floor*2});rest.disabled=state.map.campUsed||state.player.hp===E.stats(state).maxHP;forge.disabled=state.map.campUsed||state.player.gold<18+state.floor*2;actions.append(rest,forge,button('cancel',closeDialog));body.append(actions);fitDialog(body);}
+  function showMenu(){
+    if(!started){showSetup();return;}
+    const body=openDialog('menu','menu');
+    const illustration=el('img',undefined,'resume-art');
+    illustration.src='cover-play.webp';
+    illustration.alt='';
+    body.append(illustration,el('p',t('result',{floor:state.floor,turns:state.turn,kills:state.kills})),
+      el('p',t('seed')+': '+state.seed),el('p',t('record',record)));
+    storageNote(body);
+    const actions=el('div',undefined,'dialog-actions');
+    actions.append(button('continue',closeDialog,true),button('newRun',showSetup),button('help',showHelp));
+    body.append(actions);
+    fitDialog(body);
+  }
+  function showHelp(){
+    rememberSetup();
+    const body=openDialog('help','help',started);
+    for(const [key,kind] of Object.entries({rulesGoal:'warden',rulesMove:'player',rulesCombat:'danger',rulesItems:'potion',rulesProgress:'camp',rulesSave:'book'})){
+      const section=el('p',undefined,'help-section');
+      section.append(icon(kind),el('span',t(key)));
+      body.append(section);
+    }
+    art.paintMarks(body);
+    const actions=el('div',undefined,'dialog-actions');
+    actions.append(button(started?'close':'start',started?closeDialog:showSetup,true));
+    body.append(actions);fitDialog(body);
+  }
+  function showCamp(){const body=openDialog('camp','camp');body.append(icon('camp'));art.paintMarks(body);body.append(el('p',t(state.map.campUsed?'usedCamp':'campHelp')));const actions=el('div',undefined,'dialog-actions');const rest=button('rest',()=>{closeDialog();act({type:'rest'});},true),forge=button('forge',()=>{closeDialog();act({type:'forge'});});forge.textContent=t('forgeCost',{n:18+state.floor*2});rest.disabled=state.map.campUsed||state.player.hp===E.stats(state).maxHP;forge.disabled=state.map.campUsed||state.player.gold<18+state.floor*2;actions.append(rest,forge,button('cancel',closeDialog));body.append(actions);fitDialog(body);}
   function showResult(){
     const won=state.status==='won',body=openDialog(won?'wonTitle':'lostTitle','result');
-    const vignette=el('div',undefined,'result-art');
-    for(const kind of (won?['player','boss']:['player','camp'])){
-      const mark=el('canvas');mark.width=mark.height=128;mark.dataset.mark=kind;mark.setAttribute('aria-hidden','true');vignette.append(mark);
-    }
+    const vignette=el('img',undefined,'result-art');
+    vignette.src=won?'assets/dawn.webp':'assets/embers.webp';
+    vignette.alt='';
     body.append(vignette,el('p',t('result',{floor:state.floor,turns:state.turn,kills:state.kills}),'result'),el('p',t('record',record)),el('p',t('seed')+': '+state.seed));
-    const actions=el('div',undefined,'dialog-actions');actions.append(button('newRun',showSetup,true),button('map',()=>{overview=true;closeDialog();render();}));body.append(actions);fitDialog(body);art.paintMarks(vignette);
+    const actions=el('div',undefined,'dialog-actions');actions.append(button('newRun',showSetup,true),button('map',()=>{overview=true;closeDialog();render();}));body.append(actions);fitDialog(body);
   }
   for(const b of document.querySelectorAll('[data-move]'))b.addEventListener('click',()=>{const[dx,dy]=b.dataset.move.split(',').map(Number);act({type:'move',dx,dy});});
   $('guard').addEventListener('click',()=>act({type:'guard'}));$('sweep').addEventListener('click',()=>act({type:'sweep'}));$('potion').addEventListener('click',()=>act({type:'potion'}));$('bomb').addEventListener('click',useBomb);$('interact').addEventListener('click',interact);
@@ -96,6 +201,7 @@
   window.addEventListener('boopland:languagechange',()=>{const active=dialogView;render();announce(message(state.log.at(-1)));if(active)({setup:showSetup,menu:showMenu,help:showHelp,camp:showCamp,result:showResult})[active]();});
   new ResizeObserver(draw).observe(board.parentElement);
   window.addEventListener('pagehide',()=>{if(started)persist();});
+  document.body.classList.toggle('opening',!started);
   art.load(draw);
   render();announce(message(state.log.at(-1)));if(!started)showSetup();else if(state.status==='playing')showMenu();else showResult();
 })();

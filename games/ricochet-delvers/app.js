@@ -58,11 +58,11 @@
     if (state.phase === 'battle') E.pause(state, true);
     setMode(next); save();
   }
-  function orbDot(type) { const node = el('span', E.TYPES[type].glyph, 'orb-dot'); node.style.backgroundColor = E.TYPES[type].color + '70'; node.setAttribute('aria-hidden', 'true'); return node; }
+  function orbDot(type) { const node = el('span', E.TYPES[type].glyph, 'orb-dot'); node.style.backgroundColor = (type === 'ember' ? '#f2a442' : E.TYPES[type].color) + '70'; node.setAttribute('aria-hidden', 'true'); return node; }
   function instruction(number, key) { const item = el('div', null, 'instruction'); item.append(el('b', number), el('p', t(key))); body.append(item); }
   function drawGuide(isWelcome) {
     $('modal-title').textContent = t(isWelcome ? 'introHeading' : 'help');
-    if (isWelcome) { const image = el('img', null, 'welcome-cover'); image.src = './cover-boop.webp'; image.alt = ''; body.append(image); }
+    if (isWelcome) { const image = el('img', null, 'welcome-cover'); image.src = './cover-play.webp'; image.alt = ''; body.append(image); }
     body.append(el('p', t('introLead'), 'lead'));
     ['howMove', 'howAim', 'howPulse', 'howBuild', 'howGoal'].forEach((key, index) => instruction(String(index + 1).padStart(2, '0'), key));
     body.append(el('p', t('duration'), 'muted'));
@@ -141,7 +141,12 @@
     }
     if (mode === 'victory' || mode === 'defeat') {
       const victory = mode === 'victory'; $('modal-title').textContent = t(victory ? 'victoryTitle' : 'defeatTitle');
-      const image = el('img', null, 'result-art'); image.src = './cover-boop.webp'; image.alt = '';
+      const image = el('div', '', 'result-art');
+      const keeper = el('img'); keeper.src = './hero-boop.webp'; keeper.alt = '';
+      image.append(keeper, el('span', victory ? '✦' : '↻'));
+      const keep = el('img'); keep.src = victory ? './keep.svg' : './keep-dusk.svg'; keep.alt = '';
+      image.append(keep);
+      image.setAttribute('aria-hidden', 'true');
       body.append(image, el('p', t(victory ? 'victoryLead' : 'defeatLead'), 'lead'), el('p', resultText(), 'result-stats'), el('p', t('elapsed', { time: timeText() })), el('p', t('seedLabel', { n: state.seed }), 'muted'));
       actions.append(action(t('arsenal'), () => showAuxiliary('arsenal'), 'secondary', 'arsenal'), action(t('newSeed'), freshRun, 'primary', 'new-run'));
     }
@@ -192,7 +197,7 @@
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = width; ctx.stroke(); }
   }
   function line(points, color = '#87927a', width = 1) { path(points, null, color, width, false); }
-  const chapterWash = ['#e3e8d6', '#e2e8e2', '#e1e7e8', '#e6e3df'];
+  const chapterWash = ['#faf1d9', '#eef0da', '#e6efed', '#f1e8df'];
   function scenery() {
     const c = E.chapter(state); ctx.fillStyle = chapterWash[c]; ctx.fillRect(0, 0, 600, 480);
     ctx.fillStyle = '#f5f3e781'; ctx.fillRect(22, 18, 556, 405);
@@ -209,6 +214,10 @@
     path([[6, 17], [21, 13], [23, 407], [7, 414]], '#b6c0a8');
     path([[579, 13], [594, 18], [593, 415], [578, 408]], '#b6c0a8');
     path([[21, 14], [579, 14], [579, 27], [21, 25]], '#bec8b1');
+    for (let y=40; y<401; y+=32) {
+      line([[7,y],[22,y+1]],'#858e72',.9);
+      line([[579,y+9],[593,y+7]],'#858e72',.9);
+    }
     line([[10, 23], [12, 403]], '#edf0df', 2); line([[586, 25], [584, 407]], '#e6eadb', 2);
     for (let y = 45; y < 410; y += 35) { line([[7, y], [22, y - 1]], '#8c987d'); line([[578, y + 9], [594, y + 10]], '#8c987d'); }
     // Chapter motifs remain behind the readable battle field.
@@ -225,10 +234,10 @@
     ctx.setLineDash([5, 7]); line([[27, 397], [573, 397]], '#b6a78a', 1.4); ctx.setLineDash([]);
     ctx.fillStyle = '#ddd9c4'; ctx.fillRect(23, 405, 554, 49);
     for (let x = 30; x < 575; x += 48) line([[x, 412], [x + 30, 412], [x + 31, 441], [x + 3, 443]], '#b4b49d60', 1);
-    path([[2, 460], [599, 460], [600, 480], [0, 480]], '#bbc2a9');
+    path([[2, 460], [599, 460], [600, 480], [0, 480]], '#d8bf99');
     for (let x = 4; x < 600; x += 42) {
-      path([[x, 462], [x, 449], [x + 24, 448], [x + 26, 461]], '#c9cfb7');
-      path([[x + 17, 451], [x + 24, 448], [x + 26, 461], [x + 19, 462]], '#aeb9a1', '#a2ae96', .6);
+      path([[x, 462], [x, 449], [x + 24, 448], [x + 26, 461]], '#e8ceaa');
+      path([[x + 17, 451], [x + 24, 448], [x + 26, 461], [x + 19, 462]], '#cbab82', '#a2ae96', .6);
       line([[x + 3, 456], [x + 5, 452], [x + 18, 451]], '#e8ead9', 1);
       line([[x + 11, 459], [x + 15, 456]], '#899780', .65);
     }
@@ -243,7 +252,7 @@
   function drawEnemy(e) {
     const r = e.radius, x = e.x, y = e.y, c = E.chapter(state), boss = e.kind === 'boss';
     ctx.globalAlpha = .13; ctx.fillStyle = '#465239'; ctx.beginPath(); ctx.ellipse(x + 2, y + r - 2, r * 1.13, r * .42, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-    const fill = e.freeze > 0 ? '#c1dbe0' : e.poison > 0 ? '#bcc393' : ['#b7bd96', '#b5c5b9', '#b2c1c5', '#c4b8b0'][c];
+    const fill = e.freeze > 0 ? '#c1dbe0' : e.poison > 0 ? '#bcc393' : ['#c5c58b', '#b5c5b9', '#b2c1c5', '#c4b8b0'][c];
     if (boss) {
       if (c === 1) {
         path([[x, y], [x - r * 1.7, y - r], [x - r * 1.9, y + 9], [x - r * .5, y + r]], '#c5cfbd');
@@ -268,6 +277,11 @@
       line([[x - r + 4, y - 2], [x - r * .4, y - r + 3], [x + 2, y - r + 3]], '#eef0df', .9);
       if (e.kind === 'guard') { path([[x - 8, y - 2], [x + 8, y - 3], [x + 7, y + 9], [x, y + 14], [x - 7, y + 9]], '#c8c4a3'); line([[x, y], [x, y + 9]], '#889073'); }
       if (e.kind === 'archer') { path([[x - 8, y - r], [x, y - r - 8], [x + 9, y - r]], '#b29c81'); line([[x + r, y - 2], [x + r + 4, y + 4], [x + r, y + 10]], '#6f745b', 1.4); }
+      if (e.kind !== 'guard') {
+        path([[x-r*.95,y-r*.2],[x-r*.6,y-r],[x-r*.23,y-r*.32],[x-r*.5,y+r*.55]],'#f7e8b760','#877e633d',.9);
+        line([[x-r*.23,y-r*.32],[x+r*.55,y-r*.92],[x+r*.25,y-r*.38],[x+r*.83,y+r*.58]],'#78695070',.8);
+        for (const sign of [-1,1]) circle(x+sign*6, y+.4, 1.8, '#e5a074', null);
+      }
       circle(x - 4, y - 3, 1.4, '#444e3e', null); circle(x + 4, y - 3, 1.4, '#444e3e', null);
       if (e.hp < e.maxHp) { ctx.fillStyle = '#c7ceba'; ctx.fillRect(x - r, y - r - 7, r * 2, 3); ctx.fillStyle = '#738663'; ctx.fillRect(x - r, y - r - 7, r * 2 * e.hp / e.maxHp, 3); }
     }
@@ -308,8 +322,10 @@
     scenery();
     for (const e of state.enemies) drawEnemy(e);
     for (const b of state.balls) {
-      const type = E.TYPES[b.type]; line([[b.x - b.vx * .021, b.y - b.vy * .021], [b.x, b.y]], type.color + '80', b.radius * 1.2);
-      circle(b.x, b.y, b.radius + (b.mass >= 3 ? 1 : 0), type.color, '#56634d', 1); circle(b.x - 1.8, b.y - 2, 1.6, '#fffbea', null);
+      const type = E.TYPES[b.type];
+      const tint = b.type === 'ember' ? '#f2a442' : type.color;
+      line([[b.x - b.vx * .021, b.y - b.vy * .021], [b.x, b.y]], tint + '80', b.radius * 1.2);
+      circle(b.x, b.y, b.radius + (b.mass >= 3 ? 1 : 0), tint, '#735638', 1); circle(b.x - 1.8, b.y - 2, 1.6, '#fffbea', null);
     }
     for (const b of state.bolts) path([[b.x, b.y + 6], [b.x - 4, b.y - 3], [b.x, b.y - 7], [b.x + 4, b.y - 3]], '#bd957f', '#866d5a');
     for (const fx of state.effects) {

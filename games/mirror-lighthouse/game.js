@@ -60,7 +60,7 @@
       transform: 'rotate(' + (current % 4 * 90) + ' 330 330)'
     });
     contour.innerHTML = '<path fill="#cbdaca" stroke="none" d="M43 43h194q-8 17-35 17-25-3-46 15-14 12-44 6-22-7-36 9-10 12-33 10Z"/><path d="M43 108q19 3 36-14 12-10 34-6 31 4 49-11 17-12 39-11 30 0 43-23M43 117q24 0 42-17 10-8 28-4 32 5 54-12 16-11 37-10 30 0 49-31M43 131q28-4 46-20t29-6q32 4 55-14 14-10 35-9 34-1 56-39M617 507q-25 1-42 26-10 17-37 18-33 2-46 32-4 14-28 34m153-99q-18 1-34 22-12 17-38 19-28 1-41 28-5 14-24 30m137-87q-17 6-27 19-12 14-35 16-30 2-42 29-5 12-18 23"/><path d="M43 52q21 2 45-6m-43 16 21-4m21 11 17-6m-26 6 5-2" stroke="#839784"/>';
-    layer.append(contour);
+    layer.append(svg('image',{href:'../../assets/paper-play/sea.webp', x:43, y:43, width:574, height:574, opacity:.52, preserveAspectRatio:'none', 'pointer-events':'none'}), contour);
     const empty = map.cells.filter(cell => cell.kind === '.');
     const sea = empty[(current * 3 + 5) % empty.length];
     const boat = svg('g', { transform: 'translate(' + point(sea.x) + ' ' + point(sea.y) + ') rotate(-9)', opacity: .55, stroke: '#718a7c', 'stroke-width': 1.4, 'stroke-linejoin': 'round' });

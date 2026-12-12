@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const {Game,W,H,FLOOR,DANGER}=MarbleRush, $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d'), t=(key,values)=>BooplandI18n.t('marbleRush.'+key,values);
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), palette=['#d4dfc5','#e7cbb9','#d2dfe0','#e9debc'], outlines=['#879878','#b2866e','#819b9b','#b49c67'];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), palette=['#accc72','#f19a63','#8fcbce','#fbd36c'], outlines=['#707d48','#a36540','#577979','#9e6932'];
   let best=0,sound=true;try{best=Number(localStorage.getItem('boopland-marble-rush-best'))||0;sound=localStorage.getItem('boopland-marble-rush-sound')!=='off';}catch{}
   let audio=null,lastNote=0,particles=[],rings=[],labels=[],shake=0,toastTime=0,toastKey='',toastValues={},comboTime=0,lastEnergy=45,modal='intro',pointer=null,scale=1,dpr=1,previousTime=0,uiTime=0,keyAxis=0,oldState='',lastFocus=null;
   function unlock(){if(!sound)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});}catch{}}
@@ -90,7 +90,7 @@
   function tilePath(x,y,w,h,j=0){ctx.beginPath();ctx.moveTo(x+5,y+j);ctx.lineTo(x+w-5,y+.8);ctx.quadraticCurveTo(x+w,y,x+w+.6,y+5);ctx.lineTo(x+w-.5,y+h-5);ctx.quadraticCurveTo(x+w,y+h,x+w-5,y+h);ctx.lineTo(x+5,y+h-.4);ctx.quadraticCurveTo(x,y+h,x,y+h-5);ctx.lineTo(x+.6,y+5);ctx.quadraticCurveTo(x,y,x+5,y+j);ctx.closePath();}
   function drawTile(tile){
     let {x,y,w,h}=tile;const hit=tile.hit>0?tile.hit/.1:0;ctx.save();if(hit&&!reduced.matches){ctx.translate(x+w/2,y+h/2);ctx.scale(1+hit*.035,1-hit*.03);ctx.translate(-x-w/2,-y-h/2);}
-    const color = tile.type === 'bomb' ? '#e7c6b3' : palette[tile.color];
+    const color = tile.type === 'bomb' ? '#e79571' : palette[tile.color];
     const edge = tile.type === 'bomb' ? '#ac795e' : outlines[tile.color];
     tilePath(x+2,y+3,w,h);
     ctx.fillStyle = '#53463124';
@@ -104,7 +104,7 @@
     ctx.save();
     ctx.clip();
     const wash = ctx.createLinearGradient(x,y,x+w,y+h);
-    wash.addColorStop(0,'#fffaf0c5');
+    wash.addColorStop(0,'#fffaf095');
     wash.addColorStop(.46,'#fff9e42b');
     wash.addColorStop(1,'#66553f28');
     ctx.fillStyle = wash;
@@ -122,13 +122,13 @@
     line(x+5,y+h-2,x+w-6,y+h-2,edge,.9);
     if(hit){tilePath(x,y,w,h);ctx.fillStyle=`rgba(255,254,247,${hit*.5})`;ctx.fill();}
     if(tile.type==='bomb'){ctx.save();ctx.translate(x+w/2,y+22);ctx.rotate(tile.id*.17);for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);line(0,-6,0,-15,'#955c43',2.8);}circle(0,0,5,'#955c43');ctx.restore();text(tile.hp,x+w/2,y+46,13,'#895339',600);}
-    else{text(tile.hp,x+w/2,y+h/2,23,'#4f5c49',600);if(tile.hp<tile.max*.5){line(x+w-8,y+1,x+w-15,y+11,'#7c866f88');line(x+w-15,y+11,x+w-11,y+16,'#7c866f88');}}
+    else{text(tile.hp,x+w/2,y+h/2,23,'#414b36',600);if(tile.hp<tile.max*.5){line(x+w-8,y+1,x+w-15,y+11,'#7c866f88');line(x+w-15,y+11,x+w-11,y+16,'#7c866f88');}}
     ctx.restore();
   }
   function glassMarble(x,y,r,warm) {
     const glass = ctx.createRadialGradient(x-r*.35,y-r*.45,.2,x,y,r);
     glass.addColorStop(0,'#fffaf0');
-    glass.addColorStop(.46,warm?'#d8b482':'#9fb9b5');
+    glass.addColorStop(.46,warm?'#eb9a3e':'#368da3');
     glass.addColorStop(1,warm?'#a27549':'#61807d');
     circle(x+1.2,y+1.5,r+.8,'#58583d25');
     circle(x,y,r,glass,warm?'#90663e':'#536a68',1);

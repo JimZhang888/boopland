@@ -3,8 +3,8 @@
   "description": "挪开花箱，送小熊猫穿过拱门。六册七十二庭，慢慢找到最短的小路。",
   "path": "./games/garden-klotski/index.html",
   "category": "解谜",
-  "color": "#dce3cc",
-  "cover": "./games/garden-klotski/courtyard-boop.webp",
+  "color": "#fcf2df",
+  "cover": "./games/garden-klotski/cover-play.webp",
   "locales": {
     "en": { "title": "Garden Klotski", "description": "Slide the planters and guide a red panda through the arch. Discover the shortest paths through 72 hand-drawn gardens." },
     "ja": { "title": "花庭の箱庭", "description": "花箱を動かしてレッサーパンダをアーチへ。6冊72の庭で、いちばん短い小道を見つけよう。" },

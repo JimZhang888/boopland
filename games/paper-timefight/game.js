@@ -20,7 +20,7 @@ function show(kind){
  cleanInput();modalKind=kind;lastFocus=document.activeElement;$('modalWrap').hidden=false;const box=$('modalContent');box.replaceChildren();
  const buttons=document.createElement('div');buttons.className='buttons';
  if(kind==='home'){
-  const img=document.createElement('img');img.src='cover-boop.webp';img.alt='';img.className='hero-art';box.append(img,p('tagline','eyebrow'),heading('title'),p('intro'));
+  const img=document.createElement('img');img.src='cover-play.webp';img.alt='';img.className='hero-art';box.append(img,p('tagline','eyebrow'),heading('title'),p('intro'));
   const ul=document.createElement('ul');ul.className='rules';for(const k of ['goal','ruleMove','ruleAction',matchMedia('(pointer:coarse)').matches?'ruleTouch':'ruleKeyboard']){const li=document.createElement('li');li.textContent=T(k);ul.append(li);}
   buttons.append(button(progress.current||progress.unlocked?'continue':'start',()=>progress.current?resumeSave():start(progress.unlocked),true),button('levels',()=>show('levels')),button('help',()=>{prevModal='home';show('help');}));
   box.append(buttons,ul,p(recovered?'recovered':storage?'saved':'saveOff','mini'));

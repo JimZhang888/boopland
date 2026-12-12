@@ -124,15 +124,15 @@ test('all 8 languages fit 9 portrait and landscape viewports, with translated la
   await page.evaluate(()=>BooplandI18n.setLanguage('de',false));await fit(page,568,320);await page.screenshot({path:path.join(evidence,'landscape-de-568x320.png')});
   await page.evaluate(()=>BooplandI18n.setLanguage('pt-BR',false));await fit(page,390,844);await page.screenshot({path:path.join(evidence,'phone-pt-390x844.png')});
 });
-test('painted vehicles fit their interactive bounds and the courtyard loads in both layouts',async()=>{
+test('painted vehicles fit their interactive bounds and the paper background loads in both layouts',async()=>{
   await fresh();
   await page.locator('#open-levels').click();
   await page.locator('[data-level="98"]').click();
-  for(const [width,height,scene] of [[1280,720,'courtyard.webp'],[390,844,'courtyard-portrait.webp']]){
+  for(const [width,height] of [[1280,720],[390,844]]){
     await fit(page,width,height);
     const art=await page.evaluate(async()=>{
-      const wrap=document.getElementById('board-wrap');
-      const sceneURL=getComputedStyle(wrap,'::before').borderImageSource;
+      const arena=document.getElementById('arena');
+      const sceneURL=getComputedStyle(arena).backgroundImage;
       const background=new Image();
       background.src=sceneURL.slice(5,-2);
       await background.decode();
@@ -148,7 +148,7 @@ test('painted vehicles fit their interactive bounds and the courtyard loads in b
       }
       return {scene:background.src,models:models.size};
     });
-    assert.ok(art.scene.endsWith('/'+scene));
+    assert.ok(art.scene.endsWith('/art/park-paper.webp'));
     assert.equal(art.models,6);
   }
 });

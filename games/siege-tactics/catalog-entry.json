@@ -3,7 +3,7 @@
   "description": "在纸上指挥步兵、装甲与炮兵，巧用地形、补给和占点，征服十二场回合制战役。",
   "path": "./games/siege-tactics/index.html",
   "category": "策略",
-  "color": "#dce5d8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Gridfield Tactics",
@@ -34,5 +34,5 @@
       "description": "Comande infantaria, blindados e artilharia em doze batalhas de papel. Domine terreno, suprimentos e postos no combate por turnos."
     }
   },
-  "cover": "./games/siege-tactics/cover-boop.webp"
+  "cover": "./games/siege-tactics/cover-play.webp"
 }

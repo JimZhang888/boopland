@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{--ink:#41493e;--muted:#606957;--line:#b5b8a6;--green:#415d4e;--rust:#925c40;--paper:#f6f3e9;--serif:Georgia,"Songti SC","STSong","SimSun",serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-family:var(--sans);font-size:15px}
 html,body{margin:0;min-width:0}body{background-color:#eeeae0;background-image:repeating-linear-gradient(4deg,transparent 0 4px,#8d816606 5px 6px),repeating-linear-gradient(93deg,#fff2 0 1px,transparent 1px 4px)}
@@ -52,3 +53,19 @@ dialog{background:var(--paper);border:1px solid #928f78;padding:clamp(15px,3vw,2
   .stage-heading,.sheetNo{font-size:12px}.spec small{display:block;font-size:9px;max-width:73px;line-height:1.1}
 }
 
+/* Pencil illustration */
+.ticket { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.tray { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+@media (min-width: 740px) and (min-height: 560px) {
+  #orderName::before { content: ""; display: inline-block; flex: none; width: 32px; height: 32px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+#parts svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+#parts button[aria-pressed="true"] { outline: 2px solid #57714d; outline-offset: -3px; }
+.stage #drawing { filter: drop-shadow(1px 2px 0 #81674423); }
+
+/* Play surface */
+.stage { background-image: linear-gradient(#fff7d990, #fff7d990), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.ticket { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+.tray button { background-image:url("../../assets/game-grain.svg"); border-radius:4px 6px; } .stage #drawing { filter:drop-shadow(2px 3px 1px #75482537); }
+
+.tray-head { background: url("../../assets/paper-play/brass.webp") right center / auto 90% no-repeat; }

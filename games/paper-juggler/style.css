@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme: light;
   --paper: #f3efe5; --card: #fbf7e9; --ink: #353e39; --muted: #626658;
@@ -125,3 +126,12 @@ h2 { margin: 5px 0 9px; font: 650 clamp(23px, 3vw, 31px)/1.1 var(--serif); }
   .ticket p { margin: 6px 0; font-size: 13px; line-height: 1.35; } h2 { font-size: 20px; margin: 0; } .ticket .primary { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .primary:active, .pad:active { transform: none; } }
+
+/* Pencil illustration */
+.ticket { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.pad { border-radius: 8px 4px 6px 5px; box-shadow: inset 0 -3px #6c46262b; }
+.pad:active { box-shadow: inset 0 3px #69361e24; }
+
+/* Play surface */
+.console { background-image: linear-gradient(#fff7e7cf, #fff7e7cf), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+#frame { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }

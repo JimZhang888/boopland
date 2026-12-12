@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="pipeWorkshop.pageTitle">管线工坊 · Boopland</title>
   <link rel="stylesheet" href="style.css?v=20261211">
-  <link rel="stylesheet" href="workshop.css?v=valve-bench">
+  <link rel="stylesheet" href="workshop.css?v=paper-play-20261212">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -17,16 +18,16 @@
       <button id="help" class="help-button" data-i18n-label="pipeWorkshop.help" data-i18n-title="pipeWorkshop.help">?</button>
     </header>
     <section class="workspace" data-i18n-label="pipeWorkshop.workspace">
-      <section class="blueprint">
+      <section class="blueprint paper-panel">
         <div class="board-heading"><span class="sheet-caption"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2h10l4 4v14H3zM13 2v5h4M6 11h8M6 15h5"/></svg><span id="level-caption"></span></span><span id="size-caption"></span></div>
         <div id="board-stage" class="board-stage">
-          <img class="stage-vignette" src="assets/valve-bench.webp" width="960" height="640" alt="" draggable="false">
+          <img class="stage-vignette" src="assets/flow.webp" width="760" height="380" alt="" draggable="false">
           <div id="board" class="board" role="group" data-i18n-label="pipeWorkshop.board"></div>
         </div>
         <div class="legend" aria-hidden="true"><span class="source-key"></span><span data-i18n="pipeWorkshop.source">中心水源</span><span class="terminal-key"></span><span data-i18n="pipeWorkshop.terminal">终端</span><span class="flow-key"></span><span data-i18n="pipeWorkshop.connected">已连通</span></div>
       </section>
       <aside class="tools">
-        <div class="work-note"><img class="workshop-art" src="assets/valve-bench.webp" width="960" height="640" alt="" draggable="false"><div class="note-copy"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div></div>
+        <div class="work-note"><img class="workshop-art" src="assets/flow.webp" width="760" height="380" alt="" draggable="false"><div class="note-copy"><span class="eyebrow" data-i18n="pipeWorkshop.notebook">工坊手记</span><h2 id="chapter-caption"></h2><p data-i18n="pipeWorkshop.goal">转动管件，让水源连到每一格。边缘封闭，不留断口。</p></div></div>
         <div class="meters">
           <div><span data-i18n="pipeWorkshop.network">连通</span><strong id="connected-value">0/9</strong></div>
           <div><span data-i18n="pipeWorkshop.turns">转动</span><strong id="moves-value">0</strong></div>
@@ -67,7 +68,7 @@
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
     <div class="dialog-heading"><h2 id="win-title" data-i18n="pipeWorkshop.winTitle">管网通水了！</h2><button class="close" data-close data-i18n-label="pipeWorkshop.close">×</button></div>
-    <div class="dialog-body"><div class="win-illustration" aria-hidden="true"><img src="assets/valve-bench.webp" width="960" height="640" alt=""><div class="stamp">✓</div></div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
+    <div class="dialog-body"><div class="win-illustration" aria-hidden="true"><img src="assets/flow.webp" width="760" height="380" alt=""><div class="stamp">✓</div></div><p id="win-copy"></p><p id="win-stats"></p><p id="win-progress" class="quiet"></p></div>
     <div class="dialog-footer"><button id="win-replay" data-i18n="pipeWorkshop.replay">再铺一次</button><button id="next-level" class="primary">下一关</button></div>
   </dialog>
   <script src="../../i18n.js"></script>

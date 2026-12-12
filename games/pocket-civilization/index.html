@@ -7,6 +7,7 @@
   <title data-i18n="pocketCiv.pageTitle">袖珍文明 · Boopland</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -44,7 +45,7 @@
       <button id="research" class="research-strip"><span aria-hidden="true">✧</span><span id="research-name"></span><span class="meter" aria-hidden="true"><span id="research-fill"></span></span><span aria-hidden="true">↗</span></button>
     </section>
     <section class="workspace">
-      <div class="map-wrap">
+      <div class="map-wrap paper-panel">
         <div class="atlas-heading"><span><strong data-i18n="pocketCiv.atlas">岛屿手记</strong><small id="map-scenario"></small></span><span id="explored"></span></div>
         <div class="tip-strip"><span aria-hidden="true">✎</span><p id="tip"></p></div>
         <div class="map-stage" id="map-stage">
@@ -52,7 +53,7 @@
           <button id="zoom" class="icon-button zoom-button" aria-controls="map" aria-pressed="false" data-i18n-label="pocketCiv.zoom" data-i18n-title="pocketCiv.zoom">＋</button>
         </div>
       </div>
-      <aside class="inspector" data-i18n-label="pocketCiv.inspect">
+      <aside class="inspector paper-panel" data-i18n-label="pocketCiv.inspect">
         <div id="selection-art" class="selection-art" aria-hidden="true"></div>
         <div id="selection-head" class="selection-head"></div>
         <p id="selection-meta" class="selection-meta"></p>

@@ -2,7 +2,7 @@
 
 暖色方格纸、铅笔排线的小蛇、红色苹果与手绘纸片界面。纯 HTML / CSS / JavaScript，无构建步骤、外部字体或第三方素材依赖。
 
-从根目录 `games.html` 进入，或打开本目录 `index.html`。游戏已登记到 `gamelist.js`，带独立 SVG 封面，所有资源使用相对路径。
+从根目录 `games.html` 进入，或打开本目录 `index.html`。游戏已登记到 `gamelist.js`，大厅封面使用 `cover-play.webp`，所有资源使用相对路径。
 
 ## 操作与规则
 

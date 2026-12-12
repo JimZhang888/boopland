@@ -128,8 +128,15 @@
     }
     flag(ctx,x1,y,-1,finish?ink:pine);flag(ctx,x2,y,1,finish?ink:pine);
   }
+  const racer = typeof Image === "function" ? new Image() : null;
+  if (racer) racer.src = "./racer.webp";
   function skier(ctx,s) {
     ctx.save();ctx.translate(s.x,s.y);ctx.rotate(-s.angle);
+    if (racer?.naturalWidth) {
+      ctx.drawImage(racer,-14,-15,28,28);
+      ctx.restore();
+      return;
+    }
     oval(ctx,-3,1.5,9.5,7.5,'#7e998c55',-.1);
     for(const side of [-1,1]){
       const x=side*3.8;

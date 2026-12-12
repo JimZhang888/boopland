@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{color-scheme:light;--paper:#f5f3eb;--sheet:#fffef7;--ink:#424c40;--soft:#6e7868;--line:#d8dccd;--green:#5b7352;--sage:#dce5d8;--ochre:#a4864f;--rose:#98716e}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;color:var(--ink);background:var(--paper);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
@@ -108,3 +109,23 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
 }
 .tile .motif { filter: drop-shadow(.45px .65px 0 #87765438); }
 .tile .motif .fill { fill-opacity: .24; }
+
+/* 叠牌寻对 · 噗通纸绘 */
+.notebook, .dialog-paper {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.table-region { background-color: #e7ecd3; border-color: #b7b991; }
+.board .tile.is-free:not(.is-selected,.is-hint) { background: url("../../assets/game-grain.svg"), #fff9e6; border-color: #a68557; box-shadow: 1px 2px #d3ae70, 1px 3px #9c744e; }
+.tile[data-family="star"]:not(.is-blocked) { --motif: #a35d1a; }
+.tile[data-family="leaf"]:not(.is-blocked) { --motif: #47712c; }
+.tile[data-family="stone"]:not(.is-blocked) { --motif: #396b82; }
+.tile.is-selected { background-color: #ffe29a; }
+
+.table-region { background:url("../../assets/desk-linen.svg"), radial-gradient(ellipse,#eaf1bb,#b4ca93 60%,#88ab83); border-color:#60794f; }
+.board .tile.is-free:not(.is-selected,.is-hint) { background-image: url("../../assets/game-grain.svg"),linear-gradient(140deg,#fffdec73,transparent 67%,#d091592b); background-color:#fff7dd;border-color:#856144; box-shadow:0 2px #bd9059,1px 4px #7e6345,2px 6px 3px #52361648; }
+.board .tile.is-blocked { background:url("../../assets/game-grain.svg"),#dadfc9; border-color:#8f947a; }
+.board .tile.is-selected { background-color:#ffcd69; box-shadow:0 0 0 2px #ae502a; }
+.board .tile .motif {filter:drop-shadow(.4px 1px #6c531a32);}

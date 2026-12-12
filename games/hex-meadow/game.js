@@ -22,7 +22,7 @@
   const questIcons = {
     f: A.landmark('wood', 15, 31, 28),
     v: A.landmark('cottage', 15, 30, 28),
-    w: '<path d="M3 6c29-3 30 8 15 14S3 28 7 33" fill="none" stroke="#95bfc0" stroke-width="5"/><path d="M4 6c29-3 30 8 15 14S4 28 8 33" fill="none" stroke="#f5f2d9" stroke-dasharray="4 3" stroke-width="1"/>'
+    w: '<path d="M4 6C32 3 30 13 16 18S3 27 9 31" fill="none" stroke="#689fa6" stroke-width="8"/><path d="M4 6C32 3 30 13 16 18S3 27 9 31" fill="none" stroke="' + A.colors.w + '" stroke-width="5"/>'
   };
   function setStatus(key, values = {}) { statusKey = key; statusValues = values; $('status').textContent = t(key, values); }
   function save() {
@@ -32,7 +32,11 @@
     } catch { saveOK = false; }
     $('save-status').textContent = t(saveOK ? 'saved' : 'unsaved');
   }
-  function updateCamera() { $('world').setAttribute('transform', `translate(${width / 2 + cam.x} ${height / 2 + cam.y}) scale(${cam.zoom})`); }
+  function updateCamera() {
+    // When a tile is under 55 CSS pixels wide, keep the river itself unobstructed.
+    board.classList.toggle('compact-map', 2 * A.R * cam.zoom < 55);
+    $('world').setAttribute('transform', `translate(${width / 2 + cam.x} ${height / 2 + cam.y}) scale(${cam.zoom})`);
+  }
   function fit(full = true) {
     const points = [...Object.values(state.board), ...E.frontier(state)].map(c => A.position(c.q, c.r));
     const xs = points.map(p => p[0]), ys = points.map(p => p[1]);

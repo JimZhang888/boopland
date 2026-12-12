@@ -3,7 +3,7 @@
   "description": "在手绘棋盘上与电脑对弈，轮换黑白完成三局棋会；两档难度，可悔棋与续玩。",
   "path": "./games/chess/index.html",
   "category": "棋牌",
-  "color": "#dce5d8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Paper Chess",
@@ -34,5 +34,5 @@
       "description": "Jogue três partidas contra o computador em um tabuleiro desenhado, com dois níveis, desfazer e salvamento automático."
     }
   },
-  "cover": "./games/chess/cover-boop.webp"
+  "cover": "./games/chess/cover-play.webp"
 }

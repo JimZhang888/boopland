@@ -3,7 +3,7 @@
   "description": "借四个空当理顺明牌，在三局纸上挑战中完成接龙。支持种子、提示、撤销与续玩。",
   "path": "./games/freecell/index.html",
   "category": "棋牌",
-  "color": "#dce5d8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "FreeCell",
@@ -34,5 +34,5 @@
       "description": "Organize as cartas com quatro células livres. Três partidas, sementes, dicas, desfazer e progresso salvo."
     }
   },
-  "cover": "./games/freecell/cover-boop.webp"
+  "cover": "./games/freecell/cover-play.webp"
 }

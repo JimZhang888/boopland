@@ -6,15 +6,19 @@ const path = require('node:path');
 const vm = require('node:vm');
 const physics = require('./physics.js');
 
-function app(width = 1100, height = 534, dpr = 1) {
+function app(width = 1100, height = 534, dpr = 1, withArt = false) {
   let now = 0, nextFrame, transform = [1, 1, 0, 0], shape;
   const stack = [], shapes = [], elements = new Map(), events = {};
   const context = new Proxy({
     save(){stack.push([...transform]);}, restore(){transform = stack.pop();},
-    setTransform(a,b,c,d,e,f){transform = [a,d,e,f];},
+    setTransform(a,b,c,d,e,f){transform = [a,d,e,f,0];},
     translate(x,y){transform[2] += x*transform[0]; transform[3] += y*transform[1];},
     scale(x,y){transform[0] *= x; transform[1] *= y;},
     clearRect(){shapes.length=0;}, beginPath(){shape=null;},
+    rotate(angle){transform[4]+=angle;},
+    drawImage(image,...args){
+      if(image.src==='./xia.webp' && args.length===2)shapes.push({sprite:image.src,scale:Math.abs(transform[0]),angle:transform[4]});
+    },
     ellipse(x,y,rx,ry){shape={x:x*transform[0]+transform[2], y:y*transform[1]+transform[3], rx:Math.abs(rx*transform[0]), ry:Math.abs(ry*transform[1])};},
     fill(){if(shape)shapes.push({...shape,color:this.fillStyle});},
     stroke(){if(shape)shapes.push({...shape,color:this.strokeStyle,stroke:true});},
@@ -24,7 +28,7 @@ function app(width = 1100, height = 534, dpr = 1) {
     constructor(){this.style={};this.listeners={};this.attributes={};this.hidden=false;this.disabled=false;this.classList={add(){},remove(){},toggle(){}};}
     addEventListener(name,fn){this.listeners[name]=fn;}
     setAttribute(key,value){this.attributes[key]=value;}
-    getBoundingClientRect(){return {width,height};}
+    getBoundingClientRect(){return {width,height,top:0,bottom:54};}
     getContext(){return context;}
     focus(){document.activeElement=this;}
     setPointerCapture(){}
@@ -38,6 +42,10 @@ function app(width = 1100, height = 534, dpr = 1) {
     ResizeObserver:class{observe(){}},requestAnimationFrame(fn){nextFrame=fn;},
     localStorage:{getItem(){return null;},setItem(){}},addEventListener(name,fn){events[name]=fn;},
     BooplandI18n:{t:key=>key},CloudLeapPhysics:physics};
+  if(withArt) {
+    env.Image=class {naturalWidth=188;naturalHeight=300;};
+    env.Path2D=class {};
+  }
   env.window=env;
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'game.js'),'utf8'),env);
   function advance(ms,frameMs=1000/60){const end=now+ms;while(now<end){now=Math.min(end,now+frameMs);nextFrame(now);}}
@@ -50,6 +58,25 @@ function app(width = 1100, height = 534, dpr = 1) {
     jump(power,frameMs,releaseDelay=0){pointer('pointerdown');advance(power*1200,frameMs);now+=releaseDelay;pointer('pointerup');advance(2600,frameMs);}};
 }
 
+test('the same illustrated character opens and closes her stride without resizing in flight',()=>{
+  const a=app(1100,534,1,true);
+  const parts=()=>a.shapes.filter(s=>s.sprite);
+  const scales=()=>parts().map(s=>s.scale);
+  a.advance(16);
+  const standing=scales();
+  assert.ok(standing.length>1);
+  const {min,max}=a.range(), power=(min+max)/2, duration=660+190*power;
+  a.pointer('pointerdown');a.advance(power*1200);a.pointer('pointerup');
+  const swing=ms=>{
+    a.advance(ms);
+    assert.deepEqual(scales(),standing);
+    return Math.max(...parts().map(s=>Math.abs(s.angle)));
+  };
+  const early=swing(duration*.1), peak=swing(duration*.4), late=swing(duration*.49);
+  assert.ok(peak>early && early>late);
+  swing(duration*.02);
+  assert.equal(a.element('score').textContent,2);
+});
 test('real loop lands at both indicated edges repeatedly, including direction changes and low frame rates',()=>{
   for(const frameMs of [1000/60,1000/20]) for(const releasePhase of [0,.85]){
     const a=app();

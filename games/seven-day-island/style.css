@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme: light;
   --paper:#f5f2e8; --card:#fcfaf1; --ink:#293f38; --muted:#59695f; --rule:#c3c6b6;
@@ -228,3 +229,24 @@ summary {cursor:pointer;font-weight:650;color:var(--green);padding:8px 0}
   .stock-item:last-child>.ico {display:none}
 }
 
+/* 荒岛七日 · 噗通纸绘 */
+.chart, .stores, .workpad {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.end .end-mark { background: url("isle.webp") center / contain no-repeat; }
+.end-mark .ico { visibility: hidden; }
+.coast .picture { background-color: #fff1ce; }
+.dice-row .die:not([aria-pressed="true"]) { border-color: #ae8b58; background-color: #fff3d5; }
+.die svg { filter: drop-shadow(1px 2px 0 #77542d44); }
+.stock-item { border-color: #d9c391; }
+.job-grid button:enabled { background-image: url("../../assets/game-grain.svg"); border-color: #b9ab7d; }
+
+.dice-row { background: #eac58e url("../../assets/desk-timber.svg"); border-color:#b78453; }
+.die .face { box-shadow: 1px 3px 0 #ae8153, 2px 5px 4px #76502334; }
+.job[data-job="water"] .ico { color:#397687; fill:#aadbe5; }
+.job[data-job="food"] .ico { color:#924d34; fill:#fac69a; }
+.job[data-job="wood"] .ico { color:#4d6232; fill:#ccda90; }
+.job[data-job="build"] .ico { color:#795128; fill:#e8bf82; }

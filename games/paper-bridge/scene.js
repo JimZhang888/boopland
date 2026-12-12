@@ -6,7 +6,7 @@
     const ctx = canvas.getContext('2d');
     const bankArt = new Image(), vanArt = new Image();
     bankArt.src = 'riverbank.webp';
-    vanArt.src = 'mail-van.webp';
+    vanArt.src = 'van.webp';
     let view = { scale: 1, x: 0, y: 0, width: 960, height: 560, dpr: 1 };
     const line = (points, color = INK, width = 1.3, dash = []) => {
       ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
@@ -134,7 +134,7 @@
       ctx.save();ctx.translate(x,y);ctx.rotate(angle);
       if (vanArt.complete && vanArt.naturalWidth) {
         // The two painted tyres line up with the solver's contacts at x ± 20.
-        ctx.drawImage(vanArt,-35,-36,73,49);
+        ctx.drawImage(vanArt,-45,-44,90,60);
         const rotation=x/7;
         for (const hub of [-20, 20]) {
           line([[hub,6],[hub+Math.cos(rotation)*2.2,6+Math.sin(rotation)*2.2]],'#998363',.8);

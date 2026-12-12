@@ -8,29 +8,29 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="../../analytics.js"></script>
 </head>
-<body>
+<body class="opening">
   <main class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↖</span><span data-i18n="common.back">Back to the lobby</span></a>
-      <h1 data-i18n="dungeon.title">Paper City Dungeon</h1>
+      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">Back to the lobby</span></a>
+      <h1><canvas data-mark="lantern" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.title">Paper City Dungeon</span></h1>
       <div class="header-actions"><button id="help" data-i18n-label="dungeon.help">?</button><button id="menu" data-i18n-label="dungeon.menu">☰</button></div>
     </header>
     <section class="status" data-i18n-label="dungeon.status" aria-label="Expedition status">
-      <div class="floor-badge"><span id="floor">1 / 15</span><small id="key-state"></small></div>
-      <div class="health"><div class="health-text"><span data-i18n="dungeon.hp">Health</span><strong id="hp"></strong><span id="level"></span></div><div class="health-track"><div id="health-fill"></div></div></div>
-      <div class="numbers"><span id="attack"></span><span id="defense"></span><span id="gold"></span><span id="focus"></span></div>
+      <div class="floor-badge"><canvas data-mark="warden" width="64" height="64" aria-hidden="true"></canvas><span id="floor">1 / 15</span><small id="key-state"></small></div>
+      <div class="health"><div class="health-text"><span class="hp-caption"><canvas data-mark="heart" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.hp">Health</span></span><strong id="hp"></strong><span id="level"></span></div><div class="health-track"><div id="health-fill"></div></div></div>
+      <div class="numbers"><div><canvas data-mark="weapon" width="64" height="64" aria-hidden="true"></canvas><span id="attack"></span></div><div><canvas data-mark="armor" width="64" height="64" aria-hidden="true"></canvas><span id="defense"></span></div><div><canvas data-mark="gold" width="64" height="64" aria-hidden="true"></canvas><span id="gold"></span></div><div><canvas data-mark="focus" width="64" height="64" aria-hidden="true"></canvas><span id="focus"></span></div></div>
     </section>
     <div class="play-area">
       <section class="board-wrap">
-        <div class="board-top"><span id="turn"></span><button id="overview" data-i18n="dungeon.map">Map</button></div>
+        <div class="board-top"><span id="turn"></span><button id="overview"><canvas data-mark="map" width="64" height="64" aria-hidden="true"></canvas><span id="view-label"></span></button></div>
         <div class="canvas-wrap"><canvas id="board" tabindex="0" data-i18n-label="dungeon.boardLabel"></canvas></div>
-        <div class="board-foot"><span id="nearby"></span><span id="position"></span></div>
+        <div class="board-foot"><span class="threat"><canvas data-mark="leaf" width="64" height="64" aria-hidden="true"></canvas><span id="nearby"></span></span><span id="position"></span></div>
       </section>
       <aside class="notebook">
-        <h2 data-i18n="dungeon.journal">Field notes</h2><ol id="journal"></ol>
-        <div class="equipment"><h2 data-i18n="dungeon.equipment">Equipment</h2><p id="gear"></p><p id="experience"></p></div>
+        <h2><canvas data-mark="book" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.journal">Field notes</span></h2><ol id="journal"></ol>
+        <div class="equipment"><h2><canvas data-mark="chest" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.equipment">Equipment</span></h2><p id="gear"></p><p id="experience"></p></div>
         <div class="legend">
-          <h2 data-i18n="dungeon.legend">Map marks</h2>
+          <h2><canvas data-mark="map" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.legend">Map marks</span></h2>
           <p><canvas data-mark="warden" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.warden">Seal keeper</span></p>
           <p><canvas data-mark="camp" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.camp">Campfire</span></p>
           <p><canvas data-mark="stairs" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.stairs">Stairs</span></p>
@@ -53,7 +53,7 @@
       </div>
     </footer>
   </main>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-heading"><h2 id="dialog-title"></h2><div class="dialog-tools"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↖</a><button id="dialog-close" data-i18n-label="dungeon.close">×</button></div></div><div id="dialog-body"></div></dialog>
+  <dialog id="dialog" aria-labelledby="dialog-title"><img class="expedition-cover" src="assets/lantern-arch.webp" alt=""><div class="dialog-heading"><h2 id="dialog-title" tabindex="-1" autofocus></h2><div class="dialog-tools"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back"></span></a><button id="dialog-close" data-i18n-label="dungeon.close">×</button></div></div><div id="dialog-body"></div></dialog>
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>

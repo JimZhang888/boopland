@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme: light;
   --paper:#f4f2e8; --sheet:#faf9f0; --ink:#263f43; --soft:#566b66; --rule:#b4bcb0;
@@ -173,3 +174,33 @@ dialog p { white-space:pre-line; font-size:15px; line-height:1.6; margin:14px 0 
 
 .chart { background-color: #f9f6ea; box-shadow: 2px 3px 0 #6f81762a, inset 0 0 0 3px #fffdf450; }
 .logbook { background-color: #fffcf1; border-radius: 5px 3px 6px 4px; }
+
+/* 方格舰队 · 噗通纸绘 */
+.chart, .logbook {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.ocean { background-color: #e0ead9; border-color: #668677; }
+.map { color: #435e55; }
+.ship-card { background-image: url("../../assets/game-grain.svg"); border-color: #c3ae7f; }
+.ship-card[aria-pressed="true"] { background-color: #ffe4a2; border-color: #ab6735; }
+.print { border-color: #c1a97b; }
+
+/* Pencil illustration */
+@media (min-width: 740px) and (min-height: 560px) {
+  #phase::before { content: ""; display: inline-block; flex: none; width: 27px; height: 27px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+.ship-card svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.ship-card[aria-pressed="true"] { outline: 2px solid #467169; outline-offset: -3px; }
+
+.chart .ocean { background: url("soundings.svg"), radial-gradient(ellipse at 40% 60%,#d1ebda,#9ecec5); border-color:#597963;box-shadow:0 1px 0 2px #a87d44;}
+.map-space {background:url("../../assets/game-grain.svg"),#ffedc9;}
+.logbook .print {border-color:#987750;}
+.logbook .ship-card[aria-pressed="true"] {background-color:#f6cd68;}
+
+/* Play surface */
+.map .ocean { background-image: linear-gradient(#d3e4da71, #d3e4da71), url("../../assets/paper-play/sea.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.chart { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.ocean #plot { filter: drop-shadow(0 2px 1px #203f4240); }

@@ -16,13 +16,13 @@
     const mid = width * .48;
     const aft = width - 22;
     const ink = ['#3e5b5e', '#405c64', '#54665b'][index];
-    const paint = ['#9db7b0', '#a8bbbf', '#b5bea0'][index];
+    const paint = ['#8bb5ad', '#96b4c6', '#a8be84'][index];
     const portholes = Array.from({length:lengths[index] + 1}, (_, i) =>
       '<path d="M' + (21+i*15) + ' 12.2v1m0 14v1" />').join('');
     return `<g stroke="${ink}" stroke-linejoin="round" stroke-linecap="round">
       <path d="M4 20Q17 7.5 39 7.8L${width-12} 9.3Q${width-4} 9.7 ${width-5} 18L${width-6} 29.5Q${width-33} 33 36 31.7Q18 31.5 4 20Z" fill="${paint}" stroke-width="1.5"/>
       <path d="M8 20Q24 11.5 37 11l${width-53} 1.3m1 15.4Q39 32 21 25" fill="none" stroke-width=".85"/>
-      <path d="M${mid-13} 14l17-1 8 3v10l-24 1-2-4z" fill="#dbe1cd" stroke-width="1.2"/>
+      <path d="M${mid-13} 14l17-1 8 3v10l-24 1-2-4z" fill="#e2edce" stroke-width="1.2"/>
       <rect x="${mid-4}" y="13" width="6" height="13" rx="1.3" fill="${ink}"/>
       <rect x="${aft-6}" y="16" width="10" height="8.5" rx="3" fill="#d5dcca"/>
       <path d="M${aft+2} 20h10M${mid-11} 17h4m-4 4h4" fill="none"/>
@@ -37,7 +37,7 @@
   function shipArt(ship, index, highlight) {
     const x = (ship.bow % size) * 40 + 20;
     const y = Math.floor(ship.bow / size) * 40 + 20;
-    const outline = highlight ? `<rect x="1" y="2.5" width="${lengths[index]*40-2}" height="35" rx="9" fill="#f4ddae" fill-opacity=".24" stroke="#9c7154" stroke-width="1.6" stroke-dasharray="5 3"/>` : '';
+    const outline = highlight ? `<rect x="1" y="2.5" width="${lengths[index]*40-2}" height="35" rx="9" fill="#ffe19e" fill-opacity=".24" stroke="#9c7154" stroke-width="1.6" stroke-dasharray="5 3"/>` : '';
     return `<g transform="translate(${x} ${y}) rotate(${ship.vertical ? 90 : 0}) translate(-20 -20)">${outline}${hull(index)}</g>`;
   }
 
@@ -66,10 +66,12 @@
   });
 
   function marker(cell, kind) {
-    const colors = { miss:'#527e83', hit:'#a04f37', sunk:'#344d52' };
+    const colors = { miss:'#527e83', hit:'#b0462f', sunk:'#344d52' };
     const x = cell % size * 40;
     const y = Math.floor(cell / size) * 40;
-    const backing = kind === 'hit' ? '<circle cx="20" cy="20" r="9.8" fill="#f8e5cc" opacity=".95"/>' : '';
+    const backing = kind === 'miss'
+      ? '<ellipse cx="20" cy="21" rx="14" ry="11" stroke="#61898c" fill="#e4f3ea" fill-opacity=".76" stroke-dasharray="8 3 4 2"/>'
+      : '<circle cx="20" cy="20" r="13.2" fill="#ffeece" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="11.4" fill="none" stroke="currentColor" opacity=".5"/>';
     return `<g transform="translate(${x} ${y})" color="${colors[kind]}">${backing}<use href="#${kind}-icon" x="8" y="8" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   }
 

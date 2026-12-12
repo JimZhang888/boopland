@@ -3,50 +3,42 @@
  <pattern id="grain" width="44" height="38" patternUnits="userSpaceOnUse"><path d="m3 8 6-1m22 17 8-1M11 34h3m25-29h2" stroke="#a1a28d" stroke-width=".7" opacity=".24"/></pattern>
  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v8" stroke="#7f8c7b" stroke-width=".7" opacity=".24"/></pattern>
  <pattern id="tiles" width="18" height="9" patternUnits="userSpaceOnUse"><path d="M0 8h18M8 0v8" stroke="#8e7966" stroke-width=".8" opacity=".4"/></pattern>
- <g id="tree"><path d="m0 11 1-33" stroke="#777f66" stroke-width="3"/><path d="M1-15q-24 6-20-13-8-13 4-20 4-19 18-10 15-9 21 7 13 5 5 20 4 18-15 16z" fill="#b1c2a6" stroke="#72836d" stroke-width="1.3"/><path d="M6-15q17-6 16-21 4-9 1-17 11 5 6 21 5 18-14 17Z" fill="#91a98a" opacity=".6"/><path d="m-12-34 8-8m10 20 9-6M-9-50l4 3m-12 6 3-3m3 11 7-4m13-11 4 4m-7 21 6-2" stroke="#84967b" stroke-width=".85"/></g>
+ <g id="tree"><path d="m0 11 1-33" stroke="#777f66" stroke-width="3"/><path d="M1-15q-24 6-20-13-8-13 4-20 4-19 18-10 15-9 21 7 13 5 5 20 4 18-15 16z" fill="#97b974" stroke="#72836d" stroke-width="1.3"/><path d="M6-15q17-6 16-21 4-9 1-17 11 5 6 21 5 18-14 17Z" fill="#64945e" opacity=".6"/><path d="m-12-34 8-8m10 20 9-6M-9-50l4 3m-12 6 3-3m3 11 7-4m13-11 4 4m-7 21 6-2" stroke="#84967b" stroke-width=".85"/></g>
  <g id="window"><path d="M0 0h20v25H0z" fill="#e6e7d2" stroke="#6e786e" stroke-width="1.2"/><path d="M10 0v25M0 13h20" stroke="#8c9989"/><path d="m2 6 5-3m6 17 5-4" stroke="#b6c5b5"/></g>
  <g id="bike" stroke="#66796e" stroke-width="1.5"><circle cx="0" cy="0" r="8"/><circle cx="29" cy="0" r="8"/><path d="m0 0 10-15 6 15H0l19-12 10 12-6-21h-5M8-16h8"/></g>
 </defs>
 <path fill="#f1efdf" d="M0 0h660v400H0z"/>
 <path d="M0 1h660v397H0z" fill="url(#grain)"/>
-<path d="M-10 286q64-35 122 2t120 12q89-23 160 22t101 20q76-39 174 0v58H0z" fill="#ccdcd9"/>
-<path d="M-4 310q76-42 132-3t128 12q85-17 145 24t98 16q73-30 166 1" stroke="#9ab9b8" stroke-width="2"/>
+<path d="M-10 286q64-35 122 2t120 12q89-23 160 22t101 20q76-39 174 0v58H0z" fill="#97cecf"/>
+<path d="M-4 310q76-42 132-3t128 12q85-17 145 24t98 16q73-30 166 1" stroke="#5e9ea0" stroke-width="2"/>
 <path d="m18 333 29-3m40 15 25 2m174-4 19 4m143 29 43-4m65-5 36 1" stroke="#9fbebc"/>
 <path d="M20 317q36-11 66-6m7 2 15 5m50 21q62 8 93-4m-101 19 26 2m24 0 27-5m150 5 22 6m0 4 25 5m87 9q28-9 46-7m-25 16 46-3m36-10 29 6" stroke="#f4f2dd" stroke-width="1.1" opacity=".82"/>
 <path d="M25 190Q170 225 308 192T642 179M323 12l5 139 2 82 3 167M86 12l7 140m450-138-7 142" stroke="#d1c9ad" stroke-width="31"/>
 <path d="M25 190Q170 225 308 192T642 179M323 12l5 139 2 82 3 167M86 12l7 140m450-138-7 142" stroke="#f9f6e9" stroke-width="27"/>
 <path d="M25 190Q170 225 308 192T642 179M323 12l5 139 2 82 3 167" stroke="#c9c5ad" stroke-width="1.2" stroke-dasharray="5 10"/>
-<g fill="#dbe2c7" stroke="#a0af90" stroke-width="1.2"><path d="m20 22 49-1 4 122-50 14z"/><path d="m365 24 141-6 2 129-144 7z"/><path d="m105 243 177-6 3 83-63-17-67-8-51 5z"/></g>
+<g fill="#cadea2" stroke="#a0af90" stroke-width="1.2"><path d="m20 22 49-1 4 122-50 14z"/><path d="m365 24 141-6 2 129-144 7z"/><path d="m105 243 177-6 3 83-63-17-67-8-51 5z"/></g>
 <path d="m365 24 141-6 2 129-144 7z" fill="url(#hatch)"/>
-<!-- A neighborhood clinic with a little access ramp. -->
-<g stroke="#67756a" stroke-width="1.5">
- <path d="m119 56 120 2 1 91-119-3z" fill="#f7f0d8"/><path d="m115 58 65-41 65 42z" fill="#b3c5ba"/><path d="m113 56 66-43 69 44" stroke-width="2.7"/><path d="m132 26 16-1v13l-16 9z" fill="#9fa89a"/>
- <path d="m134 49 45-26 47 30m-100 19 43 1m19-1 41 1m-98 66 23 1m53 0 21 1" stroke="#8f9e8a" stroke-width=".8" opacity=".72"/>
- <path d="M168 99h28v49h-28z" fill="#acbdaf"/><path d="M182 102v43m-10-19h3"/><path d="m193 150 45 15 8-6-47-16z" fill="#d4ceb5"/><path d="m199 139 44 14m-35-10v-9m26 18v-9"/>
- <path d="M171 45h18v18h-18z" fill="#f9f6e9"/><path d="M180 49v10m-5-5h10" stroke="#b47e71" stroke-width="3"/>
-</g>
-<use href="#window" x="134" y="92"/><use href="#window" x="207" y="92"/>
 <g fill="#ae9e7b" stroke="#7e8169"><path d="m116 151 20-1 2 9-21 1z"/><path d="m124 153-3-13m6 12 3-15" stroke="#7d9978" stroke-width="2"/></g>
 <!-- Depot: shelves, hose, tools, and a solar roof. -->
-<g stroke="#6e7567" stroke-width="1.5"><path d="m395 57 95-2 1 86-96 2z" fill="#dbc9a9"/><path d="m385 57 30-30 72-2 16 32z" fill="#afafa0"/><path d="m386 57 115 1"/><path d="m403 34 67-2 10 17-88 3z" fill="#9baeb1"/><path d="m414 34-5 17m23-18-1 17m17-18 3 17m14-17 5 16m-72-7 78-3" stroke="#d8dfcd" stroke-width="1"/>
- <path d="M408 81h67v59h-67z" fill="#a9a489"/><path d="M411 83h62v51h-62z" fill="#e6dbc0"/><path d="M413 108h58m-40-24v50m20-50v50"/>
+<g stroke="#6e7567" stroke-width="1.5"><path d="m395 57 95-2 1 86-96 2z" fill="#dbc9a9"/><path d="m385 57 30-30 72-2 16 32z" fill="#afafa0"/><path d="m386 57 115 1"/><path d="m403 34 67-2 10 17-88 3z" fill="#9baeb1"/><path d="m414 34-5 17m23-18-1 17m17-18 3 17m14-17 5 16m-72-7 78-3" stroke="#e8d3ad" stroke-width="1"/>
+ <path d="M408 81h67v59h-67z" fill="#a9a489"/><path d="M411 83h62v51h-62z" fill="#f5c786"/><path d="M413 108h58m-40-24v50m20-50v50"/>
  <path d="m414 99 12 1v8h-12zm23 20h10v13h-10zm20-29h11v16h-11z" fill="#bdad88"/><circle cx="463" cy="124" r="8" fill="#bbbc9b"/><circle cx="463" cy="124" r="4"/><path d="m398 145 89-1"/>
 </g>
 <use href="#bike" transform="translate(372 148) scale(.8)"/>
 <!-- Covered market with striped canvas and stacked produce. -->
-<g stroke="#7b7562" stroke-width="1.5"><path d="m550 66 90 8-5 77-87-6z" fill="#e9d4ac"/><path d="m542 81 14-26 81 6 13 28z" fill="#dbb6a4"/><path d="m560 56-2 28m18-27-2 28m18-27-2 28m18-27-2 28m18-26 2 28" stroke="#f5e9d0" stroke-width="8"/><path d="m542 81 108 8"/>
+<g stroke="#7b7562" stroke-width="1.5"><path d="m550 66 90 8-5 77-87-6z" fill="#f7bc75"/><path d="m542 81 14-26 81 6 13 28z" fill="#d77850"/><path d="m560 56-2 28m18-27-2 28m18-27-2 28m18-27-2 28m18-26 2 28" stroke="#f5e9d0" stroke-width="8"/><path d="m542 81 108 8"/>
  <path d="m554 105 76 5-2 32-75-4z" fill="#bcaa7f"/><path d="m555 115 74 5m-49-12-1 31m25-29-1 30"/>
  <path d="m550 77 89 9m-91-4 95 9m-87 30 20 2m8-1 16 2m8-1 16 1" stroke="#a58b72" stroke-width=".75" opacity=".68"/>
- <g fill="#adbd8c"><circle cx="566" cy="103" r="7"/><circle cx="580" cy="105" r="6"/><circle cx="575" cy="98" r="6"/></g><g fill="#c6a17c"><circle cx="606" cy="106" r="6"/><circle cx="619" cy="107" r="7"/><circle cx="614" cy="100" r="6"/></g>
+ <g fill="#adbd8c"><circle cx="566" cy="103" r="7"/><circle cx="580" cy="105" r="6"/><circle cx="575" cy="98" r="6"/></g><g fill="#b8794d"><circle cx="606" cy="106" r="6"/><circle cx="619" cy="107" r="7"/><circle cx="614" cy="100" r="6"/></g>
 </g>
 <!-- Community garden: rows, watering can and glass house. -->
 <g stroke="#79866d" stroke-width="1.3"><path d="m128 251 70-3 4 25-73 2zm5 39 72-3 1 14-72 1z" fill="#bcaa87"/><path d="m140 250 3 22m16-23 3 23m15-24 4 23" stroke="#f1e2c4"/>
  <g stroke="#7d9876" stroke-width="3"><path d="m143 260-6-7m7 9 5-8m12 7-4-6m5 7 5-8m13 7-4-5m6 7 5-7m-43 39-5-4m15 2-4-4m14 3-3-5m14 5-3-4"/></g>
  <path d="m223 250 20-20 24 17v36l-43 1z" fill="#c2d2bd"/><path d="m223 250 43-3m-23-17 1 53m-1-53 8 18v35m-28-18 43-1"/><path d="m224 282 43-1" stroke-width="2"/>
- <path d="m109 272 12-1 1 12-13 1z" fill="#acbeb5"/><path d="m121 275 6-4m-18 4q-9-3-6 5m7-10q1-8 7-1"/>
+ <path d="m109 272 12-1 1 12-13 1z" fill="#6e9e96"/><path d="m121 275 6-4m-18 4q-9-3-6 5m7-10q1-8 7-1"/>
 </g>
 <!-- Pump station and footbridge by the canal. -->
-<g stroke="#707e74" stroke-width="1.5"><path d="m390 247 76 3-2 57-77-4z" fill="#d1d9cd"/><path d="m380 249 43-30 50 33z" fill="#a3b8ae"/><path d="m407 262 30 1-1 39-29-1z" fill="#a6b9af"/><circle cx="421" cy="280" r="7"/><path d="m421 273-1 14m-6-8 13 2"/><path d="m448 284 27 2 1 39" stroke-width="8"/><path d="m448 284 27 2 1 39" stroke="#a8b6a7" stroke-width="5"/>
+<g stroke="#707e74" stroke-width="1.5"><path d="m390 247 76 3-2 57-77-4z" fill="#d1d9cd"/><path d="m380 249 43-30 50 33z" fill="#a3b8ae"/><path d="m407 262 30 1-1 39-29-1z" fill="#769da2"/><circle cx="421" cy="280" r="7"/><path d="m421 273-1 14m-6-8 13 2"/><path d="m448 284 27 2 1 39" stroke-width="8"/><path d="m448 284 27 2 1 39" stroke="#949157" stroke-width="5"/>
  <path d="m310 320 41 1 2 47-42 1z" fill="#ded0ad"/><path d="m311 327 40 1m-40 10 40 1m-40 10 42 1m-42 10 42 1"/><path d="m306 317 1 54m49-53 1 54M306 324h50m-49 38h50"/>
 </g>
 <!-- The dispatch office occupies the square, with radio and three parked cargo bikes. -->
@@ -56,6 +48,6 @@
 <use href="#bike" transform="translate(541 325) scale(.85)"/><use href="#bike" transform="translate(603 330) scale(.85)"/>
 <use href="#tree" transform="translate(44 117) scale(.9)"/><use href="#tree" transform="translate(34 276) scale(.85)"/><use href="#tree" transform="translate(281 107) scale(.75)"/><use href="#tree" transform="translate(498 278) scale(.7)"/><use href="#tree" transform="translate(646 301) scale(.72)"/>
 <g stroke="#97a387" stroke-width="1.1"><path d="m26 160 4-9 1 7 5-5m223 17 5-7 1 6 5-3m219 9 4-9 1 7 5-6m-99 31 3-6 2 5m-348 39 4-6 2 7m232 83 3-7 1 6 5-4"/></g>
-<g fill="#e5d5af" stroke="#7b836e" stroke-width="1.2"><path d="m262 188 17-1 2 8-19 1zm98-16 16-2 2 8-17 2z"/><path d="m265 188-1-5m13 5-1-6m88-10-1-5m12 3-1-4"/></g>
+<g fill="#f1bf6b" stroke="#7b836e" stroke-width="1.2"><path d="m262 188 17-1 2 8-19 1zm98-16 16-2 2 8-17 2z"/><path d="m265 188-1-5m13 5-1-6m88-10-1-5m12 3-1-4"/></g>
 <path d="m6 7 647-1 1 386-648 1z" stroke="#c6c7b1" stroke-width="1.1"/>
 </svg>

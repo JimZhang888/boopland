@@ -7,6 +7,7 @@
   <meta name="description" content="在方格纸上，和铅笔画的小蛇一起慢慢长大。" data-i18n-content="paperSnake.description">
   <title data-i18n="paperSnake.pageTitle">纸上贪吃蛇 · Boopland</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -43,7 +44,7 @@
             <canvas id="board" width="600" height="600" tabindex="0" data-i18n-label="paperSnake.canvas"></canvas>
             <section id="overlay" class="overlay" aria-labelledby="overlay-title">
               <div class="overlay-card">
-                <svg class="snake-doodle" viewBox="0 0 170 75" aria-hidden="true"><path class="doodle-fill" d="M22 51h37V22h43v29h43"/><path d="M22 51h37V22h43v29h43"/><path class="doodle-thin" d="m23 47 33-1V18h50v29h34m-110 8 32-1V26h36v29h43"/><circle cx="146" cy="51" r="14" fill="#dce1ca"/><path d="M137 40c22-12 33 23 9 25-17 2-23-18-9-25Z"/><circle cx="150" cy="46" r="1.8" class="eye"/><circle cx="150" cy="55" r="1.8" class="eye"/><path d="m160 51 7-1"/><path class="doodle-thin" d="m25 46 7 10m1-10 7 10m1-10 7 10m7-16 10 6m-10-15 10 6m5-19 7 12m2-12 7 12m7 2 11-5m-11 13 11-5m10 14 7 10m2-10 7 10"/></svg>
+                <canvas class="snake-doodle" width="380" height="150" aria-hidden="true"></canvas>
                 <p id="overlay-kicker" class="little-label" data-i18n="paperSnake.kicker">一张纸，一点小快乐</p>
                 <h2 id="overlay-title" data-i18n="paperSnake.ready">来，画一条小蛇。</h2>
                 <p id="overlay-description" data-i18n="paperSnake.intro">吃掉苹果，把快乐画长一点。</p>

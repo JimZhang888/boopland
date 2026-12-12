@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme: light;
   --ink: #354337;
@@ -159,3 +160,15 @@ dialog form button { width: 100%; }
   background-image: url("grain.svg");
   box-shadow: 2px 3px 0 #76674e26;
 }
+
+/* Pencil illustration */
+.selection { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+@media (min-width: 740px) and (min-height: 560px) {
+  #selectTitle::before { content: ""; display: inline-block; flex: none; width: 26px; height: 26px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+.piece { filter: drop-shadow(0 1.5px 0 #76593629); }
+.level[aria-pressed="true"] { box-shadow: inset 3px 0 #80914f; }
+
+/* Play surface */
+.plate .stage { background-image: linear-gradient(#fffae98c, #fffae98c), url("../../assets/paper-play/botany.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+.selection { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

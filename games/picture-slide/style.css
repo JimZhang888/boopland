@@ -30,3 +30,25 @@ dialog{width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overfl
 .tile, .tile:hover:not(:disabled) { border-color: #ebdfc6; }
 .tile { box-shadow: inset 0 0 0 1px #705b403d, 0 1px 1px #68523923; }
 .tile.movable:hover { box-shadow: inset 0 0 0 2px #6c825c; }
+
+body { background-size: auto; }
+.board[data-won="false"] .blank {
+  color: #936639; border: 2px dashed #9b7046;
+  background: url("../../assets/game-grain.svg"), #eed6af;
+  box-shadow: inset 1px 2px 2px #815b3730;
+}
+.tile-number { color: #63462f; background: #fff7e2f5; border-color: #aa8052; font-weight: bold; }
+.tile.movable .tile-number { background: #f4f8df; border-color: #607b4b; color: #394f2d; }
+.tile.movable:is(:hover,:focus-visible) { box-shadow: inset 0 0 0 3px #526f43; }
+.gallery [aria-pressed="true"] { outline: 2px solid #64824a; outline-offset: 1px; }
+.reference-card, .dialog-picture { border-color: #bca582; box-shadow: var(--paper-shadow); }
+
+/* Keep the picture clear after a tap on touch screens. */
+.tile.movable:is(:focus-visible,:hover)::after {
+  content: ""; position: absolute; inset: 39% 32%; background: #b5512f;
+  transform: rotate(var(--slide-angle)); pointer-events: none;
+  clip-path: polygon(0 35%, 57% 35%, 57% 0, 100% 50%, 57% 100%, 57% 65%, 0 65%);
+}
+@media (hover: none) {
+  .tile.movable:hover:not(:focus-visible)::after { content: none; }
+}

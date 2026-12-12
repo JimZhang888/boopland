@@ -31,7 +31,26 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
  const target=await call('Target.createTarget',{url:'about:blank'},false);const attached=await call('Target.attachToTarget',{targetId:target.targetId,flatten:true},false);session=attached.sessionId;
  await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
  const url=pathToFileURL(path.join(root,'index.html')).href+'?lang=zh-CN';await size(1280,720);await navigate(url);
- await evaluate('document.querySelector("#seed-input").value="browser-demo"');await click('#dialog-body .dialog-actions .primary');let s=await saveState();assert.equal(s.turn,0);
+ await evaluate('document.querySelector("#seed-input").value="browser-demo"');
+ await evaluate('document.fonts.ready.then(()=>document.querySelector(".expedition-cover").decode())');
+ for(const [w,h] of [[1280,720],[390,844],[320,568],[568,320]]){
+   await size(w,h);
+   const fits=await evaluate(`['#role-select','#difficulty-select','#seed-input','.dialog-actions .primary','.dialog-tools a'].every(selector=>{
+     const el=document.querySelector(selector),r=el.getBoundingClientRect();
+     return r.top>=0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight&&el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+   })`);
+   assert.ok(fits,'setup controls obscured at '+w+'x'+h);
+   if(w===1280||w===390)await screenshot('setup-'+w+'x'+h);
+ }
+ await evaluate(`document.querySelector('#role-select').value='scout'; document.querySelector('#difficulty-select').value='gentle'`);
+ await click('#dialog-body .dialog-actions button:last-child');
+ await evaluate('BooplandI18n.setLanguage("de",false)');
+ await click('#dialog-body .dialog-actions .primary');
+ await evaluate('BooplandI18n.setLanguage("zh-CN",false)');
+ assert.deepEqual(await evaluate('[...document.querySelectorAll("#role-select,#difficulty-select,#seed-input")].map(el=>el.value)'),['scout','gentle','browser-demo']);
+ await evaluate(`document.querySelector('#role-select').value='guardian';document.querySelector('#difficulty-select').value='normal'`);
+ await size(1280,720);
+ await click('#dialog-body .dialog-actions .primary');let s=await saveState();assert.equal(s.turn,0);
  await key('g','KeyG');s=await saveState();assert.equal(s.turn,1);
  const dir=E.DIRS.find(([dx,dy])=>E.walkable(s,s.player.x+dx,s.player.y+dy));const expected=E.step(s,{type:'move',dx:dir[0],dy:dir[1]}).state;await click('[data-move="'+dir.join(',')+'"]');assert.deepEqual(await saveState(),expected);
  await click('#help');const paused=(await saveState()).turn;await key('g','KeyG');assert.equal((await saveState()).turn,paused);await click('#dialog-close');
@@ -55,9 +74,9 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
  // Corrupt storage is ignored, then a new game remains playable.
  await injectSave('broken',url);assert.ok(await evaluate('document.querySelector(".storage-note").textContent.includes("损坏")'));await click('#dialog-body .dialog-actions .primary');assert.equal((await saveState()).turn,0);
  // Death and victory through genuine keyboard actions on valid saved fixtures.
- for(const won of [false,true]){await injectSave(terminalFixture(won),url);await click('#dialog-body .dialog-actions .primary');await key(won?'ArrowRight':'g',won?'ArrowRight':'KeyG');assert.equal((await saveState()).status,won?'won':'lost');assert.ok(await evaluate('document.querySelector("dialog").open'));await screenshot(won?'victory':'defeat');await click('#dialog-body .dialog-actions .primary');await click('#dialog-body .dialog-actions .primary');assert.equal((await saveState()).turn,0);assert.equal((await saveState()).status,'playing');}
+ for(const won of [false,true]){await injectSave(terminalFixture(won),url);await click('#dialog-body .dialog-actions .primary');await key(won?'ArrowRight':'g',won?'ArrowRight':'KeyG');assert.equal((await saveState()).status,won?'won':'lost');assert.ok(await evaluate('document.querySelector("dialog").open'));await evaluate('document.querySelector(".result-art").decode()');await screenshot(won?'victory':'defeat');await click('#dialog-body .dialog-actions .primary');await click('#dialog-body .dialog-actions .primary');assert.equal((await saveState()).turn,0);assert.equal((await saveState()).status,'playing');}
  // Deny all browser storage before the page loads: play must remain functional.
  const blocked=await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("disabled","SecurityError")}});'});await navigate(url);assert.ok(await evaluate('document.querySelector(".storage-note").textContent.includes("不可用")'));await click('#dialog-body .dialog-actions .primary');await key('g','KeyG');assert.equal(await evaluate('document.querySelector("#turn").textContent'),'第 1 回合');await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocked.identifier});
  assert.deepEqual(exceptions,[]);assert.deepEqual(failedRequests,[]);
- const report={browser:'isolated headless Chrome',fileProtocol:true,realMouseKeyboardTouch:true,naturalPlayFloorsCompleted:2,naturalActions:[...played],layouts,checks:['start','move','guard','combat and pickups','camp forge','keeper seal and stairs','pause in help','reload/continue','language propagation','corrupt save recovery','death (valid fixture)','victory (valid fixture)','restart','disabled storage'],exceptions:exceptions.length,failedRequests:failedRequests.length};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,layoutChecks:layouts.length,checks:report.checks,naturalActions:report.naturalActions,exceptions:0,failedRequests:0}));
+ const report={browser:'isolated headless Chrome',fileProtocol:true,realMouseKeyboardTouch:true,naturalPlayFloorsCompleted:2,naturalActions:[...played],layouts,checks:['setup controls','setup retained across help and language changes','start','move','guard','combat and pickups','camp forge','keeper seal and stairs','pause in help','reload/continue','language propagation','corrupt save recovery','death (valid fixture)','victory (valid fixture)','restart','disabled storage'],exceptions:exceptions.length,failedRequests:failedRequests.length};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,layoutChecks:layouts.length,checks:report.checks,naturalActions:report.naturalActions,exceptions:0,failedRequests:0}));
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(ws?.readyState===1){try{await call('Browser.close',{},false);}catch{}ws.close();}if(child&&!child.killed)child.kill();if(profile){const resolved=path.resolve(profile);assert.equal(path.dirname(resolved),path.resolve(output));assert.ok(path.basename(resolved).startsWith('.chrome-'));for(let i=0;i<8;i++){try{await fs.rm(resolved,{recursive:true,force:true});break;}catch{await sleep(150);}}}});

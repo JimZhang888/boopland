@@ -49,13 +49,13 @@ const ShoreMap = (() => {
     const coast=seaEdges[zone];
     let base = '<defs><pattern id="sandGrain" width="33" height="27" patternUnits="userSpaceOnUse">'+
       '<g fill="#756954" opacity=".30"><circle cx="4" cy="6" r=".8"/><circle cx="23" cy="19" r=".65"/><circle cx="11" cy="24" r=".5"/></g></pattern>'+
-      '<pattern id="seaStrokes" width="71" height="42" patternUnits="userSpaceOnUse"><path d="M4 12 q8 2 15 -1 m5 -1 l5 -1 M39 33 q8 2 17 -1" fill="none" stroke="#628b86" stroke-opacity=".36" stroke-width="1"/><path d="M10 15q8 1 12-1m6 0 4-1m15 20q7-1 12-2m5 0 2-1" fill="none" stroke="#f7f1d9" stroke-linecap="round" stroke-opacity=".73" stroke-width="1.3"/></pattern></defs>'+
+      '<pattern id="surf" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="../../assets/paper-play/sea.webp" width="1" height="1" preserveAspectRatio="none"/></pattern><pattern id="seaStrokes" width="71" height="42" patternUnits="userSpaceOnUse"><path d="M4 12 q8 2 15 -1 m5 -1 l5 -1 M39 33 q8 2 17 -1" fill="none" stroke="#628b86" stroke-opacity=".36" stroke-width="1"/><path d="M10 15q8 1 12-1m6 0 4-1m15 20q7-1 12-2m5 0 2-1" fill="none" stroke="#f7f1d9" stroke-linecap="round" stroke-opacity=".73" stroke-width="1.3"/></pattern></defs>'+
       '<g transform="scale('+sx+' '+sy+')"><rect width="840" height="480" fill="'+['#eadfc4','#e5dac0','#ddd8be'][zone]+'"/>';
     // Shallow water, strandline and parallel chart contours.
     base+=wash('M-20 290 Q93 256 175 289 T356 296 T541 341 Q637 352 723 301 Q623 407 492 387 T248 348 T-20 357Z','#e4d5b2')+
       wash('M-10 425 Q89 361 164 390 T374 423 T572 435 Q409 466 270 443 T0 479Z','#d8caa9');
     base+=p(coast,'#bcd8cf','stroke="#d4c6a5" stroke-width="31"')+
-      p(coast,'#accbc4','stroke="#f3ebd3" stroke-width="18"')+p(coast,'url(#seaStrokes)','stroke="#83a89c" stroke-width="1.5"')+
+      p(coast,'#accbc4','stroke="#f3ebd3" stroke-width="18"')+p(coast,'url(#surf)','stroke="none" opacity=".55"')+p(coast,'url(#seaStrokes)','stroke="#83a89c" stroke-width="1.5"')+
       p(coast,'none','transform="translate(14 -13)" stroke="#e6efdd" stroke-width="3" opacity=".75"')+
       p(coast,'none','transform="translate(30 -25)" stroke="#87aaa3" stroke-width="1"')+
       p(coast,'none','transform="translate(44 -39)" stroke="#d3e5d8" stroke-width="2"');

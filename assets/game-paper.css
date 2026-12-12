@@ -1,0 +1,50 @@
+/* Shared paper, ink and title treatment for the illustrated games.
+   The games keep their own layout, responsive sizing and gameplay colours. */
+@font-face {
+  font-family: "Boopland Titles";
+  src: url("fonts/huiwen-lobby-titles.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+3400-9FFF;
+}
+:root {
+  --paper: #f5f1e7;
+  --card: #fffcf3;
+  --sheet: var(--card);
+  --ink: #424a3e;
+  --muted: #686b5b;
+  --line: #d6ceba;
+  --green: #526e53;
+  --paper-edge: #c5bba3;
+  --paper-shadow: 1px 2px 0 #82684921, 0 4px 12px #63513809;
+  --paper-grain: url("game-grain.svg");
+  --paper-title: "Boopland Titles", "KaiTi", "STKaiti", "Kaiti SC", serif;
+}
+body {
+  background: var(--paper-grain), radial-gradient(ellipse at 35% 10%, #fffaf0, transparent 80%) var(--paper);
+  color: var(--ink);
+}
+:lang(zh-CN):is(.topbar h1, .masthead .brand-title) {
+  font-family: var(--paper-title);
+  font-weight: 400;
+  color: #514536;
+}
+:is(.topbar, .masthead) :is(a, button) { color: #4b5946; }
+:is(.topbar, .masthead) { border-color: var(--line); }
+.paper-panel, dialog, dialog.modal {
+  border-color: var(--paper-edge);
+  background-color: var(--card);
+  background-image: var(--paper-grain);
+  box-shadow: var(--paper-shadow);
+}
+dialog::backdrop, dialog.modal::backdrop {
+  background: #45483a63;
+  backdrop-filter: blur(2px);
+}
+button:is(.primary, .primary-button):enabled:not(.paused) {
+  background-color: var(--green);
+  border-color: #465f46;
+  color: #fffdf6;
+  box-shadow: inset 0 1px #ffffff23, 0 2px #32422e20;
+}
+button:is(.primary, .primary-button):enabled:not(.paused):hover { background-color: #405c45; }
+button:is(.primary, .primary-button):enabled:not(.paused):active { box-shadow: inset 0 2px #263e3029; }

@@ -13,3 +13,23 @@
 @media (max-width: 360px) and (min-height: 501px) {
   .topbar > button { overflow-wrap: anywhere; }
 }
+
+/* Play illustration · 方格战记 */
+:root { --paper: #f8f2e6; --sheet: #fffaf0; --card: #fffcf3; --line: #d9cbb5; --ink: #484739; --muted: #716959; }
+body { background: var(--paper) url('../../assets/game-grain.svg'); }
+.battlefield, .unit-card, dialog { background-color: #fffcf3; background-image: url('../../assets/game-grain.svg'); border-color: #cfbfa6; box-shadow: 1px 3px 0 #79563415; }
+:focus-visible { outline-color: #487052; }
+
+.cover-doodle { text-align:center; color:#76854e; background:#fcf2df; border-radius:8px 5px; }
+.cover-doodle img { height:92%; vertical-align:middle; margin:3px 3%; }
+.tile.grass:not(.selected) { background-color:#f8eed6; }
+.tile.forest:not(.selected) { background-color:#e6e8ca; }
+.tile:has(.unit) .terrain-art { opacity:.26; }
+.tile:not(:has(.unit)) .terrain-art { opacity:.92; }
+.tile.reachable:not(.selected) { background-color:#dee7bf; }
+.tile.reachable:hover { background-color:#cedfa5; }
+.tile .site-marker:has(img) { inset:10%; }
+.site-marker img { width:100%; height:100%; object-fit:contain; }
+.unit.a { color:#b34831; }
+.unit.spent svg { opacity:.63; }
+.campaign-card.current { background:#e4ebcd; border-color:#85915e; }

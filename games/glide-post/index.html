@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#f7f1e4">
   <title>Glide Post</title>
   <link rel="icon" href="./postmark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=garden-20261212">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
-<body>
+<body class="lane">
 <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <symbol id="arrow-ink" viewBox="0 0 24 24"><path d="M4 12q8 .4 15-.3m-6.2-6.2 6.8 6.3-6.6 6.5"/></symbol>
   <symbol id="journey-ink" viewBox="0 0 24 24"><path d="m2 6 6-2.5 8 2.8 6-2v14.5l-6 2-8-2.8L2 20.6Zm6-2.5v14.3m8-11.5v14.3"/></symbol>
@@ -27,12 +28,12 @@
   </header>
   <section class="workspace">
     <div class="board-wrap"><div class="board" id="board" role="group" data-i18n-label="glide.board">
-      <svg id="map" aria-hidden="true"></svg><svg id="route" aria-hidden="true"></svg><div id="landings"></div><div id="couriers"></div>
+      <svg id="map" aria-hidden="true"></svg><div id="landings"></div><div id="couriers"></div>
     </div></div>
-    <aside class="desk">
+    <aside class="desk paper-panel">
       <div class="route-heading">
         <span id="chapter"></span><h2 id="level-title"></h2><span id="collection"></span>
-        <div class="postage" aria-hidden="true"><img src="./cover.svg" alt=""></div>
+        <div class="postage" aria-hidden="true"><img src="./cover-play.webp" alt=""></div>
       </div>
       <div class="stats">
         <div><span data-i18n="glide.moves">Moves</span><strong id="moves">0</strong></div>
@@ -61,6 +62,6 @@
   <div class="dialog-head"><a href="../../games.html" data-i18n-label="common.back"><svg class="icon back-arrow" aria-hidden="true"><use href="#arrow-ink"/></svg></a><h2 id="dialog-title"></h2><button id="close" data-i18n-label="glide.close">×</button></div>
   <div id="dialog-body"></div>
 </dialog>
-<script src="../../i18n.js"></script><script src="./engine.js"></script><script src="./levels.js"></script><script src="./locales.js"></script><script src="./art.js"></script><script src="./game.js"></script>
+<script src="../../i18n.js"></script><script src="./engine.js"></script><script src="./levels.js"></script><script src="./locales.js"></script><script src="./art.js?v=garden-20261212"></script><script src="./game.js?v=garden-20261212"></script>
 </body>
 </html>

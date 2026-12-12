@@ -127,7 +127,7 @@
   function close() { $('modal').close(); modalKind = ''; pump(); }
   function bindButtons(entries) { const row = document.createElement('div'); row.className = 'dialog-buttons'; entries.forEach(([key,fn,style]) => row.append(button(key,fn,style))); $('modal-content').append(row); }
   function intro() {
-    show('intro','<div class="intro-topline">BOOPLAND · ' + esc(t('version')) + '</div><h2>' + esc(t('title')) + '</h2><img class="intro-cover" src="./cover.svg" alt=""><p>' + esc(t('intro')) + '</p>');
+    show('intro','<div class="intro-topline">BOOPLAND · ' + esc(t('version')) + '</div><h2>' + esc(t('title')) + '</h2><img class="intro-cover" src="./cover-play.webp" alt=""><p>' + esc(t('intro')) + '</p>');
     bindButtons([[resumed ? 'resume' : 'start',() => { started = true; unlockAudio(); close(); if (state.phase === 'over') showResult(); },'primary'],['rules',showRules,'']]);
   }
   function showRules() {

@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{color-scheme:light;--ink:#33453a;--green:#405d48;--paper:#fbf8eb;--rule:#9fa995;font:16px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
 *{box-sizing:border-box}body{margin:0;background-color:#e5eadc;background-image:repeating-linear-gradient(105deg,transparent 0 12px,#6f745509 13px,transparent 15px 22px)}button,a{color:inherit;font:inherit;touch-action:manipulation}button{cursor:pointer}a:focus-visible,button:focus-visible,.zone:focus-visible{outline:3px solid #286684;outline-offset:1px}.shell{max-width:1220px;margin:auto;min-height:100vh;min-height:100dvh;padding:clamp(8px,2vh,22px) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:clamp(6px,2vh,20px)}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}header a{text-decoration:none;justify-self:start;font-size:.9rem}header a span:first-child{font-size:1.5em;line-height:1}h1,h2,p{margin:0}h1,h2{font-family:Georgia,"KaiTi","Kaiti SC",serif}h1{font-size:clamp(21px,3vw,35px);text-align:center;letter-spacing:.04em}h2{font-size:clamp(17px,2.1vw,24px)}#help{justify-self:end;border:1px solid var(--green);border-radius:50%;width:34px;height:34px;background:var(--paper);font:bold 19px Georgia}
@@ -16,3 +17,15 @@ header{grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto auto;gap:6px}heade
 @media(max-width:600px){header h1{font-size:18px;line-height:1.12}header a{overflow-wrap:anywhere;line-height:1.15}header .quality-button{max-width:80px;font-size:12px;padding:4px}header{gap:4px}}
 @media(max-height:479px) and (min-width:461px){.field svg{max-height:calc(100dvh - 56px)}}
 @media(max-width:440px){header{grid-template-columns:minmax(0,1fr) auto auto}header h1{grid-column:1/-1;grid-row:1;font-size:18px}header a,header .quality-button,#help{grid-row:2}header a{font-size:12px}}
+
+/* Pencil illustration */
+.sheet { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+#keeper, #shooter, #ball { filter: drop-shadow(0 1.5px 0 #76593629); }
+#history > * { border-radius: 49% 52% 46% 52%; }
+
+/* Play surface */
+.sheet { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+.field { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.signal { background-color:#fff6dd; }
+
+#pitch { background-color:#a7bb87; }

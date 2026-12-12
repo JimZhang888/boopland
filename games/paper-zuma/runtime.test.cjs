@@ -6,7 +6,8 @@ const E = require('./engine.js');
 
 function harness(blockStorage = false) {
   const callbacks = new Map(); let serial = 0, clock = 0, model;
-  const noop = () => {}, paint = new Proxy({}, { get: (obj, key) => obj[key] || noop, set: (obj, key, value) => { obj[key] = value; return true; } });
+  const noop = () => {}, gradient = () => ({ addColorStop: noop });
+  const paint = new Proxy({ createLinearGradient: gradient, createRadialGradient: gradient }, { get: (obj, key) => obj[key] || noop, set: (obj, key, value) => { obj[key] = value; return true; } });
   const eventTarget = () => ({
     listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); },
     emit(type, event = {}) { for (const fn of this.listeners[type] || []) fn(event); }
@@ -32,10 +33,12 @@ function harness(blockStorage = false) {
   }};
   const window = Object.assign(eventTarget(),{BooplandI18n:I,PaperZuma:{...E,Game:class extends E.Game{constructor(){super(()=>.32);model=this;}}},devicePixelRatio:2,matchMedia:()=>({matches:false,addEventListener:noop})});
   const storage = new Map();
-  const context=vm.createContext({window,document,console,Math,localStorage:{
-    getItem:key=>{if(blockStorage)throw new Error('Storage denied');return storage.get(key)||null;},
-    setItem:(key,value)=>{if(blockStorage)throw new Error('Storage denied');storage.set(key,value);}
-  },ResizeObserver:class{constructor(callback){this.callback=callback;}observe(){this.callback();}},
+  const context=vm.createContext({window,document,console,Math,
+    Image: class { complete = true; naturalWidth = 330; naturalHeight = 219; },
+    localStorage:{
+      getItem:key=>{if(blockStorage)throw new Error('Storage denied');return storage.get(key)||null;},
+      setItem:(key,value)=>{if(blockStorage)throw new Error('Storage denied');storage.set(key,value);}
+    },ResizeObserver:class{constructor(callback){this.callback=callback;}observe(){this.callback();}},
   requestAnimationFrame:fn=>{callbacks.set(++serial,fn);return serial;},cancelAnimationFrame:id=>callbacks.delete(id)});
   vm.runInContext(fs.readFileSync(__dirname+'/translations.js','utf8'),context);
   vm.runInContext(fs.readFileSync(__dirname+'/game.js','utf8'),context);

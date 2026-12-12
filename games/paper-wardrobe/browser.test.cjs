@@ -1,0 +1,335 @@
+// Optional development check. Provide Playwright via NODE_PATH and a local Chrome.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const http=require('node:http');
+const {pathToFileURL}=require('node:url');
+const root=path.resolve(__dirname,'../..');
+const pagePath='games/paper-wardrobe/index.html';
+const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+const sizes=[[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]];
+const types={'.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.html':'text/html','.woff2':'font/woff2','.webp':'image/webp'};
+const server=http.createServer((req,res)=>{
+  const url=new URL(req.url,'http://localhost/');
+  if(url.pathname==='/favicon.ico')return res.writeHead(204).end();
+  const file=path.resolve(root,decodeURIComponent(url.pathname).slice('/preview/'.length));
+  if(!url.pathname.startsWith('/preview/')||!file.startsWith(root+path.sep))return res.writeHead(404).end();
+  fs.readFile(file,(err,data)=>{
+    if(err)return res.writeHead(404).end();
+    res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
+    res.end(data);
+  });
+});
+const errors=[];
+const capture=async(p,id)=>{
+  if(!process.env.WARDROBE_SHOTS)return;
+  await p.waitForTimeout(170);
+  await p.screenshot({path:path.join(process.env.WARDROBE_SHOTS,id+'.png')});
+};
+async function check(browser){
+  const home='http://127.0.0.1:'+server.address().port+'/preview/';
+  const context=await browser.newContext({viewport:{width:1280,height:800},hasTouch:true,locale:'it-IT',reducedMotion:'reduce'});
+  context.on('page',tab=>{
+    tab.on('pageerror',err=>errors.push(err.message));
+    tab.on('response',res=>{if(res.status()>=400)errors.push(res.url());});
+    tab.on('console',m=>{if(m.type()==='error')errors.push([m.location().url,m.text().slice(0,180)]);});
+  });
+  const p=await context.newPage();
+  p.setDefaultTimeout(5000);
+  const click=s=>p.locator(s).click();
+  const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('boopland-paper-wardrobe-v1')));
+  const lang=()=>p.evaluate(()=>document.documentElement.lang);
+  await p.goto(pathToFileURL(path.join(root,pagePath)).href);
+  assert.equal(await lang(),'en');
+  // Decode each pair from file:// as well as checking that the wearing layer really
+  // leaves the instep and waist open to the mannequin underneath.
+  const fitting=await p.evaluate(async()=>{
+    const image=async uri=>{const im=new Image();im.src=uri;await im.decode();return im;};
+    const failures=[],images=new Map();
+    for(const item of PaperWardrobe.items.filter(i=>i.category!=='scene')){
+      const [a,b]=await Promise.all([WardrobeSprites[item.id],WardrobeWear[item.id]].map(sprite=>image(sprite[2])));
+      images.set(item.id,b);
+      if(!a.naturalWidth||!b.naturalWidth)failures.push(item.id);
+    }
+    for(const uri of Object.values(WardrobeSceneArt))await image(uri);
+    for(const [id,probes] of Object.entries({
+      roseBlouse:[[80,4,false],[80,24,true],[25,77,true],[25,86,false],[80,114,true]],
+      blueDress:[[96,5,false],[96,22,true],[96,257,true],[96,300,false]],
+      sagePleats:[[104,1,false],[104,9,true],[104,180,true]],
+      maryJanes:[[21,3,false],[21,11,true],[21,22,false],[21,37,true]],
+      ankleBoots:[[21,1,false],[21,12,true],[59,12,true]],
+      roundSpecs:[[68,47,false],[183,47,false],[126,36,true]],
+      rubyHeart:[[70,8,false],[70,81,true]],
+      goldCuff:[[46,3,false],[46,36,true]],
+      petalWatch:[[44,66,true],[3,12,false]],
+      beret:[[117,72,true],[117,158,false]],
+      yogaTee:[[66,15,false],[66,30,true],[66,103,true],[30,106,false],[102,106,false]],
+      runShorts:[[58,3,false],[58,10,true],[58,40,true],[58,84,false]],
+      balletShoes:[[21,18,false],[61,18,false],[21,36,true],[61,36,true]],
+      lilacYoga:[[50,3,false],[50,15,true],[50,101,false],[29,270,true]],
+      graphiteYoga:[[50,3,false],[50,15,true],[50,101,false],[29,270,true]]
+    })){
+      const [w,h,uri]=WardrobeWear[id];
+      const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(await image(uri),0,0,w,h);
+      for(const [x,y,solid] of probes)if((ctx.getImageData(x,y,1,1).data[3]>125)!==solid)failures.push([id,x,y]);
+    }
+    // The exposed arms use the same projected coordinates as the short sleeves.
+    const arm=await image(WardrobeBody.fitArm[2]);
+    for(const [id,placement] of Object.entries(WardrobeFit)){
+      if(placement.sleeve!=='short')continue;
+      const canvas=document.createElement('canvas');canvas.width=140;canvas.height=200;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      for(const key of ['fitArm',id]){
+        const {x,y}=WardrobeFit[key];
+        const [w,h]=key===id?WardrobeWear[key]:WardrobeBody[key];
+        ctx.drawImage(key===id?images.get(key):arm,x-145,y-140,w,h);
+      }
+      for(let y=209;y<=237;y++){
+        const x=Math.round(207-(y-209)*.25);
+        if(ctx.getImageData(x-145,y-140,1,1).data[3]<225)failures.push([id,'cuff',x,y]);
+      }
+    }
+    // Compare openings and seams in doll coordinates, including each garment's origin.
+    for(const item of PaperWardrobe.items.filter(i=>i.kind==='crop'||i.id==='trackZip')){
+      const jacket=item.id==='trackZip';
+      const canvas=document.createElement('canvas');canvas.width=200;canvas.height=200;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      const [w,h]=WardrobeWear[item.id];
+      ctx.drawImage(images.get(item.id),100-w/2,WardrobeModel.topY(item)-130,w,h);
+      const probes=jacket?
+        [[0,142,false],[0,154,true],[16,149,true],[39,158,true],[36,257,true],
+         [25,269,true],[0,279,false],[79,310,true],[79,322,false]]:
+        [[0,159,false],[0,171,false],[0,181,true],[30,151,true],[39,160,false],
+         [38,194,true],[29,219,true],[0,230,true],[0,234,true],[0,239,false],[0,246,false]];
+      for(const [offset,y,solid] of probes)for(const sign of [-1,1]){
+        const x=offset*sign;
+        if((ctx.getImageData(100+x,y-130,1,1).data[3]>125)!==solid)failures.push([item.id,x,y]);
+      }
+      for(const bottom of PaperWardrobe.items.filter(i=>i.slot==='bottom')){
+        const look={...PaperWardrobe.defaultOutfit,top:item.id,bottom:bottom.id};
+        const svg=WardrobeArt.render(look);
+        const upper=svg.indexOf('data-worn="'+item.id+'"'),lower=svg.indexOf('data-worn="'+bottom.id+'"');
+        if(upper<0||lower<0||((upper>lower)!==jacket))failures.push([item.id,bottom.id,'order']);
+      }
+    }
+    // A regular shirt must reach every waistband. Test the artwork without the
+    // paper border, which can mask a gap in the final rendered image.
+    const canvas=document.createElement('canvas');
+    canvas.width=180;canvas.height=132;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    const draw=(piece,y)=>{
+      const [w,h]=WardrobeWear[piece.id];
+      ctx.drawImage(images.get(piece.id),90-w/2,y,w,h);
+    };
+    const bottoms=PaperWardrobe.items.filter(item=>item.slot==='bottom');
+    for(const top of PaperWardrobe.items.filter(item=>item.slot==='top'&&item.kind!=='crop')){
+      for(const bottom of bottoms){
+        ctx.clearRect(0,0,180,132);
+        draw(top,WardrobeModel.topY(top)-WardrobeModel.pose.collar);
+        draw(bottom,WardrobeModel.bottomY(bottom)-WardrobeModel.pose.collar);
+        const waist=ctx.getImageData(65,100,50,20).data;
+        if(waist.some((v,i)=>i%4===3&&v<160))failures.push([top.id,bottom.id,'gap']);
+      }
+    }
+    return failures;
+  });
+  assert.deepEqual(fitting,[]);
+  await click('[data-item=roseBlouse]');
+  await click('#submit');
+  await p.reload();
+  assert.equal(await p.textContent('#album-count'),'1');
+  await click('a.back');
+  assert.ok(p.url().includes('games.html?lang=en'));
+  await p.goto(home+'index.html');
+  assert.equal(await lang(),'en');
+  const link='a.game-card[href*="paper-wardrobe/"]';
+  for(const language of langs){
+    await click('#language-toggle');
+    await click('[data-lang="'+language+'"]');
+    await p.reload();
+    assert.equal(await lang(),language);
+    await click('#enter-link');
+    await p.waitForURL('**/games.html?lang=*');
+    assert.equal(await lang(),language);
+    const title=await p.evaluate(()=>{
+      const game=GAME_LIST.find(g=>g.path.includes('paper-wardrobe/'));
+      return game.locales[document.documentElement.lang]?.title||game.title;
+    });
+    await p.fill('#search',title);
+    await click(link);
+    await p.waitForURL('**/paper-wardrobe/index.html?lang=*');
+    assert.equal(await lang(),language);
+    await click('a.back');
+    await p.waitForURL('**/games.html?lang=*');
+    assert.equal(await lang(),language);
+    await p.goto(home+'index.html');
+  }
+  for(const width of [1280,390]){
+    await p.setViewportSize({width,height:width===390?844:800});
+    for(let n=1;n<16;n++){
+      await p.goto(home+'games.html?lang=zh-CN&page='+n);
+      if(await p.locator(link).isVisible())break;
+    }
+    await p.locator(link).evaluate(el=>el.scrollIntoView({block:'center'}));
+    await capture(p,'lobby-'+width);
+  }
+  await click(link);
+  await p.waitForURL('**/paper-wardrobe/index.html?lang=*');
+  await p.tap('[data-item=roseBlouse]');
+  await p.tap('[data-category=dress]');
+  await p.tap('[data-item=teaDress]');
+  assert.equal((await read()).outfit.top,null);
+  await p.tap('#undo');assert.equal((await read()).outfit.top,'roseBlouse');
+  await p.tap('#redo');assert.equal((await read()).outfit.dress,'teaDress');
+  await p.tap('#following');
+  await p.tap('[data-skin="2"]');
+  await click('#submit');
+  const saved=await read();
+  assert.equal(saved.album.length,1);
+  await click('#submit');assert.equal((await read()).album.length,1);
+  await click('#reset');
+  await click('#album');
+  await capture(p,'album');
+  await click('[data-restore]');
+  assert.deepEqual((await read()).outfit,saved.outfit);
+  await p.reload();
+  assert.deepEqual((await read()).outfit,saved.outfit);
+  const other=await context.newPage();
+  await other.goto(home+'index.html');
+  await other.evaluate(()=>BooplandI18n.setLanguage('de'));
+  await p.waitForFunction(()=>document.documentElement.lang==='de');
+  assert.deepEqual(await read(),saved);
+  await other.close();
+  await p.evaluate(()=>BooplandI18n.setLanguage('zh-CN'));
+  await click('#reset');await click('[data-skin="0"]');
+  await click('[data-mode=challenge]');await capture(p,'tasks');
+  await click('[data-task=rain]');
+  await click('#criteria');assert.deepEqual((await read()).unlocked,[]);
+  await click('[data-close]');await click('#submit');await capture(p,'result');
+  assert.equal((await read()).scores.rain,100);
+  await click('[data-try=rainCape]');assert.equal((await read()).outfit.coat,'rainCape');
+  await click('[data-mode=order]');await p.keyboard.press('Escape');
+  assert.equal((await read()).mode,'challenge');
+  await click('[data-mode=order]');await click('[data-task=cyclist]');
+  await click('#submit');assert.ok((await read()).scores.cyclist<75);
+  await click('[data-close]');await click('#inspire');await click('#submit');
+  assert.equal((await read()).scores.cyclist,100);
+  await click('[data-next]');assert.equal((await read()).task,'curator');
+  await click('[data-mode=free]');
+  await click('[data-category=dress]');await click('[data-item=starDress]');
+  await click('[data-task=concert]');assert.equal((await read()).task,'concert');
+  await click('[data-mode=free]');await click('#reset');
+  await click('#help');await capture(p,'help');await p.keyboard.press('Escape');
+  await click('#zoom');await capture(p,'zoom');await click('#close-dialog');
+  for(const [category,items] of Object.entries({
+    hair:['straightLob'],top:['mintCrop'],bottom:['graphiteYoga'],feet:['canvasShoes','creamSocks'],
+    accessory:['clearUmbrella','bookBag','moonChain','jadeBangle','sportWatch']
+  })){
+    await click('[data-category='+category+']');
+    for(const id of items)await click('[data-item='+id+']');
+  }
+  await click('#beauty');
+  await click('[data-palette=hairColor][data-shade="5"]');
+  await click('[data-palette=lipColor][data-shade="3"]');
+  await capture(p,'beauty');
+  await click('#close-dialog');
+  await click('#undo');assert.equal((await read()).outfit.lipColor,0);
+  await click('#redo');
+  const styled=(await read()).outfit;
+  assert.equal(styled.hairColor,5);assert.equal(styled.lipColor,3);
+  assert.equal(styled.top,'mintCrop');assert.equal(styled.bottom,'graphiteYoga');
+  assert.equal(styled.bracelet,'jadeBangle');assert.equal(styled.watch,'sportWatch');assert.equal(styled.neck,'moonChain');
+  await click('#submit');await click('#inspire');
+  assert.equal((await read()).outfit.hairColor,5);assert.equal((await read()).outfit.lipColor,3);
+  await click('#album');await p.locator('[data-restore]').first().click();
+  await p.reload();assert.deepEqual((await read()).outfit,styled);
+  await capture(p,'sports');
+  await click('#export');await p.waitForSelector('.export-link');
+  const [download]=await Promise.all([p.waitForEvent('download'),click('.export-link')]);
+  const png=fs.readFileSync(await download.path());
+  assert.equal(png.readUInt32BE(16),1040);assert.equal(png.readUInt32BE(20),1440);
+  if(process.env.WARDROBE_SHOTS)await download.saveAs(path.join(process.env.WARDROBE_SHOTS,'postcard.png'));
+  await click('#close-dialog');
+  await click('#reset');
+  await p.setViewportSize({width:1280,height:800});
+  await click('[data-category=top]');
+  await p.dragAndDrop('[data-item=roseBlouse]','#stage');
+  assert.equal((await read()).outfit.top,'roseBlouse');
+  await p.locator('[data-worn=sagePleats]').click();
+  assert.equal(await p.getAttribute('[data-category=bottom]','aria-pressed'),'true');
+  await click('#reset');
+  await click('[data-category=top]');
+  for(const [width,height] of sizes){
+    await p.setViewportSize({width,height});
+    await capture(p,'studio-'+width);
+    for(const mode of ['order','free']){
+      await click('[data-mode='+mode+']');
+      if(mode==='order')await click('[data-task=cyclist]');
+      for(const language of langs){
+        const issues=await p.evaluate(language=>{
+          BooplandI18n.setLanguage(language);
+          const problems=[];
+          if(document.documentElement.scrollWidth>innerWidth||document.documentElement.scrollHeight>innerHeight)problems.push('page');
+          for(const el of document.querySelectorAll('main button:not(.item-card),main a,.studio,.wardrobe-paper,#closet-scroll,#stage')){
+            if(!el.offsetWidth)continue;
+            const r=el.getBoundingClientRect();
+            if(r.bottom>innerHeight+1||r.top<0||r.left<0||r.right>innerWidth+1||el.scrollWidth>el.clientWidth+2)problems.push(el.id||el.className);
+          }
+          if(document.getElementById('closet-scroll').clientHeight<70)problems.push('closet');
+          if(document.getElementById('stage').clientHeight<115)problems.push('stage');
+          return problems;
+        },language);
+        assert.deepEqual(issues,[],[width,height,mode,language,issues].join(' '));
+      }
+      await p.evaluate(()=>BooplandI18n.setLanguage('zh-CN'));
+    }
+    await click('#reset');
+  }
+  await p.setViewportSize({width:390,height:844});
+  await click('[data-category=scene]');
+  for(const id of ['littleCat','postage','sparkles','pressedFlowers']){
+    await click('[data-item='+id+']');
+    const covered=await p.evaluate(id=>{
+      const r=document.querySelector('#stage [data-worn="'+id+'"]').getBoundingClientRect();
+      const b=document.getElementById('inspire').getBoundingClientRect();
+      return r.right>b.left&&r.left<b.right&&r.top<b.bottom&&r.bottom>b.top;
+    },id);
+    if(id!=='sparkles')assert.equal(covered,false,id);
+    await capture(p,id);
+  }
+  await p.evaluate(()=>{
+    const E=PaperWardrobe,state=E.freshState();
+    for(const top of E.unlocked(state).filter(x=>x.slot==='top')){
+      for(const bottom of E.unlocked(state).filter(x=>x.slot==='bottom')){
+        state.outfit={...state.outfit,top:top.id,bottom:bottom.id};
+        if(state.album.length<24)E.saveLook(state);
+      }
+    }
+    localStorage.setItem('boopland-paper-wardrobe-v1',JSON.stringify(state));
+  });
+  await p.reload();
+  await click('#submit');
+  assert.equal(await p.locator('[data-replace]').count(),24);
+  p.once('dialog',d=>d.accept());
+  await click('[data-replace="3"]');
+  const full=await read();
+  assert.equal(full.album.length,24);
+  assert.deepEqual(full.album[0].outfit,full.outfit);
+  await click('#album');
+  p.once('dialog',d=>d.accept());
+  await click('[data-delete="0"]');
+  assert.equal((await read()).album.length,23);
+  await click('#close-dialog');
+  await context.close();
+  assert.deepEqual(errors,[]);
+  console.log('PASS: file, HTTP subdirectory, lobby round trips, 8 languages × 9 viewports, sync, touch, drag, history, album, challenge, rewards, PNG');
+}
+(async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let browser;
+  try{browser=await chromium.launch({channel:'chrome'});await check(browser);}
+  finally{await browser?.close();server.close();}
+})().catch(e=>{console.error(e,errors);process.exitCode=1;});

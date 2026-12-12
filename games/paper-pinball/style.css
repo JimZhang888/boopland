@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root {
   color-scheme: light;
   --ink:#3e4c49; --pencil:#6a7266; --rule:#bbc1ad;
@@ -123,3 +124,16 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
   .buttons { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); }
   .buttons button span { overflow-wrap: anywhere; }
 }
+
+/* 纸上弹珠台 · 噗通纸绘 */
+.ticket, .note {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.cabinet { border-color: #5f6153; box-shadow: 1px 4px 0 #70483038; }
+.letter.active { background-color: #efbd61; color: #443b2c; }
+.score-row { border-color: #c6ab7d; }
+.ball-part { color: #815025; }
+#hardware { filter: drop-shadow(0 1px 0 #5e442537); }

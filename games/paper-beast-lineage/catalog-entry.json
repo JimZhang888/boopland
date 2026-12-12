@@ -3,8 +3,8 @@
   "description": "带四只纸兽走过三代战术远征，读懂敌意、学习技能，再配对传承下一代的构筑。",
   "path": "./games/paper-beast-lineage/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/paper-beast-lineage/assets/family-album.webp",
+  "color": "#fcf2df",
+  "cover": "./games/paper-beast-lineage/cover-play.webp",
   "locales": {
     "en": { "title": "Paper Beast Lineage", "description": "Lead four paper beasts through three generations of tactical expeditions, then pair them to pass skills and traits to their children." },
     "ja": { "title": "紙獣の系譜", "description": "4匹の紙獣で三世代の戦術遠征へ。敵の予告を読み、技を学び、組み合わせて子孫へ受け継ごう。" },

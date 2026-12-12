@@ -9,7 +9,7 @@
   window.CatSokobanArt = `
     <defs>
       <image id="room-pieces" href="./art/room-pieces.webp" width="192" height="128"/>
-      ${piece('cat', 0, 0)}
+      <symbol id="cat-art" viewBox="0 0 64 64"><image href="./art/kitten.webp" x="1" y="1" width="62" height="62"/></symbol>
       ${piece('crate', 1, 0)}
       ${piece('wall', 2, 0)}
       ${piece('books', 0, 1)}
@@ -49,9 +49,9 @@
       </symbol>
       <symbol id="goal-art" viewBox="0 0 64 64">
         <path d="M7 12l-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m3 4-3 1m53-40 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1m-3 4 3 1" stroke="#7e8965" stroke-linecap="round" stroke-width="2"/>
-        <path d="M7 10q24-1 50 .3L56.5 53q-24 1.5-49 .4z" fill="#abc098" stroke="#697d5c" stroke-width="1.3"/>
+        <path d="M7 10q24-1 50 .3L56.5 53q-24 1.5-49 .4z" fill="#98b580" stroke="#697d5c" stroke-width="1.3"/>
         <path d="M10 13.5q23-1 43.5 0l-.2 36.5q-20 .8-43 .5z" fill="none" stroke="#f8f2d5" stroke-width="1.5" stroke-dasharray="3 2.4"/>
-        <use href="#paw-art" x="8" y="9" width="48" height="46" color="#546e52"/>
+        <use href="#paw-art" x="8" y="9" width="48" height="46" color="#fff3ce"/>
       </symbol>
       <symbol id="tunnel-art" viewBox="0 0 64 64">
         <path d="M3 60V28C3 13 16 4 32 4s29 9 29 24v32z" fill="#b4c4b6" stroke="#627c73" stroke-width="1.6"/>

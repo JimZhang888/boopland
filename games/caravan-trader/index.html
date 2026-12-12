@@ -6,13 +6,14 @@
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="caravan.title">商队远行</title>
   <link rel="stylesheet" href="./style.css?v=illustrated-markets">
-  <link rel="stylesheet" href="./atelier.css?v=mobile-market">
+  <link rel="stylesheet" href="./atelier.css?v=cover-20261212">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script src="../../i18n.js"></script>
   <script defer src="../../analytics.js"></script>
   <script defer src="./engine.js"></script>
-  <script defer src="./locales.js"></script>
-  <script defer src="./art.js?v=illustrated-markets"></script>
-  <script defer src="./app.js?v=mobile-market"></script>
+  <script defer src="./locales.js?v=towns-20261212"></script>
+  <script defer src="./art.js?v=map-journal-20261212"></script>
+  <script defer src="./app.js?v=map-journal-20261212"></script>
 </head>
 <body>
   <div class="game-shell">
@@ -33,12 +34,34 @@
       <button data-view="caravan" aria-pressed="false" data-i18n="caravan.caravan">商队</button>
       <button data-view="ledger" aria-pressed="false" data-i18n="caravan.ledger">手记</button>
     </nav>
-    <main class="stage">
+    <main class="stage paper-panel">
       <section id="market" class="pane market-pane">
         <div class="city-postcard">
           <img id="city-scene" class="city-scene" alt="">
-          <div class="city-copy"><span id="season" class="eyebrow"></span><h2 id="city-name"></h2><p id="city-story"></p><span id="city-specialty" class="specialty-note"></span></div>
-          <button id="atlas" class="quiet" data-i18n="caravan.atlasShort" data-i18n-label="caravan.atlas">行情册</button>
+          <div class="city-copy">
+            <div class="city-heading">
+              <div class="city-date">
+                <svg viewBox="0 0 28 22" aria-hidden="true">
+                  <path d="M7 15a7 7 0 0 1 14 0" fill="#e8af61"/>
+                  <path d="M2 15q12-.6 24 0M6 19l15-.4M14 2v3M5 5l2 2M23 5l-2 2M1 10l2.5.8M27 10l-2.5.8"/>
+                </svg>
+                <span id="season"></span>
+              </div>
+              <h2 id="city-name"></h2>
+              <p id="city-story"></p>
+            </div>
+            <div class="specialty-note">
+              <span data-i18n="caravan.specialties">此地盛产</span>
+              <span id="city-specialty"></span>
+            </div>
+            <button id="atlas" class="quiet" data-i18n-label="caravan.atlas">
+              <svg viewBox="0 0 26 24" aria-hidden="true">
+                <path d="M2 4q6-2 11 1 5-3 11-1l-.5 16q-6-2-10.5 1-5-3-11-1z" fill="#fff9e8"/>
+                <path d="M13 5v16M5 8l5 .5M5 12l5 .4M16 8.5l5-.5M16 12.5l5-.4"/>
+              </svg>
+              <span data-i18n="caravan.atlasShort">行情册</span>
+            </button>
+          </div>
         </div>
         <div id="goods" class="goods-grid"></div>
         <section class="trade-box">
@@ -52,25 +75,27 @@
       </section>
       <section id="map" class="pane route-pane" hidden>
         <div class="map-drawing">
-          <img class="map-art" src="./assets/routes.webp" alt="">
-          <svg id="route-overlay" class="route-overlay" viewBox="0 0 600 350" preserveAspectRatio="none" aria-hidden="true">
+          <img class="map-art" src="./assets/journal/terrain.webp" alt="">
+          <svg id="route-overlay" class="route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             <defs><path id="route-line"/></defs>
             <use href="#route-line" class="route-underlay"/>
             <use href="#route-line" class="route-trail"/>
-            <circle id="route-origin" r="4"/><circle id="route-end" r="4"/>
           </svg>
+          <img id="route-wagon" src="./assets/journal/caravan.webp" alt="">
           <div id="map-cities"></div>
           <span id="map-caption" class="map-caption"></span>
         </div>
         <div class="route-controls">
-          <img id="destination-scene" class="destination-scene" alt="">
-          <div class="route-heading"><span class="eyebrow" data-i18n="caravan.destination">选择目的地</span><h2 id="destination"></h2><span id="route-visited" class="muted"></span></div>
+          <div class="route-heading">
+            <img id="destination-scene" class="destination-scene" alt="">
+            <span class="eyebrow" data-i18n="caravan.destination">选择目的地</span><h2 id="destination"></h2><span id="route-visited" class="muted"></span>
+          </div>
           <div class="route-styles" id="route-styles"></div>
           <p id="route-info"></p>
           <p id="route-cargo" class="route-cargo hint"></p>
           <button id="risk" class="quiet risk"></button>
           <button id="map-atlas" class="quiet" data-i18n="caravan.atlas">六城行情</button>
-          <button id="travel" class="primary" data-i18n="caravan.travel">启程</button>
+          <button id="travel" class="primary"></button>
           <p class="hint forecast" data-i18n="caravan.forecast">行情是当前报价；到达时库存、季节和价格会更新。</p>
         </div>
       </section>

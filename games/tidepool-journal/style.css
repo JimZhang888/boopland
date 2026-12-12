@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{--ink:#283e39;--soft:#586a61;--border:#c6c7b5;--leaf:#355d53;--paper:#faf6e9;--cream:#ece8d8;--amber:#b8804c;--display:Georgia,"KaiTi","STKaiti","Noto Serif CJK SC","Songti SC",serif;color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
 body{margin:0;background:#efecdf url(paper.svg);color:var(--ink)}
@@ -131,3 +132,17 @@ dialog::backdrop{background:#243d345c}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
+/* Pencil illustration */
+.kit { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+.brand-mark svg { background: url("./piece.webp") center / contain no-repeat; }
+.brand-mark svg > * { visibility: hidden; }
+@media (min-width: 740px) and (min-height: 560px) {
+  #sheet-heading::before { content: ""; display: inline-block; flex: none; width: 34px; height: 34px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+}
+#tools svg, .spot svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.tool.selected { outline: 2px solid #456c61; outline-offset: -3px; }
+
+/* Play surface */
+.bucket-box { background-image: linear-gradient(#fff5dcad, #fff5dcad), url("../../assets/paper-play/sea.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+#map { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+.kit { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

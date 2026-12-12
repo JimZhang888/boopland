@@ -1,5 +1,9 @@
 (() => {
   'use strict';
+  const bootsArt = typeof Image === 'function' ? new Image() : null;
+  if (bootsArt) bootsArt.src = './boots.webp';
+  const fallArt = typeof Image === 'function' ? new Image() : null;
+  if (fallArt) fallArt.src = './fall.webp';
   const {Descent,W,H,MAX_FLOORS}=CoreDescent;
   const ZONE_FLOORS=Math.ceil(MAX_FLOORS/5);
   const game=new Descent();
@@ -9,7 +13,7 @@
   const pressed=new Set(),pointers=new Map();
   let raf=0,last=0,particles=[],toastUntil=0,toastFloor=0,shake=0,helpPaused=false,audioContext=null,sound=false,best=0,hudKey='',viewMode='',canvasScale=1;
   try{best=Math.min(MAX_FLOORS,Math.max(0,Number(localStorage.getItem('boopland-core-best'))||0));sound=localStorage.getItem('boopland-core-sound')==='true';}catch{}
-  const ink='#575449',lightInk='#a39b85',rust='#a26b51',paper='#f5f0e2';
+  const ink='#575449',lightInk='#a39b85',rust='#a26b51',paper='#fbe9c8';
   const noise=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};
   // Stable double pencil strokes: no frame-to-frame jitter.
   function line(points,color=ink,width=1.4,seed=1,close=false,fill=null){
@@ -22,7 +26,7 @@
   function gem(x,y,size=10){line([[x,y-size],[x+size*.7,y-2],[x,y+size],[x-size*.7,y-2]],'#738977',1,3,true,'#a9b8a45c');line([[x,y-size],[x+2,y],[x,y+size]],'#738977',.7);}
   function backdrop(){
     const zone=Math.min(4,Math.floor(game.floor/ZONE_FLOORS));
-    ctx.fillStyle=['#f5f0e2','#f2edde','#eeedde','#f2e7d7','#f0e0ce'][zone];ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=['#fbe9c8','#f1d4ac','#dfe8cf','#edd5be','#efd5b0'][zone];ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='#bcb79e26';ctx.lineWidth=.6;
     const offset=game.camera*.28%26;
     for(let y=-offset;y<H;y+=26){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
@@ -33,16 +37,16 @@
     for(let row=base-1;row<=base+9;row++){
       const y=row*90-game.camera;
       const a=15+noise(row+2)*13,b=14+noise(row+20)*15;
-      line([[0,y],[a,y+5],[a+5,y+27],[a-5,y+61],[a+3,y+90],[0,y+92]],'#96907d',1,row,true,'#dad3bf77');
-      hatch(0,y,Math.max(a-5,4),90,'#a79e8650',7);
-      line([[W,y],[W-b,y-5],[W-b-4,y+29],[W-b+4,y+67],[W-b-2,y+90],[W,y+92]],'#96907d',1,row+30,true,'#dad3bf77');
-      hatch(W-b+5,y,b,90,'#a79e8650',7);
+      line([[0,y],[a,y+5],[a+5,y+27],[a-5,y+61],[a+3,y+90],[0,y+92]],'#815235',1,row,true,'#b27e4dbf');
+      hatch(0,y,Math.max(a-5,4),90,'#603c285e',7);
+      line([[W,y],[W-b,y-5],[W-b-4,y+29],[W-b+4,y+67],[W-b-2,y+90],[W,y+92]],'#815235',1,row+30,true,'#b27e4dbf');
+      hatch(W-b+5,y,b,90,'#603c285e',7);
       if(row%3===0){ctx.save();ctx.translate(row%2?W-56:49,y+40);ctx.rotate(row*.7);if(zone===2)gem(0,0,13);else if(zone===1){for(let i=1;i<5;i++)ellipse(0,0,i*3,i*2,'#aba18b',null,.7);line([[-15,0],[15,0]],'#aba18b',.7);}else{line([[-7,-8],[5,-6],[11,3],[1,9],[-8,4]],'#b1a78e',.75,row,true);line([[-7,-8],[0,0],[11,3]],'#b1a78e',.6);}ctx.restore();}
       if(row>2&&row%2===0){ctx.fillStyle='#aaa18b';ctx.font='10px Georgia';ctx.textAlign='right';ctx.fillText(String(Math.max(0,Math.floor((row*90-220)/82))).padStart(3,'0'),W-33,y+15);}
     }
     // Surface and lower-depth pencil annotations.
     if(game.camera<170){const y=90-game.camera;line([[166,y],[173,y+8],[164,y+22],[176,y+36],[172,y+50]],'#b2a58a',1);line([[165,y+43],[172,y+51],[180,y+43]],'#b2a58a',1);ctx.fillStyle='#9d927b';ctx.font='italic 12px Georgia';ctx.textAlign='left';ctx.fillText(MAX_FLOORS+' ↓',191,y+27);}
-    ctx.fillStyle='#d0c7b4';ctx.fillRect(0,0,W,8);
+    ctx.fillStyle='#835a3b';ctx.fillRect(0,0,W,8);
     for(let x=18;x<W-15;x+=22)line([[x,7],[x+10,25+(x%3)*2],[x+20,7]],'#8c7b65',1.1,x,true,'#c7b9a1');
     hatch(0,0,W,7,'#988a7180',6);
   }
@@ -54,17 +58,17 @@
     if(platform.timer!==null){ctx.globalAlpha=Math.max(.15,platform.timer/.55);if(!reduced)ctx.translate(Math.sin(game.time*65)*1.4,0);}
     if(platform.type==='spike'){
       line([[x,y+3],[x+w,y+3],[x+w,y+12],[x,y+13]],rust,1.3,platform.id,true,'#dac2aa');
-      for(let i=3;i<w-12;i+=15)line([[x+i,y+3],[x+i+7,y-11],[x+i+14,y+3]],rust,1.2,i,true,'#d7b79b');
+      for(let i=3;i<w-12;i+=15)line([[x+i,y+3],[x+i+7,y-11],[x+i+14,y+3]],rust,1.2,i,true,'#c56a43');
       hatch(x+1,y+4,w-2,8,'#a77d6066',7);
     }else if(platform.type==='spring'){
       line([[x,y],[x+w,y],[x+w-2,y+5],[x+2,y+5]],'#7d8466',1.5,platform.id,true,'#c9cfac');
       for(const sx of [x+18,x+w-35])line([[sx,y+6],[sx+17,y+9],[sx,y+14],[sx+17,y+17],[sx+7,y+21]],ink,1.1);
       line([[x+9,y+22],[x+w-9,y+22]],ink,1.2);
     }else{
-      const fill=platform.type==='crumble'?'#e1d4bb':platform.type==='belt'?'#c9c9b3':platform.row===MAX_FLOORS?'#d8ad7f':'#d5cdb9';
+      const fill=platform.type==='crumble'?'#dda57b':platform.type==='belt'?'#8cb7b3':platform.row===MAX_FLOORS?'#d8ad7f':'#e9ae59';
       line([[x,y+1],[x+w*.34,y-1],[x+w,y],[x+w-2,y+12],[x+3,y+14]],ink,1.4,platform.id,true,fill);
       hatch(x+4,y+4,w-8,8,'#8e816360',8);
-      line([[x+5,y+9],[x+w*.31,y+7.5],[x+w*.58,y+9],[x+w-6,y+8]], '#b0a084', .8);
+      line([[x+5,y+9],[x+w*.31,y+7.5],[x+w*.58,y+9],[x+w-6,y+8]], '#925d38', .8);
       line([[x+w*.45,y+10],[x+w*.6,y+11.5],[x+w*.83,y+10]], '#f6ead2', .8);
       if(platform.type==='crumble'){
         line([[x+w*.4,y],[x+w*.35,y+6],[x+w*.49,y+8],[x+w*.43,y+14]],'#897a5d',1.2);
@@ -82,6 +86,13 @@
     ctx.save();ctx.translate(x,y);ctx.scale(p.facing,1);
     const walking=p.standing!==null&&Math.abs(p.vx)>0;
     const leg=walking?Math.sin(game.time*18)*5:0;
+    const pose = p.standing === null ? fallArt : bootsArt;
+    if (pose?.naturalWidth) {
+      const h = 48, w = h * pose.naturalWidth / pose.naturalHeight;
+      ctx.drawImage(pose, -w / 2, 15 - h - Math.abs(leg) * .4, w, h);
+      ctx.restore();
+      return;
+    }
     // Shadow, backpack, boots, coat, face, helmet and little graphite hatch marks.
     if(p.standing!==null){ctx.globalAlpha=.12;ellipse(1,15,16,2,ink,ink,0);ctx.globalAlpha=1;}
     line([[-11,-10],[-17,-8],[-17,5],[-11,7]],ink,1.3,3,true,'#9b9b7e');

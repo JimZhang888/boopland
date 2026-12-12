@@ -53,9 +53,9 @@
     return{x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,angle:Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI};}
   function resize(){const rect=stage.getBoundingClientRect();width=Math.max(80,rect.width);height=Math.max(80,rect.height);svg.setAttribute('viewBox',`0 0 ${width} ${height}`);mapVersion='';stationVersion='';
     const river=`M${width*.53},-20 C${width*.61},${height*.2} ${width*.39},${height*.32} ${width*.51},${height*.51} S${width*.69},${height*.77} ${width*.61},${height+20}`;
-    $('terrain').innerHTML=`<path d="M${width*.02},${height*.33}Q${width*.04},${height*.18} ${width*.2},${height*.14}T${width*.31},${height*.32}Q${width*.25},${height*.45} ${width*.12},${height*.43}Z" fill="#dce5d8" opacity=".38"/><path d="M${width*.67},${height*.74}q${width*.1},${-height*.16} ${width*.26},${-height*.04}l${-width*.02},${height*.23}q${-width*.18},${height*.04} ${-width*.24},${-height*.1}" fill="#e6e8d5" opacity=".55"/><path d="${river}" fill="none" stroke="#dae5e1" stroke-width="${Math.max(18,width*.035)}"/><path d="${river}" fill="none" stroke="#bdcfc7" stroke-width=".8" stroke-dasharray="8 10" opacity=".8"/><path d="M${width*.08},${height*.4}l7 -13 8 13m-7 -4v13M${width*.87},${height*.78}l7 -13 8 13m-7 -4v13" fill="none" stroke="#acb99c" stroke-width="1.1"/>`;
+    $('terrain').innerHTML=`<path d="M${width*.02},${height*.33}Q${width*.04},${height*.18} ${width*.2},${height*.14}T${width*.31},${height*.32}Q${width*.25},${height*.45} ${width*.12},${height*.43}Z" fill="#dce5d8" opacity=".38"/><path d="M${width*.67},${height*.74}q${width*.1},${-height*.16} ${width*.26},${-height*.04}l${-width*.02},${height*.23}q${-width*.18},${height*.04} ${-width*.24},${-height*.1}" fill="#e6e8d5" opacity=".55"/><path d="${river}" fill="none" stroke="#bdd7d5" stroke-width="${Math.max(18,width*.035)}"/><path d="${river}" fill="none" stroke="#90b3b8" stroke-width=".8" stroke-dasharray="8 10" opacity=".8"/><path d="M${width*.08},${height*.4}l7 -13 8 13m-7 -4v13M${width*.87},${height*.78}l7 -13 8 13m-7 -4v13" fill="none" stroke="#acb99c" stroke-width="1.1"/>`;
     const parkDetails=[[.16,.23,.82],[.114,.3,.64],[.235,.27,.72],[.763,.752,.84],[.812,.69,.72]];
-    $('terrain').insertAdjacentHTML('beforeend', parkDetails.map(([x,y,s])=>`<g transform="translate(${x*width} ${y*height}) scale(${s})" fill="none" stroke="#8e9b80" stroke-width="1" stroke-linecap="round" opacity=".62"><path d="M-7 1-1-11 5 1Z" fill="#c5cfb4"/><path d="M-1-6v10m-9 1 3-.5m11 0 6-1"/></g>`).join(''));
+    $('terrain').insertAdjacentHTML('beforeend', parkDetails.map(([x,y,s])=>`<g transform="translate(${x*width} ${y*height}) scale(${s})" fill="none" stroke="#8e9b80" stroke-width="1" stroke-linecap="round" opacity=".62"><path d="M-7 1-1-11 5 1Z" fill="#b2c090"/><path d="M-1-6v10m-9 1 3-.5m11 0 6-1"/></g>`).join(''));
     renderMap();}
   function renderMap(){
     const version=game.revision+':'+selected+':'+JSON.stringify(draft)+':'+width+':'+height;
@@ -70,7 +70,7 @@
       const from=l.route[train.index];const nextIndex=train.index===l.route.length-1?train.index-1:train.index===0?1:train.index+train.dir;
       const p=atSegment(from,l.route[nextIndex],train.dwell>0?0:train.progress);
       const length=width>650?25:21;
-      return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.angle.toFixed(1)})"><rect x="${-length/2}" y="-6.5" width="${length}" height="13" rx="3.5" fill="${l.color}" stroke="#fffef7" stroke-width="1.8"/><path d="M${length/2-5},-3v6" stroke="#fffef7" stroke-width="1.5"/>${Array.from({length:Math.min(train.load.length,6)},(_,i)=>`<circle cx="${-length/2+4+(i%3)*4}" cy="${i<3?-2.2:2.2}" r="1.15" fill="#fffef7"/>`).join('')}</g>`;
+      return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.angle.toFixed(1)})"><rect x="${-length/2}" y="-6.5" width="${length}" height="13" rx="3.5" fill="${l.color}" stroke="#fff7df" stroke-width="1.8"/><path d="M${length/2-5},-3v6" stroke="#fffef7" stroke-width="1.5"/><path d="M-7 -4h8" stroke="#fff6da" opacity=".7" stroke-linecap="round"/>${Array.from({length:Math.min(train.load.length,6)},(_,i)=>`<circle cx="${-length/2+4+(i%3)*4}" cy="${i<3?-2.2:2.2}" r="1.15" fill="#fffef7"/>`).join('')}</g>`;
     }).join('')).join('');
   }
   function renderStations(force=false){
@@ -168,7 +168,7 @@
     else if(/^[1-5]$/.test(e.key))selectLine(Number(e.key)-1);
     else if(e.key==='Enter'&&draft)applyDraft();
   });
-  const introArt=`<svg class="intro-art" viewBox="0 0 330 100" aria-hidden="true"><path d="M20 68H103L159 22H302" fill="none" stroke="#b76b59" stroke-width="5"/><path d="M81 13V45L134 83H280" fill="none" stroke="#5d8a7d" stroke-width="5"/><path d="M21 71H104L160 25H303M84 13V45L137 86H280" fill="none" stroke="#73856b" stroke-width=".6" opacity=".5"/><circle cx="30" cy="68" r="10" fill="#fffef7" stroke="#515b4e" stroke-width="2"/><path d="m104 48 11 19H93Z" fill="#fffef7" stroke="#515b4e" stroke-width="2"/><circle cx="81" cy="16" r="9" fill="#fffef7" stroke="#515b4e" stroke-width="2"/><rect x="227" y="13" width="18" height="18" fill="#fffef7" stroke="#515b4e" stroke-width="2"/><circle cx="275" cy="83" r="10" fill="#fffef7" stroke="#515b4e" stroke-width="2"/><rect x="178" y="16" width="26" height="12" rx="3" fill="#b76b59" stroke="#fffef7" stroke-width="2"/><path d="M184 19v6m5-6v6" stroke="#fffef7" stroke-width="1.5"/></svg>`;
+  const introArt=`<img class="intro-art" src="cover-play.webp" alt="">`;
   function action(text,fn,primary=false,detail=''){const b=document.createElement('button');b.className=detail?'supply-choice':primary?'primary':'';if(detail)b.innerHTML=`<strong>${esc(text)}</strong><small>${esc(detail)}</small>`;else b.textContent=text;b.onclick=fn;$('dialog-actions').append(b);}
   function closeDialog(){dialogType='';$('dialog').close();lastFrame=performance.now();refreshUI();}
   function openDialog(type){

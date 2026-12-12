@@ -7,6 +7,7 @@
   const canvas=$('map'), ctx=canvas.getContext('2d'), dialog=$('dialog'), body=$('dialog-body');
   const zoomButton=$('zoom');
   const compactMap=window.matchMedia('(max-width: 700px), (max-width: 950px) and (max-height: 500px)');
+  const largePortrait=window.matchMedia('(min-width:1001px) and (min-height:650px)');
   const detailView={compact:true,wide:false};
   const layout=()=>compactMap.matches?'compact':'wide';
   const drawSymbol=window.PocketCivArt.illustration;
@@ -34,10 +35,10 @@
   function paintIllustration(art) {
     const c=art.getContext('2d');
     c.clearRect(0,0,art.width,art.height);
-    drawSymbol(c,art.dataset.art,art.width/2,art.height/2,Math.min(art.width,art.height)*.94);
+    drawSymbol(c,art.dataset.art,art.width/2,art.height/2,Math.min(art.width,art.height)*.94,1,art.classList.contains('option-art'));
   }
-  function optionArt(node,kind) {
-    const art=el('canvas',undefined,'option-art');art.width=112;art.height=96;art.dataset.art=kind;art.setAttribute('aria-hidden','true');
+  function optionArt(node,kind,large=false) {
+    const art=el('canvas',undefined,'option-art');art.width=large?192:112;art.height=large?192:96;art.dataset.art=kind;art.setAttribute('aria-hidden','true');
     paintIllustration(art);node.classList.add('illustrated-option');node.prepend(art);
   }
   function workReason(reason,u,id) {
@@ -175,7 +176,7 @@
     const portrait=el('canvas');portrait.width=536;portrait.height=208;art.append(portrait);
     const artCtx=portrait.getContext('2d');
     const kind=selectedKind==='unit'&&unit?unit.kind:city?'city':known?(tile.ruin?'ruin':tile.improvement||tile.terrain):'hidden';
-    window.PocketCivArt.portrait(artCtx,kind,city?.pop||1,unit?.owner===1||city?.owner===1);
+    window.PocketCivArt.portrait(artCtx,kind,city?.pop||1,unit?.owner===1||city?.owner===1,!largePortrait.matches);
     if(selectedKind==='unit'&&unit) {
       head.append(el('h2',t(unit.kind)));
       if(city) head.append(button(t('city'),()=>{selectedKind='city';aim=null;render();},'',false,'switch-city'));
@@ -241,6 +242,36 @@
   function newIsland() {let seed=freshSeed();if(seed===state.seed)seed=(seed+1)>>>0;openDialog('intro',{seed});}
   function closeDialog() {if(!active&&modal?.kind==='intro')return;dialog.close();modal=null;if(priorFocus?.isConnected)priorFocus.focus();}
   function goLive(loaded) {if(loaded)state=E.clone(loaded);active=true;history=[];aim=null;resetSelection();save();closeDialog();render();if(state.result)openDialog('result');}
+  const projectArt={granary:'farm',library:'academy',workshop:'mine',university:'academy',walls:'capital',wealth:'market',study:'academy'};
+  function projectCard(city,id,production) {
+    const def=E.projectDef(id),built=city.buildings.includes(id),available=E.canProject(state,city,id);
+    const selected=city.project===id,progress=city.progress[id]||0;
+    const card=button('',()=>{
+      if(commit({type:'queue',city:city.id,project:id}))closeDialog();
+    },'option project-card'+(selected?' selected':''),!available||!!state.result,'project-'+id);
+    card.setAttribute('aria-pressed',String(selected));
+    optionArt(card,projectArt[id]||id,true);
+    const copy=el('span',undefined,'project-copy'),description=el('small');
+    // Keep short phrases and stats together when CJK text wraps beside a face.
+    for(const phrase of t(id+'Desc').match(/[^，；。]+[，；。]*/g))description.append(el('span',phrase));
+    copy.append(el('strong',((built||selected)?'✓ ':'')+t(id)),description);
+    const terms=el('span',undefined,'project-terms');
+    if(def){
+      const amount=t('productionCost',{cost:def.cost});
+      terms.append(el('span',progress?amount+' · '+progress+'/'+def.cost:amount,'cost'));
+      if(available)terms.append(el('span',estimate(def.cost-progress,production),'eta-badge'));
+    }
+    if(!available&&!built){
+      const tech=id==='study'?'writing':def?.tech;
+      let reason=t('unitCap');
+      if(tech&&!state.players[city.owner].tech.includes(tech))reason=t('needTech',{tech:t(tech)});
+      else if(id==='settler')reason=city.pop<2?t('population')+' ≥ 2':t('projectBlocked');
+      terms.append(el('span',reason,'project-requirement'));
+    }
+    if(terms.childElementCount)copy.append(terms);
+    card.append(copy);
+    return card;
+  }
   function renderDialog() {
     if(!modal)return;
     const {kind,payload}=modal;body.replaceChildren();body.classList.toggle('intro-body',kind==='intro');$('dialog-close').hidden=!active&&kind==='intro';
@@ -248,7 +279,7 @@
     $('dialog-title').textContent=t(titles[kind]||'title');
     if(kind==='intro') {
       const form=el('form');form.id='setup';const scroll=el('div',undefined,'intro-scroll');
-      const art=el('img',undefined,'intro-art');art.src='assets/survey-table.webp';art.alt='';art.width=1536;art.height=614;art.decoding='async';
+      const art=el('img',undefined,'intro-art');art.src='assets/archipelago.webp';art.alt='';art.width=1440;art.height=576;art.decoding='async';
       scroll.append(art,paragraph('tagline',null,'eyebrow'),paragraph('intro'));
       if(corrupt)scroll.append(paragraph('saveCorrupt',null,'small-note'));
       if(!storageOK)scroll.append(paragraph('saveFailed',null,'small-note'));
@@ -297,24 +328,31 @@
       }body.append(grid);
     } else if(kind==='city') {
       const c=state.cities.find(v=>v.id===payload&&v.owner===0);if(!c){closeDialog();return;}
-      $('dialog-title').textContent=t('cityName',{owner:ownerName(0),n:c.name});
-      const y=E.cityYield(state,c);body.append(paragraph('cityRates',{food:sign(y.surplus),production:y.production,science:y.science}),paragraph('cityFood',{food:c.food,cost:E.growthCost(c)},'small-note'));
+      const y=E.cityYield(state,c),summary=el('div',undefined,'production-summary'),stats=el('div');
+      stats.append(el('strong',t('cityName',{owner:ownerName(0),n:c.name})),
+        paragraph('cityRates',{food:sign(y.surplus),production:y.production,science:y.science}),
+        paragraph('cityFood',{food:c.food,cost:E.growthCost(c)},'small-note'),
+        el('p',t('buildings')+': '+(c.buildings.length?c.buildings.map(id=>t(id)).join(' · '):t('none')),'small-note'));
       const label=el('label',t('focus'),'field'),select=el('select');select.id='city-focus';
-      for(const value of E.FOCUS){const o=el('option',t(value));o.value=value;o.selected=c.focus===value;select.append(o);}select.addEventListener('change',()=>{if(commit({type:'focus',city:c.id,focus:select.value}))renderDialog();});select.disabled=!!state.result;label.append(select);body.append(label);
-      body.append(el('p',t('buildings')+': '+(c.buildings.length?c.buildings.map(id=>t(id)).join(' · '):t('none')),'small-note'));
+      for(const value of E.FOCUS){const o=el('option',t(value));o.value=value;o.selected=c.focus===value;select.append(o);}select.addEventListener('change',()=>{if(commit({type:'focus',city:c.id,focus:select.value}))renderDialog();});select.disabled=!!state.result;label.append(select);
+      summary.append(stats,label);body.append(summary);
       if(c.project&&E.projectDef(c.project)) {
         const d=E.projectDef(c.project),cost=Math.max(0,d.cost-(c.progress[c.project]||0))*3;
-        body.append(paragraph('projectStatus',{name:t(c.project),value:c.progress[c.project]||0,cost:d.cost}));
-        body.append(button(t('rushCost',{cost}),()=>{if(commit({type:'rush',city:c.id}))renderDialog();},'',cost===0||state.players[0].gold<cost||c.completedTurn===state.turn||!!state.result,'rush-project'));
+        const current=el('div',undefined,'production-current');
+        current.append(paragraph('projectStatus',{name:t(c.project),value:c.progress[c.project]||0,cost:d.cost}),
+          button(t('rushCost',{cost}),()=>{if(commit({type:'rush',city:c.id}))renderDialog();},'',cost===0||state.players[0].gold<cost||c.completedTurn===state.turn||!!state.result,'rush-project'));
+        body.append(current);
       }
-      body.append(el('h3',t('chooseProject'),'section-label'));
-      const grid=el('div',undefined,'option-grid');
-      for(const id of [...Object.keys(E.UNITS),...Object.keys(E.BUILDINGS),'wealth','study']) {
-        const d=E.projectDef(id),built=c.buildings.includes(id),available=E.canProject(state,c,id),b=button('',()=>{if(commit({type:'queue',city:c.id,project:id}))closeDialog();},'option'+(c.project===id?' selected':''),!available||!!state.result,'project-'+id);
-        b.append(el('strong',(built?'✓ ':'')+t(id)),el('small',t(id+'Desc')));if(d)b.append(el('span',t('productionCost',{cost:d.cost})+((c.progress[id]||0)>0?' · '+c.progress[id]+'/'+d.cost:''),'cost'));
-        if(d&&available)b.append(el('span',estimate(d.cost-(c.progress[id]||0),y.production),'eta-badge'));
-        if(d?.tech)b.append(el('small',t('needTech',{tech:t(d.tech)})));optionArt(b,{granary:'farm',library:'academy',workshop:'mine',university:'academy',walls:'capital',wealth:'market',study:'academy'}[id]||id);grid.append(b);
-      }body.append(grid,paragraph('settlerHint',null,'small-note'),paragraph('unitCap',null,'small-note'));
+      for(const [title,ids] of [
+        [t('unit'),Object.keys(E.UNITS)],
+        [t('buildings'),Object.keys(E.BUILDINGS)],
+        [t('production')+' → '+t('gold')+' / '+t('science'),['wealth','study']]
+      ]){
+        const grid=el('div',undefined,'project-grid');
+        for(const id of ids)grid.append(projectCard(c,id,y.production));
+        body.append(el('h3',title,'project-heading'),grid);
+      }
+      body.append(paragraph('settlerHint',null,'small-note'),paragraph('unitCap',null,'small-note'));
     } else if(kind==='improve') {
       const u=state.units.find(v=>v.id===payload);if(!u){closeDialog();return;}
       body.append(paragraph('workHere',{terrain:t(state.tiles[u.tile].terrain),gold:state.players[u.owner].gold,moves:u.moves},'work-location'),paragraph('workGuide',null,'small-note'));
@@ -411,6 +449,7 @@
   $('undo').addEventListener('click',undo);$('next-unit').addEventListener('click',nextUnit);$('end-turn').addEventListener('click',finishTurn);
   zoomButton.addEventListener('click',()=>{const key=layout();detailView[key]=!detailView[key];mapCenter=null;draw();});
   compactMap.addEventListener('change',()=>{mapCenter=null;draw();});
+  largePortrait.addEventListener('change',renderSelection);
   $('dialog-close').addEventListener('click',closeDialog);dialog.addEventListener('cancel',event=>{event.preventDefault();closeDialog();});
   new ResizeObserver(draw).observe($('map-stage'));
   window.addEventListener('pocketciv:artready',()=>{

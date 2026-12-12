@@ -6,8 +6,8 @@
   const svg = $('board');
   const dialog = $('dialog');
   const unlockKey = 'boopland-dots-and-boxes-large-v1';
-  const ink = ['#536e56', '#986650'];
-  const paper = ['#d6e2ca', '#eddbcc'];
+  const ink = ['#526736', '#b34f33'];
+  const paper = ['#dce8b8', '#ffdaba'];
   let board = newBoard(3);
   let unlocked = false;
   try { unlocked = localStorage.getItem(unlockKey) === '1'; } catch { /* Keep playing in memory. */ }
@@ -40,7 +40,7 @@
       patternTransform: 'translate(-.5 .5)'
     });
     make(grid, 'path', {
-      d: 'M20 0H0V20', fill: 'none', stroke: '#a5b0a4', 'stroke-width': .62, opacity: .48
+      d: 'M20 0H0V20', fill: 'none', stroke: '#b3a582', 'stroke-width': .62, opacity: .48
     });
     make(svg, 'rect', {
       x: -18, y: -18, width: span, height: span, fill: 'url(#notebook-rule)',

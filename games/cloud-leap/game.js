@@ -1,5 +1,15 @@
 (() => {
 'use strict';
+  const sketches = Object.create(null);
+  if (typeof Image === 'function') {
+    for (const key of 'meadow autumn'.split(' ')) {
+      const image = new Image();
+      image.src = './' + key + '.webp';
+      sketches[key] = image;
+    }
+  }
+  const xiaArt = typeof Image === 'function' ? new Image() : null;
+  if (xiaArt) xiaArt.src = './xia.webp';
 const { PERFECT_RX, PERFECT_RY, clamp, chargePower, landingPoint, classifyLanding, landingPowerRange } = window.CloudLeapPhysics;
 const I18n = window.BooplandI18n;
 const t = (key, values) => I18n.t('cloudLeap.' + key, values);
@@ -8,10 +18,10 @@ const $ = id => document.getElementById(id);
 const canvas = $('game'), ctx = canvas.getContext('2d');
 const jumpButton = $('jump'), overlay = $('overlay');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let width = 1100, height = 534, scale = 1, now = 0, lastFrame = 0, anchorX = .43;
+let width = 1100, height = 534, scale = 1, now = 0, lastFrame = 0, anchorX = .43, chapterBottom = 0;
 let state = 'ready', chargeStart = 0, power = 0, score = 0, combo = 0, steps = 0, best = 0;
 let platforms = [], current = 0, player = {x:0,y:0}, camera = {x:0,y:0}, flight = null;
-let particles = [], rings = [], toastUntil = 0, landBounce = 0, sound = false, audioContext;
+let particles = [], rings = [], toastUntil = 0, landBounce = 0, landingFacing = 1, sound = false, audioContext;
 let activeInput = null, modalMode = '', previousFocus = null;
 let frozenAt = null, timeOffset = 0, toastKey = '', toastValues = {};
 const gameTime = () => (frozenAt === null ? performance.now() : frozenAt) - timeOffset;
@@ -43,6 +53,7 @@ function reset() {
 }
 function resize() {
   const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;scale=Math.min(width/(width<600?620:770), height/490,1.22);
+  chapterBottom=Math.max(0,$('chapter').getBoundingClientRect().bottom-rect.top)||0;
   const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 new ResizeObserver(resize).observe(canvas);
@@ -75,6 +86,7 @@ function burst(x,y,perfect) {
   for(let i=0;i<(perfect?22:9);i++)particles.push({x,y,z:10,vx:(rand()-.5)*95,vy:(rand()-.5)*48,vz:50+rand()*90,life:1.2+rand()*.5,color:perfect?'#e6c785':['#f5eed4','#9eb982','#e2ce96'][i%3],size:2+rand()*3});
 }
 function land() {
+  landingFacing=flight.end.x>=flight.start.x?1:-1;
   const target=platforms[current+1];const result=classifyLanding(player,target);
   if(result!=='miss') {
     current++;steps++;combo=result==='perfect'?combo+1:0;
@@ -87,7 +99,7 @@ function land() {
     const chapter=Math.floor(steps/10)%4;$('chapter').textContent=t('chapter'+chapter);
     state='settling';flight=null;setPower(0);updateZone();
   } else if(classifyLanding(player,platforms[current])!=='miss') {
-    state='settling';flight=null;setPower(0);landBounce=.6;combo=0;toast('tryMore');updateZone();
+    state='settling';flight=null;setPower(0);landBounce=1;combo=0;toast('tryMore');updateZone();
   } else {state='falling';flight={...flight,fallStart:now};tone(240,.35,'sine',.025);}
 }
 function showModal(mode) {
@@ -159,47 +171,117 @@ function island(p,isTarget) {
   const point=screen(p.x,p.y);ctx.save();ctx.translate(point.x,point.y);ctx.scale(scale,scale);
   const r=p.rx,ry=p.ry,depth=53+Math.sin(p.seed)*12;
   ellipse(6,depth+45,r*.9,ry*.42,'#6f967414');
-  path([[-r,0],[-r*.87,depth*.53],[-r*.47,depth*.82],[-r*.1,depth+16],[r*.18,depth-1],[r*.57,depth*.74],[r*.87,depth*.36],[r,0]],'#c1bc9c');
-  path([[-r,0],[-r*.87,depth*.53],[-r*.47,depth*.82],[-r*.25,depth*.42],[-r*.12,3]],'#d9d4b8');
-  path([[-r*.12,3],[-r*.25,depth*.42],[-r*.1,depth+16],[r*.18,depth-1],[r*.45,depth*.1]],'#b3b497');
-  path([[r*.45,0],[r*.18,depth-1],[r*.57,depth*.74],[r*.87,depth*.36],[r,0]],'#a0a78d');
-  line([[-r*.7,depth*.27],[-r*.5,depth*.34],[-r*.44,depth*.6]],'#b5b496',1);line([[r*.65,depth*.29],[r*.49,depth*.34]],'#949e81',1);
-  ellipse(0,4,r,ry,'#83976b');ellipse(0,0,r,ry,'#b7c590');ellipse(-2,-3,r-4,ry-4,'#c8d3a1');
-  ctx.beginPath();ctx.ellipse(0,-1,r-2,ry-2,0,.1,Math.PI-.1);ctx.strokeStyle='#9bae79';ctx.lineWidth=4;ctx.stroke();
-  for (let i = 0; i < 7; i++) {
-    const x = r * (-.6 + i * .17), y = depth * (.3 + (i % 3) * .095);
-    line([[x - 5,y - 3],[x,y + 1],[x + 4,y + 2]], i < 4 ? '#958e70' : '#808d73', .85);
+  const ledge = sketches[p.kind % 2 ? 'autumn' : 'meadow'];
+  if (ledge?.naturalWidth) {
+    // The visible turf spans precisely the playable ellipse.
+    const h = depth + ry + 22;
+    ctx.drawImage(ledge, -r-1, -ry, 2*r+2, h);
+    ellipse(0, 0, r, ry, '#a8b9539c');
+    ctx.beginPath(); ctx.ellipse(0, 0, r, ry, 0, 0, Math.PI*2);
+    ctx.strokeStyle = '#6c722a'; ctx.lineWidth = 1.6; ctx.stroke();
+  } else {
+    path([[-r,0],[-r*.87,depth*.53],[-r*.47,depth*.82],[-r*.1,depth+16],[r*.18,depth-1],[r*.57,depth*.74],[r*.87,depth*.36],[r,0]],'#c1bc9c');
+    path([[-r,0],[-r*.87,depth*.53],[-r*.47,depth*.82],[-r*.25,depth*.42],[-r*.12,3]],'#d9d4b8');
+    path([[-r*.12,3],[-r*.25,depth*.42],[-r*.1,depth+16],[r*.18,depth-1],[r*.45,depth*.1]],'#b3b497');
+    path([[r*.45,0],[r*.18,depth-1],[r*.57,depth*.74],[r*.87,depth*.36],[r,0]],'#a0a78d');
+    line([[-r*.7,depth*.27],[-r*.5,depth*.34],[-r*.44,depth*.6]],'#b5b496',1);line([[r*.65,depth*.29],[r*.49,depth*.34]],'#949e81',1);
+    ellipse(0,4,r,ry,'#83976b');ellipse(0,0,r,ry,'#b7c590');ellipse(-2,-3,r-4,ry-4,'#c8d3a1');
+    ctx.beginPath();ctx.ellipse(0,-1,r-2,ry-2,0,.1,Math.PI-.1);ctx.strokeStyle='#96ae59';ctx.lineWidth=4;ctx.stroke();
+    for (let i = 0; i < 7; i++) {
+      const x = r * (-.6 + i * .17), y = depth * (.3 + (i % 3) * .095);
+      line([[x - 5,y - 3],[x,y + 1],[x + 4,y + 2]], i < 4 ? '#958e70' : '#808d73', .85);
+    }
+    // Ragged moss edges and fine grass keep the little islands handmade.
+    for(let i=0;i<13;i++){let a=i/12*Math.PI,x=Math.cos(a)*(r-3),y=Math.sin(a)*(ry-1);ellipse(x,y+2,3+(i%3),3+(i%4),'#9cb37c');}
+    for(let i=0;i<8;i++){const a=p.seed+i*14.2,x=Math.sin(a)*(r-13),y=Math.cos(a*1.3)*(ry-9);if(Math.abs(x)>24)grass(x,y,.65);}
   }
-  // Ragged moss edges and fine grass keep the little islands handmade.
-  for(let i=0;i<13;i++){let a=i/12*Math.PI,x=Math.cos(a)*(r-3),y=Math.sin(a)*(ry-1);ellipse(x,y+2,3+(i%3),3+(i%4),'#9cb37c');}
-  for(let i=0;i<8;i++){const a=p.seed+i*14.2,x=Math.sin(a)*(r-13),y=Math.cos(a*1.3)*(ry-9);if(Math.abs(x)>24)grass(x,y,.65);}
-  if(isTarget){ellipse(0,0,PERFECT_RX,PERFECT_RY,'#faf3cd70');ctx.beginPath();ctx.ellipse(0,0,PERFECT_RX,PERFECT_RY,0,0,Math.PI*2);ctx.strokeStyle='#d3c487';ctx.lineWidth=1;ctx.stroke();flower(0,0,9,'#fff4d5');
+  if(isTarget){ellipse(0,0,PERFECT_RX,PERFECT_RY,'#fff9c395');ctx.beginPath();ctx.ellipse(0,0,PERFECT_RX,PERFECT_RY,0,0,Math.PI*2);ctx.strokeStyle='#d3c487';ctx.lineWidth=1;ctx.stroke();flower(0,0,9,'#fff4d5');
     const light=ctx.createLinearGradient(0,-80,0,0);light.addColorStop(0,'#fff5c400');light.addColorStop(1,'#fff8d554');ctx.fillStyle=light;ctx.fillRect(-15,-80,30,80);
   } else flower(0,0,5,'#e7dfb9');
   if(p.kind===0){tree(-r*.55,-ry*.34,.68);flower(r*.57,7,3);flower(r*.65,0,3);}
   if(p.kind===1){lantern(r*.61,-ry*.22);flower(-r*.65,2,4);flower(-r*.5,8,3,'#e9caba');}
-  if(p.kind===2){ellipse(-r*.58,-8,13,7,'#9ca68c');ellipse(-r*.62,-12,9,6,'#c3c7ab');grass(r*.58,4,1.1);flower(r*.48,-5,3);}
+  if(p.kind===2){ellipse(-r*.58,-8,13,7,'#838655');ellipse(-r*.62,-12,9,6,'#c3c7ab');grass(r*.58,4,1.1);flower(r*.48,-5,3);}
   if(p.kind===3){tree(r*.58,-ry*.24,.54);flower(-r*.5,8,4);}
   if(p.kind===4){path([[-r*.62,-3],[-r*.42,-3],[-r*.42,-18],[-r*.62,-18]],'#c5bf9d');path([[-r*.66,-18],[-r*.52,-26],[-r*.38,-18]],'#7b9075');ellipse(-r*.52,-10,3,4,'#ece3b7');grass(r*.6,6,1.1);}
   // A trailing vine.
   const vineX=-r*.7;ctx.beginPath();ctx.moveTo(vineX,14);ctx.bezierCurveTo(vineX-5,31,vineX+5,35,vineX-3,49);ctx.strokeStyle='#8b9e72';ctx.lineWidth=1.4;ctx.stroke();for(let i=0;i<4;i++)ellipse(vineX+(i%2?3:-3),23+i*6,4,2,'#91a475');
   ctx.restore();
 }
+// Joint positions and masks use the 188 × 300 coordinates of xia.webp.
+// The far limbs reuse the unobstructed sleeve and shoe from the near side.
+const parts = xiaArt && {
+  arm: new Path2D('M76 158 L105 123 Q123 126 117 146 L111 171 L107 171 L101 189 Q109 205 95 211 L76 211 Z'),
+  leg: new Path2D('M99 224 L119 225 L112 253 L111 263 Q119 264 117 276 Q132 279 131 300 H80 L82 256 Z'),
+  body: new Path2D('M0 0 H188 V124 H141 L151 162 L155 187 L152 187 L153 217 Q144 222 129 222 L128 225 Q108 228 85 220 L90 210 Q109 205 101 189 L113 164 L119 146 Q123 126 105 123 L76 151 H0 Z'),
+  shirt: new Path2D('M107 133 Q99 162 94 188 Q102 192 117 191 L123 131 Z')
+};
+function drawXia(stride, crouch, idle) {
+  function limb(mask, x, y, angle, pivotX, pivotY, mirror=1) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(angle);
+    ctx.scale(mirror,1);
+    ctx.translate(-pivotX,-pivotY);
+    ctx.clip(mask);
+    ctx.drawImage(xiaArt,0,0);
+    ctx.restore();
+  }
+  // Keep the feet centred on the landing marker. Bend below the hips so the
+  // head keeps its proportions as the player charges and leaves the island.
+  ctx.scale(101/300,101/300);
+  ctx.translate(-119,-300);
+  ctx.save();
+  ctx.translate(0,300);
+  ctx.scale(1,1-.32*crouch);
+  ctx.translate(0,-300);
+  limb(parts.leg,134,217,-.12-.48*stride,109,224);
+  limb(parts.leg,109,221,.53*stride,109,221);
+  ctx.restore();
+
+  ctx.translate(120,220+25*crouch+idle);
+  ctx.rotate(.10*stride+.14*crouch);
+  ctx.translate(-120,-220);
+  limb(parts.arm,131,138,-.78*stride,109,137,-1);
+  // Continue the fabric behind the swinging arm with texture from the shirt.
+  path([[89,213],[94,185],[112,187],[109,214]],'#c66a4b','#74412c',2);
+  ctx.save();
+  ctx.clip(parts.shirt);
+  ctx.drawImage(xiaArt,119,131,24,61,93,131,32,61);
+  ctx.restore();
+  ctx.strokeStyle='#71503b';
+  ctx.lineWidth=2;
+  ctx.stroke(parts.shirt);
+  ctx.save();
+  ctx.clip(parts.body);
+  ctx.drawImage(xiaArt,0,0);
+  ctx.restore();
+  limb(parts.arm,109,137,.76*stride+.2*crouch,109,137);
+}
 function girl(x,y,z,charge=0) {
   const p=screen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.scale(scale,scale);
-  const facing=flight ? (flight.end.x>=flight.start.x?1:-1) : (platforms[current+1].x>=player.x?1:-1);
+  // Finish absorbing the landing before turning to face the next island.
+  const facing=flight ? (flight.end.x>=flight.start.x?1:-1) :
+    landBounce>.5 ? landingFacing : (platforms[current+1].x>=player.x?1:-1);
   if(state!=='falling')ellipse(0,3,18*(1-z/400),6*(1-z/400),`rgba(65,83,59,${.2*(1-z/300)})`);
   ctx.translate(0,-z);if(state==='falling'){ctx.rotate(Math.min((now-flight.fallStart)/700,.75)*facing);ctx.globalAlpha=clamp(1-(now-flight.fallStart)/650,0,1);}
   ctx.scale(facing,1);const idle=reducedMotion?0:Math.sin(now*.003)*1.2;
-  // Squash around the soles (y=0), never translate the feet below the surface.
-  ctx.scale(1+charge*.05,1-charge*.2);
-  const air=state==='jumping', flutter=air?Math.sin((now-flight.startTime)*.016)*5:Math.sin(now*.004)*2;
+  const air=state==='jumping';
+  const progress=air?clamp((now-flight.startTime)/flight.duration,0,1):0;
+  const stride=Math.sin(progress*Math.PI);
+  const impact=reducedMotion?0:.44*Math.sin(Math.PI*landBounce**2);
+  const crouch=air ? power*Math.max(0,1-progress*6)**2 : charge+impact;
+  if (xiaArt?.naturalWidth) {
+    drawXia(stride,crouch,idle);
+    ctx.restore();
+    return;
+  }
+  ctx.scale(1+crouch*.05,1-crouch*.2);
+  const flutter=air?Math.sin((now-flight.startTime)*.016)*5:Math.sin(now*.004)*2;
   // Ponytail, tied with a little coral ribbon.
   ctx.beginPath();ctx.moveTo(-10,-79);ctx.bezierCurveTo(-26,-81,-20-flutter,-55,-31-flutter,-55);ctx.bezierCurveTo(-9,-50,-7,-70,-8,-76);ctx.fillStyle='#494337';ctx.fill();
   path([[-15,-77],[-23,-83],[-23,-73]],'#bf7771');path([[-15,-77],[-12,-85],[-8,-79]],'#cf8980');ellipse(-15,-77,3,3,'#db9c8c');
   // Legs and soft red shoes.
-  const progress=air?clamp((now-flight.startTime)/flight.duration,0,1):0;
-  const kick=air?12*Math.sin(progress*Math.PI):0;
+  const kick=12*stride;
   line([[-8,-23],[-9-kick*.6,-12],[-10-kick, -5]],'#e3bc96',7);line([[7,-23],[9+kick*.4,-13],[11+kick,-5-kick*.3]],'#efd1a9',7);
   ellipse(-10-kick,-3,7,3.4,'#985e4f');ellipse(13+kick,-3-kick*.3,8,3.6,'#aa6754');line([[-16-kick,-1],[-5-kick,-1]],'#d5b092',1.2);line([[7+kick,-1-kick*.3],[19+kick,-1-kick*.3]],'#d5b092',1.2);
   path([[-15,-37],[14,-37],[13,-22],[1,-22],[-1,-28],[-3,-21],[-14,-22]],'#b87964');path([[-15,-37],[-3,-35],[-3,-22],[-14,-22]],'#a56b58');
@@ -207,7 +289,7 @@ function girl(x,y,z,charge=0) {
   path([[-12,-63],[10,-63],[17,-47],[14,-34],[-17,-34],[-18,-47]],'#f4edd8','#b8b89a',.8);
   path([[-18,-48],[16,-48],[16,-40],[-18,-40]],'#829678');path([[-14,-35],[13,-35],[14,-31],[-15,-31]],'#e7dfc5');
   // Sleeves and arms respond to the leap.
-  const armY=air?-62:-41;
+  const armY=-41-21*stride;
   line([[-13,-56],[-23,-49],[-25,armY]],'#ebc69f',6);line([[13,-56],[23,-48],[27,armY+1]],'#f0cfaa',6);
   line([[-12,-56],[-20,-50]],'#ede6cf',10);line([[12,-56],[20,-50]],'#f8f0dd',10);
   ellipse(-25,armY,3,4,'#e9c7a3');ellipse(27,armY+1,3,4,'#f2d1ab');
@@ -243,6 +325,14 @@ function update(dt) {
   particles=particles.filter(p=>p.life>0);rings=rings.filter(p=>now-p.start<700);
   if(now>toastUntil)$('toast').classList.remove('show');
 }
+function jumpLift(t) {
+  // Leave room for the whole character below the chapter label. For a
+  // parabola between two different heights the apex occurs after halfway.
+  const top=chapterBottom+110*scale;
+  const clearance=point=>Math.max(0,(screen(point.x,point.y).y-top)/scale);
+  const limit=(Math.sqrt(clearance(flight.start))+Math.sqrt(clearance(flight.end)))**2;
+  return t*(1-t)*Math.min(4*flight.height,limit);
+}
 function draw(){
   ctx.clearRect(0,0,width,height);background(now);
   const target=platforms[current+1];
@@ -262,8 +352,8 @@ function draw(){
     line([[-4,0],[4,0]],color,1);line([[0,-3],[0,3]],color,1);ctx.restore();
   }
   for(const ring of rings){const p=screen(ring.x,ring.y),progress=(now-ring.start)/700;ctx.save();ctx.globalAlpha=(1-progress)*.7;ctx.beginPath();ctx.ellipse(p.x,p.y,(24+progress*46)*scale,(9+progress*19)*scale,0,0,Math.PI*2);ctx.strokeStyle=ring.perfect?'#fff0ba':'#eef4cb';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
-  let z=landBounce>0?Math.sin(landBounce*Math.PI)*5:0;
-  if(state==='jumping'){const t=clamp((now-flight.startTime)/flight.duration,0,1);z=Math.sin(t*Math.PI)*flight.height;}
+  let z=0;
+  if(state==='jumping'){const t=clamp((now-flight.startTime)/flight.duration,0,1);z=jumpLift(t);}
   if(state==='falling')z=-Math.pow((now-flight.fallStart)/630,2)*200;
   if(state!=='over')girl(player.x,player.y,z,state==='charging'?power:0);
   for(const part of particles){const p=screen(part.x,part.y-part.z);ctx.save();ctx.globalAlpha=Math.min(part.life,1);ctx.translate(p.x,p.y);ctx.rotate(part.life*4);ellipse(0,0,part.size*scale,part.size*.5*scale,part.color);ctx.restore();}

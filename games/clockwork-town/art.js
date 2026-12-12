@@ -6,8 +6,18 @@
   const C=typeof module==='object'&&module.exports?require('./chapter-art.js'):root.ClockworkChapters;
   const J=typeof module==='object'&&module.exports?require('./journey.js'):root.ClockworkJourney;
   const JA=typeof module==='object'&&module.exports?require('./journey-art.js'):root.ClockworkJourneyArt;
-  const ink = '#69705c';
-  const gear = (x, y, r, fill = '#c7b58d', spinning = false) => `<g transform="translate(${x} ${y})"><g ${spinning ? 'class="gear-spin"' : ''}><path d="${Array.from({length:48},(_,i)=>{const a=i*Math.PI/24,rr=r*(i%4<2?1:.82);return `${i?'L':'M'}${(Math.cos(a)*rr).toFixed(2)} ${(Math.sin(a)*rr).toFixed(2)}`;}).join('')}Z" fill="${fill}" stroke="${ink}" stroke-width="1.6"/><circle r="${r*.56}" fill="#eee8d5" stroke="${ink}" stroke-width="1.4"/><circle r="${r*.18}" fill="#9caa8b" stroke="${ink}" stroke-width="1.3"/><path d="M${-r*.48} 0H${r*.48}M0 ${-r*.48}V${r*.48}" stroke="${ink}" stroke-width="1.3"/></g></g>`;
+  const ink = '#75502b';
+  // Eight broad teeth keep the silhouette legible on the drain and in the pocket.
+  function gear(x,y,r,fill='#f2b345',spinning=false) {
+    const teeth=Array.from({length:8},(_,i)=>[-.39,-.19,-.14,.14,.19].map((a,j)=>{
+      const angle=i*Math.PI/4+a, radius=r*(j===2||j===3?1:.76);
+      return [(Math.cos(angle)*radius).toFixed(1),(Math.sin(angle)*radius).toFixed(1)].join(' ');
+    }).join(' ')).join(' ');
+    return `<g transform="translate(${x} ${y})"><g ${spinning?'class="gear-spin"':''} stroke="${ink}" stroke-width="2.2" stroke-linejoin="round">
+      <path fill-rule="evenodd" d="M${teeth}Z M${-r*.29} 0a${r*.29} ${r*.29} 0 1 0 ${r*.58} 0a${r*.29} ${r*.29} 0 1 0 ${-r*.58} 0Z" fill="${fill}"/>
+      <path d="M${-r*.54} 0q0 ${-r*.54} ${r*.54} ${-r*.54}" stroke="#ffdc83" fill="none" stroke-width="2"/>
+    </g></g>`;
+  }
   const leaf = (x,y,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})" stroke="#879773" stroke-width="1.6" fill="#c7d1ad"><path d="M0 0q-9-39 8-75" fill="none"/><path d="M2-31q-26-2-24-22Q0-56 2-31M5-48q24 0 25-23Q7-72 5-48" fill="#a5b780"/><path d="m-15-47 17 16M24-65 5-48" fill="none"/></g>`;
   const defs = `<defs>
     <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><path d="M0 0v8" stroke="#7f856c" stroke-width=".6" opacity=".18"/></pattern>
@@ -17,47 +27,73 @@
     <radialGradient id="lampGlow"><stop stop-color="#eee0a5" stop-opacity=".65"/><stop offset="1" stop-color="#eee0a5" stop-opacity="0"/></radialGradient>
     <filter id="pencilShadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="1" dy="3" stdDeviation="2" flood-color="#657155" flood-opacity=".12"/></filter>
   </defs>`;
-  function robot(x=410, tall=false, prefix='yard-') {
+  // One drawing for every room. At phone scale the face is only about 30px wide.
+  function robot(x=410, tall=false, prefix='yard-', carrying='') {
     const lift=tall?42:0;
-    return `<g class="scene-robot" style="transform:translate(${x}px, 478px)"><g transform="scale(1.12)" stroke-linecap="round" stroke-linejoin="round">
-      <ellipse cx="1" cy="14" rx="42" ry="6" fill="#665643" opacity=".19" filter="url(#${prefix}ground-soft)"/>
-      <g fill="none" stroke="#675f50" stroke-width="7"><path d="M-19-30  -22 4m40-34 4 34"/><path d="M-19-28-22 2m40-30 3 30" stroke="#c8ba90" stroke-width="3"/></g>
-      <path d="M-25 1q11-2 14 10l-29 1q-3-8 15-11ZM18 1q9-3 15 3 11 3 9 8l-28-1Z" fill="#818a76" stroke="#615f50" stroke-width="1.6"/>
-      ${tall?'<path d="M-18-29v-47m35 47v-47" stroke="#736f58" stroke-width="7"/><path d="M-19-33v-42m35 42v-42" stroke="#d6c9a4" stroke-width="2"/>':''}
-      <g class="robot-upper" style="transform:translateY(-${lift}px)"><g class="robot-body" stroke="#665d4e" stroke-width="1.65">
-        <path d="M-35-73q-12 5-16 27m84-27q12 1 17-13" fill="none" stroke-width="6"/>
-        <path d="M-35-73q-12 5-16 27m84-27q12 1 17-13" fill="none" stroke="#cbb58b" stroke-width="3"/>
-        <path d="m-51-49-6 5q-3 5 2 9l4-5 3 4q6-6 0-12ZM47-84q-7-10-2-15l4 6 6-6q5 5-2 14Z" fill="#d2ba91"/>
-        <path d="M-26-70q24-7 50-1l4 35q-23 9-56-1Z" fill="#acb49c"/>
-        <path d="M-15-54q12 3 25 0v13q-13 6-25 0Z" fill="#c9cbb1"/><path d="m-12-50 18 1" stroke="#93896b" stroke-dasharray="2 3"/>
-        <g transform="rotate(-4 0 -89)">
-          <path d="m-4-110 2-14m-9 4q-11-4-7-12t14 3l4 6 3-7q5-7 10-2t-3 11l-10 1Z" fill="#d6b174"/>
-          <path d="M-37-107q2-8 12-9 24-3 50 0 10 1 12 11l2 29q0 9-11 11-25 4-56 0-9-1-10-10Z" fill="#c6ac68"/>
-          <path d="M-30-98q2-8 12-9l36 1q11 0 12 10v10q0 7-11 8l-38-1q-12-1-12-9Z" fill="#fff3d6"/>
-          <g fill="#514c40" stroke="none"><ellipse cx="-10" cy="-92" rx="2.9" ry="4.6"/><ellipse cx="14" cy="-92" rx="2.9" ry="4.6"/></g>
-          <path d="M-16-101q4-3 8-2m17 0q5-3 9-1M0-83q4 4 9-1" fill="none"/>
-          <path d="m-24-84 5 1m39-3 4-1" stroke="#dba586" stroke-width="3"/>
-          <path d="M-30-72l3-1m51 0 3-1" stroke="#846b4d" stroke-width="2"/>
+    const legs=[-1,1].map(side=>`
+      <g transform="scale(${side} 1)">
+        <path d="M16 ${-39-lift} 21 1" stroke-width="9"/>
+        <path d="M16 ${-39-lift} 21 1" stroke="#d3b388" stroke-width="5"/>
+        <circle cx="19" cy="-17" r="5.5" fill="#bb9369"/><circle cx="19" cy="-17" r="1.8" fill="#785233" stroke="none"/>
+        <path d="M12 9Q11-4 21-4 35-4 36 9Q26 12 12 9Z" fill="#626e66"/>
+        <path d="M13 7q10 2 22 0" fill="none" stroke="#424f49"/>
+      </g>`).join('');
+    return `<g class="scene-robot" style="transform:translate(${x}px, 478px)" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="scale(1.12)" stroke="#674528" stroke-width="2">
+      <ellipse cx="-5" cy="10" rx="47" ry="5" fill="#925932" opacity=".19" stroke="none" filter="url(#${prefix}ground-soft)"/>
+      ${legs}
+      <g class="robot-upper" style="transform:translateY(-${lift}px)"><g class="robot-body">
+        <path d="M-22-63 -40-48 -50-32M21-61 41-81 58-94" fill="none" stroke-width="9"/>
+        <path d="M-22-63 -40-48 -50-32M21-61 41-81 58-94" fill="none" stroke-width="5" stroke="#d4b689"/>
+        <g fill="#b89770"><circle cx="-40" cy="-48" r="5"/><circle cx="41" cy="-81" r="5"/></g>
+        <path d="M-40-48h.1M41-81h.1" stroke-width="3"/>
+        <path d="M-57-19a10 10 0 1 1 13-2l-4-4a4 4 0 1 0-6 1ZM72-91a10 10 0 1 1 0-12l-5 3a4.3 4.3 0 1 0 0 6Z" fill="#e6b970"/>
+        <path d="M-22-69Q1-75 22-70L26-37Q20-30-21-33Q-27-34-26-40Z" fill="#9ca580"/>
+        <rect x="-8" y="-56" width="26" height="13" rx="3" fill="#ffdf9e" stroke-width="1.6" transform="rotate(-5)"/>
+        <path d="M-9-49h.1M10-51h.1" stroke-width="2.7"/>
+        <g stroke="#245951">
+          <path d="M-19-75Q-35-82-59-66l6 1-4 6 7-2-1 7q16-13 32-12Z" fill="#3c9c91"/>
+          <path d="M-34-79Q-21-86 25-85L32-71C28-59-26-55-32-66Z" fill="#359083"/>
+          <path d="M-26-69q18 7 47-2" fill="none" stroke="#7ac7af" stroke-width="2"/>
         </g>
-        <path d="M-28-69q27 7 56-2l-1 9q-26 10-55 1Z" fill="#679b9c"/>
-        <path d="M18-63q15 2 23 16l-9-1-4 6q-3-10-12-17Z" fill="#679b9c"/>
-        <path d="M-23-64q17 4 32 1m16 7 8 7" stroke="#d2dfc7" stroke-width="1.2" stroke-dasharray="2 3" fill="none"/>
+        <g transform="rotate(-8 0 -100)">
+          <path d="M-5-124v-9h10v9" fill="#d18c37"/>
+          <path fill-rule="evenodd" d="M-1-143q-12-15-22-3c-9 13 7 25 20 14h6c14 10 28-3 19-15q-10-10-21 4ZM-9-140a5 5 0 1 0-10 0 5 5 0 1 0 10 0Zm28 0a5 5 0 1 0-10 0 5 5 0 1 0 10 0Z" fill="#f1b544"/>
+          <ellipse cx="40" cy="-99" rx="6" ry="9" fill="#c19862"/>
+          <path d="M-41-108Q-40-124-24-126Q2-129 26-126Q40-125 41-110L42-86Q41-73 28-72Q1-69-26-71Q-40-72-42-87Z" fill="#f7bb4f"/>
+          <path d="M-35-107Q-33-119-22-120L21-122" fill="none" stroke="#ffe498" stroke-width="3"/>
+          <ellipse cx="-40" cy="-94" rx="7" ry="10" fill="#cda471"/>
+          <path d="M-41-95v2" stroke-width="3"/>
+          <path d="M-26-101Q-26-113-12-114L24-115Q36-114 36-102L35-89Q34-80 24-79L-15-78Q-26-79-26-90Z" fill="#ffedc7" stroke="#a46929" stroke-width="1.65"/>
+          <g stroke="none" fill="#432b18"><ellipse cx="-9" cy="-97" rx="3.2" ry="4.6"/><ellipse cx="21" cy="-98" rx="3.2" ry="4.6"/>
+            <path d="M-20-90l7 1m37-2 6-1" stroke="#f5b27a" stroke-width="4"/></g>
+          <path d="M2-92q4 5 9-1" fill="none" stroke="#4d301d" stroke-width="2.5"/>
+        </g>
+        ${carrying}
       </g></g></g></g>`;
   }
+  const magnet=`<path d="M11 52V29a21 21 0 0 1 42 0v23H39V29a7 7 0 0 0-14 0v23Z" fill="#e55233" stroke="#82331f" stroke-width="2.5"/>
+    <path d="M11 39h14v14H11ZM39 39h14v14H39Z" fill="#fff0cd" stroke="#794929" stroke-width="2"/>
+    <path d="M16 32q-1-16 14-20" fill="none" stroke="#ffaf78" stroke-width="2.3"/>`;
   const iconParts = {
-    cord:'<path d="M22 13v38m20-38v38" stroke="#9b8b6b" stroke-width="7"/><path d="M19 14h26M19 49h26" stroke="#747c64" stroke-width="4"/><path d="M22 21h20M22 27h20M22 33h20M22 39h20M22 45h20M42 36q19 1 11 18" fill="none" stroke="#b7a47d" stroke-width="3"/>',
-    magnet:'<path d="M17 12v24a15 15 0 0 0 30 0V12H36v24a4 4 0 0 1-8 0V12Z" fill="#bf8d78" stroke="#776d59"/><path d="M17 12h11v11H17zM36 12h11v11H36z" fill="#d9ddcb" stroke="#777b66"/>',
-    hook:'<path d="M12 13q30-16 29 6T28 38" fill="none" stroke="#a28e68" stroke-width="2"/><path d="M23 33v13a10 10 0 0 0 20 0V33h-7v13a3 3 0 0 1-6 0V33Z" fill="#bd907c" stroke="#746e59"/><path d="M23 33h7v7h-7zM36 33h7v7h-7z" fill="#d4dcca"/>',
+    cord:`<path d="M21 12h22v40H21Z" fill="#d89b46" stroke="#805230" stroke-width="3"/>
+      <path d="M18 19l28 3-28 4 28 4-28 4 28 4-28 4 27 1q14 0 11 12" fill="none" stroke="#926032" stroke-width="6"/>
+      <path d="M18 19l28 3-28 4 28 4-28 4 28 4-28 4 27 1q14 0 11 12" fill="none" stroke="#ffdf94" stroke-width="3"/>
+      <rect x="14" y="7" width="36" height="9" rx="4" fill="#e9b05d" stroke="#714521" stroke-width="2.5"/>
+      <rect x="14" y="47" width="36" height="9" rx="4" fill="#e9b05d" stroke="#714521" stroke-width="2.5"/>`,
+    magnet,
+    hook:`<path d="M12 8q20-8 20 16" fill="none" stroke="#88592b" stroke-width="3"/>
+      <g transform="translate(5 13) scale(.84)">${magnet}</g><path d="M29 20h6" stroke="#d9a65c" stroke-width="5"/>`,
     gear:gear(32,32,23),
-    oil:'<path d="m17 29 23-4 7 25-32 3Z" fill="#b2c2aa" stroke="#697760"/><path d="M21 28v-7l12-2v7M43 32l15-13-8 21" fill="#d7ddc6" stroke="#697760"/><path d="M15 34Q3 23 9 46l7-3" fill="none" stroke="#697760"/><path d="m23 36 13-2M25 42l11-2" stroke="#eef0dd" stroke-width="2"/>',
-    lens:'<circle cx="32" cy="32" r="23" fill="#d8e4df" stroke="#8d957a" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="#e9f0e7" stroke="#a9bcb1"/><path d="m20 31 12-12M24 40l18-18" stroke="#fffef3" stroke-width="4"/>'
+    oil:'<path d="m17 29 23-4 7 25-32 3Z" fill="#75a78a" stroke="#697760"/><path d="M21 28v-7l12-2v7M43 32l15-13-8 21" fill="#f6ce83" stroke="#697760"/><path d="M15 34Q3 23 9 46l7-3" fill="none" stroke="#697760"/><path d="m23 36 13-2M25 42l11-2" stroke="#eef0dd" stroke-width="2"/>',
+    lens:'<circle cx="32" cy="32" r="23" fill="#f4bc5d" stroke="#825332" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="#c0e4d8" stroke="#a9bcb1"/><path d="m20 31 12-12M24 40l18-18" stroke="#fffef3" stroke-width="4"/>'
   };
   Object.assign(iconParts, {
     arm:'<path d="M15 46V29h28V14" fill="none" stroke="#7d9384" stroke-width="9"/><path d="M15 46V29h28V14" fill="none" stroke="#cddbd0" stroke-width="4"/><circle cx="15" cy="47" r="7" fill="#a4b49b" stroke="#74826c"/>',
-    grip:'<rect x="22" y="10" width="20" height="43" rx="8" fill="#cbb28c" stroke="#887d61"/><path d="M28 17v28m8-28v28" stroke="#e9d7b5"/>',
-    crank:'<path d="M13 48V30h29V15" fill="none" stroke="#819586" stroke-width="8"/><rect x="35" y="7" width="14" height="23" rx="5" fill="#cbb28c" stroke="#887d61"/><circle cx="13" cy="48" r="7" fill="#b5c5a5" stroke="#78886d"/>',
-    bridgeKey:'<circle cx="21" cy="20" r="12" fill="#e8d7a7" stroke="#94805a" stroke-width="3"/><circle cx="21" cy="20" r="5" stroke="#b09c70"/><path d="m30 29 23 23m-8-8-6 6m0-12-6 6" stroke="#b09a68" stroke-width="6"/>',
-    mainspring:'<path d="M53 31c0-29-45-30-45 0s41 30 41 2-34-25-34-1 27 23 27 1-20-16-20-1 13 14 13 0" stroke="#9b8c6a" stroke-width="3" fill="none"/><path d="M53 31v20h-9" fill="none" stroke="#9b8c6a" stroke-width="3"/>'
+    grip:'<rect x="22" y="10" width="20" height="43" rx="8" fill="#e2a758" stroke="#887d61"/><path d="M28 17v28m8-28v28" stroke="#e9d7b5"/>',
+    crank:'<path d="M13 48V30h29V15" fill="none" stroke="#819586" stroke-width="8"/><rect x="35" y="7" width="14" height="23" rx="5" fill="#e2a758" stroke="#887d61"/><circle cx="13" cy="48" r="7" fill="#b5c5a5" stroke="#78886d"/>',
+    bridgeKey:'<circle cx="21" cy="20" r="12" fill="#ffc654" stroke="#916336" stroke-width="3"/><circle cx="21" cy="20" r="5" fill="#fff0ce" stroke="#875127"/><path d="m30 29 23 23m-8-8-6 6m0-12-6 6" stroke="#b98232" stroke-width="6"/>',
+    mainspring:'<path d="M53 31c0-29-45-30-45 0s41 30 41 2-34-25-34-1 27 23 27 1-20-16-20-1 13 14 13 0" stroke="#996536" stroke-width="4" fill="none"/><path d="M53 31v20h-9" fill="none" stroke="#996536" stroke-width="3"/>'
   });
   function icon(id) { if(id?.startsWith('part_'))id=J.get(id.slice(5))?.icon;return P.svg(iconParts[id]||'','0 0 64 64'); }
   function placed(id,x,y,size=64) { return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 64 64" stroke-width="1.5">${iconParts[id]}</svg>`; }
@@ -69,7 +105,7 @@
   ];
   const symbol = index => P.svg((symbols[index]||'').replace('<path ','<path fill="#d6dec5" stroke="#7d9370" '),'0 0 64 64');
   const spots = {
-    yard:[['cord',217,437,88,85],['magnet',165,281,80,80],['drain',554,510,205,90],['mural',452,272,145,96],['gate',804,312,244,340]],
+    yard:[['cord',217,437,88,85],['magnet',165,281,80,80],['drain',554,510,205,90],['mural',452,214,145,96],['gate',804,312,244,340]],
     workshop:[['oil',283,174,80,82],['generator',214,360,140,170],['pipes',496,289,170,176],['drawer',724,432,112,95],['stairs',861,332,105,190]],
     tower:[['beacon',664,341,126,156],['chart',239,317,140,108],['town',420,291,175,110]],
     greenhouse:[['arm',175,326,85,75],['grip',295,222,75,80],['pump',475,350,186,242],['planter',726,423,174,116],['gardenExit',878,361,78,237]],
@@ -82,10 +118,15 @@
     return C.scene(s,x,{defs,gear,robot,placed});
   }
   Object.assign(spots,JA.spots);
+  function pickup() {
+    const prefix='pickup-';
+    return `<svg viewBox="-75 294 184 215" aria-hidden="true">${P.defs(prefix)}
+      ${P.cut(robot(0,false,prefix,Y.magnetLine(placed,gear,true)),prefix)}</svg>`;
+  }
   function sketch() { return P.decorate(`<svg viewBox="0 0 220 170" fill="none" stroke="${ink}"><path d="M24 147q84 11 172-4" stroke="#bdc5ad"/>${gear(91,98,39,'#d9d2ad')}${gear(145,69,26,'#cad4b9')}<path d="m41 41 5-12m10 17 8-3m92 74 12 5" stroke="#acb69b"/>${leaf(177,146,.6)}</svg>`); }
   function drainSketch() {
-    return P.decorate(`<svg class="drain-sketch" viewBox="0 0 440 230" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M67 62v115q150 66 306-1V62" fill="#e0e6d4" stroke="#9ba98a" stroke-width="2"/><path d="M91 83v79q136 49 258 0V83" fill="#c4d0b6" stroke="#a2b294"/><path d="M95 183q131 39 248-1" fill="none" stroke="#98b3a5" stroke-width="3"/><ellipse cx="220" cy="61" rx="153" ry="31" fill="#d2d9c1" stroke="#8c9c7a" stroke-width="2"/><ellipse cx="220" cy="61" rx="130" ry="20" fill="#9ead8d"/><path d="M104 53h231M91 65h259M117 77h209" stroke="#dce3cd" stroke-width="8"/>${gear(228,155,38,'#cfb77f')}<path d="M219 148h18M228 139v32" stroke="#687b66" stroke-width="3"/><path d="M275 128l10-8M281 143l13 1M174 157l-12 3" stroke="#a3b48f" stroke-width="2"/></g></svg>`);
+    return P.decorate(`<svg class="drain-sketch" viewBox="0 0 440 230" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M67 62v115q150 66 306-1V62" fill="#f7dfac" stroke="#9ba98a" stroke-width="2"/><path d="M91 83v79q136 49 258 0V83" fill="#9abb97" stroke="#a2b294"/><path d="M95 183q131 39 248-1" fill="none" stroke="#98b3a5" stroke-width="3"/><ellipse cx="220" cy="61" rx="153" ry="31" fill="#f0d29a" stroke="#8c9c7a" stroke-width="2"/><ellipse cx="220" cy="61" rx="130" ry="20" fill="#366754"/><path d="M104 53h231M91 65h259M117 77h209" stroke="#9cbb88" stroke-width="8"/>${gear(228,155,38)}<path d="M275 128l10-8M281 143l13 1M174 157l-12 3" stroke="#a3b48f" stroke-width="2"/></g></svg>`);
   }
-  const api={scene,spots,icon,sketch,gear,robot,drainSketch,symbol};
+  const api={scene,spots,icon,pickup,sketch,gear,robot,drainSketch,symbol};
   if(typeof module==='object'&&module.exports) module.exports=api; else root.ClockworkArt=api;
 })(typeof window!=='undefined'?window:globalThis);

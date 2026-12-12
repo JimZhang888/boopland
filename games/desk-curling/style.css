@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{color-scheme:light;--ink:#424d45;--muted:#657168;--line:#b4b5a4;--sun:#aa5f40;--moon:#467876;--paper:#faf6ea;font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
 *{box-sizing:border-box}
 body{margin:0;background-color:#f3efe3;background-image:repeating-linear-gradient(3deg,transparent 0 3px,#c9bea615 4px,transparent 5px)}
@@ -58,3 +59,15 @@ dialog p{white-space:pre-line;font-size:.96rem;margin:0 0 1.2em}
 @media(max-width:410px){.team .crest{display:none}.team>div{max-width:69px}.scoreboard{grid-template-columns:1fr 1.55fr 1fr}.tools button,.back{min-width:40px}.tools{gap:2px}.game{padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}}
 @media(max-width:600px){header{grid-template-columns:44px minmax(0,1fr) 88px}}
 @media(max-height:460px) and (orientation:landscape){.game{padding-top:2px;padding-bottom:2px;gap:1px;max-width:900px}header{border:0;padding:0}.scoreboard{min-height:30px}.match{gap:2px}.team{padding:1px 5px}.pips{display:inline;margin-left:5px}.crest{width:22px;height:22px;font-size:15px}.control-row{gap:14px}.controls{gap:24px}label>span{font-size:.77rem}input[type=range]{height:22px}h1{font-size:20px}.tabletop{padding:1px}.tools button,.back{min-height:40px}}
+
+/* 课桌冰壶 · 噗通纸绘 */
+.match, .controls {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.tabletop { background-color: #e4bf86; border-color: #97734a; box-shadow: 1px 3px 0 #7956313a; }
+.team.active { background: url("../../assets/game-grain.svg"), #fff0c2; border-color: #bb7a46; }
+.crest { filter: drop-shadow(0 1px #65442032); }
+.controls input { accent-color: #986339; }

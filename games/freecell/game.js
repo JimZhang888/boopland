@@ -219,6 +219,11 @@
     const type = dialogType;
     $('dialog-title').textContent = type === 'rules' ? t('rules') : type === 'new' ? t('newTitle') : type === 'restart' ? t('restartTitle') : type === 'inspect' ? t('column', { n: inspectIndex + 1 }) : type === 'stuck' ? t('stuck') : t(mode === 'notebook' && page === 2 ? 'finishedNotebook' : 'won');
     if (type === 'rules') {
+      const example = document.createElement('img');
+      example.className = 'move-example';
+      example.src = './cover-play.webp';
+      example.alt = '';
+      body.append(example);
       ['ruleGoal', 'ruleBuild', 'ruleCell', 'ruleCapacity', 'ruleControl', 'ruleKeys', 'ruleHint', 'ruleSave', 'ruleDuration'].forEach(key => body.append(paragraph(key)));
     } else if (type === 'new') {
       body.append(paragraph('newWarning', 'note'));

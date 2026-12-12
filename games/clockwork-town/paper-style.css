@@ -12,7 +12,7 @@
 }
 .paper-grain {opacity: .09}
 .topbar {border-color: #c7ccbb}
-.topbar h1 > svg {fill: #dec59a; stroke: #706b55}
+.topbar h1 > svg {fill: #f3b846; stroke: #86582f}
 .play-sheet, dialog, #repairs-dialog {
   background: var(--card);
   border: 1px solid #c6c8b7;
@@ -20,34 +20,39 @@
   box-shadow: var(--paper-shadow);
 }
 .room-heading h2, .note-title {color: #3e5146}
+.stage {
+  background: radial-gradient(#b6833e20 .75px, transparent .9px) center / 12px 12px;
+  border-radius: 5px;
+}
+.scene-frame {box-shadow: 1px 2px 0 #76624825, 0 0 0 4px #fffdf5}
 .scene-frame > svg {overflow: hidden; border-radius: 4px 7px 5px 3px}
 .scene-frame::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
   border: 1px solid #635d4a50; border-radius: 4px 7px 5px 3px;
 }
 .hotspot::after {
-  background: #fff9dc; border: 1.5px solid #415d4f; width: 9px; height: 9px;
+  background: #fff1bd; border: 1.5px solid #475b45; width: 9px; height: 9px;
   box-shadow: 0 0 0 2px #fff8dd9c;
 }
 .hotspot:hover::after, .hotspot:focus-visible::after {background: #476956}
 .hotspot:focus-visible {outline: 2px dashed #435e4c !important}
 .object-label {background: #fffbed; border: 1px solid #adac91; box-shadow: var(--paper-shadow)}
 .scene-caption {border-top-color: #cfcebb}
-.scene-nav button:not(:disabled):hover, .scene-nav #posture[aria-pressed=true] {background: #e1e9dc; border-radius: 6px}
+.scene-nav button:not(:disabled):hover, .scene-nav #posture[aria-pressed=true] {background: #d6eddf; border-radius: 6px}
 .field-notes {
-  border-radius: 3px 8px 5px 3px; background-color: #f7f4e8;
+  border-radius: 3px 8px 5px 3px; background-color: #fcf2df;
   background-image: repeating-linear-gradient(0deg, transparent 0 24px, #7e92780d 24px 25px);
 }
-.note-star, .speech-mark {color: #9c8258}
+.note-star, .speech-mark {color: #be8033}
 .milestones .mark {background: #f7f3e7; border-color: #b2b8a6}
 .milestones .done .mark {background: #d5e4d0; color: #395740; border-color: #849c81}
 .item-slot, .item-slot.occupied, .hint-button, .clue-note, .dial {
   border-radius: 5px 8px 6px 5px;
 }
-.item-slot {background: #efece2; border: 1px dashed #b8bcae}
-.item-slot.occupied {background: #fffaf0; border: 1px solid #adae99; box-shadow: var(--paper-shadow)}
-.item-slot.selected {background: #e0ebdb; border: 2px solid #55725b}
-.hint-button, .mobile-hint {background: #e1eada; border-color: #afbea7; color: #385640}
+.item-slot {background: #f9edda; border: 1px dashed #c7b18f}
+.item-slot.occupied {background: #fffaf0; border: 1px solid #b99965; box-shadow: var(--paper-shadow)}
+.item-slot.selected {background: #fff0bc; border: 2px solid #996320}
+.hint-button, .mobile-hint {background: #d8ecdf; border-color: #83a98e; color: #385640}
 .clue-note, .clue-art {background: #fbefcf; border-color: #ccba94}
 dialog::backdrop {background: #38443a65}
 .primary {background: #55745c; border-color: #4b6550; color: #fffdf6}
@@ -56,6 +61,22 @@ dialog::backdrop {background: #38443a65}
 .pipe, .repair-pipes .pipe, .dial, .lock-dials, .mirror-board, .water-board, .repair-tanks {
   border-color: #adbaa8; box-shadow: var(--paper-shadow);
 }
-.dial {color: #525e47; background: #f5ead0}
+.dial {color: #694221; background: #ffebbb}
 .paper-pipe {overflow: visible}
 button:focus-visible, a:focus-visible {outline-color: #44644f; outline-offset: 2px}
+
+/* Paper grain stays the same physical size as the illustration scales. */
+.scene-frame {container-type: inline-size}
+.scene-frame::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='148' height='148'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.42' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h148v148H0Z' filter='url(%23g)' opacity='.46'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+@container (max-width: 490px) {
+  #scene .backdrop-art {filter: none}
+  #scene .paper-cut > [pointer-events="none"] {display:none}
+  #scene .paper-cut > [stroke="#785938"] {stroke-width: 2.8}
+}
+.pickup-art {background: #fff0c6; border-color: #b38346}
+.item-slot.selected::after {background: #bc7728}
+.pickup-art > svg {width: 96%; height: 96%; min-height: 0}
+.pickup-check {top: 0; right: 0; bottom: auto; width: 24px; height: 24px; font-size: 17px}

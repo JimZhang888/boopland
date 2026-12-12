@@ -3,8 +3,8 @@
   "description": "沿城墙走位弹射，融合八种魔法球，守住四章敌阵并建造自己的纸上小堡。",
   "path": "./games/ricochet-delvers/index.html",
   "category": "动作",
-  "color": "#dce5d8",
-  "cover": "./games/ricochet-delvers/cover-boop.webp",
+  "color": "#fcf2df",
+  "cover": "./games/ricochet-delvers/cover-play.webp",
   "locales": {
     "en": { "title": "Ricochet Keep", "description": "Strafe the rampart, fuse eight magic orb types, repel four chapters of foes and grow your paper keep." },
     "ja": { "title": "こだまの小砦", "description": "城壁を動きながら魔球を反射。8種の球を融合し、4章の敵陣から紙の小砦を守り育てよう。" },

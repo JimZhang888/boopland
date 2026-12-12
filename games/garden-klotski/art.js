@@ -1,36 +1,101 @@
-(function(root){
-'use strict';
-const svg=(w,h,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><g stroke="#626951" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
-function leaf(x,y,r=0,color='#a3b49a'){return `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0Q-17-20-6-29Q10-20 0 0Z" fill="${color}"/><path d="M0-2-5-23" fill="none" stroke-width=".7"/></g>`;}
-function flower(x,y,color='#d5a8a6',scale=1){return `<g transform="translate(${x} ${y}) scale(${scale})" stroke-width="1"><path d="M0 4q-3 12 1 22" fill="none"/>${leaf(0,22,70,'#a6b396')}<g fill="${color}"><ellipse rx="5" ry="8" cy="-5"/><ellipse rx="5" ry="8" cy="-5" transform="rotate(72)"/><ellipse rx="5" ry="8" cy="-5" transform="rotate(144)"/><ellipse rx="5" ry="8" cy="-5" transform="rotate(216)"/><ellipse rx="5" ry="8" cy="-5" transform="rotate(288)"/></g><circle r="3.4" fill="#e0c17d"/></g>`;}
-function panda(){return `<ellipse cx="101" cy="162" rx="62" ry="12" fill="#b4b797" opacity=".28" stroke="none"/><g class="tail"><path d="M128 116C184 94 185 165 149 163C130 162 128 146 140 141" fill="#b87b59" stroke="#765d48" stroke-width="2"/><path d="M153 115q14 6 18 16m-28-7q16 8 19 23m-25-12q6 13 14 22" fill="none" stroke="#e5b78d" stroke-width="9"/></g><ellipse cx="96" cy="128" rx="43" ry="37" fill="#825f4f" stroke="#765d48" stroke-width="2"/><path d="M62 142q-15 18 4 23q20 0 18-17M105 146q-3 18 14 18q17-4 8-20" fill="#69564b"/><path d="M64 68Q40 38 45 31Q66 26 80 47M121 47q24-24 35-14q7 17-13 38" fill="#b67c5f" stroke="#765d48" stroke-width="2"/><path d="M57 42l14 14-15 8M141 43l-13 14 15 6" fill="#eee0ca" stroke="none"/><path d="M50 65Q58 44 99 43Q137 43 146 69L149 91Q141 122 100 125Q60 124 48 96Z" fill="#c28b69" stroke="#765d48" stroke-width="2"/><path d="M49 82q16-21 36-1l15 15 17-16q19-19 32 3l-1 16q-15 24-49 24Q65 123 49 98Z" fill="#f1e6d3" stroke="none"/><path d="M73 79q8-6 14 0M116 79q8-6 14 0" stroke="#6f5646" stroke-width="7" fill="none"/><g class="eyes" fill="#494b40" stroke="none"><ellipse cx="80" cy="88" rx="3.4" ry="4.8"/><ellipse cx="121" cy="88" rx="3.4" ry="4.8"/></g><path d="M94 99q6-5 13 0q-6 9-13 0" fill="#65574b" stroke="none"/><path d="M101 104v5m-9-1q8 8 16 0" fill="none"/><ellipse cx="68" cy="101" rx="8" ry="4" fill="#dbb09b" stroke="none"/><ellipse cx="134" cy="101" rx="8" ry="4" fill="#dbb09b" stroke="none"/><path d="M74 129q-11 14 4 15m36-14q14 12-3 15" fill="none" stroke="#65574b" stroke-width="8"/>${leaf(99,150,28,'#a8b898')}${leaf(98,148,-48,'#bac7a5')}<path d="m97 151 5-24" fill="none"/><path d="M69 65q6-6 13-5m38 0q6 0 11 5" fill="none" stroke="#e9c4a1" stroke-width="3"/><path d="m55 89 5-4m-3 9 7-5m70-4 6 4m-7 0 6 5M92 55l7-4m-4 9 10-6m43 86 7 2" fill="none" stroke="#8d654e" stroke-width=".8" opacity=".6"/>`;}
-function pandaSprite(){return `<ellipse cx="101" cy="164" rx="65" ry="9" fill="#79694f" opacity=".17" stroke="none"/><image href="red-panda.webp" x="21" y="20" width="158" height="148"/>`;}
-const woods=[['#b1b89b','#858e71','#e7c58c'],['#d4a789','#b17e64','#e8b8aa'],['#d6be94','#a58c67','#c8d9d4']];
-function piece(w,h,id,painted=false){
-  const W=w*100,H=h*100,[wood,edge,bloom]=woods[id%woods.length];
-  let art=`<rect x="6" y="10" width="${W-12}" height="${H-14}" rx="10" fill="#675840" opacity=".18" stroke="none"/>
-    <path d="M14 6Q${W/2} 4 ${W-14} 6Q${W-5} 7 ${W-5} 16L${W-7} ${H-14}Q${W-8} ${H-7} ${W-17} ${H-7}L15 ${H-7}Q7 ${H-7} 6 ${H-17}L5 17Q4 8 14 6Z" fill="${id===0?'#ead7aa':wood}" stroke="#73674f" stroke-width="1.45"/>
-    <path d="M12 ${H-19}Q${W/2} ${H-17} ${W-10} ${H-20}L${W-13} ${H-10} 16 ${H-9}Z" fill="${id===0?'#c7ac78':edge}" stroke="none"/>
-    <path d="M15 12Q${W/2} 9 ${W-15} 12M11 17l1 ${H-40}" fill="none" stroke="#fff5dc" opacity=".7" stroke-width="1.15"/>`;
-  if(id===0){
-    art+=`<path d="M21 33Q99 25 179 33M22 173Q99 181 178 174" fill="none" stroke="#9f8158" stroke-dasharray="3 5" opacity=".63"/>${painted?pandaSprite():panda()}`;
-  }else if(w===1&&h===1){
-    art+=`<ellipse cx="50" cy="75" rx="29" ry="7" fill="#665743" opacity=".16" stroke="none"/>
-      <path d="M28 52Q50 49 73 52l-7 24q-15 5-31 0Z" fill="#b88265" stroke="#755e49"/><path d="M27 49q24-5 46 0l-1 8q-23 3-44 0Z" fill="#d8a486" stroke="#755e49"/>
-      <path d="m36 62 3 11m4-12 1 11m17-10-1 8" stroke="#f1c8ab" stroke-width=".75" opacity=".8"/>${flower(49,29,bloom,.79)}${leaf(47,49,-54)}${leaf(53,50,47)}`;
-  }else{
-    art+=`<path d="M22 21Q${W/2} 17 ${W-22} 21L${W-20} ${H-30}Q${W/2} ${H-25} 21 ${H-30}Z" fill="#a4a17c" stroke="#786d53" stroke-width="1.2"/>
-      <path d="M24 24Q${W/2} 20 ${W-24} 24M24 ${H-30}Q${W/2} ${H-27} ${W-23} ${H-31}" fill="none" stroke="#ece6bd" opacity=".58"/>`;
-    const count=Math.max(w,h);
-    for(let i=0;i<count;i++){
-      const x=w===1?50:46+i*(W-92)/(count-1);
-      const y=w===1?42+i*(H-88)/(count-1):H/2-7;
-      art+=`<path d="M${x-24} ${y+10}l7-4m28 15 8-4m-35 3 5-2" fill="none" stroke="#e9d9ab" stroke-width=".9" opacity=".75"/>${leaf(x-4,y+21,-52,'#a8b69a')}${leaf(x+4,y+19,50,'#bdc6a2')}${flower(x,y,bloom,.89)}`;
-    }
+(function (root) {
+  'use strict';
+  const svg = (w,h,body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="#615846" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
+
+  // One shared filter keeps the pencil contours still as the tiles slide.
+  const pencil = '<defs><filter id="pencil" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+
+  // Paint the tail behind the body, then the bib, ears and facial markings.
+  function panda(happy=false) {
+    const eyes=happy
+      ? '<path d="M91 94q5-8 11-1m29 0q6-7 11 1" stroke-width="2.7"/>'
+      : '<g fill="#493a30" stroke="none"><ellipse cx="97" cy="94" rx="3.15" ry="4.6"/><ellipse cx="136" cy="94" rx="3.15" ry="4.6"/><g fill="#fff4df"><circle cx="96" cy="92" r=".9"/><circle cx="135" cy="92" r=".9"/></g></g>';
+    return `<g stroke="#694e39" stroke-width="1.85">
+      <path d="M40 162c6-8 104-8 119 0 6 7-104 13-119 0" fill="#ad8054" opacity=".24" stroke="none"/>
+      <path fill="#d78650" d="M86 150C48 163 17 134 21 92c1-19 12-34 25-30 20 6 6 34 17 49q8 10 24 10"/>
+      <path fill="#f3be81" stroke="none" d="M23 84q18-9 32 3l1 13q-13-12-33-6Zm1 25q19-4 33-1l7 7q-20 2-35 8Zm15 28q10-12 29-18l11 3q-17 12-25 25Z"/>
+      <path d="M21 93q1-22 15-29m-8 58q6 15 17 20m-3-14 4-2m-1 5 5-3m-1 5 3-2" stroke-width=".95"/>
+      <path fill="#bc6a40" d="M64 141q-6-23 10-47 11-15 42-5 22 9 25 49l-13 14-50 3Z"/>
+      <path fill="#795342" d="M65 130q5 0 15 8l44-9q15 1 17 15l1 11c0 10-15 12-21 3l-4-8-9-1 1 12c1 11-20 11-22 1l-2-8q-22 3-20-24Z"/>
+      <path d="m85 155-1-13m24 7-1-6m15 12-1-11M93 167l-1-4m6 5v-4m33-2v-4m5 3v-3" stroke-width="1.25"/>
+      <path d="M67 113Q52 109 49 121q11 3 21-4-10 10-5 16 9-4 10-14l46 23 19-27" fill="#9aa578" stroke="#61664b"/>
+      <path d="M85 122q18 10 35 14" stroke="#dfe0ae" stroke-width="1.25" stroke-dasharray="3 3"/>
+      <g transform="rotate(${happy?-5:5} 112 83)">
+        <path fill="#fff5df" d="M67 73C53 60 51 36 58 33q12-6 36 17m37-3q17-21 29-17c7 2 8 23-1 42"/>
+        <path fill="#976049" stroke="none" d="M71 66Q59 52 63 40q14 3 23 17Zm65-14q12-13 20-14 3 13-6 25Z"/>
+        <path fill="#dd8950" d="M58 87C60 66 75 48 99 44l-4-4q10-2 17 2l-1-4q7 1 12 6 35 3 44 39l4 7-4 1 3 7q-10 25-54 26-45 0-60-24l3-3-5-2Z"/>
+        <path fill="#fff3dc" stroke="none" d="M57 94q9-7 18-7l-3-3q12-2 21 6-7 12-4 18 9 8 15-1 12-13 25 0 7 6 13-2 3-9-3-15 12-12 23-7l-3 3 7 4-2 2 4 6q-14 25-54 25-40-1-56-23l4-4Z"/>
+        <path fill="#ffebcb" stroke="none" d="M84 80c-1-6 10-14 15-10 5 7-12 14-15 10Zm49-10c3-5 16 2 15 9-3 4-18-3-15-9Z"/>
+        <path d="M62 81q6-19 23-28m37-6q8 0 18 5m-80 51q6 8 14 11" stroke-width="1" opacity=".58"/>
+        <path d="M74 99l8 2m-7 2 6 1m68-4 8-2m-8 5 6-1" stroke="#de957a" stroke-width="2"/>
+        ${eyes}
+        <path fill="#584133" d="M111 102q4-3 11 0-5 8-11 0Z"/>
+        <path d="M116.5 105v3m-6 1q3 4 6-1 4 5 7 0" stroke-width="1.5"/>
+      </g>
+    </g>`;
   }
-  art+=`<path d="M17 ${H-13}q12-3 25-1m${W-92} 0q15 2 29-1M17 17l-1 6m${W-33}-7 1 7" stroke="#f9ecd1" fill="none" stroke-width=".75" opacity=".62"/>`;
-  return svg(W,H,art);
-}
-function gate(){return svg(200,76,`<path d="M20 69V39Q20 5 99 6Q180 5 180 39V69M29 67V40Q30 15 99 15Q170 14 171 40V67" fill="none" stroke="#9a7c58" stroke-width="5"/><path d="M22 61h6m-7-11h8m-8-12 9 1m-4-11 8 3m2-13 5 5m9-12 4 6m59-10-1 9m33-5-4 7m21 1-5 5m17 4-7 4m12 5-8 1m8 11-9 1m9 10h-8" fill="none" stroke="#78664c" stroke-width="1.2"/><path d="M39 62h121M51 69h99" fill="none" stroke="#bdbaa1" stroke-dasharray="3 5"/>${leaf(29,55,-42)}${leaf(176,55,62)}${flower(37,23,'#d1aaa8',.65)}${flower(166,23,'#d1aaa8',.65)}<path d="M99 34v18m-7-6 7 7 7-7" fill="none" stroke="#5d7254" stroke-width="2.5"/>`);}
-root.GardenArt={svg,leaf,flower,panda,pandaSprite,piece,gate};if(typeof module==='object')module.exports=root.GardenArt;
+
+  function leaf(x,y,angle,size=1) {
+    return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})">
+      <path d="M0 0Q-16-9-4-32Q12-20 0 0Z" fill="#a4b08e"/>
+      <path d="M0 0Q0-11-3-24M-1-12l4-6" stroke-width=".95"/></g>`;
+  }
+  function flower(x,y) {
+    return `<g transform="translate(${x} ${y})">
+      <path d="M-6-9C-5-22 10-20 8-8C20-12 22 4 10 5C19 16 3 21 0 10C-5 21-19 14-11 4C-23 2-17-13-6-9Z" fill="#fff9e9"/>
+      <circle r="4.5" fill="#e3b86d" stroke-width="1.1"/></g>`;
+  }
+
+  // One small ink drawing per planter. Leave the ends of long pieces open.
+  function planter(w,h) {
+    let sketch;
+    if(w===1 && h===1) {
+      sketch=`<path d="M49 68q3-12-1-23"/>${leaf(50,56,-43,.88)}${leaf(50,49,55,.84)}`;
+    } else if(w===h) {
+      sketch=`<path d="M95 145q-12-46 10-77"/>${leaf(91,124,-44,1.28)}${leaf(94,106,67,1.4)}${flower(108,62)}`;
+    } else {
+      const sprout=`<path d="M0 46Q-9 15 2-27"/>${leaf(-3,26,-46)}${leaf(-3,12,63,1.12)}${flower(3,-30)}`;
+      sketch=`<g transform="translate(${50*w} ${50*h-2}) rotate(${w>h?73:9})">${sprout}</g>`;
+    }
+    return `<g stroke="#697459" stroke-width="1.6">${sketch}</g>`;
+  }
+
+  function piece(w,h,id) {
+    const W=w*100,H=h*100;
+    const face=`M16 5Q${W*.55} 3 ${W-16} 5Q${W-5} 5 ${W-5} 16L${W-5} ${H-18}
+      Q${W-5} ${H-7} ${W-16} ${H-7}Q${W*.44} ${H-6} 16 ${H-7}
+      Q5 ${H-7} 5 ${H-18}L5 16Q4 5 16 5Z`;
+    const tint=id===0?'#f9dfb6':w===h?'#e5e8d6':w<h?'#cbd8bd':'#d5decb';
+    return svg(W,H,`
+      <g filter="url(#pencil)"><path d="${face}" fill="#86755d" stroke="none" opacity=".22" transform="translate(.6 3)"/>
+      <path class="surface" d="${face}" stroke="${id===0?'#a17650':'#839071'}" fill="${tint}"/>
+      <path d="M7 24Q6 7 16 7l${W*.26}-.5M${W-32} ${H-9}h14" opacity=".34" stroke-width=".8"/>
+      ${id===0?panda():planter(w,h)}</g>
+      <image href="paper.svg" x="6" y="6" width="${W-12}" height="${H-14}" preserveAspectRatio="none"/>`);
+  }
+
+  function arch() {
+    return `<g stroke="#886d4d" stroke-width="2">
+      <path d="M23 72V47C23-5 177-3 177 47V72h-9V48C167 9 32 5 32 48V72Z" fill="#e0bf91"/>
+      <path d="M13 73q13-2 29-1m116 0q13 1 29 0M26 53v9m2-28q3-8 13-12m67-11 16 2" stroke-width="1.2"/>
+      <g stroke="#717958">${leaf(26,61,-44,.77)}${leaf(27,55,45,.7)}${leaf(173,62,56,.9)}</g>
+    </g>`;
+  }
+  function gate(arrow=true) {
+    return svg(200,80,'<g filter="url(#pencil)">'+arch()+'</g>'+(arrow?`<path class="exit-arrow" d="M100 35q-1 12 0 27M88 51l12 12 12-12" stroke="#52694a" stroke-width="4"/>`:''));
+  }
+  function victory() {
+    return svg(260,162,`<g filter="url(#pencil)"><g transform="translate(2 5) scale(1.28 1.74)">${arch()}</g>
+      <g transform="translate(37 -4) scale(.9)">${panda(true)}</g></g>`);
+  }
+  const icons={
+    undo:'M10 5 4 11l6 6m-6-6h11q10 0 9 11',
+    restart:'M22 9A9 9 0 1 0 23 17M22 3v7l-7 1',
+    hint:'M11 20C11 16 6 16 6 10a8 8 0 0 1 16 0c0 6-5 6-5 10Zm0 3h6m-5 3h4M14 19v-6l-3-2m3 2 3-3',
+    help:'M10 10a4 4 0 1 1 6 3q-2 1-2 4m0 4v.5'
+  };
+  const icon=key=>svg(28,28,(key==='help'?'<circle cx="14" cy="14" r="11" stroke="currentColor"/>':'')+`<path stroke="currentColor" d="${icons[key]}"/>`);
+  root.GardenArt={svg,pencil,piece,gate,victory,icon};
+  if(typeof module==='object')module.exports=root.GardenArt;
 })(globalThis);

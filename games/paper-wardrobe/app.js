@@ -3,73 +3,158 @@
   const E=window.PaperWardrobe,A=window.WardrobeArt,I=window.BooplandI18n;
   const $=id=>document.getElementById(id),t=(key,values)=>I.t('wardrobe.'+key,values),name=id=>t('item_'+id),taskName=id=>t('task_'+id);
   const storageKey='boopland-paper-wardrobe-v1';
-  let storageOK=true,restored=false;
-  let state;
-  try {const raw=localStorage.getItem(storageKey);state=E.sanitize(raw?JSON.parse(raw):null);restored=!!raw;}catch{state=E.freshState();storageOK=false;}
-  let category='top',history=[],inspirationIndex=0,lastSelected=null,statusKey=storageOK?'autoSaved':'storageError',statusValues={};
-  let modal=null,exportURL=null,exportPending=false,exportToken=0;
+  const scenes=E.items.filter(piece=>piece.slot==='background').map(piece=>piece.id);
+  const history=[],future=[];
+  let state,storageOK=true,category='top',inspirationIndex=0;
+  let modal=null,exportURL=null,exportPending=false,statusTimer;
   const currentTask=()=>E.tasks.find(task=>task.id===state.task);
-  function status(key,values={}){statusKey=key;statusValues=values;$('status').textContent=t(key,values);}
-  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true;}catch{storageOK=false;status('storageError');}return storageOK;}
-  function remember(){history.push({...state.outfit});if(history.length>25)history.shift();}
-  function changeOutfit(next,message,values={}){remember();state.outfit=next;if(message)status(message,values);persist();render();}
+  const escape=A.escape;
+  try {
+    state=E.sanitize(JSON.parse(localStorage.getItem(storageKey)));
+  }catch{
+    state=E.freshState();
+    storageOK=false;
+  }
+  document.querySelectorAll('[data-icon]').forEach(node=>node.innerHTML=A.icon(node.dataset.icon));
+  function status(key,values={}){
+    clearTimeout(statusTimer);
+    $('status').textContent=t(storageOK?key:'storageError',values);
+    $('status').classList.add('shown');
+    statusTimer=setTimeout(()=>$('status').classList.remove('shown'),storageOK?2100:5000);
+  }
+  function persist(){
+    try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true;}
+    catch{storageOK=false;status('storageError');}
+  }
+  function remember(){
+    history.push({...state.outfit});
+    if(history.length>25)history.shift();
+    future.length=0;
+  }
+  function changeOutfit(next,message){
+    if(Object.keys(E.defaultOutfit).every(slot=>next[slot]===state.outfit[slot]))return;
+    remember();
+    state.outfit=next;
+    persist();
+    render();
+    if(message)status(message);else if(storageOK)$('status').classList.remove('shown');
+  }
+  function step(from,to){
+    if(!from.length)return;
+    $('status').classList.remove('shown');
+    to.push(state.outfit);
+    state.outfit=from.pop();
+    persist();
+    render();
+  }
   function dateText(date){return new Intl.DateTimeFormat(I.language,{year:'numeric',month:'short',day:'numeric'}).format(new Date(date));}
   function renderCategories(){
-    $('categories').innerHTML=E.categories.map(id=>`<button data-category="${id}" aria-pressed="${id===category}" aria-label="${A.escape(t(id))}">${A.icon(id)}<span>${A.escape(t(id))}</span></button>`).join('');
+    $('categories').innerHTML=E.categories.map(id=>`<button data-category="${id}" aria-pressed="${id===category}" title="${escape(t(id))}" aria-label="${escape(t(id))}">${A.icon(id)}<span>${escape(t(id))}</span></button>`).join('');
   }
-  function renderItems(focusId=null){
+  const featured={
+    top:['oatKnit','mintCrop','laceCami','roseBlouse','navyCrop','peachCrop','coralCami','daisyTank','courtPolo','yogaTee','trackZip'],
+    hair:['honeyBob','straightLob','collarWaves','pearlLob','sportPony','doubleBun','braidedUpdo'],
+    dress:['rubyGown','ivyGown','sailorSwim','teaDress','champagneGown','iceGown','violetGown','noirGown','dotSwim','surfSuit'],
+    bottom:['sagePleats','graphiteYoga','runShorts','denimMini','lilacYoga','courtSkirt','roseMini','trackPants','tierMini','latteMini'],
+    accessory:['rubyHeart','jadeDrop','moonChain','daisyChain','pearlBangle','goldCuff','jadeBangle','silkBand','leatherWatch','petalWatch','sportWatch','goldWatch','crystalCrown','daisyCrown','roundSpecs','sunSpecs']
+  };
+  function renderItems(){
     const scroll=$('closet-scroll').scrollTop;
-    $('items').innerHTML=E.items.filter(item=>item.category===category).map(item=>{
-      const reward=E.tasks.find(task=>task.reward===item.id),locked=!!reward&&!state.unlocked.includes(item.id),selected=state.outfit[item.slot]===item.id;
+    const first=featured[category]||[];
+    const remaining=E.items.filter(item=>item.category===category&&!first.includes(item.id));
+    $('items').innerHTML=[...first.map(id=>E.byId[id]),...remaining].map(item=>{
+      const reward=E.tasks.find(task=>task.reward===item.id),locked=reward&&!state.unlocked.includes(item.id);
       const tags=item.tags.filter(Boolean).map(tag=>t(tag)).join(' · ');
-      return `<button class="item-card${locked?' locked':''}" data-item="${item.id}" aria-pressed="${selected}" aria-label="${A.escape(name(item.id)+(locked?' · '+t('locked',{task:taskName(reward.id)}):tags?' · '+tags:''))}">${A.thumbnail(item)}<span class="item-name">${A.escape(name(item.id))}</span><span class="item-tags">${A.escape(tags||t(item.category))}</span>${locked?'<span class="lock-mark" aria-hidden="true">◇</span>':''}</button>`;
+      const label=escape([name(item.id),locked?t('locked',{task:taskName(reward.id)}):tags].filter(Boolean).join(' · '));
+      return `<button class="item-card${locked?' locked':''}" data-item="${item.id}" draggable="${!locked}" aria-pressed="${state.outfit[item.slot]===item.id}" title="${label}" aria-label="${label}">
+        ${A.thumbnail(item)}<span class="item-name">${escape(name(item.id))}</span><span class="item-tags">${escape(tags||t(item.category))}</span>
+        <i class="mark">${A.icon(locked?'lock':'check')}</i></button>`;
     }).join('');
     $('closet-scroll').scrollTop=scroll;
-    if(focusId)$('items').querySelector(`[data-item="${focusId}"]`)?.focus({preventScroll:true});
+  }
+  function browse(id,itemId){
+    category=id;
+    renderCategories();
+    renderItems();
+    $('closet-scroll').scrollTop=0;
+    if(itemId){
+      const card=$('items').querySelector(`[data-item="${itemId}"]`);
+      card.scrollIntoView({block:'nearest'});
+      card.focus({preventScroll:true});
+      card.classList.add('found');
+    }else $('categories').querySelector(`[data-category="${category}"]`).focus({preventScroll:true});
+  }
+  function renderBrief(){
+    const free=state.mode==='free';
+    $('brief').hidden=free;
+    document.querySelector('.wardrobe-heading').hidden=!free;
+    if(free)return;
+    const result=E.evaluate(state.outfit,currentTask());
+    $('brief-title').textContent=taskName(state.task);
+    $('brief-description').textContent=t('task_'+state.task+'Desc');
+    $('choose').innerHTML=escape(t(state.mode==='order'?'chooseOrder':'choose'))+A.icon('right');
+    $('criteria').setAttribute('aria-label',t('tips')+' · '+result.score+'/100');
+    $('criteria').innerHTML=result.rows.map(row=>`<span class="${row.points===row.max?'met':''}">${escape(t(row.key))} <b>${row.points}/${row.max}</b></span>`).join('')+
+      `<strong class="${result.pass?'met':''}">${result.pass?'✓ ':''}${result.score}/100 ${A.icon('help')}</strong>`;
   }
   function render(){
-    $('stage').innerHTML=A.render(state.outfit);
-    $('outfit-caption').textContent=name(state.outfit.background);
-    $('studio-label').textContent=state.mode==='free'?t('daily'):taskName(state.task);
-    document.querySelector('.edition').textContent='✦ '+String(E.tasks.filter(task=>state.scores[task.id]>=75).length).padStart(2,'0')+' / 12';
-    $('brief-eyebrow').textContent=t(state.mode);
-    $('brief-title').textContent=state.mode==='free'?t('freeTitle'):taskName(state.task);
-    $('brief-description').textContent=state.mode==='free'?t('freeDesc'):t('task_'+state.task+'Desc');
-    $('choose').hidden=state.mode==='free';$('choose').textContent=t(state.mode==='order'?'chooseOrder':'choose');
+    const outfit=state.outfit;
+    $('inspire').classList.toggle('on-left',['postage','littleCat','sparkles'].includes(outfit.sticker));
+    $('stage').style.backgroundImage='url("'+window.WardrobeSceneArt[outfit.background]+'")';
+    $('stage').innerHTML=A.render(outfit,{stage:true});
+    $('stage').setAttribute('aria-label',[t('preview'),...E.slots.filter(slot=>outfit[slot]).map(slot=>name(outfit[slot]))].join(' · '));
+    $('outfit-caption').textContent=name(outfit.background);
+    renderBrief();
     $('unlocked-count').textContent=t('owned',{owned:E.unlocked(state).length,total:E.items.length});
     $('submit-label').textContent=t(state.mode==='free'?'save':state.mode==='order'?'deliver':'submit');
     $('album-count').textContent=state.album.length;
+    $('album').setAttribute('aria-label',t('album')+' '+state.album.length);
     $('undo').disabled=!history.length;
+    $('redo').disabled=!future.length;
     document.querySelectorAll('[data-mode]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.mode===state.mode));
-    $('skin-picker').innerHTML=A.skinColors.map((color,i)=>`<button style="--skin:${color}" data-skin="${i}" aria-label="${A.escape(t('skinTone',{number:i+1}))}" aria-pressed="${state.outfit.skin===i}"></button>`).join('');
-    $('selection-note').textContent=lastSelected?name(lastSelected):t('selectTip');
-    renderItems();
-    $('status').textContent=t(storageOK?statusKey:'storageError',statusValues);
+    $('skin-picker').innerHTML=A.skinColors.map((color,i)=>`<button style="--skin:${color}" data-skin="${i}" aria-label="${escape(t('skinTone',{number:i+1}))}" aria-pressed="${outfit.skin===i}"></button>`).join('');
+    $('items').querySelectorAll('[data-item]').forEach(button=>{
+      button.classList.remove('found');
+      const item=E.byId[button.dataset.item];
+      button.setAttribute('aria-pressed',outfit[item.slot]===item.id);
+    });
   }
-  function switchMode(mode){
-    if(mode===state.mode)return;
-    state.mode=mode;
-    if(mode!=='free'){
-      const task=E.tasks.find(task=>task.type===mode&&task.id===state.task)||E.tasks.find(task=>task.type===mode);
-      state.task=task.id;remember();state.outfit.background=task.background;
-    }
-    persist();render();
-    if(mode!=='free')showTasks();
+  function wear(id,drop=false){
+    const next=E.equip(state.outfit,id,state);
+    if(!next){showLocked(id);return;}
+    if(drop&&state.outfit[E.byId[id].slot]===id)return;
+    changeOutfit(next);
   }
   function selectTask(id){
-    const task=E.tasks.find(task=>task.id===id);if(!task)return;
-    state.task=id;state.mode=task.type;remember();state.outfit.background=task.background;persist();closeModal();render();status('taskHint');
+    const task=E.tasks.find(task=>task.id===id);
+    if(!task)return;
+    state.task=id;
+    state.mode=task.type;
+    if(state.outfit.background!==task.background){
+      remember();
+      state.outfit={...state.outfit,background:task.background};
+    }
+    persist();closeModal();render();
   }
-  function openModal(title,content,type){
-    modal=type;$('dialog-title').textContent=title;$('dialog-content').innerHTML=content;
+  function openModal(title,content,view){
+    $('status').classList.remove('shown');
+    modal=view;
+    $('dialog').dataset.kind=view.type;
+    $('dialog-title').textContent=title;
+    $('dialog-content').innerHTML=content;
+    if(!storageOK)$('dialog-content').insertAdjacentHTML('afterbegin','<p>'+escape(t('storageError'))+'</p>');
     if(!$('dialog').open)$('dialog').showModal();
-    $('dialog').scrollTop=0;
+    $('dialog-content').scrollTop=0;
     I.apply($('dialog'));
   }
   function closeModal(){$('dialog').close();modal=null;}
-  function showTasks(){
-    const list=E.tasks.filter(task=>task.type===state.mode);
-    openModal(t(state.mode==='order'?'chooseOrder':'chooseTitle'),`<p>${A.escape(t('taskHint'))}</p><div class="task-list">${list.map(task=>`<button class="task-card" data-task="${task.id}">${A.thumbnail(E.byId[task.background])}<div><h3>${A.escape(taskName(task.id))}</h3><small>${A.escape(t('task_'+task.id+'Desc'))}</small><small>${A.escape(t('reward',{name:name(task.reward)}))}</small></div><span class="task-score">${state.scores[task.id]>=75?'✓':state.scores[task.id]??'↗'}</span></button>`).join('')}</div>`,'tasks');
+  function showTasks(mode){
+    const list=E.tasks.filter(task=>task.type===mode);
+    const cards=list.map(task=>`<button class="task-card" data-task="${task.id}">
+      ${A.thumbnail(E.byId[task.background])}<span><b>${escape(taskName(task.id))}</b>
+      <small>${escape(t('task_'+task.id+'Desc'))}</small><small>${escape(t('reward',{name:name(task.reward)}))}</small></span>
+      <strong>${state.scores[task.id]>=75?'✓ ':''}${state.scores[task.id]??'↗'}</strong></button>`).join('');
+    openModal(t(mode==='order'?'chooseOrder':'chooseTitle'),`<p>${escape(t('taskHint'))}</p><div class="task-list">${cards}</div>`,{type:'tasks',mode});
   }
   function saveOutfit(replaceIndex=null){
     const result=E.saveLook(state,replaceIndex);
@@ -83,22 +168,52 @@
     const cards=state.album.map((look,index)=>`<article class="album-card">${A.render(look.outfit)}<span>${A.escape(dateText(look.date))} · ${A.escape(look.task?taskName(look.task):name(look.outfit.background))}</span>
       ${replacing ? `<button data-replace="${index}">${A.escape(t('replaceLook'))}</button>` : `<button data-restore="${A.escape(look.id)}">${A.escape(t('wearAgain'))}</button><button data-delete="${index}">${A.escape(t('deleteLook'))}</button>`}
     </article>`).join('');
-    const body=cards ? `${replacing?'<p>'+A.escape(t('albumFull'))+'</p>':''}<div class="album-grid">${cards}</div>` : `<div class="empty-album"><span aria-hidden="true">▧</span><p>${A.escape(t('albumEmpty'))}</p></div>`;
-    openModal(t('album')+' · '+state.album.length+'/24',body,replacing?'replace':'album');
+    const body=cards ? `${replacing?'<p>'+A.escape(t('albumFull'))+'</p>':''}<div class="album-grid">${cards}</div>` : `<div class="empty-album"><span aria-hidden="true">${A.icon("album")}</span><p>${A.escape(t('albumEmpty'))}</p></div>`;
+    openModal(t('album')+' · '+state.album.length+'/24',body,{type:'album',replacing});
   }
-  function showHelp(){openModal(t('help'),`<ol class="help-list">${[1,2,3,4,5].map(n=>`<li>${A.escape(t('help'+n))}</li>`).join('')}</ol>`,'help');}
-  function showLocked(id){const task=E.tasks.find(task=>task.reward===id);openModal(name(id),`<div class="reward-box">${A.thumbnail(E.byId[id])}<p>${A.escape(t('locked',{task:taskName(task.id)}))}</p></div><p>${A.escape(t('task_'+task.id+'Desc'))}</p><p>${A.escape(t('taskHint'))}</p><div class="dialog-buttons"><button class="primary" data-task="${task.id}">${A.escape(t(task.type==='order'?'order':'challenge'))} ↗</button></div>`,{type:'locked',id});}
-  function showResult(result,task){
-    const rows=result.rows.map(row=>{
-      const values={...row.values};if(values.color)values.color=t(values.color);if(values.style)values.style=t(values.style);
-      return `<div class="score-row"><div><span>${A.escape(t(row.key))}</span><span>${row.points} / ${row.max}</span></div><small>${A.escape(t(row.message,values))}</small></div>`;
+
+  function showHelp(){
+    const list=[1,6,2,7,3,4,5].map(n=>`<li>${escape(t('help'+n))}</li>`).join('');
+    openModal(t('help'),`<div class="lesson">${A.thumbnail(E.byId.roseBlouse)}${A.icon('right')}${A.thumbnail(E.byId.sagePleats)}${A.icon('right')}${A.thumbnail(E.byId.maryJanes)}</div><ol class="help-list">${list}</ol>`,{type:'help'});
+  }
+  function showBeauty(){
+    const swatches=Object.entries(A.palettes).map(([key,colors])=>{
+      const title=i=>escape(t(i?key+i:'naturalTone'));
+      return `<div class="palette" role="group" aria-label="${escape(t(key))}">
+        <b>${escape(t(key))}</b><span>${title(state.outfit[key])}</span>
+        <div>${colors.map((color,i)=>`<button data-palette="${key}" data-shade="${i}" style="--shade:${color||'transparent'}" aria-pressed="${state.outfit[key]===i}" aria-label="${title(i)}" title="${title(i)}"></button>`).join('')}</div>
+      </div>`;
     }).join('');
-    const reward=result.pass?`<div class="reward-box">${A.thumbnail(E.byId[task.reward])}<div><b>${A.escape(t('reward',{name:name(task.reward)}))}</b><p>${A.escape(t(result.newReward?'unlocked':'alreadyReward'))}</p></div></div>`:`<p>${A.escape(t('taskHint'))}</p>`;
-    openModal(t('result'),`<div class="score-header"><strong>${result.score}<small style="font-size:17px"> / 100</small></strong><span>${A.escape(t(result.pass?'passed':'retry'))}</span><p>${A.escape(taskName(task.id))} · ${A.escape(t('best',{score:state.scores[task.id]}))}</p></div>${rows}${reward}<div class="dialog-buttons"><button data-dialog-save>${A.escape(t('save'))}</button><button class="primary" ${result.pass?'data-next':'data-close'}>${A.escape(t(result.pass?'next':'keepStyling'))}</button></div>`,{type:'result',result,task});
+    const portrait=A.render(state.outfit,{portrait:true});
+    openModal(t('makeup'),`<div class="beauty-editor">${portrait}<div>${swatches}</div></div>`,{type:'beauty'});
+  }
+  function showZoom(){openModal(t('preview'),A.render(state.outfit),{type:'zoom'});}
+  function showLocked(id){
+    const task=E.tasks.find(task=>task.reward===id);
+    openModal(name(id),`<div class="reward-box">${A.thumbnail(E.byId[id])}<b>${escape(t('locked',{task:taskName(task.id)}))}</b></div>
+      <p>${escape(t('task_'+task.id+'Desc'))}</p><p>${escape(t('taskHint'))}</p>
+      <div class="dialog-buttons"><button class="primary" data-task="${task.id}">${escape(t(task.type))} ↗</button></div>`,{type:'locked',id});
+  }
+  function showResult(result,task,tips=false){
+    const rows=result.rows.map(row=>{
+      const values={...row.values};
+      if(values.color)values.color=t(values.color);
+      if(values.style)values.style=t(values.style);
+      return `<div class="score-row"><b>${escape(t(row.key))} · ${row.points} / ${row.max}</b>
+        <small>${escape(t(row.message,values))}</small></div>`;
+    }).join('');
+    const reward=!tips&&result.pass?`<div class="reward-box">${A.thumbnail(E.byId[task.reward])}<div><b>${escape(t('reward',{name:name(task.reward)}))}</b>
+      <p>${escape(t(result.newReward?'unlocked':'alreadyReward'))}</p></div><button data-try="${task.reward}">${escape(t('tryOn'))}</button></div>`:`<p>${escape(t(tips?'help7':'taskHint'))}</p>`;
+    const next=!tips&&result.pass;
+    openModal(t(tips?'tips':'result'),`<div class="score-header">${A.render(state.outfit)}<div><b>${escape(taskName(task.id))}</b>
+      <strong>${result.score}<small> / 100</small></strong>${escape(t(result.pass?'passed':'retry'))}
+      ${tips?'':'<p>'+escape(t('best',{score:state.scores[task.id]}))+'</p>'}</div></div>
+      ${tips?'<p>'+escape(t('task_'+task.id+'Desc'))+'</p>':''}${rows}${reward}<div class="dialog-buttons">${tips?'':'<button data-dialog-save>'+escape(t('save'))+'</button>'}
+      <button class="primary" ${next?'data-next':'data-close'}>${escape(t(next?'nextTask':'keepStyling'))}</button></div>`,{type:'result',result,task,tips});
   }
   async function exportPostcard(){
     if(exportPending)return;
-    exportPending=true;$('export').disabled=true;const token=++exportToken;
+    exportPending=true;$('export').disabled=true;const language=I.language;
     status('exporting');
     const date=new Date(),outfit={...state.outfit};
     const svg=A.render(outfit,{postcard:true,title:t('name'),caption:state.mode==='free'?name(outfit.background):taskName(state.task),date:dateText(date)});
@@ -110,40 +225,101 @@
       const canvas=document.createElement('canvas');canvas.width=1040;canvas.height=1440;
       const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,1040,1440);
       const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('PNG unavailable')),'image/png'));
-      if(token!==exportToken)return;
+      if(language!==I.language){
+        queueMicrotask(exportPostcard);
+        return;
+      }
+      if($('dialog').open)return;
       if(exportURL)URL.revokeObjectURL(exportURL);exportURL=URL.createObjectURL(blob);
       const fileDate=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
       const content=`<img class="export-preview" src="${exportURL}" alt="${A.escape(t('preview'))}"><p>${A.escape(t('exportTip'))}</p><a class="primary export-link" href="${exportURL}" download="paper-wardrobe-${fileDate}.png">↓ ${A.escape(t('download'))}</a>`;
-      openModal(t('exportTitle'),content,{type:'export',content});status('autoSaved');
+      openModal(t('exportTitle'),content,{type:'export'});
     }catch{status('exportError');}
     finally{if(sourceURL)URL.revokeObjectURL(sourceURL);exportPending=false;$('export').disabled=false;}
   }
+
   $('categories').addEventListener('click',event=>{
-    const button=event.target.closest('[data-category]');if(!button)return;
-    category=button.dataset.category;renderCategories();renderItems();$('closet-scroll').scrollTop=0;
-    $('categories').querySelector(`[data-category="${category}"]`).focus({preventScroll:true});
+    const button=event.target.closest('[data-category]');
+    if(button)browse(button.dataset.category);
   });
   $('items').addEventListener('click',event=>{
-    const button=event.target.closest('[data-item]');if(!button)return;
-    const id=button.dataset.item,next=E.equip(state.outfit,id,state);
-    if(!next){showLocked(id);return;}
-    lastSelected=id;changeOutfit(next,next[E.byId[id].slot]===id?'selected':'removed',{name:name(id)});renderItems(id);
+    const card=event.target.closest('[data-item]');
+    if(card)wear(card.dataset.item);
   });
+  $('stage').addEventListener('click',event=>{
+    const id=event.target.closest('[data-worn]')?.dataset.worn;
+    if(id)browse(E.byId[id].category,id);
+    else if(!event.target.closest('[data-doll]'))browse('scene',state.outfit.background);
+  });
+  // Native drag is an optional desktop shortcut. Touch scrolling stays native.
+  let dragging=null;
+  $('items').addEventListener('dragstart',event=>{
+    const card=event.target.closest('[data-item]');
+    if(!card||card.classList.contains('locked'))return event.preventDefault();
+    dragging=card.dataset.item;
+    event.dataTransfer.setData('text/plain',name(dragging));
+    event.dataTransfer.effectAllowed='copy';
+    $('stage').classList.add('target');
+  });
+  $('items').addEventListener('dragend',()=>{dragging=null;$('stage').classList.remove('target');});
+  $('stage').addEventListener('dragover',event=>{if(dragging)event.preventDefault();});
+  $('stage').addEventListener('drop',event=>{event.preventDefault();if(dragging)wear(dragging,true);});
   $('skin-picker').addEventListener('click',event=>{
     const button=event.target.closest('[data-skin]');if(!button)return;
-    const skin=Number(button.dataset.skin);if(skin!==state.outfit.skin)changeOutfit({...state.outfit,skin});
+    const skin=Number(button.dataset.skin);
+    changeOutfit({...state.outfit,skin});
     $('skin-picker').querySelector(`[data-skin="${skin}"]`).focus({preventScroll:true});
   });
-  document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>switchMode(button.dataset.mode)));
-  $('inspire').addEventListener('click',()=>{const next=E.inspiration(inspirationIndex++,state.outfit.skin);if(state.mode!=='free')next.background=currentTask().background;changeOutfit(next,'autoSaved');});
-  $('undo').addEventListener('click',()=>{if(!history.length)return;state.outfit=history.pop();status('undone');persist();render();});
-  $('reset').addEventListener('click',()=>{const next={...E.defaultOutfit,skin:state.outfit.skin};if(state.mode!=='free')next.background=currentTask().background;changeOutfit(next,'resetDone');});
-  $('submit').addEventListener('click',()=>{if(state.mode==='free')saveOutfit();else{const task=currentTask(),result=E.complete(state,task);persist();render();showResult(result,task);}});
-  $('choose').addEventListener('click',showTasks);$('album').addEventListener('click',()=>showAlbum());$('help').addEventListener('click',showHelp);$('export').addEventListener('click',exportPostcard);
-  $('close-dialog').addEventListener('click',closeModal);
+  document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
+    if(button.dataset.mode==='free'){
+      state.mode='free';persist();render();
+    }else showTasks(button.dataset.mode);
+  }));
+  function shiftScene(direction){
+    const index=scenes.indexOf(state.outfit.background);
+    wear(scenes[(index+direction+scenes.length)%scenes.length]);
+  }
+  $('previous').onclick=()=>shiftScene(-1);
+  $('following').onclick=()=>shiftScene(1);
+  $('outfit-caption').onclick=()=>browse('scene',state.outfit.background);
+  $('beauty').onclick=showBeauty;
+  $('zoom').onclick=showZoom;
+  $('inspire').onclick=()=>{
+    const next=E.inspiration(inspirationIndex++,state.outfit.skin);
+    next.hairColor=state.outfit.hairColor;
+    next.lipColor=state.outfit.lipColor;
+    if(state.mode!=='free')next.background=currentTask().background;
+    changeOutfit(next);
+  };
+  $('undo').onclick=()=>step(history,future);
+  $('redo').onclick=()=>step(future,history);
+  $('reset').onclick=()=>{
+    const next={...E.defaultOutfit,skin:state.outfit.skin};
+    if(state.mode!=='free')next.background=currentTask().background;
+    changeOutfit(next,'resetDone');
+  };
+  $('criteria').onclick=()=>showResult(E.evaluate(state.outfit,currentTask()),currentTask(),true);
+  $('submit').onclick=()=>{
+    if(state.mode==='free')return saveOutfit();
+    const task=currentTask(),result=E.complete(state,task);
+    persist();renderItems();render();showResult(result,task);
+  };
+  $('choose').onclick=()=>showTasks(state.mode);
+  $('album').onclick=()=>showAlbum();
+  $('help').onclick=showHelp;
+  $('export').onclick=exportPostcard;
+  $('close-dialog').onclick=closeModal;
   $('dialog').addEventListener('close',()=>{if(!$('dialog').open)modal=null;});
   $('dialog').addEventListener('click',event=>{if(event.target===$('dialog')){const rect=$('dialog').getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeModal();}});
   $('dialog-content').addEventListener('click',event=>{
+    const swatch=event.target.closest('[data-palette]');
+    if(swatch){
+      const {palette,shade}=swatch.dataset;
+      changeOutfit({...state.outfit,[palette]:Number(shade)});
+      showBeauty();
+      $('dialog-content').querySelector(`[data-palette="${palette}"][data-shade="${shade}"]`).focus();
+      return;
+    }
     const task=event.target.closest('[data-task]');if(task){selectTask(task.dataset.task);return;}
     const replace=event.target.closest('[data-replace]');
     if(replace){if(window.confirm(t('confirmReplace')))saveOutfit(Number(replace.dataset.replace));return;}
@@ -155,15 +331,29 @@
       return;
     }
     const restore=event.target.closest('[data-restore]');if(restore){const look=state.album.find(x=>x.id===restore.dataset.restore);if(look){changeOutfit({...look.outfit},'restored');closeModal();}return;}
+    const reward=event.target.closest('[data-try]')?.dataset.try;
+    if(reward){
+      closeModal();wear(reward,true);browse(E.byId[reward].category,reward);return;
+    }
     if(event.target.closest('[data-close]'))closeModal();
     if(event.target.closest('[data-dialog-save]'))saveOutfit();
     if(event.target.closest('[data-next]')){const list=E.tasks.filter(x=>x.type===state.mode),i=list.findIndex(x=>x.id===state.task);selectTask(list[(i+1)%list.length].id);}
   });
+
   window.addEventListener('boopland:languagechange',()=>{
-    if(lastSelected&&['selected','removed'].includes(statusKey))statusValues={name:name(lastSelected)};
-    renderCategories();render();
-    if(modal==='help')showHelp();else if(modal==='album'||modal==='replace')showAlbum(modal==='replace');else if(modal==='tasks')showTasks();else if(modal?.type==='locked')showLocked(modal.id);else if(modal?.type==='result')showResult(modal.result,modal.task);else if(modal?.type==='export'){closeModal();exportPostcard();}
+    $('status').classList.remove('shown');
+    renderCategories();renderItems();render();
+    switch(modal?.type){
+      case 'beauty':showBeauty();break;
+      case 'zoom':showZoom();break;
+      case 'help':showHelp();break;
+      case 'album':showAlbum(modal.replacing);break;
+      case 'tasks':showTasks(modal.mode);break;
+      case 'locked':showLocked(modal.id);break;
+      case 'result':showResult(modal.result,modal.task,modal.tips);break;
+      case 'export':closeModal();exportPostcard();break;
+    }
   });
-  renderCategories();render();
-  if(restored&&storageOK)status('restored');
+  renderCategories();renderItems();render();
+  if(!storageOK)status('storageError');
 })();

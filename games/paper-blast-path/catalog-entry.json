@@ -3,8 +3,8 @@
   "description": "用三种爆风跳过纸页、撕开折痕，走遍 24 间相连纸景，把春天送到灯塔。",
   "path": "./games/paper-blast-path/index.html",
   "category": "动作",
-  "color": "#dce5d8",
-  "cover": "./games/paper-blast-path/cover-boop.webp",
+  "color": "#fcf2df",
+  "cover": "./games/paper-blast-path/cover-play.webp",
   "locales": {
     "en": {
       "title": "Popcorn Path",

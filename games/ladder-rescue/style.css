@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 :root{color-scheme:light;--paper:#f5f3eb;--card:#fffef7;--ink:#424c40;--muted:#737c6d;--line:#d8dccd;--green:#5b7352;--sage:#dce5d8;--gold:#bc9553;--rose:#ae8180}
 *{box-sizing:border-box}html,body{margin:0;width:100%;min-height:100%;color:var(--ink);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper)}
 body{background-image:repeating-linear-gradient(8deg,transparent 0,transparent 5px,#71765a05 6px,transparent 7px),radial-gradient(#69705212 .65px,transparent .8px);background-size:auto,7px 7px}
@@ -20,3 +21,15 @@ button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid var(
 .dialog{display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .dialog>.eyebrow,.dialog>h2,.dialog-actions,.dialog-back{flex-shrink:0}
 #dialog-body{min-height:0;overflow:auto;overscroll-behavior:contain}
+
+/* 梯间寻宝 · 噗通纸绘 */
+.dialog, .hud {
+  background-color: var(--folio);
+  background-image: url("../../assets/game-grain.svg");
+  border-color: var(--pencil-edge);
+  box-shadow: var(--paper-shadow);
+}
+.stage { border-color: var(--pencil-edge); background-color: var(--paper-wash); background-image: url("../../assets/game-grain.svg"); }
+.dpad button:enabled { background: url("../../assets/game-grain.svg"), #fff7df; color: #554431; border-color: #bca47e; box-shadow: inset 0 -2px #9a744a1c, 1px 1px #7d583825; border-radius: 6px 4px 7px 4px; }
+.loot-stat { color: #915424; }
+.dig-pad button { background-color: #f5deb1; color: #66412a; border-color: #bf915a; }

@@ -264,7 +264,7 @@
     if (dialogMode === 'help') {
       content.append(title(t('helpTitle')));
       const illustration = create('img', 'handbook-cover');
-      illustration.src = 'cover.svg';
+      illustration.src = 'cover-play.webp';
       illustration.alt = '';
       content.append(illustration);
       const steps = create('div', 'help-steps');

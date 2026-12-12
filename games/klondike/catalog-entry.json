@@ -3,7 +3,7 @@
   "description": "将红黑纸牌归入同花基础堆，翻一张或三张，写完三页接龙手记。",
   "path": "./games/klondike/index.html",
   "category": "棋牌",
-  "color": "#dce5d8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Paper Klondike",
@@ -34,5 +34,5 @@
       "description": "Alterne vermelho e preto, reúna cada naipe do ás ao rei e complete três páginas de paciência."
     }
   },
-  "cover": "./games/klondike/cover-boop.webp"
+  "cover": "./games/klondike/cover-play.webp"
 }

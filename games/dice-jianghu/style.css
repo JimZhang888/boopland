@@ -19,3 +19,17 @@ dialog{color:var(--ink);background:var(--card);border:1px solid #b8c1a8;border-r
 @media(max-width:700px) and (max-height:670px) and (orientation:portrait){.duel-paper{grid-template-rows:auto minmax(0,1fr) auto auto}}
 .duel-paper{grid-template-columns:minmax(0,1fr)}.fighter-stats,.intent-strip,.dice-area{min-width:0}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Play illustration · 骰隐江湖 */
+:root { --paper: #f8f2e6; --sheet: #fffaf0; --card: #fffcf3; --line: #d9cbb5; --ink: #484739; --muted: #716959; }
+body { background: var(--paper) url('../../assets/game-grain.svg'); }
+.duel-paper, .manual-paper, dialog { background-color: #fffcf3; background-image: url('../../assets/game-grain.svg'); border-color: #cfbfa6; box-shadow: 1px 3px 0 #79563415; }
+:focus-visible { outline-color: #487052; }
+
+.die:not(.empty) { background:#fff8e8 url('../../assets/game-grain.svg'); border-color:#926d47; border-radius:21% 17% 20% 16%; box-shadow:inset 1px -3px 0 #edddbf,1px 2px 0 #81562633; }
+.die.selected:not(.empty) { background-color:#e4edc7; outline-color:#607b42; }
+.die[data-value="1"] .pip, .die[data-value="4"] .pip { background:#b24b32; }
+.die .pip { border-radius:47% 58% 52% 49%; }
+.lane.attack .lane-icon { color:#a85332; }
+.lane.active { border-color:#9e733f; background-color:#fff0c6; }
+.landscape { background:linear-gradient(transparent 80%,#eee0c638); }

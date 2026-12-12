@@ -169,3 +169,10 @@ h2 { font: 27px/1.3 var(--hand); margin: 8px 20px 14px; }
   .stat strong { font-size: 22px; }
   .best-line { align-items: baseline; gap: 6px; }
 }
+
+.dialog-art { display: flex; justify-content: center; }
+.dialog-art img { width: 100%; height: clamp(90px, 22dvh, 170px); object-fit: contain; background: #fcf2df; border-radius: 7px; }
+.dialog-art svg { min-width: 0; width: 19%; height: min(14dvh, 112px); }
+.dialog-art .bottle-mark { display: none; }
+.bottle.selected svg { filter: drop-shadow(1px 3px 1px #886b403b); }
+.bottle.complete .bottle-number { background: #e0ead2; border-radius: 45% 50%; }

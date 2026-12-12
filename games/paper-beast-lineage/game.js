@@ -136,8 +136,8 @@
     let paths = '', nodes = '';
     for (const u of state.archive) {
       const to = coords(u.id);
-      for (const parent of u.parents) { const from = coords(parent); paths += `<path d="M${from.x} ${from.y + 22} C${from.x} ${from.y + 58},${to.x} ${to.y - 50},${to.x} ${to.y - 23}" stroke="#93a181" stroke-width="1.4" fill="none"/>`; }
-      nodes += `<g transform="translate(${to.x - 30} ${to.y - 30})"><rect x="0" y="0" width="60" height="60" rx="7" fill="${u.generation === state.generation ? '#dce5d8' : '#eeebdd'}" stroke="#8b9c7b"/>${A.svg(u.job).replace('<svg ', '<svg x="5" y="-1" width="50" height="50" ')}<text x="30" y="55" text-anchor="middle" font-size="12" fill="#424c40">${u.id}</text></g>`;
+      for (const parent of u.parents) { const from = coords(parent); paths += `<path d="M${from.x} ${from.y + 22} C${from.x} ${from.y + 58},${to.x} ${to.y - 50},${to.x} ${to.y - 23}" stroke="#8b7959" stroke-linecap="round" stroke-width="1.8" fill="none"/>`; }
+      nodes += `<g transform="translate(${to.x - 30} ${to.y - 30})"><rect x="0" y="0" width="60" height="60" rx="7" fill="${u.generation === state.generation ? '#e1eacb' : '#fff6df'}" stroke="#9c855e"/><circle cx="30" cy="1" r="2.6" fill="#d8a057" stroke="#8c5d39"/>${A.svg(u.job).replace('<svg ', '<svg x="5" y="-1" width="50" height="50" ')}<text x="30" y="55" text-anchor="middle" font-size="12" fill="#424c40">${u.id}</text></g>`;
     }
     return `<p>${t('tagline')}</p><svg class="family-chart" viewBox="0 0 528 ${height}" role="img" aria-label="${esc(t('family'))}">${paths}${nodes}</svg>${Array.from({ length: state.generation }, (_, i) => `<div class="family-generation"><h3>${t('generation', { n: i + 1 })} · ${t(i + 1 === state.generation ? 'active' : 'retired')}</h3><div class="family-cards">${state.archive.filter(u => u.generation === i + 1).map(u => `<button data-details="${u.id}">${A.svg(u.job)}${esc(name(u))}<small>${u.parents.length ? u.parents.join(' + ') : t('founder')}</small></button>`).join('')}</div></div>`).join('')}`;
   }
@@ -146,7 +146,7 @@
     let title = '', html = '', actionLabel = t('close'); modalCallback = () => $('modal').close();
     if (kind === 'intro' || kind === 'help') {
       title = t('tutTitle');
-      html = `${kind === 'intro' ? `<img class="welcome-art" src="${coverPath}" alt="">` : ''}<p>${t('tagline')}</p>${badSave && kind === 'intro' ? `<p>${t('corrupt')}</p>` : ''}${[1,2,3,4,5,6].map(n => `<div class="tutorial-row"><b>${n}</b><p>${t('tut' + n)}</p></div>`).join('')}`;
+      html = `${kind === 'intro' ? `<img class="welcome-art" src="./cover-play.webp" alt="">` : ''}<p>${t('tagline')}</p>${badSave && kind === 'intro' ? `<p>${t('corrupt')}</p>` : ''}${[1,2,3,4,5,6].map(n => `<div class="tutorial-row"><b>${n}</b><p>${t('tut' + n)}</p></div>`).join('')}`;
       if (kind === 'intro') {
         html += `<label class="seed-field">${t('seed')}<input id="seed-input" value="20261201" maxlength="32" inputmode="text"></label>`;
         actionLabel = t('start'); modalCallback = () => { const seed = $('seed-input').value || '20261201'; state = E.newGame(/^\d+$/.test(seed) ? Number(seed) : seed); selected = 1; $('modal').close(); act(() => E.startBattle(state)); };

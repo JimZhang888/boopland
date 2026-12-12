@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const { WIDTH, HEIGHT, PIVOT } = GoldMiner;
-  const ink = '#7e7d65';
+  const ink = '#775a3e';
   const oreSprites = new Map();
   for (const kind of ['gold', 'rock', 'diamond', 'bag']) {
     const sprite = new Image();
@@ -54,21 +54,21 @@
     }
     paintBackground() {
       const c = this.background.getContext('2d');
-      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#efe8d8'; c.fillRect(0, 0, this.background.width, this.background.height);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#f5d19b'; c.fillRect(0, 0, this.background.width, this.background.height);
       this.world(c);
-      c.fillStyle = '#f8f7ed'; c.fillRect(-2000, -2000, 5000, 2178);
-      c.fillStyle = '#e7eadb'; c.fill(new Path2D('M-2000 165 L-120 143 Q-15 114 95 145 Q193 74 305 143 Q411 102 510 150 Q620 66 731 136 Q829 90 950 146 L2000 130 L2000 192 L-2000 192 Z'));
-      c.fillStyle = '#dce2cb'; c.fill(new Path2D('M-2000 175 L-80 175 Q80 140 222 170 Q372 143 495 177 Q682 146 900 169 L2000 160 L2000 190 L-2000 190 Z'));
+      c.fillStyle = '#fff6e1'; c.fillRect(-2000, -2000, 5000, 2178);
+      c.fillStyle = '#d5dfae'; c.fill(new Path2D('M-2000 165 L-120 143 Q-15 114 95 145 Q193 74 305 143 Q411 102 510 150 Q620 66 731 136 Q829 90 950 146 L2000 130 L2000 192 L-2000 192 Z'));
+      c.fillStyle = '#a5c388'; c.fill(new Path2D('M-2000 175 L-80 175 Q80 140 222 170 Q372 143 495 177 Q682 146 900 169 L2000 160 L2000 190 L-2000 190 Z'));
       this.line(c, 'M-120 180 Q113 174 229 185 Q332 193 450 183 Q651 174 790 185 Q911 181 1020 179', '#949a77', 2);
       this.line(c, 'M-120 185 Q115 179 226 190 Q334 198 449 188 Q650 181 791 190 Q910 186 1020 184', '#b1b397', .8);
-      c.fillStyle = '#e8dfcb'; c.fill(new Path2D('M-2000 380 Q-80 330 120 368 T500 372 T930 381 L2000 360 L2000 456 Q950 467 700 431 T250 442 T-2000 470 Z'));
-      c.fillStyle = '#e2d8c1'; c.fill(new Path2D('M-2000 590 Q-80 552 180 580 T570 576 T930 589 L2000 570 L2000 2000 L-2000 2000 Z'));
-      this.line(c, 'M-60 383 Q65 355 166 378 M259 383 Q336 365 413 382 M558 389 Q682 358 812 382 M80 580 Q205 600 329 583 M492 588 Q653 567 788 591', '#c6bba0', 1);
+      c.fillStyle = '#e7b681'; c.fill(new Path2D('M-2000 380 Q-80 330 120 368 T500 372 T930 381 L2000 360 L2000 456 Q950 467 700 431 T250 442 T-2000 470 Z'));
+      c.fillStyle = '#d6a16e'; c.fill(new Path2D('M-2000 590 Q-80 552 180 580 T570 576 T930 589 L2000 570 L2000 2000 L-2000 2000 Z'));
+      this.line(c, 'M-60 383 Q65 355 166 378 M259 383 Q336 365 413 382 M558 389 Q682 358 812 382 M80 580 Q205 600 329 583 M492 588 Q653 567 788 591', '#a37653', 1);
       // Tiny flecks and short, repeatable pencil hatches never flicker.
-      for (let i = 0; i < 190; i++) {
+      for (let i = 0; i < 298; i++) {
         const x = (i * 137.507 + 71) % WIDTH, y = 204 + (i * 87.31) % (HEIGHT - 213);
-        c.fillStyle = i % 3 ? '#b8ad8b45' : '#c3b99c66'; c.fillRect(x, y, i % 4 ? 1.5 : 3, 1.3);
-        if (i % 12 === 0) this.line(c, `M${x} ${y}l7 -4m-1 8 7 -4`, '#c2b69a70', .8);
+        c.fillStyle = i % 3 ? '#a1714a60' : '#c3b99c66'; c.fillRect(x, y, i % 4 ? 1.5 : 3, 1.3);
+        if (i % 12 === 0) this.line(c, `M${x} ${y}l7 -4m-1 8 7 -4`, '#98633770', .8);
       }
       this.ellipse(c, 748, 75, 26, 25, '#e9ddb1');
       this.line(c, 'M748 39v-7m35 43h7m-77 0h-7m17-25-5-5m55 5 5-5', '#c6b785', 1.3);
@@ -95,7 +95,7 @@
       this.ellipse(c, 340, 177, 42, 5, '#b6b79c44');
       this.path(c, [[326, 133], [346, 132], [351, 167], [341, 169], [334, 145], [329, 169], [317, 168]], '#899f94', '#6f837b', 1.5);
       this.line(c, 'M317 169l-8 5 19 1m13-6 14 6-14 1', '#6f7868', 4);
-      this.path(c, [[320, 99], [344, 98], [358, 120], [348, 138], [321, 137], [311, 116]], '#aebc98', '#7c8c70', 1.5);
+      this.path(c, [[320, 99], [344, 98], [358, 120], [348, 138], [321, 137], [311, 116]], '#a6b87a', '#7c8c70', 1.5);
       this.line(c, 'M320 105l6 28m18-29-3 29M326 118h16', '#75876c', 1.5);
       this.ellipse(c, 336, 86, 18, 21, '#e1c6a6', '#a39272');
       this.path(c, [[320, 92], [333, 101], [353, 91], [349, 109], [338, 115], [324, 106]], '#e9e6d4', '#a09c82', 1);
@@ -164,8 +164,12 @@
       this.ellipse(c, 388, 122 + Math.sin(wheelAngle) * 4, 5, 5, '#ddc5a3', '#a79370');
       c.save(); c.translate(tip.x, tip.y); c.rotate(-hook.angle);
       const tight = hook.cargo ? 8 : 18;
-      this.line(c, `M0-9v9M0 0L${-tight} 12 ${-tight + 3} 24 -4 17M0 0L${tight} 12 ${tight - 3} 24 4 17`, '#687b70', 4);
-      this.ellipse(c, 0, 0, 4, 4, '#a4afa0', '#677568'); c.restore();
+      const jaw = 'M0-9v9M0 0L' + -tight + ' 12 ' + (-tight + 3) + ' 24 -4 17M0 0L' + tight + ' 12 ' + (tight - 3) + ' 24 4 17';
+      this.line(c, jaw, '#60412b', 6);
+      this.line(c, jaw, '#cb8f49', 3.5);
+      this.line(c, 'M0-8v6M-2 2l-4 4M2 2l4 4', '#ffe3a7', 1.3);
+      this.ellipse(c, 0, 0, 5, 5, '#dfa855', '#694326');
+      this.ellipse(c, 0, 0, 2, 2, '#6a4f33'); c.restore();
       if (hook.cargo) this.ore(c, hook.cargo, tip.x, tip.y + hook.cargo.radius * .55 + 13);
       if (game.phase === 'playing' && !game.paused && hook.mode === 'swing') {
         c.save(); c.setLineDash([4, 9]); this.line(c, `M${tip.x + Math.sin(hook.angle) * 30} ${tip.y + Math.cos(hook.angle) * 30}l${Math.sin(hook.angle) * 65} ${Math.cos(hook.angle) * 65}`, '#929f7c88', 1.5); c.restore();

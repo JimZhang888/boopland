@@ -266,7 +266,10 @@
     ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(x + 1, y - 0.5, rx + 1.4, ry + 0.4, -0.1, 0, Math.PI * 2); ctx.strokeStyle = stroke + '55'; ctx.lineWidth = 0.6; ctx.stroke();
   }
-  function draw() {
+  const hoop = typeof Image === "function" ? new Image() : null;
+  if (hoop) hoop.src = "./../../assets/paper-play/ring.webp";
+
+    function draw() {
     if (!width || !height) return;
     const time = now(), hitY = height * 0.78, xs = [width * 0.29, width * 0.71], radius = Math.max(10, Math.min(18, width * 0.037, height * 0.09));
     const lookahead = 2.3, speed = Math.max(35, (hitY - 25) / lookahead);
@@ -296,6 +299,9 @@
       ellipse(xs[lane] + .8, hitY + 3.3, radius + 8, radius + 6, '#d6c29c', '#9a896c');
       ellipse(xs[lane], hitY, radius + 7, radius + 6, activeInputs[lane].size ? (lane ? '#bfd4d9' : '#c5d8b9') : '#fffaf0', padColor);
       ellipse(xs[lane], hitY, radius + 2, radius + 1, null, padColor);
+    const rim = radius + 7;
+      if (!activeInputs[lane].size && hoop?.naturalWidth) ctx.drawImage(hoop,xs[lane]-rim,hitY-rim,2*rim,2*rim);
+
       for (let i = -2; i <= 2; i++) {
         const x = xs[lane] + i * (radius + 4) * .38;
         const y = hitY + (radius + 5) * (1 - Math.abs(i) * .10);
@@ -325,6 +331,11 @@
       }
       ellipse(x + 1.1, y + 1.9, radius, radius * .8, '#baa780', stroke);
       ellipse(x, y, radius, radius * .8, fill, stroke);
+    ctx.save(); ctx.strokeStyle = note.lane ? '#375761' : '#41572e';ctx.lineWidth=2;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(x+radius*.35,y-radius*.38);ctx.lineTo(x+radius*.35,y-radius*1.4);
+      ctx.quadraticCurveTo(x+radius*1.1,y-radius*1.15,x+radius*.83,y-radius*.72);
+      ctx.stroke();ctx.restore();
+
       for (let i = -2; i <= 2; i++) {
         line(x + radius * i * .24 - 2, y + radius * .40, x + radius * i * .24 + 2, y + radius * .19, stroke, .55);
       }

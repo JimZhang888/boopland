@@ -139,7 +139,7 @@
   function stopReplay(){if(frameRequest)cancelAnimationFrame(frameRequest);frameRequest=0;replay=null;}
   function closeModal(){stopReplay();$('modal').close();modalKind=null;lastFocus?.focus?.();}
   function showGuide(initial=false){
-    const body='<img class="intro-art" src="trail-pack.webp" alt=""><p class="fine">'+esc(t('designTime'))+'</p>'+[1,2,3,4].map(n=>'<h3>'+esc(t('guide'+n))+'</h3><p>'+esc(t('guide'+n+'text'))+'</p>').join('')+'<p class="fine">'+esc(t('seed',{n:state.seed}))+' · '+esc(t(storageOK?'saved':'saveUnavailable'))+'</p>';
+    const body='<img class="intro-art pack-guide" src="study.webp" alt=""><p class="fine">'+esc(t('designTime'))+'</p>'+[1,2,3,4].map(n=>'<h3>'+esc(t('guide'+n))+'</h3><p>'+esc(t('guide'+n+'text'))+'</p>').join('')+'<p class="fine">'+esc(t('seed',{n:state.seed}))+' · '+esc(t(storageOK?'saved':'saveUnavailable'))+'</p>';
     openModal('guide',t('title'),body,[{text:t(initial?(raw&&!loaded.recovered?'resume':'start'):'close'),primary:true,id:'startButton',run:()=>{closeModal();mutateSave();if(state.phase==='report')showResult();else if(state.phase==='finished')showFinal();}}],{initial});
   }
   function showItem(type,options={}){

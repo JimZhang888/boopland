@@ -3,7 +3,7 @@
   "description": "移动铅笔挡板接住小球，收集多球与加长道具，挑战 24 页逐渐加难的砖阵。",
   "path": "./games/brick-breaker/index.html",
   "category": "动作",
-  "color": "#dce5d8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Pencil Breaker",
@@ -34,5 +34,5 @@
       "description": "Rebata com um lápis, pegue bônus de raquete e várias bolas e vença 24 páginas cada vez mais difíceis."
     }
   },
-  "cover": "./games/brick-breaker/cover-boop.webp"
+  "cover": "./games/brick-breaker/cover-play.webp"
 }

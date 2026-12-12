@@ -20,3 +20,20 @@
     radial-gradient(ellipse at 20% 10%, #fffaf2bc, transparent 74%);
 }
 .tile-art { filter: drop-shadow(1px 1px 0 #4b44271f); }
+
+/* Play illustration · 九宫格探险 */
+:root { --paper: #f8f2e6; --sheet: #fffaf0; --card: #fffcf3; --line: #d9cbb5; --ink: #484739; --muted: #716959; }
+body { background: var(--paper) url('../../assets/game-grain.svg'); }
+.field-notes, dialog { background-color: #fffcf3; background-image: url('../../assets/game-grain.svg'); border-color: #cfbfa6; box-shadow: 1px 3px 0 #79563415; }
+:focus-visible { outline-color: #487052; }
+
+.tile:not(.open) { background:#e6ebdd url('../../assets/game-grain.svg'); }
+.tile:not(.open):hover { background-color:#dfe6c8; }
+.tile.open:not(.done) { border-color:#baa275; box-shadow:0 2px 0 #98682921; }
+.tile.open.chest:not(.done) { background-color:#ffebb7; }
+.tile.open.spring:not(.done) { background-color:#deede9; }
+.tile.open.selected { background-color:#fff1cc; outline-color:#7d733b; }
+.tile .tile-art { padding:3%; }
+.tile .tile-badge { color:#68512d; background:#fff5d8; }
+.tile.done::after { color:#384b23; }
+.event-art { filter:drop-shadow(1px 2px 0 #6e553424); }

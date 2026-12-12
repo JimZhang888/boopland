@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const racerArt = typeof Image === 'function' ? new Image() : null;
+  if (racerArt) racerArt.src = './racer.webp';
   const E = window.DeskDrift, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`deskDrift.${key}`, values);
   const canvas = $('game'), ctx = canvas.getContext('2d'), stage = $('stage'), dialog = $('dialog');
@@ -145,7 +147,7 @@
   function round(c,x,y,w,h,r = 5) { c.beginPath(); c.roundRect(x,y,w,h,r); }
   function line(c,x1,y1,x2,y2,color,width=1) { c.beginPath(); c.strokeStyle=color; c.lineWidth=width; c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); }
   function drawObject(c,o) {
-    c.save(); c.translate(o.x,o.y); c.rotate(o.angle || 0); c.lineWidth = 1.4; c.strokeStyle = '#7a806b';
+    c.save(); c.translate(o.x,o.y); c.rotate(o.angle || 0); c.lineWidth = 1.4; c.strokeStyle = '#765139';
     if (o.kind === 'eraser') {
       round(c,-o.w/2+4,-o.h/2+6,o.w,o.h,8); c.fillStyle='#49563b16'; c.fill();
       round(c,-o.w/2,-o.h/2,o.w,o.h,8); c.fillStyle='#d7aaa0'; c.fill(); c.stroke();
@@ -176,12 +178,13 @@
     for(let i=0;i<2400;i++){const x=(i*137.27)%E.WIDTH,y=(i*81.71)%E.HEIGHT;b.fillStyle=i%2?'#827f681a':'#ffffff70';b.fillRect(x,y,i%7===0?2.2:.8,.65);}
     b.lineCap='round'; b.lineJoin='round';
     path(b,E.points,true); b.strokeStyle='#65705518'; b.lineWidth=E.ROAD+9; b.stroke();
-    path(b,E.points,true); b.strokeStyle='#9aa28d'; b.lineWidth=E.ROAD+3; b.stroke();
-    path(b,E.points,true); b.strokeStyle='#e6e7da'; b.lineWidth=E.ROAD; b.stroke();
-    path(b,E.points,true); b.strokeStyle='#faf9ef'; b.lineWidth=E.ROAD-9; b.stroke();
-    path(b,E.points,true); b.strokeStyle='#e6e8dc'; b.lineWidth=E.ROAD-16; b.stroke();
+    path(b,E.points,true); b.strokeStyle='#815139'; b.lineWidth=E.ROAD+3; b.stroke();
+    path(b,E.points,true); b.strokeStyle='#fff5d7'; b.lineWidth=E.ROAD; b.stroke();
+    b.setLineDash([15,15]); b.strokeStyle='#c36a45'; b.stroke(); b.setLineDash([]);
+    path(b,E.points,true); b.strokeStyle='#e7d9b7'; b.lineWidth=E.ROAD-9; b.stroke();
+    path(b,E.points,true); b.strokeStyle='#a5b5a2'; b.lineWidth=E.ROAD-16; b.stroke();
     // Pencil center line, broken gently enough to preserve clear racing space.
-    path(b,E.points,true); b.setLineDash([8,13]); b.lineWidth=1; b.strokeStyle='#a5ae9660'; b.stroke(); b.setLineDash([]);
+    path(b,E.points,true); b.setLineDash([10,14]); b.lineWidth=2; b.strokeStyle='#fff8d2'; b.stroke(); b.setLineDash([]);
     for(let s=100;s<E.length;s+=142){const p=E.at(s);b.save();b.translate(p.x,p.y);b.rotate(p.angle);b.strokeStyle='#8a967780';b.lineWidth=1.6;b.beginPath();b.moveTo(-5,-5);b.lineTo(2,0);b.lineTo(-5,5);b.stroke();b.restore();}
     for(let s=0;s<E.length;s+=12){
       const p=E.at(s), q=E.at(s+3), turn=E.angleDiff(q.angle,p.angle); if(Math.abs(turn)<.014)continue;
@@ -195,7 +198,7 @@
     for(let i=1;i<3;i++){const p=E.at(i*E.length/3),nx=-Math.sin(p.angle),ny=Math.cos(p.angle);b.setLineDash([4,6]);line(b,p.x-nx*44,p.y-ny*44,p.x+nx*44,p.y+ny*44,i===1?'#8fa9b3':'#b79a8b',1.5);b.setLineDash([]);}
     E.obstacles.forEach(o=>drawObject(b,o));
     // A paper-clipped note in the infield and a pencil outside the racing line.
-    b.save();b.translate(464,349);b.rotate(-.07);b.fillStyle='#d5ceac26';b.fillRect(-94,-53,192,111);b.fillStyle='#f2edcf';b.fillRect(-98,-57,192,111);b.strokeStyle='#c6c6a5';b.lineWidth=.8;b.strokeRect(-98,-57,192,111);
+    b.save();b.translate(464,349);b.rotate(-.07);b.fillStyle='#d5ceac26';b.fillRect(-94,-53,192,111);b.fillStyle='#ffdf91';b.fillRect(-98,-57,192,111);b.strokeStyle='#c6c6a5';b.lineWidth=.8;b.strokeRect(-98,-57,192,111);
     b.fillStyle='#5f7256';b.font='italic 28px Georgia';b.textAlign='center';b.fillText('one more lap.',0,-5);b.font='10px Georgia';b.fillStyle='#90957c';b.fillText('a little faster, a little happier.',0,19);line(b,-57,31,56,33,'#a6af8d');
     b.strokeStyle='#939d87';b.lineWidth=2;b.beginPath();b.moveTo(58,-68);b.lineTo(58,-34);b.quadraticCurveTo(58,-24,67,-27);b.quadraticCurveTo(72,-28,72,-35);b.lineTo(72,-69);b.quadraticCurveTo(64,-82,53,-69);b.lineTo(53,-37);b.stroke();b.restore();
     b.save();b.translate(474,70);b.rotate(.06);b.fillStyle='#b6bb9a';b.fillRect(-100,-5,196,10);b.strokeStyle='#7e896b';b.strokeRect(-100,-5,196,10);b.fillStyle='#e4d7b8';b.beginPath();b.moveTo(96,-5);b.lineTo(116,0);b.lineTo(96,5);b.closePath();b.fill();line(b,109,0,115,0,'#535f4b',2);line(b,-98,-2,94,-2,'#f7f5db80');b.restore();
@@ -206,6 +209,11 @@
     c.save();c.translate(car.x,car.y);c.rotate(car.angle);c.lineJoin='round';
     if(ghost){c.globalAlpha=.52;c.setLineDash([3,2]);}
     else{round(c,-16+2,-9+3,32,18,6);c.fillStyle='#414e3b28';c.fill();}
+    if (!ghost && racerArt?.naturalWidth) {
+      c.drawImage(racerArt, -17, -12, 34, 24);
+      c.restore();
+      return;
+    }
     c.fillStyle=ghost?'#7eacba':'#5e6855';
     for(const x of [-12,9])for(const y of [-12,8]){c.save();c.translate(x,y+2);if(x>0&&!ghost)c.rotate(car.steer*.35);round(c,-4,-2,8,4,1);c.fill();c.restore();}
     round(c,-17,-9,34,18,5);c.fillStyle=ghost?'#b2d3d8':'#8da678';c.fill();c.strokeStyle=ghost?'#487e94':'#4f6245';c.lineWidth=1.4;c.stroke();

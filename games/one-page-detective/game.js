@@ -62,6 +62,7 @@
     const s = state();
     $('case-number').textContent = String(current+1).padStart(2,'0');
     $('case-title').textContent = story('title');
+    $('case-title').classList.toggle('letter-case', current === 0);
     $('case-brief').textContent = story('brief');
     $('scene-location').textContent = story('location');
     $('clue-count').textContent = t('clues',{n:s.found.length});

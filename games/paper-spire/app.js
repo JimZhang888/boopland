@@ -14,12 +14,22 @@
   function toast(text){clearTimeout(toastTimer);$('toast').textContent=text;$('save-status').textContent=text;$('save-status').classList.add('feedback');toastTimer=setTimeout(()=>{$('save-status').textContent=t(storageOK?'saved':'noSave');$('save-status').classList.remove('feedback');},2400);}
   function act(action){
     const prev=state.phase,card=action.type==='play'?state.deck.find(c=>c.uid===action.uid):null;
+    const previousHP=state.battle?.enemies.map(e=>e.hp);
     const result=E.dispatch(state,action);
     if(!result.ok){toast(t(result.error==='energy'?'notEnough':'choose'));return false;}
     selected=null;rewardChoice=null;
     if(state.phase==='battle'&&!state.battle.enemies[target]?.hp)target=state.battle.enemies.findIndex(e=>e.hp>0);
     if(prev!==state.phase)target=0;
     save();render();
+    if(prev==='battle'&&state.phase==='battle'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const respond=(el,x)=>el?.animate([
+        {transform:'translateX(0)'},{transform:`translateX(${x}px) rotate(${x/4}deg)`},{transform:'translateX(0)'}
+      ],{duration:240,easing:'ease-out'});
+      if(card||action.type==='endTurn')respond(document.querySelector('.player .fighter-art'),card?7:-5);
+      state.battle.enemies.forEach((e,i)=>{
+        if(e.hp<previousHP[i])respond(document.querySelector(`.enemy[data-value="${i}"] .fighter-art`),8);
+      });
+    }
     if(card&&state.phase==='battle')toast(t('played',{card:name(card)}));
     if(state.phase==='reward'&&prev!=='reward')toast(t('victory'));
     return true;
@@ -36,24 +46,29 @@
   function renderHeader(){
     document.title=t('title');$('chapter').textContent=t('act',{n:state.act+1})+' · '+t('act_'+state.act);
     const p=state.player;
-    $('statusbar').innerHTML=`<span class="health-stat" title="${h(t('health'))}"><b aria-hidden="true">♡</b> <strong>${p.hp}/${p.maxHp}</strong><span class="mini-health"><i style="width:${p.hp/p.maxHp*100}%"></i></span></span><span title="${h(t('gold'))}"><b aria-hidden="true">◈</b> ${p.gold}</span><span title="${h(t('energy'))}"><b aria-hidden="true">✦</b> ${state.phase==='battle'?p.energy:'—'}</span><span class="floor-label">${h(t('floor',{n:state.row+1}))}</span>`;
+    $('statusbar').innerHTML=`<span class="health-stat" title="${h(t('health'))}">${A.icon('heal')} <strong>${p.hp}/${p.maxHp}</strong><span class="mini-health"><i style="width:${p.hp/p.maxHp*100}%"></i></span></span><span title="${h(t('gold'))}">${A.icon('gold')} ${p.gold}</span><span title="${h(t('energy'))}">${A.icon('lantern')} ${state.phase==='battle'?p.energy:'—'}</span><span class="floor-label">${h(t('floor',{n:state.row+1}))}</span>`;
     $('save-status').textContent=t(storageOK?'saved':'noSave');
   }
-  function routeSVG(vertical){
+  function routeSVG(vertical,legal){
     const x=r=>6.25+r*12.5,y=l=>20+l*30;
     const point=n=>vertical?[y(n.lane),x(n.row)]:[x(n.row),y(n.lane)];
-    let paths='';
+    let paths='', highlights='';
     for(let r=0;r<7;r++)for(const n of state.maps[state.act][r])for(const next of state.maps[state.act][r+1]){
       if(next.type!=='boss'&&Math.abs(next.lane-n.lane)>1)continue;
       const [ax,ay]=point(n),[bx,by]=point(next);
       const done=state.history.some(v=>v.act===state.act&&v.row===r&&v.lane===n.lane)&&state.history.some(v=>v.act===state.act&&v.row===r+1&&v.lane===next.lane);
-      paths+=`<path d="M${ax} ${ay} L${bx} ${by}" class="${done?'walked':''}"/>`;
+      const reachable=r===state.row&&n.lane===state.lane&&legal.includes(next);
+      const mid=vertical?(ay+by)/2:(ax+bx)/2;
+      const controls=vertical?`${ax} ${mid} ${bx} ${mid}`:`${mid} ${ay} ${mid} ${by}`;
+      const line=`<path d="M${ax} ${ay} C${controls} ${bx} ${by}" class="${done?'walked':reachable?'reachable':''}"/>`;
+      if(done||reachable)highlights+=line;
+      else paths+=line;
     }
-    return `<svg class="route-lines ${vertical?'vertical':'horizontal'}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}</svg>`;
+    return `<svg class="route-lines ${vertical?'vertical':'horizontal'}" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${paths}${highlights}</svg>`;
   }
   function renderMap(){
     const legal=E.legalNodes(state);
-    $('stage').innerHTML=`<section class="map-page act-${state.act}"><div class="stage-heading"><div><span class="eyebrow">${h(t('act_'+state.act))}</span><h1>${h(t('choosePath'))}</h1></div><span class="chapter-seal">${state.act+1}<small>/ 3</small></span></div><p class="route-hint">${h(t('routeHint'))}</p><div class="route-map">${routeSVG(false)}${routeSVG(true)}${state.maps[state.act].flat().map(n=>{
+    $('stage').innerHTML=`<section class="map-page act-${state.act}"><div class="stage-heading"><div><span class="eyebrow">${h(t('act_'+state.act))}</span><h1>${h(t('choosePath'))}</h1></div><span class="chapter-seal">${A.icon('compass')}${state.act+1}<small>/ 3</small></span></div><p class="route-hint">${h(t('routeHint'))}</p><div class="route-map">${routeSVG(false,legal)}${routeSVG(true,legal)}${state.maps[state.act].flat().map(n=>{
       const available=legal.some(v=>v.row===n.row&&v.lane===n.lane),done=state.history.some(v=>v.act===state.act&&v.row===n.row&&v.lane===n.lane);
       return `<button class="map-node ${n.type}${available?' available':''}${done?' visited':''}" style="--rx:${6.25+n.row*12.5}%;--ly:${20+n.lane*30}%" data-action="enter" data-value="${n.lane}" ${available?'':'disabled'} aria-label="${h(t('floor',{n:n.row+1})+' · '+t(n.type))}" title="${h(t(n.type))}">${A.icon(n.type==='combat'?'attack':n.type)}<span class="node-number">${done?'✓':n.row+1}</span></button>`;
     }).join('')}</div><div class="map-legend">${['combat','elite','camp','shop','event','boss'].map(k=>`<span>${A.icon(k==='combat'?'attack':k)}${h(t(k))}</span>`).join('')}</div></section>`;
@@ -64,25 +79,26 @@
     const focusSelector=focus?`[data-action="${CSS.escape(focus.dataset.action)}"]${focus.hasAttribute('data-value')?`[data-value="${CSS.escape(focus.dataset.value)}"]`:''}`:null;
     const scroll=$('hand')?.scrollLeft||0,b=state.battle,p=state.player;
     const chosen=state.deck.find(c=>c.uid===selected),can=selected!==null&&!E.canPlay(state,selected,target);
-    $('stage').innerHTML=`<section class="battle-page"><div class="battle-top"><span>${h(t('turn',{n:b.turn}))}</span><div class="pile-counts">${['draw','discard','exhaust'].map(k=>`<button data-action="pile" data-value="${k}" title="${h(t(k))}">${h(t(k))} <b>${b[k].length}</b></button>`).join('')}</div></div><div class="arena act-${state.act}"><div class="fighter player"><div class="fighter-art">${A.actor('player')}</div><div class="block-value">${A.icon('skill')} ${p.block}</div><div class="status-list">${statuses(p)}</div></div><div class="opponents">${b.enemies.map((e,i)=>`<button class="fighter enemy ${i===target?'targeted':''}${e.hp<=0?' defeated':''}" data-action="target" data-value="${i}" ${e.hp<=0?'disabled':''} aria-label="${h(t('enemy_'+e.key)+', '+t('health')+' '+e.hp+', '+intent(e))}" aria-pressed="${i===target}"><div class="intent ${e.intent.hits?'danger':''}">${e.hp>0?h(intent(e)):'✓'}</div><div class="fighter-art">${A.actor(e.key)}</div><span class="enemy-name">${h(t('enemy_'+e.key))}</span><div class="enemy-meter"><i style="width:${e.hp/e.maxHp*100}%"></i><span>${e.hp}/${e.maxHp}${e.block?' · ◇ '+e.block:''}</span></div><div class="status-list">${statuses(e)}</div></button>`).join('')}</div></div><div class="hand-area"><div class="hand-caption"><span>${h(chosen?(E.getCard(chosen.id).target==='enemy'?t('selectTarget'):name(chosen)):t('selectCard'))}</span><strong class="energy-orb">✦ ${p.energy}</strong></div><div id="hand" class="hand">${b.hand.map(uid=>cardHTML(state.deck.find(c=>c.uid===uid),{action:'select',hand:true,selected:uid===selected})).join('')}</div></div><div class="battle-controls"><div class="player-resources"><span title="${h(t('health'))}">♡ ${p.hp}</span><span title="${h(t('block'))}">◇ ${p.block}</span></div><button class="primary" data-action="play" ${can?'':'disabled'}>${h(chosen&&p.energy<E.getCard(chosen.id).cost?t('notEnough'):t('play'))}</button><button data-action="endTurn">${h(t('endTurn'))}</button></div></section>`;
+    $('stage').innerHTML=`<section class="battle-page"><div class="battle-top"><span>${h(t('turn',{n:b.turn}))}</span><div class="pile-counts">${['draw','discard','exhaust'].map(k=>`<button data-action="pile" data-value="${k}" title="${h(t(k))}">${h(t(k))} <b>${b[k].length}</b></button>`).join('')}</div></div><div class="arena act-${state.act}"><div class="fighter player"><div class="fighter-art">${A.actor('player')}</div><div class="block-value">${A.icon('skill')} ${p.block}</div><div class="status-list">${statuses(p)}</div></div><div class="opponents">${b.enemies.map((e,i)=>`<button class="fighter enemy ${i===target?'targeted':''}${e.hp<=0?' defeated':''}" data-action="target" data-value="${i}" ${e.hp<=0?'disabled':''} aria-label="${h(t('enemy_'+e.key)+', '+t('health')+' '+e.hp+', '+intent(e))}" aria-pressed="${i===target}"><div class="intent ${e.intent.hits?'danger':''}">${e.hp>0?h(intent(e)):'✓'}</div><div class="fighter-art">${A.actor(e.key)}</div><span class="enemy-name">${h(t('enemy_'+e.key))}</span><div class="enemy-meter"><i style="width:${e.hp/e.maxHp*100}%"></i><span>${e.hp}/${e.maxHp}${e.block?' · ◇ '+e.block:''}</span></div><div class="status-list">${statuses(e)}</div></button>`).join('')}</div></div><div class="hand-area"><div class="hand-caption"><span>${h(chosen?(E.getCard(chosen.id).target==='enemy'?t('selectTarget'):name(chosen)):t('selectCard'))}</span><strong class="energy-orb">${A.icon('lantern')} ${p.energy}</strong></div><div id="hand" class="hand">${b.hand.map(uid=>cardHTML(state.deck.find(c=>c.uid===uid),{action:'select',hand:true,selected:uid===selected})).join('')}</div></div><div class="battle-controls"><div class="player-resources"><span title="${h(t('health'))}">${A.icon('heal')} ${p.hp}</span><span title="${h(t('block'))}">${A.icon('skill')} ${p.block}</span></div><button class="primary" data-action="play" ${can?'':'disabled'}>${h(chosen&&p.energy<E.getCard(chosen.id).cost?t('notEnough'):t('play'))}</button><button data-action="endTurn">${h(t('endTurn'))}</button></div></section>`;
     $('hand').scrollLeft=scroll;
     if(focusSelector)$('stage').querySelector(focusSelector+':not(:disabled)')?.focus({preventScroll:true});
   }
-  function renderReward(){const r=state.reward,scroll=document.querySelector('.reward-cards')?.scrollLeft||0;
-    $('stage').innerHTML=`<section class="reward-page"><div class="stage-heading"><div><span class="eyebrow">${h(t('victory'))}</span><h1>${h(t('reward'))}</h1></div><div class="heading-icon">${A.icon('relic')}</div></div><p>${h(t('rewardText',{gold:r.gold}))}</p>${r.relic?`<div class="relic-found"><strong>${h(t('obtained',{name:t('relic_'+r.relic)}))}</strong><span>${h(t('relicText_'+r.relic))}</span></div>`:''}<div class="reward-cards">${r.cards.map((id,index)=>cardHTML({id,up:false},{action:'rewardSelect',value:index,selected:rewardChoice===index})).join('')}</div><div class="page-actions"><button data-action="skipReward">${h(t('skip'))}</button><button class="primary" data-action="takeReward" ${rewardChoice===null?'disabled':''}>${h(t('chooseCard'))}</button></div></section>`;
-    document.querySelector('.reward-cards').scrollLeft=scroll;
+  function renderReward(){const r=state.reward,previous=document.querySelector('.reward-cards');
+    const scroll={left:previous?.scrollLeft||0,top:previous?.scrollTop||0};
+    $('stage').innerHTML=`<section class="reward-page"><div class="stage-heading"><div><span class="eyebrow">${h(t('victory'))}</span><h1>${h(t('reward'))}</h1></div><div class="heading-icon">${r.relic?A.relic(r.relic):A.icon('gold')}</div></div><p>${h(t('rewardText',{gold:r.gold}))}</p>${r.relic?`<div class="relic-found"><strong>${h(t('obtained',{name:t('relic_'+r.relic)}))}</strong><span>${h(t('relicText_'+r.relic))}</span></div>`:''}<div class="reward-cards">${r.cards.map((id,index)=>cardHTML({id,up:false},{action:'rewardSelect',value:index,selected:rewardChoice===index})).join('')}</div><div class="page-actions"><button data-action="skipReward">${h(t('skip'))}</button><button class="primary" data-action="takeReward" ${rewardChoice===null?'disabled':''}>${h(t('chooseCard'))}</button></div></section>`;
+    document.querySelector('.reward-cards').scrollTo(scroll);
   }
   function renderPlace(){const phase=state.phase;
     const eventLabel=(id,i)=>t(id===2&&i===0&&state.relics.length===E.RELICS.length?'fullRelicTrade':'eventChoice_'+id+'_'+i);
     if(phase==='shop'){
       const sh=state.shop;
-      $('stage').innerHTML=`<section class="place-page shop-page"><div class="place-intro"><div class="place-art">${A.scene('shop')}</div><div><h1>${h(t('shop'))}</h1><p>${h(t('shopText'))}</p></div></div><div class="shop-stock">${sh.cards.map((item,i)=>`<div class="shop-item">${cardHTML({id:item.id,up:false})}<button class="buy-card" data-action="buyCard" data-value="${i}" ${item.sold||state.player.gold<item.cost?'disabled':''}>${h(t(item.sold?'sold':'buy',{n:item.cost}))}</button></div>`).join('')}<div class="shop-relic"><div>${A.icon('relic')}<strong>${h(sh.relic?t('relic_'+sh.relic):t('empty'))}</strong></div><p>${h(sh.relic?t('relicText_'+sh.relic):'')}</p><button data-action="buyRelic" ${sh.relicSold||!sh.relic||state.player.gold<85?'disabled':''}>${h(t(sh.relicSold?'sold':'buy',{n:85}))}</button></div></div><div class="page-actions"><button data-action="remove" ${sh.removed||state.player.gold<50||state.deck.length<=5?'disabled':''}>${h(t('remove'))}</button><button class="primary" data-action="leave">${h(t('leave'))}</button></div></section>`;
+      $('stage').innerHTML=`<section class="place-page shop-page"><div class="place-intro"><div class="place-art">${A.scene('shop')}</div><div><h1>${h(t('shop'))}</h1><p>${h(t('shopText'))}</p></div></div><div class="shop-stock">${sh.cards.map((item,i)=>`<div class="shop-item">${cardHTML({id:item.id,up:false})}<button class="buy-card" data-action="buyCard" data-value="${i}" ${item.sold||state.player.gold<item.cost?'disabled':''}>${h(t(item.sold?'sold':'buy',{n:item.cost}))}</button></div>`).join('')}<div class="shop-relic"><div>${A.relic(sh.relic)}<strong>${h(sh.relic?t('relic_'+sh.relic):t('empty'))}</strong></div><p>${h(sh.relic?t('relicText_'+sh.relic):'')}</p><button data-action="buyRelic" ${sh.relicSold||!sh.relic||state.player.gold<85?'disabled':''}>${h(t(sh.relicSold?'sold':'buy',{n:85}))}</button></div></div><div class="page-actions"><button data-action="remove" ${sh.removed||state.player.gold<50||state.deck.length<=5?'disabled':''}>${h(t('remove'))}</button><button class="primary" data-action="leave">${h(t('leave'))}</button></div></section>`;
     }else{
       const isCamp=phase==='camp',id=state.event?.id;
       $('stage').innerHTML=`<section class="place-page quiet-page"><div class="quiet-scene">${A.scene(isCamp?'camp':'event')}</div><div class="place-copy"><span class="eyebrow">${h(t('act_'+state.act))}</span><h1>${h(t(isCamp?'camp':'event'))}</h1><p>${h(t(isCamp?'campText':'event_'+id))}</p></div><div class="choice-buttons">${isCamp?`<button class="primary" data-action="rest">${h(t('rest',{n:Math.ceil(state.player.maxHp*.32)}))}</button><button data-action="upgrade" ${state.deck.every(c=>c.up)?'disabled':''}>${h(t('upgrade'))}</button>`:[0,1].map(i=>`<button data-action="eventChoice" data-value="${i}" class="${i===0?'primary':''}" ${id===2&&i===0&&state.player.hp<=10||id===3&&i===1&&state.player.hp<=8||id===1&&i===0&&state.deck.length<=5?'disabled':''}>${h(eventLabel(id,i))}</button>`).join('')}</div></section>`;
     }
   }
-  function renderEnd(){const won=state.phase==='won';$('stage').innerHTML=`<section class="end-page"><img src="assets/cover.webp" alt=""/><div class="end-copy"><span class="eyebrow">${h(t('defeats',{n:state.stats.bosses}))}</span><h1>${h(t(won?'won':'lost'))}</h1><p>${h(t(won?'wonText':'lostText'))}</p><p class="run-stats">${h(t('stats',{b:state.stats.battles,t:state.stats.turns,p:state.stats.played}))}</p><small>${h(t('seedShow',{seed:state.seed}))}</small></div><div class="page-actions"><button class="primary" data-action="restart">${h(t('restart'))}</button></div></section>`;}
+  function renderEnd(){const won=state.phase==='won';$('stage').innerHTML=`<section class="end-page"><img src="illustrations/${won?'won':'lost'}.webp" alt=""/><div class="end-copy"><div class="chapter-lights" aria-hidden="true">${A.icon('lantern').repeat(state.stats.bosses)}</div><span class="eyebrow">${h(t('defeats',{n:state.stats.bosses}))}</span><h1>${h(t(won?'won':'lost'))}</h1><p>${h(t(won?'wonText':'lostText'))}</p><p class="run-stats">${h(t('stats',{b:state.stats.battles,t:state.stats.turns,p:state.stats.played}))}</p><small>${h(t('seedShow',{seed:state.seed}))}</small></div><div class="page-actions"><button class="primary" data-action="restart">${h(t('restart'))}</button></div></section>`;}
   function render(){renderHeader();if(state.phase==='map')renderMap();else if(state.phase==='battle')renderBattle();else if(state.phase==='reward')renderReward();else if(['won','lost'].includes(state.phase))renderEnd();else renderPlace();I.apply();}
   function openModal(title,body,footer,kind){
     if($('modal').hidden)lastFocus=document.activeElement;
@@ -98,7 +114,7 @@
       ? `<p>${h(t('guide1'))}</p><details class="guide-details"><summary>${h(t('rules'))}</summary><ol class="guide-list" start="2">${rules([2,3,4,5,6])}</ol></details>`
       : `<ol class="guide-list">${rules([1,2,3,4,5,6])}</ol>`;
     const seedField = first ? `<label class="seed-field">${h(t('seed'))}<input id="seed-input" type="text" maxlength="40" value="${h(state.seed)}"/><small>${h(t('seedLabel'))}</small></label>` : '';
-    const body = `<div class="guide-spread"><figure class="guide-plate"><img class="guide-cover" src="assets/cover.webp" alt=""/><figcaption>${h(t('subtitle'))}</figcaption></figure><div class="guide-copy"><p class="guide-lead">${h(t('guideLead'))}</p>${instructions}${seedField}</div></div>`;
+    const body = `<div class="guide-spread"><figure class="guide-plate"><img class="guide-cover" src="cover-play.webp" alt=""/><figcaption>${h(t('subtitle'))}</figcaption></figure><div class="guide-copy"><p class="guide-lead">${h(t('guideLead'))}</p>${instructions}${seedField}</div></div>`;
     openModal(t(first?'title':'rules'),body,`<button class="primary" data-modal="${first?'start':'close'}">${h(t(first?'start':'close'))}</button>`,first?'welcome':'guide');
   }
   function newJourney(){openModal(t('newRun'),`<p>${h(t('newConfirm'))}</p><label class="seed-field">${h(t('seed'))}<input id="seed-input" type="text" maxlength="40" value="${h(state.seed)}"/><small>${h(t('seedLabel'))}</small></label>`,`<button data-modal="close">${h(t('cancel'))}</button><button class="primary" data-modal="start">${h(t('start'))}</button>`,'new');}
@@ -106,7 +122,7 @@
     modalChoice=null;
     const chooser=['upgrade','remove','freeRemove'].includes(kind),cards=kind==='collection'?E.CARDS.map(c=>({id:c.id,up:false})):state.deck;
     let body='';
-    if(kind==='relics')body=`<div class="relic-list">${state.relics.map(id=>`<article>${A.icon('relic')}<div><strong>${h(t('relic_'+id))}</strong><p>${h(t('relicText_'+id))}</p></div></article>`).join('')}</div>`;
+    if(kind==='relics')body=`<div class="relic-list">${state.relics.map(id=>`<article>${A.relic(id)}<div><strong>${h(t('relic_'+id))}</strong><p>${h(t('relicText_'+id))}</p></div></article>`).join('')}</div>`;
     else body=`${chooser?`<p>${h(t(kind==='upgrade'?'upgradeText':'removeText'))}</p>`:''}<div class="deck-grid">${cards.filter(c=>kind!=='upgrade'||!c.up).map(c=>cardHTML(c,chooser?{action:'modalCard',value:c.uid,caption:kind==='upgrade'?t('upgradeHint')+': '+effects({...c,up:true}):''}:{})).join('')}</div>`;
     if(!chooser)body=`<nav class="modal-tabs">${['deck','relics','collection'].map(k=>`<button data-modal="tab" data-value="${k}" class="${k===kind?'active':''}">${h(t(k))}${k==='deck'?' '+state.deck.length:k==='relics'?' '+state.relics.length:''}</button>`).join('')}</nav>`+body;
     const footer=chooser?`<button data-modal="close">${h(t('cancel'))}</button><button id="confirm-card" class="primary" data-modal="confirmCard" disabled>${h(t('confirm'))}</button>`:`<span class="seed-caption">${h(t('seedShow',{seed:state.seed}))}</span><button class="primary" data-modal="close">${h(t('close'))}</button>`;

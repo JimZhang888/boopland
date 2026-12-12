@@ -107,6 +107,7 @@
     const edge=' stroke-linejoin="round" vector-effect="non-scaling-stroke"';
     g.innerHTML='<path d="'+d+'" fill="'+colors[id]+'" stroke="'+inks[id]+'" stroke-width="1.5" filter="url(#shadow)"'+edge+'/>'+
       '<path d="'+d+'" fill="url(#tangrain)" pointer-events="none"/>'+
+      '<path d="'+d+'" fill="url(#blockWood)" opacity=".26" pointer-events="none"/>'+
       '<path transform="scale(.947)" d="'+d+'" fill="none" stroke="#faf1d6" opacity=".68" stroke-width=".9" pointer-events="none"'+edge+'/>'+
       '<path d="'+engravings[id]+'" fill="none" stroke="'+inks[id]+'" stroke-width=".018" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
       '<path class="selection" d="'+d+'" fill="none" stroke="#344f45" stroke-width="2.8" visibility="hidden"'+edge+'/>';

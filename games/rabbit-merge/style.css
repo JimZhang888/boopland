@@ -117,7 +117,7 @@ h2 { font: 700 17px/1.2 var(--hand); }
 .arena { grid-area: arena; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 9px; min-width: 0; min-height: 0; container-type: size; }
 .stage {
   position: relative;
-  width: min(100%, calc((100cqh - 55px) * 440 / 580));
+  width: min(100%, calc((var(--arena-height, 100cqh) - 55px) * 440 / 580));
   aspect-ratio: 440 / 580;
   isolation: isolate;
   background: #edf0db url('assets/garden.webp') center 54% / cover;
@@ -125,7 +125,8 @@ h2 { font: 700 17px/1.2 var(--hand); }
   outline: 1px solid #9da489;
   box-shadow: 0 0 0 5px #fffbef, 0 0 0 6px #d6cdba, 1px 7px 16px #68563924;
 }
-#field { display: block; width: 100%; height: 100%; border-radius: inherit; cursor: crosshair; touch-action: none; user-select: none; }
+/* Keep rounded canvas pixel dimensions out of the stage's flex sizing. */
+#field { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; cursor: crosshair; touch-action: none; user-select: none; }
 .line-label {
   position: absolute; left: 6%; top: 19.31%; transform: translateY(-53%); padding: 1px 6px 2px;
   border-radius: 2px 4px 3px 2px; background: #faf2e1; color: #7b5034; border: 1px solid #b5906c;
@@ -262,7 +263,7 @@ dialog p { margin-top: 10px; }
   h1 { font-size: clamp(20px, 4vh, 25px); }
   .illustration, .intro-copy, .controls-note, .growth h2 { display: none; }
   .arena { flex-direction: row; gap: 10px; }
-  .stage { width: min(calc(100% - 74px), calc(100cqh * 440 / 580)); }
+  .stage { width: min(calc(100% - 74px), calc(var(--arena-height, 100cqh) * 440 / 580)); }
   .drop { min-width: 0; max-width: 78px; padding: 7px; font-size: 11px; line-height: 1.2; flex-direction: column; overflow-wrap: anywhere; }
   .stats { padding: 4px; }
   .stats strong { font-size: 17px; }
@@ -279,3 +280,9 @@ dialog p { margin-top: 10px; }
   .shell { min-height: 460px; }
   .game-sheet { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
+
+.illustration { background: #fff9ec; box-shadow: 1px 3px 0 #95734930; }
+.recipe, .paper { border-color: #cbb691; background-color: #fff9ea; }
+.recipe-icons span { color: #587044; font-weight: 600; }
+.next { background-color: #e8ebd6; }
+.growth li { border-radius: 6px 9px 5px 8px; }

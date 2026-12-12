@@ -1,27 +1,75 @@
 <!doctype html>
 <html lang="zh-CN" data-i18n-scope="gardenKlotski">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f4f1e7"><title data-i18n="gardenKlotski.pageTitle">花庭华容 · Boopland</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e7">
+  <title data-i18n="gardenKlotski.pageTitle">花庭华容 · Boopland</title>
+  <link rel="stylesheet" href="../../assets/game-paper.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
 <body>
 <main class="shell">
-  <header><a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7M7 12h13"/></svg></a><div class="brand"><span class="brand-mark" aria-hidden="true">❧</span><h1 data-i18n="gardenKlotski.title">花庭华容</h1></div><button id="help" class="icon-button" data-i18n-label="gardenKlotski.help" data-i18n-title="gardenKlotski.help">?</button></header>
+  <header>
+    <a class="back icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M13 5L4 14l9 9M5 14Q15 13 24 14"/></svg>
+    </a>
+    <h1 data-i18n="gardenKlotski.title">花庭华容</h1>
+    <button id="help" class="icon-button" data-icon="help" data-i18n-label="gardenKlotski.help" data-i18n-title="gardenKlotski.help"></button>
+  </header>
   <section class="workspace">
-    <aside class="info">
-      <div class="chapter-line"><span id="book-label"></span><button id="level-button" aria-haspopup="dialog"><span id="level-label"></span><span aria-hidden="true">⌄</span></button></div>
-      <h2 id="chapter-title"></h2>
-      <div class="meters"><div><span data-i18n="gardenKlotski.moves">步数</span><strong id="move-count">0</strong></div><div><span data-i18n="gardenKlotski.target">最少</span><strong id="target-count">2</strong></div><div><span data-i18n="gardenKlotski.best">最佳</span><strong id="best-count">—</strong></div></div>
-      <div class="garden-note"><img class="garden-illustration" src="courtyard-boop.webp" width="960" height="640" alt=""><p data-i18n="gardenKlotski.goal">挪开花箱，送小熊猫去拱门。</p><span id="book-tip"></span></div>
-    </aside>
     <div id="scene" class="scene">
-      <div id="garden" class="garden"><div class="corner corner-a" aria-hidden="true"></div><div class="corner corner-b" aria-hidden="true"></div><div id="board" role="group" data-i18n-label="gardenKlotski.board"></div><button id="gate" data-i18n-label="gardenKlotski.exit" data-i18n-title="gardenKlotski.exit"></button></div>
+      <div id="garden" class="garden">
+        <div id="board" role="group" data-i18n-label="gardenKlotski.board"></div>
+        <button id="gate" data-i18n-label="gardenKlotski.exit" data-i18n-title="gardenKlotski.exit"></button>
+      </div>
     </div>
-    <section class="tools">
-      <p id="status" class="status" role="status" aria-live="polite"></p>
-      <div class="actions"><button id="undo"><span class="tool-symbol" aria-hidden="true">↶</span><span data-i18n="gardenKlotski.undo">撤销</span></button><button id="hint"><span class="tool-symbol" aria-hidden="true">✧</span><span id="hint-label" data-i18n="gardenKlotski.hint">提示</span></button><button id="restart"><span class="tool-symbol" aria-hidden="true">⟳</span><span data-i18n="gardenKlotski.restart">重来</span></button></div>
-      <div class="sub-actions"><button id="levels"><span aria-hidden="true">▤</span> <span data-i18n="gardenKlotski.levels">花园册</span></button><button id="daily"><span aria-hidden="true">☼</span> <span data-i18n="gardenKlotski.daily">每日花园</span></button></div>
-      <p id="save-note" class="save-note"></p>
-    </section>
+    <aside class="journal">
+      <div class="info">
+        <div class="chapter-line">
+          <span id="book-label"></span>
+          <button id="level-button" aria-haspopup="dialog"><span id="level-label"></span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg></button>
+        </div>
+        <h2 id="chapter-title"></h2>
+        <div class="meters">
+          <div><span data-i18n="gardenKlotski.moves">步数</span><strong id="move-count">0</strong></div>
+          <div><span data-i18n="gardenKlotski.target">最少</span><strong id="target-count">2</strong></div>
+          <div><span data-i18n="gardenKlotski.best">最佳</span><strong id="best-count">—</strong></div>
+        </div>
+        <div class="garden-note">
+          <p data-i18n="gardenKlotski.goal">挪开花箱，送小熊猫去拱门。</p>
+          <span id="book-tip"></span>
+        </div>
+      </div>
+      <div class="tools">
+        <p id="status" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button id="undo" data-icon="undo"><span data-i18n="gardenKlotski.undo">撤销</span></button>
+          <button id="hint" data-icon="hint"><span id="hint-label" data-i18n="gardenKlotski.hint">提示</span></button>
+          <button id="restart" data-icon="restart"><span data-i18n="gardenKlotski.restart">重来</span></button>
+        </div>
+        <div class="sub-actions">
+          <button id="levels"><span data-i18n="gardenKlotski.levels">花园册</span></button>
+          <button id="daily"><span data-i18n="gardenKlotski.daily">每日花园</span></button>
+        </div>
+        <p id="save-note"></p>
+      </div>
+    </aside>
   </section>
 </main>
-<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="icon-button" data-i18n-label="gardenKlotski.close">×</button></div><div id="dialog-body" class="dialog-body"></div><div id="dialog-footer" class="dialog-footer"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a></dialog>
-<script src="../../i18n.js"></script><script src="locales.js"></script><script src="engine.js"></script><script src="levels.js"></script><script src="model.js"></script><script src="art.js"></script><script src="game.js"></script>
-</body></html>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="icon-button" data-i18n-label="gardenKlotski.close">×</button></div>
+  <div id="dialog-body" class="dialog-body"></div>
+  <div id="dialog-footer" class="dialog-footer"></div>
+  <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="locales.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="model.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

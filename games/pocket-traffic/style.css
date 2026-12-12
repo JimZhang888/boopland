@@ -29,25 +29,20 @@ h1 { font:600 clamp(17px,2.3vw,25px)/1.2 "KaiTi","STKaiti",serif; flex:1; margin
 .stats span { font-size:12px; color:var(--soft); }
 .stats strong { font:500 25px/1.2 Georgia,"KaiTi",serif; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .stats>div:first-child strong { color:#486957; }
-.arena { --pad-top:22px; --pad-right:32px; --pad-bottom:22px; --pad-left:16px; --min-wing:.31; --min-top:.075; --min-bottom:.045; position:relative; isolation:isolate; container-type:size; overflow:hidden; min-height:0; min-width:0; display:flex; align-items:center; justify-content:center; padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left); background:#ede3ce; border-radius:0 0 5px 7px; }
+.arena { --pad-top:22px; --pad-right:32px; --pad-bottom:22px; --pad-left:16px; position:relative; isolation:isolate; overflow:hidden; min-height:0; min-width:0; display:flex; align-items:center; justify-content:center; padding:var(--pad-top) var(--pad-right) var(--pad-bottom) var(--pad-left); background:#fbefdc url("art/park-paper.webp") center / 100% 100% no-repeat; border-radius:0 0 5px 7px; }
 .board-wrap { position:relative; width:var(--board-size,300px); height:var(--board-size,300px); flex:none; }
-/* Stretch the scenery around the six lanes. The central painting always registers to the board. */
-.board-wrap::before {
-  --space-x:calc((100cqw - var(--board-size)) / 2);
-  --space-y:calc((100cqh - var(--board-size)) / 2);
-  --top:max(calc(var(--pad-top) + var(--space-y)),calc(var(--min-top) * var(--board-size)));
-  --right:max(calc(var(--pad-right) + var(--space-x)),calc(var(--min-wing) * var(--board-size)));
-  --bottom:max(calc(var(--pad-bottom) + var(--space-y)),calc(var(--min-bottom) * var(--board-size)));
-  --left:max(calc(var(--pad-left) + var(--space-x)),calc(var(--min-wing) * var(--board-size)));
-  content:""; position:absolute; box-sizing:border-box; pointer-events:none;
-  inset:calc(-1 * var(--top)) calc(-1 * var(--right)) calc(-1 * var(--bottom)) calc(-1 * var(--left));
-  border:solid transparent; border-width:var(--top) var(--right) var(--bottom) var(--left);
-  border-image:url("art/courtyard.webp") 103 264 42 288 fill / 1 stretch;
+/* The curb follows the actual grid, including the opening in the third row. */
+.board-wrap::before, .board-wrap::after {
+  content:""; position:absolute; right:-6px; width:6px; pointer-events:none;
+  background:repeating-linear-gradient(#ebd5b1 0 calc(var(--cell) / 2 - 1px), #b79d7b 0 calc(var(--cell) / 2));
+  border:1px solid #b69c7b; border-radius:3px;
 }
+.board-wrap::before { top:0; height:calc(var(--cell) * 2); }
+.board-wrap::after { bottom:0; height:calc(var(--cell) * 3); }
 .board { position:absolute; inset:0; border:2px solid transparent; background:#f6efdb24; }
 .lot-markings { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 .exit-lane { position:absolute; left:0; right:-3px; top:calc(100% / 3); height:calc(100% / 6); background:#eacb8d3d; }
-.exit-lane::after { content:""; position:absolute; right:3%; top:35%; width:9%; height:30%; background:#a9875a9c; clip-path:polygon(0 35%,61% 32%,57% 1%,100% 50%,57% 99%,61% 66%,1% 69%); }
+.exit-lane::after { content:""; position:absolute; right:3%; top:35%; width:9%; height:30%; background:#bd5538; clip-path:polygon(0 35%,61% 32%,57% 1%,100% 50%,57% 99%,61% 66%,1% 69%); }
 .vehicles,.destinations { position:absolute; inset:0; pointer-events:none; }
 .vehicle,.vehicle:disabled,.vehicle:hover:not(:disabled) { position:absolute; min-height:0; padding:0; pointer-events:auto; touch-action:none; border:0; border-radius:12px; background:transparent; box-shadow:none; transition:left .14s,top .14s; }
 .vehicle:hover:not(:disabled) { filter:brightness(1.04); cursor:grab; }
@@ -57,6 +52,7 @@ h1 { font:600 clamp(17px,2.3vw,25px)/1.2 "KaiTi","STKaiti",serif; flex:1; margin
 .vertical .car-drawing { position:absolute; left:50%; top:50%; width:calc(var(--cell) * var(--length) - 8px); height:calc(var(--cell) - 8px); transform:translate(-50%,-50%) rotate(90deg); }
 .vehicle .car-label { position:absolute; left:44%; top:50%; transform:translate(-50%,-50%); color:#494a3b; font:700 clamp(13px,calc(var(--cell) * .28),23px)/1 Georgia,serif; text-shadow:0 0 2px #fff4d8; pointer-events:none; }
 .vehicle.vertical .car-label { left:50%; top:44%; }
+.vehicle.target .car-drawing { filter:saturate(1.4) contrast(1.04) drop-shadow(1px 2px 1px #5e4b3538); }
 .vehicle.target .car-label { color:#814536; }
 .vehicle[aria-pressed=true] { outline:3px solid #536b43; outline-offset:2px; z-index:3; }
 .vehicle.dragging { transition:none; z-index:5; cursor:grabbing; opacity:.82; }
@@ -105,7 +101,7 @@ dialog[open] { display:flex; flex-direction:column; }
 .level-button.current { outline:2px solid var(--green); outline-offset:1px; }.level-button.completed { background:#e4eadb; }
 .level-overview { font-size:13px; text-align:center; color:var(--soft); }
 .win-card { text-align:center; padding:8px 10px 4px; }
-.win-card::before { content:""; display:block; width:min(100%,48dvh,340px); aspect-ratio:2 / 1; margin:auto; background:url("street-exit.webp") center / cover; border:1px solid #c5b99f; border-radius:5px 3px; }
+.win-card::before { content:""; display:block; width:min(100%,48dvh,340px); aspect-ratio:2 / 1; margin:auto; background:url("art/exit.webp") center / cover; border:1px solid #c5b99f; border-radius:5px 3px; }
 .win-stars { font-size:44px; color:#92794a; letter-spacing:9px; margin:8px 0 4px; }.win-stars .empty { color:#c4c7b9; }
 .win-card h3 { font-size:19px; margin:6px 0; }.win-card p { font-size:14px; }
 .win-buttons { display:grid; gap:8px; margin:16px auto 4px; max-width:280px; }
@@ -129,8 +125,6 @@ dialog[open] { display:flex; flex-direction:column; }
 @media (max-width:370px) { h1 { font-size:16px; }.topbar .back { max-width:25%; }dialog { padding:12px; }.level-grid { gap:4px; }.level-button { min-height:45px; } }
 @media (max-width:640px) { .brand svg { width:22px; } .brand { gap:3px; } }
 @media (max-width:640px) and (orientation:portrait) and (min-height:740px) {
-  .arena { --pad-top:clamp(62px,calc(100dvh - 740px),118px); --min-top:.21; --min-bottom:.035; --min-wing:.045; }
-  .board-wrap::before { border-image-source:url("art/courtyard-portrait.webp"); border-image-slice:250 34 40 32 fill; }
   .side-note { display:block; padding:0 0 5px; margin:0; }
   .side-note .parking-scene,.side-note h2 { display:none; }
   .note-copy { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:0; }

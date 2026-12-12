@@ -1,7 +1,53 @@
 <!doctype html>
-<html lang="zh-CN" data-i18n-scope="raccoon"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>捣蛋浣熊</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
-<body><main class="shell"><header><a href="../../games.html" data-i18n="common.back"></a><h1 data-i18n="raccoon.title"></h1><button id="pause" data-i18n-label="raccoon.pause">Ⅱ</button></header>
-<nav class="locations" aria-label="Map"><button data-zone="0"></button><button data-zone="1"></button><button data-zone="2"></button><button id="notes"><span>☷</span> <b id="count">0 / 18</b></button></nav>
-<section id="stage"><canvas id="world" tabindex="0" data-i18n-label="raccoon.canvas"></canvas><div id="objective"></div><div id="toast" role="status" aria-live="polite"></div><div id="context"></div><div id="joystick" data-i18n-label="raccoon.move"><i></i></div><div id="held"></div></section>
-<footer><p id="control-tip" data-i18n="raccoon.controls"></p><button id="action" class="primary"></button><button id="noise" data-i18n="raccoon.noise"></button><button id="help" data-i18n-label="raccoon.help">?</button></footer>
-<dialog id="modal"><div id="dialog-nav"></div><div id="panel"></div></dialog></main><script src="../../i18n.js"></script><script src="translations.js"></script><script src="translations-extra.js"></script><script src="engine.js"></script><script src="art.js"></script><script src="game.js"></script></body></html>
+<html lang="zh-CN" data-i18n-scope="raccoon">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>捣蛋浣熊</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a href="../../games.html" data-i18n="common.back"></a>
+      <h1 data-i18n="raccoon.title"></h1>
+      <button id="pause" data-i18n-label="raccoon.pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 7.5 19M16 5l.5 14" stroke-width="3"/></svg>
+      </button>
+    </header>
+    <nav class="locations">
+      <button data-zone="0"></button>
+      <button data-zone="1"></button>
+      <button data-zone="2"></button>
+      <button id="notes">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 3Q12 2 20 3L19 21 5 20ZM3 7h4M3 12h4M3 17h4M10 8l6-.3M10 12h4"/>
+        </svg>
+        <b id="count">0 / 18</b>
+      </button>
+    </nav>
+    <section id="stage">
+      <canvas id="world" tabindex="0" data-i18n-label="raccoon.canvas"></canvas>
+      <div id="objective"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div id="context"></div>
+      <div id="joystick" data-i18n-label="raccoon.move"><i></i></div>
+      <div id="held"></div>
+    </section>
+    <footer>
+      <p id="control-tip" data-i18n="raccoon.controls"></p>
+      <button id="action" class="primary"></button>
+      <button id="noise" data-i18n="raccoon.noise"></button>
+      <button id="help" data-i18n-label="raccoon.help">?</button>
+    </footer>
+    <dialog id="modal"><div id="dialog-nav"></div><div id="panel"></div></dialog>
+  </main>
+  <script src="../../i18n.js"></script>
+  <script src="translations.js"></script>
+  <script src="translations-extra.js"></script>
+  <script src="engine.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

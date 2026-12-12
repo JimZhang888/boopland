@@ -20,7 +20,9 @@
   function updateOverlay(){
     const mode=paused?'paused':game.state==='won'?'won':'';const fresh=overlayMode!==mode;overlayMode=mode;$('overlay').hidden=!mode;if(!mode)return;
     const finished=game.index===E.LEVELS.length-1;
-    $('result-symbol').textContent=mode==='paused'?'Ⅱ':'⚑';$('result-kicker').textContent=t(mode==='paused'?'littleBreak':'holeComplete',{number:game.index+1});
+    $('result-symbol').classList.toggle('won', mode === 'won');
+    $('result-symbol').textContent=mode==='paused'?'Ⅱ':'';
+    $('result-kicker').textContent=t(mode==='paused'?'littleBreak':'holeComplete',{number:game.index+1});
     $('result-title').textContent=t(mode==='paused'?'paused':finished?'finished':game.shots===1?'holeInOne':game.shots<game.level.par?'underPar':game.shots===game.level.par?'onPar':'niceShot');
     $('result-description').textContent=t(mode==='paused'?'pauseNote':finished?'finalResult':'result',{shots:game.shots,par:game.level.par,total:summary().total});
     $('result-stars').textContent=mode==='won'?'★'.repeat(game.stars())+'☆'.repeat(3-game.stars()):'';

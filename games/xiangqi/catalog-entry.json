@@ -3,7 +3,7 @@
   "description": "在纸纹棋盘上与电脑过招，练习残局，完成三局挑战。",
   "path": "./games/xiangqi/index.html",
   "category": "棋牌",
-  "color": "#e4dcc5",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Paper Xiangqi",
@@ -34,5 +34,5 @@
       "description": "Enfrente o computador num tabuleiro de papel, pratique finais e complete três partidas."
     }
   },
-  "cover": "./games/xiangqi/cover-boop.webp"
+  "cover": "./games/xiangqi/cover-play.webp"
 }

@@ -38,14 +38,27 @@
   scene.background=(renderer,s)=>{
     const m=map(s);if(!m)return false;
     const g=renderer.bgCtx;g.clearRect(0,0,512,352);g.imageSmoothingEnabled=true;
+    // Print only the cached landscape in softer tones. Keep actors and crops at full contrast.
+    g.save();
+    g.filter='saturate(.74) contrast(.91) brightness(1.04)';
     g.drawImage(m.img,m.x,m.y,m.w,m.h,0,0,512,352);
+    g.restore();
     // Summer's ambient sunshine is rendered as lighting; autumn and winter use generated atlases.
     if(E.season(s)===1){g.fillStyle='#f9cc4b0d';g.fillRect(0,0,512,352);}
     if(s.zone==='farm'){
       for(let i=0;i<48;i++){
         const q=scene.plot(s,i),open=E.plotOpen(s,i);
-        g.fillStyle=open?'#f6d79a0c':'#505d3a55';g.fillRect(q.x+.5,q.y+.5,q.w-1,q.h-1);
-        g.strokeStyle=open?'#e8c48c40':'#d3b88b26';g.lineWidth=.4;g.strokeRect(q.x+.5,q.y+.5,q.w-1,q.h-1);
+        g.fillStyle=open?'#edbc7c48':'#505d3a55';g.fillRect(q.x+.5,q.y+.5,q.w-1,q.h-1);
+        g.strokeStyle=open?'#f4d9a096':'#d3b88b26';g.lineWidth=.4;g.strokeRect(q.x+.5,q.y+.5,q.w-1,q.h-1);
+        if(open){
+          g.strokeStyle='#7e4d2e66';g.lineWidth=.35;g.beginPath();
+          for(let row=1;row<4;row++){
+            const y=q.y+q.h*row/4;
+            g.moveTo(q.x+1.7,y);
+            g.quadraticCurveTo(q.x+q.w*.55,y-.7,q.x+q.w-1.7,y+.2);
+          }
+          g.stroke();
+        }
         if(!open){g.fillStyle='#b7a07980';for(let n=0;n<4;n++){const x=q.x+2+E.hash(i*19+n)%Math.floor(q.w-4),y=q.y+2+E.hash(i*37+n)%Math.floor(q.h-4);g.fillRect(x,y,1,.6);}}
       }
       if(s.buildings.includes('greenhouse')){

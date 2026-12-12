@@ -2,7 +2,7 @@
   'use strict';
   const E=PaperBilliards;
   const rail = { x: 28, y: 38, width: 984, height: 544, radius: 36 };
-  const COLORS=['#fff7dd','#e8b84e','#6389b6','#be6654','#9682a4','#d68e59','#4f8066','#995e58','#384239','#e8b84e','#6389b6','#be6654','#9682a4','#d68e59','#4f8066','#995e58'];
+  const COLORS=['#fff7dd','#e8b84e','#6389b6','#cc6047','#9682a4','#d68e59','#4f8066','#995e58','#384239','#e8b84e','#6389b6','#be6654','#9682a4','#d68e59','#4f8066','#995e58'];
   const circle=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,Math.PI*2);};
   const rounded=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r);};
   const TAU=2*Math.PI;
@@ -119,10 +119,10 @@
 
       box(59, 67, 922, 486, 21, '#637d68', '#6f6a4b', 2);
       const wash = c.createLinearGradient(130, 80, 810, 590);
-      wash.addColorStop(0, '#a6b99b'); wash.addColorStop(.55, '#9bb395'); wash.addColorStop(1, '#94ab8d');
+      wash.addColorStop(0, '#afd0af'); wash.addColorStop(.55, '#a0c0a2'); wash.addColorStop(1, '#93b697');
       box(68, 76, 904, 468, 16, wash);
       path('M280 93q1 214 0 434', null, '#f4edd345', 1);
-      for (const x of [280, 695]) { circle(c,x,310,2.5); c.fillStyle='#536f575c'; c.fill(); }
+      for (const x of [280, 695]) { circle(c,x,310,2.5); c.fillStyle='#536f5780'; c.fill(); }
 
       // A small printed rack on the baize, well clear of the opening sight line.
       c.save(); c.translate(520, 246);
@@ -134,7 +134,7 @@
       // The inside seams coincide with the engine's playable cushion segments.
       function cushion(innerA, innerB, outerB, outerA) {
         const outline = `M${innerA} L${innerB} ${outerB} ${outerA}Z`;
-        path(outline, '#819c7f', '#526f58', 1.5);
+        path(outline, '#82a786', '#526f58', 1.5);
         path(`M${outerA} L${outerB}`, null, '#d2d8b2', 1.8);
         path(`M${innerA} L${innerB}`, null, '#57775e', 2.8);
       }
@@ -156,7 +156,7 @@
         const guard = middle
           ? 'M-31-38q31-3 62 0l-3 24q-3 14-14 22h-28q-12-7-14-21Z'
           : 'M-51 10v-25q1-35 33-36h31l1 19q-24 5-28 30l-9 15Z';
-        path(guard, '#c7956f', ink, 1.6);
+        path(guard, '#be8057', ink, 1.6);
         c.setLineDash([3.1,3]);
         const stitches = middle ? 'M-26-34q25-2 52 0l-3 18' : 'M-46 5v-19q1-31 28-32H9';
         path(stitches, null, '#fae0b3', 1.5); c.setLineDash([]);
@@ -202,10 +202,10 @@
       // One crescent of soft pigment and a broken pencil highlight keep faces clear.
       c.beginPath(); c.arc(0,0,1,.04,2.75); c.quadraticCurveTo(.35,1.03,.99,-.1);
       c.fillStyle='#4e493323'; c.fill();
-      c.beginPath(); c.arc(0,0,.76,3.75,4.38);
+      c.beginPath(); c.arc(0,0,.76,3.56,4.15); c.moveTo(-.28,-.7); c.lineTo(-.19,-.73);
       c.lineWidth=.105; c.lineCap='round'; c.strokeStyle='#fffae2b3'; c.stroke();
       c.restore();
-      circle(c,0,0,r-.45*scale); c.strokeStyle='#504f42'; c.lineWidth=1.15*scale; c.stroke();
+      circle(c,0,0,r-.45*scale); c.strokeStyle='#574e3e'; c.lineWidth=1.15*scale; c.stroke();
       c.restore();
     }
     draw(s,angle,power,options={}) {
@@ -220,7 +220,7 @@
         const dash = Math.max(6, 3.5 / this.scale);
         c.lineCap='round'; c.setLineDash([dash,dash]);
         c.beginPath(); c.moveTo(cue.x+dx*16,cue.y+dy*16); c.lineTo(path.x,path.y);
-        c.strokeStyle='#fff3d7'; c.lineWidth=guideWidth*1.75; c.stroke();
+        c.strokeStyle='#fff9e1'; c.lineWidth=guideWidth*1.75; c.stroke();
         c.strokeStyle='#526e55'; c.lineWidth=guideWidth; c.stroke(); c.setLineDash([]);
         circle(c,path.x,path.y,E.R);
         c.strokeStyle='#526e55'; c.lineWidth=guideWidth*1.85; c.stroke();

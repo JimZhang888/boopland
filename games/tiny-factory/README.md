@@ -22,7 +22,7 @@
 - `art.js`：Canvas 工作台与手绘 SVG 图标。
 - `game.js`：指针/键盘输入、界面、弹窗、持久化与页面生命周期。
 - `translations.js`：完整八国语言静态与动态文案。
-- `cover.svg`：独立手绘大厅封面。
+- 大厅封面 `cover-play.webp` 展示圆片经过染色机后沿传送带送达的过程。
 
 ## 验证
 

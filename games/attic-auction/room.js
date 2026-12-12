@@ -123,7 +123,7 @@
   }
   function photo(item, name = '') {
     const img = node('img');
-    img.src = art(item);
+    img.src = item.id === 'camera' ? './piece.webp' : art(item);
     img.alt = name;
     img.draggable = false;
     return img;

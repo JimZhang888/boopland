@@ -3,8 +3,8 @@
   "description": "在四段小旅行中安排邻座、窗边与同桌关系，解开 32 张各有心愿的座位图。",
   "path": "./games/seat-harmony/index.html",
   "category": "益智",
-  "color": "#dce5d8",
-  "cover": "./games/seat-harmony/assets/window-seat.webp",
+  "color": "#fcf2df",
+  "cover": "./games/seat-harmony/cover-play.webp",
   "locales": {
     "en": { "title": "Little Seat Wishes", "description": "Arrange neighbours, window seats and tablemates across four little journeys and 32 thoughtful seating puzzles." },
     "ja": { "title": "となりの小さな願い", "description": "隣席、窓側、同じ卓。4つの小さな旅で、32の座席図にみんなの願いを叶えよう。" },

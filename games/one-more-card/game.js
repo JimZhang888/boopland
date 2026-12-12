@@ -13,7 +13,7 @@
   for (const [kind, { points }] of Object.entries(cards)) {
     const row = document.createElement('li');
     const art = document.createElement('img');
-    art.src = 'art/' + kind + '.svg';
+    art.src = kind === 'coin' ? './coin.webp' : kind === 'gem' ? './piece.webp' : 'art/' + kind + '.svg';
     art.alt = '';
     const label = document.createElement('span');
     label.className = 'kind';
@@ -100,7 +100,7 @@
     card.disabled = !!reason;
     if (last) {
       byId('card-value').textContent = cards[last].points ? '+' + cards[last].points : reason === 'bust' ? '!!' : '!';
-      byId('card-art').src = 'art/' + last + '.svg';
+      byId('card-art').src = last === 'coin' ? './coin.webp' : last === 'gem' ? './piece.webp' : 'art/' + last + '.svg';
       byId('card-name').textContent = t(last);
     }
     byId('stamp').hidden = !reason;

@@ -67,11 +67,11 @@
   function renderMarket() {
     if (sceneCity !== state.city) {
       sceneCity = state.city;
-      $('city-scene').src = './assets/' + E.CITIES[sceneCity] + '.webp';
+      $('city-scene').src = './assets/landscapes/' + E.CITIES[sceneCity] + '.webp';
     }
     $('city-name').textContent = city(state.city);
     $('city-story').textContent = t('story_' + E.CITIES[state.city]);
-    $('city-specialty').textContent = t('specialties', { goods: E.GOODS.map((_, g) => E.FACTORS[state.city][g] < .9 ? good(g) : null).filter(Boolean).join(' · ') });
+    const specialties = [];
     $('season').textContent = t(['spring', 'summer', 'autumn', 'winter'][E.season(state)]) + ' · ' + t('day', { n: number(state.day) });
     $('goods').replaceChildren(...E.GOODS.map((_, g) => {
       const p = E.price(state, state.city, g);
@@ -81,6 +81,11 @@
       for (const side of ['buy', 'sell']) { const item = node('span', 'price-' + side); item.append(node('small', '', t(side)), node('strong', '', number(p[side]))); prices.append(item); }
       const stock = t('stock', { stock: state.markets[state.city].stock[g], held: state.cargo[g] });
       const local = E.FACTORS[state.city][g] < .9 ? t('specialty') : '';
+      if (local) {
+        const item = node('span', 'local-good');
+        item.append(icon(g), good(g));
+        specialties.push(item);
+      }
       const details = node('span', 'good-details');
       details.append(node('span', 'good-stock', stock));
       if (local) details.append(node('span', 'specialty-badge', local));
@@ -89,6 +94,7 @@
       b.setAttribute('aria-label', [good(g), local, t('prices', { buy: number(p.buy), sell: number(p.sell) }), stock].filter(Boolean).join(' · '));
       return b;
     }));
+    $('city-specialty').replaceChildren(...specialties);
     $('selected-good').textContent = good(selectedGood);
     $('trade-art').replaceChildren(icon(selectedGood), node('span', '', t('unitQuote')));
     $('trade-city').textContent = city(state.city);
@@ -113,24 +119,23 @@
   function renderMap() {
     if (destination === state.city) destination = (state.city + 1) % 6;
     $('map-cities').replaceChildren(...E.CITIES.map((_, c) => {
-      const b = button(city(c), () => { if (c !== state.city) { destination = c; render(); } });
+      const b = button('', () => { if (c !== state.city) { destination = c; render(); } });
       b.className = 'map-city' + (state.city === c ? ' current' : '') + (destination === c ? ' selected' : '');
-      b.dataset.city = c; b.style.left = E.POINTS[c][0] + '%'; b.style.top = E.POINTS[c][1] + '%';
+      const [x, y] = A.towns[E.CITIES[c]];
+      b.dataset.city = c; b.style.left = x + '%'; b.style.top = y + '%';
       b.setAttribute('aria-label', city(c) + ' · ' + t(c === state.city ? 'current' : state.visited[c] ? 'visited' : 'unvisited'));
       b.setAttribute('aria-pressed', String(destination === c));
       if (c === state.city) b.setAttribute('aria-current', 'location');
-      b.prepend(node('span', 'city-dot')); return b;
+      b.append(A.symbol(E.CITIES[c]), node('span', 'town-label', city(c)));
+      return b;
     }));
     $('map-caption').textContent = t('current') + ' · ' + city(state.city);
     $('destination').textContent = city(destination);
     if (routeSceneCity !== destination) {
       routeSceneCity = destination;
-      $('destination-scene').src = './assets/' + E.CITIES[destination] + '.webp';
+      $('destination-scene').src = './assets/landscapes/' + E.CITIES[destination] + '.webp';
     }
-    const [sx, sy] = E.POINTS[state.city].map((n, i) => n * (i ? 3.5 : 6));
-    const [dx, dy] = E.POINTS[destination].map((n, i) => n * (i ? 3.5 : 6));
-    $('route-line').setAttribute('d', `M${sx} ${sy}Q${(sx + dx) / 2 + 18} ${(sy + dy) / 2 - 30} ${dx} ${dy}`);
-    for (const [id, x, y] of [['route-origin', sx, sy], ['route-end', dx, dy]]) { $(id).setAttribute('cx', x); $(id).setAttribute('cy', y); }
+    A.drawRoute(E.CITIES[state.city], E.CITIES[destination]);
     $('route-cargo').textContent = t('cargoNote', { n: E.load(state), free: E.capacity(state) - E.load(state) });
     $('route-visited').textContent = t(state.visited[destination] ? 'visited' : 'unvisited');
     $('route-styles').replaceChildren(...E.STYLES.map(key => {
@@ -195,7 +200,7 @@
   function feedback(title, detail, arrival = false) {
     clearTimeout(feedbackTimer);
     const notice = $('journey-feedback'); notice.replaceChildren();
-    if (arrival) notice.append(A.symbol('map'));
+    if (arrival) notice.append(A.symbol(E.CITIES[state.city]));
     const copy = node('div'); copy.append(node('strong', '', title), node('span', '', detail)); notice.append(copy);
     notice.hidden = false;
     feedbackTimer = setTimeout(() => { notice.hidden = true; }, arrival ? 4400 : 2400);
@@ -237,7 +242,7 @@
     if (modal === 'setup') {
       $('dialog-title').textContent = t('choose');
       const plate = node('figure', 'setup-scene');
-      const cover = node('img'); cover.src = './assets/departure.webp'; cover.alt = '';
+      const cover = node('img'); cover.src = './cover-play.webp'; cover.alt = '';
       const caption = node('figcaption');
       caption.append(node('strong', '', t('title')), node('span', '', t('subtitle')));
       plate.append(cover, caption);

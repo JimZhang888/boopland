@@ -3,7 +3,7 @@
   "description": "提灯深入十五层纸城，在预告攻击间闪避，用装备、药剂与营火战胜折纸之王。",
   "path": "./games/dungeon-expedition/index.html",
   "category": "策略",
-  "color": "#dce5d8",
+  "color": "#fcf2df",
   "locales": {
     "en": {
       "title": "Paper City Dungeon",
@@ -34,5 +34,5 @@
       "description": "Explore quinze andares, antecipe ataques e use equipamentos, poções e fogueiras para derrotar o Rei Origami."
     }
   },
-  "cover": "./games/dungeon-expedition/assets/lantern-arch.webp"
+  "cover": "./games/dungeon-expedition/cover-play.webp"
 }

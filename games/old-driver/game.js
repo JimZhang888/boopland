@@ -262,6 +262,8 @@
     }
     ctx.restore();
   }
+  const paintCar = new Image();
+  paintCar.src = './piece.webp';
   function drawCar(car, player = false) {
     ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.angle);
     const l = car.length || E.LENGTH, w = car.width || E.WIDTH, x = -l / 2, y = -w / 2;
@@ -271,14 +273,18 @@
       ctx.save(); ctx.translate(axle * l * 0.3, side * (w / 2 + 1)); if (player && axle === 1) ctx.rotate(game.car.steer);
       roundRect(-6, -2.3, 12, 4.6, 1.5, '#59614f'); ctx.restore();
     }
-    sketchBox(x, y, l, w, fill, '#5e6856');
-    roundRect(-12, -w / 2 + 4, 24, w - 8, 5, player ? '#dce5cf' : '#e0e4df', '#7c8772', 0.9);
-    path([[9, -w / 2 + 5], [13, -w / 2 + 6], [15, w / 2 - 6], [10, w / 2 - 5]], '#647869', 1.1, true);
-    path([[-12, -w / 2 + 6], [-17, -w / 2 + 7], [-17, w / 2 - 7], [-12, w / 2 - 6]], '#88978b', 1, true);
-    path([[18, -w / 2 + 4], [l / 2 - 5, -w / 2 + 5], [l / 2 - 3, w / 2 - 5], [18, w / 2 - 4]], '#7d8e6e66', 0.8);
-    path([[19, y + 6], [l / 2 - 6, y + 8]], '#f5f1d8bb', 1.1);
-    path([[x + 7, y + 8], [x + 9, y + 12], [x + 11, y + 8]], '#776c554d', .8);
-    path([[x + 11, w / 2 - 7], [x + 16, w / 2 - 10], [x + 21, w / 2 - 9]], '#75694c66', .8);
+    if (player && paintCar.naturalWidth) {
+      ctx.drawImage(paintCar, x - l*.08, y - w*.24, l*1.16, w*1.48);
+    } else {
+      sketchBox(x, y, l, w, fill, '#5e6856');
+      roundRect(-12, -w / 2 + 4, 24, w - 8, 5, player ? '#dce5cf' : '#e0e4df', '#7c8772', 0.9);
+      path([[9, -w / 2 + 5], [13, -w / 2 + 6], [15, w / 2 - 6], [10, w / 2 - 5]], '#647869', 1.1, true);
+      path([[-12, -w / 2 + 6], [-17, -w / 2 + 7], [-17, w / 2 - 7], [-12, w / 2 - 6]], '#88978b', 1, true);
+      path([[18, -w / 2 + 4], [l / 2 - 5, -w / 2 + 5], [l / 2 - 3, w / 2 - 5], [18, w / 2 - 4]], '#7d8e6e66', 0.8);
+      path([[19, y + 6], [l / 2 - 6, y + 8]], '#f5f1d8bb', 1.1);
+      path([[x + 7, y + 8], [x + 9, y + 12], [x + 11, y + 8]], '#776c554d', .8);
+      path([[x + 11, w / 2 - 7], [x + 16, w / 2 - 10], [x + 21, w / 2 - 9]], '#75694c66', .8);
+    }
     for (const side of [-1, 1]) {
       roundRect(l / 2 - 4, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, '#fcf4cb', '#b2ae87', 0.6);
       roundRect(x + 1, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, player && input().brake ? '#b57465' : '#b89883');
@@ -291,18 +297,28 @@
     }
     ctx.restore();
   }
-  function drawObstacle(item) {
+  const hedge = typeof Image === "function" ? new Image() : null;
+  if (hedge) hedge.src = "./../../assets/paper-play/grass.webp";
+
+    function drawObstacle(item) {
     if (item.kind === 'car') return drawCar(item);
     if (item.kind === 'cone') {
       ctx.save(); ctx.translate(item.x, item.y);
+      ctx.fillStyle='#72553336';ctx.beginPath();ctx.ellipse(4,4,12,8,.15,0,Math.PI*2);ctx.fill();
       sketchBox(-9, -9, 18, 18, '#d9c6a7', '#a59273');
-      ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(6, 6); ctx.lineTo(-6, 6); ctx.closePath(); ctx.fillStyle = '#c29d74'; ctx.fill(); ctx.strokeStyle = '#978265'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(6, 6); ctx.lineTo(-6, 6); ctx.closePath(); ctx.fillStyle = '#ce7141'; ctx.fill(); ctx.strokeStyle = '#978265'; ctx.stroke();
       path([[-3, 0], [3, 0]], '#f8f1d8', 3); ctx.restore(); return;
     }
     const x = item.x - item.length / 2, y = item.y - item.width / 2;
     sketchBox(x, y, item.length, item.width, '#d2dac1', '#9aa989');
     roundRect(x + 5, y + 5, item.length - 10, item.width - 10, 4, '#dce2cd', '#bbc6a8', 0.8);
     ctx.save(); ctx.beginPath(); ctx.rect(x + 8, y + 8, item.length - 16, item.width - 16); ctx.clip();
+    if (hedge?.naturalWidth) {
+      ctx.save(); ctx.globalAlpha *= 0.84;
+      ctx.drawImage(hedge,x,y,item.length,item.width);
+      ctx.restore();
+    }
+
     for (let row = 0; row < item.width / 22; row++) for (let col = 0; col < item.length / 22; col++) {
       const px = x + 16 + col * 23 + Math.sin(row * 4 + col) * 4, py = y + 15 + row * 22 + Math.cos(col * 3) * 3;
       path([[px - 4, py + 3], [px, py - 4], [px + 3, py + 2]], '#a5b19188', 0.9);

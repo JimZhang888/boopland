@@ -5,14 +5,14 @@ try{const raw=localStorage.getItem(saveKey);if(raw){const data=JSON.parse(raw);i
 const toolsList=['purify','pump','grass','forest','wet','flower','recycle','leave'];
 const fills={water:'#bed3d5',rock:'#d1cec4',soil:'#d9cdb8',clean:'#eeead8',grass:'#ccdbb1',forest:'#a8bf9b',wet:'#b2ceca',flower:'#e5d7bc'};
 const paths={
- water:'<path d="M8 22q7-4 14 0t14 0M11 30q6-3 12 0t12 0M14 14q6-3 12 0m-7 21q5-2 10-1"/>',
- rock:'<path d="M8 33l8-23 12 3 10 20zM16 10l6 23M28 13l-6 20M12 24l4-4m-3 8 4-3m11-2 4-4m-3 8 5-5"/>',
+ water:'<image href="./pond.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
+ rock:'<image x="2" y="2" width="40" height="40" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/stone.webp" pointer-events="none"/>',
  soil:'<path d="M6 28l9-4 6 4 9-3 8 4M18 13l4 6-3 7M31 8l-4 6 6 6" opacity=".5"/>',
  clean:'<path d="M9 30l7-2m10 4 8-3M19 18l5-1" opacity=".4"/>',
- grass:'<path d="M12 33l-3-12m3 8 6-8m5 13-2-18m2 12 6-8m2 14 3-11M7 36q15-4 30 0"/>',
- forest:'<path d="M17 8L7 26h6l-5 6h18l-5-6h6z" fill="#759770"/><path d="M29 11l-7 14h4l-4 6h15l-5-6h4z" fill="#8fa887"/><path d="M17 32v6m12-7v6M11 29l5-3m-3-6 6-2m8 8 4-2m-6 4 7-2"/>',
- wet:'<path d="M6 32q7-4 14 0t17 0M10 38q7-3 14 0t13 0M16 29V10m10 18V8m5 21V16"/><path d="M14 12v7m10-9v8m5 0v6" stroke-width="3"/>',
- flower:'<path d="M13 33V19m15 15V16M13 28l-5-5m20 6 6-5"/><path d="M13 12c-8-6-10 7-4 7-7 8 7 11 7 4 9 4 10-10 3-9 2-7-7-8-6-2M28 8c-6-4-8 5-3 6-4 6 5 9 6 3 7 3 9-7 3-7 0-5-5-7-6-2" fill="#d5a79e"/><circle cx="14" cy="18" r="2" fill="#b89654"/><circle cx="29" cy="13" r="2" fill="#b89654"/>',
+ grass:'<image href="./piece.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
+ forest:'<image href="../../assets/paper-play/fir.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
+ wet:'<image x="1" y="1" width="42" height="42" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/pond.webp" pointer-events="none"/>',
+ flower:'<image href="./field.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
  purify:'<path d="M9 35V18l13-6 13 6v17z" fill="#eee9d8"/><path d="M13 18l9 4 9-4M22 22v13M18 11V5h8v6"/><path d="M28 7l5-3m-1 9 6-1"/>',
  pump:'<path d="M10 36V20h13v16zM16 20V9h16v8h-6v-3h-5v6M13 27h7" fill="#d9e2dc"/><path d="M32 22q-8 9 0 9t0-9" fill="#a6c4cc"/>',
  recycle:'<path d="M12 17l8-10 7 4m-7-4 1 7m6-3 8 12-3 6m3-6-7 1M30 34H13l-4-7m4 7 4-6M9 27l4-8"/>',

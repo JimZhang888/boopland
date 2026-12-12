@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4efdf">
   <title data-i18n="pageTitle">猫咪推箱子 · Boopland</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=paper-play-20261212">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
     </header>
 
     <main class="desk">
-      <section class="play-sheet" aria-labelledby="level-name">
+      <section class="play-sheet paper-panel" aria-labelledby="level-name">
         <header class="board-heading">
           <div class="level-heading"><span id="chapter" class="eyebrow"></span><h2 id="level-name"></h2></div>
           <div class="board-tools"><button id="hint" class="levels-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 2H9zM12 1V0M3 5 1 3m20 2 2-2"/></svg><span data-i18n="hint">灵感</span></button><button id="levels" class="levels-button" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h5v5h-5z"/></svg><span data-i18n="chooseLevel">选关</span></button></div>
@@ -30,7 +31,7 @@
       </section>
 
       <aside class="notebook" aria-label="游戏状态" data-i18n-label="gameStatus">
-        <div class="little-sketch" aria-hidden="true"><img src="./cover.svg" alt="" width="660" height="400"></div>
+        <div class="little-sketch" aria-hidden="true"><img src="./cover-play.webp" alt="" width="1056" height="704"></div>
         <p class="notebook-title" data-i18n="littleNote">一箱一箱，慢慢来。</p>
         <div id="chapter-stamps" class="chapter-stamps"></div>
         <div class="stats">
@@ -71,7 +72,7 @@
   <script src="./translations.js"></script>
   <script src="./engine.js"></script>
   <script src="./levels.js"></script>
-  <script src="./art.js"></script>
+  <script src="./art.js?v=paper-play-20261212"></script>
   <script src="./game.js"></script>
 </body>
 </html>

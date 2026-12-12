@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="460" viewBox="0 0 460 460">
   <defs>
     <linearGradient id="wood" x2=".86" y2="1">
-      <stop stop-color="#f1dfb8"/><stop offset=".55" stop-color="#f4e4c4"/><stop offset="1" stop-color="#e8cf9d"/>
+      <stop stop-color="#f7e7c8"/><stop offset=".55" stop-color="#fbefd8"/><stop offset="1" stop-color="#f1dcb3"/>
     </linearGradient>
     <pattern id="grain" width="46" height="61" patternUnits="userSpaceOnUse">
-      <path d="M1 3c10 1 15 4 31 4m-4 6 16 2M9 24l24 4m-31 7 15 2m12 8 14 3m-29 7 15 3" stroke="#8d6743" stroke-width=".6" opacity=".2" fill="none"/>
+      <path d="M1 3c10 1 15 4 31 4m-4 6 16 2M9 24l24 4m-31 7 15 2m12 8 14 3m-29 7 15 3" stroke="#8d6743" stroke-width=".6" opacity=".14" fill="none"/>
       <path d="m8 10 13 2m8 10 13 3M4 44l18 4m8 9 15 3" stroke="#fffae6" stroke-width="1.1" opacity=".75" fill="none"/>
     </pattern>
   </defs>

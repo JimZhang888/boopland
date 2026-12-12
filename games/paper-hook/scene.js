@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const E = PaperHook;
-  const ink = '#626e58', sage = '#dce5d8', rose = '#b67564';
+  const ink = '#626e58', sage = '#dce5d8', rose = '#d46136';
   class Scene {
     constructor(canvas, stage) {
       this.canvas = canvas; this.stage = stage; this.ctx = canvas.getContext('2d');
@@ -114,22 +114,25 @@
         this.circle(...arm[2], 2.6, '#e9c6a1', '#665a47', 1);
       }
       const kick = flying ? Math.sin(time * 12) * 5 : 0;
-      this.line([[1, 10], [-10, 22], [-17 - kick, 30]], '#687b78', 5);
-      this.line([[1, 10], [13, 20], [17 + kick, 31]], '#687b78', 5);
+      this.line([[1, 10], [-10, 22], [-17 - kick, 30]], '#516573', 5);
+      this.line([[1, 10], [13, 20], [17 + kick, 31]], '#516573', 5);
       this.line([[-16-kick, 29], [-22-kick, 31]], '#625645', 3.4);
       this.line([[17+kick, 30], [22+kick, 30]], '#625645', 3.4);
       c.beginPath(); c.moveTo(-6, -9); c.quadraticCurveTo(1, -11, 7, -7); c.lineTo(8, 10);
-      c.quadraticCurveTo(2, 14, -7, 10); c.closePath(); c.fillStyle = '#bac7a6'; c.fill();
+      c.quadraticCurveTo(2, 14, -7, 10); c.closePath(); c.fillStyle = '#b1c181'; c.fill();
       c.strokeStyle = '#586954'; c.lineWidth = 1.3; c.stroke();
       this.line([[3, 1], [5, 1], [5, 5], [3, 6]], '#77886e', .8);
       this.circle(1, -19, 9.5, '#ebcaa7', '#665a47', 1.3);
       c.beginPath(); c.moveTo(-9, -20); c.quadraticCurveTo(-12, -32, 1, -32);
       c.quadraticCurveTo(10, -32, 12, -23); c.lineTo(14, -21); c.quadraticCurveTo(3, -22, -9, -20);
-      c.closePath(); c.fillStyle = '#8e9f80'; c.fill(); c.stroke();
+      c.closePath(); c.fillStyle = '#99aa6e'; c.fill(); c.stroke();
       this.line([[-6, -23], [-2, -24], [5, -24]], '#c8d2b8', .8);
-      this.circle(6, -18, 1.1, '#514e40', null);
+      this.line([[-8,-20],[-7,-16],[-4,-20],[-2,-18],[1,-21]], '#784a2a', 2.6);
+      this.circle(6, -18, 1.25, '#443526', null);
+      this.circle(2, -15, 1.6, '#e59a75', null);
+      this.line([[-6, 7],[5, 7]], '#879765', .9);
       this.line([[4, -13], [7, -14]], '#846151', .85);
-      c.beginPath(); c.moveTo(-3, -9); c.lineTo(-18, -7); c.quadraticCurveTo(-24, -6 - speed / 100, -30, -13); c.lineTo(-24, -5); c.quadraticCurveTo(-16, 0, 1, -6); c.closePath(); c.fillStyle = rose; c.fill(); this.line([[-5, -8], [5, -8]], '#ae735f', 3.5);
+      c.beginPath(); c.moveTo(-3, -9); c.lineTo(-18, -7); c.quadraticCurveTo(-24, -6 - speed / 100, -30, -13); c.lineTo(-24, -5); c.quadraticCurveTo(-16, 0, 1, -6); c.closePath(); c.fillStyle = rose; c.fill(); this.line([[-5, -8], [5, -8]], '#ba4829', 4);
       c.restore();
     }
     burst(event) {
@@ -161,19 +164,26 @@
         const active = s.rope?.id === a.id, targetRing = selected?.id === a.id;
         this.line([[a.x - 2, 12], [a.x, a.y - 18]], '#dddccd', .9, [2, 5]);
         if (targetRing || active) this.circle(a.x, a.y, 29 + (this.reduced ? 0 : Math.sin(time * 3) * 2), '#eff2dd', '#819574', 1.25);
-        this.circle(a.x, a.y, 17, active ? '#bfceab' : '#e7ebd9', targetRing || active ? '#57744d' : '#75876c', 2);
+        this.circle(a.x, a.y, 17, active ? '#b6c580' : '#e4e9c2', targetRing || active ? '#57744d' : '#75876c', 2);
         this.circle(a.x, a.y, 9, '#fffef7', '#adb99c', 1.1);
         c.beginPath(); c.ellipse(a.x - .8, a.y + 1.5, 19, 17, -.2, .3, Math.PI * 1.4); c.strokeStyle = '#b8c2a3'; c.lineWidth = .6; c.stroke();
         if (targetRing) this.line([[a.x - 5, a.y - 42], [a.x, a.y - 36], [a.x + 5, a.y - 42]], '#8da276', 1.5);
       }
       for (const star of level.stars) if (!s.collected.includes(star.id)) {
         const yy = star.y + (this.reduced ? 0 : Math.sin(time * 2 + star.id) * 3);
-        this.circle(star.x, yy, 22, '#fff4d1ae', null); this.star(star.x, yy, 14, '#ebd59a', '#9b773d');
+        this.circle(star.x, yy, 22, '#fff4d1ae', null); this.star(star.x, yy, 14, '#ffcf55', '#9b682a');
       }
       for (const h of level.hazards) this.wheel(h, s.time);
       if (s.status === 'playing' && !this.reduced && dt > 0) { this.trail.push({ x: s.x, y: s.y }); if (this.trail.length > 23) this.trail.shift(); }
       this.trail.forEach((p, i) => { if (i % 3 === 0) this.circle(p.x, p.y, 1.5 + i / 25, '#a9b799' + Math.round(i / 23 * 65).toString(16).padStart(2, '0'), null); });
-      if (s.rope) { this.line([[s.rope.x, s.rope.y], [s.x, s.y - 4]], '#6f805d', 2.1); this.line([[s.rope.x + 2, s.rope.y], [s.x + 1, s.y - 4]], '#a9b99566', .7); }
+      if (s.rope) {
+        const dx = s.x - s.rope.x, dy = s.y - s.rope.y;
+        const length = Math.hypot(dx, dy) || 1;
+        const cord = [[s.rope.x + dx * 14 / length, s.rope.y + dy * 14 / length],
+                      [s.x - dx * 33 / length, s.y - dy * 33 / length]];
+        this.line(cord, '#606a3b', 3.3);
+        this.line(cord, '#e2ca86', 1.3, [3, 4]);
+      }
       this.stick(s, time);
       for (const p of this.particles) {
         p.life -= dt * 1.2; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 160 * dt;

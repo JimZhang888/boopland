@@ -6,9 +6,20 @@
   <meta name="theme-color" content="#f5f3eb">
   <title data-i18n="chess.pageTitle">纸上国际象棋 · Boopland</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../assets/game-paper.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ivory-piece" x2=".3" y2="1">
+        <stop stop-color="#fffdf0"/><stop offset=".78" stop-color="#ffedc4"/><stop offset="1" stop-color="#f0d19e"/>
+      </linearGradient>
+      <linearGradient id="pine-piece" x2=".5" y2="1">
+        <stop stop-color="#83986d"/><stop offset=".7" stop-color="#556b53"/><stop offset="1" stop-color="#404c40"/>
+      </linearGradient>
+    </defs>
+  </svg>
   <main class="game-shell">
     <header class="topbar">
       <a href="../../games.html" class="back"><span aria-hidden="true">↶</span> <span data-i18n="common.back">返回大厅</span></a>

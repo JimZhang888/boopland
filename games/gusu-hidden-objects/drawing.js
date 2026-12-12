@@ -30,7 +30,7 @@ const GusuDrawing = (() => {
   };
   const use=(id,x=0,y=0,s=1)=>group(x,y,`<use href="#art-${id}"/>`,s);
   function defs(){
-    return '<defs>'+Object.entries(glyphs).map(([id,art])=>`<g id="art-${id}">${art}</g>`).join('')+
+    return '<defs><pattern id="canal-wash" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="../../assets/paper-play/sea.webp" width="1" height="1" preserveAspectRatio="none"/></pattern></defs><defs>'+Object.entries(glyphs).map(([id,art])=>`<g id="art-${id}">${art}</g>`).join('')+
       '<pattern id="fiber" width="89" height="69" patternUnits="userSpaceOnUse">'+times(95,i=>{const r=random(374+i*571);const x=r()*89,y=r()*69;return line(x,y,x+r()*2.4,y-.55,'#676854',.55)})+'</pattern>'+
       '<pattern id="plaster" width="24" height="21" patternUnits="userSpaceOnUse"><path d="m2 8 4 1m12 7h3m-10-14 3 1" stroke="#bcbba8" stroke-width=".9" fill="none"/></pattern></defs>';
   }
@@ -79,6 +79,7 @@ const GusuDrawing = (() => {
     s+=times(Math.floor(w/24),i=>line(i*23, i*23*.15-23,i*23+4,i*23*.15-27,'#aeb6a4',1));return group(x,y,s);
   }
   function tree(x,y,sc=1,type=0){
+    if(type) return `<g transform="translate(${x} ${y}) scale(${sc})"><image x="-50" y="-110" width="105" height="115" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/tree.webp" pointer-events="none"/></g>`;
     const r=random(Math.floor(13893+x*2+y));
     let s=ellipse(6,3,32,8,'#7f92752e')+path('M-6 3Q-1-22-7-51L-15-70-5-62 2-46 12-68 16-69 6-43Q4-15 7 1Z','#877e62')+path('m0 1 1-38-8-20','none','#b2a78a',1.5);
     const colors=type?['#8a9272','#9da383','#a8ad8b','#b3b694']:['#839481','#94a58e','#9dac92','#afbb9e'];
@@ -154,7 +155,7 @@ const GusuDrawing = (() => {
   function landAndWater(){
     let s='<rect width="2040" height="790" fill="#d9ddc8"/>';const r=random(4375);
     s+=times(180,i=>{const x=r()*W,y=r()*H;return path(`M${x} ${y}q13-8 32-6l22 8-20 6Z`,i%2?'#d2d7be':'#e1dfc9','none')});
-    s+=shape(ridge(-71),ridge(0),'#e1dcca')+shape(ridge(0),ridge(0,true),'#abc7b8')+shape(ridge(0,true),ridge(67,true),'#e1ddc9');
+    s+=shape(ridge(-71),ridge(0),'#e1dcca')+shape(ridge(0),ridge(0,true),'#abc7b8')+'<g opacity=".39">'+shape(ridge(0),ridge(0,true),'url(#canal-wash)')+'</g>'+shape(ridge(0,true),ridge(67,true),'#e1ddc9');
     // Broad ink washes, broken into short marks where the tiled roofs meet their reflections.
     for(let j=0;j<35;j++){
       const x=j*64-27,y=bank(x)+13,l=32+r()*60;

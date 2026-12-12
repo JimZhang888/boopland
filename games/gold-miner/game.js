@@ -57,6 +57,7 @@
     const wasHidden = $('overlay').hidden; overlayKey = key;
     $('overlay').hidden = phase === 'playing';
     if (phase === 'playing') return;
+    $('overlay-stamp').classList.toggle('claw-mark', phase === 'ready');
     $('overlay').classList.toggle('is-shop', phase === 'shop');
     $('shop').hidden = phase !== 'shop'; $('restart').hidden = phase !== 'lost';
     $('result-values').hidden = phase !== 'won';

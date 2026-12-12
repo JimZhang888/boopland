@@ -1,17 +1,17 @@
 {
   "version": "1.0",
   "saveVersion": 3,
-  "evaluationDate": "2026-12-09",
+  "evaluationDate": "2026-12-12",
   "files": [
     {
       "file": "index.html",
-      "bytes": 1548,
-      "sha256": "f4731d43f07f3f83cf3920be3ec5c3f36149d05812cd1eb56aeedc817f3ea9a4"
+      "bytes": 1996,
+      "sha256": "c2f60fb389d4f13df45b538ad5c9d021a2be057a8c90d508ac77d8b60a96a86e"
     },
     {
       "file": "style.css",
-      "bytes": 6546,
-      "sha256": "ebb094601e5b347509605348f363e6192d2fb60d11fd1aed7f3626864e108f39"
+      "bytes": 8438,
+      "sha256": "093644098d32aed529fc4a246314e337019b19e0461a44667d7450c248efdd0e"
     },
     {
       "file": "engine.js",
@@ -20,13 +20,13 @@
     },
     {
       "file": "art.js",
-      "bytes": 14499,
-      "sha256": "c7c58834e25452040cf60476d03bd3d8c122a23704b887d61737e705a8eac565"
+      "bytes": 16008,
+      "sha256": "a5cd7961e07c3ab95b10d7006fba2282d78cbdc43c97bb6a05bcfe831f28cc8b"
     },
     {
       "file": "game.js",
-      "bytes": 9628,
-      "sha256": "7a848316985e2509a22ed03eb7c1bb4f7343c529baefc279cdf7c8e5536c0d69"
+      "bytes": 9653,
+      "sha256": "500d856526b90dc1bc05d9438df676844b7fd79ccf8925f8a55874255ee7c009"
     },
     {
       "file": "translations.js",
@@ -39,14 +39,29 @@
       "sha256": "812b753aecf2ab3625a9e8032a998887085ddb40c774293b00660925d2900eb1"
     },
     {
-      "file": "cover.svg",
-      "bytes": 3057,
-      "sha256": "d6513d6b4ef5f6de952b1d1f49d7cfa9ed35762facd18a93027c19ecf5d7155f"
+      "file": "cover-play.webp",
+      "bytes": 56122,
+      "sha256": "84c2fedf193452d46de5715c7fa078c02776a552cad382ac181818f4b9cab2ff"
+    },
+    {
+      "file": "art/cast.webp",
+      "bytes": 242764,
+      "sha256": "e50a8b8e46a63f0a23504468dbe3a4767f5e5c58da24aba698c4c51aa83e6f20"
+    },
+    {
+      "file": "art/town.webp",
+      "bytes": 725672,
+      "sha256": "df6ac6d0f5a3d1d0add6efa9d0cc54b29b066d0ccdbc40be6229a9e98f2d0f95"
+    },
+    {
+      "file": "art/things.webp",
+      "bytes": 214054,
+      "sha256": "5d81df5da4df432a9f99c7efa25189e9735ba5e0492b83ff9972ed4981aedd13"
     },
     {
       "file": "catalog-entry.json",
-      "bytes": 1815,
-      "sha256": "08b8f664b6133d1583fa0683faff9edbc946d5e9ca4353a9fb375911124bbc3e"
+      "bytes": 1821,
+      "sha256": "53f1845389f9e0ed0e3df309e68b2c4ccb03440b3ccecce9fb2a2ec1de4dd8bb"
     }
   ]
 }

@@ -47,13 +47,13 @@
         }
       }
       const surface=[[left,l.terrain[0][1]],...l.terrain,[right,l.terrain[l.terrain.length-1][1]]];
-      const points=[...surface,[right,bottom],[left,bottom]];this.path(points,'#dce5cb',null,1,true);
+      const points=[...surface,[right,bottom],[left,bottom]];this.path(points,'#d2e2b6',null,1,true);
       c.save();c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.clip();
       c.globalAlpha=.2;for(let y=300;y<bottom+40;y+=18)for(let x=left;x<right;x+=24){const n=Math.sin(x*2.1+y*.73);this.path([[x+n*6,y],[x+7+n*6,y-3]],null,'#a1b18b',.7);}
-      c.globalAlpha=.27;this.path(surface.map(([x,y])=>[x,y+15]),null,'#afbd98',7);c.restore();
-      this.path(surface,null,'#6b7c5c',2.1);this.path(surface.map(([x,y],i)=>[x+.5,y+2+Math.sin(i)*1.6]),null,'#97a586',.8);
+      c.globalAlpha=.27;this.path(surface.map(([x,y])=>[x,y+15]),null,'#89a857',9);c.restore();
+      this.path(surface,null,'#576d3f',2.7);this.path(surface.map(([x,y],i)=>[x+.5,y+2+Math.sin(i)*1.6]),null,'#97a586',.8);
       // Sand is drawn along the same collision surface as the grass.
-      for(const [a,b] of l.sand){const path=[];for(let x=a;x<=b;x+=5)path.push([x,E.groundAt(l,x).y]);path.push([b,E.groundAt(l,b).y+15],[a,E.groundAt(l,a).y+15]);this.path(path,'#e9d6aa',null,1,true);this.path([[a,E.groundAt(l,a).y],[b,E.groundAt(l,b).y]],null,'#b99c6e',2.5);for(let x=a+5;x<b;x+=12){const y=E.groundAt(l,x).y;this.path([[x,y+5],[x+2,y+5]],null,'#b59f76',1);this.path([[x+5,y+10],[x+7,y+10]],null,'#c2ad80',1);}}
+      for(const [a,b] of l.sand){const path=[];for(let x=a;x<=b;x+=5)path.push([x,E.groundAt(l,x).y]);path.push([b,E.groundAt(l,b).y+15],[a,E.groundAt(l,a).y+15]);this.path(path,'#eec176',null,1,true);this.path([[a,E.groundAt(l,a).y],[b,E.groundAt(l,b).y]],null,'#b99c6e',2.5);for(let x=a+5;x<b;x+=12){const y=E.groundAt(l,x).y;this.path([[x,y+5],[x+2,y+5]],null,'#b59f76',1);this.path([[x+5,y+10],[x+7,y+10]],null,'#c2ad80',1);}}
       for(const [a,b] of l.pads){const y=E.groundAt(l,(a+b)/2).y;this.path([[a,y],[b,y]],null,'#956f50',5);this.path([[a+2,y-3],[b-2,y-3]],null,'#ddb378',5);for(let x=a+6;x<b;x+=15)this.path([[x,y+7],[x+5,y+13],[x+10,y+7]],null,'#a68a62',1.4);this.path([[(a+b)/2-10,y-13],[(a+b)/2,y-23],[(a+b)/2+10,y-13]],null,'#b18c5c',1.6);}
       for(const m of l.movers||[]){c.save();c.setLineDash([3,6]);this.path([[m.x+m.w/2,m.y-m.amplitude],[m.x+m.w/2,m.y+m.amplitude+m.h]],null,'#b5bca6',1);c.restore();this.obstacle(E.moverAt(m,game.time),'#c3d0c6','#748f83');const y=E.moverAt(m,game.time).y;this.path([[m.x+4,y+22],[m.x+m.w/2,y+15],[m.x+m.w-4,y+22]],null,'#667f73',1.3);}
       if(l.gate){if(!game.switched)this.obstacle(l.gate,'#d7bba2','#a58165');else{c.save();c.globalAlpha=.35;c.setLineDash([4,6]);this.path([[l.gate.x,l.gate.y],[l.gate.x,l.gate.y+l.gate.h]],null,'#829676',2);c.restore();}}
@@ -61,20 +61,22 @@
       // Tiny plants are kept away from the tee, cup and mechanisms.
       for(const x of [35,250,805,952]){if(l.sand.some(([a,b])=>x>=a-10&&x<=b+10)||Math.abs(x-l.hole)<40)continue;const y=E.groundAt(l,x).y;this.flower(x,y, .72+Math.sin(x)*.15);}
       const ty=E.groundAt(l,l.tee).y;this.path([[l.tee-17,ty+6],[l.tee+17,ty+6]],null,'#9cac88',1);this.path([[l.tee-12,ty+11],[l.tee+10,ty+11]],null,'#adb999',.7);
-      const hy=E.groundAt(l,l.hole).y;this.ellipse(l.hole,hy+2,20,5,'#59684c','#526245',1.4);this.ellipse(l.hole,hy+1,15,2.4,'#3d4b36',null);this.path([[l.hole+5,hy-2],[l.hole+6,hy-109]],null,'#67795a',2.1);
-      const wave=this.reduced?0:Math.sin(game.time*2)*2;this.path([[l.hole+7,hy-107],[l.hole+62,hy-96+wave],[l.hole+8,hy-78]],'#cc9e82','#a97e65',1.5,true);this.path([[l.hole+12,hy-102],[l.hole+49,hy-95+wave]],null,'#e5bea2',.8);
+      const hy=E.groundAt(l,l.hole).y;this.ellipse(l.hole,hy+2,20,5,'#59684c','#526245',1.4);this.ellipse(l.hole,hy+1,15,2.4,'#3d4b36',null);this.path([[l.hole+5,hy-2],[l.hole+6,hy-109]],null,'#83522f',2.8);
+      const wave=this.reduced?0:Math.sin(game.time*2)*2;this.path([[l.hole+7,hy-107],[l.hole+62,hy-96+wave],[l.hole+8,hy-78]],'#d96339','#9a4b2b',1.5,true);this.path([[l.hole+12,hy-102],[l.hole+49,hy-95+wave]],null,'#ffd492',.8);
       this.path([[l.hole+11,hy-101],[l.hole+12,hy-83]],null,'#f1d7b8',1);
-      this.path([[l.hole+31,hy-88],[l.hole+50,hy-95+wave*.8]],null,'#ba8b72',.75);
+      this.path([[l.hole+31,hy-88],[l.hole+50,hy-95+wave*.8]],null,'#b34924',.75);
       c.font='17px Georgia';c.textAlign='center';c.fillStyle='#fff5df';c.fillText(String(game.index+1),l.hole+27,hy-88);
       if(l.switch&&!game.switched){this.ellipse(l.hole-25,hy-24,8,8,'#f5ebd5','#ad9366',1);this.path([[l.hole-27,hy-25],[l.hole-23,hy-25]],null,'#ad9366',2);}
       if(game.previousTrail.length){c.save();c.globalAlpha=.25;c.setLineDash([2,7]);this.path(game.previousTrail.map(p=>[p.x,p.y]),null,'#839477',1.4);c.restore();}
       if(game.state==='moving'){c.save();c.globalAlpha=.38;this.path(game.trail.map(p=>[p.x,p.y]),null,'#9bac8a',1.4);c.restore();}
-      if(game.state==='ready'&&!game.paused){const preview=game.preview(aim.angle,aim.power);preview.forEach((p,i)=>{c.globalAlpha=(1-i/preview.length)*.65;this.ellipse(p.x,p.y,2.6,2.6,green,null);});c.globalAlpha=1;}
+      if(game.state==='ready'&&!game.paused){const preview=game.preview(aim.angle,aim.power);preview.forEach((p,i)=>{c.globalAlpha=(1-i/preview.length)*.65;this.ellipse(p.x,p.y,3.2,3.2,green,null);});c.globalAlpha=1;}
       const b=game.ball;if(game.state!=='won'){
         const ground=E.groundAt(l,b.x).y;const shadow=Math.max(.15,1-(ground-b.y)/300);c.save();c.globalAlpha=shadow*.3;this.ellipse(b.x,ground+2,13,3,'#657453',null);c.restore();
         const r=Math.max(E.RADIUS,4.5/s);if(game.state==='ready'){c.save();c.globalAlpha=.4;c.setLineDash([3,5]);this.ellipse(b.x,b.y,r+9,r+9,null,green,1);c.restore();}
-        this.ellipse(b.x+1,b.y+1,r,r,'#fdfdf6','#526449',1.7);this.ellipse(b.x-2,b.y-2,r-3,r-3,null,'#d3dbc5',.7);
-        for(let i=0;i<3;i++){const a=b.rotation+i*2;this.ellipse(b.x+Math.cos(a)*r*.43,b.y+Math.sin(a)*r*.43,1,1,'#b6c0a5',null);}
+        this.ellipse(b.x,b.y,r,r,'#e5ce9f','#6d5134',1.8);
+        this.ellipse(b.x-r*.12,b.y-r*.12,r*.84,r*.83,'#fffdf0',null);
+        this.ellipse(b.x+r*.14,b.y+r*.13,r*.11,r*.11,'#c4aa7b',null);
+        for(let i=0;i<6;i++){const a=b.rotation+i*Math.PI/3;this.ellipse(b.x+Math.cos(a)*r*.43,b.y+Math.sin(a)*r*.43,r*.105,r*.105,'#c4aa7b',null);}
         if(drag){const a=aim.angle*Math.PI/180,dist=20+aim.power*.55;this.path([[b.x,b.y],[b.x-Math.cos(a)*dist,b.y+Math.sin(a)*dist]],null,'#be9f6e',2);this.ellipse(b.x-Math.cos(a)*dist,b.y+Math.sin(a)*dist,4,4,'#d4ba8a','#ab9065',1);}
       }
       for(const p of this.particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=220*dt;c.save();c.globalAlpha=Math.max(0,p.life/p.max);c.translate(p.x,p.y);c.rotate(p.life*3);c.fillStyle=p.color;c.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);c.restore();}this.particles=this.particles.filter(p=>p.life>0);

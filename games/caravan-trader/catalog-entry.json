@@ -34,5 +34,5 @@
       "description": "Negocie entre seis cidades, planeje rotas e entregue encomendas para transformar sua carroça em uma caravana próspera."
     }
   },
-  "cover": "./games/caravan-trader/assets/departure.webp"
+  "cover": "./games/caravan-trader/cover-play.webp"
 }

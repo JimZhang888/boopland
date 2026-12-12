@@ -1,3 +1,4 @@
+@import url("../../assets/illustrated-play.css");
 *{box-sizing:border-box}
 :root{--ink:#364640;--muted:#626c60;--rule:#c7c7b8;--paper:#f8f5eb;--teal:#395a50;--red:#a55948;--serif:"STKaiti","KaiTi","Yu Mincho","Noto Serif CJK SC",Georgia,serif;--sans:"Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color-scheme:light}
 html,body{width:100%;margin:0}
@@ -110,3 +111,16 @@ dialog::backdrop{background:#35413966}
   background-image: repeating-linear-gradient(3deg, #8d785b20 0 1px, transparent 1px 6px), url("grain.svg");
   border-radius: 4px 5px 3px 5px;
 }
+
+/* Pencil illustration */
+.tools { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
+#blocks svg { filter: drop-shadow(0 1.5px 0 #76593629); }
+.plate[aria-pressed="true"] { box-shadow: inset 0 -3px #a45844; }
+.swatch { border-radius: 49% 51% 46% 52%; }
+
+/* Play surface */
+.desk { background-image: linear-gradient(#fff1cf87, #fff1cf87), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.print-pair .mount { background:url("../../assets/game-grain.svg"),#c8c59c; border-color:#ae9b6a; } .print-pair .sheet { background:url("../../assets/game-grain.svg"),#fff0d6; box-shadow:1px 3px #74572d35; }
+.tools { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+.sheet .printed-ink { mix-blend-mode:multiply; } .choice .plate { background-color:#ecd4aa; background-image:linear-gradient(#ffedc49e,#ffedc49e),url("../../assets/paper-play/oak.webp"); background-size:cover; }

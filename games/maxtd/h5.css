@@ -291,7 +291,8 @@ body { background: var(--paper); }
   align-items: stretch; justify-content: stretch; overflow: hidden;
   padding: clamp(4px, 1.2vmin, 13px); border: 1px solid #c4ae87;
   border-radius: 4px 6px 3px 5px;
-  background: #ecd5ae url("assets/field-desk.webp") center / cover no-repeat;
+  background: url("../../assets/game-grain.svg"), repeating-linear-gradient(0deg, #a4aa8a20 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(90deg, #a4aa8a20 0 1px, transparent 1px 18px), #eee9d7;
 }
 .map-space { display: flex; min-width: 0; min-height: 0; align-items: center; justify-content: center; }
 .canvas-wrap { border: 0; border-radius: 1px; outline: 1px solid #9e987c; box-shadow: 0 0 0 3px #fff8e6, 2px 4px 0 3px #6a533a38; }
@@ -305,7 +306,7 @@ body { background: var(--paper); }
 .primary-button { background: #536e50; border-color: #4b6042; border-radius: 5px 8px 4px 6px; box-shadow: 0 2px 0 #3b5039; }
 .primary-button:hover { background: #496246; }
 .primary-button.paused { background: #936d49; }
-.manual-illustration { width: 100%; height: clamp(84px, 20dvh, 160px); object-fit: cover; object-position: 50% 65%; display: block; margin-top: 14px; border: 1px solid var(--pencil-line); border-radius: 4px 7px 4px 5px; }
+.manual-illustration { width: 100%; height: clamp(84px, 20dvh, 160px); object-fit: cover; object-position: 50% 50%; display: block; margin-top: 14px; border: 1px solid var(--pencil-line); border-radius: 4px 7px 4px 5px; }
 .modal { box-shadow: 3px 5px 0 #31432c30; }
 .modal::backdrop { background: #41493970; backdrop-filter: blur(2px); }
 
@@ -360,11 +361,7 @@ body { background: var(--paper); }
 }
 @media (max-width: 700px) and (min-height: 501px) {
   .board-stage { padding: 4px; container-type: size; }
-  .board-stage::before {
-    content: ""; position: absolute; z-index: -1; left: 50%; top: 50%;
-    width: 100cqh; height: 100cqw; transform: translate(-50%, -50%) rotate(90deg);
-    background: #ecd5ae url("assets/field-desk.webp") center / cover no-repeat;
-  }
+
   .roster .guide-portrait, .roster .wall-art { height: 31px; }
   .roster [data-type] { gap: 1px; }
 }

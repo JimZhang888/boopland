@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1536" width="1024" height="1536">
+  <defs>
+    <linearGradient id="porcelain"><stop stop-color="#afa6a3"/><stop offset=".26" stop-color="#e7ded8"/><stop offset=".57" stop-color="#faf3eb"/><stop offset=".83" stop-color="#e7ded8"/><stop offset="1" stop-color="#b9afab"/></linearGradient>
+    <radialGradient id="egg" cx=".43" cy=".33" r=".68"><stop stop-color="#fffcf4"/><stop offset=".67" stop-color="#eee6df"/><stop offset="1" stop-color="#b9aeaa"/></radialGradient>
+    <linearGradient id="fade" x2="0" y2="1"><stop offset=".1" stop-color="#fff"/><stop offset=".96" stop-color="#000"/></linearGradient>
+    <mask id="join"><rect x="320" y="655" width="370" height="71" fill="url(#fade)"/></mask>
+    <g id="side" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" stroke="#887772" fill="url(#porcelain)">
+      <path d="M425 299C380 302 364 312 355 351C348 378 355 389 347 430L333 501C329 522 314 535 306 571L280 680C276 692 274 696 272 709L250 754Q248 760 251 773L251 796L265 832Q268 840 271 837Q275 847 277 835L275 824Q283 824 274 800L272 780L280 765L277 792Q276 810 287 800Q290 797 292 776C295 759 305 758 300 719C300 690 346 625 368 557C373 542 371 529 377 505L403 416Q414 376 425 299Z"/>
+      <path d="M280 765L284 757M275 824L265 796L266 779M271 837L257 797L258 779M274 700Q285 697 298 704M339 527Q345 518 366 523" fill="none" opacity=".57"/>
+      <path d="M376 676C370 770 406 854 414 941C418 985 413 1008 409 1036C393 1113 425 1191 433 1297C438 1331 427 1331 434 1356C433 1393 409 1429 430 1439Q436 1445 443 1443Q449 1448 455 1445Q462 1449 470 1446Q485 1449 485 1430C493 1407 480 1396 478 1351C480 1329 473 1326 470 1301C469 1203 503 1119 480 1023C479 992 488 989 489 957C488 865 502 810 499 711L503 695V676Z"/>
+      <path d="M426 1421L430 1439M437 1423L443 1443M447 1423L455 1445M463 1421L470 1446M436 1351Q447 1339 465 1346M430 969Q453 990 475 966" fill="none" opacity=".5"/>
+    </g>
+  </defs>
+  <rect width="1024" height="1536" fill="white"/>
+  <use href="#side"/><use href="#side" transform="translate(1006 0) scale(-1 1)"/>
+  <path id="torso" d="M475 200C475 269 484 282 418 300Q412 339 403 397C398 446 446 504 418 552C389 602 376 658 376 693Q438 716 503 708Q571 716 630 693C630 658 617 602 588 552C560 504 608 446 603 397Q594 339 588 300C522 282 531 269 531 200Z" fill="url(#porcelain)"/>
+  <path d="M378 661H628V711H378Z" fill="url(#porcelain)" mask="url(#join)"/>
+  <g fill="none" stroke="#887772" stroke-width="2.2" stroke-linecap="round">
+    <path id="curve" d="M475 200C475 269 484 282 418 300M403 381C394 440 447 505 418 552C389 602 376 658 376 693"/>
+    <use href="#curve" transform="translate(1006 0) scale(-1 1)"/>
+    <path d="M440 303Q470 301 492 317M566 303Q536 301 514 317" opacity=".62"/>
+  </g>
+  <path d="M434 135C434 26 572 26 572 135C572 201 520 240 503 240S434 201 434 135Z" fill="url(#egg)" stroke="#887772" stroke-width="2.2"/>
+</svg>

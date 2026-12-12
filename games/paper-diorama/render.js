@@ -1,5 +1,5 @@
 (function(){'use strict';
-const E=PaperDiorama,ink='#66705c',wallColors=[['#e9dfc5','#d2c6aa'],['#dec2ad','#c4a890'],['#d4ddc6','#b7c5ad']],roofs=['#b88170','#8c9e98','#a7ad7b'];
+const E=PaperDiorama,ink='#66705c',wallColors=[['#e9dfc5','#d2c6aa'],['#dec2ad','#c4a890'],['#d4ddc6','#b7c5ad']],roofs=['#cb744e','#658884','#92a363'];
 class Renderer{
  constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.zoom=1;this.pan={x:0,y:0};this.hits=[];this.w=1;this.h=1;}
  resize(w,h,dpr=1){this.w=w;this.h=h;this.canvas.width=Math.round(w*dpr);this.canvas.height=Math.round(h*dpr);this.dpr=dpr;}
@@ -31,6 +31,21 @@ class Renderer{
  else{this.worldPoly([ext[1],ext[2],r2],col[1]);this.worldPoly([ext[0],ext[1],r2,r1],'#c79d86');this.worldPoly([ext[3],ext[2],r2,r1],roof);for(let t=.15;t<1;t+=.15)this.wl([[r1[0],r1[1]+(ext[3][1]-r1[1])*t,o.h+r*(1-t)],[r2[0],r2[1]+(ext[2][1]-r2[1])*t,o.h+r*(1-t)]],'#6a665755',.7);}}
  else if(o.roof===1){const peak=[o.x,o.y,o.h+r*1.5];this.worldPoly([A,B,peak],'#c7a18b');this.worldPoly([B,C,peak],roof);this.worldPoly([C,D,peak],'#b8a68a');}
  else {this.worldPoly(q,'#c9c4ab');this.wl([D,C,B].map(v=>[v[0],v[1],v[2]+.15]),'#b1a78f',5);for(let i=0;i<o.w;i+=.5)this.wl([[d[0]+i,d[1],o.h],[d[0]+i,d[1],o.h+.3]],'#a29b83',3);}
+ // Follow the roof pitch with staggered rows of clay tiles.
+ if(o.roof===0){
+   const along=o.rot%2===0, span=along?o.d:o.w, slope=along?o.w:o.d;
+   const cols=Math.max(4,Math.ceil(span*3)), rows=Math.max(3,Math.ceil(slope*1.6));
+
+   const roofPoint=(u,v)=>[o.x+(along?v*(slope/2+.15):u*span),o.y+(along?u*span:v*(slope/2+.15)),o.h+r*(1-v)];
+
+   for(let row=0;row<rows;row++){
+     for(let k=0;k<cols;k++){
+       let u=k/cols-.5,v=(row+1)/rows;
+       this.wl([roofPoint(u,v-.85/rows),roofPoint(u,v),roofPoint(u+.46/cols,v+.06/rows),roofPoint(u+1/cols,v)],'#76472eaa',.64);
+       this.wl([roofPoint(u+.06/cols,v-.7/rows),roofPoint(u+.06/cols,v-.15/rows)],'#ffe4aa90',.9);
+     }
+   }
+ }
  // Tiny chimney and folded paper seam.
  if(o.w>2){const x=o.x-.6,y=o.y-.4,z=o.h+o.pitch*.65;this.worldPoly([[x,y,z],[x+.32,y,z],[x+.32,y,z+.65],[x,y,z+.65]],'#e2d6bb');this.wl([[x-.04,y,z+.65],[x+.36,y,z+.65]],'#a28c77',3);}
  }
@@ -41,6 +56,16 @@ class Renderer{
  if(o.type==='tree') {const h=o.h*o.w,top=h*1.3;this.wl([[x,y,0],[x,y,top]],'#8c7c60',4);this.wl([[x,y,h*.55],[x-.25,y,h]],'#8c7c60',2);
  if(o.variant===1){for(let i=0;i<3;i++){const z=h*(.5+i*.28),p=this.project(x,y,z),peak=this.project(x,y,z+Math.max(.8,h*.5)),w=(1.6-i*.4)*o.w*12*this.scale;this.poly([[p[0]-w,p[1]+4*this.scale],p,peak],'#a8bb97');this.poly([p,[p[0]+w,p[1]+4*this.scale],peak],'#8fa88b');}}
  else{const colors=o.variant===2?['#d5b1ad','#e5c8ba','#d6b7b3']:['#afbf91','#c5cea3','#a8bb92'];for(let i=0;i<5;i++){const a=i*2.4;this.ellipse(x+Math.cos(a)*.28*o.w,y+Math.sin(a)*.28*o.w,top+Math.sin(a*2)*.23,19*o.w,21*o.w,colors[i%3]);}this.wl([[x,y,top-.55],[x+.35,y,top-.1]],'#6c7b5d85',.85);
+ const tint=o.variant===2?['#c58f86','#d8978d','#e9b6a5','#f4ceba']:['#899855','#a6af5e','#bdc268','#d8d17a'];
+ for(let i=0;i<58;i++){
+   const a=i*2.4, radius=Math.sqrt((i+.5)/58), dx=Math.cos(a)*radius,dy=Math.sin(a)*radius;
+   const [tx,ty]=this.project(x,y,top),size=this.scale*o.w;
+   const px=tx+dx*24*size,py=ty+dy*22*size;
+   const c=this.ctx;c.beginPath();c.ellipse(px,py,(3+(i%3))*size,3.4*size,a,0,Math.PI*2);
+   c.fillStyle=tint[Math.max(0,Math.min(3,Math.round(1.6-dx-dy+Math.sin(i)*.7)))];
+   c.fill();c.lineWidth=.5*this.scale;c.strokeStyle='#66572e7d';c.stroke();
+   if(i%3===0)this.line([[px-size,py],[px+size,py-size]],'#faf3ba',.85);
+ }
  for(let i=0;i<4;i++){const a=i*1.55+.3,xx=x+Math.cos(a)*.37*o.w,yy=y+Math.sin(a)*.37*o.w;this.wl([[xx-.1,yy,top-.2],[xx,yy+.08,top+.15],[xx+.1,yy+.15,top+.25]],'#75815e8a',.8);}
  }}
  else if(o.type==='flower'){for(let i=0;i<7;i++){const a=i*2.4,xx=x+Math.cos(a)*.45*o.w,yy=y+Math.sin(a)*.35*o.d,z=.2+(i%3)*.12;this.wl([[xx,yy,0],[xx,yy,z]],'#81926b',1.3);this.ellipse(xx,yy,z,3.8,3.3,['#c69391','#d5b966','#ab9aba'][o.variant],null);}}
@@ -67,7 +92,7 @@ class Renderer{
  }
  for(const o of scene.objects.filter(o=>o.type==='path')){this.wl(o.points.map(p=>[...p,.03]),'#b9b6a1',16);this.wl(o.points.map(p=>[...p,.04]),'#e7d9b9',13);for(let i=1;i<o.points.length;i++){const a=o.points[i-1],b=o.points[i],n=Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])*2);for(let j=0;j<n;j++){const t=j/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;this.wl([[x-.1,y,.05],[x+.1,y,.05]],'#b6ab8d88',.8);}}}
  for(const [a,b]of E.connections(scene)){this.wl([[a.x,a.y,.05],[b.x,b.y,.05]],'#c6b899',15);this.wl([[a.x,a.y,.06],[b.x,b.y,.06]],'#eee0c4',11);}
- for(const o of scene.objects.filter(o=>o.type==='pond')){const p=[];for(let i=0;i<36;i++){const a=i/36*Math.PI*2,r=1+Math.sin(i*1.7)*.035;p.push([o.x+Math.cos(a)*o.w*.5*r,o.y+Math.sin(a)*o.d*.5*r,.02]);}this.worldPoly(p,'#adc7c5','#9cae9a');this.worldPoly(p.map(v=>[o.x+(v[0]-o.x)*.87,o.y+(v[1]-o.y)*.87,.03]),'#bdd6cf','#d9e5d5');for(let i=0;i<4;i++){const x=o.x+(i-1.5)*o.w*.16,y=o.y+(i%2-.5)*o.d*.25;this.wl([[x-.2,y,.04],[x+.2,y,.04]],'#e6ede0',1.2);}this.ellipse(o.x+.3,o.y+.3,.05,5,2.5,'#93ad83');this.wl([[o.x+.19,o.y+.28,.053],[o.x+.31,o.y+.31,.053],[o.x+.37,o.y+.28,.053]],'#536d54',.65);}
+ for(const o of scene.objects.filter(o=>o.type==='pond')){const p=[];for(let i=0;i<36;i++){const a=i/36*Math.PI*2,r=1+Math.sin(i*1.7)*.035;p.push([o.x+Math.cos(a)*o.w*.5*r,o.y+Math.sin(a)*o.d*.5*r,.02]);}this.worldPoly(p,'#75a8a7','#687d68');this.worldPoly(p.map(v=>[o.x+(v[0]-o.x)*.87,o.y+(v[1]-o.y)*.87,.03]),'#9ac8bb','#fff1c8');for(let i=0;i<4;i++){const x=o.x+(i-1.5)*o.w*.16,y=o.y+(i%2-.5)*o.d*.25;this.wl([[x-.2,y,.04],[x+.2,y,.04]],'#e6ede0',1.2);}this.ellipse(o.x+.3,o.y+.3,.05,5,2.5,'#93ad83');this.wl([[o.x+.19,o.y+.28,.053],[o.x+.31,o.y+.31,.053],[o.x+.37,o.y+.28,.053]],'#536d54',.65);}
  const objects=scene.objects.filter(o=>!['path','pond'].includes(o.type)).sort((a,b)=>(a.points?Math.max(...a.points.map(p=>p[0]+p[1])):a.x+a.y)-(b.points?Math.max(...b.points.map(p=>p[0]+p[1])):b.x+b.y));
  for(const o of objects)this.object(o,scene);
  for(const o of [...scene.objects.filter(o=>['path','pond'].includes(o.type)),...objects]){const footprint=o.points?o.points.map(p=>[...p,0]):this.footprint(o);let top=o.type==='house'?o.h+o.pitch*1.5:o.type==='tree'?o.h*o.w*1.3+1:o.type==='wall'?o.h*.55:o.type==='lamp'?o.h+.3:.6;const pts=[...footprint,...footprint.map(p=>[p[0],p[1],top])].map(p=>this.project(...p));const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);this.hits.push({id:o.id,minX:Math.min(...xs)-5,maxX:Math.max(...xs)+5,minY:Math.min(...ys)-5,maxY:Math.max(...ys)+5});if(o.id===selected&&!postcard){c.setLineDash([4,4]);this.worldPoly(footprint.map(p=>[p[0],p[1],.1]),null,'#58794d');c.setLineDash([]);const dot=this.project(o.x,o.y,top+.3);c.fillStyle='#5b7352';c.beginPath();c.arc(...dot,3.5,0,Math.PI*2);c.fill();}}

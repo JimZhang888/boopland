@@ -68,7 +68,7 @@
   }
 
   function basket(ctx) {
-    ctx.fillStyle = '#f7ebcd61';
+    ctx.fillStyle = '#fff5de82';
     ctx.fillRect(LEFT, DANGER, RIGHT - LEFT, FLOOR - DANGER);
     ctx.lineWidth = 1.7;
     ctx.strokeStyle = '#857654aa';
@@ -79,7 +79,7 @@
       ctx.beginPath(); ctx.moveTo(outer, 136); ctx.lineTo(outer, FLOOR - 4); ctx.stroke();
       ctx.strokeStyle = '#857654aa'; ctx.lineWidth = 1.7;
     }
-    ctx.fillStyle = '#d8b583'; ctx.strokeStyle = '#947851';
+    ctx.fillStyle = '#e7c192'; ctx.strokeStyle = '#936338';
     ctx.beginPath(); ctx.moveTo(13, FLOOR - 2); ctx.quadraticCurveTo(213, FLOOR - 6, 427, FLOOR - 2);
     ctx.lineTo(425, 559); ctx.quadraticCurveTo(421, 572, 403, 573); ctx.lineTo(39, 573);
     ctx.quadraticCurveTo(15, 571, 13, FLOOR - 2); ctx.fill(); ctx.stroke();
@@ -105,10 +105,14 @@
     }
     ctx.save();
     ctx.globalAlpha = game.cooldown ? .45 : .9;
-    ctx.strokeStyle = '#5e7356'; ctx.lineWidth = 1.4;
+    ctx.strokeStyle = '#567347'; ctx.lineWidth = 1.65;
     if (end > SPAWN_Y + ry + 5) {
-      ctx.setLineDash([2, 7]); ctx.beginPath(); ctx.moveTo(x, SPAWN_Y + ry + 5); ctx.lineTo(x, end); ctx.stroke();
-      ctx.setLineDash([]); ctx.beginPath(); ctx.ellipse(x, end + ry - 1, rx * .63, 4, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.moveTo(x, SPAWN_Y + ry + 5); ctx.lineTo(x, end); ctx.stroke();
+      ctx.setLineDash([]);
+      const tip = end;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(x - 5, tip - 5); ctx.lineTo(x, tip + 1); ctx.lineTo(x + 5, tip - 5); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(x, end + ry - 1, rx * .63, 4, 0, 0, Math.PI * 2); ctx.stroke();
     }
     rabbit(ctx, game.current, x, SPAWN_Y, rx, ry, 0, true);
     ctx.restore();

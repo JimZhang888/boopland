@@ -3,8 +3,8 @@
   "description": "在浮岛之间规划航线、交易货物、拼装货舱，用模块组成卡牌，挑战三幕天空与风暴舰队。",
   "path": "./games/skybound-caravan/index.html",
   "category": "策略",
-  "color": "#dce5d8",
-  "cover": "./games/skybound-caravan/assets/harbor.webp",
+  "color": "#fcf2df",
+  "cover": "./games/skybound-caravan/cover-play.webp",
   "order": 151,
   "locales": {
     "en": {"title": "Skybound Caravan", "description": "Chart three skies, trade cargo and fit your airship. Every module shapes your deck for tactical fleet encounters."},

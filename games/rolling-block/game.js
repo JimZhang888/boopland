@@ -12,7 +12,7 @@
   let level = levels.find(l => l.id === run.levelId);
   let notice = loaded.recovered ? { key: 'recovered' } : run.path.length ? { key: 'resumed' } : null;
   let hintedDirection = null, modalMode = 'help', opener = null, pointer = null;
-  let layout = null;
+  let layout = null, preview = null;
   const poseName = () => t({ U: 'standing', X: 'horizontal', Y: 'vertical' }[run.state.o]);
   const starCount = () => run.hinted ? 1 : run.state.moves <= level.par ? 3 : run.state.moves <= level.par + 4 ? 2 : 1;
   const finished = () => Object.keys(best).length;
@@ -26,6 +26,8 @@
     return t(level.switches.length ? 'state' : 'simpleState', { pose: poseName(), ...bridgeWords() });
   }
   function render() {
+    preview = null;
+    canvas.style.cursor = '';
     document.title = t('title');
     $('chapter').textContent = t('chapter' + level.chapter);
     $('levels').textContent = t('level', { n: level.id, total: levels.length }) + ' ↗';
@@ -129,18 +131,55 @@
       if (keys[key]) advance(keys[key]); else if (key === 'z' || key === 'Backspace') undo(); else if (key === 'r') restart(); else hint();
     }
   });
+  function landingTiles(direction) {
+    return E.footprint(E.roll(run.state, direction)).filter(([x,y]) => {
+      const tile = E.tile(level,x,y);
+      return tile !== '.' && tile !== ' ';
+    });
+  }
+  function boardTarget(e) {
+    if (!layout || modal.open || run.state.status !== 'playing') return null;
+    const bounds = canvas.getBoundingClientRect();
+    const u = (e.clientX - bounds.left - layout.ox) / layout.size;
+    const v = (e.clientY - bounds.top - layout.oy) / layout.size;
+    const x = Math.floor(u), y = Math.floor(v), p = run.state;
+    const hit = ([col,row]) => col === x && row === y;
+    // The standing stone projects over part of the tile above its base.
+    if (E.footprint(p).some(hit) || (p.o === 'U' && u > p.x+.19 && u < p.x+.91 && v > p.y-.45 && v < p.y)) return 'block';
+    return E.DIRECTIONS.find(d => landingTiles(d).some(hit)) || null;
+  }
+  function showPreview(target) {
+    if (target === preview) return;
+    preview = target;
+    canvas.style.cursor = target === 'block' ? 'grab' : target ? 'pointer' : '';
+    draw();
+  }
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') showPreview(pointer ? null : boardTarget(e));
+  });
+  canvas.addEventListener('pointerleave', e => {
+    if (e.pointerType === 'mouse') showPreview(null);
+  });
   canvas.addEventListener('pointerdown', e => {
-    if (modal.open || (e.pointerType === 'mouse' && e.button !== 0)) return;
-    pointer = { id:e.pointerId, x:e.clientX, y:e.clientY };
+    if (modal.open || !e.isPrimary || e.button !== 0 || run.state.status !== 'playing') return;
+    pointer = { id:e.pointerId, x:e.clientX, y:e.clientY, target:boardTarget(e) };
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointerup', e => {
     if (!pointer || pointer.id !== e.pointerId) return;
-    const dx = e.clientX - pointer.x, dy = e.clientY - pointer.y; pointer = null;
-    if (Math.max(Math.abs(dx),Math.abs(dy)) < 22) return;
+    const { x, y, target } = pointer; pointer = null;
+    const dx = e.clientX - x, dy = e.clientY - y;
+    if (Math.max(Math.abs(dx),Math.abs(dy)) < 22) {
+      if (target !== boardTarget(e)) return;
+      if (target && target !== 'block') advance(target);
+      else showPreview(target);
+      return;
+    }
     advance(Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'right' : 'left' : dy > 0 ? 'down' : 'up');
   });
-  canvas.addEventListener('pointercancel', () => { pointer = null; });
+  canvas.addEventListener('pointercancel', e => {
+    if (pointer?.id === e.pointerId) { pointer = null; showPreview(null); }
+  });
   window.addEventListener('boopland:languagechange', () => {
     if (hintedDirection) notice = { key: 'hintMove', values: { direction: t(hintedDirection) } };
     render();
@@ -161,8 +200,8 @@
       polygon([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],'#ecede329','#a3ad93',1.1); ctx.restore();
       ctx.font=`${Math.max(10,s*.22)}px Georgia`; ctx.fillStyle='#7e8b73';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(type.toUpperCase(),px+s/2,py+s/2); return;
     }
-    polygon([[x0,y1],[x1,y1],[x1-1,y1+depth],[x0+1,y1+depth]],bridge?'#a4b393':'#bdbfa9','#929a7d',.8);
-    const color=type==='~'?'#ead9b3':bridge?'#d2dfc6':'#e7e7d5';
+    polygon([[x0,y1],[x1,y1],[x1-1,y1+depth],[x0+1,y1+depth]],bridge?'#c39352':'#ce9459','#80482d',.8);
+    const color=type==='~'?'#c7996d':bridge?'#98be71':'#ffe2a3';
     const skew=((x*17+y*11)%5-2)*.16;
     polygon([[x0,y0+skew],[x1,y0],[x1+skew,y1],[x0,y1-1]],color,'#899277',1);
     line(x0+2,y0+3,x1-3,y0+2,'#fffef799',.7);
@@ -172,14 +211,14 @@
       for (let k=0;k<3;k++) { const d=s*.16*k; line(x0+s*.1+d,y1-s*.12,x1-s*.12,y0+s*.12+d,'#b49866aa',.8); }
       line(x0+s*.2,y0+s*.2,x1-s*.2,y1-s*.2,'#b49866aa',.8);
     } else if(bridge) {
-      line(x0+s*.15,y0+s*.25,x1-s*.15,y0+s*.25,'#93a383',.8);
-      line(x0+s*.15,y1-s*.25,x1-s*.15,y1-s*.25,'#93a383',.8);
+      line(x0+s*.15,y0+s*.25,x1-s*.15,y0+s*.25,'#689141',.8);
+      line(x0+s*.15,y1-s*.25,x1-s*.15,y1-s*.25,'#689141',.8);
       ctx.font=`${Math.max(10,s*.22)}px Georgia`; ctx.fillStyle='#5d7350';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(type.toUpperCase(),px+s/2,py+s/2);
     } else { line(x0+s*.12,y1-s*.13,x0+s*.3,y1-s*.15,'#a9b09388',.7); }
     if (x===level.goal[0]&&y===level.goal[1]) {
-      ctx.beginPath();ctx.ellipse(px+s*.5,py+s*.52,s*.31,s*.29,0,0,Math.PI*2);ctx.fillStyle='#58624f';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#3e4b36';ctx.stroke();
-      ctx.beginPath();ctx.ellipse(px+s*.5,py+s*.54,s*.23,s*.2,0,0,Math.PI*2);ctx.strokeStyle='#aab69d';ctx.lineWidth=.8;ctx.stroke();
-      line(px+s*.42,py+s*.49,px+s*.5,py+s*.57,'#dee7cd',1.5);line(px+s*.5,py+s*.57,px+s*.58,py+s*.49,'#dee7cd',1.5);
+      ctx.beginPath();ctx.ellipse(px+s*.5,py+s*.52,s*.31,s*.29,0,0,Math.PI*2);ctx.fillStyle='#50563b';ctx.fill();ctx.lineWidth=1.4;ctx.strokeStyle='#3e4b36';ctx.stroke();
+      ctx.beginPath();ctx.ellipse(px+s*.5,py+s*.54,s*.23,s*.2,0,0,Math.PI*2);ctx.strokeStyle='#a08862';ctx.lineWidth=.8;ctx.stroke();
+      line(px+s*.42,py+s*.49,px+s*.5,py+s*.57,'#aaca6d',1.5);line(px+s*.5,py+s*.57,px+s*.58,py+s*.49,'#aaca6d',1.5);
     }
     if(x===level.start[0]&&y===level.start[1]) {
       ctx.beginPath();ctx.arc(px+s*.5,py+s*.5,s*.13,0,Math.PI*2);ctx.strokeStyle='#8a987b';ctx.lineWidth=.9;ctx.stroke();
@@ -187,7 +226,7 @@
     for (const sw of level.switches) if (sw.x===x&&sw.y===y) {
       const cx=px+s/2,cy=py+s/2,sz=s*.53;
       const active=E.activeSwitches(level,run.state).includes(sw);
-      ctx.fillStyle=active?'#92ab81':sw.hard?'#bbcdd0':'#c5d5b5';ctx.strokeStyle='#596e50';ctx.lineWidth=1.5;
+      ctx.fillStyle=active?'#97ad69':sw.hard?'#bbcdd0':'#c5d5b5';ctx.strokeStyle='#596e50';ctx.lineWidth=1.5;
       ctx.beginPath(); if(sw.hard)ctx.rect(cx-sz/2,cy-sz/2,sz,sz);else ctx.arc(cx,cy,sz/2,0,Math.PI*2);ctx.fill();ctx.stroke();
       ctx.font=`600 ${s*(sw.mask===3?.23:.3)}px Georgia`;ctx.fillStyle='#394f35';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(sw.mask===3?'AB':sw.mask===1?'A':'B',cx,cy+1);
     }
@@ -203,16 +242,16 @@
     ctx.fillStyle='#46523a24';ctx.beginPath();ctx.ellipse(px+fw/2+s*.08,py+fh/2+s*.08,fw*.42,fh*.36,0,0,Math.PI*2);ctx.fill();
     ctx.save();ctx.setLineDash([3,3]);polygon([[px+s*.1,py+s*.1],[px+fw-s*.1,py+s*.1],[px+fw-s*.1,py+fh-s*.1],[px+s*.1,py+fh-s*.1]],null,'#64785e',1);ctx.restore();
     if(won){z*=.4;ctx.globalAlpha=.76;}
-    polygon([[x,y+h-z],[x+w,y+h-z],[x+w,y+h],[x,y+h]],'#8f9a87','#4e5d46',1.4);
-    polygon([[x+w,y-z],[x+w+slant,y-z-slant],[x+w+slant,y+h-slant],[x+w,y+h]],'#a0ad98','#4e5d46',1.1);
-    polygon([[x,y-z],[x+slant,y-z-slant],[x+w+slant,y-z-slant],[x+w,y-z]],'#d5ddc9','#4e5d46',1.1);
-    polygon([[x,y-z],[x+w,y-z],[x+w,y+h-z],[x,y+h-z]],'#b8c5aa','#4e5d46',1.5);
+    polygon([[x,y+h-z],[x+w,y+h-z],[x+w,y+h],[x,y+h]],'#8f9a87','#365137',1.4);
+    polygon([[x+w,y-z],[x+w+slant,y-z-slant],[x+w+slant,y+h-slant],[x+w,y+h]],'#a0ad98','#365137',1.1);
+    polygon([[x,y-z],[x+slant,y-z-slant],[x+w+slant,y-z-slant],[x+w,y-z]],'#d5ddc9','#365137',1.1);
+    polygon([[x,y-z],[x+w,y-z],[x+w,y+h-z],[x,y+h-z]],'#b8c5aa','#365137',1.5);
     line(x+s*.12,y-z+s*.09,x+w-s*.07,y-z+s*.07,'#e8eddf',1.1);
     line(x+s*.12,y-z+s*.15,x+s*.25,y-z+s*.14,'#7b8d6d',.9);
     line(x+w-s*.25,y+h-z-s*.09,x+w-s*.1,y+h-z-s*.15,'#758569',.9);
     for(let k=0;k<4;k++){const xx=x+w*.55+k*s*.07;line(xx,y+h-z+s*.04,xx-s*.08,y+h-s*.04,'#65785c88',.8);}
-    if(p.o==='X')line(px+s,py+s*.27-z,px+s,py+fh-s*.27-z,'#788b6a',1);
-    if(p.o==='Y')line(px+s*.27,py+s-z,px+fw-s*.27,py+s-z,'#788b6a',1);
+    if(p.o==='X')line(px+s,py+s*.27-z,px+s,py+fh-s*.27-z,'#576340',1);
+    if(p.o==='Y')line(px+s*.27,py+s-z,px+fw-s*.27,py+s-z,'#576340',1);
     if(p.o==='U') {
       ctx.beginPath();ctx.arc(x+w*.5,y+h*.5-z,s*.06,0,Math.PI*2);ctx.fillStyle='#657957';ctx.fill();
     }
@@ -239,6 +278,19 @@
     ctx.fillStyle='#919d7d33';
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){ctx.beginPath();ctx.arc(layout.ox+(x+.5)*size,layout.oy+(y+.5)*size,.8,0,Math.PI*2);ctx.fill();}
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const type=E.tile(level,x,y);if(type!=='.'&&type!==' ')tileAt(x,y,type);}
+    if (preview) {
+      ctx.save();
+      ctx.lineWidth = Math.max(1.5, size*.04);
+      for (const direction of preview === 'block' ? E.DIRECTIONS : [preview]) {
+        const unsafe = E.step(level, run.state, direction).status === 'failed';
+        ctx.strokeStyle = unsafe ? '#a14d35' : '#547249';
+        ctx.setLineDash(unsafe ? [size*.12, size*.08] : []);
+        for (const [x,y] of landingTiles(direction)) {
+          ctx.strokeRect(layout.ox+(x+.1)*size, layout.oy+(y+.1)*size, size*.8, size*.8);
+        }
+      }
+      ctx.restore();
+    }
     drawBlock();
   }
   new ResizeObserver(draw).observe($('board-wrap'));

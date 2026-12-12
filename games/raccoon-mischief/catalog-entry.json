@@ -3,8 +3,8 @@
   "description": "在早市、花园和洗衣巷搬动小物件，逗逗会寻找、追赶和归位的邻居，写满18件恶作剧手记。",
   "path": "./games/raccoon-mischief/index.html",
   "category": "解谜",
-  "color": "#dce5d8",
-  "cover": "./games/raccoon-mischief/cover-boop.webp",
+  "color": "#fcf2df",
+  "cover": "./games/raccoon-mischief/cover-play.webp",
   "locales": {
     "en": { "title": "Raccoon Mischief", "description": "Move little objects around a market, garden and laundry lane. Tease neighbours who search, chase and tidy up, and fill a notebook with 18 pranks." },
     "ja": { "title": "いたずらアライグマ", "description": "朝市、庭、洗濯小路で物を動かそう。探したり追いかけたり片づけたりする住民と、18のいたずらを楽しもう。" },

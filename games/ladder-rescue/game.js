@@ -1,5 +1,9 @@
 (function () {
   'use strict';
+  const rangerArt = typeof Image === 'function' ? new Image() : null;
+  if (rangerArt) rangerArt.src = './ranger.webp';
+  const jewelArt = typeof Image === 'function' ? new Image() : null;
+  if (jewelArt) jewelArt.src = './jewel.webp';
   const E = window.LadderRescue, levels = window.LadderLevels, I = window.BooplandI18n, Store = window.LadderStorage;
   const $ = id => document.getElementById(id), t = (k, v) => I.t('ladder.' + k, v);
   const canvas = $('board'), ctx = canvas.getContext('2d');
@@ -70,16 +74,16 @@
     ctx.save(); ctx.translate(x,y);
     if (ch === '#' || ch === 'B') {
       const rock=ch==='#', j=((x*11+y*7)%5)*.008;
-      line([[.03,.04+j],[.96,.03],[.98,.94],[.04,.97]],rock?'#9ca78f':'#b1a38c',.04,true,rock?'#dbe0d0':'#e8dfcd');
-      line([[.09,.17],[.88,.13]],rock?'#b8c0ac':'#d3c7b1',.022);
-      if(!rock){line([[.03,.52],[.97,.49]],'#c8bda8',.03);line([[.55,.05],[.54,.5]],'#c8bda8',.03);line([[.31,.53],[.29,.94]],'#c8bda8',.03);}
-      else {line([[.18,.7],[.38,.51],[.59,.58]],'#bec5b5',.025);line([[.64,.83],[.82,.69]],'#bec5b5',.025);}
+      line([[.03,.04+j],[.96,.03],[.98,.94],[.04,.97]],rock?'#6d604e':'#995939',.04,true,rock?'#a9b399':'#e9a36d');
+      line([[.09,.17],[.88,.13]],rock?'#c4d2ad':'#ffe5ab',.022);
+      if(!rock){line([[.03,.52],[.97,.49]],'#a7613e',.03);line([[.55,.05],[.54,.5]],'#a7613e',.03);line([[.31,.53],[.29,.94]],'#a7613e',.03);}
+      else {line([[.18,.7],[.38,.51],[.59,.58]],'#7b8465',.025);line([[.64,.83],[.82,.69]],'#7b8465',.025);}
       line([[.08,.85],[.13,.89],[.34,.88]],'#827a595b',.029);
       line([[.58,.75],[.66,.67],[.70,.56]],'#fff5d6a4',.03);
     } else if(ch==='H') {
-      line([[.29,0],[.27,1]],'#ad966e',.065);line([[.71,0],[.73,1]],'#ad966e',.065);
+      line([[.29,0],[.27,1]],'#784c27',.102);line([[.71,0],[.73,1]],'#784c27',.102);
       for(const y of [.16,.46,.76]) {
-        line([[.27,y+.015],[.72,y]],'#a28d65',.055);
+        line([[.27,y+.015],[.72,y]],'#a86d2f',.092);
         line([[.34,y-.03],[.62,y-.035]],'#eddbb380',.025);
       }
     } else if(ch==='-') {
@@ -92,8 +96,13 @@
     ctx.save();ctx.translate(p.x,p.y);
     if(p.respawn)ctx.globalAlpha=.32;
     const trapped=guard&&p.trapped, bar=E.tile(state,p.x,p.y)==='-', ladder=E.tile(state,p.x,p.y)==='H';
-    const shift=trapped?.16:0, ink=guard?'#655b65':'#3f5744', coat=guard?'#b6979f':'#8fa487';
+    const shift=trapped?.16:0, ink=guard?'#655b65':'#3f5744', coat=guard?'#b67267':'#8fa487';
     if(!guard&&p.shield) {ctx.setLineDash([.1,.08]);circle(.5,.5,.47,null,'#5b8065',.045);ctx.setLineDash([]);}
+    if (!guard && rangerArt?.naturalWidth) {
+      ctx.drawImage(rangerArt, .12, -.06, .76, 1.06);
+      ctx.restore();
+      return;
+    }
     line([[.32,.75+shift],[.24,.94],[.12,.94]],ink,.08);line([[.64,.75+shift],[.75,.94],[.87,.94]],ink,.08);
     line([[.3,.42+shift],[.7,.41+shift],[.75,.77+shift],[.25,.78+shift]],ink,.045,true,coat);
     if(!guard){line([[.21,.46+shift],[.12,.53+shift],[.16,.74+shift],[.31,.73+shift]],ink,.04,true,'#c8ad79');}
@@ -111,7 +120,7 @@
   }
   function draw() {
     if(!ctx)return;
-    ctx.setTransform(dpr*pixels,0,0,dpr*pixels,0,0);ctx.clearRect(0,0,23,17);ctx.fillStyle='#fffdf3';ctx.fillRect(0,0,23,17);ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.setTransform(dpr*pixels,0,0,dpr*pixels,0,0);ctx.clearRect(0,0,23,17);ctx.fillStyle='#fff0ca';ctx.fillRect(0,0,23,17);ctx.lineCap='round';ctx.lineJoin='round';
     for(let y=0;y<17;y++)for(let x=0;x<23;x++) {
       drawTile(E.tile(state,x,y),x,y);
       if((x*17+y*7)%9===0){ctx.fillStyle='#7a806510';ctx.fillRect(x+.23,y+.55,.025,.025);}
@@ -131,6 +140,10 @@
     }
     for(const pos of state.gold) {
       const [x,y]=pos.split(',').map(Number);
+      if (jewelArt?.naturalWidth) {
+        ctx.drawImage(jewelArt, x + .15, y + .17, .7, .63);
+        continue;
+      }
       line([[x+.5,y+.25],[x+.76,y+.48],[x+.5,y+.78],[x+.24,y+.48]],'#a48348',.05,true,'#ddbf77');
       line([[x+.5,y+.29],[x+.48,y+.69]],'#f6e7b9',.035);line([[x+.25,y+.48],[x+.73,y+.48]],'#b99856',.025);
     }

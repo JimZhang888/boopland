@@ -40,7 +40,7 @@
       this.path(c => c.ellipse(x, y, rx, ry, angle, 0, Math.PI * 2), stroke, 1.4, fill);
     }
     star(x, y, radius, fill, angle = 0) {
-      this.path(c => { for (let i = 0; i < 10; i++) { const a = angle - Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? radius * .46 : radius; const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); }, '#ac9156', 1.4, fill);
+      this.path(c => { for (let i = 0; i < 10; i++) { const a = angle - Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? radius * .46 : radius; const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); }, '#96682f', 1.4, fill);
     }
     plant(x, y, size, flip = 1) {
       const c = this.ctx; c.save(); c.translate(x, y); c.scale(flip * size, size);
@@ -120,13 +120,13 @@
         if (!r.cut && state.status !== 'won') {
           const end = state.candy, d = Math.hypot(r.x - end.x, r.y - end.y), slack = Math.max(0, r.length - d);
           const middle = { x: (r.x + end.x) / 2, y: (r.y + end.y) / 2 + Math.min(28, slack * .6) };
-          this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#94836a', 4.5);
-          c.save(); c.setLineDash([3, 6]); this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#ead6a9', 1.7); c.restore();
+          this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#805035', 5);
+          c.save(); c.setLineDash([3, 6]); this.path(p => { p.moveTo(r.x, r.y); p.quadraticCurveTo(middle.x, middle.y, end.x, end.y); }, '#efc98a', 2.7); c.restore();
           this.path(p => { p.moveTo(r.x + 1.5, r.y); p.quadraticCurveTo(middle.x + 1.5, middle.y, end.x + 1.5, end.y); }, '#674f3961', .9);
         }
         c.save(); if (r.cut) c.globalAlpha = .42;
-        this.ellipse(r.x, r.y, 17, 16, '#eee7d2', '#92977d');
-        this.ellipse(r.x + .7, r.y - .5, 12.5, 12, '#f7f3e6', '#c2b998');
+        this.ellipse(r.x, r.y, 17, 16, '#d6b07b', '#825d3a');
+        this.ellipse(r.x + .7, r.y - .5, 12.5, 12, '#fff1c6', '#aa7b46');
         c.font = '16px Georgia, serif'; c.fillStyle = '#656c56'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(r.id + 1), r.x, r.y + 1);
         if (r.cut) this.path(p => { p.moveTo(r.x - 10, r.y + 10); p.lineTo(r.x + 11, r.y - 10); }, '#8a927c', 1);
         c.restore();
@@ -180,7 +180,7 @@
         if (s.collected) return;
         const bob = this.reduced.matches || state.paused ? 0 : Math.sin(clock * 2 + i * 1.2) * 2;
         this.ellipse(s.x, s.y + bob, 24, 24, '#eadd9f18', null);
-        this.star(s.x, s.y + bob, 14, '#ebd693', -.09 + i * .08);
+        this.star(s.x, s.y + bob, 14, '#f6c75c', -.09 + i * .08);
         this.path(p => { p.moveTo(s.x - 5, s.y - 4 + bob); p.lineTo(s.x - 2, s.y - 6 + bob); }, '#fff6cf', 1.4);
       });
       this.rabbit(state, clock);

@@ -8,8 +8,8 @@
   frog.src = './assets/boop-frog.webp';
   const game = new E.Game(), keys = new Set(), effects = [];
   const colors = [
-    { fill:'#d49b87', edge:'#805f53', mark:'◇' }, { fill:'#adc09a', edge:'#5c7452', mark:'○' },
-    { fill:'#99b5c3', edge:'#4d7186', mark:'△' }, { fill:'#d7bf7f', edge:'#87713e', mark:'+' },
+    { fill:'#df8e76', edge:'#8f503f', mark:'◇' }, { fill:'#a9c28b', edge:'#536f43', mark:'○' },
+    { fill:'#94b9cc', edge:'#41677e', mark:'△' }, { fill:'#e3c16f', edge:'#846127', mark:'+' },
     { fill:'#b9a3c2', edge:'#785f84', mark:'□' }
   ];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,10 +87,10 @@
     const path = game.path.samples;
     pencilPath(c, path, 58, '#ab88594f');
     pencilPath(c, path, 54, '#ae9168');
-    pencilPath(c, path, 51, '#e7d1a5');
+    pencilPath(c, path, 51, '#efd7aa');
     pencilPath(c, path, 45, '#ab8b64');
     pencilPath(c, path, 42, '#cfb38b');
-    pencilPath(c, path, 33, '#e1c9a2');
+    pencilPath(c, path, 33, '#dfc596');
     c.setLineDash([2, 11]); pencilPath(c, path, 1.5, '#a6b09490'); c.setLineDash([]);
     const edge = side => path.filter((_, i) => i % 3 === 0).map(p => {
       const v = game.path.at(p.s); return { x:p.x - v.ty * 25 * side, y:p.y + v.tx * 25 * side };
@@ -125,7 +125,7 @@
   function marble(c, x, y, color, radius = E.RADIUS, alpha = 1) {
     const paint = colors[color];
     c.save(); c.globalAlpha = alpha; c.translate(x, y); c.scale(radius / 18, radius / 18);
-    c.beginPath(); c.ellipse(1, 2, 18, 18, 0, 0, Math.PI * 2); c.fillStyle = '#52624412'; c.fill();
+    c.beginPath(); c.ellipse(1, 2, 18, 18, 0, 0, Math.PI * 2); c.fillStyle = '#533b2429'; c.fill();
     c.beginPath(); c.ellipse(0, 0, 17.6, 18, -0.2, 0, Math.PI * 2);
     const pigment = c.createRadialGradient(-5, -7, 1, 0, 1, 21);
     pigment.addColorStop(0, paint.fill + '94');
@@ -153,7 +153,7 @@
     if (frog.complete && frog.naturalWidth) {
       ctx.save();
       ctx.rotate(-Math.PI / 2);
-      const width = 89, height = width * frog.naturalHeight / frog.naturalWidth;
+      const width = 96, height = width * frog.naturalHeight / frog.naturalWidth;
       ctx.drawImage(frog, -width * .49, -height / 2, width, height);
       ctx.restore();
     } else drawFrogOutline();

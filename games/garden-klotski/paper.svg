@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><filter id="p"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="17" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#p)" opacity=".65"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240">
+  <filter id="grain" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".49 .58" numOctaves="3" seed="17" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="2.1" intercept="-.48"/>
+      <feFuncG type="linear" slope="2.1" intercept="-.52"/>
+      <feFuncB type="linear" slope="2.1" intercept="-.58"/>
+      <feFuncA type="linear" slope=".08"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>
