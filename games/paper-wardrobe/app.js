@@ -52,10 +52,11 @@
     $('categories').innerHTML=E.categories.map(id=>`<button data-category="${id}" aria-pressed="${id===category}" title="${escape(t(id))}" aria-label="${escape(t(id))}">${A.icon(id)}<span>${escape(t(id))}</span></button>`).join('');
   }
   const featured={
-    top:['oatKnit','mintCrop','laceCami','roseBlouse','navyCrop','peachCrop','coralCami','daisyTank','courtPolo','yogaTee','trackZip'],
-    hair:['honeyBob','straightLob','collarWaves','pearlLob','sportPony','doubleBun','braidedUpdo'],
+    top:['oatKnit','cherryTee','moonTee','marinerTee','catTee','pocketTee','sunTee','mintCrop','laceCami','roseBlouse','navyCrop','peachCrop','coralCami','daisyTank','courtPolo','yogaTee','trackZip'],
+    hair:['honeyBob','himeBlack','pixieBlack','twinBlack','straightLob','collarWaves','pearlLob','sportPony','doubleBun','braidedUpdo'],
+    feet:['blackSheer','nudeSheer','whiteSheer'],
     dress:['rubyGown','ivyGown','sailorSwim','teaDress','champagneGown','iceGown','violetGown','noirGown','dotSwim','surfSuit'],
-    bottom:['sagePleats','graphiteYoga','runShorts','denimMini','lilacYoga','courtSkirt','roseMini','trackPants','tierMini','latteMini'],
+    bottom:['sagePleats','cuffJeans','cargoJeans','slimJeans','flareJeans','denimShorts','graphiteYoga','runShorts','denimMini','lilacYoga','courtSkirt','roseMini','trackPants','tierMini','latteMini'],
     accessory:['rubyHeart','jadeDrop','moonChain','daisyChain','pearlBangle','goldCuff','jadeBangle','silkBand','leatherWatch','petalWatch','sportWatch','goldWatch','crystalCrown','daisyCrown','roundSpecs','sunSpecs']
   };
   function renderItems(){

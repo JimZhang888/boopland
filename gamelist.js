@@ -478,7 +478,7 @@ window.GAME_LIST = [
     compositeScore: 85.8,
     category: "动作",
     color: "#fcf2df",
-    cover: "./games/cloud-leap/cover-play.webp",
+    cover: "./games/cloud-leap/cover-crouch.webp",
     locales: {
       en: { title: "Cloud Letters · Jump", description: "Hold to charge, release to leap, and join a little girl among flowers and floating islands." },
       ja: { title: "雲からの手紙 · ジャンプ", description: "長押しで力をため、離してジャンプ。少女と花や霧に包まれた浮島を旅しよう。" },
@@ -4808,6 +4808,43 @@ window.GAME_LIST = [
       de: { title: "Hasen-Mix", description: "Lass Häschen fallen und vereine gleiche Paare. Baue Ketten auf und erreiche den Mondhasen auf Stufe 10." },
       es: { title: "Conejitos", description: "Suelta conejitos y une parejas iguales para que crezcan. Encadena fusiones hasta el conejo lunar de nivel 10." },
       'pt-BR': { title: "Coelhinhos", description: "Solte e junte coelhinhos iguais para que cresçam. Faça sequências até chegar ao coelho lunar de nível 10." }
+    }
+  },
+  {
+    title: "纸上马戏团",
+    description: "骑狮子穿双火圈，走钢索、跳彩球，再来一场空中飞人。带小兔在十二场演出中收集星星。",
+    path: "./games/paper-circus/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/paper-circus/cover-play.webp",
+    compositeScore: 92.0,
+    order: 178,
+    locales: {
+      en: { title: "Paper Circus", description: "Ride through fire hoops, walk the high wire, hop across balls and flip on the trapeze. Win stars in twelve shows." },
+      ja: { title: "紙のサーカス", description: "火の輪くぐり、綱渡り、玉跳び、空中ブランコ。ウサギと十二の公演で星を集めよう。" },
+      ko: { title: "종이 서커스", description: "불의 고리, 줄타기, 공 뛰기, 공중그네까지! 토끼와 함께 열두 공연에서 별을 모아요." },
+      fr: { title: "Cirque de papier", description: "Cercles de feu, fil tendu, ballons et trapèze. Aidez le lapin à gagner des étoiles dans douze numéros." },
+      de: { title: "Papierzirkus", description: "Feuerringe, Hochseil, Ballsprünge und Trapez. Sammle mit dem Hasen Sterne in zwölf Shows." },
+      es: { title: "Circo de papel", description: "Aros de fuego, cuerda floja, pelotas y trapecio. Ayuda al conejo a ganar estrellas en doce funciones." },
+      'pt-BR': { title: "Circo de papel", description: "Aros de fogo, corda bamba, bolas e trapézio. Ajude o coelho a ganhar estrelas em doze apresentações." }
+    }
+  },
+  {
+    title: "女神的衣橱",
+    description: "挑妆发，试衣裙，在八处水彩布景里拍下你的时装写真。",
+    path: "./games/goddess-wardrobe/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/goddess-wardrobe/cover-play.webp",
+    order: 179,
+    locales: {
+      en: { title: "Goddess Wardrobe", description: "Style hair, makeup and outfits, then take portraits in eight watercolor settings." },
+      ja: { title: "女神のクローゼット", description: "髪型やメイク、服を選んで、八つの水彩の背景で写真を撮ろう。" },
+      ko: { title: "여신의 옷장", description: "헤어와 메이크업, 의상을 고르고 여덟 가지 수채화 배경에서 사진을 찍어요." },
+      fr: { title: "Dressing de déesse", description: "Choisissez coiffure, maquillage et tenue puis posez dans huit décors à l’aquarelle." },
+      de: { title: "Göttinnenschrank", description: "Wähle Frisur, Make-up und Mode und fotografiere deinen Look vor acht Aquarellkulissen." },
+      es: { title: "Armario de diosa", description: "Elige peinado, maquillaje y ropa y saca fotos en ocho escenarios de acuarela." },
+      'pt-BR': { title: "Closet da deusa", description: "Escolha penteado, maquiagem e roupas e tire fotos em oito cenários de aquarela." }
     }
   },
   // 新增示例（删除每行开头的 //，修改内容即可）：

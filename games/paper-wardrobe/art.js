@@ -56,6 +56,7 @@
   const skinColors=['#ffdbb8','#dc996c','#a66342'];
   const portraits={
     // chin x, chin y, scale, crown of head (without bun), centre of lips
+    himeBlack:[352,610,.164,43,515],pixieBlack:[350,606,.164,42,513],twinBlack:[352,609,.164,44,515],
     honeyBob:[190,292,.329,42,246],inkBraid:[149,282,.340,41,236],chestnutWaves:[200,286,.337,41,241],
     cloudBun:[143,352,.328,42,309],shortAsh:[151,319,.326,34,272],rosePony:[138,329,.331,39,283],
     ribbonBraid:[170,292,.324,43,243],
@@ -130,7 +131,7 @@
     </defs>`;
   }
   const palettes={
-    hairColor:['','#362936','#995137','#dca557','#b96578','#77629b'],
+    hairColor:['','#232329','#995137','#dca557','#b96578','#77629b'],
     lipColor:['','#e87761','#cf506a','#b82438','#a54261','#954c3e']
   };
   function hair(outfit,p){
@@ -143,7 +144,11 @@
       // Keep the painted pencil shading. Isolate the face and its fine features
       // before mapping the remaining luminance range to the selected dye.
       const rgb=palettes.hairColor[hairColor].slice(1).match(/../g).map(c=>parseInt(c,16)/255);
-      const ramp=rgb.map((n,i)=>`<feFunc${'RGB'[i]} type="table" tableValues="${[n*.12,n*.57,n,n*.67+.33,n*.25+.75].join(' ')}"/>`).join('');
+      // Preserve highlights on black hair and lift its dark midtones for other dyes.
+      const tones=n=>hairColor===1?[.025,n*.62,n,n+.16,n+.52]:
+        E.byId[id].color==='black'?[n*.28,n,n*.7+.3,n*.45+.55,n*.2+.8]:
+        [n*.12,n*.57,n,n*.67+.33,n*.25+.75];
+      const ramp=rgb.map((n,i)=>`<feFunc${'RGB'[i]} type="table" tableValues="${tones(n).join(' ')}"/>`).join('');
       result=`<defs>
         <g id="${p}portrait">${portrait}</g>
         <filter id="${p}dye" color-interpolation-filters="sRGB">
@@ -195,7 +200,7 @@
     // is drawn under them. Omit skin covered by opaque fabric.
     if(bare&&!coat)return clip(p+'torso','M191 124H329V'+(E.byId[shirt].kind==='crop'?269:196)+'H191Z',body);
     // Clavicle coverage follows the actual collar instead of a rectangular patch.
-    const width=coat?18:({
+    const width=coat?18:E.byId[shirt].kind==='tee'?27:({
       oatKnit:19,sageCardigan:22,sailorShirt:20,blueStripe:31,
       linenShirt:18,cocoaVest:19,lilacKnit:21,fernBlouse:27,courtPolo:18,
       trackZip:16,yogaTee:26,starDress:31,noirGown:41,iceGown:29,violetGown:28,
@@ -293,37 +298,51 @@
     const {socks,shoes:foot,bottom,dress}=outfit;
     const fullLength=['pants','trousers'].includes(E.byId[bottom]?.kind);
     const tall=foot==='rainBoots'||foot==='forestBoots';
-    const y=E.byId[dress]?.kind==='swim'?310:bottom==='runShorts'?314:324;
+    const y=E.byId[dress]?.kind==='swim'?310:bottom==='runShorts'?314:bottom==='denimShorts'?317:324;
     const legs=picture(socks==='darkTights'?socks:'legs',213,y,94,578-y);
     const socked=socks==='creamSocks'||socks==='laceSocks';
     const tights=socks==='darkTights';
     const material=tights?'#635c65':`url(#${p}skinFoot)`;
     // The ankle overlaps the painted shin with a soft join instead of a hard cuff.
-    const instep=path(fit[foot]?model.instep:'M233 546L233 556Q232 564 229 577L229 589Q240 596 251 589L251 577Q248 564 247 556L247 546',material,
+    const footShape=fit[foot]?model.instep:'M233 546L233 556Q232 564 229 577L229 589Q240 596 251 589L251 577Q248 564 247 556L247 546';
+    const instep=path(footShape,material,
       `stroke="${tights?'#493e47':'#b27353'}" stroke-width=".6"`);
+    const pair=art=>art+group(art,'transform="translate(520 0) scale(-1 1)"');
     const fadeStart=fit[foot]?544:546;
     const feet=`<defs>
       <linearGradient id="${p}skinFoot"><stop stop-color="#efaf88"/><stop offset=".43" stop-color="#ffdfbf"/><stop offset="1" stop-color="#f4b58f"/></linearGradient>
       <linearGradient id="${p}fade" gradientUnits="userSpaceOnUse" x1="0" y1="${fadeStart}" x2="0" y2="${fadeStart+12}"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
       <mask id="${p}heel"><rect x="220" y="540" width="80" height="60" fill="url(#${p}fade)"/></mask>
-    </defs>`+group(instep+group(instep,'transform="translate(520 0) scale(-1 1)"'),`mask="url(#${p}heel)"`);
-    const shins=fullLength?clip(p+'ankle','M205 535H315V597H205Z',legs):legs;
-    const base=tights?layer(socks,shins+feet):tint(shins+feet);
-    if(!socked)return base;
+    </defs>`+group(pair(instep),`mask="url(#${p}heel)"`);
+    const visible=art=>fullLength?clip(p+'ankle','M205 535H315V597H205Z',art):art;
+    const base=tights?layer(socks,legs+feet):tint(legs+feet);
+    const hosiery=E.byId[socks];
+    if(hosiery?.kind==='sheer'){
+      // Follow the same ankle seam on the translucent fabric and the skin.
+      const fabric=picture(socks,213,y,94,578-y);
+      const toe=group(pair(path(footShape,hosiery.fill)),`mask="url(#${p}heel)"`);
+      // Apply opacity once so the overlap at the ankle never looks like a cuff.
+      return visible(base+layer(socks,group(fabric+toe,`opacity="${hosiery.opacity}"`)));
+    }
+    if(!socked)return visible(base);
     let knit=centre(socks,socks==='creamSocks'?515:524,75,socks==='creamSocks'?83:74);
     if(fullLength||tall){
       const left='M233 545H247V556L252 580V597H228V580L233 556Z';
       const right='M273 545H287V556L292 580V597H268V580L273 556Z';
       knit=clip(p+'underCuff',left+right,knit);
     }
-    return base+layer(socks,knit);
+    return visible(base)+layer(socks,knit);
   }
-  function lowerGarment(id,foot){
+  function lowerGarment(id,foot,p){
     const [w,h]=sprites[id];
     if(fit[id])return registered(id);
-    const loose=id==='trackPants'||id==='cocoaTrousers';
+    const loose=['trackPants','cocoaTrousers','cuffJeans','cargoJeans','flareJeans'].includes(id);
     const tuck=loose&&(foot==='rainBoots'||foot==='forestBoots');
-    return centre(id,model.bottomY(E.byId[id]),w,tuck?267:h);
+    const garment=centre(id,model.bottomY(E.byId[id]),w,tuck?278:h);
+    if(!tuck)return garment;
+    // Narrow loose cuffs just inside each boot. Both boot openings end at y=523.
+    const opening='M180 240H340V517L294 522V535H266V522H254V535H226V522L180 517Z';
+    return clip(p+'bootTuck',opening,garment);
   }
   function doll(outfit,p){
     const {top,dress,bottom,coat,shoes:foot,skin,prop:held,bag}=outfit;
@@ -353,7 +372,7 @@
     }
 
     const upper=layer(shirt,group(fabric,`id="${p}shirt"`));
-    const lower=bottom?layer(bottom,lowerGarment(bottom,foot)):'';
+    const lower=bottom?layer(bottom,lowerGarment(bottom,foot,p)):'';
     // The zipped jacket has an untucked ribbed hem.
     body+=jacket?lower+upper:upper+lower;
     if(pants)body+=footwear;

@@ -1,16 +1,15 @@
 (() => {
 'use strict';
-  const sketches = Object.create(null);
-  if (typeof Image === 'function') {
-    for (const key of 'meadow autumn'.split(' ')) {
-      const image = new Image();
-      image.src = './' + key + '.webp';
-      sketches[key] = image;
-    }
+const sketches = Object.create(null);
+if (typeof Image === 'function') {
+  for (const key of ['xia-crouch', 'xia', 'meadow', 'autumn']) {
+    const image = new Image();
+    image.src = './' + key + '.webp';
+    sketches[key] = image;
   }
-  const xiaArt = typeof Image === 'function' ? new Image() : null;
-  if (xiaArt) xiaArt.src = './xia.webp';
-const { PERFECT_RX, PERFECT_RY, clamp, chargePower, landingPoint, classifyLanding, landingPowerRange } = window.CloudLeapPhysics;
+}
+const xiaArt = sketches.xia;
+const { clamp, chargePower, landingPoint, classifyLanding } = window.CloudLeapPhysics;
 const I18n = window.BooplandI18n;
 const t = (key, values) => I18n.t('cloudLeap.' + key, values);
 
@@ -18,49 +17,60 @@ const $ = id => document.getElementById(id);
 const canvas = $('game'), ctx = canvas.getContext('2d');
 const jumpButton = $('jump'), overlay = $('overlay');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let width = 1100, height = 534, scale = 1, now = 0, lastFrame = 0, anchorX = .43, chapterBottom = 0;
+let width = 1100, height = 534, scale = 1, now = 0, lastFrame = 0, chapterBottom = 0;
 let state = 'ready', chargeStart = 0, power = 0, score = 0, combo = 0, steps = 0, best = 0;
 let platforms = [], current = 0, player = {x:0,y:0}, camera = {x:0,y:0}, flight = null;
-let particles = [], rings = [], toastUntil = 0, landBounce = 0, landingFacing = 1, sound = false, audioContext;
+let particles = [], toastUntil = 0, landBounce = 0, landingFacing = 1, sound = false, audioContext;
 let activeInput = null, modalMode = '', previousFocus = null;
 let frozenAt = null, timeOffset = 0, toastKey = '', toastValues = {};
 const gameTime = () => (frozenAt === null ? performance.now() : frozenAt) - timeOffset;
 function freeze() { if (frozenAt === null) frozenAt = performance.now(); }
 function thaw() { if (frozenAt !== null) { timeOffset += performance.now() - frozenAt; frozenAt = null; } }
-let randomState = 123456;
+let gapBag = [];
 try { const stored = Number(localStorage.getItem('boopland-cloud-leap-best')); best = Number.isFinite(stored) && stored > 0 ? stored : 0; sound = localStorage.getItem('boopland-cloud-leap-sound') === 'on'; } catch {}
 $('best').textContent = best;
-const rand = () => { randomState = (randomState * 1664525 + 1013904223) >>> 0; return randomState / 4294967296; };
+const rand = Math.random;
 const ellipse = (x,y,rx,ry,color) => {ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();};
 const path = (points,fill,stroke,lineWidth=1) => {ctx.beginPath(); points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lineWidth;ctx.stroke();}};
 const line = (points,color,lineWidth=1) => {ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.strokeStyle=color;ctx.lineWidth=lineWidth;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();};
-const screen = (x,y) => ({x:width*anchorX+(x-camera.x)*scale,y:height*.65+(y-camera.y)*scale});
+const screen = (x,y) => ({x:width*.5+(x-camera.x)*scale,y:height*.65+(y-camera.y)*scale});
 
 function makePlatform(x,y,i) {return {x,y,rx:i===0?83:70-rand()*8,ry:i===0?35:30-rand()*2,seed:rand()*100,kind:i%5};}
+// Use each band once per three jumps without repeating at a boundary.
+// Even from the far rim, the longest jump fits within 452 (374 + 70).
+const gaps = [[164,190], [236,270], [320,374]];
 function appendPlatform() {
-  const last = platforms.at(-1), i = last.index+1;
-  const direction = i===1 ? 1 : (i%4===2 || i%4===3 ? -1 : 1);
-  const distance = i===1 ? 209 : 172+rand()*83+Math.min(steps,35)*.7;
-  const p = makePlatform(last.x+direction*distance,last.y-(84+rand()*34),i);p.index=i;platforms.push(p);
+  const last = platforms.at(-1), index = last.index + 1;
+  if (!gapBag.length) gapBag = [0,1,2];
+  const choices = gapBag.filter(band => band !== last.band);
+  const band = index === 1 ? 1 : choices[Math.floor(rand() * choices.length)];
+  gapBag.splice(gapBag.indexOf(band), 1);
+  const [min,max] = gaps[band];
+  const distance = index === 1 ? 230 : min + rand() * (max - min);
+  const rise = band === 0 ? 68 + rand() * 18 : 78 + rand() * 40;
+  const direction = index % 4 === 2 || index % 4 === 3 ? -1 : 1;
+  const dx = Math.sqrt(distance ** 2 - rise ** 2);
+  platforms.push({...makePlatform(last.x + direction * dx, last.y - rise, index), index, band});
+}
+function cameraTarget() {
+  const here = platforms[current];
+  return {x: (here.x + platforms[current+1].x) / 2, y: here.y};
 }
 function reset() {
   thaw();
-  randomState = 64217;state='ready';current=0;score=0;combo=0;steps=0;power=0;activeInput=null;flight=null;
+  gapBag=[];state='ready';current=0;score=0;combo=0;steps=0;power=0;activeInput=null;flight=null;
   platforms=[{...makePlatform(0,0,0),index:0}];for(let i=0;i<4;i++)appendPlatform();
-  player={x:0,y:0};camera={x:0,y:0};anchorX=width<600?.38:.43;particles=[];rings=[];landBounce=0;
+  player={x:0,y:0};camera=cameraTarget();particles=[];landBounce=0;
   $('score').textContent='0';$('chapter').textContent=t('chapter0');$('first-hint').style.opacity='1';
-  overlay.hidden=true;modalMode='';setPower(0);jumpButton.disabled=false;updateChargeUI(false);updateZone();toastUntil=0;$('toast').classList.remove('show');
+  overlay.hidden=true;modalMode='';jumpButton.disabled=false;updateChargeUI(false);toastUntil=0;$('toast').classList.remove('show');
 }
 function resize() {
-  const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;scale=Math.min(width/(width<600?620:770), height/490,1.22);
+  const rect=canvas.getBoundingClientRect();width=rect.width;height=rect.height;scale=Math.min(width/570, height/480,1.22);
   chapterBottom=Math.max(0,$('chapter').getBoundingClientRect().bottom-rect.top)||0;
   const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
 }
 new ResizeObserver(resize).observe(canvas);
-function setPower(value) {power=value;$('power-fill').style.width=`${value*100}%`;$('power-fill').style.background=value>.86?'#ccab79':'#9dba7b';document.querySelector('.power-track').setAttribute('aria-valuenow',String(Math.round(value*100)));}
-// Keep DOM updates small; the meter is also exposed to assistive technology.
 function updateChargeUI(charging){jumpButton.classList.toggle('charging',charging);$('jump-label').textContent=t(charging?'charging':'ready');}
-function updateZone(){const range=landingPowerRange(player,platforms[current+1]);$('power-zone').style.left=`${range.min*100}%`;$('power-zone').style.width=`${(range.max-range.min)*100}%`;}
 function tone(freq,duration=.15,type='sine',volume=.035,delay=0) {
   if(!sound)return;
   try {audioContext ||= new (window.AudioContext||window.webkitAudioContext)();if(audioContext.state==='suspended')audioContext.resume();
@@ -69,20 +79,18 @@ function tone(freq,duration=.15,type='sine',volume=.035,delay=0) {
 }
 function begin(input) {
   if(state!=='ready'||!overlay.hidden)return;
-  activeInput=input;state='charging';chargeStart=gameTime();setPower(0);updateChargeUI(true);$('first-hint').style.opacity='0';tone(260,.1,'sine',.018);
+  activeInput=input;state='charging';chargeStart=gameTime();power=0;updateChargeUI(true);$('first-hint').style.opacity='0';tone(260,.1,'sine',.018);
 }
 function release(input) {
   if(state!=='charging'||activeInput!==input)return;
-  // Commit the power shown by the last rendered meter and guide. Recomputing it
-  // between frames adds invisible distance and can turn a safe edge into a miss.
+  // A release between frames must not add power beyond the last drawn pose.
   const p=power;activeInput=null;state='jumping';updateChargeUI(false);jumpButton.disabled=true;
   flight={start:{...player},end:landingPoint(player,platforms[current+1],p),startTime:gameTime(),duration:660+p*190,height:100+p*90};
   tone(390,.18,'sine',.035);tone(620,.2,'sine',.022,.07);
 }
-function cancelCharge(){if(state==='charging'){state='ready';setPower(0);updateChargeUI(false);}activeInput=null;}
+function cancelCharge(){if(state==='charging'){state='ready';power=0;updateChargeUI(false);}activeInput=null;}
 function toast(key,values={}){toastKey=key;toastValues=values;$('toast').textContent=t(key,values);$('toast').classList.add('show');toastUntil=gameTime()+1500;}
 function burst(x,y,perfect) {
-  rings.push({x,y,start:now,perfect});
   for(let i=0;i<(perfect?22:9);i++)particles.push({x,y,z:10,vx:(rand()-.5)*95,vy:(rand()-.5)*48,vz:50+rand()*90,life:1.2+rand()*.5,color:perfect?'#e6c785':['#f5eed4','#9eb982','#e2ce96'][i%3],size:2+rand()*3});
 }
 function land() {
@@ -97,9 +105,9 @@ function land() {
     burst(player.x,player.y,result==='perfect');landBounce=1;appendPlatform();
     if(current>3){platforms.shift();current--;}
     const chapter=Math.floor(steps/10)%4;$('chapter').textContent=t('chapter'+chapter);
-    state='settling';flight=null;setPower(0);updateZone();
+    state='settling';flight=null;power=0;
   } else if(classifyLanding(player,platforms[current])!=='miss') {
-    state='settling';flight=null;setPower(0);landBounce=1;combo=0;toast('tryMore');updateZone();
+    state='settling';flight=null;power=0;landBounce=1;combo=0;toast('tryMore');
   } else {state='falling';flight={...flight,fallStart:now};tone(240,.35,'sine',.025);}
 }
 function showModal(mode) {
@@ -173,20 +181,15 @@ function island(p,isTarget) {
   ellipse(6,depth+45,r*.9,ry*.42,'#6f967414');
   const ledge = sketches[p.kind % 2 ? 'autumn' : 'meadow'];
   if (ledge?.naturalWidth) {
-    // The visible turf spans precisely the playable ellipse.
     const h = depth + ry + 22;
     ctx.drawImage(ledge, -r-1, -ry, 2*r+2, h);
-    ellipse(0, 0, r, ry, '#a8b9539c');
-    ctx.beginPath(); ctx.ellipse(0, 0, r, ry, 0, 0, Math.PI*2);
-    ctx.strokeStyle = '#6c722a'; ctx.lineWidth = 1.6; ctx.stroke();
   } else {
     path([[-r,0],[-r*.87,depth*.53],[-r*.47,depth*.82],[-r*.1,depth+16],[r*.18,depth-1],[r*.57,depth*.74],[r*.87,depth*.36],[r,0]],'#c1bc9c');
     path([[-r,0],[-r*.87,depth*.53],[-r*.47,depth*.82],[-r*.25,depth*.42],[-r*.12,3]],'#d9d4b8');
     path([[-r*.12,3],[-r*.25,depth*.42],[-r*.1,depth+16],[r*.18,depth-1],[r*.45,depth*.1]],'#b3b497');
     path([[r*.45,0],[r*.18,depth-1],[r*.57,depth*.74],[r*.87,depth*.36],[r,0]],'#a0a78d');
     line([[-r*.7,depth*.27],[-r*.5,depth*.34],[-r*.44,depth*.6]],'#b5b496',1);line([[r*.65,depth*.29],[r*.49,depth*.34]],'#949e81',1);
-    ellipse(0,4,r,ry,'#83976b');ellipse(0,0,r,ry,'#b7c590');ellipse(-2,-3,r-4,ry-4,'#c8d3a1');
-    ctx.beginPath();ctx.ellipse(0,-1,r-2,ry-2,0,.1,Math.PI-.1);ctx.strokeStyle='#96ae59';ctx.lineWidth=4;ctx.stroke();
+    path([[-r,0],[-r*.7,-ry*.7],[0,-ry],[r*.7,-ry*.7],[r,0],[r*.7,ry*.7],[0,ry],[-r*.7,ry*.7]],'#c8d3a1');
     for (let i = 0; i < 7; i++) {
       const x = r * (-.6 + i * .17), y = depth * (.3 + (i % 3) * .095);
       line([[x - 5,y - 3],[x,y + 1],[x + 4,y + 2]], i < 4 ? '#958e70' : '#808d73', .85);
@@ -195,9 +198,15 @@ function island(p,isTarget) {
     for(let i=0;i<13;i++){let a=i/12*Math.PI,x=Math.cos(a)*(r-3),y=Math.sin(a)*(ry-1);ellipse(x,y+2,3+(i%3),3+(i%4),'#9cb37c');}
     for(let i=0;i<8;i++){const a=p.seed+i*14.2,x=Math.sin(a)*(r-13),y=Math.cos(a*1.3)*(ry-9);if(Math.abs(x)>24)grass(x,y,.65);}
   }
-  if(isTarget){ellipse(0,0,PERFECT_RX,PERFECT_RY,'#fff9c395');ctx.beginPath();ctx.ellipse(0,0,PERFECT_RX,PERFECT_RY,0,0,Math.PI*2);ctx.strokeStyle='#d3c487';ctx.lineWidth=1;ctx.stroke();flower(0,0,9,'#fff4d5');
-    const light=ctx.createLinearGradient(0,-80,0,0);light.addColorStop(0,'#fff5c400');light.addColorStop(1,'#fff8d554');ctx.fillStyle=light;ctx.fillRect(-15,-80,30,80);
-  } else flower(0,0,5,'#e7dfb9');
+  if(isTarget){
+    const light = ctx.createRadialGradient(0,0,3,0,0,33);
+    light.addColorStop(0,'#fff6b9e0');light.addColorStop(1,'#fff6b900');
+    ctx.fillStyle=light;ctx.fillRect(-33,-33,66,66);
+    flower(0,0,12,'#fff8df');
+  }
+  // The painted islands already have flowers and foliage surrounding the feet.
+  if (ledge?.naturalWidth) {ctx.restore();return;}
+  if (!isTarget) flower(0,0,5,'#e7dfb9');
   if(p.kind===0){tree(-r*.55,-ry*.34,.68);flower(r*.57,7,3);flower(r*.65,0,3);}
   if(p.kind===1){lantern(r*.61,-ry*.22);flower(-r*.65,2,4);flower(-r*.5,8,3,'#e9caba');}
   if(p.kind===2){ellipse(-r*.58,-8,13,7,'#838655');ellipse(-r*.62,-12,9,6,'#c3c7ab');grass(r*.58,4,1.1);flower(r*.48,-5,3);}
@@ -226,7 +235,7 @@ function drawXia(stride, crouch, idle) {
     ctx.drawImage(xiaArt,0,0);
     ctx.restore();
   }
-  // Keep the feet centred on the landing marker. Bend below the hips so the
+  // Keep the feet centred on the landing point. Bend below the hips so the
   // head keeps its proportions as the player charges and leaves the island.
   ctx.scale(101/300,101/300);
   ctx.translate(-119,-300);
@@ -257,6 +266,14 @@ function drawXia(stride, crouch, idle) {
   ctx.restore();
   limb(parts.arm,109,137,.76*stride+.2*crouch,109,137);
 }
+// Five columns, four rows. Every pair of soles is anchored at (112,276).
+function drawCrouch(amount) {
+  const frame = Math.round(clamp(amount,0,1) * 19);
+  ctx.scale(101/270,101/270);
+  ctx.drawImage(sketches['xia-crouch'], frame%5*224, Math.floor(frame/5)*280, 224,280, -112,-276,224,280);
+}
+// Keep knee and arm movement legible at phone sizes.
+function characterScale() {return clamp(.8/scale,1,1.18);}
 function girl(x,y,z,charge=0) {
   const p=screen(x,y);ctx.save();ctx.translate(p.x,p.y);ctx.scale(scale,scale);
   // Finish absorbing the landing before turning to face the next island.
@@ -264,12 +281,19 @@ function girl(x,y,z,charge=0) {
     landBounce>.5 ? landingFacing : (platforms[current+1].x>=player.x?1:-1);
   if(state!=='falling')ellipse(0,3,18*(1-z/400),6*(1-z/400),`rgba(65,83,59,${.2*(1-z/300)})`);
   ctx.translate(0,-z);if(state==='falling'){ctx.rotate(Math.min((now-flight.fallStart)/700,.75)*facing);ctx.globalAlpha=clamp(1-(now-flight.fallStart)/650,0,1);}
-  ctx.scale(facing,1);const idle=reducedMotion?0:Math.sin(now*.003)*1.2;
+  const size=characterScale();
+  ctx.scale(facing*size,size);const idle=reducedMotion?0:Math.sin(now*.003)*1.2;
   const air=state==='jumping';
   const progress=air?clamp((now-flight.startTime)/flight.duration,0,1):0;
   const stride=Math.sin(progress*Math.PI);
-  const impact=reducedMotion?0:.44*Math.sin(Math.PI*landBounce**2);
-  const crouch=air ? power*Math.max(0,1-progress*6)**2 : charge+impact;
+  const impact=reducedMotion||state!=='settling'?0:.44*Math.sin(Math.PI*landBounce**2);
+  const crouch=air ? power*Math.max(0,1-progress/.09) : charge+impact;
+  // Uncoil briefly on takeoff, then use the original articulated flight.
+  if (sketches['xia-crouch']?.naturalWidth && (state==='charging' || impact>0 || (air && progress<.09))) {
+    drawCrouch(crouch);
+    ctx.restore();
+    return;
+  }
   if (xiaArt?.naturalWidth) {
     drawXia(stride,crouch,idle);
     ctx.restore();
@@ -310,48 +334,31 @@ function foreground(t){
   for(let i=0;i<5;i++){ctx.save();ctx.translate(-i*6-10,-i*17-20);ctx.rotate(i%2?.5:-.8);ellipse(i%2?-10:10,0,17,5,'#9eb596');ctx.restore();}ctx.restore();
 }
 function update(dt) {
-  if(state==='charging'){setPower(chargePower(now-chargeStart));document.querySelector('.power-track').setAttribute('aria-valuenow',String(Math.round(power*100)));}
+  if(state==='charging')power=chargePower(now-chargeStart);
   if(state==='jumping'){
     const t=clamp((now-flight.startTime)/flight.duration,0,1);player.x=flight.start.x+(flight.end.x-flight.start.x)*t;player.y=flight.start.y+(flight.end.y-flight.start.y)*t;if(t>=1)land();
   }
   if(state==='falling'&&now-flight.fallStart>630){state='over';showModal('over');}
   if(state==='settling'||state==='ready'||state==='charging'){
-    const desired=platforms[current];const ease=1-Math.exp(-dt*5);camera.x+=(desired.x-camera.x)*ease;camera.y+=(desired.y-camera.y)*ease;
-    const desiredAnchor=width<600?(platforms[current+1].x>desired.x?.38:.62):.43;anchorX+=(desiredAnchor-anchorX)*ease;
+    const desired=cameraTarget();const ease=1-Math.exp(-dt*5);camera.x+=(desired.x-camera.x)*ease;camera.y+=(desired.y-camera.y)*ease;
     if(state==='settling'&&Math.abs(camera.x-desired.x)<8&&Math.abs(camera.y-desired.y)<5){state='ready';jumpButton.disabled=false;}
   }
   landBounce=Math.max(0,landBounce-dt*3);
   for(const p of particles){p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;p.vz-=120*dt;}
-  particles=particles.filter(p=>p.life>0);rings=rings.filter(p=>now-p.start<700);
+  particles=particles.filter(p=>p.life>0);
   if(now>toastUntil)$('toast').classList.remove('show');
 }
 function jumpLift(t) {
   // Leave room for the whole character below the chapter label. For a
   // parabola between two different heights the apex occurs after halfway.
-  const top=chapterBottom+110*scale;
+  const top=chapterBottom+110*scale*characterScale();
   const clearance=point=>Math.max(0,(screen(point.x,point.y).y-top)/scale);
   const limit=(Math.sqrt(clearance(flight.start))+Math.sqrt(clearance(flight.end)))**2;
   return t*(1-t)*Math.min(4*flight.height,limit);
 }
 function draw(){
   ctx.clearRect(0,0,width,height);background(now);
-  const target=platforms[current+1];
-  // A faint path points to the next island, while its flower is the landing target.
-  if(steps===0&&state!=='jumping'&&state!=='falling'){
-    const a=screen(player.x,player.y),b=screen(target.x,target.y);ctx.save();ctx.setLineDash([2,7]);ctx.beginPath();ctx.moveTo(a.x+35*scale,a.y-8*scale);ctx.quadraticCurveTo((a.x+b.x)/2,a.y-70*scale,b.x-50*scale,b.y);ctx.strokeStyle='#8ca87a66';ctx.lineWidth=1;ctx.stroke();ctx.restore();
-  }
   for(let i=platforms.length-1;i>=0;i--){const p=platforms[i],s=screen(p.x,p.y);if(s.y>-100&&s.y<height+180){ctx.save();if(i>current+1)ctx.globalAlpha=i===current+2?.53:.25;island(p,i===current+1);ctx.restore();}}
-  if(state==='charging'||state==='jumping'){
-    // Keep the committed landing point visible until the feet reach the surface.
-    const point=state==='jumping'?flight.end:landingPoint(player,target,power),p=screen(point.x,point.y);
-    const targetResult=classifyLanding(point,target);
-    const result=targetResult==='miss'?classifyLanding(point,platforms[current]):targetResult;
-    ctx.save();ctx.translate(p.x,p.y);ctx.scale(scale,scale);
-    const color=result==='miss'?'#a76c54':'#526d47';
-    ctx.beginPath();ctx.ellipse(0,0,9,4,0,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke();
-    line([[-4,0],[4,0]],color,1);line([[0,-3],[0,3]],color,1);ctx.restore();
-  }
-  for(const ring of rings){const p=screen(ring.x,ring.y),progress=(now-ring.start)/700;ctx.save();ctx.globalAlpha=(1-progress)*.7;ctx.beginPath();ctx.ellipse(p.x,p.y,(24+progress*46)*scale,(9+progress*19)*scale,0,0,Math.PI*2);ctx.strokeStyle=ring.perfect?'#fff0ba':'#eef4cb';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
   let z=0;
   if(state==='jumping'){const t=clamp((now-flight.startTime)/flight.duration,0,1);z=jumpLift(t);}
   if(state==='falling')z=-Math.pow((now-flight.fallStart)/630,2)*200;

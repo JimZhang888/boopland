@@ -119,6 +119,23 @@
   add('mintCrop','top','top','crop','#92a787','green','natural fresh');
   add('navyCrop','top','top','crop','#7887aa','blue','minimal fresh');
   add('peachCrop','top','top','crop','#d48477','rose','gentle fresh');
+  add('himeBlack','hair','hair','hair','#29272b','black','elegant minimal');
+  add('pixieBlack','hair','hair','hair','#302e32','black','fresh artistic');
+  add('twinBlack','hair','hair','hair','#29262a','black','retro gentle');
+  add('cherryTee','top','top','tee','#f7e3c3','cream','retro fresh');
+  add('moonTee','top','top','tee','#49474a','black','artistic minimal');
+  add('marinerTee','top','top','tee','#62799c','blue','fresh minimal');
+  add('catTee','top','top','tee','#efb69f','rose','cozy gentle');
+  add('pocketTee','top','top','tee','#a9b888','green','gentle natural');
+  add('sunTee','top','top','tee','#f4cc7e','cream','retro fresh');
+  add('cuffJeans','bottom','bottom','pants','#657b93','blue','retro fresh',1,{mobility:2});
+  add('cargoJeans','bottom','bottom','pants','#aec1d0','blue','fresh cozy',2,{mobility:2});
+  add('slimJeans','bottom','bottom','pants','#403e41','black','minimal elegant',1,{mobility:2});
+  add('flareJeans','bottom','bottom','pants','#384968','blue','retro artistic',1,{mobility:1});
+  add('denimShorts','bottom','bottom','shorts','#94acc7','blue','fresh natural',0,{mobility:2});
+  add('blackSheer','feet','socks','sheer','#222028','black','minimal elegant',0,{opacity:.69});
+  add('nudeSheer','feet','socks','sheer','#bf8358','brown','natural gentle',0,{opacity:.38});
+  add('whiteSheer','feet','socks','sheer','#fffbf2','cream','romantic retro',0,{opacity:.78});
   const byId = Object.fromEntries(items.map(item => [item.id, item]));
   const tasks = [
     {id:'rain',type:'challenge',background:'bookshop',weather:'rain',style:['gentle','retro'],activity:'walk',reward:'rainCape'},
@@ -225,6 +242,9 @@
   }
   const inspirations = [
     {top:'sageCardigan',bottom:'cocoaTrousers',shoes:'maryJanes',hair:'inkBraid',hat:'beret',bag:'canvasTote',background:'meadow'},
+    {top:'cherryTee',bottom:'cuffJeans',shoes:'canvasShoes',hair:'twinBlack',background:'seaside'},
+    {top:'moonTee',bottom:'latteMini',shoes:'ankleBoots',socks:'blackSheer',hair:'himeBlack',bag:'bluePurse',background:'gallery'},
+    {top:'marinerTee',bottom:'cargoJeans',shoes:'canvasShoes',hair:'pixieBlack',watch:'sportWatch',background:'bookshop'},
     {top:'mintCrop',bottom:'graphiteYoga',shoes:'canvasShoes',hair:'sportPony',watch:'sportWatch',background:'meadow'},
     {dress:'ivyGown',shoes:'balletShoes',hair:'braidedUpdo',neck:'jadeDrop',bracelet:'goldCuff',background:'concert'},
     {top:'laceCami',bottom:'denimMini',shoes:'sandals',hair:'straightLob',bracelet:'silkBand',watch:'petalWatch',background:'gallery'},

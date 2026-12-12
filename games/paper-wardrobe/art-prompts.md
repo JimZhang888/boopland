@@ -191,3 +191,19 @@ Illustration for the pattern maker of a paper doll fashion game. On the FIRST im
 - `navyCrop`  Midnight navy with thin ivory paired side stripes, small cream embroidered star on viewer right.
 - `mintCrop`  Muted sage green, ivory trim, daisy embroidery on viewer right.
 - `peachCrop`  Warm coral peach, ivory stripes along lower band, embroidered cherry detail on viewer right.
+
+## 日常衣橱 · 牛仔裤、T 恤和黑发
+
+使用内置 ImageGen 编辑现有单品排成的款式板。下列提示词按原样记录。衣柜缩略图已打包至 wardrobe-art.js，按人台切好的试穿图在 wear-art.js。制版时只去除连通的外部白底，另行裁出 T 恤领口、收窄塞入裤腰的下摆。黑丝、肉丝、白丝取自已有的 legs 图层轮廓，保留原画的明暗，在 art.js 中按肤色叠穿。
+
+### 黑发 · straightLob、collarWaves、pearlLob 正面穿戴图横排
+
+Edit this game sprite sheet. Keep exactly the same three adult women's illustrated faces including eyes, mouths, chin positions, face scale, warm skin and colored pencil watercolor style. Change ONLY the hairstyles to THREE new jet BLACK hairstyles with charcoal sheen and a few fine cool grey highlights. Left: sleek black hime-cut, blunt straight eyebrow bangs and separate long straight side panels ending BELOW the jaw. Middle: short tousled black pixie with wispy swept asymmetrical bangs and exposed ears. Right: glossy black hair with curtain bangs gathered into TWO low braided pigtails beside the cheeks, with small red bows near ends. No clips, no necks, no bodies, no text. Keep a clean white empty gap under each chin. Pure white background. Each head separate and completely visible with some white margin even around tips of hair. Wide 3:1 sheet.
+
+### 短袖 · courtPolo 衣柜图三列两行
+
+Edit this game sprite sheet. Preserve the 3 columns x 2 rows, isolated fully visible on pure white with generous white gaps, no shadows, centered front view identical adult feminine fitted shapes and short sleeves. Replace the six polo shirts with SIX DIFFERENT cotton short sleeved T-shirts, all with open ROUND necklines, no polo collars or plackets. Top row: (1) warm ivory ringer tee with red piping on collar and sleeve edges and embroidered twin red cherries on chest, (2) washed charcoal black tee with a cream crescent moon and stars print, (3) classic sailor blue and white horizontal stripe tee. Bottom row: (4) peach pink tee with a cute ginger sleeping cat graphic, (5) sage green tee with a small patch pocket with daisies peeking out, (6) butter yellow baseball tee with rust orange raglan short sleeves and small sun embroidery. Beautiful detailed watercolor and colored pencil storybook clothing stickers with thin warm grey outlines, light shading, seams, fabric folds and subtle grain. No words, no letters, no numbers, no people, no hangers. Landscape 3:2.
+
+### 牛仔裤 · cocoaTrousers、trackPants、graphiteYoga、cocoaTrousers、runShorts 穿戴图横排
+
+Edit this wardrobe game sprite sheet. Keep this exact front view layout of five garments across one wide horizontal row, each fully visible isolated with space between them. Replace each with a different pair of women's DENIM JEANS. Same waist width and long leg proportions as reference, close together straight vertical parallel legs with small white gap, no feet. First: vintage mid blue straight-leg jeans with rolled light cuffs. Second: ice light blue washed wide leg cargo jeans with side flap pockets. Third: fitted black skinny high waist jeans. Fourth: retro dark indigo blue flared bell-bottom jeans fitted through the knee, flared from the knee down, with warm gold stitching and little daisy embroidery near one hem. Fifth: washed sky blue high-waist cuffed DENIM SHORTS. All with belt loops, copper buttons, subtle fading, front pockets and double stitched denim seams. Soft colored pencil and watercolor paper doll artwork matching original with fine grey outlines, natural fabric creases and subtle texture. Pure white background, no drop shadows, no text, no hangers, no people. Landscape 2.1:1.

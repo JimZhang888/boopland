@@ -2,13 +2,13 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const c={window:{BooplandI18n:{register:(_,messages)=>c.messages=messages}}};vm.createContext(c);
 for(const file of ['engine.js','scene-art.js','wardrobe-art.js','wear-art.js','model.js','art.js','translations.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,file),'utf8'),c);
 const E=c.window.PaperWardrobe,A=c.window.WardrobeArt,state=E.freshState();
-assert.equal(E.items.length,122);assert.equal(E.unlocked(state).length,110);assert.equal(E.tasks.length,12);
+assert.equal(E.items.length,139);assert.equal(E.unlocked(state).length,127);assert.equal(E.tasks.length,12);
 assert.equal(new Set(E.items.map(x=>x.id)).size,E.items.length);
 for(const item of E.items){assert.ok(E.categories.includes(item.category));assert.ok(E.slots.includes(item.slot));assert.ok(A.thumbnail(item).startsWith('<svg'));}
 const clothes=E.items.filter(item=>item.category!=='scene');
 const expected=clothes.map(x=>x.id).sort();
 const {WardrobeSprites:cards,WardrobeWear:wear,WardrobeSceneArt:scenes}=c.window;
-assert.equal(expected.length,112);
+assert.equal(expected.length,129);
 assert.deepEqual(Object.keys(cards).sort(),Array.from(expected));
 assert.deepEqual(Object.keys(wear).sort(),Array.from(expected));
 assert.equal(new Set(Object.values(scenes)).size,6);

@@ -17,6 +17,10 @@ function app(width = 1100, height = 534, dpr = 1, withArt = false) {
     clearRect(){shapes.length=0;}, beginPath(){shape=null;},
     rotate(angle){transform[4]+=angle;},
     drawImage(image,...args){
+      if(image.src==='./xia-crouch.webp'){
+        const [sx,sy,w,h,x,y]=args;
+        shapes.push({pose:sx/w+5*sy/h,x:(x+112)*transform[0]+transform[2],y:(y+276)*transform[1]+transform[3]});
+      }
       if(image.src==='./xia.webp' && args.length===2)shapes.push({sprite:image.src,scale:Math.abs(transform[0]),angle:transform[4]});
     },
     ellipse(x,y,rx,ry){shape={x:x*transform[0]+transform[2], y:y*transform[1]+transform[3], rx:Math.abs(rx*transform[0]), ry:Math.abs(ry*transform[1])};},
@@ -47,11 +51,14 @@ function app(width = 1100, height = 534, dpr = 1, withArt = false) {
     env.Path2D=class {};
   }
   env.window=env;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'game.js'),'utf8'),env);
+  // Read the course inside the VM only. The player no longer has a visible gauge.
+  const source=fs.readFileSync(path.join(__dirname,'game.js'),'utf8');
+  vm.runInNewContext(source.replace('reset();resize();',
+    'window.course=()=>({player,here:platforms[current],next:platforms[current+1],screen,scale});reset();resize();'),env);
   function advance(ms,frameMs=1000/60){const end=now+ms;while(now<end){now=Math.min(end,now+frameMs);nextFrame(now);}}
   function pointer(type){element('jump').listeners[type]({button:0,pointerId:1,preventDefault(){}});}
-  const range=()=>{const style=element('power-zone').style,min=parseFloat(style.left)/100;return {min,max:min+parseFloat(style.width)/100};};
-  return {element,events,shapes,advance,pointer,range,
+  const range=()=>{const {player,next}=env.course();return physics.landingPowerRange(player,next);};
+  return {element,events,shapes,advance,pointer,range,course:env.course,
     elapse(ms){now+=ms;},
     key(type){events[type]({code:'Space',preventDefault(){}});},
     click(id){element(id).listeners.click();},
@@ -77,45 +84,39 @@ test('the same illustrated character opens and closes her stride without resizin
   swing(duration*.02);
   assert.equal(a.element('score').textContent,2);
 });
-test('real loop lands at both indicated edges repeatedly, including direction changes and low frame rates',()=>{
+test('real loop lands at both reachable edges repeatedly, including direction changes and low frame rates',()=>{
   for(const frameMs of [1000/60,1000/20]) for(const releasePhase of [0,.85]){
     const a=app();
     for(let i=0;i<12;i++){
-      const {min,max}=a.range();a.jump(i%2?max-1e-6:min+1e-6,frameMs,frameMs*releasePhase);
+      const {min,max}=a.range();a.jump(i%2&&max<1?max-1e-6:min+1e-6,frameMs,frameMs*releasePhase);
       assert.equal(a.element('score').textContent,i+1);
       assert.equal(a.element('overlay').hidden,true);
       assert.equal(a.element('jump').disabled,false);
     }
   }
 });
-test('visible misses stay misses when released between frames',()=>{
+test('misses stay misses when released between frames',()=>{
   for(const side of ['min','max']){
     const a=app(),range=a.range();
     a.pointer('pointerdown');a.advance((range[side]+(side==='min'?-.001:.001))*1200);
-    assert.ok(a.shapes.some(s=>s.stroke&&s.color==='#a76c54'),'outside rim is marked as a miss');
+    assert.ok(!a.shapes.some(s=>s.stroke),'no landing guides or island rings');
     a.elapse(49);a.pointer('pointerup');a.advance(2600);
     assert.equal(a.element('score').textContent,'0');
     assert.equal(a.element('overlay').hidden,false,'miss must not snap onto the island');
   }
 });
-test('releasing between frames keeps the last visible landing point and charge',()=>{
+test('releasing between frames preserves the last rendered charge',()=>{
   for(const delay of [8,16,49,120]) for(const input of ['pointer','keyboard']){
     const a=app();
     const {max}=a.range();
     if(input==='pointer')a.pointer('pointerdown');else a.key('keydown');
     a.advance((max-.0001)*1200,50);
-    const displayed=a.element('power-fill').style.width;
-    const guide=a.shapes.find(s=>s.stroke&&s.color==='#526d47');
-    assert.ok(guide,'last visible guide is on the island');
     a.elapse(delay);
     if(input==='pointer')a.pointer('pointerup');else a.key('keyup');
-    assert.equal(a.element('power-fill').style.width,displayed,'release must not add unseen charge');
     a.advance(100);
-    const destination=a.shapes.find(s=>s.stroke&&s.color==='#526d47');
-    assert.ok(destination,'the committed destination stays visible in flight');
-    assert.ok(Math.hypot(destination.x-guide.x,destination.y-guide.y)<1e-8,'destination must not move after release');
+    assert.ok(!a.shapes.some(s=>s.stroke),'no in-flight landing cursor');
     a.advance(2500);
-    assert.equal(a.element('score').textContent,1,'a visibly safe edge must land safely');
+    assert.equal(a.element('score').textContent,1,'a safe edge must land safely');
     assert.equal(a.element('overlay').hidden,true);
   }
 });
@@ -127,7 +128,7 @@ test('full charge keeps the soles anchored on the same island at all tested scal
     a.pointer('pointerdown');a.advance(1200);
     const after=shoes();
     for(let i=0;i<2;i++)assert.ok(Math.abs((before[i].y+before[i].ry)-(after[i].y+after[i].ry))<.2,'sole shifted below island');
-    assert.ok(a.shapes.some(s=>s.stroke&&s.color==='#a76c54'),'predicted miss is marked');
+    assert.ok(!a.shapes.some(s=>s.stroke));
   }
 });
 test('keyboard centre hits, pause, return to same island, overshoot and restart work',()=>{
@@ -135,6 +136,54 @@ test('keyboard centre hits, pause, return to same island, overshoot and restart 
   const {min,max}=a.range();a.key('keydown');a.advance((min+max)*600);a.key('keyup');
   a.advance(100);a.click('pause');a.advance(3000);assert.equal(a.element('score').textContent,'0');
   a.click('modal-action');a.advance(2600);assert.equal(a.element('score').textContent,2);
-  a.jump(1);assert.equal(a.element('overlay').hidden,false);
+  a.click('restart');a.jump(1);assert.equal(a.element('overlay').hidden,false);
   a.click('modal-action');assert.equal(a.element('overlay').hidden,true);assert.equal(a.element('score').textContent,'0');
+});
+
+test('all twenty poses keep the soles planted, hold at full power and cancel cleanly',()=>{
+  for(const size of [[1100,534,1],[294,390,2],[540,190,2]]){
+    const a=app(...size,true);
+    const pose=()=>a.shapes.find(s=>s.pose!==undefined);
+    a.pointer('pointerdown');a.advance(1);
+    const start=pose();
+    for(let i=0;i<20;i++){
+      assert.equal(pose().pose,i);
+      assert.equal(pose().x,start.x);
+      assert.equal(pose().y,start.y);
+      assert.ok(!a.shapes.some(s=>s.stroke));
+      a.advance(1200/19);
+    }
+    a.advance(500);
+    assert.equal(pose().pose,19);
+    a.pointer('pointercancel');a.advance(16);
+    assert.equal(pose(),undefined);
+    assert.equal(a.element('jump').disabled,false);
+  }
+});
+
+test('each group mixes three reachable gaps and keeps both islands in a narrow viewport',()=>{
+  const a=app(294,390,2,true);
+  const bands=new Set();
+  let previous;
+  for(let i=0;i<30;i++){
+    const {here,next,screen,scale,player}=a.course();
+    const distance=Math.hypot(next.x-here.x,next.y-here.y);
+    const band=distance<200?'near':distance<300?'middle':'far';
+    assert.notEqual(band,previous);
+    previous=band;
+    bands.add(band);
+    if(i%3===2){assert.equal(bands.size,3);bands.clear();}
+    for(const island of [here,next]){
+      const {x}=screen(island.x,island.y);
+      assert.ok(x-island.rx*scale>0 && x+island.rx*scale<294);
+    }
+    for(let j=0;j<36;j++){
+      const angle=j*Math.PI/18;
+      const edge={x:here.x+here.rx*Math.cos(angle),y:here.y+here.ry*Math.sin(angle)};
+      const hit=physics.landingPoint(edge,next,physics.idealPower(edge,next));
+      assert.ok(Math.hypot(hit.x-next.x,hit.y-next.y)<1e-6);
+    }
+    a.jump(physics.idealPower(player,next),50);
+    assert.equal(a.course().here.index,i+1);
+  }
 });

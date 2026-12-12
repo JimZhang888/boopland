@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   const MAX_CHARGE_MS = 1200;
-  // These radii also draw the flower's scoring ring on the island surface.
+  // Hidden scoring area around the flower.
   const PERFECT_RX = 25, PERFECT_RY = 10;
   const EDGE_EPSILON = 1e-9;
   const clamp = (v, min, max) => Math.max(min, Math.min(max, v));

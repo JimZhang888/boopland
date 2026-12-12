@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="goddess">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="goddess.title">女神的衣橱</title>
+<link rel="stylesheet" href="style.css">
+<script src="../../i18n.js"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<main>
+<header>
+<a class="round" href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"></a>
+<h1><i data-icon="logo"></i><span data-i18n="title"></span></h1>
+<nav>
+<button data-action="task" data-icon="task"><span data-i18n="task"></span></button>
+<button data-action="album" data-icon="album"><span data-i18n="album"></span></button>
+<button data-action="save" data-icon="heart"><span data-i18n="save"></span></button>
+<button class="primary" data-action="photo" data-icon="photo"><span data-i18n="photo"></span></button>
+</nav>
+</header>
+<section class="stage">
+<canvas id="model" data-i18n-label="title"></canvas>
+<div class="tools">
+<button data-icon="undo" data-action="undo"></button>
+<button data-icon="redo" data-action="redo"></button>
+<button data-icon="shuffle" data-action="shuffle"></button>
+<button data-icon="reset" data-action="reset"></button>
+</div>
+<div id="location">
+<button data-action="prev" data-icon="left"></button><button data-action="scene"></button><button data-action="next" data-icon="right"></button>
+</div>
+<button id="zoom" data-action="zoom"></button>
+<button id="mission" data-action="task" hidden></button>
+</section>
+<aside>
+<div id="groups"></div>
+<div id="sub"></div>
+<div id="rack">
+<div id="items"></div>
+</div>
+</aside>
+</main>
+<dialog>
+<div class="bar">
+<a href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"></a>
+<h2></h2><button data-action="close" data-icon="close"></button>
+</div>
+<div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="model.js"></script>
+<script src="translations.js"></script>
+<script src="paint.js"></script>
+<script src="portraits.js"></script><script src="beautyCards.js"></script><script src="wearArt.js"></script><script src="portrait.js"></script>
+<script src="body.js"></script>
+<script src="couture.js"></script>
+<script src="accessories.js"></script>
+<script src="scenes.js"></script>
+<script src="moreScenes.js"></script>
+<script src="render.js"></script>
+<script src="dressCards.js"></script>
+<script src="separates.js"></script>
+<script src="tailoring.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+

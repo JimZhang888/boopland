@@ -78,12 +78,12 @@ async function check(browser){
     }
     // The exposed arms use the same projected coordinates as the short sleeves.
     const arm=await image(WardrobeBody.fitArm[2]);
-    for(const [id,placement] of Object.entries(WardrobeFit)){
+    for(const [id,placement] of Object.entries(WardrobeModel.fit)){
       if(placement.sleeve!=='short')continue;
       const canvas=document.createElement('canvas');canvas.width=140;canvas.height=200;
       const ctx=canvas.getContext('2d',{willReadFrequently:true});
       for(const key of ['fitArm',id]){
-        const {x,y}=WardrobeFit[key];
+        const {x,y}=WardrobeModel.fit[key];
         const [w,h]=key===id?WardrobeWear[key]:WardrobeBody[key];
         ctx.drawImage(key===id?images.get(key):arm,x-145,y-140,w,h);
       }
@@ -137,10 +137,37 @@ async function check(browser){
     return failures;
   });
   assert.deepEqual(fitting,[]);
+  // Exercise the new pieces through the closet, including switching hosiery
+  // without changing shoes, and keep a wearable look across a file reload.
+  for(const [category,items] of Object.entries({
+    hair:['pixieBlack','himeBlack','twinBlack'],
+    top:['sunTee','pocketTee','catTee','marinerTee','moonTee','cherryTee'],
+    bottom:['cuffJeans','slimJeans','flareJeans','cargoJeans','denimShorts'],
+    feet:['maryJanes','nudeSheer','blackSheer','whiteSheer']
+  })){
+    await click('[data-category='+category+']');
+    for(const id of items){
+      await click('[data-item='+id+']');
+      assert.equal(await p.locator('#stage [data-worn='+id+']').count(),1,id);
+    }
+    await capture(p,'casual-'+category);
+  }
+  const casual=(await read()).outfit;
+  assert.equal(casual.shoes,'maryJanes');
+  await click('[data-item=whiteSheer]');assert.equal((await read()).outfit.socks,null);
+  await click('#undo');assert.deepEqual((await read()).outfit,casual);
+  await click('#submit');
+  await p.reload();
+  assert.deepEqual((await read()).album[0].outfit,casual);
+  assert.deepEqual((await read()).outfit,casual);
+  await click('#export');await p.waitForSelector('.export-link');
+  await capture(p,'casual-export');
+  await click('#close-dialog');
+  await click('#reset');
   await click('[data-item=roseBlouse]');
   await click('#submit');
   await p.reload();
-  assert.equal(await p.textContent('#album-count'),'1');
+  assert.equal(await p.textContent('#album-count'),'2');
   await click('a.back');
   assert.ok(p.url().includes('games.html?lang=en'));
   await p.goto(home+'index.html');

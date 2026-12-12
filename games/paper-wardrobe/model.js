@@ -3,7 +3,11 @@
   'use strict';
   const pose=Object.freeze({chin:137,headScale:.89,collar:149,coat:141,waist:256,wrist:321,sole:602});
   // Y of the top edge of each registered wearing layer.
-  const fit=window.WardrobeFit||{};
+  const fit={...window.WardrobeFit};
+  // All six tees share the same neck opening and short sleeve pattern.
+  for(const item of window.PaperWardrobe.items){
+    if(item.kind==='tee')fit[item.id]={x:185,y:145,sleeve:'short'};
+  }
   const topY=item=>fit[item.id]?.y??(item.id==='trackZip'?138:item.kind==='crop'?144:pose.collar);
   const bottomY=item=>fit[item.id]?.y??(item.id.endsWith('Yoga')?252:pose.waist-2);
   // The garment openings reveal this continuous surface. Draw the side contour

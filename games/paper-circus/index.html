@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="circus">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff3d8">
+<title data-i18n="title">纸上马戏团</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="../../analytics.js"></script>
+<script src="../../i18n.js"></script>
+<script defer src="words.js"></script>
+<script defer src="art.js"></script>
+<script defer src="show.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM17 10l5 5m0-5-5 5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14M5 9h4M5 12h4M15 9h4M15 12h4"/></symbol>
+</svg>
+<main>
+  <canvas id="stage" data-i18n-label="title"></canvas>
+  <section id="home" hidden>
+    <div id="mast"><div id="ribbon"><span>PAPER CIRCUS</span></div><h1 data-i18n="title"></h1></div>
+    <div id="startRow">
+      <button class="main" id="start"><svg viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z" fill="currentColor"/></svg><span data-i18n="start"></span></button>
+      <button id="program"><svg><use href="#book"/></svg><span data-i18n="program"></span></button>
+    </div>
+  </section>
+  <section id="hud" hidden>
+    <div id="ledger"><span id="health"></span><b id="points"></b><small id="count"></small><div id="bar"></div></div>
+    <div id="cue" role="status"></div>
+    <div id="controls"><button id="down" hidden data-i18n="duck"></button><button id="up" class="main"></button></div>
+  </section>
+  <section id="shade" hidden><article role="dialog" aria-labelledby="heading"><h2 id="heading"></h2><div id="sheet"></div><div id="actions"></div></article></section>
+  <nav>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 24 24"><path d="M11 5l-8 7 8 7M4 12h17"/></svg><span data-i18n="common.back"></span>
+    </a>
+    <button id="audio"><svg><use href="#sound"/></svg></button>
+    <button id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+    <button id="pause" data-i18n-label="pause" data-i18n-title="pause" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+  </nav>
+</main>
+</body></html>
