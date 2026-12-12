@@ -23,10 +23,11 @@ global.window = { BooplandI18n: { register(scope, messages) {
 } } };
 require('./games-i18n.js');
 require('./gamelist.js');
-for (const [index, game] of window.GAME_LIST.entries()) {
+for (const game of window.GAME_LIST) {
   const locales = Object.values(game.locales || {});
   const titles = [game.title, ...locales.map(words => words.title)];
-  if (index < 12 || game.tags?.includes('推荐')) {
+  // The first page is pinned by lobbyRank, independently of registry order.
+  if (game.lobbyPlacement !== 'last' && game.lobbyRank >= 1 && game.lobbyRank <= 12) {
     labels.push(...titles);
     introductions.push(game.description, ...locales.map(words => words.description));
   } else {
