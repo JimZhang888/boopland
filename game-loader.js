@@ -9,20 +9,21 @@
   const language = new URL(location.href).searchParams.get('lang');
   const originalLang = root.lang;
   const originalTitle = document.title;
+
   let selectedTitle;
   try {
     const saved = JSON.parse(sessionStorage.getItem('boopland-launch'));
     if (saved?.href === location.href) selectedTitle = saved.title;
   } catch { /* Direct and storage-free visits use the document title. */ }
   const words = {
-    'zh-CN': ['正在准备', '返回大厅', '加载时间较长', '加载失败', '重新加载'],
-    en: ['Loading', 'Back to the lobby', 'Taking longer than usual', 'Could not load the game', 'Retry'],
-    ja: ['準備中', 'ロビーに戻る', '読み込みに時間がかかっています', '読み込めませんでした', '再試行'],
-    ko: ['준비 중', '로비로 돌아가기', '로딩이 지연되고 있어요', '게임을 불러오지 못했어요', '다시 시도'],
-    fr: ['Chargement', 'Retour aux jeux', 'Le chargement prend du temps', 'Chargement impossible', 'Réessayer'],
-    de: ['Wird geladen', 'Zurück zur Spielewelt', 'Das Laden dauert etwas länger', 'Laden fehlgeschlagen', 'Erneut versuchen'],
-    es: ['Cargando', 'Volver a los juegos', 'La carga tarda más de lo habitual', 'No se pudo cargar el juego', 'Reintentar'],
-    'pt-BR': ['Carregando', 'Voltar aos jogos', 'O carregamento está demorando', 'Falha ao carregar o jogo', 'Tentar novamente']
+    'zh-CN': ['正在准备', '返回大厅', '加载时间较长', '加载失败', '重新加载', '正在返回大厅…'],
+    en: ['Loading', 'Back to the lobby', 'Taking longer than usual', 'Could not load the game', 'Retry', 'Returning to the lobby…'],
+    ja: ['準備中', 'ロビーに戻る', '読み込みに時間がかかっています', '読み込めませんでした', '再試行', 'ロビーに戻っています…'],
+    ko: ['준비 중', '로비로 돌아가기', '로딩이 지연되고 있어요', '게임을 불러오지 못했어요', '다시 시도', '로비로 돌아가는 중…'],
+    fr: ['Chargement', 'Retour aux jeux', 'Le chargement prend du temps', 'Chargement impossible', 'Réessayer', 'Retour aux jeux…'],
+    de: ['Wird geladen', 'Zurück zur Spielewelt', 'Das Laden dauert etwas länger', 'Laden fehlgeschlagen', 'Erneut versuchen', 'Zurück zur Spielewelt…'],
+    es: ['Cargando', 'Volver a los juegos', 'La carga tarda más de lo habitual', 'No se pudo cargar el juego', 'Reintentar', 'Volviendo a los juegos…'],
+    'pt-BR': ['Carregando', 'Voltar aos jogos', 'O carregamento está demorando', 'Falha ao carregar o jogo', 'Tentar novamente', 'Voltando aos jogos…']
   };
 
   const hide = document.createElement('style');
@@ -32,8 +33,57 @@
   let completed = 0, progress = 10, slow = false, failed = false, finished = false;
   let host, panel, title, status, bar, value, back, retry;
 
+  let leaving = false, activeExit;
+  function resetExit() {
+    activeExit?.removeAttribute('aria-busy');
+    activeExit = null;
+  }
+
+  function returnToLobby(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey) return;
+    const link = event.composedPath().find(node => node instanceof HTMLAnchorElement);
+    if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    if (link.origin !== lobby.origin || link.pathname !== lobby.pathname) return;
+
+    if (link === back) event.stopPropagation();
+    // A second tap would stop the lobby request itself. Permit a retry if the
+    // server is slow, even if the first navigation never completes.
+    if (activeExit) {
+      event.preventDefault();
+      return;
+    }
+    activeExit = link;
+    link.setAttribute('aria-busy', 'true');
+    setTimeout(resetExit, 4000);
+
+    if (link === back) {
+      // This link is inside the loader's shadow root. Keep game click handlers
+      // and rejected image decodes from turning an intentional exit into an error.
+      leaving = true;
+      cleanup();
+      status.textContent = words[host.lang][5];
+      bar.style.visibility = 'hidden';
+      value.hidden = retry.hidden = true;
+    } else if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      link.animate?.([{ opacity: .5 }, { opacity: 1 }], { duration: 650, iterations: 2 });
+    }
+
+    // Release connections occupied by artwork before the browser follows the
+    // link. Native navigation preserves the language, history and pagehide saves.
+    window.stop?.();
+  }
+  // This handler must stay active after the game is playable.
+  window.addEventListener('click', returnToLobby);
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    resetExit();
+    // An interrupted startup cannot resume from a cached, half-parsed document.
+    if (leaving) location.reload();
+  });
+
   function paint() {
-    if (!host) return;
+    if (!host || leaving) return;
     const i18n = window.BooplandI18n;
     const lang = i18n?.language || language || navigator.language;
     const code = Object.hasOwn(words, lang) ? lang : 'en';
@@ -84,6 +134,7 @@
           color: #596951; font: inherit; font-size: 14px; min-height: 44px; padding: 0 12px;
           cursor: pointer; border: 0; background: transparent; text-decoration: none; }
         a::before { content: '←'; margin-right: 6px; }
+        a:active, a[aria-busy="true"] { background: #e3e9d7; border-radius: 8px; }
         a:hover,button:hover { text-decoration: underline; }
         a:focus-visible,button:focus-visible { outline: 2px solid #80986b; border-radius: 8px; }
         button { font-weight: 600; color: #37562b; }
@@ -121,6 +172,7 @@
     bar = shadow.querySelector('.track');
     back = shadow.querySelector('a');
     retry = shadow.querySelector('button');
+    back.addEventListener('click', returnToLobby);
     retry.onclick = () => location.reload();
     panel.oncancel = event => event.preventDefault();
     paint();
@@ -150,7 +202,7 @@
     document.removeEventListener('DOMContentLoaded', start);
   }
   function fail() {
-    if (failed || finished) return;
+    if (failed || finished || leaving) return;
     failed = true;
     // A missing stylesheet can leave full-size artwork wider than a phone viewport.
     hide.textContent += 'html,body{overflow:hidden!important;max-width:100vw!important;height:100vh!important}';
@@ -159,7 +211,7 @@
     paint();
   }
   function finish() {
-    if (failed || finished) return;
+    if (failed || finished || leaving) return;
     finished = true;
     cleanup();
     hide.remove();
