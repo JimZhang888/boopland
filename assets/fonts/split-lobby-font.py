@@ -1,4 +1,4 @@
-"""Build the lobby's on-demand WOFF2 files from its complete local font subset."""
+"""Build on-demand WOFF2 files from the complete local lobby and welcome subsets."""
 
 import hashlib
 import json
@@ -18,26 +18,42 @@ page = site / "games.html"
 # Read the actual registry, including entries appended after the initial array.
 read_labels = """
 const labels = [], otherTitles = [], introductions = [];
+const first = [], later = [];
+const firstKeys = [
+  'pagination', 'previousPage', 'nextPage', 'pageStatus', 'pageRange', 'goToPage', 'selectPage',
+  'home', 'filterCategory', 'allCategories', 'myHistory', 'collection', 'search', 'placeholder',
+  'footnote', 'countOne', 'countMany', 'filteredCount'
+];
 global.window = { BooplandI18n: { register(scope, messages) {
   for (const words of Object.values(messages)) labels.push(...Object.values(words));
+  for (const [key, text] of Object.entries(messages['zh-CN'])) {
+    if (firstKeys.includes(key) || key.startsWith('category')) first.push(text);
+  }
 } } };
 require('./games-i18n.js');
 require('./gamelist.js');
 for (const game of window.GAME_LIST) {
   const locales = Object.values(game.locales || {});
   const titles = [game.title, ...locales.map(words => words.title)];
+  const zh = game.locales?.['zh-CN']?.title || game.title;
   // The first page is pinned by lobbyRank, independently of registry order.
   if (game.lobbyPlacement !== 'last' && game.lobbyRank >= 1 && game.lobbyRank <= 12) {
+    first.push(zh);
     labels.push(...titles);
     introductions.push(game.description, ...locales.map(words => words.description));
   } else {
+    later.push(zh);
     otherTitles.push(...titles);
   }
 }
-process.stdout.write(JSON.stringify([labels.join(' '), otherTitles.join(' '), introductions.join(' ')]));
+process.stdout.write(JSON.stringify([labels, otherTitles, introductions, first, later].map(a => a.join(' '))));
 """
-labels, other_titles, intros = json.loads(subprocess.check_output(
+labels, other_titles, intros, first, later = json.loads(subprocess.check_output(
     ["node", "-"], input=read_labels.encode("utf-8"), cwd=site))
+# Only titles and controls use Huiwen. Descriptions use a system serif.
+first_han = set(map(ord, first))
+later_han = set(map(ord, later)) - first_han
+ui_chars = set(map(ord, labels + other_titles + "0123456789 /-"))
 labels += (site / "i18n.js").read_text(encoding="utf-8")
 with TTFont(source) as font:
     all_chars = set(font.getBestCmap())
@@ -58,9 +74,8 @@ def unicode_ranges(chars):
             spans.append([code, code])
     return ", ".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in spans)
 
-rules = []
-for name, chars in parts.items():
-    output = fonts / f"huiwen-lobby-{name}.woff2"
+
+def export(source, output, chars):
     with TTFont(source, recalcTimestamp=False) as font:
         options = subset.Options()
         options.name_IDs = ["*"]
@@ -70,10 +85,25 @@ for name, chars in parts.items():
         selected.populate(unicodes=chars)
         selected.subset(font)
         font.save(output)
-    version = hashlib.sha256(output.read_bytes()).hexdigest()[:12]
+    return hashlib.sha256(output.read_bytes()).hexdigest()[:12]
+
+
+# Keep the original subsets intact: individual games also reference them.
+# The UI family covers Latin text, Chinese controls and titles. Japanese uses
+# the original family to avoid requesting overlapping Han subsets.
+ui_parts = {
+    "ui": {c for c in ui_chars & all_chars if c < 0x3000 or c in (0x3001, 0x3002, 0xff0c)},
+    "first": first_han & han,
+    "later": later_han & han,
+}
+rules = []
+for name, chars in {**parts, **ui_parts}.items():
+    family = "Huiwen UI" if name in ui_parts else "Huiwen Lobby"
+    output = fonts / f"huiwen-lobby-{name}.woff2"
+    version = export(source, output, chars)
     # More specific title and introduction ranges follow the general Han face.
     ranges = "U+3400-9FFF" if name == "details" else unicode_ranges(chars)
-    rules.append(f'    @font-face {{ font-family: "Huiwen Lobby"; '
+    rules.append(f'    @font-face {{ font-family: "{family}"; '
                  f'src: url("./assets/fonts/{output.name}?v={version}") format("woff2"); '
                  f'font-display: swap; unicode-range: {ranges}; }}')
 
@@ -84,3 +114,17 @@ html, matches = re.subn(r"(?:    @font-face \{[^\r\n]+\}\r?\n)+",
 if matches != 1:
     raise ValueError("Expected one group of font faces in games.html")
 page.write_bytes(html.encode("utf-8"))
+
+# Only subset rendered welcome text. The contact page keeps the full welcome font.
+welcome = site / "index.html"
+html = welcome.read_bytes().decode("utf-8")
+visible = re.findall(r"\b(?:name|contact|chooseLanguage|heading1|heading2|enter|pause|resume|reduced|changed): '([^']*)'", html)
+if not visible:
+    raise ValueError("Missing welcome translations")
+output = fonts / "huiwen-welcome-ui.woff2"
+version = export(fonts / "huiwen-mincho-welcome.woff2", output,
+                 set(map(ord, "boopland. " + " ".join(visible))))
+html, matches = re.subn(r"huiwen-welcome-ui\.woff2\?v=\w+", f"{output.name}?v={version}", html)
+if matches != 2:
+    raise ValueError("Expected welcome preload and font face")
+welcome.write_bytes(html.encode("utf-8"))

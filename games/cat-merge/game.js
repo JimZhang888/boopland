@@ -367,6 +367,7 @@
   window.addEventListener('storage',event=>{if(event.key==='boopland-cat-merge-best'||event.key===null){best=Math.max(best,readBest());updateUI(true);}});
   window.addEventListener('boopland:languagechange',()=>{updateUI(true);render();});
   new ResizeObserver(resize).observe($('stage'));
+  window.BooplandLoader?.waitFor(A.ready);
   A.ready.then(() => { illustrations(); updateUI(true); render(); });
   updateUI(true);resize();wake();
 })();

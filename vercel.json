@@ -7,11 +7,15 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {
-      "source": "/(games-i18n|i18n).js",
+      "source": "/(games-i18n|i18n|game-loader).js",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
     },
     {
-      "source": "/games/:slug/cover-card.webp",
+      "source": "/games/:slug/cover-(card|featured|art-v2|art-v3).webp",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+    },
+    {
+      "source": "/assets/(welcome/paper-world-textured|lobby-afternoon-light).webp",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
     },
     {

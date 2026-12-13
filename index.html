@@ -7,20 +7,25 @@
   <meta name="description" content="噗通是快乐落进心里的声音。翻开 Boopland 这个装着小游戏与小快乐的纸上世界。">
   <title>Boopland · 噗通是快乐落进心里的声音</title>
   <script>
-    // Local files load the font through welcome-type.css without a cross-origin preload.
+    // Local files load the font through CSS without a cross-origin preload.
     if (location.protocol !== 'file:') {
       const font = document.createElement('link');
       font.rel = 'preload';
       font.as = 'font';
       font.type = 'font/woff2';
       font.crossOrigin = 'anonymous';
-      font.href = './assets/fonts/huiwen-mincho-welcome.woff2?v=6d76883b7c42';
+      font.href = './assets/fonts/huiwen-welcome-ui.woff2?v=6ea5eadddb34';
       document.head.append(font);
     }
   </script>
-  <link rel="stylesheet" href="./assets/fonts/welcome-type.css">
+  <link rel="preload" as="script" href="./i18n.js?v=20261213-history">
   <link rel="preload" href="./assets/welcome/paper-world-textured.webp" as="image" type="image/webp">
   <style>
+    @font-face { font-family: "Huiwen Mincho"; src: url("./assets/fonts/huiwen-welcome-ui.woff2?v=6ea5eadddb34") format("woff2"); font-display: swap; }
+    :root {
+      --serif: "Huiwen Mincho", "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+      --sans: "Huiwen Mincho", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
     :root { --paper: #f8f5ed; --ink: #304839; --green: #5d7256; --muted: #717962; --line: #8a8d652f; }
     * { box-sizing: border-box; }
     html { background: var(--paper); }
@@ -281,7 +286,7 @@
   </div>
   <div class="page-wipe" aria-hidden="true"></div>
   <div class="sr-only" id="language-status" role="status" aria-live="polite"></div>
-  <script src="./i18n.js"></script>
+  <script src="./i18n.js?v=20261213-history"></script>
   <script>
     (() => {
       'use strict';
