@@ -578,6 +578,25 @@
         }
       }, { rootMargin: '100px 0px' }) : null;
 
+      // Leave connections for the game but let visible transfers finish. A
+      // window-wide stop would also cancel fonts and trigger fallback downloads.
+      function pauseCovers() {
+        cardObserver?.disconnect();
+        const budget = document.fonts?.status === 'loading' ? 1 : 3;
+        const pending = [...grid.querySelectorAll('.cover img[src]')].filter(img => !img.complete);
+        const keep = pending.filter(inViewport)
+          .sort((a, b) => Number(b.naturalWidth > 0) - Number(a.naturalWidth > 0))
+          .slice(0, budget);
+        for (const img of pending) {
+          if (!keep.includes(img)) img.removeAttribute('src');
+        }
+      }
+
+      function inViewport(img) {
+        const rect = img.getBoundingClientRect();
+        return rect.top < innerHeight && rect.bottom > 0;
+      }
+
       // Keep two pages of finished images, even when the browser revalidates HTTP
       // cache entries. A quick trip to another page must not discard a ready cover.
       const savedCovers = new Map();
@@ -586,7 +605,7 @@
         const needed = new Set(nextItems.map(item => item.game.cover));
         for (const img of grid.querySelectorAll('.cover img[src]')) {
           const url = img.src;
-          if ((img.complete && img.naturalWidth) || needed.has(url)) {
+          if (img.complete ? img.naturalWidth > 0 : needed.has(url)) {
             img.remove();
             savedCovers.set(url, img);
           } else {
@@ -857,6 +876,27 @@
         }
       }
 
+      // Allow visible covers to finish before competing for bandwidth with
+      // fonts. Recheck after each render even if all images came from memory.
+      let fontTimer;
+      function enableFonts() {
+        if (activeGame) return;
+        document.documentElement.classList.add('cards-ready');
+        clearTimeout(fontTimer);
+        grid.removeEventListener('load', checkCovers, true);
+        grid.removeEventListener('error', checkCovers, true);
+      }
+      function checkCovers() {
+        if (activeGame) return;
+        for (const img of grid.querySelectorAll('.cover img')) {
+          if (img.complete && img.hasAttribute('src')) continue;
+          if (inViewport(img)) return;
+        }
+        enableFonts();
+      }
+      grid.addEventListener('load', checkCovers, true);
+      grid.addEventListener('error', checkCovers, true);
+
       function applyFilters() {
         if (activeGame) return;
         const query = search.value.trim().toLocaleLowerCase();
@@ -877,6 +917,11 @@
         releaseCovers(pageItems);
         grid.replaceChildren(...pageItems.map((item, index) => createCard(item.game, index < columns, played?.[item.game.id])));
         while (savedCovers.size > 2 * pageSize) savedCovers.delete(savedCovers.keys().next().value);
+        if (!document.documentElement.classList.contains('cards-ready')) {
+          clearTimeout(fontTimer);
+          fontTimer = setTimeout(enableFonts, 5000);
+          requestAnimationFrame(checkCovers);
+        }
         renderPagination(visible);
         saveView();
         count.textContent = filtered ? t('filteredCount', { visible, total: games.length }) : t(games.length === 1 ? 'countOne' : 'countMany', { count: games.length });
@@ -925,12 +970,7 @@
           }
         });
         activeGame = { frame, from, scrollTop, href, title };
-        cardObserver?.disconnect();
-        // Release the lobby's connections before starting the game document.
-        for (const img of grid.querySelectorAll('.cover img[src]')) {
-          if (!img.complete) img.removeAttribute('src');
-        }
-        window.stop?.();
+        pauseCovers();
         document.title = title + ' · Boopland';
         document.documentElement.classList.add('playing');
         document.getElementById('player-title').textContent = title;
@@ -973,7 +1013,6 @@
         document.title = t('title');
         restoreView();
         applyFilters();
-        document.documentElement.classList.add('cards-ready');
         window.scrollTo({ top: scrollTop, behavior: 'instant' });
         const previous = [...grid.children].find(card => card.href === i18n.withLanguage(href));
         (previous || collectionHeading).focus({ preventScroll: true });
@@ -1032,13 +1071,6 @@
       window.addEventListener('beforeprint', () => document.querySelectorAll('.game-card[data-deferred]:not([hidden])').forEach(loadCardDetails));
       restoreView();
       renderLanguage();
-      // Give the first row a head start on slow links, even if a cover fails or stalls.
-      const enableFonts = () => { if (!activeGame) document.documentElement.classList.add('cards-ready'); };
-      const fontTimer = setTimeout(enableFonts, 1500);
-      window.addEventListener('load', () => {
-        clearTimeout(fontTimer);
-        enableFonts();
-      }, { once: true });
     });
   </script>
 </body>
