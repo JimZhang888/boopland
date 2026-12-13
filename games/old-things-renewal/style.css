@@ -22,3 +22,12 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 #canvas-wrap { background-image: linear-gradient(#fff4d797, #fff4d797), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .work-tools { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 #bench { background:url("../../assets/game-grain.svg"),#fff6df; border-radius:9px 6px 10px 6px; box-shadow: 2px 4px 0 #78502842; }
+
+#stage-note {
+  width:fit-content;
+  margin:auto;
+  background:#fff6dfee;
+  padding:2px 7px;
+  border-radius:5px;
+}
+#bench:focus-visible { outline-offset:-3px; outline-width:2px; }

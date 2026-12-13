@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="300" viewBox="0 0 108 150">
+  <defs>
+    <linearGradient id="lime">
+      <stop stop-color="#e7c99b"/><stop offset=".55" stop-color="#fff6d7"/><stop offset="1" stop-color="#c9aa80"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fffad3"/><stop offset=".42" stop-color="#ffdb73" stop-opacity=".85"/><stop offset="1" stop-color="#fac55f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="54" cy="141" rx="52" ry="6" fill="#937545" opacity=".26"/>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#775734" stroke-width="1.8">
+    <path d="M31 56L79 56 94 140Q54 145 15 140Z" fill="url(#lime)"/>
+    <path d="M29 71Q55 75 81 71L84 87Q54 92 25 87Z" stroke="#a9663d" fill="#cf7952"/>
+    <path d="M33 59L21 136M70 59L77 136M30 94q30 5 50 0m-52 18 13 2m30-2 15-1M25 125l13 1m34 0 13-2M37 67l11 1m23 0h5" fill="none" stroke="#ae855b" stroke-width="1.2"/>
+    <path d="M20 135q33 4 71 0l2 6q-38 4-78 0Z" fill="#c49864"/>
+    <path d="M42 141V121Q52 104 65 121V142Z" fill="#77553b"/>
+    <path d="M46 138V122Q53 112 61 122V138Z" fill="#998065"/>
+    <path d="M27 53Q51 56 81 53L77 62Q52 66 31 62Z" fill="#90704b"/>
+    <path d="M34 27L74 27V53L34 53Z" fill="#f5c772"/>
+    <circle cx="54" cy="39" r="34" fill="url(#light)" stroke="none"/>
+    <circle cx="54" cy="39" r="9" fill="#fffbc8" stroke="#bc792f"/>
+    <path d="M34 29V53M44 28V53M64 28V53M74 29V53M25 44V53H83V44M25 44H83M54 10V5" fill="none"/>
+    <path d="M26 27Q42 8 54 9Q70 10 82 27L79 30H29Z" fill="#c4764c"/>
+    <path d="M53 11Q41 17 40 25M57 11Q67 16 69 25M29 26H79" fill="none" stroke="#8e5634"/>
+    <circle cx="54" cy="6" r="3" fill="#dea04b"/>
+    <path d="M55 101v-6m-3 4h6M27 83l7-8m-2 11 6-8M75 88l5-6" fill="none" stroke="#f9d9a4"/>
+    <path d="M16 34l-9-3m8 13-9 3m85-13 9-3m-8 12 8 4" fill="none" stroke="#c58731" stroke-width="2.5"/>
+    <path d="M7 139q2-12 6-6t5-6q3-7 6 1t7 11m52 0q1-9 6-8t8 6" fill="#aabb7a" stroke="#78864f"/>
+  </g>
+</svg>

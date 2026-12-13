@@ -47,3 +47,34 @@ dialog{color:var(--ink);padding:0;background:var(--card);width:min(660px,calc(10
 .scene-top, .scene-bottom { color: #695431; }
 .back-choice { background-color: #f7e0c5; color: #743d24; border-color: #b57e52; }
 .journey .active { background-color: #9a612d; color: #fff7e7; }
+/* Leave the drawing unobstructed. The reference tab sits above the choices
+   on compact landscapes, alongside the chapter label. */
+.scene::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 74% 20%, #fff8db45, transparent 65%, #94693a18), url("../../assets/game-grain.svg"); opacity: .65;
+}
+.scene { background-color: #fbf5e6; }
+.stage { border-color: #b6ab91; }
+.statusbar, .decision-panel { padding-inline: 8px; box-shadow: none; }
+.decision-panel { padding-bottom: 4px; }
+.journey .current { background: #62785b; color: #fffdf2; border-color: #516949; }
+.scene-top button { border-radius: 5px 9px 6px 8px; border-color: #ac9169; }
+#reference[aria-pressed=true] { background: #586f55; color: #fffbed; }
+@media (orientation:portrait) and (min-height:560px) {
+  .game-shell { align-content: center; grid-template-rows: auto auto minmax(0, calc(60vw + 135px)) auto; }
+  .scene-top, .scene-bottom { inset-inline: 10px; }
+  .scene-top > span, .scene-bottom > span { font-size: 12px; }
+  .scene-top button, .scene-bottom button { font-size: 13px; padding-inline: 16px; }
+  .decision-panel { gap: 10px; }
+}
+@media (max-height:430px) and (min-width:460px) {
+  .stage { overflow: visible; }
+  .scene { overflow: hidden; border-radius: inherit; }
+  .scene-top { left: calc(100% + 12px); right: auto; width: 155px; top: 2px; gap: 3px; }
+  .scene-top > span { max-width: 48%; padding: 2px; background: none; border: 0; }
+  .scene-top button { margin-left: auto; max-width: 60%; padding: 3px 5px; }
+  .decision-panel { padding: 0 5px 3px; gap: 3px; }
+
+  .stage + .decision-panel { padding-top: 49px; }
+  .scene-bottom { bottom: 3px; }
+}

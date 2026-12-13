@@ -180,17 +180,25 @@
     path(b,E.points,true); b.strokeStyle='#65705518'; b.lineWidth=E.ROAD+9; b.stroke();
     path(b,E.points,true); b.strokeStyle='#815139'; b.lineWidth=E.ROAD+3; b.stroke();
     path(b,E.points,true); b.strokeStyle='#fff5d7'; b.lineWidth=E.ROAD; b.stroke();
-    b.setLineDash([15,15]); b.strokeStyle='#c36a45'; b.stroke(); b.setLineDash([]);
-    path(b,E.points,true); b.strokeStyle='#e7d9b7'; b.lineWidth=E.ROAD-9; b.stroke();
-    path(b,E.points,true); b.strokeStyle='#a5b5a2'; b.lineWidth=E.ROAD-16; b.stroke();
+    // Paint the kerbs across both edges. A wide round-capped dash
+    // otherwise fills its own gaps on the inside of a bend.
+    b.lineCap='butt';
+    b.setLineDash([18,17]); b.strokeStyle='#c76f4c'; b.stroke(); b.setLineDash([]);
+    b.lineCap='round';
+    path(b,E.points,true); b.strokeStyle='#977955'; b.lineWidth=E.ROAD-13; b.stroke();
+    path(b,E.points,true); b.strokeStyle='#afbea7'; b.lineWidth=E.ROAD-16; b.stroke();
+    for(const side of [-1,1]){
+      b.beginPath();
+      for(let s=0;s<E.length;s+=4){
+        const p=E.at(s), offset=side*(31+Math.sin(s*.015)*2);
+        b.lineTo(p.x-Math.sin(p.angle)*offset,p.y+Math.cos(p.angle)*offset);
+      }
+      b.closePath();b.strokeStyle='#69755b24';b.lineWidth=9;b.stroke();
+      b.setLineDash([18,4,7,11]);b.strokeStyle='#fdf2c93d';b.lineWidth=1.5;b.stroke();b.setLineDash([]);
+    }
     // Pencil center line, broken gently enough to preserve clear racing space.
     path(b,E.points,true); b.setLineDash([10,14]); b.lineWidth=2; b.strokeStyle='#fff8d2'; b.stroke(); b.setLineDash([]);
     for(let s=100;s<E.length;s+=142){const p=E.at(s);b.save();b.translate(p.x,p.y);b.rotate(p.angle);b.strokeStyle='#8a967780';b.lineWidth=1.6;b.beginPath();b.moveTo(-5,-5);b.lineTo(2,0);b.lineTo(-5,5);b.stroke();b.restore();}
-    for(let s=0;s<E.length;s+=12){
-      const p=E.at(s), q=E.at(s+3), turn=E.angleDiff(q.angle,p.angle); if(Math.abs(turn)<.014)continue;
-      const side=turn>0?1:-1; const nx=-Math.sin(p.angle)*side,ny=Math.cos(p.angle)*side;
-      line(b,p.x+nx*42,p.y+ny*42,p.x+nx*47,p.y+ny*47,Math.floor(s/12)%2 ? '#b7bfaa' : '#f8f7ee',4);
-    }
     const start=E.at(0);b.save();b.translate(start.x,start.y);b.rotate(start.angle);
     for(let x=0;x<2;x++)for(let y=0;y<10;y++){b.fillStyle=(x+y)%2?'#65725a':'#fffdf0';b.fillRect(x*7-7,y*9-45,7,9);}
     b.restore();
@@ -210,7 +218,12 @@
     if(ghost){c.globalAlpha=.52;c.setLineDash([3,2]);}
     else{round(c,-16+2,-9+3,32,18,6);c.fillStyle='#414e3b28';c.fill();}
     if (!ghost && racerArt?.naturalWidth) {
-      c.drawImage(racerArt, -17, -12, 34, 24);
+      // Keep the nose easy to locate against the start line, even on a short screen.
+      c.lineCap='round';
+      c.beginPath();c.moveTo(25,-7);c.lineTo(33,0);c.lineTo(25,7);
+      c.strokeStyle='#fff9dd';c.lineWidth=7;c.stroke();
+      c.strokeStyle='#7b4827';c.lineWidth=3;c.stroke();
+      c.drawImage(racerArt, -19, -14.5, 38, 29);
       c.restore();
       return;
     }

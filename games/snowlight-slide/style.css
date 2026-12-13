@@ -10,3 +10,11 @@ button,a{touch-action:manipulation}
 .penguin.moving{--walk:waddle .23s ease-in-out infinite alternate}
 #bird-painted .body{transform-origin:40px 64px;animation:var(--walk,none)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep the keyboard focus indicator close to the square playing field. */
+#stage { container-type:size; }
+@supports (width:1cqh) {
+  #board { width:min(100cqw,100cqh,760px); height:min(100cqw,100cqh,760px); }
+}
+#board:focus:not(:focus-visible) { outline:none; }
+#board:focus-visible { outline:2px dashed #98733f; outline-offset:-2px; border-radius:12px; }

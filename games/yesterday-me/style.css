@@ -25,3 +25,44 @@ dialog{width:min(510px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflo
 .time-diary .tape { background-color: #efdab0; border-color: #b5a178; }
 .instruction { border-color: #c8b787; color: #63512f; }
 .live-record { background-color: #edf0d6; }
+/* Keep rewind feedback above the actors, in place of the phase caption. */
+.scene:has(.toast:not([hidden])) .scene-caption { visibility:hidden; }
+.scene .toast {
+  left:12px; top:8px; bottom:auto; transform:none;
+  max-width:calc(100% - 24px); padding:5px 10px;
+  color:#385773; border-color:#97afa9; pointer-events:none;
+}
+.scene-caption { color:#525d45; }
+@media (max-height:480px) and (orientation:landscape) {
+  .identity { display:none; }
+  .chapterbar {
+    position:absolute; top:-48px; left:25%; right:25%;
+    padding:0; border:none; justify-content:center; gap:5px;
+  }
+  .chapter-progress { display:none; }
+  .level-button strong { font-size:12px; line-height:1.15; }
+  .notebook { grid-template-rows:minmax(0,1fr) auto; }
+  .scene-caption, .scene .toast { top:2px; left:5px; font-size:10px; }
+  .scene .toast { padding:2px 6px; }
+}
+@media (max-height:420px) {
+  dialog:has(.success-drawing) { padding:6px 20px 12px; }
+  #dialog-content:has(.success-drawing) {
+    display:grid; grid-template-columns:148px minmax(0,1fr); gap:8px 12px; align-items:center;
+  }
+  .success-drawing { grid-row:1/3; width:146px; height:76px; margin:0; }
+  #dialog-content:has(.success-drawing) .dialog-title { margin:0; font-size:22px; }
+  .score-note { margin:0; padding:6px 0; text-align:left; }
+  #dialog-content:has(.success-drawing) .dialog-buttons,
+  #dialog-content:has(.success-drawing) .dialog-subtitle { grid-column:1/-1; margin:3px 0; }
+  .dialog-buttons button { padding:7px 10px; }
+}
+
+@media (max-width:620px) and (min-height:481px) {
+  html:not(:lang(zh),:lang(ja),:lang(ko)) .identity { min-width:0; }
+  html:not(:lang(zh),:lang(ja),:lang(ko)) .identity svg { display:none; }
+  html:not(:lang(zh),:lang(ja),:lang(ko)) .identity h1 {
+    font:600 16px/1.16 var(--sans); text-align:center;
+    letter-spacing:0; hyphens:auto; overflow-wrap:anywhere;
+  }
+}

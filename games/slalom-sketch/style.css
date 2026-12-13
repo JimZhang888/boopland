@@ -144,3 +144,13 @@ canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none}
 /* Play surface */
 .race { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 .course-paper { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+@media (max-width:380px) {
+  .side-content { grid-template-columns:minmax(0,1.15fr) minmax(116px,1fr) }
+  #go { justify-content:center; padding:4px; font-size:13px; overflow-wrap:anywhere }
+  #go .icon { display:none }
+  .edge { padding:0 4px; gap:2px; font-size:12px; flex:1 0 76px }
+  .edge .icon { width:16px }
+  #steer-note { flex:1 1 104px }
+  .edge:lang(es), .edge:lang(pt-BR) { flex-basis:88px }
+}

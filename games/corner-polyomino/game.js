@@ -130,13 +130,14 @@
         ctx.fillStyle = '#50433020';
         ctx.fillRect(px + 2.2, py + 3, c - 2.5, c - 2.9);
       }
-      ctx.fillStyle = color;
+      const wash = ctx.createLinearGradient(px,py,px+c*.4,py+c);
+      wash.addColorStop(0,preview && !valid ? '#e7a991' : player === 0 ? '#c6d998' : '#b7d4d7');
+      wash.addColorStop(.68,color);
+      wash.addColorStop(1,preview && !valid ? '#ae6955' : player === 0 ? '#87a55c' : '#769ba9');
+      ctx.fillStyle = wash;
+      const radius=Math.min(4,c*.15);
       ctx.beginPath();
-      ctx.moveTo(px + 1.4, py + 1.8);
-      ctx.lineTo(px + c - 1.6, py + 1.4 + variation);
-      ctx.lineTo(px + c - 1.4 - variation, py + c - 1.8);
-      ctx.lineTo(px + 1.7, py + c - 1.4);
-      ctx.closePath();
+      ctx.roundRect(px+1.1,py+1.3,c-2.4,c-2.6,[radius,radius-variation,radius,radius*.8]);
       ctx.fill();
       ctx.strokeStyle = '#faf5d9a0';
       ctx.lineWidth = .75;

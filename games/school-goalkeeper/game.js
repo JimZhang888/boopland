@@ -116,6 +116,7 @@
     $('boot').setAttribute('d','M' + (-7 - 7*stride) + ' 21l' + (toeX + 7 + (side === 0 ? 0 : side*3)) + ' ' + (side === 0 ? -5 : 1));
     const ankleX = 12 + stride * 10 + plant * (1 - swing) * (side * 8 + 9) - 6 * swing;
     const ankleY = 19 - plant * (high ? 29 : 10) * (1 - swing) - swing * 20;
+    $('swing-shoe').setAttribute('transform', 'translate(' + ankleX + ' ' + ankleY + ') rotate(' + (side * plant * 25) + ')');
     $('swing-leg').setAttribute('d','M7 6 14 14 ' + ankleX + ' ' + ankleY);
   }
 

@@ -22,11 +22,12 @@
       <div id="descent-stat"><span data-i18n="bubble-orchard.descent">Row in</span><strong id="descent">10</strong></div>
     </div>
     <main class="stage" id="stage">
-      <img class="orchard-study" src="study.webp" width="672" height="420" alt="">
       <canvas id="board" width="360" height="540" tabindex="0" role="img" data-i18n-label="bubble-orchard.canvasLabel"></canvas>
-      <aside class="margin-note right-note" aria-hidden="true"><span data-i18n="bubble-orchard.dropNote">Find the stem. Let the rest fall.</span><svg viewBox="0 0 100 100"><path d="M18 25Q55 5 78 29M52 15L46 40M45 41C8 30 15 85 44 80C75 92 86 39 45 41M46 39Q67 13 80 29Q72 43 46 39"/></svg></aside>
-      <p id="toast" class="toast" aria-live="polite"></p>
     </main>
+    <aside class="study" aria-hidden="true">
+      <img src="study.webp" width="672" height="420" alt="">
+      <span data-i18n="bubble-orchard.dropNote">Find the stem. Let the rest fall.</span>
+    </aside>
     <footer class="controls">
       <button id="left-button" data-i18n-label="bubble-orchard.aimLeft">↶</button>
       <button id="swap-button" data-i18n="bubble-orchard.swap">Swap</button>
@@ -34,7 +35,10 @@
       <button id="right-button" data-i18n-label="bubble-orchard.aimRight">↷</button>
       <button id="pause-button" data-i18n-label="bubble-orchard.pause" data-i18n-title="bubble-orchard.pause">Ⅱ</button>
     </footer>
-    <p class="hint" id="hint" data-i18n="bubble-orchard.aimHint">Aim, release, and harvest.</p>
+    <div class="feedback">
+      <p id="toast" class="toast" aria-live="polite"></p>
+      <p class="hint" id="hint" data-i18n="bubble-orchard.aimHint">Aim, release, and harvest.</p>
+    </div>
   </div>
   <div id="overlay" class="overlay" hidden>
     <section id="dialog" class="paper-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
@@ -47,6 +51,7 @@
   <script src="locales.js"></script>
   <script src="engine.js"></script>
   <script src="storage.js"></script>
+  <script src="orchard.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

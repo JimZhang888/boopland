@@ -85,7 +85,7 @@
     "restartBody": "本局已守住的波次会记入战绩，阵地和经费将恢复初始状态。",
     "keepPlaying": "继续本局",
     "overEyebrow": "行动结束",
-    "overTitle": "防线止步于此，下一次，再多守一波。",
+    "overTitle": "防线止步于此。\n下一次，再多守一波。",
     "cleared": "守住波次",
     "kills": "击败敌人",
     "finalDefault": "好好复盘，重新出发。",
@@ -1486,6 +1486,19 @@
   }
 };
   for (const [language, entries] of Object.entries(planningMessages)) Object.assign(messages[language], entries);
+  // Short card labels leave room for the drawing. Details and accessible names stay in full.
+  const compactNames = {
+    en: { disruptor: 'Signals', damage: 'Arms Lab', slow: 'Science' },
+    fr: { wall: 'Sacs', sniper: 'Tireur', disruptor: 'Transmis.', damage: 'Armurerie', speed: 'Techno', slow: 'Sciences' },
+    de: { sniper: 'Sniper', rocket: 'Raketen', damage: 'Waffenlab.', speed: 'Technik', slow: 'Forschung' },
+    es: { wall: 'Sacos', sniper: 'Tirador', rocket: 'Cohetes', damage: 'Armería', speed: 'Tecnología', slow: 'Ciencia' },
+    'pt-BR': { wall: 'Sacos', disruptor: 'Sinais', damage: 'Armas', speed: 'Técnica', slow: 'Ciência' }
+  };
+  for (const [language, entries] of Object.entries(messages)) {
+    for (const type of ['wall', 'rifle', 'sniper', 'rocket', 'disruptor', 'damage', 'speed', 'slow']) {
+      entries['unit.' + type + '.short'] = compactNames[language]?.[type] || entries['unit.' + type + '.name'];
+    }
+  }
   if (typeof module !== 'undefined' && module.exports) module.exports = messages;
   else window.BooplandI18n.register('maxtd', messages);
 })();

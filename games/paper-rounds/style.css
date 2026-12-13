@@ -12,7 +12,27 @@
 .backs i { background-image: url("../../assets/game-grain.svg"); border-radius: 2px 4px 2px 3px; box-shadow: 1px 1px #66462030; }
 
 /* Play surface */
-.duel { background: url("./duel-mat.webp") center / 100% 100% no-repeat, url("../../assets/game-grain.svg"), #fff0d5; } .fighter img { filter: drop-shadow(1px 3px 1px #613b243d); }
+.duel {
+  background: url("../../assets/game-grain.svg"), #fff0d5;
+  border:1px solid #bf9564;
+  outline:1px dashed #c19a6c87;
+  outline-offset:-7px;
+  border-radius:12px 8px 15px 7px;
+}
+.duel .puppet.active { background:#e3e8cb9e; border:1px dashed #71855d; }
+.duel .figure svg { filter:drop-shadow(1px 3px 1px #66361a24); }
+@media (max-height:480px) and (min-width:500px) {
+  .duel { min-width:0; display:grid; grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr) 22% minmax(0,1fr); }
+  .duel .device { width:100%; }
+  .duel .puppet { flex-direction:row; gap:2px; min-width:0; max-width:none; }
+  .duel .fighter strong { overflow-wrap:anywhere; line-height:1.06; }
+  .duel .figure { display:block; width:clamp(27px,5vw,56px); min-width:22px; flex:1; max-height:100%; height:100%; }
+  .duel .fighter { min-width:0; flex:0 1 auto; max-width:72%; }
+  .duel .hearts { white-space:nowrap; }
+}
+@media (min-height:710px) and (max-width:580px) {
+  .duel .figure { max-height:145px; }
+} .fighter img { filter: drop-shadow(1px 3px 1px #613b243d); }
 .controls { background-image: linear-gradient(#fff6dace, #fff6dace), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 
 .duel .figure img { filter: drop-shadow(1px 3px 1px #66361a38); }

@@ -17,15 +17,36 @@
     </header>
     <section class="workspace">
       <div class="map-panel">
-        <div class="map-heading"><div><span class="eyebrow" data-i18n="metro.city">青苔市 · 运行图</span><span id="mode-label"></span></div><div class="week-block"><span id="week"></span><div class="week-track"><i id="week-progress"></i></div></div></div>
+        <div class="map-heading"><div><span class="eyebrow" data-i18n="metro.city">青苔市 · 运行图</span><span id="mode-label"></span></div><div class="pause-badge" id="pause-badge" hidden></div><div class="week-block"><span id="week"></span><div class="week-track"><i id="week-progress"></i></div></div></div>
         <div id="map-stage" class="map-stage">
           <svg id="map" role="group" data-i18n-label="metro.map" xmlns="http://www.w3.org/2000/svg">
-            <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#9b9f8c" opacity=".24"/></pattern></defs>
+            <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#9b9f8c" opacity=".24"/></pattern>
+              <linearGradient id="porcelain" x2=".2" y2="1">
+                <stop stop-color="#fffef3"/><stop offset="1" stop-color="#fff0cb"/>
+              </linearGradient>
+              <radialGradient id="park">
+                <stop stop-color="#c9d596" stop-opacity=".52"/>
+                <stop offset=".87" stop-color="#dde5b4" stop-opacity=".4"/>
+                <stop offset="1" stop-color="#e6e8be" stop-opacity="0"/>
+              </radialGradient>
+              <g id="pine" stroke-linejoin="round" stroke-linecap="round">
+                <ellipse cx="1" cy="3" rx="8" ry="2" fill="#808758" opacity=".24"/>
+                <path d="M0-6v9" stroke="#957249" stroke-width="2"/>
+                <path d="M-7-1Q-3-9 0-17Q4-10 7-1Q1 .5-7-1Z" fill="#b3c079" stroke="#858c5a"/>
+                <path d="M0-14v12l5 .5M-5-3l4-8" stroke="#fff4c9" fill="none" opacity=".74"/>
+                <path d="M0-13L6-1H0Z" fill="#71834c" opacity=".24"/>
+              </g>
+              <g id="carriage" stroke-linejoin="round">
+                <rect x="-15" y="-7.5" width="30" height="15" rx="4.5" fill="currentColor" stroke="#fff4d8" stroke-width="3"/>
+                <rect x="-15" y="-7.5" width="30" height="15" rx="4.5" fill="currentColor" stroke="#77563a" stroke-width="1.2"/>
+                <path d="M-12-4q1-2 4-2H9M11-3v6" stroke="#fff7d5" stroke-linecap="round" stroke-width="1.5" fill="none"/>
+                <path d="M-12 5.5H11" stroke="#594631" stroke-opacity=".44"/>
+              </g>
+            </defs>
             <rect width="100%" height="100%" fill="url(#grid)"/>
             <g id="terrain" aria-hidden="true"></g><g id="tracks" aria-hidden="true"></g><g id="draft-track" aria-hidden="true"></g><g id="stations"></g><g id="trains" aria-hidden="true"></g>
           </svg>
           <div class="map-stamp" aria-hidden="true"><span>N</span><span>↑</span></div>
-          <div class="pause-badge" id="pause-badge" hidden></div>
           <div class="map-caption" aria-hidden="true" data-i18n="metro.mapCaption">一座城市，几根彩色铅笔。</div>
         </div>
         <div class="map-bottom"><p id="status" role="status" aria-live="polite"></p><span class="shape-legend" aria-hidden="true">○ △ □ ◇ ☆</span></div>
@@ -38,7 +59,7 @@
         <section class="line-section"><div class="section-heading"><h2 data-i18n="metro.lines">我的线路</h2><span id="line-count">3 / 5</span></div><div id="line-list" class="line-list"></div></section>
         <section class="dispatch">
           <div class="section-heading"><h2 id="selected-line"></h2><span id="route-count"></span></div>
-          <div class="train-control"><span class="train-doodle" aria-hidden="true">▰</span><button id="remove-train" class="icon-button" data-i18n-label="metro.removeTrain">−</button><strong id="train-count">0</strong><button id="add-train" class="icon-button" data-i18n-label="metro.addTrain">+</button></div>
+          <div class="train-control"><span class="train-doodle" aria-hidden="true"><svg width="35" height="22" viewBox="-18 -11 36 22"><use href="#carriage"/><path d="M-9-2v4m6-4v4m6-4v4" stroke="#fff7d5" stroke-width="3" stroke-linecap="round"/></svg></span><button id="remove-train" class="icon-button" data-i18n-label="metro.removeTrain">−</button><strong id="train-count">0</strong><button id="add-train" class="icon-button" data-i18n-label="metro.addTrain">+</button></div>
           <p id="fleet-note" class="muted"></p>
           <div class="edit-buttons"><button id="redraw" data-i18n="metro.redraw">重画线路</button><button id="clear" data-i18n="metro.clear">收回线路</button></div>
           <div id="draft-controls" class="draft-controls" hidden><button id="undo" data-i18n-label="metro.undo">↶</button><button id="cancel-draw" data-i18n="metro.cancel">取消</button><button id="apply" class="primary" data-i18n="metro.apply">完成</button></div>

@@ -3,17 +3,26 @@ const E=Rewild,$=id=>document.getElementById(id),t=(key,values)=>BooplandI18n.t(
 let state=E.create(),history=[],completed=[],tool='purify',selected=-1,paused=false,notice='select',storageOK=true,modalKind='',first=true;
 try{const raw=localStorage.getItem(saveKey);if(raw){const data=JSON.parse(raw);if(data.version===1&&E.valid(data.state)&&Array.isArray(data.completed)&&data.completed.every(n=>Number.isInteger(n)&&n>=0&&n<8)){state=data.state;completed=[...new Set(data.completed)];history=Array.isArray(data.history)?data.history.filter(s=>E.valid(s)&&s.level===state.level).slice(-120):[];first=false;notice='restored';}}}catch(e){try{localStorage.getItem(saveKey);}catch{storageOK=false;}}
 const toolsList=['purify','pump','grass','forest','wet','flower','recycle','leave'];
-const fills={water:'#bed3d5',rock:'#d1cec4',soil:'#d9cdb8',clean:'#eeead8',grass:'#ccdbb1',forest:'#a8bf9b',wet:'#b2ceca',flower:'#e5d7bc'};
+const fills={water:'#bed3d5',rock:'#d1cec4',soil:'#e8c599',clean:'#eae7c2',grass:'#ccdbb1',forest:'#a8bf9b',wet:'#b2ceca',flower:'#e5d7bc'};
 const paths={
  water:'<image href="./pond.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
  rock:'<image x="2" y="2" width="40" height="40" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/stone.webp" pointer-events="none"/>',
- soil:'<path d="M6 28l9-4 6 4 9-3 8 4M18 13l4 6-3 7M31 8l-4 6 6 6" opacity=".5"/>',
- clean:'<path d="M9 30l7-2m10 4 8-3M19 18l5-1" opacity=".4"/>',
+ soil:`<path fill="#dca66e" stroke="none" opacity=".52" d="M1 34Q8 27 16 27L24 24 13 20 2 24ZM22 23L26 17 31 16 38 8 33 19 28 20 26 25 36 30Z"/>
+   <path stroke="#9f6b47" stroke-width="1.05" d="M2 31l12-5 5 1 6-4 8 7 6 1M25 23l2-6 4-1 5-7M18 27l-5-7-6-2"/>
+   <path stroke="#fff1c8" d="M4 32l10-4m7 0 4-3 7 6m-3-13 4-1m-17 3 3 5" opacity=".85"/>
+   <path d="M7 11l3-1m-4 4 6-2m6 22 6-2m-3 4 4-1M33 23h2" stroke="#bf8758" stroke-width=".78"/>`,
+ clean:`<path d="M4 26q10-6 21-4t13 0M8 32q10-4 26-4M12 16l13-1" stroke="#ab995e" opacity=".56"/>
+   <path stroke="#fff8db" d="M7 27q11-4 19-3m-11 9 14-2"/>`,
  grass:'<image href="./piece.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
  forest:'<image href="../../assets/paper-play/fir.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
  wet:'<image x="1" y="1" width="42" height="42" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/pond.webp" pointer-events="none"/>',
  flower:'<image href="./field.webp" x="2" y="2" width="40" height="40" pointer-events="none"/>',
- purify:'<path d="M9 35V18l13-6 13 6v17z" fill="#eee9d8"/><path d="M13 18l9 4 9-4M22 22v13M18 11V5h8v6"/><path d="M28 7l5-3m-1 9 6-1"/>',
+ purify:`<path fill="#acb8a4" d="M9 33V14l14-5 13 6v19l-13 5Z"/>
+   <path fill="#f6e3b2" d="M9 14l14 6v19L9 33Z"/>
+   <path fill="#819771" d="M9 14l14-6 13 7-13 5Z"/>
+   <path fill="#cdded4" d="M17 6l8-2 4 1v8l-6 2-6-3Z"/>
+   <path fill="#f0d079" d="M12 21l7 3v6l-7-3Z"/>
+   <path d="M26 24l7-3m-7 7 7-3m-7 7 6-3M8 35l15 6 13-5" stroke="#74623c"/>`,
  pump:'<path d="M10 36V20h13v16zM16 20V9h16v8h-6v-3h-5v6M13 27h7" fill="#d9e2dc"/><path d="M32 22q-8 9 0 9t0-9" fill="#a6c4cc"/>',
  recycle:'<path d="M12 17l8-10 7 4m-7-4 1 7m6-3 8 12-3 6m3-6-7 1M30 34H13l-4-7m4 7 4-6M9 27l4-8"/>',
  leave:'<path d="M5 29l29-18-8 27-7-10zM19 28l15-17M7 35l7-2M12 40l9-3" fill="#eeead8"/>'};
@@ -24,7 +33,7 @@ function push(next){history.push(E.clone(state));if(history.length>120)history.s
 function fit(){const a=$('board').parentElement,r=a.getBoundingClientRect(),m=E.maps[state.level],ratio=m.rows[0].length/m.rows.length;const h=Math.max(50,Math.min(r.height-22,r.width/ratio));$('board').style.height=h+'px';$('board').style.width=h*ratio+'px';}
 function tileType(c){return c.machine||c.plant||(c.base==='soil'?(c.clean?'clean':'soil'):c.base);}
 function draw(){const m=E.maps[state.level],w=m.rows[0].length,h=m.rows.length,e=E.ecology(state);const preview=selected>=0?new Set(E.range(state,selected,tool==='purify'?2:tool==='pump'?3:0)):new Set();
- $('board').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 '+(w*48+4)+' '+(h*48+4)+'">'+state.cells.map((c,i)=>{const [x,y]=E.xy(state,i),type=tileType(c),fragile=c.plant&&!e.stable.has(i),isSelected=i===selected;return '<g data-tile="'+i+'" role="gridcell" aria-selected="'+isSelected+'" aria-label="'+t('selected',{x:x+1,y:y+1,type:t(type)})+'" transform="translate('+x*48+','+y*48+')"><rect x="1" y="1" width="45" height="45" rx="'+(i%3+3)+'" fill="'+(fills[c.plant]||fills[c.base==='soil'?(c.clean?'clean':'soil'):c.base])+'" stroke="'+(isSelected?'#455e3e':fragile?'#a56d4e':'#b9bda9')+'" stroke-width="'+(isSelected?2.8:1)+'" '+(fragile?'stroke-dasharray="4 3"':'')+'/>'+(preview.has(i)?'<rect x="3" y="3" width="41" height="41" rx="3" fill="#eef5de" fill-opacity=".3" stroke="#7c976b" stroke-dasharray="3 2"/>':'')+'<path d="M5 12q2-5 6-6m21 33 7-3m-18 4 5-1M8 38l5-1" fill="none" stroke="#8b7d5f" stroke-width=".55" stroke-linecap="round" opacity=".45" pointer-events="none"/><g transform="translate(2 2)" fill="none" stroke="#53634d" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">'+paths[type]+'</g>'+(c.base==='soil'&&e.watered.has(i)?'<circle cx="40" cy="7" r="2.5" fill="'+(e.natural.has(i)?'#578c9a':'#bd9465')+'"/>':'')+'</g>';}).join('')+'</svg>';
+ $('board').innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 '+(w*48+4)+' '+(h*48+4)+'">'+state.cells.map((c,i)=>{const [x,y]=E.xy(state,i),type=tileType(c),fragile=c.plant&&!e.stable.has(i),isSelected=i===selected;return '<g data-tile="'+i+'" role="gridcell" aria-selected="'+isSelected+'" aria-label="'+t('selected',{x:x+1,y:y+1,type:t(type)})+'" transform="translate('+x*48+','+y*48+')"><rect x="1" y="1" width="45" height="45" rx="'+(i%3+3)+'" fill="'+(fills[c.plant]||fills[c.base==='soil'?(c.clean?'clean':'soil'):c.base])+'" stroke="'+(isSelected?'#455e3e':fragile?'#a56d4e':'#b9bda9')+'" stroke-width="'+(isSelected?2.8:1)+'" '+(fragile?'stroke-dasharray="4 3"':'')+'/>'+(preview.has(i)?'<rect x="3" y="3" width="41" height="41" rx="3" fill="#eef5de" fill-opacity=".3" stroke="#7c976b" stroke-dasharray="3 2"/>':'')+'<path d="M5 12q2-5 6-6m21 33 7-3m-18 4 5-1M8 38l5-1" fill="none" stroke="#8b7d5f" stroke-width=".55" stroke-linecap="round" opacity=".45" pointer-events="none"/><g transform="translate(2 2)'+(type==='soil'?' rotate('+((x*13+y*3+x*y)%4)*90+' 21 21)':'')+'" fill="none"  stroke="#53634d" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">'+paths[type]+'</g>'+(c.base==='soil'&&e.watered.has(i)?'<path d="M39 2q-8 10 0 10t0-10Z" stroke="#fffbe3" stroke-width=".95" fill="'+(e.natural.has(i)?'#578c9a':'#bd9465')+'"/>':'')+'</g>';}).join('')+'</svg>';
  for(const [animal,group]of Object.entries(e.habitats)){if(!group)continue;const cell=$('board').querySelector('[data-tile="'+group[0]+'"]');cell.insertAdjacentHTML('beforeend','<g data-animal="'+animal+'" transform="translate(27 28)"><title>'+t(animal)+'</title><rect x="-2" y="-2" width="21" height="21" rx="5" fill="#fffef7" stroke="#93a17f" stroke-width=".7"/><g fill="#ece7d3" stroke="#52634b" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">'+fauna[animal]+'</g></g>');}
  $('mapName').textContent=(state.level+1).toString().padStart(2,'0')+' / '+t('map'+state.level);$('mapName').title=t('maps');$('credit').textContent=t('credit',{n:state.credit});$('stable').textContent=t('stable',{n:e.stable.size});
  $('goals').innerHTML=Object.entries(m.goals).map(([k,v])=>'<span class="goal '+(e.counts[k]>=v?'done':'')+'">'+t(k)+' '+e.counts[k]+'/'+v+'</span>').join('')+'<span class="goal '+(e.facilities===0?'done':'')+'">'+t('facilities',{n:e.facilities})+'</span>'+(e.dormant?'<span class="goal">'+t('dormant',{n:e.dormant})+'</span>':'');

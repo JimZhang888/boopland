@@ -5,7 +5,7 @@
   const SAVE = 'boopland-hex-meadow-v1', BEST = 'boopland-hex-meadow-best';
   let state, rotation = 0, selected = null, hovered = null, sound = false, audio = null, best = 0, saveOK = true;
   let statusKey = 'select', statusValues = {}, dialogKind = null, lastFocus = null, endTimer = 0, scoreTimer = 0;
-  let cam = { x: 0, y: 0, zoom: 1 }, width = 1, height = 1, fitted = false;
+  let cam = { x: 0, y: 0, zoom: 1 }, width = 1, height = 1, autoFit = true;
   const board = $('board'), stage = $('stage'), pointers = new Map();
   let gesture = null, pinching = false;
   let regionCache = null;
@@ -37,21 +37,42 @@
     board.classList.toggle('compact-map', 2 * A.R * cam.zoom < 55);
     $('world').setAttribute('transform', `translate(${width / 2 + cam.x} ${height / 2 + cam.y}) scale(${cam.zoom})`);
   }
-  function fit(full = true) {
+  function fit() {
+    autoFit = true;
     const points = [...Object.values(state.board), ...E.frontier(state)].map(c => A.position(c.q, c.r));
     const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
-    const minX = Math.min(...xs) - 65, maxX = Math.max(...xs) + 65, minY = Math.min(...ys) - 70, maxY = Math.max(...ys) + 62;
-    cam.zoom = Math.max(.08, Math.min(1.8, (width - 28) / (maxX - minX), (height - 18) / (maxY - minY)));
-    if (!full) cam.zoom = Math.max(.6, cam.zoom);
+    const minX = Math.min(...xs) - A.R, maxX = Math.max(...xs) + A.R;
+    const minY = Math.min(...ys) - 40, maxY = Math.max(...ys) + 44;
+    // Leave the frontier clear of the controls, even on the shortest screens.
+    const tools = $('fit').parentElement;
+    const sideTools = tools.offsetHeight > tools.offsetWidth;
+    const margin = sideTools ? tools.offsetWidth + 8 : 9;
+    const foot = !sideTools && width < 570 ? tools.offsetHeight + 9 : 0;
+    cam.zoom = Math.max(.08, Math.min(1.8, (width - 2 * margin) / (maxX - minX), (height - foot - 12) / (maxY - minY)));
     cam.x = -(minX + maxX) / 2 * cam.zoom; cam.y = -(minY + maxY) / 2 * cam.zoom;
+    cam.y -= foot / 2;
     updateCamera();
   }
   function resize() {
     const rect = stage.getBoundingClientRect(); width = Math.max(1, rect.width); height = Math.max(1, rect.height);
     board.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    if (!fitted) { fit(false); fitted = true; } else updateCamera();
+    if (autoFit) fit();
+    else if (selected) revealSelection();
+    else updateCamera();
+  }
+  function revealSelection() {
+    const [x, y] = A.position(selected.q, selected.r);
+    const halfWidth = Math.min(width / 2, A.R * cam.zoom + 5);
+    const halfHeight = Math.min(height / 2, 44 * cam.zoom + 5);
+    if (Math.abs(cam.x + x * cam.zoom) + halfWidth > width / 2 ||
+        Math.abs(cam.y + y * cam.zoom) + halfHeight > height / 2) {
+      cam.x = -x * cam.zoom;
+      cam.y = -y * cam.zoom;
+    }
+    updateCamera();
   }
   function zoom(factor, x = width / 2, y = height / 2) {
+    autoFit = false;
     const old = cam.zoom; cam.zoom = Math.max(.08, Math.min(3, old * factor));
     const ratio = cam.zoom / old;
     cam.x = x - width / 2 - (x - width / 2 - cam.x) * ratio;
@@ -95,7 +116,15 @@
     const result = E.preview(state, cell.q, cell.r, rotation, regionCache || E.regionIndex(state)), [x, y] = A.position(cell.q, cell.r);
     const lines = (result.matched || []).map(i => `<path d="M${A.vertices[i].join(' ')} ${A.vertices[(i + 1) % 6].join(' ')}" stroke="#4f7853" stroke-width="4"/>`).join('');
     const gaps = (result.mismatched || []).map(i => `<path d="M${A.vertices[i].join(' ')} ${A.vertices[(i + 1) % 6].join(' ')}" stroke="#ae795a" stroke-width="3" stroke-dasharray="3 4"/>`).join('');
-    $('ghost').innerHTML = `<g transform="translate(${x} ${y})" opacity=".92">${A.art(E.current(state, rotation))}<polygon class="ghost-outline ${result.valid ? 'ghost-valid' : 'ghost-invalid'}" points="${A.hex}"/>${lines}${gaps}${result.valid ? '' : '<path d="M-8-8 8 8M8-8-8 8" stroke="#9c5948" stroke-width="3"/>'}</g>`;
+    $('ghost').innerHTML = `<g transform="translate(${x} ${y})">
+      ${A.art(E.current(state, rotation))}
+      <polygon class="ghost-outline ${result.valid ? 'ghost-valid' : 'ghost-invalid'}" points="${A.hex}"/>
+      ${lines}${gaps}
+      <g transform="translate(29 -25)" stroke="#fffbed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle r="12" fill="${result.valid ? '#44693f' : '#a14a35'}" stroke-width="2"/>
+        <path d="${result.valid ? 'M-6 0L-2 5 6-5' : 'M-5-5 5 5M5-5-5 5'}" fill="none"/>
+      </g>
+    </g>`;
     $('preview-card').classList.toggle('blocked', !result.valid);
     $('preview-card').innerHTML = result.valid ? `<strong>+${result.gained}</strong><span>${result.perfect ? t('perfect') : t('previewEdges',{n:result.matched.length,total:result.neighbors})}</span>${result.bonusTiles ? `<b>${t('previewBonus',{n:result.bonusTiles})}</b>` : ''}` : `<span>${t('invalidPreview')}</span>`;
     renderQuests(result);
@@ -153,6 +182,7 @@
     if (!result.ok) { setStatus(result.reason || 'select'); return; }
     selected = hovered = null; rotation = 0;
     renderBoard(E.key(cell.q, cell.r)); renderUI(); save();
+    if (autoFit) fit();
     setStatus(result.finished.length ? state.mode === 'free' ? 'questDoneFree' : 'questDone' : 'placed', { n: result.finished.length * 5, points: result.gained });
     if (chapterFor(state.placed)>previousChapter) setStatus('chapterReached',{name:t(`chapter${chapterFor(state.placed)}`),points:result.gained});
     result.finished.forEach(type => document.querySelector(`.quest[data-type="${type}"]`)?.classList.add('quest-complete'));
@@ -169,10 +199,11 @@
     if (!state.actions.length) return;
     clearTimeout(endTimer); state = E.undo(state); rotation = 0; selected = hovered = null;
     renderBoard(); renderUI(); save(); setStatus('undone');
+    if (autoFit) fit();
   }
   function newGame(mode) {
     clearTimeout(endTimer); state = E.create(Date.now() >>> 0, mode); selected = hovered = null; rotation = 0;
-    closeDialog(); renderBoard(); renderUI(); fit(false); save(); setStatus('select');
+    closeDialog(); renderBoard(); renderUI(); fit(); save(); setStatus('select');
   }
   function addButton(parent, label, handler, primary = false) {
     const button = document.createElement('button'); button.type = 'button'; button.textContent = label;
@@ -180,14 +211,30 @@
   }
   function renderDialog() {
     const content = $('dialog-content'); content.replaceChildren();
+    $('dialog').scrollTop = 0;
     $('dialog-title').textContent = t(dialogKind === 'help' ? 'helpTitle' : dialogKind === 'end' ? 'endTitle' : 'newTitle');
     const paragraph = (text, cls) => { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; content.append(p); };
     if (dialogKind === 'help') {
+      // The two examples differ only in the rotation of the right-hand river.
+      const pair = turn => A.art(E.tile(6, 0, 1)) +
+        `<g transform="translate(${A.position(1, 0)})">${A.art(E.tile(6, turn, 3))}</g>`;
+      content.innerHTML = `<svg class="river-lesson" viewBox="-65 -48 495 138" aria-hidden="true">
+        ${pair(1)}<g transform="translate(275 0)">${pair(0)}</g>
+        <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M166 24Q181 7 196 24L184 24M196 24L196 12" stroke="#8d774e"/>
+          <path d="M-9 56L9 74M9 56L-9 74" stroke="#a14a35"/>
+          <path d="M263 65L272 74 287 55" stroke="#547a41"/>
+        </g></svg>`;
       const list = document.createElement('ol');
       ['help1','help2','help3','help4','help5'].forEach(key => { const li = document.createElement('li'); li.textContent = t(key); list.append(li); });
       content.append(list); paragraph(t('inspired'), 'help-key');
     } else {
       if (dialogKind === 'end') {
+        const last = [...state.actions].reverse().find(action => action.kind === 'place');
+        if (last) {
+          const tile = state.board[E.key(last.q, last.r)];
+          content.innerHTML = `<div class="last-tile">${A.preview(tile)}</div>`;
+        }
         paragraph(String(state.score), 'result-score'); paragraph(t('endText', { n: state.placed, goals: state.completed })); paragraph(t('best', { n: best }), 'help-key');
       } else paragraph(t('newText'));
       const actions = document.createElement('div'); actions.className = 'dialog-actions'; content.append(actions);
@@ -219,8 +266,7 @@
     if (!move) { setStatus('noHint'); return; }
     rotation = move.rotation; renderUI(); choose({q:move.q,r:move.r});
     board.focus({preventScroll:true});
-    const [x,y] = A.position(move.q,move.r), sx=width/2+cam.x+x*cam.zoom, sy=height/2+cam.y+y*cam.zoom;
-    if(sx<65||sx>width-65||sy<65||sy>height-65){cam.x=-x*cam.zoom;cam.y=-y*cam.zoom;updateCamera();}
+    if (!autoFit) revealSelection();
     save();
   }
   function downloadPostcard() {
@@ -266,7 +312,7 @@
     if (pinching) return;
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     if (Math.hypot(dx, dy) > 6) gesture.moved = true;
-    if (gesture.moved) { cam.x = gesture.cx + dx; cam.y = gesture.cy + dy; board.classList.add('dragging'); updateCamera(); }
+    if (gesture.moved) { autoFit = false; cam.x = gesture.cx + dx; cam.y = gesture.cy + dy; board.classList.add('dragging'); updateCamera(); }
   });
   function releasePointer(event, cancelled = false) {
     if (!pointers.has(event.pointerId)) return;
@@ -295,10 +341,7 @@
         const candidates = cells.map(c => { const xy = A.position(c.q, c.r), dx = xy[0] - p[0], dy = xy[1] - p[1], along = dx * dir[0] + dy * dir[1]; return { c, along, weight: Math.hypot(dx,dy) + Math.abs(dx * dir[1] - dy * dir[0]) * 1.5 }; }).filter(c => c.along > 1).sort((a,b) => a.weight - b.weight);
         if (candidates.length) choose(candidates[0].c);
       }
-      if (selected) {
-        const [x,y] = A.position(selected.q,selected.r), sx = width/2 + cam.x + x * cam.zoom, sy = height/2 + cam.y + y * cam.zoom;
-        if (sx < 65 || sx > width-65 || sy < 60 || sy > height-60) { cam.x = -x * cam.zoom; cam.y = -y * cam.zoom; updateCamera(); }
-      }
+      if (selected && !autoFit) revealSelection();
     }
   });
   window.addEventListener('boopland:languagechange', () => { renderUI(); renderBoard(); if (dialogKind) renderDialog(); });

@@ -20,7 +20,16 @@
  function choose(i){if(stroke)endStroke(false);dismiss();index=i;level=L[i];state=db.states[i]??empty(i);cursor=level.pairs[0][0];keyboard=false;bookTab=level.book;message(E.validate(level,state.paths).won?'noHint':i===0&&!state.strokes?'first':'draw');persist();render();}
  function resize(){const r=$('board-stage').getBoundingClientRect();$('board').style.setProperty('--side',Math.floor(Math.min(r.width,r.height))+'px');}
  function xy(v){return[(v%level.n+.5)*100,((v/level.n|0)+.5)*100];}
- const line=p=>p.map((v,i)=>(i?'L':'M')+xy(v).join(' ')).join(' ');
+ // Round only the bends, keeping every turn inside its own cell.
+ function line(path){
+  return path.map((v,i)=>{
+   const [x,y]=xy(v);
+   if(!i)return `M${x} ${y}`;
+   if(i===path.length-1||v-path[i-1]===path[i+1]-v)return `L${x} ${y}`;
+   const [a,b]=xy(path[i-1]),[u,w]=xy(path[i+1]);
+   return `L${x+(a-x)*.22} ${y+(b-y)*.22}Q${x} ${y} ${x+(u-x)*.22} ${y+(w-y)*.22}`;
+  }).join(' ');
+ }
  function render(){
   const n=level.n,size=n*100,check=E.validate(level,state.paths),ends=new Map(level.pairs.flatMap((a,c)=>a.map(v=>[v,c]))),blocked=new Set(level.blocked);
   let svg=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V7" stroke="#899781" stroke-width=".8" opacity=".3"/></pattern></defs>`;
@@ -30,7 +39,11 @@
    else{svg+=`<rect x="${x+.5}" y="${y+.5}" width="99" height="99" fill="${(v*13+v/n|0)%4===0?'#e8dec12e':'transparent'}" stroke="#b69c7080" stroke-width="1.1"/><circle cx="${x+50}" cy="${y+50}" r="1.6" fill="#bcc7b5" opacity=".55"/>`;}
   }
   state.paths.forEach((p,c)=>{if(p.length<2)return;const done=level.pairs[c].includes(p.at(-1)),d=line(p),conflict=preview?.erase?.includes(c);svg+=A.stream(d,c);
-   if(done)p.slice(1,-1).forEach((v,k)=>{if(ends.has(v))return;const[x,y]=xy(v);svg+=`<g ${c===bloom?`class="flow-leaf" style="animation-delay:${Math.min(k,14)*28}ms"`:''} transform="translate(${x} ${y}) rotate(${k%2?25:-25})"><path d="M0 1Q-19-20-24-10Q-24 6 0 1M1 2Q17-10 22 0Q14 15 1 2" fill="${A.pale[c]}" stroke="${A.colors[c]}" stroke-width="1.2"/></g>`;});
+   if(done)p.slice(1,-1).forEach((v,k)=>{if(ends.has(v))return;const[x,y]=xy(v);svg+=`<g transform="translate(${x} ${y}) rotate(${k%2?25:-25})">
+     <g ${c===bloom?`class="flow-leaf" style="animation-delay:${Math.min(k,14)*28}ms"`:''}>
+      <path d="M0 1Q-5-11-20-9Q-17 4 0 1ZM1 2Q14-6 19 1Q12 12 1 2Z" fill="${A.pale[c]}" stroke="${A.colors[c]}" stroke-width="1.2"/>
+      <path d="M-14-6Q-6-1 0 1L13 2" stroke="#fff8e2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+     </g></g>`;});
    if(conflict)svg+=`<path d="${d}" class="conflict" fill="none" stroke="#5c3e48" stroke-width="4" stroke-linecap="round"/>`;
   });
   if(preview?.segment)svg+=`<path class="hint-edge" d="${line(preview.segment)}" fill="none" stroke="${A.colors[preview.color]}" stroke-width="9" stroke-dasharray="4 11" stroke-linecap="round"/>`;

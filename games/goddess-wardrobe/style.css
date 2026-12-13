@@ -119,3 +119,19 @@ dialog::backdrop{background:#44273164;backdrop-filter:blur(4px)}
 @media(max-height:400px){#location button[data-action=scene]{max-width:50px}#location button{min-width:23px}}
 @media(min-width:841px) and (max-width:1060px) and (orientation:portrait){#groups button{padding:4px 12px}#sub{padding:6px}}
 
+
+/* Keep the export action beside the portrait on low windows. */
+@media (max-height: 510px) and (orientation: landscape) {
+  #content:has(> img + a[download]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 6px 12px;
+  }
+  #content > img:has(+ a[download]) {
+    max-height: calc(92dvh - 80px);
+    max-width: 50%;
+    margin: 0;
+  }
+}

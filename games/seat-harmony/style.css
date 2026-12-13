@@ -226,3 +226,9 @@ html:not([lang="zh-CN"]):not([lang="ja"]) .topbar h1,html:not([lang="zh-CN"]):no
   .inspector-head button { max-width: 76px; }
   .guest-card .guest-portrait { width: 36px; height: 36px; }
 }
+@media (max-width: 390px) and (orientation: portrait) {
+  html:not(:lang(zh-CN), :lang(ja), :lang(ko)) .topbar h1 {
+    font-size: clamp(16px, 5vw, 17px);
+    text-wrap: balance;
+  }
+}

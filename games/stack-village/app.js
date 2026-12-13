@@ -65,7 +65,6 @@
     else if(c.hp)meta=`♡ ${c.hp}/${E.TYPES[c.type].hp} · ⚔ ${E.TYPES[c.type].attack}`;
     else if(E.TYPES[c.type].food)meta=T('foodValue',{n:E.TYPES[c.type].food});
     else if(st.cards.length>1&&!st.cards.every(x=>x.type===c.type))meta=st.cards.filter(x=>x.id!==c.id).map(x=>C(x.type)).join(' + ');
-    else meta=base?C(base.type):'';
     const hasBase=base&&base.id!==c.id,summary=st.cards.map(x=>C(x.type)).join(', ');
     return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" data-group="${group}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}"><span class="card-name">${escape(C(c.type))}</span>${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}<span class="card-scene ${hasBase?'has-base':''}">${hasBase?CardArt(base.type):''}${CardArt(c.type)}</span><span class="stack-meta">${escape(meta)}</span>${job?`<span class="job-track"><span style="width:${Math.round(progress*100)}%"></span></span>`:''}</button>`;
   }

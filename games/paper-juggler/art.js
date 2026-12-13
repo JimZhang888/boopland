@@ -1,6 +1,6 @@
 /* The stage is printed in layers so the cut-paper joints can move independently. */
 const PaperTheatre = (() => {
-  const ink = '#51463a', red = '#a77261', cream = '#f9eed6', gold = '#c6a46c', blue = '#7c9188';
+  const ink = '#51463a', red = '#be6247', cream = '#f9eed6', gold = '#c6a46c', blue = '#4f8477';
   const defs = `<defs>
     <pattern id="fibers" width="31" height="27" patternUnits="userSpaceOnUse">
       <path d="m2 7 2-.4m8 11 1.4.3m11-14 2 .4m-5 18 2 .2m-16 1 .8-.2" stroke="#756751" stroke-width=".65" opacity=".26"/>
@@ -23,21 +23,34 @@ const PaperTheatre = (() => {
     <g id="doll" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
       <image x="-106" y="-134" width="212" height="243" preserveAspectRatio="xMidYMid meet" href="./jester.webp" pointer-events="none"/>
     </g>
-    <g id="hand" stroke="${ink}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m-12 23-1-11q-8-4-14-13l-9-10q-2-4 1-5 3-2 8 4l11 9-8-15q-2-5 1-6 3-1 6 4l9 12-5-15q-1-5 2-5 3 0 5 4L2-7l-1-12q0-4 3-4t4 5l3 13 1 2 5-7q4-5 7-2 2 2-2 8l-7 13-7 7 1 8Z" fill="#edcfab"/>
-      <path d="M-10 9q7-4 16-3m-17-8 9 7m-1-7 4 5m0-4 4 4m-13 13 9-2m-28-22 5 5" fill="none" stroke-width="1"/>
-      <path d="M-17 20 10 17l4 12-29 6Z" fill="${cream}"/>
-      <path d="m-10 22 1 9m5-10 2 8m5-10 2 8" fill="none" stroke-width="1"/>
+    <linearGradient id="sleeveWash" x2="0" y2="1">
+      <stop stop-color="#fff4ce" stop-opacity=".38"/><stop offset=".48" stop-color="#fff4ce" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6b3424" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="gloveWash" x1=".2" x2=".65" y2="1">
+      <stop stop-color="#fff8dd"/><stop offset=".63" stop-color="#fbe7bc"/><stop offset="1" stop-color="#dbb786"/>
+    </linearGradient>
+    <radialGradient id="ballWash" cx=".32" cy=".22" r=".8">
+      <stop stop-color="#fff6d6" stop-opacity=".56"/><stop offset=".54" stop-color="#fff9ec" stop-opacity="0"/>
+      <stop offset="1" stop-color="#76331e" stop-opacity=".32"/>
+    </radialGradient>
+    <g id="hand" stroke="#775537" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-11 21Q-12 14-19 10L-28 0C-32-6-28-9-24-6L-16 1L-22-11Q-23-17-18-15L-10-4L-13-15C-14-21-8-22-6-17L-2-5L-2-14C-1-19 4-18 5-13L7-1L13-6C20-10 22-5 18-1L13 6Q11 12 6 16L7 21Z" fill="url(#gloveWash)"/>
+      <path d="M-24-3L-14 7Q-8 11-3 12L5 11L3 17L-10 19Q-10 13-18 10Z" fill="#c99665" stroke="none" opacity=".32"/>
+      <path d="M-9 1Q-6 5-3 5M-1 10Q0 5 7 2M-9 13L-3 15M-5-2L-3 1" stroke-width=".75" fill="none"/>
+      <path d="M-15 16Q-6 19 10 15L14 26Q12 29 9 27Q6 31 3 28Q-1 32-4 29Q-9 32-11 28Q-16 29-17 26Z" fill="url(#gloveWash)"/>
+      <path d="M-11 26L-10 21M-5 22L-4 27M1 21L3 26M7 19L9 25" stroke="#b18a5e" fill="none"/>
+      <path d="M-14 16Q-1 18 10 14L11 18Q-1 22-15 20Z" fill="#dea84d"/>
     </g>
     <clipPath id="ballClip"><circle r="16"/></clipPath>
     <g id="orb0"><circle r="16" fill="${red}"/>
       <g fill="${cream}" clip-path="url(#ballClip)" transform="rotate(25)">
         <path d="M-17-10q18 8 34-2v5Q0 4-17-5Zm0 12Q1 11 17 0v5Q1 17-17 8Z"/>
-      </g><circle r="16" fill="none" stroke="${ink}" stroke-width="1.5"/>
+      </g><circle r="16" fill="url(#ballWash)" stroke="#6b4836" stroke-width="1.2"/>
       <path d="M-12-5q2-6 7-8m12 25 3-3" fill="none" stroke="${ink}" stroke-width=".9"/></g>
     <g id="orb1"><circle r="16" fill="${blue}"/><g fill="${cream}" clip-path="url(#ballClip)">
       <path d="m-20-1 7-9 7 9-7 8Zm14 0 7-9 7 9-7 8Zm14 0 7-9 7 9-7 8ZM-6-18l7-9 7 9-7 8Zm0 34 7-9 7 9-7 8Z"/>
-      </g><circle r="16" fill="none" stroke="${ink}" stroke-width="1.5"/></g>
+      </g><circle r="16" fill="url(#ballWash)" stroke="#6b4836" stroke-width="1.2"/></g>
     <g id="orb2"><image href="./piece.webp" x="-18.5" y="-18.5" width="37" height="37" pointer-events="none"/></g>
     <g id="drape" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round">
       <path d="M-1-2 151-2q-13 43-40 64-32 28-74 57-4 13 3 31 9 24 12 75-12 1-17-13-4 14-13 11-9-3-13-17l-10 7Z" fill="${red}"/>
@@ -59,18 +72,32 @@ const PaperTheatre = (() => {
   }
 
   function arm(L,side) {
-    const sign=side?1:-1, {w,h,cx,s,base}=L;
-    const palm=side?w-L.x:L.x, sx=cx+sign*47*s, sy=base-83*s;
-    const ex=palm-sign*Math.min(w*.055,h*.16), ey=base-h*.016;
-    const wx=palm-sign*3*L.handScale, wy=h*.814+20*L.handScale;
-    const width=Math.min(s*15,w*.022);
-    const segment=(ax,ay,bx,by,size,color)=>{
-      const len=Math.hypot(bx-ax,by-ay), angle=Math.atan2(by-ay,bx-ax)*180/Math.PI;
-      return `<g transform="translate(${ax} ${ay}) rotate(${angle})"><path d="M0 ${-size}Q${len*.5} ${-size*.88} ${len} ${-size*.65}q${size*.6} ${size*.62} 0 ${size*1.3}L0 ${size}Q${-size} 0 0 ${-size}Z" fill="${color}" stroke="${ink}" stroke-width="1.5"/>
-      <path d="m${len*.19} ${-size*.7} ${-size*.26} ${size*1.43}m${size*.6} ${-size*1.46} ${-size*.26} ${size*1.43}M${len*.44} ${size*.55}l${len*.36} ${-size*.13}" fill="none" stroke="#554a3d" stroke-width="1"/></g>`;
-    };
-    return segment(sx,sy,ex,ey,width,side?'#d7ac83':blue)+segment(ex,ey,wx,wy,width*.86,side?red:'#aab7ab')+
-      `<circle cx="${ex}" cy="${ey}" r="${width*.48}" fill="${gold}" stroke="${ink}"/><circle cx="${ex}" cy="${ey}" r="${width*.15}" fill="${ink}"/>`;
+    const sign=side?1:-1, {w,h,cx,s,base,handScale}=L;
+    const palm=side?w-L.x:L.x;
+    // Start inside the puff sleeve. The hand stays on the catch axis at every aspect ratio.
+    const sx=cx+sign*61*s, sy=base-41*s;
+    const wx=palm+sign*2*handScale, wy=h*.813+20*handScale;
+    const ex=wx-sign*Math.min(Math.abs(wx-sx)*.41,h*.19), ey=base-h*.029;
+    const width=Math.min(s*16,w*.034);
+    function sleeve(ax,ay,bx,by,size,color) {
+      const length=Math.hypot(bx-ax,by-ay), angle=Math.atan2(by-ay,bx-ax)*180/Math.PI;
+      const outline=`M0 -1 Q${length*.42} -1.14 ${length} -.71 Q${length+size*1.15} 0 ${length} .76 Q${length*.52} 1.12 0 1 Q${-size} 0 0 -1Z`;
+      const n=Math.max(1,Math.round(length/(size*1.85))),step=length/n;
+      const diamonds=Array.from({length:n},(_,i)=>
+        `M${step*i} 0l${step*.46} -.72 ${step*.52} .69 ${-step*.47} .72Z`).join('');
+      return `<g transform="translate(${ax} ${ay}) rotate(${angle}) scale(1 ${size})">
+        <path d="${outline}" fill="${color}" stroke="#6e5038" stroke-width="1.1" vector-effect="non-scaling-stroke"/>
+        <path d="${diamonds}" fill="#f7dda2" opacity=".8"/>
+        <path d="${outline}" fill="url(#sleeveWash)"/>
+        <path d="M0 -.72 Q${length*.45} -.9 ${length} -.5" stroke="#fff5d9" opacity=".7" stroke-dasharray="2 3" stroke-width=".8" vector-effect="non-scaling-stroke" fill="none"/>
+      </g>`;
+    }
+    return sleeve(sx,sy,ex,ey,width,side?'#af5946':'#537e71')+
+      sleeve(ex,ey,wx,wy,width*.86,side?'#537e71':'#af5946')+
+      `<g transform="translate(${ex} ${ey}) scale(${width})">
+        <circle r=".66" fill="#98603b"/><circle r=".56" cy="-.06" fill="#e1af5b"/>
+        <path d="M-.43-.16Q-.34-.46-.05-.45" fill="none" stroke="#fff1b2" stroke-width=".1"/>
+        <circle r=".16" fill="#7c5233"/></g>`;
   }
 
   function print(L) {

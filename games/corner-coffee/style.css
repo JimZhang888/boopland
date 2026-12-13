@@ -140,3 +140,42 @@ button.primary:hover:not(:disabled) { background:#2d5045 }
   .order,.empty-order { min-height:60px }
   .service-tools { gap:2px }
 }
+
+/* A single counter with the order and the extraction dial beneath it. */
+@media (max-width:650px) and (min-height:760px), (min-width:651px) and (min-height:501px) {
+  .workbench {
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.12fr);
+    grid-template-rows:auto minmax(0, 1fr) auto;
+    column-gap:0;
+  }
+  .awning { display:none; }
+  .bench-title { grid-row:1; grid-column:1/-1; }
+  .counter-art { grid-row:2; grid-column:1/-1; border-bottom:1px solid #cebb97; }
+  .cup-info { grid-row:3; grid-column:1; padding:6px; align-self:center; }
+  .extraction { grid-row:3; grid-column:2; margin:8px 10px 8px 0; padding:0 0 0 10px; border-top:0; border-left:1px dashed #c5c8b7; }
+  .cup-info p { max-height:none; }
+}
+@media (max-width:650px) and (min-height:760px) {
+  .workbench { grid-template-rows:0 minmax(0,1fr) auto; }
+  .cup-info strong { font-size:15px; line-height:1.2; }
+}
+@media (max-width:650px) and (min-height:501px) {
+  .order:not(.empty-order) { grid-template-columns:auto minmax(0,1fr); }
+  .order-title,.order-label { overflow-wrap:anywhere; line-height:1.22; }
+  .order-clock { white-space:nowrap; }
+}
+@media (max-width:360px) and (max-height:620px) {
+  .game-shell { gap:4px; }
+  .brand h1 { font-size:17px; line-height:1.15; }
+  .bar { grid-template-rows:minmax(0,1fr) auto; gap:4px; }
+  .workbench { grid-template-rows:0 minmax(0,1fr) auto; }
+  .awning { display:none; }
+  .cup-info { padding:2px 4px 0 0; line-height:1.08; }
+  :root:not(:lang(zh)) .ingredient svg { display:none; }
+  .ingredient { padding:3px 2px; }
+  .ingredient small { line-height:1.1; }
+  .recipe-steps span { line-height:1.15; padding:1px 3px; }
+  .extraction { padding-top:2px; margin-bottom:4px; }
+  .order,.order.selected { padding:4px; gap:2px; }
+  .order-title { font-size:12px; }
+}

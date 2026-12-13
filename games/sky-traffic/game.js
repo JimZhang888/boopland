@@ -154,7 +154,7 @@
     $('dialog-eyebrow').textContent = t('duty', { n: state.shift + 1 }) + ' · ' + t('shift' + state.shift);
     if (mode === 'intro' || mode === 'help') {
       $('dialog-title').textContent = t(mode === 'intro' ? 'introTitle' : 'help');
-      const cover = element('img', '', 'intro-art'); cover.src = './cover-play.webp'; cover.alt = ''; body.append(cover);
+      const cover = element('img', '', 'intro-art'); cover.src = './cover-art-v2.webp'; cover.alt = ''; body.append(cover);
       if (mode === 'intro') body.append(element('p', t('introLead')));
       if (storageNote || restored && mode === 'intro') body.append(element('p', t(storageNote || 'saveRestored'), 'save-note'));
       body.append(element('p', t('brief' + state.shift), 'brief')); addRules(body);
@@ -200,7 +200,12 @@
   }
   function resize() {
     const r = $('map-wrap').getBoundingClientRect();
-    scale = Math.max(.05, Math.min((r.width - 4) / E.W, (r.height - 4) / E.H));
+    // Reserve a strip when the chart margin cannot hold the translated key.
+    const key = document.querySelector('.map-key');
+    const below = (r.width - r.height * E.W / E.H) / 2 < key.offsetWidth + 12;
+    const inset = below ? key.offsetHeight + 10 : 0;
+    canvas.style.marginBottom = inset + 'px';
+    scale = Math.max(.05, Math.min((r.width - 4) / E.W, (r.height - 4 - inset) / E.H));
     const width = E.W * scale, height = E.H * scale, dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
     canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
@@ -224,8 +229,8 @@
     if (mapImage.complete && mapImage.naturalWidth) ctx.drawImage(mapImage, 0, 0, E.W, E.H);
     else { ctx.fillStyle = '#badad5'; ctx.fillRect(0, 0, E.W, E.H); }
     for (let i = 0; i < E.HOLDS.length; i++) {
-      const h = E.HOLDS[i]; ctx.setLineDash([5, 7]); circle(h.x, h.y, 55, null, '#61847a', 1.2); ctx.setLineDash([]);
-      label('0' + (i + 1), h.x, h.y, '#4e6c60', 8);
+      const h = E.HOLDS[i]; ctx.setLineDash([3 / scale, 4 / scale]); circle(h.x, h.y, 55, null, '#567568', Math.max(1.2, .85 / scale)); ctx.setLineDash([]);
+      label('0' + (i + 1), h.x, h.y, '#405d50', 10);
     }
     for (const z of state.zones) {
       ctx.save(); ctx.beginPath(); ctx.arc(z.x, z.y, z.r, 0, Math.PI * 2); ctx.clip(); ctx.fillStyle = '#dec9b377'; ctx.fillRect(z.x - z.r, z.y - z.r, z.r * 2, z.r * 2);
@@ -259,14 +264,14 @@
       const r = active ? 13 : 10;
       ctx.beginPath(); ctx.moveTo(exit.x, exit.y - r); ctx.lineTo(exit.x + r, exit.y); ctx.lineTo(exit.x, exit.y + r); ctx.lineTo(exit.x - r, exit.y); ctx.closePath();
       ctx.fillStyle = active ? '#c4d8bc' : '#eef1e2'; ctx.fill(); ctx.strokeStyle = active ? '#54754b' : '#a1b09c'; ctx.lineWidth = active ? 2.5 : 1; ctx.stroke();
-      label(exit.id, exit.x, exit.y + (exit.id === 'N' ? 27 : -28), active ? '#4e7047' : '#7e937d', 10);
+      label(exit.id, exit.x, exit.y + (exit.id === 'N' ? 27 : -28), active ? '#4e7047' : '#556f5c', 10);
     }
     for (const a of state.planes) {
       line(a.trail, '#ad947b99', 1.3, [2, 5]);
       if (a.id === selected) line(a.originalRoute, '#9b9b86bb', Math.max(1.4, 1 / scale), [5, 7]);
       if (a.route.length) {
         const route = [{ x: a.x, y: a.y }, ...a.route];
-        line(route, a.id === selected ? '#487967' : '#77958c99', Math.max(1.6, (a.id === selected ? 1.6 : .9) / scale), a.id === selected ? [6, 3] : [3, 7]);
+        line(route, a.id === selected ? '#315d50' : '#56796ecc', Math.max(1.6, (a.id === selected ? 1.6 : .9) / scale), a.id === selected ? [5 / scale, 3 / scale] : [2 / scale, 5 / scale]);
         if (a.id === selected) a.route.forEach((q, i) => {
           circle(q.x, q.y, Math.max(4, 3 / scale), '#fffdee', '#5b806d', 1.3);
           if (q.role === 'manual') label(String(i + 1), q.x, q.y - 13 / scale, '#52765f', 9);
@@ -280,7 +285,7 @@
     }
     const dangerous = new Set(state.warnings.flatMap(w => [w.a, w.b]));
     for (const a of state.planes) {
-      const isSelected = a.id === selected, size = Math.max(1, 0.57 / scale), r = Math.max(19, 13 / scale);
+      const isSelected = a.id === selected, size = Math.max(1, 0.65 / scale), r = Math.max(20, 14 / scale);
       if (isSelected) circle(a.x, a.y, r + 6, '#eef4d955', '#64805f', 1.4 / scale);
       if (dangerous.has(a.id)) circle(a.x, a.y, r + 2, null, '#b06751', 1.6 / scale);
       ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.heading + Math.PI / 2); ctx.scale(size, size);
@@ -300,7 +305,7 @@
       const textY = a.y < 65 ? a.y + 23 / scale : a.y - 22 / scale;
       const textX = Math.max(28 / scale, Math.min(E.W - 28 / scale, a.x));
       ctx.font = `${11 / scale}px Segoe UI`; const width = ctx.measureText(a.id).width + 8 / scale;
-      ctx.fillStyle = isSelected ? '#f5f7e9ed' : '#f4f3e4cc'; ctx.fillRect(textX - width / 2, textY - 7 / scale, width, 14 / scale);
+      ctx.fillStyle = isSelected ? '#fff2ca' : '#f4f3e4cc'; ctx.fillRect(textX - width / 2, textY - 7 / scale, width, 14 / scale);
       label(a.id + (a.urgent ? '!' : ''), textX, textY, dangerous.has(a.id) ? '#a45343' : '#425e59', 11);
     }
     dirty = false;
@@ -366,7 +371,7 @@
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) { state.paused = true; save(); dirty = true; updateUI(); } });
   window.addEventListener('pagehide', () => { state.paused = true; save(); });
-  window.addEventListener('boopland:languagechange', () => { I.apply(); updateUI(); if (modal) showDialog(modal); dirty = true; });
+  window.addEventListener('boopland:languagechange', () => { I.apply(); resize(); updateUI(); if (modal) showDialog(modal); dirty = true; });
   let last = performance.now(), lastUI = 0, lastSave = 0;
   function frame(now) {
     const dt = Math.min(Math.max((now - last) / 1000, 0), .12); last = now;

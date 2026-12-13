@@ -39,9 +39,14 @@
     bed.replaceChildren();
     for (let i = 0; i < Math.min(count, 16); i++) {
       const seed = document.createElement('i'); seed.className = 'seed';
-      seed.style.left = (6 + ((i * 29 + index * 11) % 77)) + '%';
-      seed.style.top = (4 + ((i * 37 + index * 17) % 68)) + '%';
-      seed.style.transform = 'rotate(' + ((i * 43 + index * 9) % 160 - 80) + 'deg)';
+      // Two arcs keep the count readable. In tall stores turn them above and below the score.
+      const side = i % 2 ? 1 : -1, rank = Math.floor(i / 2);
+      const rows = Math.ceil((count - (i % 2)) / 2);
+      const spread = rows < 2 ? 0 : ((rank % 4) / Math.min(3, rows - 1) - .5) * (rows > 2 ? 57 : 38);
+      const offset = (rank >= 4 ? 21 : 28) - Math.abs(spread) * .13;
+      seed.style.setProperty('--across', (50 + side * offset) + '%');
+      seed.style.setProperty('--along', (50 + spread + (index * 3 + i * 7) % 5 - 2) + '%');
+      seed.style.transform = 'translate(-50%, -50%) rotate(' + ((i * 43 + index * 9) % 114 - 57) + 'deg)';
       bed.append(seed);
     }
   }

@@ -12,3 +12,16 @@ img.intro-art { object-fit: contain; background: #fcf2df; border: 1px solid #ad9
   img.intro-art { width: 225px; height: min(20dvh, 142px); max-width: 100%; }
 }
 .paper-card { box-shadow: 2px 4px 0 #92764b29; border-color: #b29e78; }
+
+/* Leave the non-interactive margins outside the outlined page. */
+.stage {
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+#board {
+  border-radius:6px 4px 8px 5px;
+  box-shadow:0 0 0 1px #9f8059, 2px 4px 0 #9d7a4a24;
+  outline-offset:-3px;
+}
+#serve-hint { bottom:23%; line-height:1.45 }

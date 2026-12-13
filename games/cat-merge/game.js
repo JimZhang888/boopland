@@ -181,25 +181,51 @@
     points.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke(); ctx.setLineDash([]);
   }
   function backdrop() {
-    ctx.fillStyle = '#ebdfc842'; ctx.fillRect(21, E.DANGER + 9, 398, E.FLOOR - E.DANGER - 9);
-    // Sparse paper fibers sit below the kitten sprites and the danger mark.
-    for (let i = 0; i < 40; i++) {
-      const x = 30 + i * 103 % 374, y = E.DANGER + 14 + i * 71 % (E.FLOOR - E.DANGER - 23);
-      pencil([[x, y], [x + 2 + i % 3, y - .8]], '#a9957229', .85);
+    const { LEFT, RIGHT, DANGER, FLOOR, WIDTH } = E;
+    const rim = DANGER + 10;
+    // Draw the folds outside the collision walls, keeping the centre clear.
+    const wash = ctx.createLinearGradient(0, rim, 0, FLOOR);
+    wash.addColorStop(0, '#e1b87342');
+    wash.addColorStop(.14, '#f5e0bb4d');
+    wash.addColorStop(.78, '#f2debb69');
+    wash.addColorStop(1, '#cf9d5780');
+    ctx.fillStyle = wash;
+    ctx.fillRect(LEFT, rim, RIGHT - LEFT, FLOOR - rim);
+    for (let i = 0; i < 64; i++) {
+      const x = LEFT + 8 + i * 103 % 374, y = rim + 6 + i * 71 % (FLOOR - rim - 15);
+      pencil([[x, y], [x + 2 + i % 4, y - .8]], '#a57b442c', .85);
     }
-    pencil([[29, 179], [43, 184], [40, 527]], '#c7b79b6b', .85);
-    pencil([[408, 181], [396, 187], [397, 531]], '#c7b79b6b', .85);
-    ctx.fillStyle = '#e6d9bf8c';
-    ctx.beginPath(); ctx.moveTo(20, 529); ctx.lineTo(419, 529); ctx.lineTo(425, 557); ctx.lineTo(14, 557); ctx.closePath(); ctx.fill();
-    pencil([[19,122],[18,382],[20,549],[150,552],[419,550],[422,323],[420,121]], '#a69d86', 2);
-    pencil([[24,133],[25,539],[158,542],[413,540],[415,135]], '#b7ad9580', .9);
-    for (let x = 29; x < 420; x += 14) {
-      pencil([[x, 550], [x + 4, 558]], '#aa997b90', .8);
-      pencil([[x + 2, 551], [x + 5, 555]], '#fbefd3ad', .65);
+    function fold(points, fill, outline = '#a77b4b') {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      for (const [x,y] of points) ctx.lineTo(x,y);
+      ctx.closePath(); ctx.fill();
+      ctx.lineWidth = 1.3; ctx.strokeStyle = outline; ctx.stroke();
     }
-    pencil([[190,559],[190,570],[249,568],[248,557]], '#b3a68c80', .8);
+    for (const mirror of [false, true]) {
+      ctx.save();
+      if (mirror) { ctx.translate(WIDTH, 0); ctx.scale(-1, 1); }
+      const edge = ctx.createLinearGradient(LEFT, 0, LEFT + 24, 0);
+      edge.addColorStop(0,'#ac703040'); edge.addColorStop(1,'#cda76500');
+      ctx.fillStyle = edge; ctx.fillRect(LEFT, rim, 24, FLOOR - rim);
+      fold([[LEFT,rim],[LEFT,FLOOR],[14,FLOOR+3],[12,324],[14,rim+18]], '#e2b879');
+      pencil([[19,rim+16],[17,341],[19,FLOOR-1]], '#fff1c8', 2);
+      const tip = mirror ? 159 : 166;
+      fold([[LEFT,rim],[14,rim+1],[1,tip-2],[11,tip]], '#f0cb90');
+      pencil([[17,rim+3],[6,tip-5]], '#ffebbf', 2);
+      pencil([[LEFT+3,rim+1],[43,rim+17],[41,FLOOR-22],[LEFT,FLOOR]], '#b2865055', 1);
+      pencil([[42,FLOOR-22],[WIDTH/2,FLOOR-22]], '#ad824d44', 1);
+      ctx.restore();
+    }
+    fold([[14,FLOOR],[RIGHT+7,FLOOR],[RIGHT+4,563],[16,565]], '#e9c48d');
+    pencil([[18,551],[170,552],[421,550]], '#fff2cd', 2.5);
+    for (let x = 22; x < RIGHT; x += 8) {
+      pencil([[x,555],[x + 4,561]], '#a269385e', .95);
+    }
+    fold([[189,549],[249,549],[250,571],[241,568],[234,571],[226,569],[219,572],[210,569],[191,571]], '#f6e5bce6', '#c5a575');
+    pencil([[195,556],[243,555]], '#fff5db', 1.7);
     const danger = game.danger > .08;
-    pencil([[17,E.DANGER],[424,E.DANGER]], danger ? '#b67456' : '#b8b7a3', danger ? 2 : 1, [5,7]);
+    pencil([[17,E.DANGER],[424,E.DANGER]], danger ? '#ad5036' : '#9b8e73', danger ? 2 : 1, [5,7]);
     // Marks at either side make the danger line legible without relying on color.
     for (const x of [12,428]) {
       ctx.fillStyle = danger ? '#ad7155' : '#b6b5a1'; ctx.beginPath(); ctx.arc(x,E.DANGER,2.5,0,Math.PI*2); ctx.fill();
@@ -207,7 +233,7 @@
     if (danger) {
       pencil([[22,E.DANGER-7],[22+(396*game.danger/E.DANGER_TIME),E.DANGER-7]], '#bd8968', 3);
     }
-    ctx.globalAlpha = .18; ctx.fillStyle = '#8e997b';
+    ctx.globalAlpha = .18; ctx.fillStyle = '#a87943';
     ctx.beginPath(); ctx.ellipse(220,492,13,11,0,0,Math.PI*2); ctx.fill();
     for (const [x,y] of [[204,477],[214,470],[226,470],[236,477]]) { ctx.beginPath(); ctx.ellipse(x,y,4,6,0,0,Math.PI*2); ctx.fill(); }
     ctx.globalAlpha = 1;
@@ -221,10 +247,14 @@
       if (Math.abs(offset) < 1) landing = Math.min(landing, cat.y - (radius + cat.ry) * Math.sqrt(1 - offset * offset));
     }
     landing = Math.max(E.SPAWN_Y, landing);
-    ctx.globalAlpha = game.cooldown > 0 ? .28 : .65;
-    pencil([[x,E.SPAWN_Y+radius+5],[x,landing]], '#a8b197', 1, [3,7]);
-    ctx.globalAlpha = .22; ctx.strokeStyle = '#81916f'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.ellipse(x,landing+radius-2,radius*.75,3,0,0,Math.PI*2); ctx.stroke();
+    ctx.globalAlpha = game.cooldown > 0 ? .28 : .84;
+    const start = E.SPAWN_Y + radius + 5, contact = landing + radius - 2;
+    if (start < contact) {
+      pencil([[x,start],[x,contact-3]], '#667f59', 1.6, [3,6]);
+      ctx.fillStyle = '#80955442'; ctx.strokeStyle = '#5e754c'; ctx.lineWidth = 1.35;
+      ctx.beginPath(); ctx.ellipse(x,contact,radius*.74,3,0,0,Math.PI*2);
+      ctx.fill(); ctx.stroke();
+    }
     ctx.globalAlpha = 1;
     const bob = game.mode === 'ready' && !reduced ? Math.sin(clock * 2) * 2 : 0;
     A.cat(ctx,x,E.SPAWN_Y+bob,radius,game.current,0,game.cooldown>0?.4:1);

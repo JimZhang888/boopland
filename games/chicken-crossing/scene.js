@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const ink = '#625e4d';
-  const paints = ['#acb66c', '#da8a68', '#d5ae69', '#87aaba'];
+  const paints = ['#a9b75f', '#e8835b', '#e1af55', '#7caabd'];
   const noise = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   class Scene {
     constructor(canvas) {
@@ -51,7 +51,7 @@
     }
     ground(row, lane, time) {
       const c = this.ctx, s = this.unit, type = lane?.type || 'grass', seed = lane?.seed || row * 17;
-      const fill = type === 'road' ? '#decebf' : type === 'river' ? '#b6ced0' : type === 'rail' ? '#e0cfb3' : row % 2 ? '#e2e5ca' : '#d9dfbf';
+      const fill = type === 'road' ? '#e6d0ba' : type === 'river' ? '#add0cd' : type === 'rail' ? '#e0cfb3' : row % 2 ? '#e2e5ca' : '#d9dfbf';
       this.path([this.point(-12, row + 0.5), this.point(23, row + 0.5), this.point(23, row - 0.5), this.point(-12, row - 0.5)], fill, null);
       if (type === 'grass') {
         for (let i = -6; i < 17; i++) {
@@ -118,7 +118,10 @@
       c.save(); c.translate(px, py); c.scale(s, s);
       this.ellipse(.12, .08, .4, .12, '#596c4020');
       this.path([[-.08, .03], [.08, .04], [.07, -.55], [-.04, -.59]], '#b4a183', '#7a7c62', .018);
-      const paint = noise(seed) > .5 ? '#a6bb91' : '#bbca9c';
+      const paint = c.createRadialGradient(-.24, -.98, .05, -.19, -.92, .74);
+      paint.addColorStop(0, '#d7de9d');
+      paint.addColorStop(.55, noise(seed) > .5 ? '#a8bf85' : '#c0ca85');
+      paint.addColorStop(1, '#889e70');
       this.paintedShape(p => {
         p.moveTo(-.4, -.48); p.quadraticCurveTo(-.48, -.62, -.35, -.75);
         p.quadraticCurveTo(-.45, -.99, -.2, -1.03); p.quadraticCurveTo(-.06, -1.2, .12, -1.08);
@@ -130,6 +133,9 @@
         const xx = -.25 + i * .1, yy = -.54 - noise(seed + i) * .27;
         this.line([[xx, yy], [xx + .1, yy - .07]], '#71865c50', .015);
       }
+      this.line([[-.06, -.09], [-.036, -.27], [-.15, -.39]], '#795d3a99', .018);
+      this.ellipse(-.22, -.88, .058, .034, '#f7e9afc4');
+      this.ellipse(-.14, -.98, .035, .029, '#ffffd795');
       this.line([[.02, -.38], [.02, -.63], [-.13, -.75]], '#84916b', .017);
       c.restore();
     }
@@ -144,53 +150,84 @@
     log(o, row) {
       const c = this.ctx, [x, y] = this.point(o.x, row), s = this.unit, w = o.width / 2;
       c.save(); c.translate(x, y); c.transform(s, -s * .105, 0, s, 0, 0);
-      this.ellipse(.08, .13, w + .08, .24, '#5e908027');
-      this.path([[-w, -.18], [-w + .12, -.27], [w - .07, -.24], [w, -.12], [w, .16], [w - .1, .24], [-w + .08, .23], [-w, .14]], '#c2a97b', '#8b8265', .025);
-      this.path([[-w, .05], [w, .05], [w, .18], [w - .1, .24], [-w + .08, .23]], '#af966d', null);
+      this.ellipse(.08, .13, w + .08, .24, '#5e90803a');
+      this.line([[-w - .16, .16], [-w, .28], [-w + .48, .3]], '#f5f4dbcf', .032);
+      this.line([[w - .48, .31], [w, .26], [w + .1, .2]], '#f5f4dbcf', .028);
+      this.path([[-w, -.18], [-w + .12, -.27], [w - .07, -.24], [w, -.12], [w, .16], [w - .1, .24], [-w + .08, .23], [-w, .14]], '#d6aa6b', '#856445', .025);
+      this.path([[-w, .05], [w, .05], [w, .18], [w - .1, .24], [-w + .08, .23]], '#b98455', null);
       for (let i = 0; i < 4; i++) this.line([[-w + .19, -.17 + i * .09], [-.2, -.15 + i * .09], [w - .14, -.18 + i * .1]], '#847c5966', .017);
-      this.ellipse(-w + .08, -.015, .085, .2, '#d8c291', '#9b8c67');
+      this.ellipse(-w + .08, -.015, .085, .2, '#f9d99a', '#9b8c67');
       this.ellipse(-w + .08, -.015, .035, .105, '#c6ad7c', '#aa956c');
       this.ellipse(w * .4, -.1, .13, .045, '#c4aa7a', '#a38d63');
       c.restore();
     }
     car(o, row, dir) {
       const c = this.ctx, [x, y] = this.point(o.x, row), s = this.unit, w = o.width / 2;
+      const paint = paints[o.color], edge = '#735945', truck = o.width > 1.8;
       c.save(); c.translate(x, y); c.transform(s, -s * .105, 0, s, 0, 0); c.scale(dir, 1);
-      this.ellipse(.07, .17, w + .07, .26, '#52604825');
-      this.ellipse(-w + .24, .1, .14, .17, '#636a5b'); this.ellipse(w - .23, .1, .14, .17, '#636a5b');
-      this.ellipse(-w + .24, .11, .055, .08, '#bfc2b1'); this.ellipse(w - .23, .11, .055, .08, '#bfc2b1');
+      this.ellipse(.03, .18, w + .04, .17, '#78593f36');
+
+      // Keep both ends aligned to the lane object, including on the smallest cars.
       this.paintedShape(p => {
-        p.moveTo(-w, -.15); p.quadraticCurveTo(-w - .02, -.39, -w + .13, -.42);
-        p.lineTo(w - .22, -.42); p.quadraticCurveTo(w, -.43, w, -.23);
-        p.lineTo(w, .01); p.quadraticCurveTo(w, .09, w - .1, .09); p.lineTo(-w + .1, .09);
-        p.quadraticCurveTo(-w, .07, -w, -.03);
-      }, paints[o.color], '#706f59', .024);
-      this.path([[-w, -.03], [w, -.03], [w, .03], [w - .07, .09], [-w + .04, .09]], '#71826926', null);
-      if (o.width > 1.8) {
-        this.path([[-w + .04, -.4], [-w + .04, -.75], [w - .55, -.75], [w - .46, -.42]], '#e3ddc7', '#8c927b', .023);
-        for (let i = -w + .22; i < w - .55; i += .16) this.line([[i, -.68], [i, -.45]], '#a9ad9566', .015);
-        this.path([[w - .45, -.43], [w - .5, -.68], [w - .24, -.65], [w - .06, -.43]], '#d7e3dd', '#7c8e83', .019);
-      } else {
+        p.moveTo(-w, -.09);
+        p.quadraticCurveTo(-w, -.37, -w + .12, -.4);
+        if (truck) {
+          p.lineTo(w - .71, -.4); p.lineTo(w - .7, -.65);
+          p.quadraticCurveTo(w - .68, -.74, w - .38, -.69);
+          p.quadraticCurveTo(w - .24, -.69, w - .12, -.37);
+        } else {
+          p.bezierCurveTo(-w + .24, -.66, -w + .29, -.72, -.12, -.72);
+          p.quadraticCurveTo(w - .49, -.73, w - .29, -.4);
+        }
+        p.quadraticCurveTo(w, -.36, w, -.14);
+        p.quadraticCurveTo(w, .08, w - .11, .09);
+        p.quadraticCurveTo(0, .12, -w + .12, .09);
+        p.quadraticCurveTo(-w, .08, -w, -.09);
+      }, paint, edge, .023);
+      if (truck) {
         this.paintedShape(p => {
-          p.moveTo(-w + .18, -.41); p.quadraticCurveTo(-w + .28, -.7, -w + .46, -.69);
-          p.lineTo(w - .45, -.69); p.quadraticCurveTo(w - .31, -.68, w - .13, -.41);
-        }, '#b9d2cd', '#6c7767', .023);
-        this.line([[-w + .36, -.52], [-w + .44, -.61]], '#fff9dd', .035);
-        this.line([[-.02, -.63], [.04, -.42]], '#839180', .023);
-        this.line([[-w + .43, -.69], [w - .43, -.69]], paints[o.color], .055);
+          p.moveTo(-w + .035, -.38); p.lineTo(-w + .06, -.7);
+          p.quadraticCurveTo(-w + .08, -.81, -w + .23, -.8);
+          p.lineTo(w - .88, -.79); p.quadraticCurveTo(w - .76, -.8, w - .75, -.67);
+          p.lineTo(w - .75, -.38);
+        }, '#f1ddaf', edge, .021);
+        this.line([[-w + .12, -.71], [w - .81, -.71]], '#fff6d8', .04);
+        for (let i = -w + .15; i < w - .8; i += .16) this.line([[i, -.65], [i, -.43]], '#b2875759', .018);
       }
-      this.line([[w - .06, -.27], [w - .06, -.15]], '#fff7cd', .06);
-      this.line([[-w + .035, -.23], [-w + .035, -.14]], '#b67e68', .045);
-      this.line([[-.04, -.22], [.08, -.22]], '#6f705f', .025);
-      this.line([[.24, -.39], [.21, -.09], [.28, .017]], '#645e4f62', .019);
-      this.line([[-w + .26, -.31], [w - .24, -.3]], '#fff4db78', .02);
-      this.line([[-w + .49, -.03], [-w + .62, -.06]], '#645e4f70', .02);
-      for (let i = 0; i < 3; i++) {
-        const stripe = -w + .2 + i * .065;
-        this.line([[stripe, -.25], [stripe + .035, -.06]], '#726d5545', .012);
+      const door = truck ? w - .65 : -.06, front = truck ? w - .19 : w - .36;
+      this.paintedShape(p => {
+        p.moveTo(door, -.39); p.lineTo(door, -.63);
+        p.quadraticCurveTo(front - .18, -.65, front - .13, -.6);
+        p.lineTo(front, -.4);
+      }, '#cce0d8', edge, .019);
+      if (!truck) {
+        this.paintedShape(p => {
+          p.moveTo(-w + .22, -.4); p.quadraticCurveTo(-w + .17, -.58, -.14, -.635);
+          p.lineTo(-.125, -.4);
+        }, '#cce0d8', edge, .019);
+        this.line([[-w + .31, -.44], [-w + .39, -.55]], '#fffbe6', .033);
+        this.line([[-w + .28, -.57], [-w + .18, -.43]], '#ffecbb99', .03);
       }
-      this.line([[-w + .12, -.36], [-w + .27, -.37]], '#fffbed99', .02); c.restore();
+      this.line([[door + .11, -.43], [door + .2, -.58]], '#fff9e6', .044);
+      this.line([[door + .19, -.44], [door + .24, -.52]], '#fff9e6a6', .022);
+      this.line([[-w + .16, -.33], [w - .2, -.32]], '#ffeab397', .027);
+      this.line([[door - .04, -.35], [door - .035, -.09], [door + .05, -.04]], '#7656489c', .017);
+      this.line([[door + .02, -.25], [door + .12, -.255]], edge, .03);
+      this.line([[-w + .08, .025], [w - .04, .01]], '#73312035', .09);
+      this.ellipse(w - .09, -.22, .065, .078, '#fff2b7', '#96663f');
+      this.line([[-w + .04, -.22], [-w + .045, -.13]], '#ac4833', .065);
+      this.line([[w - .135, -.03], [w, -.04]], '#f6e4ba', .048);
+      for (const axle of [-w + .29, w - .29]) {
+        this.ellipse(axle, .075, .17, .17, '#514e43', edge);
+        this.ellipse(axle, .064, .098, .098, '#f4dfb1', '#81705c');
+        this.ellipse(axle, .067, .04, .04, '#90816c');
+        c.beginPath(); c.arc(axle, .075, .19, Math.PI + .13, Math.PI * 2 - .18);
+        c.strokeStyle = edge; c.lineWidth = .05; c.stroke();
+        c.strokeStyle = '#f3d7a0'; c.lineWidth = .025; c.stroke();
+      }
+      c.restore();
     }
+
     signal(lane, x) {
       const c = this.ctx, s = this.unit, [px, py] = this.point(x, lane.row);
       c.save(); c.translate(px, py); c.scale(s, s);

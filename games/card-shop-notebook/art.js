@@ -27,17 +27,74 @@
   }
   function person(face = 0) {
     const coat = ['#85a974', '#b7a1a4', '#a4b8c3', '#c4ad86', '#a5a6bf', '#b7bb99'][face];
-    return '<g stroke="#615039" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m-22 48-5 65h17l10-38 10 38h16l-5-65Z" fill="#8c958b"/><path d="m-24 4-13 53 19 5 6-25-1 37h36l-1-38 11 22 14-8-25-45Z" fill="' + coat + '"/><ellipse cy="-12" rx="21" ry="25" fill="#ead2b4"/><path d="m-21-12-3-17 19-14 23 10 6 20-11-14-15 6-14-4Z" fill="' + ['#9b896c', '#727b70', '#b79879'][face % 3] + '"/><path d="m-9-14 4-1m9 0 4 1m-13 4 1 2m11-2 1 2m-4 3-2 5 3 1m-8 3q5 4 10 0" fill="none"/><path d="M-15-3q3 3 6 1m17 1q3 3 5 0" stroke="#bf8f76" stroke-width="1.4"/><path d="M-16-29q5-8 17-11m-12 16q7-8 17-12m4 9 4 6" fill="none" stroke="#d0bd91" opacity=".65" stroke-width="1"/><path d="m-1 10 1 37m-12-26 12 9 14-10" fill="none"/><path d="m-23 17-8 24m2-9 5-8m38 16 6 5m2-11 7 13m-46 15 8 2m31 0h7" fill="none" opacity=".6" stroke-width=".85"/><path d="m28 40 20-4 10 29-23 4Z" fill="#e9d7b8"/><path d="m31 39 2-9 9-1 4 8m-13 11 13-3m-7 6 8-2" fill="none"/><path d="M-22 67q12 4 18 2m9 0q6 1 16-2" fill="none" stroke="#ebebd4" stroke-width=".8" opacity=".75"/></g>';
+    const hair = ['#80583e','#564941','#ae7045'][face % 3];
+    return `<g stroke="#644735" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-52 90Q-53 29-37 20Q-8 1 24 17Q46 24 51 80L47 94Z" fill="${coat}"/>
+      <path d="M-44 78q14-4 14-36l6 43m43-7 14-32 7 35" fill="#574037" opacity=".17" stroke="none"/>
+      <path d="M-17 5l1 16 17 11 13-15V4" fill="#ebbc94"/>
+      <path d="M-18 13l19 17-12 13-17-25ZM1 30l15-17 9 5-14 24Z" fill="#fff1cc"/>
+      <path d="M1 30v53M-30 49l17 2-2 16-14-2Z" fill="none" stroke-width="1.3"/>
+      <path d="M-38 11Q-68-34-37-66Q-5-91 28-62Q54-38 34 3L13 17Z" fill="${hair}"/>
+      <path d="M-34-39Q-45-18-31 1Q-13 25 15 12Q34 3 33-26L25-48Z" fill="#ffdbb5"/>
+      <path d="M-33-11Q-45-16-43-5t14 8" fill="#f5c99e"/>
+      <path d="M-37-9Q-56-47-27-63T30-55Q43-45 43-26Q25-26 15-46Q13-31-5-24L-2-34Q-15-23-27-24L-30-9Z" fill="${hair}"/>
+      <path d="M-42-35Q-39-55-18-62M-32-37Q-21-37-12-49M-7-33Q9-39 11-53M19-54Q24-39 36-35" stroke="#ffe0ab" opacity=".46" stroke-width="1.5" fill="none"/>
+      <path d="M-17-19q6-4 12-1m18-2q6-2 10 2M6-10l3 5-4 1m-6 7q8 7 15-2" fill="none"/>
+      <path d="M-9-12v4m28-6v4" stroke-width="5" stroke="#45382c"/>
+      <path d="M-21-3l8 1m33-2 5-2" stroke-width="6" opacity=".52" stroke="#e89076"/>
+      ${face%2 ? '<path d="M-25-15q22-5 23 1 1 15-12 13-9 0-11-14m24 2q5-4 10-1-2 15 11 12 9-1 9-15L9-16m-35 3-10-2" fill="none" stroke="#59493b"/>' : ''}
+      <path d="M-43 29Q-70 69-51 84Q-42 93-2 78L-9 56-33 60-29 47M36 28Q59 40 64 77L37 85 31 66" fill="${coat}"/>
+      <path d="M-17 57l7 24m-14-22 6 22M44 68l14-5" fill="none" stroke-width="1.2"/>
+    </g>`;
   }
   function scene(s) {
     const guest = s.phase === 'trade' ? s.queue[s.guest] : null;
-    let packs = '';
-    for (let i = 0; i < 4; i++) {
-      const y = 95 + i * 41;
-      packs += '<path d="M31 ' + (y + 32) + 'h215v7H31Z" fill="#9c6d42" stroke="#744931"/>';
-      for (let j = 0; j < Math.min(9, s.shelf[i]); j++) packs += '<g transform="translate(' + (41 + j * 21) + ' ' + y + ')"><path d="m0 2 16-2 1 29-17 1Z" fill="' + colors[i] + '" stroke="#6e7864"/><path d="m1 5 14-1M1 26l14-1m-9-6 3-8 4 8Z" fill="none" stroke="#77816e"/></g>';
-    }
-    return '<svg viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><pattern id="floor" width="70" height="32" patternUnits="userSpaceOnUse"><path d="M0 31h70M35 0v31" fill="none" stroke="#98602b" opacity=".35"/></pattern></defs><path fill="#faebc7" d="M0 0h620v400H0z"/><path d="M0 282h620v118H0Z" fill="#e1b277"/><path d="M0 282h620v118H0Z" fill="url(#floor)"/><path d="M0 0h620v13H0zM0 270h620v12H0z" fill="#ac7343"/><path d="M13 31 276 29v255H13Z" fill="#dba573" stroke="#764b2c" stroke-width="2"/><path d="M24 53h231v214H24Z" fill="#f6dca1" stroke="#ad6e36"/>' + packs + '<g stroke="#78573c" stroke-width="2"><path d="M398 29h177v196H398Z" fill="#f7f2dd"/><path d="M410 40h152v169H410Z" fill="#abd4db"/><path d="m410 169 30-35 30 14 34-32 58 49v44H410Z" fill="#8bad75" stroke="none"/><circle cx="522" cy="81" r="21" fill="#ffdb7e" stroke="none"/><path d="M486 40v170m-76-92h152"/><path d="M391 225h192v9H391Z" fill="#b7b69b"/></g><image href="plant.webp" x="542" y="176" width="81" height="101"/>' + (guest ? '<g transform="translate(360 202)">' + person(guest.face) + '</g>' : '<image href="seller.webp" x="260" y="94" width="175" height="185"/>') + '<g stroke="#674c35" stroke-width="2"><path d="m263 277 296-1 23 25-332 1Z" fill="#e5b46e"/><path d="M251 302h329v83H251Z" fill="#9b663e"/><path d="M259 308h313v68H259Z" fill="#c18d57"/><path d="m270 315 293-1m-291 48 50 1m196 3h36" opacity=".4"/><path d="M264 320q90-2 144 1t143 0m-273 9q24-3 46 0m112 22q61-3 120 0m-280 18q31 1 45-2m23 0 40 .5m16-.5q34-1 52 2" fill="none" stroke="#948164" stroke-width=".8" opacity=".52"/><image href="register.webp" x="409" y="211" width="87" height="75"/><path d="m291 275 48-5 38 8-43 9Z" fill="#fff8e8"/><path d="m337 271-3 16m-37-9 30-4m15 3 25 3"/></g><g stroke="#7a836e"><path d="M535 246v32m-9-32h18l-3-16h-12Z" fill="#dfc995"/><path d="m529 279 16-1"/></g><path d="m10 391 218-2m361-148 21-2M29 15l207-1m-205 4 41-1" stroke="#8e957e" opacity=".4"/></svg>';
+    const stock = s.shelf.map((count, i) => {
+      const packs = Array.from({length: Math.min(9,count)}, (_,j) => `
+        <g transform="translate(${32+j*20} 0) rotate(${(j%3)-1})">
+          <path d="M0 2l16-2 1 30-17 1Z" fill="${colors[i]}"/>
+          <path d="M2 5h12M2 27h12M5 17l3-6 4 6-4 5Z" fill="#fff1cc" stroke-width=".8"/>
+        </g>`).join('');
+      return `<g transform="translate(0 ${101+39*i})">${packs}
+        <path d="M23 31h204v6H23Z" fill="#c3905d"/><path d="M28 33h186" stroke="#ffdfa3"/>
+      </g>`;
+    }).join('');
+    const visitor = guest ? `<g transform="translate(291 156) scale(1.35)">
+      ${person(guest.face)}
+      <g transform="translate(6 36) rotate(-12)" stroke="#735038" stroke-linejoin="round">
+        <rect width="35" height="48" rx="3" fill="#fff8de" stroke-width="1.6"/>
+        <path d="M3 4h29v34H3z" fill="${colors[guest.set]}"/>
+        <path d="M7 20l-1-9 9 4h6l8-4-1 10Q19 39 7 20Z" fill="#ffdaa1"/>
+        <path d="M13 20v2m10-2v2m-7 2 2 2 2-2M6 42h14" fill="none" stroke-width="1.4"/>
+      </g>
+      <path d="M-7 60Q4 53 13 63T14 78L-2 77ZM55 58Q42 52 38 60L35 70Q48 80 57 69Z" fill="#ffdbb5" stroke="#644735" stroke-width="1.7"/>
+      <path d="M8 65l6 5M6 69l6 5m36-13-7 5m8-1-6 5" fill="none" stroke="#bc855d"/>
+    </g>` : '<image href="seller.webp" x="197" y="59" width="195" height="212"/>';
+    return `<svg viewBox="0 0 620 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#946c45" stroke-width="1.6">
+        <path d="M12 269V80L235 77V270Z" fill="#e6b782"/>
+        <path d="M25 90h197v172H25Z" fill="#f8e4bd"/>
+        <path d="M15 86l214-2m-209 20v146M216 97l-1 150" stroke="#af774a" opacity=".52"/>
+        ${stock}
+        <path d="M390 28h205v204H390Z" fill="#fff1d4"/>
+        <path d="M399 37h187v185H399Z" fill="#c9dedd"/>
+        <path d="M400 173q61-66 106-15t79-11v74H400Z" fill="#adc4aa" stroke="none"/>
+        <path d="M399 199q55-13 89-6t98-21v49H399Z" fill="#91aa85" stroke="none"/>
+        <path d="M493 37v186M399 124h187" stroke-width="5" stroke="#f7eace"/>
+        <path d="M385 224h217v10H385Z" fill="#d4aa76"/>
+        <path d="M0 0h620v11H0Z" fill="#bb885b"/>
+      </g>
+      ${visitor}
+      <g stroke="#845835" stroke-width="1.8">
+        <path d="M0 264Q265 261 620 264v77H0Z" fill="#dfac72"/>
+        <path d="M0 263h620v29H0Z" fill="#f4cd95"/>
+        <path d="M0 299h619M73 310l98 1m81-35 44 1m21 41q55 3 103-1m12-13h67M12 331q56-4 156-2" fill="none" opacity=".4"/>
+        <path d="M177 259l49-4 46 20-52 8Z" fill="#fff5d9"/>
+        <path d="M219 257l13 22m-42-16 17-1m-9 5 19-1m16-1 9 4" stroke-width="1"/>
+      </g>
+      <image href="register.webp" x="375" y="182" width="113" height="99"/>
+      <image href="plant.webp" x="513" y="163" width="98" height="112"/>
+    </svg>`;
   }
   const api = { card, scene, person, colors };
   if (typeof module === 'object' && module.exports) module.exports = api;

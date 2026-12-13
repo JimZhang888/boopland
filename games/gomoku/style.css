@@ -155,7 +155,8 @@ dialog::backdrop { background:#46503c45; }
   display: block;
   width: 100%;
   height: clamp(78px, 21dvh, 156px);
-  object-fit: cover;
+  object-fit: contain;
+  background: #fcf1da;
   border-radius: 6px 10px 4px 8px;
   border: 1px solid #dfcfb4;
 }

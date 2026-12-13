@@ -108,7 +108,18 @@ p{margin:.6em 0}
   #shade[data-panel=win] h2:before,#shade[data-panel=win] h2:after{display:none}
   #shade[data-panel=win] .stars{display:inline-block;margin-right:15px}
   #shade[data-panel=win] #sheet{margin:0}
-  #shade[data-panel=help] #actions{position:sticky;bottom:0}
+  #shade[data-panel=help] article{display:grid;grid-template-columns:26% minmax(0,1fr);grid-template-rows:1fr 1fr;gap:8px 14px}
+  #shade[data-panel=help] #sheet{grid-area:1/2/3/3;overflow:auto;overscroll-behavior:contain;margin:0;padding-right:5px;border-left:1px dashed #cba779;padding-left:14px}
+  #shade[data-panel=help] h2{align-self:end;font-size:21px;overflow-wrap:anywhere}
+  #shade[data-panel=help] h2:before,#shade[data-panel=help] h2:after{display:none}
+  #shade[data-panel=help] #actions{align-self:start}
+  #shade[data-panel=help] #actions button{max-width:100%;overflow-wrap:anywhere}
+  #shade[data-panel=help] .rule:first-child{border:0;margin-top:0;padding-top:0}
+}
+
+@media(min-height:481px){
+  #shade[data-panel=help] article{display:flex;flex-direction:column}
+  #shade[data-panel=help] #sheet{overflow:auto;overscroll-behavior:contain;margin-bottom:0}
 }
 
 /* The program keeps corresponding difficulty levels on a single row. */

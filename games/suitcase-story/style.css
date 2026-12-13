@@ -44,9 +44,25 @@
 .item-art img, .piece image { filter: drop-shadow(1px 2px 0 #63462235); }
 .selection-panel { border-color: #b3a073; }
 
-.suitcase-area .suitcase {background:url("../../assets/desk-linen.svg"),#76a98e;box-shadow:inset 0 0 0 2px #49644b,0 4px #53735c,1px 6px 4px #79584044;}
+.suitcase-area .case-shell {
+  background:url("../../assets/desk-linen.svg"), #95b99e;
+  box-shadow:inset 0 0 0 3px #ffedbf63, 0 3px #53735c, 1px 6px 4px #79584036;
+}
 .suitcase .case-stitch {border-color:#fff0c0;}
 .suitcase .board {background-color:#f6dcac;}
 .case-handle { border-color:#7f4b2c; }
 .inventory .item-card:not(.active,:disabled) {background:url("../../assets/game-grain.svg"),#fff0cd;border-color:#b68744;box-shadow:0 2px #b18a4f;}
 .item-card .item-art {filter:drop-shadow(1px 2px #663d2229);}
+@media (max-height:420px) {
+  dialog:has(.win-card) { padding:8px 18px 14px; }
+  dialog:has(.win-card) .dialog-heading { margin-bottom:4px; }
+  .win-card { display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; align-items:center; }
+  .win-card h3, .win-card p, .win-progress { grid-column:1/-1; margin:0; }
+  .win-card p { line-height:1.5; }
+  .win-stamp { display:none; }
+  .win-card button { min-height:44px; }
+  .win-card .primary-button { margin-top:0; }
+}
+@media (min-height:421px) {
+  .win-card button + button { margin-top:12px; }
+}

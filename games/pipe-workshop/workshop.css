@@ -37,27 +37,35 @@ button:hover { background:#edf1e5; border-color:#8c9f87 }
 .tile.locked { background-image:repeating-linear-gradient(135deg,transparent 0 8px,#5b73520c 8px 9px) }
 .tile.hinted { box-shadow:inset 0 0 0 3px var(--ochre); background-color:#ede3ba5e }
 .pipe-assembly { transform-origin:50px 50px }
-.pipe-shadow,.pipe-outline,.pipe-body,.pipe-core,.pipe-grain,.water-trace { fill:none; stroke-linecap:butt; stroke-linejoin:round }
+.pipe-shadow,.pipe-outline,.pipe-body,.pipe-wash,.pipe-core,.pipe-grain,.water-trace { fill:none; stroke-linecap:butt; stroke-linejoin:round }
 .pipe-shadow { stroke:#61533f29; stroke-width:21; transform:translate(1px,2px) }
 .pipe-outline { stroke:#7a6755; stroke-width:19 }
 .pipe-body { stroke:var(--copper); stroke-width:16 }
-.pipe-core { stroke:#e6caa1; stroke-width:3; transform:translate(-2px,-1px) }
+.pipe-wash { stroke:#ffe3ab; stroke-width:11; opacity:.52; transform:translate(-1.7px,-1.7px) }
+.live .pipe-wash { stroke:#b3d6a5; opacity:.43 }
+.pipe-core { stroke:#fff1c7; stroke-width:2; transform:translate(-4px,-4px) }
 .pipe-grain { stroke:#8c80622e; stroke-width:1; stroke-dasharray:1 2 6 3; transform:translate(-4px,-.5px) }
 .water-trace { stroke:#eff9e9; stroke-width:1.2; stroke-dasharray:6 11; opacity:0 }
 .pipe-collar { fill:#d9b48a; stroke:#786c57; stroke-width:1.3; stroke-linejoin:round }
-.collar-etch { fill:none; stroke:#958068; stroke-width:.9 }
+.collar-etch { fill:none; stroke:#8f6039a6; stroke-width:.75 }
 .live .pipe-outline { stroke:#526e5f }
 .live .pipe-body { stroke:#70a184 }
-.live .pipe-core { stroke:#c7dcc3 }
+.live .pipe-core { stroke:#e1edd4 }
 .live .pipe-collar { fill:#afbe8d; stroke:#647852 }
 .live .collar-etch { stroke:#58766280 }
 .live .water-trace { opacity:.8 }
 .joint-etch { fill:none; stroke:#6f77544d; stroke-width:1 }
 .gauge-case { fill:#c8ae88; stroke:#766752; stroke-width:1.4 }
+.gauge-bezel { fill:#dcaa65; stroke:#886440; stroke-width:1.1 }
+.live .gauge-bezel { fill:#a8bf8b; stroke:#547456 }
+.gauge-band { fill:none; stroke:#be643d; stroke-width:2.5 }
+.live .gauge-band { stroke:#48805d }
 .gauge-face { fill:#fff2d8; stroke:#796f5c; stroke-width:1.1 }
 .gauge-scale,.gauge-needle { fill:none; stroke:#847d68; stroke-linecap:round; stroke-width:1.2 }
 .gauge-needle { stroke:#81543d; stroke-width:1.9; transform-origin:50px 50px }
-.gauge-pin { fill:#685e4e }
+.gauge-pin { fill:#ce9c56; stroke:#685039; stroke-width:1.2 }
+.help-sketch { display:flex; max-width:252px }
+.help-sketch svg { width:calc(100% / 3); height:auto; stroke:none; fill:none }
 .live .gauge-case { fill:#9fb7a1; stroke:#617d69 }
 .live .gauge-needle { transform:rotate(163deg); stroke:#476953 }
 .valve-mount { fill:#d5bd96; stroke:#806d52; stroke-width:1.4 }
@@ -81,7 +89,7 @@ button:hover { background:#edf1e5; border-color:#8c9f87 }
 .tools { gap:10px }
 .work-note { padding:0 0 6px; border:0 }
 .work-note::after { display:none }
-.workshop-art { display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; border:1px solid #b7ad98; border-radius:5px 3px 5px 4px }
+.workshop-art { display:block; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; mask-image:linear-gradient(#000 72%,transparent); border-radius:5px 3px 5px 4px }
 .note-copy { padding:5px 4px 0 }
 .eyebrow { display:flex; align-items:center; gap:9px; color:#7d846d; font-size:11px; letter-spacing:.18em }
 .eyebrow::after { content:""; height:1px; flex:1; background:#c8cfb9 }
@@ -150,7 +158,7 @@ dialog::backdrop { background:#424c4059; backdrop-filter:blur(3px) }
   .blueprint::after { display:none }
   .board-stage { padding:23px 14px 14px }
   .board-stage.roomy { display:flex; flex-direction:column; justify-content:center; gap:17px }
-  .board-stage.roomy .stage-vignette { display:block; position:static; transform:none; width:145px; height:82px; object-position:center 43%; opacity:1; mix-blend-mode:normal; mask-image:none; border:1px solid #b8b29d; border-radius:4px 3px }
+  .board-stage.roomy .stage-vignette { display:block; position:static; transform:none; width:145px; height:82px; object-position:center 43%; opacity:1; mix-blend-mode:multiply; mask-image:radial-gradient(ellipse, #000 49%, transparent 71%); border-radius:4px 3px }
   .board-heading { font-size:12px }
   #size-caption { font-size:10px; padding:2px 7px }
   .legend { font-size:10px; gap:5px }

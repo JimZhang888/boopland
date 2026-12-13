@@ -79,7 +79,16 @@
       const all=progress.completed.length===LEVELS.length;
       heading(all?'allDone':'complete');
       const art=document.createElementNS('http://www.w3.org/2000/svg','svg');art.setAttribute('viewBox','0 0 190 90');art.classList.add('success-drawing');art.setAttribute('aria-hidden','true');
-      art.innerHTML='<path d="M10 76h170M45 44 34 67h23ZM95 38 82 66h26ZM145 44 134 67h23Z" fill="#e4ead8"/><circle cx="45" cy="34" r="12" fill="#edf2eb" stroke="#7295a3"/><circle cx="95" cy="26" r="13" fill="#fff9e7"/><circle cx="145" cy="34" r="12" fill="#f1e8e8" stroke="#b08c96"/><path d="m40 67-3 8m13-8 3 8m36-9-3 10m16-10 3 10m35-9-3 8m13-8 3 8M56 50l25-1m28 0 25 1M75 12l-4-6m42 6 5-6M90 5V1"/>';
+      const echoes=game.memories.map((_,i)=>{
+        const x=game.memories.length===1?40:10+i*45;
+        return `<rect x="${x}" y="72" width="41" height="5" rx="2" fill="#9cc4cf"/>
+          <image href="./yesterday.webp" x="${x-2}" y="19" width="46" height="54" opacity=".55"/>`;
+      });
+      art.innerHTML=`<path d="M4 77Q84 75 186 77" stroke="#83936c" stroke-width="2"/>
+        <path d="M142 76V30C142 4 182 4 182 30V76Z" fill="#e4eebf" stroke="#769052"/>
+        <path d="M153 46h18l-7-7m7 7-7 7" stroke="#69864b" stroke-width="2.5"/>
+        ${echoes.join('')}
+        <image href="./yesterday.webp" x="95" y="14" width="52" height="63"/>`;
       $('dialog-content').append(art);paragraph('result','score-note',{n:game.memories.length,time:(game.frame/FPS).toFixed(1)});
       if(all)paragraph('allBody');if(!storageOK)paragraph('storageNote');
       const next=game.levelIndex+1<LEVELS.length?game.levelIndex+1:LEVELS.findIndex((_,i)=>!progress.completed.includes(i));

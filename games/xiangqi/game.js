@@ -117,7 +117,8 @@
     $('undo').disabled=!session.moves.length;
     $('hint').disabled=result.over||s.turn!=='r';
     $('next-round').hidden=!(result.over&&session.mode==='match'&&session.previous.length<2);
-    if(last){const prev=session.states[session.states.length-2];$('last-move').textContent=t('lastMove',{piece:pieceName(prev.board[last.from]),from:coord(last.from),to:coord(last.to)});}else $('last-move').textContent=t('select');
+    $('last-move').hidden=!last;
+    if(last){const prev=session.states[session.states.length-2];$('last-move').textContent=t('lastMove',{piece:pieceName(prev.board[last.from]),from:coord(last.from),to:coord(last.to)});}
     const captured={r:0,b:0};
     session.moves.forEach((m,n)=>{if(session.states[n].board[m.to])captured[session.states[n].turn]++;});
     $('captured').textContent=t('captured',captured);

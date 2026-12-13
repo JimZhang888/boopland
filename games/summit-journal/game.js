@@ -82,6 +82,7 @@
       targets.forEach((p, i) => {
         const button = node('button', String(i + 1), 'hold-button' + (state.pending ? ' foot' : '') +
           (state.stamina <= p.cost ? ' danger' : '') + (p.risk ? ' risky' : ''));
+        button.classList.toggle('lower', p.y < E.hand(state).y);
         button.dataset.target = p.id; button.dataset.number = i + 1;
         button.dataset.mode = state.pending ? 'foot' : 'hand';
         const label = t(state.pending ? 'footLabel' : 'gripLabel', { n: i + 1, kind: t(p.kind), cost: p.cost }) +
@@ -144,7 +145,7 @@
     }
     $('dialogBody').append(tutorial);
   }
-  function appendCover() { const img = node('img', undefined, 'dialog-cover'); img.src = './cover-play.webp'; img.alt = ''; $('dialogBody').append(img); }
+  function appendCover() { const img = node('img', undefined, 'dialog-cover'); img.src = './cover-art-v2.webp'; img.alt = ''; $('dialogBody').append(img); }
   function appendPacks() {
     $('dialogBody').append(node('h3', t('pack')));
     const list = node('div', undefined, 'pack-choices'), description = node('p', undefined, 'pack-description');
@@ -233,71 +234,120 @@
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
   }
-  function pine(x, y, size, color) {
-    ctx.save(); ctx.translate(x,y); ctx.scale(size,size);
-    path([[0,-55],[-9,-33],[-5,-34],[-15,-17],[-9,-19],[-21,1],[-2,-3],[0,9],[3,9],[3,-3],[21,1],[10,-17],[15,-16],[5,-34],[9,-33]],color,'#687e66',.8);
-    line([[0,-45],[1,3]], '#72856a', .8); ctx.restore();
+  // Cache the distant washes. Rock seams below are tied to world height so
+  // they stay on the same rock as the camera follows a step.
+  const valley = document.createElement('canvas');
+  let valleyKey = '';
+  function paintValley(r, sky, far, near) {
+    const key = [canvas.width, canvas.height, state.pitch, width, height].join('/');
+    if (key === valleyKey) return;
+    valleyKey = key;
+    valley.width = canvas.width; valley.height = canvas.height;
+    const c = valley.getContext('2d');
+    c.scale(valley.width / width, valley.height / height);
+    c.lineJoin = c.lineCap = 'round';
+    const wash = c.createLinearGradient(0, 0, 0, height);
+    wash.addColorStop(0, sky); wash.addColorStop(.52, '#fff1d7'); wash.addColorStop(1, far);
+    c.fillStyle = wash; c.fillRect(0, 0, width, height);
+    const disc = (x,y,a,b,col) => {
+      c.beginPath(); c.ellipse(x,y,a,b,0,0,2*Math.PI); c.fillStyle = col; c.fill();
+    };
+    const sun = Math.min(width * .053, height * .064);
+    disc(width*.15,height*.28,sun,sun,'#f6cc86b5');
+    for (let i=0; i<5; i++) {
+      const x = (.06 + .23*i)*width, y = (.23 + .07*Math.sin(i*8))*height;
+      disc(x,y,64,4,'#fffdf3ad'); disc(x+17,y-4,29,6,'#fffdf3a8');
+    }
+    for (let layer=0; layer<3; layer++) {
+      const ridge = x => height*(.5+layer*.16+.075*Math.sin(x*.017+state.pitch+layer*4)
+        +.032*Math.sin(x*.042+layer*2)+.013*Math.cos(x*.125));
+      c.beginPath(); c.moveTo(-1,height);
+      for (let x=-2;x<width+9;x+=7) c.lineTo(x,ridge(x));
+      c.lineTo(width+6,height); c.closePath();
+      c.fillStyle = [far, near, r<2?'#90a17f':'#889f9e'][layer]; c.fill();
+      c.lineWidth=.8; c.strokeStyle='#697c6b60'; c.stroke();
+      for (let x=0;x<width+55;x+=10+Math.sin(x)*2) {
+        const y=ridge(x);
+        if (layer===0 || r>1) {
+          c.beginPath(); c.moveTo(x,y+2); c.lineTo(x-8,y+15); c.lineTo(x-10,y+24);
+          c.strokeStyle='#fbfff691'; c.lineWidth=r>1?4:1.5; c.stroke();
+        } else {
+          const s=(layer===2?24:14)*(1+.52*Math.cos(2.173*x));
+          c.beginPath(); c.moveTo(x-8,y+10); c.lineTo(x-3,y-.43*s);
+          c.lineTo(x-5,y-.4*s); c.lineTo(x,y-s); c.lineTo(x+6,y-.36*s);
+          c.lineTo(x+4,y-.4*s); c.lineTo(x+8,y+11);
+          c.fillStyle=layer===1?near:'#90a17f'; c.fill();
+          c.strokeStyle='#68785b45'; c.lineWidth=.8; c.stroke();
+        }
+      }
+      const fog=c.createLinearGradient(0,height*(.45+layer*.16),0,height*(.68+layer*.15));
+      fog.addColorStop(0,'#fff8e800'); fog.addColorStop(1,'#fff8e8b8');
+      c.fillStyle=fog; c.fillRect(0,0,width,height);
+    }
+    c.strokeStyle='#6c7367a1'; c.lineWidth=1.15;
+    for (const [x,y] of [[.83,.3],[.86,.29],[.88,.32]]) {
+      c.save(); c.translate(width*x,height*y);
+      c.stroke(new Path2D('M-5 -2 Q-2 -2 0 1 Q2 -3 6 -3')); c.restore();
+    }
   }
   function background() {
-    const r = E.region(state), palette = [
-      ['#d9ece6','#a5c6ad','#789e7c','#d7ae7d','#f2d199','#a8ba75'],
-      ['#eee9da','#d6b580','#be935e','#cb8655','#f0b470','#aeaa8d'],
-      ['#e5eaE7','#c5d3cf','#acbfb9','#88aba7','#b9cfc4','#99aea1'],
-      ['#e8edf0','#cbd9dc','#b2c4cb','#8ca8b7','#d1dad6','#b0beb9']
+    const r = E.region(state), [sky, far, near, light, dark] = [
+      ['#e6efe7','#c8d4c2','#abbe9e','#fae0b9','#d9a674'],
+      ['#f3e5d0','#e8cca5','#c5b08a','#f8cea3','#c1835c'],
+      ['#e3eceb','#c5d3cf','#a9bdbb','#e2dbbf','#97aaa1'],
+      ['#e8edf0','#cbd9dc','#b2c4cb','#e3e4db','#99adba']
     ][r];
-    ctx.fillStyle = palette[0]; ctx.fillRect(0,0,width,height);
-    circle(width * .16, height * .25, Math.min(29,width*.05), '#e6d9af', null);
-    for (let layer = 0; layer < 3; layer++) {
-      const points = [[-20,height + 20]], base = height * (.58 + layer*.14) + Math.sin(camera / 370)*12;
-      for (let x = -70; x < width + 140; x += 65) {
-        const top = base - 58 - Math.sin(x*.017 + layer*2 + state.pitch*.6)*45;
-        points.push([x,top+25],[x+32,top-28],[x+65,top+24]);
-      }
-      points.push([width+100,height+20]); path(points, layer===0?palette[1]:layer===1?palette[2]:'#bbc9af',layer===0?'#b3c0ac':'#9bad98',.7);
-      if (r > 1 && layer === 0) for (let x=-70;x<width+140;x+=130) {
-        const top=base-58-Math.sin(x*.017+state.pitch*.6)*45;
-        path([[x+11,top+5],[x+32,top-28],[x+55,top+7],[x+38,top-1],[x+31,top+8],[x+24,top]],'#eef1e6',null);
-      }
+    paintValley(r,sky,far,near);
+    ctx.drawImage(valley,0,0,width,height);
+    const origin = screen({x:0,y:0});
+    ctx.save(); ctx.translate(origin.x,origin.y); ctx.scale(scale,scale);
+    const wall = new Path2D(), right = [], seams = [];
+    const top = Math.floor(-origin.y / scale / 93)-1;
+    const bottom = Math.ceil((height-origin.y) / scale / 93)+1;
+    for (let n=top;n<=bottom;n++) {
+      const y=n*93, a=state.pitch+n*1.84;
+      const x=91+Math.sin(a)*15, b=376+Math.cos(a)*14;
+      if(n===top) wall.moveTo(x,y);
+      wall.lineTo(x,y); wall.lineTo(x-6,y+11); wall.lineTo(x+5,y+16);
+      wall.lineTo(x+9,y+41); wall.lineTo(x-2,y+67);
+      right.push([b,y+9],[b+3,y+22],[b-5,y+26],[b+5,y+64],[b-1,y+76]);
+      seams.push({x,y,b,a});
     }
-    ctx.globalAlpha = .35;
-    line([[0,height*.63],[width*.27,height*.64],[width*.43,height*.61]],'#fafbef',12);
-    line([[width*.6,height*.76],[width,height*.72]],'#fafbef',14); ctx.globalAlpha = 1;
-    if (r < 2) for (let i=0;i<9;i++) pine(i*width/9+12,height*.98+(i%3)*10,.5+(i%3)*.18,palette[2]);
-    const topY = camera + height / scale, lowY = camera - height / scale;
-    const left=[],right=[];
-    for(let y=topY;y>=lowY;y-=55){let a=screen({x:112+Math.sin(y*.014+state.pitch)*15,y}),b=screen({x:365+Math.sin(y*.018+state.pitch)*18,y});left.push([a.x,a.y]);right.unshift([b.x,b.y]);}
-    path([...left,...right],palette[3],'#865632',1.2);
-    const strip=[]; for(let y=topY;y>=lowY;y-=55){let q=screen({x:214+Math.sin(y*.013+state.pitch)*22,y});strip.unshift([q.x,q.y]);}
-    path([...left,...strip],palette[4],'#bd8354',.7);
-    for (let y = Math.floor(lowY / 125) * 125; y < topY; y += 125) {
-      const start = screen({x:142 + Math.sin(y * .014 + state.pitch) * 15, y});
-      const ledge = screen({x:216 + Math.sin(y * .013 + state.pitch) * 16, y:y - 15});
-      const edge = screen({x:331 + Math.sin(y * .018 + state.pitch) * 11, y:y - 39});
-      line([[start.x,start.y],[ledge.x,ledge.y],[edge.x,edge.y]],'#8b795544',1.1);
-      line([[start.x+4,start.y+2],[ledge.x-2,ledge.y+3],[edge.x-5,edge.y+4]],'#f7efcf8f',1);
+    for(const [x,y] of right.reverse()) wall.lineTo(x,y);
+    wall.closePath();
+    const stone=ctx.createLinearGradient(84,0,384,0);
+    stone.addColorStop(0,dark); stone.addColorStop(.15,light);
+    stone.addColorStop(.66,light); stone.addColorStop(1,dark);
+    ctx.fillStyle=stone; ctx.fill(wall); ctx.strokeStyle='#876647bc'; ctx.lineWidth=1.4; ctx.stroke(wall);
+    ctx.clip(wall);
+    for(const {x,y,b,a} of seams) {
+      const mid=155+Math.sin(a*2)*39, v=y+13+Math.cos(a)*17;
+      path([[x-5,y+6],[mid,v],[mid+35,v+17],[mid-12,v+45],[x,y+79]],'#fff9e43b',null);
+      path([[b-5,y-9],[b-65,v],[b-107,v+56],[b-71,v+40],[b-57,v+68],[b+10,y+37]],'#73513919',null);
+      line([[x,y+10],[mid,v],[mid+20,v+12],[mid+53,v+7]],'#88623e72',1);
+      line([[x,y+9],[mid,v-2],[mid+20,v+10]],'#fff6dbac',1.5);
+      line([[mid+1,v],[mid-15,v+14],[mid-10,v+23],[mid-17,v+30]],'#7d604450',.9);
+      line([[b+2,y+25],[b-31,y+43],[b-48,y+39],[b-66,y+74]],'#83593975',1);
+      for(let k=0;k<6;k++) {
+        line([[b-19-k*5,y+37+2*k],[b-27-k*5,y+64+Math.cos(k)*9]],'#76593436',.9);
+        line([[x+11+k*4,y+34],[x+6+k*4,y+45-k]],'#7353362b',.8);
+      }
+      if(r===3) path([[x,y+7],[mid,v-5],[mid+8,v+5],[mid-10,v+3],[x,y+11]],'#fffef1','#c4cabe',.7);
     }
-    ctx.globalAlpha=.5;
-    const start = Math.floor(lowY/70)*70;
-    for(let y=start;y<topY;y+=70){
-      const p=screen({x:132+((Math.floor(y/70)+60)*37%174),y});
-      line([[p.x,p.y],[p.x-8*scale,p.y+17*scale],[p.x-4*scale,p.y+27*scale],[p.x-10*scale,p.y+39*scale]],'#889677',.85);
-      for(let j=0;j<4;j++) line([[p.x+82+j*4,p.y+8],[p.x+77+j*4,p.y+16]],'#99a287',.6);
-    } ctx.globalAlpha=1;
-    if(r===3){ for(let y=start;y<topY;y+=136){const p=screen({x:147,y});path([[p.x-20,p.y],[p.x+30,p.y-5],[p.x+27,p.y+1],[p.x+5,p.y+4]],'#f3f4e9','#b9c3ba',.7);}}
+    ctx.restore();
     const ground=screen({x:110,y:-88});
     if(ground.y>-100&&ground.y<height+160){
-      path([[0,ground.y+70],[ground.x-30,ground.y],[ground.x+85,ground.y-9],[width,ground.y+61],[width,height+5],[0,height+5]],r===3?'#d9dfcf':'#b9c4a1','#85946f',1.2);
-      ctx.save();ctx.translate(ground.x-38,ground.y-2);ctx.scale(scale,scale);
-      if (stones['canvas-tent']?.naturalWidth) ctx.drawImage(stones['canvas-tent'],-39,-52,77,65);
-      else {
-      path([[-30,0],[0,-40],[36,3],[5,10]],'#d6ba8a','#798264',1.3);path([[0,-40],[5,10],[36,3],[13,-33]],'#b3aa7f','#798264',1);
-      path([[0,-23],[-16,3],[5,10]],'#747d61','#76825f',.7);line([[-30,0],[-44,5]],'#7c8a68');
+      const y=ground.y, x=ground.x;
+      path([[0,y+40],[x-42,y+1],[x,y+2],[x+50,y-7],[x+149,y+3],[x+179,y],[x+266,y+11],[width,y+46],[width,height+5],[0,height+5]],r===3?'#e0e4d7':'#cbd3a7','#87926b',1);
+      for(let k=-16;k<28;k++) {
+        const u=x+k*29, v=y+Math.max(0,Math.abs(k-4)-4)*3.7+12+6*Math.sin(k*2);
+        line([[u,v-6],[u+4,v],[u+5,v-9],[u+6,v-2],[u+11,v-6]],'#798756ae',1.1);
+        line([[u+8,v+9],[u+27,v+8]],'#f8f2c6',1);
       }
+      ctx.save(); ctx.translate(x-35,y); ctx.scale(scale,scale);
+      if(stones['canvas-tent']?.naturalWidth) ctx.drawImage(stones['canvas-tent'],-39,-55,77,65);
       ctx.restore();
     }
-    ctx.fillStyle='#526545';ctx.globalAlpha=.055;
-    for(let y=6;y<height;y+=11) for(let x=(y%17);x<width;x+=17) ctx.fillRect(x,y,.7,1);
-    ctx.globalAlpha=1;
   }
   function supplyIcon(h,p){
     if(!h.reward||state.collected.includes(state.pitch+':'+h.id))return;
@@ -326,7 +376,7 @@
     for(const h of m.hands){const p=screen(h);if(p.y<-30||p.y>height+40)continue;
       const rock = stones[h.kind==='ledge' ? 'ledge' : h.kind==='loose' ? 'grip' : 'crag'];
       if (rock?.naturalWidth) {
-        const w = h.kind==='ledge' ? 55 : h.kind==='crimp' ? 15 : 22;
+        const w = h.kind==='ledge' ? 55 : h.kind==='crimp' ? 18 : 25;
         const height = h.kind==='ledge' ? 25 : w*.82;
         ctx.drawImage(rock,p.x-w/2,p.y-height*.43,w,height);
         if (h.sheltered) line([[p.x-20,p.y-4],[p.x-18,p.y-14],[p.x-11,p.y-6]],'#547336',2);
@@ -347,33 +397,79 @@
     if(top.y>-30&&top.y<height && stones.flag?.naturalWidth) ctx.drawImage(stones.flag,top.x-4,top.y-46,39,49);
     else if(top.y>-30&&top.y<height){line([[top.x,top.y],[top.x,top.y-43]],'#73836a',1.5);path([[top.x,top.y-43],[top.x+25,top.y-36],[top.x,top.y-29]],E.region(state)===3?'#b88865':'#c3aa79','#8c815e',1);}
   }
+  const shapes = new Map();
   function climber(){
     const h=E.hand(state),f=E.foot(state),target=E.hand(state,state.pending||state.hold);
     if(!visualHand)visualHand={x:h.x,y:h.y};
     visualHand.x+=(h.x-visualHand.x)*(reducedMotion?1:.24);visualHand.y+=(h.y-visualHand.y)*(reducedMotion?1:.24);
     const shift=state.pending?(target.y-h.y)*.32:0;
-    const shoulder=screen({x:visualHand.x+5,y:visualHand.y-27+shift}),hip=screen({x:visualHand.x+4,y:visualHand.y-55+shift*.5}),head=screen({x:visualHand.x+7,y:visualHand.y-16+shift});
+    const hip=screen({x:visualHand.x+4,y:visualHand.y-55+shift*.5});
     const left=screen(h),right=screen(state.pending?target:{x:h.x+12,y:h.y-2}),feet=screen(f);
     if(state.anchor){const anchor=screen(E.hand(state,state.anchor.hold));
       ctx.beginPath();ctx.moveTo(anchor.x-10,anchor.y+3);ctx.quadraticCurveTo(Math.min(anchor.x,hip.x)-32,Math.max(anchor.y,hip.y)+38,hip.x,hip.y);
       ctx.strokeStyle=E.protectedByRope(state)?'#ac8057':'#aa7b6d';ctx.lineWidth=2.5;ctx.setLineDash(E.protectedByRope(state)?[]:[4,4]);ctx.stroke();ctx.setLineDash([]);
       line([[anchor.x-16,anchor.y-2],[anchor.x-7,anchor.y+2],[anchor.x-14,anchor.y+12]],'#596d65',3);circle(anchor.x-12,anchor.y+8,4,null,'#73857a',1.4);
     }
-    const limb=(a,b,bend,color,size)=>{line([[a.x,a.y],[(a.x+b.x)/2+bend,(a.y+b.y)/2],[b.x,b.y]],'#5d4932',size+2);line([[a.x,a.y],[(a.x+b.x)/2+bend,(a.y+b.y)/2],[b.x,b.y]],color,size);};
-    limb(hip,feet,-9*scale,'#53727e',7*scale);const other={x:feet.x+19*scale,y:feet.y-4*scale};limb({x:hip.x+5*scale,y:hip.y},other,8*scale,'#53727e',6*scale);
-    line([[feet.x-4,feet.y+2],[feet.x+6,feet.y+2]],'#4c5c50',5*scale);line([[other.x-3,other.y],[other.x+7,other.y]],'#4c5c50',5*scale);
-    limb(shoulder,left,-11*scale,'#bd6239',6*scale);limb({x:shoulder.x+7*scale,y:shoulder.y+2*scale},right,11*scale,'#bd6239',6*scale);
-    path([[shoulder.x-9*scale,shoulder.y],[shoulder.x+10*scale,shoulder.y],[hip.x+11*scale,hip.y+4*scale],[hip.x-10*scale,hip.y+4*scale]],'#c66a3e','#576047',1.3);
-    path([[shoulder.x-8*scale,shoulder.y+2],[shoulder.x-17*scale,shoulder.y+6],[hip.x-13*scale,hip.y-2],[hip.x-4*scale,hip.y-3]],'#a18b52','#5e7556',1.2);
-    line([[shoulder.x-11*scale,shoulder.y+11*scale],[hip.x-7*scale,hip.y-9*scale]],'#b5c5a3',1.1);
-    circle(head.x,head.y,8.5*scale,'#f4c294','#5c614d',1.1);
-    path([[head.x-9*scale,head.y-1*scale],[head.x-7*scale,head.y-8*scale],[head.x+4*scale,head.y-11*scale],[head.x+11*scale,head.y-3*scale]],'#d2a34e','#6f755a',1.1);
-    line([[head.x-10*scale,head.y-1*scale],[head.x+11*scale,head.y-3*scale]],'#8f936d',1);
-    circle(head.x+3.8*scale,head.y+1.4*scale,1.15*scale,'#594e42',null);
-    line([[head.x+4*scale,head.y+2*scale],[head.x+6*scale,head.y+4*scale],[head.x+4.3*scale,head.y+5.2*scale]],'#946d59',.75);
-    line([[shoulder.x+2*scale,shoulder.y+7*scale],[shoulder.x+6*scale,shoulder.y+12*scale],[hip.x+4*scale,hip.y-7*scale]],'#8e6754',.75);
-    line([[hip.x-9*scale,hip.y],[hip.x+10*scale,hip.y-2*scale]],'#526858',2.6*scale);
-    circle(left.x,left.y,3.6*scale,'#efe0c1','#77755c',.7);circle(right.x,right.y,3.6*scale,'#efe0c1','#77755c',.7);
+    // Pose around the actual planted boot and the two grip points. The free
+    // knee folds in while the other arm reaches for the pending hold.
+    const ink='#654b37', orange='#e77d42';
+    const facing=state.pending ? (target.x<h.x?-1:1) : (f.x>h.x?-1:1);
+    const s=scale;
+    const joint=(x,y)=>({x:hip.x+x*s*facing,y:hip.y+y*s});
+    function cloth(a,b,bend,color,w) {
+      const elbow=[(a.x+b.x)/2+bend*s*facing,(a.y+b.y)/2-3*s];
+      const points=[[a.x,a.y],elbow,[b.x,b.y]];
+      line(points,ink,(w+2)*s); line(points,color,w*s);
+      line(points.map(([x,y])=>[x-1.5*s,y-1.8*s]),'#fff3cf60',1.3*s);
+    }
+    function detail(p,draw) {
+      ctx.save(); ctx.translate(p.x,p.y);ctx.scale(facing*s,s);
+      draw((d,fill,edge=ink,w=1.05)=>{
+        if (!shapes.has(d)) shapes.set(d,new Path2D(d));
+        const shape=shapes.get(d);
+        if(fill){ctx.fillStyle=fill;ctx.fill(shape);}
+        if(edge){ctx.lineWidth=w;ctx.strokeStyle=edge;ctx.stroke(shape);}
+      });
+      ctx.restore();
+    }
+    const boot=p=>detail(p,paint=>{
+      paint('M-6 -6L3 -6 5 -3Q13 -3 11 3Q5 5 -6 4Z','#865d3e');
+      paint('M-6 2L11 1 11 4 -6 5Z','#524b40');
+      paint('M1 -4L4 -5M3 -2L6 -3',null,'#f8d69e');
+    });
+    const free=joint(21,12);
+    cloth(joint(4,0),free,12,'#52677a',9); boot(free);
+    cloth(joint(-5,-2),feet,2,'#6f8995',10); boot(feet);
+    cloth(joint(-4,-25),left,-17,'#c3663b',9);
+    detail(hip,paint=>{
+      paint('M-13 0L-12 -20Q-12 -32 0 -33Q14 -33 15 -22L12 -11 13 -3 9 2Z',orange);
+      paint('M-12 -11Q1 -7 13 -11L13 0Q1 5 -13 0Z','#c75f35',null);
+      paint('M-13 -5Q-2 -1 13 -6L13 -2Q0 3 -13 -1Z','#5a624e');
+      paint('M4 -4Q8 -9 9 -4L8 1Q3 4 4 -4Z',null,'#f4cc73',1.5);
+      paint('M-10 -26Q-10 -35 -3 -36L10 -34 11 -29Q3 -25 -10 -26Z','#b85832');
+      paint('M-1 -24Q6 -22 5 -12M9 -17L8 -8',null,'#965334');
+    });
+    detail(joint(5,-39),paint=>{
+      paint('M-9 -3Q-11 6 -6 10L3 8 0 -6Z','#674631');
+      paint('M-6 -4Q5 -12 9 -4L10 0 12 2 10 3Q9 11 2 10L-4 6Q-10 6 -9 2Q-9 0 -6 1Z','#ffdbad');
+      paint('M-7 0L-6 6Q-1 13 7 9M4 -2L7 -3M6 6L9 5',null,'#844f32');
+      circle(6,1.2,1.2,'#4f3c2e',null); circle(4,4,1.6,'#f5a076',null);
+      paint('M-12 1Q-13 -12 -2 -13Q8 -15 11 -6L14 -5 14 -3Q3 -4 -10 3Z','#f8bf44');
+      paint('M-11 0Q-4 -4 13 -5M-2 -12Q3 -10 3 -6M-9 -3L-6 -5',null,'#ab7032');
+      paint('M-8 -6Q-7 -9 -4 -10',null,'#fff2b9',1.8);
+    });
+    cloth(joint(10,-24),right,12,orange,9);
+    detail(joint(-11,-19),paint=>{
+      paint('M-10 -7Q-11 -14 -4 -15L5 -16Q11 -16 11 -9L10 10Q8 15 1 15L-7 14Q-12 13 -11 7Z','#89945b');
+      paint('M-10 -5L-11 -10Q-9 -15 -2 -15L6 -15Q10 -15 11 -10L9 -6Q0 -1 -10 -5Z','#b2b670');
+      paint('M-7 2Q-1 4 5 1L6 10Q0 12 -7 10Z','#a3a665');
+      paint('M-2 -6L2 -6 2 0 -2 0Z','#dbaf6e');
+      paint('M-6 5L3 5M-7 -11L4 -12',null,'#e3d692',1.25);
+    });
+    for(const p of [left,right]) detail(p,paint=>{
+      paint('M-4 3Q-7 -3 -3 -5Q0 -7 4 -4L5 1 3 5Z','#fff1d2');
+      paint('M-2 -4L-1 -2M1 -5L2 -2M-3 3L4 2',null,'#997653',.85);
+    });
   }
   function weatherDraw(){
     const w=E.weather(state).id,time=reducedMotion?0:state.elapsed;

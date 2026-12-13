@@ -143,8 +143,9 @@
     renderOrders();
     const compact = window.matchMedia('(max-width:650px) and (min-height:501px)').matches;
     const parkedCups = (s?.orders || []).filter(order => order.parked).map(order => order.parked);
-    const signature = JSON.stringify([cup?.parts, !!machine, parkedCups.map(c => c.parts), game.profile.book, compact]);
-    if (signature !== artSignature) { $('counter-art').innerHTML = art.counter(cup, compact, parkedCups, !!machine, game.profile.book); artSignature = signature; }
+    const closeUp = window.matchMedia('(max-width:650px) and (min-height:501px) and (max-height:759px), (max-height:500px)').matches;
+    const signature = JSON.stringify([cup?.parts, !!machine, parkedCups.map(c => c.parts), game.profile.book, closeUp]);
+    if (signature !== artSignature) { $('counter-art').innerHTML = art.counter(cup, closeUp, parkedCups, !!machine, game.profile.book); artSignature = signature; }
     const cupStage = !cup ? 'empty' : cup.rejected ? 'rejected' : cup.parts.includes('lid') ? 'ready' : cup.extracting ? 'extracting' : 'making';
     write($('cup-state'), t(compact ? 'cup_' + cupStage : cupStage + 'Cup'));
     write($('cup-parts'), cup ? cup.parts.map(item => t(item)).join(' · ') : selected ? t('action_cup') : t('cupHint'));

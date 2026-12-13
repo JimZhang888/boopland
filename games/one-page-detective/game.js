@@ -33,7 +33,11 @@
     $('scene').style.width = Math.max(0,Math.min(box.clientWidth,available * 760 / 480)) + 'px';
   }
   function buildScene() {
-    $('scene').innerHTML = DetectiveArt.scene(definition().art) + definition().points.map(([x,y],id) => `<button class="hotspot" data-clue="${id}" style="left:${x}%;top:${y}%"><span>${id+1}</span></button>`).join('');
+    $('scene').innerHTML = DetectiveArt.scene(definition().art, definition().points) +
+      definition().points.map(([x,y],id) => {
+        const [u,v] = DetectiveArt.pins[definition().art][id];
+        return `<button class="hotspot" data-clue="${id}" style="left:${u}%;top:${v}%"><span>${id+1}</span><i aria-hidden="true" style="left:calc(50% + ${x-u}cqw);top:calc(50% + ${(y-v)*480/760}cqw)"></i></button>`;
+      }).join('');
     resizeScene();
   }
   function renderNotes() {

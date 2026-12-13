@@ -42,6 +42,8 @@ dialog{border-color:#bdc6b0;background:var(--card);box-shadow:3px 4px 0 #e6e7d8,
 dialog::backdrop{background:#65705e55;backdrop-filter:blur(2px)}
 .dialog-head{background:#ece9d9;border-bottom:1px solid #c7c5ad}.dialog-head h2{letter-spacing:.09em;color:#415442}
 .dialog-head h2:focus{outline:none}
+.dialog-body .help-text strong{color:#4a6546;font-size:1.06em;margin-inline-end:.25em}
+.dialog-body .help-text+.help-text{padding-top:10px;border-top:1px dashed #9b926846;margin-block:10px}
 .result-emblem{display:block;width:120px;height:98px;margin:0 auto;cursor:default;touch-action:auto}
 .intro-scroll{padding-top:0}.intro-art{display:block;width:calc(100% + 44px);max-width:none;height:auto;aspect-ratio:2.5;margin:0 -22px 14px;object-fit:cover;object-position:48% 55%;background:#ede3c9;border-bottom:1px solid #c6b79a}
 .intro-body .eyebrow{font-family:KaiTi,STKaiti,Georgia,serif;font-size:20px;letter-spacing:.08em;color:#4c624e;margin:10px 0 8px}

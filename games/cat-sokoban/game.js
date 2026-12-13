@@ -228,7 +228,15 @@
     content.replaceChildren();
     if (dialogMode === 'help') {
       $('dialog-title').textContent = t('help');
-      content.append(node('p', 'dialog-copy', t('helpGoal')));
+      // Reuse the room's sprites so the goal in the instructions matches the board.
+      const sketch = svg('svg', { class: 'push-sketch', viewBox: '0 0 222 68', 'aria-hidden': 'true' }, [
+        svg('rect', { x: 1, y: 1, width: 220, height: 66, rx: 6, fill: 'url(#floor)' }),
+        use('cat-art'),
+        svg('use', { href: '#crate-art', x: 61, width: 64, height: 64 }),
+        svg('path', { d: 'M126 34l26-1m-8-7 9 7-8 8', stroke: '#58724c', fill: 'none', 'stroke-width': 3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+        svg('use', { href: '#goal-art', x: 156, width: 64, height: 64 })
+      ]);
+      content.append(sketch, node('p', 'dialog-copy', t('helpGoal')));
       const list = node('ol', 'help-list');
       ['helpMove', 'helpPush', 'tunnelRule', 'bellHelp', 'helpUndo', 'medalHelp'].forEach(key => list.append(node('li', '', t(key))));
       content.append(list, node('p', 'dialog-copy', t('helpSave')));

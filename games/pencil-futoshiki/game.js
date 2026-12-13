@@ -73,7 +73,7 @@
       sign.className = `sign${vertical ? ' vertical' : ''}`; sign.setAttribute('aria-hidden', 'true');
       sign.style.gridRow = Math.floor(edge.a / p.size) * 2 + (vertical ? 2 : 1);
       sign.style.gridColumn = edge.a % p.size * 2 + (vertical ? 1 : 2);
-      sign.innerHTML = `<svg viewBox="0 0 24 24"><path d="${edge.op === '<' ? 'M16 5 7 12 16 19' : 'M8 5 17 12 8 19'}"/></svg>`;
+      sign.innerHTML = `<svg viewBox="0 0 24 24"><path d="${edge.op === '<' ? 'M18 2 Q12 7 6 12 L18 22' : 'M6 2 Q12 7 18 12 L6 22'}"/></svg>`;
       board.append(sign);
     }
     $('numberpad').replaceChildren(); $('numberpad').style.gridTemplateColumns = `repeat(${p.size},minmax(0,1fr))`;

@@ -16,3 +16,32 @@
 /* Play surface */
 #stage { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 .portalcontrols { background-image: linear-gradient(#fff2d997, #fff2d997), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+#canvas {
+  box-shadow: 0 1px 5px #72553540;
+  outline-offset: -2px;
+}
+#canvas:focus-visible { outline: 2px solid #73866c; }
+#doorA b { color: #356877; }
+#doorB b { color: #a45235; }
+#doorB[aria-pressed=true] { background: #f8e2c5; }
+#notice { top: 6px; bottom: auto; width: max-content; }
+@media(max-width:600px) {
+  #rooms { grid-template-columns:repeat(auto-fit,minmax(44px,1fr)); }
+  .mission strong { white-space:normal; }
+}
+@media(max-height:420px) {
+  #notice { font-size: 11px; padding: 3px 8px; }
+}
+
+/* Give the notebook's spare height to the door selectors and the mission. */
+@media(max-width:600px) and (min-height:700px) {
+  .mission { gap: 6px; padding: 14px; }
+  .mission strong { font-size: 20px; }
+  .mission span, #tip { font-size: 14px; }
+  .pencilnote { padding: 10px; gap: 8px; }
+  .pencilnote > span { min-height: 0; margin-bottom: 4px; }
+  .movement button { min-height: 56px; }
+  .portalcontrols button { min-height: 64px; }
+  .portalcontrols b { font-size: 30px; }
+}

@@ -43,17 +43,20 @@
   }
   function resize() {
     const bounds = $('stage').getBoundingClientRect();
-    const cell = Math.max(12, Math.min((bounds.width - 16) / puzzle.cols, (bounds.height - 16) / puzzle.rows, 88));
+    const cell = Math.max(12, Math.min((bounds.width - 16) / puzzle.cols, (bounds.height - 16) / puzzle.rows, 144));
     board.style.width = `${cell * puzzle.cols}px`; board.style.height = `${cell * puzzle.rows}px`;
-    board.style.setProperty('--number-size', `${Math.max(17, Math.min(38, cell * .46))}px`);
+    board.style.setProperty('--number-size', `${Math.max(17, Math.min(54, cell * .44))}px`);
   }
   function renderMarks(analysis) {
     $('tile-layer').replaceChildren(); $('wall-layer').replaceChildren();
+    const pairs = E.allPairs(puzzle.max);
     for (const [a, b] of state.joins) {
       const left = Math.min(a % puzzle.cols, b % puzzle.cols), top = Math.min(Math.floor(a / puzzle.cols), Math.floor(b / puzzle.cols));
       const width = Math.floor(a / puzzle.cols) === Math.floor(b / puzzle.cols) ? 2 : 1;
       const tile = document.createElement('div'); tile.className = 'tile';
-      tile.classList.toggle('duplicate', analysis.duplicates.includes(E.pairKey(puzzle.grid[a], puzzle.grid[b])));
+      const key = E.pairKey(puzzle.grid[a], puzzle.grid[b]);
+      tile.dataset.ink = pairs.indexOf(key) % 4;
+      tile.classList.toggle('duplicate', analysis.duplicates.includes(key));
       Object.assign(tile.style, { left:`calc(${left * 100 / puzzle.cols}% + 3px)`, top:`calc(${top * 100 / puzzle.rows}% + 3px)`, width:`calc(${width * 100 / puzzle.cols}% - 6px)`, height:`calc(${(width === 2 ? 1 : 2) * 100 / puzzle.rows}% - 6px)` });
       $('tile-layer').append(tile);
     }
@@ -102,6 +105,7 @@
     for (const pair of E.allPairs(puzzle.max)) {
       const count = analysis.counts[pair], chip = document.createElement('div');
       chip.className = `pair-chip${count === 1 ? ' used' : count > 1 ? ' duplicate' : ''}`;
+      chip.dataset.ink = $('inventory').childElementCount % 4;
       chip.setAttribute('role', 'listitem');
       chip.setAttribute('aria-label', t('chipLabel', { pair, count }));
       const digits = document.createElement('span'), mark = document.createElement('b');

@@ -13,7 +13,32 @@
 
 /* Pencil illustration */
 #home > aside { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
-.hero img { object-fit: contain; background: #fcf2df; }
+.hero {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+  background: #fbf1da;
+}
+.hero > img {
+  position: static;
+  grid-row: 2;
+  min-height: 0;
+  object-fit: contain;
+  object-position: center;
+  opacity: 1;
+  mask-image: radial-gradient(ellipse 69% 66%, black 56%, transparent 82%);
+}
+.hero-caption { grid-row: 1; background: none; }
+@media(max-width:600px) and (min-height:480px) {
+  .home { grid-template-rows: minmax(116px,auto) 1fr; }
+  .hero { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); grid-template-rows: auto; align-items: center; }
+  .hero-caption { grid-column: 1; padding: 10px 0 10px 12px; overflow-wrap: anywhere; }
+  .hero-caption h2 { font-size: clamp(18px,6vw,26px); letter-spacing: .04em; }
+  .hero > img { grid-column: 2; grid-row: 1; max-height: 148px; }
+}
+@media(max-height:479px) {
+  .hero-caption { padding: 8px 12px; }
+  .hero-caption h2 { margin: 4px 0; font-size: 21px; letter-spacing: .04em; }
+}
 @media (min-width: 740px) and (min-height: 560px) {
   .team-label:first-child::before { content: ""; display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
 .team-label:last-child::before { content: ""; display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: middle; margin-inline-end: 5px; background: url("./fox.webp") center / contain no-repeat; }
@@ -22,3 +47,25 @@
 /* Play surface */
 #stage { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 .matchbar { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+@media(max-width:600px) and (min-height:720px) {
+  .home { grid-template-rows: minmax(160px,25dvh) 1fr; }
+  .missions { gap: 7px; }
+  .mission { min-height: 58px; }
+  .hero > img { max-height: 100%; }
+}
+
+@media(max-height:479px) {
+  #dialog[open] {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 16px);
+    padding: 6px 14px 10px;
+  }
+  #dialogBody { overflow: auto; min-height: 0; font-size: 13px; }
+  #dialog h2 { margin: 3px 0 6px; font-size: 21px; }
+  #dialogBody p { margin: 5px 0; }
+  .result-stats { padding: 5px 0; }
+  .result-stats strong { font-size: 19px; }
+  .dialog-actions { flex: none; margin-top: 6px; }
+}

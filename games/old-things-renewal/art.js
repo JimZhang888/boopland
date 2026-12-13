@@ -10,8 +10,31 @@ const shapes=[
  'M101 269 Q274 301 491 264 L451 319 Q300 370 146 320 Z M285 95 L299 95 L299 273 L285 273 Z M277 112 L277 257 L128 246 Z M307 126 Q373 177 441 244 L308 255 Z M298 98 L299 76 L352 87 L299 111 Z',
  'M164 199 L296 104 L425 199 L421 323 L166 323 Z M122 181 L292 61 L468 180 L446 203 L296 99 L142 207 Z M237 329 L354 329 L354 347 L237 347 Z M278 266 L322 266 L329 283 L275 283 Z'
 ];
+function wheel(x){
+ return `<g transform="translate(${x} 320)" stroke="#8c5a32">
+   <circle r="22.5" fill="#bf7939"/><circle cx="1" cy="-2" r="20" fill="#eab46b"/>
+   <path d="M-14-10Q-5-18 11-14M-16-7Q-5-13 13-10M-14 10q8 6 21 2M-5 16q14 1 19-9" fill="none" stroke-width="1.3" stroke="#b87d45"/>
+   <circle r="8" fill="#f7d594"/><circle r="3.5" fill="#ab743f"/>
+   <path d="M-18-5q1-9 13-14M-6 0q1-5 6-6" fill="none" stroke="#ffeaaf"/>
+ </g>`;
+}
+// The contour is also the saved cleaning mask. Keep all new paint inside it.
 const details=[
- `<path fill="#91afbd" d="M116 216 Q150 157 187 165 Q211 118 284 129 Q356 129 381 184 L397 207 Q363 248 332 267 Q222 284 121 250Z"/><path fill="#f0d9b1" d="M132 264 Q257 300 371 242 Q343 316 256 311 L178 303Z"/><path d="M188 217 Q208 225 223 209 M245 239 Q275 246 292 222 M270 272 Q278 245 308 239" fill="none"/><circle cx="182" cy="198" r="5" fill="#424c40"/><path d="M231 144 Q213 116 233 99 M235 124 Q253 101 266 111" fill="none"/><g fill="#b89378"><circle cx="185" cy="320" r="22"/><circle cx="330" cy="320" r="22"/></g><g fill="#e5d4b8"><circle cx="185" cy="320" r="8"/><circle cx="330" cy="320" r="8"/></g><path d="M405 206 L439 174 M407 218 L439 238" fill="none"/>`,
+ `<g clip-path="url(#object)" stroke="#665039">
+   <path fill="#65aba9" d="M100 108H470V321H100Z" stroke="none"/>
+   <path d="M106 222Q166 248 215 252Q288 273 374 225Q408 210 458 221L465 278L118 322Z" fill="#508e8b" stroke="none"/>
+   <path d="M112 224Q139 213 165 230C219 274 304 291 377 238Q347 320 245 326L108 315Z" fill="#ffdfae"/>
+   <path d="M146 225q-3 23 19 51M169 238q2 32 26 57M197 255q5 33 26 44M230 267q1 21 18 38M264 273q1 17 13 27M298 273q2 16 10 20M329 265l6 11" fill="none" stroke="#be9159" stroke-width="1.45"/>
+   <path d="M112 224q29-15 51 4" fill="none" stroke="#754225" stroke-width="4"/>
+   <path d="M171 205q13-22 31-3" fill="none" stroke="#443d34" stroke-width="5"/>
+   <ellipse cx="201" cy="217" rx="13" ry="7" fill="#f09b78" stroke="none"/>
+   <path d="M239 234q19-22 49 4t46 5q-19 45-65 12" fill="#79bab4"/>
+   <path d="M248 232q14-10 40 12M166 174q14-7 28-5M222 148q38-24 93-12m-70 9 33-4M394 191q23-2 44-21" fill="none" stroke="#cde1c6" stroke-width="3"/>
+   <path d="M393 217q29-12 46-34M403 220l36 19M255 181q22-7 45-2m-31 4 45 2M310 200l27-4m-12 9 18-3" stroke="#387b79" stroke-width="1.6" fill="none"/>
+   <path d="M146 289Q188 312 274 308T375 236" fill="none" stroke="#c39960" stroke-width="5"/>
+ </g>
+ <path d="M235 118Q230 96 213 95Q210 107 235 118ZM244 116Q252 91 267 100Q263 110 244 116Z" fill="#92c4bc" stroke="#497574"/>
+ <circle cx="230" cy="83" r="4" fill="#d4e4d6" stroke="#68938e"/>`,
  `<path fill="#b7c7a7" d="M157 169 Q287 140 399 168 L403 225 Q400 267 352 284 L204 285 Q166 279 160 237Z"/><path d="M184 183 Q279 167 372 182 M183 266 Q276 280 374 259" fill="none" stroke-dasharray="6 6"/><path fill="#f3e7c8" d="M237 199 Q281 185 331 200 L323 245 Q283 264 247 245 Z M332 205 Q358 200 353 220 L329 230Z"/><path d="M270 184 Q254 168 271 155 M296 181 Q312 166 296 151" fill="none"/><path d="M210 225 Q199 198 188 210 Q191 230 210 225 M354 244 Q373 226 381 239 Q374 253 354 244" fill="#7f9874"/>`,
  `<path fill="#cda385" d="M205 166 L191 117 L242 144 Q282 127 311 144 L341 106 L339 169 Q376 197 355 233 L350 309 L300 327 L280 273 L252 326 L201 327Z"/><path fill="#eee1bf" d="M209 175 Q242 178 276 222 Q300 182 342 174 Q353 218 277 242 Q211 221 209 175Z M244 250 Q277 238 308 251 L301 295 L279 278 L255 300Z"/><path fill="#efe4cc" d="M111 224 Q116 206 142 187 Q135 219 162 238 L145 255Z"/><path d="M223 190 L242 196 M307 195 L327 185"/><path d="M267 220 L284 220 L276 230 Z" fill="#424c40"/><path d="M156 264 Q175 288 200 286 M214 315 L217 330 M237 311 L239 329 M319 311 L321 331" fill="none"/><path d="M304 273 Q334 250 337 274 Q332 288 315 286" fill="#95ab87"/>`,
  `<path fill="#c49388" d="M132 224 L454 224 L454 289 L130 289Z"/><path fill="#a7bdc4" d="M149 147 L209 147 L209 209 L149 209Z M223 147 L283 147 L283 209 L223 209Z M297 147 L357 147 L357 209 L297 209Z M373 147 L444 147 L444 280 L373 280Z"/><path d="M379 215 L440 215 M407 150 L407 278 M137 235 L362 235 M137 275 L362 275" fill="none"/><path fill="#e5cf9e" d="M234 244 L269 244 L269 267 L234 267Z"/><path d="M244 250 L258 250 M244 256 L258 256 M244 262 L258 262"/><g fill="#737c6d"><circle cx="175" cy="304" r="27"/><circle cx="399" cy="304" r="27"/></g><g fill="#ddd6bf"><circle cx="175" cy="304" r="12"/><circle cx="399" cy="304" r="12"/></g><path d="M153 154 L169 154 M229 154 L246 154 M305 154 L322 154" stroke="#f7f2df"/>`,
@@ -32,7 +55,7 @@ const surfaceMarks=[
  'M137 288q67 18 137 16m-44-103 15-14m88 23 30 11m18 80 22-10',
  'M177 273v16m7-10 1 21m162-33 1 20m28-13 1 14m-176-135 19-16m130 22 19 14'
 ];
-const colors=['#c2cdd0','#d9d4b9','#d6b497','#dbccb1','#bec9b1','#cfbf9d','#d7c5a8','#c6c7b0','#d6ceb3'];
-function svg(id){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440"><defs><pattern id="brushgrain" width="78" height="53" patternUnits="userSpaceOnUse"><path d="M0 18q19-9 48-5t30 3M8 21q31-6 58-2M29 8q12-5 20-1t-16 2ZM0 41q38 9 78-3M11 47q17 6 49-1" stroke="#76461c" fill="none" stroke-width="1.1" opacity=".16"/></pattern><clipPath id="object"><path d="${shapes[id]}"/></clipPath><pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M1 8 L4 6 M8 2 L10 1" stroke="#6e604e" stroke-width=".8" opacity=".19"/></pattern></defs><g stroke="#65715e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[id]}" fill="${colors[id]}"/>${details[id]}<g clip-path="url(#object)"><path d="${surfaceMarks[id]}" fill="none" stroke="#786951" stroke-width="1.2" opacity=".62"/><path d="${shapes[id]}" fill="url(#grain)"/><path d="${shapes[id]}" fill="url(#brushgrain)"/></g><path d="${shapes[id]}" fill="none" stroke-width=".7" transform="translate(2 -1)" opacity=".4"/></g></svg>`;}
+const colors=['#61ada7','#d9d4b9','#d6b497','#dbccb1','#bec9b1','#cfbf9d','#d7c5a8','#c6c7b0','#d6ceb3'];
+function svg(id){return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440"><defs><linearGradient id="wash" x2="24%" y2="100%"><stop stop-color="#ffedc0" stop-opacity=".36"/><stop offset=".48" stop-color="#fff8c9" stop-opacity=".03"/><stop offset="1" stop-color="#a75e25" stop-opacity=".17"/></linearGradient><pattern id="brushgrain" width="78" height="53" patternUnits="userSpaceOnUse"><path d="M0 18q19-9 48-5t30 3M8 21q31-6 58-2M29 8q12-5 20-1t-16 2ZM0 41q38 9 78-3M11 47q17 6 49-1" stroke="#76461c" fill="none" stroke-width="1.1" opacity=".16"/></pattern><clipPath id="object"><path d="${shapes[id]}"/></clipPath><pattern id="grain" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M1 8 L4 6 M8 2 L10 1" stroke="#6e604e" stroke-width=".8" opacity=".19"/></pattern></defs><g stroke="#6b583e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[id]}" fill="${colors[id]}"/>${details[id]}<g clip-path="url(#object)"><path d="${surfaceMarks[id]}" fill="none" stroke="#786951" stroke-width="1.2" opacity=".62"/><path d="${shapes[id]}" fill="url(#wash)"/><path d="${shapes[id]}" fill="url(#grain)"/><path d="${shapes[id]}" fill="url(#brushgrain)"/></g><path d="${shapes[id]}" fill="none" stroke-width="2"/><path d="${shapes[id]}" fill="none" stroke-width=".7" transform="translate(2 -1)" opacity=".4"/>${id===0?wheel(185)+wheel(330):''}</g></svg>`;}
 const api={shapes,svg,uri:id=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg(id))};if(typeof module!=='undefined')module.exports=api;else root.RenewalArt=api;
 })(typeof window==='undefined'?globalThis:window);

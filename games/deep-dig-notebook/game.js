@@ -65,6 +65,41 @@
     else{ctx.beginPath();ctx.ellipse(0,size*.05,size*.15,size*.24,.4,0,7);ctx.fillStyle='#879766';ctx.fill();line([[0,size*.18],[0,-size*.19],[size*.15,-size*.27]],'#52634a',size*.05);}
     ctx.restore();
   }
+  function campsite(w, ground, tile) {
+    const sky = ctx.createLinearGradient(0, ground - 3 * tile, 0, ground);
+    sky.addColorStop(0, '#e2ece3'); sky.addColorStop(.8, '#fff2d8');
+    ctx.fillStyle=sky; ctx.fillRect(0,0,w,ground);
+    ctx.fillStyle='#ffdda2'; ctx.beginPath();
+    ctx.arc(.79*w,ground-1.95*tile,.38*tile,0,2*Math.PI); ctx.fill();
+    for(let i=0;i<2;i++) {
+      const ridge=[[0,ground]];
+      for(let x=0;x<w+tile*.5;x+=tile*.5) {
+        const y=ground-tile*(1.05-.55*i+.21*Math.sin(x/tile*.88+i*3)+.11*Math.cos(x/tile*2));
+        ridge.push([x,y]);
+      }
+      poly([...ridge,[w+tile,ground]],i?'#c8d4a9':'#d3dfc8','#9fb19380',.8);
+    }
+    for(let n=0;n<w/tile;n++) {
+      const x=n*tile, y=ground-tile*.09;
+      line([[x,y],[x+tile*.24,y-1],[x+tile*.58,y],[x+tile,y-1]],'#9dab7d',tile*.13);
+      line([[x+3,y-5],[x+7,y],[x+9,y-7]],'#829368');
+    }
+  }
+  function stoneBlock(px,py,tile,x,y,pal) {
+    ctx.save(); ctx.translate(px,py); ctx.scale(tile/48,tile/48);
+    const shift=(13*x+5*y)%9;
+    if((x+y)%2){ctx.translate(48,0);ctx.scale(-1,1);}
+    const peak=[17+shift,6], flank=[36+shift*.5,10], corner=[41,28+shift*.5];
+    const face=[25,21+shift*.6], foot=[24-shift*.3,41];
+    poly([[6,17],peak,flank,corner,foot,[9,35]],pal[1],pal[2],1);
+    poly([[6,17],peak,flank,face,[11,24]],'#fff2ca88','#fff2ca60',.6);
+    poly([face,corner,foot,[9,35]],'#71483044','#71483020',.7);
+    poly([flank,corner,face],'#78442826',pal[2]+'60',.75);
+    line([[9,35],face,[30,13]],pal[2]+'95',.85);
+    line([[12,16],[19,11],[22,11]],'#fff7d7b0',1.3);
+    for(let i=0;i<3;i++) line([[24+i*4,30],[20+i*4,36-i]],pal[2]+'90',.75);
+    ctx.restore();
+  }
   function draw(){
     const w=canvas.clientWidth,h=canvas.clientHeight;if(w<1||h<1)return;
     const dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
@@ -74,21 +109,25 @@
     camera={x:camX,y:camY,tile,width:w,height:h};
     ctx.fillStyle='#e6f1e4';ctx.fillRect(0,0,w,h);
     const point=(x,y)=>[(x-camX)*tile,(y-camY)*tile];
+    if(camY<1)campsite(w,(1-camY)*tile,tile);
     for(let y=Math.floor(camY);y<Math.ceil(camY+rows);y++)for(let x=Math.floor(camX);x<Math.ceil(camX+cols);x++){
       const [px,py]=point(x,y);if(y<1){if(y===0){line([[px,py+tile-3],[px+tile,py+tile-2]],'#899c75',3);for(let k=0;k<3;k++)line([[px+k*tile/3,py+tile-2],[px+k*tile/3+2,py+tile-7]],'#91a280',1);}continue;}
       if(x<0||x>=E.WIDTH||y>=E.HEIGHT){ctx.fillStyle='#8a8e7b';ctx.fillRect(px,py,tile+1,tile+1);continue;}
       const id=E.index(x,y),c=state.map[id],hp=state.hp[id],pal=palette[c.zone];
       if(hp===0){ctx.fillStyle='#fff0cd';ctx.fillRect(px,py,tile+1,tile+1);continue;}
       ctx.fillStyle=hp===-1?'#806047':c.kind==='stone'?pal[1]:pal[0];ctx.fillRect(px,py,tile+1,tile+1);
-      const j=((x*7+y*11)%5)-2;line([[px+1,py+tile-1],[px+tile-1,py+tile-2],[px+tile,py+2]],pal[2]+'80',.8);
-      line([[px+5,py+tile*.65+j],[px+11,py+tile*.58+j]],pal[2]+'80',.8);line([[px+tile*.7,py+6+j],[px+tile*.8,py+8+j]],pal[2]+'70',.7);
-      if ((x+y)%3===0) {
-        line([[px+tile*.11,py+tile*.13],[px+tile*.26,py+tile*.11],[px+tile*.39,py+tile*.15]],'#fff0cd66',1);
-        line([[px+tile*.68,py+tile*.75],[px+tile*.79,py+tile*.71],[px+tile*.92,py+tile*.72]],pal[2]+'65',.8);
+      const j=((x*7+y*11)%5)-2;
+      line([[px+1,py+tile-1],[px+tile*.56,py+tile-1.4+j*.3],[px+tile-1,py+tile-2],[px+tile,py+2]],pal[2]+'80',.8);
+      line([[px+2,py+2],[px+tile*.37,py+2+j*.4],[px+tile-3,py+2]],'#fff2cd85',1.3);
+      if(c.kind!=='stone' && hp>0) {
+        const ox=px+tile*(.14+(j+2)*.09),oy=py+tile*(.72+.06*j);
+        if(j!==1 && j!==-1)for(let k=0;k<2+(j===0);k++)line([[ox+4*k,oy],[ox+4*k+3,oy-4+k]],pal[2]+'75',.8);
+        if(j!==0 && y%3!==0)line([[px+tile*.47,py+tile*.33],[px+tile*.6,py+tile*.29+j],[px+tile*.89,py+tile*.33]],pal[2]+'3b',.9);
+        if(y===1)line([[px+tile*.22,py],[px+tile*.25,py+4],[px+tile*.17,py+9+j]],'#8f633f99',1);
       }
       if (hp === -1 && sketches.basalt?.naturalWidth) {
         ctx.drawImage(sketches.basalt,px,py,tile,tile);
-      } else if(c.kind==='stone'||hp===-1){poly([[px+tile*.14,py+tile*.31],[px+tile*.45,py+tile*.13],[px+tile*.83,py+tile*.25],[px+tile*.86,py+tile*.7],[px+tile*.52,py+tile*.86],[px+tile*.16,py+tile*.71]],pal[1],pal[2],1);line([[px+tile*.3,py+tile*.65],[px+tile*.7,py+tile*.28]],pal[2],.8);}
+      } else if(c.kind==='stone'||hp===-1) stoneBlock(px,py,tile,x,y,pal);
       const near=Math.abs(x-state.x)+Math.abs(y-state.y)<=5||E.DIRS.some(([dx,dy])=>x+dx>=0&&x+dx<E.WIDTH&&y+dy>=0&&y+dy<E.HEIGHT&&state.hp[E.index(x+dx,y+dy)]===0);
       if(near&&(c.kind==='ore'||c.kind==='gem')){
         const ore = sketches[c.kind==='gem' ? 'crystal' : 'copper'];
@@ -107,7 +146,10 @@
       const [x,y]=point(7,-.25);
       if (sketches['canvas-tent']?.naturalWidth) ctx.drawImage(sketches['canvas-tent'],x,y-tile*.77,tile*2,tile*1.74);
       else { poly([[x,y+tile*.9],[x+tile,y-tile*.4],[x+tile*2,y+tile*.9]],'#c4cfb2','#6e7e61',1.5);poly([[x+tile*.65,y+tile*.9],[x+tile,y+tile*.1],[x+tile*1.35,y+tile*.9]],'#899976','#6d7c5e');line([[x+tile,y-tile*.4],[x+tile,y+tile*.1]],'#7d8c68'); }
-      const [bx,by]=point(11,.3);poly([[bx,by],[bx+tile*.7,by-3],[bx+tile*.7,by+tile*.5],[bx,by+tile*.5]],'#bca985','#7c715b');line([[bx+4,by+4],[bx+tile*.6,by+4]],'#e3d1a9');}
+      const [bx,by]=point(11,.37);poly([[bx,by],[bx+tile*.7,by-3],[bx+tile*.7,by+tile*.5],[bx,by+tile*.5]],'#bca985','#7c715b');line([[bx+2,by+3],[bx+tile*.65,by+1]],'#fbe3b3');
+      const edge=tile*.7;
+      line([[bx+3,by+4],[bx+edge-3,by+edge*.63],[bx+edge-3,by+2],[bx+3,by+edge*.63],[bx+3,by+4]],'#846044',1.15);
+    }
     const [cx,cy]=point(state.x+.5,state.y+.5),r=tile*.29;
     ctx.fillStyle='#5a605320';ctx.beginPath();ctx.ellipse(cx,cy+r*.95,r*.9,r*.22,0,0,7);ctx.fill();
     ctx.strokeStyle='#4f5c4a';ctx.lineWidth=1.5;
@@ -125,9 +167,11 @@
       line([[cx-r*.37,cy-r*.19],[cx-r*.31,cy+r*.04],[cx-r*.11,cy+r*.08]],'#d1b79b',.75);
       ctx.fillStyle=state.phase==='stranded'?'#6f6f5a':'#fff5ce';ctx.beginPath();ctx.arc(cx+r*.5,cy-r*.75,r*.18,0,7);ctx.fill();ctx.stroke();
     }
-    line([[cx+facing*r*.55,cy],[cx+facing*r*1.2,cy+r*.1]],'#5d6b61',3);line([[cx+facing*r*1.2,cy+r*.1],[cx+facing*r*1.4,cy-r*.2]],'#6a7568',2);
+    if (!miner.naturalWidth) {
+      line([[cx+facing*r*.55,cy],[cx+facing*r*1.2,cy+r*.1]],'#5d6b61',3);line([[cx+facing*r*1.2,cy+r*.1],[cx+facing*r*1.4,cy-r*.2]],'#6a7568',2);
+    }
     // Adjacent target outlines make direct touch controls discoverable.
-    if(state.phase==='playing')for(const [dx,dy] of E.DIRS){const x=state.x+dx,y=state.y+dy;if(x<0||x>=E.WIDTH||y<0||y>=E.HEIGHT)continue;const [px,py]=point(x,y);ctx.strokeStyle='#53684788';ctx.lineWidth=1.25;ctx.setLineDash([3,4]);ctx.strokeRect(px+3,py+3,tile-6,tile-6);ctx.setLineDash([]);}
+    if(state.phase==='playing')for(const [dx,dy] of E.DIRS){const x=state.x+dx,y=state.y+dy;if(x<0||x>=E.WIDTH||y<0||y>=E.HEIGHT)continue;const [px,py]=point(x,y);ctx.strokeStyle='#456340c9';ctx.lineWidth=1.25;ctx.setLineDash([3,4]);ctx.strokeRect(px+3,py+3,tile-6,tile-6);ctx.setLineDash([]);}
   }
   function node(tag,text,className){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
   function modal(kind,title){
@@ -139,7 +183,7 @@
   function resume(){started=true;closeModal();save();if(state.phase==='stranded')openRescue();else if(state.phase==='won')openWin();}
   function openHelp(welcome=false){
     modal(welcome?'welcome':'help','helpTitle');
-    const img=document.createElement('img');img.src='cover-play.webp';img.alt='';img.className='intro-cover';$('modal-body').append(img);
+    const img=document.createElement('img');img.src='cover-art-v2.webp';img.alt='';img.className='intro-cover';$('modal-body').append(img);
     const ol=node('ol');for(let n=1;n<=5;n++)ol.append(node('li',t('help'+n)));$('modal-body').append(ol,node('p',t('controls')));
     if(!restored.ok||!storageOK)$('modal-body').append(node('p',t(!restored.ok?'saveBroken':'saveOff'),'save-note'));
     modalButton(welcome?(raw&&restored.ok?'resume':'start'):'close',resume);focusModal();

@@ -1,29 +1,93 @@
-(()=>{'use strict';
+(()=>{
+'use strict';
+// Paired pictures share silhouettes. Only evidence that changes between them is redrawn.
 const stroke='fill="none" stroke="#56624e" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
-const wrap=s=>`<svg class="drawing" viewBox="0 0 240 180" aria-hidden="true"><g ${stroke}>${s}</g></svg>`;
-const line=d=>`<path d="${d}"/>`;
-const seed=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="7" fill="#d9c6a2" transform="rotate(25 ${x} ${y})"/>`;
-const sun=(x,y)=>`<circle cx="${x}" cy="${y}" r="14" fill="#e9dcaf"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return line(`M${x+Math.cos(a)*19} ${y+Math.sin(a)*19}l${Math.cos(a)*5} ${Math.sin(a)*5}`)}).join('')}`;
-const moon=(x,y)=>`<path d="M${x+6} ${y-17}a17 17 0 1 0 9 28a17 17 0 0 1-9-28" fill="#dce4e4"/>`;
-const person=(x,y)=>`<g transform="translate(${x} ${y})"><circle cy="-22" r="9" fill="#e3d9c5"/>${line('M0-13L-12 16L12 16Z M-5 16L-7 29M5 16L7 29M-6-3L-20 8M6-3L20 2')}</g>`;
-const bird=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-18 0Q-5 15 9 5Q20-3 11-11Q6-15 0-7L-15-12L-10-2Z" fill="#ccd9d9"/>${line('M12-7L22-3L12 0M-1 9L-3 17M5 9L7 16M-8-4L2 1')}<circle cx="8" cy="-6" r="1" fill="#56624e"/></g>`;
-const tree='<image x="49" y="15" width="145" height="150" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/tree.webp" pointer-events="none"/>';
-const stone=(x,y)=>`<g transform="translate(${x} ${y})"><image x="-21" y="-21" width="42" height="37" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/stone.webp" pointer-events="none"/></g>`;
-const gate=open=>`<path d="M75 151V58Q120 3 165 58V151M68 151L174 151"/><path d="${open?'M79 62L61 77V149L79 139ZM161 62L180 77V149L161 139Z':'M80 62Q120 17 160 62V145H80ZM120 43V145'}" fill="#dfd9c8"/>${line('M72 155L176 154M72 160L165 159M76 110l-3 15m4 4-3 12m87-25 2 12m3-6 2 13M107 28l-5 3m10-5 5-2')}`;
-const arrow=line('M72 135L170 135L161 128M170 135L161 142');
-const gift=water=>`<path d="M19 77L61 91L85 85L104 97Q109 106 96 108L72 103L63 113L17 103M223 103L177 108L157 99L133 107Q126 118 140 118L163 114L180 121L225 117" fill="#e8e0cd"/>${water?`<path d="M97 43L129 51L116 77L90 66Z" fill="#d6e1df"/>${line('M117 76Q129 88 140 96M112 81Q121 95 135 98')}<path d="M129 100L134 121H159L164 100" fill="#dce8e7"/>`:seed(111,76)+seed(123,88)+seed(139,98)}${line('M46 142Q120 146 196 141M40 89l16 4m-19 0 15 4m36 4 10 1m52 8 10-3m25 7 15-1m-9 5 12-1')}`;
-function scene(name){let s='';
- if(name.startsWith('gift'))s=gift(name==='giftWater');
- else if(/^(day|night)/.test(name))s=(name.startsWith('day')?sun(35,35):moon(35,35))+gate(name.endsWith('Open'));
- else if(['birdTree','stoneTree','birdBelow','stoneAbove'].includes(name)){s=`<g transform="translate(0 12) scale(1 .8)">${tree}</g>`;s+=name==='birdTree'?bird(122,22):name==='stoneTree'?stone(123,161):name==='birdBelow'?bird(123,155):stone(124,24);}
- else if(name==='personGate'||name==='birdGate')s=gate(false)+(name==='personGate'?person(36,115):bird(204,132));
- else if(name==='personStone'||name==='birdStone')s=stone(120,125)+(name==='personStone'?person(196,110):bird(44,119));
- else if(name.startsWith('count')){const n=Number(name.slice(-1));s='<ellipse cx="120" cy="110" rx="72" ry="28" fill="#e6c297"/>'+line('M48 110Q54 145 120 145Q181 145 192 110');for(let i=0;i<n;i++)s+=seed(120+(i-(n-1)/2)*27,107);}
- else if(name==='empty'||name==='full')s=`<path d="M54 67Q58 144 120 148Q182 144 186 67Z" fill="${name==='full'?'#d5e3e2':'#eee7d7'}"/><ellipse cx="120" cy="67" rx="66" ry="20" fill="${name==='full'?'#c3d9db':'#f4eedf'}"/>${name==='full'?line('M68 68Q95 60 115 68T170 66'):line('M93 126Q120 139 146 126')}`;
- else if(name==='timeline')s=sun(60,66)+moon(180,66)+arrow;
- else if(name.startsWith('together'))s=person(37,76)+bird(203,77)+`<path d="M57 78L93 96M183 78L147 96M90 32L150 32M90 27V37M150 27V37" stroke-dasharray="4 4"/>`+(name==='togetherWater'?'<path d="M95 98L101 135H140L147 98" fill="#d4e1e1"/>':seed(109,109)+seed(132,109))+line('M71 152L166 152');
- else s=tree+person(45,126)+bird(194,96)+moon(207,27)+seed(72,151)+seed(166,151);
- return wrap(s+`<path d="M20 170Q105 166 221 170" stroke="#c4cbbb" stroke-width="1"/><path d="M26 167l12-3m7 3 7-2m131 2 17-3m5 2 9-1" stroke="#ab9b7b" opacity=".5" stroke-width=".7"/>`);
+const place=(x,y,art,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})">${art}</g>`;
+const path=(d,fill='none',ink='#795940',width=1.5)=>`<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="${width}"/>`;
+const oval=(x,y,rx,ry,fill,ink='none')=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${ink}"/>`;
+const seed=(x,y,k=1)=>place(x,y,
+  path('M-5 6Q-9-5 4-10Q12 0 2 8Q-3 11-5 6Z','#efb64f')+
+  path('M-3 2Q-3-4 3-7','none','#ffefb2',2)+path('M4-1Q4 3 0 6','none','#b67f39',1),k);
+const sun=place(0,0,oval(0,0,17,17,'#f2c763','#a97636')+
+  Array.from({length:12},(_,i)=>`<path transform="rotate(${i*30})" d="M0-23v-6" stroke="#bd8738" stroke-width="2.2"/>`).join('')+
+  path('M-12-4q3-9 13-9','none','#fff1be',2));
+const moon=path('M4-22Q-24-20-21 4T20 12Q-8 14 4-22Z','#f0d691','#836448')+
+  path('M-3-17Q-17-9-16 4','none','#fff5c7',2)+path('M13-13v10m-5-5h10M24-21v5m-3-2h6','none','#957245');
+const bird=path('M-20-3L-9 0Q-7-16 4-14Q14-14 15-4L12 6Q5 16-8 10L-21 5Z','#80b0b1')+
+  path('M15-6l8 4-8 3Z','#f3bc6d')+path('M-14 5Q-5-6 3 1Q1 11-14 5Z','#b9cda8')+
+  path('M-4 12v5h4m4-5 1 5h4M-10 4l5-2')+oval(8,-6,2,2,'#533e32');
+const person=path('M-6 13v16h-6m17-15 1 15h5','none','#765236',3)+
+  path('M-7-13Q-16-11-19 6L-13 9-10 3-12 19Q0 22 13 18L10 1 17 6 20 1 8-13Z','#85a27e')+
+  path('M-9-15l-2 7 17 3 4-8Z','#d59654')+oval(0,-23,12,12,'#f5d0a0','#70533c')+
+  path('M-11-18Q-19-31-7-36Q7-42 13-29Q8-26-2-30L-9-21Z','#835534')+
+  oval(6,-23,1.4,1.7,'#573d28')+path('M5-17l3-1M-4-2v19M-8 9h-1');
+const image=(name,x,y,w,h)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" href="../../assets/paper-play/${name}.webp" pointer-events="none"/>`;
+const stone=(x,y,k=1)=>place(x,y,image('stone',-26,-21,52,42),k);
+const shadow=oval(120,149,90,6,'#a67d4625');
+function gate(open){
+  const leaf=path('M81 63Q94 42 120 42V145H81Z','#b97c50')+
+    path('M89 57v85M99 49v94m11-99v99M82 70h37m-37 59h37','none','#885632',1.1)+
+    path('M92 62v57m10-32v28m11-54v27','none','#edb37b',1)+oval(111,100,4,4,'#f6cd6f','#704c33');
+  return shadow+path('M67 146V67C70 7 170 8 173 67V146H158V68C155 30 85 31 82 68V146Z','#dec29a')+
+    path('M67 79h14M67 107h14M159 79h14M159 107h14M74 45l12 8m6-25 7 13m21-21v19m28-11-8 13m25 4-12 8')+
+    (open?path('M81 145V66C88 29 153 34 159 66V145Z','#c4d9b1')+
+    path('M83 104Q109 70 124 91Q146 72 159 95V144H82Z','#96b78c','#80906c')+
+    path('M92 145Q145 113 119 98Q158 111 147 145Z','#fff0c4','none')+
+    path('M81 62L49 74V153L81 143ZM159 62L191 74V153L159 143Z','#bf8052')+
+    path('M56 73v77M67 70v75M173 69v76M184 73v77M50 83l30-11m80 0 30 11M50 141l30-9m80 0 30 9')+
+    oval(58,108,3,4,'#f5d289','#795332')+oval(182,108,3,4,'#f5d289','#795332'):
+    leaf+`<g transform="translate(240 0) scale(-1 1)">${leaf}</g>`)+
+    path('M66 147h108v5H66Z','#f0d5a3');
+}
+const stream=path('M94 41C103 42 117 46 124 63S134 91 145 92L160 87L154 101H136Q129 88 117 65T94 48Z','#8bcfd4','#568998')+
+  path('M101 45Q117 54 121 68t16 24','none','#f1ffef',2)+oval(135,61,2.6,4,'#83bfc9');
+const cup=path('M120 86Q142 79 167 86L161 119Q145 125 127 119Z','#dae5cd')+
+  oval(144,86,23,4,'#7fbec5','#628383')+path('M125 96q18 5 39 0M126 101q17 5 37 0','none','#699488')+
+  path('M130 105l2 9','none','#fffbe8',3);
+function gift(water){
+  const palm=path('M212 91L192 92Q183 94 173 103L136 109L117 103Q105 99 109 109L134 126Q156 134 187 120L214 120Z','#f7d2a0')+
+    path('M188 99Q176 96 155 107Q148 111 155 115L176 111M125 108l12 8 9 1M120 114l12 8','none','#a97150',1.2);
+  return oval(120,137,81,4,'#a6784126')+
+    (water?path('M36 56L63 42L85 53L83 68Q66 81 38 79Z','#f7ce9b')+
+      path('M57 31L68 12 99 33 84 68 51 54Z','#a6cbbe')+path('M66 15L96 38M64 20l30 23','none','#fff6d9',2)+
+      path('M39 46L60 37Q67 36 77 48Q80 56 72 54L62 50L50 63Z','#f7d19c')+cup+stream:
+      path('M36 40L57 43Q61 44 74 37L89 35Q98 36 92 42L86 45Q107 49 108 56Q110 63 100 61L81 55Q71 76 57 71L37 72Z','#f6cfa1')+
+      path('M65 58Q71 46 81 48L99 59Q101 68 93 67L80 61Q77 68 72 69M67 61l10 2','none','#a66d47',1.3)+
+      seed(109,72,.92)+seed(132,84,1.05)+seed(153,96,1)+seed(128,102,.73))+
+    palm+path('M7 32L46 37 42 81 6 78M234 80L198 86 202 129 235 125','#97b79a')+
+    path('M33 36L30 79M37 37L34 80M207 86L212 128M211 84L216 127','none','#fdf3d6',2)+
+    path('M12 42l12 4M10 70h11M220 116l9-5m-9-19 11-5','none','#637b5a',1);
+}
+function bowl(full,flat){
+  return shadow+path(flat?'M44 95Q59 145 120 143Q183 143 196 95Z':'M44 75Q65 156 120 148Q181 153 196 75Z','#dfa672')+
+    path(flat?'M56 119Q122 151 184 119':'M58 108Q120 136 182 108M64 117Q120 142 176 117','none','#ffe4ad',3)+
+    oval(120,flat?95:75,76,25,'#ffdeaa','#835c3a')+
+    oval(120,flat?95:75,68,19,full?'#81c1cb':'#deb78a','#a37249')+
+    (full?path('M70 74q14-5 39-2m17 10 24-1m3-12h11','none','#ebfff9',3):
+      path(flat?'M67 95q21-23 105-4':'M67 75q21-23 105-4','none','#ffdea8',2));
+}
+function scene(name){
+  let art,box='0 0 240 170';
+  if(name.startsWith('gift')){art=gift(name==='giftWater');box='0 0 240 147';}
+  else if(/^(day|night)/.test(name))art=place(36,35,name.startsWith('day')?sun:moon)+gate(name.endsWith('Open'));
+  else if(['birdTree','stoneTree','birdBelow','stoneAbove'].includes(name)){
+    const above=name==='birdTree'||name==='stoneAbove';
+    art=image('tree',54,above?40:2,132,125);
+    art+=name.startsWith('bird')?place(120,above?22:145,bird):stone(120,above?20:146);
+  }else if(name.endsWith('Gate'))art=gate(false)+(name==='personGate'?place(34,116,person,1.2):place(204,124,bird,1.35));
+  else if(name.endsWith('Stone'))art=shadow+stone(120,109,2.1)+(name==='personStone'?place(201,107,person,1.4):place(43,120,bird,1.5));
+  else if(name.startsWith('count')){
+    const count=Number(name.at(-1));art=bowl(false,true);
+    for(let i=0;i<count;i++)art+=seed(120+(i-(count-1)/2)*36,94,1.75);
+    box='27 50 186 114';
+  }else if(name==='empty'||name==='full')art=bowl(name==='full',false);
+  else if(name==='timeline')art=place(56,74,sun,1.3)+place(188,74,moon,1.4)+path('M95 74h52l-10-9m10 9-10 9M40 122q77 7 160 0','none','#927243',2);
+  else if(name.startsWith('together')){
+    art=shadow+place(39,95,person,1.6)+`<g transform="translate(203 103) scale(-1.5 1.5)">${bird}</g>`+
+      path('M69 97l25 10m77-10-25 10M115 31l5 13 5-13m-23 8 7 8m29-8-7 8','none','#a87c45',2);
+    art+=name==='togetherWater'?place(-26,23,cup)+path('M78 72Q98 84 105 109H112Q98 81 78 72ZM162 72Q142 84 135 109H128Q142 81 162 72Z','#90c9d2','#5c94a7'):seed(107,106,1.35)+seed(133,106,1.35);
+  }else art=shadow+image('tree',54,0,132,145)+place(42,114,person,1.25)+place(191,114,bird,1.25)+place(203,29,moon)+seed(87,144)+seed(157,144);
+  return `<svg class="drawing" viewBox="${box}" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round">${art}</g></svg>`;
 }
 window.GlyphArt={scene,glyph(id){return `<svg class="glyph" viewBox="0 0 36 36" aria-hidden="true"><path d="${GlyphRules.paths[id]}" ${stroke}/><path d="${GlyphRules.paths[id]}" fill="none" stroke="#56624e" stroke-width=".5" opacity=".25" transform="translate(.7 .6)"/></svg>`;}};
 })();

@@ -31,3 +31,11 @@ dialog{max-width:540px;width:calc(100% - 28px);max-height:calc(100dvh - 24px);pa
 .trip, .collection { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 .lake-panel { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 .fish-slot { background-color:#eff0df; border-radius: 8px 5px; }
+
+.scene-heading > span, .scene-caption {
+  color:#3f513e; background:#fff9e7e6; border-radius:6px 4px 8px 5px;
+  padding:3px 9px; box-shadow:0 1px 2px #57432325;
+}
+.scene-caption { width:fit-content; margin:auto; }
+.bite-callout { left:var(--float-x,65%); top:calc(var(--float-y,60%) - 66px); }
+@media (max-height:450px) { .bite-callout { top:calc(var(--float-y,60%) - 48px); } }

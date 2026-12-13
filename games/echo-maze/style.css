@@ -92,7 +92,8 @@ h1 { font: 600 clamp(32px, 4.1vw, 55px)/1.12 var(--serif); letter-spacing: -.045
 .primary:hover { background: #7e402c; }
 #ping { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; font-size: 16px; box-shadow: 0 2px 0 #cebca3; }
 #ping[aria-disabled=true] { background: #e2dfcf; color: #686854; border-color: #a5a38e; box-shadow: none; }
-kbd { border: 1px solid currentColor; border-radius: 3px; font: 15px/16px monospace; padding: 0 3px; }
+kbd { border: 1px solid currentColor; border-radius: 3px; width: 29px; height: 17px; font-size: 0; }
+kbd::after { content: ""; display: block; border: solid currentColor; border-width: 0 1.5px 1.5px; height: 4px; margin: 5px; }
 .steering { padding-top: clamp(12px, 2.2vh, 24px); }
 .dpad { --key: clamp(44px, 6.8vh, 60px); display: grid; grid-template-columns: repeat(3, var(--key)); grid-template-rows: repeat(2, var(--key)); justify-content: center; gap: 5px; }
 .dpad button { display: grid; place-items: center; background: #eee9d8; color: #475045; border: 1px solid #a8a490; box-shadow: 0 2px 0 #c5bfaa; border-radius: 5px 3px 5px 4px; }

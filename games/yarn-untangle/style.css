@@ -34,3 +34,10 @@ dialog{border:1px solid #cbd2bf;border-radius:7px 13px 8px 12px;background:var(-
 .node-face { stroke: #705137; }
 .yarn-node.selected .node-halo { stroke: #b5612f; }
 .thread-meter { background-color: #f3dfbd; }
+
+.hint-target, .hint-center, .hint-line, .yarn-node.selected .node-halo {
+  vector-effect:non-scaling-stroke; stroke-width:1.5; stroke-dasharray:3 4;
+}
+.hint-target { fill:#fffbed; stroke:#4b714f; }
+.hint-center { stroke:#4b714f; stroke-dasharray:none; stroke-linecap:round; }
+.yarn-node.selected .node-halo { stroke:#a7542d; opacity:1; }

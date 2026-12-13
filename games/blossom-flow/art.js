@@ -7,7 +7,15 @@
   return `<g transform="translate(${x} ${y}) scale(${size/60})"><path d="M-6 13Q-24 10-25 22Q-12 26-5 17M7 11Q26 5 24 19Q14 22 7 15" fill="#b8c9a6" stroke="#6d8c70" stroke-width=".9"/><path d="m-21 20 11-4m20-1 11 2" fill="none" stroke="#6d8c70" stroke-width=".85"/>${a}<circle r="8" fill="#fff8e3" stroke="${col}" stroke-width=".8"/>${number?`<text text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#3d4841">${c+1}</text>`:`<circle r="3.5" fill="#c7a965"/><g fill="#685a42"><circle cx="-3" cy="-2" r=".8"/><circle cx="2" cy="3" r=".7"/><circle cx="3" cy="-2" r=".8"/></g>`}</g>`;
  }
  function stream(d,c){
-  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" stroke="${colors[c]}" stroke-width="35" opacity=".48" transform="translate(0 1.7)"/><path d="${d}" stroke="${pale[c]}" stroke-width="32"/><path d="${d}" stroke="${colors[c]}" stroke-width="17" opacity=".72"/><path d="${d}" stroke="#fffae9" stroke-width="2.6" stroke-dasharray="17 8 4 11" opacity=".85"/></g>`;
+  return `<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="${d}" stroke="#927150" stroke-width="36" opacity=".17" transform="translate(0 3)"/>
+   <path d="${d}" stroke="${colors[c]}" stroke-width="35" opacity=".86"/>
+   <path d="${d}" stroke="${pale[c]}" stroke-width="32"/>
+   <path d="${d}" stroke="${colors[c]}" stroke-width="27" opacity=".38" transform="translate(1 1.4)"/>
+   <path d="${d}" stroke="${colors[c]}" stroke-width="17" opacity=".11" stroke-dasharray="43 23 9 19 52 30"/>
+   <path d="${d}" stroke="#fffce9" stroke-width="2.7" stroke-dasharray="27 14 4 31 48 20" opacity=".68" transform="translate(-8 -8)"/>
+   <path d="${d}" stroke="#fffce9" stroke-width="1.7" stroke-dasharray="6 63 15 45" opacity=".65" transform="translate(6 5)"/>
+  </g>`;
  }
  function paintedFlower(c,x,y,size,number=true){
   const col=c%4*128,row=Math.floor(c/4)*128;

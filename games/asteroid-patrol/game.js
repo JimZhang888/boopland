@@ -261,19 +261,32 @@
     for (let i = 0; i < a.hp; i++) { ctx.beginPath(); ctx.arc((i - (a.hp - 1) / 2) * 7, r * 0.12, 1.6, 0, Math.PI * 2); ctx.fillStyle = '#906f67'; ctx.fill(); }
     ctx.restore();
   }
-  function drawShip(p, s) {
+  function drawShip(p, s, scale) {
     if (p.respawn > 0) return;
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle + Math.PI / 2);
+    // Keep the paper silhouette visible at small CSS sizes, independent of world physics.
+    const span = Math.min(44, Math.max(32, 21 / scale));
+    const ring = Math.max(25, span * .72);
     if (p.invulnerable > 0) {
-      ctx.strokeStyle = '#6f91a0'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.arc(0, 0, 25, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = '#457c8e'; ctx.lineWidth = Math.max(1.6, 1.2 / scale); ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.arc(0, 0, ring, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     }
     if (isFlying() && input().thrust) {
       const extra = reducedMotion.matches ? 8 : 6 + Math.sin(s.elapsed * 35) * 4;
-      pencilPath([[-5, 10], [0, 18 + extra], [5, 10]]); ctx.strokeStyle = '#9a8450'; ctx.lineWidth = 2; ctx.stroke();
+      const tail = span * .42;
+      pencilPath([[-6,tail-5],[0,tail+extra+5],[6,tail-5]],true);
+      ctx.fillStyle='#ffd27a';ctx.fill();ctx.strokeStyle='#b1662a';ctx.lineWidth=1.6;ctx.stroke();
     }
     if (shipArt?.naturalWidth) {
-      ctx.drawImage(shipArt, -14, -17, 28, 32);
+      ctx.scale(span / 32, span / 32);
+      ctx.lineJoin = 'round';
+      pencilPath([[0,-17],[15,13],[1,15],[-15,13]],true);
+      ctx.lineWidth=4;ctx.strokeStyle='#fff8db';ctx.stroke();
+      ctx.lineWidth=2;ctx.strokeStyle='#564931';ctx.stroke();
+      ctx.drawImage(shipArt, -15, -17, 30, 32);
+      ctx.beginPath();ctx.ellipse(0,-7.4,2.2,3.2,0,0,Math.PI*2);
+      ctx.fillStyle='#6b9ca2';ctx.fill();ctx.strokeStyle='#364d49';ctx.lineWidth=1;ctx.stroke();
+      pencilPath([[-.7,-9],[-.7,-7]]);ctx.strokeStyle='#fff5ca';ctx.stroke();
       ctx.restore();
       return;
     }
@@ -299,33 +312,44 @@
     ctx.translate(ox, oy); ctx.scale(scale, scale);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, s.width, s.height); ctx.clip();
     // Soft ink washes keep the moving rocks and the player silhouette in front.
-    const sky = ctx.createLinearGradient(0,0,s.width*.25,s.height);
-    sky.addColorStop(0,'#c4dcd8'); sky.addColorStop(.56,'#e3e5d1'); sky.addColorStop(1,'#f4ddbc');
-    ctx.fillStyle = sky; ctx.fillRect(0,0,s.width,s.height);
-    ctx.save(); ctx.globalAlpha = .34;
-    ctx.translate(s.width*.73,s.height*.27);
+    ctx.fillStyle='#fff1d6';ctx.fillRect(0,0,s.width,s.height);
+    ctx.save();
+    ctx.translate(s.width*.73,s.height*.26);
     ctx.rotate(-.32);
-    ctx.fillStyle='#e7b470'; ctx.strokeStyle='#ab833d'; ctx.lineWidth=1.4;
-    ctx.beginPath(); ctx.arc(0,0,49,0,Math.PI*2); ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#fdf9e5';ctx.lineWidth=8;
-    ctx.beginPath();ctx.ellipse(0,0,86,13,0,0,Math.PI*2);ctx.stroke();
-    ctx.lineWidth=1.4;ctx.strokeStyle='#996640';ctx.stroke();ctx.restore();
+    ctx.globalAlpha=.47;
+    ctx.strokeStyle='#c7985a';ctx.fillStyle='#f3d391';ctx.lineWidth=1.4;
+    ctx.beginPath();ctx.arc(0,0,49,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.save();ctx.clip();ctx.strokeStyle='#cb995a';ctx.lineWidth=1;
+    for(let j=0;j<5;j++){
+      ctx.beginPath();ctx.moveTo(-54,12+6*j);
+      ctx.quadraticCurveTo(0,27+6*j,54,12+6*j);ctx.stroke();
+    }
+    ctx.restore();
+    ctx.beginPath();ctx.ellipse(0,0,86,13,0,-.95,Math.PI+.95);
+    ctx.lineWidth=8;ctx.strokeStyle='#fffbee';ctx.stroke();
+    ctx.strokeStyle='#a77c47';ctx.lineWidth=1.5;ctx.stroke();
+    ctx.restore();
     for (let i = 0; i < 82; i++) {
       const x = ((i * 0.61803398 + 0.07) % 1) * s.width, y = ((i * 0.41421356 + 0.23) % 1) * s.height;
       ctx.strokeStyle = i % 7 === 0 ? '#91683b' : '#a6a47c'; ctx.lineWidth = 0.8;
-      const size = i % 7 === 0 ? 3.5 : 1.1;
+      const size = i % 7 === 0 ? 4.6 : 1.1;
+      if (i % 11 === 0) {
+        pencilPath([[x,y-8],[x+2,y-2],[x+6,y],[x+2,y+2],[x,y+8],[x-2,y+2],[x-6,y],[x-2,y-2]],true);
+        ctx.fillStyle='#f6cf7a';ctx.fill();ctx.strokeStyle='#d69a45';ctx.stroke();
+        continue;
+      }
       pencilPath([[x-size,y],[x+size,y]]); ctx.stroke(); pencilPath([[x,y-size],[x,y+size]]); ctx.stroke();
     }
-    ctx.strokeStyle = '#bdc6b036'; ctx.lineWidth = 1; ctx.setLineDash([3, 10]);
+    ctx.strokeStyle = '#b7956557'; ctx.lineWidth = 1; ctx.setLineDash([3, 10]);
     ctx.beginPath(); ctx.ellipse(s.width / 2, s.height / 2, s.width * 0.32, s.height * 0.34, -0.15, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
     for (const a of s.rocks) wrapped(a, s, drawRock);
     for (const a of s.saucers) wrapped(a, s, drawSaucer);
     for (const b of [...s.bullets, ...s.enemyBullets]) wrapped(b, s, a => {
       ctx.beginPath(); ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2); ctx.lineWidth = 1.8;
-      if (a.type === 'bullet') { ctx.fillStyle = '#4a6443'; ctx.fill(); }
+      if (a.type === 'bullet') { ctx.fillStyle = '#eda438'; ctx.fill(); ctx.strokeStyle='#975723';ctx.stroke(); }
       else { ctx.strokeStyle = '#a56a5c'; ctx.stroke(); }
     });
-    wrapped(s.ship, s, p => drawShip(p, s));
+    wrapped(s.ship, s, p => drawShip(p, s, scale));
     if (state) {
       particles = particles.filter(p => s.elapsed - p.born < p.life);
       for (const p of particles) {

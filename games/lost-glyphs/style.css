@@ -27,3 +27,20 @@
 /* Play surface */
 #stage { background-image: linear-gradient(#fff3dcc4, #fff3dcc4), url("../../assets/paper-play/botany.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
 .bookgrid { background: url("../../assets/game-grain.svg"),#fff6e1; box-shadow: 2px 3px 0 #8059332d; } .panel .drawing { background:url("../../assets/game-grain.svg"),#fff6df; border-radius:6px 4px; } #tabs button:nth-child(2) { background-image:url("./book.webp"); background-size:auto 55%; background-position: 5% center; background-repeat:no-repeat; } @media(max-width:700px) { #tabs button:nth-child(2) { background-image:none; } }
+
+/* Keep each inscription on the same leaf as its illustration. */
+.panels { gap:6px; }
+.panel, .panel .drawing { background:url("../../assets/game-grain.svg"),#fff7e5; }
+.panel { border:1px solid #c6a67699; box-shadow:0 2px 0 #90684220; }
+.panel .phrase { background:#f3e3c65e; border-radius:9px; }
+.panel .glyph-btn { border-bottom:1px solid #95704b55; }
+@media (max-width:540px) and (min-height:710px) {
+  .panels:has(> :nth-child(2):last-child) { grid-auto-flow:row; grid-auto-rows:minmax(0,1fr); }
+}
+@media (max-height:380px) and (min-width:480px) {
+  .panel { flex-direction:row; padding:2px; }
+  .panel .drawing { height:100%; min-width:0; }
+  .panel .phrase { width:36px; max-height:100%; overflow:auto; }
+  .panel:has(.glyph-btn:nth-child(3)) .phrase { width:68px; }
+  .panel:has(.glyph-btn:nth-child(5)) .phrase { width:96px; }
+}

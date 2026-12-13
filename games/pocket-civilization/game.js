@@ -310,7 +310,13 @@
     } else if(kind==='help') {
       body.append(paragraph('mapKeys',null,'result-goals'));
       body.append(paragraph('policyHelp',null,'help-text'));
-      for(let i=1;i<=8;i++)body.append(paragraph('help'+i,null,'help-text'));
+      for(let i=1;i<=8;i++) {
+        const entry=paragraph('help'+i,null,'help-text');
+        // Some translations begin with a short title, others only have a number.
+        const heading=entry.textContent.match(/^[①-⑧](?:\s+[^\s:：]{1,16}\s*[:：])?/);
+        if(heading)entry.replaceChildren(el('strong',heading[0]),entry.textContent.slice(heading[0].length));
+        body.append(entry);
+      }
       body.append(button(t('backToMap'),closeDialog,'primary'));
     } else if(kind==='menu') {
       const grid=el('div',undefined,'menu-grid');

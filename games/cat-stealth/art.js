@@ -2,7 +2,7 @@
   'use strict';
   const sketches = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'closet carton biscuit'.split(' ')) {
+    for (const key of 'carton biscuit'.split(' ')) {
       const image = new Image();
       image.src = './' + key + '.webp';
       sketches[key] = image;
@@ -27,30 +27,39 @@
     };
     const text = (value, x, y, size = 12, color = ink) => { c.font = `${size}px "Segoe UI","Microsoft YaHei",sans-serif`; c.textAlign = 'center'; c.fillStyle = color; c.fillText(value, x, y); };
     const paw = (x, y, size, color) => { c.save(); c.translate(x, y); c.scale(size, size); ellipse(0, 3, 6, 5, color, null); for (const [a, b] of [[-6, -3], [-2, -7], [3, -7], [7, -2]]) ellipse(a, b, 2.5, 3, color, null); c.restore(); };
-    c.fillStyle = '#f3f0e3'; c.fillRect(0, 0, E.WIDTH, E.HEIGHT);
-    for (let y = 1; y < E.ROWS - 1; y++) for (let x = 1; x < E.COLS - 1; x++) {
-      c.fillStyle = (x + y) % 2 ? '#edd7ad' : '#f7e7c9'; c.fillRect(x * 48, y * 48, 48, 48);
-      line([[x * 48 + 1, y * 48 + 48], [x * 48 + 47, y * 48 + 48]], '#b08b55', .65);
-      line([[x * 48, y * 48 + 1], [x * 48, y * 48 + 47]], '#b08b55', .65);
-      if ((x * 13 + y * 7) % 5 === 0) line([[x * 48 + 8, y * 48 + 33], [x * 48 + 15, y * 48 + 32]], '#e5e3d4', .8);
+    // Plank joints follow the walkable grid. Keep the floor quieter than the patrol wash.
+    c.fillStyle = '#fbf5e5'; c.fillRect(0, 0, E.WIDTH, E.HEIGHT);
+    for (let row = 1; row < E.ROWS - 1; row++) {
+      const y = row * 48;
+      c.fillStyle = row % 2 ? '#f7e8cc' : '#f3e1c2'; c.fillRect(48, y, 672, 48);
+      line([[48, y], [392, y + .6], [720, y]], '#bb946d99', 1.2);
+      line([[48, y + 2], [718, y + 2]], '#fffae8', 1);
+      for (let x = 48 + (row % 3) * 48; x < 720; x += 144) {
+        line([[x, y + 1], [x + .5, y + 48]], '#bf94696e', 1);
+        const j = 11 + ((x + row * 5) % 18);
+        line([[x + 8, y + j], [x + 20, y + j + 1], [x + 39, y + j]], '#c697613c', 1.1);
+        if (x < 628) line([[x + 53, y + j + 6], [x + 84, y + j + 5]], '#fff6e3', 1.1);
+      }
     }
-    // A double pencil outline and little crosshatches keep the room a drawn map.
-    line([[46, 49], [718, 47], [721, 528], [49, 530], [46, 49]], '#9aa18a', 2);
-    line([[42, 44], [725, 42], [726, 535], [44, 536], [42, 44]], '#c6cbb8', .9);
-    for (let x = 55; x < 715; x += 21) { line([[x, 31], [x + 9, 41]], '#c7cdb9', .8); line([[x, 538], [x + 8, 548]], '#c7cdb9', .8); }
-    for (let y = 60; y < 520; y += 22) { line([[31, y], [41, y + 8]], '#c7cdb9', .8); line([[727, y], [736, y + 8]], '#c7cdb9', .8); }
+    line([[45, 48], [718, 46], [721, 528], [49, 530], [45, 48]], '#947553', 2.4);
+    line([[41, 42], [725, 41], [726, 534], [43, 536], [41, 42]], '#b1a07c', 1);
+    line([[50, 525], [51, 51], [717, 51]], '#82643e28', 6);
+    for (let x = 55; x < 715; x += 21) {
+      line([[x, 33], [x + 8, 41]], '#cab99a', .9);
+      line([[x, 538], [x + 8, 546]], '#cab99a', .9);
+    }
     // The exit mat is the same location as the starting point.
     c.save(); c.translate(s.exit.x, s.exit.y);
     line([[-25, -24], [25, -25], [26, 25], [-26, 24]], '#61834c', 1.3, true, '#b8d698');
-    paw(0, -1, 1.35, '#91a17b'); text(options.t('exit'), 0, 39, 10, '#7c8d6a'); c.restore();
+    paw(0, -1, 1.35, '#91a17b'); text(options.t('exit'), 0, 41, 14, '#485d40'); c.restore();
     if (s.fish.every(f => f.taken)) {
       c.setLineDash([5, 5]); c.strokeStyle = '#7f9a6b'; c.lineWidth = 2; c.beginPath(); c.arc(s.exit.x, s.exit.y, 34, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
     }
     if (options.routes) for (const g of s.guards) {
       const route = [];
       for (let i = 0; i < g.route.length; i++) route.push(g.route[i], ...(E.path(s, g.route[i], g.route[(i + 1) % g.route.length]) || []));
-      c.setLineDash([4, 7]); line(route.map(p => [p.x, p.y]), '#afb99e', 1.4); c.setLineDash([]);
-      for (const p of g.route) ellipse(p.x, p.y, 3, 3, '#e9ecdF', '#a9b598');
+      c.setLineDash([6, 7]); line(route.map(p => [p.x, p.y]), '#607f81', 2.4); c.setLineDash([]);
+      for (const p of g.route) ellipse(p.x, p.y, 4, 4, '#fff6dc', '#53787b');
     }
     // Cast each cone ray against the shelf geometry. Drawing and detection share occlusion.
     for (const g of s.guards) {
@@ -60,33 +69,49 @@
         while (r < g.range && !E.solid(s, g.x + Math.cos(a) * r, g.y + Math.sin(a) * r)) r += 4;
         c.lineTo(g.x + Math.cos(a) * Math.min(r, g.range), g.y + Math.sin(a) * Math.min(r, g.range));
       }
-      c.closePath(); c.fillStyle = g.suspicion > .3 ? '#c9826042' : '#d6bf733b'; c.fill(); c.strokeStyle = g.suspicion > .3 ? '#bd866175' : '#c6b37170'; c.lineWidth = .8; c.stroke();
+      const alert = g.suspicion > .3;
+      const wash = c.createRadialGradient(g.x, g.y, 10, g.x, g.y, g.range);
+      wash.addColorStop(0, alert ? '#de6145b0' : '#faa331a8');
+      wash.addColorStop(1, alert ? '#df634e63' : '#f4af354d');
+      c.closePath(); c.fillStyle = wash; c.fill();
+      c.strokeStyle = alert ? '#ac4334' : '#af6e2c'; c.lineWidth = 2; c.stroke();
     }
-    // Shelves have inset timber panels, pencil grain and jars of fish.
+    // One continuous shelf per obstacle. The top, plinth and side rails end at its collision bounds.
     for (let i = 0; i < s.level.blocks.length; i++) {
-      const [col, row, w, h] = s.level.blocks[i], x = col * 48, y = row * 48;
-      c.fillStyle = '#a6aa8c20'; c.fillRect(x + 4, y + 7, w * 48, h * 48);
-      line([[x + 2, y + 2], [x + w * 48 - 2, y + 1], [x + w * 48 - 1, y + h * 48 - 2], [x + 1, y + h * 48 - 1]], '#9ba388', 1.8, true, i % 2 ? '#d5ddc6' : '#dfe2ce');
-      line([[x + 7, y + 8], [x + w * 48 - 8, y + 7], [x + w * 48 - 8, y + h * 48 - 9], [x + 8, y + h * 48 - 8]], '#b4bca2', .9, true);
-      for (let row = 0; row < h; row++) {
-        line([[x + 3, y + row * 48 + 42], [x + w * 48 - 3, y + row * 48 + 41]], '#a5af94', 1.2);
-        for (let col = 0; col < w; col++) {
-          const jx = x + col * 48 + 24, jy = y + row * 48 + 25;
-          if (sketches.closet?.naturalWidth) {
-            c.drawImage(sketches.closet,jx-23,jy-24,46,46);
-            continue;
-          }
-          if ((col + row + i) % 3 === 0) {
-            ellipse(jx, jy + 1, 13, 13, '#eee6cc', '#b5aa88'); ellipse(jx, jy + 1, 8, 8, '#e7d9b5', '#cabd9d');
-            line([[jx - 3, jy - 4], [jx + 5, jy + 3]], '#ad9f79', 1);
+      const [col, row, w, h] = s.level.blocks[i], width = w * 48, height = h * 48;
+      c.save(); c.translate(col * 48, row * 48);
+      c.fillStyle = '#74562e32'; c.fillRect(-3, 5, width, height);
+      line([[2, 3], [width - 2, 2], [width - 1, height - 2], [2, height - 1]], '#625b43', 2, true, '#93a486');
+      line([[8, 7], [width - 8, 6], [width - 8, height - 8], [9, height - 8]], '#626047', 1.3, true, '#778369');
+      for (let r = 0; r < h; r++) {
+        const y = r * 48;
+        for (let j = 0; j < w; j++) {
+          const x = j * 48 + 24;
+          if ((j + r + i) % 3 === 0) {
+            // Two lidded tins, one with a tiny paper label.
+            for (const dx of [-7, 7]) {
+              ellipse(x + dx, y + 38, 8, 2, '#5a5c43', null);
+              c.fillStyle = dx > 0 ? '#d0b07c' : '#cdd1b4';
+              c.fillRect(x + dx - 6, y + 16, 12, 21);
+              ellipse(x + dx, y + 16, 6.4, 2.6, '#eae3bf', '#625d49');
+              line([[x + dx - 5, y + 23], [x + dx + 5, y + 23]], '#f6e6c7', 3);
+              line([[x + dx - 3, y + 28], [x + dx - 3, y + 34]], '#fff1c6', 1);
+            }
           } else {
-            line([[jx - 10, jy - 11], [jx + 10, jy - 11], [jx + 11, jy + 12], [jx - 11, jy + 12]], '#a6af9a', 1, true, '#eef0df');
-            line([[jx - 11, jy - 10], [jx + 11, jy - 10]], '#a0ad93', 4);
-            ellipse(jx + 1, jy + 2, 6, 3, '#c5b889', null); line([[jx - 4, jy + 2], [jx - 8, jy - 1], [jx - 8, jy + 5]], '#b9ac7e', .8, true, '#c5b889');
+            line([[x - 13, y + 15], [x + 12, y + 14], [x + 13, y + 38], [x - 13, y + 38]], '#625a47', 1.3, true, '#b1c3ad');
+            line([[x - 13, y + 14], [x + 12, y + 13]], '#e1c187', 4);
+            line([[x - 9, y + 20], [x - 9, y + 34]], '#f7edd4', 1.4);
+            ellipse(x + 2, y + 27, 6, 3.5, '#e8dcc1', '#847359');
+            line([[x - 4, y + 27], [x - 7, y + 24], [x - 7, y + 30]], '#847359', 1, true, '#e8dcc1');
           }
         }
+        line([[6, y + 42], [width - 6, y + 42]], '#635038', 6);
+        line([[6, y + 41], [width - 6, y + 40]], '#cda172', 4);
       }
-      for (let j = 0; j < 4; j++) line([[x + 4 + j * 7, y + h * 48 - 6], [x + 8 + j * 7, y + h * 48 - 2]], '#aab298', .7);
+      line([[1, 2], [width - 2, 1], [width, 9], [1, 10]], '#625941', 1.6, true, '#a9b598');
+      line([[5, 5], [width - 12, 4]], '#e5dcc0', 1.4);
+      line([[5, 14], [5, height - 6]], '#d4cfac', 1.4);
+      c.restore();
     }
     // Cardboard folds and flaps; the cat's ears peek out while hidden.
     s.boxes.forEach((b, i) => {
@@ -122,7 +147,10 @@
       const bob = options.reduced ? 0 : Math.sin(s.time * 2.6 + f.x) * 2;
       c.save(); c.translate(f.x, f.y + bob); c.rotate(-.17);
       if (sketches.biscuit?.naturalWidth) {
-        c.drawImage(sketches.biscuit,-22,-15,44,30);
+        ellipse(0, 10, 19, 5, '#ab663532', null);
+        c.drawImage(sketches.biscuit,-23,-16,46,32);
+        line([[11, -19], [14, -24]], '#98652b', 2);
+        line([[17, -15], [22, -18]], '#98652b', 2);
         c.restore();
         continue;
       }
@@ -143,12 +171,22 @@
     }
     for (const g of s.guards) {
       c.save(); c.translate(g.x, g.y); ellipse(0, 16, 21, 7, '#707b5e20', null); c.rotate(g.angle + Math.PI / 2);
-      ellipse(-9, 12, 6, 9, '#68765d'); ellipse(9, 12, 6, 9, '#68765d');
-      ellipse(0, 5, 17, 18, '#9eaf90'); line([[-11, 5], [11, 5]], '#7c8d70', 1); line([[0, 0], [0, 16]], '#7c8d70', .8);
-      ellipse(-15, -12, 6, 11, '#b6a080'); ellipse(15, -12, 6, 11, '#b6a080'); ellipse(0, -11, 15, 14, '#dbc4a3');
-      ellipse(-5, -16, 1.5, 1.7, '#526048', null); ellipse(5, -16, 1.5, 1.7, '#526048', null); ellipse(0, -22, 3, 2, '#657259', null);
-      ellipse(0, -3, 16, 7, '#8d9e7e'); line([[-11, -8], [0, -11], [11, -8], [12, -1], [-12, -1]], '#748868', 1, true, '#a1b292');
-      ellipse(0, -5, 2.5, 2.5, '#d4c790', null); c.restore();
+      // The cap and muzzle point along the same axis as the cone.
+      ellipse(-10, 13, 6, 9, '#667c61'); ellipse(10, 13, 6, 9, '#667c61');
+      ellipse(0, 6, 18, 14, '#849d82', '#4f644f');
+      line([[-14, 9], [0, 14], [14, 9]], '#53694e', 1.5);
+      ellipse(-17, -7, 7, 12, '#a57750', '#77563f'); ellipse(17, -7, 7, 12, '#a57750', '#77563f');
+      ellipse(0, -9, 17, 16, '#e4b67c', '#785740');
+      ellipse(0, -20, 10, 7, '#ffe7c0', '#906d50');
+      ellipse(0, -25, 4, 3, '#544330', null);
+      for (const side of [-1,1]) {
+        ellipse(8 * side, -15, 2.2, 2.8, '#4b3a2d', null);
+        line([[side * 18, -13], [side * 19, -8], [side * 18, -5]], '#ddb080', 1.4);
+      }
+      ellipse(0, -6, 15, 5, '#496553');
+      line([[-17, -6], [0, -9], [17, -6], [14, 4], [0, 9], [-14, 4]], '#506246', 1.5, true, '#93ad83');
+      line([[-11, -3], [-1, -5], [10, -4]], '#c9d8ac', 1.2);
+      ellipse(0, 0, 3.5, 3.5, '#f1cf79'); c.restore();
       if (g.suspicion > .04 || g.mode !== 'patrol') {
         const alert = g.suspicion > .35;
         ellipse(g.x + 22, g.y - 27, 11, 11, alert ? '#f0d5bc' : '#faf4df', alert ? '#b38863' : '#c6b68c');
@@ -160,7 +198,9 @@
       c.save(); c.translate(p.x, p.y); ellipse(0, 15, 20, 6, '#99835420', null);
       if (tabbyArt?.naturalWidth) {
         c.rotate(p.angle);
-        c.drawImage(tabbyArt, -26, -17, 49, 34);
+        c.drawImage(tabbyArt, -30, -18, 54, 36);
+        line([[5, -15], [1, -7], [0, 1], [2, 12], [5, 15]], '#375e56', 4);
+        ellipse(2, 11, 3, 3, '#ffda83', '#775332');
       } else {
         // Keep the face upright, with a little lean toward the direction of travel.
         const flip = Math.cos(p.angle) < -.2 ? -1 : 1; c.scale(flip, 1);

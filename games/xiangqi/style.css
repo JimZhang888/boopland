@@ -31,3 +31,36 @@ dialog{border:1px solid #a9ae99;border-radius:8px 12px 7px 10px;background:var(-
 .legal.capture .piece { outline-color: #b45632; }
 .players .sample { box-shadow: 0 1px #c59a64; }
 .ledger, .move-note { border-color: #cbb79a; }
+
+/* Keep the notation on the rim, away from the central brush strokes. */
+.piece small {
+  right: -6%; bottom: -5%;
+  display: grid; place-items: center;
+  width: 1.2em; height: 1.2em; padding: 0;
+  background: #fff4d8; box-shadow: 0 0 0 .7px #94724d;
+}
+.river { font-size: 32px; fill: #806544; letter-spacing: 12px; }
+#board-lines { stroke: #806342; }
+.legal:not(.capture)::before {
+  width: 21%; height: 21%; background: #506845;
+  opacity: 1; box-shadow: 0 0 0 2px #fff8df;
+}
+@container (max-width: 385px) {
+  .piece { border-width: 1px; font-size: 5.3cqw; padding: 0 2% 4% 0; }
+  .piece::after { inset: 1px; opacity: .52; }
+  .piece small { right: -12%; bottom: -10%; }
+  .selected .piece, .legal.capture .piece { outline-width: 2px; }
+  .river { font-size: 37px; }
+}
+@media (min-width: 701px) and (max-aspect-ratio: 5/6) {
+  .desk { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 10px; }
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .note-heading, .players { display: none; }
+  .status-block { grid-row: 1 / 3; }
+  .message { min-height: 0; }
+  .ledger { padding: 6px 0; }
+  .actions, .save-note { grid-column: 1 / -1; }
+  .actions { grid-auto-flow: column; grid-template-columns: repeat(4, 1fr); }
+  .actions:has(.wide:not([hidden])) { grid-template-columns: repeat(5, 1fr); }
+  .actions .wide { grid-column: auto; }
+}

@@ -140,7 +140,8 @@
     const map = maps[current];
     byId('index').textContent = tr('index', { n: number(current) });
     byId('chart-title').textContent = tr('name' + (current + 1));
-    byId('brief').textContent = tr('brief' + (current + 1));
+    // The four challenge charts share the handbook's localized objective.
+    byId('brief').textContent = tr(current < 6 ? 'brief' + (current + 1) : 'rules');
     byId('status').textContent = tr(result.complete ? (completed.size === maps.length ? 'all' : 'ready') : 'lit');
     byId('count').textContent = result.lit.size + ' / ' + map.targets.length;
     byId('action-label').textContent = tr(result.complete ? (current === maps.length - 1 && completed.size === maps.length ? 'again' : 'next') : 'hint');

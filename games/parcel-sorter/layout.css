@@ -34,8 +34,7 @@
 
 @media (max-width: 680px) and (min-height: 501px) {
   .warehouse {
-    background: url('./workroom.svg') center top / 100% auto no-repeat,
-      repeating-linear-gradient(0deg, #e9d9b8 0 22px, #c7b28b 23px, #eddcba 24px 28px);
+    background: url('./workroom.svg') center top / 100% auto no-repeat, url('paper.svg'), linear-gradient(#f5ebd6, #eee2c8 42%, #e4d3b2);
   }
 }
 
@@ -51,5 +50,56 @@
 }
 
 /* Play surface */
-#parcels .parcel { background: url("./package.webp") center / 100% 100% no-repeat; border-color:transparent; box-shadow:none; filter:drop-shadow(0 2px 0 #78604250); } #parcels .parcel::before, #parcels .parcel::after { display:none; } #parcels .parcel .shipping-label { z-index:1; background-color:#fff8de; } .warehouse .window { background:url("../../assets/paper-play/vale.webp") center / cover; }
+/* Keep the same address stamp on the moving parcel and its drag copy. */
+#parcels .parcel, .parcel.dragging {
+  background: url("./package.webp") center / contain no-repeat;
+  border-color:transparent; box-shadow:none; filter:drop-shadow(0 2px 1px #72523361);
+}
+#parcels .parcel::before, #parcels .parcel::after,
+.parcel.dragging::before, .parcel.dragging::after { display:none; }
+.parcel.green, .destination.green { --station-ink:#405f37; --stamp:#e0eccd; }
+.parcel.blue, .destination.blue { --station-ink:#365e74; --stamp:#dcecf1; }
+.parcel.coral, .destination.coral { --station-ink:#874631; --stamp:#f9dfc4; }
+.parcel .shipping-label {
+  z-index:1; inset:21% 10% 16%; gap:0; background-color:#fff9e6;
+  border:1px solid #997c57; border-top:3px solid var(--parcel-color);
+  color:var(--station-ink); border-radius:3px 2px 5px 3px;
+}
+.parcel .shipping-label svg, .destination .destination-icon svg {
+  width:23px; height:23px; stroke-width:1.85; flex:none;
+  stroke:currentColor; fill:var(--stamp); stroke-linecap:round; stroke-linejoin:round;
+}
+.parcel .shipping-label b { font-size:12px; color:inherit; letter-spacing:0; }
+.parcel .selected-marker::after { display:none; }
+.parcel .parcel-id { bottom:5%; left:50%; transform:translateX(-50%); color:#5d4125; white-space:nowrap; }
+.destination .bin-front { color:var(--station-ink); }
+.destination .destination-icon { color:inherit; background:#fff9e6; border:1px solid var(--bin-dark); border-radius:48% 53% 48% 51%; }
+.destination .bin-front b { color:inherit; }
+.wall-sign { left:50%; transform:translateX(-50%) rotate(-1deg); padding:6px 12px; background:#fff8dfd9; border:1px solid #baa482; border-radius:4px 7px 4px 6px; box-shadow:0 2px 0 #805d3726; }
+.wall-sign div { min-width:0; }
+@media (max-width:600px) {
+  .parcel .shipping-label svg, .destination .destination-icon svg { width:19px; height:19px; }
+  .parcel .parcel-id { display:none; }
+  .parcel .shipping-label b { font-size:11px; }
+  .parcel:lang(en) .shipping-label b { font-size:10px; }
+  .wall-sign { top:6%; padding:4px 7px; max-width:38%; }
+  .wall-sign div { font-size:12px; }
+  .destination .destination-icon { display:grid; width:24px; height:24px; }
+}
+@media (max-height:400px) and (max-width:600px) {
+  .destination .bin-front b { font-size:12px; }
+  .destination .bin-front { gap:5px; }
+  .parcel .shipping-label svg { height:16px; }
+}
+@media (max-height:500px) and (min-width:601px) {
+  .wall-sign { top:4%; padding:2px 5px; }
+}
+
 .sorting-area { background-image: linear-gradient(#fff5ded9, #fff5ded9), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+@media (max-width:390px) and (min-height:401px) {
+  .stats-row { grid-template-columns:1fr 1.15fr .95fr 1.2fr; gap:4px; }
+  .stat { padding-inline:5px; }
+  .stat .hearts { width:100%; }
+  .stat .hearts svg { width:min(13px,calc((100% - 4px) / 5)); }
+}

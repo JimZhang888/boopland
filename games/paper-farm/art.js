@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   const shapes = {
-    sprout: '<path d="M31 54Q34 35 30 23" fill="none"/><path d="M31 34C12 35 8 20 11 16c17-2 24 6 20 18Z" fill="#adc45e"/><path d="M32 29C31 12 46 9 53 12c1 14-9 21-21 17Z" fill="#82a453"/><path d="M14 56q19-5 36 0" fill="none"/>',
+    sprout: '<path d="M31 55Q34 37 30 23" stroke="#46512d" stroke-width="3.6"/><path d="M31 35C13 36 7 21 10 15Q33 12 31 35Z" fill="#bed971" stroke="#515f32"/><path d="M32 29C31 12 46 7 55 12Q54 31 32 29Z" fill="#87b353" stroke="#485d2e"/><path d="M15 20l14 12m5-6 15-11" stroke="#f2edac" stroke-width="1.7"/>',
     wheat: '<path d="M27 56 39 12m-5 39-2-37" fill="none"/><g fill="#e8b545"><path d="M37 23c-9-1-12-7-10-12 8 2 11 5 10 12Zm-3 11c-9 0-13-6-12-11 8 0 12 4 12 11Zm-3 10c-9 0-13-5-12-10 8 0 13 4 12 10Zm7-21c10-1 15-6 14-12-8 1-13 5-14 12Zm-3 11c10 0 15-5 14-11-7 1-12 5-14 11Zm-3 10c10 1 15-4 15-9-8 0-13 3-15 9Z"/></g><path d="M20 57q13-5 24 0" fill="none"/>',
     carrot: '<path d="M28 24Q10 20 14 8Q24 8 29 21Q23 5 33 3Q38 9 33 20Q42 5 50 9Q48 21 33 25Z" fill="#8aaa50"/><path d="M19 25Q29 16 43 25Q48 35 22 59Q11 33 19 25Z" fill="#ee9943" stroke="#9f5f32"/><path d="M18 31l10 3m-9 6 6 2m9-14 7 2m-10 9 6 1" stroke="#aa662c"/><path d="M21 28l5-3" stroke="#ffeab7" stroke-width="2"/>',
     berry: '<path d="M14 28q19-12 37 0 1 16-20 30-18-12-17-30Z" fill="#db7361"/><path d="m17 25 7-7 7 4 7-6 8 9-13 4Z" fill="#9baa7c"/><path d="m32 21 2-12" fill="none"/><g stroke="#eed7b6" stroke-width="2"><path d="m23 35 1 2m12-3 1 2m-7 7 1 2m12-3 1 2m-11 6 1 2"/></g>',
@@ -16,25 +16,35 @@
     oven: '<path d="M12 56V30q20-31 41 0v26Z" fill="#d8baa5"/><path d="M20 55V36q13-18 25 0v19Z" fill="#8e957e"/><path d="M24 48q1-11 7-9 4-8 10 6v4Z" fill="#e4c78c"/><path d="M13 28h39M13 36h7m25 0h7M12 46h8m25 0h8M29 17v8m10-6v6" fill="none"/>',
     kettle: '<path d="M17 29h34l-5 24H22Z" fill="#b4c2b4"/><path d="M23 28q-1-12 12-12t11 12m-14-14V8m-8 49h21m-33-24q-10 1-3 10h10m32-10q10 1 3 10h-6" fill="none"/><path d="m24 36 18 0" stroke="#e5ebdd"/>',
     basket: '<path d="m9 28 7 26h34l7-26Z" fill="#d8c7a0"/><path d="M20 29q0-28 13-24 12 2 12 24M12 37h42M15 46h37m-31-17 4 25m8-25v25m12-25-4 25" fill="none"/>',
-    water: '<path d="M33 6C27 21 14 29 17 42c3 18 30 18 32 0C51 28 39 20 33 6Z" fill="#b8d0cc"/><path d="M24 37q-4 10 7 12" fill="none" stroke="#f6faf0" stroke-width="3"/>'
+    water: '<path d="M33 6C27 21 14 29 17 42c3 18 30 18 32 0C51 28 39 20 33 6Z" fill="#67b4ce" stroke="#467b91" stroke-width="2.4"/><path d="M24 37q-4 10 7 12" fill="none" stroke="#f6faf0" stroke-width="3"/>'
   };
   const svg = (content, view = '0 0 64 64') => `<svg viewBox="${view}" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#66715b" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${content}</svg>`;
   const icon = id => svg(shapes[id] || shapes.sprout);
-  function crop(id, ready, watered) {
-    const points = [[18,13],[48,7],[78,13],[30,32],[65,32]];
-    const drops = !ready && !watered
-      ? '<g transform="translate(0 -3) scale(.48)" stroke="#657848" stroke-width="2.6"><path d="M12 21Q11 1 31 6Q42 8 39 23M13 28C-5 14-4 54 13 41"/><path d="M38 37L58 13L62 17L40 49" fill="#98b684"/><path d="M10 20H42V51Q25 56 10 51Z" fill="#b3cb91"/><path d="M11 26H41M12 47H41M16 30V43" stroke="#fff3cf"/><path d="M54 9L65 19"/><path d="M65 26l3 4m2-8 4 4" stroke="#497e99"/></g>'
-      : watered && !ready
-      ? '<g transform="translate(2 1) scale(.32)">'+shapes.water+'</g>'
-      : '';
-    const furrows = '<path d="M7 36q49-7 115 0M9 54q65 6 111-1M22 30l9-1m66 19 8 1M48 48h7" stroke="#986039" opacity=".55"/>';
-    return svg(furrows + drops + points.map(([x,y], i) => `<g transform="translate(${x} ${y}) scale(${ready ? .61 : .48}) rotate(${i % 2 ? 5 : -7} 32 40)">${shapes[ready ? id : 'sprout']}</g>`).join(''), '0 0 130 77');
+  // Three planting holes match the yield. Keep watering symbols out of the leaves.
+  function crop(id, ready) {
+    const plants = [24, 65, 106].map((x, i) => {
+      const y = i === 1 ? 48 : 54;
+      const hole = `<ellipse cx="${x}" cy="${y}" rx="14" ry="4.8" fill="#76482e" opacity=".48" stroke="none"/>
+        <path d="M${x-13} ${y+2}q10 6 24 1" stroke="#f7cc8e" stroke-width="1.8"/>`;
+      if (!id) return hole;
+      const size = ready ? .93 : .78;
+      return hole + `<g transform="translate(${x} ${y}) rotate(${(i-1)*9}) scale(${size}) translate(-32 -55)" stroke-width="2.2">
+        ${shapes[ready ? id : 'sprout']}</g>`;
+    }).join('');
+    return svg(plants, '0 -6 130 70');
   }
+  const can = svg(`<path d="M10 30C-3 18-3 49 14 46M13 24C8 1 44 0 40 24" stroke-width="4"/>
+    <path d="M36 36L54 21l5 6-20 23" fill="#a6b66a"/>
+    <path d="M9 24q15-4 31 0v29q-14 6-30 0Z" fill="#aabe75"/>
+    <path d="M10 29q15 4 30 0M10 49q12 4 30 0M16 34v11" stroke="#fff6ca" stroke-width="2.5"/>
+    <path d="M51 20q3 7 10 10l1-5-7-8Z" fill="#e3ca79"/>
+    <path d="M55 35l2 5m5-7 3 5" stroke="#5687a6" stroke-width="3"/>`,'-5 0 74 64');
+
   const tree = (x,y,s=1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 3q-6 23-1 48m-1-19-12-13" fill="none" stroke="#8b9177"/><path d="M-19 17C-45-3-19-40 4-26c23-12 40 21 20 36-5 21-27 25-43 7Z" fill="#d5dfc4" stroke="#9faa8a"/><path d="M-24 2q-8-16 9-22m8 41q20 7 28-7" fill="none" stroke="#9bac86"/><path d="m-18 5 5-4m-1 12 6-5m10-28 5-2m6 30 5-3m-25 13 4-4" stroke="#9eaf88" stroke-width="1" opacity=".7"/></g>`;
   const landscape = svg(`<path d="M0 164Q145 78 271 139T549 114T800 140V540H0Z" fill="#e9eddc" stroke="none"/><path d="M0 142Q150 62 291 128T557 109T800 129" stroke="#c0cbb0"/><path d="M0 170Q129 104 247 152T504 137T800 160" stroke="#d1d9c3"/><g class="cloud" stroke="#c9d2bf" fill="#fffef6"><path d="M86 69q-9-16 8-19 2-19 21-15 16-5 23 11 18-1 19 17-32 8-71 6Z"/><path d="M440 51q-8-13 8-15 2-17 16-12 17-9 24 10 15 0 15 13-30 9-63 4Z"/></g><circle cx="667" cy="60" r="26" fill="#e9d9a6" stroke="#c7b887"/><path d="m667 20-1-8m34 19 5-7m-73 8-6-6m80 35h10m-49 38v10" stroke="#c7b887"/><g class="bird" stroke="#8d9b80"><path d="m290 61 9-5 10 6m23 11 6-4 8 4"/></g><path d="M558 132q-45 114 2 192t-10 216" stroke="#e5dfc7" stroke-width="55"/><path d="M558 132q-45 114 2 192t-10 216" stroke="#baa98a" stroke-dasharray="2 9" stroke-width="1"/><g stroke="#a59c80" stroke-width="1" opacity=".55"><path d="M535 165q14 65-10 110t19 85m34-200q-21 68-7 99m-34 152q9 31 0 71m18-207-7 6m5 7-7 4m20 46-5 8m-1-5-5 7m17-114-5 9m13 134-7 6m4 0-3 7"/></g>${tree(33,202,1.3)}${tree(91,131,.8)}${tree(758,211,1.05)}${tree(778,421,1.1)}<g stroke="#a7af91" fill="#f9f7e9"><path d="M92 126v38m44-50v38m45-46v37m46-38v36m47-32v35M87 142q90-34 193-18m-193 31q88-30 193-18"/><path d="M73 469v33m45-28v32m46-28v32m46-29v30m46-27v30m44-28v30m44-30v30M70 484l283 17M70 494l283 17"/></g><path d="M650 479c25-35 101-28 112 6 7 23-88 36-112-6Z" fill="#cbded5" stroke="#a9c0b1"/><path d="M668 483q26 7 58-3m-33 14 23-1" stroke="#f8faf0"/><g stroke="#a3b18c"><path d="m48 371 3-12 4 12m399-181 3-9 4 10m-19 289 3-10 3 9m278-67 3-12 4 11M27 524l4-10 5 10m593-14 3-9 4 10"/></g><g fill="#e7d3a1" stroke="#c4ba8c"><circle cx="67" cy="415" r="4"/><circle cx="422" cy="506" r="4"/><circle cx="717" cy="155" r="3"/></g>`, '0 0 800 540').replace('<svg ', '<svg preserveAspectRatio="none" ');
   const coop = svg('<ellipse cx="76" cy="123" rx="62" ry="9" fill="#d4ddc6" stroke="none"/><path d="M27 57h89v58H27Z" fill="#e5d7b8"/><path d="m14 59 55-39 60 37-7 9-53-32-48 32Z" fill="#bf7852"/><path d="m27 70 88 0m-88 11h88M41 115V75h30v40"/><path d="M32 87q4-1 10 0m32 16 16-1m-8 4 13-1m6-19 10-1M48 86v21m11-23v16m-37-45 20-14m-12 15 20-13m51 8 13 8" stroke="#987b61" stroke-width=".9" opacity=".7"/><path d="M45 79h21v36H45Z" fill="#9b9f80"/><path d="M84 72h21v20H84Z" fill="#c9d6bf"/><path d="M94 72v20m-10-10h21"/><path d="M27 110h44l9 12H34Z" fill="#e3cfaa"/><g transform="translate(87 83) scale(.65)">'+shapes.chicken+'</g><g transform="translate(0 95) scale(.45)">'+shapes.chicken+'</g><path d="M19 125v-17m-11 8 20-1m83 11v-22m-11 9h32m-2-10v24" stroke="#b2ad8d"/>','0 0 150 145');
   const workshop = svg('<ellipse cx="78" cy="127" rx="60" ry="8" fill="#d4ddc6" stroke="none"/><path d="M37 126 46 51h47l13 75Z" fill="#e6ddc5"/><path d="m36 52 33-35 35 36Z" fill="#91a967"/><path d="M60 126v-22q11-11 21 0v22" fill="#a1ac91"/><path d="M52 83h12v13H52m21-13h12v13H73" fill="#d2ddc9"/><g class="mill-blades"><path d="m70 50-6-43h13l-7 43 43-7v13l-43-6 7 43H64l6-43-43 7V44Z" fill="#f8f2df"/><path d="M70 11v78M31 50h78"/><circle cx="70" cy="50" r="5" fill="#b0b79d"/></g><path d="M99 124v-23h28v23Z" fill="#d0bc97"/><path d="m99 101 14 8 14-8m-14 8v15"/>','0 0 150 145');
-  const api = { icon, crop, landscape, coop, workshop, svg };
+  const api = { icon, crop, can, landscape, coop, workshop, svg };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.FarmArt = api;
 })(typeof window !== 'undefined' ? window : globalThis);

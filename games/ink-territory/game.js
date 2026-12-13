@@ -245,19 +245,21 @@
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (!game.cells[y * w + x]) continue;
       const edge = x === 0 || y === 0 || x === w - 1 || y === h - 1;
-      c.fillStyle = edge ? '#95ad61' : ((x + 2 * y) % 7 === 0 ? '#cadc9f' : '#dfe9bd');
+      c.fillStyle = edge ? '#91a859' : ['#d2e19f','#d5e3a5','#d6e4a7','#d4e2a4'][(x*17+y*11)%4];
       c.fillRect(x, y, 1.015, 1.015);
       if (!edge && (x + y) % 4 === 0) {
         c.strokeStyle = '#a5bd78'; c.lineWidth = .035; c.beginPath();
         c.moveTo(x + .1, y + .77); c.lineTo(x + .8, y + .17); c.stroke();
       }
-      if (!edge && (x * 7 + y * 13) % 37 === 0) {
-        c.strokeStyle = '#59793a'; c.lineWidth = .044; c.beginPath();
-        c.moveTo(x + .56, y + .78); c.quadraticCurveTo(x + .48, y + .65, x + .55, y + .35);
-        c.moveTo(x + .52, y + .58); c.quadraticCurveTo(x + .38, y + .61, x + .34, y + .46);
-        c.stroke();
-        c.fillStyle = '#f6e7bf'; c.beginPath();
-        c.ellipse(x + .55, y + .32, .13, .10, -.35, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!edge && (x * 7 + y * 13) % 61 === 0) {
+        c.save();c.translate(x+.5,y+.43);
+        c.strokeStyle='#72944a';c.lineWidth=.1;c.beginPath();
+        c.moveTo(-.27,.32);c.lineTo(0,.49);c.lineTo(.36,.27);c.stroke();
+        c.fillStyle='#fffce5';
+        for(let i=0;i<5;i++){
+          c.rotate(Math.PI*2/5);c.beginPath();c.ellipse(0,.24,.13,.21,0,0,Math.PI*2);c.fill();
+        }
+        c.beginPath();c.arc(0,0,.14,0,Math.PI*2);c.fillStyle='#ecac35';c.fill();c.restore();
       }
       c.strokeStyle = edge ? '#758b65' : '#8fa47c'; c.lineWidth = .055; c.beginPath();
       if (x > 0 && !game.cells[y * w + x - 1]) { c.moveTo(x, y); c.lineTo(x, y + 1); }
@@ -290,7 +292,7 @@
     game.enemies.forEach((e, i) => {
       ctx.save(); ctx.translate(e.x, e.y); ctx.rotate((i * .63) + Math.sin(game.elapsed * 1.5 + i) * .12);
       // Keep hazards legible when the complete board fits a short phone screen.
-      const blotScale = Math.max(1, 10 / (widthPx / (game.width + 2) * 1.16));
+      const blotScale = Math.max(1.15, 14 / (widthPx / (game.width + 2) * 1.52));
       ctx.scale(blotScale, blotScale);
       const stain = sketches[i % 2 ? 'ink-plum' : 'ink-blue'];
       if (stain?.naturalWidth) {
@@ -313,15 +315,30 @@
     });
     const px = game.player.x + .5, py = game.player.y + .5;
     ctx.save(); ctx.translate(px, py);
-    const pencilScale = Math.max(1, 11 / (widthPx / (game.width + 2) * 1.26));
-    ctx.scale(pencilScale, pencilScale);
-    ctx.fillStyle = '#fffef7'; ctx.strokeStyle = game.armed ? '#a56c4f' : '#4e6744'; ctx.lineWidth = .12;
-    ctx.beginPath(); ctx.arc(0, 0, .63, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.rotate(-.62); ctx.fillStyle = '#e4ad48'; ctx.strokeStyle = '#5b624d'; ctx.lineWidth = .055;
-    ctx.beginPath(); ctx.moveTo(-.19, -.68); ctx.lineTo(.19, -.68); ctx.lineTo(.19, .27); ctx.lineTo(0, .55); ctx.lineTo(-.19, .27); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = '#b36755'; ctx.lineWidth = .1; ctx.beginPath(); ctx.moveTo(-.13,-.55); ctx.lineTo(.13,-.55); ctx.stroke();
-    ctx.strokeStyle = '#926b48'; ctx.lineWidth = .04; ctx.beginPath(); ctx.moveTo(.05,-.39); ctx.lineTo(.06,.22); ctx.stroke();
-    ctx.fillStyle = '#556046'; ctx.beginPath(); ctx.moveTo(-.08, .43); ctx.lineTo(0, .56); ctx.lineTo(.08, .43); ctx.fill();
+    // The point stays on the exact cell. Angle the barrel inward at the paper edges.
+    const unit = widthPx / (game.width + 2);
+    const drawing = game.armed || game.trail.length > 0;
+    const ink = drawing ? '#b54c2a' : '#526938';
+    const radius = Math.max(.5, 4 / unit);
+    ctx.lineWidth = Math.max(.12, 1.25 / unit);
+    ctx.strokeStyle = ink; ctx.fillStyle = '#fffce7';
+    ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+    const length = Math.max(2.25, 19 / unit);
+    const dx = game.width - px < length ? -1 : 1;
+    const dy = py < length ? 1 : -1;
+    ctx.scale(dx * length / 24, -dy * length / 24);
+    ctx.rotate(.57);
+    ctx.lineJoin = 'round';ctx.lineWidth = 1.15;
+    ctx.strokeStyle = '#695035';
+    ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-3.6,-6);ctx.lineTo(3.6,-6);ctx.closePath();
+    ctx.fillStyle='#f4d59c';ctx.fill();ctx.stroke();
+    ctx.fillStyle=ink;ctx.beginPath();ctx.moveTo(0,.4);ctx.lineTo(-1.8,-3);ctx.lineTo(1.8,-3);ctx.fill();
+    ctx.fillStyle=drawing?'#ed9862':'#b5c867';ctx.fillRect(-3.5,-19,7,13);ctx.strokeRect(-3.5,-19,7,13);
+    ctx.fillStyle='#fff6ad';ctx.fillRect(-2,-18,1.4,11);
+    ctx.fillStyle='#61472755';ctx.fillRect(1.2,-18,1.6,11);
+    ctx.beginPath();ctx.moveTo(-3.5,-21);ctx.quadraticCurveTo(-4,-27,3.3,-24);
+    ctx.lineTo(3.5,-21);ctx.closePath();ctx.fillStyle='#db826f';ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f7e2af';ctx.fillRect(-3.8,-21,7.6,2.6);ctx.strokeRect(-3.8,-21,7.6,2.6);
     ctx.restore();
   }
 

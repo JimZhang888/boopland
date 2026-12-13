@@ -105,7 +105,10 @@
       s+=pine(w*x,h*y,h*ht,w*wd,col,r);
     function birch(x,delta,wide,light) {
       const at=t=>x*w+delta*w*t;
-      let a=path('M'+f(at(0)-wide)+' -3 Q'+f(at(.5)-wide*.65)+' '+f(h*.45)+' '+f(at(1)-wide*1.1)+' '+f(h)+' L'+f(at(1)+wide*.86)+' '+f(h)+' Q'+f(at(.5)+wide*.55)+' '+f(h*.58)+' '+f(at(0)+wide*.6)+' -3Z',light,'#697462',1.5);
+      let a=path('M'+f(at(0)-wide)+' -3 Q'+f(at(.5)-wide*.65)+' '+f(h*.45)+' '+f(at(1)-wide*1.1)+' '+f(h)+' L'+f(at(1)+wide*.86)+' '+f(h)+' Q'+f(at(.5)+wide*.55)+' '+f(h*.58)+' '+f(at(0)+wide*.6)+' -3Z',light,'#77684e',1.25);
+      const base=at(1), top=at(0);
+      a+=path('M'+f(top-wide*.54)+' 0 Q'+f(at(.55)-wide*.58)+' '+f(h*.57)+' '+f(base-wide*.75)+' '+f(h),'none','#a78e68',wide*.36);
+      a+=path('M'+f(top+wide*.35)+' 0 Q'+f(at(.55)+wide*.18)+' '+f(h*.45)+' '+f(base+wide*.33)+' '+f(h),'none','#fff0cf',wide*.38);
       for(let j=0;j<38;j++){
         const t=r(),side=j%3===0?1:-1,px=at(t)+side*wide*.76;
         a+=path('M'+f(px)+' '+f(h*t)+' q'+f(-side*wide*.41)+' -1 '+f(-side*wide*(.3+r()*1.05))+' '+f(r()*2-2),'none',j%4?'#7c8270':'#5b6658',.65+r()*1.65);
@@ -128,16 +131,19 @@
       s+=leafTwig(x*w,y*h,k,rot,'#91a183');
     const perch=(i)=>F.anchor(i,{w,h});
     const b0=perch(0), b1=perch(1), b5=perch(5);
-    s += '<image href="./river.webp" width="'+w+'" height="'+h+'" opacity=".82" preserveAspectRatio="none" pointer-events="none"/>';
-    s+=birch(.171,-.043,11,'#dad8c1')+birch(.84,.045,13,'#d6d2b9');
-    function bough(d,weight) {return path(d,'none','#626c58',weight)+path(d,'none','#9c9a7e',weight*.51);}
+    s += '<image href="./river.webp" width="'+w+'" height="'+h+'" opacity=".87" preserveAspectRatio="xMidYMid slice" pointer-events="none"/>';
+    s+=birch(.171,-.043,11,'#e4d1a9')+birch(.84,.045,13,'#decaa5');
+    function bough(d,weight) {return path(d,'none','#685341',weight)+path(d,'none','#c79f71',weight*.51);}
     s+=bough('M'+pt(.14,.694)+' Q'+pt(.21,.565)+' '+f(b0.x+3)+' '+f(b0.y+15)+' q19 -4 32 -13',5.2);
-    s+=bough('M'+pt(.25,.60)+' q2 -11 -7 -20 m6 13 6 -11',1.6);
+    s+=leafTwig(b0.x+29,b0.y+4,.64,-4,'#a2a968');
     s+=bough('M'+pt(.864,.634)+' Q'+pt(.78,.555)+' '+f(b1.x-6)+' '+f(b1.y+15)+' l-20 -5',4);
     s+=bough('M'+pt(.16,.162)+' Q'+pt(.28,.229)+' '+pt(.39,.284)+' T'+f(b5.x+2)+' '+f(b5.y+13)+' q12 -3 20 -8',3.3);
     s+=bough('M'+pt(.34,.26)+' l13 -9 8 -15 m-7 15 13 -4',1.5);
-    // A washed stone gives the wagtail a visible perch at the river's edge.
-    s+=path('M'+pt(.48,.825)+' Q'+pt(.49,.80)+' '+pt(.515,.81)+' Q'+pt(.54,.789)+' '+pt(.57,.81)+' L'+pt(.61,.837)+' Q'+pt(.55,.852)+' '+pt(.48,.825)+'Z','#b4b3a0','#858d78',1);
+    // Ground the wagtail on a low, faceted stone without changing the perch.
+    s+=ellipse(.545*w,.837*h,.071*w,.009*h,'#807a5f','#807a5f',.5);
+    s+=path('M'+pt(.48,.825)+' Q'+pt(.49,.80)+' '+pt(.515,.81)+' Q'+pt(.54,.789)+' '+pt(.57,.81)+' L'+pt(.61,.837)+' Q'+pt(.55,.852)+' '+pt(.48,.825)+'Z','#cbb48e','#85765f',1);
+    s+=path('M'+pt(.49,.822)+' Q'+pt(.515,.817)+' '+pt(.542,.818)+' L'+pt(.57,.81)+' L'+pt(.61,.837)+' Q'+pt(.535,.846)+' '+pt(.49,.822)+'Z','#a59374');
+    s+=path('M'+pt(.503,.814)+' L'+pt(.524,.816)+' L'+pt(.551,.805)+' M'+pt(.572,.84)+' l12 1','none','#ffefc8',1.6);
     for(let i=0;i<95;i++) {
       const x=r(), y=.86+r()*.15;
       if(x>.41 && x<.78)continue;

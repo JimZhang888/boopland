@@ -11,7 +11,7 @@
   const station = id => t('station' + id);
   function nodeFor(p, demo = false) {
     const el = document.createElement('button'); el.className = 'parcel ' + DESTINATIONS[p.destination].color + (demo ? ' demo' : ''); el.dataset.id = p.id;
-    el.innerHTML = '<span class="shipping-label"><b></b><span class="barcode"></span></span><span class="parcel-id">PC-' + String(p.id).padStart(4,'0') + '</span><span class="selected-marker"></span>';
+    el.innerHTML = '<span class="shipping-label"><svg aria-hidden="true"><use href="#i-' + DESTINATIONS[p.destination].icon + '"/></svg><b></b></span><span class="parcel-id">PC-' + String(p.id).padStart(4,'0') + '</span><span class="selected-marker"></span>';
     if (demo) { el.tabIndex = -1; el.setAttribute('aria-hidden','true'); }
     else {
       el.addEventListener('click',()=>{game.select(p.id);render();});

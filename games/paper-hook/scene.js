@@ -1,7 +1,15 @@
 (() => {
   'use strict';
   const E = PaperHook;
-  const ink = '#626e58', sage = '#dce5d8', rose = '#d46136';
+  const ink = '#626e58';
+  // Reuse the pencil outlines as the joints turn with the swing.
+  const outlines = new Map();
+  function paint(c, data, fill, edge = '#705037', width = 1.45) {
+    if (!outlines.has(data)) outlines.set(data, new Path2D(data));
+    const path = outlines.get(data);
+    if (fill) { c.fillStyle = fill; c.fill(path); }
+    if (edge) { c.lineWidth = width; c.strokeStyle = edge; c.stroke(path); }
+  }
   class Scene {
     constructor(canvas, stage) {
       this.canvas = canvas; this.stage = stage; this.ctx = canvas.getContext('2d');
@@ -17,7 +25,7 @@
       this.view = Math.max(520, Math.min(1600, this.w / this.h * E.HEIGHT));
       this.scale = Math.min(this.w / this.view, this.h / E.HEIGHT);
       this.ox = (this.w - this.view * this.scale) / 2; this.oy = (this.h - E.HEIGHT * this.scale) / 2;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2);
       this.dpr = dpr; this.canvas.width = Math.round(this.w * dpr); this.canvas.height = Math.round(this.h * dpr);
       this.canvas.style.width = this.w + 'px'; this.canvas.style.height = this.h + 'px';
     }
@@ -30,10 +38,14 @@
       const c = this.ctx; c.beginPath(); c.ellipse(x, y, r, r * .97, -.12, 0, Math.PI * 2);
       if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = width; c.stroke(); }
     }
-    star(x, y, r, fill, stroke = '#ac914f') {
-      const c = this.ctx; c.beginPath();
-      for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, len = i % 2 ? r * .46 : r; const px = x + Math.cos(a) * len, py = y + Math.sin(a) * len; i ? c.lineTo(px, py) : c.moveTo(px, py); }
-      c.closePath(); c.fillStyle = fill; c.fill(); c.strokeStyle = stroke; c.lineWidth = 1.3; c.stroke();
+    star(x, y) {
+      const c = this.ctx;
+      c.save(); c.translate(x, y); c.rotate(.17);
+      paint(c, 'M-4 -14 Q0 -25 5 -14 L8 -7 17 -6 Q24 -5 18 1 L12 7 13 16 Q13 22 7 19 L0 15 -8 19 Q-15 22 -13 13 L-12 6 -19 0 Q-25 -7 -14 -7 L-8 -8Z', '#ffd161', '#9e692e', 1.9);
+      paint(c, 'M-11 14L-2 9 Q6 7 17 -3L10 6 11 17 1 12Z', '#efaa43', null);
+      paint(c, 'M-15 -4L-6 -5 -1 -15 M-6 1L-2 -3', null, '#fff2af', 2.6);
+      paint(c, 'M16 -18l4 -6m0 11 8 -4', null, '#c28a39', 1.9);
+      c.restore();
     }
     leaf(x, y, size) {
       const c = this.ctx; this.line([[x, y], [x + 2, y - size]], '#99a58a', 1);
@@ -79,15 +91,18 @@
     }
     platform(pad) {
       const c = this.ctx, { x, y, w, bounce } = pad;
-      c.beginPath(); c.moveTo(x, y); c.lineTo(x + w - 2, y - 1); c.lineTo(x + w + 3, y + 18); c.lineTo(x - 2, y + 20); c.closePath(); c.fillStyle = bounce ? '#e4c4a2' : '#d8e1cc'; c.fill(); c.strokeStyle = bounce ? '#b7916b' : '#a8b499'; c.lineWidth = 1.5; c.stroke();
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + w - 2, y - 1); c.lineTo(x + w + 3, y + 18); c.lineTo(x - 2, y + 20); c.closePath(); c.fillStyle = bounce ? '#ecc18a' : '#c3d093'; c.fill(); c.strokeStyle = bounce ? '#8f542d' : '#758254'; c.lineWidth = 1.5; c.stroke();
       this.line([[x + 3, y + 4], [x + w - 5, y + 3]], bounce ? '#b39071' : '#92a080', 1);
       if (bounce) {
         for (let xx = x + 12; xx < x + w - 8; xx += 18) this.line([[xx, y + 15], [xx + 5, y + 8]], '#c19c76', .8);
         this.line([[x + w / 2 - 13, y - 13], [x + w / 2, y - 23], [x + w / 2 + 13, y - 13]], '#b08a61', 1.6);
-        this.line([[x + 13, y + 23], [x + 19, y + 31], [x + 11, y + 36], [x + 19, y + 42], [x + 13, y + 48]], '#b1ad94', 1.1);
-        this.line([[x + w - 18, y + 23], [x + w - 12, y + 31], [x + w - 20, y + 36], [x + w - 12, y + 42], [x + w - 18, y + 48]], '#b1ad94', 1.1);
+        this.line([[x + 13, y + 23], [x + 19, y + 31], [x + 11, y + 36], [x + 19, y + 42], [x + 13, y + 48]], '#886748', 2.2);
+        this.line([[x + w - 18, y + 23], [x + w - 12, y + 31], [x + w - 20, y + 36], [x + w - 12, y + 42], [x + w - 18, y + 48]], '#886748', 2.2);
       } else {
-        c.beginPath(); c.moveTo(x, y + 21); c.lineTo(x + w, y + 19); c.lineTo(x + w - 11, 620); c.lineTo(x + 13, 620); c.closePath(); c.fillStyle = '#eef0e4'; c.fill();
+        c.beginPath(); c.moveTo(x, y + 21); c.lineTo(x + w, y + 19); c.lineTo(x + w - 11, 620); c.lineTo(x + 13, 620); c.closePath(); c.fillStyle = '#f0e4c8'; c.fill(); c.strokeStyle = '#ad9067'; c.lineWidth = 1.5; c.stroke();
+        // Folded sides of the paper plinth.
+        this.line([[x, y + 21], [x + 49, y + 46], [x + w - 1, y + 21]], '#baa17a', 1.3);
+        this.line([[x + 49, y + 46], [x + 16, 619]], '#c5b08c', 1.3);
         this.line([[x + 11, y + 26], [x + 20, 610]], '#dae1cd', .8); this.leaf(x + 30, y, 58);
         for (let i = 0; i < 7; i++) this.line([[x + w - 60 + i * 6, y + 31], [x + w - 48 + i * 6, y + 41]], '#ced7bd', .8);
       }
@@ -102,38 +117,56 @@
       c.beginPath(); for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, r = i % 2 ? h.r - 7 : h.r + 3; i ? c.lineTo(Math.cos(a) * r, Math.sin(a) * r) : c.moveTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fillStyle = '#ead0c2'; c.fill(); c.strokeStyle = '#b98470'; c.lineWidth = 1.5; c.stroke();
       this.circle(0, 0, h.r - 12, '#f4e3d5', '#be8e77', 1); this.line([[-6, -6], [6, 6]], '#b58069', 2); this.line([[6, -6], [-6, 6]], '#b58069', 2); c.restore();
     }
-    stick(s, time) {
-      const c = this.ctx, speed = Math.hypot(s.vx, s.vy), flying = s.status === 'playing' && !s.rope;
-      const angle = s.rope ? Math.atan2(s.x - s.rope.x, s.rope.y - s.y) + Math.PI : flying ? Math.atan2(s.vy, s.vx) * .38 : -.12;
-      c.save(); c.translate(s.x, s.y); c.rotate(angle);
-      const leftArm = s.rope ? [[-4, -6], [-11, -16], [-4, -33]] : [[-4, -5], [-13, 1], [-22, -7]];
-      const rightArm = s.rope ? [[4, -6], [10, -17], [2, -33]] : [[4, -5], [14, -10], [23, -19]];
-      for (const arm of [leftArm, rightArm]) {
-        this.line(arm, '#586954', 6);
-        this.line(arm, '#a8b596', 3.8);
-        this.circle(...arm[2], 2.6, '#e9c6a1', '#665a47', 1);
+    traveler(s, time) {
+      const c = this.ctx, swinging = !!s.rope;
+      const moving = s.status === 'playing' && !this.reduced;
+      const tilt = swinging ? -.36 - .72 * Math.atan2(s.x - s.rope.x, s.y - s.rope.y)
+        : s.status === 'playing' ? Math.atan2(s.vy, s.vx) * .42 : -.08;
+      // The cord terminates at the lifted palm, in the same frame as the figure.
+      if (swinging) {
+        const x = s.x + 20 * Math.cos(tilt) + 30 * Math.sin(tilt);
+        const y = s.y + 20 * Math.sin(tilt) - 30 * Math.cos(tilt);
+        const dx = x - s.rope.x, dy = y - s.rope.y;
+        const k = 15 / (Math.hypot(dx, dy) || 1);
+        const cord = [[s.rope.x + dx * k, s.rope.y + dy * k], [x, y]];
+        this.line(cord, '#75512e', 4);
+        this.line(cord, '#f2cd82', 1.7, [4, 4]);
       }
-      const kick = flying ? Math.sin(time * 12) * 5 : 0;
-      this.line([[1, 10], [-10, 22], [-17 - kick, 30]], '#516573', 5);
-      this.line([[1, 10], [13, 20], [17 + kick, 31]], '#516573', 5);
-      this.line([[-16-kick, 29], [-22-kick, 31]], '#625645', 3.4);
-      this.line([[17+kick, 30], [22+kick, 30]], '#625645', 3.4);
-      c.beginPath(); c.moveTo(-6, -9); c.quadraticCurveTo(1, -11, 7, -7); c.lineTo(8, 10);
-      c.quadraticCurveTo(2, 14, -7, 10); c.closePath(); c.fillStyle = '#b1c181'; c.fill();
-      c.strokeStyle = '#586954'; c.lineWidth = 1.3; c.stroke();
-      this.line([[3, 1], [5, 1], [5, 5], [3, 6]], '#77886e', .8);
-      this.circle(1, -19, 9.5, '#ebcaa7', '#665a47', 1.3);
-      c.beginPath(); c.moveTo(-9, -20); c.quadraticCurveTo(-12, -32, 1, -32);
-      c.quadraticCurveTo(10, -32, 12, -23); c.lineTo(14, -21); c.quadraticCurveTo(3, -22, -9, -20);
-      c.closePath(); c.fillStyle = '#99aa6e'; c.fill(); c.stroke();
-      this.line([[-6, -23], [-2, -24], [5, -24]], '#c8d2b8', .8);
-      this.line([[-8,-20],[-7,-16],[-4,-20],[-2,-18],[1,-21]], '#784a2a', 2.6);
-      this.circle(6, -18, 1.25, '#443526', null);
-      this.circle(2, -15, 1.6, '#e59a75', null);
-      this.line([[-6, 7],[5, 7]], '#879765', .9);
-      this.line([[4, -13], [7, -14]], '#846151', .85);
-      c.beginPath(); c.moveTo(-3, -9); c.lineTo(-18, -7); c.quadraticCurveTo(-24, -6 - speed / 100, -30, -13); c.lineTo(-24, -5); c.quadraticCurveTo(-16, 0, 1, -6); c.closePath(); c.fillStyle = rose; c.fill(); this.line([[-5, -8], [5, -8]], '#ba4829', 4);
+      c.save(); c.translate(s.x, s.y); c.rotate(tilt);
+      const kick = moving ? Math.sin(time * 11) * .17 : 0;
+      const leg = (turn, cloth) => {
+        c.save(); c.translate(-2, 4); c.rotate(turn);
+        paint(c, 'M-6 0Q-3 -7 5 -3L14 5 10 17 1 15 4 8Q-6 7 -6 0Z', cloth);
+        paint(c, 'M3 11L11 13 M6 8L10 6', null, '#c1ccbe', 1.2);
+        paint(c, 'M1 14L11 16Q20 14 19 22Q17 25 -1 21Z', '#b97542');
+        paint(c, 'M0 19 Q11 23 18 21M10 17l-1 2m4-2 -1 2', null, '#ffdc9e', 1.3);
+        c.restore();
+      };
+      leg(-.67 + kick, '#71888b'); leg(.28 - kick, '#89a3aa');
+      c.save(); c.translate(-7, -9); c.rotate(moving ? Math.sin(time * 8) * .1 : 0);
+      paint(c, 'M3 -3C-21 -8 -22 6 -45 -4L-37 4 -46 8Q-31 15 -17 6L1 4Z', '#da5b39', '#9c4c2c');
+      paint(c, 'M-38 3Q-28 8 -14 1M-34 1L-29 2', null, '#f59c5d');
       c.restore();
+      paint(c, 'M-9 -10L8 -9Q13 0 8 11Q-2 13 -15 7L-12 -3Z', '#adba72');
+      paint(c, 'M-12 -3Q-9 6 9 7L8 10Q-6 12 -14 6Z', '#879553', null);
+      paint(c, 'M5 -4L4 7M-9 1l7 1 -1 4 -6 -1Z', null, '#667248', 1);
+      // Hair, cheeks and the brim are separate silhouettes at phone scale.
+      paint(c, 'M-16 -23Q-21 -17 -27 -14L-22 -13 -26 -9Q-15 -4 -7 -9L4 -17Z', '#905335');
+      paint(c, 'M-15 -23Q-11 -36 4 -30Q11 -28 11 -21L13 -18 11 -16Q10 -8 -1 -9Q-15 -10 -15 -23Z', '#ffdbac');
+      paint(c, 'M-17 -26L8 -29Q5 -24 0 -24L1 -27Q-1 -22 -7 -19L-7 -23 -11 -17Q-13 -14 -17 -17Z', '#8b512d');
+      this.circle(5, -21, 1.9, '#492e21', null);
+      this.circle(.5, -16.5, 2.4, '#ef9877', null);
+      paint(c, 'M5 -15Q7 -12 9 -16 M2 -25l4 -1', null, '#754929', 1.2);
+      paint(c, 'M-20 -20Q-24 -34 -12 -39Q0 -45 9 -31L15 -31Q16 -28 -1 -27Q-13 -24 -20 -20Z', '#a7b269');
+      paint(c, 'M-19 -23Q-13 -28 8 -31M-10 -39Q-5 -37 -5 -29', null, '#697042', 1.2);
+      paint(c, 'M-17 -30Q-15 -36 -10 -36M-16 -28l4 -2', null, '#e6d99d', 1.7);
+      paint(c, 'M-12 -13Q-5 -9 6 -10L7 -6Q-5 -4 -14 -9Z', '#e8633c', '#a24729');
+      c.save();
+      if (!swinging) c.rotate(.54);
+      paint(c, 'M-5 -5Q-3 -10 4 -7L12 -11 15 -27 23 -25Q23 -3 3 1Q-4 2 -5 -5Z', '#c2c884');
+      paint(c, 'M15 -23L22 -21M-2 -6Q3 -3 9 -9', null, '#f5de99');
+      paint(c, 'M15 -27Q13 -31 16 -31Q17 -37 23 -34Q28 -31 22 -25Z', '#ffdaac');
+      c.restore(); c.restore();
     }
     burst(event) {
       if (this.reduced) return;
@@ -164,27 +197,19 @@
         const active = s.rope?.id === a.id, targetRing = selected?.id === a.id;
         this.line([[a.x - 2, 12], [a.x, a.y - 18]], '#dddccd', .9, [2, 5]);
         if (targetRing || active) this.circle(a.x, a.y, 29 + (this.reduced ? 0 : Math.sin(time * 3) * 2), '#eff2dd', '#819574', 1.25);
-        this.circle(a.x, a.y, 17, active ? '#b6c580' : '#e4e9c2', targetRing || active ? '#57744d' : '#75876c', 2);
-        this.circle(a.x, a.y, 9, '#fffef7', '#adb99c', 1.1);
-        c.beginPath(); c.ellipse(a.x - .8, a.y + 1.5, 19, 17, -.2, .3, Math.PI * 1.4); c.strokeStyle = '#b8c2a3'; c.lineWidth = .6; c.stroke();
+        this.circle(a.x, a.y, 18, active || targetRing ? '#eeb24d' : '#e9cf90', targetRing || active ? '#815020' : '#916e40', 2.4);
+        this.circle(a.x, a.y, 10, '#fffaf0', '#a27841', 1.6);
+        c.beginPath(); c.ellipse(a.x - .8, a.y + 1.5, 14, 14, -.2, 3, Math.PI * 1.84); c.strokeStyle = '#fff1bd'; c.lineWidth = 2.3; c.stroke();
         if (targetRing) this.line([[a.x - 5, a.y - 42], [a.x, a.y - 36], [a.x + 5, a.y - 42]], '#8da276', 1.5);
       }
       for (const star of level.stars) if (!s.collected.includes(star.id)) {
         const yy = star.y + (this.reduced ? 0 : Math.sin(time * 2 + star.id) * 3);
-        this.circle(star.x, yy, 22, '#fff4d1ae', null); this.star(star.x, yy, 14, '#ffcf55', '#9b682a');
+        this.star(star.x, yy);
       }
       for (const h of level.hazards) this.wheel(h, s.time);
       if (s.status === 'playing' && !this.reduced && dt > 0) { this.trail.push({ x: s.x, y: s.y }); if (this.trail.length > 23) this.trail.shift(); }
       this.trail.forEach((p, i) => { if (i % 3 === 0) this.circle(p.x, p.y, 1.5 + i / 25, '#a9b799' + Math.round(i / 23 * 65).toString(16).padStart(2, '0'), null); });
-      if (s.rope) {
-        const dx = s.x - s.rope.x, dy = s.y - s.rope.y;
-        const length = Math.hypot(dx, dy) || 1;
-        const cord = [[s.rope.x + dx * 14 / length, s.rope.y + dy * 14 / length],
-                      [s.x - dx * 33 / length, s.y - dy * 33 / length]];
-        this.line(cord, '#606a3b', 3.3);
-        this.line(cord, '#e2ca86', 1.3, [3, 4]);
-      }
-      this.stick(s, time);
+      this.traveler(s, time);
       for (const p of this.particles) {
         p.life -= dt * 1.2; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 160 * dt;
         c.globalAlpha = Math.max(0, p.life); c.fillStyle = p.color; c.fillRect(p.x, p.y, p.size, p.size * .6);

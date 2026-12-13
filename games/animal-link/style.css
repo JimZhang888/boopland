@@ -46,3 +46,7 @@ dialog{width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 30px);paddin
 }
 .sample svg { border: 1px solid #708b59; border-radius: 8px 6px; background: #ffe8bc; z-index: 1; }
 .rule-note, .score-paper { background-color: #fff8e7; border-color: #ccba98; }
+
+/* Let the slot shrink before ResizeObserver measures a rotated board. */
+.game-shell { grid-template-columns: minmax(0, 1fr); }
+.board-slot { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }

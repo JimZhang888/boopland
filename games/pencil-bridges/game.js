@@ -32,13 +32,29 @@
   function renderBoard() {
     const p = puzzle(), s = session(), result = E.analyze(p, s.values);
     const w = Math.max(1, $('board-wrap').clientWidth), h = Math.max(1, $('board-wrap').clientHeight);
-    const gap = Math.min((w - 58) / Math.max(1, p.width - 1), (h - 54) / Math.max(1, p.height - 1), 112);
-    const r = Math.max(14, Math.min(23, gap * .35));
+    // Let sparse maps spread out, while retaining room for the focus ring on the coast.
+    const cols = Math.max(1, p.width - 1), rows = Math.max(1, p.height - 1);
+    const radius = Math.min(45, w / (cols * 3.6 + 2.5), h / (rows * 3.6 + 2.5));
+    const margin = Math.max(27, radius * 1.52);
+    const gap = Math.min((w - 2 * margin) / cols, (h - 2 * margin) / rows, 238);
+    const r = Math.max(14, Math.min(45, gap * .32, margin - 6, margin / 1.47));
     const left = (w - gap * (p.width - 1)) / 2, top = (h - gap * (p.height - 1)) / 2;
     const points = p.islands.map(n => ({ x: left + n.x * gap, y: top + n.y * gap }));
     const active = document.activeElement?.getAttribute('data-node');
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.replaceChildren();
+    const sand = svgElement('radialGradient', { id:'sand', cx:'.37', cy:'.26', r:'.76' });
+    for (const [offset, color] of [[0,'#fff6d0'],[.78,'#f6dc9b'],[1,'#ebbf75']]) {
+      sand.append(svgElement('stop', { offset, 'stop-color':color }));
+    }
+    svg.append(sand);
+    // Keep shallows below all bridges and outside their pointer hit areas.
+    if (gap >= 62) for (const { x, y } of points) {
+      const pool = svgElement('g', { transform:`translate(${x} ${y}) scale(${r/23})`, class:'shallows', 'aria-hidden':'true' });
+      pool.append(svgElement('path', { d:'M-30 0Q-29-23-4-25C20-27 37-9 29 7Q23 29-3 27Q-32 25-30 0Z', fill:'#99cbc2' }));
+      pool.append(svgElement('path', { d:'M-29-12Q-36-2-29 10M-23 17Q-14 26 1 25M12 24Q25 21 28 10M30-5Q28-14 22-17M-24-15L-20-19', fill:'none', stroke:'#fffdf1', 'stroke-width':1.6 }));
+      svg.append(pool);
+    }
     const visibleNeighbors = selected === null ? [] : p.incident[selected].map(id => p.edges[id].a === selected ? p.edges[id].b : p.edges[id].a);
     if (selected !== null) for (const id of p.incident[selected]) {
       const e = p.edges[id], a = points[e.a], b = points[e.b];
@@ -48,11 +64,12 @@
       if (!s.values[e.id]) continue;
       const a = points[e.a], b = points[e.b];
       const group = svgElement('g', { 'data-edge': e.id, 'aria-hidden': 'true' });
-      const offsets = s.values[e.id] === 2 ? [-3.5, 3.5] : [0];
+      const offsets = s.values[e.id] === 2 ? [-4, 4] : [0];
       for (const offset of offsets) {
         const dx = e.horizontal ? 0 : offset, dy = e.horizontal ? offset : 0;
-        group.append(svgElement('path', { d: `M${a.x + dx} ${a.y + dy}L${b.x + dx} ${b.y + dy}`, class: 'bridge' }));
-        group.append(svgElement('path', { d: `M${a.x + dx + 1.1} ${a.y + dy + 1.1}L${b.x + dx + .6} ${b.y + dy + 1.1}`, class: 'bridge-echo' }));
+        const d = `M${a.x + dx} ${a.y + dy}L${b.x + dx} ${b.y + dy}`;
+        group.append(svgElement('path', { d, class:'bridge' }));
+        group.append(svgElement('path', { d, class:'bridge-echo' }));
       }
       group.append(svgElement('path', { d: `M${a.x} ${a.y}L${b.x} ${b.y}`, class: 'edge-hit' }));
       svg.append(group);
@@ -68,9 +85,9 @@
       node.append(svgElement('path', { d: 'M-18 4q2 2 4 2m25-17 4 1m-2 23 5-2', class: 'shore-marks', 'aria-hidden': 'true', transform: 'scale(' + (r / 23) + ')' }));
       node.append(svgElement('path', { d: 'M-22 16q3 2 7 1m28-38q5 1 7 4', class: 'coast-marks', 'aria-hidden': 'true', transform: 'scale(' + (r / 23) + ')' }));
       node.append(svgElement('circle', { r: r + 4, class: 'focus-ring' }));
-      node.append(svgElement('text', { x: 0, y: 1, style: `font-size:${Math.min(23, r * 1.1)}px` }, n.need));
-      node.append(svgElement('text', { x: -r * .56, y: -r * .62, style: `font-size:${Math.max(7, r * .34)}px;font-weight:400;fill:#67715c` }, islandName(n.id)));
-      if (complete) node.append(svgElement('text', { x: r * .48, y: r * .57, class: 'complete-mark', style: `font-size:${Math.max(8, r * .4)}px` }, '✓'));
+      node.append(svgElement('text', { x: 0, y: 1, style: `font-size:${Math.min(38, r * 1.06)}px` }, n.need));
+      node.append(svgElement('text', { x: -r * .48, y: -r * .54, style: `font-size:${Math.max(7, r * .34)}px;font-weight:400;fill:#60532e` }, islandName(n.id)));
+      if (complete) node.append(svgElement('text', { x: r * .47, y: r * .51, class: 'complete-mark', style: `font-size:${Math.max(8, r * .51)}px` }, '✓'));
       svg.append(node);
     }
     if (active !== null && active !== undefined) svg.querySelector(`[data-node="${active}"]`)?.focus({ preventScroll: true });

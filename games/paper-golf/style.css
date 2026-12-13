@@ -21,3 +21,10 @@
 .score-hole.current { border-color: #b65b34; background-color: #f9eace; }
 
 .result-symbol.won { height: 1.2em; background: url("cup.svg") center / contain no-repeat; }
+.margin-caption { left: 36%; color: #666c4c; text-shadow: 0 1px 3px #fff4de; }
+@media (orientation: portrait) {
+  .margin-caption { left: 5%; }
+}
+@media (max-height: 480px) {
+  .margin-caption { display: none; }
+}

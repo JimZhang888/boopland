@@ -65,6 +65,7 @@
   }
   function renderDialog() {
     const kind = dialogKind, done = kind === 'won', failed = kind === 'caught';
+    dialog.dataset.kind = kind;
     setText('dialog-kicker', t(kind === 'help' ? 'help' : 'chapter', { n: s.index + 1 }));
     setText('dialog-title', t(done ? 'won' : failed ? 'caught' : kind === 'paused' ? 'paused' : kind === 'help' ? 'help' : 'intro'));
     setText('dialog-note', t(done ? s.index === 2 ? 'completed' : 'wonNote' : failed ? 'caughtNote' : kind === 'paused' ? 'pauseNote' : 'objective'));

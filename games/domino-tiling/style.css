@@ -116,37 +116,37 @@ dialog p { font-size:14px; line-height:1.6; }
 }
 @media (prefers-reduced-motion:no-preference) { button { transition:background .12s,transform .12s; } }
 
-.board {
-  background-image: repeating-linear-gradient(119deg, transparent 0 7px, #99805811 7px 8px);
-}
-.tile {
-  background-image: repeating-linear-gradient(143deg, transparent 0 6px, #626d4e1d 6px 7px);
-  box-shadow: inset 0 -2px 0 #8e947337, inset 0 0 0 2px #fffaf197, 1px 2px 0 #69665236;
-}
-.tile::after { border-style: dashed; }
-
-/* 多米诺数阵 · 噗通纸绘 */
-.stage, .ledger {
-  background-color: var(--folio);
-  background-image: url("../../assets/game-grain.svg");
-  border-color: var(--pencil-edge);
-  box-shadow: var(--paper-shadow);
-}
-.board { background: url("../../assets/game-grain.svg"), #fff9e7; border-color: #997549; }
-.tile:not(.duplicate) { border-color: #70834d; background-color: #dce7b9; }
-.tile:nth-child(2n):not(.duplicate) { background-color: #fbe2a8; }
-.tile:nth-child(3n):not(.duplicate) { background-color: #d6e8de; }
-.cells .cell.selected { background-color: #ffda89; box-shadow: inset 0 0 0 2px #ae5f31; }
-.pair-chip { border-color: #bfa17c; }
-
-.stage {
- background: url("../../assets/game-grain.svg"),#ede6d3; border-color:#795932;
- box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
-}
+/* Number sheet. The matching entry keeps its ink when another pair is removed. */
+.stage {background:url("../../assets/game-grain.svg"),#fffaf0a6;border-radius:12px 9px 13px 8px}
 .stage .board {
- background: url("../../assets/desk-timber.svg"),#fff1ce; border-color:#795932;
- box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+  background:url("../../assets/game-grain.svg"),#fff4d9;
+  border:1px solid #b18859;border-radius:9px 6px 10px 8px;
+  box-shadow:0 2px #dab887,0 4px #fff4d7,0 5px #b69262,1px 8px 8px #8356291f;
 }
-.cells .cell { color:#393e2d; font-weight:600; text-shadow:1px 1px #fffadc; }
-.cells .cell.selected {background-color:#f3b54e91;}
-.tile-layer .tile {background-image:url("../../assets/game-grain.svg");box-shadow:inset 0 0 0 3px #fffbde82,0 2px #784c2c88;}
+.board:after {inset:2px;border-color:#ba864441;transform:rotate(-.14deg)}
+.cell {
+  font-family:Georgia,"Times New Roman",serif;font-weight:600;color:#3b4b31;
+  border-color:#ba935e8c;text-shadow:0 1px #fff9e4;
+}
+.cells .cell.selected {background:#ffdfac73;box-shadow:inset 0 0 0 3px #c3663b;border-radius:9px 7px 11px 6px}
+.cells .cell.hinted {box-shadow:inset 0 0 0 3px #886592;border-radius:9px}
+[data-ink="0"] {--wash:#dbe7b7;--rim:#768e4c}
+[data-ink="1"] {--wash:#ffdfa0;--rim:#ba812c}
+[data-ink="2"] {--wash:#cbe5dc;--rim:#618d83}
+[data-ink="3"] {--wash:#e6d7e9;--rim:#9c7b9c}
+.tile:not(.duplicate),.pair-chip.used {background-color:var(--wash);border-color:var(--rim)}
+.tile {
+  background-image:url("../../assets/game-grain.svg"),linear-gradient(148deg,#fff9df70,transparent 55%,#99673414);
+  box-shadow:inset 0 0 0 2px #fff9e690,0 1px 2px #784c2c40;
+  border-radius:12px 9px 14px 8px / 9px 12px 9px 11px;
+}
+.tile:after {border-style:dashed;border-color:#92663745}
+.tile.duplicate,.pair-chip.duplicate {border-color:#ae4333;background-color:#f9cdc0;color:#84352c}
+.wall-mark {background:#9c4a2c;box-shadow:1px 0 #fff4cf}
+.ledger {background:url("../../assets/game-grain.svg"),var(--folio);border-color:#c5ab80}
+.pair-chip {border-color:#ccb48e}
+@media(min-width:760px) and (min-height:501px) {
+  .ledger h2,#pair-count {font-size:15px}
+  .ledger {padding:16px 11px}
+  .ledger-heading {margin-bottom:12px}
+}

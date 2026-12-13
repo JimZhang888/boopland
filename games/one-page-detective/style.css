@@ -24,3 +24,17 @@
 .notebook { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 .scene-paper { background-image: linear-gradient(#fff2dcb3, #fff2dcb3), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .witness, .evidence-detail { border-color:#c2a677; }
+
+/* Keep the number and the object itself tappable. */
+.scene { container-type: inline-size; }
+.scene>svg { stroke: #715e49; }
+.scene-paper { background-image: linear-gradient(#fff5dece,#fff5dece),url("../../assets/paper-play/oak.webp"); }
+.scene .hotspot { box-shadow: none; width: clamp(33px,14cqw,44px); height: clamp(33px,14cqw,44px); min-height: 0; }
+.hotspot span { width: clamp(21px,7cqw,28px); height: clamp(21px,7cqw,28px); font: bold 14px Georgia,serif; background:#fff8e4; color:#655239; }
+.hotspot.found span { background:#59745c; color:#fffef6; }
+.hotspot.selected span { outline: 2px solid #b86842; outline-offset: 2px; }
+.hotspot i { position:absolute; width:clamp(22px,10cqw,48px); aspect-ratio:1; transform:translate(-50%,-50%); }
+@media (max-height:650px) and (max-width:760px) {
+  .scene-caption { display:none; }
+  .scene-paper { padding: 4px 6px; }
+}

@@ -26,6 +26,25 @@
     if (className) b.className = className;
     b.addEventListener('click', action); return b;
   }
+  // One window row per floor, from the same drawing in the field guide and grid.
+  function tower(height) {
+    const roof = 89 - height * 13;
+    const windows = Array.from({ length:height }, (_, i) =>
+      `<path d="M6 ${roof+5+i*13}l7-.2v8H6z m11 0h7v8h-7z" fill="#fff8df" stroke="#7e63499c" stroke-width=".85"/>`
+    ).join('');
+    return `<svg viewBox="0 0 36 96" class="tower" aria-hidden="true" data-height="${height}">
+      <ellipse cx="17" cy="91" rx="16" ry="2.2" fill="#85674635"/>
+      <g stroke="#856341" stroke-width="1.15" stroke-linejoin="round">
+        <path d="M2 91L2 ${roof}l5-4 27 .4-.3 ${90-roof}L29 91Z" fill="var(--wall)"/>
+        <path d="M29 91V${roof}l5-4-.3 ${90-roof}Z" fill="#78462d38"/>
+        <path d="M2 ${roof}l5-4 27 .4-5 4Z" fill="#fff1c1"/>
+        <path d="M4 89l-.2 ${roof-87}h23" fill="none" stroke="#fff5cf9e"/>
+        ${windows}
+      </g>
+    </svg>`;
+  }
+  document.querySelector('.skyline').innerHTML = [2, 3, 1, 4].map(tower).join('');
+
   function renderTimer() {
     $('timer').textContent = formatTime(state.elapsed);
     $('timer').setAttribute('aria-label', t('time', { time: formatTime(state.elapsed) }));
@@ -79,7 +98,7 @@
         cell.setAttribute('aria-pressed', String(index === state.selected));
         const noteValues = Array.from({ length: n }, (_, j) => j + 1).filter(v => state.notes[index] & (1 << v));
         cell.setAttribute('aria-label', t('cellLabel', { row: r + 1, col: c + 1, value: value ? t('height', { value }) : noteValues.length ? t('noteValues', { values: noteValues.join(', ') }) : t('empty'), extra: (level.givens[index] ? t('fixed') : '') + (conflicts.has(index) ? t('conflict') : '') }));
-        if (value) { cell.textContent = value; cell.dataset.height = value; }
+        if (value) { cell.textContent = value; cell.dataset.height = value; cell.insertAdjacentHTML('afterbegin', tower(value)); }
         else if (noteValues.length) {
           const notes = document.createElement('span'); notes.className = 'note-grid'; notes.setAttribute('aria-hidden', 'true');
           for (let v = 1; v <= n; v++) { const note = document.createElement('span'); note.textContent = noteValues.includes(v) ? v : ''; notes.append(note); }
@@ -150,7 +169,13 @@
       for (let i = 1; i <= 4; i++) { const item = document.createElement('li'); item.textContent = t(`rule${i}`); list.append(item); }
       body.append(list);
       const example = document.createElement('div'); example.className = 'example'; example.setAttribute('role', 'img'); example.setAttribute('aria-label', t('exampleLabel'));
-      [2, 1, 4, 3].forEach((v, i) => { const tower = document.createElement('span'); tower.textContent = v; tower.style.setProperty('--h', v); tower.setAttribute('aria-hidden', 'true'); if (i % 2) tower.className = 'hidden-tower'; example.append(tower); });
+      [2, 1, 4, 3].forEach((v, i) => {
+        const building = document.createElement('span');
+        building.innerHTML = tower(v) + v;
+        building.setAttribute('aria-hidden', 'true');
+        if (i % 2) building.className = 'hidden-tower';
+        example.append(building);
+      });
       body.append(example, paragraph('helpNotes'), paragraph('helpHints'), paragraph('keyboard'), paragraph('saveText'));
       if (!storageAvailable) body.append(paragraph('storageOff'));
       addAction('play', closeDialog, true);

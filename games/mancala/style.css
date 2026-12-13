@@ -41,18 +41,50 @@ dialog[open]{display:flex;flex-direction:column}
   border-color: var(--pencil-edge);
   box-shadow: var(--paper-shadow);
 }
-.board-stage .board { background: url("../../assets/game-grain.svg"), repeating-linear-gradient(177deg,#ebc896 0 7px,#e6c18d 7px 8px); border-color: #a67547; }
-.pits .pit:not(.sown,.hinted,.last), .board .store { background-color: #ffedc7; border-color: #a57544; }
-.seed-bed .seed { border-color: #805237; box-shadow: inset -1px -1px #764b2a33, 1px 1px 0 #643c2433; }
-.seed-bed .seed:nth-child(3n+1) { background-color: #e79861; }
-.seed-bed .seed:nth-child(3n+2) { background-color: #b4bb72; }
-.seed-bed .seed:nth-child(3n) { background-color: #edc053; }
-.pit-count { color: #52391f; }
 
 .board-stage .board {
- background: url("../../assets/desk-timber.svg"),#d69e58; border-color:#795932;
- box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+  background:url("../../assets/desk-timber.svg"),url("../../assets/game-grain.svg"),#edc08b;
+  border-color:#976239;
+  box-shadow:inset 0 2px 0 #ffedb5,0 3px 0 #a26c41,0 6px 9px #78431f29;
 }
-.board .pits .pit:not(.sown,.hinted,.last) {background:url("../../assets/desk-timber.svg"),#f6d8a1;box-shadow:inset 0 4px 0 #9d662e,inset 1px 7px 7px #53240945,0 2px 0 #fff0c6; border-color:#824c25;}
-.board .seed-bed .seed {background-image:radial-gradient(circle at 30% 26%,#fffad9 0 9%,transparent 17%,#77441c55 86%);border:1px solid #75431e;box-shadow:0 1px 0 #91642e;}
-.pit-count {color:#4f301a;text-shadow:1px 1px 0 #fff5cd;}
+.center-line span {line-height:1;height:auto;background:transparent;margin:0;transform:translateY(-50%);color:#825735}
+.board .store, .board .pit {
+  background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 50% 70%,#ffe9b9 17%,#f5cd91 71%,#cf925e 100%);
+  box-shadow:inset 0 3px 6px #82452166,inset 0 1px #9e582e,0 2px 0 #ffedbd;
+  border-color:#a86b3f;
+}
+.board .pit.human:enabled {
+  border-color:#627342;
+  background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 50% 70%,#f4efc5 17%,#e3dea5 72%,#baa573);
+}
+.board .pit.human:enabled:hover,.board .pit.hinted {background-color:#e1edc3;background-image:url("../../assets/game-grain.svg")}
+.board .pit.last,.board .store.last {outline-color:#954226;outline-offset:1px}
+.board .pit.hinted {outline-offset:1px;outline-color:#3b592c}
+.board .seed-bed {container-type:size;inset:3px 4px;overflow:visible}
+.board .seed {
+  left:var(--across);top:var(--along);width:clamp(5px,21cqmin,23px);height:clamp(7px,27cqmin,30px);
+  border:1px solid #97562c;opacity:1;background-color:#ec9454;
+  background-image:radial-gradient(ellipse at 32% 25%,#fffad9d9 0 4%,transparent 16%),linear-gradient(137deg,#fff4bc60,transparent 55%,#84361170);
+  box-shadow:inset 1px 1px 1px #ffedbd99,inset -1px -2px 1px #74381133,0 2px 2px #74412354;
+}
+.board .seed-bed:has(:nth-child(5)) .seed {width:clamp(5px,17cqmin,20px);height:clamp(6px,21cqmin,24px)}
+.board .seed-bed:has(:nth-child(7)) .seed {width:clamp(4px,13cqmin,16px);height:clamp(5px,16cqmin,19px)}
+.board .seed:nth-child(3n+2) {background-color:#b5bc74;border-color:#787240}
+.board .seed:nth-child(3n) {background-color:#edbd48;border-color:#a36c21}
+.board .seed::after {content:"";position:absolute;inset:27% 26% 23% 39%;border-left:1px solid #fff5d6ba;border-radius:60%}
+.board .pit-count,.store strong {color:#50351f;text-shadow:0 1px 2px #fffad8,0 0 4px #fffad8}
+.board .pit-number {right:11%;color:#604527}
+@container (aspect-ratio < 4/5) {
+  .board .store .seed {left:var(--along);top:var(--across)}
+}
+@media(max-width:700px) and (min-height:520px){
+  .center-line span {transform:none}
+  .board .pit-number {right:8%}
+  .board .store .seed-bed {inset:1px 5px}
+}
+
+.dialog-head h2 {text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:440px) {
+  .dialog-head h2 {font-size:clamp(19px,5.5vw,24px)}
+  .dialog-head {gap:6px}
+}

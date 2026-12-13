@@ -55,7 +55,16 @@
   }
   function terrain(ctx,c,top,bottom,half) {
     const polygon = (pts,fill) => path(ctx,pts,null,fill,1,true);
-    ctx.fillStyle='#f4f0e3';ctx.fillRect(-half,top,half*2,bottom-top);
+    const snow=ctx.createLinearGradient(-177,0,177,0);
+    snow.addColorStop(0,'#dbe6df'); snow.addColorStop(.28,'#f4f5ed');
+    snow.addColorStop(.66,'#fffaf0'); snow.addColorStop(1,'#e4ebe5');
+    ctx.fillStyle=snow;ctx.fillRect(-half,top,half*2,bottom-top);
+    // Blue-grey washes underneath the trees, anchored to the course.
+    for (let i=Math.floor(top/67)-1; i<=Math.ceil(bottom/67)+1; i++) {
+      const y=i*67, side=i%2===0?-1:1, edge=edges(c,y)[side<0?0:1];
+      oval(ctx,edge,y,48+noise(i)*30,10,'#8ea7a91f',-.27);
+      oval(ctx,edge,y+8,62,2,'#9cb8b722',-.27);
+    }
     for(const side of [-1,1]) {
       // Each contour follows the piste, with more relief farther into the forest.
       for(let band=0;band<7;band++) {
@@ -97,20 +106,26 @@
     for(const d of c.drifts) if(d.y>top-28&&d.y<bottom+28)drift(ctx,d);
   }
   function flag(ctx,x,y,dir,color) {
-    oval(ctx,x-3,y+1,4.8,1.3,'#90a79b80',-.25);
-    path(ctx,[[x,y],[x+dir*.8,y-17]],ink,null,1.45);
-    const a=x+dir*.8;
-    path(ctx,[[a,y-17],[a+dir*8.9,y-16.6],[a+dir*12,y-13.2],[a+dir*9,y-10],[a+dir*.3,y-10.6]],color,color,.7,true);
-    path(ctx,[[a+dir*2,y-15.3],[a+dir*8,y-15]],'#fff6e1',null,.65);
-    path(ctx,[[a+dir*2,y-12.1],[a+dir*6,y-11.8],[a+dir*8,y-12]],'#fff6e1bf',null,.6);
+    ctx.save();ctx.translate(x,y);ctx.scale(dir,1);
+    oval(ctx,4,1,8,1.7,'#69878252',.12);
+    path(ctx,[[0,0],[.6,-22]],'#675849',null,1.9);
+    path(ctx,[[0,-2],[.2,-7]],'#c49166',null,.85);
+    ctx.beginPath();ctx.moveTo(.5,-21);
+    ctx.bezierCurveTo(6,-24,11,-18,18,-21);
+    ctx.lineTo(15,-16);ctx.lineTo(18,-12);
+    ctx.bezierCurveTo(9,-9,7,-15,.5,-12);ctx.closePath();
+    ctx.fillStyle=color;ctx.fill();ctx.lineWidth=.9;ctx.strokeStyle=ink;ctx.stroke();
+    path(ctx,[[2,-19],[6,-19.6],[12,-17.9],[14,-18]],'#fff2cd',null,.95);
+    path(ctx,[[2,-14.4],[6,-15],[11,-13.5]],'#ffecd9aa',null,.7);
+    oval(ctx,.6,-22,1.4,1.3,'#975b37');ctx.restore();
   }
   function gate(ctx,g,i,status,next) {
     const left=g.x-g.width/2, right=g.x+g.width/2;
     const color=i%2===0?warm:blue;
     ctx.save();ctx.setLineDash([2.4,3.1]);path(ctx,[[left,g.y],[right,g.y]],next?'#8a9d91':'#bbc8be',null,.8);ctx.restore();
     flag(ctx,left,g.y,-1,color);flag(ctx,right,g.y,1,color);
-    ctx.font='bold 8px Consolas, monospace';ctx.textAlign='center';ctx.fillStyle=ink;
-    ctx.fillText(String(i+1).padStart(2,'0'),left-8,g.y+9);
+    ctx.font='bold 10px Consolas, monospace';ctx.textAlign='center';ctx.fillStyle=ink;
+    ctx.fillText(String(i+1).padStart(2,'0'),left-8,g.y+12);
     if(next||status!==undefined){
       const x=g.x,y=g.y-2;
       if(next){path(ctx,[[x-3,y-6],[x,y-3],[x+3,y-6]],color,null,1.3);path(ctx,[[x-3,y-10],[x,y-7],[x+3,y-10]],color,null,1);}
@@ -133,7 +148,13 @@
   function skier(ctx,s) {
     ctx.save();ctx.translate(s.x,s.y);ctx.rotate(-s.angle);
     if (racer?.naturalWidth) {
-      ctx.drawImage(racer,-14,-15,28,28);
+      oval(ctx,-3,9,14,5,'#536a6640',-.15);
+      // Keep the skis on the track centre while giving the face room above it.
+      for (const side of [-1,1]) {
+        path(ctx,[[side*6,-6],[side*10,-9],[side*15,-16]],'#ffffffdc',null,3);
+        oval(ctx,side*12,-8,2.2,1.2,'#fff',-.3);
+      }
+      ctx.drawImage(racer,-19,-23,38,38);
       ctx.restore();
       return;
     }

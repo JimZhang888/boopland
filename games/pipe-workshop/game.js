@@ -3,6 +3,9 @@
   const E = window.PipeWorkshop, I = window.BooplandI18n, Art = window.PipeWorkshopArt;
   const t = (key, values) => I.t('pipeWorkshop.' + key, { totalLevels: E.LEVELS.length, ...values });
   const $ = id => document.getElementById(id);
+  // Use the same port masks and live gauges in the example and on the board.
+  document.querySelector('.help-sketch').innerHTML = [2, 10, 8]
+    .map((mask, i) => Art.tile(mask, i === 0, i === 2, false, '')).join('');
   const STORE_KEY = 'boopland-pipe-workshop-v1';
   const board = $('board'), stage = $('board-stage');
   let raw = null, storageAvailable = true, restored = null;

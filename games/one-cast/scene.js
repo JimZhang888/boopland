@@ -14,7 +14,14 @@
   }
   class Scene {
     constructor(canvas) { this.canvas=canvas; this.ctx=canvas.getContext('2d'); this.motion=matchMedia('(prefers-reduced-motion: reduce)'); this.resize(); }
-    resize() { const r=this.canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2); this.width=r.width;this.height=r.height;this.dpr=dpr;this.canvas.width=Math.round(r.width*dpr);this.canvas.height=Math.round(r.height*dpr); }
+    resize() {
+      const r=this.canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+      this.width=r.width; this.height=r.height; this.dpr=dpr;
+      const scale=this.sceneScale=Math.min(r.width/780,r.height/560);
+      this.canvas.parentElement.style.setProperty('--float-x', (r.width/2+133*scale)+'px');
+      this.canvas.parentElement.style.setProperty('--float-y', (r.height/2+98*scale)+'px');
+      this.canvas.width=Math.round(r.width*dpr); this.canvas.height=Math.round(r.height*dpr);
+    }
     path(d,fill,stroke=ink,width=1.5) { const c=this.ctx,p=new Path2D(d); c.lineWidth=width;c.strokeStyle=stroke;if(fill){c.fillStyle=fill;c.fill(p);}if(stroke)c.stroke(p); }
     ellipse(x,y,rx,ry,fill,stroke=ink,width=1.2){const c=this.ctx;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}}
     fish(x,y,s,fish,flip=false) { const c=this.ctx;c.save();c.translate(x,y);c.scale(flip?-s:s,s);this.path('M-20 0-38-13-34 14Z',fish.color);this.path('M-26 0Q-5-25 26-2Q10 25-26 0Z',fish.color);this.path('M-10-13 0-24 7-14M-7 16 2 24 9 12',fish.color);this.path('M13-10Q7 0 13 12M-12 4-1-3-5 8',null,ink,1);this.ellipse(18,-3,1.8,1.8,ink,null);if(fish.id==='perch')this.path('M-12-10-9 12M-3-14 0 15M5-12 7 12',null,'#718267',2);if(fish.id==='koi')this.path('M-15-8Q-2-17 1-2T11 10Q-4 17-15-8Z','#bb8a71',null);if(fish.id==='starfish')this.path('m-2-9 2 6 6 1-5 4 2 6-5-3-5 2 1-6-4-4 6-1Z','#f7efcb','#9a977b',.7);c.restore(); }
@@ -23,12 +30,12 @@
       const t=this.motion.matches?0:game.clock/1000;
       c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#f9f8ef';c.fillRect(0,0,w,h);
       if (willows?.naturalWidth) {
-      c.save(); c.globalAlpha = .83;
+      c.save(); c.globalAlpha = .73;
       c.drawImage(willows, 0, 0, w, h);
       c.restore();
     }
     // Keep the complete illustration visible in tall and short viewports.
-      const scale=Math.min(w/950,h/560);c.translate((w-950*scale)/2,(h-560*scale)/2);c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';
+      const scale=this.sceneScale;c.translate((w-950*scale)/2,(h-560*scale)/2);c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';
       if (!willows?.naturalWidth) {
     this.ellipse(730,112,37,35,'#efe4c6',null);
       this.path('M695 112q10 34 43 35M678 153q52 10 106-5',null,'#e1d4b1',1);
@@ -48,11 +55,16 @@
       this.path('M795 420q3-15 11-10-5 15-11 10','#dfc3b7','#ad998b',.8);
       c.save();c.globalAlpha=.12;this.fish(695+Math.sin(t*.35)*17,431,1.05,OneCast.FISH[2],true);this.fish(470+Math.sin(t*.2)*25,468,.7,OneCast.FISH[0]);c.restore();
       // Foreground island and the tilted, plank-built pier.
-      this.path('M-12 427 159 400 167 434 -11 464Z','#c49a67','#896a4d',1.6);
-    for (let i=0;i<6;i++) {
-      const x=4+i*25, y=424-i*4;
-      this.path('M'+x+' '+y+'l8 34m-2-30 5 19',null,'#846347',1.4);
-    }
+      const extension = Math.max(0,(w/scale-950)/2);
+      this.path(`M${-12-extension} ${427+extension*.16} 159 400 167 434 ${-12-extension} ${464+extension*.16}Z`,'#c49a67','#896a4d',1.6);
+      for (let i=-Math.ceil(extension/31);i<5;i++) {
+        const x=4+i*31, y=424-i*4.96;
+        c.save(); c.translate(x,y);
+        this.path('M0 1l8 34m-3-30 6 25M9 9l12-2m-7 19 11-2',null,'#846347',1.25);
+        this.path('M3 1l26-4M11 31l24-4m-19-14 10-1',null,'#ebc291',1.8);
+        this.ellipse(10,5,1.6,1.3,'#8b6949',null);
+        c.restore();
+      }
       this.path('M135 416 396 378 401 402 140 447Z','#c4b899','#8e896d',1.3);
       this.path('M139 403 389 363 406 387 146 433Z','#e2d5b8','#8b8b6f',1.7);
       this.path('M139 406 388 367M148 429 403 385M168 400 178 426M204 394 218 420M245 387 259 412M288 380 302 405M330 374 345 397M368 367 384 389',null,'#9b967b',1);
@@ -93,16 +105,24 @@
       const c = this.ctx;
       const bx=active?tipX+(608-tipX)*cast:496, by=active?tipY+(378-tipY)*cast-Math.sin(cast*Math.PI)*90:270;
       const bob=game.state==='bite'?Math.sin(t*21)*5:Math.sin(t*2)*2;
-      this.path(`M${tipX} ${tipY}Q${tipX+28} ${tipY+80} ${bx} ${by+bob}`,null,'#8c9881',1);
+      const size = Math.max(1, Math.min(1.9, .76 / this.sceneScale));
+      this.path(`M${tipX} ${tipY}Q${tipX+28} ${tipY+80} ${bx} ${by+bob}`,null,'#526861',1.5*size);
+      c.save();
+      c.translate(bx,by);
+      c.scale(size,size);
       if(game.state==='waiting'||game.state==='bite') {
-        const r=game.state==='bite'?27:18;
-        this.ellipse(bx,by+12,r+Math.sin(t*2)*4,6,null,'#9fbba8',1);
-        this.ellipse(bx,by+13,r+14+Math.sin(t*2)*4,10,null,'#c3d4c7',.9);
+        const r=(game.state==='bite'?30:22)+Math.sin(t*2)*4;
+        this.ellipse(0,9,r,6,'#daeee37a','#568680',1.8);
+        this.ellipse(0,10,r+12,10,null,'#f9f6db',2);
+        this.path('M-40 8q8-6 21-6m38 16q17-1 23-9M-14 23l22-1',null,'#637e74',1.5);
       }
-      this.path(`M${bx} ${by-10+bob}v8`,null,'#8b8a6d',1.3);
-      this.ellipse(bx,by+bob,4,8,'#bf8a74','#766f5e',1);
-      this.path('M'+(bx-1.8)+' '+(by+bob-4)+'q-1.5 3-.8 5',null,'#ead1b0',.7);this.path(`M${bx-3.7} ${by+bob+1}h7.4`,null,'#f7f1dc',2.5);
-      if(game.state==='bite'){for(let i=0;i<4;i++){const sx=bx-27+i*17;this.path(`M${sx} ${by-14}l${i<2?-4:4} -7`,null,'#8fae98',1.5);}}
+      c.translate(0,bob/size);
+      this.path('M0-17V-6',null,'#624937',2);
+      this.ellipse(0,0,8,11,'#d25936','#704836',1.6);
+      this.path('M-7-1Q0 1 7-1L6 5Q0 7-6 5Z','#fff5d6',null);
+      this.path('M-4-4q0-3 3-4',null,'#ffe5ba',2);
+      if(game.state==='bite') this.path('M-14-7l-8-7m36 7 8-9m-6 17 8-2m-40 2-9-4',null,'#fff6d2',3);
+      c.restore();
       // Caught fish springs out of the water then rests above the pier.
       if(game.result?.type==='catch') {
         const fish=OneCast.FISH.find(f=>f.id===game.result.fish),p=this.motion.matches?1:Math.min(1,game.elapsed/700),fx=608-190*p,fy=378-75*p-Math.sin(p*Math.PI)*120;

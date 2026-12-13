@@ -68,6 +68,33 @@
     c.beginPath(); c.moveTo(0, 5); c.lineTo(-3, -43);
     c.moveTo(-1, -13); c.lineTo(-13, -23); c.moveTo(-2, -22); c.lineTo(7, -32); c.stroke(); c.restore();
   }
+  function drawHollow(c, end) {
+    c.save();
+    c.translate(end.x, end.y);
+    leaf(c, 20, -15, .94, .7);
+    leaf(c, 19, -14, .18, .55);
+    // A low cut stump. Its dark centre stays on the last point of the track.
+    c.beginPath();
+    c.moveTo(-34, -2);
+    c.quadraticCurveTo(-34, 14, -39, 24);
+    c.bezierCurveTo(-30, 31, -19, 26, -12, 35);
+    c.quadraticCurveTo(0, 41, 18, 31);
+    c.quadraticCurveTo(35, 33, 39, 22);
+    c.lineTo(34, -3); c.closePath();
+    c.fillStyle = '#c18c5e'; c.fill(); c.strokeStyle = '#775336'; c.lineWidth = 2; c.stroke();
+    for (let i = -3; i <= 3; i++) {
+      const x = i * 10, y = 35 - Math.abs(i) * 3;
+      c.beginPath(); c.moveTo(x, 7); c.lineTo(x + i, y);
+      c.strokeStyle = i % 2 ? '#865332' : '#edbd82'; c.stroke();
+    }
+    for (const [rx, ry, fill] of [[35,30,'#f4cc90'], [29,25,'#ebbb7e'], [21,19,'#654330']]) {
+      c.beginPath(); c.ellipse(0, 0, rx, ry, -.15, 0, Math.PI * 2);
+      c.fillStyle = fill; c.fill(); c.lineWidth = rx === 29 ? 1 : 2; c.strokeStyle = '#885734'; c.stroke();
+    }
+    c.beginPath(); c.ellipse(0, 3, 18, 14, -.2, Math.PI, Math.PI * 2);
+    c.strokeStyle = '#483728'; c.lineWidth = 4; c.stroke();
+    c.restore();
+  }
   function cacheBackground() {
     background = document.createElement('canvas');
     background.width = Math.ceil(E.WIDTH * pixelScale); background.height = Math.ceil(E.HEIGHT * pixelScale);
@@ -86,12 +113,22 @@
     }
     const path = game.path.samples;
     pencilPath(c, path, 58, '#ab88594f');
-    pencilPath(c, path, 54, '#ae9168');
-    pencilPath(c, path, 51, '#efd7aa');
-    pencilPath(c, path, 45, '#ab8b64');
-    pencilPath(c, path, 42, '#cfb38b');
-    pencilPath(c, path, 33, '#dfc596');
-    c.setLineDash([2, 11]); pencilPath(c, path, 1.5, '#a6b09490'); c.setLineDash([]);
+    pencilPath(c, path, 54, '#956b40');
+    pencilPath(c, path, 50, '#f8d799');
+    pencilPath(c, path, 42, '#bb8751');
+    pencilPath(c, path, 38, '#e4b879');
+    pencilPath(c, path, 30, '#f2cd92');
+    // Short strokes follow the bend of each wooden rail.
+    for (let s = 17; s < game.path.length - 60; s += 21) {
+      for (const side of [-1, 1]) {
+        const offset = side * (21 + Math.sin(s * .7) * 2);
+        const points = [0, 5, 10, 14].map(d => {
+          const p = game.path.at(s + d);
+          return {x:p.x - p.ty * offset, y:p.y + p.tx * offset};
+        });
+        pencilPath(c, points, 1.4, side === 1 ? '#ffefc3' : '#af754d80');
+      }
+    }
     const edge = side => path.filter((_, i) => i % 3 === 0).map(p => {
       const v = game.path.at(p.s); return { x:p.x - v.ty * 25 * side, y:p.y + v.tx * 25 * side };
     });
@@ -109,15 +146,10 @@
     c.save(); c.translate(start.x, start.y); c.rotate(Math.atan2(start.ty, start.tx));
     c.beginPath(); c.ellipse(0, 0, 10, 27, 0, 0, Math.PI * 2); c.fillStyle = '#becbad'; c.fill();
     c.strokeStyle = '#829673'; c.lineWidth = 1.5; c.stroke(); c.restore();
-    c.save(); c.translate(end.x, end.y);
-    c.fillStyle = '#d2c4a6'; c.strokeStyle = '#8d8069'; c.lineWidth = 1.4;
-    c.beginPath(); c.ellipse(0, 2, 32, 29, -0.3, 0, Math.PI * 2); c.fill(); c.stroke();
-    for (let i = 0; i < 3; i++) { c.beginPath(); c.ellipse(-1 + i, 2, 28-i*3, 25-i*3, -0.28, 0, Math.PI*2); c.strokeStyle='#8d806970'; c.lineWidth=.8; c.stroke(); }
-    c.beginPath(); c.ellipse(1, 1, 17, 16, -0.3, 0, Math.PI * 2); c.fillStyle = '#706957'; c.fill();
-    c.restore(); leaf(c, end.x + 20, end.y - 17, 0.8, 0.5);
-    c.fillStyle = '#7d856e'; c.textAlign = 'center'; c.font = '15px "Segoe UI", "Microsoft YaHei", sans-serif';
-    c.fillText(t('entry'), start.x, start.y + (start.y > E.HEIGHT / 2 ? 43 : -36));
-    c.fillText(t('exit'), end.x, end.y + 49);
+    drawHollow(c, end);
+    c.fillStyle = '#675337'; c.textAlign = 'center'; c.font = '24px "Segoe UI", "Microsoft YaHei", sans-serif';
+    c.fillText(t('entry'), start.x, start.y + (start.y > E.HEIGHT / 2 ? 49 : -32), 115);
+    c.fillText(t('exit'), end.x, end.y + 65, 124);
     c.save(); c.translate(game.origin.x, game.origin.y);
     c.beginPath(); c.ellipse(0, 8, 70, 58, -0.1, 0, Math.PI * 2); c.fillStyle = '#e5ead760'; c.fill();
     c.strokeStyle = '#b5c2a270'; c.lineWidth = 1.1; c.setLineDash([5, 7]); c.stroke(); c.restore();
@@ -137,7 +169,7 @@
     c.save(); c.beginPath(); c.arc(0, 0, 16, 0, Math.PI*2); c.clip();
     c.strokeStyle = paint.edge + '30'; c.lineWidth = .7;
     for (let j = -10; j < 20; j += 5) { c.beginPath(); c.moveTo(-20, j); c.lineTo(3, j + 15); c.stroke(); } c.restore();
-    c.strokeStyle = paint.edge; c.lineWidth = 1.5; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath();
+    c.strokeStyle = paint.edge; c.lineWidth = 2.6; c.lineJoin = 'round'; c.lineCap = 'round'; c.beginPath();
     if (color === 0) { c.moveTo(0,-8); c.lineTo(6,0); c.lineTo(0,8); c.lineTo(-6,0); c.closePath(); }
     else if (color === 1) c.arc(0, 0, 6.2, 0, Math.PI * 2);
     else if (color === 2) { c.moveTo(0,-7); c.lineTo(7,6); c.lineTo(-7,6); c.closePath(); }
@@ -153,12 +185,12 @@
     if (frog.complete && frog.naturalWidth) {
       ctx.save();
       ctx.rotate(-Math.PI / 2);
-      const width = 96, height = width * frog.naturalHeight / frog.naturalWidth;
+      const width = 148, height = width * frog.naturalHeight / frog.naturalWidth;
       ctx.drawImage(frog, -width * .49, -height / 2, width, height);
       ctx.restore();
     } else drawFrogOutline();
-    marble(ctx,0,-43,game.current,15.5);
-    marble(ctx,0,18,game.next,8.5);
+    marble(ctx,0,-48,game.current,18);
+    marble(ctx,0,25,game.next,12);
     ctx.restore();
   }
 
@@ -190,8 +222,10 @@
     const dx = Math.cos(angle), dy = Math.sin(angle), x = game.origin.x + dx*48, y = game.origin.y + dy*48;
     const hit = game.trace(x, y, dx * 1100, dy * 1100);
     const length = hit ? hit.t * 1100 : 1000;
-    ctx.save();ctx.strokeStyle=colors[game.current].edge+'85';ctx.lineWidth=1.4;ctx.setLineDash([3,10]);
-    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx*length,y+dy*length);ctx.stroke();ctx.setLineDash([]);
+    ctx.save();ctx.lineCap='round';ctx.setLineDash([5,11]);
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx*length,y+dy*length);
+    ctx.strokeStyle='#fff9e4';ctx.lineWidth=6;ctx.stroke();
+    ctx.strokeStyle=colors[game.current].edge;ctx.lineWidth=3.2;ctx.stroke();ctx.setLineDash([]);
     if(hit){ctx.beginPath();ctx.arc(hit.point.x,hit.point.y,23,0,Math.PI*2);ctx.lineWidth=1.6;ctx.strokeStyle=colors[game.current].edge+'b0';ctx.stroke();
       marble(ctx,x+dx*length,y+dy*length,game.current,17,.25);}
     ctx.restore();

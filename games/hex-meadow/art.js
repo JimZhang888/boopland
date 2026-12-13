@@ -6,7 +6,7 @@
   const vertices = Array.from({ length: 6 }, (_, i) => [Math.cos(i * Math.PI / 3) * R, Math.sin(i * Math.PI / 3) * R * Y]);
   const point = p => p.map(n => n.toFixed(2)).join(',');
   const hex = vertices.map(point).join(' ');
-  const colors = { m: '#f0efc6', f: '#b6cf8d', v: '#f5c498', w: '#8bcbdb' };
+  const colors = { m: '#f3e8b9', f: '#a9bf77', v: '#efb183', w: '#83c5ce' };
   const position = (q, r) => [R * 1.5 * q, Math.sqrt(3) * R * Y * (r + q / 2)];
   const midpoints = vertices.map(([x, y], i) => {
     const next = vertices[(i + 1) % 6];
@@ -21,8 +21,66 @@
   const symbols = Object.entries(crops).map(([name, box]) =>
     `<symbol id="hm-${name}" viewBox="${box.join(' ')}"><use href="#hm-atlas"/></symbol>`
   ).join('');
+  // Full-size tiles use a shared set of drawings. At overview scale the original
+  // atlas keeps the same silhouettes without the fine roof and foliage marks.
+  const pine = (x, y, size, color) => `
+    <g transform="translate(${x} ${y}) scale(${size})">
+      <path d="M-3-16 -2 0Q0 2 3 0L2-17Z" fill="#ad7045"/>
+      <path d="M-1-8V-2" stroke="#e3aa67" stroke-width="1"/>
+      ${[0, 9, 17].map((dy, i) => `<g transform="translate(0 ${-dy}) scale(${1-i*.17})">
+        <path d="M0-34Q-4-33-8-24Q-11-18-17-14Q-20-8-12-9Q-6-6-2-9Q4-5 9-9Q23-8 15-16Q8-23 4-31Q2-34 0-34Z" fill="${color}"/>
+        <path d="M-16-12Q-6-10 0-15Q3-18 5-27L15-14Q16-10 8-11Q6-8-1-11Q-9-8-16-12" stroke="none" fill="#444c2c" opacity=".27"/>
+        <path d="M-10-16l4-5m6 7 2-3" fill="none" stroke="#fff1a7" stroke-width="1.5" opacity=".8"/>
+      </g>`).join('')}
+    </g>`;
+  const millBlade = `<path d="M-2 0L-6-26Q-5-30 5-28L3 0Z" fill="#fff2c6"/>
+    <path d="M-1 0L-2-27M-4-21H4M-3-15H4M-3-9H3" fill="none" stroke-width="1" stroke="#bf8f57"/>`;
+  const drawings = {
+    wood: pine(2,-9,.88,'#758e48') + pine(-15,-3,.82,'#9fb356') + pine(12,0,.91,'#bfbe54'),
+    cottage: `<path d="M-25-27L-10-42 24-30V-3Q15 1-24-1Z" fill="#ffebbc"/>
+      <path d="M4-28H24V-2L5-1Z" stroke="none" fill="#e8ba81"/>
+      <path d="M9-34V-49H17V-34M7-49V-52H19V-48Z" fill="#d98b61"/>
+      <path d="M-29-25Q-32-27-27-32L-15-45Q-13-48-9-47L15-44Q19-44 21-40L30-27Q32-24 28-24L5-23Q1-23-2-29L-12-41Z" fill="#d57549"/>
+      <path d="M-7-43L6-26M2-43L13-26M11-42L21-26M-2-37L19-36M3-31L24-30" opacity=".54" stroke="#ffce8c" stroke-width="1.2"/>
+      <path d="M-18-1V-13C-18-21-6-21-6-13V-1Z" fill="#b78050"/>
+      <path d="M-16-30H-8V-23H-16ZM9-19H19V-9H9Z" fill="#71887a"/>
+      <path d="M14-19V-9M9-14H19M-12-30V-23" stroke="#ffeabc" stroke-width="1.4"/>
+      <circle cx="-10" cy="-9" r="1.2" fill="#ffe9a4" stroke="none"/>
+      <path d="M-28-2Q-32-10-26-8Q-23-13-21-7Q-17-6-19-2M17-2Q15-8 21-7Q22-13 26-8Q32-8 28-3" fill="#92a659"/>`,
+    barn: `<path d="M-25-22L-12-39 23-32 26-7 12-1H-25Z" fill="#cd6345"/>
+      <path d="M11-23L26-25V-7L11-1Z" fill="#aa5237"/>
+      <path d="M-22-23V-5M6-22V-5M16-21V-7M21-22V-10" stroke="#f39f71"/>
+      <path d="M-28-22L-20-37 -8-44 9-46 20-41 30-26 11-21 -3-39 -13-37Z" fill="#c26d43"/>
+      <path d="M-26-22L-19-35 -8-41 3-36 11-22" stroke="#ffe6ad" stroke-width="4.5" fill="none"/>
+      <path d="M-18-2V-20H2V-2ZM-18-20L2-2M-18-2L2-20M-8-20V-2" fill="#aa543b" stroke="#ffebbe" stroke-width="2.5"/>
+      <path d="M-12-32H-4V-25H-12ZM-8-32V-25" fill="#623e30" stroke="#fff0c2"/>`,
+    mill: `<path d="M-11-30L-17-2Q-4 2 17-2L11-30Z" fill="#ffedbf"/>
+      <path d="M5-25L8-1 16-3 10-28" fill="#e6ba81" stroke="none"/>
+      <path d="M-16-29Q-16-36 0-47Q14-38 16-29Q0-25-16-29Z" fill="#d27445"/>
+      <path d="M-5 0V-10C-5-16 5-16 5-10V0Z" fill="#996037"/>
+      <g transform="translate(0 -33) rotate(37)">
+        ${[0,90,180,270].map(r => `<g transform="rotate(${r})">${millBlade}</g>`).join('')}
+        <circle r="4.6" fill="#e7a244"/><circle r="1.2" fill="#935e30"/>
+      </g>`,
+    flock: `<path d="M-21-14L-20-2H-16L-14-11M-8-13L-6-2H-3L-2-10M6-13V-2H10L12-14" fill="#99613d"/>
+      <path d="M-26-19C-38-25-26-33-22-31Q-19-42-9-39Q-4-46 5-41Q15-42 16-34C26-34 23-24 21-21Q27-9 14-10Q11-5 4-8Q-4-3-10-8Q-21-5-22-12Q-32-11-26-19Z" fill="#fff7de"/>
+      <path d="M-24-18Q-24-12-19-14Q-15-8-10-12Q-5-6 3-12Q14-9 15-20L8-28Q-3-14-24-18" fill="#e2c394" opacity=".62" stroke="none"/>
+      <path d="M-18-26q-1-5 4-4m2 10q2 3 6 1m2-12q2-4 5-2" fill="none" stroke="#cea572" stroke-width="1.4"/>
+      <path d="M15-33C19-40 30-36 30-23C31-13 18-11 13-20Q7-15 4-21Q1-28 15-33Z" fill="#efbe8b"/>
+      <path d="M12-31Q8-37 14-36Q16-41 20-38Q27-39 25-34Q22-29 12-31Z" fill="#fffae0"/>
+      <circle cx="20" cy="-26" r="1.3"/><path d="M25-21q1 2 4 0" fill="none"/>`
+  };
+  const details = Object.entries(drawings).map(([name, art]) =>
+    `<g id="hm-drawn-${name}" stroke="#765038" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">${art}</g>`
+  ).join('');
   const defs = `<image id="hm-atlas" width="1536" height="1024" href="${atlas}"/>${symbols}
-    <g id="hm-wheat" stroke="#995e2c" stroke-width="2.5" stroke-linejoin="round" fill="#fac451">
+    ${details}
+    <linearGradient id="hm-wash" x2="20%" y2="100%">
+      <stop stop-color="#fff8ce" stop-opacity=".4"/><stop offset=".62" stop-color="#fff9e2" stop-opacity="0"/>
+      <stop offset="1" stop-color="#855229" stop-opacity=".17"/>
+    </linearGradient>
+    <radialGradient id="hm-shade"><stop stop-color="#80502b" stop-opacity=".42"/><stop offset="1" stop-color="#80502b" stop-opacity="0"/></radialGradient>
+    <g id="hm-wheat" stroke="#995e2c" stroke-width="1.7" stroke-linejoin="round" fill="#efb849">
       <rect x="-1.8" y="6" width="3.6" height="16" rx="1.8"/>
       <ellipse cy="-15" rx="5.5" ry="8"/>
       <path d="M0-9C-12-22-14-2 0 1C14-2 12-22 0-9Z"/>
@@ -36,7 +94,11 @@
   // Place each upright icon by its baseline, preserving the atlas proportions.
   function landmark(name, x, y, width, flip = false) {
     const [, , w, h] = crops[name], height = width * h / w;
-    return `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"><use href="#hm-${name}" x="${-width / 2}" y="${-height}" width="${width}" height="${height}"/></g>`;
+    const icon = `<use href="#hm-${name}" x="${-width / 2}" y="${-height}" width="${width}" height="${height}"/>`;
+    const paint = drawings[name] && width >= 40
+      ? `<use class="painted" href="#hm-drawn-${name}" transform="scale(${width / (name === 'mill' ? 48 : 60)})"/>
+         <g class="miniature" display="none">${icon}</g>` : icon;
+    return `<g transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)">${paint}</g>`;
   }
 
   function terrainPatches(edges) {
@@ -72,7 +134,8 @@
       if (edge !== 'v') return;
       surface += `<path d="M${point(midpoints[i])}L0 0" fill="none" stroke="#fff1ce" stroke-width="5"/>`;
     });
-    return surface;
+    return surface + `<polygon points="${hex}" fill="url(#hm-wash)"/>
+      <polygon points="${hex}" transform="scale(.94)" fill="url(#terrain-grain)" stroke="#fff7d3" stroke-opacity=".72" stroke-width="1.6"/>`;
   }
 
   function river(edges, seed) {
@@ -105,10 +168,12 @@
     const seed = Math.abs(tile.variant || 0), flip = seed % 2 === 0;
     let scene = ground(tile.edges);
     if (tile.type === 'river') scene += river(tile.edges, seed);
+    else scene += `<ellipse cy="24" rx="38" ry="8" fill="url(#hm-shade)"/>
+      <path d="M-37 13l-2-4m3 4 2-5M30 23l-1-4m3 4 2-3M-19 30l4-1" stroke="#8e8448" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>`;
     if (tile.type === 'meadow') scene += farmland(seed);
     if (tile.type === 'forest') scene += landmark('wood', 0, 27, 57, flip);
     if (tile.type === 'village') scene += landmark(flip ? 'cottage' : 'barn', 0, 25, 59, seed % 4 === 1);
-    return scene + `<polygon points="${hex}" fill="none" stroke="#96734f" stroke-width="1.8" stroke-linejoin="round"/>`;
+    return scene + `<polygon points="${hex}" fill="none" stroke="#8c6d45" stroke-width="1.65" stroke-linejoin="round"/>`;
   }
 
   function preview(tile) {

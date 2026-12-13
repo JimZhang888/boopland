@@ -17,7 +17,7 @@
   let routeShown = false, routeCells = [], routeStamp = '', currentDialog = '', previousDialog = '';
   let raf = 0, lastFrame = null, lastSave = 0, lastHud = 0, boardSize = 1, dpr = 1;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#ce8f78', '#8fa9b3', '#aaa0b9', '#91a482'];
+  const colors = ['#ee9172', '#81b9c8', '#bd97cb', '#86b798'];
   function save() {
     try { localStorage.setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
     catch { storageOkay = false; }
@@ -159,29 +159,72 @@
       if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     } ctx.closePath(); ctx.fill(); ctx.stroke();
   }
+  // Paint a continuous wall along neighbouring cell centres. The same layer
+  // serves every frame until the map or raster resolution changes.
+  const paper = document.createElement('canvas');
+  let paintedGrid;
+  function paintWalls(grid) {
+    if (paintedGrid === grid && paper.width === canvas.width) return;
+    paintedGrid = grid;
+    paper.width = paper.height = canvas.width;
+    const brush = paper.getContext('2d');
+    brush.scale(paper.width / 23, paper.height / 23);
+    brush.fillStyle = '#fff5df';
+    brush.fillRect(0, 0, 23, 23);
+    const walls = new Path2D(), hatch = new Path2D();
+    grid.forEach((row, y) => {
+      for (let x = 0; x < row.length; ++x) {
+        if (row[x] !== '#') continue;
+        const cx = x + .5, cy = y + .5;
+        walls.moveTo(cx, cy);
+        walls.lineTo(row[x+1] === '#' ? cx + 1 : cx + .001, cy);
+        if (grid[y+1]?.[x] === '#') {
+          walls.moveTo(cx, cy);
+          walls.lineTo(cx, cy + 1);
+        }
+        if ((3*x + y) % 5 < 2) {
+          for (let j = -1; j <= 1; j++) {
+            hatch.moveTo(cx + j*.14 - .14, cy + .24);
+            hatch.lineTo(cx + j*.14 + .04, cy - .03 - j*.036);
+          }
+        }
+      }
+    });
+    brush.lineCap = 'round';
+    function wash(color, width, offset) {
+      brush.save();
+      brush.translate(0, offset);
+      brush.lineWidth = width;
+      brush.strokeStyle = color;
+      brush.stroke(walls);
+      brush.restore();
+    }
+    wash('#806c4436', .97, .06);
+    wash('#7e8358', .96, 0);
+    wash('#afba80', .86, 0);
+    wash('#ebebbb', .78, -.045);
+    wash('#ced79c', .72, .01);
+    wash('#d7dda7', .56, -.03);
+    brush.strokeStyle = '#838d574f';
+    brush.lineWidth = .033;
+    brush.stroke(hatch);
+  }
   function drawMaze() {
-    ctx.fillStyle = '#fff9e9'; ctx.fillRect(0, 0, 23, 23);
+    paintWalls(state.map.grid);
+    ctx.drawImage(paper, 0, 0, 23, 23);
     for (let y = 0; y < 23; y++) for (let x = 0; x < 23; x++) {
-      const wall = state.map.grid[y][x] === '#';
-      if (wall) {
-        ctx.fillStyle = (x + y) % 3 ? '#d0dcb4' : '#c6d4a9'; ctx.fillRect(x, y, 1, 1);
-        if ((x * 3 + y) % 5 === 0) line([[x + .22, y + .74], [x + .71, y + .24]], '#a7b39466', .028);
-        if ((x + y * 3) % 4 === 0) line([[x + .27, y + .83], [x + .54, y + .56], [x + .72, y + .47]], '#80916c5b', .028);
-        const edges = [[0,-1,[[x,y+.07],[x+1,y+.04]]],[0,1,[[x,y+.94],[x+1,y+.97]]],[-1,0,[[x+.06,y],[x+.04,y+1]]],[1,0,[[x+.94,y],[x+.97,y+1]]]];
-        for (const [dx, dy, points] of edges) if (E.walkable(state.map, x + dx, y + dy)) {
-          line(points, '#74825e', .055);
-          line(points.map(([px,py]) => [px + .045, py + .035]), '#a9b19966', .025);
-        }
-      } else {
-        const pellet = state.pellets[E.index(x, y)];
-        if (pellet === 1) {
-          ctx.fillStyle = '#9f6434'; ctx.beginPath(); ctx.ellipse(x + .5, y + .5, .124, .088, -.6, 0, Math.PI * 2); ctx.fill();
-          line([[x + .47, y + .47], [x + .53, y + .45]], '#f9e6ba', .027);
-        } else if (pellet === 2) {
-          const r = reducedMotion.matches ? .28 : .275 + Math.sin(state.totalMs / 230) * .025;
-          star(x + .5, y + .5, r, '#f2bf5e');
-          ctx.strokeStyle = '#c4b87977'; ctx.lineWidth = .025; ctx.beginPath(); ctx.arc(x+.5,y+.5,.37,0,Math.PI*2);ctx.stroke();
-        }
+      const pellet = state.pellets[E.index(x, y)];
+      const cx = x + .5, cy = y + .5;
+      if (pellet === 1) {
+        ctx.fillStyle = '#d58d3a'; ctx.strokeStyle = '#995725'; ctx.lineWidth = .043;
+        ctx.beginPath(); ctx.ellipse(cx, cy, .148, .101, -.6, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        line([[cx-.06,cy],[cx+.01,cy-.055]], '#ffe9a7', .046);
+      } else if (pellet === 2) {
+        const r = reducedMotion.matches ? .36 : .35 + Math.sin(state.totalMs / 230) * .025;
+        ctx.strokeStyle = '#c4a45b9c'; ctx.lineWidth = .034;
+        ctx.beginPath(); ctx.arc(cx, cy, .43, 0, Math.PI*2); ctx.stroke();
+        star(cx, cy, r, '#ffca52');
       }
     }
     for (const x of [.2, 22.8]) {
@@ -202,33 +245,44 @@
     ctx.save(); ctx.translate(x+.5,y+.5);
     const angle = { right:0, down:Math.PI/2, left:Math.PI, up:-Math.PI/2 }[state.player.dir] || 0;
     ctx.rotate(angle);
+    // Keep the face upright when running left.
+    if (state.player.dir === 'left') ctx.scale(1, -1);
     if (state.invincibleMs > 0) {
       ctx.strokeStyle = '#7c9560'; ctx.lineWidth = .035; ctx.setLineDash([.10,.08]);ctx.beginPath();ctx.arc(0,0,.47,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
     }
-    ctx.fillStyle = state.powerMs > 0 ? '#f6d978' : '#e8b65e'; ctx.strokeStyle = '#735534'; ctx.lineWidth = .055;
-    ctx.beginPath(); ctx.moveTo(-.26,-.31);ctx.bezierCurveTo(.02,-.51,.40,-.28,.38,.07);ctx.bezierCurveTo(.38,.37,.00,.48,-.28,.29);ctx.bezierCurveTo(-.49,.10,-.12,.04,-.26,-.31);ctx.closePath();ctx.fill();ctx.stroke();
-    line([[-.25,.25],[-.10,.10],[-.14,-.12]],'#9f8d55',.035);
-    line([[-.17,-.30],[-.04,-.34],[.06,-.31]],'#fff0c4',.04);
-    line([[-.22,.25],[-.14,.20],[-.07,.17]],'#b29055',.027);
-    ctx.fillStyle='#424c40';ctx.beginPath();ctx.arc(.15,-.14,.048,0,Math.PI*2);ctx.moveTo(.24,.10);ctx.arc(.19,.10,.048,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#d5874f';ctx.beginPath();ctx.ellipse(.055,.155,.062,.031,0,0,Math.PI*2);ctx.fill();
-    line([[.28,-.02],[.30,.025]],'#424c40',.04);
+    ctx.scale(1.1, 1.1);
+    ctx.beginPath();
+    ctx.moveTo(-.29,-.28);
+    ctx.bezierCurveTo(-.05,-.54,.4,-.34,.4,.03);
+    ctx.bezierCurveTo(.4,.41,-.08,.49,-.31,.28);
+    ctx.bezierCurveTo(-.44,.13,-.12,.06,-.29,-.28);
+    ctx.closePath();
+    ctx.fillStyle = state.powerMs > 0 ? '#ffdf5b' : '#ffbd43';
+    ctx.strokeStyle = '#70401f'; ctx.lineWidth = .064;
+    ctx.fill(); ctx.stroke();
+    line([[-.25,.24],[-.12,.29],[.03,.3],[.17,.25]],'#db7839',.07);
+    line([[-.18,-.26],[-.06,-.31],[.05,-.29]],'#fff3b0',.067);
+    ctx.fillStyle = '#54331d';
+    ctx.beginPath(); ctx.ellipse(.17,-.106,.052,.07,0,0,Math.PI*2); ctx.fill();
+    line([[.13,.055],[.20,.107],[.28,.067]],'#633b20',.05);
+    line([[-.024,.054],[.03,.045]],'#ef8252',.08);
     ctx.restore();
   }
   function enemyShape(enemy, x, y) {
     ctx.save();ctx.translate(x+.5,y+.5);
-    if (enemy.releaseMs > 0) ctx.globalAlpha = .45;
+    if (enemy.releaseMs > 0) ctx.globalAlpha = .65;
     if (enemy.mode === 'return') {
       ctx.strokeStyle='#8b957d';ctx.lineWidth=.045;ctx.beginPath();ctx.ellipse(0,0,.20,.13,.2,0,Math.PI*2);ctx.stroke();
       line([[-.13,-.05],[.12,.04]],'#8b957d',.03);ctx.restore();return;
     }
+    ctx.scale(1.1, 1.1);
     const frightened = state.powerMs > 0;
     const warning = frightened && state.powerMs < 1800;
-    ctx.fillStyle = frightened ? '#c6d6df' : colors[enemy.id];
-    ctx.strokeStyle = frightened ? '#567482' : '#626958'; ctx.lineWidth=.05;
+    ctx.fillStyle = frightened ? '#badef0' : colors[enemy.id];
+    ctx.strokeStyle = frightened ? '#567482' : '#624f3d'; ctx.lineWidth=.06;
     ctx.beginPath();ctx.moveTo(-.35,-.27);ctx.lineTo(.05,-.39);ctx.lineTo(.35,-.23);ctx.lineTo(.31,.12);ctx.lineTo(.35,.32);ctx.lineTo(.10,.28);ctx.lineTo(-.10,.36);ctx.lineTo(-.36,.23);ctx.closePath();ctx.fill();ctx.stroke();
     line([[-.30,-.20],[-.21,-.27],[-.12,-.29]],'#fffef788',.04);
-    line([[.08,.28],[.24,.23],[.26,.16]],'#53584761',.026);
+    line([[-.3,.17],[-.09,.29],[.09,.22],[.28,.25]],'#523b413d',.074);
     ctx.fillStyle='#354532';ctx.beginPath();ctx.arc(-.12,-.02,.047,0,Math.PI*2);ctx.moveTo(.167,-.02);ctx.arc(.12,-.02,.047,0,Math.PI*2);ctx.fill();
     if (frightened) {
       line([[-.16,.17],[-.07,.11],[.02,.18],[.12,.12]],'#486575',.045);

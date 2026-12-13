@@ -8,9 +8,31 @@ const drawings={
 farm:'<path fill="#e6dfb0" d="M9 38 17 18 37 20 44 40Z"/><path d="m9 38 35 2M14 32l26 2M17 27l21 2M23 36V13m0 9-6-6m6 2 6-6M33 36V16m0 8 6-6"/>',
 saw:'<path fill="#cfddc4" d="m18 8-10 17h6L7 35h23l-7-10h6Z"/><path d="M18 33v10m-9 1h19"/><path fill="#d9c7a9" d="m30 33 9-7 9 7-9 9Z"/><path d="m31 35 9-7m-6 10 9-7"/>',
 workshop:'<path fill="#d9d5c3" d="M10 23h33v20H10z"/><path fill="#bbcbd0" d="m7 23 19-13 20 13ZM33 15V8h6v12"/><path d="M16 43V30h10v13m7-13h6v6h-6Z"/>',
-camp:'<path fill="#dfd3b4" d="m6 42 20-30 23 31ZM17 42l9-18 10 18"/><path d="M26 12V5m1 1 12 3-12 4m-18 31-3 3m37-4 3 4"/>',
-tower:'<path fill="#c9d5d8" d="M15 42V19h25v23ZM12 13V6h6v7h6V6h6v7h6V6h6v13H12Z"/><path d="M24 40V28h8v12m-19 4h30M18 23h3m13 0h3"/>',
-repair:'<path fill="#e4d1c9" d="M9 23h34v20H9Z"/><path d="m6 23 20-13 21 13"/><path stroke-width="4" d="M26 26v11m-5-5h10"/><path d="m36 10 6-5m-4 1 5 5M15 42h27"/>',
+camp:`<g stroke="#855733" stroke-width="1.25">
+  <path fill="#b87944" d="M6 40L18 13l19 2 11 25-24 5Z"/>
+  <path fill="#e9b967" d="M18 13l18 2q2 14 11 24l-18 3Z"/>
+  <path fill="#ffdf9b" d="M3 41q10-15 15-28 6 15 14 31Z"/>
+  <path fill="#83533b" d="M10 41l8-19 7 21Z"/>
+  <path fill="#e78a57" d="M18 14V3l12 4-12 3"/>
+  <path d="M18 23l-1 19m10-24 9 21m-5-21 8 17m2-8 8 14M9 30L3 43" stroke="#a47046" stroke-width=".8"/>
+  <path d="M22 18l10 21m-16-18L8 38m22-11 4 9" stroke="#fff5c6"/>
+</g>`,
+tower:`<g stroke="#84573b" stroke-width="1.15">
+  <path fill="#d6aa7a" d="M16 23h20l4 22H12Z"/>
+  <path fill="#f8d9a4" d="M14 15h24v13H14z"/>
+  <path fill="#694b36" d="M17 18h18v7H17ZM22 45V35q4-5 8 0v10Z"/>
+  <path fill="#ca704c" d="M8 17L26 5l18 12-7 1H14Z"/>
+  <path d="M24 8l-6 7m10-6 6 7m-12 3v6m8-5v5M14 31h23m-22 6h5m13 4h5" stroke="#ffe0a3"/>
+  <path d="M10 25h32v3H10Z" fill="#b58159"/>
+</g>`,
+repair:`<g stroke="#825637" stroke-width="1.2">
+  <path fill="#edd2a1" d="M8 21L26 7l19 15v21H8Z"/>
+  <path fill="#b67851" d="M36 14V6h6v12Z"/>
+  <path fill="#92a985" d="M3 22L24 5h4l21 17-4 3-19-14L7 25Z"/>
+  <path d="M11 42h30M12 25v13m29-13v14" stroke="#bc8b53" stroke-width="2"/>
+  <path d="M23 20h6v7h7v6h-7v6h-6v-6h-7v-6h7Z" fill="#c47152"/>
+  <path d="M7 22L25 8m11 8 5 4M25 22v7h-7" stroke="#fff4c2"/>
+</g>`,
 park:'<path fill="#d9e2ca" d="M15 40c-8-3-8-13 0-15-2-12 16-17 21-4 13 0 13 18 0 20Z"/><path d="M26 46V26m0 7-8-5m8 10 9-6m-19 15h21"/>'
 };
 const buildingInk={

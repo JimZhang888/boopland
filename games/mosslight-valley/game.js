@@ -29,7 +29,17 @@
     $('#hotspots').innerHTML=html;placeHotspots();
   }
   function placeHotspots(){if(!renderer?.camera)return;$('#hotspots').querySelectorAll('.hotspot').forEach(el=>{let x,y,w,h;if(el.classList.contains('plot')){const q=renderer.plotPoint(+el.dataset.index);x=q.x;y=q.y;w=q.w*renderer.camera.zoom;h=q.h*renderer.camera.zoom;}else{x=+el.dataset.x;y=+el.dataset.y;w=32;h=32;if(el.classList.contains('forage')){x-=8;y-=12;w=20*renderer.camera.zoom;h=20*renderer.camera.zoom;}}
-      const p=renderer.project(x,y);el.style.left=p.x+'px';el.style.top=p.y+'px';el.style.width=w+'px';if(!el.classList.contains('place'))el.style.height=h+'px';el.hidden=p.x+w<0||p.y+h<0||p.x>renderer.w||p.y>renderer.h;});}
+      const p=renderer.project(x,y);
+      if(el.classList.contains('place')){
+        // Clamp the label to the visible part of the map without measuring it every frame.
+        el.style.setProperty('--map-x',p.x+'px');
+        el.style.setProperty('--map-y',p.y+'px');
+      }else{
+        el.style.left=p.x+'px';el.style.top=p.y+'px';el.style.width=w+'px';el.style.height=h+'px';
+      }
+      el.hidden=p.x+w<0||p.y+h<0||p.x>renderer.w||p.y>renderer.h;
+    });
+  }
   function plotAction(i){const p=state.plots[i];return p.crop?(p.growth>=E.byCrop[p.crop].days?t('harvest'):E.isWatered(state,i)?t('wateredLabel'):t('water')):!p.tilled?t('till'):t('plant');}
   function inspect(){const el=$('#inspect');if(selected<0||state.zone!=='farm'){el.hidden=true;return;}const p=state.plots[selected],c=E.byCrop[p.crop];el.hidden=false;el.innerHTML=`<div><strong>${c?t(c.id):t('emptyPlot')+' '+(selected+1)}</strong><small>${c?t('grow')+' '+Math.min(p.growth,c.days)+'/'+c.days+' · '+t(E.isWatered(state,selected)?'wateredLabel':'dry'):t(seed)+' ×'+(state.seeds[seed]||0)}</small></div><div style="display:flex;gap:5px">${!p.crop&&p.tilled?button('chooseSeed',t('seeds')):''}${button('work',plotAction(selected),`data-index="${selected}"`,'primary')}${p.tilled&&!p.fertilized&&E.qty(state,'compost')?button('fertilize','✦',`data-index="${selected}" aria-label="${t('fertilize')}"`):''}${button('unselect','×','aria-label="'+t('close')+'"','close-inspect')}</div>`;}
   function open(type,sub){if(!modal)previousFocus=document.activeElement;if(type==='journal'&&sub)tab=sub;if(type==='shop'&&sub)shopTab=sub;modal=type;message='';renderModal();}

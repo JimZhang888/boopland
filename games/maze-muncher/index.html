@@ -26,13 +26,30 @@
         </div>
         <div class="stage" id="stage">
           <canvas id="board" tabindex="0" role="img" data-i18n-label="mazeMuncher.canvas" data-i18n="mazeMuncher.canvas">豆豆迷宫棋盘</canvas>
-          <div class="power-strip" id="power-strip" hidden><span id="power-text"></span><progress id="power-meter" max="8600" value="0" data-i18n-label="mazeMuncher.powerMeter"></progress></div>
         </div>
-        <div class="caption"><span id="caption"></span><span id="save-state"></span></div>
+        <div class="caption">
+          <div class="power-strip" id="power-strip" hidden><span id="power-text"></span><progress id="power-meter" max="8600" value="0" data-i18n-label="mazeMuncher.powerMeter"></progress></div>
+          <span id="caption"></span><span id="save-state"></span>
+        </div>
       </div>
       <aside class="margin-notes">
         <div class="page-mark" aria-hidden="true">21 / BOOPLAND</div>
-        <svg class="bean-art" viewBox="0 0 180 130" aria-hidden="true"><path class="trail" d="M13 108c38-25 17-45 2-31s13 31 40 24M123 106l14-6m5-4 11-7"/><path class="bean-fill" d="M109 27c27 8 36 38 17 61-17 20-55 20-64-2-7-17 11-21 10-34-1-20 19-31 37-25Z"/><path d="M109 27c27 8 36 38 17 61-17 20-55 20-64-2-7-17 11-21 10-34-1-20 19-31 37-25ZM104 24c-6-14-20-14-24-10 5 11 14 15 24 10Zm0 0c6-13 19-13 22-8-8 9-14 11-22 8M73 76c13-6 22-14 18-28M92 77c4 4 8 4 12-1M83 97l-5 8m35-9 3 8"/><circle cx="99" cy="61" r="2.5"/><circle cx="114" cy="63" r="2.5"/><path class="hatch" d="m117 35 8 8m-5-3 9 10M64 82l7 5m-5-1 7 5"/></svg>
+        <svg class="bean-art" viewBox="0 0 180 120" aria-hidden="true">
+          <ellipse cx="90" cy="96" rx="37" ry="4" fill="#c6a26b38"/>
+          <path class="trail" d="M7 80q18-3 30 6M18 61l18 4m-26 6 21 4"/>
+          <path style="fill:#ffd166;stroke:#85592f" d="M59 33C80 9 121 21 126 55c4 32-34 51-65 32-10-7 5-12 6-26 1-12-11-19-8-28Z"/>
+          <path style="fill:#f4b24e;stroke:none" d="M60 79c31 17 56-2 65-23 1 27-29 49-62 31q-7-4-3-8"/>
+          <path style="stroke:#fff2bd;stroke-width:4" d="M71 33q9-7 20-6"/>
+          <path class="hatch" d="m72 84 5-6m0 8 5-6m1 7 5-6"/>
+          <ellipse cx="106" cy="45" rx="2.6" ry="3.6" fill="#604026"/>
+          <ellipse cx="95" cy="58" rx="6" ry="3" fill="#f0935d"/>
+          <path d="M102 56q6 9 12 1m-2-41 4-9m4 14 7-6"/>
+          <g stroke="#975e2c" fill="#e8a550">
+            <ellipse cx="145" cy="55" rx="6" ry="4" transform="rotate(-32 145 55)"/>
+            <ellipse cx="168" cy="55" rx="6" ry="4" transform="rotate(-32 168 55)"/>
+          </g>
+          <path style="stroke:#ffe9ab" d="m142 55 3-2m20 2 3-2"/>
+        </svg>
         <h2 id="chapter"></h2>
         <p data-i18n="mazeMuncher.margin">在纸上绕个弯，把勇气装进口袋。</p>
         <div class="enemy-note"><b class="nib">△</b><span data-i18n="mazeMuncher.chaserShort">尖角：直追</span></div>

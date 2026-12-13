@@ -79,7 +79,7 @@
       // Full scene on desktop; a following camera keeps individual tiles readable on phones.
       const short=this.h<300;const zoom=short?Math.min(1.6,Math.max(1,this.w/512)):this.w<520?2:Math.min(3,Math.max(1.6,Math.max(this.w/512,this.h/352))); 
       this.camera.zoom=zoom;const vw=this.w/zoom,vh=this.h/zoom;
-      this.camera.x=vw>=512?(512-vw)/2:Math.max(0,Math.min(512-vw,s.player.x-vw/2));this.camera.y=vh>=352?(352-vh)/2:Math.max(0,Math.min(352-vh,s.player.y-vh*(short?.84:.62)));
+      this.camera.x=vw>=512?(512-vw)/2:Math.max(0,Math.min(512-vw,s.player.x-vw/2));this.camera.y=vh>=352?(352-vh)/2:Math.max(0,Math.min(352-vh,s.player.y-vh*.62));
       const c=this.ctx;c.setTransform(this.dpr,0,0,this.dpr,0,0);c.fillStyle=p.grass;c.fillRect(0,0,this.w,this.h);c.imageSmoothingEnabled=false;c.drawImage(this.buffer,-this.camera.x*zoom,-this.camera.y*zoom,512*zoom,352*zoom);this.onHotspot?.();
     }
     burst(x,y,color='#f4db97'){this.particles.push({x,y,color,at:this.time});}

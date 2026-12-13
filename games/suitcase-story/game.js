@@ -247,7 +247,7 @@
       wrap.innerHTML=`<div class="win-stamp" aria-hidden="true">✓</div><h3>${t(all?'allTitle':'winTitle')}</h3><p>${t(all?'allText':'winText',{trip:t('theme_'+index)})}</p><div class="win-progress" aria-label="${t('stamp',{n:saved.completed.length})}">${E.levels.map((_,i)=>`<span class="${saved.completed.includes(i)?'done':''}" aria-hidden="true">${saved.completed.includes(i)?'✿':'○'}</span>`).join('')}</div>`;
       const next=document.createElement('button');next.className='primary-button';next.id='next-trip';next.textContent=t(all?'viewTrips':'next')+' →';
       next.onclick=()=>{if(all)showDialog('trips');else {let nextIndex=(index+1)%E.levels.length;for(let n=0;n<E.levels.length&&saved.completed.includes(nextIndex);n++)nextIndex=(nextIndex+1)%E.levels.length;loadLevel(nextIndex);}};
-      const replay=document.createElement('button');replay.textContent=t('replay');replay.style.marginTop='12px';replay.onclick=()=>{closeDialog();reset();};wrap.append(next,replay);content.append(wrap);
+      const replay=document.createElement('button');replay.textContent=t('replay');replay.onclick=()=>{closeDialog();reset();};wrap.append(next,replay);content.append(wrap);
     }
   }
   function closeDialog(){ $('dialog').close();dialogMode='';}

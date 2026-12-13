@@ -137,3 +137,11 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
 .score-row { border-color: #c6ab7d; }
 .ball-part { color: #815025; }
 #hardware { filter: drop-shadow(0 1px 0 #5e442537); }
+@media (max-width:420px) and (orientation:portrait) {
+  .topbar h1 { min-width:0; max-width:100%; font-size:clamp(16px,5vw,20px); }
+  .topbar h1 span { min-width:0; overflow-wrap:anywhere; }
+  .topbar h1 svg { width:23px; height:23px; }
+}
+@media (max-width:355px) {
+  .topbar h1 svg { display:none; }
+}

@@ -3,6 +3,8 @@
   const E = window.ParkingEngine, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`driver.${key}`, values);
   const canvas = $('game'), ctx = canvas.getContext('2d'), game = new E.Game();
+  const lot = document.createElement('canvas');
+  let paintedLevel;
   const keys = new Set(), pointers = new Map();
   const buttons = [...document.querySelectorAll('[data-control]')];
   const storageKey = 'boopland-old-driver-v1';
@@ -91,7 +93,7 @@
     $('level-number').textContent = String(game.index + 1).padStart(2, '0');
     $('level-name').textContent = levelName(game.level);
     $('sheet-number').textContent = `PRACTICE / ${String(game.index + 1).padStart(2, '0')}`;
-    $('mission-note').textContent = t(`${game.level.id}Hint`);
+    $('pocket-note').textContent = $('mission-note').textContent = t(`${game.level.id}Hint`);
     $('par-note').textContent = t('par', { seconds: game.level.par });
     const stars = Object.values(records).reduce((sum, record) => sum + record.stars, 0);
     $('total-stars').textContent = `${stars} / 24 ★`;
@@ -221,10 +223,10 @@
   }
   function resize() {
     const bounds = $('stage').getBoundingClientRect();
-    viewScale = Math.max(0.01, Math.min((bounds.width - 8) / E.W, (bounds.height - 22) / E.H));
+    viewScale = Math.max(0.01, Math.min((bounds.width - 8) / E.W, (bounds.height - 6) / E.H));
     const width = Math.max(1, E.W * viewScale), height = Math.max(1, E.H * viewScale), dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.style.width = `${width}px`; canvas.style.height = `${height}px`;
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); draw();
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); paintedLevel = null; draw();
   }
   new ResizeObserver(resize).observe($('stage'));
   function path(points, color, width = 1.4, close = false) {
@@ -249,16 +251,28 @@
   function drawBay(bay, active = false) {
     ctx.save(); ctx.translate(bay.x, bay.y); ctx.rotate(bay.angle);
     const l = bay.length, w = bay.width;
-    roundRect(-l / 2, -w / 2, l, w, 4, active ? '#d4dfc4' : '#eeeade', active ? '#7c9469' : '#d0cdbf', active ? 2 : 1.5);
+    const x = -l / 2, y = -w / 2;
     if (active) {
-      ctx.setLineDash([5, 4]); roundRect(-E.LENGTH / 2, -E.WIDTH / 2, E.LENGTH, E.WIDTH, 6, null, '#90a27d', 1); ctx.setLineDash([]);
-      for (const offset of [-4, 2, 8]) {
-        path([[-l / 2 + 7, w / 2 - 9 + offset], [-l / 2 + 13, w / 2 - 14 + offset]], '#788e654d', .85);
+      const check = E.parking(game.car, bay);
+      const aligned = check.inside && check.aligned && check.direction;
+      const ink = aligned ? '#326247' : '#55743c';
+      roundRect(x, y, l, w, 6, aligned ? '#b3d4ac' : '#dae7bc', ink, 2.7);
+      roundRect(x + 4, y + 4, l - 8, w - 8, 4, null, '#fffbe6', 2.4);
+      // Pencil hatching stays inside the true parking bounds.
+      for (let i = 9; i < l - 13; i += 7) {
+        path([[x + i, y + 12], [x + i + 5, y + 7]], '#8799647d', 1);
+        path([[x + i, -y - 7], [x + i + 5, -y - 12]], '#8799647d', 1);
       }
-      ctx.fillStyle = '#5f784e'; ctx.font = 'bold 25px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('P', -10, 0);
-      arrow(22, 0, 0, 22, '#758b60');
-      path([[-l / 2 - 3, -w / 2 + 8], [-l / 2 - 3, -w / 2 - 3], [-l / 2 + 9, -w / 2 - 3]], '#839471');
-      path([[l / 2 + 3, w / 2 - 8], [l / 2 + 3, w / 2 + 3], [l / 2 - 9, w / 2 + 3]], '#839471');
+      ctx.fillStyle = ink; ctx.font = 'bold 34px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('P', -14, 2);
+      const head = new Path2D('M5 -3 L20 -3 L19 -10 L34 0 L19 10 L20 3 L5 3 Z');
+      ctx.fill(head);
+      ctx.strokeStyle = '#48623e'; ctx.lineWidth = 1; ctx.stroke(head);
+      path([[6,-2],[20,-2],[22,-5]], '#ffefcb', 1);
+    } else {
+      roundRect(x, y, l, w, 4, '#e4ddc9', '#b5a88d', 1.6);
+      roundRect(x+2, y+2, l-4, w-4, 4, null, '#fff9e6', 3);
+      path([[-9,0],[9,0]], '#b9aa90', 2);
     }
     ctx.restore();
   }
@@ -274,7 +288,12 @@
       roundRect(-6, -2.3, 12, 4.6, 1.5, '#59614f'); ctx.restore();
     }
     if (player && paintCar.naturalWidth) {
-      ctx.drawImage(paintCar, x - l*.08, y - w*.24, l*1.16, w*1.48);
+      ctx.drawImage(paintCar, x - l*.065, y - w*.22, l*1.13, w*1.44);
+      // Only add the brake lamps and steering to the painted body.
+      roundRect(-12,-10,18,20,4,'#e5e4bd','#948d63',.9);
+      path([[-10,-7],[-10,6],[-8,8],[0,8]],'#fff2cd',1.1);
+      path([[15,-10],[20,-7],[20,7],[15,10]],'#556e63',1.3);
+      path([[18,-6],[18,3]],'#ebf1d1',1.2);
     } else {
       sketchBox(x, y, l, w, fill, '#5e6856');
       roundRect(-12, -w / 2 + 4, 24, w - 8, 5, player ? '#dce5cf' : '#e0e4df', '#7c8772', 0.9);
@@ -287,61 +306,89 @@
     }
     for (const side of [-1, 1]) {
       roundRect(l / 2 - 4, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, '#fcf4cb', '#b2ae87', 0.6);
-      roundRect(x + 1, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, player && input().brake ? '#b57465' : '#b89883');
+      roundRect(x + 1, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, player && input().brake ? '#fd563a' : '#c56a49');
       path([[-5, side * (w / 2 - 2)], [1, side * (w / 2 - 2)]], '#647457', 0.8);
       if (player) roundRect(9, side < 0 ? y - 4 : w / 2, 5, 4, 1.2, fill, '#6b765d', 0.8);
     }
     if (player) {
-      ctx.fillStyle = '#6b7e58'; ctx.font = '8px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('01', -2, 1);
+      ctx.fillStyle = '#53674b'; ctx.font = 'bold 10px Georgia'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('01', -2, 1);
       if (game.flash > 0) { ctx.strokeStyle = '#ac7d65'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.strokeRect(x - 8, y - 8, l + 16, w + 16); ctx.setLineDash([]); }
     }
     ctx.restore();
   }
-  const hedge = typeof Image === "function" ? new Image() : null;
-  if (hedge) hedge.src = "./../../assets/paper-play/grass.webp";
-
-    function drawObstacle(item) {
+  // The paving and planted islands are static. Paint once per course and size.
+  function paintLot(level) {
+    lot.width = canvas.width; lot.height = canvas.height;
+    const c = lot.getContext('2d');
+    c.scale(lot.width / E.W, lot.height / E.H);
+    c.lineJoin = c.lineCap = 'round';
+    let seed = 17;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    function slab(x, y, w, h, r, fill, edge, pen = 1) {
+      c.beginPath(); c.roundRect(x,y,w,h,r);
+      c.fillStyle = fill; c.fill();
+      if (edge) { c.lineWidth = pen; c.strokeStyle = edge; c.stroke(); }
+    }
+    function stroke(x, y, dx, dy, color, pen = 1) {
+      c.beginPath(); c.moveTo(x,y); c.lineTo(x+dx,y+dy);
+      c.strokeStyle = color; c.lineWidth = pen; c.stroke();
+    }
+    slab(6,6,788,548,17,'#dbbb8b','#9c805c',1.7);
+    slab(10,10,780,540,14,'#eacfa0','#fff1c4',1.5);
+    for(let x=38;x<778;x+=36) stroke(x,10,-2,540,'#9d7f5266',1.5);
+    for(let y=42;y<542;y+=36) stroke(10,y,780,1,'#9d7f5266',1.5);
+    slab(25,25,750,510,10,'#f2e9d4','#9b805d',2);
+    for (let x=74;x<770;x+=94) stroke(x,26,1,508,'#bda98340');
+    for (let y=89;y<530;y+=84) stroke(26,y,748,-1,'#bda98340');
+    for(let i=0;i<5600;i++) {
+      stroke(30+random()*733,32+random()*490,1+random()*4,-random()*2,random()<.5?'#95794e17':'#fffdf398',1.3);
+    }
+    for(const bed of level.obstacles) {
+      if (bed.kind !== 'planter') continue;
+      const w=bed.length, h=bed.width;
+      c.save(); c.translate(bed.x-w/2,bed.y-h/2);
+      slab(-2,4,w,h,8,'#77553128');
+      slab(0,0,w,h,8,'#fde0ab','#927652',2);
+      slab(4,4,w-8,h-8,5,'#99a372','#b39567');
+      c.clip();
+      for (let i=0;i<w*h/130;i++) {
+        const x=random()*w, y=random()*h, r=5+random()*9;
+        c.beginPath(); c.arc(x,y,r,0,Math.PI*2);
+        c.fillStyle=['#aab77b','#bec584','#8fa472','#cace8b'][i%4]; c.fill();
+        c.strokeStyle='#667c4b77'; c.lineWidth=.9; c.stroke();
+        stroke(x-r*.6,y,r*.4,-r*.42,'#edf1b48c',1.9);
+        stroke(x,y+3,4,-4,'#5c734c99');
+        if(i%7===0) {
+          c.beginPath(); c.arc(x,y,3.2,0,Math.PI*2); c.fillStyle='#fff5cb'; c.fill();
+          c.beginPath(); c.arc(x,y,1.6,0,Math.PI*2); c.fillStyle='#dc894a'; c.fill();
+        }
+      }
+      c.restore();
+    }
+    paintedLevel = level;
+  }
+  function drawObstacle(item) {
     if (item.kind === 'car') return drawCar(item);
-    if (item.kind === 'cone') {
-      ctx.save(); ctx.translate(item.x, item.y);
-      ctx.fillStyle='#72553336';ctx.beginPath();ctx.ellipse(4,4,12,8,.15,0,Math.PI*2);ctx.fill();
-      sketchBox(-9, -9, 18, 18, '#d9c6a7', '#a59273');
-      ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(6, 6); ctx.lineTo(-6, 6); ctx.closePath(); ctx.fillStyle = '#ce7141'; ctx.fill(); ctx.strokeStyle = '#978265'; ctx.stroke();
-      path([[-3, 0], [3, 0]], '#f8f1d8', 3); ctx.restore(); return;
+    if (item.kind !== 'cone') return;
+    ctx.save(); ctx.translate(item.x,item.y);
+    roundRect(-12,-6,21,20,4,'#825f3938');
+    roundRect(-10,-10,20,20,4,'#cf6533','#93502d',1.6);
+    for (const [r,y,fill] of [[8,1,'#ef8e45'],[6,-1,'#fff3d4'],[4.1,-3,'#ef7a32'],[2.3,-5,'#ac4c26']]) {
+      ctx.beginPath(); ctx.ellipse(0,y,r,r*.9,0,0,Math.PI*2);
+      ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=.85;ctx.strokeStyle='#a2542a';ctx.stroke();
     }
-    const x = item.x - item.length / 2, y = item.y - item.width / 2;
-    sketchBox(x, y, item.length, item.width, '#d2dac1', '#9aa989');
-    roundRect(x + 5, y + 5, item.length - 10, item.width - 10, 4, '#dce2cd', '#bbc6a8', 0.8);
-    ctx.save(); ctx.beginPath(); ctx.rect(x + 8, y + 8, item.length - 16, item.width - 16); ctx.clip();
-    if (hedge?.naturalWidth) {
-      ctx.save(); ctx.globalAlpha *= 0.84;
-      ctx.drawImage(hedge,x,y,item.length,item.width);
-      ctx.restore();
-    }
-
-    for (let row = 0; row < item.width / 22; row++) for (let col = 0; col < item.length / 22; col++) {
-      const px = x + 16 + col * 23 + Math.sin(row * 4 + col) * 4, py = y + 15 + row * 22 + Math.cos(col * 3) * 3;
-      path([[px - 4, py + 3], [px, py - 4], [px + 3, py + 2]], '#a5b19188', 0.9);
-      path([[px, py + 3], [px + 5, py - 2]], '#8e9d7c66', 0.8);
-      if ((row + col) % 4 === 0) { ctx.fillStyle = '#b7b18a'; ctx.beginPath(); ctx.arc(px + 3, py - 4, 2, 0, Math.PI * 2); ctx.fill(); }
-    }
+    path([[-6,2],[-5,5],[-2,6]],'#ffdb9d',1.5);
     ctx.restore();
   }
   function draw() {
     ctx.setTransform(canvas.width / E.W, 0, 0, canvas.height / E.H, 0, 0); ctx.clearRect(0, 0, E.W, E.H);
-    roundRect(8, 8, E.W - 16, E.H - 16, 13, '#e5dccb', '#bab5a0');
-    roundRect(27, 27, E.W - 54, E.H - 54, 10, '#f2edde', '#d0c8b2');
-    for (let i = 0; i < 290; i++) {
-      const x = 35 + ((i * 117.7) % 730), y = 35 + ((i * 71.3) % 490);
-      path([[x, y], [x + 1.5 + (i % 3), y - 0.5]], '#a4a38d18', 0.7);
-    }
-    for (let x = 44; x < 760; x += 26) { path([[x, 10], [x - 4, 23]], '#b6bca75c', 1); path([[x, 537], [x + 3, 549]], '#b6bca75c', 1); }
-    for (let y = 40; y < 520; y += 26) { path([[10, y], [23, y + 3]], '#b6bca75c', 1); path([[777, y], [790, y - 2]], '#b6bca75c', 1); }
+    if (paintedLevel !== game.level) paintLot(game.level);
+    ctx.drawImage(lot, 0, 0, E.W, E.H);
     game.level.spots.forEach(spot => drawBay(spot)); drawBay(game.level.target, true);
     if (game.level.guide) {
-      ctx.setLineDash([4, 8]); path(game.level.guide, '#9da88c55', 1.3); ctx.setLineDash([]);
+      ctx.setLineDash([8, 9]); path(game.level.guide, '#93865b96', 2.2); ctx.setLineDash([]);
       const guide = game.level.guide, a = guide[guide.length - 2], b = guide[guide.length - 1];
-      arrow(b[0], b[1], Math.atan2(b[1] - a[1], b[0] - a[0]), 18, '#9da88c88');
+      arrow(b[0], b[1], Math.atan2(b[1] - a[1], b[0] - a[0]), 20, '#988c63');
     }
     for (const trace of trails) {
       for (const side of [-1, 1]) {
@@ -356,7 +403,7 @@
     }
     if (game.status === 'playing' || game.status === 'ready') {
       const preview=E.trajectory(game.car,game.level,input().throttle || game.car.lastDirection);
-      ctx.setLineDash([5,5]); path(preview.map(p=>[p.x,p.y]),preview.at(-1).blocked?'#ac7d65':'#6b896e',2); ctx.setLineDash([]);
+      ctx.setLineDash([5,5]); path(preview.map(p=>[p.x,p.y]),preview.at(-1).blocked?'#b34f32':'#49765c',3); ctx.setLineDash([]);
       const tip=preview.at(-1); if(tip.blocked){path([[tip.x-5,tip.y-5],[tip.x+5,tip.y+5]],'#ac7d65',2);path([[tip.x+5,tip.y-5],[tip.x-5,tip.y+5]],'#ac7d65',2);}
     }
     drawCar(game.car, true);

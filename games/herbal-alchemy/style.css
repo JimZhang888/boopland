@@ -14,3 +14,13 @@ button,a{touch-action:manipulation}h1{min-width:0;white-space:nowrap;overflow:hi
 .map-panel { background-image: linear-gradient(#fff8e672, #fff8e672), url("../../assets/paper-play/botany.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
 .bench { background-image: linear-gradient(#fff6e5d0, #fff6e5d0), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .herb:not(.selected) { background:#fff8e9; border-color:#ccb38c; }
+
+/* Leave a separate rail so every map node remains tappable, even at full width. */
+.map-panel { grid-template-columns:44px minmax(0,1fr); column-gap:4px; }
+.map-top,.map-note { grid-column:1/-1; }
+.map-tools { position:static; transform:none; grid-area:2/1; align-self:center; }
+#map { grid-area:2/2; min-width:0; }
+.actions svg { width:23px; height:23px; flex-shrink:0; }
+@media (max-height:460px), (max-width:700px) {
+  .actions svg { width:19px; height:19px; }
+}

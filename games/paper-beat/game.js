@@ -4,9 +4,7 @@
   const t = (key, values) => BooplandI18n.t('beat.' + key, values);
   const { TRACKS, Round } = PaperBeat;
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
-  const rhythmArt = new Image();
-  rhythmArt.addEventListener('load', draw, { once: true });
-  rhythmArt.src = './rhythm-boop.webp';
+
   const pads = [$('pad-left'), $('pad-right')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const storageKey = 'boopland-paper-beat-v1';
@@ -266,23 +264,15 @@
     ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(x + 1, y - 0.5, rx + 1.4, ry + 0.4, -0.1, 0, Math.PI * 2); ctx.strokeStyle = stroke + '55'; ctx.lineWidth = 0.6; ctx.stroke();
   }
-  const hoop = typeof Image === "function" ? new Image() : null;
-  if (hoop) hoop.src = "./../../assets/paper-play/ring.webp";
-
-    function draw() {
+  const padBase = new Path2D('M-25 10Q-25-8-15-10Q2-12 18-10Q25-9 26 10Q27 15 18 15L-19 15Q-26 15-25 10Z');
+  const padLid = new Path2D('M-25 7Q-24-9-15-10L17-10Q24-10 25 7Q19 11-17 10Z');
+  function draw() {
     if (!width || !height) return;
     const time = now(), hitY = height * 0.78, xs = [width * 0.29, width * 0.71], radius = Math.max(10, Math.min(18, width * 0.037, height * 0.09));
     const lookahead = 2.3, speed = Math.max(35, (hitY - 25) / lookahead);
     ctx.clearRect(0, 0, width, height); ctx.lineCap = 'round';
-    if (rhythmArt.complete && rhythmArt.naturalWidth) {
-      const artWidth = Math.min(width * .74, height * 1.04, 440);
-      const artHeight = artWidth * rhythmArt.naturalHeight / rhythmArt.naturalWidth;
-      ctx.globalAlpha = .32;
-      ctx.drawImage(rhythmArt, (width - artWidth) / 2, height * .12, artWidth, artHeight);
-      ctx.globalAlpha = 1;
-    }
-    ctx.fillStyle = '#dce5d81a'; ctx.fillRect(width * 0.1, 0, width * 0.38, height);
-    ctx.fillStyle = '#dde7e922'; ctx.fillRect(width * 0.52, 0, width * 0.38, height);
+    ctx.fillStyle = '#cbdba636'; ctx.fillRect(width * 0.1, 0, width * 0.38, height);
+    ctx.fillStyle = '#bbdce03b'; ctx.fillRect(width * 0.52, 0, width * 0.38, height);
     // Light, offset pencil strokes bind the margins like a music notebook.
     line(width * .1, 0, width * .1 + 1.3, height, '#a7b38f65');
     line(width * .9, 0, width * .9 - 1.1, height, '#9eafb465');
@@ -295,20 +285,33 @@
     line(width * 0.1 + 3, hitY + 4, width * 0.9 - 2, hitY + 2, '#a0ab9255');
     for (let lane = 0; lane < 2; lane++) {
       const flash = Math.max(0, 1 - (time - flashes[lane]) / 0.18);
-      const padColor = lane ? '#8aa1a8' : '#92a180';
-      ellipse(xs[lane] + .8, hitY + 3.3, radius + 8, radius + 6, '#d6c29c', '#9a896c');
-      ellipse(xs[lane], hitY, radius + 7, radius + 6, activeInputs[lane].size ? (lane ? '#bfd4d9' : '#c5d8b9') : '#fffaf0', padColor);
-      ellipse(xs[lane], hitY, radius + 2, radius + 1, null, padColor);
-    const rim = radius + 7;
-      if (!activeInputs[lane].size && hoop?.naturalWidth) ctx.drawImage(hoop,xs[lane]-rim,hitY-rim,2*rim,2*rim);
-
-      for (let i = -2; i <= 2; i++) {
-        const x = xs[lane] + i * (radius + 4) * .38;
-        const y = hitY + (radius + 5) * (1 - Math.abs(i) * .10);
-        line(x, y, x + .2, y + 2.8, '#9a896c', .65);
+      const padColor = lane ? '#48747b' : '#637c43';
+      const px = xs[lane], py = hitY;
+      const pressed = activeInputs[lane].size;
+      ctx.save();
+      ctx.translate(px,py);
+      ctx.scale(radius/16,radius/16);
+      ctx.fillStyle = lane ? '#76a8ac' : '#98ad66';
+      ctx.strokeStyle = padColor;
+      ctx.lineWidth = 1.45;
+      ctx.fill(padBase); ctx.stroke(padBase);
+      if (!pressed) {
+        ctx.fillStyle = lane ? '#bfdedd' : '#d7e1a7';
+        ctx.fill(padLid); ctx.stroke(padLid);
+        line(-16,-6,12,-7,'#fff9df',1.7);
+        for(let i=0;i<4;i++) line(9+i*3,7,13+i*3,2,padColor,.65);
+      } else {
+        line(-14,-16,-19,-23,padColor,2);
+        line(14,-16,19,-23,padColor,2);
       }
+      ctx.restore();
       if (flash > 0) { ctx.globalAlpha = flash * 0.3; ellipse(xs[lane], hitY, radius + 12, radius + 11, lane ? '#8aa1a8' : '#92a180', lane ? '#8aa1a8' : '#92a180'); ctx.globalAlpha = 1; }
-      ctx.fillStyle = '#79846e'; ctx.font = `11px ${getComputedStyle(document.body).fontFamily}`; ctx.textAlign = 'center'; ctx.fillText(lane ? 'J / →' : 'F / ←', xs[lane], Math.min(height - 8, hitY + radius + 25));
+      if (height > 210) {
+        ctx.fillStyle = '#55644d';
+        ctx.font = `11px ${getComputedStyle(document.body).fontFamily}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(lane ? 'J / →' : 'F / ←', xs[lane], Math.min(height - 8, hitY + radius + 25));
+      }
     }
     const notes = round ? round.notes : [{ lane: 0, time: 0.7, end: 0.7, state: 'pending' }, { lane: 1, time: 1.5, end: 2.2, hold: true, state: 'pending' }];
     const songTime = round?.time || 0;
@@ -317,7 +320,7 @@
       let y = hitY - (note.time - songTime) * speed;
       const tailY = hitY - (note.end - songTime) * speed;
       if (tailY > height + 30 || y < -30) continue;
-      const x = xs[note.lane], stroke = note.lane ? '#718d96' : '#708960', fill = note.lane ? '#d0e1e5' : '#d5e2c9';
+      const x = xs[note.lane], stroke = note.lane ? '#446874' : '#536b39', fill = note.lane ? '#8ec4c9' : '#b6cc7c';
       if (note.state === 'holding') y = hitY;
       if (note.hold) {
         ctx.fillStyle = note.state === 'holding' ? (note.lane ? '#b9d2d9' : '#bcd2aa') : fill;
@@ -331,7 +334,8 @@
       }
       ellipse(x + 1.1, y + 1.9, radius, radius * .8, '#baa780', stroke);
       ellipse(x, y, radius, radius * .8, fill, stroke);
-    ctx.save(); ctx.strokeStyle = note.lane ? '#375761' : '#41572e';ctx.lineWidth=2;ctx.lineCap='round';
+      line(x-radius*.55,y-radius*.22,x-radius*.14,y-radius*.46,'#fffce1',1.8);
+      ctx.save(); ctx.strokeStyle = note.lane ? '#375761' : '#41572e';ctx.lineWidth=2;ctx.lineCap='round';
       ctx.beginPath();ctx.moveTo(x+radius*.35,y-radius*.38);ctx.lineTo(x+radius*.35,y-radius*1.4);
       ctx.quadraticCurveTo(x+radius*1.1,y-radius*1.15,x+radius*.83,y-radius*.72);
       ctx.stroke();ctx.restore();

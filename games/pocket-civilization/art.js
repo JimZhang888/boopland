@@ -119,14 +119,25 @@
     c.save();c.translate(x,y);
     const scale=cell/52;
     c.scale(n%2?-scale:scale,scale);
-    c.fillStyle='#91a852';
+    // Anchor the brush colour and lean to the map index, including on redraw.
+    const leaf=['#91a65e','#889d55','#a2aa59'][n%3];
+    c.rotate((n*13%7-3)*.055);
+    function tuft() {
+      ellipse(c,0,6,12,2.5,'#8d893f20');
+      c.fillStyle=leaf;c.fill(blades);
+      if(cell<30)return;
+      c.strokeStyle='#65794299';c.lineWidth=.85;c.stroke(blades);
+      stroke(c,[[-9,-2],[-5,3]],'#e5da8b',1.4);
+      stroke(c,[[0,-6],[-.8,1]],'#e5e69e',1.4);
+      stroke(c,[[9,-2],[6,2]],'#d3de87',1.3);
+    }
     if(flowering){
       c.translate(-8,5);c.scale(.68,.68);
     }else if(cell>=34&&n%3===0){
-      c.translate(-7,5);c.scale(.74,.74);c.fill(blades);
+      c.translate(-7,5);c.scale(.74,.74);tuft();
       c.translate(21,-14);c.scale(.7,.7);
     }
-    c.fill(blades);c.restore();
+    tuft();c.restore();
   }
   const ripples=new Path2D('M-13 -5Q-10 -2 -6 -5T2 -5T10 -5M-6 5Q-3 8 0 5T7 5T14 5');
   function symbol(c,kind,x,y,size,ink='#526d53',fill='#fffdf1',detail=1) {
@@ -268,7 +279,7 @@
         const edge=b===n-1?[[px+2,py+2],[px+2,py+cell-2]]:b===n+1?[[px+cell-2,py+2],[px+cell-2,py+cell-2]]:b===n-E.W?[[px+2,py+2],[px+cell-2,py+2]]:[[px+2,py+cell-2],[px+cell-2,py+cell-2]];
         stroke(c,edge,owner===0?'#718b64':'#b2826d',1.2,[cell*.07,cell*.055]);
       }
-      if(moves.has(n)){c.fillStyle='#f9fbe54a';c.fillRect(px+2,py+2,cell-4,cell-4);c.strokeStyle='#6e895b';c.lineWidth=1.3;c.setLineDash([3,3]);c.strokeRect(px+3,py+3,cell-6,cell-6);c.setLineDash([]);}
+      if(moves.has(n)){c.fillStyle='#d3e6b055';c.fillRect(px+2,py+2,cell-4,cell-4);c.strokeStyle='#506d48';c.lineWidth=1.5;c.setLineDash([3,3]);c.strokeRect(px+3,py+3,cell-6,cell-6);c.setLineDash([]);}
       if(u?.owner===0&&u.kind==='settler'&&E.canFound(state,0,n)&&!E.unitAt(state,n)&&!state.result) {symbol(c,'scout',cx,cy,cell*.35,'#879060','#e3d6a8');}
       const city=seen[n]?E.cityAt(state,n):null,unit=seen[n]?E.unitAt(state,n):null;
       if(city){

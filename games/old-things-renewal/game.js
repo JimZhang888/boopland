@@ -20,7 +20,23 @@ function selectTool(n){tool=n;ui();draw();}
 function resize(){const scale=Math.min(wrap.clientWidth/600,wrap.clientHeight/440);canvas.style.width=600*scale+'px';canvas.style.height=440*scale+'px';const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(600*scale*dpr));canvas.height=Math.max(1,Math.round(440*scale*dpr));draw();}
 const bristle = typeof Image === "function" ? new Image() : null;
   if (bristle) bristle.src = "./brush.webp";
-  function draw(){ctx.setTransform(canvas.width/600,0,0,canvas.height/440,0,0);ctx.clearRect(0,0,600,440);ctx.fillStyle='#d9dec73b';ctx.beginPath();ctx.ellipse(300,358,190,14,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b7c0a94f';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(65,380);ctx.lineTo(533,382);ctx.stroke();ctx.drawImage(pictures[state.id],0,0,600,440);if(!state.done){ctx.save();ctx.clip(paths[state.id]);for(let k=2;k>=0;k--){ctx.fillStyle=['#ab9982','#796448','#afb1ad'][k];for(let n=0;n<state.cells.length;n++){const c=state.cells[n],v=c.v[k];if(!v)continue;ctx.globalAlpha=(v/100)*[.56,.72,.44][k];ctx.beginPath();ctx.ellipse(c.x+Math.sin(n*7)*1.4,c.y+Math.cos(n*3)*1.4,8.3+(n%3),8.5,(n%5)*.4,0,Math.PI*2);ctx.fill();if(k===1&&v>35){ctx.globalAlpha=v/650;ctx.strokeStyle='#494b3e';ctx.beginPath();ctx.moveTo(c.x-4,c.y+3);ctx.lineTo(c.x+3,c.y-3);ctx.stroke();}}}ctx.restore();if(showDirt){ctx.save();ctx.strokeStyle='#8d6647';ctx.lineWidth=1.2;ctx.setLineDash([3,3]);for(let n=0;n<state.cells.length;n+=5){const c=state.cells[n];if(c.v.some(v=>v>4)){ctx.beginPath();ctx.arc(c.x,c.y,7,0,Math.PI*2);ctx.stroke();}}ctx.restore();}}
+// Soft-edged stamps share the original dirt samples and strengths.
+const stains=['#b5946e','#78451e','#629ab1'].map(color=>{
+  const stamp=document.createElement('canvas');
+  stamp.width=stamp.height=36;
+  const brush=stamp.getContext('2d'),wash=brush.createRadialGradient(18,18,2,18,18,18);
+  wash.addColorStop(0,color);wash.addColorStop(.44,color+'cd');wash.addColorStop(1,color+'00');
+  brush.fillStyle=wash;brush.fillRect(0,0,36,36);
+  return stamp;
+});
+function draw(){ctx.setTransform(canvas.width/600,0,0,canvas.height/440,0,0);ctx.clearRect(0,0,600,440);ctx.fillStyle='#d9dec73b';ctx.beginPath();ctx.ellipse(300,358,190,14,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#b7c0a94f';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(65,380);ctx.lineTo(533,382);ctx.stroke();ctx.drawImage(pictures[state.id],0,0,600,440);if(!state.done){ctx.save();ctx.clip(paths[state.id]);for(let k=2;k>=0;k--){for(let n=0;n<state.cells.length;n++){const c=state.cells[n],v=c.v[k];if(!v)continue;ctx.globalAlpha=(v/100)*[.31,.46,.24][k];
+    const r=11+n%4;
+    ctx.drawImage(stains[k],c.x-r+Math.sin(n*7)*2,c.y-r+Math.cos(n*3)*2,2*r,2*r);
+    if(k===2&&v>30&&n%4===0){
+      ctx.globalAlpha=v/255;ctx.strokeStyle='#eaf7ff';ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.arc(c.x,c.y,5,.5,3.4);ctx.stroke();
+    }
+    if(k===1&&v>35){ctx.globalAlpha=v/650;ctx.strokeStyle='#494b3e';ctx.beginPath();ctx.moveTo(c.x-4,c.y+3);ctx.lineTo(c.x+3,c.y-3);ctx.stroke();}}}ctx.restore();if(showDirt){ctx.save();ctx.strokeStyle='#8d6647';ctx.lineWidth=1.2;ctx.setLineDash([3,3]);for(let n=0;n<state.cells.length;n+=5){const c=state.cells[n];if(c.v.some(v=>v>4)){ctx.beginPath();ctx.arc(c.x,c.y,7,0,Math.PI*2);ctx.stroke();}}ctx.restore();}}
 for(const p of particles){ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;if(cursor.visible&&!paused&&!state.done&&!state.failed){ctx.save();ctx.strokeStyle=['#6d96a2','#8e795d','#7b9873'][tool];ctx.lineWidth=1.6;ctx.setLineDash(active?[]:[5,4]);ctx.beginPath();ctx.arc(cursor.x,cursor.y,E.TOOLS[tool].radius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(cursor.x-5,cursor.y);ctx.lineTo(cursor.x+5,cursor.y);ctx.moveTo(cursor.x,cursor.y-5);ctx.lineTo(cursor.x,cursor.y+5);ctx.stroke();
   if (tool===1 && bristle?.naturalWidth) {
     ctx.drawImage(bristle,cursor.x-33,cursor.y-63,90,90);

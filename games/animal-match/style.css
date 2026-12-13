@@ -53,13 +53,13 @@ h1 { margin: 0; font: 600 clamp(23px, 3vw, 36px)/1.18 var(--serif); letter-spaci
   padding-block: 16px; grid-template-rows: minmax(0, auto);
 }
 .left-panel {
-  min-width: 0; background: var(--sheet); border: 1px solid #b4aa94;
-  border-radius: 7px 12px 9px 5px; box-shadow: 2px 3px 0 #ded6c4;
+  min-width: 0; background: var(--sheet); border: 1px solid #cabb9c85;
+  border-radius: 7px 12px 9px 5px; box-shadow: 0 2px 4px #754d2220, 0 12px 30px #754d2210;
   overflow: hidden;
 }
-.picnic-print { padding: 8px 8px 0; }
-.picnic-print img { display: block; width: 100%; height: auto; border-radius: 3px 7px 3px 4px; }
-.stats { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px 0; padding: 21px 20px 19px; }
+.picnic-print { mask-image: linear-gradient(#000 65%, transparent); }
+.picnic-print img { display: block; width: 100%; height: auto; }
+.stats { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px 0; padding: 4px 20px 19px; }
 .score-card, .moves-card { min-width: 0; }
 .moves-card { padding-left: 18px; border-left: 1px dashed var(--line); }
 .stat-label { font-size: 13px; font-weight: 600; }
@@ -70,9 +70,9 @@ h1 { margin: 0; font: 600 clamp(23px, 3vw, 36px)/1.18 var(--serif); letter-spaci
 .goal-heading, .stars { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
 .goal-heading > :last-child { font: 21px Georgia, serif; }
 .progress-track { margin: 9px 0 4px; height: 8px; background: #e8e7d7; border: 1px solid #c7cab5; border-radius: 5px; overflow: hidden; }
-.progress-track > span { display: block; height: 100%; width: 0; background: #789165; transition: width .26s; }
-.stars { color: #c4bfab; font-size: 17px; }
-.earned, .result-stars { color: #ae772f; }
+.progress-track > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #56734c, #839d69); transition: width .26s; }
+.stars { color: #a19a81; font-size: 17px; }
+.earned, .result-stars { color: #a7661b; }
 .goal-note { margin: 5px 0 0; font: 12px/1.4 var(--sans); color: var(--muted); }
 .board-column { display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; gap: 7px; min-width: 0; min-height: 0; height: 100%; }
 .board-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font: 15px var(--serif); }
@@ -145,7 +145,7 @@ dialog::backdrop { background: #48493a66; }
   .game-shell { max-width: 660px; padding-inline: max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right)); }
   .play-layout { grid-template: auto minmax(0,auto) / minmax(0, 1fr); align-content: center; gap: 12px; padding-block: 8px; }
   .left-panel { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); align-items: stretch; }
-  .picnic-print { min-height: 0; padding: 0; }
+  .picnic-print { min-height: 0; padding: 0; mask-image: linear-gradient(90deg, #000 72%, transparent); }
   .picnic-print img { height: 100%; min-height: 0; object-fit: contain; background: #fbedda; }
   .stats { padding: 10px; gap: 8px 0; }
   .stats strong { font-size: 28px; }

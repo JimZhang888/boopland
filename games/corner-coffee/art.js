@@ -29,21 +29,37 @@
       contents += '<g transform="translate(0 ' + y + ')" stroke="#92a9a4" fill="#e0ece7" fill-opacity=".87"><rect x="-20" y="-7" width="13" height="12" rx="2" transform="rotate(-12)"/><rect x="4" y="-6" width="13" height="12" rx="2" transform="rotate(10)"/></g>';
     }
     const steam = has('espresso') && !has('ice') && !has('lid') ? '<path d="M-7-3q-5-5 0-10t0-9m10 18q5-5 1-9" fill="none" stroke="#fff9e9" stroke-width="2.5"/>' : '';
-    const lid = has('lid') ? '<path d="M-35 9l3-7q32-6 64 0l3 7v4q-34 6-70 0Z" fill="#91704e"/><path d="M-32 7q30 4 64 0m-17-4 7 0" fill="none" stroke="#e6cba3"/>' : '';
+    const lid = has('lid') ? '<path d="M-35 9l3-7q32-6 64 0l3 7v5q-34 7-70 0Z" fill="#91704e"/><path d="M-34 9q32 6 68 0m-63-6 11-1m32 1 8 0" fill="none" stroke="#e6cba3"/>' : '';
     return `<g transform="${placement}" stroke="#76674f" stroke-width="1.1">
       <ellipse cx="2" cy="88" rx="31" ry="4" fill="#af9267" opacity=".27" stroke="none"/>
       <defs><clipPath id="${id}"><path d="${body}"/></clipPath></defs>
       <path fill="#fbf5e6" d="${body}"/><g clip-path="url(#${id})">${contents}</g>
-      <path d="M-27 19l4 17m-2 31 2 12" stroke="#fffdf2" stroke-width="2.3" fill="none"/>
-      <ellipse cx="0" cy="8" rx="32" ry="4" fill="#eee4cf"/>
+      <path d="${body}" fill="url(#cup-wash)"/>
+      <path d="M-27 19l2 17m3 31 1 12M-23 82q19 5 44 0" stroke="#fffdf2" opacity=".76" stroke-width="1.6"/>
+      <path d="M-33 8v4q33 8 66 0V8" fill="#edddc1"/>
+      <ellipse cy="8" rx="33" ry="4.8" fill="#fffaf0"/>
+      <ellipse cy="8.4" rx="30" ry="3.1" fill="#dbc7a8" stroke="#ad9474" stroke-width=".7"/>
       <path d="M-30 41q30 5 60 0l-2 20q-27 5-56 0Z" fill="#eabb80"/>
-      <path d="M-26 44l1 14m45-13 2 12" stroke="#b3926a" stroke-dasharray="2 2"/>
-      <path d="M-4 49q8-5 10 1t-6 8q-8 0-4-9Zm0 6 7-6" fill="#987050"/>
+      <path d="M-30 41q30 5 60 0l-2 20q-27 5-56 0Z" fill="url(#sleeve-ribs)" stroke="#96623f"/>
+      <path d="M-28 43q26 5 56 .2" stroke="#ffedba"/><path d="M-25 45l1 14m48-14-1 13" stroke="#aa774d" stroke-dasharray="2 2"/>
+      <g transform="rotate(32 0 53)">
+        <ellipse cy="53" rx="5" ry="6.8" fill="#886144" stroke="#68462e"/>
+        <path d="M0 47c-4 4 4 8 0 12" stroke="#f4ca8e" fill="none"/>
+      </g>
       ${steam}${lid}</g>`;
   }
 
   function counter(cup, compact, parkedCups, brewing, book) {
-    const scene = '<image href="workbench.webp" width="440" height="220"/>';
+    const scene = `<image href="workbench.webp" width="440" height="220"/>
+      <defs>
+        <linearGradient id="cup-wash" x1="0" y1="0" x2="1" y2=".05">
+          <stop stop-color="#8a542b" stop-opacity=".14"/><stop offset=".26" stop-color="#ffefd0" stop-opacity=".16"/>
+          <stop offset=".58" stop-color="#fff6dd" stop-opacity=".03"/><stop offset="1" stop-color="#82522d" stop-opacity=".21"/>
+        </linearGradient>
+        <pattern id="sleeve-ribs" patternUnits="userSpaceOnUse" width="3.4" height="8" patternTransform="rotate(-3)">
+          <path d="M0 0V8" stroke="#9c663c" opacity=".45" stroke-width=".85"/>
+        </pattern>
+      </defs>`;
     const drink = cup ? drawCup(cup, 'translate(260 106)', 'cup-active') :
       '<g stroke="#a78d6c" opacity=".75" fill="none"><ellipse cx="260" cy="196" rx="32" ry="5" stroke-dasharray="3 3"/><path d="M256 194h8m-4-3v6"/></g>';
     const tray = parkedCups.map((parked, i) => drawCup(parked,
@@ -52,7 +68,7 @@
     const tokens = { pairs:'<path d="M0 0v-7m0 6-4-2" stroke="#7c9376"/><g fill="#faf0d6"><circle cy="-9" r="3"/><circle cx="-3" cy="-6" r="3"/><circle cx="3" cy="-6" r="3"/></g><circle cy="-7" r="2" fill="#d8af68"/>', rush:'<path fill="#b5cbd0" d="m-8-5 8 2 7-5-1 6 5-1-5 4-5 1-7-3Z"/>', gold:'<path d="m0-10 2 5 6 1-4 4 1 5-5-3-5 3 1-5-4-4 6-1Z" fill="#e2c98f"/>' };
     const keepsakes = Object.keys(tokens).map((route, row) => Array.from({length: book[route]}, (_, i) =>
       '<g transform="translate(' + (165 + i * 13 + row * 51) + ' 74)" stroke="#8c8d77" stroke-width=".9">' + tokens[route] + '</g>').join('')).join('');
-    return wrap(scene + keepsakes + stream + tray + drink, compact ? '144 58 177 158' : '0 0 440 220');
+    return wrap(scene + keepsakes + stream + tray + drink, compact ? '142 28 204 192' : '0 0 440 220');
   }
   window.CoffeeArt = { icon: key => wrap(icons[key]), counter };
 })();

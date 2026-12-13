@@ -131,5 +131,18 @@ dialog::backdrop { background: #37463754 }
 #board text { filter: drop-shadow(0 1.5px 0 #76593629); }
 
 /* Play surface */
-#stage { background-image: linear-gradient(#fff8e68a, #fff8e68a), url("../../assets/paper-play/grass.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
+#stage {
+  background:linear-gradient(#fff8e68a,#fff8e68a), url("../../assets/paper-play/grass.webp") center / cover no-repeat;
+}
+/* Keep the two illustrated edges at their natural proportions on tall screens. */
+@media (orientation:portrait) {
+  #stage { background:#fbf3d3 url("../../assets/game-grain.svg"); }
+  #stage::before {
+    content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+    background:url("../../assets/paper-play/grass.webp") center top / 100% auto no-repeat,
+      url("../../assets/paper-play/grass.webp") center bottom / 100% auto no-repeat;
+    opacity:.58;
+    mask-image:linear-gradient(#000,transparent 32%,transparent 68%,#000);
+  }
+}
 .toolbox { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

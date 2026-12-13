@@ -61,3 +61,49 @@
  .table-outline, .table-ring { border-color:#715a3469; }
  .seat.active { background-color:#ffedb5; border-color:#936622; }
  .table-note {color:#59482e;}
+/* Separate the three score slips from the trick, including while all
+   four cards are visible before collection. */
+.table { container-type:size; }
+@container (max-height:430px) {
+  .seat-top {
+    top:5px; flex-direction:row; justify-content:center; align-items:center;
+    max-width:68%; gap:6px; padding:3px 7px;
+  }
+  .seat-top .avatar { width:22px; height:22px; }
+  .played { top:54%; }
+  .table-caption { bottom:5px; }
+}
+@container (max-height:330px) {
+  .played {
+    --card-w:clamp(44px,24cqh,72px);
+    --card-h:clamp(62px,34cqh,102px);
+    top:54%;
+  }
+  .played .corner { font-size:15px; top:5px; left:5px; }
+  .played .corner span:last-child { font-size:14px; }
+  .played .bottom-corner { display:none; }
+  .played .pip { font-size:24px; left:60%; top:54%; }
+  .played-label { font-size:10px; bottom:3px; }
+}
+@container (max-height:250px) {
+  .table-caption, .played-label { display:none; }
+  .seat-top { top:3px; padding:2px 5px; }
+  .seat-top .card-count { display:none; }
+  .played { top:auto; bottom:7px; --card-w:48px; --card-h:65px; }
+  .played-0 { transform:translateX(5%) rotate(2deg); }
+  .played-1 { transform:translateX(-210%) rotate(-4deg); }
+  .played-2 { transform:translateX(-102%) rotate(-2deg); }
+  .played-3 { transform:translateX(112%) rotate(4deg); }
+}
+@container (max-width:375px) and (max-height:250px) {
+  .seat-top { flex-direction:column; gap:1px; }
+  .seat { top:4px; transform:none; padding:3px 4px; gap:1px; }
+  .seat-top { left:50%; transform:translateX(-50%); }
+  .seat .avatar { display:none; }
+  .seat .seat-score b { font-size:14px; }
+  .seat .seat-score { font-size:10px; }
+  .seat .card-count {display:none}
+}
+@media (orientation:portrait) and (max-height:625px) {
+  .page-foot {display:none}
+}

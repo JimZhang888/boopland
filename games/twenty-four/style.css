@@ -16,7 +16,7 @@ body { margin: 0; font-size: 14px; background-image: radial-gradient(#76826615 .
 button { font: inherit; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 button { cursor: pointer; min-height: 44px; border: 1px solid #bcc8b2; background: #faf9f2; border-radius: 7px 5px 8px 5px; }
-button:hover:not(:disabled) { background: #e9eedf; border-color: var(--green); }
+button:hover:not(:disabled) { background-color: #e9eedf; border-color: var(--green); }
 button:disabled { cursor: default; opacity: .42; }
 button:focus-visible, a:focus-visible { outline: 3px solid #9f6a35; outline-offset: 3px; }
 h1, h2, p { margin: 0; }
@@ -232,3 +232,17 @@ dialog::backdrop { background: #303e315c; }
 .play-area { background-image: linear-gradient(#fff7e7cc, #fff7e7cc), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .play-area .number-card { background-image:url("./deck.webp"); background-size:100% 100%; border-radius:7px 6px 8px 5px; box-shadow: 1px 3px 0 #a380584a; } .number-card[aria-pressed=true] { outline:3px solid #47613c; outline-offset:-2px; } .card-value { color:#3c4d3e; }
 .calculator { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+.play-area .number-card[aria-pressed=true] {
+  background-image: linear-gradient(#bfd29d36,#bbcb903d),url("./deck.webp");
+  border-color:#526a47;
+}
+.number-card[aria-pressed=true] .card-order {
+  color:#fff9e5; background:#47613c; border-radius:4px 4px 9px 9px;
+  padding:3px 5px; top:0; left:6px; font-weight:bold; z-index:1;
+}
+.number-card[aria-pressed=false] .card-order { visibility:hidden; }
+@media (max-height:400px) {
+  .number-card[aria-pressed=true] .card-order { padding:2px 4px; }
+  .number-card { padding-top:10px; }
+}

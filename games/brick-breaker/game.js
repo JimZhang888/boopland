@@ -10,7 +10,7 @@
   let screen = 'intro', priorScreen = null, restoreFocus = null, toastKey = null, toastValues = {}, toastUntil = 0;
   let keys = new Set(), hold = 0, dragging = false, previousFrame = null, particles = [], trails = new Map();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const color = ['#afc79b', '#9dbdc7', '#e9ae84', '#c8b0c0', '#e3dfbd', '#d7e1d6', '#d5dce8'];
+  const color = ['#b6c879', '#81b9cd', '#efa571', '#cca1ba', '#e8c074', '#80bb9e', '#a6afd2'];
   const fmtTime = n => `${Math.floor(n / 60).toString().padStart(2, '0')}:${Math.floor(n % 60).toString().padStart(2, '0')}`;
   function persist() {
     try { localStorage.setItem(storeKey, JSON.stringify(E.save(state))); } catch { storageOK = false; }
@@ -169,64 +169,164 @@
     trails.clear(); previousFrame = null; draw();
   }
   new ResizeObserver(resize).observe(stage);
-  function roughRect(x, y, w, h, id, fill) {
-    const n = (id % 5 - 2) * 0.35;
-    ctx.fillStyle = fill; ctx.strokeStyle = '#76654b'; ctx.lineWidth = 1.25;
-    ctx.beginPath(); ctx.moveTo(x + 1, y + 1); ctx.lineTo(x + w - 1, y + n); ctx.lineTo(x + w + n, y + h - 1); ctx.lineTo(x + 1, y + h); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.save(); ctx.clip();
-    ctx.strokeStyle = '#fff1cb9c'; ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    for (let p = x + 5; p < x + w; p += 6) {
-      ctx.moveTo(p - 2, y + h - 1); ctx.lineTo(p + 3, y + h - 7);
+  // The page only changes on resize or impact. Cache its pencil strokes
+  // separately so a moving ball doesn't repaint the entire brick pattern.
+  const page = document.createElement('canvas');
+  let paintedBricks, paintedHits, paintedHeight;
+  function block(c, x, y, w, h, id, fill) {
+    const tilt = (id % 5 - 2) * .28, r = Math.min(h*.26, 5);
+    c.save();
+    c.translate(x, y);
+    c.beginPath();
+    c.moveTo(r, 0);
+    c.quadraticCurveTo(w*.6, tilt, w-r, -tilt);
+    c.quadraticCurveTo(w, -tilt, w, r);
+    c.lineTo(w, h-r);
+    c.quadraticCurveTo(w, h, w-r, h);
+    c.lineTo(r, h+tilt);
+    c.quadraticCurveTo(0, h, 0, h-r);
+    c.lineTo(.4, r);
+    c.quadraticCurveTo(0, 0, r, 0);
+    c.closePath();
+    c.translate(0, 1.9);
+    c.fillStyle = '#78522a35'; c.fill();
+    c.translate(0, -1.9);
+    c.fillStyle = fill; c.fill();
+    c.strokeStyle = '#826445'; c.lineWidth = 1.45; c.stroke();
+    c.clip();
+    const pigment = c.createLinearGradient(0, 0, 0, h);
+    pigment.addColorStop(0, '#fffad5a6');
+    pigment.addColorStop(.62, '#fff3cb1a');
+    pigment.addColorStop(1, '#6b43232e');
+    c.fillStyle = pigment; c.fillRect(0, -1, w, h+2);
+    c.strokeStyle = '#fffbe7ba'; c.lineWidth = 1.45;
+    c.beginPath(); c.moveTo(3, h*.5); c.quadraticCurveTo(3, 2, 6, 2.5);
+    c.lineTo(w*.48, 2.3-tilt); c.stroke();
+    c.strokeStyle = '#80543140'; c.lineWidth = .85;
+    c.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const x0 = w - i*4 - 5;
+      c.moveTo(x0, h-1); c.lineTo(x0+5, h*.62 + (id+i)%3);
     }
-    ctx.stroke();
+    c.moveTo(4, h-2); c.lineTo(w-3, h-2.4+tilt); c.stroke();
+    c.restore();
+  }
+  function paintPage(w, h) {
+    if (paintedBricks === state.bricks && paintedHits === state.hits && paintedHeight === h &&
+        page.width === canvas.width && page.height === canvas.height) return;
+    paintedBricks = state.bricks;
+    paintedHits = state.hits;
+    paintedHeight = h;
+    if (page.width !== canvas.width || page.height !== canvas.height) {
+      page.width = canvas.width;
+      page.height = canvas.height;
+    }
+    const c = page.getContext('2d');
+    c.setTransform(page.width/w, 0, 0, page.height/h, 0, 0);
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    c.fillStyle = '#fff6e3'; c.fillRect(0, 0, w, h);
+    c.beginPath();
+    for (let y = 36; y < h; y += 36) { c.moveTo(0,y); c.lineTo(w,y); }
+    for (let x = 36; x < w; x += 36) { c.moveTo(x,0); c.lineTo(x,h); }
+    c.lineWidth = .85; c.strokeStyle = '#8eaa9d33'; c.stroke();
+    // The rule and the ticks follow the actual playfield, including letterboxing.
+    c.beginPath();
+    for (const side of [0, w]) {
+      const dir = side ? -1 : 1;
+      for (let y = 18; y < h; y += 18) {
+        c.moveTo(side, y); c.lineTo(side + dir*(y%90 ? 6 : 13), y);
+      }
+    }
+    c.strokeStyle = '#99785891'; c.lineWidth = 1.3; c.stroke();
+    c.strokeStyle = '#af805e'; c.setLineDash([4, 7]);
+    c.beginPath(); c.moveTo(12,h-8); c.lineTo(w-12,h-8); c.stroke(); c.setLineDash([]);
+    for (const b of state.bricks) if (b.hp > 0) {
+      block(c, b.x, b.y, b.w, b.h, b.id, color[b.row % color.length]);
+      c.strokeStyle = '#604c36'; c.lineWidth = 2.15;
+      c.beginPath();
+      for (let n = 0; n < b.hp; n++) {
+        const x = b.x + b.w/2 + (n-(b.hp-1)/2)*8;
+        c.moveTo(x+1.35, b.y+b.h*.33); c.lineTo(x-1.35, b.y+b.h*.68);
+      }
+      c.stroke();
+      if (b.hp < b.maxHp) {
+        c.strokeStyle = '#77503b'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(b.x+b.w*.77,b.y); c.lineTo(b.x+b.w*.7,b.y+b.h*.36);
+        c.lineTo(b.x+b.w*.78,b.y+b.h*.58); c.lineTo(b.x+b.w*.74,b.y+b.h*.88); c.stroke();
+      }
+    }
+  }
+  function pencil(p) {
+    const w = p.w, h = p.h, wide = state.effects.wide > 0;
+    ctx.save();
+    ctx.translate(p.x-w/2, p.y);
+    ctx.beginPath();
+    ctx.moveTo(4,0); ctx.lineTo(w-18,0); ctx.lineTo(w,h/2); ctx.lineTo(w-18,h);
+    ctx.lineTo(4,h); ctx.quadraticCurveTo(0,h,0,h-4); ctx.lineTo(0,4);
+    ctx.quadraticCurveTo(0,0,4,0); ctx.closePath();
+    ctx.translate(0,2.4); ctx.fillStyle = '#7a552d38'; ctx.fill(); ctx.translate(0,-2.4);
+    ctx.fillStyle = wide ? '#8db787' : '#f5b735'; ctx.fill();
+    ctx.strokeStyle = '#754d2e'; ctx.lineWidth = 1.65; ctx.stroke();
+    ctx.clip();
+    ctx.fillStyle = '#ffefab8f'; ctx.fillRect(0,1,w,3.2);
+    ctx.fillStyle = '#7e470f40'; ctx.fillRect(0,h-3,w,3);
+    ctx.fillStyle = '#ffe0a6'; ctx.beginPath();
+    ctx.moveTo(w-18,0); ctx.lineTo(w,h/2); ctx.lineTo(w-18,h);
+    ctx.lineTo(w-16,h-3); ctx.lineTo(w-18,h/2); ctx.lineTo(w-16,3);
+    ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#855734'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#4f473b'; ctx.fillRect(w-6,0,6,h);
+    ctx.fillStyle = '#e3886a'; ctx.fillRect(0,0,9,h);
+    ctx.fillStyle = '#c1b79a'; ctx.fillRect(9,0,8,h);
+    ctx.strokeStyle = '#6f634e'; ctx.strokeRect(9,0,8,h);
+    ctx.fillStyle = '#fff2cc'; ctx.fillRect(3,2,w-25,1.35);
     ctx.restore();
-    ctx.strokeStyle = '#75816a55'; ctx.lineWidth = 0.7;
-    ctx.beginPath(); ctx.moveTo(x + 4, y + 4); ctx.lineTo(x + w - 5, y + 3.5); ctx.moveTo(x + 4, y + h - 2); ctx.lineTo(x + w - 2, y + h - 3); ctx.stroke();
   }
   function draw() {
     const w = state.width, h = state.height;
+    paintPage(w, h);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(page, 0, 0);
     ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#fffaed'; ctx.fillRect(0, 0, w, h);
-    ctx.lineWidth = 0.6; ctx.strokeStyle = '#c6d3c455';
-    for (let y = 36; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(10, y); ctx.lineTo(w - 10, y); ctx.stroke(); }
-    ctx.strokeStyle = '#ddc3b777'; ctx.beginPath(); ctx.moveTo(22, 10); ctx.lineTo(22, h - 10); ctx.stroke();
-    ctx.strokeStyle = '#9fa58d'; ctx.lineWidth = 1; ctx.setLineDash([3, 8]); ctx.beginPath(); ctx.moveTo(30, h - 11); ctx.lineTo(w - 30, h - 11); ctx.stroke(); ctx.setLineDash([]);
-    for (const b of state.bricks) if (b.hp > 0) {
-      roughRect(b.x, b.y, b.w, b.h, b.id, color[b.row % color.length]);
-      ctx.strokeStyle = '#596650'; ctx.lineWidth = 1.6;
-      for (let n = 0; n < b.hp; n++) { const x = b.x + b.w / 2 + (n - (b.hp - 1) / 2) * 8; ctx.beginPath(); ctx.moveTo(x + 1, b.y + b.h * 0.37); ctx.lineTo(x - 1, b.y + b.h * 0.67); ctx.stroke(); }
-      if (b.hp < b.maxHp) { ctx.strokeStyle = '#7b796aa0'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(b.x + b.w * .77, b.y); ctx.lineTo(b.x + b.w * .72, b.y + b.h * .35); ctx.lineTo(b.x + b.w * .83, b.y + b.h * .6); ctx.stroke(); }
-    }
+    ctx.lineCap = 'round';
     for (const p of state.powers) {
-      roughRect(p.x - 14, p.y - 12, 28, 24, p.id, p.type === 'multi' ? '#e9d7cf' : p.type === 'wide' ? '#dce5d8' : '#d2dfe2');
+      block(ctx, p.x - 14, p.y - 12, 28, 24, p.id, p.type === 'multi' ? '#e9d7cf' : p.type === 'wide' ? '#dce5d8' : '#d2dfe2');
       ctx.fillStyle = '#424c40'; ctx.font = 'bold 19px "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(p.type === 'wide' ? '↔' : p.type === 'multi' ? '••' : '◷', p.x, p.y);
     }
-    const p = state.paddle, x = p.x - p.w / 2;
-    ctx.fillStyle = state.effects.wide > 0 ? '#c7d6b7' : '#e8b34e'; ctx.strokeStyle = '#57614e'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(x + 8, p.y); ctx.lineTo(x + p.w - 15, p.y - 1); ctx.lineTo(x + p.w, p.y + p.h / 2); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.lineTo(x + 8, p.y + p.h + 1); ctx.lineTo(x, p.y + p.h / 2); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#efcc96';
-    ctx.beginPath(); ctx.moveTo(x + p.w - 15, p.y - 1); ctx.lineTo(x + p.w - 1, p.y + p.h / 2);
-    ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#fff2bf'; ctx.beginPath(); ctx.moveTo(x + 13, p.y + 4); ctx.lineTo(x + p.w - 16, p.y + 3.5); ctx.moveTo(x + p.w - 15, p.y); ctx.lineTo(x + p.w - 15, p.y + p.h); ctx.stroke();
-    ctx.strokeStyle = '#9b80546b'; ctx.lineWidth = .8;
-    ctx.beginPath(); ctx.moveTo(x + 14, p.y + p.h - 3); ctx.quadraticCurveTo(x + p.w / 2, p.y + p.h - 5, x + p.w - 16, p.y + p.h - 3); ctx.stroke();
-    ctx.fillStyle = '#57614e'; ctx.beginPath(); ctx.moveTo(x + p.w - 5, p.y + 3); ctx.lineTo(x + p.w, p.y + p.h / 2); ctx.lineTo(x + p.w - 5, p.y + p.h - 3); ctx.fill();
+    pencil(state.paddle);
     for (const b of state.balls) {
       const path = trails.get(b.id) || [];
       if (!screen && state.status === 'playing' && !reducedMotion) { path.push({x:b.x,y:b.y}); if (path.length > 7) path.shift(); trails.set(b.id,path); }
       if (!reducedMotion && path.length) {
-        ctx.strokeStyle = '#747e608c'; ctx.lineWidth = 2; ctx.setLineDash([2,4]); ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); path.forEach(v => ctx.lineTo(v.x, v.y)); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = '#427464b5'; ctx.lineWidth = 2.6; ctx.setLineDash([3,6]); ctx.beginPath(); ctx.moveTo(path[0].x, path[0].y); path.forEach(v => ctx.lineTo(v.x, v.y)); ctx.stroke(); ctx.setLineDash([]);
       }
-      ctx.fillStyle = '#424c40'; ctx.beginPath(); ctx.arc(b.x, b.y, state.radius, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fffef7'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(b.x - 1, b.y - 1, 3, 3.5, 5.2); ctx.stroke();
+      const jade = ctx.createRadialGradient(b.x-2,b.y-3,1,b.x,b.y,state.radius);
+      jade.addColorStop(0,'#8bbbab'); jade.addColorStop(.6,'#397766'); jade.addColorStop(1,'#225045');
+      ctx.fillStyle = jade; ctx.strokeStyle = '#233d35'; ctx.lineWidth = 1.35;
+      ctx.beginPath(); ctx.arc(b.x,b.y,state.radius,0,Math.PI*2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffffe1'; ctx.beginPath(); ctx.arc(b.x-2,b.y-3,1.65,0,Math.PI*2); ctx.fill();
     }
-    for (const v of particles) { ctx.globalAlpha = v.life; ctx.strokeStyle = v.color; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(v.x, v.y); ctx.lineTo(v.x + v.vx * .025, v.y + v.vy * .025); ctx.stroke(); } ctx.globalAlpha = 1;
+    for (const v of particles) {
+      ctx.save();
+      ctx.translate(v.x, v.y);
+      ctx.rotate(Math.atan2(v.vy, v.vx) + v.life);
+      ctx.globalAlpha = v.life;
+      ctx.fillStyle = v.color; ctx.strokeStyle = '#805933'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-3, -2); ctx.lineTo(4, -1); ctx.lineTo(-1, 4);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.restore();
+    }
   }
   function processEvents() {
     for (const event of state.events) {
-      if (event.type === 'hit' && !reducedMotion) for (let i = 0; i < 3; i++) particles.push({x:event.x,y:event.y,vx:Math.cos(i * 2.1) * 65,vy:Math.sin(i * 2.1) * 65,life:.75,color:'#879576'});
+      if (event.type === 'hit' && !reducedMotion) {
+        const brick = state.bricks.find(b => Math.abs(b.y + b.h/2 - event.y) <= b.h/2 + state.radius &&
+          Math.abs(b.x + b.w/2 - event.x) <= b.w/2 + state.radius);
+        for (let i = 0; i < 3; i++) {
+          particles.push({ x:event.x, y:event.y, vx:Math.cos(i * 2.1) * 65, vy:Math.sin(i * 2.1) * 65,
+            life:.75, color:brick ? color[brick.row % color.length] : '#d9ab70' });
+        }
+      }
       if (event.type === 'life') { trails.clear(); toast('lifeLost'); persist(); }
       if (event.type === 'power') toast(event.power === 'wide' ? 'gotWide' : event.power === 'multi' ? 'gotMulti' : 'gotSlow');
       if (['cleared', 'lost', 'won'].includes(event.type)) {

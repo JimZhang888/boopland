@@ -43,7 +43,30 @@ if(s.pending){button('pack',()=>{if(!E.pack(s)){p(t('noFit'));return;}commit();c
 let list=document.createElement('div');list.className='chips';s.cargo.forEach(f=>{let c=document.createElement('span');c.className='chip';c.textContent=(f.id+1)+'. '+t('f'+f.id)+' · '+E.value(f);list.append(c);});body.append(list);button('close',close);}
 function quests(){open('quests','questTitle');p(t('chapter',{n:s.chapter+1,goal:goal()}));for(let i=0;i<6;i++){let text=t('q'+i,{n:[s.sold,s.visited.length,s.seen.length,Object.values(s.upgrades).reduce((a,b)=>a+b,0),[3,7,11,15].filter(j=>s.seen.includes(j)).length,0][i]});p((s.won||i<s.chapter?'✓ ':i===s.chapter?'→ ':'○ ')+text,'small');}p(t('needPort'));if(s.chapter<5)p(t('reward',{n:[45,70,90,80,100][s.chapter]}));button('claim',()=>{if(E.claim(s)){commit();if(s.won)ending();else quests();}}).disabled=s.won||!E.ready(s)||!E.at(E.ports,s)||(s.chapter===5&&(s.x!==1||s.y!==1));button('close',close);}
 function journal(){open('journal','journal');p(t('collection',{n:s.seen.length}));let list=document.createElement('div');list.className='fishList';body.append(list);E.fish.forEach(f=>{let c=document.createElement('div');c.className='fishEntry';c.innerHTML=fishSVG(f.id);let name=document.createElement('strong');name.textContent=(s.seen.includes(f.id)?' ✓ ':' ○ ')+(f.id+1)+'. '+t('f'+f.id);c.append(name);let info=document.createElement('div');info.textContent=t('r'+Math.floor(f.id/4))+' · '+t('fishDetail',{size:f.w+'×'+f.h,value:f.value,time:t(f.id%4===3?'nightFish':'dayFish')});c.append(info);list.append(c);});button('wait',()=>{close();wait();});button('rescue',rescueConfirm);button('close',close);}
-function ending(){open('ending','complete');let block=document.createElement('div');block.className='ending';block.innerHTML='<svg viewBox="0 0 400 110" aria-hidden="true"><path d="M0 95q90-20 180 0t220 0" fill="none" stroke="#8fa79a"/><path d="M178 90l9-65h25l10 65zM184 25l16-18 17 18z" fill="#eee4c5" stroke="#657765"/><path d="M185 32H75m142 0h105M189 18 80 3m133 15L320 3" stroke="#c4b375" stroke-dasharray="4 5"/><path d="M270 79h39l-8 10h-24zM289 79V46l-16 27z" fill="#f8f5e9" stroke="#6b7d6e"/></svg>';body.append(block);let prose=document.createElement('p');prose.textContent=t('ending');block.append(prose);p(t('collection',{n:s.seen.length}));button('continue',close);button('restart',restart);}
+function ending(){open('ending','complete');let block=document.createElement('div');block.className='ending';block.innerHTML=`<svg viewBox="0 0 400 110" aria-hidden="true">
+  <defs>
+    <linearGradient id="mist" x2="0%" y2="100%"><stop stop-color="#a9bec1"/><stop offset="1" stop-color="#fff1cd"/></linearGradient>
+    <radialGradient id="lamp"><stop stop-color="#fff9d6"/><stop offset="1" stop-color="#ffde91" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#mist)" d="M2 7Q120 1 398 6V86L2 91Z"/>
+  <path fill="#87aeac" d="M2 75Q111 68 247 75Q315 78 398 73V103Q256 111 2 104Z"/>
+  <path fill="#fff5c1" opacity=".76" d="M120 30L387 13 388 56 119 35ZM105 31L2 19 2 46 105 34Z"/>
+  <circle cx="114" cy="32" r="33" fill="url(#lamp)"/>
+  <g stroke-linejoin="round" stroke-linecap="round" stroke="#755c3c" stroke-width="1.4">
+    <path d="M17 85L35 78 44 80 54 71 80 69 91 64 133 68 150 75 163 76 180 85Z" fill="#a4ae80"/>
+    <path d="M100 72L106 40H124L131 73Z" fill="#fff1ce"/>
+    <path d="M105 46L125 48 127 56 103 54Z" fill="#c97854"/>
+    <path d="M111 72v-9q4-6 8 0v9Z" fill="#93785b"/>
+    <path d="M105 25H124V40H105Z" fill="#ffdf87"/>
+    <path d="M114 26v12M100 36V40H129V36ZM115 12v5"/>
+    <path d="M100 26L115 15 130 26Z" fill="#be7053"/>
+    <path d="M22 85l22-2 11-6 24 1 16-5 30 2 19 8 21-3 16 6" fill="#bdab8c"/>
+    <path d="M65 84l9-5m38 7 8-8 6 6m15-2 5 3M47 79l3-6m1 6 2-4" fill="none"/>
+    <path d="M94 26l-6-4m4 11-8 2m51-7 9-5m-8 10 9 2" stroke="#cc8d34"/>
+    <path d="M14 93l39 1m78-4 87 2m-125 6 52-1m48-16 43 1m94 1h45m-99 15 48-2m-56-4h37" stroke="#ffefca"/>
+  </g>
+  <image href="./sail.webp" x="252" y="31" width="65" height="62" preserveAspectRatio="xMidYMax meet"/>
+</svg>`;body.append(block);let prose=document.createElement('p');prose.textContent=t('ending');block.append(prose);p(t('collection',{n:s.seen.length}));button('continue',close);button('restart',restart);}
 $('map').addEventListener('click',event=>{let pt=new DOMPoint(event.clientX,event.clientY).matrixTransform($('map').getScreenCTM().inverse()),x=Math.floor(pt.x/60),y=Math.floor(pt.y/60);if(E.water(x,y)){target=[x,y];render();}});
 $('sail').onclick=()=>{if(!target)return;let route=E.path(s,...target);for(let [x,y]of route)if(!E.move(s,x,y))break;target=null;say('arrived',{name:t('r'+E.region(s.x,s.y))});afterAction();};
 document.querySelectorAll('[data-dx]').forEach(b=>b.onclick=()=>step(Number(b.dataset.dx),Number(b.dataset.dy)));

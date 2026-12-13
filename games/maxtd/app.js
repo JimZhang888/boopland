@@ -85,19 +85,21 @@
 
   document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', Art.icon(el.dataset.icon)));
   $('sound-btn').innerHTML = Art.icon('muted');
+  document.querySelectorAll('[data-drawing]').forEach(el => { el.innerHTML = Art.portrait(el.dataset.drawing); });
   function renderUnitCards() {
-    const aria = t => escapeHTML(tr('unitAria', { unit: t.name, cost: t.cost, role: t.role }));
-    $('attack-units').innerHTML = attackTypes.map(type => {
+    $('unit-list').innerHTML = shortcuts.map((type, i) => {
       const t = unit(type);
-      return `<button class="unit-card" data-type="${type}" aria-label="${aria(t)}" aria-pressed="false"><span class="unit-shortcut">0${shortcuts.indexOf(type) + 1}</span>${Art.portrait(type)}<span class="unit-card-bottom"><span class="unit-name">${escapeHTML(t.name)}</span><span class="unit-cost">${t.cost} <span class="coin-mini">◉</span></span></span><span class="unit-role">${escapeHTML(t.role)}</span></button>`;
+      const role = type === 'wall' ? tr('wallHint') : t.role;
+      const label = escapeHTML(tr('unitAria', { unit: t.name, cost: t.cost, role: t.role }));
+      return `<button class="unit-card ${i === 0 ? 'wall-card' : t.support ? 'support-card' : 'scout-card'}" data-type="${type}" aria-label="${label}" title="${label}" aria-pressed="false">
+        <kbd>${i + 1}</kbd>${Art.portrait(type)}
+        <strong class="unit-name"><span class="long-name">${escapeHTML(t.name)}</span><span class="short-name">${escapeHTML(tr('unit.' + type + '.short'))}</span></strong>
+        <span class="unit-cost">${Art.icon('coin')}${t.cost}</span>
+        <span class="unit-role">${escapeHTML(role)}</span>
+      </button>`;
     }).join('');
-    $('support-units').innerHTML = supportTypes.map(type => {
-      const t = unit(type);
-      return `<button class="support-card" data-type="${type}" aria-label="${aria(t)}" aria-pressed="false"><span class="unit-shortcut">0${shortcuts.indexOf(type) + 1}</span>${Art.portrait(type)}<span class="support-copy"><span class="unit-name">${escapeHTML(t.name)}</span><span class="unit-role">${escapeHTML(t.role)}</span></span><span class="unit-cost">${t.cost} <span class="coin-mini">◉</span></span></button>`;
-    }).join('');
-    $('wall-card').setAttribute('aria-label', tr('unitAria', { unit: unit('wall').name, cost: TYPES.wall.cost, role: unit('wall').role }));
+    document.querySelector('.wall-card').id = 'wall-card';
   }
-  document.querySelector('.wall-art').innerHTML = Art.portrait('wall');
   window.addEventListener('boopland:languagechange', applyLanguage);
   function applyLanguage() {
     document.documentElement.lang = locale.language;
@@ -247,12 +249,12 @@
     noteSignature = signature;
     const note = $('field-note');
     note.hidden = false;
-    const undo = `<button id="note-undo" class="undo-button" title="${escapeHTML(tr('undoTitle'))}" aria-label="${escapeHTML(tr('undoTitle'))}" ${canUndo() ? '' : 'disabled'}>↶</button>`;
+    const undo = `<button id="note-undo" class="undo-button" title="${escapeHTML(tr('undoTitle'))}" aria-label="${escapeHTML(tr('undoTitle'))}" ${canUndo() ? '' : 'disabled'}>${Art.icon('restart')}</button>`;
     if (!type) {
       note.className = 'field-note';
       const hint = document.createElement('p');
       hint.className = 'selection-hint';
-      hint.textContent = tr('deployHint');
+      hint.innerHTML = Art.icon('tools') + escapeHTML(tr('deployHint'));
       note.innerHTML = undo; note.append(hint); $('note-undo').addEventListener('click', undoEdit);
       return;
     }
@@ -261,7 +263,7 @@
     const canUpgrade = b && b.type !== 'wall' && b.level < 3, cost = b ? game.upgradeCost(b) : 0;
     const actions = b ? `${canUpgrade ? `<button class="upgrade-button" id="note-upgrade" ${game.money < cost || game.status === 'over' ? 'disabled' : ''}>${Art.icon('upgrade')}${tr('upgradeCost', { cost })}</button>` : ''}<button class="sell-button" id="note-sell" ${game.status === 'over' ? 'disabled' : ''}>${Art.icon('sell')}${tr('sellRefund', { cost: game.sellValue(b) })}</button>` : `<button id="note-info">${Art.icon('info')}${tr('details')}</button><button id="note-cancel">${tr('cancel')}</button>`;
     const subtitle = b ? (type === 'wall' ? tr('basic') : tr('level', { level: b.level }) + (b.level === 3 ? ' · ' + tr('maxLevel') : '')) : tr('deployCost', { cost: t.cost });
-    note.innerHTML = `${undo}<span class="note-art">${Art.portrait(type)}</span><p><strong>${escapeHTML(t.name)} <small>${subtitle}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
+    note.innerHTML = `${undo}<span class="note-art">${Art.portrait(type)}</span><p><strong><span class="long-name">${escapeHTML(t.name)}</span><span class="short-name">${escapeHTML(tr('unit.' + type + '.short'))}</span> <small>${subtitle}</small></strong><span class="note-stats">${escapeHTML(describeStats(type, b))}</span></p><div class="note-actions">${actions}</div>`;
     $('note-undo').addEventListener('click', undoEdit);
     $('note-upgrade')?.addEventListener('click', upgradeSelected);
     $('note-sell')?.addEventListener('click', sellSelected);
@@ -289,7 +291,7 @@
     $('planning-intel').textContent = `${tr('nextWave')} · ${tr('waveNumber', { wave: next.wave })} · ${tr('smallCount', { count: next.small })}${next.big ? ' + ' + tr('bigCount', { count: next.big }) : ''} · HP ×${next.multiplier.toFixed(2)}`;
     $('money-value').textContent = game.money; $('wave-value').textContent = pad(game.wave); $('lives-value').textContent = game.lives; $('best-value').textContent = pad(best);
     $('wave-hp').textContent = 'HP ×' + game.waveInfo(game.wave).multiplier.toFixed(2);
-    document.body.classList.toggle('animations-paused', paused || dialogs.some(d => d.open) || document.hidden || game.status === 'over');
+
     const status = $('status-pill');
     status.textContent = tr(game.status === 'over' ? 'ended' : game.status === 'prep' ? 'prep' : paused ? 'paused' : 'fighting');
     status.className = 'status-pill' + (game.status === 'wave' ? ' fighting' : game.status === 'over' ? ' ended' : '');
@@ -299,13 +301,13 @@
     waveBtn.querySelector('span:first-child').innerHTML = Art.icon(game.status === 'wave' && !paused ? 'pause' : game.status === 'over' ? 'restart' : 'play');
     waveBtn.classList.toggle('paused', game.status === 'wave' && !paused);
     const info = game.waveInfo(game.status === 'wave' ? game.wave : game.wave + 1);
+    const previewHP = game.wave ? ` <span class="preview-divider">/</span> <bdi>HP ×${info.multiplier.toFixed(2)}</bdi>` : '';
     $('wave-preview-label').textContent = tr(game.status === 'over' ? 'report' : game.status === 'wave' ? 'waveInProgress' : 'nextWave', { wave: pad(game.wave) });
-    $('wave-preview').innerHTML = game.status === 'over' ? tr('reportSummary', { wave: game.cleared, kills: game.kills }) : game.status === 'wave' ? `<span class="enemy-marker"></span> ${tr('onField', { count: game.enemies.length })} <span class="preview-divider">/</span> ${tr('toSpawn', { count: game.queue.length })}` : `<span class="enemy-marker"></span> ${tr('smallCount', { count: info.small })}${info.big ? ' + ' + tr('bigCount', { count: info.big }) : ''} <span class="preview-divider">/</span> <bdi>HP ×${info.multiplier.toFixed(2)}</bdi>`;
+    $('wave-preview').innerHTML = game.status === 'over' ? tr('reportSummary', { wave: game.cleared, kills: game.kills }) : game.status === 'wave' ? `<span class="enemy-marker"></span> ${tr('onField', { count: game.enemies.length })} <span class="preview-divider">/</span> ${tr('toSpawn', { count: game.queue.length })}` : `<span class="enemy-marker"></span> ${tr('smallCount', { count: info.small })}${info.big ? ' + ' + tr('bigCount', { count: info.big }) : ''}${previewHP}`;
     document.querySelector('.wave-progress').classList.toggle('visible', game.status === 'wave');
     $('wave-progress-fill').style.width = `${game.totalInWave ? (game.totalInWave - game.queue.length - game.enemies.length) / game.totalInWave * 100 : 0}%`;
-    const b = game.buildings.find(b => b.id === selectedId);
-    $('board-instruction').innerHTML = Art.icon('info') + escapeHTML(selectedType ? tr('buildingHint', { unit: unit(selectedType).name, action: tr(selectedType === 'wall' ? 'dragWalls' : 'clickPlace') }) : b ? tr('selectedHint', { unit: unit(b.type).name }) : `${COLS} × ${ROWS} · ${tr('freeBuild')}`);
-    $('roster-hint').textContent = selectedType ? tr('rosterSelected', { unit: unit(selectedType).name }) : tr('rosterHint');
+    document.body.classList.toggle('low-lives', game.lives <= 5);
+    document.body.dataset.phase = paused ? 'paused' : game.status;
     document.querySelectorAll('[data-type]').forEach(button => {
       const active = button.dataset.type === selectedType;
       button.classList.toggle('selected', active); button.classList.toggle('unaffordable', game.money < TYPES[button.dataset.type].cost);
@@ -384,27 +386,27 @@
 
   const background = document.createElement('canvas'); background.width = W; background.height = H;
   const bg = background.getContext('2d');
-  const mapPaper = new Image();
-  mapPaper.addEventListener('load', makeBackground);
-  mapPaper.src = 'assets/field-map.webp';
-
   function makeBackground() {
-    bg.fillStyle = '#f8f1dc';
-    bg.fillRect(0, 0, W, H);
-    if (mapPaper.complete && mapPaper.naturalWidth) bg.drawImage(mapPaper, 0, 0, W, H);
-
-    // Keep the map wash beneath a regular, legible pencil grid.
-    for (let i = 0; i <= Math.max(COLS, ROWS); i++) {
-      bg.lineWidth = i % 5 === 0 ? 1.6 : 1.1;
-      bg.strokeStyle = i % 5 === 0 ? '#8d987f99' : '#98a18b80';
-      bg.beginPath();
-      if (i <= COLS) {
-        bg.moveTo(i * CELL, 0); bg.lineTo(i * CELL + .45, H * .51); bg.lineTo(i * CELL, H);
+    background.width = canvas.width; background.height = canvas.height;
+    bg.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+    const pixel = W / canvas.width;
+    // Leave the spaces between pencil lines transparent right up to the paper edge.
+    for (let axis = 0; axis < 2; axis++) {
+      const extent = axis ? W : H, count = axis ? ROWS : COLS;
+      bg.save();
+      if (axis) bg.transform(0, 1, 1, 0, 0, 0);
+      for (let i = 0; i <= count; i++) {
+        const x = i * CELL, edge = i === 0 || i === count;
+        bg.strokeStyle = edge ? '#89653696' : '#87633660';
+        bg.lineWidth = edge ? Math.max(3, 2 * pixel) : Math.max(1.25, .92 * pixel);
+        bg.beginPath(); bg.moveTo(x, 0);
+        bg.bezierCurveTo(x + Math.sin(i * 7), extent * .32, x - .84, extent * .68, x, extent);
+        bg.stroke();
       }
-      if (i <= ROWS) {
-        bg.moveTo(0, i * CELL); bg.lineTo(W * .46, i * CELL + .45); bg.lineTo(W, i * CELL);
-      }
-      bg.stroke();
+      bg.restore();
+    }
+    for (let y = 1; y < ROWS; y++) for (let x = 1; x < COLS; x++) {
+      bg.fillStyle = '#94794a55'; bg.beginPath(); bg.arc(x * CELL, y * CELL, 1.45, 0, Math.PI * 2); bg.fill();
     }
   }
   function resizeCanvas() {
@@ -413,6 +415,7 @@
     const width = Math.max(1, Math.round(r.width * ratio)), height = Math.max(1, Math.round(r.height * ratio));
     if (canvas.width === width && canvas.height === height) return;
     canvas.width = width; canvas.height = height;
+    makeBackground();
     draw(performance.now());
   }
   new ResizeObserver(resizeCanvas).observe(canvas);
@@ -420,41 +423,41 @@
   const stage = document.querySelector('.map-space');
   function fitBoard() {
     const scale = Math.min(stage.clientWidth / W, stage.clientHeight / H);
-    $('canvas-wrap').style.width = Math.max(1, Math.floor(W * scale)) + 'px';
-    $('canvas-wrap').style.height = Math.max(1, Math.floor(H * scale)) + 'px';
+    $('canvas-wrap').style.width = Math.max(1, W * scale) + 'px';
+    $('canvas-wrap').style.height = Math.max(1, H * scale) + 'px';
     resizeCanvas();
   }
   new ResizeObserver(fitBoard).observe(stage);
   window.addEventListener('resize', fitBoard);
   function drawPath(points, preview = false) {
     if (points.length < 2) return;
-    ctx.save(); ctx.beginPath(); points.forEach((p, i) => { const x = (p.x + .5) * CELL, y = (p.y + .5) * CELL; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.lineWidth = preview ? 13 : 17; ctx.strokeStyle = preview ? '#82966d30' : '#f1b56426'; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke();
-    ctx.lineWidth = preview ? 2.4 : 3.6; ctx.strokeStyle = preview ? '#617f5b' : '#cb7736'; ctx.setLineDash(preview ? [3, 7] : [10, 8]); ctx.lineDashOffset = -game.time * 6; ctx.stroke();
+    ctx.save();
+    ctx.beginPath();
+    points.forEach((p, i) => {
+      const x = (p.x + .5) * CELL, y = (p.y + .5) * CELL;
+      if (!i) ctx.moveTo(x, y);
+      else if (i === points.length - 1) ctx.lineTo(x, y);
+      else {
+        const next = points[i + 1];
+        ctx.arcTo(x, y, (next.x + .5) * CELL, (next.y + .5) * CELL, 13);
+      }
+    });
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.lineWidth = 20; ctx.strokeStyle = preview ? '#98b57736' : '#f5b64d32'; ctx.stroke();
+    ctx.setLineDash([12, 12]);
+    ctx.lineDashOffset = reducedMotion.matches ? 0 : -game.time * 7;
+    ctx.lineWidth = 6.3; ctx.strokeStyle = preview ? '#59784a' : '#cf742c'; ctx.stroke();
+    ctx.lineWidth = 4; ctx.strokeStyle = preview ? '#90ad67' : '#f5a332'; ctx.stroke();
     ctx.setLineDash([]);
-    if (!preview) for (let i = 3; i < points.length - 1; i += 5) {
-      const p = points[i], next = points[i + 1]; ctx.save(); ctx.translate((p.x + .5) * CELL, (p.y + .5) * CELL); ctx.rotate(Math.atan2(next.y - p.y, next.x - p.x));
-      ctx.strokeStyle = '#b75f2b'; ctx.beginPath(); ctx.moveTo(-4, -6); ctx.lineTo(3, 0); ctx.lineTo(-4, 6); ctx.stroke(); ctx.restore();
+    for (let i = 2; i < points.length - 1; i += 5) {
+      const p = points[i], next = points[i + 1];
+      ctx.save(); ctx.translate((p.x + .5) * CELL, (p.y + .5) * CELL);
+      ctx.rotate(Math.atan2(next.y - p.y, next.x - p.x));
+      ctx.beginPath(); ctx.moveTo(8, -9); ctx.lineTo(18, 0); ctx.lineTo(8, 9);
+      ctx.lineWidth = 10; ctx.strokeStyle = '#fff1d7'; ctx.stroke();
+      ctx.lineWidth = 6; ctx.strokeStyle = preview ? '#587b47' : '#db782a'; ctx.stroke(); ctx.restore();
     }
     ctx.restore();
-  }
-  const endpoints = [
-    [ENTRY, Art.markers.entry, '#c88a5036', 'entryMap'],
-    [EXIT, Art.markers.home, '#93a27557', 'homeMap']
-  ];
-  function drawEndpoints() {
-    for (const [cell, marker, tint, label] of endpoints) {
-      ctx.save();
-      ctx.translate(cell.x * CELL, cell.y * CELL);
-      ctx.fillStyle = tint;
-      ctx.fillRect(0, 0, CELL, CELL);
-      if (marker.complete && marker.naturalWidth) ctx.drawImage(marker, 0, -3, CELL, CELL * .9);
-      ctx.font = '600 8px "Segoe UI", sans-serif';
-      ctx.fillStyle = '#594f3b';
-      ctx.textAlign = 'center'; ctx.direction = locale.direction;
-      ctx.fillText(tr(label), CELL / 2, CELL - 2, CELL * .92);
-      ctx.restore();
-    }
   }
   function rangeCircle(x, y, range, color, dashed = true) {
     if (!range) return;
@@ -488,25 +491,36 @@
     }
   }
   function draw(now) {
-    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0); ctx.clearRect(0, 0, W, H); ctx.drawImage(background, 0, 0);
-    if (showPath) drawPath(game.path());
+    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0); ctx.clearRect(0, 0, W, H); ctx.drawImage(background, 0, 0, W, H);
+    ctx.imageSmoothingQuality = 'medium';
+    let path = showPath ? game.path() : null, previewPath = false;
     const selected = game.buildings.find(b => b.id === selectedId);
     if (selected && TYPES[selected.type].damage) rangeCircle(selected.x, selected.y, game.stats(selected).range, TYPES[selected.type].color);
     if (hover && selectedType && game.status !== 'over') {
       if (!hoverCheck || now - lastHover > 140) { hoverCheck = game.placement(selectedType, hover.x, hover.y); lastHover = now; }
-      if (hoverCheck.ok && showPath) drawPath(game.path(ENTRY.x, ENTRY.y, hoverCheck.field), true);
+      if (hoverCheck.ok && path && path.some(p => p.x === hover.x && p.y === hover.y)) {
+        path = game.path(ENTRY.x, ENTRY.y, hoverCheck.field); previewPath = true;
+      }
       const t = TYPES[selectedType]; if (t.range) rangeCircle(hover.x, hover.y, t.range, hoverCheck.ok ? t.color : '#b76f50');
       ctx.fillStyle = hoverCheck.ok ? '#91aa683d' : '#c4836650'; ctx.fillRect(hover.x * CELL + 1, hover.y * CELL + 1, CELL - 2, CELL - 2);
       ctx.strokeStyle = hoverCheck.ok ? '#789357' : '#b37755'; ctx.lineWidth = 2; ctx.strokeRect(hover.x * CELL + 2, hover.y * CELL + 2, CELL - 4, CELL - 4);
     } else if (hover) { ctx.fillStyle = '#82996b13'; ctx.fillRect(hover.x * CELL, hover.y * CELL, CELL, CELL); }
-    drawEndpoints();
+    if (path) drawPath(path, previewPath);
+    Art.endpoint(ctx, ENTRY, 'entry', game.status === 'prep', CELL);
+    Art.endpoint(ctx, EXIT, 'home', false, CELL);
     if (selected) {
       ctx.strokeStyle = '#728b58'; ctx.lineWidth = 2; const x = selected.x * CELL + 2, y = selected.y * CELL + 2, s = CELL - 4;
       for (const [px, py, dx, dy] of [[x, y, 1, 1], [x + s, y, -1, 1], [x, y + s, 1, -1], [x + s, y + s, -1, -1]]) { ctx.beginPath(); ctx.moveTo(px + dx * 10, py); ctx.lineTo(px, py); ctx.lineTo(px, py + dy * 10); ctx.stroke(); }
     }
     const entities = [...game.buildings.map(b => ({ y: b.y + .5, b })), ...game.enemies.map(e => ({ y: e.y, e }))].sort((a, b) => a.y - b.y);
-    for (const entity of entities) { if (entity.b) Art.tower(ctx, entity.b, CELL, false, artTime, reducedMotion.matches); else Art.enemy(ctx, entity.e, CELL, game.time); }
+    for (const entity of entities) { if (entity.b) Art.tower(ctx, entity.b, CELL, false, artTime, reducedMotion.matches); else Art.enemy(ctx, entity.e, CELL, game.time, reducedMotion.matches); }
     if (hover && selectedType && hoverCheck?.ok && game.status !== 'over') Art.tower(ctx, { ...hover, type: selectedType, level: 1, flash: 0 }, CELL, true);
+    if (hover && selectedType && hoverCheck && !hoverCheck.ok) {
+      ctx.save(); ctx.translate((hover.x + .5) * CELL, (hover.y + .5) * CELL);
+      ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(10, 10); ctx.moveTo(-10, 10); ctx.lineTo(10, -10);
+      ctx.lineCap = 'round'; ctx.strokeStyle = '#fff5df'; ctx.lineWidth = 9; ctx.stroke();
+      ctx.strokeStyle = '#b44c34'; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+    }
     drawEffects();
     if (keyboardCell && document.activeElement === canvas) { ctx.strokeStyle = '#aa8254'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.strokeRect(keyboardCell.x * CELL + 3, keyboardCell.y * CELL + 3, CELL - 6, CELL - 6); ctx.setLineDash([]); }
   }

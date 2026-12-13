@@ -32,6 +32,8 @@
       this.x = (box.width - WIDTH * this.scale) / 2;
       this.y = (box.height - HEIGHT * this.scale) / 2;
       this.paintBackground();
+      this.labelPositions = new WeakMap();
+      this.labels = [];
     }
     path(ctx, points, fill, stroke = ink, width = 1.5, close = true) {
       ctx.beginPath(); points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
@@ -54,19 +56,21 @@
     }
     paintBackground() {
       const c = this.background.getContext('2d');
-      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#f5d19b'; c.fillRect(0, 0, this.background.width, this.background.height);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#f1d9b6'; c.fillRect(0, 0, this.background.width, this.background.height);
       this.world(c);
       c.fillStyle = '#fff6e1'; c.fillRect(-2000, -2000, 5000, 2178);
       c.fillStyle = '#d5dfae'; c.fill(new Path2D('M-2000 165 L-120 143 Q-15 114 95 145 Q193 74 305 143 Q411 102 510 150 Q620 66 731 136 Q829 90 950 146 L2000 130 L2000 192 L-2000 192 Z'));
       c.fillStyle = '#a5c388'; c.fill(new Path2D('M-2000 175 L-80 175 Q80 140 222 170 Q372 143 495 177 Q682 146 900 169 L2000 160 L2000 190 L-2000 190 Z'));
       this.line(c, 'M-120 180 Q113 174 229 185 Q332 193 450 183 Q651 174 790 185 Q911 181 1020 179', '#949a77', 2);
       this.line(c, 'M-120 185 Q115 179 226 190 Q334 198 449 188 Q650 181 791 190 Q910 186 1020 184', '#b1b397', .8);
-      c.fillStyle = '#e7b681'; c.fill(new Path2D('M-2000 380 Q-80 330 120 368 T500 372 T930 381 L2000 360 L2000 456 Q950 467 700 431 T250 442 T-2000 470 Z'));
-      c.fillStyle = '#d6a16e'; c.fill(new Path2D('M-2000 590 Q-80 552 180 580 T570 576 T930 589 L2000 570 L2000 2000 L-2000 2000 Z'));
-      this.line(c, 'M-60 383 Q65 355 166 378 M259 383 Q336 365 413 382 M558 389 Q682 358 812 382 M80 580 Q205 600 329 583 M492 588 Q653 567 788 591', '#a37653', 1);
+      c.fillStyle = '#eac49b'; c.fill(new Path2D('M-2000 380 Q-80 330 120 368 T500 372 T930 381 L2000 360 L2000 456 Q950 467 700 431 T250 442 T-2000 470 Z'));
+      c.fillStyle = '#dfb48c'; c.fill(new Path2D('M-2000 590 Q-80 552 180 580 T570 576 T930 589 L2000 570 L2000 2000 L-2000 2000 Z'));
+      this.line(c, 'M-60 383 Q65 355 166 378 M259 383 Q336 365 413 382 M558 389 Q682 358 812 382 M80 580 Q205 600 329 583 M492 588 Q653 567 788 591', '#b28b64', 1);
+      this.line(c, 'M-900 191Q-190 184 10 191T410 191T840 192T1900 189', '#918258', 2);
+      this.line(c, 'M-150 186l32-2m15 0 12-2m225 7 58-1m510 0 50-1m3 0h12M92 395l22-2m712 5 30 1M283 567l64-3m-72 5-12 1', '#fff0cc', 2);
       // Tiny flecks and short, repeatable pencil hatches never flicker.
-      for (let i = 0; i < 298; i++) {
-        const x = (i * 137.507 + 71) % WIDTH, y = 204 + (i * 87.31) % (HEIGHT - 213);
+      for (let i = 0; i < 654; i++) {
+        const x = (i * 137.507 + 71) % (WIDTH + 800) - 400, y = 204 + (i * 87.31 + i*i*1.37) % (HEIGHT - 213);
         c.fillStyle = i % 3 ? '#a1714a60' : '#c3b99c66'; c.fillRect(x, y, i % 4 ? 1.5 : 3, 1.3);
         if (i % 12 === 0) this.line(c, `M${x} ${y}l7 -4m-1 8 7 -4`, '#98633770', .8);
       }
@@ -93,22 +97,29 @@
       this.line(c, 'M413 112q9 2 15-1m36 2q8-3 16-1m-31 5q7-2 14-1M415 128l30 29m52-11 9 23', '#99845f', .85);
       // The miner, with a soft hat, pencil beard, and tiny boots.
       this.ellipse(c, 340, 177, 42, 5, '#b6b79c44');
-      this.path(c, [[326, 133], [346, 132], [351, 167], [341, 169], [334, 145], [329, 169], [317, 168]], '#899f94', '#6f837b', 1.5);
+      this.path(c, [[326, 133], [346, 132], [351, 167], [341, 169], [334, 145], [329, 169], [317, 168]], '#718e90', '#6f837b', 1.5);
       this.line(c, 'M317 169l-8 5 19 1m13-6 14 6-14 1', '#6f7868', 4);
-      this.path(c, [[320, 99], [344, 98], [358, 120], [348, 138], [321, 137], [311, 116]], '#a6b87a', '#7c8c70', 1.5);
+      this.path(c, [[320, 99], [344, 98], [358, 120], [348, 138], [321, 137], [311, 116]], '#99af77', '#7c8c70', 1.5);
       this.line(c, 'M320 105l6 28m18-29-3 29M326 118h16', '#75876c', 1.5);
-      this.ellipse(c, 336, 86, 18, 21, '#e1c6a6', '#a39272');
-      this.path(c, [[320, 92], [333, 101], [353, 91], [349, 109], [338, 115], [324, 106]], '#e9e6d4', '#a09c82', 1);
-      this.ellipse(c, 345, 87, 1.6, 2, '#66715f');
-      this.line(c, 'M348 90l8 2-7 3', '#aa9675', 1.2);
-      c.fillStyle = '#c6ad73'; c.fill(new Path2D('M314 76Q312 53 335 52Q356 54 355 77Z'));
-      this.line(c, 'M314 76Q312 53 335 52Q356 54 355 77', '#978357', 1.5);
-      this.path(c, [[308, 76], [362, 74], [365, 81], [310, 83]], '#d6bf86', '#978357');
-      this.ellipse(c, 350, 67, 7, 7, '#f7edc8', '#a99567');
-      this.line(c, 'M324 58l-2 14m4-11-1 7m2-7 5-5m-13 52 4 5m18 2 6-5', '#e4cf9d', 1.4);
-      this.line(c, 'M324 97l5 5m-3-7 9 9m7-6 5-3M329 125l1 7m3-8 1 8', '#998568', .8);
+      // His face and helmet turn towards the winding drum.
+      this.ellipse(c, 336, 84, 21, 23, '#f1c497', '#835838');
+      this.ellipse(c, 336, 92, 5, 3, '#df916c');
+      this.ellipse(c, 348, 86, 2.1, 2.6, '#493a2e');
+      this.line(c,'M342 82q6-5 11-1M354 87q10 4 1 8', '#795637', 1.8);
+      const beard = new Path2D('M316 84q6 0 8 9l9 5q10-8 23-3 4 12-7 17l-3 5-8-3-4 2-12-8q-7-6-6-24Z');
+      c.fillStyle='#fff3d9'; c.fill(beard); c.strokeStyle='#82674b'; c.lineWidth=1.6; c.stroke(beard);
+      this.line(c,'M340 99q5 4 10 0M322 98q3 6 7 7m0-2 6 7m6-3 4 2','#946848',1.3);
+      this.ellipse(c, 319, 87, 5, 6, '#efbb88', '#805539');
+      const helmet = new Path2D('M310 73Q309 47 334 46Q358 46 359 73Z');
+      c.fillStyle='#e8ac4b'; c.fill(helmet); c.strokeStyle='#81522e'; c.lineWidth=2; c.stroke(helmet);
+      this.line(c,'M317 68q1-11 9-15m8-5q-7 8-6 20','#ffe5a0',3);
+      this.line(c,'M333 47q-9 5-9 23M312 67l44-1','#a3723f',1.6);
+      this.path(c, [[305,72],[362,70],[368,77],[306,79]], '#f2c164', '#80532f',2);
+      this.ellipse(c, 353, 62, 10, 11, '#a77a42', '#714f2f');
+      this.ellipse(c, 356, 61, 7, 9, '#fff3bb', '#865f35');
+      this.line(c, 'M327 121l1 10 10-1 1-9m-17-4 2 12m18-11-2 13', '#64784e', 1.6);
     }
-    ore(c, item, x = item.x, y = item.y) {
+    ore(c, item, x = item.x, y = item.y, label = true) {
       c.save(); c.translate(x, y); c.rotate(item.rotation); const r = item.radius;
       const sprite = oreSprites.get(item.kind) || oreSprites.get('gold');
       this.ellipse(c, 2, r * .83, r * .88, r * .17, '#9d927122');
@@ -120,10 +131,68 @@
         this.oreOutline(c, item, r);
       }
       c.restore();
-      c.fillStyle = item.kind === 'rock' ? '#89907d' : item.kind === 'diamond' ? '#648a80' : '#967c47';
-      c.textAlign = 'center'; c.font = '17px Georgia, serif';
-      c.fillText(item.kind === 'bag' ? '?' : item.value, x, y + r + 23);
+      if (!label) return;
+      const value = item.kind === 'bag' ? '?' : String(item.value);
+      const size = Math.max(17, Math.min(29, 11 / this.scale));
+      c.save();
+      c.font = `600 ${size}px Georgia, serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      // Choose clear paper beside the ore if the space below belongs to a neighbour.
+      const hw = c.measureText(value).width / 2 + 3, hh = size * .5;
+      let pos = this.labelPositions.get(item);
+      if (!pos) {
+        pos = this.labelPosition(item, hw, hh);
+        this.labelPositions.set(item, pos);
+        this.labels.push(pos);
+      }
+      c.strokeStyle = '#fae6c5'; c.lineWidth = 3.4;
+      c.strokeText(value, pos.x, pos.y);
+      c.fillStyle = item.kind === 'rock' ? '#514e44' : item.kind === 'diamond' ? '#265f61' : '#734925';
+      c.fillText(value, pos.x, pos.y);
+      c.restore();
     }
+    labelPosition(item, hw, hh) {
+      const { x, y, radius:r } = item;
+      const choices = [[0,1],[0,-1],[1,0],[-1,0],[.75,.75],[-.75,.75],[.75,-.75],[-.75,-.75]];
+      for (const [dx, dy] of choices) {
+        const left = x + dx * (r + hw + 2), top = y + dy * (r + hh + 2);
+        if (top + hh > HEIGHT || top - hh < 195 || left < hw || left + hw > WIDTH) continue;
+        if (this.game.items.some(other => !other.taken && other !== item &&
+          Math.hypot(Math.max(0, Math.abs(other.x - left) - hw), Math.max(0, Math.abs(other.y - top) - hh)) < other.radius + 1)) continue;
+        if (this.labels.some(box => Math.abs(box.x-left) < box.hw + hw && Math.abs(box.y-top) < hh*2)) continue;
+        return { x:left, y:top, hw };
+      }
+      return { x, y:Math.min(y+r+hh, HEIGHT-hh), hw };
+    }
+    claw(c, hook, tip) {
+      // Use the engine's tip as the hinge. The load and the two jaws share its axis.
+      const r = hook.cargo?.radius || 0, reach = r ? r * .9 + 3 : 24;
+      const center = r ? r * .73 + 9 : 24;
+      if (hook.cargo) {
+        this.ore(c, hook.cargo, tip.x + Math.sin(hook.angle) * center,
+          tip.y + Math.cos(hook.angle) * center, false);
+      }
+      c.save(); c.translate(tip.x, tip.y); c.rotate(-hook.angle);
+      for (const side of [-1, 1]) {
+        c.save(); c.scale(side, 1);
+        const jaw = r
+          ? `M6 1 Q${reach+8} ${center*.35} ${reach*.91} ${center+3} L${reach*.62} ${center+r*.48}`
+          : 'M6 1Q27 10 24 24L19 32';
+        this.line(c, jaw, '#704527', 9);
+        this.line(c, jaw, '#dda253', 5);
+        this.line(c, jaw, '#ffdb8a', 1.6);
+        c.restore();
+      }
+      this.ellipse(c, 0, -12, 7, 9, '#e6ac55', '#795330');
+      this.ellipse(c, 0, -12, 3, 5, '#fae5b2', '#875a31');
+      this.path(c, [[-13,-3],[-9,-8],[9,-8],[13,-3],[12,5],[-12,5]], '#cc8c44', '#6e4526', 2);
+      this.line(c,'M-10-2H10','#ffda87',2);
+      this.ellipse(c, 0, 1, 5, 5, '#f7c569', '#775036');
+      this.ellipse(c, 0, 1, 1.8, 1.8, '#80543b');
+      c.restore();
+    }
+
     oreOutline(c, item, r) {
       if (item.kind === 'diamond') {
         this.path(c, [[-r, -r * .25], [-r * .5, -r * .85], [r * .5, -r * .85], [r, -r * .25], [0, r]], '#bcd5cb', '#6b928b', 1.8);
@@ -151,10 +220,14 @@
       const c = this.ctx; if (!c || !this.width || !this.height) return;
       c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, this.canvas.width, this.canvas.height); c.drawImage(this.background, 0, 0);
       this.world(c);
+      if (this.labelItems !== game.items) {
+        this.labelItems = game.items;
+        this.labels = [];
+      }
       for (const item of game.items) if (!item.taken) this.ore(c, item);
       const hook = game.hook, tip = game.tip;
-      this.line(c, `M${PIVOT.x} ${PIVOT.y}L${tip.x} ${tip.y}`, '#736e52', 2);
-      this.line(c, `M${PIVOT.x + 3} ${PIVOT.y}L${tip.x + 2} ${tip.y}`, '#b3a789', .8);
+      this.line(c, `M${PIVOT.x} ${PIVOT.y}L${tip.x} ${tip.y}`, '#71492c', 4.6);
+      this.line(c, `M${PIVOT.x + 3} ${PIVOT.y}L${tip.x + 2} ${tip.y}`, '#efca8e', 1.55);
       // The wheel and miner's hand turn only while the rope moves.
       const wheelAngle = hook.mode === 'swing' ? 0 : hook.length / 23;
       this.ellipse(c, PIVOT.x, PIVOT.y, 18, 18, '#d9c9a3', '#87795a');
@@ -162,17 +235,9 @@
       this.line(c, 'M-13 0h26M0-13v26', '#9b8a66', 2); this.ellipse(c, 0, 0, 4, 4, '#8b7f5f'); c.restore();
       this.line(c, `M348 113Q364 136 386 ${122 + Math.sin(wheelAngle) * 4}`, '#7d8b6a', 9);
       this.ellipse(c, 388, 122 + Math.sin(wheelAngle) * 4, 5, 5, '#ddc5a3', '#a79370');
-      c.save(); c.translate(tip.x, tip.y); c.rotate(-hook.angle);
-      const tight = hook.cargo ? 8 : 18;
-      const jaw = 'M0-9v9M0 0L' + -tight + ' 12 ' + (-tight + 3) + ' 24 -4 17M0 0L' + tight + ' 12 ' + (tight - 3) + ' 24 4 17';
-      this.line(c, jaw, '#60412b', 6);
-      this.line(c, jaw, '#cb8f49', 3.5);
-      this.line(c, 'M0-8v6M-2 2l-4 4M2 2l4 4', '#ffe3a7', 1.3);
-      this.ellipse(c, 0, 0, 5, 5, '#dfa855', '#694326');
-      this.ellipse(c, 0, 0, 2, 2, '#6a4f33'); c.restore();
-      if (hook.cargo) this.ore(c, hook.cargo, tip.x, tip.y + hook.cargo.radius * .55 + 13);
+      this.claw(c, hook, tip);
       if (game.phase === 'playing' && !game.paused && hook.mode === 'swing') {
-        c.save(); c.setLineDash([4, 9]); this.line(c, `M${tip.x + Math.sin(hook.angle) * 30} ${tip.y + Math.cos(hook.angle) * 30}l${Math.sin(hook.angle) * 65} ${Math.cos(hook.angle) * 65}`, '#929f7c88', 1.5); c.restore();
+        c.save(); c.setLineDash([4, 9]); this.line(c, `M${tip.x + Math.sin(hook.angle) * 30} ${tip.y + Math.cos(hook.angle) * 30}l${Math.sin(hook.angle) * 65} ${Math.cos(hook.angle) * 65}`, '#886039ad', 2.6); c.restore();
       }
       this.effects = this.effects.filter(effect => effect.age < 1.2);
       for (const effect of this.effects) {

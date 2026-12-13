@@ -53,15 +53,43 @@
     return{x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f,angle:Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI};}
   function resize(){const rect=stage.getBoundingClientRect();width=Math.max(80,rect.width);height=Math.max(80,rect.height);svg.setAttribute('viewBox',`0 0 ${width} ${height}`);mapVersion='';stationVersion='';
     const river=`M${width*.53},-20 C${width*.61},${height*.2} ${width*.39},${height*.32} ${width*.51},${height*.51} S${width*.69},${height*.77} ${width*.61},${height+20}`;
-    $('terrain').innerHTML=`<path d="M${width*.02},${height*.33}Q${width*.04},${height*.18} ${width*.2},${height*.14}T${width*.31},${height*.32}Q${width*.25},${height*.45} ${width*.12},${height*.43}Z" fill="#dce5d8" opacity=".38"/><path d="M${width*.67},${height*.74}q${width*.1},${-height*.16} ${width*.26},${-height*.04}l${-width*.02},${height*.23}q${-width*.18},${height*.04} ${-width*.24},${-height*.1}" fill="#e6e8d5" opacity=".55"/><path d="${river}" fill="none" stroke="#bdd7d5" stroke-width="${Math.max(18,width*.035)}"/><path d="${river}" fill="none" stroke="#90b3b8" stroke-width=".8" stroke-dasharray="8 10" opacity=".8"/><path d="M${width*.08},${height*.4}l7 -13 8 13m-7 -4v13M${width*.87},${height*.78}l7 -13 8 13m-7 -4v13" fill="none" stroke="#acb99c" stroke-width="1.1"/>`;
-    const parkDetails=[[.16,.23,.82],[.114,.3,.64],[.235,.27,.72],[.763,.752,.84],[.812,.69,.72]];
-    $('terrain').insertAdjacentHTML('beforeend', parkDetails.map(([x,y,s])=>`<g transform="translate(${x*width} ${y*height}) scale(${s})" fill="none" stroke="#8e9b80" stroke-width="1" stroke-linecap="round" opacity=".62"><path d="M-7 1-1-11 5 1Z" fill="#b2c090"/><path d="M-1-6v10m-9 1 3-.5m11 0 6-1"/></g>`).join(''));
+    const bank = Math.max(18,width*.04);
+    const scale = Math.min(1.18, width/590, height/290);
+    // Keep park landmarks in the margins, clear of the first boarding queues.
+    const groves = [[.105,.355],[.31,.18],[.89,.65]];
+    $('terrain').innerHTML = `
+      <g fill="none">
+        <path d="${river}" stroke="#8db4ab" stroke-width="${bank+3}" opacity=".44"/>
+        <path d="${river}" stroke="#add3d0" stroke-width="${bank}"/>
+        <path d="${river}" stroke="#9ac3c7" stroke-width="${bank*.72}" opacity=".56"/>
+        <path d="${river}" stroke="#fff8e1" stroke-width="1.6" stroke-dasharray="8 24 18 50" opacity=".74" transform="translate(${bank*.24} 0)"/>
+        <path d="${river}" stroke="#f3f5d9" stroke-width="1" stroke-dasharray="21 9 6 73" opacity=".65" transform="translate(${-bank*.29} 0)"/>
+      </g>
+      ${groves.map(([x,y],i)=>`<g transform="translate(${x*width} ${y*height}) scale(${scale*(i === 1 ? .73 : 1)})">
+        <ellipse cy="-7" rx="48" ry="27" transform="rotate(${i===2?9:-8})" fill="url(#park)"/>
+        <g opacity=".8">
+          ${i===1?'':'<use href="#pine" transform="translate(-15 -4) scale(.84)"/>'}
+          <use href="#pine" transform="translate(1 ${i===2?-4:-9}) scale(1.18)"/>
+          <use href="#pine" transform="translate(16 1) scale(${i % 2 ? .82 : 1})"/>
+          <path d="M-8 4l-2-3m4 3 1-4M24-8l2-3" stroke="#a3aa71" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      </g>`).join('')}`;
     renderMap();}
   function renderMap(){
     const version=game.revision+':'+selected+':'+JSON.stringify(draft)+':'+width+':'+height;
     if(mapVersion!==version){
       mapVersion=version;
-      $('tracks').innerHTML=game.lines.filter(l=>l.route.length>1).map(l=>{const d=routePath(l.route);return `<g opacity="${draft && l.id===selected ? .25 : 1}"><path d="${d}" fill="none" stroke="#fffef7" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${l.color}" stroke-width="${l.id===selected?5.5:4.5}" stroke-linecap="round" stroke-linejoin="round" ${l.trains.length?'':'stroke-dasharray="7 6"'}/><path d="${d}" transform="translate(.8 1.2)" fill="none" stroke="${l.color}" opacity=".2" stroke-width="1"/></g>`;}).join('');
+      $('tracks').innerHTML=game.lines.filter(l=>l.route.length>1).map(l=>{
+        const d=routePath(l.route), weight=l.id===selected?8:6;
+        return `<g opacity="${draft && l.id===selected ? .25 : 1}" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="${d}" stroke="#fff9e6" stroke-width="${weight+4}"/>
+          <g ${l.trains.length?'':'stroke-dasharray="7 9"'}>
+            <path d="${d}" stroke="#805332" opacity=".56" stroke-width="${weight+1.4}" transform="translate(0 .75)"/>
+            <path d="${d}" stroke="${l.color}" stroke-width="${weight}"/>
+            <path d="${d}" stroke="#fff4d9" stroke-width="1.4" opacity=".5" transform="translate(0 -1.7)"/>
+          </g>
+        </g>`;
+      }).join('');
       $('draft-track').innerHTML=draft?.length>1?`<path d="${routePath(draft)}" fill="none" stroke="${game.lines[selected].color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 5"/>`:'';
     }
     if(pointerAt&&draft?.length){const last=point(draft[draft.length-1]);$('draft-track').innerHTML=(draft.length>1?`<path d="${routePath(draft)}" fill="none" stroke="${game.lines[selected].color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 5"/>`:'')+`<path d="M${last.x},${last.y}L${pointerAt.x},${pointerAt.y}" fill="none" stroke="${game.lines[selected].color}" stroke-width="2" stroke-dasharray="4 6" opacity=".6"/>`;}
@@ -69,8 +97,18 @@
     $('trains').innerHTML=game.lines.map(l=>l.trains.map(train=>{
       const from=l.route[train.index];const nextIndex=train.index===l.route.length-1?train.index-1:train.index===0?1:train.index+train.dir;
       const p=atSegment(from,l.route[nextIndex],train.dwell>0?0:train.progress);
-      const length=width>650?25:21;
-      return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.angle.toFixed(1)})"><rect x="${-length/2}" y="-6.5" width="${length}" height="13" rx="3.5" fill="${l.color}" stroke="#fff7df" stroke-width="1.8"/><path d="M${length/2-5},-3v6" stroke="#fffef7" stroke-width="1.5"/><path d="M-7 -4h8" stroke="#fff6da" opacity=".7" stroke-linecap="round"/>${Array.from({length:Math.min(train.load.length,6)},(_,i)=>`<circle cx="${-length/2+4+(i%3)*4}" cy="${i<3?-2.2:2.2}" r="1.15" fill="#fffef7"/>`).join('')}</g>`;
+      // Leave the station silhouette readable while a train is boarding.
+      const a=point(from), b=point(l.route[nextIndex]);
+      const gap=Math.min(Math.hypot(p.x-a.x,p.y-a.y), Math.hypot(p.x-b.x,p.y-b.y));
+      const travelScale=compactMap ? .69 : width > 650 ? 1 : .84;
+      const scale=travelScale*(.6+.4*Math.min(1,gap/(radius*1.7)));
+      const seats=Array.from({length:6},(_,i)=>{
+        const x=-10+(i%3)*6, y=i<3?-2:1.9;
+        return `<rect x="${x}" y="${y-1.55}" rx=".8" width="3.6" height="3.1" fill="${i<train.load.length?'#fffbe4':'#46382c55'}"/>`;
+      }).join('');
+      return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${p.angle.toFixed(1)}) scale(${scale})" color="${l.color}">
+        <use href="#carriage"/>${seats}
+      </g>`;
     }).join('')).join('');
   }
   function renderStations(force=false){
@@ -84,9 +122,15 @@
       node.setAttribute('aria-label',t('stationLabel',{n:station.id+1,shape:t('shape'+station.type[0].toUpperCase()+station.type.slice(1)),count}));
       const ring=radius+(compactMap?5:7), circumference=2*Math.PI*ring;
       const visibleQueue=compactMap?[...new Set(station.queue.map(p=>p.type))].map(type=>({type})):station.queue.slice(0,10);
-      const queue=visibleQueue.map((pass,i)=>shape(pass.type,compactMap?(i-(visibleQueue.length-1)/2)*6:(i%5-2)*7.5,compactMap?radius+9:radius+11+Math.floor(i/5)*8,compactMap?2.3:2.6,'#697362','none',0)).join('');
+      const queue=visibleQueue.map((pass,i)=>shape(pass.type,compactMap?(i-(visibleQueue.length-1)/2)*6:(i%5-2)*7.5,compactMap?radius+9:radius+11+Math.floor(i/5)*8,compactMap ? 2.6 : 3.05,'#49563e','#fff5d9',.5)).join('');
       const total=compactMap&&count?`<text x="${radius+7}" y="3" fill="${count>=9?'#a05445':'#697362'}" font-size="9">${count}</text>`:count>10?`<text x="0" y="${radius+38}" text-anchor="middle" fill="#a05445" font-size="9">+${count-10}</text>`:'';
-      node.innerHTML=`<circle r="24" fill="transparent"/>${station.pressure>0?`<circle r="${ring}" fill="none" stroke="#dec9b7" stroke-width="${compactMap?2:3}"/><circle r="${ring}" fill="none" stroke="#b76b59" stroke-width="${compactMap?2.5:3.5}" stroke-dasharray="${circumference*station.pressure/18} ${circumference}" transform="rotate(-90)"/>${compactMap?'':`<text x="${ring+4}" y="-9" font-size="10" fill="#a05445">!</text>`}`:''}${inDraft?`<circle r="${radius+5}" fill="${game.lines[selected].color}" opacity=".15"/>`:''}<g class="station-shape">${shape(station.type,0,0,radius,'#fffef7',inDraft?game.lines[selected].color:'#515b4e',2)}</g><text x="${-radius-9}" y="${-radius-4}" fill="#919984" font-size="8" font-family="sans-serif">${station.id+1}</text>${queue}${total}`;
+      node.innerHTML=`<circle r="24" fill="transparent"/>${station.pressure>0?`<circle r="${ring}" fill="none" stroke="#dec9b7" stroke-width="${compactMap?2:3}"/><circle r="${ring}" fill="none" stroke="#b76b59" stroke-width="${compactMap?2.5:3.5}" stroke-dasharray="${circumference*station.pressure/18} ${circumference}" transform="rotate(-90)"/>${compactMap?'':`<text x="${ring+4}" y="-9" font-size="10" fill="#a05445">!</text>`}`:''}${inDraft?`<circle r="${radius+5}" fill="${game.lines[selected].color}" opacity=".15"/>`:''}
+        <g class="station-shape">
+          ${shape(station.type,0,1.8,radius,'#c3a66c','#8c7145',2.4)}
+          ${shape(station.type,0,0,radius,'url(#porcelain)',inDraft?game.lines[selected].color:'#525b44',inDraft?3.2:2)}
+          ${shape(station.type,0,0,radius*.8,'none','#d1bd8d',.8)}
+        </g>
+        <text class="station-number" text-anchor="end" x="${-radius-1}" y="${-radius+1}" font-size="${compactMap?9:11}">${station.id+1}</text>${queue}${total}`;
     }
   }
   function refreshUI(){

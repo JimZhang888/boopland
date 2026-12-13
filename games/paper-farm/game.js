@@ -29,11 +29,12 @@
     html($('plots'), state.plots.map((p, i) => {
       let cls = 'locked', art = '<span class="plot-plus" aria-hidden="true">+</span>', text = t('landPrice', { n: E.landCost(state) }), hint = t('newLand', { n: i + 1 });
       if (p.open) {
-        cls = 'empty'; art = '<span class="plot-empty" aria-hidden="true">· · ·</span>'; text = t('sow'); hint = t('emptyPlot', { n: i + 1, crop: t(seed) });
+        cls = 'empty'; art = '<span class="plot-art">' + A.crop(null) + '</span>'; text = t('sow'); hint = t('emptyPlot', { n: i + 1, crop: t(seed) });
         if (p.crop) {
           cls = p.left <= 0 ? 'ready' : p.watered ? 'watered' : 'growing';
-          art = `<span class="plot-art">${A.crop(p.crop, p.left <= 0, p.watered)}</span>`;
-          text = p.left <= 0 ? t('harvest') : `${p.watered ? '◦ ' : '♧ '}${remaining(p.left)}`;
+          art = `<span class="plot-art">${A.crop(p.crop, p.left <= 0)}</span>`;
+          if (p.left > 0) art += '<span class="water-mark">' + (p.watered ? A.icon('water') : A.can) + '</span>';
+          text = p.left <= 0 ? t('harvest') : remaining(p.left);
           hint = t('cropPlot', { n: i + 1, crop: t(p.crop), state: p.left <= 0 ? t('harvest') : p.watered ? remaining(p.left) : t('water') + ' · ' + remaining(p.left) });
         }
       }

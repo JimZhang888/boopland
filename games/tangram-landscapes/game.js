@@ -101,16 +101,17 @@
   function freshPieces(){
     return initialTurns.map((turn,id)=>({id,turn,flip:false,space:'home',x:0,y:0}));
   }
+  // Keep the contact shadow in block units. A CSS pixel offset here scales with the board.
   for(let id=0;id<7;id++){
     const g=document.createElementNS(svgNS,'g'), d=path(G.blocks[id]);
     g.classList.add('tan');g.dataset.id=id;g.setAttribute('tabindex','0');g.setAttribute('role','button');
     const edge=' stroke-linejoin="round" vector-effect="non-scaling-stroke"';
     g.innerHTML='<path d="'+d+'" fill="'+colors[id]+'" stroke="'+inks[id]+'" stroke-width="1.5" filter="url(#shadow)"'+edge+'/>'+
-      '<path d="'+d+'" fill="url(#tangrain)" pointer-events="none"/>'+
-      '<path d="'+d+'" fill="url(#blockWood)" opacity=".26" pointer-events="none"/>'+
+      '<path d="'+d+'" fill="url(#tangrain)" opacity=".58" pointer-events="none"/>'+
+      '<path d="'+d+'" fill="url(#blockWood)" opacity=".15" pointer-events="none"/>'+
       '<path transform="scale(.947)" d="'+d+'" fill="none" stroke="#faf1d6" opacity=".68" stroke-width=".9" pointer-events="none"'+edge+'/>'+
       '<path d="'+engravings[id]+'" fill="none" stroke="'+inks[id]+'" stroke-width=".018" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
-      '<path class="selection" d="'+d+'" fill="none" stroke="#344f45" stroke-width="2.8" visibility="hidden"'+edge+'/>';
+      '<path class="selection" d="'+d+'" fill="none" stroke="#294b42" stroke-width="2.6" pointer-events="none" visibility="hidden"'+edge+'/>';
     g.addEventListener('focus',()=>select(id));groups[id]=g;layer.append(g);
   }
   function fit(){
@@ -173,9 +174,9 @@
   function drawTarget(){
     const {tx,ty,unit}=layout, node=$('target');
     node.setAttribute('transform','translate('+tx+' '+ty+') scale('+unit+')');
-    node.innerHTML='<path d="'+scene.path+'" fill="#c0c6aebb" fill-rule="evenodd" stroke="#627665" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'+
+    node.innerHTML='<path d="'+scene.path+'" fill="#a5b79bbf" fill-rule="evenodd" stroke="#627665" stroke-width="1.65" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>'+
       '<path d="'+scene.path+'" fill="url(#tangrain)" opacity=".85" fill-rule="evenodd"/>'+
-      scene.tiles.slice(0,Math.max(0,2-current)).map(p=>'<path d="'+path(p)+'" transform="translate('+G.center(p).map(x=>x*.014).join(' ')+') scale(.986)" fill="none" stroke="#f2f1df" stroke-width="1.55" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>').join('');
+      scene.tiles.slice(0,Math.max(0,2-current)).map(p=>'<path d="'+path(p)+'" transform="translate('+G.center(p).map(x=>x*.014).join(' ')+') scale(.986)" fill="none" stroke="#fffbed" stroke-width="1.55" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>').join('');
   }
   function drawPiece(p){
     const [x,y]=pos(p),u=layout.unit;

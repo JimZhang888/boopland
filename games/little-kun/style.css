@@ -30,3 +30,10 @@
 .sea-top .health { color: #ad5546; }
 .sea-label { color: #335e61; }
 .form-line { border-color: #8dac9f; }
+@media (max-width:480px) {
+  .header .back { min-width:44px; justify-content:center; }
+  .header .back span:last-child { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .title h1 { white-space:normal; overflow-wrap:anywhere; line-height:1.1; font-size:16px; }
+  .title { min-width:0; }
+  html:lang(zh) .title h1 { font-size:19px; }
+}

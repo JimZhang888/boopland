@@ -69,3 +69,28 @@ dialog{background:var(--paper);border:1px solid #928f78;padding:clamp(15px,3vw,2
 .tray button { background-image:url("../../assets/game-grain.svg"); border-radius:4px 6px; } .stage #drawing { filter:drop-shadow(2px 3px 1px #75482537); }
 
 .tray-head { background: url("../../assets/paper-play/brass.webp") right center / auto 90% no-repeat; }
+
+/* Keep the order number together, even for a long translated title. */
+@media (max-width:440px) {
+  .mast { gap:3px }
+  .mast .brand { padding-left:4px }
+  .mast .brand svg { display:none }
+  .mast nav #orders { gap:3px }
+  .mast nav #orders svg { width:15px }
+  .brand h1:lang(de) { font:600 13px/1.25 "Segoe UI",sans-serif }
+  .mast:lang(de) nav #orders svg { display:none }
+  .mast nav #orders { min-width:44px }
+  .mast #quality-hint { padding:4px; font-size:12px; max-width:75px }
+  .brand h1 { font-size:15px; letter-spacing:0; text-wrap:balance }
+  .brand h1:lang(zh), .brand h1:lang(ja) { font-size:17px }
+  .ticket-head { grid-column:1/-1; justify-content:space-between; letter-spacing:0 }
+  .ticket-head b { white-space:nowrap }
+  .ticket .spec { grid-row:2; gap:5px }
+  .ticket .spec strong { gap:2px; font-size:13px }
+  .ticket .spec>div+div { padding-left:5px }
+  .ticket h2 { font-size:16px; align-self:center; text-wrap:balance }
+}
+
+@media (min-width:375px) and (max-width:440px) {
+  .mast .brand:lang(zh) svg, .mast .brand:lang(ja) svg { display:block }
+}

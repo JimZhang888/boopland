@@ -76,3 +76,27 @@
   box-shadow: inset 0 0 0 3px #fffaf0, 1px 2px 0 #79613a24;
 }
 .family-generation h3 { border-bottom: 1px dashed #bfa880; padding-bottom: 5px; }
+@media (max-width: 370px) and (min-height: 481px) {
+  .roster .portrait { padding: 1px 2px 2px; }
+  .roster .portrait .beast-art { position: static; width: 32px; height: 26px; }
+  .roster .portrait .p-ap { margin-top: 0; }
+}
+/* Tall tablets have room for the full legend beneath the battle grid. */
+@media (min-width: 761px) and (max-aspect-ratio: 5/6) {
+  .stage:has(> .board-area) {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    gap: 8px;
+  }
+  .board-area + .command {
+    display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 6px 12px;
+    padding: 10px 14px; max-height: 32dvh;
+  }
+  .command:not(.camp-command) .roster, .mode-row, .skill-info { grid-column: 1 / 3; }
+  .portrait .beast-art { height: 50px; }
+  .unit-stats { align-items: center; }
+  .legend {
+    grid-column: 3; grid-row: 1 / 5; margin-block: auto;
+    border: 0; border-left: 1px dashed var(--line); padding: 0 0 0 14px;
+  }
+  .skill-info { font-size: 14px; }
+}

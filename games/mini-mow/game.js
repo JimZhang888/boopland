@@ -137,34 +137,85 @@
   function leaf(x, y, a, size = 14, color = '#8da475') {
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(-size, 0); ctx.quadraticCurveTo(-2, -size * .82, size, 0); ctx.quadraticCurveTo(2, size * .7, -size, 0); ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#5e7551'; ctx.stroke(); path([[-size + 3, 0], [size - 2, 0]], '#5e7551'); ctx.restore();
   }
-  function flower(x, y, r, variant) {
-    path([[x, y + 13], [x + 2, y + 5], [x, y]], '#98a482');
-    for (let i = 0; i < 5; i++) { const a = i * TAU / 5; ellipse(x + Math.cos(a) * r * .8, y + Math.sin(a) * r * .8, r * .65, r * .45, variant ? '#e6d7ba' : '#f7f5e4', '#a9ad8f', a); }
-    ellipse(x, y, r * .34, r * .34, '#c5ac73');
+  // Build one seamless sheet of washes and botanical pencil marks. Keep it
+  // anchored to world space as the camera follows the runner.
+  let meadow;
+  function meadowPattern() {
+    const tile = document.createElement('canvas');
+    const size = tile.width = tile.height = 896;
+    const brush = tile.getContext('2d');
+    brush.fillStyle = '#e9e8bd';
+    brush.fillRect(0, 0, size, size);
+    brush.lineCap = brush.lineJoin = 'round';
+    function stamp(i, margin, paint) {
+      const x = hash(i, 31) * size, y = hash(i, 65) * size;
+      for (const dx of [x, x - size, x + size]) for (const dy of [y, y - size, y + size]) {
+        if (dx < -margin || dy < -margin || dx > size + margin || dy > size + margin) continue;
+        brush.save();
+        brush.translate(dx, dy);
+        brush.rotate(hash(i, 5) - .5);
+        paint();
+        brush.restore();
+      }
+    }
+    for (let i = 0; i < 72; i++) stamp(i, 220, () => {
+      brush.scale(1, .36 + .47 * hash(i, 19));
+      const r = 82 + 134 * hash(i, 94);
+      const wash = brush.createRadialGradient(0, 0, 0, 0, 0, r);
+      const pigment = ['#a3bb74','#c1cd91','#ffedc2','#fff9dd'][i % 4];
+      wash.addColorStop(0, pigment + '88');
+      wash.addColorStop(.7, pigment + '44');
+      wash.addColorStop(1, pigment + '00');
+      brush.fillStyle = wash;
+      brush.fillRect(-r,-r,2*r,2*r);
+    });
+    for (let i = 0; i < 19500; i++) {
+      brush.fillStyle = i % 2 ? '#7e885117' : '#ffffe735';
+      brush.fillRect(hash(i,7)*size, hash(i,11)*size, 1 + hash(i,49)*3, 1.2);
+    }
+    const tuft = new Path2D('M-7 0Q-9-8-15-12Q-5-10-3-3Q-4-12 2-18L1-3Q5-10 12-10L5-1');
+    const leafVein = new Path2D('M-11-8L-6-2M-1-8L-1-1M4-3L8-7M-11 3L4 2M7 1L12 0');
+    for (let i = 0; i < 122; i++) stamp(i+100, 56, () => {
+      const scale = .4 + hash(i, 4) * .67;
+      brush.scale(scale,scale);
+      brush.fillStyle = i%3 ? '#b4c5889e' : '#e4cf88ad';
+      brush.strokeStyle = '#7d9055a0';
+      brush.fill(tuft);
+      brush.stroke(tuft);
+      brush.strokeStyle = '#87955988';
+      brush.stroke(leafVein);
+      if (i%6) return;
+      brush.translate(10,-20);
+      brush.strokeStyle = '#8f985e';
+      brush.stroke(new Path2D('M-3 20Q4 9 0 1M-2 16Q7 10 10 12Q6 17-2 16'));
+      brush.strokeStyle = '#ab925f99';
+      for (let j = 0; j < 7; j++) {
+        brush.rotate(TAU/7);
+        brush.beginPath();
+        brush.ellipse(0,-5,2.6,4.8,.12,0,TAU);
+        brush.fillStyle = i%12 ? '#fffce7' : '#efd398';
+        brush.fill(); brush.stroke();
+      }
+      brush.fillStyle = '#d7a956';
+      brush.beginPath(); brush.arc(0,0,3.3,0,TAU); brush.fill(); brush.stroke();
+    });
+    return ctx.createPattern(tile,'repeat');
   }
   function scenery() {
-    ctx.fillStyle = '#e5eabd'; ctx.fillRect(0, 0, width, height);
-    const p = game.player, halfW = width / scale / 2, halfH = height / scale / 2;
+    const p = game.player;
     ctx.save(); ctx.translate(width / 2 - p.x * scale, height / 2 - p.y * scale); ctx.scale(scale, scale);
-    const left = p.x - halfW, top = p.y - halfH;
-    // Broad, quiet patches of colored pencil.
-    for (let gx = Math.floor(left / 280) - 1; gx < (p.x + halfW) / 280 + 1; gx++) for (let gy = Math.floor(top / 240) - 1; gy < (p.y + halfH) / 240 + 1; gy++) {
-      ellipse(gx * 280 + hash(gx, gy) * 100, gy * 240 + hash(gy, gx) * 100, 125, 78, hash(gx + 9, gy) > .5 ? '#c6d995' : '#eaf0cc', null, .2);
-    }
-    for (let gx = Math.floor(left / 62) - 1; gx < (p.x + halfW) / 62 + 1; gx++) for (let gy = Math.floor(top / 62) - 1; gy < (p.y + halfH) / 62 + 1; gy++) {
-      const h = hash(gx, gy), x = gx * 62 + h * 42, y = gy * 62 + hash(gy + 2, gx) * 48;
-      if (h < .11) flower(x, y, 6 + h * 17, h > .06);
-      else if (h < .18) { ellipse(x, y, 6, 3, '#dfc79f', '#917850', -.2); path([[x - 3, y], [x, y - 1], [x + 3, y]], '#bcc2ae'); }
-      else { path([[x - 4, y + 4], [x - 7, y - 3], [x - 1, y + 1], [x, y - 8], [x + 3, y + 2], [x + 7, y - 3]], '#7c9e53', .8); if (h > .7) path([[x + 14, y + 15], [x + 15, y + 12]], '#c5cfb4'); }
-    }
+    meadow ||= meadowPattern();
+    ctx.fillStyle = meadow;
+    ctx.fillRect(p.x - width / scale / 2 - 1, p.y - height / scale / 2 - 1, width / scale + 2, height / scale + 2);
+
     ctx.strokeStyle = '#a5b58c'; ctx.lineWidth = 2; ctx.setLineDash([6, 9]); ctx.strokeRect(42, 42, 2316, 1916); ctx.setLineDash([]); ctx.lineWidth = 1;
   }
   function drawEnemy(e, time) {
     const bob = reduced ? 0 : Math.sin(time * 6 + e.phase) * 1.7, r = e.r;
     ctx.save(); ctx.translate(e.x, e.y + bob);
-    ellipse(0, r * .68 - bob, r * .87, r * .24, '#65774c19');
+    ellipse(0, r * .68 - bob, r * .87, r * .24, '#65774c34');
     if (e.type === 'slime' && e.flash <= 0 && blobArt?.naturalWidth) {
-      ctx.drawImage(blobArt, -r, -r * 1.1, r * 2, r * 1.9);
+      ctx.drawImage(blobArt, -r * 1.09, -r * 1.24, r * 2.18, r * 2.06);
       ctx.restore();
       return;
     }
@@ -192,7 +243,7 @@
     for (const d of game.drops) {
       if (Math.abs(d.x - p.x) > width / scale / 2 + 20 || Math.abs(d.y - p.y) > height / scale / 2 + 20) continue;
       if (d.type === 'heal') { ellipse(d.x, d.y, 6, 6, '#c78d7c', '#8f6657'); leaf(d.x + 3, d.y - 7, -.4, 4); }
-      else { ctx.beginPath(); ctx.moveTo(d.x, d.y - 5); ctx.lineTo(d.x + 4, d.y); ctx.lineTo(d.x, d.y + 6); ctx.lineTo(d.x - 4, d.y); ctx.closePath(); ctx.fillStyle = d.value > 3 ? '#7d9e89' : '#a1ba83'; ctx.fill(); ctx.strokeStyle = '#6c8861'; ctx.stroke(); }
+      else { ellipse(d.x, d.y, 8, 8, '#fffadbc2'); ctx.beginPath(); ctx.moveTo(d.x, d.y - 5); ctx.lineTo(d.x + 4, d.y); ctx.lineTo(d.x, d.y + 6); ctx.lineTo(d.x - 4, d.y); ctx.closePath(); ctx.fillStyle = d.value > 3 ? '#53938b' : '#80a855'; ctx.fill(); ctx.strokeStyle = '#6c8861'; ctx.stroke(); }
     }
     if (game.mode === 'ready') {
       for (const [x, y, type, r] of [[-280,-90,'slime',16],[285,100,'slime',14],[-195,150,'runner',12],[220,-160,'brute',22],[-350,-210,'slime',13],[340,-45,'runner',12]]) drawEnemy({ x:p.x+x, y:p.y+y, type, r, phase:x, hp:1,maxHp:1,flash:0 }, 0);
@@ -205,7 +256,7 @@
       path([[shot.x - shot.vx * .025, shot.y - shot.vy * .025], [shot.x, shot.y]], '#c3b481', 2);
       ellipse(shot.x, shot.y, 5, 2.8, '#e3cc88', '#8d875b', Math.atan2(shot.vy, shot.vx));
     }
-    ctx.strokeStyle = '#85986a35'; ctx.setLineDash([2, 7]); ctx.beginPath(); ctx.arc(p.x, p.y, 58, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#7887538a'; ctx.setLineDash([2, 7]); ctx.beginPath(); ctx.arc(p.x, p.y, 58, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
     runner.draw(p, time);
     for (let i = 0; i < p.leaves; i++) {
       const a = time * 2.8 * p.haste + i * TAU / p.leaves;

@@ -107,7 +107,7 @@
   function scale() { return Math.abs(board.getScreenCTM()?.a || .5); }
   function render() {
     renderPending = false;
-    const k = scale(), radius = Math.max(21, 15 / k), hitRadius = Math.max(27, 22 / k);
+    const k = scale(), radius = Math.max(26, 16 / k), hitRadius = Math.max(27, 22 / k);
     const positions = animation ? animation.positions : won ? E.spread(nodes) : nodes;
     board.style.setProperty('--yarn-width', Math.max(10, 4.5 / k));
     edgeElements.forEach((paths, i) => {
@@ -164,11 +164,14 @@
       });
     }
     $('hint-layer').replaceChildren();
+    $('target-layer').replaceChildren();
     if (hint && !won) {
       const p = positions[hint.id], q = hint.point;
       $('hint-layer').append(svg('path', { class: 'hint-line', d: `M${p.x},${p.y}L${q.x},${q.y}` }));
-      $('hint-layer').append(svg('circle', { class: 'hint-target', cx: q.x, cy: q.y, r: radius + 6 / k }));
-      $('hint-layer').append(svg('path', { class: 'hint-line', d: `M${q.x - radius / 2},${q.y}h${radius}M${q.x},${q.y - radius / 2}v${radius}` }));
+      const gap = Math.min(...positions.filter((_, i) => i !== hint.id).map(v => E.distance(v, q)));
+      const targetRadius = Math.max(8 / k, Math.min(radius + 4 / k, gap * .49));
+      $('target-layer').append(svg('circle', { class: 'hint-target', cx: q.x, cy: q.y, r: targetRadius }));
+      $('target-layer').append(svg('path', { class: 'hint-center', d: `M${q.x-targetRadius/2},${q.y}h${targetRadius}M${q.x},${q.y-targetRadius/2}v${targetRadius}` }));
     }
   }
   function requestRender() {

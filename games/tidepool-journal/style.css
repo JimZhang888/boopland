@@ -146,3 +146,24 @@ dialog::backdrop{background:#243d345c}
 .bucket-box { background-image: linear-gradient(#fff5dcad, #fff5dcad), url("../../assets/paper-play/sea.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
 #map { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 .kit { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+/* Keep the tide scale continuous when a translated label needs two lines. */
+@media (max-width:440px) and (orientation:portrait) {
+  .meters {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    gap:3px 6px;
+  }
+  .meters .gauge { grid-column:1 / -1; grid-row:2; max-width:none; height:7px; }
+  .meters .remaining { text-align:center; line-height:1.15; }
+  .meters #walk-time { white-space:nowrap; }
+  .meters .walk-meter { padding-left:5px; gap:3px; }
+}
+
+@media (max-height:420px) and (orientation:landscape) {
+  .sheet-head,.sheet-foot { padding:4px 14px; }
+  #sheet-body { padding:10px 14px; }
+  .result-art { float:left; margin-right:14px; width:80px; height:80px; }
+  .result-art svg { width:100%; }
+  .result-art ~ p { overflow:hidden; margin:0; padding:5px 0; }
+}

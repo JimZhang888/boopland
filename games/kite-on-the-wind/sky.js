@@ -40,7 +40,10 @@ const KiteSky = (() => {
   function sky(t) {
     const w=width,h=height,scale=Math.min(w/1000,h/510,1.35);
     if (lake?.naturalWidth) {
-      ctx.drawImage(lake, 0, 0, w, h);
+      // Crop the painting around the shoreline, keeping the hills in proportion.
+      const zoom = Math.max(w/lake.naturalWidth,h/lake.naturalHeight);
+      const dw=lake.naturalWidth*zoom, dh=lake.naturalHeight*zoom;
+      ctx.drawImage(lake,(w-dw)*.18,(h-dh)*.77,dw,dh);
       ctx.fillStyle = '#fff3db4a';
       ctx.fillRect(0, 0, w, h);
       return;
@@ -84,7 +87,12 @@ const KiteSky = (() => {
   }
   function windsock(x,y,k,f,t) {
     ctx.save();ctx.translate(x,y);ctx.scale(k,k);
-    path('M-1 1 1-57m1 56 1-58',null,'#798879',1.4);
+    // A moored float keeps the wind indicator grounded on the lake.
+    path('M-19 5q9 2 28 0m-20 4 18 1m-9 4 6 1',null,'#799189',1.2);
+    path('M-12 1Q-10-6 0-6Q9-6 12 2Q6 7-12 4Z','#bf6945','#795b44',1.3);
+    path('M-8-1q8 2 16 0',null,'#ffedbf',2.8);
+    path('M0-5 2-57',null,'#765b42',2);
+    path('M2-6 4-55',null,'#fff2cb',1);
     const end=5+Math.abs(f)*34, drop=17*(1-Math.abs(f));
     ctx.translate(2,-54);ctx.scale(f<0?-1:1,1);
     const tip=drop+(quiet.matches?0:Math.sin(t*3)*1.5);
@@ -114,7 +122,7 @@ const KiteSky = (() => {
       ctx.save();ctx.translate(0,d*space);
       path(`M0 0 1 ${d*17}`,null,'#5d6d5c',2);
       const wave=Math.sin(3*t+d)*2;
-      path(`M1 ${d*3}q${flag*.45} ${-d*3+wave} ${flag} ${d*1+wave}l-5 ${d*4} 4 ${d*4}q${-flag*.5} ${-d*3} ${-flag+1} ${d*1}Z`,'#c78c73','#8e7562',1);
+      path(`M1 ${d*3}q${flag*.45} ${-d*3+wave} ${flag} ${d*1+wave}l-5 ${d*4} 4 ${d*4}q${-flag*.5} ${-d*3} ${-flag+1} ${d*1}Z`,'#d77148','#804f35',1);
       path(`M-5 0h6`,null,'#687564',1.5);ctx.restore();
     }
     ctx.font='600 13px Georgia,serif';ctx.textAlign='center';ctx.fillStyle='#495c4e';
@@ -128,7 +136,12 @@ const KiteSky = (() => {
     const airflow=KiteFlight.wind(s.section,s.legTime);
     const forecast=KiteFlight.wind(s.section,s.legTime+1.6);
     const k=Math.min(w/850,h/470,1.4);
-    tree(w*.055,h*.985,Math.max(.48,k)*1.12,forecast,artTime);
+    ctx.save();ctx.translate(0,h);ctx.scale(k,k);
+    path('M0-31Q49-24 86-9L138 0H0Z','#a2a57b','#85835d');
+    path('M0-20Q54-17 99 0H0Z','#d4ba84','#99865e');
+    path('M5-18l12 2m-8-6 22 3m30 11 14 4M19-11l7 1',null,'#f4dfb4',1.8);
+    ctx.restore();
+    tree(42*k,h-12*k,Math.max(.48,k)*1.12,forecast,artTime);
     windsock(w*.86,h*.899,Math.max(.65,k),forecast,artTime);
     const narrow=w<=640&&h/w>.77;
     const baseY=h*.923, range=h*.79;
@@ -158,8 +171,13 @@ const KiteSky = (() => {
       }
     }
     ctx.restore();
-    ctx.save();ctx.translate(anchorX,anchorY);ctx.scale(Math.max(.56,k),Math.max(.56,k));ctx.rotate(-.38);
-    path('M-11-4h19v9h-19Z','#d4bd91','#626e5f');path('M-11-7v15m19-16v15m-17-7h15m-15 3h15',null,'#726f5a',2);ctx.restore();
+    ctx.save();ctx.translate(anchorX,anchorY);ctx.scale(Math.max(.78,k),Math.max(.78,k));ctx.rotate(-.38);
+    path('M-13-5H11V5H-13Z','#c89059','#74563e');
+    path('M-9-5Q0-7 7-5V5Q0 7-9 5Z','#f5deae','#966843');
+    path('M-7-5l1 9m2-9 1 10m3-10 1 10m3-10 1 9',null,'#af8459',1.1);
+    path('M-13-8v16m24-16v16',null,'#774e33',4);
+    path('M-13-8v14m24-14v14',null,'#e2aa65',2);
+    ctx.restore();
     const angle=poster?-.24:stalled?1.16:-.19-airflow*.19+s.speed*.008;
     // Rotate the attachment with the wing, but let the ribbon bend downwind in world space.
     const pinX=-birdSize*.184, pinY=birdSize*.30;

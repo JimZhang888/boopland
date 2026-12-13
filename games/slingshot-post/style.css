@@ -26,3 +26,10 @@
 .parcel-doodle { background: url("box.webp") center / auto 78% no-repeat; }
 .parcel-doodle svg { visibility: hidden; }
 .delivery-desk input { accent-color: #916137; }
+
+@media (max-width:380px) and (min-height:501px) {
+  html:not(:lang(zh),:lang(ja),:lang(ko)) .back { white-space:normal; max-width:25%; }
+  html:not(:lang(zh),:lang(ja),:lang(ko)) .heading h1 {
+    font:600 15px/1.2 var(--sans); letter-spacing:0; hyphens:auto;
+  }
+}

@@ -32,12 +32,12 @@
       <g fill="none" stroke="#f3efd6" stroke-width="3"><path d="m65 235-54 49 617-1-53-49M0 357q320 8 640-4"/><ellipse cx="318" cy="325" rx="5" ry="2"/></g>
       <path d="m80 233 12-47 453-2 22 47Z" fill="#718f782e"/>
       <path d="M65 233 86 88l464-2 25 146" fill="none" stroke="#7e8b7c" stroke-width="3"/>
-      <path d="M65 234V61l510 1v172z" fill="#eef1df35"/>
-      <path d="M65 234V61l510 1v172z" fill="url(#net)"/>
+      <path d="M65 234V61l510 1v172z" fill="#fff9e956"/>
+      <path d="M65 234V61l510 1v172z" fill="url(#net)" opacity=".56"/>
       <path d="M65 235V61l510 1v173" fill="none" stroke="#566a5b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M65 235V61l510 1v173" fill="none" stroke="#fff9e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M235 65v166m170-166v166M69 148h502" stroke="#687b69" stroke-dasharray="5 6" stroke-width="1.2" opacity=".68"/>
-      <g fill="none" stroke="#f9f6d9" stroke-width="3" aria-hidden="true" pointer-events="none">
+      <g fill="none" stroke="#fffbdf" stroke-width="3.2" aria-hidden="true" pointer-events="none">
         <use href="#chalk-corners" x="104" y="85"/><use href="#chalk-corners" x="274" y="85"/><use href="#chalk-corners" x="444" y="85"/>
         <use href="#chalk-corners" x="104" y="169"/><use href="#chalk-corners" x="274" y="169"/><use href="#chalk-corners" x="444" y="169"/>
       </g>
@@ -48,14 +48,48 @@
       </g>
       <g id="shooter" transform="translate(264 312)" stroke="#484a42" stroke-linecap="round" stroke-linejoin="round" fill="none" pointer-events="none">
         <ellipse cx="0" cy="23" rx="26" ry="4" fill="#405a4433" stroke="none"/>
-        <path id="plant-leg" stroke="#675f52" stroke-width="8"/><path id="swing-leg" stroke="#936f54" stroke-width="8"/>
-        <path id="boot" stroke="#3f4a42" stroke-width="6"/>
-        <g id="chest"><path d="m-10-38-14 11-7-3m42-9 12 11 9-2" stroke="#a78262" stroke-width="6"/>
-        <path d="m-12-41 10-5 13 4 6 12-6 3 1 23-27-1 2-22-6-3z" fill="#9b6859" stroke-width="2"/>
-        <path d="m-14-6 27 1-2 13H1l-2-6-4 6-10-1z" fill="#ede5ce" stroke-width="2"/>
-        <path d="m-4-31 10-1-7 15" stroke="#fae6c8" stroke-width="2.7"/>
-        <circle cx="-1" cy="-53" r="10" fill="#c9a27a" stroke-width="2"/>
-        <path d="M-11-53q-2-15 12-14 12 2 9 15l-5 4-13-2z" fill="#555246" stroke-width="2"/></g>
+        <defs>
+          <linearGradient id="jersey" x2=".8" y2=".45">
+            <stop stop-color="#d6906d"/><stop offset=".62" stop-color="#bd6851"/><stop offset="1" stop-color="#9d5543"/>
+          </linearGradient>
+          <linearGradient id="hair" x2=".3" y2="1">
+            <stop stop-color="#976c49"/><stop offset=".52" stop-color="#6a4936"/><stop offset="1" stop-color="#47382c"/>
+          </linearGradient>
+          <g id="arm" stroke="#76533b" stroke-width="1">
+            <path d="M17-35L23-28 30-32Q32-35 34-33L36-31Q37-29 33-28L23-22Q21-21 14-30Z" fill="#e6b284"/>
+            <path d="M17-32L22-25 29-29M33-32L35-31M31-32L32-30" stroke="#b57c58" stroke-width=".8"/>
+          </g>
+          <g id="cleat" stroke="#4b4335" stroke-width="1">
+            <path d="M-4-2Q0-4 4-1L7 2Q7 5 2 5L-4 4Z" fill="#574c41"/>
+            <path d="M-3 2L2 3Q5 3 6 2M0-1L2 0" stroke="#dfcaa4"/>
+          </g>
+        </defs>
+        <g stroke-width="8.5" stroke="#685441">
+          <path id="plant-leg" pathLength="20"/><path id="swing-leg" pathLength="20"/>
+        </g>
+        <g stroke-width="6.6" stroke="#fff0ce">
+          <use href="#plant-leg"/><use href="#swing-leg"/>
+        </g>
+        <g stroke-width="6.8" stroke="#ac5945" stroke-dasharray="1.6 2.2 1.6 20" stroke-linecap="butt">
+          <use href="#plant-leg"/><use href="#swing-leg"/>
+        </g>
+        <path id="boot" stroke="#463e34" stroke-width="6.6"/>
+        <use href="#cleat" id="swing-shoe"/>
+        <g id="chest" stroke="#684832" stroke-width="1.15">
+          <use href="#arm" transform="rotate(14 14 -37)"/><use href="#arm" transform="scale(-1 1) rotate(-21 14 -37)"/>
+          <path d="M-14-9Q-17-1-16 7L-4 9 0 3 2 8 14 7 12-8Z" fill="#e9dec1"/>
+          <path d="M-12-4L-14 5M-9 0L-10 4M9-1L12 5M2 2L6 5" stroke="#a19374" stroke-width=".9"/>
+          <path d="M-6-45L-13-43Q-18-42-22-32L-14-27 -12-30Q-11-19-15-8L-14-5Q-2-3 13-6L12-10Q9-19 12-31L15-27 22-33Q16-44 6-44Z" fill="url(#jersey)"/>
+          <path d="M-14-41L-19-35M13-40L19-34M-20-34L-14-30M14-30L20-35" stroke="#f4dbaf" stroke-width="1.6"/>
+          <path d="M-12-11L-6-9M11-13L5-10M8-29L9-20M-10-26L-9-32M-13-7Q-5-5 10-8" stroke="#864737" stroke-width=".85"/>
+          <path d="M-5-33L5-34 5-31Q0-25 0-17L-4-17Q-3-25 1-31L-5-30Z" fill="#fff1c9" stroke="none"/>
+          <path d="M-6-49L-6-44Q-1-39 5-44L5-50" fill="#c0885d"/>
+          <path d="M-8-44Q-3-37 7-44" stroke="#f1d8ac" stroke-width="1.8"/>
+          <path d="M-11-57Q-16-58-12-51L-9-50Q-3-41 8-50Q14-51 11-56L9-62H-9Z" fill="#f2c18e"/>
+          <path d="M-11-55Q-14-58-11-63L-14-62Q-12-66-7-66L-9-68Q-4-71 2-68L6-70 5-68Q11-67 12-61L14-59 11-59 10-53 8-55 7-50 5-51 4-48 1-50-1-48-3-50-7-48-8-52-10-51Z" fill="url(#hair)"/>
+          <path d="M-10-61Q-9-65-5-65M-5-63Q-3-67 0-66M3-66Q7-65 8-62" stroke="#c39669" stroke-width=".83"/>
+          <path d="M-7-58L-6-54M-3-57Q-3-54-1-53M6-60Q8-58 7-55" stroke="#523b2c" stroke-width=".8"/>
+        </g>
       </g>
       <g id="ball" transform="translate(320 326)" pointer-events="none"><image href="./piece.webp" x="-12.8" y="-12.8" width="25.6" height="25.6" pointer-events="none"/></g>
     </svg>

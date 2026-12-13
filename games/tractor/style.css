@@ -68,3 +68,44 @@
  .table-outline, .table-ring { border-color:#715a3469; }
  .seat.active { background-color:#ffedb5; border-color:#936622; }
  .table-note {color:#59482e;}
+
+/* The second hand row and long translations both change the available felt. */
+.table { container-type:size; }
+.card.unavailable { opacity:.77; }
+@container (max-height:245px) {
+  .center-note .doodle, .center-note small { display:none; }
+  .center-note { top:56%; }
+  .center-note p { color:#4e5c4c; }
+}
+@container (max-height:190px) {
+  .table-foot, .center-note h2 { display:none; }
+  .seat { top:3px; transform:none; padding:2px 4px; flex-direction:row; max-width:32%; }
+  .seat-top { transform:translateX(-50%); }
+  .seat .avatar { width:24px; height:26px; }
+  .seat strong, .seat small { font-size:10px; line-height:1.18; }
+  .seat small { display:block; white-space:normal; }
+  .seat .role { display:inline; margin-left:3px; }
+  .center-note { top:39px; bottom:1px; transform:translateX(-50%); width:93%; align-content:center; }
+  .center-note p { margin:0; line-height:1.2; }
+  .plays { top:40px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:center; }
+  .play { position:static; grid-row:1; max-width:100%; transform:none; }
+  .play-left { grid-column:1; }
+  .play-top { grid-column:2; }
+  .play-bottom { grid-column:3; }
+  .play-right { grid-column:4; }
+  .play-cards .card { height:min(46px, 100cqh - 44px); }
+}
+@container (max-height:190px) and (max-width:410px) {
+  .seat .avatar { display:none; }
+}
+@media (max-height:420px) {
+  .dialog-sheet:has(.result-score) { padding:6px 16px; display:grid; grid-template-columns:1fr auto; align-items:center; }
+  .dialog-sheet:has(.result-score) header { grid-column:1/-1; margin:0; }
+  #dialog-body:has(.result-score) { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; align-items:center; }
+  .result-score { grid-row:span 2; margin:0; font-size:38px; }
+  .result-detail { padding:3px 0; font-size:12px; }
+  #dialog-body:has(.result-score) p { margin:0; line-height:1.4; }
+  #dialog-body:has(.result-score) .mini-hand { grid-column:1/-1; grid-row:4; margin:2px 0; justify-content:center; }
+  .dialog-sheet:has(.result-score) #dialog-actions { grid-row:3; grid-column:2; margin:2px 0; }
+  .dialog-sheet:has(.result-score) .dialog-back { text-align:left; margin:0; }
+}

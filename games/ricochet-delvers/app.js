@@ -205,25 +205,37 @@
       const x = (i * 71 + 19) % 600, y = (i * 113 + 11) % 480;
       line([[x, y], [x + 3 + i % 8, y - 1]], '#838d7313', .7);
     }
-    for (let row = 0; row < 8; row++) for (let col = 0; col < 6; col++) {
-      const x = 45 + col * 95 + (row % 2) * 18, y = 35 + row * 48;
-      line([[x, y + 10], [x + 28, y + 8], [x + 35, y + 12]], '#afb69b32', .8);
-      if ((row + col) % 4 === 0) { line([[x + 50, y + 7], [x + 48, y], [x + 53, y + 5], [x + 55, y - 1]], '#9ba78a66', 1); }
+    // Keep the playable side of each stone at the engine's reflection line.
+    for (let n = 0; n < 16; n++) {
+      const x = 18 + n * 35.25;
+      path([[x, 3], [x+34, 4], [x+35, 15.5], [x, 16]], n%3 ? '#c5c9a7' : '#b5bf98', '#878661', 1);
+      line([[x+3, 6], [x+26, 6]], '#f8eed2', 1.5);
     }
-    // Reflective stone borders, with an uneven second pencil contour.
-    path([[6, 17], [21, 13], [23, 407], [7, 414]], '#b6c0a8');
-    path([[579, 13], [594, 18], [593, 415], [578, 408]], '#b6c0a8');
-    path([[21, 14], [579, 14], [579, 27], [21, 25]], '#bec8b1');
-    for (let y=40; y<401; y+=32) {
-      line([[7,y],[22,y+1]],'#858e72',.9);
-      line([[579,y+9],[593,y+7]],'#858e72',.9);
+    for (const dir of [1,-1]) {
+      ctx.save();
+      if (dir < 0) { ctx.translate(600, 0); ctx.scale(-1, 1); }
+      for (let n = 0; n < 13; n++) {
+        const y = 4 + n * 31;
+        path([[3,y+1],[17,y],[18,y+30],[2,y+31]], n%3 ? '#cad0ab' : '#baca9d', '#838660', 1.2);
+        path([[17,y+1],[22,y+4],[22,y+31],[18,y+30]], '#84774e33', null);
+        line([[6,y+25],[5,y+4],[13,y+3]], '#fff1ca', 1.7);
+        line([[11,y+23],[14,y+19]], '#898865', .85);
+        if(n%4===2)line([[5,y+17],[9,y+13],[9,y+8]],'#9c9e7a',.9);
+      }
+      ctx.restore();
     }
-    line([[10, 23], [12, 403]], '#edf0df', 2); line([[586, 25], [584, 407]], '#e6eadb', 2);
-    for (let y = 45; y < 410; y += 35) { line([[7, y], [22, y - 1]], '#8c987d'); line([[578, y + 9], [594, y + 10]], '#8c987d'); }
     // Chapter motifs remain behind the readable battle field.
     ctx.globalAlpha = .35;
     if (c === 0) {
-      for (const x of [47, 549]) for (let j = 0; j < 4; j++) { circle(x + Math.sin(j * 2) * 13, 52 + j * 8, 11, '#9bad86', '#8f9d78', .8); }
+      for (const side of [1, -1]) {
+        ctx.save(); if (side<0) { ctx.translate(600, 0); ctx.scale(-1, 1); }
+        for (const y of [112, 261, 354]) {
+          line([[19,y+16],[33,y],[37,y-20]],'#879265',1.5);
+          path([[31,y+3],[30,y-9],[24,y-17],[23,y-7]],'#9aaa64','#79814f',1);
+          path([[34,y-3],[45,y-6],[52,y-16],[42,y-13]],'#adba76','#79814f',1);
+        }
+        ctx.restore();
+      }
     } else if (c === 1) {
       for (const x of [44, 555]) { line([[x, 22], [x, 75]], '#899a8b'); path([[x - 10, 60], [x - 6, 47], [x + 7, 46], [x + 11, 60]], '#ceb98f'); line([[x, 61], [x + 2, 81]], '#778f83'); }
     } else if (c === 2) {
@@ -232,7 +244,7 @@
     ctx.globalAlpha = 1;
     // Front line, walkway and the town wall behind the movable guard.
     ctx.setLineDash([5, 7]); line([[27, 397], [573, 397]], '#b6a78a', 1.4); ctx.setLineDash([]);
-    ctx.fillStyle = '#ddd9c4'; ctx.fillRect(23, 405, 554, 49);
+    ctx.fillStyle = '#f1dfbb'; ctx.fillRect(0, 405, 600, 55);
     for (let x = 30; x < 575; x += 48) line([[x, 412], [x + 30, 412], [x + 31, 441], [x + 3, 443]], '#b4b49d60', 1);
     path([[2, 460], [599, 460], [600, 480], [0, 480]], '#d8bf99');
     for (let x = 4; x < 600; x += 42) {
@@ -242,8 +254,12 @@
       line([[x + 11, 459], [x + 15, 456]], '#899780', .65);
     }
     line([[0, 466], [600, 466]], '#89937b', 1.2);
-    for (let x = 13; x < 600; x += 31) line([[x, 469], [x + 12, 468]], '#9ba58c', .7);
-    for (const x of [49, 550]) {
+    for (let x = 0; x < 600; x += 42) {
+      line([[x+17, 467], [x+18, 480]], '#ac845e', 1.3);
+      line([[x+4, 472], [x+8, 469]], '#af8b6a', 1);
+      line([[x+9, 472], [x+13, 469]], '#b39474', .7);
+    }
+    for (const x of [15, 585]) {
       path([[x - 5, 446], [x - 6, 419], [x + 6, 419], [x + 5, 447]], '#b4a383');
       path([[x - 13, 420], [x, 410], [x + 13, 421]], '#9c866c');
       circle(x, 428, 4, '#ead7a5', '#93836b', 1);
@@ -252,7 +268,7 @@
   function drawEnemy(e) {
     const r = e.radius, x = e.x, y = e.y, c = E.chapter(state), boss = e.kind === 'boss';
     ctx.globalAlpha = .13; ctx.fillStyle = '#465239'; ctx.beginPath(); ctx.ellipse(x + 2, y + r - 2, r * 1.13, r * .42, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-    const fill = e.freeze > 0 ? '#c1dbe0' : e.poison > 0 ? '#bcc393' : ['#c5c58b', '#b5c5b9', '#b2c1c5', '#c4b8b0'][c];
+    const fill = e.freeze > 0 ? '#c1dbe0' : e.poison > 0 ? '#bcc393' : ['#bacc87', '#9bc1ad', '#a0bac7', '#ceac91'][c];
     if (boss) {
       if (c === 1) {
         path([[x, y], [x - r * 1.7, y - r], [x - r * 1.9, y + 9], [x - r * .5, y + r]], '#c5cfbd');
@@ -271,18 +287,31 @@
       const barY = Math.max(35, y - r - 62); ctx.fillStyle = '#d4d5c3'; ctx.fillRect(x - 54, barY, 108, 6); ctx.fillStyle = '#9a806d'; ctx.fillRect(x - 54, barY, 108 * e.hp / e.maxHp, 6);
     } else {
       const step = Math.sin(e.age / 10 + e.wobble) * 2;
-      for (const dir of [-1, 1]) { line([[x + dir * (r - 2), y + 3], [x + dir * (r + 5), y + 7 + step]], '#748063', 1.4); line([[x + dir * (r - 3), y + 8], [x + dir * (r + 2), y + 12 - step]], '#748063', 1.4); }
-      if (e.kind === 'runner') path([[x, y - r - 4], [x + r, y], [x + r * .7, y + r], [x - r * .7, y + r], [x - r, y]], fill);
-      else path([[x - r, y - r * .3], [x - r * .62, y - r], [x + r * .57, y - r], [x + r, y - r * .2], [x + r * .85, y + r * .7], [x - r * .66, y + r]], fill);
-      line([[x - r + 4, y - 2], [x - r * .4, y - r + 3], [x + 2, y - r + 3]], '#eef0df', .9);
-      if (e.kind === 'guard') { path([[x - 8, y - 2], [x + 8, y - 3], [x + 7, y + 9], [x, y + 14], [x - 7, y + 9]], '#c8c4a3'); line([[x, y], [x, y + 9]], '#889073'); }
-      if (e.kind === 'archer') { path([[x - 8, y - r], [x, y - r - 8], [x + 9, y - r]], '#b29c81'); line([[x + r, y - 2], [x + r + 4, y + 4], [x + r, y + 10]], '#6f745b', 1.4); }
-      if (e.kind !== 'guard') {
-        path([[x-r*.95,y-r*.2],[x-r*.6,y-r],[x-r*.23,y-r*.32],[x-r*.5,y+r*.55]],'#f7e8b760','#877e633d',.9);
-        line([[x-r*.23,y-r*.32],[x+r*.55,y-r*.92],[x+r*.25,y-r*.38],[x+r*.83,y+r*.58]],'#78695070',.8);
-        for (const sign of [-1,1]) circle(x+sign*6, y+.4, 1.8, '#e5a074', null);
+      const guard = e.kind === 'guard', runner = e.kind === 'runner';
+      ctx.save(); ctx.translate(x,y); ctx.scale(r/12,r/12);
+      for (const dir of [-1, 1]) {
+        const foot = dir*step;
+        line([[dir*8,4],[dir*12,7+foot]], '#76613d', 3);
+        circle(dir*6,10+foot,2.9,'#866239','#695030',1);
       }
-      circle(x - 4, y - 3, 1.4, '#444e3e', null); circle(x + 4, y - 3, 1.4, '#444e3e', null);
+      const top = runner ? [[-12,-1],[0,-16],[12,-1]] : [[-12,-3],[-6,-11],[5,-12],[12,-5]];
+      path([...top,[10,6],[4,10],[-6,10],[-12,4]],fill,'#675537',1.5);
+      path([...top,[2,-6],[-5,-4]], '#fff2ad82', '#96784a77', .9);
+      path([[11,-3],[9,5],[4,9],[-6,9],[-10,5],[2,6],[7,3]], '#63523445',null);
+      line([[-10,-3],[-6,-8],[-2,-9]], '#fff3c4', 1.6);
+      if (e.kind === 'archer') {
+        path([[-10,-8],[0,-18],[10,-9]],'#d8864e','#7b542e');
+        line([[11,-4],[16,2],[13,10]],'#815439',2);
+      }
+      for(const sign of [-1,1]){
+        circle(sign*4,-1,1.9,'#46331e',null);
+        circle(sign*7,2,1.8,'#e48f61',null);
+      }
+      if (guard) {
+        path([[-9,2],[0,0],[9,2],[7,10],[0,14],[-7,10]],'#f2cf84','#816438',1.1);
+        path([[0,2],[6,4],[5,9],[0,12]],'#af894a',null);
+      } else line([[-1,3],[0,4],[2,3]],'#6b472e',1.15);
+      ctx.restore();
       if (e.hp < e.maxHp) { ctx.fillStyle = '#c7ceba'; ctx.fillRect(x - r, y - r - 7, r * 2, 3); ctx.fillStyle = '#738663'; ctx.fillRect(x - r, y - r - 7, r * 2 * e.hp / e.maxHp, 3); }
     }
     if (e.freeze > 0) { line([[x - r - 3, y - 4], [x - r - 6, y - 12], [x - r - 2, y - 9]], '#80aab4', 1.7); }
@@ -309,11 +338,20 @@
       line([[p.x - 6, p.y - 5], [p.x - 7, p.y + 1], [p.x - 11, p.y + 2]], '#6c8667', .8);
       line([[p.x - 6, p.y + 3], [p.x + 7, p.y + 2]], '#bacc9d', .8);
     }
-    const angle = Math.atan2(state.aim.y - p.y, state.aim.x - p.x), ex = p.x + Math.cos(angle) * 23, ey = p.y + Math.sin(angle) * 23;
-    line([[p.x + 5 * facing, p.y - 5], [ex, ey]], '#867453', 4); circle(ex, ey, 5.3, '#d6b880', '#806f50');
+    // Use fire()'s minimum upward angle and launch height for the guide.
+    const angle = Math.atan2(Math.min(-35, state.aim.y - p.y), state.aim.x - p.x);
+    const dx = Math.cos(angle), dy = Math.sin(angle);
+    const handX = p.x + facing * 8, handY = p.y - 13;
+    const ex = handX + dx * 24 + facing * 6, ey = handY + dy * 24;
+    line([[handX, handY],[ex, ey]], '#795434', 3.2);
+    line([[handX, handY-1],[ex, ey-1]], '#eed29b', 1.1);
+    circle(handX, handY, 3.4, '#ffd7a1', '#945638', 1);
+    circle(ex, ey, 4.1, '#ffbf49', '#8a542c');
     ctx.globalAlpha = 1;
     if (!mode && state.phase === 'battle') {
-      const dx = Math.cos(angle), dy = Math.sin(angle); ctx.setLineDash([3, 6]); line([[p.x + dx * 30, p.y + dy * 30], [p.x + dx * 105, p.y + dy * 105]], '#849b75', 1.2); ctx.setLineDash([]);
+      ctx.setLineDash([4,5]);
+      line([[p.x+dx*31,p.y-15+dy*31],[p.x+dx*102,p.y-15+dy*102]], '#916332', 1.7);
+      ctx.setLineDash([]);
       circle(state.aim.x, state.aim.y, 8, null, '#879c7b', 1); line([[state.aim.x - 12, state.aim.y], [state.aim.x - 5, state.aim.y]], '#879c7b'); line([[state.aim.x + 5, state.aim.y], [state.aim.x + 12, state.aim.y]], '#879c7b');
     }
   }
@@ -324,7 +362,7 @@
     for (const b of state.balls) {
       const type = E.TYPES[b.type];
       const tint = b.type === 'ember' ? '#f2a442' : type.color;
-      line([[b.x - b.vx * .021, b.y - b.vy * .021], [b.x, b.y]], tint + '80', b.radius * 1.2);
+      line([[b.x - b.vx * .033, b.y - b.vy * .033], [b.x, b.y]], tint + '70', b.radius * 1.05);
       circle(b.x, b.y, b.radius + (b.mass >= 3 ? 1 : 0), tint, '#735638', 1); circle(b.x - 1.8, b.y - 2, 1.6, '#fffbea', null);
     }
     for (const b of state.bolts) path([[b.x, b.y + 6], [b.x - 4, b.y - 3], [b.x, b.y - 7], [b.x + 4, b.y - 3]], '#bd957f', '#866d5a');
@@ -341,7 +379,7 @@
     const r = $('field-wrap').getBoundingClientRect(), size = Math.min(r.width / 600, r.height / 480);
     const w = Math.max(1, Math.floor(600 * size)), h = Math.max(1, Math.floor(480 * size));
     field.style.width = w + 'px'; field.style.height = h + 'px';
-    const dpr = Math.min(window.devicePixelRatio || 1, 2); field.width = Math.round(w * dpr); field.height = Math.round(h * dpr);
+    const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1.5), 2); field.width = Math.round(w * dpr); field.height = Math.round(h * dpr);
     renderField();
   }
   function pointerAim(event) {

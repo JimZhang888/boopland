@@ -37,3 +37,33 @@ body { background: var(--paper) url('../../assets/game-grain.svg'); }
 .tile .tile-badge { color:#68512d; background:#fff5d8; }
 .tile.done::after { color:#384b23; }
 .event-art { filter:drop-shadow(1px 2px 0 #6e553424); }
+
+/* Keep the expedition log in its own row, even with three battle choices. */
+@media (min-width:651px) and (min-height:501px) {
+  .game-content { grid-template-rows:minmax(0,1fr); }
+  .field-notes { min-height:0; max-height:100%; overflow:auto; }
+  .field-notes::before { top:0; height:9px; }
+  .event-active .event-eyebrow { display:none; }
+  .event-active .event-hero { margin:10px 0 6px; }
+  .event-active .event-art { width:52px; height:52px; }
+  .event-active .recent-note { min-height:0; padding-top:8px; margin-top:10px; }
+  .event-active .event-desc { min-height:0; margin:6px 0 10px; line-height:1.55; }
+}
+@media (min-width:651px) and (min-height:501px) and (max-height:740px) {
+  .game-shell { padding-block:12px; gap:10px; grid-template-rows:48px 62px minmax(0,1fr) 48px; }
+  .field-notes { padding:14px 16px; }
+  .notes-heading { padding-bottom:7px; }
+}
+@media (min-width:651px) and (min-height:501px) and (max-height:639px) {
+  .event-active .notes-heading, .event-active .recent-note { display:none; }
+  .event-active .event-hero { margin:0; }
+  .event-active .event-art { width:34px; height:34px; }
+  .event-active .actions { gap:4px; }
+}
+@media (max-height:350px) and (min-width:500px) {
+  .field-notes { padding:5px 8px; }
+  .field-notes .event-art { width:23px; height:23px; }
+  .field-notes .event-desc { line-height:1.28; }
+  .field-notes .event-desc.danger { margin-block:2px; }
+  .combat-preview { margin-block:2px; padding-block:2px; }
+}

@@ -30,16 +30,16 @@
     rock: '<image x="-35" y="-38" width="70" height="70" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/stone.webp" pointer-events="none"/>',
     water: '<image x="-35" y="-38" width="70" height="70" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/pond.webp" pointer-events="none"/>',
     start: '<ellipse cy="10" rx="27" ry="10" fill="#dce5d2" opacity=".6"/><circle r="19" fill="#e5ecd9" stroke="#6f875e" stroke-width="1.8"/><circle r="11" fill="#829b6c" stroke="#5b7352" stroke-width="1.4"/><path d="m-5 0 4 4 7-8" fill="none" stroke="#fbfcf0" stroke-width="2" stroke-linecap="round"/>',
-    finish: '<ellipse cy="24" rx="21" ry="6" fill="#dce5d2"/><path d="M-7 24V-30" fill="none" stroke="#6c7a5e" stroke-width="2.2" stroke-linecap="round"/><path d="M-6-29q14-8 28 0l-4 18q-11-8-24 0Z" fill="#d7c78e" stroke="#8b8c67" stroke-width="1.6" stroke-linejoin="round"/><path d="m-1-24 5 2 4-3 5 3m-14 6 5 2 4-3 5 3" fill="none" stroke="#a7a171" stroke-width="1.2"/>'
+    finish: '<ellipse cy="25" rx="24" ry="6" fill="#a89e6180"/><path d="M-7 23L-8-32" stroke="#805337" stroke-width="3.6" stroke-linecap="round"/><path d="M-7-30Q2-36 12-31T33-30Q31-19 35-8Q25-4 13-9T-7-8Z" fill="#df7650" stroke="#8d4a36" stroke-width="2"/><path d="M-3-26Q5-30 14-26T29-25M-3-13Q3-17 14-13" fill="none" stroke="#ffd6a4" stroke-width="1.8"/><circle cx="-8" cy="-33" r="3.5" fill="#c08a46" stroke="#805337"/>'
   };
   function house(linked) {
-    const tick = linked ? '<circle cx="24" cy="-23" r="10" fill="#56764b" stroke="#fffef7" stroke-width="2"/><path d="m20-23 3 3 5-6" fill="none" stroke="#fffef7" stroke-width="2.5" stroke-linecap="round"/>' : '';
+    const tick = linked ? '<circle cx="24" cy="-23" r="12" fill="#56764b" stroke="#fffef7" stroke-width="2"/><path d="m18-23 4 4 8-9" fill="none" stroke="#fffef7" stroke-width="2.5" stroke-linecap="round"/>' : '';
     return '<image href="./piece.webp" x="-36" y="-36" width="72" height="72" pointer-events="none"/>' + tick;
   }
   function renderBoard() {
     const level = state.level;
     const fragment = document.createDocumentFragment();
-    const lattice = svg('g', { fill: 'none', stroke: '#c9c8b1', 'stroke-width': 1, 'stroke-dasharray': '2 7', opacity: .65 });
+    const lattice = svg('g', { fill: 'none', stroke: '#8a8b61', 'stroke-width': 1.55, 'stroke-dasharray': '3 6', 'stroke-linecap':'round', opacity: .66 });
     for (let i = 0; i < level.size; i++) {
       const v = pos([i, i])[0];
       lattice.append(svg('path', { d: `M72 ${v}H528M${v} 72V528` }));
@@ -56,20 +56,24 @@
     if (state.path.length > 1) {
       for (const cls of ['road-edge', 'road-fill', 'road-stitch']) fragment.append(svg('polyline', { points: points(state.path), class: cls, 'aria-hidden': true }));
     }
-    const iconScale = level.size < 6 ? 1.06 : level.size === 6 ? .98 : .87;
+    const iconScale = level.size < 6 ? 1.27 : level.size === 6 ? 1.08 : .91;
     for (let row = 0; row < level.size; row++) for (let col = 0; col < level.size; col++) {
       const p = [col, row], [x, y] = pos(p), houseIndex = level.houses.findIndex(h => E.same(h, p));
       const obstacle = level.obstacles.find(o => E.same(o.position, p));
       const visited = state.path.some(v => E.same(v, p));
+      const [cx,cy] = state.path.at(-1);
+      const adjacent = !state.won && !visited && !obstacle && Math.abs(col-cx)+Math.abs(row-cy) === 1;
+      const reachable = adjacent && (!E.same(level.finish,p) || E.connected(state) === level.houses.length);
       const type = E.same(level.start, p) ? 'start' : E.same(level.finish, p) ? 'finish' : houseIndex >= 0 ? 'house' : obstacle?.type || (visited ? 'route' : 'empty');
       const cell = svg('g', { transform: `translate(${x},${y})`, class: 'cell', 'data-cell': E.key(p), 'aria-label': t('cell', { row:row + 1, col:col + 1, type:t(type) }), role:'img' });
       if (E.same(badCell, p)) cell.append(svg('rect', { x:-spacing()*.4, y:-spacing()*.4, width:spacing()*.8, height:spacing()*.8, rx:12, class:'bad-cell' }));
+      if (reachable) cell.append(svg('circle', {r:houseIndex >= 0 || art[type] ? 32 * iconScale : 14, class:'next-node', 'aria-hidden':true}));
       if (houseIndex >= 0 || art[type]) {
         const artwork = svg('g', { transform:`scale(${iconScale})`, 'aria-hidden':true });
         artwork.innerHTML = houseIndex < 0 ? art[type] : house(visited);
         cell.append(artwork);
-      } else cell.append(svg('circle', { r:visited ? 2.5 : 3.2, fill:visited ? '#f3ecda' : '#aeb99a' }));
-      if (E.same(state.path.at(-1), p) && !state.won) cell.append(svg('circle', { r:level.size < 6 ? 35 : 30, class:'current-ring', 'aria-hidden':true }));
+      } else cell.append(svg('circle', { r:visited ? 2.5 : reachable ? 6.5 : 5, fill:visited ? '#fff6db' : reachable ? '#53704a' : '#94855d', stroke:visited ? 'none' : '#fffae4', 'stroke-width':1.7 }));
+      if (E.same(state.path.at(-1), p) && !state.won) cell.append(svg('circle', { r:(houseIndex >= 0 ? 36 : 27) * iconScale, class:'current-ring', 'aria-hidden':true }));
       cell.append(svg('rect', { x:-spacing()/2, y:-spacing()/2, width:spacing(), height:spacing(), class:'node-target', 'aria-hidden':true }));
       fragment.append(cell);
     }

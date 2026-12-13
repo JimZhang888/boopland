@@ -24,3 +24,12 @@
 #panels { background-image: linear-gradient(#fff6dcce, #fff6dcce), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .panel:not([aria-pressed=true]) { background:url("../../assets/game-grain.svg"),#fffaed; box-shadow:1px 2px #946a3438; }
 .editor { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+/* A two-frame comic reads top to bottom on tall paper. */
+@media (max-width: 700px) and (min-height: 600px) {
+  #panels:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; }
+}
+.panel-number { background:#fff9e9e6; border-radius:45%; padding:2px 5px; }
+
+/* Scale the stamp itself, not the full-width result row. */
+.result-stamp { width:fit-content; margin-inline:auto; }

@@ -203,3 +203,9 @@ dialog { width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 
   #panel[data-type=intro] h2 { font-size: 23px; }
   #panel p { font-size: 13px; line-height: 1.4; }
 }
+
+@media(max-height:420px) and (min-width:480px) {
+  .picnic { float: right; width: 42%; margin: 6px 0 6px 10px; }
+  #panel[data-type=complete] h2 { font-size: 21px; margin: 5px 0; }
+  #panel[data-type=complete] .buttons { margin-top: 8px; }
+}
