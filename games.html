@@ -365,6 +365,33 @@
       .game-card:is(:hover, :active, :focus-visible) { transform: none; }
       .page-direction:not(:disabled):hover svg { translate: none; }
     }
+    html.playing { overflow: hidden; }
+    .game-player:not([open]) { display: none; }
+    .game-player {
+      position: fixed; inset: 0; z-index: 100; margin: 0; padding: 0; border: 0;
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      background: #f8f5ed; color: #344b3b;
+    }
+    .game-player::backdrop { background: #f8f5ed; }
+    .game-player iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .game-player iframe[aria-hidden] { opacity: 0; pointer-events: none; }
+    .player-start {
+      position: absolute; inset: 0; display: grid; align-content: center; justify-items: center;
+      gap: 18px; padding: 16px; text-align: center; font: 16px/1.5 var(--system-body);
+    }
+    .player-start svg { width: 104px; height: clamp(46px,12svh,84px); color: #536747; }
+    .player-title { font: 24px/1.4 var(--system-hand); overflow-wrap: anywhere; }
+    .player-track { width: min(264px,80vw); height: 5px; overflow: hidden; border-radius: 6px; background: #e1e3d6; }
+    .player-track::before { content: ""; display: block; width: 30%; height: 100%; border-radius: inherit; background: #80986b; }
+    @media (prefers-reduced-motion: no-preference) {
+      .player-track::before { animation: opening 1.2s ease-in-out infinite alternate; }
+      @keyframes opening { to { transform: translateX(233%); } }
+    }
+    .player-start :is(a,button) {
+      display: inline-block; min-height: 44px; padding: 10px 16px; color: #596951;
+      font-size: 14px; text-decoration: none; border: 0; background: transparent;
+    }
+    .player-start :is(a,button):active { background: #e3e9d7; border-radius: 8px; }
   </style>
   <script async src="./analytics.js"></script>
 </head>
@@ -422,6 +449,16 @@
     </main>
     <noscript><p>请开启 JavaScript 查看游戏清单并游玩。</p></noscript>
   </div>
+  <dialog class="game-player" aria-modal="true" aria-labelledby="player-title">
+    <div class="player-start">
+      <strong id="player-title" class="player-title"></strong>
+      <div class="player-track" role="progressbar" aria-labelledby="player-title"></div>
+      <div>
+        <button class="player-retry" type="button" data-i18n-label="loadHelp" hidden>↻</button>
+        <a class="player-back" href="./games.html">← <span data-i18n="common.back">返回大厅</span></a>
+      </div>
+    </div>
+  </dialog>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       'use strict';
@@ -443,6 +480,15 @@
       let totalPages = 0;
       const hasList = Array.isArray(window.GAME_LIST);
       const base = new URL('./games/', location.href);
+      const lobbyUrl = new URL(location.href);
+      const player = document.querySelector('.game-player');
+      const launch = player.querySelector('.player-start');
+      const cancel = player.querySelector('.player-back');
+      const retry = player.querySelector('.player-retry');
+      const plane = document.querySelector('.collection-label .plane').cloneNode(true);
+      plane.removeAttribute('class');
+      launch.prepend(plane);
+      let activeGame = null;
       // Keep a small, fixed set of genres; translations are shared by filters and cards.
       const categoryKeys = new Map([
         ['休闲', 'categoryCasual'], ['益智', 'categoryPuzzle'], ['解谜', 'categoryMystery'],
@@ -528,7 +574,7 @@
       }
       const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
         for (const entry of entries) {
-          if (entry.isIntersecting && entry.target.isConnected) loadCardDetails(entry.target);
+          if (!activeGame && entry.isIntersecting && entry.target.isConnected) loadCardDetails(entry.target);
         }
       }, { rootMargin: '100px 0px' }) : null;
 
@@ -812,6 +858,7 @@
       }
 
       function applyFilters() {
+        if (activeGame) return;
         const query = search.value.trim().toLocaleLowerCase();
         const selectedCategory = categoryFilter.value;
         const filtered = Boolean(query || selectedCategory);
@@ -844,15 +891,127 @@
         }
       }
       function resetFilters() { currentPage = 1; applyFilters(); }
-      // The game can display its translated title before its own dictionary arrives.
+      // A same-tab launch keeps the rendered list alive. The actual game URL
+      // remains shareable and opens the standalone entry on refresh.
+      function openGame(href, title, from, scrollTop) {
+        const frame = document.createElement('iframe');
+        frame.title = title;
+        frame.src = href;
+        frame.setAttribute('aria-hidden', 'true');
+        frame.tabIndex = -1;
+        const started = performance.now();
+        function reveal() {
+          if (activeGame?.frame !== frame || !frame.hasAttribute('aria-hidden')) return;
+          clearTimeout(activeGame.timer);
+          clearTimeout(activeGame.slow);
+          launch.hidden = true;
+          frame.removeAttribute('aria-hidden');
+          frame.removeAttribute('tabindex');
+          frame.focus({ preventScroll: true });
+        }
+        frame.booplandPlayer = {
+          elapsed: () => performance.now() - started,
+          reveal,
+          close: () => { if (activeGame?.frame === frame) closeGame(); }
+        };
+        // A failed or older loader must not trap the player in a blank frame.
+        frame.addEventListener('load', () => {
+          if (activeGame?.frame !== frame) return;
+          const doc = frame.contentDocument;
+          if (doc?.location.pathname === lobbyUrl.pathname) closeGame();
+          else if (doc?.querySelector('script[src*="game-loader.js"]')) reveal();
+          else if (!doc || doc.URL !== 'about:blank') {
+            launch.hidden = retry.hidden = false;
+          }
+        });
+        activeGame = { frame, from, scrollTop, href, title };
+        cardObserver?.disconnect();
+        // Release the lobby's connections before starting the game document.
+        for (const img of grid.querySelectorAll('.cover img[src]')) {
+          if (!img.complete) img.removeAttribute('src');
+        }
+        window.stop?.();
+        document.title = title + ' · Boopland';
+        document.documentElement.classList.add('playing');
+        document.getElementById('player-title').textContent = title;
+        cancel.href = from;
+        launch.hidden = retry.hidden = true;
+        if (!player.hasAttribute('open')) {
+          if (player.showModal) player.showModal();
+          else player.setAttribute('open', '');
+        }
+        player.append(frame);
+        // Keep an exit available even if the game HTML itself has not arrived.
+        activeGame.timer = setTimeout(() => {
+          if (activeGame?.frame !== frame || !frame.hasAttribute('aria-hidden')) return;
+          launch.hidden = false;
+          cancel.focus({ preventScroll: true });
+        }, 300);
+        activeGame.slow = setTimeout(() => { retry.hidden = false; }, 15000);
+      }
+
+      function disposeGame() {
+        const { frame, timer, slow } = activeGame;
+        clearTimeout(timer);
+        clearTimeout(slow);
+        activeGame = null;
+        // Removing the child fires its pagehide saves and stops unfinished requests.
+        frame.remove();
+      }
+
+      function closeGame(navigating = false) {
+        if (!activeGame) return;
+        const { from, scrollTop, href } = activeGame;
+        if (!navigating) {
+          try { history.pushState(null, '', i18n.withLanguage(from)); }
+          catch { location.replace(i18n.withLanguage(from)); return; }
+        }
+        disposeGame();
+        if (player.close) player.close();
+        else player.removeAttribute('open');
+        document.documentElement.classList.remove('playing');
+        document.title = t('title');
+        restoreView();
+        applyFilters();
+        document.documentElement.classList.add('cards-ready');
+        window.scrollTo({ top: scrollTop, behavior: 'instant' });
+        const previous = [...grid.children].find(card => card.href === i18n.withLanguage(href));
+        (previous || collectionHeading).focus({ preventScroll: true });
+      }
+      retry.addEventListener('click', () => {
+        if (!activeGame) return;
+        const { href, title, from, scrollTop } = activeGame;
+        disposeGame();
+        openGame(href, title, from, scrollTop);
+      });
+      cancel.addEventListener('click', event => {
+        event.preventDefault();
+        closeGame();
+      });
+      player.addEventListener('cancel', event => {
+        event.preventDefault();
+        closeGame();
+      });
+
       grid.addEventListener('click', event => {
         const card = event.target.closest('.game-card');
-        if (!card) return;
+        if (!card || activeGame || event.defaultPrevented || event.button !== 0 ||
+            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+            card.hasAttribute('download') || (card.target && card.target !== '_self')) return;
+        const href = card.href;
+        const title = card.querySelector('.card-title').textContent;
         try {
-          sessionStorage.setItem('boopland-launch', JSON.stringify({
-            href: card.href, title: card.querySelector('.card-title').textContent
-          }));
+          sessionStorage.setItem('boopland-launch', JSON.stringify({ href, title }));
         } catch { /* Game entries also work without storage. */ }
+        if (!/^https?:$/.test(location.protocol) || !localGameUrl(href)) {
+          window.stop?.();
+          return;
+        }
+        const state = { from: location.href, scrollTop: window.scrollY };
+        try { history.pushState({ booplandGame: state }, '', href); }
+        catch { window.stop?.(); return; }
+        event.preventDefault();
+        openGame(href, title, state.from, state.scrollTop);
       });
       search.addEventListener('input', resetFilters);
       categoryFilter.addEventListener('change', resetFilters);
@@ -861,13 +1020,20 @@
       window.addEventListener('storage', event => {
         if (categoryFilter.value === 'history' && (event.key === playHistory.key || event.key === null)) applyFilters();
       });
-      window.addEventListener('popstate', () => { restoreView(); applyFilters(); });
+      window.addEventListener('popstate', event => {
+        const state = event.state?.booplandGame;
+        if (state) {
+          const item = collection.find(({game}) => game.id === playHistory.gameId(location.href));
+          if (item && !activeGame) openGame(location.href, item.game.title, state.from, state.scrollTop);
+        } else if (activeGame) closeGame(true);
+        else { restoreView(); applyFilters(); }
+      });
       window.addEventListener('boopland:languagechange', renderLanguage);
       window.addEventListener('beforeprint', () => document.querySelectorAll('.game-card[data-deferred]:not([hidden])').forEach(loadCardDetails));
       restoreView();
       renderLanguage();
       // Give the first row a head start on slow links, even if a cover fails or stalls.
-      const enableFonts = () => document.documentElement.classList.add('cards-ready');
+      const enableFonts = () => { if (!activeGame) document.documentElement.classList.add('cards-ready'); };
       const fontTimer = setTimeout(enableFonts, 1500);
       window.addEventListener('load', () => {
         clearTimeout(fontTimer);

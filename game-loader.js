@@ -3,6 +3,8 @@
 (() => {
   'use strict';
   const entry = document.currentScript;
+  // Only a same-origin game opened by the lobby has a live list to return to.
+  const player = window.frameElement?.booplandPlayer;
   const total = Number(entry.dataset.scripts) || Infinity;
   const root = document.documentElement;
   const lobby = new URL('games.html', entry.src);
@@ -47,6 +49,11 @@
     if (link.origin !== lobby.origin || link.pathname !== lobby.pathname) return;
 
     if (link === back) event.stopPropagation();
+    if (player) {
+      event.preventDefault();
+      player.close();
+      return;
+    }
     // A second tap would stop the lobby request itself. Permit a retry if the
     // server is slow, even if the first navigation never completes.
     if (activeExit) {
@@ -180,6 +187,7 @@
     window.addEventListener('keydown', guardKeys, true);
     if (panel.showModal) panel.showModal();
     else panel.setAttribute('open', '');
+    player?.reveal();
   }
 
   function guardKeys(event) {
@@ -215,6 +223,7 @@
     finished = true;
     cleanup();
     hide.remove();
+    player?.reveal();
     if (host) {
       window.removeEventListener('keydown', guardKeys, true);
       advance(100);
@@ -284,7 +293,7 @@
       if (!started && !failed) pending.add(Promise.resolve(task).catch(fail));
     }
   };
-  const delay = setTimeout(show, Math.max(0, 300 - performance.now()));
+  const delay = setTimeout(show, Math.max(0, 300 - (player ? player.elapsed() : performance.now())));
   const timeout = setTimeout(() => { slow = true; paint(); }, 15000);
   document.addEventListener('load', loaded, true);
   window.addEventListener('error', error, true);
