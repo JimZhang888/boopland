@@ -2,7 +2,7 @@
 window.BooplandI18n.register('lobby', {
   'zh-CN': {
     pagination: '游戏列表分页', previousPage: '上一页', nextPage: '下一页', pageStatus: '第 {page} / {pages} 页', pageRange: '显示 {start}-{end} / {total} 款', goToPage: '翻到第 {page} 页', selectPage: '选择页码',
-    filterCategory: '分类', allCategories: '全部',
+    home: '回到首页', filterCategory: '分类', allCategories: '全部分类',
     myHistory: '我的历史', lastPlayed: '上次游玩', noHistory: '还没有游玩记录。', historyHelp: '玩过的游戏会出现在这里，最近玩的排在最前面。',
     categoryCasual: '休闲', categoryPuzzle: '益智', categoryMystery: '解谜', categoryAction: '动作', categoryStrategy: '策略', categoryBoard: '棋牌',
     title: '噗通手札 · Boopland', description: '收集一些轻轻的小快乐。找个喜欢的小游戏，让时间慢下来。', name: '噗通手札',
@@ -13,7 +13,7 @@ window.BooplandI18n.register('lobby', {
   },
   en: {
     pagination: 'Game list pages', previousPage: 'Previous', nextPage: 'Next', pageStatus: 'Page {page} of {pages}', pageRange: 'Showing {start}-{end} of {total}', goToPage: 'Go to page {page}', selectPage: 'Choose a page',
-    filterCategory: 'Category', allCategories: 'All',
+    home: 'Home', filterCategory: 'Category', allCategories: 'All',
     myHistory: 'My history', lastPlayed: 'Last played', noHistory: 'No games played yet.', historyHelp: 'Games you play will appear here, most recent first.',
     categoryCasual: 'Casual', categoryPuzzle: 'Puzzle', categoryMystery: 'Mystery', categoryAction: 'Action', categoryStrategy: 'Strategy', categoryBoard: 'Board & Card',
     title: 'Boopland Journal', description: 'A collection of small joys. Find a little game and take your time.', name: 'Boopland Journal',
@@ -24,7 +24,7 @@ window.BooplandI18n.register('lobby', {
   },
   ja: {
     pagination: 'ゲーム一覧のページ切り替え', previousPage: '前へ', nextPage: '次へ', pageStatus: '{page} / {pages} ページ', pageRange: '{total} 件中 {start}-{end} 件', goToPage: '{page} ページへ', selectPage: 'ページを選択',
-    filterCategory: 'カテゴリ', allCategories: 'すべて',
+    home: 'ホーム', filterCategory: 'カテゴリ', allCategories: 'すべて',
     myHistory: 'プレイ履歴', lastPlayed: '最終プレイ', noHistory: 'まだプレイ履歴がありません。', historyHelp: '遊んだゲームが新しい順にここに並びます。',
     categoryCasual: 'カジュアル', categoryPuzzle: 'パズル', categoryMystery: '謎解き', categoryAction: 'アクション', categoryStrategy: 'ストラテジー', categoryBoard: 'ボード・カード',
     title: 'Boopland 手帖', description: '小さな喜びを集めました。好きなゲームで、ゆっくりひとやすみ。', name: 'Boopland 手帖',
@@ -35,7 +35,7 @@ window.BooplandI18n.register('lobby', {
   },
   ko: {
     pagination: '게임 목록 페이지', previousPage: '이전', nextPage: '다음', pageStatus: '{page} / {pages} 페이지', pageRange: '전체 {total}개 중 {start}-{end}개', goToPage: '{page}페이지로 이동', selectPage: '페이지 선택',
-    filterCategory: '카테고리', allCategories: '전체',
+    home: '홈', filterCategory: '카테고리', allCategories: '전체',
     myHistory: '내 기록', lastPlayed: '마지막 플레이', noHistory: '아직 플레이 기록이 없어요.', historyHelp: '최근에 플레이한 게임부터 여기에 표시돼요.',
     categoryCasual: '캐주얼', categoryPuzzle: '퍼즐', categoryMystery: '수수께끼', categoryAction: '액션', categoryStrategy: '전략', categoryBoard: '보드·카드',
     title: 'Boopland 수첩', description: '소소한 기쁨을 모았어요. 마음에 드는 게임으로 잠시 쉬어 가세요.', name: 'Boopland 수첩',
@@ -46,7 +46,7 @@ window.BooplandI18n.register('lobby', {
   },
   fr: {
     pagination: 'Pages de jeux', previousPage: 'Précédent', nextPage: 'Suivant', pageStatus: 'Page {page} sur {pages}', pageRange: '{start}-{end} sur {total} jeux', goToPage: 'Aller à la page {page}', selectPage: 'Choisir une page',
-    filterCategory: 'Catégorie', allCategories: 'Toutes',
+    home: 'Accueil', filterCategory: 'Catégorie', allCategories: 'Toutes',
     myHistory: 'Historique', lastPlayed: 'Dernière partie', noHistory: 'Aucune partie pour le moment.', historyHelp: 'Les jeux auxquels vous avez joué apparaîtront ici, du plus récent au plus ancien.',
     categoryCasual: 'Détente', categoryPuzzle: 'Réflexion', categoryMystery: 'Énigmes', categoryAction: 'Action', categoryStrategy: 'Stratégie', categoryBoard: 'Plateau et cartes',
     title: 'Carnet Boopland', description: 'Une collection de petits bonheurs. Trouvez un jeu et prenez votre temps.', name: 'Carnet Boopland',
@@ -57,7 +57,7 @@ window.BooplandI18n.register('lobby', {
   },
   de: {
     pagination: 'Seiten der Spieleliste', previousPage: 'Zurück', nextPage: 'Weiter', pageStatus: 'Seite {page} von {pages}', pageRange: '{start}-{end} von {total} Spielen', goToPage: 'Zu Seite {page}', selectPage: 'Seite auswählen',
-    filterCategory: 'Kategorie', allCategories: 'Alle',
+    home: 'Startseite', filterCategory: 'Kategorie', allCategories: 'Alle',
     myHistory: 'Verlauf', lastPlayed: 'Zuletzt gespielt', noHistory: 'Noch keine Spiele gespielt.', historyHelp: 'Hier erscheinen deine zuletzt gespielten Spiele, die neuesten zuerst.',
     categoryCasual: 'Gelegenheitsspiele', categoryPuzzle: 'Denkspiele', categoryMystery: 'Rätsel', categoryAction: 'Action', categoryStrategy: 'Strategie', categoryBoard: 'Brett- & Kartenspiele',
     title: 'Boopland Notizbuch', description: 'Eine Sammlung kleiner Freuden. Finde ein Spiel und lass dir Zeit.', name: 'Boopland Notizbuch',
@@ -68,7 +68,7 @@ window.BooplandI18n.register('lobby', {
   },
   es: {
     pagination: 'Páginas de juegos', previousPage: 'Anterior', nextPage: 'Siguiente', pageStatus: 'Página {page} de {pages}', pageRange: '{start}-{end} de {total} juegos', goToPage: 'Ir a la página {page}', selectPage: 'Elegir una página',
-    filterCategory: 'Categoría', allCategories: 'Todas',
+    home: 'Inicio', filterCategory: 'Categoría', allCategories: 'Todas',
     myHistory: 'Historial', lastPlayed: 'Última partida', noHistory: 'Aún no has jugado.', historyHelp: 'Aquí verás los juegos que has jugado, empezando por el más reciente.',
     categoryCasual: 'Casual', categoryPuzzle: 'Puzles', categoryMystery: 'Enigmas', categoryAction: 'Acción', categoryStrategy: 'Estrategia', categoryBoard: 'Tablero y cartas',
     title: 'Cuaderno Boopland', description: 'Una colección de pequeñas alegrías. Elige un juego y disfruta sin prisa.', name: 'Cuaderno Boopland',
@@ -79,7 +79,7 @@ window.BooplandI18n.register('lobby', {
   },
   'pt-BR': {
     pagination: 'Páginas de jogos', previousPage: 'Anterior', nextPage: 'Próxima', pageStatus: 'Página {page} de {pages}', pageRange: '{start}-{end} de {total} jogos', goToPage: 'Ir para a página {page}', selectPage: 'Escolher uma página',
-    filterCategory: 'Categoria', allCategories: 'Todas',
+    home: 'Início', filterCategory: 'Categoria', allCategories: 'Todas',
     myHistory: 'Histórico', lastPlayed: 'Última partida', noHistory: 'Você ainda não jogou.', historyHelp: 'Os jogos que você já jogou aparecerão aqui, do mais recente ao mais antigo.',
     categoryCasual: 'Casual', categoryPuzzle: 'Quebra-cabeças', categoryMystery: 'Enigmas', categoryAction: 'Ação', categoryStrategy: 'Estratégia', categoryBoard: 'Tabuleiro e cartas',
     title: 'Caderno Boopland', description: 'Uma coleção de pequenas alegrias. Escolha um jogo e aproveite sem pressa.', name: 'Caderno Boopland',
