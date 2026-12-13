@@ -34,20 +34,24 @@
           <span class="office-number" data-i18n="office">快乐有限公司 · 摸鱼部</span>
           <svg id="office" class="office" viewBox="26 44 848 497" role="img" data-i18n-label="sceneLabel">
             <defs>
+              <linearGradient id="wall-light" x2="1" y2=".42">
+                <stop stop-color="#fff3cf"/><stop offset="1" stop-color="#e7d6b4"/>
+              </linearGradient>
               <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><path d="M0 0v7" stroke="#717966" stroke-width=".7" opacity=".2"/></pattern>
               <pattern id="floor" width="110" height="58" patternUnits="userSpaceOnUse"><path d="M0 57h110M55 0v57M3 8h25m39 32h31" fill="none" stroke="#c4a478" stroke-width="1"/></pattern>
               <clipPath id="door-clip"><path d="M672 121h140v273H672z"/></clipPath>
               <clipPath id="screen-clip"><path d="M474 299h156v96H474z"/></clipPath>
             </defs>
             <g stroke="#69705f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M40 418L53 70Q451 64 848 71l12 351Z" fill="#f7ead1" stroke="none"/>
-              <path d="M38 321q344-5 823 1v102H38Z" fill="#e0e2c8" stroke="none"/>
+              <path d="M40 418L53 70Q451 64 848 71l12 351Z" fill="url(#wall-light)" stroke="none"/>
+              <path d="M38 321q344-5 823 1v102H38Z" fill="#b6c6ae" stroke="none"/>
               <path d="M38 324q402-5 823-1m-823 7q407-5 823-1" fill="none" stroke="#b1b699"/>
               <path d="M38 423q420-9 824 1v115H38Z" fill="#f3dfc1" stroke="none"/>
               <path d="M38 423q420-9 824 1v115H38Z" fill="url(#floor)" stroke="none"/>
               <path d="M101 132h198v150L537 501l-216 1L101 279Z" fill="#fffae4" opacity=".36" stroke="none"/>
               <path d="M35 421q433 3 829-1M36 428q440 3 829 0" fill="none" stroke="#c3c8b7"/>
               <path d="M53 70q400-7 795 1v351" fill="none" stroke="#d8dbcc"/>
+              <path d="M100 207L494 423H596L301 206Z M100 130L301 130L700 424H635Z" fill="#fff7d8" opacity=".34" stroke="none"/>
               <g class="window">
                 <path d="m91 119 220-3 2 177-224-1Z" fill="#dde7e3"/>
                 <path d="M102 130h198v149H101Z" fill="#e9efea" stroke="#a9b7a7" stroke-width="1"/>
@@ -85,16 +89,9 @@
                     <path d="m-33 7-9 30 19 17m57-40 7 25-21 12" fill="none"/>
                     <g class="boss-cup"><path d="M-33 41h25l-3 25h-19Z" fill="#f4eddb"/><path d="M-8 46q17-3 11 12-4 5-13 0" fill="none"/><path d="M-26 31q-5-7 1-14m10 15q5-6 0-12" fill="none" stroke="#b9c2ac"/></g>
                     <g class="boss-head">
-                      <path d="M-34-41Q-37-80-3-81Q36-83 36-44Q36-4 4-2Q-32 0-34-41Z" fill="#f1d0ad" stroke="#72533d"/>
-                      <path d="M-33-49q-15-3-9 12 2 6 9 6M33-48q13-4 9 10-3 7-8 7" fill="#f1cfab" stroke="#866045"/>
-                      <path d="M-34-38q-8-19 4-29l7 2-5 14-2 13Zm66-2q8-21-6-28l-7 2q7 5 9 26Z" fill="#7e6c56" stroke="#655646"/>
-                      <path d="M-26-72q13-11 30-9m-24 5q10-10 19-8m-11 24q12-4 20-1" fill="none" stroke="#9c7453" stroke-width="1.4"/>
-                      <path d="m-21-48 13-4m17 0 14 4" fill="none" stroke-width="3"/>
-                      <g class="boss-eyes" transform="translate(-4 1)"><circle cx="-13" cy="-40" r="3" fill="#515847"/><circle cx="15" cy="-40" r="3" fill="#515847"/></g>
-                      <path d="m2-42-3 14h7m-19 13q15-8 25-1" fill="none"/>
-                      <ellipse cx="-23" cy="-29" rx="6" ry="2.5" fill="#d9a68a" stroke="none" opacity=".58"/>
-                      <ellipse cx="23" cy="-29" rx="5.5" ry="2.5" fill="#d9a68a" stroke="none" opacity=".56"/>
-                      <path d="M-29-32h9m6 22h20" fill="none" stroke="#d0ad90" stroke-width="1"/>
+                      <image class="glance" href="./glance.webp" x="-55" y="-96" width="104" height="104"/>
+                      <image class="watch" href="./watch.webp" x="-55" y="-96" width="104" height="104"/>
+                      <image class="surprise" href="./surprise.webp" x="-55" y="-96" width="104" height="104"/>
                     </g>
                   </g>
                 </g>
@@ -123,17 +120,10 @@
                   <path d="M340 309q-24 4-25 33l5 64q38 15 75-1l-4-66q-1-25-18-30Z" fill="#e8ac56" stroke="#895a38"/>
                   <path d="M315 346q25 12 27 45l49-7 2 19q-33 12-71 2Z" fill="#be7833" opacity=".25" stroke="none"/>
                   <path d="M341 313q10 31 34 4m-37-2q15 34 40 5M324 396q32 8 67 0m-66 5q27 8 64 1m-58-18 10 5m-5-8 7 4" fill="none" stroke="#ad7437" stroke-width="1.7"/>
-                  <g id="employee-head" stroke="#644331">
-                    <path d="M320 269Q313 229 361 225Q401 229 399 268l-1 19q0 22-17 32-15 9-36-1-18-9-22-27Z" fill="#ffdbad"/>
-                    <path d="M324 282Q304 279 310 256Q299 240 316 234Q314 217 334 218Q344 201 360 213Q375 199 386 215Q410 210 405 233Q417 244 403 262L399 273 393 249Q364 261 350 237Q346 258 332 259L328 282Z" fill="#805640"/>
-                    <path d="M313 253q-5-11 10-16m-2-4q19-1 20-14m-16 32q16-4 19-19m13-6q11 20 34 12m-29-19q7 14 21 12m-19-11q12-13 20-3m13 8q7 9 0 17" fill="none" stroke="#b6885e" stroke-width="2.4"/>
-                    <path d="M314 265q12 5 22-12m18-12q15 21 40 6m-45-31q-9 11-6 21m34-22 11 9" fill="none" stroke="#533c2e" stroke-width="1.6"/>
-                    <path d="M326 279q-15-11-14 4 1 13 15 10" fill="#ffdbad"/>
-                    <path d="M316 283q6-4 6 5m43-8 3 6-4 1" fill="none" stroke="#b87d51"/>
-                    <ellipse cx="339" cy="293" rx="8" ry="4" fill="#f0a06f" stroke="none"/><ellipse cx="389" cy="290" rx="7" ry="4" fill="#f0a06f" stroke="none"/>
-                    <g class="work-face"><path d="M342 265l12-2m20 0 11-1m-24 39q7-2 12-1" fill="none"/><ellipse cx="354" cy="279" rx="2.6" ry="3.8" fill="#513d2d"/><ellipse cx="384" cy="278" rx="2.6" ry="3.8" fill="#513d2d"/></g>
-                    <g class="slack-face"><path d="m342 276 8-5 8 5m13-1 8-5 8 5" fill="none"/><path d="M351 292q13 23 27-1Z" fill="#a97765"/><path d="m354 294 19-1" stroke="#fff9e9" stroke-width="3"/><path d="M335 286h9m36 0h10" stroke="#dbb19a" stroke-width="4"/></g>
-                    <g class="caught-face"><ellipse cx="349" cy="277" rx="5" ry="7" fill="#fdfbf3"/><ellipse cx="379" cy="277" rx="5" ry="7" fill="#fdfbf3"/><circle cx="350" cy="278" r="2" fill="#596252"/><circle cx="378" cy="278" r="2" fill="#596252"/><ellipse cx="364" cy="300" rx="6" ry="8" fill="#a97765"/><path d="M404 274q-13 21 0 19 10-1 0-19" fill="#bed4d1" stroke="#91aaa4"/></g><g fill="none" stroke="#653f25" stroke-width="2.8"><circle cx="349" cy="277" r="12"/><circle cx="380" cy="276" r="12"/><path d="M361 277l7-1m-31 0-14-3"/></g>
+                  <g id="employee-head">
+                    <image class="work-face" href="./work.webp" x="286" y="188" width="143" height="143"/>
+                    <image class="slack-face" href="./break.webp" x="286" y="188" width="143" height="143"/>
+                    <image class="caught-face" href="./caught.webp" x="286" y="188" width="143" height="143"/>
                   </g>
                   <g class="work-arms" stroke="#855936">
                     <path d="M377 341l13 39q1 5 9 5l55 1-1-16-47-4-12-31" fill="#d5994b"/>

@@ -32,7 +32,7 @@ const art={
   turtle:wrapSvg('<path fill="#cbd9c2" d="M28 110Q20 58 70 47Q117 46 112 113L86 129 41 125Z"/><path fill="#e4e8d6" d="M96 82l10-24 21 4 7 22-11 22-19-4Z"/><path fill="#dce5d8" d="M40 117l-7 25 20 1 10-21m22-2 2 21 18-1-9-22"/><path fill="none" d="M29 100l31-37 28 2 22 42M59 64l6 37-26 23m25-24 22-35m-21 36 35 19"/><circle fill="#65725f" cx="122" cy="76" r="2"/><path fill="none" d="M120 90l8-1M24 146q48 3 88-1"/>','M49 80l5-7m-7 11 5-7m18 13 11-17m-8 23 9-8m16 17 6-3'),
   fox:wrapSvg('<path fill="#e3c7a8" d="M28 24L61 44 78 42 112 22 105 83 88 102 96 135 45 137 37 105 29 81Z"/><path fill="#fff8e9" d="M30 69l38 15 37-16-17 33-19 10-28-17Z"/><path fill="#dce5d8" d="M49 110l20 11 20-13 6 27-49 1Z"/><path fill="none" d="M34 33l10 26m57-27-7 26M48 72l10 4m21 0 11-5m-36 52 13 9 16-10M27 144q42 3 80-1"/><path fill="#65725f" d="M62 88h12l-6 7Z"/>','M38 48l4 10m-1-13 5 10m48-5 5-8m-52 54 9 6m30-4 9-10m-18 36 8 3')
 };
-const puppetImages={bunny:'rabbit-fold',turtle:'turtle-fold',fox:'fox-fold'};
+const puppetImages={robin:'robin-fold',bunny:'rabbit-fold',turtle:'turtle-fold',fox:'fox-fold'};
 function renderPuppet(host,kind){
   if(host.dataset.puppet===kind)return;
   host.dataset.puppet=kind;
@@ -55,7 +55,12 @@ function render(){
   $('batch-label').textContent=t('batch',{n:state.batch});$('initial-label').textContent=t('initial',{live:state.initial[0],blank:state.initial[1]});$('live-count').textContent=v.live;$('blank-count').textContent=v.blank;
   $('probability').textContent=Number.isFinite(v.probability)?Math.round(v.probability*100)+'%':'—';
   $('known').replaceChildren(node('span',v.known===null?t('unknown'):t('known',{kind:t(v.known?'confetti':'blank')})));if(v.afterNext!==null)$('known').append(node('span',t('afterNext',{kind:t(v.afterNext?'confetti':'blank')})));$('enemy-known').textContent=t(v.opponentKnows?'enemyKnown':'enemyUnknown');
+  // Only reveal the packets visible to this player.
   $('backs').replaceChildren(...Array.from({length:v.live+v.blank},()=>document.createElement('i')));
+  [v.known,v.afterNext].forEach((kind,i)=>{
+    const packet=$('backs').children[i];
+    if(packet && kind!=null) packet.className=kind?'confetti':'empty';
+  });
   $('event').textContent=eventText(state.event);$('next').textContent=state.status!=='playing'?t(state.status==='won'?'win':'loss'):state.event.key==='fired'?t(state.event.values.kept?'keep':'switch'):t('choose');
   for(const k of E.TOOLS){$(k+'-count').textContent='×'+v.items[k];$(k).disabled=!enabled||v.used||!v.items[k]||k==='peek'&&v.known!==null||k==='rotate'&&v.live+v.blank<2;}
   $('self').disabled=$('other').disabled=!enabled;$('tool-note').textContent=t(v.used?'toolUsed':'toolReady');

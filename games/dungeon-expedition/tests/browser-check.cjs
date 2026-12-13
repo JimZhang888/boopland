@@ -62,7 +62,7 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
  const played=new Set();let capturedCombat=false;
  for(let n=0;n<600;n++){const before=await saveState();if(before.floor>=3)break;assert.equal(before.status,'playing');let action=decide(before);if(action.type==='bomb'){const visible=E.visible(before),near=before.enemies.filter(e=>visible[E.index(e.x,e.y)]).sort((a,b)=>E.distance(a,before.player)-E.distance(b,before.player))[0];action={type:'bomb',target:near.id};}
  const expected=E.step(before,action);assert.equal(expected.accepted,true);played.add(action.type);
- if(!capturedCombat&&before.enemies.some(e=>e.intent)){await screenshot('combat');capturedCombat=true;}
+ if(!capturedCombat&&before.enemies.some(e=>e.intent)){await sleep(500);await screenshot('combat');capturedCombat=true;}
  if(action.type==='move'){const name=action.dx===1?'ArrowRight':action.dx===-1?'ArrowLeft':action.dy===1?'ArrowDown':'ArrowUp';await key(name,name);}
  else if(action.type==='rest'||action.type==='forge'){await key('e','KeyE');assert.equal((await saveState()).turn,before.turn);await click('#dialog-body .dialog-actions button:nth-child('+(action.type==='rest'?1:2)+')');}
  else {const k={guard:'g',sweep:'x',potion:'h',bomb:'b',descend:'e'}[action.type];await key(k,'Key'+k.toUpperCase());}
@@ -77,6 +77,53 @@ function terminalFixture(win){const s=E.newGame({seed:'browser-terminal'});s.map
  for(const won of [false,true]){await injectSave(terminalFixture(won),url);await click('#dialog-body .dialog-actions .primary');await key(won?'ArrowRight':'g',won?'ArrowRight':'KeyG');assert.equal((await saveState()).status,won?'won':'lost');assert.ok(await evaluate('document.querySelector("dialog").open'));await evaluate('document.querySelector(".result-art").decode()');await screenshot(won?'victory':'defeat');await click('#dialog-body .dialog-actions .primary');await click('#dialog-body .dialog-actions .primary');assert.equal((await saveState()).turn,0);assert.equal((await saveState()).status,'playing');}
  // Deny all browser storage before the page loads: play must remain functional.
  const blocked=await call('Page.addScriptToEvaluateOnNewDocument',{source:'Object.defineProperty(window,"localStorage",{get(){throw new DOMException("disabled","SecurityError")}});'});await navigate(url);assert.ok(await evaluate('document.querySelector(".storage-note").textContent.includes("不可用")'));await click('#dialog-body .dialog-actions .primary');await key('g','KeyG');assert.equal(await evaluate('document.querySelector("#turn").textContent'),'第 1 回合');await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:blocked.identifier});
+ // Observe real board draws at reproducible times. Keep the fake clock inside
+ // this single synchronous evaluation, after the normal input tests.
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ await injectSave('broken',url);
+ await evaluate('document.querySelector("#seed-input").value="browser-demo"');
+ await click('.dialog-actions .primary');
+ const motion=await evaluate(`(()=>{
+   const board=document.querySelector('#board'),ctx=board.getContext('2d');
+   const draw=ctx.drawImage,request=window.requestAnimationFrame;
+   let now=performance.now(),next,hero;
+   const right=document.querySelector('[data-move="1,0"]');
+   const state=()=>DungeonEngine.deserialize(localStorage.getItem("boopland-dungeon-expedition-v1"));
+   const frame=ms=>{now+=ms;const tick=next;next=null;tick?.(now);return hero};
+   try{
+     performance.now=()=>now;
+     window.requestAnimationFrame=fn=>{next=fn;return 0};
+     ctx.drawImage=function(image,sx,sy,...args){
+       if(image.src?.endsWith('expedition-sprites.webp')&&sx===0&&sy===0){
+         const {e:x,f:y}=this.getTransform();
+         hero={x,y};
+       }
+       draw.call(this,image,sx,sy,...args);
+     };
+     right.click();
+     const start=hero,saved=state(),middle=frame(80),end=frame(160);
+     right.click();
+     const pan=frame(80),settled=frame(160);
+     document.querySelector('#overview').click();
+     const mapStart=hero;
+     document.querySelector('[data-move="-1,0"]').click();
+     const mapMid=frame(80),mapEnd=frame(160);
+     return {start,middle,end,pan,settled,mapStart,mapMid,mapEnd,turn:saved.turn,
+       dx:saved.player.x-saved.map.entry%23,finalTurn:state().turn,resting:!next};
+   }finally{
+     delete performance.now;
+     window.requestAnimationFrame=request;
+     ctx.drawImage=draw;
+   }
+ })()`);
+ assert.equal(motion.turn,1);
+ assert.equal(motion.dx,1);
+ assert.ok(motion.start.x<motion.middle.x && motion.middle.x<motion.end.x);
+ assert.ok(motion.middle.y<motion.start.y && motion.start.y===motion.end.y);
+ assert.ok(motion.pan.x>motion.settled.x && Math.abs(motion.settled.x-motion.end.x)<.01);
+ assert.ok(motion.mapStart.x>motion.mapMid.x && motion.mapMid.x>motion.mapEnd.x);
+ assert.equal(motion.finalTurn,3);
+ assert.ok(motion.resting);
  assert.deepEqual(exceptions,[]);assert.deepEqual(failedRequests,[]);
- const report={browser:'isolated headless Chrome',fileProtocol:true,realMouseKeyboardTouch:true,naturalPlayFloorsCompleted:2,naturalActions:[...played],layouts,checks:['setup controls','setup retained across help and language changes','start','move','guard','combat and pickups','camp forge','keeper seal and stairs','pause in help','reload/continue','language propagation','corrupt save recovery','death (valid fixture)','victory (valid fixture)','restart','disabled storage'],exceptions:exceptions.length,failedRequests:failedRequests.length};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,layoutChecks:layouts.length,checks:report.checks,naturalActions:report.naturalActions,exceptions:0,failedRequests:0}));
+ const report={browser:'isolated headless Chrome',fileProtocol:true,realMouseKeyboardTouch:true,naturalPlayFloorsCompleted:2,naturalActions:[...played],layouts,checks:['setup controls','setup retained across help and language changes','start','move','guard','combat and pickups','camp forge','keeper seal and stairs','pause in help','reload/continue','language propagation','corrupt save recovery','death (valid fixture)','victory (valid fixture)','restart','disabled storage','step interpolation, camera follow and overview'],exceptions:exceptions.length,failedRequests:failedRequests.length};await fs.writeFile(path.join(output,'browser-report.json'),JSON.stringify(report,null,2));console.log(JSON.stringify({passed:true,layoutChecks:layouts.length,checks:report.checks,naturalActions:report.naturalActions,exceptions:0,failedRequests:0}));
 })().catch(e=>{console.error(e);process.exitCode=1;}).finally(async()=>{if(ws?.readyState===1){try{await call('Browser.close',{},false);}catch{}ws.close();}if(child&&!child.killed)child.kill();if(profile){const resolved=path.resolve(profile);assert.equal(path.dirname(resolved),path.resolve(output));assert.ok(path.basename(resolved).startsWith('.chrome-'));for(let i=0;i<8;i++){try{await fs.rm(resolved,{recursive:true,force:true});break;}catch{await sleep(150);}}}});

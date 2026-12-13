@@ -4,21 +4,11 @@
   const drawing=GusuDrawing;
   const t=(key,values)=>BooplandI18n.t('gusu.'+key,values);
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-  const ids=['cat','fan','pin','cup','spool','swallow','lotus','letter'];
-  const spot=(action,x,y,rx=21,ry=20)=>({action,x,y,rx,ry});
-  const routes={
-    cat:[spot('bell',756,303,23,27),spot('curtain',817,440,19,18),spot('cat',818,448,17,14)],
-    fan:[spot('umbrella',331,314,37,29),spot('fan',335,339)],
-    pin:[spot('fronds',319,545,25,31),spot('pin',320,552)],
-    cup:[spot('tray',1022,255),spot('cup',1017,261)],
-    spool:[spot('cloth',1282,294,25,26),spot('spool',1281,308)],
-    swallow:[spot('window',1613,239,26,23),spot('swallow',1610,238)],
-    lotus:[spot('pads',888,478,21,17),spot('lotus',890,478)],
-    letter:[spot('basket',1828,drawing.letterY-4,25,21),spot('letter',1827,drawing.letterY)]
-  };
+  const {ids,routes}=drawing;
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
   let state, selected, sheetType='', toastMessage='', toastValues={}, toastTimer, sailTimer, sailLock=false;
   const viewport=$('viewport'), map=$('map'), dialog=$('sheet'), range=$('position');
-  const camera={x:662,y:377,zoom:1,scale:1,w:900,h:650};
+  const camera={x:622,y:377,zoom:1,scale:1,w:900,h:650};
   let gesture=null, touches=new Set(), blocked=false;
   let lastVessel='';
   map.innerHTML=drawing.defs()+drawing.world();
@@ -46,12 +36,14 @@
     }
     $('object-layer').innerHTML=layers.art;
   }
-  function frame(){
+  function frame(initial=false){
     const width=viewport.clientWidth, height=viewport.clientHeight;
     if(!width||!height)return;
-    const base=Math.max(.70,height/640,width/1450);
+    const base=Math.max(.70,height/678,width/1450);
     camera.scale=Math.max(width/drawing.W,height/drawing.H,base*camera.zoom);
     camera.w=width/camera.scale;camera.h=height/camera.scale;
+    // Frame the bell and the boat together, including on narrow phones.
+    if(initial)camera.x=clamp(routes.cat[0].x+65-camera.w/2,622,746);
     camera.x=clamp(camera.x,camera.w/2,drawing.W-camera.w/2);
     camera.y=clamp(camera.y,camera.h/2,drawing.H-camera.h/2);
     map.setAttribute('viewBox',[camera.x-camera.w/2,camera.y-camera.h/2,camera.w,camera.h].join(' '));
@@ -95,6 +87,7 @@
     const count=state.found.size,complete=count===ids.length;
     $('total').textContent=count+' / 8';
     $('marks').innerHTML=ids.map(id=>'<i class="'+(state.found.has(id)?'on':'')+'"></i>').join('');
+    $('current-icon').innerHTML=drawing.icon(selected);
     $('number').textContent=t('clue',{n:String(ids.indexOf(selected)+1).padStart(2,'0')});
     $('current-name').textContent=t(selected+'.name');
     $('verse').textContent=t(selected+'.verse');
@@ -111,18 +104,35 @@
       paint();notice('collected',{name:id});
       if(state.found.has(selected))selected=ids.find(key=>!state.found.has(key))||id;
       refresh();
+      if(!motion.matches){
+        $('list').querySelector('[data-clue="'+id+'"] .box').animate(
+          [{transform:'scale(1.45) rotate(-18deg)',opacity:.2},{transform:'scale(1) rotate(-12deg)',opacity:1}],
+          {duration:240,easing:'ease-out'}
+        );
+      }
       saveProgress();
       if(state.found.size===8)openSheet('won');
       return;
     }
     state[step.action]=true;
+    paint();
+    // Leave room for the boat after locating the bell in a short viewport.
     if(step.action==='bell'){
-      sailLock=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-      state.sailing=sailLock;
-      clearTimeout(sailTimer);
-      sailTimer=setTimeout(()=>{state.sailing=false;sailLock=false},680);
+      const dock=routes.cat[1];
+      camera.y=Math.max(camera.y,dock.y+55-camera.h/2);
+      frame();
     }
-    paint();saveProgress();notice('opened');
+    if(step.action==='bell'&&!motion.matches){
+      sailLock=true;
+      $('boat-layer').firstElementChild.animate(
+        [{transform:`translate(${drawing.berth[0]}px,${drawing.berth[1]}px)`},{transform:'translate(0,0)'}],
+        {duration:650,easing:'ease-out'}
+      );
+      clearTimeout(sailTimer);
+      sailTimer=setTimeout(()=>{sailLock=false},680);
+    }
+    if(!motion.matches)$('find-'+id)?.animate([{opacity:0},{opacity:1}],{duration:350});
+    saveProgress();notice('opened');
   }
   function hit(x,y){
     let best=null,distance=Infinity;
@@ -193,26 +203,35 @@
     const svg=document.createElementNS(ns,'svg');
     svg.classList.add('detail-map');svg.setAttribute('aria-hidden','true');
     svg.setAttribute('viewBox',[step.x-110,step.y-61,220,122].join(' '));
-    svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+    // Keep the entire hint ring visible on shallow landscape panels.
+    svg.setAttribute('preserveAspectRatio','xMidYMid meet');
     svg.innerHTML='<use href="#scroll"/><g fill="none" stroke-linecap="round"><ellipse cx="'+step.x+'" cy="'+step.y+'" rx="'+(step.rx+5)+'" ry="'+(step.ry+4)+'" stroke="#fff6da" stroke-width="4.5"/><ellipse cx="'+step.x+'" cy="'+step.y+'" rx="'+(step.rx+5)+'" ry="'+(step.ry+4)+'" stroke="#aa5343" stroke-width="2" stroke-dasharray="6 3"/></g>';
     return svg;
   }
   function renderSheet(){
+    dialog.dataset.page=sheetType;
     const body=$('sheet-body'),actions=$('sheet-actions');
     body.replaceChildren();actions.replaceChildren();
     const back=document.createElement('a');back.href=BooplandI18n.withLanguage('../../games.html');back.textContent=BooplandI18n.t('common.back');actions.append(back);
+    const pictures=(items)=>{
+      const row=textElement('div','','plates');
+      row.innerHTML=items.map(drawing.icon).join('');
+      body.append(row);
+    };
     let heading='';
     if(sheetType==='list'){
       heading=t('journal');body.replaceChildren(...ids.map(entry));
     }else if(sheetType==='help'){
-      heading=t('help');body.append(textElement('p',t('how')),textElement('p',t('how2')));sheetButton('return',closeSheet);
+      heading=t('help');pictures(['fan','pin','cup']);body.append(textElement('p',t('how')),textElement('p',t('how2')));sheetButton('return',closeSheet);
     }else if(sheetType==='won'||sheetType==='restart'){
       const won=sheetType==='won';
+      if(won)pictures(ids);
       heading=t(won?'done':'againTitle');body.append(textElement('p',t(won?'ending':'againBody')));
       sheetButton(won?'view':'again',won?closeSheet:()=>{closeSheet();reset()});
     }else{
       const fine=sheetType==='fine',step=currentSpot(selected);
       heading=t(selected+'.name');
+      if(!fine)pictures([selected]);
       body.append(textElement('div',t(fine?'second':'first'),'sheet-kicker'));
       if(fine){
         const key=step.action===selected?'take':step.action==='curtain'?'curtain':selected+'.precise';
@@ -224,6 +243,7 @@
       }
     }
     $('sheet-title').textContent=heading;
+    body.scrollTop=0;
   }
   function openSheet(type){
     cancelGesture();sheetType=type;renderSheet();dialog.showModal();
@@ -236,10 +256,10 @@
   function reset(persist=true){
     state={found:new Set()};selected=ids[0];sailLock=false;
     clearTimeout(toastTimer);clearTimeout(sailTimer);toastMessage='';$('toast').hidden=true;
-    camera.x=662;camera.y=377;camera.zoom=1;
-    paint();refresh();frame();if(persist)saveProgress();
+    camera.y=377;camera.zoom=1;
+    paint();refresh();frame(true);if(persist)saveProgress();
   }
-  new ResizeObserver(frame).observe(viewport);
+  new ResizeObserver(()=>frame()).observe(viewport);
   window.addEventListener('boopland:languagechange',refresh);
   reset(false);restoreProgress();
   window.addEventListener('pagehide',saveProgress);

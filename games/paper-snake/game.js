@@ -3,13 +3,14 @@
   const $ = id => document.getElementById(id);
   const i18n = window.BooplandI18n;
   const t = (key, values) => i18n.t('paperSnake.' + key, values);
+  const art = window.SnakeArt;
   const game = new window.PaperSnake();
   const canvas = $('board'), context = canvas.getContext('2d');
   const overlay = $('overlay'), startButton = $('start'), dialog = $('help-dialog');
   const speedButtons = [...document.querySelectorAll('[data-speed]')];
   const bestKey = 'boopland-paper-snake-best-v1';
   let best = {}, selectedSpeed = 'normal', sound = false, audioContext;
-  let frame = 0, previousTime = 0, size = 0, background, bestAtStart = 0, burst = null, pointer = null;
+  let frame = 0, previousTime = 0, size = 0, bestAtStart = 0, burst = null, pointer = null;
   try {
     const saved = JSON.parse(localStorage.getItem(bestKey));
     for (const mode of ['slow', 'normal', 'fast']) {
@@ -54,9 +55,12 @@
   }
   function updateUI() {
     document.title = t('pageTitle');
-    $('score').textContent = String(game.score).padStart(2, '0');
+    const score = String(game.score).padStart(2, '0');
+    if ($('score').textContent !== score && game.score && !reducedMotion.matches) {
+      $('score').animate?.([{ transform: 'scale(1.16)', color: '#ad4d2e' }, { transform: 'scale(1)' }], 260);
+    }
+    $('score').textContent = score;
     $('best').textContent = String(best[selectedSpeed] || 0).padStart(2, '0');
-    $('mode-tag').textContent = t(selectedSpeed);
     const active = game.status === 'playing' || game.status === 'paused';
     speedButtons.forEach(button => {
       button.disabled = active;
@@ -69,7 +73,7 @@
     $('sound').setAttribute('aria-pressed', String(sound));
     $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
     $('sound-mark').setAttribute('d', sound ? 'M17 8q5 4 0 8m3-11q7 7 0 14' : 'm17 9 5 6m0-6-5 6');
-    $('status-note').textContent = t(game.status === 'playing' ? 'playing' : 'tip');
+    overlay.dataset.state = game.status;
     overlay.hidden = game.status === 'playing';
     $('result').hidden = !['over', 'won'].includes(game.status);
     $('start-hint').hidden = game.status !== 'ready';
@@ -80,140 +84,45 @@
     if (game.status === 'won') { title = 'won'; description = 'wonDesc'; action = 'again'; }
     $('overlay-title').textContent = t(title);
     $('overlay-description').textContent = t(description);
-    $('overlay-kicker').textContent = t(game.score > bestAtStart && ['over', 'won'].includes(game.status) ? 'newBest' : 'kicker');
+    $('overlay-kicker').hidden = game.score <= bestAtStart || $('result').hidden;
+    art.sketch($('sketch'), game.status, game.reason);
     $('result').textContent = t('result', { score: game.score, apples: game.score / 10 });
     startButton.textContent = t(action);
   }
-  // Seeded variations keep graphite strokes stable, rather than flickering each frame.
-  function noise(seed) { const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return n - Math.floor(n); }
-  function makeBackground() {
-    background = document.createElement('canvas');
-    background.width = canvas.width; background.height = canvas.height;
-    const c = background.getContext('2d'), ratio = canvas.width / size, cell = size / game.size;
-    c.scale(ratio, ratio);
-    const paper = c.createLinearGradient(0,0,size,size);
-    paper.addColorStop(0,'#fff9ea');
-    paper.addColorStop(.54,'#f7f2e3');
-    paper.addColorStop(1,'#efe6cf');
-    c.fillStyle = paper;
-    c.fillRect(0,0,size,size);
-    c.strokeStyle = '#a093703c'; c.lineWidth = .65;
-    for (let i = 1; i < game.size; i++) {
-      c.beginPath(); c.moveTo(i * cell, 0); c.lineTo(i * cell, size); c.stroke();
-      c.beginPath(); c.moveTo(0, i * cell); c.lineTo(size, i * cell); c.stroke();
-    }
-    for (let i = 0; i < 1700; i++) {
-      c.fillStyle = i % 3 ? '#766a4509' : '#ffffff90';
-      c.fillRect(noise(i) * size, noise(i + 1800) * size, .7, .7);
-    }
-    c.strokeStyle = '#7f8c6e33'; c.lineWidth = .7;
-    for (const [x,y] of [[.6,.6],[19.4,.6],[.6,19.4],[19.4,19.4]]) {
-      c.beginPath(); c.moveTo((x - .18) * cell,y * cell); c.lineTo((x + .18) * cell,y * cell);
-      c.moveTo(x * cell,(y - .18) * cell); c.lineTo(x * cell,(y + .18) * cell); c.stroke();
-    }
-  }
+  document.querySelectorAll('.apple-icon').forEach(icon => {
+    art.apple(icon.getContext('2d'), icon.width / 2, icon.height / 2, icon.width);
+  });
+  const directions = [...document.querySelectorAll('[data-direction]')];
+  let facing;
+  const backgroundLayer = document.createElement('canvas');
   function resize() {
     const available = document.querySelector('.board-space');
-    const styles = getComputedStyle(available);
-    size = Math.max(1, Math.floor(Math.min(available.clientWidth, available.clientHeight - parseFloat(styles.paddingTop) - parseFloat(styles.paddingBottom))));
+    size = Math.max(1, Math.min(available.clientWidth, available.clientHeight));
     $('board-wrap').style.width = size + 'px';
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = canvas.height = Math.round(size * ratio);
-    makeBackground(); draw();
+    const pixels = Math.round(size * Math.min(window.devicePixelRatio || 1, 2.5));
+    canvas.width = canvas.height = backgroundLayer.width = backgroundLayer.height = pixels;
+    const background = backgroundLayer.getContext('2d');
+    background.scale(pixels / size, pixels / size);
+    art.grid(background, size, game.size);
+    draw();
   }
-  function apple(position, cell, c = context) {
-    if (!position) return;
-    c.save(); c.translate((position.x + .5) * cell, (position.y + .5) * cell); c.scale(cell / 30, cell / 30);
-    const shape = () => {
-      c.beginPath(); c.moveTo(0,-7); c.bezierCurveTo(-13,-17,-17,-1,-9,10);
-      c.bezierCurveTo(-4,17,0,10,3,12); c.bezierCurveTo(12,15,19,-8,9,-10); c.quadraticCurveTo(4,-12,0,-7); c.closePath();
-    };
-    c.beginPath(); c.ellipse(2,10,13,5,.06,0,Math.PI*2);
-    c.fillStyle = '#806a4935'; c.fill();
-    const pigment = c.createRadialGradient(-6,-6,1,0,1,17);
-    pigment.addColorStop(0,'#edb69b');
-    pigment.addColorStop(.55,'#d46c4f');
-    pigment.addColorStop(1,'#a65f4d');
-    shape(); c.fillStyle=pigment; c.fill(); c.strokeStyle='#8f6250'; c.lineWidth=1.35; c.stroke();
-    c.save(); shape(); c.clip(); c.lineWidth=.6; c.strokeStyle='#9b5e4b85';
-    for(let i=-20;i<20;i+=3){c.beginPath();c.moveTo(i,-13);c.lineTo(i-13,15);c.stroke();} c.restore();
-    c.beginPath(); c.moveTo(0,-7); c.quadraticCurveTo(-2,-15,3,-18); c.strokeStyle='#706b4e'; c.lineWidth=1.5; c.stroke();
-    c.beginPath(); c.moveTo(2,-12); c.quadraticCurveTo(11,-11,12,-18); c.quadraticCurveTo(5,-19,2,-12); c.fillStyle='#9aa276'; c.fill(); c.lineWidth=.75; c.stroke();
-    c.beginPath(); c.moveTo(-8,-4); c.lineTo(-10,2); c.strokeStyle='#fcf4dfb0'; c.lineWidth=2; c.stroke(); c.restore();
-  }
-  function snake(points, direction, cell, c = context) {
-    const radius = cell * .37;
-    const line = (offsetX = 0, offsetY = 0) => {
-      c.beginPath(); points.forEach((p, i) => {
-        const x = (p.x + .5) * cell + offsetX, y = (p.y + .5) * cell + offsetY;
-        if (i) c.lineTo(x,y); else c.moveTo(x,y);
-      });
-    };
-    c.lineCap='round'; c.lineJoin='round';
-    line(cell * .059,cell * .085); c.strokeStyle='#76654c46'; c.lineWidth=radius*2+1.9; c.stroke();
-    line(); c.strokeStyle='#59604ee0'; c.lineWidth=radius*2+1.7; c.stroke();
-    line(); c.strokeStyle='#a8bc81'; c.lineWidth=radius*2-.7; c.stroke();
-    line(cell * .045, -cell * .045); c.strokeStyle='#e5ebb486'; c.lineWidth=radius*1.5; c.stroke();
-    for (let index = 0; index < points.length; index++) {
-      const p = points[index], x=(p.x+.5)*cell, y=(p.y+.5)*cell;
-      c.save(); c.beginPath(); c.arc(x,y,radius-.8,0,Math.PI*2); c.clip();
-      const fold = c.createLinearGradient(x-radius,y-radius,x+radius,y+radius);
-      fold.addColorStop(0,'#f5ebbf8c');
-      fold.addColorStop(.51,'#dddcaa79');
-      fold.addColorStop(.53,'#81926742');
-      fold.addColorStop(1,'#64765348');
-      c.fillStyle = fold;
-      c.fillRect(x-radius,y-radius,2*radius,2*radius);
-      c.strokeStyle='#6571506b'; c.lineWidth=.7;
-      for (let i=-4; i<=4; i++) {
-        const shift=i*cell*.15+noise(index)*1.3;
-        c.beginPath(); c.moveTo(x+shift-cell*.3,y-cell*.44); c.lineTo(x+shift+cell*.2,y+cell*.44); c.stroke();
-      }
-      c.beginPath();
-      c.moveTo(x-radius + 1,y+radius*.52);
-      c.lineTo(x+radius*.53,y-radius + 1);
-      c.strokeStyle = '#f9f2cc80';
-      c.lineWidth = .85;
-      c.stroke();
-      c.restore();
-    }
-    const head=points[0], x=(head.x+.5)*cell, y=(head.y+.5)*cell;
-    c.save(); c.translate(x,y); c.rotate({right:0,down:Math.PI/2,left:Math.PI,up:-Math.PI/2}[direction]);
-    const headPigment = c.createLinearGradient(-cell*.25,-cell*.36,cell*.35,cell*.40);
-    headPigment.addColorStop(0,'#e6e5b9');
-    headPigment.addColorStop(.5,'#bfcb9b');
-    headPigment.addColorStop(1,'#92a179');
-    c.fillStyle=headPigment;c.strokeStyle='#5c634f';c.lineWidth=1.1;
-    c.beginPath();c.ellipse(0,0,cell*.44,cell*.41,-.08,0,Math.PI*2);c.fill();c.stroke();
-    c.strokeStyle='#5e664a70'; c.lineWidth=.6;
-    for(let i=0;i<4;i++){c.beginPath();c.moveTo(-cell*.26+i*cell*.1,-cell*.24);c.lineTo(-cell*.32+i*cell*.1,cell*.22);c.stroke();}
-    for (const side of [-1,1]) {
-      c.beginPath(); c.arc(cell*.15,side*cell*.21,cell*.105,0,Math.PI*2);c.fillStyle='#fbf8e9';c.fill();
-      c.beginPath(); c.arc(cell*.19,side*cell*.21,cell*.052,0,Math.PI*2);c.fillStyle='#414736';c.fill();
-    }
-    for (const side of [-1,1]) {
-      c.beginPath();c.ellipse(cell*.29,side*cell*.15,cell*.053,cell*.03,side*.3,0,Math.PI*2);c.fillStyle='#b98970a0';c.fill();
-    }
-    c.strokeStyle='#b46f61';c.lineWidth=1;c.beginPath();c.moveTo(cell*.43,0);c.lineTo(cell*.64,0);c.lineTo(cell*.72,-cell*.08);c.moveTo(cell*.64,0);c.lineTo(cell*.72,cell*.07);c.stroke();c.restore();
-  }
-  // The intro and pause sheet use the same pencil marks as the moving pieces.
-  const sketch = document.querySelector('.snake-doodle').getContext('2d');
-  sketch.translate(14, 20);
-  snake([{x:4,y:1},{x:3,y:1},{x:3,y:0},{x:2,y:0},{x:1,y:0},{x:1,y:1},{x:0,y:1}], 'right', 50, sketch);
-  apple({x:6,y:1}, 50, sketch);
-  const demoSnake = [{x:16,y:15},{x:15,y:15},{x:14,y:15},{x:13,y:15},{x:12,y:15},{x:12,y:16},{x:12,y:17},{x:11,y:17},{x:10,y:17},{x:9,y:17},{x:8,y:17},{x:7,y:17},{x:6,y:17},{x:5,y:17},{x:4,y:17},{x:3,y:17},{x:3,y:16},{x:3,y:15},{x:3,y:14},{x:3,y:13}];
   function draw(now = performance.now()) {
-    if (!size || !background) return;
-    const c=context, cell=size/game.size;
-    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(background,0,0);
-    const ratio=canvas.width/size;c.setTransform(ratio,0,0,ratio,0,0);
-    snake(game.status === 'ready' ? demoSnake : game.snake,game.status === 'ready' ? 'right' : game.direction,cell);
-    apple(game.status === 'ready' ? {x:16,y:3} : game.food,cell);
-    if (burst && !reducedMotion.matches) {
-      const progress=Math.min(1,(now-burst.time)/380);
-      c.strokeStyle=`rgba(156,112,79,${1-progress})`;c.lineWidth=1;
-      for(let i=0;i<8;i++) {const angle=i*Math.PI/4, distance=cell*(.4+progress*.7);c.beginPath();c.moveTo(burst.x*cell+Math.cos(angle)*distance,burst.y*cell+Math.sin(angle)*distance);c.lineTo(burst.x*cell+Math.cos(angle)*(distance+cell*.16),burst.y*cell+Math.sin(angle)*(distance+cell*.16));c.stroke();}
-      if(progress===1)burst=null;
+    if (!size) return;
+    const direction = game.status === 'playing' ? game.direction : null;
+    if (direction !== facing) {
+      facing = direction;
+      directions.forEach(button => button.classList.toggle('facing', button.dataset.direction === facing));
+    }
+    const cell = size / game.size, ratio = canvas.width / size;
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.drawImage(backgroundLayer, 0, 0);
+    if (game.status === 'ready') return;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    art.pieces(context, game, cell);
+    if (burst) {
+      const progress = (now - burst.time) / 380;
+      if (reducedMotion.matches || progress >= 1) burst = null;
+      else art.spark(context, burst.x, burst.y, cell, progress);
     }
   }
   function stopLoop() { cancelAnimationFrame(frame); frame=0; previousTime=0; }
@@ -229,7 +138,7 @@
       if(event==='over'||event==='won') {tone(event==='over'?'over':'eat');saveBest();announce(t(event==='won'?'won':'over')+' '+t('result',{score:game.score,apples:game.score/10}));}
       if(event!=='move')updateUI();
     }
-    draw(now);
+    if (events.length || burst) draw(now);
     if(game.status==='playing') frame=requestAnimationFrame(tick);
     else { previousTime=0; if(document.activeElement===canvas)startButton.focus({preventScroll:true}); }
   }
@@ -263,7 +172,7 @@
       event.preventDefault();if(!event.repeat)togglePause();
     }
   });
-  document.querySelectorAll('[data-direction]').forEach(button=>button.addEventListener('click',()=>{
+  directions.forEach(button=>button.addEventListener('click',()=>{
     game.turn(button.dataset.direction);if(game.status==='playing')canvas.focus({preventScroll:true});
   }));
   canvas.addEventListener('pointerdown',event=>{

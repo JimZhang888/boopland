@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f9ecd4">
   <title data-i18n="akari.pageTitle">灯影方格 · Boopland</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="../../analytics.js"></script>
@@ -11,51 +11,46 @@
 <body>
   <main class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
-      <h1><svg viewBox="0 0 40 44" aria-hidden="true"><image href="lantern.svg" width="40" height="44"/></svg><span data-i18n="akari.title">灯影方格</span></h1>
+      <a class="back" href="../../games.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12Q12 12.5 4 12m7-7-7 7 7 7"/></svg><span data-i18n="common.back">返回大厅</span></a>
+      <h1><span data-i18n="akari.title">灯影方格</span></h1>
       <button id="help" class="help-button" data-i18n-label="akari.help">?</button>
     </header>
     <section class="game-area">
       <div class="notebook">
         <div class="levelbar">
-          <button id="levels" class="level-button"><span id="level-label"></span><span aria-hidden="true">⌄</span></button>
-          <div class="time"><span class="time-dot" aria-hidden="true"></span><span id="elapsed">0:00</span></div>
+          <button id="levels" class="level-button"><span id="level-label"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="time"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12c0 12-18 12-18 .4C3 .1 21 .1 21 12ZM12 7l-.1 5 3.6 2.1"/></svg><span id="elapsed">0:00</span></div>
         </div>
         <div class="board-space" id="board-space">
           <div id="board" class="board" role="grid" data-i18n-label="akari.boardLabel"></div>
         </div>
-        <div class="board-bottom"><span id="light-count"></span><span id="move-count"></span></div>
+        <div class="board-bottom"><svg class="icon bulb" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15c-6-6-1-11 4-11s10 5 4 11l-1 2H9ZM9 20l6-.2M12 17v-5l-2-2m2 2 2-2"/></svg><span id="light-count"></span><div class="light-track" aria-hidden="true"><span id="light-fill"></span></div><span id="move-count"></span></div>
       </div>
       <aside class="side-panel">
         <div class="chapter-note">
-          <div class="chapter-kicker"><span aria-hidden="true">✧</span><span id="chapter-label"></span></div>
+          <div class="chapter-kicker"><span id="chapter-label"></span></div>
+          <div class="chapter-art" aria-hidden="true"></div>
           <p id="chapter-note"></p>
-          <svg class="lantern-drawing" viewBox="0 0 200 116" aria-hidden="true">
-            <path d="M15 13Q100 33 185 14M62 21v10m76-10v12M23 46l7 2m-2-6-3 11M177 64l6-2m-5-5 4 11"/>
-            <image href="lantern.svg" x="28" y="28" width="68" height="75"/>
-            <image href="lantern.svg" x="113" y="31" width="50" height="55"/>
-          </svg>
         </div>
         <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
         <div class="mode-switch" role="group" data-i18n-label="akari.modeLabel">
-          <button id="mode-lamp" class="selected" aria-pressed="true"><span class="lamp-mini" aria-hidden="true">✦</span><span data-i18n="akari.lamp">放灯</span></button>
-          <button id="mode-note" aria-pressed="false"><span aria-hidden="true">×</span><span data-i18n="akari.note">笔记</span></button>
+          <button id="mode-lamp" class="selected" aria-pressed="true"><img src="lantern.svg" alt=""><span data-i18n="akari.lamp">放灯</span></button>
+          <button id="mode-note" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 12-12q2-2 4 0t0 4L8 20l-6 2ZM4 16l4 4m6-14 4 4m-2 9 5-5m-5 0 5 5"/></svg><span data-i18n="akari.note">笔记</span></button>
         </div>
         <div class="actions">
-          <button id="undo" disabled><span aria-hidden="true">↶</span><span data-i18n="akari.undo">撤销</span></button>
-          <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="akari.hint">提示</span></button>
-          <button id="check"><span aria-hidden="true">✓</span><span data-i18n="akari.check">检查</span></button>
-          <button id="restart"><span aria-hidden="true">↺</span><span data-i18n="akari.restart">重开</span></button>
+          <button id="undo" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 5m-5-5c6 0 18-2 17 5-.5 4-5 5-9 5"/></svg><span data-i18n="akari.undo">撤销</span></button>
+          <button id="hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c.6 5.3 1.8 7 7 8-5 1-6 3-7 9-1-6-2-8-8-9 5-1 7-2 8-8ZM19 2v6m-3-3 6-.2m-4 12v4m-2-2h4"/></svg><span data-i18n="akari.hint">提示</span></button>
+          <button id="check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11c.9 12-17 14-18 2C2 6 9 1 16 4M8 11l4 4 9-10"/></svg><span data-i18n="akari.check">检查</span></button>
+          <button id="restart"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6l6-.6M4 10a8.5 8.5 0 1 1 2 8"/></svg><span data-i18n="akari.restart">重开</span></button>
         </div>
         <div class="journey-progress"><span id="progress-label"></span><div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div></div>
         <p id="storage-notice" class="storage-notice" hidden data-i18n="akari.storageWarning"></p>
       </aside>
     </section>
-    <footer class="page-foot" data-i18n="akari.footnote">一盏灯，一小片安静的夜。</footer>
   </main>
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-heading"><h2 id="help-title" data-i18n="akari.helpTitle">点亮这页夜色</h2><button class="close-icon" data-close data-i18n-label="akari.close">×</button></div>
-    <div class="help-example" aria-hidden="true"><span>·</span><span>·</span><span><img src="lantern.svg" height="26" alt=""></span><span class="example-wall">1</span><span>×</span></div>
+    <div class="help-example" aria-hidden="true"><span class="lit"></span><span class="lit"></span><span class="lamp"></span><span class="wall exact">1</span><span class="note"></span></div>
     <ol class="rules">
       <li data-i18n="akari.ruleLight">点击白格放灯，灯光沿横竖方向延伸。</li>
       <li data-i18n="akari.ruleBlock">黑格挡住灯光；让每一个白格都被照亮。</li>
@@ -73,7 +68,7 @@
     <div id="level-list"></div>
   </dialog>
   <dialog id="win-dialog" aria-labelledby="win-title">
-    <div class="win-art" aria-hidden="true">✧<img src="lantern.svg" alt="">✧</div>
+    <div class="win-art chapter-art" aria-hidden="true"></div>
     <h2 id="win-title"></h2><p id="win-copy"></p><p id="win-stats" class="win-stats"></p>
     <div class="dialog-actions"><button id="next" class="primary" data-i18n="akari.next">下一页</button><button id="review" data-i18n="akari.review">看看棋盘</button></div>
   </dialog>

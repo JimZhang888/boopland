@@ -37,6 +37,14 @@ test('crossing between lanes does not grant invulnerability', () => {
   const g = fresh(); put(g, 2); const lane = g.lane(3); lane.objects = [{ x: 5, width: 2 }]; lane.speed = 0;
   g.move(0, 1); advance(g, .17); assert.equal(g.reason, 'car'); assert.equal(g.score, 0);
 });
+test('the result illustration identifies the car hit during a hop and resets between runs', () => {
+  const g = fresh(); put(g, 2);
+  const lane = g.lane(3); lane.speed = 0;
+  lane.objects = [{ x: 1, width: 2, color: 2 }, { x: 5, width: 2, color: 0 }];
+  g.move(0, 1); advance(g, .17);
+  assert.equal(g.hitColor, 0);
+  g.reset(); assert.equal(g.hitColor, null);
+});
 test('river landing requires a log underneath the landing position', () => {
   const g = fresh(); put(g, 5); g.lane(6).objects = []; g.move(0, 1); advance(g, .18);
   assert.equal(g.reason, 'water');

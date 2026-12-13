@@ -53,7 +53,7 @@ async function open({ session, journey = 0, lang = 'zh-CN', viewport = { width: 
   }, { key: SAVE, value: corrupt ? '{broken' : JSON.stringify({ format: 1, game: session, elapsed: 0, journey }) });
   await page.goto(`${url}?lang=${lang}`);
   await page.waitForSelector('.card');
-  await page.waitForFunction(() => document.getElementById('board').childElementCount > 25);
+  await page.waitForFunction(() => document.querySelectorAll('#board .column-number').length === 7);
   return { page, context, async done() { await context.close(); assert.deepEqual(errors, []); } };
 }
 async function saved(page) { return page.evaluate(key => JSON.parse(localStorage.getItem(key)), SAVE); }
@@ -118,11 +118,12 @@ test('illegal moves preserve state, and empty columns accept kings through click
   const start = fixture({ tableau: [[id(0, 7)], [id(2, 6)], [id(1, 13)]] });
   const { page, done } = await open({ session: start });
   await cardClick(page, id(2, 6));
-  await page.locator('.tableau-slot').nth(3).click();
+  const emptyColumn = page.locator('.tableau-slot[data-to=\'{"zone":"tableau","index":3}\']');
+  await emptyColumn.click();
   assert.deepEqual((await saved(page)).game, start);
   assert.ok((await page.locator('#message').innerText()).includes('放不下'));
   await cardClick(page, id(1, 13));
-  await page.locator('.tableau-slot').nth(3).click();
+  await emptyColumn.click();
   assert.deepEqual((await saved(page)).game.present.tableau[3].cards, [id(1, 13)]);
   await done();
 });
@@ -133,7 +134,8 @@ test('win, undo victory, next pages, draw-three final page and notebook restart'
     await page.locator('#collect').click();
     assert.equal((await saved(page)).game.present.status, 'won');
     assert.ok(await page.locator('#result-dialog').isVisible());
-    assert.equal(await page.locator('#stamps').innerText(), Array.from({ length: 3 }, (_, i) => i <= journey ? '✿' : '○').join(' '));
+    assert.equal(await page.locator('#stamps .earned').count(), journey + 1);
+    assert.equal(await page.locator('#stamps .pending').count(), 2 - journey);
     await page.locator('#result-undo').click();
     assert.equal((await saved(page)).game.present.status, 'playing');
     assert.equal((await saved(page)).journey, journey);
@@ -210,7 +212,7 @@ test('language changes retain the deal and translate titles, dialogs, hints and 
     assert.equal(await page.title(), messages[lang].pageTitle);
     assert.equal(await page.locator('html').getAttribute('lang'), lang);
     assert.deepEqual((await saved(page)).game, baseline);
-    assert.equal(await page.locator('#undo').innerText(), `↶\n${messages[lang].undo}`);
+    assert.equal(await page.getByRole('button', { name: messages[lang].undo, exact: true }).getAttribute('id'), 'undo');
     assert.ok((await page.locator('.back').getAttribute('href')).includes(`lang=${lang}`));
     await page.locator('#help').click();
     assert.equal(await page.locator('#help-title').innerText(), messages[lang].helpTitle);
@@ -236,16 +238,47 @@ test('timer pauses in dialogs and does not charge time before the first move', a
   await done();
 });
 
+test('the illustrated deck loads and all three waste ranks remain visible after rotation', async () => {
+  const { page, done } = await open({ session: E.createSession(29, 3) });
+  await page.locator('.stock').tap();
+  await page.evaluate(async () => {
+    for (const selector of ['.back-card', '.portrait', '.pip']) {
+      const url = getComputedStyle(document.querySelector(selector)).backgroundImage.match(/url\("([^"]+)"\)/)[1];
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+    }
+  });
+  for (const [width, height] of [[320, 568], [568, 320], [1280, 720]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForFunction(() => document.querySelector('.board').classList.contains('sideways') === (innerHeight === 320));
+    const visible = await page.evaluate(() => {
+      const faces = [...document.querySelectorAll('.ghost, [data-from*=waste]')];
+      return faces.map((card, i) => {
+        const rank = card.querySelector('.corner').getBoundingClientRect();
+        const next = faces[i+1] || document.querySelector('.foundation-slot');
+        return rank.right <= next.getBoundingClientRect().left && rank.height > 0;
+      });
+    });
+    assert.deepEqual(visible, [true, true, true]);
+  }
+  await done();
+});
+
 test('nine viewports × eight languages fit the viewport and keep board controls visible', async () => {
   const views = [[320, 568], [360, 640], [390, 844], [568, 320], [844, 390], [768, 1024], [1024, 768], [1280, 720], [1920, 1080]];
-  const { page, done } = await open({ session: E.createSession(78, 3) });
+  const { page, done } = await open({ session: E.createSession(29, 3) });
   for (const [width, height] of views) {
     await page.setViewportSize({ width, height });
     for (const lang of Object.keys(messages)) {
       await page.evaluate(lang => window.BooplandI18n.setLanguage(lang), lang);
       await page.waitForTimeout(35);
       const layout = await page.evaluate(() => {
-        const out = [...document.querySelectorAll('.board button,.controls button,.back,#help')].map(el => ({ label: el.getAttribute('aria-label') || el.textContent, r: el.getBoundingClientRect() })).filter(({ r }) => r.left < -.5 || r.top < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5).map(({ label }) => label);
+        const out = [...document.querySelectorAll('.board button,.pile-label,.controls button,.back,#help,.scorebar,h1')].filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.left < -.5 || r.top < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5 ||
+            (el.matches('.pile-label') && el.scrollWidth > el.clientWidth + 1);
+        }).map(el => el.getAttribute('aria-label') || el.textContent);
         return { overflowX: document.documentElement.scrollWidth > innerWidth, overflowY: document.documentElement.scrollHeight > innerHeight, out };
       });
       assert.deepEqual(layout, { overflowX: false, overflowY: false, out: [] }, `${width}×${height} ${lang}`);
@@ -264,8 +297,10 @@ test('deep columns stay contained in landscape and their inspector can select bu
   assert.equal(await page.locator('#peek-cards button').count(), 13);
   await page.locator('#peek-cards button').first().tap();
   assert.equal(await page.locator('.selected').count(), 13);
+  assert.equal(await page.locator('.target').count(), 3);
+  await page.waitForTimeout(200);
   await page.screenshot({ path: path.join(output, 'deep-column-568x320-de.png') });
-  await page.locator('.tableau-slot').nth(4).click();
+  await page.locator('.tableau-slot[data-to=\'{"zone":"tableau","index":4}\']').click();
   assert.equal((await saved(page)).game.present.tableau[4].cards.length, 13);
   await page.locator('#collect').click();
   assert.equal((await saved(page)).game.present.status, 'won');

@@ -32,7 +32,7 @@
   function clearLine() {
     currentPath = null;
     $('connections').querySelectorAll('polyline').forEach(line => line.removeAttribute('points'));
-    $('connections').classList.remove('is-hint');
+    $('connections').classList.remove('is-hint', 'linked');
   }
   function clearHint() {
     clearTimeout(hintTimer);
@@ -45,8 +45,20 @@
     // route is visible without wasting a whole row of touch targets on it.
     const coord = (value, size) => value < 0 ? -.24 : value >= size ? size + .24 : value + .5;
     const [viewRows, viewCols] = viewSize();
-    const points = path.map(([r, c]) => transposed ? [c, r] : [r, c]).map(([r, c]) => `${coord(c, viewCols)},${coord(r, viewRows)}`).join(' ');
+    const vertices = path.map(([r, c]) => transposed ? [c, r] : [r, c])
+      .map(([r, c]) => [coord(c, viewCols), coord(r, viewRows)]);
+    // End the thread just inside each tile, leaving both pictures visible.
+    const last = vertices.length - 1;
+    $('connections').querySelectorAll('circle').forEach((dot, i) => {
+      const point = vertices[i ? last : 0], next = vertices[i ? last - 1 : 1];
+      point[0] += .35 * Math.sign(next[0] - point[0]);
+      point[1] += .35 * Math.sign(next[1] - point[1]);
+      dot.setAttribute('cx', point[0]);
+      dot.setAttribute('cy', point[1]);
+    });
+    const points = vertices.join(' ');
     $('connections').querySelectorAll('polyline').forEach(node => node.setAttribute('points', points));
+    $('connections').classList.add('linked');
     $('connections').classList.toggle('is-hint', hint);
   }
   function updateStats() {
@@ -161,7 +173,9 @@
   }
   function refreshDialog() {
     const key = dialogMode;
-    $('dialog-art').innerHTML = theme.icons.slice(0, key === 'win' ? 3 : 1).map(icon => icon.svg).join('');
+    $('dialog-art').innerHTML = key === 'help'
+      ? document.querySelector('.rule-note .sample').outerHTML
+      : '<div class="portrait fox"></div>' + (key === 'win' ? '<div class="portrait chick"></div>' : '');
     $('rules').hidden = key !== 'help';
     $('dialog-secondary').hidden = !['restart', 'change'].includes(key);
     $('dialog-secondary').textContent = t('cancel');
@@ -201,11 +215,7 @@
     document.title = t('pageTitle');
     $('theme').replaceChildren(...themes.map(item => { const option = document.createElement('option'); option.value = item.id; option.textContent = t(item.label); return option; }));
     $('theme').value = theme.id; $('difficulty').value = mode;
-    $('friend-list').replaceChildren(...theme.icons.slice(0, 4).map((icon, i) => {
-      const node = document.createElement('div'); node.className = 'friend'; node.style.setProperty('--tilt', `${i % 2 ? 4 : -4}deg`);
-      node.innerHTML = icon.svg; const label = document.createElement('span'); label.textContent = t(icon.label); node.append(label); return node;
-    }));
-    $('sample').innerHTML = theme.icons[0].svg + theme.icons[0].svg;
+    document.querySelectorAll('.rule-note .sample span').forEach(node => { node.innerHTML = theme.icons[0].svg; });
     render(); updateStats(); tick(); setStatus(statusKey); if (dialogMode) refreshDialog();
   }
   function resize() {

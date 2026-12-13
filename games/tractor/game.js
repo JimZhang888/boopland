@@ -36,26 +36,18 @@
     }, state.phase === 'collect' ? 900 : state.phase === 'bury' ? 950 : 450);
   }
   function avatar(player) {
-    const fills = ['#e3dfc9', '#e8d9ce', '#dce6d4', '#dce2e5'];
-    const hair = player === 1 ? 'M10 19Q8 5 23 7Q35 8 34 20M12 12l-3 8m24-7 3 9' : player === 2 ? 'M10 19Q5 14 13 10Q20 3 27 10Q38 8 34 22M18 8l-2-4m6 4 3-5' : 'M9 19Q9 7 23 8Q35 9 35 21M12 13l7-4m0 0 10 6';
-    return `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 23Q2 3 24 3Q42 4 41 24Q41 42 21 41Q3 41 4 23Z" fill="${fills[player]}" stroke="#9aa18e" stroke-width=".8"/><path d="M10 40q1-11 12-11t13 11" fill="#f6f3e6" stroke="#74806a" stroke-width="1"/><path d="M11 20q0-11 11-11t11 11q-1 14-11 14T11 20" fill="#f6ecdc" stroke="#74806a" stroke-width="1"/><path d="${hair}M17 21v1m10-1v1m-8 5q3 2 6 0" fill="none" stroke="#65705c" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+    const portrait = ['', 'maple', 'clover', 'reed'][player];
+    return `<img src="./${portrait}.webp" alt="">`;
   }
   function cardLabel(c) {
     if (c.s === 'j') return t(c.r === 15 ? 'smallJoker' : 'bigJoker');
     return t('cardLabel', { suit: t(suitNames[c.s]), rank: rankName(c.r), trump: E.suit(c, ctx()) === 't' && state?.phase !== 'bid' ? ' · ' + t('trump') : '' });
   }
 
-  const pipContours = {
-    '✦': ['M24 5c2 12 6 17 18 20-12 2-16 8-18 19-2-11-7-17-19-19 12-3 17-8 19-20Z','M24 13v16m-7-4h9m2 10 5-7'],
-    '♣': ['M24 9c-6 0-10 6-7 11-5-3-11 0-12 6-1 7 5 11 11 10 3 0 5-2 7-4-1 5-3 8-7 10h16c-4-2-6-6-7-10 2 2 5 4 8 4 7 1 12-4 10-10-1-6-7-9-12-6 3-5-1-11-7-11Z','M19 18q-1-5 4-6m-13 15q3-4 7-3m12 7 6-5m-4 8 6-5'],
-    '♦': ['M23 5c7 9 13 15 20 20-7 5-14 12-19 20-5-8-13-15-19-20 7-6 13-13 18-20Z','m12 25 11-13m3 28 11-13m-13 9 11-12m-13 10 7-8'],
-    '♥': ['M24 43C20 37 4 27 5 17 6 7 16 6 23 14c6-9 18-9 20 1 3 11-12 22-19 28Z','M9 18q0-6 6-7m16 22 7-8m-10 6 8-9m-12 10 8-9'],
-    '♠': ['M24 6c5 8 19 17 19 26-1 8-12 10-17 3 0 5 2 8 6 10H16c4-2 6-6 6-10-5 7-16 4-17-3C4 23 18 15 24 6Z','M9 30q2-5 9-10m12 12 7-7m-4 11 6-6m-19-3 4-5']
-  };
-
+  const suits = { '♣':'club', '♥':'heart', '♠':'spade', '♦':'diamond' };
   function pipDrawing(symbol) {
-    const [shape, marks] = pipContours[symbol];
-    return `<svg class="ink-pip" viewBox="0 0 48 48" aria-hidden="true"><path d="${shape}" fill="currentColor" fill-opacity=".81" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="${marks}" fill="none" stroke="#fffbef" stroke-opacity=".70" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+    if (symbol === '✦') return '<svg class="ink-pip" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4q3 17 20 20-17 3-20 20Q21 27 4 24 21 21 24 4" fill="currentColor"/><path d="M24 14v20m-9-10h18" stroke="#fff5db" fill="none"/></svg>';
+    return `<img class="ink-pip" src="./${suits[symbol]}.webp" alt="">`;
   }
 
   function card(c, interactive = false) {
@@ -96,6 +88,7 @@
     for (let offset = 0; offset < cards.length; offset += perRow) {
       const row = document.createElement('div'); row.className = 'hand-row';
       const slice = cards.slice(offset, offset + perRow);
+      row.style.setProperty('--steps', Math.max(1, slice.length - 1));
       row.style.gridTemplateColumns = (slice.length > 1 ? `repeat(${slice.length - 1}, minmax(0, 1fr)) ` : '') + 'var(--card-w)';
       row.style.maxWidth = `calc(${slice.length} * var(--card-w))`;
       slice.forEach(c => row.append(card(c, !!state))); container.append(row);
@@ -129,7 +122,7 @@
     });
     const note = $('center-note'); note.replaceChildren(); note.hidden = !!trick.length;
     if (!trick.length) {
-      const art = document.createElement('span'); art.className = 'doodle'; art.textContent = state?.phase === 'bid' ? '♧' : state?.phase === 'bury' ? '▱' : state?.phase === 'result' ? '✧' : '♧';
+      const art = document.createElement('span'); art.className = 'doodle'; art.innerHTML = state?.phase === 'bury' ? '▱' : state?.phase === 'result' ? '✧' : pipDrawing(state?.trump ? symbols[state.trump] : '♣');
       const title = document.createElement('h2'), detail = document.createElement('p'), small = document.createElement('small');
       title.textContent = !state ? t('welcome') : state.phase === 'bid' ? t('bid') : state.phase === 'bury' ? t('bury') : state.phase === 'result' ? t('result') : trumpText();
       detail.textContent = !state ? t('intro') : state.phase === 'bid' ? (state.bid ? bidStatus() : t('declaring', { level: rankName(state.level) })) : state.phase === 'bury' ? t('cards', { n: 8 }) : state.phase === 'result' ? resultTitle() : contractText();

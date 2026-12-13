@@ -4,7 +4,9 @@
 
  const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
  const line='fill="none" stroke="#58614f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
- function umbrella(x,y,small=false){return `<g transform="translate(${x} ${y}) scale(${small?.52:1})"><image href="./piece.webp" x="-43" y="-44" width="86" height="90" pointer-events="none"/></g>`;}
+ function umbrella(x,y){
+  return '<image href="folded.webp" x="'+(x-22)+'" y="'+(y-23)+'" width="44" height="46"/>';
+ }
  function lantern(x,y,lit){return `<g transform="translate(${x} ${y})"><path d="M-8-9Q-11 0-7 12H8Q12 1 8-9Z" fill="${lit?'#e9cd89':'#e5d8bb'}" stroke="#58614f" stroke-width="1.5"/><path d="M-9-9H9M-9 12H9M-4-10q0-10 8 0M0-6v15" ${line}/>${lit?'<path d="M-15-4l-5-2M15-4l5-2M0-20v-5M-13 15l-3 4M13 15l3 4" stroke="#baa15f" fill="none"/>':''}</g>`;}
  function person(p,x,s,sheltered){
   const wet=s?.people[p]?.wet,known=s?.people[p]?.knows;
@@ -12,16 +14,10 @@
   return `<g transform="translate(${x} 112)">
     <ellipse cy="25" rx="23" ry="3" fill="#97704e33"/>
     <image href="${portrait}" x="-32" y="-61" width="64" height="86" preserveAspectRatio="xMidYMax meet"/>
-    ${wet?'<path d="M-25-32l-2 6M25-28l-2 6M-6 1l-2 6M9-3l-2 6" stroke="#7e9eac" stroke-width="2"/>':''}${known?'<g transform="translate(22 -51)"><path d="M-4-5h8v9h-8zM-2-2h4M-2 1h3" fill="#f2ebd3" stroke="#8e9278" stroke-width="1"/></g>':''}${s?.lantern.owner===p?lantern(27,7,s.lantern.lit):''}${!sheltered&&s?.umbrella===p?umbrella(-24,-16,true):''}</g>`;
+    ${wet?'<path d="M-25-32l-2 6M25-28l-2 6M-6 1l-2 6M9-3l-2 6" stroke="#7e9eac" stroke-width="2"/>':''}${known?'<g transform="translate(22 -51)"><path d="M-4-5h8v9h-8zM-2-2h4M-2 1h3" fill="#f2ebd3" stroke="#8e9278" stroke-width="1"/></g>':''}${s?.lantern.owner===p?lantern(27,7,s.lantern.lit):''}${!sheltered&&s?.umbrella===p?umbrella(-24,-16):''}</g>`;
  }
  const backgrounds={
- umbrella:`<g stroke="#876b51" stroke-width=".95" stroke-linejoin="round">
-   <path fill="#f1dfba" d="M22 81V35L56 18L92 35V81Z"/><path fill="#c88260" d="M15 39Q35 27 56 12L100 38L93 42L56 23L22 43Z"/>
-   <path fill="#afc4ab" d="M30 79V47H55V79M64 46H83V64H64Z"/><path fill="none" d="M73 46v17M64 54h19M26 81h61M30 41h20M32 72v-7M51 50v9M17 39l39-23 41 22"/>
-   <circle cx="50" cy="64" r="1.5" fill="#d3a253"/>
-   <path fill="#dfad72" d="M154 53l15-9 30 3 2 33-45 3Z"/><path fill="#fcdb98" d="M153 53l32 3 14-9-30-3Z"/><path fill="#b98c5e" d="M185 56l14-9 2 33-15 3Z"/>
-   <path fill="#fff4d1" d="M162 60l15 1-1 9-14-1Z"/><path d="M157 76l20 1m-14-12h9m17-4 7-4m-4 16 5-3" fill="none"/>
- </g>`,
+ umbrella:'<image href="../../assets/paper-play/house.webp" x="3" y="6" width="86" height="80" opacity=".85"/><g stroke="#9d6a42" stroke-linejoin="round" stroke-width=".8"><path d="M157 61l13-10 26 3 1 25-39 3Z" fill="#dfac76"/><path d="M157 61l26 3 13-10-26-3Z" fill="#f9d599"/><path d="M183 64l13-10 1 25-13 3Z" fill="#b27e53"/><path d="M161 67l16 1-.5 8-15-.5Z" fill="#fff1c8"/><path d="M163 70h10m-10 3h8m16-8 5-4m-3 15 5-4" fill="none"/></g>',
  rain:`<path fill="#bfd1d8" opacity=".36" d="M0 0H220V128Q100 137 0 127Z"/>
    <path fill="#a8c6cc" opacity=".54" d="M13 129q14-6 45 0t54-1q34-6 90 2-28 8-70 5t-82 1q-36 1-37-7"/>
    <path stroke="#eff8f4" d="M17 129h28m108 4h36M29 124l-4-4m7 4 4-5m153-5 4-4m-6 3-2-3"/>
@@ -37,8 +33,12 @@
  festival:'<path d="M0 16q110 35 220 0M0 19q110 36 220 0" fill="none" stroke="#a0a78d"/><path d="M19 23v13m43 0v12m48-7v13m48-18v12m43-25v13" fill="none" stroke="#a0a78d"/>'
  };
  function draw(f,s,names){
-  if(!f)return `<svg viewBox="0 0 220 145" aria-hidden="true"><image href="../../assets/paper-play/botany.webp" width="220" height="145" preserveAspectRatio="xMidYMid slice" opacity=".34"/><path d="M43 115q67-9 135 0M51 111q59-8 121 0" ${line} opacity=".25"/><g transform="translate(106 68) rotate(-9) scale(1.25)"><g transform="translate(29 14) rotate(35)" stroke="#99754e" stroke-linejoin="round"><path fill="#ecc581" d="M0 0v-36h5V0L2.5 8Z"/><path fill="#c17b5b" d="M0-36v-4h5v4Z"/><path fill="#74523a" d="M1.4 5h2L2.5 8Z"/></g><path d="M-17-22h31l10 10v35h-41Z" fill="#eeeee2" stroke="#bdc7af"/><path d="M14-22v12h10M-9-5h22M-9 3h18M-9 11h13" stroke="#b1bea4" fill="none"/></g><path d="M94 87q11 5 24 0" ${line} opacity=".4"/></svg>`;
-  const cast=f.cast||[],one=cast.length===1,top=backgrounds[f.scene]||'';
+  if(!f)return `<svg viewBox="0 0 220 145" aria-hidden="true">
+    <path d="M16 73q33-55 101-47t84 56q-26 42-89 39T16 73" fill="#ecc78a" opacity=".13"/>
+    <path d="M53 100q61 6 117 0m-102 4q44 4 75 0" fill="none" stroke="#ad8152" opacity=".36" stroke-linecap="round"/>
+    <image href="notebook.webp" x="64" y="22" width="92" height="92"/>
+  </svg>`;
+    const cast=f.cast||[],one=cast.length===1,top=backgrounds[f.scene]||'';
   let special=f.scene==='festival'?[22,64,110,156,198].map((x,i)=>lantern(x,i===2?54:i===1||i===3?49:36,!!s?.lantern.lit)).join(''):'';
   // Only the owner in this frame can shelter the pair.
   const sheltered=f.scene==='rain'&&cast.includes(s?.umbrella);
@@ -52,7 +52,7 @@
     <path d="M52 39Q63 26 86 21m-12 19 4-6m7-4 4-4m56 2 7 9m5 0 4 6" stroke="#ffcca0" fill="none"/>
   </g>`;
   const relation=cast.length===2&&s&&StoryEngine.friends(s,...cast);
-  return `<svg viewBox="0 0 220 155" aria-hidden="true"><path d="M9 131q102-9 203 0M14 134q97-8 192-1" fill="none" stroke="#c0c7b3"/><path d="M5 70q105-9 210 0" fill="none" stroke="#e3e4d5"/><image href="../../assets/paper-play/vale.webp" width="220" height="155" preserveAspectRatio="none" opacity=".35"/>${top}${special}${cast.map((p,i)=>person(p,one?110:i?150:70,s,sheltered)).join('')}${relation?'<path transform="translate(0 5)" d="M106 76q-8-8-3-11q6-2 8 3q4-6 9-2q4 5-9 13Z" fill="#cfb0a3" stroke="#ae9384"/>':''}${cast.map((p,i)=>`<text x="${one?110:i?150:70}" y="153" text-anchor="middle" fill="#4e5a47" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="10">${esc(names[p])}</text>`).join('')}</svg>`;
+  return `<svg viewBox="0 0 220 155" aria-hidden="true"><path d="M9 131q102-9 203 0M14 134q97-8 192-1" fill="none" stroke="#c0c7b3"/><path d="M5 70q105-9 210 0" fill="none" stroke="#e3e4d5"/><image href="../../assets/paper-play/vale.webp" width="220" height="155" preserveAspectRatio="none" opacity=".55"/>${top}${special}${cast.map((p,i)=>person(p,one?110:i?150:70,s,sheltered)).join('')}${relation?'<path transform="translate(0 5)" d="M106 76q-8-8-3-11q6-2 8 3q4-6 9-2q4 5-9 13Z" fill="#cfb0a3" stroke="#ae9384"/>':''}${cast.map((p,i)=>`<text x="${one?110:i?150:70}" y="152" text-anchor="middle" fill="#483720" stroke="#fff3d9" stroke-width="2.6" paint-order="stroke" font-family="Segoe UI,Microsoft YaHei,sans-serif" font-size="10">${esc(names[p])}</text>`).join('')}</svg>`;
  }
  window.StoryArt={draw,esc};
 })();

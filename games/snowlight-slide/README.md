@@ -1,6 +1,6 @@
 # 雪庭寻光 · Snowlight Slide
 
-原生 HTML / CSS / JavaScript 静态解谜游戏。入口为 `index.html`，不需要安装、构建、服务器或网络素材。棋盘图形位于 `art.js`，小企鹅使用 `penguin.webp`，雪庭插画和大厅封面使用 `winter-garden-boop.webp`。
+原生 HTML / CSS / JavaScript 静态解谜游戏。入口为 `index.html`，不需要安装、构建、服务器或网络素材。棋盘与手记插画由 `art.js` 绘制，冰面、企鹅和棋子使用 `assets/winter/` 中的本地 WebP。企鹅站立时使用 `chick.webp`，滑行时使用 `glide.webp`。大厅封面沿用 `cover-art-v2.webp`。
 
 ## 玩法
 

@@ -250,3 +250,19 @@ summary {cursor:pointer;font-weight:650;color:var(--green);padding:8px 0}
 .job[data-job="food"] .ico { color:#924d34; fill:#fac69a; }
 .job[data-job="wood"] .ico { color:#4d6232; fill:#ccda90; }
 .job[data-job="build"] .ico { color:#795128; fill:#e8bf82; }
+
+.coast .picture { background:#fff0d8 url("lagoon.webp") center/cover no-repeat; container-type:size; }
+@container (aspect-ratio > 3/1) {
+  .map { background:url("lagoon.webp") center / 100% 100% no-repeat; }
+}
+.job img, .stock-item img { object-fit:contain; }
+.dice-row .die .face {
+  background:url("ivory.webp") center/100% 100% no-repeat; border-color:#997349;
+  box-shadow:0 2px #af7842, 1px 4px 3px #60370e40;
+}
+.face i { box-shadow:inset 1px 1px 2px #291f1b77, 0 1px #fff; }
+.face:is([data-value="1"],[data-value="4"]) i { background:#c65935; }
+.chart.sailing .raft-log.built { fill:#d69749; }
+.chart.sailing + .stores #s-build { color:#356345; }
+.board:has(.chart.sailing) .end .end-mark { background-image:url("build.webp"); }
+.job-grid .job[aria-pressed=true] { box-shadow:inset 0 0 0 1px #5b7449; }

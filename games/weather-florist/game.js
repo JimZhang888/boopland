@@ -67,6 +67,7 @@
   function drawHeader() {
     $('day').replaceChildren(node('strong', '', dateName()), node('span', '', t('day', {n:state.day+1}) + ' / 7'));
     $('marks').replaceChildren(...F.week.map((_, i) => node('i', i <= state.day ? 'filled' : '')));
+    document.querySelector('.street').dataset.sky = today().sky;
     $('sky').replaceChildren(icon(today().sky), node('span','',t(today().sky)));
     if (today().festival) $('sky').append(node('span','fair',t('festival')));
     $('rain').hidden = today().sky !== 'rain';

@@ -67,3 +67,20 @@ body { background: var(--paper) url('../../assets/game-grain.svg'); }
   .field-notes .event-desc.danger { margin-block:2px; }
   .combat-preview { margin-block:2px; padding-block:2px; }
 }
+
+.map-area { border-radius:12px; background:#fff8e4ac; box-shadow:0 0 0 6px #fff8e4ac; }
+.board button.tile:not(.done) {
+  border:0; border-radius:12%; background:transparent url('mist.webp') center/100% 100% no-repeat;
+  box-shadow:0 2px 2px #70421a35;
+}
+.board button.tile.open:not(.done) { background-image:url('ivory.webp'); }
+.board .tile:not(.done)::before { display:none; }
+.board .tile.selected { outline:3px solid #637437; }
+.board .tile:not(.done):hover { filter:brightness(1.04); }
+.tile.done:disabled { opacity:.85; background:#f4f2e1; }
+.tile.done .tile-art { opacity:.46; }
+.board .tile .tile-label { color:#473f36; }
+.board .tile .tile-number { opacity:.85; }
+.board .tile .tile-art { padding:0; }
+
+.game-shell .toolbar { background:#fff8e8e3; border-radius:7px; padding-inline:6px; }

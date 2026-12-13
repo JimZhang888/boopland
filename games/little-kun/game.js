@@ -9,7 +9,7 @@
   let mouse = null, stick = null, helpWasPlaying = false;
   try { const data = JSON.parse(localStorage.getItem(storageKey)); best = Number.isSafeInteger(data?.best) && data.best >= 0 ? data.best : 0; storedStage = Number.isInteger(data?.stage) && data.stage >= 0 && data.stage <= 5 ? data.stage : 0; } catch { /* Damaged saves do not prevent play. */ }
   try { localStorage.setItem(storageKey, JSON.stringify({ best, stage: storedStage })); } catch { memoryOnly = true; }
-  for (let i = 0; i < 6; i++) { const li = document.createElement('li'); li.innerHTML = '<span class="step"></span><span class="stage-name"></span><small></small>'; $('evolution').append(li); }
+  for (let i = 0; i < 6; i++) { const li = document.createElement('li'); li.innerHTML = '<span class="step"></span><img src="./fish' + i + '.webp" alt=""><span class="stage-name"></span><small></small>'; $('evolution').append(li); }
   function save() {
     if (game.score <= best && game.stage <= storedStage) return;
     best = Math.max(best, game.score); storedStage = Math.max(storedStage, game.stage);

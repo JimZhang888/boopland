@@ -49,9 +49,11 @@
     return svg;
   }
 
+  const illustration = id => 'art/' + (id === 'boat' ? 'boat' : 'ink-' + id) + '.webp';
+
   function portrait(id) {
     const image = element('img', 'portrait');
-    image.src = 'art/' + id + '.webp';
+    image.src = illustration(id);
     image.alt = '';
     return image;
   }
@@ -121,12 +123,12 @@
     // preview must fit between the lantern and the rope at the bow.
     const pilot = passengers.findIndex(id => level().rowers.includes(id));
     if (pilot > 0) passengers.unshift(...passengers.splice(pilot, 1));
-    const seat = Math.min(98, 236 / passengers.length);
+    const seat = Math.min(112, 236 / passengers.length);
     passengers.forEach((id, i) => {
       const size = items[id].cargo ? seat * .72 : seat;
       const center = (i - (passengers.length - 1) / 2) * seat;
       const image = document.createElementNS(svgNS, 'image');
-      image.setAttribute('href', 'art/' + id + '.webp');
+      image.setAttribute('href', illustration(id));
       image.setAttribute('x', center - size / 2);
       image.setAttribute('y', -8 - size);
       image.setAttribute('width', size);

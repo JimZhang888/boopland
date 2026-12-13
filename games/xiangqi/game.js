@@ -15,7 +15,7 @@
   const state = () => S.current(session);
   const pieceName = p => p ? `${t(p[0] === 'r' ? 'red' : 'black')} ${t('piece' + p[1])}` : t('empty');
   const coord = n => String.fromCharCode(65 + n % 9) + (10 - Math.floor(n / 9));
-  const modalOpen = () => $('settings').open || $('rules').open;
+  const modalOpen = () => document.querySelector('dialog[open]');
   function persist() { saved = S.save(storage, SAVE_KEY, session); }
   function cancelAI() { generation++; if (timer !== null) clearTimeout(timer); timer = null; }
   function scheduleAI() {
@@ -27,9 +27,23 @@
       if (ticket !== generation || document.hidden || modalOpen()) return;
       const move = E.chooseMove(state(), session.difficulty, 419 + state().ply * 137 + session.previous.length * 19);
       if (ticket !== generation || !move) return;
-      session = S.move(session, move); selected = -1; hintSquare = -1; notice = null;
-      persist(); render();
+      commitMove(move);
     }, 180);
+  }
+  function commitMove(move) {
+    session = S.move(session, move);
+    selected = hintSquare = -1;
+    notice = null;
+    persist();
+    render();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const start = cells[move.from].getBoundingClientRect();
+    const target = cells[move.to].getBoundingClientRect();
+    const piece = cells[move.to].querySelector('.piece');
+    piece.animate?.([
+      { transform: `translate(${start.x - target.x}px, ${start.y - target.y}px)`, zIndex: 3 },
+      { transform: 'translate(0, 0)', zIndex: 3 }
+    ], { duration: 165, easing: 'ease-out' });
   }
   function playSquare(square) {
     cursor = square;
@@ -42,7 +56,7 @@
       const move = E.legalMoves(s).find(m => m.from === selected && m.to === square);
       if (!move) notice = { key: 'illegal' };
       else {
-        session = S.move(session, move); selected = -1; persist(); render(); scheduleAI(); return;
+        commitMove(move); scheduleAI(); return;
       }
     }
     render();
@@ -61,7 +75,23 @@
         lines+=`<path d="M${px+dx*13} ${py}H${px}V${py+dy*13}"/>`;
       }
     }
-    $('board-lines').innerHTML = `<g>${lines}</g><g class="pencil-echo" transform="translate(2 -1)">${lines}</g><text id="river" class="river" x="450" y="510" text-anchor="middle"></text>`;
+    $('board-lines').innerHTML = `
+      <path fill="#a57836" opacity=".053" d="M350 50h200v200H350zm0 700h200v200H350z"/>
+      <g class="water">
+        <path fill="#91b6a9" opacity=".25" d="M50 451h800v71q-90 26-218 18t-208 3q-97-14-187-5t-187-4z"/>
+        <path fill="#a6c5bc" opacity=".29" d="M50 470q130 18 240-1t197-4q140 20 363-5v90H50z"/>
+        <path id="ripples" d="M78 490q14 5 28-1t24 0m-31 13q22-5 36-1m14 23q15-5 31-2m-2-50 21-1M355 512q10 4 22-1m-53 18q20-3 44 1"/>
+        <use href="#ripples" transform="rotate(180 450 500)"/>
+      </g>
+      <g class="grid-lines">
+        <path class="frame" d="M42 42H858V958H42Z"/>
+        ${lines}
+        <g class="pencil-echo" transform="translate(1.8 -1)">${lines}</g>
+      </g>
+      <g class="river" text-anchor="middle">
+        <text id="river" x="450" y="515"></text>
+        <text id="west" x="256" y="517"></text><text id="east" x="644" y="517"></text>
+      </g>`;
     for (let y=0;y<10;y++) {
       const row=document.createElement('div');row.className='row';row.setAttribute('role','row');
       for (let x=0;x<9;x++) {
@@ -100,40 +130,64 @@
         if(p){const token=document.createElement('span');token.className='piece '+(p[0]==='r'?'red':'black');token.setAttribute('aria-hidden','true');token.textContent=glyphs[p];const tiny=document.createElement('small');tiny.textContent=letters[p[1]];token.appendChild(tiny);cell.appendChild(token);}
       }
     });
-    $('river').textContent=t('river');
+    const [west,east] = t('river').split(/\s{2,}/);
+    $('river').textContent=east?'':west;
+    $('west').textContent=east?west:'';
+    $('east').textContent=east||'';
+    $('turn').dataset.state=result.over?'finished':checked?'check':s.turn;
+    $('red-player').classList.toggle('active',!result.over && s.turn==='r');
+    $('black-player').classList.toggle('active',!result.over && s.turn==='b');
     $('mode-label').textContent=t(session.mode);
     $('status').textContent=result.over?t(result.winner==='r'?'won':result.winner==='b'?'lost':'draw'):t(s.turn==='r'?(checked?'checkRed':'turnRed'):(checked?'checkBlack':'thinking'));
     let message=result.over?t(result.reason):selected>=0?t('selected',{piece:pieceName(s.board[selected]),n:destinations.size}):t('select');
-    if(!result.over&&notice)message=t(notice.key,notice.values);
+    if(!result.over && s.turn==='b')message='';
+    if(!result.over&&notice)message=t(notice.key,notice.key==='hintMove'
+      ? { ...notice.values, piece:pieceName(s.board[selected]) } : notice.values);
     if(result.over&&session.mode==='match'&&session.previous.length===2) {
       $('status').textContent=t('finishedMatch',{n:S.score(session)});
       message+=' '+t(S.score(session)>3?'matchWin':S.score(session)<3?'matchLoss':'matchDraw');
     }
     $('message').textContent=message;
-    $('round-label').textContent=session.mode==='match'?t('round',{n:session.previous.length+1}):t('player');
+    $('match').hidden=session.mode!=='match';
+    $('round-label').textContent=session.mode==='match'?t('round',{n:session.previous.length+1}):'';
     $('ply-label').textContent=t('ply',{n:s.ply});
     $('difficulty-label').textContent=t(session.difficulty);
-    $('score-label').textContent=session.mode==='match'?t('score',{n:S.score(session)}):t('opponent');
+    $('score-label').textContent=session.mode==='match'?t('score',{n:S.score(session)}):'';
     $('undo').disabled=!session.moves.length;
     $('hint').disabled=result.over||s.turn!=='r';
     $('next-round').hidden=!(result.over&&session.mode==='match'&&session.previous.length<2);
+    $('hint').hidden=!$('next-round').hidden;
+    $('save-status').textContent=t(saved?'saved':'storageOff');
+    $('save-status').parentElement.classList.toggle('warning',!saved);
+    if ($('history').open) renderHistory();
+    document.title=t('title');
+    updateDescriptions();
+  }
+  function renderHistory(){
+    const last=session.moves.at(-1);
     $('last-move').hidden=!last;
     if(last){const prev=session.states[session.states.length-2];$('last-move').textContent=t('lastMove',{piece:pieceName(prev.board[last.from]),from:coord(last.from),to:coord(last.to)});}
     const captured={r:0,b:0};
-    session.moves.forEach((m,n)=>{if(session.states[n].board[m.to])captured[session.states[n].turn]++;});
+    const list = document.createDocumentFragment();
+    session.moves.forEach(({from,to},n)=>{
+      const {board,turn}=session.states[n];
+      if(board[to]) captured[turn]++;
+      const item=document.createElement('li');
+      const token=document.createElement('i');
+      token.className='disc '+(turn==='r'?'red':'black');
+      token.textContent=glyphs[board[from]];
+      token.setAttribute('aria-hidden','true');
+      const label=document.createElement('span');
+      label.textContent=letters[board[from][1]]+' · '+pieceName(board[from]);
+      item.append(token,label,coord(from)+(board[to]?' × ':' → ')+coord(to));
+      list.append(item);
+    });
+    $('move-list').replaceChildren(list);
     $('captured').textContent=t('captured',captured);
-    $('save-status').textContent=t(saved?'saved':'storageOff');
-    document.title=t('title');
-    updateDescriptions();
   }
   function updateDescriptions(){
     $('mode-description').textContent=t($('mode').value+'Desc');
     $('difficulty-description').textContent=t($('difficulty').value==='strong'?'aboutStrong':'aboutEasy');
-  }
-  function fitBoard(){
-    const rect=$('board-area').getBoundingClientRect();
-    const width=Math.floor(Math.min(rect.width-16,(rect.height-16)*.9));
-    $('board').style.width=Math.max(90,width)+'px';$('board').style.height=Math.max(100,width/.9)+'px';
   }
   function resetUI(){cancelAI();selected=-1;hintSquare=-1;notice=null;cursor=E.index(4,6);persist();render();scheduleAI();}
   $('undo').addEventListener('click',()=>{cancelAI();session=S.undo(session);resetUI();});
@@ -141,8 +195,14 @@
     cancelAI();$('mode').value=session.mode;$('difficulty').value=session.difficulty;updateDescriptions();$('settings').showModal();
   });
   $('help').addEventListener('click',()=>{cancelAI();$('rules').showModal();});
+  $('record').addEventListener('click',()=>{
+    cancelAI();
+    renderHistory();
+    $('history').showModal();
+    $('move-list').scrollTop=$('move-list').scrollHeight;
+  });
   document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
-  for(const id of ['settings','rules'])$(id).addEventListener('close',()=>scheduleAI());
+  document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',scheduleAI));
   $('mode').addEventListener('change',updateDescriptions);$('difficulty').addEventListener('change',updateDescriptions);
   $('setup-form').addEventListener('submit',event=>{event.preventDefault();session=S.create($('mode').value,$('difficulty').value);$('settings').close();resetUI();});
   $('restart').addEventListener('click',()=>{session=S.restart(session);$('settings').close();resetUI();});
@@ -150,12 +210,11 @@
   $('hint').addEventListener('click',()=>{
     if(state().turn!=='r'||E.status(state()).over)return;
     const m=E.chooseMove(state(),'strong',71+state().ply);
-    if(m){selected=m.from;hintSquare=m.to;notice={key:'hintMove',values:{piece:pieceName(state().board[m.from]),from:coord(m.from),to:coord(m.to)}};render();}
+    if(m){selected=m.from;hintSquare=m.to;notice={key:'hintMove',values:{from:coord(m.from),to:coord(m.to)}};render();}
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAI();else scheduleAI();});
   window.addEventListener('pagehide',cancelAI);
   window.addEventListener('pageshow',()=>scheduleAI());
-  window.addEventListener('boopland:languagechange',()=>{notice=null;render();requestAnimationFrame(fitBoard);});
-  drawBoard();persist();render();
-  new ResizeObserver(fitBoard).observe($('board-area'));fitBoard();scheduleAI();
+  window.addEventListener('boopland:languagechange',render);
+  drawBoard();persist();render();scheduleAI();
 })();

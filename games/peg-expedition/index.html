@@ -11,6 +11,7 @@
   <script defer src="../../analytics.js"></script>
   <script defer src="./locales.js"></script>
   <script defer src="./engine.js"></script>
+  <script defer src="./art.js"></script>
   <script defer src="./game.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
       <a class="back" href="../../games.html" data-i18n="common.back">Back to the lobby</a>
       <h1 data-i18n="peg.title">Peg Expedition</h1>
       <div class="tools">
-        <button id="inventory" class="icon-button" data-i18n-label="peg.inventory" title="Inventory"><span class="satchel" aria-hidden="true"></span></button>
+        <button id="inventory" class="icon-button" data-i18n-label="peg.inventory" title="Inventory"><span class="motif satchel" aria-hidden="true"></span></button>
         <button id="help" class="icon-button" data-i18n-label="peg.help">?</button>
         <button id="pause" class="icon-button" data-i18n-label="peg.pause">Ⅱ</button>
       </div>
@@ -28,13 +29,14 @@
       <span id="hp"></span><span id="gold"></span><span id="progress"></span><span id="phase"></span>
     </div>
     <main class="game-main">
-      <div class="stage" id="stage"><div class="enemy-hud" id="enemy-hud" aria-live="polite" hidden></div><div class="canvas-wrap" id="canvas-wrap"><canvas id="board" width="720" height="1040" tabindex="0" data-i18n-label="peg.boardLabel"></canvas></div></div>
+      <div class="stage" id="stage"><div class="enemy-hud" id="enemy-hud" aria-live="polite" hidden></div><div class="canvas-wrap" id="canvas-wrap"><canvas class="scene" id="board" width="720" height="1040" tabindex="0" data-i18n-label="peg.boardLabel"></canvas></div></div>
       <section class="panel" id="panel" aria-label="Actions"></section>
     </main>
     <div class="footnote"><span id="save-status"></span><span id="seed-label"></span></div>
   </div>
   <div class="overlay" id="overlay" hidden>
     <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <div class="frontispiece" aria-hidden="true"></div>
       <header><h2 id="dialog-title"></h2></header>
       <div id="dialog-body" class="dialog-body"></div>
       <footer id="dialog-actions"></footer>

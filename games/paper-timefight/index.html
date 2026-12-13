@@ -1,24 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-i18n-scope="paperTime">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3eb"><title data-i18n="paperTime.title">时停纸战</title><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f3eb"><title data-i18n="paperTime.title">时停纸战</title><link rel="stylesheet" href="style.css?v=20261213-art"><script defer src="../../analytics.js"></script></head>
 <body>
 <main class="shell">
  <header><a href="../../games.html" data-i18n="common.back"></a><h1 data-i18n="paperTime.title"></h1><div class="top-actions"><button id="help" data-i18n-label="paperTime.help">?</button><button id="pause" data-i18n-label="paperTime.pause">Ⅱ</button></div></header>
  <section class="hud"><div><small id="chapter"></small><strong id="levelName"></strong></div><div class="counters"><span id="enemyCount"></span><span id="clock"></span></div></section>
  <section class="field" id="field"><div class="paper"><canvas id="game" tabindex="0" role="img" data-i18n-label="paperTime.canvas"></canvas><div id="replayTag" hidden></div></div>
   <svg id="watch" aria-hidden="true" viewBox="0 0 100 116" fill="none" stroke="#805830" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="48" cy="106" rx="34" ry="5" fill="#90633424" stroke="none"/>
-    <path d="M46 24V15h9v10" fill="#dfac55" stroke-width="2"/>
-    <ellipse cx="50" cy="12" rx="11" ry="9" stroke-width="4"/>
-    <ellipse cx="50" cy="12" rx="11" ry="9" stroke="#f1c474" stroke-width="2"/>
-    <rect x="41" y="15" width="18" height="7" rx="3" fill="#e1af5c"/>
-    <circle cx="49" cy="65" r="42" fill="#c68f4d" stroke-width="2"/>
-    <circle cx="51" cy="62" r="41" fill="#f3ce83" stroke-width="1.7"/>
-    <path d="M15 53q6-24 30-27M85 75q-6 15-20 20" stroke="#fff3be" stroke-width="3"/>
-    <circle cx="51" cy="62" r="35" fill="#fff7df" stroke-width="2"/>
-    <circle cx="51" cy="62" r="31" stroke-dasharray="0.5 2.746" opacity=".58"/>
-    <path d="M51 31v5m0 52v5M20 62h5m52 0h5M35 36l2 3m29 49-2-3M25 46l3 2m49 29-3-2M25 78l3-2m49-30-3 2M35 88l2-3m29-49-2 3" stroke-width="2"/>
-    <path d="M36 52l15 10 18-12" stroke="#6c5941" stroke-width="3"/>
+    <image href="watch.webp" x="10" y="-2" width="82" height="106"/>
     <path id="second" d="M51 70V35" stroke="#bd512d" stroke-width="1.9"/>
     <circle cx="51" cy="62" r="3.5" fill="#edaf56"/>
   </svg></section>
@@ -36,5 +25,5 @@
  <p id="tip" class="tip"></p>
 </main>
 <div class="modal-wrap" id="modalWrap"><section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modalContent"></div></section></div>
-<script src="../../i18n.js"></script><script src="translations.js"></script><script src="levels.js"></script><script src="engine.js"></script><script src="render.js"></script><script src="game.js"></script>
+<script src="../../i18n.js"></script><script src="translations.js"></script><script src="levels.js"></script><script src="engine.js"></script><script src="render.js?v=20261213-art"></script><script src="game.js?v=20261213-art"></script>
 </body></html>

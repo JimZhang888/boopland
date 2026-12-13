@@ -17,7 +17,13 @@
   box-shadow: var(--paper-shadow);
 }
 .map { background-color: #f6e6c7; }
-.map .clinic { position: absolute; left: 15%; top: 1%; width: 24%; height: 39%; background: url("clinic.webp") no-repeat center / contain; pointer-events: none; }
+.portrait {
+  background: #fff4e0 url("volunteers.webp") no-repeat;
+  background-size:300% 200%;
+  border-radius:6px 4px;
+  box-shadow:0 0 0 1px #97734850,1px 2px 0 #70512f29;
+  transform:rotate(-2deg);
+}
 .pin.chosen:not(.busy) { box-shadow: 0 0 0 3px #ffebbb; }
 .pin { background-color: #fff7db; border-color: #93804b; }
 .pin.chosen { background-color: #ffdb8b; border-color: #a35331; color: #583c23; }
@@ -50,4 +56,16 @@
   .dispatch-paper { justify-content:center; gap:clamp(10px,2.5vh,25px); padding:12px 8px; }
   .crew-button { min-height:53px; }
   .crew-button .portrait { width:30px; height:38px; }
+}
+
+.map > img { border-color:#ac855a; }
+.map #routes { filter:drop-shadow(0 1px 1px #fff6de); }
+.map .pin { font-family:Georgia,serif; box-shadow:0 2px 0 #85522a77,0 0 0 3px #fffbebcc; }
+.map .pin.chosen { background:#ad4e2c; color:#fff9e9; border-color:#fff0bb; outline-color:#823b21; }
+.crew-button.chosen .portrait { transform:rotate(2deg); }
+.hero-card { background-image:linear-gradient(125deg,#fffcf4b3,transparent),url("../../assets/game-grain.svg"); }
+
+.modal-content img { object-fit:cover; }
+@media (orientation:landscape) and (max-height:500px) {
+  .modal-content img { float:none; width:100%; margin:0 0 8px; }
 }

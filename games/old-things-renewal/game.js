@@ -18,8 +18,7 @@ function stopInput(){active=false;pointerId=null;keys.clear();}
 function ui(){document.title=t('title');$('item-name').textContent=t('item'+state.id);$('item-number').textContent=t('itemNo',{n:String(state.id+1).padStart(2,'0')});const pc=E.progress(state,bases[state.id]);$('percent').textContent=pc+'%';$('progress').style.width=pc+'%';$('mode-label').textContent=t(state.mode);$('clock').textContent=t(state.mode==='commission'?'timeLeft':'elapsed',{time:time(state.mode==='commission'?E.LIMITS[state.id]-state.elapsed:state.elapsed)});$('tool-hint').textContent=t(['waterHint','brushHint','clothHint'][tool]);document.querySelectorAll('.tool').forEach((b,i)=>{b.classList.toggle('selected',i===tool);b.setAttribute('aria-pressed',String(i===tool));});$('stage-note').textContent=t(state.done?'complete':pc>=92?'almost':'dragHint');$('collection-count').textContent=t('collection',{n:book.collected.filter(Boolean).length,s:book.stamps.filter(Boolean).length});$('paused-card').hidden=!paused||dialog.open;const remaining=E.remaining(state),total=E.remaining(templates[state.id]);$('residue').replaceChildren(...['dust','mud','film'].map((k,i)=>{const s=document.createElement('span');s.append(t(k)+' '+Math.round(remaining[i]/total[i]*100)+'%');const bar=document.createElement('i'),fill=document.createElement('b');fill.style.width=remaining[i]/total[i]*100+'%';bar.append(fill);s.append(bar);return s;}));$('save-status').textContent=t(storageOK?(recovered?'recovered':'saved'):'noStorage');}
 function selectTool(n){tool=n;ui();draw();}
 function resize(){const scale=Math.min(wrap.clientWidth/600,wrap.clientHeight/440);canvas.style.width=600*scale+'px';canvas.style.height=440*scale+'px';const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(600*scale*dpr));canvas.height=Math.max(1,Math.round(440*scale*dpr));draw();}
-const bristle = typeof Image === "function" ? new Image() : null;
-  if (bristle) bristle.src = "./brush.webp";
+const toolArt = Array.from(document.querySelectorAll('.tool-icon'));
 // Soft-edged stamps share the original dirt samples and strengths.
 const stains=['#b5946e','#78451e','#629ab1'].map(color=>{
   const stamp=document.createElement('canvas');
@@ -38,8 +37,12 @@ function draw(){ctx.setTransform(canvas.width/600,0,0,canvas.height/440,0,0);ctx
     }
     if(k===1&&v>35){ctx.globalAlpha=v/650;ctx.strokeStyle='#494b3e';ctx.beginPath();ctx.moveTo(c.x-4,c.y+3);ctx.lineTo(c.x+3,c.y-3);ctx.stroke();}}}ctx.restore();if(showDirt){ctx.save();ctx.strokeStyle='#8d6647';ctx.lineWidth=1.2;ctx.setLineDash([3,3]);for(let n=0;n<state.cells.length;n+=5){const c=state.cells[n];if(c.v.some(v=>v>4)){ctx.beginPath();ctx.arc(c.x,c.y,7,0,Math.PI*2);ctx.stroke();}}ctx.restore();}}
 for(const p of particles){ctx.globalAlpha=p.life;ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;if(cursor.visible&&!paused&&!state.done&&!state.failed){ctx.save();ctx.strokeStyle=['#6d96a2','#8e795d','#7b9873'][tool];ctx.lineWidth=1.6;ctx.setLineDash(active?[]:[5,4]);ctx.beginPath();ctx.arc(cursor.x,cursor.y,E.TOOLS[tool].radius,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(cursor.x-5,cursor.y);ctx.lineTo(cursor.x+5,cursor.y);ctx.moveTo(cursor.x,cursor.y-5);ctx.lineTo(cursor.x,cursor.y+5);ctx.stroke();
-  if (tool===1 && bristle?.naturalWidth) {
-    ctx.drawImage(bristle,cursor.x-33,cursor.y-63,90,90);
+  const image=toolArt[tool];
+  if(image?.naturalWidth){
+    // Keep the centre of the cleaning area visible underneath the tool.
+    const size=[51,62,52][tool],dx=tool===0?12:-size*.42,dy=tool===0?-9:-size*.78;
+    ctx.globalAlpha=active?.94:.78;
+    ctx.drawImage(image,cursor.x+dx,cursor.y+dy,size,size);
   } else if(tool===2) {
     ctx.translate(cursor.x+7,cursor.y-7);
     ctx.rotate(-.25);ctx.fillStyle='#a8bba3b8';ctx.strokeStyle='#617463';

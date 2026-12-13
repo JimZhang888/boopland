@@ -3,6 +3,7 @@
   const E=window.SeatHarmony, levels=window.SeatHarmonyLevels, art=window.SeatHarmonyArt, I=window.BooplandI18n;
   const $=id=>document.getElementById(id), t=(key,values)=>I.t('seat-harmony.'+key,values), name=i=>t('p'+i);
   const key='boopland-seat-harmony-v1';
+  document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',art.icon(el.dataset.icon)));
   let raw=null, storageAvailable=true;
   try { raw=localStorage.getItem(key); } catch (_) { storageAvailable=false; }
   const restored=E.restore(raw,levels);
@@ -35,6 +36,7 @@
     const l=level(), board=$('board'), scene=String(l.scene);
     if(board.dataset.scene!==scene){
       board.dataset.scene=scene;
+      $('scene-icon').innerHTML=art.icon('scene'+scene);
       $('scenery').innerHTML=art.scenery(l.scene);
     }
     $('seats').replaceChildren();
@@ -44,15 +46,20 @@
       const pos=art.position(l,s);b.style.left=pos.x+'%';b.style.top=pos.y+'%';
       const person=state().placements.indexOf(at), h=E.hazards(l,state().placements,at,person);
       b.dataset.noise=String(h.noise.length>0); b.dataset.scent=String(h.scent.length>0);
-      b.append(node('span',String(at+1)+' '+s.table,'seat-label'));
+      const label=node('span',undefined,'seat-label');
+      label.innerHTML=(s.window?art.icon('window'):'')+(s.aisle?art.icon('aisle'):'');
+      label.append(node('span',String(at+1)+' '+s.table));
+      b.append(label);
       b.append(node('span',(h.noise.length?'♪':'')+(h.scent.length?'≋':''),'seat-markers'));
       if(person>=0){
         const p=l.people[person];
-        const portrait=node('span',undefined,'seat-person');portrait.innerHTML=art.portrait(person,p.noisy,p.scented);b.append(portrait);
+        const portrait=node('span',undefined,'seat-person');
+        portrait.innerHTML=art.portrait(person,p.noisy,p.scented,pos.x>50);
+        b.append(portrait);
         b.classList.add(result.guests[person].happy?'is-happy':'is-unhappy');
-        b.append(node('span',result.guests[person].happy?'✓':'·','status-dot'));
+        b.append(node('span',result.guests[person].happy?'✓':'!','status-dot'));
         b.setAttribute('aria-label',name(person)+', '+seatDescription(s,at)+', '+t(result.guests[person].happy?'satisfied':'needsWork'));
-      }else{b.append(node('span','·','seat-empty'));b.setAttribute('aria-label',t('emptySeat',{n:at+1})+', '+seatDescription(s,at));}
+      }else{b.setAttribute('aria-label',t('emptySeat',{n:at+1})+', '+seatDescription(s,at));}
       if(person===selected)b.classList.add('is-selected');
       if(activeHint && activeHint.tier>=2 && (activeHint.tier===3?activeHint.seat===at:activeHint.candidates.includes(at)))b.classList.add('hint-seat');
       b.title=seatDescription(s,at);b.dataset.occupant=String(person);b.setAttribute('aria-pressed',String(person>=0&&person===selected));
@@ -78,10 +85,10 @@
       const p=node('div',undefined,'inspector-placeholder');p.innerHTML=art.portrait(0);p.append(node('div',t('selectGuest')));box.append(p);return;
     }
     const p=level().people[focused], status=result.guests[focused], head=node('div',undefined,'inspector-head');
-    const portrait=node('span');portrait.innerHTML=art.portrait(focused,p.noisy,p.scented);head.append(portrait);
+    const portrait=node('span',undefined,'portrait-frame');portrait.innerHTML=art.portrait(focused,p.noisy,p.scented);head.append(portrait);
     const label=node('div',undefined,'name');label.append(node('h2',name(focused)));
     const traits=[p.noisy?t('noisy'):'',p.scented?t('scented'):''].filter(Boolean);
-    if(traits.length)label.append(node('div',traits.join(' · '),'traits'));
+    label.append(node('div',traits.join(' · ')||t('wishes'),'traits'));
     head.append(label);
     const remove=button(t('remove'),()=>performMove(focused,null));remove.disabled=state().placements[focused]===null;remove.id='return-waiting';head.append(remove);box.append(head);
     const scroll=node('div',undefined,'rule-scroll');
@@ -91,12 +98,14 @@
       const r=status.rules[i], li=node('li');li.dataset.ok=String(r.ok);li.dataset.rule=rule.type;
       li.append(node('span',r.ok===true?'✓':r.ok===false?'×':'·','rule-status'));
       const text=node('div',ruleText(rule));
-      if(r.ok!==true){
-        let reason=r.reason==='unseated'?t('unplaced'):r.reason==='waiting'?t('waitFor',{name:name(r.target)}):r.distance!==undefined?(['together','separate'].includes(rule.type)?t('actualTables',{a:r.tables[0],b:r.tables[1]}):t('actualDistance',{n:r.distance})):r.sources?t('affected',{names:r.sources.map(v=>v==='environment'?t(rule.type==='quiet'?'noiseSource':'scentSource'):name(v)).join(', ')}):t('notMatched');
+      if(r.ok!==true && r.reason!=='unseated'){
+        const reason=r.reason==='waiting'?t('waitFor',{name:name(r.target)}):r.distance!==undefined?(['together','separate'].includes(rule.type)?t('actualTables',{a:r.tables[0],b:r.tables[1]}):t('actualDistance',{n:r.distance})):r.sources?t('affected',{names:r.sources.map(v=>v==='environment'?t(rule.type==='quiet'?'noiseSource':'scentSource'):name(v)).join(', ')}):t('notMatched');
         text.append(node('small',reason));
       }
       li.append(text);list.append(li);
-    });scroll.append(list);box.append(scroll);
+    });scroll.append(list);
+    if(!activeHint&&!status.seated)scroll.append(node('p',t(selected===null?'selectGuest':'selectToMove'),'move-note'));
+    box.append(scroll);
   }
   function render(){
     document.title=t('title');I.apply();
@@ -106,7 +115,8 @@
     $('happy-count').textContent=t('happy',{n:result.happy,total:level().people.length});
     $('move-count').textContent=t('moves',{n:state().moves});
     $('undo').disabled=!state().history.length;
-    $('hint').textContent=result.won?t(progress.current===31?'journey':'next'):activeHint?t('hintStage',{n:activeHint.tier}):t('hint');
+    $('hint-label').textContent=result.won?t(progress.current===31?'journey':'next'):activeHint?t('hintStage',{n:activeHint.tier}):t('hint');
+    $('hint').classList.toggle('won',result.won);
     $('restart').title=t('starGoal',{n:level().par});
     renderBoard(result);renderRoster(result);renderInspector(result);
   }
@@ -115,7 +125,9 @@
   function performMove(person,to){
     if(E.move(level(),state(),person,to)){
       focused=person;selected=null;clearHint();
-      const won=E.markWin(progress,levels);persist();render();if(won)showWin();
+      const won=E.markWin(progress,levels);persist();render();
+      if(to!==null) $('seats').children[to].classList.add('arrived');
+      if(won)showWin();
     }
   }
   function closeDialog(){
@@ -123,26 +135,34 @@
     if(old==='intro'){progress.introSeen=true;persist();if(restored.recovered)toast(t('saveRecovered'));else if(!storageAvailable)toast(t('saveUnavailable'));}
   }
   function dialog(mode,title){
+    $('modal').dataset.mode=mode;
+    $('modal-body').scrollTop=0;
     dialogMode=mode;$('modal-title').textContent=title;$('modal-body').replaceChildren();$('modal-actions').replaceChildren();
     if(!$('modal').open)$('modal').showModal();
   }
   function showGuide(intro=false){
-    dialog(intro?'intro':'help',t('helpTitle'));
+    dialog(intro?'intro':'help',t(intro?'title':'helpTitle'));
     if(intro){
-      const cover=node('img',undefined,'journey-cover');cover.src='./assets/window-seat.webp';cover.alt='';
-      $('modal-body').append(cover);
+      const cover=node('div',undefined,'journey-cover');
+      $('modal-body').append(cover,node('h3',t('helpTitle')),node('p',t('helpIntro')),node('p',t('helpControls')));
+      $('modal-actions').append(button(t('start'),closeDialog,'primary'));
+      return;
     }
-    const diagram=node('div',undefined,'guide-art');diagram.innerHTML=art.portrait(2)+'<span>→</span><span class="example-seat">'+art.portrait(2)+'</span><span>✓</span>';$('modal-body').append(diagram);
+    const diagram=node('div',undefined,'guide-art');
+    diagram.dataset.scene=String(level().scene);
+    diagram.innerHTML=art.portrait(2)+'<span>→</span><span class="example-seat">'+art.portrait(2)+'<span class="status-dot">✓</span></span>';
+    $('modal-body').append(diagram);
     ['helpIntro','helpControls','helpDistance','helpHazards','helpHints','helpStars','helpSave'].forEach((k,i)=>{
       const p=node('p',undefined,'guide-text');if(i>0)p.append(node('span',String(i),'guide-number'));p.append(document.createTextNode(t(k)));$('modal-body').append(p);
     });
-    $('modal-actions').append(button(t(intro?'start':'continue'),closeDialog,'primary'));
+    $('modal-actions').append(button(t('continue'),closeDialog,'primary'));
   }
   function showMap(){
     dialog('map',t('mapTitle'));
     $('modal-body').append(node('p',t('totalStars',{n:progress.stars.reduce((a,b)=>a+b,0)})));
     for(let scene=0;scene<4;scene++){
-      const group=node('section',undefined,'map-scene');group.append(node('h3',t('scene'+scene)));
+      const group=node('section',undefined,'map-scene');
+      group.append(node('h3',t('scene'+scene)));
       const grid=node('div',undefined,'map-grid');
       for(let j=0;j<8;j++){
         const id=scene*8+j, b=button(String(id+1),()=>{
@@ -169,7 +189,10 @@
   function showWin(){
     const final=progress.current===31 && progress.stars.every(n=>n>0), score=E.stars(level(),state());
     dialog('win',t(final?'allTitle':'winTitle'));
-    const celebration=node('div',undefined,'guide-art');celebration.innerHTML=level().people.map((person,i)=>art.portrait(i,person.noisy,person.scented)).join('');$('modal-body').append(celebration);
+    const celebration=node('div',undefined,'win-art');
+    const guests=level().people.map((_,i)=>i).sort((a,b)=>state().placements[a]-state().placements[b]);
+    celebration.innerHTML='<div>'+guests.map(i=>art.portrait(i)).join('')+'</div>';
+    $('modal-body').append(celebration);
     $('modal-body').append(node('div','★'.repeat(score)+'☆'.repeat(3-score),'win-stars'));
     const detail=node('div',undefined,'win-detail');detail.append(node('p',t('winBody',{moves:state().moves,hints:state().hints})),node('p',t('totalStars',{n:progress.stars.reduce((a,b)=>a+b,0)})));
     if(final)detail.append(node('p',t('allBody')));$('modal-body').append(detail);

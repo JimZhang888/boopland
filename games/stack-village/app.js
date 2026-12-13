@@ -16,14 +16,33 @@
   function selectedCard(){return selectedStack()?.cards.find(c=>c.id===selected);}
   function topCard(st){return st.cards.find(c=>c.id===selected)||st.cards[st.cards.length-1];}
   function resourceList(obj){return Object.entries(obj).map(([k,v])=>`${C(k)} ×${v}`).join(' · ')||T('nothing');}
+  // Keep opening hands legible. Allow an extra row/column once the village grows.
+  let gridSize, stackCount;
+  function layout(){
+    const grid=$('card-grid'), {width,height}=gridSize;
+    const style=getComputedStyle(grid), gap=parseFloat(style.columnGap), rowGap=parseFloat(style.rowGap);
+    const maxCols=Math.min(6,Math.max(2,Math.floor((width+gap)/(88+gap))));
+    const maxRows=Math.min(3,Math.max(1,Math.floor((height+rowGap)/(100+rowGap))));
+    stackCount=state.stacks.length;
+    cols=maxCols;
+    rows=maxRows;
+    if(maxCols>=3 && maxRows===3 && width<height*1.25 && stackCount<=9){
+      cols=3;
+    }else if(maxCols>=5 && maxRows>=2 && stackCount<=maxCols*2){
+      cols=stackCount<=10?5:6;rows=2;
+    }
+    capacity=cols*rows;
+    const cardWidth=Math.min((width-gap*(cols-1))/cols,Math.max(88,(height-rowGap*(rows-1))/rows*.8),210);
+    grid.style.gridTemplateColumns=`repeat(${cols},minmax(0,${cardWidth}px))`;
+    grid.style.gridTemplateRows=`repeat(${rows},minmax(0,${Math.min(cardWidth*1.46,(height-rowGap*(rows-1))/rows)}px))`;
+    grid.classList.toggle('compact',cardWidth<120 || height/rows<145);
+  }
   function measure(){
-    const box=$('card-grid').getBoundingClientRect();
-    cols=Math.min(6,Math.max(2,Math.floor((box.width+9)/97)));
-    rows=Math.min(3,Math.max(1,Math.floor((box.height+9)/(innerHeight<=420?105:135))));
-    capacity=cols*rows;$('card-grid').style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;$('card-grid').style.gridTemplateRows=`repeat(${rows},minmax(0,1fr))`;
-    signature='';render();
+    gridSize=$('card-grid').getBoundingClientRect();
+    layout();render();
   }
   function render(){
+    if(stackCount!==state.stacks.length)layout();
     document.title=T('title');
     $('day').textContent=T(state.mode==='free'?'freeDay':'day',{n:state.day});
     const threats=E.enemies(state);
@@ -39,11 +58,14 @@
     $('chapter').textContent=state.mode==='story'?`${String(state.day).padStart(2,'0')} · ${T('chapter_'+state.day)}`:T('freeMode');
     $('quest').textContent=state.mode==='story'?`${E.quest(state)?'✓ ':''}${T('today',{name:T('quest_'+state.day)})}`:T('freeText');
     $('mission').title=T('mainGoal');
-    $('pause').textContent=T(state.paused?'resume':'pause');$('pause').disabled=state.status!=='playing';
+    $('pause-label').textContent=T(state.paused?'resume':'pause');$('pause-symbol').classList.toggle('play',state.paused);$('pause').disabled=state.status!=='playing';
     $('speed').textContent=state.speed+'×';$('speed').setAttribute('aria-label',state.speed+'×');
-    const pages=Math.max(1,Math.ceil((state.stacks.length+1)/capacity));page=Math.min(page,pages-1);
-    $('page-label').textContent=T('page',{n:page+1,total:pages});$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+    const pages=Math.max(1,Math.ceil(state.stacks.length/capacity));page=Math.min(page,pages-1);
+    $('page-label').textContent=`${page+1} / ${pages}`;
+    $('page-label').title=T('page',{n:page+1,total:pages});
+    $('page-label').setAttribute('aria-label',$('page-label').title);$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
     const st=selectedStack(),card=selectedCard();if(!card)selected=null;
+    $('selection').closest('.selection-bar').classList.toggle('has-selection',!!card);
     $('selection').textContent=card?T('selection',{name:C(card.type)}):T('choose');
     $('selection').title=card?T('selectedHint'):T('introTip');
     $('inspect').disabled=!card;$('split').disabled=!card||!!st.job;$('cancel').disabled=!st?.job||st.job.recipe==='combat';
@@ -54,7 +76,8 @@
     const nextSignature=JSON.stringify([B.language,page,capacity,selected,visible.map(st=>[st.id,st.cards.map(c=>[c.id,c.hp,Math.ceil(c.raid)]),st.job&&[st.job.recipe,Math.ceil(st.job.remaining),st.job.repeat]])]);
     if(signature!==nextSignature&&!drag?.moved){
       signature=nextSignature;
-      $('card-grid').innerHTML=visible.map(stackHTML).join('')+Array.from({length:capacity-visible.length},()=>`<button class="stack empty" data-empty="true" aria-label="${escape(T('empty'))}">＋</button>`).join('');
+      const slot=visible.length<capacity?`<button class="stack empty" data-empty="true" aria-label="${escape(T('empty'))}">＋</button>`:'';
+      $('card-grid').innerHTML=visible.map(stackHTML).join('')+slot;
     }
   }
   function stackHTML(st){
@@ -65,8 +88,20 @@
     else if(c.hp)meta=`♡ ${c.hp}/${E.TYPES[c.type].hp} · ⚔ ${E.TYPES[c.type].attack}`;
     else if(E.TYPES[c.type].food)meta=T('foodValue',{n:E.TYPES[c.type].food});
     else if(st.cards.length>1&&!st.cards.every(x=>x.type===c.type))meta=st.cards.filter(x=>x.id!==c.id).map(x=>C(x.type)).join(' + ');
-    const hasBase=base&&base.id!==c.id,summary=st.cards.map(x=>C(x.type)).join(', ');
-    return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" data-group="${group}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}"><span class="card-name">${escape(C(c.type))}</span>${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}<span class="card-scene ${hasBase?'has-base':''}">${hasBase?CardArt(base.type):''}${CardArt(c.type)}</span><span class="stack-meta">${escape(meta)}</span>${job?`<span class="job-track"><span style="width:${Math.round(progress*100)}%"></span></span>`:''}</button>`;
+    const companion=base&&base.id!==c.id?base:st.cards.find(x=>x.type!==c.type);
+    const summary=st.cards.map(x=>C(x.type)).join(', ');
+    const scene=companion?CardArt(companion.type)+CardArt(c.type):CardArt(c.type);
+    // Let a long recipe name shorten before the remaining time.
+    const caption=job && job.recipe!=='combat'
+      ? `<span>${escape(R(job.recipe))}</span>${escape(T('workProgress',{name:'',n:Math.ceil(job.remaining)}))}`
+      : escape(meta);
+    return `<button class="stack ${st.cards.length===1?'single':''} ${st.cards.some(c=>c.id===selected)?'selected':''} ${enemy?'enemy':''} ${job?'working':''}" data-stack="${st.id}" data-card="${c.id}" data-type="${c.type}" data-group="${group}" aria-label="${escape(summary+'; '+meta)}" aria-pressed="${st.cards.some(c=>c.id===selected)}">
+      ${st.cards.length>1?`<span class="stack-quantity">×${st.cards.length}</span>`:''}
+      <span class="card-scene ${companion?'has-base':''}">${scene}</span>
+      <span class="card-name">${escape(C(c.type))}</span>
+      ${meta?`<span class="stack-meta" title="${escape(meta)}">${caption}</span>`:''}
+      ${job?`<span class="job-track"><span style="width:${Math.round(progress*100)}%"></span></span>`:''}
+    </button>`;
   }
   function moveCard(id,target){
     const result=E.move(state,id,target);
@@ -107,7 +142,18 @@
   $('repeat').onclick=()=>{if(E.repeat(state,selectedStack()?.id)){save();render();}};
   $('help').onclick=()=>{const foe=E.enemies(state)[0];if(foe){page=Math.floor(state.stacks.indexOf(E.locate(state,foe.id))/capacity);render();}else openModal('help');};
   $('book').onclick=()=>openModal('book');$('menu').onclick=()=>openModal('menu');$('mission').onclick=()=>openModal('goal');$('inspect').onclick=()=>openModal('inspect');
-  function tutorialHTML(){return `<img class="valley-cover" src="./cover-play.webp" alt="">${[1,2,3,4].map(n=>`<p>${escape(T('intro'+n))}</p>`).join('')}<p class="tip">${escape(T('introTip'))}</p><p>${escape(T('controls'))}</p>${broken?`<p class="tip">${escape(T('storageBroken'))}</p>`:''}`;}
+  function tutorialHTML(){
+    const demo=(type,count='')=>`<span class="sample" data-sample="${type}">${CardArt(type)}<b>${escape(C(type))}</b>${count?`<strong class="stack-quantity">${count}</strong>`:''}</span>`;
+    return `<div class="lesson">
+      ${demo('forest')}${demo('villager')}${ValleyMark('arrow')}${demo('wood','×'+E.RECIPE.logging.out.wood)}
+    </div>
+    ${broken?`<p class="tip">${escape(T('storageBroken'))}</p>`:''}
+    <p class="intro">${escape(T('intro1'))}</p>
+    <p class="tip objective">${CardArt('beacon')}${escape(T('mainGoal'))}</p>
+    <details ${started?'open':''}><summary>${escape(T('help'))}</summary>
+      ${['intro2','intro3','intro4','introTip','controls'].map((key,i)=>`<p class="guide">${CardArt(['workbench','bread','guard','map','villager'][i])}${escape(T(key))}</p>`).join('')}
+    </details>`;
+  }
   function recipeHTML(r){const note={explore:'exploreNote',expedition:'expeditionNote',heal:'healNote',recruit:'recruitNote'}[r.id];return `<article class="recipe-row" id="recipe-${r.id}"><h3>${escape(R(r.id))}<small>${escape(T('duration',{n:r.time}))}</small></h3><div class="recipe-parts">${Object.entries(r.need).map(([type,n])=>`<span class="recipe-part ${r.consume[type]?'consumed':''}" title="${escape(T(r.consume[type]?'spent':'kept'))}">${CardArt(type==='person'?'villager':type)}${escape(type==='person'?T('person'):C(type))} ×${n}</span>`).join('')}</div><div class="recipe-output">${escape(T('outputs'))}: ${escape(r.effect==='heal'?R('heal'):resourceList(r.out))}</div>${note?`<p class="meta-note">${escape(T(note))}</p>`:''}</article>`;}
   function goalHTML(){return `<p class="tip">${escape(T('mainGoal'))}</p><ol class="chapter-list">${Array.from({length:12},(_,i)=>`<li class="${state.day===i+1?'current':''}"><span class="number">${String(i+1).padStart(2,'0')}</span><div class="chapter-name">${escape(T('chapter_'+(i+1)))}<div class="chapter-task">${escape(T('quest_'+(i+1)))}</div></div></li>`).join('')}</ol>`;}
   function inspectorHTML(){
@@ -145,7 +191,8 @@
       html=`<div class="night-art">${CardArt(won?'beacon':'villager')}</div><p class="outcome-title">${escape(T(won?'winText':lose[state.reason]||'losePeople'))}</p>${won?`<p>${escape(T('freeText'))}</p><button data-menu="restart">${escape(T('restart'))}</button>`:''}`;
       button=T(won?'freeMode':'restartGo');action=()=>{if(won){E.free(state);lastStatus='playing';lastNightSeen=0;begin();}else{state=E.create(state.seed);page=0;selected=null;lastNightSeen=0;lastStatus='playing';begin();}save();};
     }
-    $('modal-title').textContent=title;$('modal-content').innerHTML=html;$('modal-content').scrollTop=0;$('modal-action').textContent=button;
+    $('modal').dataset.view=type;
+    $('modal-title').innerHTML=ValleyMark('sprig')+escape(title);$('modal-content').innerHTML=html;$('modal-content').scrollTop=0;$('modal-action').textContent=button;
     if(!$('modal').open)$('modal').showModal();
     render();
   }

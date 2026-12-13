@@ -5,15 +5,29 @@
   const t = (key, values) => i18n.t(`reverse.${key}`, values);
   const $ = id => document.getElementById(id);
   const storageKey = 'boopland-reverse-command';
-  const palette = { red: '#c58076', blue: '#7897b4', yellow: '#d4b86e', green: '#7a9d82' };
+  const palette = { red: '#d7644d', blue: '#537eaf', yellow: '#e4b442', green: '#508960' };
   const turns = { right: 0, down: 90, left: 180, up: 270 };
 
-  const arrow = (id, asset = 'piece') => `<svg viewBox="0 0 140 100" aria-hidden="true">
-    <g transform="rotate(${turns[id] || 0} 70 50)">
-      <image href="./${asset}.webp" x="21" y="22" width="98" height="56" pointer-events="none"/>
-    </g>
+  const arrow = (id, asset = 'sage') => `<svg viewBox="0 0 108 108" aria-hidden="true">
+    <image href="./${asset}.webp" x="4" y="22" width="100" height="64" transform="rotate(${turns[id]} 54 54)"/>
   </svg>`;
-  const introArt = '<svg class="intro-art" viewBox="0 0 140 100" aria-hidden="true"><path class="fill" d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m15 30 28-22v14l76 2v23l-77-3v15Z"/><path d="m125 76-28-23v15l-77-1 1 21 76 2v14Z" fill="#ead2bc"/><path d="m29 27 8-6m66 56 9 1m-13 4 6 1" stroke-width=".85" opacity=".55"/><path class="echo" d="m22 30 17-16v12l75 1v15l-77-3v12Zm98 47L101 61v11l-76-1v13l77 2v10Z"/></svg>';
+  function paint(id, position = '') {
+    return `<svg ${position} viewBox="0 0 108 108" aria-hidden="true">
+      <path d="M13 21Q16 10 29 11L90 15Q100 16 98 30L94 87Q93 99 78 98L20 94Q8 91 10 77Z" fill="#a46c3b" stroke="#845631" stroke-width="2"/>
+      <path d="M14 19Q16 8 29 9L90 12Q99 13 98 27L94 85Q93 94 80 93L20 90Q9 89 10 76Z" fill="${palette[id]}" stroke="#835637" stroke-width="2"/>
+      <path d="M18 60L81 23 28 62 91 29 35 71 88 45 49 77 86 58" stroke="#fff1bd" stroke-width="5" fill="none" stroke-linecap="round" opacity=".2"/>
+      <path d="M17 37L18 23Q18 15 26 15L58 16M66 16L78 17" stroke="#fff1bd" stroke-width="2" fill="none"/>
+    </svg>`;
+  }
+  function introArt() {
+    const arrows = '<image href="./sage.webp" x="52" y="0" width="82" height="53" transform="rotate(180 93 26.5)"/><image href="./coral.webp" x="80" y="47" width="82" height="53"/>';
+    const colors = Object.keys(palette).map((id,i) =>
+      paint(id,`x="${60+i%2*52}" y="${Math.floor(i/2)*50}" width="48" height="48"`)
+    ).join('');
+    const motif = mode==='direction' ? arrows : mode==='color' ? colors :
+      '<g transform="translate(-51 7) scale(.87)">'+arrows+'</g><g transform="translate(51 7) scale(.87)">'+colors+'</g>';
+    return '<svg class="intro-art" viewBox="0 0 214 100" aria-hidden="true">'+motif+'</svg>';
+  }
   let mode = 'direction';
   let game = E.newGame(mode);
   let phase = 'ready';
@@ -92,7 +106,7 @@
   function renderAnswers() {
     const type = game.current?.type || (mode === 'color' ? 'color' : 'direction');
     const items = type === 'direction' ? E.DIRECTIONS : E.COLORS;
-    $('answers').innerHTML = items.map(item => `<button class="answer" data-answer="${item.id}" aria-label="${t('choose', { value: t(item.id) })}" ${phase !== 'playing' || transition ? 'disabled' : ''}>${item.color ? `<span class="swatch" style="background:${palette[item.id]}" aria-hidden="true"></span>` : arrow(item.id, 'red')}<span class="answer-text"><span class="answer-name">${t(item.id)}</span><kbd>${item.key}</kbd></span></button>`).join('');
+    $('answers').innerHTML = items.map(item => `<button class="answer" data-answer="${item.id}" aria-label="${t('choose', { value: t(item.id) })}" ${phase !== 'playing' || transition ? 'disabled' : ''}>${item.color ? paint(item.id) : arrow(item.id, 'coral')}<span class="answer-text"><span class="answer-name">${t(item.id)}</span><kbd>${item.key}</kbd></span></button>`).join('');
     $('keyboard-hint').textContent = t(type === 'direction' ? 'keyboardDirections' : 'keyboardColors');
   }
 
@@ -101,7 +115,7 @@
     if (!game.current) return;
     const q = game.current;
     $('command').textContent = t(q.id);
-    $('prompt-art').innerHTML = q.type === 'direction' ? arrow(q.id) : `<svg viewBox="0 0 140 100" aria-hidden="true"><path d="m40 24 13-4 42 3 10 6-4 47-12 7-51-6-4-12Z" fill="${palette[q.id]}" stroke-width=".8"/><path d="m45 31 26-4m-30 13 56-9m-58 17 53-8m-45 18 40-5m-43 14 24-4m9 5 19-2m-43 9 28-4" stroke="#ffefd6" stroke-width="1.5" opacity=".63"/></svg>`;
+    $('prompt-art').innerHTML = q.type === 'direction' ? arrow(q.id) : paint(q.id);
   }
 
   function renderOverlay() {
@@ -110,7 +124,7 @@
     $('overlay').dataset.phase = phase;
     let html = '';
     if (phase === 'ready') {
-      html = `${introArt}<h2 id="overlay-title">${t('name')}</h2><p class="overlay-description">${t('intro')}</p><div class="mode-selector" role="group" aria-label="${t('changeMode')}">${['direction', 'color', 'mixed'].map(key => `<button class="mode" data-mode="${key}" aria-pressed="${key === mode}">${t(key)}</button>`).join('')}</div><button class="primary" data-action="start">${t('start')}</button><p class="best-line">${t('best', { score: records[mode] || 0 })}</p>`;
+      html = `${introArt()}<h2 id="overlay-title">${t('name')}</h2><p class="overlay-description">${t('intro')}</p><div class="mode-selector" role="group" aria-label="${t('changeMode')}">${['direction', 'color', 'mixed'].map(key => `<button class="mode" data-mode="${key}" aria-pressed="${key === mode}">${t(key)}</button>`).join('')}</div><button class="primary" data-action="start">${t('start')}</button><p class="best-line">${t('best', { score: records[mode] || 0 })}</p>`;
     } else if (phase === 'countdown') {
       shownCount = Math.max(1, Math.ceil(countdown / 1000));
       html = `<h2 id="overlay-title">${t('countdownTitle')}</h2><div class="countdown">${shownCount}</div><p class="overlay-description">${t(mode)}</p>`;

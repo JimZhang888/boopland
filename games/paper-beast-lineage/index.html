@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#fff4e2">
   <title>Paper Beast Lineage</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="../../analytics.js"></script>
@@ -11,18 +11,21 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="back" href="../../games.html" data-i18n="common.back"></a>
-      <h1 data-i18n="paper-beast.title"></h1>
-      <button id="help" class="icon-button" data-i18n-label="paper-beast.help">?</button>
-      <button id="restart" class="icon-button" data-i18n-label="paper-beast.restart">↻</button>
+      <a class="back" href="../../games.html"><span data-i18n="common.back"></span></a>
+      <h1><span data-i18n="paper-beast.title"></span></h1>
+      <button id="help" class="icon-button" data-i18n-label="paper-beast.help" data-i18n-title="paper-beast.help">?</button>
+      <button id="restart" class="icon-button" data-i18n-label="paper-beast.restart" data-i18n-title="paper-beast.restart">↻</button>
     </header>
-    <div class="statusbar"><span id="chapter"></span><span id="progress"></span><span id="round"></span></div>
+    <div class="statusbar"><span id="chapter"></span><div class="trail" aria-hidden="true"></div><span id="progress"></span><span id="round"></span></div>
     <section class="stage" id="stage" aria-label=""></section>
-    <p class="notice" id="notice" role="status" aria-live="polite"></p>
-    <footer class="footer"><button id="family" data-i18n="paper-beast.family"></button><span class="save-note" id="save-note"></span><button id="primary" class="primary"></button></footer>
+    <footer class="footer">
+      <button id="family"><span data-i18n="paper-beast.family"></span></button>
+      <p class="notice" id="notice" role="status" aria-live="polite"></p>
+      <button id="primary" class="primary"></button>
+    </footer>
   </main>
   <dialog id="modal" aria-labelledby="modal-title">
-    <div class="dialog-head"><h2 id="modal-title"></h2><button id="modal-close" class="icon-button" data-i18n-label="paper-beast.close">×</button></div>
+    <div class="dialog-head"><h2 id="modal-title" tabindex="-1" autofocus></h2><button id="modal-close" class="icon-button" data-i18n-label="paper-beast.close">×</button></div>
     <div class="dialog-content" id="modal-content"></div>
     <div class="dialog-foot"><a href="../../games.html" data-i18n="common.back"></a><button id="modal-action" class="primary"></button></div>
   </dialog>

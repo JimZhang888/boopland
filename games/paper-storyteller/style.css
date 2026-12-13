@@ -33,3 +33,19 @@
 
 /* Scale the stamp itself, not the full-width result row. */
 .result-stamp { width:fit-content; margin-inline:auto; }
+
+/* A bound spread with numbered tabs and a red pencil mark on the current frame. */
+#panels { background:#e4c396 url("../../assets/game-grain.svg"); border-radius:7px 10px 9px 7px }
+.panel.blank svg { opacity:.68 }
+.panel.blank[aria-pressed=true] svg { opacity:1 }
+#panels .panel { border-color:#ac8159; background-color:#fff7e6 }
+.panel[aria-pressed=true] { outline-color:#a34730; box-shadow:inset 0 0 0 2px #f1c29a }
+.panel .panel-number { display:grid; place-items:center; border:1px solid #cead80; font-weight:bold; min-width:1.65em; height:1.65em; color:#755039; background:#fff2d4 }
+.panel[aria-pressed=true] .panel-number { background:#af4c32; border-color:#98472e; color:#fff9eb }
+.panel-caption { margin-inline:auto; color:#593e2a }
+.editor-sketch { background:url(quill.webp) center/contain no-repeat; height:clamp(56px,12vh,108px); padding:0; min-height:0 }
+.editor .rule { background:#efe3ca; border-left:3px solid #b26b42; color:#553d30 }
+#goal-button { border-color:#d0a674; background:#fff0ce }
+#story-title::before { background-image:url(canopy.webp) }
+#preview { background:#7f4334; border-color:#773e30; color:white }
+dialog { background:#fff8ea url("../../assets/game-grain.svg"); border-color:#bc9367 }

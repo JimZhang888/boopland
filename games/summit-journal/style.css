@@ -34,3 +34,15 @@ dialog{width:min(630px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-hei
 .toolbelt button:enabled { background: url("../../assets/game-grain.svg"), #fff7df; color: #554431; border-color: #bca47e; box-shadow: inset 0 -2px #9a744a1c, 1px 1px #7d583825; border-radius: 6px 4px 7px 4px; }
 
 .hold-button.lower .hold-cost { top: auto; bottom: -6px; }
+
+.stage-heading > div { background:#fff9eae8; box-shadow:0 0 0 5px #fff9eae8,0 3px 7px #71562a33; border-radius:2px 4px; }
+.dialog-cover { object-fit:cover; object-position:50% 34%; }
+.notebook { background-image:repeating-linear-gradient(transparent 0 25px,#887b5511 25px 26px); }
+.sketch-window { border-color:#b79b72; box-shadow:1px 2px 2px #70503529; }
+
+@media (max-height:780px) {
+  .notebook { padding:12px; }
+  .sketch-window { height:78px; margin:9px 0; }
+  .route-map { gap:8px; }
+  .legend, .save-status { margin-top:6px; }
+}

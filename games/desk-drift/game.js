@@ -1,13 +1,11 @@
 (() => {
   'use strict';
-  const racerArt = typeof Image === 'function' ? new Image() : null;
-  if (racerArt) racerArt.src = './racer.webp';
+
   const E = window.DeskDrift, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`deskDrift.${key}`, values);
   const canvas = $('game'), ctx = canvas.getContext('2d'), stage = $('stage'), dialog = $('dialog');
   const STORAGE_KEY = 'boopland-desk-drift-best-v1';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = { ink:'#535f4d', paper:'#f8f6ed', green:'#758d67', blue:'#789eab', rose:'#c09183', ochre:'#bda66a' };
   let best = null, raceGhost = null, run = E.makeRun(), state = 'ready', mode = 'intro', helpOrigin = 'ready', previousBest = null, saved = true;
   let lastFrame = 0, accumulator = 0, uiClock = 0, raf = 0, view = { w:1, h:1, scale:1, rotate:false }, shake = 0, toastLeft = 0;
   let marks = [], particles = [], markClock = 0, history = [], audio = null, soundEnabled = false;
@@ -81,8 +79,8 @@
     if (mode === 'intro' || mode === 'help') {
       text('dialog-title', mode === 'intro' ? t('startTitle') : t('help'));
       text('dialog-description', t(mode === 'intro' ? 'startDesc' : 'helpDesc'));
-      const car = document.createElementNS('http://www.w3.org/2000/svg','svg'); car.setAttribute('viewBox','0 0 120 66'); car.classList.add('mini-car'); car.setAttribute('aria-hidden','true');
-      car.innerHTML = '<g transform="translate(60 32) rotate(-12)" stroke="#536149" stroke-width="1.7" stroke-linejoin="round"><path d="M-32-14h64v30h-64z" fill="#8da37c"/><path d="M-7-12h17l4 9v9H-7z" fill="#e0e7d9"/><path d="M-27-19h14v5h-14zm39 0h14v5H12zM-27 16h14v5h-14zm39 0h14v5H12z" fill="#68705e"/><path d="M27-11v8m0 8v8" stroke="#fff9da" stroke-width="4"/><path d="M-47-7h-12m10 15h-17" fill="none" opacity=".4"/></g>';
+      const car = document.createElement('img');
+      car.className = 'mini-car'; car.src = './roadster.webp'; car.alt = '';
       content.append(car);
       const hints = el('div','help-keys');
       for (const [key, label] of [['← → / A D','steerHelp'],['SPACE','driftHelp']]) { const block = el('div'); block.append(el('b','',key),el('span','',t(label))); hints.append(block); }
@@ -140,40 +138,41 @@
       $('history').dataset.signature = signature; $('history').replaceChildren(...(history.length ? history.map(value => el('span','',time(value))) : [el('span','empty',t('noHistory'))]));
     }
   }
-  // All visual assets are local vector/canvas drawings, including the pencil strokes.
+  // Keep the paper, kerbs and stationery off the per-frame drawing path.
   const background = document.createElement('canvas'); background.width = E.WIDTH * 2; background.height = E.HEIGHT * 2;
   const b = background.getContext('2d'); b.scale(2,2);
   function path(c, list, close = false) { c.beginPath(); list.forEach((p,i) => i ? c.lineTo(p.x,p.y) : c.moveTo(p.x,p.y)); if (close) c.closePath(); }
   function round(c,x,y,w,h,r = 5) { c.beginPath(); c.roundRect(x,y,w,h,r); }
   function line(c,x1,y1,x2,y2,color,width=1) { c.beginPath(); c.strokeStyle=color; c.lineWidth=width; c.moveTo(x1,y1); c.lineTo(x2,y2); c.stroke(); }
+  const art = {};
+  // The still life is baked into the track once the illustrations arrive.
+  for (const key of ['roadster', 'cup', 'eraser']) {
+    const image = new Image();
+    art[key] = image;
+    image.onload = () => { drawBackground(); draw(); };
+    image.src = './' + key + '.webp';
+  }
   function drawObject(c,o) {
     c.save(); c.translate(o.x,o.y); c.rotate(o.angle || 0); c.lineWidth = 1.4; c.strokeStyle = '#765139';
-    if (o.kind === 'eraser') {
-      round(c,-o.w/2+4,-o.h/2+6,o.w,o.h,8); c.fillStyle='#49563b16'; c.fill();
-      round(c,-o.w/2,-o.h/2,o.w,o.h,8); c.fillStyle='#d7aaa0'; c.fill(); c.stroke();
-      c.fillStyle='#f0e9d7'; c.fillRect(-o.w/2,-24,o.w,61); line(c,-36,-24,36,-24,'#9a9a82'); line(c,-36,37,36,37,'#9a9a82');
-      c.fillStyle='#818771'; c.font='10px Georgia'; c.textAlign='center'; c.fillText('SOFT',0,1); c.font='bold 20px Georgia'; c.fillText('2B',0,24);
-      for (let i=0;i<5;i++) line(c,-24+i*11,-48,-29+i*11,-39,'#a2746e50',.8);
-      line(c,-32,-50,-33,48,'#fffaf080');
-    } else if (o.kind === 'ruler') {
+    if (o.kind === 'ruler') {
       c.fillStyle='#49563b13'; c.fillRect(-o.w/2+4,-o.h/2+5,o.w,o.h);
       round(c,-o.w/2,-o.h/2,o.w,o.h,3); c.fillStyle='#e4d5a4'; c.fill(); c.stroke();
       for (let x=-116,i=0;x<120;x+=8,i++) line(c,x,-15,x,i%5===0 ? -2 : -8,'#8d845f',.8);
       c.font='9px Georgia'; c.fillStyle='#8a8060'; c.textAlign='center'; for(let i=0;i<6;i++) c.fillText(String(i),-116+i*40,10);
       line(c,-122,13,122,13,'#faf5da');
     } else {
-      c.fillStyle='#49563b13'; c.beginPath(); c.ellipse(6,8,46,43,0,0,Math.PI*2); c.fill();
-      c.beginPath(); c.arc(0,0,o.r,0,Math.PI*2); c.fillStyle='#c1cdba'; c.fill(); c.stroke();
-      c.beginPath(); c.arc(-1,-2,o.r-6,0,Math.PI*2); c.fillStyle='#e3e7d6'; c.fill(); c.strokeStyle='#8d9b80'; c.stroke();
-      const pencils=[[-17,-11,-.7,'#bfab72'],[8,-8,.2,'#8da8b0'],[19,12,.7,'#b78b7a'],[-9,17,-1.7,'#9aaa7d']];
-      for (const [x,y,a,color] of pencils) { c.save(); c.translate(x,y); c.rotate(a); round(c,-4,-28,8,55,1); c.fillStyle=color; c.fill(); c.strokeStyle='#707b65'; c.stroke(); c.beginPath(); c.moveTo(-4,-28); c.lineTo(0,-39); c.lineTo(4,-28); c.fillStyle='#ebddbb'; c.fill(); c.stroke(); line(c,0,-37,0,-33,'#525b4b',2); line(c,-1,-25,-1,22,'#ffffff60'); c.restore(); }
+      const w = o.w || o.r * 2, h = o.h || o.r * 2;
+      c.shadowColor = '#60462048'; c.shadowOffsetY = 5; c.shadowBlur = 6;
+      if (art[o.kind].naturalWidth) c.drawImage(art[o.kind], -w/2, -h/2, w, h);
+      else {
+        round(c, -w/2, -h/2, w, h, o.r || 8);
+        c.fillStyle = o.r ? '#b6c7a2' : '#dda78d'; c.fill(); c.stroke();
+      }
     }
     c.restore();
   }
   function drawBackground() {
-    b.fillStyle=colors.paper; b.fillRect(0,0,E.WIDTH,E.HEIGHT);
-    for(let x=0;x<E.WIDTH;x+=32) line(b,x,0,x,E.HEIGHT,'#819a9c10');
-    for(let y=0;y<E.HEIGHT;y+=32) line(b,0,y,E.WIDTH,y,'#819a9c10');
+    b.clearRect(0,0,E.WIDTH,E.HEIGHT);
     // Sparse fixed grain and faint doubled outlines keep the sheet quiet and hand drawn.
     for(let i=0;i<2400;i++){const x=(i*137.27)%E.WIDTH,y=(i*81.71)%E.HEIGHT;b.fillStyle=i%2?'#827f681a':'#ffffff70';b.fillRect(x,y,i%7===0?2.2:.8,.65);}
     b.lineCap='round'; b.lineJoin='round';
@@ -186,7 +185,16 @@
     b.setLineDash([18,17]); b.strokeStyle='#c76f4c'; b.stroke(); b.setLineDash([]);
     b.lineCap='round';
     path(b,E.points,true); b.strokeStyle='#977955'; b.lineWidth=E.ROAD-13; b.stroke();
-    path(b,E.points,true); b.strokeStyle='#afbea7'; b.lineWidth=E.ROAD-16; b.stroke();
+    path(b,E.points,true); const road = b.createLinearGradient(0,90,295,615);
+    road.addColorStop(0,'#bfcaa9'); road.addColorStop(.5,'#aaba9d'); road.addColorStop(1,'#95ab91');
+    b.strokeStyle=road; b.lineWidth=E.ROAD-16; b.stroke();
+    // Short pencil strokes follow the bends and stop before the kerbs.
+    for (let i=0;i<1480;i++) {
+      const p=E.at(i*37.71), d=38*Math.sin(i*43.87);
+      const dx=Math.cos(p.angle), dy=Math.sin(p.angle);
+      const x=p.x-dy*d, y=p.y+dx*d, len=1+i%8;
+      line(b,x,y,x+dx*len,y+dy*len,i%3?'#fdf4d642':'#5b6d5538',.85);
+    }
     for(const side of [-1,1]){
       b.beginPath();
       for(let s=0;s<E.length;s+=4){
@@ -206,7 +214,7 @@
     for(let i=1;i<3;i++){const p=E.at(i*E.length/3),nx=-Math.sin(p.angle),ny=Math.cos(p.angle);b.setLineDash([4,6]);line(b,p.x-nx*44,p.y-ny*44,p.x+nx*44,p.y+ny*44,i===1?'#8fa9b3':'#b79a8b',1.5);b.setLineDash([]);}
     E.obstacles.forEach(o=>drawObject(b,o));
     // A paper-clipped note in the infield and a pencil outside the racing line.
-    b.save();b.translate(464,349);b.rotate(-.07);b.fillStyle='#d5ceac26';b.fillRect(-94,-53,192,111);b.fillStyle='#ffdf91';b.fillRect(-98,-57,192,111);b.strokeStyle='#c6c6a5';b.lineWidth=.8;b.strokeRect(-98,-57,192,111);
+    b.save();b.translate(464,349);b.rotate(-.07);b.fillStyle='#d5ceac26';b.fillRect(-94,-53,192,111);b.fillStyle='#ffe6a9';b.fillRect(-98,-57,192,111);b.strokeStyle='#c6c6a5';b.lineWidth=.8;b.strokeRect(-98,-57,192,111);
     b.fillStyle='#5f7256';b.font='italic 28px Georgia';b.textAlign='center';b.fillText('one more lap.',0,-5);b.font='10px Georgia';b.fillStyle='#90957c';b.fillText('a little faster, a little happier.',0,19);line(b,-57,31,56,33,'#a6af8d');
     b.strokeStyle='#939d87';b.lineWidth=2;b.beginPath();b.moveTo(58,-68);b.lineTo(58,-34);b.quadraticCurveTo(58,-24,67,-27);b.quadraticCurveTo(72,-28,72,-35);b.lineTo(72,-69);b.quadraticCurveTo(64,-82,53,-69);b.lineTo(53,-37);b.stroke();b.restore();
     b.save();b.translate(474,70);b.rotate(.06);b.fillStyle='#b6bb9a';b.fillRect(-100,-5,196,10);b.strokeStyle='#7e896b';b.strokeRect(-100,-5,196,10);b.fillStyle='#e4d7b8';b.beginPath();b.moveTo(96,-5);b.lineTo(116,0);b.lineTo(96,5);b.closePath();b.fill();line(b,109,0,115,0,'#535f4b',2);line(b,-98,-2,94,-2,'#f7f5db80');b.restore();
@@ -217,13 +225,14 @@
     c.save();c.translate(car.x,car.y);c.rotate(car.angle);c.lineJoin='round';
     if(ghost){c.globalAlpha=.52;c.setLineDash([3,2]);}
     else{round(c,-16+2,-9+3,32,18,6);c.fillStyle='#414e3b28';c.fill();}
-    if (!ghost && racerArt?.naturalWidth) {
+    if (!ghost && art.roadster.naturalWidth) {
       // Keep the nose easy to locate against the start line, even on a short screen.
       c.lineCap='round';
       c.beginPath();c.moveTo(25,-7);c.lineTo(33,0);c.lineTo(25,7);
       c.strokeStyle='#fff9dd';c.lineWidth=7;c.stroke();
       c.strokeStyle='#7b4827';c.lineWidth=3;c.stroke();
-      c.drawImage(racerArt, -19, -14.5, 38, 29);
+      c.rotate(Math.PI/2);
+      c.drawImage(art.roadster, -12, -20, 24, 40);
       c.restore();
       return;
     }

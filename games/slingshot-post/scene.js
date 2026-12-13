@@ -46,41 +46,22 @@
       const c = this.ctx; c.save(); c.translate(x, y); c.scale(scale, scale);
       this.path([[-8,0],[-11,-10],[-4,-5],[0,-17],[3,-5],[11,-11],[8,0]], '#a0ad8c', 1.3); c.restore();
     }
-    tree(x, y, s = 1) {
-      const c = this.ctx; c.save(); c.translate(x, y); c.scale(s, s);
-      c.beginPath(); c.moveTo(-23,-30); c.bezierCurveTo(-63,-66,-22,-138,6,-124); c.bezierCurveTo(33,-129,60,-66,30,-37); c.quadraticCurveTo(6,-22,-23,-30);
-      c.fillStyle = '#d8dfc9'; c.fill(); c.strokeStyle = '#a7b592'; c.lineWidth = 1.25; c.stroke();
-      this.path([[0,0],[2,-98]], '#9aa284', 2); this.path([[1,-52],[-19,-73]], '#9aa284'); this.path([[2,-68],[21,-92]], '#9aa284'); c.restore();
-    }
     scenery(game) {
       const c = this.ctx; c.clearRect(0,0,E.WIDTH,E.HEIGHT);
       const t = this.reduced ? 0 : game.time;
       this.circle(776, 92, 31, '#f6db93', null); this.circle(778,91,35,null,'#ddd7b9',.7);
       for (let i = 0; i < 10; i++) { const a=i*Math.PI/5; this.path([[776+Math.cos(a)*44,92+Math.sin(a)*44],[776+Math.cos(a)*50,92+Math.sin(a)*50]],'#d9d0a9',1); }
       this.cloud(195 + Math.sin(t*.16)*8,119,.84); this.cloud(533+Math.sin(t*.12+1)*9,85,.62); this.cloud(903,170,.45);
-      c.beginPath(); c.moveTo(0,440); c.bezierCurveTo(106,335,144,392,245,355); c.bezierCurveTo(350,284,357,305,460,369); c.bezierCurveTo(600,302,649,217,751,302); c.bezierCurveTo(846,320,913,374,1000,359); c.lineTo(1000,505); c.lineTo(0,505); c.closePath(); c.fillStyle='#dfe5cdb3'; c.fill();
-      c.beginPath(); c.moveTo(0,444); c.bezierCurveTo(191,378,273,407,431,433); c.bezierCurveTo(624,482,733,360,1000,412); c.lineTo(1000,510); c.lineTo(0,510); c.fillStyle='#d1debb'; c.fill();
-      c.beginPath(); c.moveTo(590,401); c.bezierCurveTo(642,359,684,368,718,344); c.strokeStyle='#cbd6bc'; c.lineWidth=1.2; c.stroke();
-      this.tree(72,473,.62); this.tree(948,478,.85); this.tree(715,390,.4);
-      // A faraway house is kept faint so it cannot be mistaken for a solid obstacle.
-      c.save(); c.globalAlpha=.55; this.path([[664,370],[664,335],[685,318],[709,337],[708,370]],'#b4b9a4',1,'#e8e7d9',true); this.path([[657,339],[685,315],[714,340]],'#a9af99',1.5); this.round(681,349,12,21,1,'#cdd5c1',null); c.restore();
       c.beginPath(); c.moveTo(0,503); c.bezierCurveTo(290,496,428,509,652,501); c.bezierCurveTo(770,496,890,509,1000,502); c.lineTo(1000,560); c.lineTo(0,560); c.fillStyle='#f7e8c6'; c.fill(); c.strokeStyle='#adb99b'; c.lineWidth=1.5; c.stroke();
       this.path([[0,507],[130,505],[252,509],[380,508]],'#c6cfb6',.65);
       for (const [x,y,s] of [[35,525,.7],[237,511,.6],[315,533,.6],[710,523,.75],[906,525,.65],[975,511,.5]]) this.grass(x,y,s);
       for(let i=0;i<20;i++) { const x=(i*137+63)%1000,y=519+(i*17)%30; this.path([[x,y],[x+4,y-1]],'#ccd2be',.8); }
       this.path([[116,530],[190,533],[214,528],[297,531]],'#d0c6ac',1.5);
-      // Feather the painted hills into the postcard without fading the trajectory or targets.
-      c.save();c.globalCompositeOperation='destination-in';
-      const edge=c.createLinearGradient(0,0,E.WIDTH,0);
-      edge.addColorStop(0,'transparent'); edge.addColorStop(.06,'#000');
-      edge.addColorStop(.94,'#000'); edge.addColorStop(1,'transparent');
-      c.fillStyle=edge;c.fillRect(0,0,E.WIDTH,E.HEIGHT);
-      c.restore();
       if(game.level.wind) {
-        const dir=Math.sign(game.level.wind); c.strokeStyle='#bdc9b3'; c.lineWidth=1.2;
+        const dir=Math.sign(game.level.wind); c.strokeStyle='#839b89'; c.lineWidth=1.2;
         for(let i=0;i<5;i++) { const x=180+((i*163+t*dir*25+850)%680),y=179+(i*61)%130;
           c.beginPath(); c.moveTo(x,y); c.bezierCurveTo(x+12,y-6,x+35,y+5,x+48,y); c.stroke();
-          this.path([[x+(dir>0?44:4),y-3],[x+(dir>0?49:0),y],[x+(dir>0?44:4),y+3]],'#bdc9b3',1);
+          this.path([[x+(dir>0?44:4),y-3],[x+(dir>0?49:0),y],[x+(dir>0?44:4),y+3]],'#839b89',1);
         }
       }
       // Little envelope sign by the launch pad.
@@ -126,7 +107,7 @@
     }
     obstacle(r, shutter = false) {
       const c=this.ctx;
-      this.round(r.x,r.y,r.w,r.h,3,shutter?'#d4b8a1':'#d7d5bf',shutter?'#a08067':'#969c84',1.7);
+      this.round(r.x,r.y,r.w,r.h,3,shutter?'#dca67a':'#d9d4ba',shutter?'#794728':'#6a614e',2.4);
       if(shutter){
         for(let y=r.y+12;y<r.y+r.h;y+=20)this.path([[r.x+4,y],[r.x+r.w-4,y-7]],'#b49278',1.2);
         this.circle(r.x+r.w/2,r.y+r.h/2,4,'#f2e9d4','#a08067',1);
@@ -218,7 +199,7 @@
       if(game.state==='ready' && !game.paused){
         const cacheKey=[game.index,aim.angle,aim.power,Math.floor(game.time*8)].join(':');
         if(this.previewKey!==cacheKey){this.previewKey=cacheKey;this.preview=E.preview(game.index,aim.angle,aim.power,game.time);}
-        c.save();for(let i=0;i<this.preview.length;i++){const p=this.preview[i];c.globalAlpha=.55*(1-i/this.preview.length)+.32;this.circle(p.x,p.y,Math.max(2.1,3.7-i*.055),'#63734c',null);}c.restore();
+        c.save();for(let i=0;i<this.preview.length;i++){const p=this.preview[i];c.globalAlpha=.55*(1-i/this.preview.length)+.32;this.circle(p.x,p.y,Math.max(2.5,4.1-i*.055),'#58391f','#fff7d8',1.3);}c.restore();
       }
       this.sling(aim,dragging,game.state);
       if(game.ball && game.state==='flying')this.parcel(game.ball.x,game.ball.y,game.ball.rotation,31);

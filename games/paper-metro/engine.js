@@ -1,7 +1,7 @@
 /* Paper Metro: deterministic simulation, independent of the DOM. */
 (function (root) {
   'use strict';
-  const COLORS = ['#b76b59', '#5d8a7d', '#6c87a4', '#b6974e', '#9980a1'];
+  const COLORS = ['#d16542', '#448772', '#557fa6', '#ba8a33', '#9772a0'];
   const TYPES = ['circle', 'triangle', 'square', 'diamond', 'star'];
   const PLAN = [
     [.18,.29,0], [.43,.46,1], [.76,.25,0], [.79,.73,2], [.25,.77,1],

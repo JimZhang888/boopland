@@ -12,13 +12,13 @@
 /* Pencil illustration */
 .modal { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
 @media (min-width: 740px) and (min-height: 560px) {
-  #modalTitle::before { content: ""; display: inline-block; flex: none; width: 34px; height: 34px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+  #modalTitle::before { content: ""; display: inline-block; flex: none; width: 34px; height: 34px; vertical-align: middle; margin-inline-end: 5px; background: url("./jade.webp") center / contain no-repeat; }
 }
 .hero-art { object-fit: contain; background: #fcf2df; }
 .action { box-shadow: inset 0 -2px #65472f24; border-radius: 7px 4px 6px 8px; }
 
 /* Play surface */
-#field { background-image: linear-gradient(#fff8e6df, #fff4dadb), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+#field { background-image: linear-gradient(#fff8e6b0, #fff4da93), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .paper { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 
 #field { border-radius: 10px 6px 12px 6px; }
@@ -26,3 +26,22 @@
 #watch { position: absolute; display: none; width: 82px; pointer-events: none; }
 #field[data-dial="side"] #watch { display: block; top: 12%; left: calc(var(--margin) - 41px); }
 #field[data-dial="top"] #watch { display: block; left: calc(50% - 36px); top: calc(var(--margin) - 42px); width: 72px; }
+
+/* Loose drawing tools stay in the margins of the playable page. */
+#field[data-dial="side"]::after, #field[data-dial="side"]::before {
+  content:""; position:absolute; pointer-events:none; width:min(146px, var(--margin), 30vh);
+  aspect-ratio:1; background:center/contain no-repeat; filter:drop-shadow(1px 3px 2px #653b1c23);
+}
+#field[data-dial="side"]::after { right:var(--margin); bottom:12%; transform:translateX(50%) rotate(-14deg); background-image:url("sheets.webp"); }
+#field[data-dial="side"]::before { left:var(--margin); bottom:6%; transform:translateX(-50%) rotate(-20deg); background-image:url("pencil.webp"); }
+#field .paper { box-shadow:0 2px #c8b590,0 5px #fffbec,0 6px #b39970,0 10px 12px #75482729; }
+#watch { filter:drop-shadow(0 3px 2px #633d2838); }
+#guard b { color:transparent; width:1.3em; background:url("fan.webp") center/contain no-repeat; }
+.hero-art { mask-image:radial-gradient(ellipse,#000 49%,transparent 74%); }
+.counters span { color:#644a33; font-variant-numeric:tabular-nums; }
+#timeState { font-weight:700; }
+
+@media(max-width:600px) and (min-height:451px) {
+ .wait { padding-inline:2px; }
+ .wait span { text-wrap:balance; }
+}

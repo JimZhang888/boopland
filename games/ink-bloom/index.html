@@ -9,6 +9,7 @@
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+  <img id="petals" hidden src="petals.webp" alt="" fetchpriority="high">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <path id="back" d="M21 12Q12 11 4 12m7-7-7 7 7 7"/>
@@ -20,14 +21,13 @@
       <path id="revert" d="M9 4 3 10l6 6M4 10q20-3 16 10-3-7-11-5"/>
       <path id="grid" d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
       <path id="cross" d="M5 5l14 14M19 5 5 19"/>
-      <path id="sprig" d="M1 18Q13 17 24 8M10 16Q8 4 19 3Q18 10 10 16M6 17Q4 10 1 10Q0 14 6 17M12 15Q18 19 23 14Q19 12 12 15Z" fill="#aec38c" stroke-width="1.15"/>
       <path id="gold" d="m12 2 3.3 6.5 7.2 1-5.2 5 1.4 7-6.7-3.4-6.4 3.5 1.2-7L1.5 10l7.3-1.4Z" fill="#ffd46a" stroke-width="1.4"/>
     </defs>
   </svg>
   <main>
     <header>
       <a href="../../games.html" id="home" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#back"/></svg><span data-i18n="common.back"></span></a>
-      <h1><svg><use href="#sprig"/></svg><span data-i18n="ink-bloom.title"></span><svg><use href="#sprig"/></svg></h1>
+      <h1><i aria-hidden="true"></i><span data-i18n="ink-bloom.title"></span><i aria-hidden="true"></i></h1>
       <nav>
         <button id="audio"><svg><use href="#sound"/></svg></button>
         <button id="help" data-i18n-label="ink-bloom.help" data-i18n-title="ink-bloom.help"><svg><use href="#question"/></svg></button>
@@ -35,7 +35,7 @@
     </header>
     <section id="status">
       <button id="choose" data-i18n-title="ink-bloom.map"><svg><use href="#grid"/></svg><span></span></button>
-      <div id="growth"><span></span><div><i></i></div></div>
+      <div id="growth"><i aria-hidden="true" class="bloom"></i><span></span><div><b></b></div></div>
       <div id="score"><span data-i18n="ink-bloom.moves"></span><strong></strong><span>/</span><svg><use href="#gold"/></svg><b></b></div>
       <button id="reset" data-i18n-label="ink-bloom.reset" data-i18n-title="ink-bloom.reset"><svg><use href="#restart"/></svg></button>
     </section>

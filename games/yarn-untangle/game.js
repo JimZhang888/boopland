@@ -2,7 +2,8 @@
   'use strict';
   const E = window.YarnUntangle, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('yarn.' + key, values);
-  const board = $('board'), dialog = $('dialog'), palette = ['#d97962', '#94a65e', '#729eaf', '#cf9942'];
+  const board = $('board'), dialog = $('dialog'), palette = ['#db7959', '#8b9656', '#6788a6', '#db9d38'];
+  const skeins = ['peach', 'moss', 'lake', 'honey'];
   const STORAGE = 'boopland-yarn-untangle-v1', NS = 'http://www.w3.org/2000/svg';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let levelIndex = 0, level, nodes = [], history = [], moves = 0, won = false, drag = null, hint = null;
@@ -57,15 +58,10 @@
       const halo = svg('circle', { class: 'node-halo' });
       const face = svg('circle', { class: 'node-face', fill: palette[color] });
       const stitches = svg('path', { class: 'node-thread' });
-      const twist = svg('path', { class: 'node-twist' });
-      group.append(hit, halo, face, twist);
-      if (color === 0 || color === 1) {
-        const yarn = svg('image', { href: color ? 'yarn.webp' : 'coral.webp', x: -1, y: -1, width: 2, height: 2, 'pointer-events': 'none' });
-        group.append(yarn);
-      }
-      group.append(stitches);
+      const yarn = svg('image', { href: skeins[color] + '.webp', x:-1, y:-1, width:2, height:2, 'pointer-events':'none' });
+      group.append(hit, halo, face, yarn, stitches);
       $('node-layer').append(group);
-      return { group, hit, halo, face, twist, stitches, color };
+      return { group, hit, halo, face, yarn, stitches, color };
     });
   }
   function loadLevel(index, resume = null) {
@@ -105,11 +101,13 @@
     }
   }
   function scale() { return Math.abs(board.getScreenCTM()?.a || .5); }
+  function hitSize(k) { return Math.max(32, 22 / k); }
   function render() {
     renderPending = false;
-    const k = scale(), radius = Math.max(26, 16 / k), hitRadius = Math.max(27, 22 / k);
+    const k = scale(), radius = Math.max(32, 18 / k), hitRadius = hitSize(k);
     const positions = animation ? animation.positions : won ? E.spread(nodes) : nodes;
-    board.style.setProperty('--yarn-width', Math.max(10, 4.5 / k));
+    const width = Math.max(13, 5.4 / k);
+    board.style.setProperty('--yarn-width', width);
     edgeElements.forEach((paths, i) => {
       const edge = level.edges[i], a = positions[edge.a], b = positions[edge.b];
       const d = `M${a.x},${a.y} L${b.x},${b.y}`;
@@ -118,7 +116,6 @@
       body.setAttribute('d', d);
       const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       const ux = (b.x - a.x) / length, uy = (b.y - a.y) / length;
-      const width = Math.max(10, 4.5 / k);
       fiber.setAttribute('d', `M${a.x - uy * width * .23},${a.y + ux * width * .23} L${b.x - uy * width * .23},${b.y + ux * width * .23}`);
       let stitchPath = '';
       for (let step = radius * .8; step < length - radius * .8; step += width * .84) {
@@ -129,7 +126,7 @@
       stitches.setAttribute('d', stitchPath);
     });
     const crowded = new Set(result.crowded.flat());
-    nodeElements.forEach(({ group, hit, halo, face, twist, stitches, color }, id) => {
+    nodeElements.forEach(({ group, hit, halo, face, yarn, stitches, color }, id) => {
       const p = positions[id]; group.setAttribute('transform', `translate(${p.x} ${p.y})`);
       const nearest = Math.min(...positions.filter((_, other) => other !== id).map(q => E.distance(p, q)));
       // Keep neighboring knots visually separate on a small screen. The generous
@@ -137,8 +134,7 @@
       const knotRadius = Math.min(radius, Math.max(8, nearest * .38));
       hit.setAttribute('r', hitRadius); face.setAttribute('r', knotRadius); halo.setAttribute('r', knotRadius + 9 / k);
       const r = knotRadius;
-      group.querySelector('image')?.setAttribute('transform', 'scale(' + r + ')');
-      twist.setAttribute('d', `M${-.78*r},${-.22*r}Q0,${-.94*r} ${.64*r},${-.44*r}M${-.78*r},${-.02*r}Q0,${-.62*r} ${.81*r},${-.16*r}M${-.74*r},${.22*r}Q0,${.63*r} ${.7*r},${.17*r}M${-.57*r},${.53*r}Q0,${.85*r} ${.58*r},${.45*r}`);
+      yarn.setAttribute('transform', 'scale(' + r + ')');
       group.classList.toggle('selected', drag?.id === id || hint?.id === id);
       group.classList.toggle('crowded', crowded.has(id) && !won);
       group.style.opacity = won ? '.8' : '1';
@@ -236,7 +232,7 @@
   board.addEventListener('pointerdown', event => {
     if (won || drag || dialog.open || event.button !== 0 || event.isPrimary === false) return;
     const p = pointFromEvent(event); if (!p) return;
-    let id = -1, nearest = Math.max(27, 22 / scale());
+    let id = -1, nearest = hitSize(scale());
     nodes.forEach((node, index) => { const d = E.distance(node, p); if (d < nearest) { nearest = d; id = index; } });
     if (id < 0) return;
     event.preventDefault(); hint = null;

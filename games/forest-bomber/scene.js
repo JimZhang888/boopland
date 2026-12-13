@@ -2,7 +2,7 @@
   'use strict';
   const woods = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'basalt'.split(' ')) {
+    for (const key of ['basalt','raccoon','rabbit','bear']) {
       const image = new Image();
       image.src = './' + key + '.webp';
       woods[key] = image;
@@ -81,6 +81,7 @@
     if(type==='shield') { path(c,[[0,-12],[10,-8],[9,4],[0,13],[-9,4],[-10,-8]],'#c7b7d0',line); path(c,[[0,-7],[0,7],[-4,1],[0,4],[5,-2]],null,'#f9f4fa',1.4); }
     c.restore();
   }
+  const rivals = [null, woods.raccoon, woods.rabbit, woods.bear];
   function animal(c, a, t, reduced) {
     const p=E.position(a), x=(p.x+.5)*CELL, y=(p.y+.5)*CELL;
     const bounce = !reduced && a.moveLeft > 0 ? Math.sin((1-a.moveLeft/a.moveDuration)*Math.PI)*3 : 0;
@@ -88,7 +89,14 @@
     ellipse(c,0,19,17,5,'#5b6d4930');
     c.translate(0,-bounce);
     if(a.invincibleUntil>t && Math.floor(t*12)%2) c.globalAlpha=.48;
-    if (a.id === 0 && foxArt?.naturalWidth) {
+    const rival = rivals[a.id];
+    if (rival?.naturalWidth) {
+      const w = 51 * rival.naturalWidth / rival.naturalHeight;
+      c.save();
+      if (a.facing === 3) c.scale(-1,1);
+      c.drawImage(rival, -w/2, -29, w, 51);
+      c.restore();
+    } else if (a.id === 0 && foxArt?.naturalWidth) {
       c.save();
       if (a.facing === 1) c.scale(-1, 1);
       c.drawImage(foxArt, -26, -21, 52, 42);
@@ -131,11 +139,11 @@
     constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.base=document.createElement('canvas');this.base.width=W;this.base.height=H;this.cached='';this.particles=[];this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
     resize(w,h){const ratio=Math.min(window.devicePixelRatio||1,2);this.canvas.width=Math.round(w*ratio);this.canvas.height=Math.round(h*ratio);}
     terrain(s){
-      const signature=`${s.seed}:${s.stage}:${s.boxes}:${pineArt?.naturalWidth}:${woodArt?.naturalWidth}`;if(signature===this.cached)return;this.cached=signature;
-      const c=this.base.getContext('2d');c.lineJoin='round';c.lineCap='round';c.fillStyle='#c1d18e';c.fillRect(0,0,W,H);
+      const signature=`${s.seed}:${s.stage}:${s.boxes}:${pineArt?.naturalWidth}:${woodArt?.naturalWidth}:${woods.basalt?.naturalWidth}`;if(signature===this.cached)return;this.cached=signature;
+      const c=this.base.getContext('2d');c.lineJoin='round';c.lineCap='round';c.fillStyle='#e9dfa9';c.fillRect(0,0,W,H);
       for(let y=0;y<E.HEIGHT;y++)for(let x=0;x<E.WIDTH;x++){
         const n=((x*97+y*31+s.seed)%97)/97,cx=(x+.5)*CELL,cy=(y+.5)*CELL;
-        c.fillStyle=(x+y)%2?'#f1e3ad':'#e4d797';c.fillRect(x*CELL,y*CELL,CELL,CELL);
+        c.fillStyle=(x+y)%2?'#fff5c482':'#ebdf9854';c.fillRect(x*CELL,y*CELL,CELL,CELL);
         c.strokeStyle='#c7d1b563';c.lineWidth=.7;c.strokeRect(x*CELL+.5,y*CELL+.5,CELL-1,CELL-1);
         if(s.tiles[y][x]===E.FLOOR){
           const gx=x*CELL+11+n*28,gy=y*CELL+13+n*25;
@@ -156,7 +164,9 @@
       for(const b of s.bombs)if(b.explodeAt-s.time<.75){c.fillStyle='#d3aa6630';for(const p of E.blastCells(s,b))if(s.tiles[p.y][p.x]!==E.CRATE)c.fillRect(p.x*CELL+3,p.y*CELL+3,CELL-6,CELL-6);}
       for(const i of s.items)if(i.readyAt<=s.time)item(c,i.type,(i.x+.5)*CELL,(i.y+.5)*CELL,this.reduced?0:s.time);
       for(const b of s.bombs){c.save();c.translate((b.x+.5)*CELL,(b.y+.5)*CELL);const left=b.explodeAt-s.time,pulse=this.reduced?1:1+Math.sin(s.time*(left<.8?22:8))*.035;c.scale(pulse,pulse);
-        ellipse(c,0,16,19,5,'#6370502b');ellipse(c,0,2,17,18,b.ownerId===0?'#60765a':'#77766b','#465b45');
+        ellipse(c,0,16,19,5,'#6370502b');ellipse(c,0,2,17,18,b.ownerId===0?'#4d6347':'#655647','#423b2a');
+        path(c,[[-16,5],[-9,11],[8,11],[16,5],[14,12],[6,18],[-8,18],[-14,13]],'#d9a855','#81643d',1);
+        ellipse(c,-8,14,1.5,1.5,'#795129');ellipse(c,9,13,1.5,1.5,'#795129');
         path(c,[[-8,-6],[-5,-9]],null,'#cbd8b4',2.2);path(c,[[3,-15],[6,-23],[12,-26]],null,'#a48954',2);
         path(c,[[12,-30],[12,-24],[16,-27],[9,-26]],null,'#be9552',1.3);
         c.strokeStyle=left<.75?'#bf8656':'#b5c199';c.lineWidth=2;c.beginPath();c.arc(0,2,21,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,left)/E.FUSE);c.stroke();

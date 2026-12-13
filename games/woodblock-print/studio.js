@@ -7,6 +7,16 @@
   const dialog = $('dialog');
   const limit = (v, min, max) => Math.min(max, Math.max(min, v));
   const shelfLetter = n => String.fromCharCode(65 + n);
+  // Share the same bokashi wash on the proof, movable plate and album.
+  const defs=document.querySelector('.symbols defs');
+  for(const [name,tone] of Object.entries(inks)){
+    const wash=document.createElementNS('http://www.w3.org/2000/svg','linearGradient');
+    wash.id='wash-'+name;
+    wash.setAttribute('x2','18%');
+    wash.setAttribute('y2','100%');
+    wash.innerHTML='<stop stop-color="'+tone+'" stop-opacity=".72"/><stop offset=".57" stop-color="'+tone+'"/><stop offset="1" stop-color="'+tone+'" stop-opacity=".86"/>';
+    defs.append(wash);
+  }
   const frames = '<path d="M13 43V15h23M204 15h23v28M13 239v26h23m168 0h23v-26" fill="none" stroke="#88856f" stroke-opacity=".4" stroke-width=".65"/>';
   const pins = [[21,24],[218,255]];
   const fixed = pins.map(([x,y])=>'<g transform="translate('+x+' '+y+')" stroke="#666c5e" fill="none"><circle r="6" stroke-width=".8"/><path d="M-10 0H10M0 -10V10" stroke-width=".85"/></g>').join('');

@@ -55,3 +55,34 @@ html:not([lang="zh-CN"]):not([lang="ja"]):not([lang="ko"]) .title h1{letter-spac
 .stove-board { background-image: linear-gradient(#fff0c3b8, #fff0c3b8), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .prep { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 .pan-art .flame { stroke:#ce633c; }
+
+/* Keep the order slips clear against a plain night blue. */
+.orders {
+  background:#485064;
+  border-radius:7px; box-shadow:inset 0 0 0 1px #5c3b2d55;
+}
+.orders .order:not(.waiting) { background-color:#fffaeb; border-color:#ae8054; }
+.orders .order.can-serve { background-color:#f0f8df; border:2px solid #62834a; }
+.orders .order.waiting {
+  background:transparent; border:0; display:flex; align-items:flex-end; justify-content:center;
+}
+.order.waiting::before, .waiting-note svg { display:none; }
+.waiting-note {
+  background:#fff3ddeb; color:#5c402e; padding:4px 8px;
+  border-radius:7px 4px 7px 5px; font-weight:600;
+}
+.awning span:nth-child(odd) { background:#b55840; }
+.awning span:nth-child(even) { background:#fae2b5; }
+.pan.selected { background-color:#fff4d881; border-color:#865032; }
+.pan[data-ready=true] .heat-track { outline:1px solid #447947; }
+.pan[data-ready=true] .heat-fill { background:#44844c; }
+.pan-art .empty-art { stroke:#ffe3a5; }
+.pan .brown-spots { fill:#a16332; }
+.pan[data-stage=back] .pancake-base { fill:#edb35d; }
+.overlay-card .intro-art { width:100%; }
+.intro-art img { object-position:50% 28%; }
+@media(min-width:701px) and (min-height:451px) {
+  .orders { padding-inline:3%; }
+  .orders .recipe-item svg { width:34px; height:34px; }
+  .orders .recipe-item span { font-size:12px; }
+}

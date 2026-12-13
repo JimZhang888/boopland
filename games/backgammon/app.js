@@ -164,7 +164,13 @@
       const die = document.createElement('span'); let used = false;
       if (match.turn) { const at = left.indexOf(value); used = at < 0; if (!used) left.splice(at, 1); }
       die.className = 'die' + (used ? ' used' : '') + (match.lastRoll?.opening && i === 1 ? ' ai-die' : '');
-      die.textContent = value || '·';
+      if (value) {
+        // Diagonal pairs, then the middle pair for six. Odd rolls also use the centre.
+        const dots = [[7,7], [25,25], [7,25], [25,7], [7,16], [25,16]].slice(0, value - value % 2);
+        if (value % 2) dots.push([16,16]);
+        die.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true">' +
+          dots.map(([x,y]) => '<circle cx="' + x + '" cy="' + y + '" r="3.2"/>').join('') + '</svg>';
+      } else die.textContent = '·';
       die.setAttribute('role', 'img'); die.setAttribute('aria-label', value ? t(used ? 'dieUsed' : 'dieLabel', { value }) : t('opening'));
       container.append(die);
     });

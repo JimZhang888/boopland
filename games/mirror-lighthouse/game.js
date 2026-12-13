@@ -115,7 +115,7 @@
     ).join(' ');
     const rays = byId('rays');
     rays.replaceChildren();
-    for (const [stroke, width] of [['#f3e4b9', 10], ['#a87c37', 4.4], ['#f3d98d', 2]]) {
+    for (const [stroke, width] of [['#fff4bd99', 14], ['#b36c25', 6], ['#ffd16a', 4.5], ['#fff7d1', 2]]) {
       rays.append(svg('path', { d, stroke, 'stroke-width': width }));
     }
     const objects = byId('objects');
@@ -125,13 +125,15 @@
       const group = svg('g', { transform: 'translate(' + point(cell.x) + ' ' + point(cell.y) + ')' });
       const kind = kindOf(cell);
       if (kind === 'tower' && result.lit.has(cell.id)) {
-        group.style.setProperty('--window', '#f6d080');
+        group.style.setProperty('--window', '#fff6a8');
+        group.append(svg('circle',{cy:-33,r:23,fill:'#ffdc717a'}));
         group.append(symbol('flare'));
       }
       let transform = '';
       if (cell.index !== undefined && (mask & (1 << cell.index))) transform = 'scale(-1 1)';
-      if (kind === 'lamp') transform = 'rotate(' + (cell.direction - 1) * 90 + ')';
       group.append(symbol(art[kind], transform ? { transform } : {}));
+      // The source stays upright even on maps that send light north.
+      if (kind === 'lamp') group.append(symbol('emission', { transform: 'rotate(' + (cell.direction - 1) * 90 + ')' }));
       objects.append(group);
     }
   }
@@ -142,6 +144,7 @@
     byId('chart-title').textContent = tr('name' + (current + 1));
     // The four challenge charts share the handbook's localized objective.
     byId('brief').textContent = tr(current < 6 ? 'brief' + (current + 1) : 'rules');
+    document.querySelector('.plate').classList.toggle('lit',result.complete);
     byId('status').textContent = tr(result.complete ? (completed.size === maps.length ? 'all' : 'ready') : 'lit');
     byId('count').textContent = result.lit.size + ' / ' + map.targets.length;
     byId('action-label').textContent = tr(result.complete ? (current === maps.length - 1 && completed.size === maps.length ? 'again' : 'next') : 'hint');

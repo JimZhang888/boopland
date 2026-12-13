@@ -89,6 +89,35 @@ test('real Chromium verifies file URLs, inputs, layouts, saves and campaign UI',
         check(); await context.close();
       });
     }
+    await t.test('illustrated guide, deck and journal stay usable when the viewport changes', async () => {
+      const context = await browser.newContext({ viewport: {width:390, height:844}, reducedMotion:'reduce' });
+      const page = await context.newPage(), check = await observe(page);
+      await page.goto(entry + '?lang=zh-CN');
+      assert.ok(await page.locator('.welcome-cover').evaluate(img => img.complete && img.naturalWidth > 0));
+      await page.locator('[data-action="guide"]').click();
+      assert.equal(await page.locator('.instruction .emblem').count(), 5);
+      await page.locator('[data-action="close"]').click();
+      await page.locator('[data-action="start"]').click();
+      for (const [width,height] of [[390,844],[360,640],[844,390],[1024,768],[1920,1080]]) {
+        await page.setViewportSize({width,height});
+        await page.waitForFunction(() => {
+          const field = document.getElementById('field'), wrap = field.parentElement;
+          return Math.abs(field.clientWidth - Math.min(wrap.clientWidth, wrap.clientHeight * 1.25)) < 2;
+        });
+        await noPageScroll(page);
+        for (const selector of ['#field','.hud','#stick','#bag','#horn','#fire-toggle']) await inViewport(page, selector);
+        const deck = width >= 1024 ? '.side-orb' : '.deck-token';
+        await inViewport(page, deck + ':first-child');
+        await inViewport(page, deck + ':last-child');
+        assert.equal(await page.locator(deck + ' .orb-dot').count(), 3);
+        const target = await page.locator(deck).first().boundingBox(), field = await page.locator('#field').boundingBox();
+        assert.ok(target.x + target.width <= field.x || target.x >= field.x + field.width || target.y >= field.y + field.height);
+        await page.locator(deck).first().click();
+        assert.equal(await page.locator('.recipe .orb-dot').count(), 6);
+        await page.locator('[data-action="close"]').click();
+      }
+      check(); await context.close();
+    });
     await t.test('legal campaign checkpoints bind reward, fusion, buildings, victory and restart', async () => {
       const context = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true });
       const page = await context.newPage(), check = await observe(page);

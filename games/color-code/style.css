@@ -41,8 +41,38 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-he
 
 .ledger { background: url("../../assets/game-grain.svg"), repeating-linear-gradient(0deg, transparent 0 25px,#6d7b7330 25px 26px), #fff6e1; }
 .input-card {background:url("../../assets/desk-timber.svg"),#efca8a; border-color:#a9793d;}
-.token.c0 {--chip:#df8764}.token.c1{--chip:#f1c356}.token.c2{--chip:#a3c26e}.token.c3{--chip:#83bed2}.token.c4{--chip:#c7a0c7}.token.c5{--chip:#edac58}
-.token {background-image:radial-gradient(ellipse at 32% 26%,#fff3b85c,transparent 48%,#6734173b),url("../../assets/game-grain.svg");box-shadow:inset 0 0 0 2px #fff1c675,0 2px #875534;}
+.token.c0 { --stamp:url("./stamp-0.webp"); }
+.token.c1 { --stamp:url("./stamp-1.webp"); }
+.token.c2 { --stamp:url("./stamp-2.webp"); }
+.token.c3 { --stamp:url("./stamp-3.webp"); }
+.token.c4 { --stamp:url("./stamp-4.webp"); }
+.token.c5 { --stamp:url("./stamp-5.webp"); }
+.token {
+  border:0; background:var(--stamp) center/contain no-repeat;
+  box-shadow:none; filter:drop-shadow(0 1px .75px #663e2259);
+}
+.token svg { visibility:hidden; }
+.envelope {
+  background:linear-gradient(27deg, transparent 49%, #a0713b66 50%, transparent 51%) top left/50% 64% no-repeat,
+             linear-gradient(-27deg, transparent 49%, #a0713b66 50%, transparent 51%) top right/50% 64% no-repeat,
+             url("../../assets/game-grain.svg"), #eed6a4;
+}
+.envelope h2 { background:#f4e0bb; padding:0 4px; border-radius:3px; }
+.slot.selected {
+  background:transparent; outline:none; box-shadow:none; position:relative;
+}
+.slot.selected::before {
+  content:""; position:absolute; height:min(90%,44px); max-width:95%; aspect-ratio:1;
+  border:2px dashed #90633a; background:#ffefca; border-radius:50% 48% 52% 49%; pointer-events:none;
+}
+.slot.selected > span { position:relative; }
+.slot.selected:focus-visible { outline:2px solid #385f54; }
+@media (forced-colors:active) {
+  .token svg { visibility:visible; }
+  .slot.selected::before { border-color:Highlight; }
+}
+.row.current { background:#dce9d3c9; }
+.feedback { font-weight:600; color:#445c40; }
 .slot .hole { background-color:#efd6ae;box-shadow:inset 1px 2px 2px #824c2647; }
 
 /* Play surface */

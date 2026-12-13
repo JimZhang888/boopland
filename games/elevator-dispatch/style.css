@@ -142,3 +142,13 @@ h2 { font:600 17px/1.18 var(--serif); }
 .blueprint { background-image: linear-gradient(#fff6d852, #fff6d852), url("../../assets/paper-play/vale.webp"); background-size: 100% 100%; background-position: center; background-repeat: no-repeat; }
 .keys-box { background-image: linear-gradient(#fff5e3a3, #fff5e3a3), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .floor-key { border-radius:45% 52% 43% 55%; box-shadow:inset 0 0 0 2px #fff0bc; }
+
+.floor-key, .floor-key:hover {
+  border:0; box-shadow:none; color:#56391e; background:transparent url("./brass-key.webp") center / contain no-repeat;
+  filter:drop-shadow(0 2px 1px #652f184d);
+}
+.floor-key:hover { filter:brightness(1.06) drop-shadow(0 2px 1px #652f184d) }
+.seat.full { background-color:#fff2ce; border-color:#ad7840 }
+.seat.full svg { display:none }
+.seat.full::before { content:""; width:33%; height:100%; background:var(--portrait) center bottom / contain no-repeat }
+#lift { filter:drop-shadow(1px 2px 1px #4822004d) }

@@ -18,11 +18,11 @@
 
 ## 文件与接入
 
-普通 HTML/CSS/JS，无构建、依赖安装、CDN 或数据请求；资源均为相对路径，可通过 `file://` 或静态服务器访问，也支持网站子目录。物件与封面为本目录内的原创 SVG，未使用参考游戏的素材。
+普通 HTML/CSS/JS，无构建、依赖安装、CDN 或数据请求；资源均为相对路径，可通过 `file://` 或静态服务器访问，也支持网站子目录。行李格块按实际轮廓绘制缝线，格内使用本地物件插图。
 
 - `engine.js`：关卡、旋转、碰撞、撤销及提示求解。
 - `game.js`：鼠标、触摸、键盘、存储和界面状态。
-- `art.js`、`cover.svg`、`paper.svg`：物件、旅行插画、封面和纸纹。
+- `art.js`、`keepsakes/`、`trip-*.webp`、`trunk.webp` 负责收纳物件、六站明信片和合箱插画。
 - `translations.js`：全站八国语言文案，使用根目录 `i18n.js`。
 - `verify.cjs`：运行 `node games/suitcase-story/verify.cjs`，验证关卡可解性、物件连通性、碰撞、撤销、存储校验、翻译、资源和大厅登记。
 

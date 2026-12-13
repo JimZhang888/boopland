@@ -47,3 +47,17 @@ button,a{font:inherit}button{min-height:44px;border:1px solid #9ba995;border-rad
 .track i, #interact:enabled { background:#50694a; }
 .actions #brake.selected { color:#4f361f; background:#f8d78f; border-color:#a0672f; }
 .move-pad button { background:#ffefc8; border-color:#977349; color:#61482b; }
+
+html body {background:linear-gradient(#e6edeb,#fbf3df 36%,#ede4cf)}
+.shell .dashboard {background:linear-gradient(#fff7e6e8,#fff7e6f0),url(floor.webp) center/cover}
+.shell .stage {border-color:#47584f;box-shadow:0 2px #a68053,1px 4px 7px #41362030}
+.paper-modal .modal-heading {border-color:#bca57b}
+.dashboard .track i {background:#5a785b}
+
+.paper-modal .salvage-cover {object-fit:contain;background:#fff0d8}
+.guide-list span:nth-of-type(-n+4) {color:transparent;background:transparent center/contain no-repeat}
+.guide-list span:nth-of-type(1) {background-image:url(salvage-wagon.webp)}
+.guide-list span:nth-of-type(2) {background-image:url(salvage-vase.webp)}
+.guide-list span:nth-of-type(3) {background-image:url(salvage-crate.webp)}
+.guide-list span:nth-of-type(4) {background-image:url(salvage-rover.webp)}
+.paper-modal .ledger {background:linear-gradient(#fff7e0c9,#fffae9ce),url(floor.webp) center/cover}

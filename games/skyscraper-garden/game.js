@@ -30,16 +30,24 @@
   function tower(height) {
     const roof = 89 - height * 13;
     const windows = Array.from({ length:height }, (_, i) =>
-      `<path d="M6 ${roof+5+i*13}l7-.2v8H6z m11 0h7v8h-7z" fill="#fff8df" stroke="#7e63499c" stroke-width=".85"/>`
+      `<g transform="translate(0 ${roof + 4 + i * 13})">
+        <path d="M6 1l7-.2v8H6z M17 1h7v8h-7z" fill="#fff9df" stroke="#775534" stroke-width=".9"/>
+        <path d="M6.5 2h6m5 0h6" stroke="#b7c7af" stroke-width="1.6"/>
+        <path d="M5 9.7h9m2 0h9" stroke="#78412685" stroke-width="1"/>
+      </g>`
     ).join('');
     return `<svg viewBox="0 0 36 96" class="tower" aria-hidden="true" data-height="${height}">
       <ellipse cx="17" cy="91" rx="16" ry="2.2" fill="#85674635"/>
       <g stroke="#856341" stroke-width="1.15" stroke-linejoin="round">
         <path d="M2 91L2 ${roof}l5-4 27 .4-.3 ${90-roof}L29 91Z" fill="var(--wall)"/>
+        <rect x="3" y="${roof}" width="26" height="${91-roof}" fill="url(#facade-wash)" stroke="none"/>
+        <rect x="3" y="${roof}" width="26" height="${91-roof}" fill="url(#brick-hatch)" stroke="none"/>
         <path d="M29 91V${roof}l5-4-.3 ${90-roof}Z" fill="#78462d38"/>
         <path d="M2 ${roof}l5-4 27 .4-5 4Z" fill="#fff1c1"/>
         <path d="M4 89l-.2 ${roof-87}h23" fill="none" stroke="#fff5cf9e"/>
+        <path d="M3 ${roof + 1}h25v3H3Z" fill="#643f232e" stroke="none"/>
         ${windows}
+        <path d="M4 91q-4-2-2-5 3-2 4 1 4-2 5 4Z" fill="#91ac56" stroke="#637747" stroke-width=".7"/>
       </g>
     </svg>`;
   }
@@ -114,6 +122,7 @@
     $('keypad').replaceChildren(...Array.from({ length: n }, (_, i) => {
       const b = button(String(i + 1), () => act({ type: 'input', value: i + 1 }), state.notesMode ? 'note-key' : '');
       b.dataset.value = i + 1;
+      if (!state.notesMode) b.insertAdjacentHTML('afterbegin', tower(i + 1));
       b.setAttribute('aria-label', state.notesMode ? t('noteValues', { values: i + 1 }) : t('height', { value: i + 1 }));
       b.disabled = Boolean(level.givens[state.selected]) || state.status === 'won'; return b;
     }));

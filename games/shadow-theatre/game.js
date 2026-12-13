@@ -45,6 +45,34 @@ function compareShadowMasks(target, targetArea, actual) {
       cutHatch.quadraticCurveTo(col + 3, row - 2, col + 6 + offset, row - 3);
     }
   }
+
+  // Painted ornament is clipped inside the leather. Picking and scoring use bare silhouettes.
+  function rosette(ctx,x,y,r) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.fillStyle='#f8cc76';
+    for(let i=0;i<6;i++){
+      ctx.rotate(Math.PI/3);
+      ctx.beginPath();
+      ctx.ellipse(r*.64,0,r*.32,r*.14,0,0,Math.PI*2);
+      ctx.fill();
+    }
+    ctx.beginPath();ctx.arc(0,0,r*.22,0,Math.PI*2);
+    ctx.fillStyle='#fff0af';ctx.fill();
+    ctx.restore();
+  }
+  const ornaments=new Map([
+    [parts.swallow.fixed[0], [[8,-3,7],[-5,3,4],[21,-7,4],[-23,13,2.8]]],
+    [parts.wing.fixed[0], [[3,-24,6],[-8,-38,4],[-17,-44,2.5]]],
+    [parts.flight.moving[0], [[11,-24,6],[-2,-36,3.5]]],
+    [parts.fox.fixed[0], [[-12,9,8],[-23,15,4],[24,-22,5]]],
+    [parts.scholar.fixed[0], [[2,28,6],[7,4,3.5]]],
+    [parts.lady.fixed[0], [[0,3,5],[18,29,6]]],
+    [parts.parasol.moving[0], [[-27,-54,4],[32,-54,4]]],
+    [parts.leaf.fixed[0], [[-33,2,5],[18,-10,5]]],
+    [parts.butterfly.fixed[0], [[-20,26,4],[-31,-5,3]]],
+    [parts.butterfly.fixed[1], [[20,26,4],[31,-5,3]]]
+  ]);
   function drawCut(ctx, cut, painted) {
     ctx.fillStyle = painted ? cut.color : '#333c32';
     ctx.fill(cut.shape, 'evenodd');
@@ -61,7 +89,11 @@ function compareShadowMasks(target, targetArea, actual) {
     ctx.strokeStyle = '#52393236'; ctx.lineWidth = .48; ctx.stroke(cutHatch);
     ctx.lineCap='round'; ctx.lineJoin='round';
     ctx.lineWidth=1.5; ctx.strokeStyle='#433d35'; ctx.stroke(cut.shape);
-    ctx.strokeStyle='#e2c89a'; ctx.lineWidth=1.05; ctx.stroke(cut.etch);
+    ctx.lineWidth=3.6; ctx.strokeStyle='#51231b6b'; ctx.stroke(cut.shape);
+    ctx.strokeStyle='#fbe0a0'; ctx.lineWidth=1.05; ctx.stroke(cut.etch);
+    ctx.lineWidth=.75;ctx.strokeStyle='#f4bd67';ctx.setLineDash([1,2]);
+    ctx.stroke(cut.shape);
+    for(const flower of ornaments.get(cut)||[]) rosette(ctx,...flower);
     ctx.restore();
   }
   function drawLocal(ctx, actor, painted) {
@@ -195,9 +227,14 @@ function compareShadowMasks(target, targetArea, actual) {
     if(!solved) actors.forEach((a,i)=>{
       const endX=a.x+(i%2===0?-35:35);
       context.beginPath();context.moveTo(a.x,a.y);context.lineTo(endX,H+y/k+2);
-      context.strokeStyle=i===selected?'#76655593':'#8b776553';context.lineWidth=1.1/k;context.stroke();
+      context.strokeStyle=i===selected?'#754824':'#83583291';context.lineWidth=2.6/k;context.stroke();
+      context.strokeStyle=i===selected?'#f4c566':'#f6d79195';context.lineWidth=1.1/k;context.stroke();
     });
+    context.save();
+    context.shadowOffsetX=1.3*dpr;context.shadowOffsetY=2*dpr;
+    context.shadowBlur=3*dpr;context.shadowColor='#72311455';
     actors.forEach(a=>drawActor(context,a,true));
+    context.restore();
     if(!solved) {
       const a=actors[selected];
       context.beginPath();context.arc(a.x,a.y,3.5/k,0,Math.PI*2);

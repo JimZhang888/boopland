@@ -25,3 +25,7 @@ button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;color:inher
 .goalbar { background-color: #f5e5bd; border-color: #ccab74; }
 .dpad button:enabled { background: url("../../assets/game-grain.svg"), #fff7df; color: #554431; border-color: #bca47e; box-shadow: inset 0 -2px #9a744a1c, 1px 1px #7d583825; border-radius: 6px 4px 7px 4px; }
 .map-stamp { color: #744421; border-color: #946139; }
+
+.modal-body .intro-cover { object-fit:cover; object-position:center 39%; }
+.goalbar { background-image:linear-gradient(95deg,#fff4d9f5,#fff4d9b8),url("strata.webp"); background-size:cover; }
+#stage { border-color:#a1825d; box-shadow:0 2px 0 #93714c42; }

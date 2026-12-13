@@ -1,0 +1,30 @@
+/* Four suits across, with separate queen and king illustrations. */
+.ink-pip {
+  display:block;
+  width:1em;
+  height:1em;
+  pointer-events:none;
+  background:url("./pencil-suits.webp") var(--suit-x,0%) var(--court-y,0%) / 400% 300% no-repeat;
+}
+.ink-pip[data-suit="♦"] { --suit-x:33.3333%; }
+.ink-pip[data-suit="♠"] { --suit-x:66.6667%; }
+.ink-pip[data-suit="♥"] { --suit-x:100%; }
+.ink-pip[data-rank="Q"] { --court-y:50%; }
+.ink-pip[data-rank="K"] { --court-y:100%; }
+
+/* Illustrate the rule with the same suit artwork as the playable hand. */
+.deck-example {
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  margin:12px auto; color:#3d4939; font:600 17px Georgia,serif;
+}
+.deck-example b {
+  display:grid; justify-items:center; gap:2px; padding:3px 6px 6px;
+  background:#fff9e8; border:1px solid #b49669; border-radius:5px 4px;
+  box-shadow:0 2px 0 #c1a77a,1px 3px 3px #85603a35;
+}
+.deck-example b:nth-child(odd) { transform:rotate(-4deg); }
+.deck-example b:nth-child(even) { transform:rotate(3deg); }
+.deck-example .ink-pip { font-size:23px; }
+.deck-example b:has([data-suit="♥"],[data-suit="♦"]) { color:#ac3d29; }
+.deck-example em { margin:0 8px; font-style:normal; color:#8a5527; }
+@media (max-height:600px) { .deck-example { display:none; } }

@@ -78,3 +78,11 @@ dialog{color:var(--ink);padding:0;background:var(--card);width:min(660px,calc(10
   .stage + .decision-panel { padding-top: 49px; }
   .scene-bottom { bottom: 3px; }
 }
+
+svg .study { display:none; }
+svg .painting { visibility:visible; }
+.scene svg { filter:drop-shadow(0 2px 4px #62401b22); }
+.scene {
+  background:url("../../assets/game-grain.svg"),
+             linear-gradient(90deg,#f3e1bf,#fcf5e6 25% 75%,#f3e1bf);
+}

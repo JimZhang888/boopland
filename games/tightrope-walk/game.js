@@ -49,7 +49,7 @@
     const windText = t(phase,{arrow:wind.direction>0?'→':'←'});
     put('wind-text',windText);
     byId('weather').dataset.phase = phase;
-    put('distance',distance(state.distance));
+    put('distance',integers.format(Math.floor(state.distance))+' / '+distance(state.route.length));
     put('timer',decimals.format(state.time)+' s');
     put('angle',String(Math.round(state.angle))+'°');
     put('status',currentStatus());
@@ -75,12 +75,11 @@
     }
   }
   function render(focus=false) {
-    const retry=byId('quality-retry');if(retry)retry.hidden=!['crossed','fell','paused'].includes(mode);
+    byId('quality-retry').hidden=!['crossed','paused'].includes(mode);
     sheet.dataset.mode=mode;
     put('place',t('stage'+state.stage));
     put('stage-no','0'+(state.stage+1)+' / 03');
     [...byId('itinerary').children].forEach((node,i)=>{
-      node.classList.toggle('current',i===state.stage);
       node.classList.toggle('done',i<state.stage || (mode==='crossed' && i===state.stage));
       if(i===state.stage) node.setAttribute('aria-current','step'); else node.removeAttribute('aria-current');
     });
@@ -109,15 +108,14 @@
         button=t(final?'replay':'next'); resultCells(scores[state.stage]);
       }
       put('panel-title',title); put('panel-copy',copy); put('panel-action',button);
-      byId('panel-copy').tabIndex=mode==='help'?0:-1;
-      if(focus) {panel.scrollTop=0; panel.focus({preventScroll:true});}
+      byId('panel-body').tabIndex=mode==='help'?0:-1;
+      if(focus) {byId('panel-body').scrollTop=0; panel.scrollTop=0; panel.focus({preventScroll:true});}
     }
     byId('timerBox').title=t('time'); byId('distanceBox').title=t('distance');
     readings(mode==='fell'?1:0);
   }
   GameQuality.button('quality-retry','retry',()=>{
-    if(!['crossed','fell','paused'].includes(mode))return;
-    state=RopeWalk.start(state.stage);updateMode('walking');
+    if(['crossed','paused'].includes(mode)) begin(state.stage);
   },action);
   function updateMode(next, focus=true) {
     cancelAnimationFrame(frame); frame=0; last=null; bank=0; resetInput(); mode=next;

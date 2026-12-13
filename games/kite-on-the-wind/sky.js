@@ -30,6 +30,10 @@ const KiteSky = (() => {
   new ResizeObserver(size).observe(canvas);
   kite.onload = () => { if (last) draw(...last); };
   lake.onload = kite.onload;
+  const reel=new Image(), sock=new Image();
+  reel.onload=sock.onload=kite.onload;
+  reel.src='./reel.webp';
+  sock.src='./windsock.webp';
   kite.src = 'swallow.webp';
   function cloud(x,y,k) {
     ctx.save(); ctx.translate(x,y); ctx.scale(k,k);
@@ -85,19 +89,35 @@ const KiteSky = (() => {
     }
     ctx.restore();
   }
-  function windsock(x,y,k,f,t) {
+  function windsock(x,y,k,f,t,poster) {
     ctx.save();ctx.translate(x,y);ctx.scale(k,k);
     // A moored float keeps the wind indicator grounded on the lake.
     path('M-19 5q9 2 28 0m-20 4 18 1m-9 4 6 1',null,'#799189',1.2);
     path('M-12 1Q-10-6 0-6Q9-6 12 2Q6 7-12 4Z','#bf6945','#795b44',1.3);
     path('M-8-1q8 2 16 0',null,'#ffedbf',2.8);
+    if(poster && sock.naturalWidth) {
+      ctx.scale(f<0?-1:1,1);
+      ctx.drawImage(sock,-3,-62,56,58);
+      ctx.restore();
+      return;
+    }
     path('M0-5 2-57',null,'#765b42',2);
     path('M2-6 4-55',null,'#fff2cb',1);
-    const end=5+Math.abs(f)*34, drop=17*(1-Math.abs(f));
+    const strength=Math.min(1,Math.abs(f));
     ctx.translate(2,-54);ctx.scale(f<0?-1:1,1);
-    const tip=drop+(quiet.matches?0:Math.sin(t*3)*1.5);
-    path(`M1-4Q${end*.45} -2 ${end} ${tip}l0 4Q${end*.4} 4 1 5Z`,'#c5886d','#7f8070',.9);
-    path(`M${end*.35} 0l-1 5m${end*.29} -3v4`,null,'#e5d3ad',2.6);ctx.restore();
+    // The streamer's droop indicates wind strength even with motion reduced.
+    const tip=17*(1-strength)+(quiet.matches?0:Math.sin(t*3)*1.5);
+    const end=9+strength*34;
+    path('M0 0 6-6V6Z',null,'#845433',1);
+    const edge=(u,side)=>[6+end*u,tip*u*u+side*(6-3.5*u)];
+    for(let j=0;j<5;j++){
+      const a=j/5,b=(j+1)/5;
+      const outline=[edge(a,-1),edge(b,-1),edge(b,1),edge(a,1)];
+      path('M'+outline.join('L')+'Z',j%2?'#ffedc6':'#c95531','#884822',.7);
+      path('M'+edge(a,-.5)+'L'+edge(b,-.5),null,'#fff0c780',1.5);
+    }
+    ellipse(6,0,2.2,6,'#963e26','#70391e');
+    ctx.restore();
   }
   function tail(x,y,length,forecast,t) {
     const sway=Math.max(-1,Math.min(1,forecast*1.4));
@@ -106,16 +126,20 @@ const KiteSky = (() => {
     for(let j=1;j<=24;j++)ctx.lineTo(...at(j/24));
     ctx.strokeStyle='#6c7166';ctx.lineWidth=1.2;ctx.stroke();
     for(let j=1;j<=4;j++){
-      const n=j/4.5,[bx,by]=at(n),[nx,ny]=at(n+.02),s=Math.min(8,length*.075)*(1-n*.35);
+      const n=j/4.5,[bx,by]=at(n),[nx,ny]=at(n+.02),s=Math.min(11,length*.105)*(1-n*.35);
       ctx.save();ctx.translate(bx,by);ctx.rotate(Math.atan2(ny-by,nx-bx)-Math.PI/2+.2);
-      path(`M0 0l${-s} ${-s*.62}l0 ${s}Z M0 0l${s} ${-s*.43}l-1 ${s*1.12}Z`,j%2?'#b7816b':'#d4b883','#6b7365',.8);
+      path(`M0 0l${-s} ${-s*.62}l0 ${s}Z M0 0l${s} ${-s*.43}l-1 ${s*1.12}Z`,j%2?'#c24e31':'#f6b744','#6b7365',.8);
       path(`M${-s*.68} ${-s*.25} 0 0 ${s*.62} ${-s*.12}`,null,'#f8e5c9',.62);
       ctx.restore();
     }
   }
   function gate(x,y,space,t,alt) {
     const flag=Math.max(12,Math.min(26,width*.036));
-    ctx.save();ctx.translate(x,y);ctx.setLineDash([3,5]);
+    ctx.save();ctx.translate(x,y);
+    const wash=ctx.createLinearGradient(-flag,0,flag,0);
+    wash.addColorStop(0,'#fff5ab00'); wash.addColorStop(.5,'#fff5ab77'); wash.addColorStop(1,'#fff5ab00');
+    ctx.fillStyle=wash;ctx.fillRect(-flag,-space,flag*2,space*2);
+    ctx.setLineDash([3,5]);
     path(`M0 ${-space}v${space*2}`,null,'#707c6c',1.2);
     ctx.setLineDash([]);
     for(const d of [-1,1]){
@@ -123,7 +147,8 @@ const KiteSky = (() => {
       path(`M0 0 1 ${d*17}`,null,'#5d6d5c',2);
       const wave=Math.sin(3*t+d)*2;
       path(`M1 ${d*3}q${flag*.45} ${-d*3+wave} ${flag} ${d*1+wave}l-5 ${d*4} 4 ${d*4}q${-flag*.5} ${-d*3} ${-flag+1} ${d*1}Z`,'#d77148','#804f35',1);
-      path(`M-5 0h6`,null,'#687564',1.5);ctx.restore();
+      path(`M3 ${d*6}q${flag*.28} ${wave} ${flag*.53} ${d*2}`,null,'#ffe097',1.6);
+      ellipse(0,0,3.1,3.1,'#fff5cb','#704b31');ctx.restore();
     }
     ctx.font='600 13px Georgia,serif';ctx.textAlign='center';ctx.fillStyle='#495c4e';
     ctx.fillText(alt+' m',0,-space-21);ctx.restore();
@@ -142,7 +167,7 @@ const KiteSky = (() => {
     path('M5-18l12 2m-8-6 22 3m30 11 14 4M19-11l7 1',null,'#f4dfb4',1.8);
     ctx.restore();
     tree(42*k,h-12*k,Math.max(.48,k)*1.12,forecast,artTime);
-    windsock(w*.86,h*.899,Math.max(.65,k),forecast,artTime);
+    windsock(w*.86,h*.899,Math.max(.65,k),forecast,artTime,poster);
     const narrow=w<=640&&h/w>.77;
     const baseY=h*.923, range=h*.79;
     const toY=alt=>baseY-range*alt/95;
@@ -172,11 +197,16 @@ const KiteSky = (() => {
     }
     ctx.restore();
     ctx.save();ctx.translate(anchorX,anchorY);ctx.scale(Math.max(.78,k),Math.max(.78,k));ctx.rotate(-.38);
-    path('M-13-5H11V5H-13Z','#c89059','#74563e');
-    path('M-9-5Q0-7 7-5V5Q0 7-9 5Z','#f5deae','#966843');
-    path('M-7-5l1 9m2-9 1 10m3-10 1 10m3-10 1 9',null,'#af8459',1.1);
-    path('M-13-8v16m24-16v16',null,'#774e33',4);
-    path('M-13-8v14m24-14v14',null,'#e2aa65',2);
+    if(reel.naturalWidth) {
+      const size=Math.min(poster?50:42, h*.074/Math.max(.78,k));
+      ctx.drawImage(reel,-size/2,-size*.232,size,size*.464);
+    } else {
+      path('M-13-5H11V5H-13Z','#c89059','#74563e');
+      path('M-9-5Q0-7 7-5V5Q0 7-9 5Z','#f5deae','#966843');
+      path('M-7-5l1 9m2-9 1 10m3-10 1 10m3-10 1 9',null,'#af8459',1.1);
+      path('M-13-8v16m24-16v16',null,'#774e33',4);
+      path('M-13-8v14m24-14v14',null,'#e2aa65',2);
+    }
     ctx.restore();
     const angle=poster?-.24:stalled?1.16:-.19-airflow*.19+s.speed*.008;
     // Rotate the attachment with the wing, but let the ribbon bend downwind in world space.

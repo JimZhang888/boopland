@@ -40,6 +40,9 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
     await navigate(url);
     check(await evaluate('document.getElementById("dialog-title").textContent.includes("小豆")'),'file entry displays translated introduction');
+    await evaluate('document.fonts.ready.then(()=>true)');
+    await screenshot('opening');
+    check(await evaluate('document.querySelector(".frontispiece img").naturalWidth>0'),'opening illustration loaded');
     await click('#primary');
     check(await evaluate('document.getElementById("overlay").hidden'),'start closes introduction');
     const initial=await state();
@@ -55,7 +58,7 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
       await evaluate(`BooplandI18n.setLanguage(${JSON.stringify(lang)},false)`);
       for(const [width,height] of viewports){
         await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900});await sleep(25);
-        const r=await layout();check(r.scrollWidth<=width+1&&r.scrollHeight<=height+1,lang+' '+width+'×'+height+' no page overflow');
+        const r=await layout();check(r.scrollWidth<=width&&r.scrollHeight<=height,lang+' '+width+'×'+height+' no page overflow');
         for(const box of r.rects)check(box.x>=-1&&box.y>=-1&&box.right<=width+1&&box.bottom<=height+1,lang+' '+width+'×'+height+' visible '+box.selector);
         check(r.lang===lang&&r.back.includes('lang='+lang),'locale and lobby link '+lang);
         check(r.dialog.y>=50&&r.dialog.bottom<=height+1,'dialog stays below navigation and inside viewport');
@@ -65,7 +68,11 @@ let report={status:'running',browser:'',passed:0,failed:0,viewports:[],languages
     report.viewports=viewports;report.languages=languages;
     await evaluate('BooplandI18n.setLanguage("zh-CN",false)');
     for(const [name,width,height] of [['desktop',1280,720],['portrait',390,844],['landscape',568,320]]){
-      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900});await click('#primary');await sleep(80);await screenshot(name);await press('p');
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<900});
+      await evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true))))');
+      await click('#primary');await sleep(80);
+      check(await evaluate('document.body.dataset.view==="playing" && document.querySelector("#board").checkVisibility({visibilityProperty:true})'),name+' screenshot shows playable board');
+      await screenshot(name);await press('p');
     }
     await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await click('#primary');
     await click('#route');check(await evaluate('document.getElementById("route").getAttribute("aria-pressed")==="true"'),'route button shows guidance');

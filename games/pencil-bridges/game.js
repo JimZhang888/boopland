@@ -81,9 +81,11 @@
       const node = svgElement('g', { transform: `translate(${point.x} ${point.y})`, class: `island${complete ? ' complete' : ''}${selected === n.id ? ' selected' : ''}${visibleNeighbors.includes(n.id) ? ' neighbor' : ''}${highlighted ? ' hinted' : ''}`, 'data-node': n.id, tabindex: '0', role: 'button', 'aria-label': label, 'aria-pressed': selected === n.id });
       node.append(svgElement('circle', { r: Math.min(gap * .47, Math.max(22, r + 3)), class: 'touch-target' }));
       node.append(svgElement('path', { d: shore(r), class: 'shore' }));
-      node.append(svgElement('path', { d: shore(r - 2.5), class: 'pencil', transform: 'rotate(5)' }));
-      node.append(svgElement('path', { d: 'M-18 4q2 2 4 2m25-17 4 1m-2 23 5-2', class: 'shore-marks', 'aria-hidden': 'true', transform: 'scale(' + (r / 23) + ')' }));
-      node.append(svgElement('path', { d: 'M-22 16q3 2 7 1m28-38q5 1 7 4', class: 'coast-marks', 'aria-hidden': 'true', transform: 'scale(' + (r / 23) + ')' }));
+      node.append(svgElement('image', {
+        href: complete ? './grass.webp' : './sand.webp',
+        x: -r, y: -r, width: 2*r, height: 2*r,
+        'aria-hidden': 'true', 'pointer-events': 'none'
+      }));
       node.append(svgElement('circle', { r: r + 4, class: 'focus-ring' }));
       node.append(svgElement('text', { x: 0, y: 1, style: `font-size:${Math.min(38, r * 1.06)}px` }, n.need));
       node.append(svgElement('text', { x: -r * .48, y: -r * .54, style: `font-size:${Math.max(7, r * .34)}px;font-weight:400;fill:#60532e` }, islandName(n.id)));

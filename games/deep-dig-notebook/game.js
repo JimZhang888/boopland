@@ -2,8 +2,9 @@
   'use strict';
   const sketches = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'canvas-tent copper crystal basalt'.split(' ')) {
+    for (const key of 'canvas-tent copper crystal basalt strata'.split(' ')) {
       const image = new Image();
+      image.addEventListener('load', draw);
       image.src = './' + key + '.webp';
       sketches[key] = image;
     }
@@ -66,19 +67,7 @@
     ctx.restore();
   }
   function campsite(w, ground, tile) {
-    const sky = ctx.createLinearGradient(0, ground - 3 * tile, 0, ground);
-    sky.addColorStop(0, '#e2ece3'); sky.addColorStop(.8, '#fff2d8');
-    ctx.fillStyle=sky; ctx.fillRect(0,0,w,ground);
-    ctx.fillStyle='#ffdda2'; ctx.beginPath();
-    ctx.arc(.79*w,ground-1.95*tile,.38*tile,0,2*Math.PI); ctx.fill();
-    for(let i=0;i<2;i++) {
-      const ridge=[[0,ground]];
-      for(let x=0;x<w+tile*.5;x+=tile*.5) {
-        const y=ground-tile*(1.05-.55*i+.21*Math.sin(x/tile*.88+i*3)+.11*Math.cos(x/tile*2));
-        ridge.push([x,y]);
-      }
-      poly([...ridge,[w+tile,ground]],i?'#c8d4a9':'#d3dfc8','#9fb19380',.8);
-    }
+    ctx.fillStyle='#fff2d8'; ctx.fillRect(0,0,w,ground);
     for(let n=0;n<w/tile;n++) {
       const x=n*tile, y=ground-tile*.09;
       line([[x,y],[x+tile*.24,y-1],[x+tile*.58,y],[x+tile,y-1]],'#9dab7d',tile*.13);
@@ -116,6 +105,11 @@
       const id=E.index(x,y),c=state.map[id],hp=state.hp[id],pal=palette[c.zone];
       if(hp===0){ctx.fillStyle='#fff0cd';ctx.fillRect(px,py,tile+1,tile+1);continue;}
       ctx.fillStyle=hp===-1?'#806047':c.kind==='stone'?pal[1]:pal[0];ctx.fillRect(px,py,tile+1,tile+1);
+      if (hp > 0 && sketches.strata?.naturalWidth) {
+        ctx.globalAlpha = c.zone < 2 ? .48 : .24;
+        ctx.drawImage(sketches.strata, x % 6 * 103, y % 6 * 103, 103, 103, px, py, tile, tile);
+        ctx.globalAlpha = 1;
+      }
       const j=((x*7+y*11)%5)-2;
       line([[px+1,py+tile-1],[px+tile*.56,py+tile-1.4+j*.3],[px+tile-1,py+tile-2],[px+tile,py+2]],pal[2]+'80',.8);
       line([[px+2,py+2],[px+tile*.37,py+2+j*.4],[px+tile-3,py+2]],'#fff2cd85',1.3);
@@ -183,7 +177,7 @@
   function resume(){started=true;closeModal();save();if(state.phase==='stranded')openRescue();else if(state.phase==='won')openWin();}
   function openHelp(welcome=false){
     modal(welcome?'welcome':'help','helpTitle');
-    const img=document.createElement('img');img.src='cover-art-v2.webp';img.alt='';img.className='intro-cover';$('modal-body').append(img);
+    const img=document.createElement('img');img.src='foothills.webp';img.alt='';img.className='intro-cover';$('modal-body').append(img);
     const ol=node('ol');for(let n=1;n<=5;n++)ol.append(node('li',t('help'+n)));$('modal-body').append(ol,node('p',t('controls')));
     if(!restored.ok||!storageOK)$('modal-body').append(node('p',t(!restored.ok?'saveBroken':'saveOff'),'save-note'));
     modalButton(welcome?(raw&&restored.ok?'resume':'start'):'close',resume);focusModal();

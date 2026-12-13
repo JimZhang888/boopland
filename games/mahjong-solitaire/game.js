@@ -15,9 +15,6 @@
   const preview = E.createGame('garden', 14403);
 
   const drawings = {
-    leaf: '<path class="fill" d="M11 37C4 20 14 11 34 9c0 20-6 30-23 28Z"/><path d="m11 37 18-20m-12 13-3-10m9 3 7 1M9 40l4-5"/>',
-    stone: '<path class="fill" d="m8 29 3-12 12-7 12 9 2 13-11 7-12-2Z"/><path d="m11 18 14 5 10-3m-10 3 1 15M14 34l5 1"/>',
-    star: '<path class="fill" d="m22 8 4 11 12 2-9 8 2 12-10-6-10 5 3-12-9-8 13-1Z"/><path d="m22 15 2 7 7 1m-15 7-2 5"/>',
     sun: '<circle class="fill" cx="22" cy="24" r="10"/><path d="M22 5v5m0 28v5M3 24h5m28 0h5M9 10l4 4m18 21 4 4M8 39l5-5m18-20 5-5M17 19c3-2 6-2 9 1"/>',
     moon: '<path class="fill" d="M28 7c-21 0-25 29-5 33 9 2 16-5 17-11-17 10-29-8-12-22Z"/><path d="m8 11 2-5 2 5 5 1-5 2-2 4-2-4-4-2Z"/>',
     cloud: '<path class="fill" d="M9 34c-9-2-6-15 2-15 0-14 20-17 23-2 13-1 13 17 2 18Z"/><path d="M13 20c1-5 5-8 9-8M12 29h19"/>',
@@ -26,7 +23,6 @@
     quill: '<path class="fill" d="M11 34C5 17 28 2 35 6c4 14-11 29-24 28Z"/><path d="M7 43 29 13m-15 21 13-4m-9-3 14-6m-10 0-2-7"/>',
     ribbon: '<path class="fill" d="M20 22C-3-1-2 42 20 28m4-6C46-1 48 42 24 28Z"/><path d="m20 28-7 14 8-2 3 5 2-16 6 11M18 22h8v7h-8z"/>',
     'flower-1': '<path class="fill" d="M22 28C5 28 7 9 14 11L22 6l8 5c10-1 9 18-8 17Z"/><path d="M22 11v32m0-8c-7 0-10-3-11-7m11 11c7 0 10-3 11-7"/>',
-    'flower-2': '<path class="fill" d="M22 16c-11-17-22 1-9 7-18 4-4 23 5 9-1 20 21 13 13-1 18 9 22-13 5-15 5-17-14-17-14 0Z"/><circle cx="23" cy="24" r="5"/>',
     'flower-3': '<path d="M23 42V11c0-6 10-6 12-1m-12 9c-9-9-16-3-15 3"/><path class="fill" d="m5 21-2 12h13l-3-12Zm25-11-3 12h14l-3-12Z"/><path d="m23 36 8-6m-8 9-7-5"/>',
     'flower-4': '<path class="fill" d="m22 5 4 12 12-4-6 11 9 8-13 1-4 13-5-12-13 2 7-12-9-8 14 1Z"/><circle cx="23" cy="25" r="4"/>',
     'season-1': '<path class="fill" d="M22 26C7 25 6 15 6 10c13 0 18 9 16 16Zm0-3C22 8 31 6 39 6c0 13-8 21-17 17Z"/><path d="M22 18v25M9 43h26"/>',
@@ -45,7 +41,10 @@
     const [suit, rank] = face.split('-');
     const numeric = ['leaf', 'stone', 'star'].includes(suit);
     const badge = numeric ? rank : suit === 'flower' ? '✿' : suit === 'season' ? '◇' : '';
-    const path = drawings[numeric ? suit : face];
+    const sprite = numeric ? suit : face === 'flower-2' ? 'blossom' : '';
+    const path = sprite
+      ? `<image href="./${sprite}.webp" x="5" y="7" width="34" height="35"/>`
+      : drawings[face];
     return `<span class="rank" aria-hidden="true">${badge}</span><svg class="motif" viewBox="0 0 44 48" aria-hidden="true">${path}</svg>`;
   }
   function currentGame() { return session?.game || savedSession?.game || preview; }
@@ -113,7 +112,7 @@
     $('board').style.width = `${designWidth * scale}px`;
     $('board').style.height = `${designHeight * scale}px`;
     $('board').style.marginTop = `${Math.max(0, (height - designHeight * scale) / 2)}px`;
-    $('board').style.setProperty('--rank-size', `${Math.max(7, 54 * scale * .24)}px`);
+    $('board').style.setProperty('--rank-size', `${Math.max(8, 54 * scale * .32)}px`);
     for (const tile of state.tiles) {
       const button = tileElements[tile.id];
       if (!button) continue;

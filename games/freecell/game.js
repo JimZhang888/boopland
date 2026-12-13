@@ -36,7 +36,7 @@
   }
   function renderSave() {
     $('save-mark').classList.toggle('unavailable', !storageOkay);
-    $('save-mark').textContent = storageOkay ? '●' : '○';
+    $('save-mark').textContent = storageOkay ? '✓' : '!';
     $('save-mark').title = t(storageOkay ? 'saved' : 'saveUnavailable');
     $('save-mark').setAttribute('aria-label', $('save-mark').title);
   }
@@ -46,15 +46,27 @@
     return t('cardName', { suit: t(`suit${E.suit(c)}`), rank: rank ? t(rank) : r });
   }
   const placeName = ref => ref.type === 'foundation' ? t('foundation', { suit: t(`suit${ref.index}`) }) : t(ref.type, { n: ref.index + 1 });
-  function face(node, c) {
+  function pip(suit, rank = '') {
+    const icon = document.createElement('i');
+    icon.className = 'ink-pip';
+    icon.dataset.suit = SYMBOLS[suit];
+    icon.dataset.rank = rank;
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
+  function face(node, c, exposed = true) {
     node.classList.add('occupied'); node.classList.toggle('red', E.red(c));
     const rank = document.createElement('span'); rank.className = 'rank-line'; rank.setAttribute('aria-hidden', 'true');
     const number = document.createElement('span'); number.textContent = shortRank(c);
-    const symbol = document.createElement('span'); symbol.textContent = SYMBOLS[E.suit(c)];
-    rank.append(number, symbol);
-    const center = document.createElement('span'); center.className = 'center-suit'; center.textContent = SYMBOLS[E.suit(c)]; center.setAttribute('aria-hidden', 'true');
-    const corner = document.createElement('span'); corner.className = 'corner'; corner.textContent = shortRank(c); corner.setAttribute('aria-hidden', 'true');
-    node.append(rank, center, corner);
+    rank.append(number, pip(E.suit(c)));
+    node.append(rank);
+    if (exposed) {
+      const center = pip(E.suit(c), shortRank(c));
+      center.classList.add('center-suit');
+      const corner = rank.cloneNode(true);
+      corner.className = 'corner';
+      node.append(center, corner);
+    }
   }
   function makeButton(className, text, action) {
     const button = document.createElement('button'); button.type = 'button'; button.className = className;
@@ -80,8 +92,9 @@
     const board = game.board, focus = document.activeElement?.dataset.focus;
     document.title = t('pageTitle');
     $('journey').textContent = t(mode, { n: page + 1 });
-    $('seed-button').textContent = `#${board.seed}`;
-    $('seed-button').setAttribute('aria-label', t('seed', { n: board.seed }));
+    $('seed').textContent = `#${board.seed}`;
+    $('seed-button').classList.toggle('long-seed', board.seed >= 10000);
+    $('seed-button').setAttribute('aria-label', `${$('journey').textContent} · ${t('seed', { n: board.seed })}`);
     $('seed-button').title = t('seed', { n: board.seed });
     $('moves').textContent = t('moves', { n: board.moves });
     $('cell-label').textContent = t('freeCells', { n: board.cells.filter(c => c === null).length });
@@ -95,9 +108,7 @@
       const b = makeButton(`pile ${type}`); refData(b, type, index);
       const c = type === 'cell' ? board.cells[index] : board.foundations[index] ? E.card(board.foundations[index], index) : null;
       if (c !== null) face(b, c);
-      else {
-        const ghost = document.createElement('span'); ghost.className = 'ghost'; ghost.textContent = type === 'cell' ? '·' : SYMBOLS[index]; ghost.setAttribute('aria-hidden', 'true'); b.append(ghost);
-      }
+      else if (type === 'foundation') b.append(pip(index));
       b.setAttribute('aria-label', `${placeName({ type, index })} · ${c === null ? t('empty') : cardName(c)}`);
       b.classList.toggle('selected', type === 'cell' && selected?.type === 'cell' && selected.index === index);
       b.setAttribute('aria-pressed', String(type === 'cell' && selected?.type === 'cell' && selected.index === index));
@@ -108,39 +119,42 @@
       const col = document.createElement('div'); col.className = 'column';
       const number = makeButton('column-number', null, () => showDialog('inspect', index));
       number.textContent = String(index + 1);
-      const more = document.createElement('span'); more.textContent = '≡'; more.setAttribute('aria-hidden', 'true'); number.append(more);
       number.setAttribute('aria-label', t('inspect', { n: index + 1 })); number.title = t('inspect', { n: index + 1 }); number.dataset.focus = `inspect-${index}`;
       const area = document.createElement('div'); area.className = 'column-area'; area.dataset.column = index;
-      area.classList.toggle('possible', !!legalDestination('column', index)); area.classList.toggle('hint-target', !!highlighted('column', index));
       const blank = makeButton(`column-space${cards.length ? '' : ' empty'}`); refData(blank, 'column', index);
+      if (cards.length) blank.tabIndex = -1;
       blank.setAttribute('aria-label', `${t('column', { n: index + 1 })} · ${cards.length ? t('table') : t('empty')}`); area.append(blank);
       cards.forEach((c, depth) => {
-        const b = makeButton('card'); refData(b, 'column', index, depth); face(b, c);
+        const b = makeButton('card'); refData(b, 'column', index, depth); face(b, c, depth === cards.length - 1);
         const count = cards.length - depth;
         b.setAttribute('aria-label', t('cardLocation', { place: t('column', { n: index + 1 }), card: cardName(c), n: depth + 1, count: count <= E.runLength(cards) ? count : 0 }));
         b.classList.toggle('selected', selected?.type === 'column' && selected.index === index && depth >= cards.length - selected.count);
         b.setAttribute('aria-pressed', String(b.classList.contains('selected')));
-        if (hintMove?.from.type === 'column' && hintMove.from.index === index && depth === cards.length - hintMove.count) b.classList.add('hint-source');
         area.append(b);
       });
+      const target = area.lastElementChild;
+      target.classList.toggle('possible', !!legalDestination('column', index));
+      target.classList.toggle('hint-target', !!highlighted('column', index));
       col.append(number, area); $('columns').append(col);
     });
     renderMessage(); layout();
     if (focus) document.querySelector(`[data-focus="${focus}"]`)?.focus({ preventScroll: true });
   }
   function layout() {
-    const width = $('table').clientWidth, short = window.innerHeight <= 450;
-    const cardWidth = (width - (width <= 600 ? 5 : 9) * 7) / 8;
-    const height = short ? (window.innerHeight <= 340 ? 44 : 54) : Math.max(54, Math.min(112, cardWidth * 1.48));
-    document.documentElement.style.setProperty('--card-height', `${height}px`);
-    // Foundation rows are compact in landscape; columns retain readable card faces.
-    $('piles').style.setProperty('--card-height', `${short ? (window.innerHeight <= 340 ? 34 : 40) : height}px`);
-    document.querySelectorAll('.column-area').forEach((area, i) => {
-      const cards = [...area.querySelectorAll('.card')], room = area.clientHeight;
-      const actualHeight = Math.min(height, Math.max(34, room));
-      const step = cards.length > 1 ? Math.min(short ? 19 : 31, Math.max(0, room - actualHeight - 2) / (cards.length - 1)) : 0;
-      cards.forEach((node, n) => { node.style.top = `${n * step}px`; node.style.height = `${actualHeight}px`; });
-      area.dataset.compact = String(step < 18 && cards.length > 1);
+    const areas = document.querySelectorAll('.column-area');
+    const { width, height } = areas[0].getBoundingClientRect();
+    // Reserve six readable strips for the opening deal. Only compress longer columns.
+    const cardHeight = Math.min(width * 1.65, Math.max(38, height * .39), height);
+    const spacing = Math.min(cardHeight * .72, (height - cardHeight) / 6);
+    areas.forEach((area, i) => {
+      const strips = Math.max(1, game.board.columns[i].length - 1);
+      // On short screens shorten the exposed card before squeezing ranks below 16px.
+      const faceHeight = Math.min(cardHeight, Math.max(42, height - strips * 16));
+      const step = Math.min(spacing, (height - faceHeight) / strips);
+      area.style.setProperty('--card-height', `${faceHeight}px`);
+      area.style.setProperty('--step', `${step}px`);
+      area.classList.toggle('stacked', width < 68 && step >= 41);
+      area.querySelectorAll('.card').forEach((node, n) => { node.style.top = `${n * step}px`; });
     });
   }
   function renderMessage() {
@@ -150,7 +164,9 @@
       values.extra = hintMove.count > 1 ? t('hintExtra', { n: hintMove.count - 1 }) : '';
       values.place = placeName(hintMove.to);
     }
-    $('feedback').textContent = t(message.key, values); $('feedback').classList.toggle('error', !!message.error);
+    $('feedback').textContent = t(message.key, values);
+    $('feedback').classList.toggle('error', !!message.error);
+    $('feedback').classList.toggle('suggestion', message.key === 'hintText');
   }
   function say(key, values = {}, error = false) { message = { key, values, error }; renderMessage(); }
   const errorKey = code => `error${code[0].toUpperCase()}${code.slice(1)}`;
@@ -173,8 +189,16 @@
     message = { key: selected ? 'selected' : 'ready', values: { n: count } }; render();
   }
   function commit(next, key, values = {}) {
+    const undoing = key === 'undone';
+    const turn = (undoing ? game : next).history.at(-1);
     game = next; selected = null; hintMove = null; hintIndex = 0; lastCardClick = null; message = { key, values };
     wonShown = false; stuckShown = false; persist(); render(); checkEnding();
+    for (const move of turn?.moves || []) {
+      const { type, index } = undoing ? move.from : move.to;
+      const target = type === 'column' ? $('columns').children[index].querySelector('.card:last-child')
+        : document.querySelector(`[data-focus="${type}-${index}-pile"]`);
+      target?.classList.add('landed');
+    }
   }
   function checkEnding() {
     if (E.isWon(game.board)) { if (!wonShown) { wonShown = true; showDialog('won'); } }
@@ -217,14 +241,20 @@
   function buildDialog() {
     const body = $('dialog-content'); body.className = 'dialog-body'; body.replaceChildren();
     const type = dialogType;
+    $('dialog').scrollTop = 0;
     $('dialog-title').textContent = type === 'rules' ? t('rules') : type === 'new' ? t('newTitle') : type === 'restart' ? t('restartTitle') : type === 'inspect' ? t('column', { n: inspectIndex + 1 }) : type === 'stuck' ? t('stuck') : t(mode === 'notebook' && page === 2 ? 'finishedNotebook' : 'won');
     if (type === 'rules') {
-      const example = document.createElement('img');
+      const example = document.createElement('div');
       example.className = 'move-example';
-      example.src = './cover-play.webp';
-      example.alt = '';
-      body.append(example);
-      ['ruleGoal', 'ruleBuild', 'ruleCell', 'ruleCapacity', 'ruleControl', 'ruleKeys', 'ruleHint', 'ruleSave', 'ruleDuration'].forEach(key => body.append(paragraph(key)));
+      example.setAttribute('aria-hidden', 'true');
+      // The six of spades moves from a free cell onto the seven of diamonds.
+      for (const c of [E.card(6, 3), E.card(7, 1), E.card(6, 3)]) {
+        const card = document.createElement('span');
+        face(card, c);
+        example.append(card);
+      }
+      body.append(paragraph('ruleGoal'), example);
+      ['ruleBuild', 'ruleCell', 'ruleControl', 'ruleCapacity', 'ruleKeys', 'ruleHint', 'ruleSave', 'ruleDuration'].forEach(key => body.append(paragraph(key)));
     } else if (type === 'new') {
       body.append(paragraph('newWarning', 'note'));
       const options = document.createElement('div'); options.className = 'new-options';
@@ -260,7 +290,9 @@
       }); body.append(list);
     } else {
       if (type === 'won') {
-        const art = document.createElement('div'); art.className = 'result-art'; art.textContent = '♧ ♡ ♤ ♢'; art.setAttribute('aria-hidden', 'true'); body.append(art);
+        const art = document.createElement('div'); art.className = 'result-art';
+        SYMBOLS.forEach((_, suit) => art.append(pip(suit, 'K')));
+        body.append(art);
       }
       body.append(paragraph(type === 'stuck' ? 'stuckBody' : mode === 'notebook' && page === 2 ? 'finishedBody' : 'wonBody'));
       const stats = document.createElement('div'); stats.className = 'result-stats';

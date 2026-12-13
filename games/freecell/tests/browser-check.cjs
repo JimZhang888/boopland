@@ -28,13 +28,19 @@ async function layoutCheck(page, width, height) {
   await page.setViewportSize({ width, height });
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const result = await page.evaluate(() => {
-    const nodes = [...document.querySelectorAll('.header,.stats,.table,.feedback,.toolbar,.card,.pile')];
+    const nodes = [...document.querySelectorAll('.header,.stats,.table,.feedback,.toolbar,.toolbar button,.card,.pile,.rank-line,.center-suit')];
     const bad = nodes.filter(node => { const r = node.getBoundingClientRect(); return r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1 || r.width < 1 || r.height < 1; }).map(node => ({ class: node.className, rect: node.getBoundingClientRect().toJSON() }));
-    return { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, bad };
+    const obscured = [...document.querySelectorAll('.card')].filter(card => {
+      const rank = card.querySelector('.rank-line').getBoundingClientRect();
+      const bottom = (card.nextElementSibling || document.querySelector('#feedback')).getBoundingClientRect().top;
+      return rank.bottom > bottom + 1.5 || rank.width < 1 || rank.height < 1;
+    }).map(card => card.dataset.focus);
+    return { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, bad, obscured };
   });
   assert.ok(result.width <= width, JSON.stringify(result));
   assert.ok(result.height <= height, JSON.stringify(result));
   assert.deepEqual(result.bad, [], JSON.stringify(result.bad));
+  assert.deepEqual(result.obscured, [], `Obscured card ranks at ${width}x${height}: ${result.obscured}`);
   report.viewports.push(`${width}x${height}`);
 }
 (async () => {
@@ -89,6 +95,8 @@ async function layoutCheck(page, width, height) {
     await page.evaluate(() => window.BooplandI18n.setLanguage('zh-CN'));
   });
   fs.mkdirSync(screenshots, { recursive: true });
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => document.activeElement.blur());
   for (const [width, height] of sizes) await check(`viewport ${width}x${height}`, async () => {
     await layoutCheck(page, width, height);
     if ([[320,568],[390,844],[568,320],[1280,720]].some(([w,h]) => w === width && h === height)) await page.screenshot({ path: path.join(screenshots, `${width}x${height}.png`) });
@@ -198,28 +206,36 @@ async function layoutCheck(page, width, height) {
     const touch = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'en' });
     const p = await touch.newPage(); await p.goto(`${url}?lang=en`);
     await p.locator('[data-focus="column-0-6"]').tap(); await p.locator('[data-focus="cell-0-pile"]').tap();
-    assert.equal(await p.locator('.card').count(), 51); await p.locator('#undo').tap(); assert.equal(await p.locator('.card').count(), 52);
+    assert.equal(await p.locator('.card').count(), 51);
+    await layoutCheck(p,568,320);
+    assert.equal(await p.locator('.cell.occupied .center-suit').getAttribute('data-suit'), '♠');
+    await p.locator('#undo').tap(); assert.equal(await p.locator('.card').count(), 52);
     await touch.close();
   });
   await check('plain static HTTP loads offline assets and preserves the language', async () => {
     const root=path.resolve(__dirname,'../../..');
-    const files=new Set(['/i18n.js','/analytics.js',...['index.html','style.css','engine.js','game.js','translations.js'].map(f=>`/games/freecell/${f}`)]);
+    const files=new Set(['/i18n.js','/analytics.js','/assets/game-grain.svg','/assets/pencil-suits.css','/assets/pencil-suits.webp',
+      ...['index.html','style.css','engine.js','game.js','translations.js'].map(f=>`/games/freecell/${f}`)]);
+    const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8',
+      '.svg':'image/svg+xml','.webp':'image/webp'};
     const server=http.createServer((request,response)=>{
       const pathname=new URL(request.url,'http://localhost').pathname;
       if(!files.has(pathname)){response.writeHead(404).end();return;}
       const file=path.join(root,'.'+pathname);const ext=path.extname(file);
-      response.setHeader('Content-Type',ext==='.html'?'text/html; charset=utf-8':ext==='.css'?'text/css; charset=utf-8':'text/javascript; charset=utf-8');
+      response.setHeader('Content-Type',types[ext]);
       response.end(fs.readFileSync(file));
     });
     await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
     const httpContext=await browser.newContext();
     try{
       const p=await httpContext.newPage(),requests=[];p.on('request',r=>requests.push(r.url()));p.on('pageerror',e=>report.errors.push(e.message));
+      p.on('response',r=>{ if (!r.ok()) report.errors.push(`${r.status()} ${r.url()}`); });
       await p.goto(`http://127.0.0.1:${server.address().port}/games/freecell/index.html?lang=fr`);
       assert.equal(await p.locator('.card').count(),52);assert.equal(await p.locator('html').getAttribute('lang'),'fr');
       await clickMove(p,E.deal(1),{from:{type:'column',index:0},to:{type:'cell',index:0},count:1});
       assert.equal(E.deserialize((await saved(p)).game).game.board.moves,1);
       assert.ok(requests.every(url=>new URL(url).hostname==='127.0.0.1'));
+      assert.ok(requests.some(url=>url.endsWith('/assets/pencil-suits.webp')));
       assert.ok((await p.locator('a.back').getAttribute('href')).endsWith('games.html?lang=fr'));
     }finally{await httpContext.close();await new Promise(resolve=>server.close(resolve));}
   });

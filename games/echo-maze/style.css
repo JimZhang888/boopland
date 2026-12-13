@@ -179,7 +179,7 @@ dialog[open] { display: flex; flex-direction: column; }
 
 /* Pencil illustration */
 .controls { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
-.sheet-symbol.icon { background: url("./piece.webp") center / contain no-repeat; }
+.sheet-symbol.icon { background: url("./arch.webp") center / contain no-repeat; }
 .sheet-symbol.icon > * { visibility: hidden; }
 .tickets > :not(.spent) { box-shadow: inset 0 -2px #a5754b30; }
 #ping:enabled { border-radius: 7px 4px 8px 5px; }
@@ -188,3 +188,10 @@ dialog[open] { display: flex; flex-direction: column; }
 .bearing { background-image: linear-gradient(#ffedd0bf, #ffedd0bf), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .controls { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 .mapbox { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+
+.plate { background-color:#213e43; color:#fff1ce; }
+.plate .plate-head, .plate .plate-foot { border-color:#87acab77; }
+.controls #ping:enabled { background:#28615c; color:#fffbeb; border-color:#204848; }
+.controls #ping:active { background:#1b4642; }
+.controls .tickets i:not(.spent) { background-color:#cce5d8; color:#255e56; }
+.mapbox { overflow:hidden; }

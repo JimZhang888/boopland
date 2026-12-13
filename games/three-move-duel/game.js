@@ -21,8 +21,7 @@
     style=chosen;
     board=E.initial();
     $('world').innerHTML=A.landscape()+A.actor('hero-actor','hero',board.player,false)+
-      A.actor('rival-actor',style,board.rival,true)+
-      '<rect x="-700" y="-600" width="2500" height="1600" fill="url(#paper-grain)" opacity=".28" pointer-events="none"/>';
+      A.actor('rival-actor',style,board.rival,true);
     beginRound([]);
     sizeScene();
   }
@@ -115,9 +114,6 @@
     const worldHeight=worldWidth/ratio;
     const top=254-worldHeight*(ratio<1.6?.69:.72);
     $('world').setAttribute('viewBox',[(1000-worldWidth)/2,top,worldWidth,worldHeight].join(' '));
-    const rise=Math.min(1.75,Math.max(1,worldHeight/430));
-    $('ridges').setAttribute('transform','translate(0 '+(209*(1-rise))+') scale(1 '+rise+')');
-    $('sky-details').setAttribute('transform','translate(0 '+(-153*(rise-1))+')');
   }
   function drawHP(id,name,hp) {
     const bar=$(id);

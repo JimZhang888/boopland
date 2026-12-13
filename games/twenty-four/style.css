@@ -190,36 +190,6 @@ dialog::backdrop { background: #303e315c; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::after { transition: none !important; } }
 
-.number-card { background-image: repeating-linear-gradient(99deg,#b7ab881d 0 1px,transparent 1px 6px), linear-gradient(146deg,#fffdf4 55%,#eee6ce); }
-.number-card::after { border-color:#aaa07a52; border-bottom-style:dashed; }
-.number-card[aria-pressed='true'] { background-image: repeating-linear-gradient(125deg,#82947124 0 1px,transparent 1px 7px); }
-.card-value { text-shadow:1px 1px #a5916650; }
-
-.cards {
-  background: radial-gradient(ellipse at 50% 50%, #c7ceab69 30%, #dce2bd5c 53%, transparent 74%);
-}
-.number-card {
-  --card-tint: #f0e2c8;
-  background: url('./card-print.svg') center / 100% 100% no-repeat,
-    repeating-linear-gradient(117deg, #8d825415 0 1px, transparent 1px 5px),
-    linear-gradient(134deg, #fff9eb 39%, var(--card-tint));
-  border-color: #b9ad8d;
-  box-shadow: 1px 2px 0 #faf5e6, 3px 5px 0 #bead873d;
-}
-.number-card:nth-child(4n + 2) { --card-tint: #e0e6cd; }
-.number-card:nth-child(4n + 3) { --card-tint: #e6e5d0; }
-.number-card:nth-child(4n + 4) { --card-tint: #efdfd1; }
-.number-card::after { border-color: #a99b704a; border-bottom-style: solid; }
-.number-card[aria-pressed='true'] {
-  background: url('./card-print.svg') center / 100% 100% no-repeat,
-    repeating-linear-gradient(117deg, #7b905b25 0 1px, transparent 1px 5px),
-    linear-gradient(137deg, #f2f3e3, #d8e1c8);
-}
-.notebook {
-  background-image: repeating-linear-gradient(0deg, #8e967223 0 1px, transparent 1px 22px),
-    linear-gradient(127deg, #faf7e8, #eeebdb);
-}
-
 /* Pencil illustration */
 .notebook { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
 @media (min-width: 740px) and (min-height: 560px) {
@@ -229,13 +199,42 @@ dialog::backdrop { background: #303e315c; }
 .number-card[aria-pressed="true"] { outline: 2px solid #607751; outline-offset: -4px; }
 
 /* Play surface */
-.play-area { background-image: linear-gradient(#fff7e7cc, #fff7e7cc), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
-.play-area .number-card { background-image:url("./deck.webp"); background-size:100% 100%; border-radius:7px 6px 8px 5px; box-shadow: 1px 3px 0 #a380584a; } .number-card[aria-pressed=true] { outline:3px solid #47613c; outline-offset:-2px; } .card-value { color:#3c4d3e; }
+.play-area { background: url("../../assets/game-grain.svg"),#faf3e6; }
+.play-area .cards {
+  border-radius:12px 8px 14px 9px;
+  padding-inline:clamp(10px,2.5vw,40px);
+  background:url("../../assets/game-grain.svg"),#b6c8ac;
+  outline:1px dashed #718967;
+  outline-offset:-6px;
+  box-shadow:inset 0 2px 5px #32261929,0 0 0 1px #7c9273;
+}
+.play-area .target { font-weight:bold; color:#39573a; padding-inline:.25em; }
+.play-area .target::after { border-color:#ba9048; }
+.play-area .card-value { font-weight:600; color:#314d3c; }
+.play-area .number-card::after { border-color:#b4823652; }
+.play-area .cards:has(.number-card:nth-child(3):last-child) { grid-template-columns:repeat(3,minmax(0,1fr)); padding-inline:10%; }
+.play-area .cards:has(.number-card:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); padding-inline:20%; }
+.play-area .cards .number-card:only-child { max-width:190px; justify-self:center; }
+.notebook h2::before { content:""; display:inline-block; width:1.2em; height:1.2em; vertical-align:middle; margin-right:.25em; background:url("nib.webp") center/contain no-repeat; }
+.operators button:enabled { color:#36563f; background-color:#e6eddb; border-color:#879a71; }
+@media(max-height:500px), (max-width:580px) {
+  .play-area .cards { padding-inline:7px; gap:5px; }
+  .notebook h2::before { display:none; }
+}
+.play-area .number-card {
+  background: url("./deck.webp") center / 100% 100% no-repeat, linear-gradient(145deg,#fffcf0,#ffedce);
+  border:1px solid #b9915f;
+  border-radius:7px 6px 8px 5px;
+  box-shadow:1px 3px 0 #dcc399,2px 6px 4px #16290f38;
+}
+.play-area .number-card:enabled:hover { border-color:#875733; }
+.play-area .number-card:focus-visible { outline:3px dashed #30472f; outline-offset:2px; }
 .calculator { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 
 .play-area .number-card[aria-pressed=true] {
-  background-image: linear-gradient(#bfd29d36,#bbcb903d),url("./deck.webp");
-  border-color:#526a47;
+  background: url("./deck.webp") center / 100% 100% no-repeat, linear-gradient(#edf2cd,#dae5b0);
+  border-color:#ffdd8c; outline-color:#467449; outline-offset:-5px;
+  box-shadow:0 0 0 2px #fff5bb,0 4px 0 #c79a5a,0 7px 6px #13251040;
 }
 .number-card[aria-pressed=true] .card-order {
   color:#fff9e5; background:#47613c; border-radius:4px 4px 9px 9px;

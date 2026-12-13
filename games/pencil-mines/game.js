@@ -5,7 +5,7 @@
   const game = new PencilMines.Game();
   const board = $('board');
   const dialogs = [...document.querySelectorAll('dialog')];
-  const icon = name => '<svg class="icon" aria-hidden="true"><use href="#icon-' + name + '"/></svg>';
+  const icon = name => '<svg class="icon" aria-hidden="true"><use href="#icon-' + name + '"></use></svg>';
   let mode = 'reveal', paused = false, elapsed = 0, clockStart = null, clockInterval = null;
   let cellButtons = [], focusIndex = 0, pendingLevel = 'easy', newBest = false;
   let touch = null, holdTimer = null, suppressedClick = null;
@@ -63,7 +63,7 @@
   function renderResult() {
     if (!game.finished) return;
     const won = game.status === 'won';
-    $('result-art').innerHTML = icon(won ? 'sprout' : 'mine');
+    $('result-art').innerHTML = icon(won ? 'cup' : 'mine');
     $('result-kicker').textContent = t(won ? 'winKicker' : 'loseKicker');
     $('result-title').textContent = t(won ? 'wonTitle' : 'lostTitle');
     $('result-copy').textContent = t(won ? 'wonCopy' : 'lostCopy', { count: game.opened, time: formatTime(elapsed) });
@@ -78,7 +78,10 @@
       const wrongFlag = game.status === 'lost' && cell.flag && !cell.mine;
       button.className = 'cell' + (cell.open ? ' is-open' : '') + (cell.flag ? ' is-flagged' : '') + (mineVisible ? ' is-mine' : '') + (wrongFlag ? ' is-wrong' : '') + (index === game.exploded ? ' is-exploded' : '');
       button.dataset.number = cell.open && !cell.mine ? cell.adjacent : '';
-      const content = mineVisible ? icon('mine') : cell.flag ? icon('flag') : cell.open && cell.adjacent ? String(cell.adjacent) : '';
+      let content = '';
+      if (mineVisible) content = icon('mine');
+      else if (cell.flag) content = icon('flag');
+      else if (cell.open && cell.adjacent) content = '<span class="digit">' + cell.adjacent + '</span>';
       // Keep focus and untouched cells stable; no replacement of the grid on moves.
       if (button.innerHTML !== content) button.innerHTML = content;
       button.setAttribute('aria-label', cellLabel(index));
@@ -108,9 +111,9 @@
     const space = $('board-space'), style = getComputedStyle(space);
     const width = space.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
     const height = space.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    const size = Math.floor(Math.max(80, Math.min(width, height, 510)));
+    const size = Math.floor(Math.max(80, Math.min(width, height)));
     $('board-wrap').style.setProperty('--board-size', size + 'px');
-    board.style.setProperty('--number-size', Math.max(11, Math.min(30, (size / game.size - 4) * .61)) + 'px');
+    board.style.setProperty('--number-size', Math.max(11, size / game.size * .70) + 'px');
   }
   function setFocus(index, moveFocus = false) {
     if (!game.valid(index)) return;

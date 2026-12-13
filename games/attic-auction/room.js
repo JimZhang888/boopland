@@ -5,9 +5,10 @@
   const t = (key, vars) => BooplandI18n.t('attic-auction.' + key, vars);
   const names = ['you', 'lin', 'yu'];
   const labels = ['maker', 'wear', 'repair'];
+  // Percentages in the square catalogue plates, shared by the pins and the loupe.
   const pinPositions = [
-    [[36,39],[45,65],[65,65]], [[61,78],[44,43],[56,62]], [[77,66],[32,51],[42,62]],
-    [[39,39],[71,73],[52,50]], [[61,69],[41,59],[66,50]], [[42,32],[71,66],[30,43]]
+    [[53,34],[54,62],[83,61]], [[48,75],[58,33],[60,54]], [[84,71],[25,50],[50,52]],
+    [[26,35],[76,60],[49,43]], [[41,73],[56,47],[85,34]], [[46,28],[79,72],[22,51]]
   ];
   const svgNS = 'http://www.w3.org/2000/svg';
   let session = Auction.fresh(Math.random);
@@ -16,7 +17,7 @@
   let timer = null;
   const signed = n => n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '0';
   const lot = () => Auction.lots[session.index];
-  const art = item => 'art/' + item.id + '.svg';
+  const art = item => 'art/' + item.id + '.webp';
 
   function node(tag, cls, text) {
     const el = document.createElement(tag);
@@ -121,9 +122,30 @@
     box.append(total,row(t('value'),value),row(t('spent'),spent),node('p','archive-note',t('wonCount',{n:count})));
     return box;
   }
+  // The workshop marks use the original 512-unit plate, including in magnification.
+  const marks = {
+    teapot: '<path d="M294 175l4-5 7 1 5-3 8 2-3 5-14 2z" fill="#f7e6c3" stroke="#ad8958"/>',
+    binoculars: [125,143].map(x => `<g transform="translate(${x} 179) rotate(-8)">
+      <circle r="7" stroke="#e2bc76" fill="#564335" stroke-width="1.5"/>
+      <path d="M-4 3L0-4 4 3M-3 0H3" fill="none" stroke="#ebcd88" stroke-width="1.6"/>
+    </g>`).join(''),
+    map: `<path d="M92 247l43-3 20 2-2 13-24 2-38-2Z" fill="#f2d094" opacity=".53"/>
+      <path d="M239 214l28 3-2 42 2 47-31-3 2-26-2-20Z" fill="#fae2a1" opacity=".38" stroke="#99774b"/>
+      <path d="M236 270l10-4 12-7 7-2" stroke="#648989" stroke-width="3" fill="none" opacity=".67"/>`,
+    bowl: `<g transform="translate(210 374) rotate(4)" fill="none" stroke="#305582" stroke-width="1.8" stroke-linecap="round">
+      <path d="M-7 7l4-12 5 7 5-4-2 10M-4 6l11-1m-12-11 4-3"/>
+    </g>`
+  };
+  function engraving(item) {
+    const layer = document.createElementNS(svgNS,'svg');
+    layer.setAttribute('viewBox','0 0 512 512');
+    layer.setAttribute('aria-hidden','true');
+    layer.innerHTML = marks[item.id];
+    return layer;
+  }
   function photo(item, name = '') {
     const img = node('img');
-    img.src = item.id === 'camera' ? './piece.webp' : art(item);
+    img.src = art(item);
     img.alt = name;
     img.draggable = false;
     return img;
@@ -146,7 +168,7 @@
       });
       $('print').append(gallery);
     }
-    const pins = [];
+    const pins = !summary && marks[item.id] ? [engraving(item)] : [];
     if (session.phase === 'inspect') pinPositions[session.index].forEach(([x,y],i) => {
       const b = button(String(i + 1),'pin-' + i,'pin');
       b.setAttribute('aria-label',t(labels[i]) + ' · ' + t(item.id+'_'+i));
@@ -248,6 +270,12 @@
         img.className = 'flyleaf';
       }
       frame.append(img);
+      if (marks[lot().id]) {
+        const layer = engraving(lot());
+        layer.style.setProperty('--x',-x + '%');
+        layer.style.setProperty('--y',-y + '%');
+        frame.append(layer);
+      }
       body.append(frame,node('p','',t(lot().id + '_' + i)));
     }
   }

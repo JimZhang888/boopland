@@ -2,8 +2,9 @@
   'use strict';
   const sketches = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'ink-blue ink-plum'.split(' ')) {
+    for (const key of ['ink-blue','ink-plum','garden','pencil','paper']) {
       const image = new Image();
+      image.onload = () => { terrainDirty = true; render(); };
       image.src = './' + key + '.webp';
       sketches[key] = image;
     }
@@ -237,21 +238,46 @@
     const sx = terrain.width / (w + 2), sy = terrain.height / (h + 2);
     c.setTransform(sx, 0, 0, sy, sx, sy);
     c.fillStyle = '#fff7e6'; c.fillRect(-1, -1, w + 2, h + 2);
-    c.strokeStyle = '#e6d7b9'; c.lineWidth = 0.025;
+    if (sketches.paper?.naturalWidth) {
+      c.save();
+      c.globalAlpha = .21;
+      c.drawImage(sketches.paper, -1, -1, w + 2, h + 2);
+      c.restore();
+    }
+    c.strokeStyle = '#d6bf97'; c.lineWidth = 0.025;
     c.beginPath();
     for (let x = 0; x <= w; x++) { c.moveTo(x, 0); c.lineTo(x, h); }
     for (let y = 0; y <= h; y++) { c.moveTo(0, y); c.lineTo(w, y); }
     c.stroke();
+    // Reveal the same part of the painting after each capture, even after resizing.
+    const garden = sketches.garden;
+    if (garden?.naturalWidth) {
+      c.save();
+      c.beginPath();
+      for (let y = 1; y < h - 1; y++) {
+        let x = 1;
+        while (x < w - 1) {
+          if (!game.cells[y*w+x]) { x++; continue; }
+          const first = x++;
+          while (x < w - 1 && game.cells[y*w+x]) x++;
+          c.rect(first,y,x-first,1);
+        }
+      }
+      c.clip();
+      const extent = Math.max(w, h);
+      c.drawImage(garden, (w - extent*2)/2, (h - extent)/2, extent*2, extent);
+      c.restore();
+    }
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       if (!game.cells[y * w + x]) continue;
       const edge = x === 0 || y === 0 || x === w - 1 || y === h - 1;
-      c.fillStyle = edge ? '#91a859' : ['#d2e19f','#d5e3a5','#d6e4a7','#d4e2a4'][(x*17+y*11)%4];
+      c.fillStyle = edge ? '#91a859' : garden?.naturalWidth ? '#7bad5933' : ['#d2e19f','#d5e3a5','#d6e4a7','#d4e2a4'][(x*17+y*11)%4];
       c.fillRect(x, y, 1.015, 1.015);
       if (!edge && (x + y) % 4 === 0) {
         c.strokeStyle = '#a5bd78'; c.lineWidth = .035; c.beginPath();
         c.moveTo(x + .1, y + .77); c.lineTo(x + .8, y + .17); c.stroke();
       }
-      if (!edge && (x * 7 + y * 13) % 61 === 0) {
+      if (!garden?.naturalWidth && !edge && (x * 7 + y * 13) % 61 === 0) {
         c.save();c.translate(x+.5,y+.43);
         c.strokeStyle='#72944a';c.lineWidth=.1;c.beginPath();
         c.moveTo(-.27,.32);c.lineTo(0,.49);c.lineTo(.36,.27);c.stroke();
@@ -327,6 +353,11 @@
     const dx = game.width - px < length ? -1 : 1;
     const dy = py < length ? 1 : -1;
     ctx.scale(dx * length / 24, -dy * length / 24);
+    if (sketches.pencil?.naturalWidth && !drawing) {
+      ctx.drawImage(sketches.pencil, 0, -22, 20.5, 22);
+      ctx.restore();
+      return;
+    }
     ctx.rotate(.57);
     ctx.lineJoin = 'round';ctx.lineWidth = 1.15;
     ctx.strokeStyle = '#695035';

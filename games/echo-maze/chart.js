@@ -1,9 +1,14 @@
 /* All chart marks are drawn in logical pixels. The cached engraving stays still. */
 class CaveChart {
-  constructor(canvas) {
+  constructor(canvas, repaint) {
+    this.wing = new Image();
     this.exitArt = new Image();
-    this.exitArt.src = './piece.webp';
     this.rock = new Image();
+    for (const art of [this.exitArt, this.wing, this.rock]) {
+      art.onload = () => repaint();
+    }
+    this.exitArt.src = './arch.webp';
+    this.wing.src = './wing.webp';
     this.rock.src = '../../assets/paper-play/stone.webp';
 
     this.canvas = canvas;
@@ -34,68 +39,16 @@ class CaveChart {
 
   engrave(p, cols, rows) {
     const { w, h, cell, x, y } = this;
-    let seed = 567833;
-    const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-    // Warm cut-paper strata frame the graphite darkness concealing the maze.
-    p.fillStyle = '#37413a'; p.fillRect(0, 0, w, h);
-    p.lineCap = 'round'; p.lineJoin = 'round';
-    // Folded strata and pencil hatching at the four cut edges of the cave.
-    for (let corner = 0; corner < 4; corner++) {
-      p.save();
-      p.translate(corner % 2 ? w : 0, corner > 1 ? h : 0);
-      p.scale(corner % 2 ? -1 : 1, corner > 1 ? -1 : 1);
-      const wide = w * (.20 + random() * .12), high = h * (.16 + random() * .13);
-      const ridge = [[-.08,1.15],[.05,.78],[.17,.73],[.23,.48],[.34,.55],[.44,.30],[.58,.35],[.65,.17],[.82,.21],[.86,.07],[1.12,-.03]];
-      for (let band = 4; band >= 0; band--) {
-        const scale = .54 + band * .19, offset = band * 1.1;
-        p.beginPath(); p.moveTo(-8,-8);
-        for (const [a,b] of ridge) p.lineTo(a * wide * scale + (random()-.5)*5, b * high * scale + offset);
-        p.lineTo(wide * 1.4,-8); p.closePath();
-        p.fillStyle = ['#777665','#696b5d','#5d6458','#535d52','#48574d'][band]; p.fill();
-        p.strokeStyle = ['#b1a085','#a18d73','#88836e','#717c67','#6c7664'][band]; p.lineWidth = .85; p.stroke();
-      }
-      p.strokeStyle = '#dfcaa054'; p.lineWidth = .8;
-      for (let i = 0; i < 95; i++) {
-        const a = random(), b = random() * (1-a)**1.7;
-        const xx = a * wide*.9, yy = b * high*.85, len = 2 + random()*10;
-        p.beginPath(); p.moveTo(xx,yy); p.lineTo(xx+len,yy-len*(.6+random()*.3)); p.stroke();
-      }
-      p.restore();
-    }
-    // Pencil-drawn limestone teeth grow from the unprinted top and bottom margins.
-    for (let bank=0; bank<4; bank++) {
-      p.save();
-      const right=bank%2, bottom=bank>1;
-      p.translate(right ? w : 0, bottom ? h : 0);
-      p.scale(right ? -1 : 1, bottom ? -1 : 1);
-      let xx=w*(.035+random()*.08);
-      const count=4+Math.floor(random()*5);
-      for(let n=0;n<count;n++) {
-        const base=Math.max(6,Math.min(w*.036,9+random()*13));
-        const tip=base*(.36+random()*.22);
-        const long=Math.max(5,Math.min(y*.77,42))*(.34+random()*.66);
-        p.beginPath();p.moveTo(xx,-1);p.lineTo(xx+base*.18,long*.38);
-        p.lineTo(xx+tip,long);p.lineTo(xx+base*.67,long*.48);p.lineTo(xx+base,-1);p.closePath();
-        p.fillStyle=n%2 ? '#505b4e' : '#414e43';p.fill();p.strokeStyle='#7e836c';p.lineWidth=.8;p.stroke();
-        p.strokeStyle='#a8a58b88';p.lineWidth=.7;p.beginPath();p.moveTo(xx+base*.31,0);
-        p.lineTo(xx+tip*.9,long*.64);p.moveTo(xx+base*.62,0);p.lineTo(xx+base*.55,long*.25);p.stroke();
-        xx+=base*(.7+random()*.5);
-      }
-      p.restore();
-    }
-    for (let i = 0; i < w*h/85; i++) {
-      const xx = random()*w, yy = random()*h;
-      p.fillStyle = i%5 ? '#dcd3b311' : '#121c1c44';
-      p.fillRect(xx, yy, random()*1.6+.35, .7);
-    }
+    p.fillStyle = '#203d40';
+    p.fillRect(0, 0, w, h);
     // A printed survey grid indicates scale without giving away walls.
-    p.fillStyle = '#2c3631'; p.fillRect(x, y, cols*cell, rows*cell);
-    p.lineWidth = .9; p.strokeStyle = '#82917b75'; p.setLineDash([1.2,3]);
+    p.fillStyle = '#112b32ba'; p.fillRect(x, y, cols*cell, rows*cell);
+    p.lineWidth = .9; p.strokeStyle = '#bad4c760'; p.setLineDash([1.2,3]);
     p.beginPath();
     for (let c = 0; c <= cols; c++) { p.moveTo(x+c*cell,y); p.lineTo(x+c*cell,y+rows*cell); }
     for (let r = 0; r <= rows; r++) { p.moveTo(x,y+r*cell); p.lineTo(x+cols*cell,y+r*cell); }
     p.stroke(); p.setLineDash([]);
-    p.fillStyle = '#778475'; p.font = Math.max(8,Math.min(11,cell*.25))+'px monospace';
+    p.fillStyle = '#dddbc1'; p.font = Math.max(8,Math.min(11,cell*.25))+'px monospace';
     p.textAlign = 'center'; p.textBaseline = 'bottom';
     for (let c = 0; c < cols; c += cell < 17 ? 3 : 2) p.fillText(String(c+1).padStart(2, '0'), x+(c+.5)*cell,y-3);
     p.textAlign = 'right'; p.textBaseline = 'middle';
@@ -149,7 +102,9 @@ class CaveChart {
     const g=this.ctx, k=this.cell;
     g.save(); g.translate(this.x+(x+.5)*k,this.y+(y+.5)*k); g.scale(k,k);
     if (this.exitArt.naturalWidth) {
-      g.drawImage(this.exitArt,-.45,-.44,.9,.9);
+      g.shadowColor = '#ffc767';
+      g.shadowBlur = Math.min(14, k * .2);
+      g.drawImage(this.exitArt,-.43,-.44,.86,.86);
       g.restore();
       return;
     }
@@ -164,7 +119,14 @@ class CaveChart {
   bat(x,y) {
     const g=this.ctx,k=this.cell;
     g.save();g.translate(this.x+(x+.5)*k,this.y+(y+.5)*k);g.scale(k,k);
-    g.beginPath();g.arc(0,0,.43,0,Math.PI*2);g.fillStyle='#2c3932';g.fill();g.strokeStyle='#d8bd88';g.lineWidth=.028;g.stroke();
+    g.beginPath();g.arc(0,0,.44,0,Math.PI*2);
+    if (this.wing.naturalWidth) {
+      g.fillStyle='#fff1c9';g.fill();g.strokeStyle='#f8bc5b';g.lineWidth=.042;g.stroke();
+      g.drawImage(this.wing,-.46,-.3,.92,.6);
+      g.restore();
+      return;
+    }
+    g.fillStyle='#2c3932';g.fill();g.strokeStyle='#d8bd88';g.lineWidth=.028;g.stroke();
     g.fillStyle='#f1dec0';g.beginPath();g.moveTo(-.40,-.12);
     g.quadraticCurveTo(-.20,-.28,-.055,-.06);g.lineTo(-.04,-.18);g.lineTo(.015,-.13);g.lineTo(.07,-.19);g.lineTo(.08,-.06);
     g.quadraticCurveTo(.25,-.30,.41,-.16);g.quadraticCurveTo(.29,-.12,.29,.025);g.quadraticCurveTo(.17,-.01,.13,.11);
@@ -211,7 +173,7 @@ class CaveChart {
       for(let i=0;i<3;i++) {
         const frac=(age-i*95)/700;
         if(frac<=0 || frac>=1.05) continue;
-        g.strokeStyle='rgba(233,213,165,'+Math.max(0,.8-frac*.68)+')';g.lineWidth=i===0?1.8:1;
+        g.strokeStyle='rgba(145,249,226,'+Math.max(0,.8-frac*.68)+')';g.lineWidth=i===0?1.8:1;
         g.beginPath();g.arc(px,py,frac*EchoMaze.radius*k,0,Math.PI*2);g.stroke();
       }
       g.restore();

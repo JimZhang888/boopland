@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#fbf3e3">
   <meta name="description" data-i18n-content="description" content="与两位电脑牌友，来一局纸上的斗地主。">
   <title data-i18n="title">斗地主 · Boopland</title>
   <link rel="icon" type="image/svg+xml" href="./cover.svg">
@@ -12,36 +12,129 @@
 </head>
 <body>
   <svg class="svg-library" aria-hidden="true"><defs>
-    <symbol id="sprig" viewBox="0 0 80 110"><path d="M39 103Q42 61 35 14m5 69Q17 84 15 66 32 63 40 77m0-20Q61 60 65 39 47 41 40 51m-2-12Q20 38 20 22 33 22 38 35m-3-18Q44 9 39 2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12Q13 11.5 3 12m8-8-8 8 8 8"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 .6 8M4 3v6l6-.4"/></symbol>
+    <symbol id="question" viewBox="0 0 24 24"><path d="M6.8 8.1C7.5 1 18 2.1 17 8.3c-.5 3.4-5.4 3.4-5.2 7M12 20h.1" stroke-width="2.6"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4.3-4-9 0-8.6 14-8.3 14 .3 0 4.3-4 5.6-4 8.7zm.5 3h5M11 22.5h2m-1-6v-6m-2-1 2 2 2-2"/></symbol>
+    <symbol id="deal" viewBox="0 0 24 24">
+      <path d="M9 19 5 20 1.5 5 12 2l.8 3M10 6l12 1.7L20 22 8 20.4Z"/>
+      <path d="m15.5 10 2 4-3 3-2-4Z" fill="currentColor" stroke-width="1"/>
+    </symbol>
+    <symbol id="crown" viewBox="0 0 64 48">
+      <g stroke="#835830" stroke-width="1.8" stroke-linejoin="round">
+        <path fill="#edb64e" d="M5 13 20 24 32 6l12 17 15-11-6 29q-18 3-42 0Z"/>
+        <path fill="#ffdf8b" d="M10 34Q32 37 54 34l-1 7q-18 3-42 0Z"/>
+        <path fill="#cc5b39" d="m32 20 4.5 5-4.5 5-4-5Z"/>
+        <g fill="#ffdb7f"><circle cx="5" cy="12" r="3.5"/><circle cx="32" cy="5" r="3.5"/><circle cx="59" cy="11" r="3.5"/></g>
+        <path fill="none" stroke="#fff2c4" stroke-linecap="round" d="m13 30-2-8m13 2 7-11m-16 25 21 1"/>
+      </g>
+    </symbol>
+    <symbol id="rays" viewBox="0 0 100 50">
+      <g fill="none" stroke="#ffefb0" stroke-linecap="round" stroke-width="3"><path d="M15 30 4 24m16-6L13 9m72 21 11-6m-16-6 7-9"/></g>
+    </symbol>
   </defs></svg>
-  <div class="game-shell">
+
+  <div class="game-shell" id="shell" data-phase="ready">
     <header class="topbar">
-      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back"></span></a>
-      <h1><span class="title-suit" aria-hidden="true">♧</span><span data-i18n="name">斗地主</span></h1>
-      <div class="header-actions"><button id="restart" class="icon-button" data-i18n-label="newGame" data-i18n-title="newGame">↻</button><button id="help" class="icon-button" data-i18n-label="help" data-i18n-title="help">?</button></div>
+      <a class="back" href="../../games.html" data-i18n-label="common.back">
+        <svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="common.back"></span>
+      </a>
+      <div class="score-strip">
+        <span><span data-i18n="base">底分</span><b id="base">—</b></span>
+        <span><span data-i18n="multiplier">倍数</span><b id="multiplier">×1</b></span>
+        <span><span data-i18n="total">总分</span><b id="total">0</b></span>
+      </div>
+      <div class="header-actions">
+        <button id="restart" class="icon-button" data-i18n-label="newGame" data-i18n-title="newGame"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+        <button id="help" class="icon-button" data-i18n-label="help" data-i18n-title="help"><svg aria-hidden="true"><use href="#question"/></svg></button>
+      </div>
     </header>
-    <main class="notebook" data-i18n-label="table">
-      <div class="table-top"><span class="edition" data-i18n="edition">纸上牌友 · 三人一桌</span><div class="score-strip"><span><span data-i18n="base">底分</span> <b id="base">—</b></span><span><span data-i18n="multiplier">倍数</span> <b id="multiplier">×1</b></span><span><span data-i18n="total">总分</span> <b id="total">0</b></span></div></div>
-      <section class="arena" data-i18n-label="opponents">
-        <article class="opponent left" id="player-2"><div class="profile"><div class="avatar rabbit"><img src="rabbit.webp" alt=""></div><div><h2 data-i18n="player2">小麦</h2><span class="role" id="role-2"></span></div><span class="card-count" id="count-2"></span></div><div class="mini-hand" aria-hidden="true"><i></i><i></i><i></i></div><div class="player-action" id="action-2"></div></article>
-        <div class="table-center"><div class="bottom-label" data-i18n="bottom">地主底牌</div><div id="bottom-cards" class="bottom-cards"></div><div class="center-note" id="center-note"><span class="table-doodle" aria-hidden="true">♧</span><span data-i18n="note">好牌坏牌，都慢慢来。</span></div><div class="trick-label" id="trick-label"></div><div id="trick-cards" class="trick-cards"></div></div>
-        <article class="opponent right" id="player-1"><div class="profile"><div class="avatar cat"><img src="cat.webp" alt=""></div><div><h2 data-i18n="player1">阿栗</h2><span class="role" id="role-1"></span></div><span class="card-count" id="count-1"></span></div><div class="mini-hand" aria-hidden="true"><i></i><i></i><i></i></div><div class="player-action" id="action-1"></div></article>
-        <svg class="table-sprig" aria-hidden="true"><use href="#sprig"/></svg>
-      </section>
-      <section class="play-area" data-i18n-label="controls">
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <div class="actions" id="actions">
-          <button id="start" class="primary" data-i18n="start">坐下，发牌</button>
-          <div id="bid-actions" class="action-group" hidden><button data-bid="0" data-i18n="noBid">不叫</button><button data-bid="1" data-i18n="bid1">1 分</button><button data-bid="2" data-i18n="bid2">2 分</button><button data-bid="3" class="primary" data-i18n="bid3">3 分</button></div>
-          <div id="play-actions" class="action-group" hidden><button id="pass" data-i18n="pass">不出</button><button id="hint" data-i18n="hint">提示</button><button id="clear" data-i18n="clear">重选</button><button id="play" class="primary" data-i18n="play">出牌</button></div>
-          <button id="next" class="primary" data-i18n="next" hidden>再来一局</button>
+    <main class="table" data-i18n-label="table">
+      <section id="welcome" class="welcome">
+        <h1><span aria-hidden="true">♠</span><span data-i18n="name">斗地主</span><span aria-hidden="true">♥</span></h1>
+        <div class="illustration" aria-hidden="true">
+          <img class="friend rabbit" src="rabbit.webp" alt="">
+          <img class="friend cat" src="cat.webp" alt="">
+          <svg class="welcome-crown" viewBox="0 0 100 50"><use href="#rays"/><use href="#crown" x="20" width="60"/></svg>
+          <div id="fan"></div>
         </div>
+        <p data-i18n="ready"></p>
+        <button id="start" class="primary"><svg aria-hidden="true"><use href="#deal"/></svg><span data-i18n="start">坐下，发牌</span></button>
       </section>
-      <section class="hand-area" data-i18n-label="hand"><div class="hand-heading"><div><strong data-i18n="you">你</strong><span id="role-0" class="role"></span><span id="count-0" class="hand-count"></span></div><span id="selection-label" class="selection-label"></span></div><div class="hand" id="hand"></div><div class="hand-foot"><span id="hand-note" data-i18n="handNote">点选纸牌，再点「出牌」</span><span class="keyboard-note" data-i18n="keyboard">H 提示 · Enter 出牌 · Esc 重选</span></div></section>
+      <div class="round" id="round" hidden>
+        <section class="arena" data-i18n-label="opponents">
+          <article class="opponent left" id="player-2">
+            <img class="avatar" src="rabbit.webp" alt="">
+            <div class="profile"><h2 data-i18n="player2">小麦</h2><span id="role-2"></span></div>
+            <span class="card-count" id="count-2"></span>
+            <div class="player-action" id="action-2"></div>
+          </article>
+          <div class="kitty">
+            <div class="bottom-label" data-i18n="bottom">地主底牌</div>
+            <div id="bottom-cards" class="bottom-cards"></div>
+          </div>
+          <article class="opponent right" id="player-1">
+            <img class="avatar" src="cat.webp" alt="">
+            <div class="profile"><h2 data-i18n="player1">阿栗</h2><span id="role-1"></span></div>
+            <span class="card-count" id="count-1"></span>
+            <div class="player-action" id="action-1"></div>
+          </article>
+          <div class="trick">
+            <svg id="turn-mark" class="turn-mark" aria-hidden="true" viewBox="0 0 100 50">
+              <use href="#rays"/>
+              <use class="bid-mark" href="#crown" x="20" width="60"/>
+              <g class="lead-mark" stroke="#587153" stroke-width="1.5" fill="#fff8dd" stroke-linejoin="round">
+                <path d="m36 46-11-30 21-8 12 31Z"/>
+                <path d="m39 39-1-33 23-1 1 34Z"/>
+                <path d="m45 39 9-32 22 7-9 32Z"/>
+                <path fill="#c45e42" stroke="#ae563e" d="M59 32c-2-5-6-12-1-13 2-1 4 2 4 4 3-3 7-2 6 2-1 3-6 5-9 7Z"/>
+                <path d="m30 20 1 4m11-14v4m15-2-1 3" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div id="trick-label" class="trick-label"></div>
+            <div id="trick-cards" class="trick-cards"></div>
+          </div>
+        </section>
+        <section class="play-area" data-i18n-label="controls">
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div class="actions">
+            <div id="bid-actions" class="action-group" hidden>
+              <button data-bid="0" data-i18n="noBid">不叫</button>
+              <button data-bid="1" data-i18n="bid1">1 分</button>
+              <button data-bid="2" data-i18n="bid2">2 分</button>
+              <button data-bid="3" class="primary" data-i18n="bid3">3 分</button>
+            </div>
+            <div id="play-actions" class="action-group" hidden>
+              <button id="pass" data-i18n="pass">不出</button>
+              <button id="hint"><svg aria-hidden="true"><use href="#bulb"/></svg><span data-i18n="hint">提示</span></button>
+              <button id="clear"><svg aria-hidden="true"><use href="#reset"/></svg><span data-i18n="clear">重选</span></button>
+              <button id="play" class="primary"><svg aria-hidden="true"><use href="#deal"/></svg><span data-i18n="play">出牌</span></button>
+            </div>
+            <button id="next" class="primary" data-i18n="next" hidden>再来一局</button>
+          </div>
+        </section>
+        <section class="hand-area" data-i18n-label="hand">
+          <div class="hand" id="hand"></div>
+          <div class="hand-caption">
+            <div class="profile" id="player-0"><strong data-i18n="you">你</strong><span id="role-0"></span><span id="count-0"></span></div>
+            <span id="selection-label" aria-live="polite"></span>
+            <span class="keyboard-note" data-i18n="keyboard"></span>
+          </div>
+        </section>
+      </div>
     </main>
-    <footer class="page-foot"><span aria-hidden="true">✧</span><span data-i18n="footer">不赶时间，打完这一手。</span><span aria-hidden="true">✧</span></footer>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-sheet"><header><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></header><div id="dialog-copy" class="dialog-copy"></div><div id="dialog-actions" class="dialog-actions"></div><a href="../../games.html" class="dialog-back" data-i18n="common.back"></a></div></dialog>
-  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./game.js"></script>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-sheet">
+      <header><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="close">×</button></header>
+      <div id="dialog-copy" class="dialog-copy"></div>
+      <div id="dialog-actions" class="dialog-actions"></div>
+      <a href="../../games.html" class="dialog-back" data-i18n="common.back"></a>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>

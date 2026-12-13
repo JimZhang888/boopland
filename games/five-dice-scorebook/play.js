@@ -39,12 +39,18 @@
   const scoreRule = line => faceLines[line] ? t('faceRule', { face: faceLines[line] }) : t(line + 'Rule');
   const svg = (body, cls, viewBox) => '<svg class="' + cls + '" viewBox="' + viewBox + '" focusable="false" aria-hidden="true">' + body + '</svg>';
   function dieArt(n) {
-    const top = '<path d="M15 9Q7 9 6.4 19l.8 56q1 10 11.4 11l59.6-1.4q11-.4 13-10.7l1-54Q92 9 81 8.8z" fill="#fbf6e5" stroke="#4d594c" stroke-width="2.2"/>';
-    const edge = '<path d="m6.5 33 .4 44Q7 89 17.8 92l57.3.4q12 0 16.4-11.6l1-56L86 70l-7 9-61.5 2z" fill="#c5bea5" stroke="#525d4f" stroke-width="2.2"/>';
-    const graphite = '<path d="M12 22q-.2-6 5.4-7.9M24 13.8l44.5-.7M15.8 78.7q3.3 3.1 9.4 2.4m24 6.2 20.4-.7M82 86l3-3m-10.5 5.6 2.4-2" fill="none" stroke="#a5a28b" stroke-width="1.25" stroke-linecap="round"/><path d="M13 29l3-4m-2 11 5-6m-4 14 3-4M74 78l5-5m-9 7 3-4m-9 6 3-3" fill="none" stroke="#a2997e" stroke-width="1" stroke-linecap="round" opacity=".55"/>';
-    const color = n === 1 || n === 4 ? '#a66952' : '#465848';
-    const spots = pips[n].map(([x,y], i) => '<ellipse cx="' + x + '" cy="' + y + '" rx="' + (n === 1 ? 9 : 6.4) + '" ry="' + (n === 1 ? 9.4 : 6.8) + '" transform="rotate(' + (i % 2 ? 8 : -7) + ' ' + x + ' ' + y + ')"/>').join('');
-    return svg(edge + top + graphite + '<g fill="' + color + '" stroke="#fff4d9" stroke-opacity=".6" stroke-width="1.2">' + spots + '</g>', 'die-face', '0 0 100 100');
+    const color = n === 1 || n === 4 ? '#bc492f' : '#394f38';
+    const spots = pips[n].map(([x,y]) => {
+      const r = n === 1 ? 9.6 : 6.6;
+      return `<g transform="translate(${x} ${y})">
+        <circle cy="1" r="${r+.6}" fill="#fff7d5"/>
+        <circle r="${r}" fill="${color}"/>
+        <path d="M-4 0Q-3-5 2-4" fill="none" stroke="#23170f" opacity=".45" stroke-linecap="round" stroke-width="1.5"/>
+        <ellipse cx="2.5" cy="2.8" rx="1.7" ry="1" fill="#fff1ca" opacity=".65"/>
+      </g>`;
+    }).join('');
+    const face = '<image href="./ivory.webp" x="5" y="4" width="90" height="87" preserveAspectRatio="none"/>';
+    return svg(face + spots, 'die-face', '0 0 100 100');
   }
   function lineIcon(line) {
     if (!faceLines[line]) return svg(shapeMarks[line], 'icon line-illustration', '0 0 24 24');

@@ -1,10 +1,10 @@
 {
   "browser": {
     "protocolVersion": "1.3",
-    "product": "Chrome/158.0.8127.37",
-    "revision": "@b8c2be851f62f6a394ec57955d7f31335d7cb6d4",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
-    "jsVersion": "15.8.62.31"
+    "jsVersion": "15.8.62.84"
   },
   "urlScheme": "file:",
   "results": [
@@ -26,6 +26,10 @@
     },
     {
       "name": "reload restores an active game and correct move history",
+      "passed": true
+    },
+    {
+      "name": "move list follows play and undo, pauses AI, and translates without losing the game",
       "passed": true
     },
     {
@@ -61,7 +65,7 @@
       "passed": true
     },
     {
-      "name": "all 8 languages fit 9 portrait, landscape, tablet and desktop viewports",
+      "name": "all 8 languages fit portrait, landscape, tablet and desktop viewports",
       "passed": true
     },
     {
@@ -119,6 +123,12 @@
     {
       "state": "active",
       "lang": "zh-CN",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "zh-CN",
       "width": 768,
       "height": 1024
     },
@@ -173,6 +183,12 @@
     {
       "state": "active",
       "lang": "en",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "en",
       "width": 768,
       "height": 1024
     },
@@ -227,6 +243,12 @@
     {
       "state": "active",
       "lang": "ja",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "ja",
       "width": 768,
       "height": 1024
     },
@@ -281,6 +303,12 @@
     {
       "state": "active",
       "lang": "ko",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "ko",
       "width": 768,
       "height": 1024
     },
@@ -335,6 +363,12 @@
     {
       "state": "active",
       "lang": "fr",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "fr",
       "width": 768,
       "height": 1024
     },
@@ -389,6 +423,12 @@
     {
       "state": "active",
       "lang": "de",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "de",
       "width": 768,
       "height": 1024
     },
@@ -443,6 +483,12 @@
     {
       "state": "active",
       "lang": "es",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "es",
       "width": 768,
       "height": 1024
     },
@@ -497,6 +543,12 @@
     {
       "state": "active",
       "lang": "pt-BR",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "active",
+      "lang": "pt-BR",
       "width": 768,
       "height": 1024
     },
@@ -532,6 +584,18 @@
     },
     {
       "state": "round-won",
+      "lang": "zh-CN",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "zh-CN",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-won",
       "lang": "en",
       "width": 320,
       "height": 568
@@ -541,6 +605,18 @@
       "lang": "en",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "en",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "en",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-won",
@@ -556,6 +632,18 @@
     },
     {
       "state": "round-won",
+      "lang": "ja",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "ja",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-won",
       "lang": "ko",
       "width": 320,
       "height": 568
@@ -565,6 +653,18 @@
       "lang": "ko",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "ko",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "ko",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-won",
@@ -580,6 +680,18 @@
     },
     {
       "state": "round-won",
+      "lang": "fr",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "fr",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-won",
       "lang": "de",
       "width": 320,
       "height": 568
@@ -589,6 +701,18 @@
       "lang": "de",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "de",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "de",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-won",
@@ -604,6 +728,18 @@
     },
     {
       "state": "round-won",
+      "lang": "es",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "es",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-won",
       "lang": "pt-BR",
       "width": 320,
       "height": 568
@@ -613,6 +749,18 @@
       "lang": "pt-BR",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-won",
+      "lang": "pt-BR",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-won",
+      "lang": "pt-BR",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "challenge-won",
@@ -628,6 +776,18 @@
     },
     {
       "state": "challenge-won",
+      "lang": "zh-CN",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "zh-CN",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "challenge-won",
       "lang": "en",
       "width": 320,
       "height": 568
@@ -637,6 +797,18 @@
       "lang": "en",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "en",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "en",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "challenge-won",
@@ -652,6 +824,18 @@
     },
     {
       "state": "challenge-won",
+      "lang": "ja",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ja",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "challenge-won",
       "lang": "ko",
       "width": 320,
       "height": 568
@@ -661,6 +845,18 @@
       "lang": "ko",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ko",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "ko",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "challenge-won",
@@ -676,6 +872,18 @@
     },
     {
       "state": "challenge-won",
+      "lang": "fr",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "fr",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "challenge-won",
       "lang": "de",
       "width": 320,
       "height": 568
@@ -685,6 +893,18 @@
       "lang": "de",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "de",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "de",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "challenge-won",
@@ -700,6 +920,18 @@
     },
     {
       "state": "challenge-won",
+      "lang": "es",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "es",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "challenge-won",
       "lang": "pt-BR",
       "width": 320,
       "height": 568
@@ -709,6 +941,18 @@
       "lang": "pt-BR",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "challenge-won",
+      "lang": "pt-BR",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "challenge-won",
+      "lang": "pt-BR",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-lost",
@@ -724,6 +968,18 @@
     },
     {
       "state": "round-lost",
+      "lang": "zh-CN",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "zh-CN",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-lost",
       "lang": "en",
       "width": 320,
       "height": 568
@@ -733,6 +989,18 @@
       "lang": "en",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "en",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "en",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-lost",
@@ -748,6 +1016,18 @@
     },
     {
       "state": "round-lost",
+      "lang": "ja",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "ja",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-lost",
       "lang": "ko",
       "width": 320,
       "height": 568
@@ -757,6 +1037,18 @@
       "lang": "ko",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "ko",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "ko",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-lost",
@@ -772,6 +1064,18 @@
     },
     {
       "state": "round-lost",
+      "lang": "fr",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "fr",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-lost",
       "lang": "de",
       "width": 320,
       "height": 568
@@ -781,6 +1085,18 @@
       "lang": "de",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "de",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "de",
+      "width": 921,
+      "height": 701
     },
     {
       "state": "round-lost",
@@ -796,6 +1112,18 @@
     },
     {
       "state": "round-lost",
+      "lang": "es",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "es",
+      "width": 921,
+      "height": 701
+    },
+    {
+      "state": "round-lost",
       "lang": "pt-BR",
       "width": 320,
       "height": 568
@@ -805,9 +1133,21 @@
       "lang": "pt-BR",
       "width": 568,
       "height": 320
+    },
+    {
+      "state": "round-lost",
+      "lang": "pt-BR",
+      "width": 704,
+      "height": 591
+    },
+    {
+      "state": "round-lost",
+      "lang": "pt-BR",
+      "width": 921,
+      "height": 701
     }
   ],
   "errors": [],
-  "passed": 19,
+  "passed": 20,
   "failed": 0
 }

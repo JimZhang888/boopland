@@ -33,7 +33,7 @@
     </svg>`;
   }
   function pan() {
-    return `<svg class="pan-art" viewBox="0 0 360 280" aria-hidden="true" fill="none" stroke="#676b5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    return `<svg class="pan-art" viewBox="0 20 360 240" aria-hidden="true" fill="none" stroke="#676b5d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="180" cy="242" rx="125" ry="12" fill="#b9b7a0" opacity=".15" stroke="none"/>
       <path fill="#d1aa74" d="m58 184 14 51c54 16 157 16 213-1l18-49Z"/><path d="m72 233 3 8m205-7-3 9"/>
       <path class="flame" stroke="#bc9167" stroke-width="3" d="m133 224 3-9m16 12 2-9m17 11 1-9m18 9v-9m18 8-1-9m18 6-2-8"/>
@@ -44,9 +44,9 @@
         <g class="brown-spots" fill="#bc955c" stroke="none" opacity=".45"><ellipse cx="115" cy="132" rx="6" ry="3"/><ellipse cx="155" cy="112" rx="4" ry="2"/><ellipse cx="224" cy="126" rx="7" ry="4"/><ellipse cx="238" cy="171" rx="4" ry="3"/><ellipse cx="137" cy="179" rx="7" ry="3"/><ellipse cx="179" cy="165" rx="5" ry="3"/><ellipse cx="198" cy="193" rx="5" ry="2"/></g>
         <path d="M96 147q-2 9 5 16m3 4 5 3m7 6 5 2m132-55 7 5m2 4 2 4m-69 61 16-3" stroke="#af8a5c" stroke-width="1" opacity=".55"/>
         <path class="spread-swirl" d="M180 150c27 19 65-3 47-22-24-27-98-16-105 13-10 41 109 57 141 15" stroke="#c1a672" opacity=".65"/>
-        <g class="topping topping-0" transform="translate(118 111) scale(1.65 .97)">${paths[0]}</g>
-        <g class="topping topping-2" transform="translate(170 129) scale(1.3 .9)">${paths[2]}</g>
-        <g class="topping topping-1" transform="translate(157 128) rotate(-8) scale(1.3 .9)">${paths[1]}</g>
+        <g class="topping topping-0" transform="translate(101 106) scale(1.92 1.2)">${paths[0]}</g>
+        <g class="topping topping-2" transform="translate(179 109) scale(1.7 1.12)">${paths[2]}</g>
+        <g class="topping topping-1" transform="translate(161 143) rotate(-8) scale(1.6 1.03)">${paths[1]}</g>
         <g class="topping topping-3" transform="translate(130 140) rotate(-10) scale(1.5 .8)">${paths[3]}</g>
         <g class="topping topping-4" stroke="#6f8657" stroke-width="3.5"><path d="m120 145 4 3m39-19 4-3m53 28 4 3m-45 23 3-3m-36-13 4 2m76-31 4-3m-29 56 5-1"/></g>
       </g>

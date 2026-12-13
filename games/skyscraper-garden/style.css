@@ -170,3 +170,20 @@ h2 { font:500 26px KaiTi,STKaiti,Georgia,serif; margin:0; }
 .board .cell:not(.conflict) { background-image:url("../../assets/game-grain.svg"); }
 .board .cell.fixed:not(.conflict,.selected) { background-color:#d7e6bf; }
 .board .cell.related:not(.conflict,.selected,.fixed) {background-color:#fff0c3;}
+
+.skyline .tower { filter:drop-shadow(1px 2px 1px #5539183d); }
+.skyline::after { border-color:#7a8f44; bottom:2%; }
+.board-paper { border-radius:12px 9px 14px 10px; background:#f4e8ca url('../../assets/game-grain.svg'); }
+.board-paper::before { background:#fff8e5; transform:none; inset:3%; }
+.board .clue:not(.omitted) { font-family:Georgia,serif; font-size:clamp(13px,calc(var(--cell-px)*.33),24px); }
+.board .clue small { color:#5a7748; font-weight:700; }
+.board .cell:not(.conflict) { background-image:url('../../assets/game-grain.svg'),linear-gradient(135deg,#fffbde61,transparent); }
+.board .cell.fixed:not(.conflict,.selected) { background-color:#e1eac9; }
+.board .cell[data-height] { padding-left:37%; font-family:Georgia,serif; }
+.board .tower { width:39%; height:94%; bottom:2%; left:3%; }
+.board .cell.selected:not(.conflict) { background-color:#ffda81; }
+.board .cell.same:not(.conflict,.selected) { background-color:#bdd7b6; }
+
+.keypad button:not(.note-key) { display:flex; align-items:center; justify-content:center; gap:5%; padding-inline:1px; }
+.keypad .tower { flex:none; width:14px; height:36px; align-self:center; }
+@media (max-width:350px), (max-height:520px) { .keypad .tower { display:none; } }

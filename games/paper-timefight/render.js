@@ -4,10 +4,12 @@ const colors={ink:'#4d574b',green:'#6c8c78',red:'#a36559',blue:'#789ba4'};
 class Renderer{
  constructor(canvas){
   this.hand=document.getElementById('second');
-  this.playerPrint=new Image();
-  this.playerPrint.src='./piece.webp';
-    this.bindings=new Image();
-  this.bindings.src='../../assets/paper-play/oak.webp';
+  this.prints={};
+  for(const name of ['jade','cinnabar','fan','pencil','ledger','aloe']){
+    const image=new Image();
+    image.src='./'+name+'.webp';
+    this.prints[name]=image;
+  }
 
   this.canvas=canvas;this.ctx=canvas.getContext('2d');this.scale=1;this.width=720;this.height=480;}
  resize(w,h){const scale=Math.min(w/720,h/480);this.canvas.parentElement.style.width=720*scale+'px';this.canvas.parentElement.style.height=480*scale+'px';const dpr=Math.min(2,window.devicePixelRatio||1);this.canvas.width=Math.round(720*scale*dpr);this.canvas.height=Math.round(480*scale*dpr);this.scale=this.canvas.width/720;
@@ -25,6 +27,18 @@ class Renderer{
    this.hand.setAttribute('transform','rotate('+state.time*6+' 51 62)');
   }
   const c=this.ctx;c.setTransform(this.scale,0,0,this.scale,0,0);c.clearRect(0,0,720,480);c.lineCap='round';c.lineJoin='round';c.fillStyle=['#f8f4e8','#f0f2e9','#eef2e8'][Math.floor(index/6)];c.fillRect(0,0,720,480);
+  // A faint clock face stays still when the page is frozen.
+  c.save();
+  c.translate(360,240);
+  c.globalAlpha=.13;
+  const tint=['#a47639','#538e80','#758349'][Math.floor(index/6)];
+  this.circle(0,0,163,null,tint,1.2);
+  this.circle(0,0,158,null,tint,.7);
+  for(let tick=0;tick<60;tick++){
+   c.rotate(Math.PI/30);
+   this.line([[0,152],[0,tick%5?148:140]],tint,tick%5?1:2.8);
+  }
+  c.restore();
   for(let y=24;y<480;y+=24)this.line([[24,y],[696,y]],'#bcc6b52d',.6);
   for(let x=24;x<720;x+=24)this.line([[x,24],[x,456]],'#bcc6b52d',.6);
   // Deterministic graphite grain, no render randomness and no moving decoration while frozen.
@@ -63,6 +77,10 @@ class Renderer{
   }
   for(const e of state.enemies)if(e.alive)this.enemy(e);
   if(p.guard>0){c.globalAlpha=.55;this.circle(p.x,p.y,44,'#d7e2cb',colors.green,2);c.globalAlpha=1;for(let i=0;i<8;i++){const a=i*Math.PI/4;this.line([[p.x+Math.cos(a)*26,p.y+Math.sin(a)*26],[p.x+Math.cos(a)*42,p.y+Math.sin(a)*42]],'#8ba17c',1);}}
+  if(p.guard>0 && this.prints.fan.naturalWidth){
+   c.save();c.translate(p.x,p.y);c.rotate(p.angle+Math.PI/2);
+   c.drawImage(this.prints.fan,-34,-45,68,44);c.restore();
+  }
   this.player(p,state.status==='dead');
   for(const fx of state.effects){const s=1-fx.t/(fx.kind==='burst'?.42:fx.kind==='hit'?1:.3);const r=8+Math.max(0,s)*22;const color=fx.kind==='hit'?colors.red:fx.kind==='reflect'?colors.blue:colors.green;
    for(let i=0;i<7;i++){const a=i*.897;this.line([[fx.x+Math.cos(a)*r*.5,fx.y+Math.sin(a)*r*.5],[fx.x+Math.cos(a)*r,fx.y+Math.sin(a)*r]],color,fx.kind==='hit'?3:1.5);}
@@ -74,6 +92,8 @@ class Renderer{
    this.poly([[x,y+1],[x+width,y],[x+width,y+h],[x,y+h]],'#c9dce0','#6c8f98',1.7);
    if(width>h){for(let z=8;z<width;z+=12)this.line([[x+z,y],[x+z,y+(z%24===8?8:5)]],'#6c8f98',1);this.line([[x+6,y+h-5],[x+width-6,y+h-5]],'#f7faf2',2);}
    else {for(let z=8;z<h;z+=12)this.line([[x,y+z],[x+7,y+z]],'#6c8f98',1);this.line([[x+width-5,y+6],[x+width-5,y+h-6]],'#f7faf2',2);}
+  }else if(kind==='plant' && this.prints.aloe.naturalWidth){
+   c.drawImage(this.prints.aloe,x,y,width,h);
   }else if(kind==='plant'){
    this.poly([[x+5,y+h-16],[x+width-5,y+h-16],[x+width-12,y+h],[x+12,y+h]],'#d7c3a8','#958270');
    for(let i=0;i<5;i++){const px=x+12+i*(width-24)/4,py=y+10+(i%2)*10;this.line([[x+width/2,y+h-8],[px,py]],'#7b916d',1.5);this.poly([[px,py+12],[px-10,py-4],[px+1,py-12],[px+10,py],[px,py+12]],'#c0ceb0','#7b916d',1);}
@@ -82,6 +102,15 @@ class Renderer{
    c.save();c.translate(x,y);
    if(width>h){c.translate(width,0);c.rotate(Math.PI/2);}
    const a=Math.min(width,h),b=Math.max(width,h);
+   if(this.prints.ledger.naturalWidth && b/a>1.8 && b/a<4.5){
+    c.translate(0,b);c.rotate(-Math.PI/2);
+    if(width<h){c.translate(b,a);c.rotate(Math.PI);}
+    c.drawImage(this.prints.ledger,0,0,b,a);
+    const stamp=['I','II','III'][Math.floor(index/6)];
+    c.fillStyle='#805937';c.font='bold '+Math.min(a*.27,12)+'px Georgia';
+    c.textAlign='center';c.fillText(stamp,b/2,a*.54);
+    c.restore();return;
+   }
    const cloth=['#b9704e','#61867a','#849857'][Math.floor(index/6)];
    this.poly([[1,2],[a-2,0],[a,b-1],[2,b]],'#e4cea1','#775935',2);
    this.poly([[1,2],[a-3,1],[a-3,b-5],[1,b-4]],cloth,'#735537',1.6);
@@ -97,7 +126,9 @@ class Renderer{
  }
  item(it){const c=this.ctx;c.save();c.translate(it.x,it.y);this.circle(0,0,21,'#fff9e4','#849769',1.8);c.rotate(-.45);
   if(it.kind==='eraser'){this.poly([[-11,-7],[8,-7],[12,-3],[12,7],[-11,7]],'#e0bbb0','#937f6d');this.line([[0,-7],[0,7]],'#937f6d');}
-  else{this.poly([[-15,-4],[8,-4],[16,0],[8,4],[-15,4]],'#f0bb59','#805b37',1.6);
+  else if(this.prints.pencil.naturalWidth){
+   c.rotate(-Math.PI*.75);c.drawImage(this.prints.pencil,-13,-13,26,26);
+  }else{this.poly([[-15,-4],[8,-4],[16,0],[8,4],[-15,4]],'#f0bb59','#805b37',1.6);
    this.poly([[-15,-4],[-9,-4],[-9,4],[-15,4]],'#d18b73','#805b37',1);
    this.line([[-8,-3],[-8,3]],'#cccbb7',3);
    this.line([[-6,-1],[7,-1]],'#ffdf8a',2);
@@ -105,8 +136,9 @@ class Renderer{
   c.restore();
  }
  player(p,dead){const c=this.ctx;c.save();c.translate(p.x,p.y);c.rotate(p.angle);c.fillStyle='#556b5018';c.beginPath();c.ellipse(-2,4,17,11,0,0,7);c.fill();
-  if(!dead && this.playerPrint.naturalWidth) {
-    c.drawImage(this.playerPrint,-25,-25,50,50);
+  if(!dead && this.prints.jade.naturalWidth) {
+    c.drawImage(this.prints.jade,-24,-16,48,37);
+    this.circle(23,0,2.5,'#f5c978','#785529',1);
   } else {
     this.poly([[-12,-10],[8,-12],[18,0],[7,13],[-12,9],[-6,0]],dead?'#d9bbb0':'#c3d6ba','#526c56',1.7);
     this.poly([[-11,-9],[6,-10],[5,0]],'#d5dfc0','#718368',.8);
@@ -120,7 +152,9 @@ class Renderer{
   c.restore();
  }
  enemy(e){const c=this.ctx;c.save();c.translate(e.x,e.y);c.rotate(e.angle);const fill='#dfb5a6',outline='#965f54';
-  if(e.type==='nib'){
+  if(e.type==='nib' && this.prints.cinnabar.naturalWidth){
+   c.drawImage(this.prints.cinnabar,-21,-15,43,33);
+  }else if(e.type==='nib'){
    // A folded coral wing carries a split brass nib.
    this.poly([[-17,-14],[5,-13],[15,0],[4,13],[-16,14],[-9,0]],'#d87950','#88482d',1.8);
    this.poly([[-17,-14],[4,-12],[-7,-1]],'#f4a372','#914d30',1.4);

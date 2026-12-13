@@ -2,15 +2,22 @@
   'use strict';
   const leafArt = typeof Image === 'function' ? new Image() : null;
   if (leafArt) leafArt.src = './piece.webp';
-  const blobArt = typeof Image === 'function' ? new Image() : null;
-  if (blobArt) blobArt.src = './blob.webp';
+  const sprites = {};
+  for (const [kind, file] of Object.entries({ slime:'sprout', runner:'hare', brute:'boulder', boss:'crown', apple:'apple' })) {
+    const image = sprites[kind] = new Image();
+    image.onload = () => {
+      if (game.mode !== 'running') render();
+    };
+    image.src = './' + file + '.webp';
+  }
   const $ = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t('mow.' + key, values);
   const game = new MeadowGame(), canvas = $('game'), ctx = canvas.getContext('2d');
   const stage = $('stage'), overlay = $('overlay'), panel = $('panel');
   const TAU = Math.PI * 2, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const runner = new MeadowRunner(ctx, reduced);
-  const icons = { power: '✧', haste: '»', leaf: '❧', seed: '⁙', pulse: '✺', magnet: '∩', boots: '↝', heart: '♡' };
+  const icons = { power:'maple', haste:'feather', leaf:'piece', seed:'seeds',
+    pulse:'ripples', magnet:'magnet', boots:'boots', heart:'apple' };
   const keys = new Set();
   let width = 0, height = 0, scale = 1, last = 0, animation = 0, uiKey = '', helpOpen = false, helpWasRunning = false;
   let effects = [], toastUntil = 0, pointer = null, stick = { x: 0, y: 0 }, soundEnabled = false, audio = null, best = { time: 0, kills: 0 };
@@ -67,13 +74,18 @@
       const grid = node('div', undefined, 'upgrade-grid');
       for (const id of game.choices) {
         const choice = button('', () => { resetInput(); activateAudio(); game.choose(id); tone(620, .15); sync(); if (game.mode === 'running') canvas.focus({ preventScroll: true }); }, 'upgrade');
-        const icon = node('span', icons[id], 'upgrade-icon'); icon.setAttribute('aria-hidden', 'true');
-        if (id === 'leaf') icon.classList.add('orbit-leaf');
+        const icon = node('img', undefined, 'upgrade-icon');
+        icon.src = './' + icons[id] + '.webp';
+        icon.alt = '';
         choice.append(icon, node('strong', t(id)), node('small', t(id + 'Desc'))); grid.append(choice);
       }
       panel.append(grid);
     } else if (mode === 'won' || mode === 'lost') {
-      panel.append(node('div', mode === 'won' ? '❧' : '❦', 'result-mark')); title.textContent = t(mode + 'Title');
+      const mark = node('img', undefined, 'result-mark');
+      mark.src = mode === 'won' ? './mow.webp' : './crown.webp';
+      mark.alt = '';
+      panel.append(mark);
+      title.textContent = t(mode + 'Title');
       panel.append(title, node('p', t(mode + 'Copy'), 'panel-copy'));
       const stats = node('div', undefined, 'result-stats');
       for (const [label, value] of [['time', formatTime(game.time)], ['kills', game.kills], ['levelLabel', game.level]]) {
@@ -137,68 +149,24 @@
   function leaf(x, y, a, size = 14, color = '#8da475') {
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(-size, 0); ctx.quadraticCurveTo(-2, -size * .82, size, 0); ctx.quadraticCurveTo(2, size * .7, -size, 0); ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = '#5e7551'; ctx.stroke(); path([[-size + 3, 0], [size - 2, 0]], '#5e7551'); ctx.restore();
   }
-  // Build one seamless sheet of washes and botanical pencil marks. Keep it
-  // anchored to world space as the camera follows the runner.
+  // These world-anchored grass marks show movement while the runner stays centered.
   let meadow;
   function meadowPattern() {
     const tile = document.createElement('canvas');
     const size = tile.width = tile.height = 896;
     const brush = tile.getContext('2d');
-    brush.fillStyle = '#e9e8bd';
+    brush.fillStyle = '#e6ebcb';
     brush.fillRect(0, 0, size, size);
-    brush.lineCap = brush.lineJoin = 'round';
-    function stamp(i, margin, paint) {
-      const x = hash(i, 31) * size, y = hash(i, 65) * size;
-      for (const dx of [x, x - size, x + size]) for (const dy of [y, y - size, y + size]) {
-        if (dx < -margin || dy < -margin || dx > size + margin || dy > size + margin) continue;
-        brush.save();
-        brush.translate(dx, dy);
-        brush.rotate(hash(i, 5) - .5);
-        paint();
-        brush.restore();
-      }
+    brush.strokeStyle = '#8aa06966';
+    brush.lineCap = 'round';
+    const mark = new Path2D('M-6 -6L-2 0M0 -8L1 -1M6 -5L4 -1');
+    for (let i = 0; i < 64; i++) {
+      const x = (i % 8 + .2 + .6*hash(i,31))*size/8;
+      const y = (Math.floor(i/8) + .2 + .6*hash(i,65))*size/8;
+      brush.setTransform(1,0,0,1,x,y);
+      brush.rotate(hash(i,5) - .5);
+      brush.stroke(mark);
     }
-    for (let i = 0; i < 72; i++) stamp(i, 220, () => {
-      brush.scale(1, .36 + .47 * hash(i, 19));
-      const r = 82 + 134 * hash(i, 94);
-      const wash = brush.createRadialGradient(0, 0, 0, 0, 0, r);
-      const pigment = ['#a3bb74','#c1cd91','#ffedc2','#fff9dd'][i % 4];
-      wash.addColorStop(0, pigment + '88');
-      wash.addColorStop(.7, pigment + '44');
-      wash.addColorStop(1, pigment + '00');
-      brush.fillStyle = wash;
-      brush.fillRect(-r,-r,2*r,2*r);
-    });
-    for (let i = 0; i < 19500; i++) {
-      brush.fillStyle = i % 2 ? '#7e885117' : '#ffffe735';
-      brush.fillRect(hash(i,7)*size, hash(i,11)*size, 1 + hash(i,49)*3, 1.2);
-    }
-    const tuft = new Path2D('M-7 0Q-9-8-15-12Q-5-10-3-3Q-4-12 2-18L1-3Q5-10 12-10L5-1');
-    const leafVein = new Path2D('M-11-8L-6-2M-1-8L-1-1M4-3L8-7M-11 3L4 2M7 1L12 0');
-    for (let i = 0; i < 122; i++) stamp(i+100, 56, () => {
-      const scale = .4 + hash(i, 4) * .67;
-      brush.scale(scale,scale);
-      brush.fillStyle = i%3 ? '#b4c5889e' : '#e4cf88ad';
-      brush.strokeStyle = '#7d9055a0';
-      brush.fill(tuft);
-      brush.stroke(tuft);
-      brush.strokeStyle = '#87955988';
-      brush.stroke(leafVein);
-      if (i%6) return;
-      brush.translate(10,-20);
-      brush.strokeStyle = '#8f985e';
-      brush.stroke(new Path2D('M-3 20Q4 9 0 1M-2 16Q7 10 10 12Q6 17-2 16'));
-      brush.strokeStyle = '#ab925f99';
-      for (let j = 0; j < 7; j++) {
-        brush.rotate(TAU/7);
-        brush.beginPath();
-        brush.ellipse(0,-5,2.6,4.8,.12,0,TAU);
-        brush.fillStyle = i%12 ? '#fffce7' : '#efd398';
-        brush.fill(); brush.stroke();
-      }
-      brush.fillStyle = '#d7a956';
-      brush.beginPath(); brush.arc(0,0,3.3,0,TAU); brush.fill(); brush.stroke();
-    });
     return ctx.createPattern(tile,'repeat');
   }
   function scenery() {
@@ -214,25 +182,27 @@
     const bob = reduced ? 0 : Math.sin(time * 6 + e.phase) * 1.7, r = e.r;
     ctx.save(); ctx.translate(e.x, e.y + bob);
     ellipse(0, r * .68 - bob, r * .87, r * .24, '#65774c34');
-    if (e.type === 'slime' && e.flash <= 0 && blobArt?.naturalWidth) {
-      ctx.drawImage(blobArt, -r * 1.09, -r * 1.24, r * 2.18, r * 2.06);
+    const sprite = sprites[e.type];
+    if (sprite?.naturalWidth) {
+      const h = r * (e.type === 'runner' ? 2.65 : e.type === 'boss' ? 2.34 : 2.15);
+      const w = h * sprite.naturalWidth / sprite.naturalHeight;
+      ctx.save();
+      if (e.type === 'runner' && e.x > game.player.x) ctx.scale(-1, 1);
+      if (e.flash > 0) {
+        ellipse(0, 0, r, r, '#fff6ce');
+        ctx.globalAlpha = .48;
+      }
+      ctx.drawImage(sprite, -w/2, r*.85-h, w, h);
       ctx.restore();
-      return;
+    } else {
+      ellipse(0, 0, r, r*.85, '#bbc98d', '#617454');
+      ellipse(-r*.32, 0, 1.5, 2, '#4d5943');
+      ellipse(r*.32, 0, 1.5, 2, '#4d5943');
     }
-    const fill = e.flash > 0 ? '#fffbed' : e.type === 'runner' ? '#d2b5a1' : e.type === 'brute' ? '#adba9b' : e.type === 'boss' ? '#b2a2b6' : '#bfcca3';
-    ctx.beginPath(); ctx.moveTo(-r, r * .36); ctx.bezierCurveTo(-r * 1.12, -r * .25, -r * .5, -r * 1.1, r * .05, -r * .89); ctx.bezierCurveTo(r * .8, -r * 1.02, r * 1.1, -r * .1, r, r * .42); ctx.quadraticCurveTo(r * .2, r * .9, -r, r * .36); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = '#657453'; ctx.lineWidth = 1.2; ctx.stroke();
-    if (e.type === 'boss') {
-      path([[-25, -28], [-26, -45], [-10, -35], [0, -50], [11, -35], [26, -44], [24, -25]], '#7f6885', 2);
-      for (const side of [-1, 1]) path([[side * r * .9, -10], [side * (r + 10), -4], [side * r, 4]], '#7f6885');
-    } else if (e.type === 'runner') {
-      path([[-r * .6, -r * .5], [-r * .9, -r * 1.6], [-r * .1, -r * .8]], '#8f7b62');
-      path([[r * .1, -r * .8], [r * .7, -r * 1.5], [r * .6, -r * .5]], '#8f7b62');
-    } else { leaf(-2, -r * .9, -.7, r * .35, '#9cac7b'); }
-    ellipse(-r * .32, 0, 1.5, 2, '#4d5943'); ellipse(r * .32, 0, 1.5, 2, '#4d5943');
-    path([[-2, r * .24], [0, r * .3], [3, r * .22]], '#6f795c');
-    path([[-r * .75, r * .12], [-r * .65, -r * .1]], '#8d9c7370');
     if (e.type === 'boss' || (e.type === 'brute' && e.hp < e.maxHp)) {
-      ctx.fillStyle = '#d5ccca'; ctx.fillRect(-r, -r - 24, r * 2, 4); ctx.fillStyle = '#917b91'; ctx.fillRect(-r, -r - 24, r * 2 * e.hp / e.maxHp, 4);
+      const top = -1.5 * r - 8;
+      ctx.fillStyle = '#fff9db'; ctx.fillRect(-r-1, top-1, r*2+2, 6);
+      ctx.fillStyle = '#905479'; ctx.fillRect(-r, top, r*2*e.hp/e.maxHp, 4);
     }
     ctx.restore();
   }
@@ -240,9 +210,17 @@
     ctx.setTransform(Math.min(devicePixelRatio || 1, 2), 0, 0, Math.min(devicePixelRatio || 1, 2), 0, 0);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'; scenery();
     const p = game.player, time = game.mode === 'ready' ? 0 : game.time;
+    // A pale clearing and a broken trail separate the runner from the grass.
+    const glow = ctx.createRadialGradient(p.x,p.y,8,p.x,p.y,53);
+    glow.addColorStop(0,'#fffadaaf'); glow.addColorStop(1,'#fffada00');
+    ctx.fillStyle=glow;
+    ctx.fillRect(p.x-56,p.y-56,112,112);
     for (const d of game.drops) {
       if (Math.abs(d.x - p.x) > width / scale / 2 + 20 || Math.abs(d.y - p.y) > height / scale / 2 + 20) continue;
-      if (d.type === 'heal') { ellipse(d.x, d.y, 6, 6, '#c78d7c', '#8f6657'); leaf(d.x + 3, d.y - 7, -.4, 4); }
+      if (d.type === 'heal') {
+        if (sprites.apple.naturalWidth) ctx.drawImage(sprites.apple, d.x-9, d.y-11, 18, 20);
+        else ellipse(d.x, d.y, 6, 6, '#c78d7c', '#8f6657');
+      }
       else { ellipse(d.x, d.y, 8, 8, '#fffadbc2'); ctx.beginPath(); ctx.moveTo(d.x, d.y - 5); ctx.lineTo(d.x + 4, d.y); ctx.lineTo(d.x, d.y + 6); ctx.lineTo(d.x - 4, d.y); ctx.closePath(); ctx.fillStyle = d.value > 3 ? '#53938b' : '#80a855'; ctx.fill(); ctx.strokeStyle = '#6c8861'; ctx.stroke(); }
     }
     if (game.mode === 'ready') {
@@ -256,13 +234,16 @@
       path([[shot.x - shot.vx * .025, shot.y - shot.vy * .025], [shot.x, shot.y]], '#c3b481', 2);
       ellipse(shot.x, shot.y, 5, 2.8, '#e3cc88', '#8d875b', Math.atan2(shot.vy, shot.vx));
     }
-    ctx.strokeStyle = '#7887538a'; ctx.setLineDash([2, 7]); ctx.beginPath(); ctx.arc(p.x, p.y, 58, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#596a38b0'; ctx.setLineDash([2, 5]); ctx.beginPath(); ctx.arc(p.x, p.y, 58, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
     runner.draw(p, time);
     for (let i = 0; i < p.leaves; i++) {
       const a = time * 2.8 * p.haste + i * TAU / p.leaves;
       const x = p.x + Math.cos(a) * 58, y = p.y + Math.sin(a) * 58;
       if (leafArt?.naturalWidth) {
         ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,58,a-.68,a-.05);
+        ctx.strokeStyle='#fffbd1dd'; ctx.lineWidth=3; ctx.stroke();
         ctx.translate(x, y);
         ctx.rotate(a + 2.45);
         ctx.drawImage(leafArt, -20, -20, 40, 40);

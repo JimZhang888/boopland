@@ -3,73 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f6f0e1">
   <title data-i18n="metro.title">纸上地铁</title>
   <link rel="stylesheet" href="./style.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="porcelain" x2=".2" y2="1">
+        <stop stop-color="#fffef3"/><stop offset="1" stop-color="#ffedc4"/>
+      </linearGradient>
+      <g id="cab" stroke="#574e3d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 32 3 40m26-8 6 8M7 36h24M5 39h28" fill="none"/>
+        <path d="M13 5V2h11v3" fill="#c8bb9b"/>
+        <path d="M5 12Q5 5 12 5L26 4.8Q33 5 33 12V28Q33 33 28 33H10Q4.5 33 5 27Z" fill="#de6949"/>
+        <path d="M5 12Q19 10 33 12V25L5 25.5Z" fill="#ffeac0" stroke="none"/>
+        <path d="M8 15Q8 13 10 13L28 12.8Q30 13 30 15V21L8 21.5Z" fill="#597673"/>
+        <path d="M19 13v8" stroke="#faefce"/>
+        <path d="m11 18 2-3m9 3 2-3" stroke="#acc9ba"/>
+        <circle cx="11" cy="27" r="2.4" fill="#ffe49a"/><circle cx="27" cy="27" r="2.4" fill="#ffe49a"/>
+        <path d="M15 8.5h8" stroke="#fff6d9"/>
+      </g>
+      <g id="carriage" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-18" y="-9.5" width="36" height="19" rx="6" fill="currentColor" stroke="#fffae9" stroke-width="4"/>
+        <rect x="-18" y="-9.5" width="36" height="19" rx="6" fill="currentColor" stroke="#584838" stroke-width="1.6"/>
+        <path d="M-15 4V-4Q-15-6-12-6H11L11 6H-12Q-15 6-15 4Z" fill="#fff0c9"/>
+        <path d="M13-6Q18 0 13 6Z" fill="#3b5656" stroke="#ffeac2"/>
+        <path d="M-13-7.5H10" stroke="#fff6d2" opacity=".65"/>
+        <path d="M-13 8H12" stroke="#765542" opacity=".55"/>
+      </g>
+      <g id="coach">
+        <use href="#carriage"/>
+        <path d="M-10-2.5v5M-3-2.5v5M4-2.5v5" stroke="#526562" stroke-width="4.5" stroke-linecap="round"/>
+      </g>
+      <g id="pencil" stroke="#745838" stroke-linejoin="round" stroke-width="1.15">
+        <path d="M2 3 78 2 98 11 78 20 2 19Q0 11 2 3Z" fill="currentColor"/>
+        <path d="M78 2 98 11 78 20 74 16 78 11 74 6Z" fill="#ffdfa8"/>
+        <path d="m88 7 10 4-10 4 1-4Z" fill="currentColor"/>
+        <path d="M2 4 77 3 74 7 2 8Z" fill="#fff8ce" stroke="none" opacity=".48"/>
+        <path d="M2 14 74 15 78 19 2 18Z" fill="#513325" stroke="none" opacity=".23"/>
+        <path d="M10 3v16M14 3v16" stroke="#fff2c4" opacity=".8" stroke-width="2"/>
+      </g>
+      <g id="lock" fill="none" stroke="currentColor" stroke-width="1.7">
+        <rect x="3" y="8" width="14" height="10" rx="2.5"/><path d="M6 8V6a4 4 0 1 1 8 0v2M10 12v3"/>
+      </g>
+    </defs>
+  </svg>
   <main class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↖</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
-      <div class="brand"><span class="brand-mark" aria-hidden="true">m</span><h1 data-i18n="metro.title">纸上地铁</h1><span class="edition">BOOPLAND / 01</span></div>
-      <div class="top-actions"><button id="help" class="icon-button" data-i18n-label="metro.help">?</button><button id="restart" class="icon-button" data-i18n-label="metro.restart">↻</button></div>
+      <a class="back" href="../../games.html" data-i18n-label="common.back">
+        <svg viewBox="0 0 26 22" aria-hidden="true"><path d="M23 11 3 12M12 3 3 12l10 7"/></svg>
+        <span class="back-text" data-i18n="common.back">返回大厅</span>
+      </a>
+      <div class="brand"><svg viewBox="0 0 38 42" aria-hidden="true"><use href="#cab"/></svg><h1 data-i18n="metro.title">纸上地铁</h1></div>
+      <div class="top-actions">
+        <button id="help" class="icon-button" data-i18n-label="metro.help">?</button>
+        <button id="restart" class="icon-button" data-i18n-label="metro.restart"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 9a9 9 0 1 1-.6 7M5 3 4 10l7-1"/></svg></button>
+      </div>
     </header>
     <section class="workspace">
       <div class="map-panel">
-        <div class="map-heading"><div><span class="eyebrow" data-i18n="metro.city">青苔市 · 运行图</span><span id="mode-label"></span></div><div class="pause-badge" id="pause-badge" hidden></div><div class="week-block"><span id="week"></span><div class="week-track"><i id="week-progress"></i></div></div></div>
+        <div class="map-heading">
+          <div class="city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12Z" fill="#d76c4d" stroke="#885440" stroke-width="1.3"/><circle cx="12" cy="10" r="3.5" fill="#fff7dd"/></svg><span data-i18n="metro.city">青苔市 · 运行图</span><span id="mode-label"></span></div>
+          <div id="pause-badge" hidden></div>
+          <div class="week-block"><span id="week"></span><div class="week-track"><i id="week-progress"></i></div></div>
+        </div>
         <div id="map-stage" class="map-stage">
           <svg id="map" role="group" data-i18n-label="metro.map" xmlns="http://www.w3.org/2000/svg">
-            <defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".65" fill="#9b9f8c" opacity=".24"/></pattern>
-              <linearGradient id="porcelain" x2=".2" y2="1">
-                <stop stop-color="#fffef3"/><stop offset="1" stop-color="#fff0cb"/>
-              </linearGradient>
-              <radialGradient id="park">
-                <stop stop-color="#c9d596" stop-opacity=".52"/>
-                <stop offset=".87" stop-color="#dde5b4" stop-opacity=".4"/>
-                <stop offset="1" stop-color="#e6e8be" stop-opacity="0"/>
-              </radialGradient>
-              <g id="pine" stroke-linejoin="round" stroke-linecap="round">
-                <ellipse cx="1" cy="3" rx="8" ry="2" fill="#808758" opacity=".24"/>
-                <path d="M0-6v9" stroke="#957249" stroke-width="2"/>
-                <path d="M-7-1Q-3-9 0-17Q4-10 7-1Q1 .5-7-1Z" fill="#b3c079" stroke="#858c5a"/>
-                <path d="M0-14v12l5 .5M-5-3l4-8" stroke="#fff4c9" fill="none" opacity=".74"/>
-                <path d="M0-13L6-1H0Z" fill="#71834c" opacity=".24"/>
-              </g>
-              <g id="carriage" stroke-linejoin="round">
-                <rect x="-15" y="-7.5" width="30" height="15" rx="4.5" fill="currentColor" stroke="#fff4d8" stroke-width="3"/>
-                <rect x="-15" y="-7.5" width="30" height="15" rx="4.5" fill="currentColor" stroke="#77563a" stroke-width="1.2"/>
-                <path d="M-12-4q1-2 4-2H9M11-3v6" stroke="#fff7d5" stroke-linecap="round" stroke-width="1.5" fill="none"/>
-                <path d="M-12 5.5H11" stroke="#594631" stroke-opacity=".44"/>
-              </g>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)"/>
-            <g id="terrain" aria-hidden="true"></g><g id="tracks" aria-hidden="true"></g><g id="draft-track" aria-hidden="true"></g><g id="stations"></g><g id="trains" aria-hidden="true"></g>
+            <g id="tracks" aria-hidden="true"></g><g id="draft-track" aria-hidden="true"></g><g id="trains" aria-hidden="true"></g><g id="stations"></g>
           </svg>
-          <div class="map-stamp" aria-hidden="true"><span>N</span><span>↑</span></div>
-          <div class="map-caption" aria-hidden="true" data-i18n="metro.mapCaption">一座城市，几根彩色铅笔。</div>
         </div>
-        <div class="map-bottom"><p id="status" role="status" aria-live="polite"></p><span class="shape-legend" aria-hidden="true">○ △ □ ◇ ☆</span></div>
+        <div class="map-bottom">
+          <svg class="hint-pencil" viewBox="0 0 100 22" aria-hidden="true"><use href="#pencil"/></svg>
+          <p id="status" role="status" aria-live="polite"></p><svg id="legend" viewBox="0 0 145 24" aria-hidden="true"></svg>
+        </div>
       </div>
       <aside class="desk">
-        <section class="stats" aria-label="Statistics" data-i18n-label="metro.stats">
-          <div class="score"><span class="eyebrow" data-i18n="metro.delivered">已送达</span><strong id="score">0</strong><span class="score-note" data-i18n="metro.passengers">位乘客，抵达日常</span></div>
+        <section class="stats" data-i18n-label="metro.stats">
+          <div class="score"><span data-i18n="metro.delivered">已送达</span><strong id="score">0</strong></div>
           <div class="small-stats"><div><span data-i18n="metro.waiting">候车</span><strong id="waiting">0</strong></div><div><span data-i18n="metro.best">最佳</span><strong id="best">0</strong></div></div>
         </section>
-        <section class="line-section"><div class="section-heading"><h2 data-i18n="metro.lines">我的线路</h2><span id="line-count">3 / 5</span></div><div id="line-list" class="line-list"></div></section>
+        <section class="line-section">
+          <div class="section-heading"><h2 data-i18n="metro.lines">我的线路</h2><span id="line-count">3 / 5</span></div>
+          <div id="line-list" class="line-list"></div>
+        </section>
         <section class="dispatch">
           <div class="section-heading"><h2 id="selected-line"></h2><span id="route-count"></span></div>
-          <div class="train-control"><span class="train-doodle" aria-hidden="true"><svg width="35" height="22" viewBox="-18 -11 36 22"><use href="#carriage"/><path d="M-9-2v4m6-4v4m6-4v4" stroke="#fff7d5" stroke-width="3" stroke-linecap="round"/></svg></span><button id="remove-train" class="icon-button" data-i18n-label="metro.removeTrain">−</button><strong id="train-count">0</strong><button id="add-train" class="icon-button" data-i18n-label="metro.addTrain">+</button></div>
-          <p id="fleet-note" class="muted"></p>
+          <div class="train-control">
+            <svg class="train-doodle" viewBox="-21 -13 42 26" aria-hidden="true"><use href="#coach"/></svg>
+            <button id="remove-train" class="icon-button" data-i18n-label="metro.removeTrain">−</button><strong id="train-count">0</strong><button id="add-train" class="icon-button" data-i18n-label="metro.addTrain">+</button>
+          </div>
+          <p id="fleet-note"></p>
           <div class="edit-buttons"><button id="redraw" data-i18n="metro.redraw">重画线路</button><button id="clear" data-i18n="metro.clear">收回线路</button></div>
-          <div id="draft-controls" class="draft-controls" hidden><button id="undo" data-i18n-label="metro.undo">↶</button><button id="cancel-draw" data-i18n="metro.cancel">取消</button><button id="apply" class="primary" data-i18n="metro.apply">完成</button></div>
+          <div id="draft-controls" hidden><button id="undo" data-i18n-label="metro.undo">↶</button><button id="cancel-draw" data-i18n="metro.cancel">取消</button><button id="apply" class="primary" data-i18n="metro.apply">完成</button></div>
         </section>
-        <div class="desk-note"><svg viewBox="0 0 160 38" aria-hidden="true"><path d="M6 25h43l20-16h40l29 19h17"/><circle cx="12" cy="25" r="5"/><path d="m64 13 6-10 6 10Z"/><rect x="134" y="23" width="10" height="10"/></svg><p data-i18n="metro.note">让每一条线，都通向某个人的目的地。</p></div>
       </aside>
     </section>
-    <footer class="toolbar"><span class="footer-note" data-i18n="metro.footer">城市慢慢长大，路线由你来画。</span><div class="playback"><button id="pause" data-i18n-label="metro.pause">Ⅱ</button><button id="speed" aria-label="Speed" data-i18n-label="metro.speed">1×</button></div><div class="capacity" id="capacity"></div></footer>
+    <footer class="toolbar">
+      <span class="footer-note" data-i18n="metro.footer">城市慢慢长大，路线由你来画。</span>
+      <div class="playback"><button id="pause" data-i18n-label="metro.pause">Ⅱ</button><button id="speed" data-i18n-label="metro.speed">1×</button></div>
+      <div class="capacity" id="capacity"></div>
+    </footer>
   </main>
-  <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-paper"><span class="eyebrow" id="dialog-kicker"></span><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions"></div><a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a></div></dialog>
-  <script src="../../i18n.js"></script><script src="./translations.js"></script><script src="./engine.js"></script><script src="./game.js"></script>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-paper">
+      <div class="dialog-cover">
+        <span class="eyebrow" id="dialog-kicker"></span>
+        <h2 id="dialog-title"></h2>
+        <img class="intro-art" src="./art/crossing.webp" alt="">
+        <p data-i18n="metro.introText" class="intro-caption"></p>
+      </div>
+      <div class="dialog-content">
+        <div id="dialog-body"></div>
+        <div id="dialog-actions"></div>
+        <a class="dialog-back" href="../../games.html" data-i18n="common.back">返回大厅</a>
+      </div>
+    </div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="./translations.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>

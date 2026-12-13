@@ -123,4 +123,19 @@ dialog::backdrop{background:#35413966}
 .print-pair .mount { background:url("../../assets/game-grain.svg"),#c8c59c; border-color:#ae9b6a; } .print-pair .sheet { background:url("../../assets/game-grain.svg"),#fff0d6; box-shadow:1px 3px #74572d35; }
 .tools { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
 
-.sheet .printed-ink { mix-blend-mode:multiply; } .choice .plate { background-color:#ecd4aa; background-image:linear-gradient(#ffedc49e,#ffedc49e),url("../../assets/paper-play/oak.webp"); background-size:cover; }
+.choice .plate { background-color:#ecd4aa; background-image:linear-gradient(#ffedc49e,#ffedc49e),url("../../assets/paper-play/oak.webp"); background-size:cover; }
+
+.print-pair .mount { background-color:#b7b689; border-color:#a1865d }
+.print-pair .sheet { background-color:#fff5df; box-shadow:1px 2px #f2e1be, 2px 4px 4px #744f3033 }
+.plate svg { filter:drop-shadow(0 1.5px 0 #fff1b4) drop-shadow(0 -1px 0 #78432499) }
+.swatch span { border:2px solid #fff9df; box-shadow:0 0 0 1px #947a59,0 2px 0 #bfa783,inset 1px 3px 4px #37271740; text-shadow:1px 1px #493324 }
+#score { color:#a93f2c; border:2px solid currentColor; border-radius:9% 6% 10% 5%; padding:1px 6px; transform:rotate(-4deg) }
+@media(min-width:800px) and (min-height:600px){
+  .heading h3::before { content:""; display:inline-block; width:1.75em; height:1.65em; vertical-align:middle; margin-right:7px; background:center/contain no-repeat }
+  .blocks h3::before { background-image:url(block.webp) }
+  .inks h3::before { background-image:url(pigment.webp) }
+  .align h3::before { background-image:url(roller.webp) }
+  #print svg { width:29px; height:29px; background:url(baren.webp) center/contain no-repeat }
+  #print use { display:none }
+  .desk figcaption { color:#4c3a24; background:#fff3d9dc; padding:2px 14px; border-radius:4px 9px; justify-self:center }
+}

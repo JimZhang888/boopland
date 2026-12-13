@@ -2,7 +2,7 @@
   'use strict';
   const stones = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'canvas-tent crag ledge grip flag'.split(' ')) {
+    for (const key of 'canvas-tent crag ledge grip flag sandstone grass'.split(' ')) {
       const image = new Image();
       image.src = './' + key + '.webp';
       stones[key] = image;
@@ -145,7 +145,7 @@
     }
     $('dialogBody').append(tutorial);
   }
-  function appendCover() { const img = node('img', undefined, 'dialog-cover'); img.src = './cover-art-v2.webp'; img.alt = ''; $('dialogBody').append(img); }
+  function appendCover() { const img = node('img', undefined, 'dialog-cover'); img.src = './alpine.webp'; img.alt = ''; $('dialogBody').append(img); }
   function appendPacks() {
     $('dialogBody').append(node('h3', t('pack')));
     const list = node('div', undefined, 'pack-choices'), description = node('p', undefined, 'pack-description');
@@ -234,71 +234,14 @@
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; ctx.stroke(); }
   }
-  // Cache the distant washes. Rock seams below are tied to world height so
-  // they stay on the same rock as the camera follows a step.
-  const valley = document.createElement('canvas');
-  let valleyKey = '';
-  function paintValley(r, sky, far, near) {
-    const key = [canvas.width, canvas.height, state.pitch, width, height].join('/');
-    if (key === valleyKey) return;
-    valleyKey = key;
-    valley.width = canvas.width; valley.height = canvas.height;
-    const c = valley.getContext('2d');
-    c.scale(valley.width / width, valley.height / height);
-    c.lineJoin = c.lineCap = 'round';
-    const wash = c.createLinearGradient(0, 0, 0, height);
-    wash.addColorStop(0, sky); wash.addColorStop(.52, '#fff1d7'); wash.addColorStop(1, far);
-    c.fillStyle = wash; c.fillRect(0, 0, width, height);
-    const disc = (x,y,a,b,col) => {
-      c.beginPath(); c.ellipse(x,y,a,b,0,0,2*Math.PI); c.fillStyle = col; c.fill();
-    };
-    const sun = Math.min(width * .053, height * .064);
-    disc(width*.15,height*.28,sun,sun,'#f6cc86b5');
-    for (let i=0; i<5; i++) {
-      const x = (.06 + .23*i)*width, y = (.23 + .07*Math.sin(i*8))*height;
-      disc(x,y,64,4,'#fffdf3ad'); disc(x+17,y-4,29,6,'#fffdf3a8');
-    }
-    for (let layer=0; layer<3; layer++) {
-      const ridge = x => height*(.5+layer*.16+.075*Math.sin(x*.017+state.pitch+layer*4)
-        +.032*Math.sin(x*.042+layer*2)+.013*Math.cos(x*.125));
-      c.beginPath(); c.moveTo(-1,height);
-      for (let x=-2;x<width+9;x+=7) c.lineTo(x,ridge(x));
-      c.lineTo(width+6,height); c.closePath();
-      c.fillStyle = [far, near, r<2?'#90a17f':'#889f9e'][layer]; c.fill();
-      c.lineWidth=.8; c.strokeStyle='#697c6b60'; c.stroke();
-      for (let x=0;x<width+55;x+=10+Math.sin(x)*2) {
-        const y=ridge(x);
-        if (layer===0 || r>1) {
-          c.beginPath(); c.moveTo(x,y+2); c.lineTo(x-8,y+15); c.lineTo(x-10,y+24);
-          c.strokeStyle='#fbfff691'; c.lineWidth=r>1?4:1.5; c.stroke();
-        } else {
-          const s=(layer===2?24:14)*(1+.52*Math.cos(2.173*x));
-          c.beginPath(); c.moveTo(x-8,y+10); c.lineTo(x-3,y-.43*s);
-          c.lineTo(x-5,y-.4*s); c.lineTo(x,y-s); c.lineTo(x+6,y-.36*s);
-          c.lineTo(x+4,y-.4*s); c.lineTo(x+8,y+11);
-          c.fillStyle=layer===1?near:'#90a17f'; c.fill();
-          c.strokeStyle='#68785b45'; c.lineWidth=.8; c.stroke();
-        }
-      }
-      const fog=c.createLinearGradient(0,height*(.45+layer*.16),0,height*(.68+layer*.15));
-      fog.addColorStop(0,'#fff8e800'); fog.addColorStop(1,'#fff8e8b8');
-      c.fillStyle=fog; c.fillRect(0,0,width,height);
-    }
-    c.strokeStyle='#6c7367a1'; c.lineWidth=1.15;
-    for (const [x,y] of [[.83,.3],[.86,.29],[.88,.32]]) {
-      c.save(); c.translate(width*x,height*y);
-      c.stroke(new Path2D('M-5 -2 Q-2 -2 0 1 Q2 -3 6 -3')); c.restore();
-    }
-  }
   function background() {
-    const r = E.region(state), [sky, far, near, light, dark] = [
-      ['#e6efe7','#c8d4c2','#abbe9e','#fae0b9','#d9a674'],
-      ['#f3e5d0','#e8cca5','#c5b08a','#f8cea3','#c1835c'],
-      ['#e3eceb','#c5d3cf','#a9bdbb','#e2dbbf','#97aaa1'],
-      ['#e8edf0','#cbd9dc','#b2c4cb','#e3e4db','#99adba']
+    const r = E.region(state), [sky, light, dark] = [
+      ['#e6efe7','#fae0b9','#d9a674'],
+      ['#f3e5d0','#f8cea3','#c1835c'],
+      ['#e3eceb','#e2dbbf','#97aaa1'],
+      ['#e8edf0','#e3e4db','#99adba']
     ][r];
-    paintValley(r,sky,far,near);
-    ctx.drawImage(valley,0,0,width,height);
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, width, height);
     const origin = screen({x:0,y:0});
     ctx.save(); ctx.translate(origin.x,origin.y); ctx.scale(scale,scale);
     const wall = new Path2D(), right = [], seams = [];
@@ -320,6 +263,19 @@
     stone.addColorStop(.66,light); stone.addColorStop(1,dark);
     ctx.fillStyle=stone; ctx.fill(wall); ctx.strokeStyle='#876647bc'; ctx.lineWidth=1.4; ctx.stroke(wall);
     ctx.clip(wall);
+    if (stones.sandstone?.naturalWidth) {
+      ctx.save();
+      ctx.globalAlpha = r < 2 ? .48 : .17;
+      // Mirror successive sections to keep the texture continuous while panning.
+      for (let n = Math.floor(top / 4); n <= Math.floor(bottom / 4); n++) {
+        ctx.save();
+        ctx.translate(0, (n + Math.abs(n % 2)) * 372);
+        if (n % 2) ctx.scale(1, -1);
+        ctx.drawImage(stones.sandstone, 48, 0, 372, 372);
+        ctx.restore();
+      }
+      ctx.restore();
+    }
     for(const {x,y,b,a} of seams) {
       const mid=155+Math.sin(a*2)*39, v=y+13+Math.cos(a)*17;
       path([[x-5,y+6],[mid,v],[mid+35,v+17],[mid-12,v+45],[x,y+79]],'#fff9e43b',null);
@@ -339,6 +295,15 @@
     if(ground.y>-100&&ground.y<height+160){
       const y=ground.y, x=ground.x;
       path([[0,y+40],[x-42,y+1],[x,y+2],[x+50,y-7],[x+149,y+3],[x+179,y],[x+266,y+11],[width,y+46],[width,height+5],[0,height+5]],r===3?'#e0e4d7':'#cbd3a7','#87926b',1);
+      if (stones.grass?.naturalWidth) {
+        ctx.save();
+        ctx.clip();
+        const h = Math.max(height - y + 12, width / 6, 100);
+        const w = Math.max(width, h * 4);
+        ctx.globalAlpha = r === 3 ? .18 : .73;
+        ctx.drawImage(stones.grass, (width - w) / 2, y - 10, w, h);
+        ctx.restore();
+      }
       for(let k=-16;k<28;k++) {
         const u=x+k*29, v=y+Math.max(0,Math.abs(k-4)-4)*3.7+12+6*Math.sin(k*2);
         line([[u,v-6],[u+4,v],[u+5,v-9],[u+6,v-2],[u+11,v-6]],'#798756ae',1.1);

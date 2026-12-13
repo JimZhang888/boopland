@@ -224,15 +224,28 @@ dialog::backdrop { background:#41463455; }
 .numbers .key { background: url("../../assets/game-grain.svg"), #fff7df; color: #554431; border-color: #bca47e; box-shadow: inset 0 -2px #9a744a1c, 1px 1px #7d583825; border-radius: 6px 4px 7px 4px; }
 .stats { color: #5b503d; }
 
+/* Paper squares, ochre dividers and a crayon ring around the active square. */
 #board {
- background: url("../../assets/game-grain.svg"),#f4d69d; border-color:#795932;
- box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
+  background:#fae4b3 url('../../assets/game-grain.svg'); border:2px solid #987043;
+  border-radius:10px 7px 11px 6px; padding:3px;
+  box-shadow:0 2px #c49b62,0 4px #926639,0 7px 9px #8b62352d;
 }
-.board-wrap .cell:not(.selected,.same,.bad,.peer) { background-color:#fffae9; }
-.board-wrap .cell.given:not(.selected,.same,.bad) { background-color:#d9e7bb; color:#344d2d; }
-.board-wrap .cell.peer:not(.selected,.same,.bad,.given) { background-color:#e9f2dc; }
-.board-wrap .cell.selected:not(.bad) { background-color:#ffcf68; outline:2px solid #a2611f;outline-offset:-2px; }
-.board-wrap .cell.same:not(.selected,.bad) { background-color:#ebc589; }
-.board-wrap .cell:not(.bad) { background-image: url("../../assets/game-grain.svg"),linear-gradient(140deg,#fffdec73,transparent 67%,#d091592b); }
-.board-wrap .cell:not(.given,.bad) { color:#954222; }
-.key:enabled { background-image:url("../../assets/desk-timber.svg"); }
+#board .cell {
+  background-color:#fff8e7;
+  background-image:url('../../assets/game-grain.svg'),radial-gradient(ellipse at 42% 37%,#fff8,transparent 78%);
+  border-color:#ccaf7e;
+}
+#board .box-right { border-right-color:#82613c; }
+#board .box-bottom { border-bottom-color:#82613c; }
+#board .given { color:#4e4b30; background-color:#f7e7c7; }
+#board .peer { background-color:#e3edcd; }
+#board .same { background-color:#c4daaa; }
+#board .selected { color:#923e20; background-color:#ffd36e; box-shadow:inset 0 0 0 2px #b07132; }
+#board .selected::before {
+  content:""; position:absolute; inset:7% 8%; border:1.5px solid #b6693180;
+  border-radius:46% 54% 48% 50%; transform:rotate(-9deg); pointer-events:none;
+}
+#board .bad { background-color:#f6c7b5; color:#852f21; }
+#pad .key:not(.marked) { background:transparent url('key.webp') center/100% 100% no-repeat; border:0; box-shadow:none; }
+#pad .key.marked { background:#d3e7be; border-color:#587445; }
+.stationery { width:min(96%,340px); transform:rotate(-4deg); transform-origin:center; }

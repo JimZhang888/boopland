@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#eff0e6">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='4' fill='%23dce5d8' stroke='%235b7352' stroke-width='2'/%3E%3Cpath d='M12 30V14q8-14 16 0v16M20 7v23M12 21h16' fill='none' stroke='%235b7352' stroke-width='2'/%3E%3C/svg%3E">
   <title>Moving-door Manor</title>
   <link rel="stylesheet" href="style.css">
@@ -11,51 +11,57 @@
   <script defer src="../../analytics.js"></script>
   <script defer src="engine.js"></script>
   <script defer src="locales.js"></script>
+  <script defer src="art.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <div class="shell">
     <header>
-      <a class="icon-button back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↖</a>
+      <a class="icon-button back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-glyph="back"></a>
       <h1 data-i18n="manor.title"></h1>
-      <button class="icon-button" id="book" data-i18n-label="manor.notebook" data-i18n-title="manor.notebook">▤</button>
-      <button class="icon-button" id="help" data-i18n-label="manor.help" data-i18n-title="manor.help">?</button>
-      <button class="icon-button" id="restart" data-i18n-label="manor.restart" data-i18n-title="manor.restart">↻</button>
+      <div class="stats" aria-live="polite">
+        <span><img class="item" src="art/boots.webp" alt=""><b id="steps"></b><small data-i18n="manor.steps"></small></span>
+        <span><img class="item" src="art/brass.webp" alt=""><b id="keys"></b><small data-i18n="manor.keys"></small></span>
+        <span><img class="item" src="art/map.webp" alt=""><b id="survey"></b><small data-i18n="manor.survey"></small><i id="ruler" aria-hidden="true"></i></span>
+      </div>
+      <button class="icon-button" id="book" data-i18n-label="manor.notebook" data-i18n-title="manor.notebook"><img src="art/journal.webp" class="item" alt=""></button>
+      <button class="icon-button" id="help" data-i18n-label="manor.help" data-i18n-title="manor.help" data-glyph="help"></button>
+      <button class="icon-button" id="restart" data-i18n-label="manor.restart" data-i18n-title="manor.restart" data-glyph="restart"></button>
     </header>
-    <div class="stats" aria-live="polite">
-      <span id="chapter-stat"></span>
-      <span><i class="foot-icon" aria-hidden="true">♧</i><b id="steps"></b><small data-i18n="manor.steps"></small></span>
-      <span><i aria-hidden="true">⚿</i><b id="keys"></b><small data-i18n="manor.keys"></small></span>
-      <span><i aria-hidden="true">▦</i><b id="survey"></b><small data-i18n="manor.survey"></small></span>
-    </div>
-    <div class="objective"><span id="chapter-name"></span><strong id="objective"></strong></div>
     <main>
       <div class="map-wrap">
         <svg id="board" viewBox="0 0 710 710" role="group" aria-label="Map"></svg>
       </div>
       <aside>
-        <div class="current-room">
-          <svg id="room-preview" viewBox="0 0 100 100" aria-hidden="true"></svg>
-          <div><h2 id="room-name"></h2><p id="room-detail"></p></div>
+        <div class="objective">
+          <div class="chapter"><span id="chapter-stat"></span><h2 id="chapter-name"></h2></div>
+          <div class="milestones">
+            <div><div id="clues"></div><span data-i18n="manor.clues"></span> <b id="clue-count"></b></div>
+            <div><div id="device"></div><span data-i18n="manor.device"></span> <b id="device-count"></b></div>
+          </div>
         </div>
-        <div class="room-actions"><button id="inspect" data-i18n="manor.notebook"></button><button id="resume-draft" hidden data-i18n="manor.choose"></button></div>
-        <p class="map-instruction" data-i18n="manor.inspect"></p>
-        <nav class="directions" aria-label="Doors">
-          <button data-dir="0" data-i18n-label="manor.doorN">↑</button>
-          <button data-dir="1" data-i18n-label="manor.doorE">→</button>
-          <button data-dir="2" data-i18n-label="manor.doorS">↓</button>
-          <button data-dir="3" data-i18n-label="manor.doorW">←</button>
-        </nav>
-        <p id="message" role="status"></p>
-        <small id="save-status"></small>
+        <div class="current-room">
+          <nav class="directions" aria-label="Doors">
+            <svg id="room-preview" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <button data-dir="0" data-i18n-label="manor.doorN" data-glyph="arrow"></button>
+            <button data-dir="1" data-i18n-label="manor.doorE" data-glyph="arrow"></button>
+            <button data-dir="2" data-i18n-label="manor.doorS" data-glyph="arrow"></button>
+            <button data-dir="3" data-i18n-label="manor.doorW" data-glyph="arrow"></button>
+          </nav>
+          <div class="location">
+            <h2 id="room-name"></h2><p id="room-detail"></p>
+            <button id="inspect"></button><button id="resume-draft" hidden data-i18n="manor.choose"></button>
+          </div>
+        </div>
       </aside>
+      <footer><p id="message" role="status"></p><small id="save-status"></small></footer>
     </main>
   </div>
-  <dialog id="modal">
+  <dialog id="modal" aria-labelledby="modal-title">
     <div class="modal-paper">
-      <div class="modal-head"><h2 id="modal-title"></h2><a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↖</a></div>
+      <div class="modal-head"><h2 id="modal-title"></h2><a class="icon-button" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-glyph="back"></a></div>
       <div class="modal-body" id="modal-body"></div>
-      <div class="modal-foot"><button id="modal-close" data-i18n="manor.close"></button><button class="primary" id="modal-action" hidden></button></div>
+      <div class="modal-foot"><button id="modal-close"></button><button class="primary" id="modal-action" hidden></button></div>
     </div>
   </dialog>
 </body>

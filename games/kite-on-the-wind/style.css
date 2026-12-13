@@ -89,3 +89,11 @@ footer{padding:clamp(10px,2vh,20px) clamp(12px,3vw,44px);gap:clamp(14px,4vw,64px
 /* Play surface */
 #field { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 #instruments { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
+
+.hold svg { background:url("./reel.webp") center/contain no-repeat; transform:rotate(-27deg) }
+.hold svg.reverse { transform:rotate(27deg) }
+.hold svg use { display:none }
+.hold { background-image:url("../../assets/game-grain.svg") }
+.hold.active { background-color:#fbe0a4; border-color:#a86539 }
+.breeze svg { background:url("./windsock.webp") center/contain no-repeat }
+.breeze svg use { display:none }

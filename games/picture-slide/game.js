@@ -3,6 +3,7 @@
   const E = window.PictureSlide, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t('pictureSlide.' + key, values);
   const board = $('board'), dialog = $('dialog'), storageKey = 'boopland-picture-slide-v1';
+  const levels = document.querySelectorAll('input[name="size"]');
   const pictures = { cottage: './assets/cottage-boop.webp', coast: './assets/coast-boop.webp', garden: './assets/garden-boop.webp' };
   let records = {}, showNumbers = true, size = 3;
   try {
@@ -62,7 +63,7 @@
     }
     blankNode = document.createElement('div'); blankNode.className = 'blank';
     blankNode.setAttribute('aria-hidden', 'true');
-    blankNode.innerHTML = '<svg viewBox="0 0 32 32"><path d="M8 4H4v5m20-5h4v5M4 23v5h5m19-5v5h-5M13 16h6m-3-3v6"/></svg>';
+    blankNode.innerHTML = '<svg viewBox="0 0 64 44"><path d="M4 17 Q19 18 35 16 L34 4 Q47 13 60 22 L34 40 L35 28 Q18 27 4 29Z"/><path d="M9 20 L38 19 L38 11" fill="none" stroke="#f8c583"/></svg>';
     board.append(blankNode); render(); fitBoard();
   }
   function renderImage() {
@@ -70,6 +71,7 @@
     $('reference-image').src = imageUrl;
     $('reference-image').alt = t(imageId);
     $('image-name').textContent = t(imageId);
+    $('upload').setAttribute('aria-pressed', String(imageId === 'custom'));
     document.querySelectorAll('[data-image]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.image === imageId)));
   }
   function render() {
@@ -80,8 +82,8 @@
       const tile = tileNodes[value - 1], canMove = !state.won && movable.includes(index);
       position(tile, index); tile.dataset.index = index;
       tile.classList.toggle('movable', canMove);
-      if (canMove) tile.style.setProperty('--slide-angle', Math.abs(state.blank-index) === 1
-        ? (index < state.blank ? '0deg' : '180deg') : (index < state.blank ? '90deg' : '-90deg'));
+      if (canMove) tile.dataset.direction = Math.abs(state.blank-index) === 1
+        ? (index < state.blank ? 'right' : 'left') : (index < state.blank ? 'down' : 'up');
       tile.setAttribute('aria-disabled', String(!canMove));
       tile.tabIndex = canMove ? 0 : -1;
       tile.setAttribute('aria-label', t('tileLabel', { value, row: Math.floor(index / state.size) + 1, col: index % state.size + 1 }) + ' ' + t(canMove ? 'movable' : 'notMovable'));
@@ -98,7 +100,7 @@
     $('restart').disabled = !started;
     $('pause').disabled = state.won;
     $('numbers').checked = showNumbers;
-    $('size').value = state.size;
+    levels.forEach(input => { input.checked = Number(input.value) === state.size; });
     const record = records[state.size];
     $('best').textContent = record ? t('bestValue', { moves: record.moves, time: formatTime(record.time) }) : t('noRecord');
     renderTime();
@@ -144,10 +146,21 @@
   function renderDialog() {
     const content = $('dialog-content'); content.replaceChildren();
     const titleKeys = { help: 'help', pause: 'paused', reference: imageId, confirm: 'confirmTitle', win: 'winTitle', uploadError: 'uploadErrorTitle' };
-    if (dialogKind === 'win') { const mark = element('div', 'win-mark', '✳'); mark.setAttribute('aria-hidden', 'true'); content.append(mark); }
+    dialog.dataset.kind = dialogKind;
+    if (dialogKind === 'win') {
+      const picture = element('img', 'win-picture');
+      picture.src = imageUrl; picture.alt = t(imageId); content.append(picture);
+    }
     const heading = element('h2', '', t(titleKeys[dialogKind])); heading.id = 'dialog-title'; content.append(heading);
     const actions = element('div', 'dialog-actions');
     if (dialogKind === 'help') {
+      // Show the final slide into the gap using the current picture and grid.
+      const example = element('div', 'slide-example');
+      example.setAttribute('aria-hidden', 'true');
+      example.style.setProperty('--picture', board.style.getPropertyValue('--picture'));
+      example.style.setProperty('--size', state.size);
+      example.append(blankNode.firstElementChild.cloneNode(true));
+      content.append(example);
       const list = element('ol', 'rules');
       ['helpGoal', 'helpMove', 'helpNumbers', 'helpUndo', 'helpImage'].forEach(key => list.append(element('li', '', t(key))));
       content.append(list); actions.append(dialogButton('gotIt', 'close', true));
@@ -226,7 +239,11 @@
   $('undo').addEventListener('click', undo);
   $('restart').addEventListener('click', () => confirmAction(restart));
   $('shuffle').addEventListener('click', () => confirmAction(() => newGame()));
-  $('size').addEventListener('change', event => { const nextSize = Number(event.target.value); $('size').value = state.size; confirmAction(() => newGame(nextSize)); });
+  $('size').addEventListener('change', event => {
+    const nextSize = Number(event.target.value);
+    levels.forEach(input => { input.checked = Number(input.value) === state.size; });
+    confirmAction(() => newGame(nextSize));
+  });
   $('numbers').addEventListener('change', event => { showNumbers = event.target.checked; render(); save(); });
   $('help').addEventListener('click', () => openDialog('help'));
   $('pause').addEventListener('click', () => openDialog('pause'));
@@ -274,7 +291,7 @@
     const padding = getComputedStyle(area);
     const available = Math.max(80, Math.min(
       area.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight),
-      area.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom), 520));
+      area.clientHeight - parseFloat(padding.paddingTop) - parseFloat(padding.paddingBottom), 690));
     area.style.setProperty('--board-size', available + 'px');
   }
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(fitBoard).observe($('board-area'));

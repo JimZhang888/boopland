@@ -6,7 +6,7 @@
 @media (max-height:650px) and (min-width:601px),(max-height:400px) and (max-width:600px){.welcome-card.result{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 8px;align-items:center}.welcome-card.result h2{grid-column:1/-1;margin:0;line-height:1.2}.welcome-card.result .result-score{grid-column:1;grid-row:2;margin:0;line-height:1}.welcome-card.result .result-metrics{grid-column:1;grid-row:3;display:block;font-size:9px;line-height:1.3;margin:0;overflow-wrap:anywhere}.welcome-card.result .primary-button{grid-column:2;grid-row:2;width:100%;margin:0;min-height:44px}.welcome-card.result .secondary-button{grid-column:2;grid-row:3;width:100%;min-height:44px;padding:3px}}
 
 .warehouse {
-  background: #f2e7cf url('./workroom.svg') center top / cover no-repeat;
+  background: #f9efd8 url('paper.svg');
 }
 .warehouse .wall-line, .warehouse .window, .warehouse .shelf, .warehouse .plant { display: none; }
 .wall-sign { color: #746f54; }
@@ -34,7 +34,7 @@
 
 @media (max-width: 680px) and (min-height: 501px) {
   .warehouse {
-    background: url('./workroom.svg') center top / 100% auto no-repeat, url('paper.svg'), linear-gradient(#f5ebd6, #eee2c8 42%, #e4d3b2);
+    background: #fbf1dd url('paper.svg');
   }
 }
 
@@ -52,7 +52,7 @@
 /* Play surface */
 /* Keep the same address stamp on the moving parcel and its drag copy. */
 #parcels .parcel, .parcel.dragging {
-  background: url("./package.webp") center / contain no-repeat;
+  background: url("./box.webp") center / 100% 100% no-repeat;
   border-color:transparent; box-shadow:none; filter:drop-shadow(0 2px 1px #72523361);
 }
 #parcels .parcel::before, #parcels .parcel::after,
@@ -61,8 +61,8 @@
 .parcel.blue, .destination.blue { --station-ink:#365e74; --stamp:#dcecf1; }
 .parcel.coral, .destination.coral { --station-ink:#874631; --stamp:#f9dfc4; }
 .parcel .shipping-label {
-  z-index:1; inset:21% 10% 16%; gap:0; background-color:#fff9e6;
-  border:1px solid #997c57; border-top:3px solid var(--parcel-color);
+  z-index:1; inset:30% 8% 10%; gap:0; background-color:#fff7df;
+  border:1px solid #ae8355; border-top:3px solid var(--parcel-color);
   color:var(--station-ink); border-radius:3px 2px 5px 3px;
 }
 .parcel .shipping-label svg, .destination .destination-icon svg {
@@ -71,9 +71,9 @@
 }
 .parcel .shipping-label b { font-size:12px; color:inherit; letter-spacing:0; }
 .parcel .selected-marker::after { display:none; }
-.parcel .parcel-id { bottom:5%; left:50%; transform:translateX(-50%); color:#5d4125; white-space:nowrap; }
+.parcel .parcel-id { bottom:3%; left:50%; transform:translateX(-50%); color:#5d4125; white-space:nowrap; }
 .destination .bin-front { color:var(--station-ink); }
-.destination .destination-icon { color:inherit; background:#fff9e6; border:1px solid var(--bin-dark); border-radius:48% 53% 48% 51%; }
+.destination .destination-icon { color:inherit; background:#fff9e6; border:1px solid var(--bin-dark); border-radius:48% 53% 48% 51%; box-shadow:0 1px 0 #ffffffbb,inset 0 1px 3px #77472b33; }
 .destination .bin-front b { color:inherit; }
 .wall-sign { left:50%; transform:translateX(-50%) rotate(-1deg); padding:6px 12px; background:#fff8dfd9; border:1px solid #baa482; border-radius:4px 7px 4px 6px; box-shadow:0 2px 0 #805d3726; }
 .wall-sign div { min-width:0; }

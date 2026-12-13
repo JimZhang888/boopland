@@ -135,25 +135,29 @@
     const spin = reducedMotion.matches ? 0 : flying * 300;
     $('ball').setAttribute('transform','translate(' + ballX + ' ' + ballY + ') scale(' + (1 - flight * .24) + ') rotate(' + spin + ')');
     drawShooter(kick);
-    let keeperX = 320, keeperY = 199, angle = 0;
+    let x = 320, y = 199, tilt = 0, facing = 1, pose = 'stance';
     if (dive) {
       const dest = position(dive.zone);
       const age = elapsed - dive.time;
       const reach = smooth(clamp(age / 300));
       const drop = result.type === 'miss' ? smooth(clamp((age - 570) / 300)) : 0;
       const direction = dive.zone % 3 - 1;
-      const lean = direction * (dive.zone < 3 ? 49 : 69);
-      const radians = lean * Math.PI / 180;
-      // Anchor the outstretched glove, in the keeper drawing's coordinates, to the ball.
-      const handX = (direction || 1) * 30, handY = -13;
-      const gloveX = Math.cos(radians) * handX - Math.sin(radians) * handY;
-      const gloveY = Math.sin(radians) * handX + Math.cos(radians) * handY;
-      angle = lean * reach;
-      keeperX += (dest.x - gloveX - 320) * reach;
-      keeperY += (dest.y - gloveY - 199) * reach;
-      keeperY += (218 - keeperY) * drop;
+      const high = dive.zone < 3;
+      // The leading gloves, not the centre of the sprite, meet the shot.
+      if (reach > .12) pose = direction ? 'dive' : high ? 'jump' : 'stance';
+      facing = direction || 1;
+      tilt = direction * (high ? -13 : 7) * reach;
+      const radians = tilt * Math.PI / 180;
+      const gx = direction * 54, gy = direction ? -10 : high ? -45 : -6;
+      x += (dest.x - gx*Math.cos(radians) + gy*Math.sin(radians) - x) * reach;
+      y += (dest.y - gx*Math.sin(radians) - gy*Math.cos(radians) - y) * reach;
+      y += (211 - y) * drop;
     }
-    $('keeper').setAttribute('transform','translate(' + keeperX + ' ' + keeperY + ') rotate(' + angle + ')');
+    if ($('keeper').dataset.pose !== pose) {
+      for (const id of ['stance','dive','jump']) $(id).setAttribute('visibility',id===pose?'visible':'hidden');
+      $('keeper').dataset.pose = pose;
+    }
+    $('keeper').setAttribute('transform','translate('+x+' '+y+') rotate('+tilt+') scale('+facing+' 1)');
     $('keeper-shadow').style.visibility = dive ? 'hidden' : 'visible';
   }
 

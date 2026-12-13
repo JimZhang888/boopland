@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const E=Snowlight,A=SnowArt,DATA=SnowlightLevels,I=BooplandI18n,KEY='boopland-snowlight-slide-v1',$=id=>document.getElementById(id),t=(k,v)=>I.t('snowlight.'+k,v),arrows=['↑','→','↓','←'],dirKeys=['up','right','down','left'];
+const E=Snowlight,A=SnowArt,DATA=SnowlightLevels,I=BooplandI18n,KEY='boopland-snowlight-slide-v1',$=id=>document.getElementById(id),t=(k,v)=>I.t('snowlight.'+k,v),dirKeys=['up','right','down','left'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let save={version:1,current:'c:0',sessions:{},records:{}},storageNote='',level,board,state,history=[],session,id,hinted=null,lastTrace=[],animToken=0,animFrame=0,winTimer=0,dialogKind='',book=0,onlyMissing=false,lastFocus=null;
 function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
@@ -25,18 +25,57 @@ function persist(){
  $('save-note').textContent=storageNote?t(storageNote):'';
 }
 function point(p){const c=544/level.n;return{x:68+(p%level.n+.5)*c,y:70+(Math.floor(p/level.n)+.5)*c};}
-function stopAnimation(){animToken++;cancelAnimationFrame(animFrame);clearTimeout(winTimer);$('penguin')?.classList.remove('moving');}
-function penguinAt(x,y,dir=2){const c=544/level.n,w=c*.82,h=w*90/80;$('penguin').setAttribute('transform',`translate(${x-w/2},${y-h*.65}) scale(${w/80})`);$('penguin').setAttribute('data-direction',dir);}
-function drawGarden(){
- const c=544/level.n;let terrain='',grid='',seeds='';
- for(let y=0;y<=level.n;y++)grid+=`<path d="M68 ${70+y*c}h544"/>`;
- for(let x=0;x<=level.n;x++)grid+=`<path d="M${68+x*c} 70v544"/>`;
- for(let p=0;p<level.n*level.n;p++){
-  const q=point(p),symbol=level.walls.includes(p)?'rock':level.snow.includes(p)?'snow':level.portals.includes(p)?'cave':p===level.home?'home':null;
-  if(symbol)terrain+=`<g data-cell="${p}">${A.use(symbol,q.x-c*.49,q.y-c*.49,c*.98)}</g>`;
+function stopAnimation(){
+ animToken++;cancelAnimationFrame(animFrame);clearTimeout(winTimer);
+ if($('penguin')?.classList.contains('moving')){
+  $('penguin').classList.remove('moving');
+  showCollection(state.mask);
+  if(state.mask===board.full&&$('status').dataset.message.startsWith('tip'))defaultStatus();
  }
- level.seeds.forEach((p,i)=>{const q=point(p);seeds+=`<g id="seed-${i}" data-seed="${i}">${A.use('seed',q.x-c*.43,q.y-c*.43,c*.86)}</g>`;});
- $('board').innerHTML=A.defs+A.scenery()+`<g filter="url(#paper)"><path d="M68 83Q65 69 81 70L597 70Q615 69 612 84L612 600Q613 615 598 614L82 614Q67 616 68 601Z" fill="url(#ice-wash)" stroke="#7b9395" stroke-width="1.8"/><path d="M73 86 74 598Q74 609 88 608M605 88v505" fill="none" stroke="#f5faf3" stroke-width="2"/><rect x="70" y="72" width="540" height="540" rx="12" fill="url(#ice-lines)"/><g stroke="#8aa4a6" stroke-width="1" opacity=".53">${grid}</g></g><g id="trail"></g><g>${terrain}</g><g id="seed-layer">${seeds}</g><g id="preview"></g><g id="endpoints"></g><g class="garden-glow"><circle cx="41" cy="102" r="42" fill="url(#glow)"/><circle cx="632" cy="115" r="45" fill="url(#glow)"/><circle cx="635" cy="581" r="40" fill="url(#glow)"/></g><g id="penguin" class="penguin">${A.use('bird-painted',0,0,80,90)}</g>`;
+}
+function penguinAt(x,y,dir=session.actions.at(-1) ?? 1){
+ const c=544/level.n, bird=$('penguin'), home=point(level.home);
+ const atHome=!bird.classList.contains('moving') && x===home.x && y===home.y;
+ // Share the starting square without hiding the cabin roof or window.
+ const size=c*(atHome ? .69 : .9);
+ bird.setAttribute('transform',`translate(${x+(atHome?c*.18:0)} ${y+(atHome?c*.13:0)}) scale(${size/80})`);
+ bird.dataset.direction=dir;
+}
+function drawGarden(){
+ const c=544/level.n;
+ let terrain='',seeds='';
+ for(let p=0;p<level.n*level.n;p++){
+  const {x,y}=point(p),symbol=level.walls.includes(p)?'rock':level.snow.includes(p)?'snow':level.portals.includes(p)?'cave':p===level.home?'home':null;
+  if(!symbol)continue;
+  const piece=symbol==='home'?A.piece(symbol,x-c*.07,y-c*.09,c*.94):A.piece(symbol,x,y,c);
+  terrain+=`<g data-cell="${p}">${symbol==='home'?`<circle class="home-light" cx="${x}" cy="${y}" r="${c*.67}" fill="url(#glow)"/>`:''}${piece}</g>`;
+ }
+ level.seeds.forEach((p,i)=>{
+  const {x,y}=point(p);
+  seeds+=`<g id="seed-${i}" data-seed="${i}">${A.piece('seed',x,y,c)}</g>`;
+ });
+ $('board').innerHTML=A.defs+A.scenery(level.n)+`
+  <g id="trail"></g><g>${terrain}</g><g id="seed-layer">${seeds}</g>
+  <g id="preview"></g><g id="endpoints"></g>
+  <g id="penguin" class="penguin">
+    <ellipse cy="33" rx="36" ry="8" fill="url(#shadow)"/>
+    <g class="facing">
+      ${A.use('penguin',-42,-41,80,80,'class="standing"')}
+      ${A.use('glide',-48,-39,96,76,'class="gliding"')}
+    </g>
+  </g>`;
+}
+function endpoint(next,d){
+ const q=point(next.p), c=544/level.n;
+ const occupied=next.p===level.home||level.snow.includes(next.p)||level.portals.includes(next.p)||
+    level.seeds.some((p,i)=>p===next.p&&!(state.mask&(1<<i)));
+ const r=c*(occupied ? .19 : .24),offset=occupied?c*.285:0;
+ return `<g class="endpoint ${hinted?.dir===d?'hinted':''}" data-dir="${d}" role="button" aria-label="${t(dirKeys[d])}">
+  <rect x="${q.x-c/2}" y="${q.y-c/2}" width="${c}" height="${c}" fill="transparent"/>
+  <g transform="translate(${q.x+offset} ${q.y+offset}) rotate(${d*90-90})">
+    <circle r="${r}"/><use href="#arrow" x="${-r*.8}" y="${-r*.8}" width="${r*1.6}" height="${r*1.6}"/>
+  </g>
+ </g>`;
 }
 function pathSvg(from,path,cls='preview'){
  let q=point(from),d=`M${q.x} ${q.y}`;
@@ -47,18 +86,28 @@ function preview(d){const next=E.slide(board,state,d);$('preview').innerHTML=nex
 function clearPreview(){if(hinted)preview(hinted.dir);else $('preview').innerHTML='';}
 function say(k,v){$('status').textContent=t(k,v);$('status').dataset.message=k;}
 function defaultStatus(){if(E.won(board,state))say('win');else if(state.mask===board.full)say('goHome');else say('tip'+level.chapter);}
-function refresh(){
- const count=state.mask.toString(2).replace(/0/g,'').length;
- $('seeds').textContent=count+' / '+level.seeds.length;$('moves').textContent=session.actions.length;$('par').textContent=level.par;
- $('chapter-name').textContent=t('book'+level.chapter);$('journey').textContent=id.startsWith('c:')?t('page',{n:Number(id.slice(2))+1}):t('daily');
+function showCollection(mask,animate=false){
+ let count=0;
+ level.seeds.forEach((_,i)=>{
+  const seed=$('seed-'+i),collected=!!(mask&(1<<i));
+  if(collected)count++;
+  if(!animate || !collected)seed.classList.remove('gathering');
+  else if(!seed.classList.contains('collected'))seed.classList.add('gathering');
+  seed.classList.toggle('collected',collected);
+ });
+ $('seeds').textContent=count+' / '+level.seeds.length;
+ $('board').classList.toggle('all-collected',mask===board.full);
+}
+function refresh(visibleMask=state.mask){
+ showCollection(visibleMask);
+ $('moves').textContent=session.actions.length;$('par').textContent=level.par;
+ $('chapter-name').textContent=t('book'+level.chapter);$('page-number').textContent=id.startsWith('c:')?t('page',{n:Number(id.slice(2))+1}):t('daily');
  $('board').dataset.position=state.p;$('board').dataset.mask=state.mask;$('board').dataset.level=id;
- $('board').classList.toggle('won-board',E.won(board,state));
- for(let i=0;i<level.seeds.length;i++)$('seed-'+i).classList.toggle('collected',!!(state.mask&(1<<i)));
  $('undo').disabled=!history.length;$('hint').disabled=E.won(board,state);$('hint').querySelector('span').textContent=t(hinted?'follow':'hint');
  let ends='';
  for(let d=0;d<4;d++){
   const next=E.slide(board,state,d);document.querySelector(`.direction-pad [data-dir="${d}"]`).disabled=!next.changed||E.won(board,state);
-  if(next.changed&&!E.won(board,state)){const q=point(next.p),c=544/level.n,r=Math.min(17,c*.18),x=q.x+c*.28,y=q.y+c*.28;ends+=`<g class="endpoint ${hinted?.dir===d?'hinted':''}" data-dir="${d}" role="button" aria-label="${t(dirKeys[d])}"><rect x="${q.x-c/2}" y="${q.y-c/2}" width="${c}" height="${c}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${r}"/><text x="${x}" y="${y}" style="font-size:20px">${arrows[d]}</text></g>`;}
+  if(next.changed&&!E.won(board,state))ends+=endpoint(next,d);
  }
  $('endpoints').innerHTML=ends;const q=point(state.p);penguinAt(q.x,q.y);clearPreview();$('save-note').textContent=storageNote?t(storageNote):'';
 }
@@ -68,16 +117,51 @@ function load(key,restart=false){
 }
 function recordWin(){const prev=save.records[id],stars=E.stars(session.actions.length,session.hints,level.par),old=prev?E.stars(prev.actions.length,prev.hints,level.par):0;if(!prev||stars>old||(stars===old&&session.actions.length<prev.actions.length))save.records[id]={actions:session.actions.slice(),hints:session.hints};persist();}
 function animate(from,next,dir){
- const token=animToken,q=point(from);if(reduced.matches){if(E.won(board,state))winTimer=setTimeout(win,30);return;}
- const steps=[{p:from,jump:false},...next.path],duration=Math.min(450,160+next.path.length*24),began=performance.now();$('penguin').classList.add('moving');
- function frame(now){if(token!==animToken)return;const f=Math.max(0,Math.min(1,(now-began)/duration)),k=f*(steps.length-1),a=steps[Math.floor(k)],b=steps[Math.min(steps.length-1,Math.floor(k)+1)],pa=point(a.p),pb=point(b.p),t=b.jump?(k%1>.5?1:0):k%1;penguinAt(pa.x+(pb.x-pa.x)*t,pa.y+(pb.y-pa.y)*t,dir);if(f<1)animFrame=requestAnimationFrame(frame);else{$('penguin').classList.remove('moving');if(E.won(board,state))winTimer=setTimeout(win,180);}}
+ const token=animToken,q=point(from.p);
+ if(reduced.matches){if(E.won(board,state))winTimer=setTimeout(win,30);return;}
+ const steps=[from,...next.path],duration=Math.min(450,160+next.path.length*24),began=performance.now();
+ let passed=0,visibleMask=from.mask;
+ $('penguin').classList.add('moving');
+ function frame(now){
+  if(token!==animToken)return;
+  const f=Math.max(0,Math.min(1,(now-began)/duration)),k=f*(steps.length-1);
+  const a=steps[Math.floor(k)],b=steps[Math.min(steps.length-1,Math.floor(k)+1)];
+  const pa=point(a.p),pb=point(b.p),t=b.jump?(k%1>.5?1:0):k%1;
+  penguinAt(pa.x+(pb.x-pa.x)*t,pa.y+(pb.y-pa.y)*t,dir);
+  // A long slide can cross several seeds between two animation frames.
+  let mask=visibleMask;
+  while(passed<Math.round(k)){
+   const seed=level.seeds.indexOf(steps[++passed].p);
+   if(seed>=0)mask|=1<<seed;
+  }
+  if(mask!==visibleMask){
+   visibleMask=mask;
+   showCollection(mask,true);
+   if(mask===board.full&&$('status').dataset.message.startsWith('tip'))defaultStatus();
+  }
+  if(f<1)animFrame=requestAnimationFrame(frame);
+  else{
+   $('penguin').classList.remove('moving');
+   penguinAt(pb.x,pb.y,dir);
+   if(E.won(board,state))winTimer=setTimeout(win,180);
+  }
+ }
  penguinAt(q.x,q.y,dir);animFrame=requestAnimationFrame(frame);
 }
 function move(d){
  if($('dialog').open||E.won(board,state))return;if(session.actions.length>=4000){say('restartAsk');return;}
  const next=E.slide(board,state,d);if(!next.changed){say(next.loop?'loop':'blocked');return;}
- stopAnimation();const from=state.p;history.push({...state});state={p:next.p,mask:next.mask};session.actions.push(d);hinted=null;lastTrace=next.path;refresh();$('trail').innerHTML=pathSvg(from,lastTrace,'track');
- if(E.won(board,state)){recordWin();say('win');}else if(state.p===level.home&&state.mask!==board.full)say('homeEarly',{n:level.seeds.length-state.mask.toString(2).replace(/0/g,'').length});else defaultStatus();persist();animate(from,next,d);
+ stopAnimation();
+ const from={...state};
+ history.push(from);state={p:next.p,mask:next.mask};session.actions.push(d);hinted=null;lastTrace=next.path;
+ const visibleMask=reduced.matches?state.mask:from.mask;
+ refresh(visibleMask);
+ $('trail').innerHTML=pathSvg(from.p,lastTrace,'track');
+ if(E.won(board,state)){recordWin();say('win');}
+ else if(state.p===level.home)say('homeEarly',{n:level.seeds.length-state.mask.toString(2).replace(/0/g,'').length});
+ else if(visibleMask!==state.mask&&state.mask===board.full)say('tip'+level.chapter);
+ else defaultStatus();
+ persist();animate(from,next,d);
 }
 function undo(){if(!history.length)return;stopAnimation();state=history.pop();session.actions.pop();hinted=null;lastTrace=[];$('trail').innerHTML='';refresh();defaultStatus();persist();}
 function hint(){
@@ -88,11 +172,11 @@ function hint(){
 function closeDialog(){dialogKind='';$('dialog').close();lastFocus?.focus?.({preventScroll:true});}
 function show(kind,title,html,buttons=[]){
  stopAnimation();if($('penguin')){const q=point(state.p);penguinAt(q.x,q.y);}if(!$('dialog').open)lastFocus=document.activeElement;
- dialogKind=kind;$('dialog-title').textContent=t(title);$('dialog-body').innerHTML=html;$('dialog-actions').replaceChildren();
+ dialogKind=kind;$('dialog').dataset.kind=kind;$('dialog-title').textContent=t(title);$('dialog-body').innerHTML=html;$('dialog-actions').replaceChildren();
  for(const [label,action,primary,buttonId] of buttons){const b=document.createElement('button');b.textContent=t(label);if(primary)b.className='primary';if(buttonId)b.id=buttonId;b.onclick=action;$('dialog-actions').append(b);}
- if(!$('dialog').open)$('dialog').showModal();$('close').focus({preventScroll:true});
+ if(!$('dialog').open){$('dialog').showModal();$('dialog').scrollTop=0;}$('close').focus({preventScroll:true});
 }
-function help(){show('help','help',`<p>${t('goal')}</p>`+[['bird-painted','ruleSlide'],['snow','ruleSnow'],['cave','ruleCave']].map(([art,k])=>`<div class="help-row"><svg viewBox="0 0 80 90" aria-hidden="true">${A.use(art,0,0,80,90)}</svg><p>${t(k)}</p></div>`).join('')+`<p>${t('ruleHint')}</p><p>${t('medals')}</p><p>${t('ruleSave')}</p><p class="quiet">${t('keys')}</p>`,[['play',closeDialog,true]]);}
+function help(){show('help','help',`<p>${t('goal')}</p>`+[['glide','ruleSlide'],['snow','ruleSnow'],['cave','ruleCave']].map(([art,k])=>`<div class="help-row"><svg viewBox="0 0 80 90" aria-hidden="true">${A.use(art,0,0,80,90)}</svg><p>${t(k)}</p></div>`).join('')+`<p>${t('ruleHint')}</p><p>${t('medals')}</p><p>${t('ruleSave')}</p><p class="quiet">${t('keys')}</p>`,[['play',closeDialog,true]]);}
 function restart(){show('restart','restart',`<p>${t('restartAsk')}</p>`,[['cancel',closeDialog,false],['restart',()=>{closeDialog();load(id,true);},true,'confirm-restart']]);}
 function journey(chapter=level.chapter){
  book=chapter;const total=Object.keys(save.records).filter(k=>k.startsWith('c:')).length;
@@ -105,9 +189,9 @@ function journey(chapter=level.chapter){
 }
 function win(){
  if(!E.won(board,state))return;const stars=E.stars(session.actions.length,session.hints,level.par),all=DATA.levels.every((_,i)=>save.records['c:'+i]),bookDone=DATA.levels.every((l,i)=>l.chapter!==level.chapter||save.records['c:'+i]);
- const winArt=`<svg class="win-art" viewBox="0 0 360 170" aria-hidden="true"><path d="M12 146Q74 126 142 141Q231 119 348 143" fill="#e3e8dc" stroke="#bdcbbd"/>${A.use('pine',24,33,61,106)}${A.use('pine',286,28,66,115)}<circle cx="211" cy="90" r="83" fill="url(#glow)"/>${A.use('home',160,41,116)}${A.use('bird-painted',103,64,74,83)}<path d="M94 26v10m-5-5h10m169 8v8m-4-4h8m-125-34v6m-3-3h6" stroke="#bda26c" stroke-width="1.5"/></svg>`;
+ const winArt=`<svg class="win-art" viewBox="0 0 320 136" aria-hidden="true">${A.vignette(true)}</svg>`;
  const buttons=[['view',closeDialog,false,'view-board'],[id.startsWith('d:')?'journey':Number(id.slice(2))===71?'journey':'next',()=>{const current=id;closeDialog();if(current.startsWith('d:')||Number(current.slice(2))===71)journey();else load('c:'+(Number(current.slice(2))+1));},true,'next']];
- show('win',all?'allWin':'win',winArt+`<div class="win-copy"><div class="win-stars">${'✦'.repeat(stars)+'☆'.repeat(3-stars)}</div><p class="win-number">${t('winLine',{moves:session.actions.length,par:level.par})}</p>${bookDone?`<p>${t('bookDone')}</p>`:''}<p class="quiet">${t('medals')}</p><button id="win-replay">${t('replay')}</button></div>`,buttons);
+ show('win',all?'allWin':'win',winArt+`<div class="win-copy"><div class="win-stars" aria-label="${stars} / 3">${[1,2,3].map(n=>`<img src="assets/winter/star.webp" alt="" class="${n>stars?'unearned':''}">`).join('')}</div><p class="win-number">${t('winLine',{moves:session.actions.length,par:level.par})}</p>${bookDone?`<p>${t('bookDone')}</p>`:''}<p class="quiet">${t('medals')}</p><button id="win-replay">${t('replay')}</button></div>`,buttons);
  $('win-replay').onclick=()=>{closeDialog();load(id,true);};
 }
 document.querySelectorAll('.direction-pad button').forEach(b=>{const d=Number(b.dataset.dir);b.onclick=()=>move(d);b.onpointerenter=()=>preview(d);b.onpointerleave=clearPreview;b.onfocus=()=>preview(d);b.onblur=clearPreview;});
@@ -116,7 +200,7 @@ $('board').addEventListener('pointerdown',e=>{if(e.button!==0)return;gesture={x:
 $('board').addEventListener('pointerup',e=>{if(!gesture||e.pointerId!==gesture.id)return;const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y,dir=gesture.dir;gesture=null;suppressClick=true;if(Math.hypot(dx,dy)>22)move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:3):(dy>0?2:0));else if(dir!==undefined)move(Number(dir));setTimeout(()=>suppressClick=false,50);});
 $('board').addEventListener('pointercancel',()=>gesture=null);
 $('board').addEventListener('click',e=>{if(suppressClick)return;const item=e.target.closest('[data-dir]');if(item)move(Number(item.dataset.dir));});
-$('board').addEventListener('pointerover',e=>{const item=e.target.closest('[data-dir]');if(item&&e.pointerType!=='touch')preview(Number(item.dataset.dir));});$('board').addEventListener('pointerleave',clearPreview);
+$('board').addEventListener('pointerover',e=>{const item=e.target.closest('[data-dir]');if(e.pointerType==='touch')return;if(item)preview(Number(item.dataset.dir));else clearPreview();});$('board').addEventListener('pointerleave',clearPreview);
 $('undo').onclick=undo;$('hint').onclick=hint;$('restart').onclick=restart;$('help').onclick=help;$('journey').onclick=()=>journey();$('close').onclick=closeDialog;
 $('dialog').addEventListener('cancel',()=>{dialogKind='';});
 // Activate touch buttons on a completed tap. This avoids delayed/suppressed
@@ -134,6 +218,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('boopland:languagechange',()=>{refresh();if(hinted)say('hintLine',{dir:t(dirKeys[hinted.dir]),n:hinted.remaining});else defaultStatus();if(dialogKind==='help')help();if(dialogKind==='journey')journey(book);if(dialogKind==='win')win();if(dialogKind==='restart')restart();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAnimation();const q=point(state.p);penguinAt(q.x,q.y);persist();}else if(E.won(board,state)&&!$('dialog').open)win();});
+document.querySelector('.vignette').innerHTML=A.vignette();
 load(save.current);if(session.actions.length&&!E.won(board,state))say('restored');if(E.won(board,state))winTimer=setTimeout(win,150);
 // Read-only diagnostics: tests still use browser keyboard, pointer and touch input.
 Object.defineProperty(window,'SnowlightGame',{value:Object.freeze({snapshot:()=>JSON.parse(JSON.stringify({id,p:state.p,mask:state.mask,actions:session.actions,hints:session.hints,won:E.won(board,state),dialog:dialogKind,records:save.records}))})});

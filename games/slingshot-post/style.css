@@ -33,3 +33,7 @@
     font:600 15px/1.2 var(--sans); letter-spacing:0; hyphens:auto;
   }
 }
+
+.delivery-note { background-image:url("../../assets/game-grain.svg"),linear-gradient(155deg,#f6eac9,#fffaf0 70%); }
+#launch:enabled { background-color:#516846; }
+@media(max-height:420px) { .delivery-note>p { font-size:11px; } }

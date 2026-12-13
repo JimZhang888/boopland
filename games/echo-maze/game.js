@@ -2,7 +2,7 @@
   'use strict';
   const byId = id => document.getElementById(id);
   const t = (key, values) => BooplandI18n.t('echo-maze.' + key, values);
-  const chart = new CaveChart(byId('map'));
+  const chart = new CaveChart(byId('map'), paint);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const sheet = byId('sheet');
   const cards = [...document.querySelectorAll('.tickets i')];

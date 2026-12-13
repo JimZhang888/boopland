@@ -16,7 +16,7 @@
   let index=saved.level, game=new E.Game(E.levels[index],saved.drafts[index]);
   let selected=null, rotation=0, preview=null, hintTarget=null, pointer=null, cell=40, closing=false;
   let statusKey='idle',statusValues={},dialogMode='',audio=null,hintBusy=false,revision=0,closeTimer=null;
-  const themeColors=['#b2c4b5','#bdc7a4','#c6bdc9','#b8c9d0','#d3c2a4','#cbbdaf'];
+  const themeColors=['#95b99e','#aeb988','#c5a4ab','#94b3c2','#d2a779','#dfb0a1'];
   const item=id=>game.level.pieces.find(p=>p.id===id);
   const itemName=id=>t('item_'+item(id).kind);
   const save=()=>{saved.level=index;saved.drafts[index]=game.placements;try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch{}};
@@ -102,7 +102,7 @@
     }).join('');
     $('inventory').innerHTML=level.pieces.map(piece=>{
       const active=selected===piece.id,packed=!!game.placements[piece.id];
-      return `<button class="item-card${packed?' packed':''}${active?' active':''}" data-item="${piece.id}" aria-pressed="${active}" aria-label="${itemName(piece.id)}${packed?' · '+t('complete'):''}"><span class="item-art">${Art.piece(piece,active?rotation:0,true)}</span><span class="item-name">${itemName(piece.id)}</span></button>`;
+      return `<button class="item-card${packed?' packed':''}${active?' active':''}" data-item="${piece.id}" aria-pressed="${active}" aria-label="${itemName(piece.id)}${packed?' · '+t('complete'):''}"><span class="item-art">${Art.piece(piece,active?rotation:0)}</span><span class="item-name">${itemName(piece.id)}</span></button>`;
     }).join('');
     $('selection-name').textContent=selected?itemName(selected):t('select');$('selection-size').textContent=selected?t('cells',{n:item(selected).cells.length}):'';
     document.querySelector('.inventory-paper').dataset.selected=String(!!selected);
@@ -238,13 +238,13 @@
       $('dialog-title').textContent=t('trips');const intro=document.createElement('p');intro.className='inventory-tip';intro.textContent=t('tripIntro');content.append(intro);
       const list=document.createElement('div');list.className='trip-list';
       E.levels.forEach((level,i)=>{const button=document.createElement('button');button.className='trip-card'+(i===index?' current':'');button.dataset.level=i;
-        button.innerHTML=`<small>${String(i+1).padStart(2,'0')} / 06</small><strong>${t('theme_'+i)}</strong><small>${t(i===index?'current':saved.completed.includes(i)?'visited':'visit')}</small><span class="trip-stamp" aria-hidden="true">${saved.completed.includes(i)?'✓':''}</span>`;
+        button.innerHTML=`<img class="itinerary" src="./trip-${i}.webp" alt=""><small>${String(i+1).padStart(2,'0')} / 06</small><strong>${t('theme_'+i)}</strong><small>${t(i===index?'current':saved.completed.includes(i)?'visited':'visit')}</small><span class="trip-stamp" aria-hidden="true">${saved.completed.includes(i)?'✓':''}</span>`;
         button.onclick=()=>loadLevel(i);list.append(button);});content.append(list);
     } else if(dialogMode==='win') {
       const all=saved.completed.length===E.levels.length;
       $('dialog-title').textContent=t('complete');
       const wrap=document.createElement('div');wrap.className='win-card';
-      wrap.innerHTML=`<div class="win-stamp" aria-hidden="true">✓</div><h3>${t(all?'allTitle':'winTitle')}</h3><p>${t(all?'allText':'winText',{trip:t('theme_'+index)})}</p><div class="win-progress" aria-label="${t('stamp',{n:saved.completed.length})}">${E.levels.map((_,i)=>`<span class="${saved.completed.includes(i)?'done':''}" aria-hidden="true">${saved.completed.includes(i)?'✿':'○'}</span>`).join('')}</div>`;
+      wrap.innerHTML=`<img class="packed-trunk" src="./trunk.webp" alt=""><h3>${t(all?'allTitle':'winTitle')}</h3><p>${t(all?'allText':'winText',{trip:t('theme_'+index)})}</p><div class="win-progress" aria-label="${t('stamp',{n:saved.completed.length})}">${E.levels.map((_,i)=>`<span class="${saved.completed.includes(i)?'done':''}" aria-hidden="true">${saved.completed.includes(i)?'✿':'○'}</span>`).join('')}</div>`;
       const next=document.createElement('button');next.className='primary-button';next.id='next-trip';next.textContent=t(all?'viewTrips':'next')+' →';
       next.onclick=()=>{if(all)showDialog('trips');else {let nextIndex=(index+1)%E.levels.length;for(let n=0;n<E.levels.length&&saved.completed.includes(nextIndex);n++)nextIndex=(nextIndex+1)%E.levels.length;loadLevel(nextIndex);}};
       const replay=document.createElement('button');replay.textContent=t('replay');replay.onclick=()=>{closeDialog();reset();};wrap.append(next,replay);content.append(wrap);

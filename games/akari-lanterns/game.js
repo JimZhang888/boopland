@@ -12,7 +12,6 @@
   let mode=E.LAMP,focusIndex=0,hintedIndex=null;
   let message=progress.sessions[progress.current].moves>0 ? {key:'resumed',values:{n:progress.current+1}} : null;
   const board=$('board');
-  const lampSVG='<svg class="lamp-icon" viewBox="0 0 40 44" aria-hidden="true"><image href="lantern.svg" width="40" height="44"/></svg>';
   function level(){return levels[progress.current];}
   function state(){return progress.sessions[progress.current];}
   function analysis(){return E.analyze(level(),state().cells);}
@@ -49,8 +48,21 @@
   }
   function fitBoard(){
     const space=$('board-space');
-    const size=Math.max(80,Math.floor(Math.min(space.clientWidth-6,space.clientHeight-12,600)));
-    board.style.setProperty('--board-size',size+'px');
+    const size=Math.max(112,Math.floor(Math.min(space.clientWidth,space.clientHeight)));
+    space.parentElement.style.setProperty('--board-size',size+'px');
+  }
+  // Follow the engine's actual sight lines, including notes and stopping at walls.
+  function illuminate(index){
+    if(state().cells[index]!==E.LAMP || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const w=level().w;
+    for(const j of level().rays[index]){
+      const distance=Math.abs(j-index);
+      const steps=distance>=w?distance/w:distance;
+      const square=board.querySelector(`[data-index="${j}"]`);
+      if(!square.classList.contains('conflict')){
+        square.animate?.([{filter:'brightness(1.22)'},{filter:'brightness(1)'}],{duration:350,delay:steps*45});
+      }
+    }
   }
   function setFocus(index,focus=true){
     focusIndex=index;
@@ -66,9 +78,8 @@
         if(a.lit[index])classes.push('lit');
         words.push(t(value===E.LAMP?'cellLamp':value===E.NOTE?'cellNote':'cellEmpty'));
         words.push(t(a.lit[index]?'cellLit':'cellDark'));
-        if(value===E.LAMP){classes.push('lamp');if(!cell.querySelector('svg'))cell.innerHTML=lampSVG;}
-        else if(value===E.NOTE){classes.push('note');cell.innerHTML='<span class="mark" aria-hidden="true">×</span>';}
-        else cell.replaceChildren();
+        if(value===E.LAMP)classes.push('lamp');
+        else if(value===E.NOTE)classes.push('note');
         if(conflicts.has(index)){classes.push('conflict');words.push(t('cellConflict'));}
         if(index===hintedIndex)classes.push('hinted');
       }else{
@@ -104,6 +115,7 @@
   }
   function renderWin(){
     const all=progress.completed.length===levels.length,s=state();
+    $('win-dialog').classList.toggle('complete',all);
     $('win-title').textContent=t(all?'allWinTitle':'winTitle');$('win-copy').textContent=t(all?'allWinBody':'winBody');
     $('win-stats').textContent=t('winStats',{moves:s.moves,hints:s.hints,time:formatTime(s.seconds)});
     $('next').textContent=t(all?'chooseLevel':'next');
@@ -112,8 +124,11 @@
     const l=level(),s=state(),a=analysis();
     document.title=t('pageTitle');
     $('level-label').textContent=t('level',{n:progress.current+1});$('levels').setAttribute('aria-label',t('levels')+' · '+t('level',{n:progress.current+1}));
-    $('chapter-label').textContent=t('chapter'+definitions[progress.current].chapter);
-    $('chapter-note').textContent=t('chapterNote'+definitions[progress.current].chapter);
+    const chapter=definitions[progress.current].chapter;
+    document.body.style.setProperty('--scene',chapter);
+    $('chapter-label').textContent=t('chapter'+chapter);
+    $('chapter-note').textContent=t('chapterNote'+chapter);
+    $('light-fill').style.width=(a.litCount/a.whiteCount*100)+'%';
     $('light-count').textContent=t('lightCount',{lit:a.litCount,total:a.whiteCount});$('move-count').textContent=t('moves',{n:s.moves});
     $('progress-label').textContent=t('progress',{n:progress.completed.length});$('progress-fill').style.width=(progress.completed.length/levels.length*100)+'%';
     $('undo').disabled=!s.history.length;$('hint').disabled=a.solved;
@@ -124,7 +139,7 @@
     if(a.solved)feedback={key:'solved',type:'good'};
     else if(!feedback && a.conflicts.length)feedback={key:'conflict',values:{n:a.conflicts.length},type:'error'};
     else if(!feedback && a.clues.some(c=>c.over))feedback={key:'over',values:{n:a.clues.find(c=>c.over).target},type:'error'};
-    else if(!feedback)feedback={key:'ready'};
+    else if(!feedback)feedback={key:mode===E.NOTE?'noteReady':'ready'};
     $('feedback').textContent=t(feedback.key,feedback.values);$('feedback').className='feedback '+(feedback.type||'');
     $('storage-notice').hidden=storageAvailable;
     renderBoard(a);renderClock();renderLevels();renderWin();
@@ -139,7 +154,7 @@
     const next=E.toggle(level(),state(),index,selectedMode);
     if(next===state())return;
     progress.sessions[progress.current]=next;hintedIndex=null;message=null;setFocus(index,false);
-    save();render();finishIfSolved(false);
+    save();render();illuminate(index);finishIfSolved(false);
   }
   function undo(){
     const next=E.undo(state());if(next===state())return;
@@ -187,7 +202,7 @@
     if(result.index===null)return;
     progress.sessions[progress.current]=result.state;hintedIndex=result.index;
     message={key:result.kind==='place'?'hintPlace':'hintRemove',values:{r:Math.floor(result.index/level().w)+1,c:result.index%level().w+1}};
-    save();render();finishIfSolved(false);
+    save();render();illuminate(result.index);finishIfSolved(false);
   });
   $('check').addEventListener('click',()=>{
     const a=analysis();

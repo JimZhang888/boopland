@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 145" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="pencil" stroke="#75583a" stroke-width="1.25">
+      <path d="M7 12L34 2L205 1Q212 8 207 23L35 24Z" fill="#947042" opacity=".19" stroke="none" transform="translate(-2 4)"/>
+      <path d="M4 12L36 2L206 1Q211 10 206 22L35 23Z" fill="#f6d6a2"/>
+      <path d="M8 13L40 15L35 23Z" fill="#deaf76" stroke="none"/>
+      <path d="M4 12L14 9L16 16Z" fill="currentColor"/>
+      <path d="M36 2L206 1Q211 10 206 22L35 23Q29 21 32 16Q25 12 33 8Q31 4 36 2Z" fill="currentColor"/>
+      <path d="M33 8L208 7L206 1L36 2Q31 4 33 8" stroke="none" fill="#fff9cb" opacity=".5"/>
+      <path d="M32 16L208 15L206 22L35 23Q30 22 32 16Z" stroke="none" fill="#704b28" opacity=".28"/>
+      <path d="M32 16L207 15M33 8L208 7M19 10L28 8M20 15L29 17M47 12L84 11M72 20L133 19M100 5L184 4" opacity=".6" stroke-width=".85"/>
+      <path d="M42 5L79 5M83 5L93 5M161 11L194 10M18 12L26 10" stroke="#fff6bf" stroke-width="1.4" opacity=".76"/>
+      <path d="M192 1Q197 10 192 22L196 22Q201 10 196 1Z" fill="#f8e1a2"/>
+      <path d="M206 1Q201 9 206 22Q212 11 206 1Z" fill="#735036" opacity=".55"/>
+    </g>
+    <filter id="paper">
+      <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+      <feBlend in2="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g stroke="#92734e" stroke-width="1.4">
+    <path d="M26 97Q83 106 133 91M38 102L65 104M151 42Q174 45 180 31M151 42L161 35M151 42L162 48"/>
+    <path d="M31 42L17 37M39 32L28 18M51 24L48 14"/>
+  </g>
+  <g filter="url(#paper)">
+    <use href="#pencil" color="#a0b26e" transform="translate(75 109) rotate(-17)"/>
+    <use href="#pencil" color="#eda552" transform="translate(39 110) rotate(-3)"/>
+    <g stroke="#856444" stroke-width="1.2">
+      <path d="M12 115Q23 115 33 125Q25 126 28 131Q21 130 20 136L9 125Z" fill="#f2d19d"/>
+      <path d="M12 115L15 116L12 125L22 133L20 136L9 125Z" fill="#b3774d"/>
+      <path d="M270 98Q278 111 291 113L290 121L284 127L278 126Q269 122 263 113Z" fill="#f4d9a6"/>
+      <path d="M264 112Q269 119 277 121L284 123L291 117L290 122L284 127L278 126Q269 122 263 113Z" fill="#9ead69"/>
+      <path d="M281 112L276 119M284 114L282 119M272 108L268 113M17 123L21 120M18 126L25 122" opacity=".5"/>
+    </g>
+  </g>
+</svg>

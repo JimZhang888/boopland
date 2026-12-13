@@ -7,6 +7,7 @@
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* Play normally when storage is unavailable. */ } };
   let progress = E.readProgress(read(storageKey));
   let state = E.create(Math.min(progress.unlocked - 1, E.LEVELS.length - 1));
+  const app = document.querySelector('.app');
   const scene = new PaperHookScene($('game'), $('stage'));
   let lastFrame = 0, accumulator = 0, frameId = 0, visualTime = 0, resultShown = false;
   let soundEnabled = read(storageKey + '-sound') === '1', audio = null;
@@ -43,13 +44,25 @@
     if ($('hook-label').textContent !== t(label)) $('hook-label').textContent = t(label);
     $('pause').disabled = !['playing', 'paused'].includes(state.status);
     $('pause').setAttribute('aria-label', t(state.status === 'paused' ? 'resume' : 'pause'));
+    $('pause').classList.toggle('resume', state.status === 'paused');
     $('pause').title = t(state.status === 'paused' ? 'resume' : 'pause');
   }
+  function drawStars(element, count) {
+    if (element.dataset.stars === String(count)) return;
+    element.dataset.stars = count;
+    element.replaceChildren(...Array.from({ length: 3 }, (_, i) => {
+      const star = document.createElement('i');
+      if (i < count) star.className = 'earned';
+      return star;
+    }));
+  }
   function hud() {
-    const n = Math.round(state.progress * 100), stars = '★ '.repeat(state.collected.length) + '☆ '.repeat(3 - state.collected.length);
-    $('progress-fill').style.width = n + '%'; $('progress-text').textContent = n + '%';
-    $('progress').setAttribute('aria-valuenow', String(n));
-    if ($('stars').textContent !== stars.trim()) $('stars').textContent = stars.trim();
+    const n = Math.round(state.progress * 100);
+    if ($('progress-text').textContent !== n + '%') {
+      $('progress-fill').style.width = n + '%'; $('progress-text').textContent = n + '%';
+      $('progress').setAttribute('aria-valuenow', String(n));
+    }
+    drawStars($('stars'), state.collected.length);
     $('stars').setAttribute('aria-label', t('totalStars', { count: state.collected.length }).replace('36', '3'));
     updateControls();
   }
@@ -59,17 +72,16 @@
     $('chapter-name').textContent = t('chapter' + level.chapter);
     $('level-name').textContent = t('level' + state.level);
     $('levels').setAttribute('aria-label', t('levels'));
-    $('scene-caption').textContent = t('scene' + level.chapter);
     $('tip').textContent = t('tip' + level.chapter);
     $('page-stamp').textContent = String(state.level + 1).padStart(2, '0') + ' / 12';
     hud(); refreshSound();
   }
   function showOverlay() {
     const status = state.status;
+    app.dataset.state = status;
     if (status === 'playing') { $('overlay').hidden = true; return; }
     $('overlay').hidden = false;
-    $('overlay').className = 'overlay ' + (status === 'paused' ? 'paused' : status === 'ready' ? '' : 'result');
-    $('note-eyebrow').textContent = t('chapter' + E.LEVELS[state.level].chapter);
+    $('note-eyebrow').textContent = t('scene' + E.LEVELS[state.level].chapter);
     $('result-stars').hidden = status !== 'won'; $('result-details').hidden = status !== 'won';
     $('secondary-action').hidden = !['won', 'lost'].includes(status);
     if (status === 'ready') {
@@ -85,7 +97,7 @@
     } else if (status === 'won') {
       const final = state.level === E.LEVELS.length - 1;
       $('note-title').textContent = t(final ? 'allWon' : 'won'); $('note-description').textContent = t(final ? 'allWonText' : 'wonText');
-      $('result-stars').textContent = '★'.repeat(state.collected.length) + '☆'.repeat(3 - state.collected.length);
+      drawStars($('result-stars'), state.collected.length);
       $('result-details').textContent = t('result', { time: state.time.toFixed(1), hooks: state.hooks, stars: state.collected.length });
       $('primary-action').textContent = t(final ? 'select' : 'next'); $('secondary-action').textContent = t('replay');
       $('note-foot').textContent = t('best', { time: progress.times[state.level]?.toFixed(1) || state.time.toFixed(1) });
@@ -159,7 +171,8 @@
       button.className = 'level-tile' + (state.level === index ? ' current' : '');
       button.disabled = index >= progress.unlocked;
       number.textContent = String(index + 1).padStart(2, '0');
-      stars.textContent = button.disabled ? '—' : '★'.repeat(progress.stars[index]) + '☆'.repeat(3 - progress.stars[index]);
+      if (button.disabled) stars.className = 'locked';
+      else drawStars(stars, progress.stars[index]);
       button.setAttribute('aria-label', button.disabled ? `${index + 1} · ${t('locked')}` : t('levelLabel', { level: index + 1, name: t('level' + index), stars: progress.stars[index] }));
       if (index === state.level) button.setAttribute('aria-current', 'true');
       button.append(number, stars);

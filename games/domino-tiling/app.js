@@ -56,6 +56,7 @@
       const tile = document.createElement('div'); tile.className = 'tile';
       const key = E.pairKey(puzzle.grid[a], puzzle.grid[b]);
       tile.dataset.ink = pairs.indexOf(key) % 4;
+      tile.classList.toggle('upright', width === 1);
       tile.classList.toggle('duplicate', analysis.duplicates.includes(key));
       Object.assign(tile.style, { left:`calc(${left * 100 / puzzle.cols}% + 3px)`, top:`calc(${top * 100 / puzzle.rows}% + 3px)`, width:`calc(${width * 100 / puzzle.cols}% - 6px)`, height:`calc(${(width === 2 ? 1 : 2) * 100 / puzzle.rows}% - 6px)` });
       $('tile-layer').append(tile);

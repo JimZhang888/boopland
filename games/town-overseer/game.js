@@ -4,54 +4,14 @@ const E=TownEngine, I=BooplandI18n, $=id=>document.getElementById(id), t=(key,va
 let state, records=[],notice='',modal='',arranging=false,selected=-1,inspect=0,last=0,acc=0,saveClock=0,previousFocus;
 try {const raw=localStorage.getItem(SAVE);state=raw?E.restore(raw):null;if(raw&&!state)notice='badSave';const metaRaw=localStorage.getItem(META);try{const meta=JSON.parse(metaRaw||'[]');if(Array.isArray(meta))records=meta.filter(n=>Number.isInteger(n)&&n>=0&&n<=3);}catch{notice='badSave';}}catch{notice='noStorage';}
 const hasSave=!!state;if(!state)state=E.create();if(state.phase==='running')E.pause(state);
-const drawings={
-farm:'<path fill="#e6dfb0" d="M9 38 17 18 37 20 44 40Z"/><path d="m9 38 35 2M14 32l26 2M17 27l21 2M23 36V13m0 9-6-6m6 2 6-6M33 36V16m0 8 6-6"/>',
-saw:'<path fill="#cfddc4" d="m18 8-10 17h6L7 35h23l-7-10h6Z"/><path d="M18 33v10m-9 1h19"/><path fill="#d9c7a9" d="m30 33 9-7 9 7-9 9Z"/><path d="m31 35 9-7m-6 10 9-7"/>',
-workshop:'<path fill="#d9d5c3" d="M10 23h33v20H10z"/><path fill="#bbcbd0" d="m7 23 19-13 20 13ZM33 15V8h6v12"/><path d="M16 43V30h10v13m7-13h6v6h-6Z"/>',
-camp:`<g stroke="#855733" stroke-width="1.25">
-  <path fill="#b87944" d="M6 40L18 13l19 2 11 25-24 5Z"/>
-  <path fill="#e9b967" d="M18 13l18 2q2 14 11 24l-18 3Z"/>
-  <path fill="#ffdf9b" d="M3 41q10-15 15-28 6 15 14 31Z"/>
-  <path fill="#83533b" d="M10 41l8-19 7 21Z"/>
-  <path fill="#e78a57" d="M18 14V3l12 4-12 3"/>
-  <path d="M18 23l-1 19m10-24 9 21m-5-21 8 17m2-8 8 14M9 30L3 43" stroke="#a47046" stroke-width=".8"/>
-  <path d="M22 18l10 21m-16-18L8 38m22-11 4 9" stroke="#fff5c6"/>
-</g>`,
-tower:`<g stroke="#84573b" stroke-width="1.15">
-  <path fill="#d6aa7a" d="M16 23h20l4 22H12Z"/>
-  <path fill="#f8d9a4" d="M14 15h24v13H14z"/>
-  <path fill="#694b36" d="M17 18h18v7H17ZM22 45V35q4-5 8 0v10Z"/>
-  <path fill="#ca704c" d="M8 17L26 5l18 12-7 1H14Z"/>
-  <path d="M24 8l-6 7m10-6 6 7m-12 3v6m8-5v5M14 31h23m-22 6h5m13 4h5" stroke="#ffe0a3"/>
-  <path d="M10 25h32v3H10Z" fill="#b58159"/>
-</g>`,
-repair:`<g stroke="#825637" stroke-width="1.2">
-  <path fill="#edd2a1" d="M8 21L26 7l19 15v21H8Z"/>
-  <path fill="#b67851" d="M36 14V6h6v12Z"/>
-  <path fill="#92a985" d="M3 22L24 5h4l21 17-4 3-19-14L7 25Z"/>
-  <path d="M11 42h30M12 25v13m29-13v14" stroke="#bc8b53" stroke-width="2"/>
-  <path d="M23 20h6v7h7v6h-7v6h-6v-6h-7v-6h7Z" fill="#c47152"/>
-  <path d="M7 22L25 8m11 8 5 4M25 22v7h-7" stroke="#fff4c2"/>
-</g>`,
-park:'<path fill="#d9e2ca" d="M15 40c-8-3-8-13 0-15-2-12 16-17 21-4 13 0 13 18 0 20Z"/><path d="M26 46V26m0 7-8-5m8 10 9-6m-19 15h21"/>'
-};
-const buildingInk={
- farm:'M19 30l2 3m4-3 2 4m4-3 2 4m-22 3 7 .5',
- saw:'M13 24l6-4m-5 11 8-4m11 11 4-2m2-1 4-2',
- workshop:'M13 26h8m-8 3 2 1m10-3 10-1M12 39h4m13 1 10-1',
- camp:'M9 40l7-.2m4-6 4 .6m13 4h6m-10-17 5 2',
- tower:'M17 30h4m13-1h4m-21 6 5-.6m12 1h5M17 16l22 1',
- repair:'M13 26h8m10-.5 7 .5M13 37h6m14 .4 8-.4',
- park:'M14 31l5 2m-3 2 4 1m9-13 4-3m0 9 5-3'
-};
-const tiles=[];for(let i=0;i<20;i++){const b=document.createElement('button');b.className='tile';b.dataset.index=i;b.innerHTML='<svg viewBox="0 0 52 52" aria-hidden="true"></svg><span class="tile-name"></span><span class="bonus" aria-hidden="true"></span><span class="blocked" aria-hidden="true"></span><span class="progress"></span>';$('board').append(b);tiles.push(b);}const gaze=document.createElement('div');gaze.id='gaze';$('board').append(gaze);
+const tiles=[];for(let i=0;i<20;i++){const b=document.createElement('button');b.className='tile';b.dataset.index=i;b.innerHTML='<img alt="" draggable="false"><span class="tile-name"></span><span class="bonus" aria-hidden="true"></span><span class="blocked" aria-hidden="true"></span><span class="progress"></span>';$('board').append(b);tiles.push(b);}const gaze=document.createElement('div');gaze.id='gaze';$('board').append(gaze);
 function save(){try{localStorage.setItem(SAVE,E.serialize(state));localStorage.setItem(META,JSON.stringify(records));}catch{notice='noStorage';}}
 function phaseLabel(){return state.phase==='running'?'runHint':state.phase==='reward'?'rewardHint':state.phase==='ready'?'readyHint':state.phase==='paused'?'paused':state.phase;}
 function render(){
  document.title=t('title');$('scene-label').textContent=t('scene'+state.scene);$('objective').textContent=t('objective',{waves:E.SCENARIOS[state.scene].waves});
  for(const k of ['food','wood','tools','guards'])$(k).textContent=state.resources[k];$('wall').textContent=Math.ceil(state.wall)+'/'+state.maxWall;
  $('wave').textContent=t(state.clock>0?'wait':'wave',{wave:state.wave,total:E.SCENARIOS[state.scene].waves,seconds:Math.ceil(state.clock),left:E.totalEnemies(state)-state.spawned+state.enemies.length});
- for(let i=0;i<20;i++){const b=tiles[i],tile=state.tiles[i],on=E.active(state,i),blocked=on&&!E.possible(state,tile.type)&&tile.type!=='park',adj=E.adjacent(state,i);b.className='tile '+tile.type+(on?' active':'')+(selected===i?' selected':'');if(b.dataset.type!==tile.type){b.querySelector('svg').innerHTML='<ellipse cx="26" cy="44" rx="20" ry="3.2" fill="#9f93712e" stroke="none"/>'+drawings[tile.type]+'<path d="'+buildingInk[tile.type]+'" fill="none" stroke="#83795d" stroke-width=".7" stroke-linecap="round" opacity=".68"/>';b.dataset.type=tile.type;}b.querySelector('.tile-name').textContent=t(tile.type);b.querySelector('.bonus').textContent=adj?'+':'';b.querySelector('.blocked').textContent=blocked?'·':'';b.querySelector('.progress').style.width=(tile.progress/E.period(state,i)*90)+'%';b.setAttribute('aria-label',t('cellLabel',{row:Math.floor(i/5)+1,col:i%5+1,name:t(tile.type),state:t(on?(blocked?'waiting':'active'):'idle')}));b.setAttribute('aria-pressed',on?'true':'false');}
+ for(let i=0;i<20;i++){const b=tiles[i],tile=state.tiles[i],on=E.active(state,i),blocked=on&&!E.possible(state,tile.type)&&tile.type!=='park',adj=E.adjacent(state,i);b.className='tile '+tile.type+(on?' active':'')+(selected===i?' selected':'');if(b.dataset.type!==tile.type){b.querySelector('img').src=tile.type+'.webp';b.dataset.type=tile.type;}b.querySelector('.tile-name').textContent=t(tile.type);b.querySelector('.bonus').textContent=adj?'+':'';b.querySelector('.blocked').textContent=blocked?'·':'';b.querySelector('.progress').style.width=(tile.progress/E.period(state,i)*90)+'%';b.setAttribute('aria-label',t('cellLabel',{row:Math.floor(i/5)+1,col:i%5+1,name:t(tile.type),state:t(on?(blocked?'waiting':'active'):'idle')}));b.setAttribute('aria-pressed',on?'true':'false');}
  const a=tiles[state.gaze.y*5+state.gaze.x],z=tiles[(state.gaze.y+1)*5+state.gaze.x+state.gaze.w-1];gaze.style.left=(a.offsetLeft-2)+'px';gaze.style.top=(a.offsetTop-2)+'px';gaze.style.width=(z.offsetLeft+z.offsetWidth-a.offsetLeft+4)+'px';gaze.style.height=(z.offsetTop+z.offsetHeight-a.offsetTop+4)+'px';
  $('trail').replaceChildren();for(const e of state.enemies){const el=document.createElement('span');el.className='enemy'+(['ram','brute'].includes(e.type)?' heavy':'');el.style.left=(e.pos*86+7)+'%';el.textContent=({scout:'♟',runner:'♧',brute:'⬟',ram:'▰'})[e.type];const h=document.createElement('small');h.style.width=20*e.hp/e.maxHp+'px';el.append(h);$('trail').append(el);}
  const tile=state.tiles[inspect];$('selected-info').textContent=t('tileStatus',{name:t(tile.type),info:t(tile.type+'Info'),bonus:E.adjacent(state,inspect)?t('bonus'):''});

@@ -4,8 +4,7 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`waterSort.${key}`, values);
   const storageKey = 'boopland-water-sort-v1';
-  const colors = ['#d3887c', '#76a9c4', '#87ab7c', '#d7b56d', '#a996b5', '#c39470', '#76aaa4'];
-  const symbols = ['●', '▲', '✳', '◆', '★', '■', '✚'];
+  const { colors, bottleArt } = window.WaterArt;
   let saved;
   try {
     saved = JSON.parse(localStorage.getItem(storageKey));
@@ -14,7 +13,7 @@
   let { level, unlocked, best, history, board } = progress;
   let selected = -1, busy = false, thinking = false, hintTarget = -1, showMarks = progress.marks, dialogMode = '';
   let statusKey = 'ready', statusValues = {}, isError = false, hintToken = 0, columns = 5;
-  let plannedSolution = [], animations = [];
+  let plannedSolution = [];
 
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify({ version: 2, level, unlocked, best, history, marks: showMarks })); }
@@ -25,16 +24,6 @@
     statusKey = key; statusValues = values; isError = error;
     $('status').textContent = t(key, values);
     $('status').parentElement.dataset.error = String(error);
-  }
-
-  function bottleArt(index, bottle, suffix = '') {
-    const id = `water-${suffix}${index}`;
-    const body = 'M31 15Q30 12 34 12H66Q70 12 69 15V38Q69 42 76 48Q85 54 85 64V177Q85 193 70 194H30Q15 193 15 177V64Q15 54 24 48Q31 42 31 38Z';
-    const water = bottle.map((color, i) => {
-      const y = 190 - (i + 1) * 33;
-      return `<g><path d="M14 ${y + 1}Q32 ${y - 2} 50 ${y + 1}T86 ${y + 1}V${y + 35}H14Z" fill="${colors[color]}" opacity=".9"/><path d="M16 ${y + 1}Q33 ${y - 2} 50 ${y + 1}T84 ${y + 1}" stroke="${colors[color]}" stroke-width="1.2"/><path d="M19 ${y + 4}q19-2 44 0l17-1m-56 3q12-1 23 0m5 0 12-1m-37 23q11 2 22 1m9-1 8-1" fill="none" stroke="#fff8e5" stroke-width="1.25" opacity=".75"/><path d="M16 ${y + 28}q25 2 47-1l22-3v10H16Z" fill="#726356" opacity=".12"/><text class="bottle-mark" x="50" y="${y + 22}">${symbols[color]}</text></g>`;
-    }).join('');
-    return `<svg viewBox="0 0 100 210" aria-hidden="true"><defs><clipPath id="${id}"><path d="${body}"/></clipPath><pattern id="${id}-grain" width="17" height="19" patternUnits="userSpaceOnUse"><path d="m2 4 2-.7m8 7 1.5-.3m-7 5 2-.4" stroke="#fffef7" stroke-width="1" opacity=".4"/><circle cx="14" cy="3" r=".6" fill="#526346" opacity=".1"/></pattern></defs><ellipse cx="52" cy="200" rx="36" ry="5" fill="#726342" stroke="none" opacity=".18"/><ellipse cx="48" cy="198" rx="29" ry="2.5" fill="#fff8e3" stroke="none" opacity=".68"/><path d="${body}" fill="#e7eee1" fill-opacity=".15" stroke="none"/><g clip-path="url(#${id})" stroke="none">${water}<path d="M14 54h72v141H14Z" fill="url(#${id}-grain)"/></g><path d="${body}" stroke="#606f59" stroke-width="1.8"/><path d="M34 17v23q0 4-9 12-6 5-6 14v109q0 13 12 15m40-1q10-2 10-13V66" stroke="#9aa58e" stroke-width=".65" opacity=".65"/><path d="M28 13q22 3 44 0l-2 8q-20 3-40 0Z" fill="#e4e4cc" fill-opacity=".83" stroke="#788371" stroke-width="1.1"/><ellipse cx="50" cy="13" rx="22" ry="4" fill="#f7f5df" fill-opacity=".71" stroke="#77826d" stroke-width="1.15"/><ellipse cx="50" cy="13" rx="17" ry="2" fill="#c6ccaf" stroke="#88937a" stroke-width=".67"/><path d="M18 184q5 10 32 9 24 0 31-9-3 13-17 14H35q-15 0-17-14Z" fill="#b5bea5" fill-opacity=".5" stroke="#748070" stroke-width=".8"/><path d="M26 191q24 5 48-1" fill="none" stroke="#fff8df" stroke-width="1.3"/><path d="M26 55q-5 3-5 13l-.5 89m4-86v35m51-37q3 38 1 82" stroke="#fffef0" opacity=".76" stroke-width="2.2"/><path d="m17 165 4 10m60-2-5 8m-49 10 10 2" stroke="#819176" stroke-width=".8"/><path d="M9 157h4m-4-33h4m-4-33h4m-4-33h4m62 111-4 9m5-5-3 7m-48 1 10 4" stroke="#87977f" stroke-width=".8"/></svg>`;
   }
 
   function bottleLabel(bottle, index) {
@@ -53,7 +42,7 @@
       button.setAttribute('aria-pressed', String(selected === index));
       button.classList.toggle('selected', selected === index);
       button.classList.toggle('complete', E.complete(bottle));
-      button.classList.toggle('target', selected >= 0 && !E.inspect(board, selected, index).reason);
+      button.classList.toggle('target', selected >= 0 && (hintTarget < 0 || index === hintTarget) && !E.inspect(board, selected, index).reason);
       button.classList.toggle('hint-target', index === hintTarget);
       button.disabled = busy;
       button.innerHTML = bottleArt(index, bottle) + `<span class="bottle-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}${E.complete(bottle) ? ' ✓' : ''}</span>`;
@@ -66,11 +55,11 @@
     $('color-count').textContent = ` / ${levels[level].colors}`;
     $('best').textContent = best[level] || '—';
     $('level-label').textContent = t('level', { n: String(level + 1).padStart(2, '0') });
-    $('level-count').textContent = `${String(level + 1).padStart(2, '0')} / ${levels.length}`;
+    $('levels').setAttribute('aria-label', [t('levels'), $('level-label').textContent].join(', '));
     $('color-dots').replaceChildren(...colors.slice(0, levels[level].colors).map((color, index) => {
       const dot = document.createElement('span');
       const done = board.some(bottle => E.complete(bottle) && bottle[0] === index);
-      dot.className = `color-dot${done ? ' done' : ''}`; dot.style.background = color; dot.textContent = done ? '✓' : '';
+      dot.className = `color-dot${done ? ' done' : ''}`; dot.style.backgroundColor = color; dot.textContent = done ? '✓' : '';
       return dot;
     }));
     $('undo').disabled = busy || !history.length;
@@ -86,21 +75,28 @@
 
   function fitBoard() {
     const slot = $('board-slot');
-    const short = innerHeight <= 480 && innerWidth >= 480;
-    const padding = short ? 12 : innerWidth <= 700 ? 20 : 30;
-    const width = slot.clientWidth - padding, height = slot.clientHeight - (short ? 5 : innerWidth <= 700 ? 14 : 30);
-    const gap = innerWidth <= 700 || short ? 7 : 20, rowGap = innerWidth <= 700 || short ? 9 : 22, label = short || innerWidth <= 370 ? 18 : 22;
-    let choice = { size: 0, cols: board.length };
+    const label = $('board').querySelector('.bottle-number').offsetHeight;
+    const short = slot.clientHeight < 245;
+    const gap = Math.min(28, Math.floor(slot.clientWidth * (short ? .012 : .021)));
+    const rowGap = Math.min(40, Math.floor(slot.clientHeight * .07));
+    let size = 0;
+    // Leave space above each row for the selected bottle and receiving arrows.
     for (let count = 2; count <= board.length; count++) {
       const rows = Math.ceil(board.length / count);
-      const size = Math.min((width - (count - 1) * gap) / count, (height - (rows - 1) * rowGap - rows * label) / (2.1 * rows), 110);
-      if (size > choice.size) choice = { size, cols: count };
+      if (count > 2 && rows > 1 && board.length % count === 1) continue;
+      const width = (slot.clientWidth - (count - 1) * gap - 6) / count;
+      const height = (slot.clientHeight - rowGap * (rows - 1) - 2 - rows * label) / (1.8 * rows + .5);
+      const fit = Math.min(width, height, 194);
+      if (fit >= size) { size = fit; columns = count; }
     }
-    columns = choice.cols;
-    $('board').style.setProperty('--columns', String(columns));
-    $('board').style.setProperty('--bottle-width', `${Math.max(44, Math.floor(choice.size))}px`);
-    $('board').style.setProperty('--column-gap', `${gap}px`);
-    $('board').style.setProperty('--row-gap', `${rowGap}px`);
+    size = Math.max(44, Math.floor(size));
+    const space = Math.floor((slot.clientWidth - 6 - columns * size) / (columns - 1));
+    const columnGap = Math.max(gap, Math.min(space, Math.round(size * .28)));
+    const style = $('board').style;
+    style.setProperty('--board-width', `${columns * size + (columns - 1) * columnGap}px`);
+    style.setProperty('--bottle-width', `${size}px`);
+    style.setProperty('--column-gap', `${columnGap}px`);
+    style.setProperty('--row-gap', `${rowGap}px`);
   }
 
   function cancelHint() { hintToken++; thinking = false; hintTarget = -1; }
@@ -116,38 +112,33 @@
     setStatus('undone'); save(); render();
   }
 
+  let finishPour;
   async function animatePour(move, next) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || !Element.prototype.animate) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) return;
     const source = $('board').querySelector(`[data-bottle="${move.from}"] svg`);
     const target = $('board').querySelector(`[data-bottle="${move.to}"] svg`);
-    const a = source.getBoundingClientRect(), b = target.getBoundingClientRect();
-    const direction = a.x > b.x ? -1 : 1;
-    const x = b.left + b.width / 2 - (a.left + a.width / 2) - direction * a.width * .17;
-    const y = b.top - a.top - a.height * .2;
-    const ghost = document.createElement('div'); ghost.className = 'pour-bottle';
-    Object.assign(ghost.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
-    ghost.innerHTML = bottleArt(move.from, board[move.from], 'pour-');
-    $('effects').append(ghost); source.style.visibility = 'hidden';
-    const pose = `translate(${x}px, ${y}px) rotate(${direction * 64}deg)`;
-    const run = async (frames, duration) => {
-      const animation = ghost.animate(frames, { duration, fill: 'forwards', easing: 'ease-in-out' });
-      animations.push(animation);
-      try { await animation.finished; } catch { /* Resizing can finish an animation immediately. */ }
-    };
+    let frame;
     try {
-      await run([{ transform: 'none' }, { transform: pose }], 190);
-      const stream = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      stream.classList.add('pour-stream'); stream.setAttribute('viewBox', `0 0 ${innerWidth} ${innerHeight}`);
-      const tipX = b.left + b.width / 2, tipY = b.top + b.height * .08;
-      stream.innerHTML = `<path d="M${tipX} ${tipY - 14}Q${tipX + direction * 5} ${tipY} ${tipX} ${tipY + b.height * .3}" stroke="${colors[move.color]}" stroke-width="${Math.max(3, a.width * .06)}" opacity=".85"/>`;
-      $('effects').prepend(stream);
-      await run([{ transform: pose }, { transform: pose }], 200);
-      stream.remove(); ghost.innerHTML = bottleArt(move.from, next[move.from], 'pour-');
-      target.outerHTML = bottleArt(move.to, next[move.to]);
-      await run([{ transform: pose }, { transform: 'none' }], 190);
+      const draw = window.WaterArt.pourFrame(source, target, move, board, $('effects'));
+      const start = performance.now();
+      await new Promise((resolve, reject) => {
+        finishPour = resolve;
+        const tick = now => {
+          try {
+            const time = Math.min(1, (now - start) / 640);
+            draw(time);
+            if (time >= .69 && target.isConnected) target.outerHTML = bottleArt(move.to, next[move.to]);
+            if (time < 1) frame = requestAnimationFrame(tick);
+            else resolve();
+          } catch (error) { reject(error); }
+        };
+        tick(start);
+      });
     } finally {
-      source.style.visibility = ''; $('effects').replaceChildren();
-      animations.forEach(animation => animation.cancel()); animations = [];
+      cancelAnimationFrame(frame);
+      finishPour = null;
+      source.style.visibility = '';
+      $('effects').replaceChildren();
     }
   }
 
@@ -209,11 +200,11 @@
     art.replaceChildren();
     if (mode === 'help') {
       const example = new Image();
-      example.src = 'cover-play.webp';
+      example.src = 'cover-art-v2.webp';
       example.alt = '';
       art.append(example);
     } else if (mode === 'win') {
-      art.innerHTML = board.filter(bottle => E.complete(bottle)).map((bottle, i) => bottleArt(i, bottle, 'result-')).join('');
+      art.innerHTML = board.filter(bottle => E.complete(bottle)).map((bottle, i) => bottleArt(i, bottle)).join('');
     }
     const paragraph = (key, values) => { const p = document.createElement('p'); p.textContent = t(key, values); copy.append(p); };
     const action = (key, callback, primary = false) => {
@@ -245,6 +236,7 @@
       });
     }
     if (!$('dialog').open) $('dialog').showModal();
+    $('dialog').scrollTop = 0;
     if (mode === 'win') actions.querySelector('.primary')?.focus();
   }
 
@@ -268,11 +260,11 @@
       $('board').querySelector(`[data-bottle="${next}"]`)?.focus();
     }
   });
-  window.addEventListener('boopland:languagechange', () => { render(); if ($('dialog').open) showDialog(dialogMode); });
-  window.addEventListener('resize', () => { animations.forEach(animation => { try { animation.finish(); } catch {} }); fitBoard(); });
+  window.addEventListener('boopland:languagechange', () => { finishPour?.(); render(); if ($('dialog').open) showDialog(dialogMode); });
+  window.addEventListener('resize', () => { finishPour?.(); fitBoard(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      animations.forEach(animation => { try { animation.finish(); } catch {} });
+      finishPour?.();
       if (thinking) { cancelHint(); setStatus('ready'); render(); }
     }
   });

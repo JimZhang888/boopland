@@ -32,6 +32,7 @@
   function clearInput() { held = null; queued = null; pointer = null; directionButtons.forEach(b => b.classList.remove('pressed')); }
   function start() {
     clearInput(); game.reset(); game.start(); startingBest = best; dialog = ''; notice = null; lastHud = '';
+    $('shell').dataset.dialog = '';
     $('overlay').hidden = true; $('notice').hidden = true; lastTime = performance.now();
     wakeAudio(); updateHud(); canvas.focus({ preventScroll: true });
   }
@@ -42,6 +43,7 @@
     if (audio && kind !== 'dead') audio.suspend().catch(() => {});
   }
   function resume() {
+    $('shell').dataset.dialog = '';
     dialog = ''; $('overlay').hidden = true; game.start(); clearInput(); lastTime = performance.now();
     wakeAudio(); updateHud(); (previousFocus?.isConnected && previousFocus !== $('primary') ? previousFocus : canvas).focus({ preventScroll: true });
   }
@@ -50,7 +52,12 @@
   }
   function renderDialog() {
     const isIntro = dialog === 'intro', isDead = dialog === 'dead', isHelp = dialog === 'help';
+    $('shell').dataset.dialog = dialog;
     $('intro-art').hidden = !isIntro;
+    $('portrait').hidden = isIntro || isHelp;
+    if (!$('portrait').hidden) $('portrait').src = scene.art[isDead ? scene.resultArt(game) : 'side'].src;
+    $('dialog-eyebrow').hidden = !isIntro && !(isDead && game.score > startingBest);
+    if (isHelp) $('help-content').scrollTop = 0;
     $('dialog-eyebrow').textContent = t(isDead && game.score > startingBest ? 'newBest' : 'eyebrow');
     $('dialog-title').textContent = t(isIntro ? 'name' : isHelp ? 'help' : isDead ? 'deathTitle' : 'pauseTitle');
     $('dialog-description').textContent = t(isIntro || isHelp ? 'intro' : isDead ? game.reason === 'idle' ? 'idleReason' : game.reason : 'pauseText');
@@ -70,6 +77,8 @@
     $('milestone-fill').style.width = `${game.score % 25 / 25 * 100}%`;
     const status = game.status === 'playing' ? `${rowType}Tip` : game.status === 'ready' ? 'readyStatus' : game.status === 'dead' ? 'deadStatus' : 'pausedStatus';
     $('status-text').textContent = t(status);
+    const terrain = { grass: 'daisies', road: 'coral', river: 'log', rail: 'engine' };
+    $('tip-art').src = scene.art[terrain[rowType]].src;
     $('pause').disabled = game.status !== 'playing'; directionButtons.forEach(b => b.disabled = game.status !== 'playing' || Boolean(dialog));
     $('pause').title = t('pause'); $('help').title = t('help');
   }

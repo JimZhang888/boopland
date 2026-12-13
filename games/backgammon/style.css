@@ -33,12 +33,25 @@
 .die:not(.used) { background: url("../../assets/game-grain.svg"), #fff7df; color: #554431; border-color: #bca47e; box-shadow: inset 0 -2px #9a744a1c, 1px 1px #7d583825; border-radius: 6px 4px 7px 4px; }
 
 .board-panel .board {
- background: url("../../assets/desk-timber.svg"),#ffe7bd; border-color:#795932;
+ background:linear-gradient(#fff4dc5c,#fff4dc5c),url("maple.webp") center/100% 100%,#ffe7bd; border-color:#795932;
  box-shadow: inset 0 0 0 2px #fffcdd6e, 0 0 0 1px #795932, 0 3px 0 #795932, 0 5px 7px #78431f29;
 }
-.board .point polygon { fill:#95af67; stroke:#775330; }
-.board .point.warm polygon {fill:#d78359;}
-.board .pieces .checker { background-image:radial-gradient(circle at 42% 40%,#fffab74d,transparent 50%),url("../../assets/desk-timber.svg");box-shadow:inset 0 0 0 2px #f8f2b779,0 2px #634929,0 3px 2px #6a4a2f57; }
-.board .checker.ai {background-color:#4d8899;}
-.board .checker:not(.ai) { background-color:#a1bc5b; }
-.move-tray .die { background-color:#fff4da; border-color:#9a693b; }
+.board .point polygon { fill:#90b15f; stroke:#79603d; fill-opacity:.77; }
+.board .point.warm polygon { fill:#d4744c; }
+.player .swatch { background:#afc668 url("lime.webp") center/104% 104%; border-color:#755b35; box-shadow:0 1px 0 #755b35; }
+.opponent .swatch { background:#49888e url("teal.webp") center/104% 104%; }
+.board .pieces .checker {
+  background:#afc668 url("lime.webp") center/103% 103%;
+  border:0; border-radius:50%;
+  box-shadow:0 0 0 1px #6b522e,0 2px 0 #715735,1px 3px 3px #6d401f61;
+}
+.board .pieces .checker.ai { background:#49888e url("teal.webp") center/103% 103%; }
+.board .checker::after { content:none; }
+.board .checker span { text-shadow:0 1px 2px #fff8c8; }
+.board .checker.ai span { text-shadow:0 1px 2px #173f40; }
+.board .point.destination { background:#fdfadb99; outline:2px dashed #854a2f; }
+.board .point.selected { background:#ecb05155; outline:2px solid #85501e; }
+.dice .die:not(.used) { box-shadow:inset 0 -2px 2px #85512124,1px 2px 0 #896a43; }
+.die svg { width:88%; height:88%; fill:#414435; }
+.die.ai-die svg { fill:#27686b; }
+.die.used svg { opacity:.7; }

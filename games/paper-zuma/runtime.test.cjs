@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const E = require('./engine.js');
 
-function harness(blockStorage = false) {
+function harness(blockStorage = false, best = 0) {
   const callbacks = new Map(); let serial = 0, clock = 0, model;
   const noop = () => {}, gradient = () => ({ addColorStop: noop });
   const paint = new Proxy({ createLinearGradient: gradient, createRadialGradient: gradient }, { get: (obj, key) => obj[key] || noop, set: (obj, key, value) => { obj[key] = value; return true; } });
@@ -32,7 +32,7 @@ function harness(blockStorage = false) {
     const message=dictionaries[this.language][key.split('.')[1]];return message.replace(/\{(\w+)\}/g,(m,k)=>values[k]??m);
   }};
   const window = Object.assign(eventTarget(),{BooplandI18n:I,PaperZuma:{...E,Game:class extends E.Game{constructor(){super(()=>.32);model=this;}}},devicePixelRatio:2,matchMedia:()=>({matches:false,addEventListener:noop})});
-  const storage = new Map();
+  const storage = new Map([['boopland-paper-zuma-best', String(best)]]);
   const context=vm.createContext({window,document,console,Math,
     Image: class { complete = true; naturalWidth = 330; naturalHeight = 219; },
     localStorage:{
@@ -41,6 +41,7 @@ function harness(blockStorage = false) {
     },ResizeObserver:class{constructor(callback){this.callback=callback;}observe(){this.callback();}},
   requestAnimationFrame:fn=>{callbacks.set(++serial,fn);return serial;},cancelAnimationFrame:id=>callbacks.delete(id)});
   vm.runInContext(fs.readFileSync(__dirname+'/translations.js','utf8'),context);
+  vm.runInContext(fs.readFileSync(__dirname+'/art.js','utf8'),context);
   vm.runInContext(fs.readFileSync(__dirname+'/game.js','utf8'),context);
   function pump(frames=1){for(let i=0;i<frames;i++){clock+=1000/60;const pending=[...callbacks.values()];callbacks.clear();pending.forEach(fn=>fn(clock));}}
   function key(code,extra={}){document.emit('keydown',{code,target:nodes.board,preventDefault:noop,...extra});}
@@ -81,4 +82,52 @@ test('hidden pages stop animation and do not advance time; denied storage stays 
   h.document.hidden=false;h.document.emit('visibilitychange');h.pump();assert.equal(h.model.phase,'paused');
   h.nodes.start.emit('click');h.pump(2);assert.ok(h.model.elapsed-elapsed<.04);
   h.model.score=1000;assert.doesNotThrow(()=>h.pump());assert.equal(h.nodes.best.textContent,'1000');
+});
+
+test('the loaded marble stays at the firing origin through recoil and track flips', () => {
+  const { window, model } = harness();
+  const art = window.PaperZumaArt(() => {});
+  const noop = () => {};
+  const paint = { save:noop, restore:noop, translate:noop, rotate:noop, globalAlpha:1 };
+  for (let level = 0; level < E.LEVELS.length; level++) {
+    const angle = level * Math.PI / 3;
+    model.prepare(level);
+    model.start();
+    const draws = [];
+    paint.drawImage = (img,x,y,w,h) => draws.push({x:x+w/2, y:y+h/2});
+    art.frog(paint, model, angle, 1);
+    model.fire(angle);
+    const shot = model.shots[0];
+    assert.ok(draws.some(p => Math.hypot(p.x-shot.x, p.y-shot.y) < .01));
+  }
+});
+
+test('the title shows saved scores and the illustrated result follows each game phase', () => {
+  const h = harness(false, 640);
+  const { nodes, model } = h;
+  const phase = () => nodes.shell.getAttribute('data-phase');
+  assert.equal(phase(), 'ready');
+  assert.equal(nodes.record.hidden, false);
+  assert.equal(nodes['record-score'].textContent, '640');
+  nodes.start.emit('click');
+  assert.equal(phase(), 'playing');
+  assert.equal(nodes.record.hidden, true);
+  assert.equal(nodes.overlay.hidden, true);
+  model.chain = [{color:1, s:model.path.length}];
+  h.pump(3);
+  assert.equal(phase(), 'lost');
+  assert.equal(nodes.result.hidden, false);
+  nodes.start.emit('click');
+  for (let i = 0; i < E.LEVELS.length; i++) {
+    model.chain = model.chain.slice(0,3);
+    model.chain.forEach(ball => { ball.color = 0; });
+    model.match(1,1);
+    h.pump();
+    assert.equal(phase(), i === E.LEVELS.length-1 ? 'won' : 'cleared');
+    assert.equal(nodes.overlay.hidden, false);
+    assert.ok(nodes.result.textContent.includes(String(model.score)));
+    nodes.start.emit('click');
+  }
+  assert.equal(phase(), 'playing');
+  assert.equal(model.level, 0);
 });

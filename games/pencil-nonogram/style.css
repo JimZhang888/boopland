@@ -70,3 +70,20 @@ dialog{color:var(--ink);background:var(--sheet);font-family:var(--sans);width:mi
   #result-dialog .result-art { grid-row:2/5; width:96px; height:96px; margin:5px auto; }
   #result-dialog h2, #result-dialog p { margin:0; line-height:1.45; }
 }
+
+.cat-doodle, .pencil-tip { object-fit:contain; }
+.cat-doodle { object-position:left; }
+.board-frame { background-color:#ece0ba; }
+.board .cell:not(.is-filled,.is-error,.is-hint,.is-hover) { background-color:#fffaea; border-color:#c1a683; }
+.board:not(.is-solved) .cell.is-filled::before, .example-line .inked::before {
+  inset:4%; background:#d46d49 url("hatching.svg") center/cover;
+  border-color:#ae5839; box-shadow:inset 1px 1px 1px #ffdfac66;
+}
+.board:not(.is-solved) .cell.is-filled:nth-child(2n)::before { background-position:bottom; transform:rotate(180deg); }
+.board:not(.is-solved) .cell.is-error::before { opacity:.36; }
+.board:not(.is-solved) .cell.is-crossed:not(.is-error)::before,
+.board:not(.is-solved) .cell.is-crossed:not(.is-error)::after { height:clamp(1.5px,calc(var(--cell)*.065),3px); background:#45665c; border-radius:60% 22%; }
+.clue.is-complete:not(.is-active) { color:#716a52; text-decoration:line-through; }
+.mode-switch button[aria-pressed="true"] { color:#3f5133; background-color:#dfebcf; box-shadow:inset 0 -2px #72885f; }
+.page-select { background-image:url("../../assets/game-grain.svg"); }
+.pencil-case { border-radius:6px 4px; background-color:#f4e3c4; }

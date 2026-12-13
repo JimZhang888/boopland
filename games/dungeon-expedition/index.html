@@ -42,13 +42,18 @@
     <footer class="controls">
       <div id="live" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="control-row">
-        <div class="dpad" data-i18n-label="dungeon.movement"><button class="up" data-move="0,-1" data-i18n-label="dungeon.up">↑</button><button class="left" data-move="-1,0" data-i18n-label="dungeon.left">←</button><button class="down" data-move="0,1" data-i18n-label="dungeon.down">↓</button><button class="right" data-move="1,0" data-i18n-label="dungeon.right">→</button></div>
+        <div class="dpad" data-i18n-label="dungeon.movement">
+          <button class="up" data-move="0,-1" data-i18n-label="dungeon.up"><canvas data-mark="direction" width="64" height="64" aria-hidden="true"></canvas></button>
+          <button class="left" data-move="-1,0" data-i18n-label="dungeon.left"><canvas data-mark="direction" width="64" height="64" aria-hidden="true"></canvas></button>
+          <button class="down" data-move="0,1" data-i18n-label="dungeon.down"><canvas data-mark="direction" width="64" height="64" aria-hidden="true"></canvas></button>
+          <button class="right" data-move="1,0" data-i18n-label="dungeon.right"><canvas data-mark="direction" width="64" height="64" aria-hidden="true"></canvas></button>
+        </div>
         <div class="action-buttons">
           <button id="guard"><canvas data-mark="guard" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.guard">Guard</span><small>G</small></button>
           <button id="sweep"><canvas data-mark="sweep" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.sweep">Sweep</span><small>2 ◆ · X</small></button>
           <button id="potion"><canvas data-mark="potion" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.potion">Potion</span><small id="potion-count"></small></button>
           <button id="bomb"><canvas data-mark="bomb" width="64" height="64" aria-hidden="true"></canvas><span data-i18n="dungeon.bomb">Bomb</span><small id="bomb-count"></small></button>
-          <button id="interact" class="interact"></button>
+          <button id="interact" class="interact"><canvas data-mark="camp" width="64" height="64" aria-hidden="true"></canvas><span id="interact-label"></span></button>
         </div>
       </div>
     </footer>
@@ -57,6 +62,7 @@
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
+  <script src="terrain.js"></script>
   <script src="map-art.js"></script>
   <script src="game.js"></script>
 </body>

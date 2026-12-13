@@ -65,3 +65,22 @@ button.oil { background: url("../../assets/game-grain.svg"), #fff7df; color: #55
   .identity-line {padding:3px 5px;margin-bottom:5px}
   .scene-caption {overflow-wrap:anywhere}
 }
+
+/* Lamplight on the desk, cool shadows at the door. */
+html body {background:url(../../assets/game-grain.svg),linear-gradient(148deg,#e0e9e1,#fbf4e4 54%,#efe0c3)}
+.scene-panel .scene {
+  background:radial-gradient(ellipse at 76% 55%,#fff2be88,transparent 64%),linear-gradient(100deg,#525e5924,#fffbeb44),url(parchment.webp) center/cover;
+  border-radius:7px 10px 6px 9px;
+}
+.scene .ledger,.scene .door {filter:drop-shadow(1px 3px 2px #51342036)}
+.dossier,.dialog-header {background:linear-gradient(#fffaf0ed,#fffaf0f7),url(parchment.webp) center/cover}
+.dossier-heading {border-bottom:1px solid #b78e5f}
+.dialog-header {box-shadow:inset 4px 0 #a95536}
+.queue button[aria-pressed="true"] {background-color:#e6eddb}
+
+#dialog-body .story {
+  color:#fff9dc;background:#385153;
+  border-left:3px solid #ecbd74;text-shadow:0 1px 2px #233849;border-radius:2px 7px 5px 2px;
+}
+.report-summary {background:linear-gradient(#eff4e1de,#f4f7e6ea),url(parchment.webp) center/cover}
+#dialog-body .ending-illustration {object-fit:contain;background:#fcf2df}

@@ -51,6 +51,99 @@ for(const [width,height] of [[320,568],[568,320],[1280,720]])for(const lang of [
     }finally{await context.close();}
   });
 }
+test('rotated plans match the preview and explain blocked placements before confirming',async()=>{
+  const {page,context,errors}=await setup({width:390,height:844},'zh-CN');
+  try{
+    await page.locator('.sketchbook').evaluate(img=>img.decode());
+    await page.click('#modal-action');
+    await page.locator('[data-cell="3,5"]').focus();
+    await page.keyboard.press('Enter');
+    await page.click('[data-select="1"]');
+    const card=await page.evaluate(()=>ManorGame.state.pending.cards[1]);
+    let conflicts=0;
+    for(let i=0;i<4;i++){
+      await page.click('[data-rotate="1"]');
+      const s=await page.evaluate(()=>ManorGame.state);
+      const mask=E.rotate(card.mask,card.rotation+i+1);
+      const fits=E.canPlace(s,s.pending.to,mask,card.type);
+      const preview=page.locator('.placement > g[transform="translate(0 0)"]');
+      assert.equal(await preview.locator('image').getAttribute('href'),await page.locator('.selected image').getAttribute('href'));
+      assert.deepEqual(await preview.locator('path').evaluateAll(paths=>paths.map(p=>p.getAttribute('d'))),
+        await page.locator('.selected > svg path').evaluateAll(paths=>paths.map(p=>p.getAttribute('d'))));
+      assert.equal(await page.isDisabled('#modal-action'),!fits);
+      if(!fits){
+        conflicts++;
+        assert.equal(await page.textContent('#conflict'),require('./locales.js')['zh-CN'].badDoors);
+        await page.screenshot({path:path.join(screenshots,'conflict.png')});
+      }
+    }
+    assert.ok(conflicts>0);
+    await page.click('#modal-close');
+    await page.click('#resume-draft');
+    assert.equal(await page.getAttribute('[data-select="1"]','aria-pressed'),'true');
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+test('chapter stamps and compass stay inside the page after exploration in all locales',async()=>{
+  const {page,context,errors}=await setup({width:568,height:320},'de');
+  try{
+    await page.click('#modal-action');
+    let state=await page.evaluate(()=>ManorGame.state);
+    for(let i=0;i<90 && state.drafted<9;i++){
+      const action=planAction(state);
+      state=await page.evaluate(a=>{ManorGame.dispatch(a);return ManorGame.state;},action);
+    }
+    if(await page.locator('#modal').isVisible())await page.click('#modal-close');
+    assert.equal(state.drafted,9);
+    assert.equal(await page.locator('#clues .done').count(),state.notes.length);
+    assert.equal(await page.textContent('#survey'),'9/12');
+    for(const [width,height] of [[320,568],[568,320],[390,844],[844,390],[1280,720]]){
+      await page.setViewportSize({width,height});
+      for(const lang of Object.keys(require('./locales.js'))){
+        await page.evaluate(l=>BooplandI18n.setLanguage(l),lang);
+        const inside=await page.evaluate(()=>{
+          const box=s=>document.querySelector(s).getBoundingClientRect();
+          return box('.objective').top>=box('main').top && box('.directions').bottom<=box('footer').top &&
+            box('#inspect').bottom<=box('footer').top && box('#message').bottom<=innerHeight &&
+            box('#board').height>=Math.min(innerWidth,innerHeight)*.6 && document.documentElement.scrollWidth<=innerWidth;
+        });
+        assert.ok(inside,`${lang} ${width}x${height}`);
+      }
+    }
+    assert.deepEqual(await page.evaluate(()=>ManorGame.state),state);
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
+test('all room illustrations load and the same plan survives rotation and language changes',async()=>{
+  const {page,context,errors}=await setup({width:390,height:844},'zh-CN');
+  try{
+    await page.tap('#modal-close');
+    await page.tap('#modal-action');
+    await page.tap('[data-cell="3,5"]');
+    await page.tap('[data-select="1"]');
+    await page.tap('#modal-action');
+    const before=await page.evaluate(()=>ManorGame.state);
+    assert.equal(before.drafted,1);
+    const art=await page.evaluate(async()=>{
+      const ids=['foyer','exit',...ManorEngine.ROOMS.map(room=>room.id)];
+      const urls=ids.map(id=>{
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.innerHTML=ManorGame.roomSvg(id,11);
+        return svg.querySelector('image').getAttribute('href');
+      });
+      await Promise.all(urls.map(src=>{const img=new Image();img.src=src;return img.decode();}));
+      return urls;
+    });
+    assert.equal(new Set(art).size,30);
+    for(const [width,height] of [[390,844],[844,390],[360,640],[768,1024],[1024,768],[1920,1080]]){
+      await page.setViewportSize({width,height});
+      await page.evaluate(()=>BooplandI18n.setLanguage('de'));
+      await fits(page,['#board','#steps','#keys','#survey','#inspect','.directions','#save-status']);
+      assert.deepEqual(await page.evaluate(()=>ManorGame.state),before);
+    }
+    assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+});
 test('all eight locale titles, translated controls and locale-preserving return links',async()=>{
   for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']){
     const {page,context,errors}=await setup({width:768,height:1024},lang);
@@ -81,6 +174,7 @@ test('full three-chapter game through real browser controls on 320x568 German',a
         const before=await page.evaluate(()=>ManorGame.state);
         for(const [w,h] of [[320,568],[568,320],[1280,720]])for(const language of ['zh-CN','de']){
           await page.setViewportSize({width:w,height:h});await page.evaluate(code=>BooplandI18n.setLanguage(code),language);
+          assert.equal(await page.locator('#inspect').textContent(),require('./locales.js')[language].puzzle);
           await fits(page,['#modal-action','#modal-close','[data-edit="0"]',`[data-edit="${a.answer.length-1}"]`]);
           await page.screenshot({path:path.join(screenshots,`puzzle-${s.chapter}-${w}x${h}-${language}.png`)});
           assert.deepEqual(await page.evaluate(()=>ManorGame.state),before);

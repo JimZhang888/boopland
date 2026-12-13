@@ -15,7 +15,12 @@
     notes.forEach((frequency,i)=>{const now=audio.currentTime+i*.1,o=audio.createOscillator(),gain=audio.createGain();o.type='sine';o.frequency.setValueAtTime(frequency,now);gain.gain.setValueAtTime(.001,now);gain.gain.linearRampToValueAtTime(.045,now+.01);gain.gain.exponentialRampToValueAtTime(.001,now+.16);o.connect(gain);gain.connect(audio.destination);o.start(now);o.stop(now+.18);});
   }
   function setHint(key,values={}){hint=key;hintValues=values;$('status').textContent=t(key,values);}
-  function syncAim(){$('angle').value=Math.round(aim.angle);$('power').value=Math.round(aim.power);$('angle-value').textContent=Math.round(aim.angle)+'°';$('power-value').textContent=Math.round(aim.power)+'%';$('power-badge').textContent=t('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});}
+  function syncAim(){
+    for(const id of ['angle','power']) {
+      const input=$(id);
+      input.style.setProperty('--fill',((aim[id]-input.min)/(input.max-input.min)*100)+'%');
+    }
+    $('angle').value=Math.round(aim.angle);$('power').value=Math.round(aim.power);$('angle-value').textContent=Math.round(aim.angle)+'°';$('power-value').textContent=Math.round(aim.power)+'%';$('power-badge').textContent=t('aiming',{angle:Math.round(aim.angle),power:Math.round(aim.power)});}
   function summary(){return {holes:save.best.filter(Boolean).length,total:save.best.reduce((a,b)=>a+(b||0),0)};}
   function updateOverlay(){
     const mode=paused?'paused':game.state==='won'?'won':'';const fresh=overlayMode!==mode;overlayMode=mode;$('overlay').hidden=!mode;if(!mode)return;
@@ -34,7 +39,9 @@
     $('hole-number').textContent=String(game.index+1).padStart(2,'0');$('hole-name').textContent=t('level'+(game.index+1));$('chapter').textContent=t('chapter'+(Math.floor(game.index/3)+1));$('scene-note').textContent=t('scene'+(Math.floor(game.index/3)+1));
     $('strokes').textContent=game.shots;$('par').textContent=game.level.par;$('best').textContent=save.best[game.index]??'—';$('page-number').textContent=String(game.index+1).padStart(2,'0')+' / 09';
     $('scorecard').setAttribute('aria-label',t('holeLabel',{number:game.index+1,name:t('level'+(game.index+1))})+' · '+t('scorecard'));
-    $('status').textContent=t(hint,hintValues);$('drag-hint').hidden=game.shots>0||!!drag||paused||game.state!=='ready';$('power-badge').hidden=!drag;
+    $('status').textContent=t(hint,hintValues);$('drag-hint').hidden=game.shots>0||!!drag||paused||game.state!=='ready';
+    $('stage').classList.toggle('in-play',!!drag||game.state!=='ready'||paused);
+    $('power-badge').hidden=!drag;
     const disabled=game.state!=='ready'||paused||$('dialog').open;for(const id of ['strike','angle','power'])$(id).disabled=disabled;
     $('pause').disabled=game.state==='won';$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',t(paused?'resume':'pause'));$('pause').title=t(paused?'resume':'pause');
     $('sound').setAttribute('aria-label',t(sound?'soundOff':'soundOn'));$('sound').title=t(sound?'soundOff':'soundOn');$('sound').setAttribute('aria-pressed',String(sound));$('sound-mark').setAttribute('d',sound?'M15 8q5 4 0 8m3-11q8 7 0 14':'m15 9 6 6m0-6-6 6');

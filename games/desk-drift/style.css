@@ -27,8 +27,22 @@ dialog{max-height:calc(100dvh - 28px);overflow:hidden}
   box-shadow: var(--paper-shadow);
 }
 .dashboard { border-color: #b79b70; }
-.stage { background: url("../../assets/game-grain.svg"), #fcf3dc; border-color: #b49a68; }
+.stage { background: url("../../assets/game-grain.svg"),
+  linear-gradient(#819a9c12 1px,transparent 1px) center/24px 24px,
+  linear-gradient(90deg,#819a9c12 1px,transparent 1px) center/24px 24px,#fbf5e6; border-color: #b49a68; }
 .telemetry { background-color: #f5e5bd; }
 .steering button:enabled { background: url("../../assets/game-grain.svg"), #fff7df; color: #554431; border-color: #bca47e; box-shadow: inset 0 -2px #9a744a1c, 1px 1px #7d583825; border-radius: 6px 4px 7px 4px; }
-.dialog-paper svg[viewBox="0 0 120 66"] { background: url("car.webp") center/contain no-repeat; }
-.dialog-paper svg[viewBox="0 0 120 66"] g { visibility: hidden; }
+.dialog-paper .mini-car { object-fit:contain; transform:rotate(56deg); filter:drop-shadow(3px 3px 2px #67422744); }
+.journal { background-image:url("../../assets/game-grain.svg"),repeating-linear-gradient(transparent 0 30px,#829eaa16 30px 31px); }
+
+#dialog-description:empty { display:none; }
+@media (min-width:480px) and (max-height:420px) {
+  #dialog-content:has(.result-sectors) {
+    display:grid; grid-template-columns:2fr 3fr; gap:5px 14px; align-items:center;
+  }
+  .result-sectors { grid-area:1/2/3/3; margin:0; }
+  .result-sectors div { padding:5px 0; gap:6px; }
+  .result-delta, .result-sectors ~ .result-detail { margin:0; }
+  .result-sectors ~ .result-detail, .result-sectors ~ .feedback { grid-column:1/-1; }
+  .result-sectors ~ .feedback { padding:4px 6px; font-size:12px; }
+}

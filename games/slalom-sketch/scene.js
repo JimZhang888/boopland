@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const {edges} = window.Slalom;
-  const ink = '#455c59', pine = '#607e70', warm = '#b76849', blue = '#4c797e';
+  const ink = '#455c59', pine = '#607e70', warm = '#da5835', blue = '#286c87';
   const TAU = Math.PI * 2;
   const noise = n => {const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v);};
   function path(ctx, points, color, fill, width = 1, closed = false) {
@@ -13,9 +13,23 @@
   function oval(ctx,x,y,rx,ry,color,angle=0) {
     ctx.beginPath();ctx.ellipse(x,y,rx,ry,angle,0,TAU);ctx.fillStyle=color;ctx.fill();
   }
+  const paintings = ['spruce','pines','chalet','racer'].map(name => {
+    const image = new Image();
+    image.src = './'+name+'.webp';
+    return image;
+  });
+  const [spruce,pines,chalet,racer] = paintings;
   function fir(ctx,x,y,k,variant) {
     ctx.save();ctx.translate(x,y);ctx.scale(k,k);
     oval(ctx,-5,3.8,12,3.4,'#79958a50',-.18);
+    const tree = variant>.61 ? pines : spruce;
+    if(tree.naturalWidth) {
+      if(variant<.35 || variant>.74) ctx.scale(-1,1);
+      const w=tree===pines?35:31;
+      ctx.drawImage(tree,-w/2,3-w*tree.height/tree.width,w,w*tree.height/tree.width);
+      ctx.restore();
+      return;
+    }
     path(ctx,[[-1,3],[.4,-23]],'#596458',null,2.1);
     const skew=(variant-.5)*3;
     const outline=[[skew,-36],[-5,-25],[-2.8,-25.7],[-8,-16],[-5.3,-17.3],[-11,-5],[-7.2,-7],[-12.6,-.2],[-5,1],[0,-1.3],[4,1],[11.9,-1.4],[7,-8],[9,-7],[4.8,-17],[6.7,-16.3],[2,-25],[3.5,-24.5]];
@@ -44,6 +58,11 @@
   function hut(ctx,x,y) {
     ctx.save();ctx.translate(x,y);ctx.rotate(-.12);
     oval(ctx,-6,4,24,5,'#81988e65');
+    if(chalet.naturalWidth) {
+      ctx.drawImage(chalet,-25,-35,50,43);
+      ctx.restore();
+      return;
+    }
     path(ctx,[[-15,-12],[1,-17],[16,-8],[16,3],[1,9],[-15,2]],ink,'#b39073',.85,true);
     path(ctx,[[0,-12],[16,-8],[16,3],[1,9]],ink,'#a2775d',.7,true);
     path(ctx,[[2,7],[2,-2],[7,-3],[7,5]],ink,'#586c67',.7,true);
@@ -74,8 +93,8 @@
           const undulation=Math.sin(y/38+side*.8+band*.27)*(3+band*1.8)+Math.sin(y/17+band)*1.3;
           pts.push([edge+side*(band*11+undulation),y]);
         }
-        if(band===0||band===2||band===5) polygon([...pts,[side*(half+130),pts.at(-1)[1]],[side*(half+130),pts[0][1]]],['#dfe7da','','#d3dfd0','','','#c5d3bf'][band]);
-        path(ctx,pts,band===0?'#849e8c':'#9dad9d',null,band===0?1.05:.56);
+        if(band===0||band===2||band===5) polygon([...pts,[side*(half+130),pts.at(-1)[1]],[side*(half+130),pts[0][1]]],['#dfe9e8','','#d3e1e3','','','#c7d7da'][band]);
+        path(ctx,pts,band===0?'#839fa6':'#a4b9bf',null,band===0?1.05:.56);
       }
     }
     // Flecks are seeded by world position, so every retry and camera movement agrees.
@@ -124,7 +143,12 @@
     const color=i%2===0?warm:blue;
     ctx.save();ctx.setLineDash([2.4,3.1]);path(ctx,[[left,g.y],[right,g.y]],next?'#8a9d91':'#bbc8be',null,.8);ctx.restore();
     flag(ctx,left,g.y,-1,color);flag(ctx,right,g.y,1,color);
-    ctx.font='bold 10px Consolas, monospace';ctx.textAlign='center';ctx.fillStyle=ink;
+    if(next) {
+      oval(ctx,left-8,g.y+8,10,7,color);
+      path(ctx,[[left+1,g.y+2],[left+5,g.y+2]],color,null,1.25);
+      path(ctx,[[right-1,g.y+2],[right-5,g.y+2]],color,null,1.25);
+    }
+    ctx.font='bold 10px Consolas, monospace';ctx.textAlign='center';ctx.fillStyle=next?'#fffbe9':ink;
     ctx.fillText(String(i+1).padStart(2,'0'),left-8,g.y+12);
     if(next||status!==undefined){
       const x=g.x,y=g.y-2;
@@ -143,8 +167,6 @@
     }
     flag(ctx,x1,y,-1,finish?ink:pine);flag(ctx,x2,y,1,finish?ink:pine);
   }
-  const racer = typeof Image === "function" ? new Image() : null;
-  if (racer) racer.src = "./racer.webp";
   function skier(ctx,s) {
     ctx.save();ctx.translate(s.x,s.y);ctx.rotate(-s.angle);
     if (racer?.naturalWidth) {
@@ -154,7 +176,7 @@
         path(ctx,[[side*6,-6],[side*10,-9],[side*15,-16]],'#ffffffdc',null,3);
         oval(ctx,side*12,-8,2.2,1.2,'#fff',-.3);
       }
-      ctx.drawImage(racer,-19,-23,38,38);
+      ctx.drawImage(racer,-22,-27,44,44);
       ctx.restore();
       return;
     }
@@ -189,6 +211,12 @@
   function createScene(canvas) {
     const ctx=canvas.getContext('2d',{alpha:false});
     let width=1,height=1,scale=1,ratio=1,tiles=new Map(),courseId='';
+    // The first paint can precede image decoding, including on a paused run.
+    let lastRun, lastMode;
+    for(const image of paintings) image.addEventListener('load',()=>{
+      tiles.clear();
+      if(lastRun) draw(lastRun,lastMode);
+    },{once:true});
     function resize() {
       const r=canvas.getBoundingClientRect();
       width=r.width;height=r.height;ratio=Math.min(2,window.devicePixelRatio||1);
@@ -196,6 +224,7 @@
       scale=Math.min(width/352,Math.max(.68,height/346));tiles.clear();
     }
     function draw(s,mode) {
+      lastRun=s;lastMode=mode;
       if(!width||!height||scale<=0)return;
       const c=s.course, anchor=height*.27, top=s.y-anchor/scale, bottom=top+height/scale;
       ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineCap='round';ctx.lineJoin='round';

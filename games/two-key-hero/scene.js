@@ -29,6 +29,9 @@
       canvas.before(this.paper);
       this.cast = load('puppets');
       this.places = ['lane', 'bridge', 'roofs', 'portrait'].map(load);
+      this.branches = ['peach', 'bamboo', 'maple'].map(load);
+      this.light = load('light');
+      this.branches.forEach(img => img.onload = () => { this.backdrop = null; });
       this.fx = [];
       this.pose = {t: -10, side: 1};
       this.motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -98,6 +101,19 @@
       wash.addColorStop(1, '#fff5dcd4');
       c.fillStyle = wash;
       c.fillRect(0, 0, w, h);
+      // Frame the opposite corner from the cue, leaving the approach lanes clear.
+      const branch = this.branches[chapter];
+      if (branch.naturalWidth && h > 190) {
+        const b = Math.min(w * .36, h * .42, 286);
+        c.save();
+        c.globalAlpha = .84;
+        c.translate(w + b * .09, -b * .18);
+        if (chapter !== 1) c.rotate(Math.PI);
+        else c.scale(-1, 1);
+        const height = b * branch.height / branch.width;
+        c.drawImage(branch, 0, chapter === 1 ? 0 : -height, b, height);
+        c.restore();
+      }
     }
 
     sprite(name, x, y, size, facing = 1, angle = 0) {
@@ -138,7 +154,8 @@
         const top = size * .48 - (size * .48 + y) * i * i / 9;
         const lit = fraction >= (i + 3) / 6;
         c.globalAlpha = lit ? 1 : .5;
-        this.sprite('lantern', x, top, size);
+        if (this.light.naturalWidth) c.drawImage(this.light, x - size / 3, top, size * .67, size);
+        else this.sprite('lantern', x, top, size);
         if (lit) {
           const glow = c.createRadialGradient(x, top + size * .48, 0, x, top + size * .48, size * .46);
           glow.addColorStop(0, '#ffed8d');
@@ -152,17 +169,20 @@
 
     bracket(x, base, side, near, far, ready) {
       const c = this.ctx;
-      const depth = Math.min(16, this.h * .032);
+      const depth = Math.min(19, Math.max(9, this.h * .042));
       c.save();
       c.translate(x, base + 3);
       c.scale(side, 1);
       c.beginPath();
-      c.moveTo(near, 0);
-      c.lineTo(far, 0);
-      c.lineTo(far + 4, depth);
-      c.lineTo(near - 3, depth);
+      // Ink ribbons are anchored to the actual two timing boundaries.
+      c.moveTo(near - 7, -2);
+      c.quadraticCurveTo((near + far) / 2, 2, far + 7, -2);
+      c.lineTo(far + 3, depth / 2);
+      c.lineTo(far + 8, depth + 1);
+      c.quadraticCurveTo((near + far) / 2, depth - 1, near - 7, depth + 1);
+      c.lineTo(near - 3, depth / 2);
       c.closePath();
-      c.fillStyle = ready ? '#4c7549' : '#c1ce99db';
+      c.fillStyle = ready ? '#356344' : '#fff0c4';
       c.fill();
       c.strokeStyle = green;
       c.lineWidth = 1.3;
@@ -177,6 +197,12 @@
       }
       const mid = (near + far) / 2;
       c.translate(mid, depth / 2);
+      for (const end of [-1, 1]) {
+        c.beginPath();
+        c.arc(end * (far - near) * .38, 0, depth * .12, 0, Math.PI * 2);
+        c.fillStyle = ready ? '#ffdc75' : '#b98545';
+        c.fill();
+      }
       c.beginPath();
       c.moveTo(-depth * .65, 0);
       c.lineTo(depth * .65, 0);
@@ -298,6 +324,21 @@
       c.translate(cx + e.side * size * .8, base - size * .59);
       c.scale(size / 100, size / 100);
       c.globalAlpha = Math.max(0, 1 - phase * 1.5);
+      if (!this.motion.matches) {
+        c.save();
+        c.scale(e.side, 1);
+        c.translate(-16, 2);
+        c.beginPath();
+        c.moveTo(-24, -32);
+        c.quadraticCurveTo(50 + phase * 16, -25, 14, 30);
+        c.quadraticCurveTo(37, -22, -24, -32);
+        c.fillStyle = e.quality === 'perfect' ? '#ffce62' : '#fff7e0';
+        c.strokeStyle = '#a16b33';
+        c.lineWidth = .7;
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
       const inner = this.motion.matches ? 8 : 7 + phase * 29;
       for (let i = 0; i < 9; i++) {
         c.rotate(Math.PI * 2 / 9);

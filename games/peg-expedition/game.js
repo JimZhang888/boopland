@@ -4,10 +4,18 @@
   const $ = id => document.getElementById(id), t = (key, values) => I.t('peg.' + key, values);
   const canvas = $('board'), ctx = canvas.getContext('2d'), panel = $('panel'), overlay = $('overlay');
   const SAVE_KEY = 'boopland-peg-expedition-v1';
-  const coverPath = './assets/marble-waystation.webp';
-  const symbols = { stone: '●', needle: '✧', ward: '◇', bloom: '✿', comet: '★' };
-  const colors = { stone: '#8ca387', needle: '#e3cb95', ward: '#b3c39d', bloom: '#debcb5', comet: '#b8ced7' };
-  const pegColors = { normal: '#b4c398', crit: '#efc56c', refresh: '#acd0d7' };
+  const art = window.PegArt;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motifs = ['grove', 'ridge', 'camp', 'market', 'ruins', 'summit', 'heal', 'gold',
+    'lens', 'satchel', 'seed', 'bell', 'feather', 'compass', 'upgrade', 'letter'];
+  function illustration(type) {
+    if (E.TYPES.includes(type)) return art.token(type);
+    const index = motifs.indexOf(type);
+    const icon = node('span', null, 'motif');
+    icon.style.backgroundPosition = (index % 4 * 100 / 3) + '% ' + (Math.floor(index / 4) * 100 / 3) + '%';
+    icon.setAttribute('aria-hidden', 'true');
+    return icon;
+  }
   const mapArt = ['moss-post-valley', 'wind-letter-slope', 'star-box-summit'].map(loadArt);
   const castArt = loadArt('expedition-cast');
   const castCells = { traveler: 0, mossling: 1, inkwing: 2, bramble: 3, sentinel: 4, stag: 5, moth: 6, golem: 7 };
@@ -34,7 +42,9 @@
   }
   function dialog(title, bodyFn, actions, kind, data) {
     lastFocus = document.activeElement; dialogKind = kind; dialogData = data;
+    overlay.dataset.kind = kind;
     $('dialog-title').textContent = title; $('dialog-body').replaceChildren(); $('dialog-actions').replaceChildren();
+    $('dialog-body').scrollTop = 0;
     bodyFn($('dialog-body'));
     for (const action of actions) $('dialog-actions').append(button(action.text, action.fn, action.primary ? 'primary' : ''));
     const back = node('a', I.t('common.back')); back.href = I.withLanguage('../../games.html'); $('dialog-actions').append(back);
@@ -44,13 +54,24 @@
   function closeDialog() { overlay.hidden = true; dialogKind = ''; document.querySelector('.game-shell').inert = false; lastTime = 0; lastFocus?.focus?.(); }
   function begin() { started = true; closeDialog(); save(); render(); }
   function introduction(initial) {
-    dialog(t('title'), body => {
-      const cover = node('img', null, 'cover aim-example'); cover.src = './study.webp'; cover.alt = ''; body.append(cover);
-      body.append(node('p', t(initial && loaded ? 'continueText' : 'subtitle')));
-      if (initial && corrupt) body.append(node('p', t('corrupt'), 'notice'));
-      const ul = node('ul'); for (let i = 1; i <= 5; i++) ul.append(node('li', t('intro' + i))); body.append(ul);
-      body.append(node('p', t('duration')));
-    }, [{ text: t(initial ? loaded ? 'resume' : 'start' : 'close'), fn: initial ? begin : closeDialog, primary: true }], initial ? 'intro' : 'help');
+    if (initial) {
+      dialog(t('title'), body => {
+        body.append(node('p', t('subtitle'), 'subtitle'));
+        if (corrupt) body.append(node('p', t('corrupt'), 'notice'));
+        body.append(node('p', t(loaded ? 'continueText' : 'intro1')));
+      }, [
+        { text: t(loaded ? 'resume' : 'start'), fn: begin, primary: true },
+        { text: t('help'), fn: () => introduction(false) }
+      ], 'intro');
+      return;
+    }
+    dialog(t('help'), body => {
+      const cover = node('img', null, 'cover aim-example');
+      cover.src = './study.webp'; cover.alt = '';
+      const ul = node('ol');
+      for (let i = 1; i <= 5; i++) ul.append(node('li', t('intro' + i)));
+      body.append(cover, ul, node('p', t('duration'), 'duration'));
+    }, [{ text: t('close'), fn: started ? closeDialog : () => introduction(true), primary: true }], 'help');
   }
   function pauseMenu() {
     if (!started) return;
@@ -71,12 +92,16 @@
       for (const o of state.deck) {
         const item = node('div', null, 'inventory-item'), detail = node('div');
         detail.append(node('b', t(o.type) + ' · ' + t('level', { n: o.level })), node('small', orbDescription(o)));
-        item.append(marbleToken(o.type), detail); list.append(item);
+        item.append(art.token(o.type), detail); list.append(item);
       }
       body.append(list);
       body.append(node('h3', t('relics')));
       if (!state.relics.length) body.append(node('p', t('noRelics')));
-      for (const r of state.relics) { const item = node('div', null, 'inventory-item'); item.append(node('b', '✧ ' + t(r)), node('small', t(r + 'Desc'))); body.append(item); }
+      for (const r of state.relics) {
+        const item = node('div', null, 'inventory-item'), detail = node('div');
+        detail.append(node('b', t(r)), node('small', t(r + 'Desc')));
+        item.append(illustration(r), detail); body.append(item);
+      }
     }, [{ text: t('close'), fn: closeDialog, primary: true }], 'inventory');
   }
   function chooseOrbAction(mode, callback) {
@@ -85,7 +110,7 @@
       const list = node('div', null, 'inventory-list');
       for (const orb of state.deck) {
         const b = button('', () => { if (callback(orb.id) !== false) { closeDialog(); save(); render(); } }, 'inventory-item', mode === 'upgrade' && orb.level === 3 || mode === 'remove' && state.deck.length <= 2);
-        b.append(marbleToken(orb.type), node('span', t(orb.type) + ' · ' + t('level', { n: orb.level })));
+        b.append(art.token(orb.type), node('span', t(orb.type) + ' · ' + t('level', { n: orb.level })));
         b.dataset.orbId = orb.id; list.append(b);
       } body.append(list);
     }, [{ text: t('close'), fn: closeDialog }], 'orbAction', { mode, callback });
@@ -93,63 +118,73 @@
   function offer(type, isRelic, callback, cost) {
     dialog(t(type), body => {
       const description = node('p', isRelic ? t(type + 'Desc') : orbDescription({ type, level: 1 }));
-      if (isRelic) body.append(description);
-      else {
-        const item = node('div', null, 'inventory-item');
-        item.append(marbleToken(type), description); body.append(item);
-      }
+      const item = node('div', null, 'inventory-item');
+      item.append(illustration(type), description); body.append(item);
       if (cost) body.append(node('p', t('price', { name: t(type), n: cost })));
     }, [{ text: t('claim'), fn: () => { if (callback() !== false) { closeDialog(); save(); render(); } }, primary: true }, { text: t('close'), fn: closeDialog }], 'offer', { type, isRelic, callback, cost });
   }
   function endDialog() {
     const won = state.phase === 'won';
-    dialog(t(state.phase), body => { const img = node('img', null, 'cover'); img.src = coverPath; img.alt = ''; body.append(img, node('p', t(won ? 'winText' : 'loseText'))); statNodes(body); }, [
+    dialog(t(state.phase), body => {
+      const scene = node('div', null, 'ending');
+      scene.append(illustration(won ? 'upgrade' : 'camp'));
+      body.append(scene, node('p', t(won ? 'winText' : 'loseText')));
+      statNodes(body);
+    }, [
       { text: t('restart'), fn: () => startNew(false), primary: true }, { text: t('retry'), fn: () => startNew(true) }, { text: t('close'), fn: closeDialog }
     ], 'end');
   }
   function choice(icon, name, desc, fn, disabled) {
-    const b = button('', fn, 'choice', disabled), stamp = node('span', icon, 'choice-icon');
+    const b = button('', fn, 'choice', disabled), stamp = illustration(icon);
     stamp.setAttribute('aria-hidden', 'true'); b.append(stamp);
     const detail = node('span'); detail.append(node('strong', name)); if (desc) detail.append(node('small', desc)); b.append(detail); return b;
   }
   function renderStatus() {
     document.title = t('title') + ' · Boopland';
-    $('hp').textContent = '♡ ' + state.hp + '/' + state.maxHp; $('hp').setAttribute('aria-label', t('health') + ' ' + state.hp + '/' + state.maxHp);
-    $('gold').textContent = '✦ ' + state.gold; $('gold').setAttribute('aria-label', t('gold') + ' ' + state.gold);
+    $('hp').replaceChildren(illustration('heal'), state.hp + '/' + state.maxHp); $('hp').setAttribute('aria-label', t('health') + ' ' + state.hp + '/' + state.maxHp);
+    $('gold').replaceChildren(illustration('gold'), String(state.gold)); $('gold').setAttribute('aria-label', t('gold') + ' ' + state.gold);
     $('progress').textContent = t('progress', { act: state.act + 1, node: state.node + 1 }); $('phase').textContent = t(state.phase);
     $('seed-label').textContent = t('seedLabel', { seed: state.seed }); $('save-status').textContent = t(canSave ? 'saveOk' : 'saveUnavailable');
-    $('inventory').title = t('inventory'); panel.setAttribute('aria-label', t(state.phase));
+    for (const key of ['inventory', 'help', 'pause']) $(key).title = t(key);
+    panel.setAttribute('aria-label', t(state.phase));
     const hud = $('enemy-hud'); hud.replaceChildren();
     const enemies = ['combat', 'shot', 'enemy'].includes(state.phase) ? state.enemies.filter(e => e.hp > 0) : [];
     hud.hidden = !enemies.length;
     for (const enemy of enemies) {
       const item = node('div', null, 'enemy-stat'), move = E.intent(enemy, state.act);
       item.append(node('b', t(enemy.type)), node('span', '♡ ' + enemy.hp + '/' + enemy.maxHp + (enemy.shield ? ' · ◇' + enemy.shield : '')), node('span', (move.kind === 'guard' ? '◇ ' : '⚔ ') + t(move.kind, { n: move.amount })));
+      item.style.setProperty('--health', 100 * enemy.hp / enemy.maxHp + '%');
       hud.append(item);
     }
   }
-  function heading(title, hint) { panel.append(node('p', t('chapter' + state.act), 'chapter-label'), node('h2', title)); if (hint) panel.append(node('p', hint, 'map-tip')); }
+  function heading(title, hint) {
+    const chapter = node('p', t('chapter' + state.act), 'chapter-label');
+    chapter.prepend(illustration('compass'));
+    panel.append(chapter, node('h2', title));
+    if (hint) panel.append(node('p', hint, 'map-tip'));
+  }
   function renderPanel() {
     panel.replaceChildren(); panel.dataset.phase = state.phase;
     if (['combat', 'shot', 'enemy'].includes(state.phase)) {
       heading(t('turn', { n: state.turn + 1 }));
       const live = node('p', state.shot ? t('live', { hits: state.shot.hits, damage: E.shotDamage(state) }) : state.last ? t('live', { hits: state.last.hits, damage: state.last.damage }) : t('aimNote')); live.id = 'shot-live'; panel.append(live);
       const row = node('div', null, 'orb-row');
-      state.hand.forEach((id, index) => {
+      // Keep the launched marble in its slot until flight ends.
+      const hand = state.hand.slice();
+      if (state.shot) hand.splice(selected, 0, state.shot.orb.id);
+      hand.forEach((id, index) => {
         const orb = E.orbFor(state, id), b = button('', () => { selected = index; renderPanel(); draw(); }, 'orb' + (selected === index ? ' selected' : ''), state.phase !== 'combat');
         b.dataset.handIndex = index; b.setAttribute('aria-pressed', String(selected === index)); b.setAttribute('aria-label', t(orb.type) + ', ' + t('level', { n: orb.level }) + ', ' + orbDescription(orb));
-        const marble = marbleToken(orb.type); b.append(marble, node('span', t(orb.type) + ' ' + t('level', { n: orb.level }))); row.append(b);
+        const marble = art.token(orb.type); b.append(marble, node('span', t(orb.type) + ' ' + t('level', { n: orb.level }))); row.append(b);
       }); panel.append(row);
       const selectedOrb = state.shot?.orb || E.orbFor(state, state.hand[selected]);
       panel.append(node('p', selectedOrb ? orbDescription(selectedOrb) : '', 'orb-desc'));
       const controls = node('div', null, 'aim-controls'), slider = node('input'); slider.type = 'range'; slider.min = '-112'; slider.max = '112'; slider.step = '1'; slider.value = String(Math.round(angle * 100)); slider.id = 'aim'; slider.setAttribute('aria-label', t('aim')); slider.disabled = state.phase !== 'combat'; slider.addEventListener('input', () => setAim(+slider.value / 100));
       const fire = button(t(state.phase === 'combat' ? 'fire' : state.phase), fireShot, 'primary', state.phase !== 'combat'); fire.id = 'fire'; controls.append(slider, fire); panel.append(controls);
       const legend = node('div', null, 'legend');
-      for (const [kind, icon, key] of [['normal', '·', 'normal'], ['crit', '★', 'critical'], ['refresh', '↻', 'refresh']]) {
-        const token = node('i', icon);
-        token.style.setProperty('--token-color', pegColors[kind]);
-        token.setAttribute('aria-hidden', 'true');
-        const label = node('span'); label.append(token, t(key)); legend.append(label);
+      for (const [kind, key] of [['normal', 'normal'], ['crit', 'critical'], ['refresh', 'refresh']]) {
+        const label = node('span');
+        label.append(art.token(kind), t(key)); legend.append(label);
       }
       panel.append(legend);
       if (state.last) panel.append(node('p', t('last', { damage: state.last.damage, hurt: state.last.enemyDamage, block: state.last.blocked }), 'turn-note'));
@@ -159,14 +194,13 @@
     if (state.phase === 'map') {
       heading(t('map'), t('routeNote')); const list = node('div', null, 'choices');
       E.routeOptions(state).forEach((r, i) => {
-        const icon = { battle: '⚔', elite: '♜', rest: '⌂', shop: '✦', event: '✉', boss: '♜' }[r.kind];
-        const desc = r.kind === 'elite' ? 'eliteDesc' : r.path + 'Desc'; const b = choice(icon, t(r.path), t(desc), () => perform(() => E.chooseRoute(state, i))); b.dataset.route = i; b.dataset.kind = r.kind; list.append(b);
-      }); panel.append(list); panel.append(node('p', t('duration'), 'wide-only turn-note')); return;
+        const desc = r.kind === 'elite' ? 'eliteDesc' : r.path + 'Desc'; const b = choice(r.path, t(r.path), t(desc), () => perform(() => E.chooseRoute(state, i))); b.dataset.route = i; b.dataset.kind = r.kind; list.append(b);
+      }); panel.append(list); return;
     }
     if (state.phase === 'reward') {
       heading(t('reward'), t('rewardNote')); const list = node('div', null, 'choices reward');
       state.rewards.forEach((r, i) => {
-        const icon = { upgrade: '↑', recruit: symbols[r.type], heal: '♡', relic: '✧', gold: '✦' }[r.kind];
+        const icon = ['recruit', 'relic'].includes(r.kind) ? r.type : r.kind;
         const name = r.kind === 'gold' ? t('gainGold', { n: 30 }) : t(r.kind);
         const desc = r.kind === 'upgrade' ? t('upgradeDesc') : r.kind === 'heal' ? t('healDesc', { n: 30 }) : r.kind === 'recruit' || r.kind === 'relic' ? t(r.type) : '';
         const b = choice(icon, name, desc, () => r.kind === 'upgrade' ? chooseOrbAction('upgrade', id => E.takeReward(state, i, id)) : ['relic', 'recruit'].includes(r.kind) ? offer(r.type, r.kind === 'relic', () => E.takeReward(state, i)) : perform(() => E.takeReward(state, i))); b.dataset.reward = i; b.dataset.kind = r.kind; list.append(b);
@@ -174,31 +208,35 @@
     }
     if (state.phase === 'rest') {
       heading(t('camp'), t('campDesc')); const list = node('div', null, 'choices');
-      list.append(choice('♡', t('heal'), t('healDesc', { n: 40 }), () => perform(() => E.rest(state, 0))), choice('↑', t('upgrade'), t('upgradeDesc'), () => chooseOrbAction('upgrade', id => E.rest(state, 1, id)), state.deck.every(o => o.level === 3))); panel.append(list); return;
+      list.append(choice('heal', t('heal'), t('healDesc', { n: 40 }), () => perform(() => E.rest(state, 0))), choice('upgrade', t('upgrade'), t('upgradeDesc'), () => chooseOrbAction('upgrade', id => E.rest(state, 1, id)), state.deck.every(o => o.level === 3))); panel.append(list); return;
     }
     if (state.phase === 'event') {
       const all = state.relics.length === E.RELICS.length;
       heading(t('event'), t(all ? 'allRelicsEvent' : 'eventText')); const list = node('div', null, 'choices');
-      list.append(choice('✦', t('gainGold', { n: 30 }), '', () => perform(() => E.eventChoice(state, 0))), choice('✧', t(all ? 'tradeGold' : 'trade'), '', () => perform(() => E.eventChoice(state, 1)), state.hp <= 12)); panel.append(list); return;
+      list.append(choice('gold', t('gainGold', { n: 30 }), '', () => perform(() => E.eventChoice(state, 0))), choice(all ? 'gold' : 'letter', t(all ? 'tradeGold' : 'trade'), '', () => perform(() => E.eventChoice(state, 1)), state.hp <= 12)); panel.append(list); return;
     }
     if (state.phase === 'shop') {
       heading(t('shop')); const list = node('div', null, 'shop-grid');
+      const icon = { heal: 'heal', upgrade: 'upgrade', recruit: state.shop.type, relic: state.shop.relic || 'letter', remove: 'satchel' };
       for (const kind of ['heal', 'upgrade', 'recruit', 'relic', 'remove']) {
         const name = kind === 'heal' ? t('healDesc', { n: 35 }) : kind === 'recruit' ? t(state.shop.type) : kind === 'relic' ? t(state.shop.relic || 'allRelics') : t(kind);
         const bought = state.shop.bought.includes(kind), disabled = bought || state.gold < E.PRICES[kind] || kind === 'upgrade' && state.deck.every(o => o.level === 3) || kind === 'heal' && state.hp === state.maxHp || kind === 'remove' && state.deck.length <= 2 || kind === 'recruit' && state.deck.length >= 8 || kind === 'relic' && !state.shop.relic;
-        const b = button(bought ? name + ' · ' + t('bought') : t('price', { name, n: E.PRICES[kind] }), () => ['upgrade', 'remove'].includes(kind) ? chooseOrbAction(kind, id => E.buy(state, kind, id)) : ['relic', 'recruit'].includes(kind) ? offer(kind === 'relic' ? state.shop.relic : state.shop.type, kind === 'relic', () => E.buy(state, kind), E.PRICES[kind]) : perform(() => E.buy(state, kind)), '', disabled); b.dataset.buy = kind; list.append(b);
-      } panel.append(list); const leave = button(t('leave'), () => perform(() => E.leaveShop(state)), 'primary'); leave.id = 'leave-shop'; panel.append(leave); return;
+        const b = button(bought ? name + ' · ' + t('bought') : t('price', { name, n: E.PRICES[kind] }), () => ['upgrade', 'remove'].includes(kind) ? chooseOrbAction(kind, id => E.buy(state, kind, id)) : ['relic', 'recruit'].includes(kind) ? offer(kind === 'relic' ? state.shop.relic : state.shop.type, kind === 'relic', () => E.buy(state, kind), E.PRICES[kind]) : perform(() => E.buy(state, kind)), '', disabled);
+        b.prepend(illustration(icon[kind])); b.dataset.buy = kind; list.append(b);
+      }
+      const leave = button(t('leave'), () => perform(() => E.leaveShop(state)), 'primary');
+      leave.id = 'leave-shop';
+      list.append(leave); panel.append(list); return;
     }
     heading(t(state.phase), t(state.phase === 'won' ? 'winText' : 'loseText')); panel.append(button(t('restart'), () => startNew(false), 'primary'), button(t('retry'), () => startNew(true)));
   }
-  function marbleToken(type) {
-    const marble = node('span', symbols[type], 'marble');
-    marble.style.setProperty('--token-color', colors[type]);
-    marble.setAttribute('aria-hidden', 'true');
-    return marble;
-  }
   function render() { I.apply(); renderStatus(); renderPanel(); draw(); if (started && ['won', 'lost'].includes(state.phase) && overlay.hidden) endDialog(); }
-  function fireShot() { if (!overlay.hidden || !started || state.phase !== 'combat') return; trail = []; lastShotTime = -1; perform(() => E.launch(state, angle, selected)); selected = 0; }
+  function fireShot() {
+    if (!overlay.hidden || !started || state.phase !== 'combat') return;
+    if (!E.launch(state, angle, selected)) return;
+    trail = []; lastShotTime = -1;
+    save(); render();
+  }
   function setAim(value) {
     angle = Math.max(-1.12, Math.min(1.12, value));
     $('aim').value = Math.round(angle * 100);
@@ -215,6 +253,7 @@
   $('help').addEventListener('click', () => introduction(false)); $('pause').addEventListener('click', pauseMenu); $('inventory').addEventListener('click', inventory);
   document.addEventListener('keydown', e => {
     if (!overlay.hidden) {
+      if (e.key === 'Escape' && !started && dialogKind === 'help') { introduction(true); return; }
       if (e.key === 'Escape' && started && dialogKind !== 'intro') { e.preventDefault(); closeDialog(); }
       if (e.key === 'Tab') { const items = [...overlay.querySelectorAll('button:not(:disabled),a')]; const first = items[0], last = items.at(-1); if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
       return;
@@ -301,115 +340,96 @@
     routePositions.forEach(([x, y], i) => {
       const current = i === state.node, passed = i < state.node, boss = i === 7;
       disc(x + 1.3, y + 2.5, 15, '#49422b38');
-      if (current) disc(x, y, 22, '#fff8e4d9', '#9c7044', 1.3);
-      disc(x, y, 15, current ? '#efd19a' : passed ? '#c7d4ad' : '#f9f3df', '#6f7054', 1.4);
+      if (current) {
+        disc(x, y, 22, '#fff8e4ed', '#8e5b2c', 1.4);
+        disc(x, y, 19, null, '#cf8d41', 1.5);
+      }
+      disc(x, y, 15, current ? '#b65f32' : passed ? '#496d52' : boss ? '#f5ce76' : '#fff7de', '#6f7054', 1.4);
       disc(x, y, 12, null, '#8a775b60', .65);
-      mark(passed ? '✓' : boss ? '★' : String(i + 1), x, y + .5, 15);
+      mark(passed ? '✓' : boss ? '★' : String(i + 1), x, y + .5, 15, current || passed ? '#fffaf0' : '#4e4938');
     });
     const [x, y] = routePositions[state.node];
     const facesRight = x < 180;
-    portrait('traveler', x + (facesRight ? -50 : 50), y + 23, 62, !facesRight);
+    const companion = x + (facesRight ? -55 : 55);
+    disc(companion, y - 5, 30, '#fff8e8e0', '#886339', 1.3);
+    portrait('traveler', companion, y + 22, 57, !facesRight);
   }
 
-  const boardFrame = new Path2D('M5 4 Q174 0 355 4 L358 420 Q358 432 345 434 Q185 439 11 434 Q3 433 3 424 Z');
-  const boardSheet = new Path2D('M13 13 Q194 9 347 13 L348 419 Q192 426 12 422 Z');
-  const boardGrain = new Path2D();
-  for (let i = 0; i < 64; i++) {
-    const x = 16 + (i * 73) % 328, y = 18 + (i * 91) % 397;
-    boardGrain.moveTo(x, y);
-    boardGrain.lineTo(x + 1.7, y - .7);
-  }
-
-  function drawBoard() {
-    paint(boardFrame, '#c59c6e', '#765333', 1.5);
-    pencil([[6, 10], [98, 7], [223, 8], [351, 7]], '#f3dcb2', 1.2);
-    pencil([[345, 428], [266, 431], [144, 432], [12, 429]], '#8067488c', 1.4);
-    pencil([[6, 19], [7, 128], [6, 277], [7, 413]], '#825f3f70');
-    pencil([[352, 22], [352, 152], [354, 292], [352, 406]], '#846a4c88');
-    paint(boardSheet, '#fbf4e1', '#8e7757', 1.25);
-    pencil([[16, 17], [122, 14], [266, 16], [344, 16], [345, 409]], '#c6ae8280');
-    for (let i = 0; i < 8; i++) {
-      const y = 63 + i * 43;
-      pencil([[15, y], [106, y + .6], [241, y - .6], [345, y]], '#a4835732', .75);
-      pencil([[18 + i * 4, y + 11], [28 + i * 4, y + 10.5]], '#b49a6740', .7);
+  function aimGuide(type) {
+    // Preview the first contact with the same fixed step and wall rules as a shot.
+    const simulation = E.clone(state);
+    E.launch(simulation, angle, selected);
+    const ball = simulation.shot;
+    for (let i = 1; i <= 64; i++) {
+      E.advance(simulation, E.DT);
+      if (ball.hits) {
+        const target = simulation.pegs.find((p, index) => state.pegs[index].active && !p.active);
+        if (target) disc(target.x, target.y, 12, null, '#b56a2b', 1.5);
+        break;
+      }
+      if (i % 3 === 0) disc(ball.x, ball.y, 2, '#ac5e2f', '#fff7de', .65);
     }
-    paint(boardGrain, null, '#8e77571d', .7);
-    for (const x of [9, 351]) for (const y of [10, 426]) {
-      disc(x, y, 2.1, '#a58255', '#785f44', .7);
-      pencil([[x - .9, y + .6], [x + .9, y - .6]], '#765a3d', .65);
-    }
-    paint(new Path2D('M166 20 Q180 11 194 20 M169 23 Q180 16 191 23'), null, '#a99161', 1.2);
-    paint(new Path2D('M150 420 Q159 407 180 407 Q201 407 210 420'), '#e0c99b', '#ad9067', 1.05);
-    mark('↓', 180, 416, 12, '#745e43');
+    paint(new Path2D('M165 20 Q180 7 195 20 M170 21 Q180 13 190 21'), null, '#aa7745', 1.25);
+    art.bead(ctx, type, 180, 26, 8);
   }
 
-  function marble(x, y, r, type) {
-    disc(x + 1, y + 1.7, r, '#68533740');
-    disc(x, y, r, colors[type], '#515d49', 1.35);
-    const shading = new Path2D();
-    shading.moveTo(x - r * .68, y + r * .2);
-    shading.quadraticCurveTo(x - r * .04, y + r * 1.2, x + r * .67, y + r * .25);
-    paint(shading, null, '#525d4966', .85);
-    disc(x - r * .35, y - r * .4, r * .21, '#fff9e8');
-  }
-
-  function drawPeg(peg) {
-    const { x, y, type, active } = peg;
-    if (!active) {
-      disc(x, y, 2.1, '#b8a37a45', '#a4896160', .65);
-      return;
+  let lit = [], sparks = [];
+  function drawShot(ball) {
+    if (ball.time !== lastShotTime) {
+      trail.push([ball.x, ball.y]);
+      if (trail.length > 12) trail.shift();
+      lastShotTime = ball.time;
+      if (!reduceMotion.matches) {
+        for (const p of state.pegs) {
+          if (!p.active && lit[p.id]) sparks.push({ peg: p, time: ball.time });
+          lit[p.id] = p.active;
+        }
+      }
     }
-    const special = type !== 'normal', radius = special ? 9 : 6.6;
-    disc(x + .9, y + 1.9, radius, '#765b3852');
-    disc(x, y, radius, pegColors[type], '#606b50', 1.25);
-    pencil([[x - 3, y - 2.1], [x - 1.8, y - 3.3], [x + .4, y - 3.9]], '#fff8e4c9', .85);
-    if (special) mark(type === 'crit' ? '★' : '↻', x, y + .5, 13, type === 'crit' ? '#73512d' : '#345968');
-    else disc(x + .9, y + .8, 1.25, '#637252');
+    sparks = sparks.filter(s => ball.time - s.time < .28);
+    for (const { peg, time } of sparks) {
+      const k = (ball.time - time) / .28;
+      ctx.save();
+      ctx.translate(peg.x, peg.y);
+      ctx.globalAlpha = 1 - k;
+      const ink = { refresh: '#398fb4', crit: '#e38c1a', normal: '#80a154' }[peg.type];
+      for (let i = 0; i < 6; i++) {
+        ctx.rotate(Math.PI / 3);
+        pencil([[6 + k * 9, 0], [10 + k * 11, 0]], ink, 2);
+      }
+      ctx.restore();
+    }
+    if (trail.length > 1) pencil(trail, ball.crit ? '#efa222ad' : '#ac643785', 2.8);
+    disc(ball.x, ball.y, 9, '#fff9ed', ball.crit ? '#de8d12' : '#69462b', 1);
+    art.bead(ctx, ball.orb.type, ball.x, ball.y, 7);
   }
 
   function drawBattle() {
-    const art = mapArt[state.act];
     ctx.fillStyle = '#e6e7d5';
     ctx.fillRect(0, 0, 360, 80);
-    if (art.naturalWidth) {
-      ctx.drawImage(art, 0, art.naturalHeight * .12, art.naturalWidth, art.naturalWidth * 2 / 9, 0, 0, 360, 80);
-      ctx.fillStyle = '#fff6dd78';
-      ctx.fillRect(0, 0, 360, 80);
-    }
     paint(new Path2D('M0 65 Q46 69 82 63 Q115 60 158 68 Q248 74 288 63 Q329 56 360 65 V81 H0 Z'), '#e8dfc3', '#a0a185', 1.2);
-    portrait('traveler', 66, 79, 81);
+    portrait('traveler', 66, 82, 84);
+    if (state.phase === 'reward') {
+      const prize = new Path2D('M247 23 l5 11 13 1 -10 9 3 12 -11 -6 -11 6 2 -12 -9 -9 13 -1 Z');
+      paint(prize, '#ffdb76', '#a25d2c', 1.6);
+      mark('✦', 222, 30, 17, '#955f2c');
+      mark('✦', 273, 49, 13, '#955f2c');
+    }
     const living = state.enemies.filter(enemy => enemy.hp > 0);
     for (const [i, enemy] of living.entries()) {
       const x = living.length === 1 ? 259 : 226 + 82 * i;
-      portrait(enemy.type, x, 75, 79, enemy.type === 'inkwing' || enemy.type === 'stag');
+      portrait(enemy.type, x, 80, 81, enemy.type === 'inkwing' || enemy.type === 'stag');
     }
 
     ctx.save();
     ctx.translate(0, 80);
-    drawBoard();
-    for (const peg of state.pegs) drawPeg(peg);
+    art.board(ctx, state.pegs);
     if (state.phase === 'combat') {
-      let x = 180, y = 26, vx = Math.sin(angle) * 430, vy = Math.cos(angle) * 430;
-      for (let i = 0; i < 30; i++) {
-        const dt = .018;
-        x += vx * dt; vy += 420 * dt; y += vy * dt;
-        if (x < 10 || x > 350) vx *= -1;
-        if (i % 2 === 0) disc(x, y, 2, '#647653', '#fff5df', .6);
-        if (state.pegs.some(peg => peg.active && Math.hypot(peg.x - x, peg.y - y) < 15)) break;
-      }
-      marble(180, 26, 7.2, E.orbFor(state, state.hand[selected])?.type || 'stone');
+      lit = state.pegs.map(p => p.active);
+      sparks = [];
+      aimGuide(E.orbFor(state, state.hand[selected]).type);
     }
-    if (state.shot) {
-      const ball = state.shot;
-      if (ball.time !== lastShotTime) {
-        trail.push([ball.x, ball.y]);
-        if (trail.length > 15) trail.shift();
-        lastShotTime = ball.time;
-      }
-      if (trail.length > 1) pencil(trail, '#94743b55', 2.4);
-      marble(ball.x, ball.y, 6.4, ball.orb.type);
-      if (ball.crit) disc(ball.x, ball.y, 10, null, '#9f7034', 1);
-    }
+    if (state.shot) drawShot(state.shot);
     ctx.restore();
   }
 
@@ -421,13 +441,16 @@
     if (['combat', 'shot', 'enemy', 'reward'].includes(state.phase) && state.pegs.length) drawBattle();
     else drawMap();
   }
-  function resize() { const box = $('canvas-wrap').getBoundingClientRect(), scale = Math.min(box.width / 360, box.height / 520), dpr = Math.min(window.devicePixelRatio || 1, 2); canvas.style.width = Math.max(1, 360 * scale) + 'px'; canvas.style.height = Math.max(1, 520 * scale) + 'px'; canvas.width = Math.max(360, Math.round(360 * scale * dpr)); canvas.height = Math.max(520, Math.round(520 * scale * dpr)); draw(); }
+  function resize() { const box = $('canvas-wrap').getBoundingClientRect(), scale = Math.min(box.width / 360, box.height / 520), dpr = Math.min(Math.max(1.5, window.devicePixelRatio || 1), 2); canvas.style.width = Math.max(1, 360 * scale) + 'px'; canvas.style.height = Math.max(1, 520 * scale) + 'px'; canvas.width = Math.max(360, Math.round(360 * scale * dpr)); canvas.height = Math.max(520, Math.round(520 * scale * dpr)); draw(); }
   new ResizeObserver(resize).observe($('canvas-wrap'));
   function frame(now) {
     const dt = lastTime ? Math.min(.06, (now - lastTime) / 1000) : 0; lastTime = now;
     if (started && overlay.hidden && !document.hidden) {
       const oldPhase = state.phase; E.advance(state, dt); saveClock += dt;
-      if (oldPhase !== state.phase) { save(); render(); }
+      if (oldPhase !== state.phase) {
+        if (oldPhase === 'shot') selected = 0;
+        save(); render();
+      }
       else if (state.shot) {
         $('shot-live').textContent = t('live', { hits: state.shot.hits, damage: E.shotDamage(state) }) + (state.shot.crit ? ' ★' : '');
         draw();

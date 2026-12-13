@@ -1,9 +1,13 @@
 (() => {
   'use strict';
-  const rockArt = typeof Image === 'function' ? new Image() : null;
-  if (rockArt) rockArt.src = './rock.webp';
-  const shipArt = typeof Image === 'function' ? new Image() : null;
-  if (shipArt) shipArt.src = './ship.webp';
+  const art = {};
+  if (typeof Image === 'function') {
+    for (const name of ['glider','meteor','rock','fragment','saucer']) {
+      const image = art[name] = new Image();
+      image.src = './' + name + '.webp';
+    }
+  }
+  const rocks = [null, art.fragment, art.rock, art.meteor];
   const E = window.AsteroidPatrol, I = window.BooplandI18n;
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t('asteroidPatrol.' + key, values);
@@ -234,6 +238,7 @@
   }
   function drawRock(a) {
     ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.angle);
+    const rockArt = rocks[a.size];
     if (rockArt?.naturalWidth) {
       ctx.drawImage(rockArt, -a.radius, -a.radius, a.radius * 2, a.radius * 2);
       ctx.restore();
@@ -254,18 +259,24 @@
   }
   function drawSaucer(a) {
     ctx.save(); ctx.translate(a.x, a.y); const r = a.radius;
-    ctx.strokeStyle = '#906f67'; ctx.lineWidth = 1.8; ctx.fillStyle = '#ead8cf';
-    ctx.beginPath(); ctx.ellipse(0, 0, r, r * 0.35, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(0, -r * 0.16, r * 0.47, r * 0.48, 0, Math.PI, 0); ctx.stroke();
-    pencilPath([[-r * 0.8, 0], [r * 0.8, 0]]); ctx.stroke();
-    for (let i = 0; i < a.hp; i++) { ctx.beginPath(); ctx.arc((i - (a.hp - 1) / 2) * 7, r * 0.12, 1.6, 0, Math.PI * 2); ctx.fillStyle = '#906f67'; ctx.fill(); }
+    if (art.saucer?.naturalWidth) {
+      ctx.drawImage(art.saucer, -r, -r*.76, r*2, r*1.4);
+    } else {
+      ctx.strokeStyle = '#7b4740'; ctx.lineWidth = 1.8; ctx.fillStyle = '#df8566';
+      ctx.beginPath(); ctx.ellipse(0, 0, r, r * .35, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, -r * .16, r * .47, r * .48, 0, Math.PI, 0);
+      ctx.fillStyle = '#97d0cf'; ctx.fill(); ctx.stroke();
+    }
+    ctx.strokeStyle = '#744732';
+    ctx.lineWidth = 1.3;
+    for (let i = 0; i < a.hp; i++) { ctx.beginPath(); ctx.arc((i - (a.hp - 1) / 2) * 7, r * .83, 2, 0, Math.PI * 2); ctx.fillStyle = '#fff4bf'; ctx.fill(); ctx.stroke(); }
     ctx.restore();
   }
   function drawShip(p, s, scale) {
     if (p.respawn > 0) return;
     ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle + Math.PI / 2);
     // Keep the paper silhouette visible at small CSS sizes, independent of world physics.
-    const span = Math.min(44, Math.max(32, 21 / scale));
+    const span = Math.min(46, Math.max(37, 23 / scale));
     const ring = Math.max(25, span * .72);
     if (p.invulnerable > 0) {
       ctx.strokeStyle = '#457c8e'; ctx.lineWidth = Math.max(1.6, 1.2 / scale); ctx.setLineDash([6, 4]);
@@ -277,16 +288,9 @@
       pencilPath([[-6,tail-5],[0,tail+extra+5],[6,tail-5]],true);
       ctx.fillStyle='#ffd27a';ctx.fill();ctx.strokeStyle='#b1662a';ctx.lineWidth=1.6;ctx.stroke();
     }
-    if (shipArt?.naturalWidth) {
+    if (art.glider?.naturalWidth) {
       ctx.scale(span / 32, span / 32);
-      ctx.lineJoin = 'round';
-      pencilPath([[0,-17],[15,13],[1,15],[-15,13]],true);
-      ctx.lineWidth=4;ctx.strokeStyle='#fff8db';ctx.stroke();
-      ctx.lineWidth=2;ctx.strokeStyle='#564931';ctx.stroke();
-      ctx.drawImage(shipArt, -15, -17, 30, 32);
-      ctx.beginPath();ctx.ellipse(0,-7.4,2.2,3.2,0,0,Math.PI*2);
-      ctx.fillStyle='#6b9ca2';ctx.fill();ctx.strokeStyle='#364d49';ctx.lineWidth=1;ctx.stroke();
-      pencilPath([[-.7,-9],[-.7,-7]]);ctx.strokeStyle='#fff5ca';ctx.stroke();
+      ctx.drawImage(art.glider, -15, -17, 30, 32);
       ctx.restore();
       return;
     }
@@ -311,25 +315,9 @@
     const ox = (view.w - s.width * scale) / 2, oy = (view.h - s.height * scale) / 2;
     ctx.translate(ox, oy); ctx.scale(scale, scale);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, s.width, s.height); ctx.clip();
-    // Soft ink washes keep the moving rocks and the player silhouette in front.
-    ctx.fillStyle='#fff1d6';ctx.fillRect(0,0,s.width,s.height);
-    ctx.save();
-    ctx.translate(s.width*.73,s.height*.26);
-    ctx.rotate(-.32);
-    ctx.globalAlpha=.47;
-    ctx.strokeStyle='#c7985a';ctx.fillStyle='#f3d391';ctx.lineWidth=1.4;
-    ctx.beginPath();ctx.arc(0,0,49,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.save();ctx.clip();ctx.strokeStyle='#cb995a';ctx.lineWidth=1;
-    for(let j=0;j<5;j++){
-      ctx.beginPath();ctx.moveTo(-54,12+6*j);
-      ctx.quadraticCurveTo(0,27+6*j,54,12+6*j);ctx.stroke();
-    }
-    ctx.restore();
-    ctx.beginPath();ctx.ellipse(0,0,86,13,0,-.95,Math.PI+.95);
-    ctx.lineWidth=8;ctx.strokeStyle='#fffbee';ctx.stroke();
-    ctx.strokeStyle='#a77c47';ctx.lineWidth=1.5;ctx.stroke();
-    ctx.restore();
-    for (let i = 0; i < 82; i++) {
+    ctx.fillStyle = '#fff1d6';
+    ctx.fillRect(0, 0, s.width, s.height);
+    for (let i = 0; i < 46; i++) {
       const x = ((i * 0.61803398 + 0.07) % 1) * s.width, y = ((i * 0.41421356 + 0.23) % 1) * s.height;
       ctx.strokeStyle = i % 7 === 0 ? '#91683b' : '#a6a47c'; ctx.lineWidth = 0.8;
       const size = i % 7 === 0 ? 4.6 : 1.1;

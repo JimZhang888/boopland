@@ -258,3 +258,44 @@ test('static HTTP entry loads relative assets without external requests', async 
     assert.equal(response.status(),200);await page.locator('#modal-action').click();assert.equal(await page.locator('.cell').count(),42);assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   }finally{await context.close();await new Promise(r=>server.close(r));}
 });
+
+test('illustrated guide keeps the seed and the start action accessible', async () => {
+  const {context, page, errors} = await open({ width: 320, height: 568 }, 'zh-CN');
+  try {
+    await page.locator('.welcome-art').evaluate(img => img.decode());
+    await page.fill('#seed-input', '17');
+    await page.click('#guide-toggle');
+    assert.equal(await page.locator('#intro-guide .tutorial-row').count(), 6);
+    assert.ok(await page.locator('#intro-guide').isVisible());
+    await fits(page, ['#modal-action', '#modal-close', '#guide-toggle']);
+    await page.click('#guide-toggle');
+    assert.ok(await page.locator('#intro-guide').isHidden());
+    await page.click('#modal-action');
+    assert.equal(await page.evaluate(() => PaperBeastGame.snapshot().seed), E.newGame(17).seed);
+    await page.locator('.cell.enemy').first().click();
+    assert.ok(await page.locator('.detail-hero .beast-art').isVisible());
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});
+
+test('pair sketches track each pairing without changing the saved pedigree', async () => {
+  const state = earnedPhase('breed', 8);
+  const {context, page, errors} = await open({ width: 390, height: 844 }, 'zh-CN', E.serialize(state));
+  try {
+    for (const partner of [1, 2, 3, 1]) {
+      await page.selectOption('#partner-select', String(partner));
+      const labels = await page.locator('.pair').evaluateAll(pairs => pairs.map(p => p.getAttribute('aria-label')));
+      const ids = labels.map(label => label.match(/\d+/g).map(Number));
+      assert.deepEqual(ids, E.offspring(state, partner).pairs);
+      assert.equal(await page.locator('.pair .beast-art').count(), 8);
+      assert.deepEqual(await page.evaluate(() => PaperBeastGame.snapshot()), state);
+    }
+    await page.click('#primary');
+    await page.click('#family');
+    assert.equal(await page.locator('.family-links').count(), 2);
+    assert.equal(await page.locator('.family-cards button').count(), 12);
+    await page.locator('.family-cards [data-details="12"]').click();
+    assert.match(await page.innerText('#modal-title'), /12/);
+    assert.deepEqual(errors, []);
+  } finally { await context.close(); }
+});

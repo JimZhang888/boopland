@@ -10,12 +10,7 @@
   const cardName = card => t('cardLabel', { suit: t(E.suit(card)), rank: rankText(card) });
   const saveKey = 'boopland-hearts-v1';
   let state, actions = [], selected = [], timer = null, dialogKind = null, notice = null, storageFailed = false;
-  const avatars = [
-    '',
-    '<path d="M21 36V17m0 10C8 29 5 20 7 17c8-2 13 2 14 10Zm0-5c-1-10 5-16 14-15 3 9-3 16-14 15Z"/><path d="m13 22 8 6m0-6 8-8M10 37q11-5 22 0"/>',
-    '<path d="M8 24c-5-9 5-17 12-11 0-11 17-12 19 0 8 2 8 14-2 15H13q-7 0-5-4Z"/><path d="m14 32-2 4m10-4-2 5m10-5-2 4"/>',
-    '<path d="M22 36V19m0 10L8 23l6-4-2-10 8 5 4-10 5 11 10-4-4 10 5 5-18 6Z"/><path d="m22 28-5-9m6 7 8-8M13 38h20"/>'
-  ];
+  const avatars = ["", "sprout", "rain", "leaf"];
   function node(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -46,24 +41,15 @@
     persist();
   }
 
-  const pipContours = {
-    '♣': ['M24 9c-6 0-10 6-7 11-5-3-11 0-12 6-1 7 5 11 11 10 3 0 5-2 7-4-1 5-3 8-7 10h16c-4-2-6-6-7-10 2 2 5 4 8 4 7 1 12-4 10-10-1-6-7-9-12-6 3-5-1-11-7-11Z','M19 18q-1-5 4-6m-13 15q3-4 7-3m12 7 6-5m-4 8 6-5'],
-    '♦': ['M23 5c7 9 13 15 20 20-7 5-14 12-19 20-5-8-13-15-19-20 7-6 13-13 18-20Z','m12 25 11-13m3 28 11-13m-13 9 11-12m-13 10 7-8'],
-    '♥': ['M24 43C20 37 4 27 5 17 6 7 16 6 23 14c6-9 18-9 20 1 3 11-12 22-19 28Z','M9 18q0-6 6-7m16 22 7-8m-10 6 8-9m-12 10 8-9'],
-    '♠': ['M24 6c5 8 19 17 19 26-1 8-12 10-17 3 0 5 2 8 6 10H16c4-2 6-6 6-10-5 7-16 4-17-3C4 23 18 15 24 6Z','M9 30q2-5 9-10m12 12 7-7m-4 11 6-6m-19-3 4-5']
-  };
-
-  function pipDrawing(symbol) {
-    const [shape, marks] = pipContours[symbol];
-    return `<svg class="ink-pip" viewBox="0 0 48 48" aria-hidden="true"><path d="${shape}" fill="currentColor" fill-opacity=".81" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="${marks}" fill="none" stroke="#fffbef" stroke-opacity=".70" stroke-width="1.1" stroke-linecap="round"/></svg>`;
-  }
-
   function cardElement(card, interactive = false) {
     const el = node(interactive ? 'button' : 'div', 'card' + (['H', 'D'].includes(E.suit(card)) ? ' red' : '') + (E.points(card) ? ' penalty' : ''));
     const corner = node('span', 'corner');
     corner.append(node('span', '', rankText(card)), node('span', '', symbols[E.suit(card)]));
     const pip = node('span', 'pip');
-    pip.innerHTML = pipDrawing(symbols[E.suit(card)]);
+    const mark = node('span', 'ink-pip');
+    mark.dataset.suit = symbols[E.suit(card)];
+    mark.dataset.rank = rankText(card);
+    pip.append(mark);
     el.append(corner, pip, node('span', 'bottom-corner', rankText(card) + symbols[E.suit(card)]));
     if (interactive) {
       el.type = 'button';
@@ -116,12 +102,10 @@
       seat.replaceChildren();
       seat.classList.toggle('active', state.phase === 'play' && state.turn === p || state.phase === 'pass' && p === 0);
       if (p) {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', '0 0 46 44');
-        svg.setAttribute('class', 'avatar');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.innerHTML = avatars[p];
-        seat.append(svg);
+        const badge = node('img', 'avatar');
+        badge.src = './' + avatars[p] + '.webp';
+        badge.alt = '';
+        seat.append(badge);
       }
       seat.append(node(p ? 'span' : 'strong', 'seat-name', names(p)));
       const score = node('span', 'seat-score');
@@ -244,6 +228,11 @@
     let title = '';
     if (dialogKind === 'help') {
       title = t('help');
+      const example = document.createElement('div');
+      example.className = 'deck-example';
+      example.setAttribute('aria-hidden', 'true');
+      example.innerHTML = '<b>7<i class="ink-pip" data-suit="♥"></i></b><em>+1</em><b>Q<i class="ink-pip" data-suit="♠" data-rank="Q"></i></b><em>+13</em>';
+      content.append(example);
       const list = node('ol');
       for (let i = 1; i <= 6; i++) list.append(node('li', '', t('rule' + i)));
       content.append(list);

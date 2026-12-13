@@ -9,8 +9,8 @@
   const coords=p=>p.map(pair=>pair.join(',')).join(' ');
   const lamps=f.lamps.map(({x,y,letter},i)=>`
     <g transform="translate(${x} ${y})" class="lamp" id="lamp-${i}">
-      <path d="M-15 4q0-19 15-20 15 0 15 18v9q-15 7-30 0Z" fill="#899986" stroke="#50685b" stroke-width="1.4"/>
-      <path class="lens" d="M-12 4q0-17 12-17T12 3v6q-12 4-24 0Z" fill="#c5d8c3" stroke="#747f6e" stroke-width=".9"/>
+      <path d="M-15 4q0-19 15-20 15 0 15 18v9q-15 7-30 0Z" fill="#6f9495" stroke="#50685b" stroke-width="1.4"/>
+      <path class="lens" d="M-12 4q0-17 12-17T12 3v6q-12 4-24 0Z" fill="#c2dfd9" stroke="#747f6e" stroke-width=".9"/>
       <path d="m-8-5 2-3m11 16 3-.8" stroke="#faf7df" stroke-width="1.4"/>
       <text x="0" y="5.5" text-anchor="middle" fill="#46584d" font-family="Georgia,serif" font-size="17.5" font-weight="bold" font-style="italic">${letter}</text>
       <path class="lamp-rays" d="m-9-18-1-3m10 3v-5m9 5 1-3" fill="none" stroke="#a47b3e" stroke-width="1.7" opacity="0"/>
@@ -20,12 +20,8 @@
       <g class="ring"><path d="m-31 -7-4-2m6-3-3-3m61 1 4-3m-3 9 4-1" fill="none" stroke="#9b895f" stroke-width="1.3"/></g>
       <circle cy="2" r="${r+2}" fill="#a38b64" stroke="#53615b" stroke-width="1.6"/>
       <circle r="${r}" fill="${['#80acbd', '#dd9064', '#ebbd56'][i] || color}" stroke="#574d3b" stroke-width="1.8"/>
-      <circle r="${r-3.5}" fill="none" stroke="#f5edd0" stroke-width="1" stroke-dasharray="1.5 2.5" opacity=".83"/>
-      <path d="M${-r+.8} 3Q-20 29 6 ${r-2}Q21 17 ${r-.8} 3Q17 13 0 14T${-r+.8} 3Z" fill="url(#bell-shade)" stroke="#758071" stroke-width=".8"/>
-      <path d="M-17-7q3-9 15-11m8 1 4 2M-16 6q2 3 5 4" fill="none" stroke="#fff5d8" stroke-width="1.65"/>
-      <path d="M0-15L3-8 11-7 5-2 7 4 0 1 -7 4 -5-2 -11-7 -3-8Z" fill="#fff1b2" stroke="#755739" stroke-width="1.15"/>
-      <path d="m-12-3-1-4 3 2m-1 13-3-2 4-.5m20-10 2-3 1 3m-1 13 3-2-4-.5M-6-13l2-2m9 2 2 1" stroke="#fff1be" stroke-width="1" stroke-linecap="round" fill="none"/>
-      <text x="0" y="12" text-anchor="middle" fill="#49594f" font-size="7.5" font-family="Georgia,serif" font-weight="bold">100</text>
+      <image href="./${["jade", "coral", "amber"][i]}.webp" x="${-r-1}" y="${-r-1}" width="${2*r+2}" height="${2*r+2}"/>
+      <text x="0" y="13" paint-order="stroke" stroke="#fff2bf" stroke-width="2.4" text-anchor="middle" fill="#49594f" font-size="7.5" font-family="Georgia,serif" font-weight="bold">100</text>
     </g>`).join('');
   const rails=f.tracks.slice(0,2).map(p=>`
     <polyline points="${coords(p)}" stroke="#485858" stroke-width="6"/>
@@ -40,7 +36,7 @@
     </g>`).join('');
   const bats=[0,1].map(i=>`
     <g transform="translate(${f.pivots[i]} ${f.pivotY})"><g id="bat-${i}">
-      <path d="M0-7.4 60-6.7q8 .1 8.1 6.7 0 6.2-7.6 6.8L0 7.4q-8 0-8-7.4T0-7.4Z" fill="${i?'#c29c85':'#8ca398'}" stroke="#414f4e" stroke-width="2.2"/>
+      <path d="M0-7.4 60-6.7q8 .1 8.1 6.7 0 6.2-7.6 6.8L0 7.4q-8 0-8-7.4T0-7.4Z" fill="${i?'#ed8d68':'#53aaa2'}" stroke="#414f4e" stroke-width="2.2"/>
       <path d="M11-3.4 58-3q4 0 5 2.3M13 3.2l38-.2" fill="none" stroke="#f5e9c9" stroke-width="1.3"/>
       <path d="M16-1.5q11 2 28 .5m-29 3q15-1 23-.3m8-2q5 .3 10-.9m-18-1.1 10-.1" fill="none" stroke="#4b5d56" stroke-width=".55" opacity=".68"/>
       <circle r="4.7" fill="#ead8ae" stroke="#4e5b54" stroke-width="1"/><path d="m-1.6 1.1 3-2.2" stroke="#656954" stroke-width="1"/>
@@ -54,7 +50,7 @@
     <g stroke="#59665d"><rect x="383" y="495" width="28" height="12" rx="3" fill="#83978c" stroke-width="1.7"/><path d="m386 503 21-.5" stroke="#dce2c4"/>
       <path id="coil" stroke-width="2" fill="none"/><g id="spring-top"><rect x="384" y="453" width="26" height="7" rx="2.5" fill="#d6b383" stroke-width="1.7"/><path d="M387 455h19" stroke="#f5e7c4"/></g></g>
     <g id="marble"><ellipse cx="1.2" cy="2.1" rx="6.6" ry="6.3" fill="#4e574d" opacity=".25"/>
-      <circle r="6.6" fill="#647e82" stroke="#35474a" stroke-width="1.55"/>
+      <circle r="6.6" fill="#437e9a" stroke="#35474a" stroke-width="1.55"/>
       <path d="M-4.4-.2q.4-3.7 4.3-4.1" fill="none" stroke="#fffae3" stroke-width="1.6"/><path d="M.8 4.4q2.5-.6 3.1-2.8" fill="none" stroke="#bccdbe" stroke-width="1.1"/></g>`;
   const batEls=[$('bat-0'),$('bat-1')], bellsEls=f.bells.map((_,i)=>$('bell-'+i));
   const lampEls=f.lamps.map((_,i)=>$('lamp-'+i)), letters=[...$('letters').children];

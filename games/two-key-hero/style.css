@@ -133,3 +133,17 @@ dialog[open]{display:flex;flex-direction:column}.panel-top{flex:0 0 auto}#panel-
     line-height: 1.24;
   }
 }
+
+#panel .home-art { object-fit:contain; mask-image:radial-gradient(ellipse,#000 48%,transparent 74%); }
+#panel-body h2::before { background:url("light.webp") center/contain no-repeat; }
+#panel-title, .hud strong { color:#573824; }
+#chapter-name { color:#783e27; font-weight:600; }
+.hud { border-bottom:2px solid #bd9361; }
+#cue:not(:empty) { background-color:#fff5db; border-left:4px solid #af5835; }
+.strike { background:var(--hero-grain),#ffedc7; color:#624028; border-color:#b59060; }
+.strike.active,.strike:active { background:var(--hero-grain),#456a4c; color:#fff8df; }
+#feedback:not(:empty) { border-bottom:3px solid #9ea479; }
+@media(min-width:750px) and (min-height:510px) {
+ .hud>div:first-child { padding-left:38px; background:url("light.webp") left center/27px auto no-repeat; }
+ #panel[data-mode=home] .panel-top { background:url("peach.webp") right 24% top 20%/80px auto no-repeat; }
+}

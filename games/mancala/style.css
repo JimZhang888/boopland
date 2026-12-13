@@ -21,19 +21,6 @@ dialog[open]{display:flex;flex-direction:column}
 .dialog-head,.dialog-actions{flex-shrink:0}
 .dialog-scroll,#confirm-message{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1 1 auto}
 
-.board {
-  background-color: #e6d8b9;
-  background-image: repeating-linear-gradient(171deg, transparent 0 11px, #81634324 11px 12px),
-    repeating-linear-gradient(165deg, transparent 0 4px, #8a6e4d11 4px 5px);
-}
-.pit:not(:hover), .store {
-  background-image: radial-gradient(ellipse at 40% 70%, #fff5d36b 18%, transparent 72%);
-  box-shadow: inset 1px 3px 0 #65583838, 0 1px 0 #fff1d3a0;
-}
-.seed {
-  background-image: linear-gradient(134deg, #fff0c2b8 0 29%, transparent 31% 72%, #69594375 74%);
-}
-
 /* 播种棋 · 噗通纸绘 */
 .dialog-scroll {
   background-color: var(--folio);
@@ -43,14 +30,14 @@ dialog[open]{display:flex;flex-direction:column}
 }
 
 .board-stage .board {
-  background:url("../../assets/desk-timber.svg"),url("../../assets/game-grain.svg"),#edc08b;
+  background:linear-gradient(#ffe3b674,#e5aa5e29),url(wood.webp) center/100% 100% #edc08b;
   border-color:#976239;
   box-shadow:inset 0 2px 0 #ffedb5,0 3px 0 #a26c41,0 6px 9px #78431f29;
 }
 .center-line span {line-height:1;height:auto;background:transparent;margin:0;transform:translateY(-50%);color:#825735}
 .board .store, .board .pit {
   background:url("../../assets/game-grain.svg"),radial-gradient(ellipse at 50% 70%,#ffe9b9 17%,#f5cd91 71%,#cf925e 100%);
-  box-shadow:inset 0 3px 6px #82452166,inset 0 1px #9e582e,0 2px 0 #ffedbd;
+  box-shadow:inset 1px 4px 7px #7a3e2380,inset 0 1px 0 #945521,0 2px 0 #ffedbd;
   border-color:#a86b3f;
 }
 .board .pit.human:enabled {
@@ -63,15 +50,13 @@ dialog[open]{display:flex;flex-direction:column}
 .board .seed-bed {container-type:size;inset:3px 4px;overflow:visible}
 .board .seed {
   left:var(--across);top:var(--along);width:clamp(5px,21cqmin,23px);height:clamp(7px,27cqmin,30px);
-  border:1px solid #97562c;opacity:1;background-color:#ec9454;
-  background-image:radial-gradient(ellipse at 32% 25%,#fffad9d9 0 4%,transparent 16%),linear-gradient(137deg,#fff4bc60,transparent 55%,#84361170);
-  box-shadow:inset 1px 1px 1px #ffedbd99,inset -1px -2px 1px #74381133,0 2px 2px #74412354;
+  border:none;border-radius:0;opacity:1;background:transparent url(red.webp) center/100% 100% no-repeat;
+  box-shadow:none;filter:drop-shadow(0 1px 1px #6a421785);
 }
 .board .seed-bed:has(:nth-child(5)) .seed {width:clamp(5px,17cqmin,20px);height:clamp(6px,21cqmin,24px)}
 .board .seed-bed:has(:nth-child(7)) .seed {width:clamp(4px,13cqmin,16px);height:clamp(5px,16cqmin,19px)}
-.board .seed:nth-child(3n+2) {background-color:#b5bc74;border-color:#787240}
-.board .seed:nth-child(3n) {background-color:#edbd48;border-color:#a36c21}
-.board .seed::after {content:"";position:absolute;inset:27% 26% 23% 39%;border-left:1px solid #fff5d6ba;border-radius:60%}
+.board .seed:nth-child(3n+2) {background-image:url(green.webp)}
+.board .seed:nth-child(3n) {background-image:url(gold.webp)}
 .board .pit-count,.store strong {color:#50351f;text-shadow:0 1px 2px #fffad8,0 0 4px #fffad8}
 .board .pit-number {right:11%;color:#604527}
 @container (aspect-ratio < 4/5) {
@@ -88,3 +73,17 @@ dialog[open]{display:flex;flex-direction:column}
   .dialog-head h2 {font-size:clamp(19px,5.5vw,24px)}
   .dialog-head {gap:6px}
 }
+
+.topbar,.score-strip,.turn-note,.controls {text-shadow:0 0 5px #fff,0 1px #fff9e4}
+.board .pit.human:enabled:hover,.board .pit.hinted {box-shadow:inset 0 2px 7px #60492577,0 0 0 2px #586c39}
+.feedback {background-color:#fffaf0e8}
+.topbar,.score-strip,.controls {background:linear-gradient(90deg,#fffaedb8,transparent 30% 60%,#fffaedc9);border-radius:6px}
+@media (orientation:portrait) {
+  .topbar,.score-strip,.controls {background:#fffaf0cf}
+}
+
+.rule-sketch i {display:inline-block;width:1.1em;height:1.1em;vertical-align:middle;border-radius:49%;
+  background:url(red.webp) center/auto 70% no-repeat #ffe3aa;box-shadow:inset 0 2px 3px #8c5a2a99}
+.rule-sketch i:nth-of-type(2) {background-image:url(green.webp)}
+.rule-sketch i:nth-of-type(3) {background-image:url(gold.webp)}
+.rule-sketch i:last-of-type {height:1.65em;background-size:auto 48%;background-color:#eceaba}

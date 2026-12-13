@@ -264,6 +264,27 @@
     ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.stroke();
     ctx.beginPath(); ctx.ellipse(x + 1, y - 0.5, rx + 1.4, ry + 0.4, -0.1, 0, Math.PI * 2); ctx.strokeStyle = stroke + '55'; ctx.lineWidth = 0.6; ctx.stroke();
   }
+  // Local coordinates let highlights and pencil shading follow each falling note.
+  function paintBead(x, y, r, lane) {
+    const wash = ctx.createRadialGradient(x-r*.32,y-r*.42,r*.05,x,y,r);
+    const edge = lane ? '#446874' : '#536b39';
+    wash.addColorStop(0, lane ? '#d8f1e8' : '#f7f7c4');
+    wash.addColorStop(.57, lane ? '#87c6c7' : '#bdce7c');
+    wash.addColorStop(1, lane ? '#478b96' : '#708742');
+    ellipse(x+1,y+2,r,r*.8,'#a18b61',edge);
+    ellipse(x,y,r,r*.8,wash,edge);
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(r,r);
+    ctx.beginPath();
+    ctx.moveTo(-.66,-.19);
+    ctx.quadraticCurveTo(-.47,-.57,-.05,-.51);
+    ctx.lineWidth=.085;
+    ctx.strokeStyle='#fffce3';
+    ctx.stroke();
+    for (let n=0;n<5;n++) line(.04+n*.115,.59-n*.044,.19+n*.115,.39-n*.044,edge+'96',.034);
+    ctx.restore();
+  }
   const padBase = new Path2D('M-25 10Q-25-8-15-10Q2-12 18-10Q25-9 26 10Q27 15 18 15L-19 15Q-26 15-25 10Z');
   const padLid = new Path2D('M-25 7Q-24-9-15-10L17-10Q24-10 25 7Q19 11-17 10Z');
   function draw() {
@@ -271,8 +292,8 @@
     const time = now(), hitY = height * 0.78, xs = [width * 0.29, width * 0.71], radius = Math.max(10, Math.min(18, width * 0.037, height * 0.09));
     const lookahead = 2.3, speed = Math.max(35, (hitY - 25) / lookahead);
     ctx.clearRect(0, 0, width, height); ctx.lineCap = 'round';
-    ctx.fillStyle = '#cbdba636'; ctx.fillRect(width * 0.1, 0, width * 0.38, height);
-    ctx.fillStyle = '#bbdce03b'; ctx.fillRect(width * 0.52, 0, width * 0.38, height);
+    ctx.fillStyle = '#c6d88a40'; ctx.fillRect(width * 0.1, 0, width * 0.38, height);
+    ctx.fillStyle = '#91cbce3d'; ctx.fillRect(width * 0.52, 0, width * 0.38, height);
     // Light, offset pencil strokes bind the margins like a music notebook.
     line(width * .1, 0, width * .1 + 1.3, height, '#a7b38f65');
     line(width * .9, 0, width * .9 - 1.1, height, '#9eafb465');
@@ -291,12 +312,17 @@
       ctx.save();
       ctx.translate(px,py);
       ctx.scale(radius/16,radius/16);
-      ctx.fillStyle = lane ? '#76a8ac' : '#98ad66';
+      ctx.fillStyle = '#704c2a38';
+      ctx.save(); ctx.translate(1,3); ctx.fill(padBase); ctx.restore();
+      ctx.fillStyle = lane ? '#6da2a5' : '#91a663';
       ctx.strokeStyle = padColor;
       ctx.lineWidth = 1.45;
       ctx.fill(padBase); ctx.stroke(padBase);
       if (!pressed) {
-        ctx.fillStyle = lane ? '#bfdedd' : '#d7e1a7';
+        const lid = ctx.createLinearGradient(0,-10,0,10);
+        lid.addColorStop(0, lane ? '#ecf5e4' : '#fffbd0');
+        lid.addColorStop(1, lane ? '#92c6c9' : '#bdd080');
+        ctx.fillStyle = lid;
         ctx.fill(padLid); ctx.stroke(padLid);
         line(-16,-6,12,-7,'#fff9df',1.7);
         for(let i=0;i<4;i++) line(9+i*3,7,13+i*3,2,padColor,.65);
@@ -332,20 +358,7 @@
         for (let yy = Math.max(-10, tailY + 7); yy < y - 5; yy += 9) line(x - radius * 0.4, yy, x + radius * 0.4, yy - 5, stroke);
         ctx.globalAlpha = 1;
       }
-      ellipse(x + 1.1, y + 1.9, radius, radius * .8, '#baa780', stroke);
-      ellipse(x, y, radius, radius * .8, fill, stroke);
-      line(x-radius*.55,y-radius*.22,x-radius*.14,y-radius*.46,'#fffce1',1.8);
-      ctx.save(); ctx.strokeStyle = note.lane ? '#375761' : '#41572e';ctx.lineWidth=2;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(x+radius*.35,y-radius*.38);ctx.lineTo(x+radius*.35,y-radius*1.4);
-      ctx.quadraticCurveTo(x+radius*1.1,y-radius*1.15,x+radius*.83,y-radius*.72);
-      ctx.stroke();ctx.restore();
-
-      for (let i = -2; i <= 2; i++) {
-        line(x + radius * i * .24 - 2, y + radius * .40, x + radius * i * .24 + 2, y + radius * .19, stroke, .55);
-      }
-      ctx.beginPath(); ctx.moveTo(x - radius * .62, y - radius * .18);
-      ctx.quadraticCurveTo(x - radius * .33, y - radius * .63, x + radius * .16, y - radius * .5);
-      ctx.strokeStyle = '#fff9e8'; ctx.lineWidth = 1.25; ctx.stroke();
+      paintBead(x, y, radius, note.lane);
       line(x + radius * 0.82, y - 2, x + radius * 0.82, y - radius * 1.65, stroke, 1.6);
       if (!note.hold) { ctx.beginPath(); ctx.moveTo(x + radius * 0.82, y - radius * 1.65); ctx.quadraticCurveTo(x + radius * 1.8, y - radius * 1.3, x + radius * 1.3, y - radius * 0.75); ctx.stroke(); }
       if (note.state === 'holding') { ctx.beginPath(); ctx.arc(x, y, radius + 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, (songTime - note.time) / (note.end - note.time))); ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }

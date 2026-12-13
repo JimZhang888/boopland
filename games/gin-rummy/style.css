@@ -16,13 +16,6 @@
 .card .center-suit, .pile .center-suit { text-shadow: 1px .6px #ab9b7a45; }
 .card::after { border-color:#b4a48260; border-bottom-style:dashed; }
 
-.ink-pip {
-  display: block;
-  width: .97em;
-  height: 1em;
-  overflow: visible;
-  pointer-events: none;
-}
 
 .table-ring {
   background: url('./card-table.svg') center / 100% 100% no-repeat;
@@ -50,12 +43,12 @@
 .memo { border-color: var(--pencil-edge); background-color: var(--paper-wash); background-image: url("../../assets/game-grain.svg"); }
 
 .table-area {
-  background:url("../../assets/desk-linen.svg"), radial-gradient(ellipse at 50% 40%, #fffcde82, transparent 75%), #cfdeab;
+  background: #dfe8cb url("../../assets/game-grain.svg");
   border-radius:10px 8px 11px 7px;
   box-shadow:inset 0 0 0 1px #70532f77, inset 0 0 0 5px #fffbdf40, inset 0 0 0 6px #70482b27;
  }
  .hand-area { background:url("../../assets/desk-timber.svg"),#f8e6bf; border-color:#b28d56; border-radius:6px; }
- .hand .card:not(.selected,.locked,.drawn,.trump) { background-image: url("../../assets/game-grain.svg"),linear-gradient(140deg,#fffdec73,transparent 67%,#d091592b); background-color:#fff9eb; border-color:#896c46; box-shadow:inset 0 0 0 2px #fdefd1, 0 2px 0 #b79a69,1px 3px 2px #875f3936; }
+ .hand .card:not(.selected,.locked,.drawn,.trump,[aria-pressed="true"],.penalty) { background-image: url("../../assets/game-grain.svg"),linear-gradient(140deg,#fffdec73,transparent 67%,#d091592b); background-color:#fff9eb; border-color:#896c46; box-shadow:inset 0 0 0 2px #fdefd1, 0 2px 0 #b79a69,1px 3px 2px #875f3936; }
  .card .ink-pip {filter:drop-shadow(0 1px #a0764444);}
  .hand .card.red:not(.selected) {color:#ac3d29;}
  .hand .card.selected {background-color:#ffdc87; border-color:#a55c23;}
@@ -128,3 +121,8 @@
   .opponent-hand { display:none; }
   .actions { padding-top:4px; }
 }
+
+.table-area .table-ring { background:#fff8e7d9; border:1px solid #a9915b87; border-radius:9px 6px; box-shadow:inset 0 0 0 4px #ffffff61; }
+.pile-column > strong,.pile-note { color:#514330; text-shadow:0 0 3px ivory; }
+.memo { box-shadow:1px 3px 6px #57431e30; }
+.hand .card.selected { outline:2px solid #5d723c; outline-offset:1px; }

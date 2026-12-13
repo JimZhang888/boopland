@@ -25,6 +25,25 @@ async function fits(page,modal){
     }
     if(document.documentElement.scrollWidth>w||document.documentElement.scrollHeight>h)bad.push({pageOverflow:[document.documentElement.scrollWidth,document.documentElement.scrollHeight],viewport:[w,h]});
     if(!modal)for(const e of document.querySelectorAll('.seat,.guest-card,.actions button')){const r=e.getBoundingClientRect();if(r.width<43.5||r.height<43.5)bad.push({smallTarget:e.className,w:r.width,h:r.height});}
+    if(!modal){
+      const board=document.querySelector('#board').getBoundingClientRect();
+      const markers=[...document.querySelectorAll('.seat-label,.seat-markers:not(:empty),.seat .status-dot')];
+      const rects=markers.map(el=>el.getBoundingClientRect());
+      rects.forEach((a,i)=>{
+        if(!a.width||!a.height||a.left<board.left||a.top<board.top||a.right>board.right||a.bottom>board.bottom)
+          bad.push({clipped:markers[i].outerHTML,viewport:[w,h]});
+        for(const b of rects.slice(i+1)){
+          if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>1 && Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)
+            bad.push({overlap:markers[i].outerHTML,viewport:[w,h]});
+        }
+      });
+      for(const seat of document.querySelectorAll('.seat')){
+        for(const feature of ['window','aisle']){
+          if(seat.classList.contains(feature)!==!!seat.querySelector('.seat-label .icon-'+feature))
+            bad.push({seat:seat.dataset.seat,feature});
+        }
+      }
+    }
     return bad;
   },modal);
   assert.deepEqual(checks,[]);
@@ -99,7 +118,7 @@ test('real Chrome completes all 32 levels using independent answers and actual U
     }
     const snapshot=await page.evaluate(()=>SeatHarmonyApp.snapshot());assert.equal(snapshot.stars[l.id],3);assert.equal(await page.locator('#modal').isVisible(),true);
     if([7,15,23,31].includes(l.id)){
-      for(const viewport of [{width:320,height:568},{width:568,height:320},{width:1280,height:720}]){
+      for(const viewport of [{width:320,height:568},{width:390,height:844},{width:568,height:320},{width:768,height:1024},{width:1280,height:720}]){
         await page.setViewportSize(viewport);await page.evaluate(()=>BooplandI18n.setLanguage('de',false));await fits(page,true);
         await page.locator('#modal-close').click();await fits(page,false);
         // Every guest's actual rule status in the UI equals the shared evaluation.

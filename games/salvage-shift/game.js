@@ -30,7 +30,7 @@ let state, storageFailed = false, corrupted = false, saved;
       $('modal-title').textContent = t('welcome');
       if (mode === 'welcome') {
         const cover = el('img', undefined, 'salvage-cover');
-        cover.src = './cover-play.webp';
+        cover.src = './cover-art-v2.webp';
         cover.alt = '';
         body.append(cover);
       }
@@ -163,11 +163,11 @@ let state, storageFailed = false, corrupted = false, saved;
   const collectibles = ['vase', 'radio', 'globe', 'lamp', 'books', 'clock'];
   const floor = document.createElement('canvas');
   let floorGrid, facing = 'idle', left = false;
-  for (const key of [...collectibles, 'rover', 'crate', 'idle', 'walk', 'north', 'south', 'wagon', 'drawer', 'trunk', 'grate']) {
+  for (const key of [...collectibles, 'floor', 'rover', 'crate', 'idle', 'walk', 'north', 'south', 'wagon', 'drawer', 'trunk', 'grate']) {
     const image = new Image();
     stock[key] = image;
     image.onload = () => { floorGrid = null; };
-    image.src = './salvage-' + key + '.webp';
+    image.src = key === 'floor' ? './floor.webp' : './salvage-' + key + '.webp';
   }
 
   function stamp(context, key, x, y, size, flip = false) {
@@ -195,8 +195,12 @@ let state, storageFailed = false, corrupted = false, saved;
     const stroke = (x, y, u, v, color, w = 1) => {
       c.beginPath(); c.moveTo(x, y); c.lineTo(u, v); c.strokeStyle = color; c.lineWidth = w; c.stroke();
     };
+    const width = E.COLS * E.TILE, height = E.ROWS * E.TILE;
+    if (stock.floor.naturalWidth) {
+      c.drawImage(stock.floor, 0, 0, width, height);
+    }
     const timbers = ['#f3dbae', '#f9e6c2', '#efd4aa', '#f8e1ba', '#f3d8aa'];
-    const panel = ['#8b9b81', '#809894', '#a29670', '#7d9690', '#91816b'][state.night];
+    const panel = ['#607e79', '#617787', '#928058', '#57787b', '#82695c'][state.night];
     const walls = (x, y) => state.grid[y]?.[x] === 1;
     for (let y = 0; y < E.ROWS; y++) for (let x = 0; x < E.COLS; x++) {
       c.save();
@@ -225,15 +229,19 @@ let state, storageFailed = false, corrupted = false, saved;
           fill(12, 16, 3, 3, '#634f37'); fill(33, 16, 3, 3, '#634f37');
         }
       } else {
-        for (let i = 0; i < 2; i++) {
-          const j = i * 24, seam = (x + y + i) % 3 === 0;
-          fill(0, j, 48, 24, timbers[(Math.floor((x+y+i)/3)+y+i*2)%5]);
-          fill(0, j, 48, 1, '#9d633e44'); fill(0, j+1, 48, 1, '#fff3d78a');
-          if (seam) { fill(0, j, 1, 24, '#99552c40'); fill(4, j+5, 2, 2, '#966a4b63'); }
-          const k = (seed * (i+1)) % 14;
-          stroke(6+k,j+7,20+k,j+6,'#a3704238',.8);
-          stroke(12+k,j+16,36+k,j+17,'#a3704235',.7);
-          if ((seed+i)%4 === 0) stroke(9,j+20,25,j+19,'#fff4d1',1.4);
+        if (stock.floor.naturalWidth) {
+          fill(0,0,48,48,'#fff0d55c');
+        } else {
+          for (let i = 0; i < 2; i++) {
+            const j = i * 24, seam = (x + y + i) % 3 === 0;
+            fill(0, j, 48, 24, timbers[(Math.floor((x+y+i)/3)+y+i*2)%5]);
+            fill(0, j, 48, 1, '#9d633e44'); fill(0, j+1, 48, 1, '#fff3d78a');
+            if (seam) { fill(0, j, 1, 24, '#99552c40'); fill(4, j+5, 2, 2, '#966a4b63'); }
+            const k = (seed * (i+1)) % 14;
+            stroke(6+k,j+7,20+k,j+6,'#a3704238',.8);
+            stroke(12+k,j+16,36+k,j+17,'#a3704235',.7);
+            if ((seed+i)%4 === 0) stroke(9,j+20,25,j+19,'#fff4d1',1.4);
+          }
         }
         if (walls(x, y-1)) fill(0,0,48,6,'#75452422');
         if (walls(x-1, y)) fill(0,0,4,48,'#75452418');
@@ -250,9 +258,27 @@ let state, storageFailed = false, corrupted = false, saved;
       }
       c.restore();
     }
+    // Paint the warehouse lights once in world coordinates, behind movable objects.
     const {x,y} = state.dock;
+    const dusk = c.createRadialGradient(x, y, 68, x, y, width*.72);
+    dusk.addColorStop(0, '#ffdb7f19');
+    dusk.addColorStop(.42, '#52577836');
+    dusk.addColorStop(1, '#29345568');
+    fill(0,0,width,height,dusk);
+    for (const row of state.partitions.ys) {
+      for (let col=3;col<E.COLS-2;col+=7) {
+        if (!walls(col,row) || walls(col,row+1)) continue;
+        const u=col*E.TILE+24, v=row*E.TILE+32;
+        const pool=c.createRadialGradient(u,v,4,u,v,126);
+        pool.addColorStop(0,'#ffdf88b5');
+        pool.addColorStop(1,'#ffd27300');
+        fill(u-126,v-126,252,252,pool);
+        fill(u-12,v-10,24,8,'#56412b');
+        fill(u-9,v-8,18,5,'#fff2b6');
+      }
+    }
     c.translate(x,y);
-    c.beginPath(); c.roundRect(-61,-56,122,112,9); c.fillStyle='#aec580'; c.fill();
+    c.beginPath(); c.roundRect(-61,-56,122,112,9); c.fillStyle='#b6ce93'; c.fill();
     c.strokeStyle='#49663c'; c.lineWidth=2.5; c.stroke();
     c.beginPath(); c.roundRect(-55,-50,110,100,5); c.setLineDash([6,4]);
     c.strokeStyle='#fff8cf'; c.lineWidth=2; c.stroke(); c.setLineDash([]);
@@ -272,7 +298,7 @@ let state, storageFailed = false, corrupted = false, saved;
     const dpr = Math.min(2, window.devicePixelRatio || 1), bounds = canvas.getBoundingClientRect();
     if (bounds.width !== width || bounds.height !== height) { width = bounds.width; height = bounds.height; canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr); }
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,width,height);
-    rect(0,0,width,height,'#ead5b1',null);
+    rect(0,0,width,height,'#526563',null);
     const ww = E.COLS*E.TILE, wh=E.ROWS*E.TILE;
     const scale = mapMode ? Math.min(width/ww,height/wh) * .96 : Math.max(.78, Math.min(1.62, width/460, height/350));
     camera.scale=scale;

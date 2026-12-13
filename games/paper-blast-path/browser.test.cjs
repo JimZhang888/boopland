@@ -56,6 +56,16 @@ test('keyboard controls place, detonate, steer, pause, reset and restart real ph
   await page.keyboard.down('ArrowRight');await page.waitForTimeout(300);await page.keyboard.up('ArrowRight');await page.waitForTimeout(130);
   const moved=await page.evaluate(()=>PaperBlastGame.snapshot());assert.ok(moved.player.x>100);
   await page.keyboard.press('KeyX');await page.waitForTimeout(40);assert.ok((await page.evaluate(()=>PaperBlastGame.snapshot())).bomb);
+  const contrast=await page.locator('#blastButton.armed:enabled').evaluate(b=>{
+    const luminance=color=>color.match(/\d+/g).slice(0,3).reduce((sum,v,i)=>{
+      const n=v/255;
+      return sum+[.2126,.7152,.0722][i]*(n<=.04045?n/12.92:((n+.055)/1.055)**2.4);
+    },0);
+    const css=getComputedStyle(b);
+    const a=luminance(css.color),bg=luminance(css.backgroundColor);
+    return (Math.max(a,bg)+.05)/(Math.min(a,bg)+.05);
+  });
+  assert.ok(contrast>=4.5,'Pop label must be readable as soon as the kernel lands');
   await page.keyboard.press('Space');await page.waitForTimeout(120);const launched=await page.evaluate(()=>PaperBlastGame.snapshot());assert.equal(launched.bomb,null);assert.ok(launched.player.y<460);
   await page.keyboard.press('Escape');const paused=await page.evaluate(()=>PaperBlastGame.snapshot());await page.waitForTimeout(150);assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).frames,paused.frames);
   await page.locator('#primaryButton').click();await page.keyboard.press('KeyR');await page.waitForTimeout(40);const reset=await page.evaluate(()=>PaperBlastGame.snapshot());assert.equal(reset.player.x,70);assert.equal(reset.player.y,507);
@@ -74,12 +84,27 @@ test('saved progress resumes, map revisits work, and corrupt storage safely reco
   const {context,page,errors}=await open({width:320,height:568},'de',E.save(state));
   assert.equal(await page.locator('#primaryButton').textContent(),locales.de.continue);await page.locator('#primaryButton').click();let snap=await page.evaluate(()=>PaperBlastGame.snapshot());assert.equal(snap.room,7);assert.equal(snap.stats.stamps,7);assert.equal(await page.locator('[data-type=gust]').isEnabled(),true);assert.equal(await page.locator('[data-type=echo]').isEnabled(),false);
   await page.locator('[data-type=gust]').click();await page.waitForTimeout(30);assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).type,'gust');
+  assert.equal(await page.locator('#sideHint').textContent(),locales.de.gustDesc);
   await page.locator('#mapButton').click();await page.locator('[data-room="2"]').click();snap=await page.evaluate(()=>PaperBlastGame.snapshot());assert.equal(snap.room,2);assert.equal(snap.stats.stamps,7);
   assert.deepEqual(errors,[]);await context.close();
   const broken=await open({width:320,height:568},'de','{broken');assert.equal((await broken.page.evaluate(()=>PaperBlastGame.snapshot())).room,0);assert.ok((await broken.page.locator('#dialogBody').textContent()).includes(locales.de.recovered));assert.deepEqual(broken.errors,[]);await broken.context.close();
 });
 test('finished saves show the real ending and permit revisiting and a new journey',async()=>{
   const state=E.create(57);for(let i=0;i<24;i++)solveRoom(state,true);
+  const ending=await open({width:390,height:844},'zh-CN',E.save(state));
+  try {
+    await ending.page.locator('.ending-art').evaluate(img=>img.decode());
+    await ending.page.locator('#primaryButton').click();
+    for(const room of [0,6,17,23]) {
+      await ending.page.locator('[data-room="'+room+'"]').click();
+      await ending.page.waitForFunction(id=>PaperBlastGame.snapshot().room===id && !PaperBlastGame.snapshot().paused,room);
+      await ending.page.locator('[data-type=echo]').click();
+      assert.equal(await ending.page.locator('#sideHint').textContent(),locales['zh-CN'].echoDesc);
+      await fits(ending.page,['#scene','#sketch','.hud','.controls button']);
+      await ending.page.locator('#mapButton').click();
+    }
+    assert.deepEqual(ending.errors,[]);
+  } finally { await ending.context.close(); }
   const {context,page,errors}=await open({width:568,height:320},'de',E.save(state));assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).modal,'win');assert.equal(await page.locator('#dialogTitle').textContent(),locales.de.winTitle);assert.match(await page.locator('.ending-stats').textContent(),/74\/74/);await fits(page,['.dialog-actions','#primaryButton']);await page.locator('#primaryButton').click();await page.locator('[data-room="13"]').click();assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).won,false);assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).room,13);assert.deepEqual(errors,[]);await context.close();
 });
 test('cover SVG renders as a complete local illustration',async()=>{const context=await browser.newContext({viewport:{width:660,height:400}}),page=await context.newPage();await page.goto(pathToFileURL(path.join(__dirname,'cover.svg')).href);assert.equal(await page.locator('svg').count(),1);await page.screenshot({path:path.join(out,'cover.png')});await context.close();});
@@ -114,14 +139,17 @@ test('blocked localStorage still starts and plays without an uncaught error',asy
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto(target+'?lang=en');await page.waitForFunction(()=>!!window.PaperBlastGame);assert.ok((await page.locator('#dialogBody').textContent()).includes(locales.en.storageOff));await page.locator('#primaryButton').click();await page.waitForTimeout(50);assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).paused,false);assert.deepEqual(errors,[]);await context.close();
 });
 test('ordinary static HTTP serving resolves local assets and preserves the return language',async()=>{
+  const loaded=new Set();
   const http=require('node:http'),root=path.resolve(__dirname,'../..');
   const server=http.createServer((req,res)=>{
     const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=path.resolve(root,'.'+pathname);
     if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
-    fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return;}const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[path.extname(file)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});res.end(data);});
+    fs.readFile(file,(err,data)=>{if(err){res.writeHead(404).end();return;}loaded.add(path.basename(file));const type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp'}[path.extname(file)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type+'; charset=utf-8'});res.end(data);});
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const context=await browser.newContext({viewport:{width:1280,height:720}}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('requestfailed',r=>errors.push(r.url()));
   try{const port=server.address().port;await page.goto(`http://127.0.0.1:${port}/games/paper-blast-path/index.html?lang=ja`);await page.waitForFunction(()=>!!window.PaperBlastGame);assert.equal(await page.title(),locales.ja.title);assert.equal(await page.locator('.back').getAttribute('href'),`http://127.0.0.1:${port}/games.html?lang=ja`);await page.locator('#primaryButton').click();await page.waitForTimeout(50);assert.equal((await page.evaluate(()=>PaperBlastGame.snapshot())).paused,false);assert.deepEqual(errors,[]);}
   finally{await context.close();await new Promise(resolve=>server.close(resolve));}
+  assert.ok(!loaded.has('landscapes.webp'));
+  for(const asset of ['art.js','courier-boop.webp','stationery.webp','sprig.svg'])assert.ok(loaded.has(asset),asset);
 });

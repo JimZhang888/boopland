@@ -33,3 +33,10 @@ h1{line-height:1.2}h1:before{font-size:28px;line-height:1;vertical-align:middle}
 .orientation { background-color: #e6ebca; border-color: #b3bc8d; }
 .legend-icon { background-color: #f3d698; color: #544029; }
 .board-corner { color: #ac6936; }
+
+.play-area .board-paper {background:#f4f4e8;border-color:#a4b4ad}
+.board-paper .board-corner {color:#774e28}
+.orientation {background:url(moss.webp) center/cover;color:#344628}
+
+.rule .legend-icon.stone {background:url(moss.webp) center/cover;color:#354623;border-color:#81944d}
+.rule .legend-icon.fragile {background:url(sandstone.webp) center/cover;color:#814531}

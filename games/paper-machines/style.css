@@ -24,3 +24,30 @@
 @media(max-height:430px) and (max-width:720px) {
   #simBadge { bottom: 43px; right: 6px; left: auto; max-width: 130px; padding: 4px; }
 }
+
+#tools { border-radius:9px 5px 11px 5px; }
+#palette button { border-color:#c9b490; border-radius:6px 10px 5px 7px; box-shadow:0 2px #90603619; }
+#palette button.active { background:#e4ebd2; border-color:#658062; color:#344b36; box-shadow:inset 3px 0 #50795d; }
+#hint { background:#fffbeeeb; border-left:3px solid #678a71; border-radius:2px 7px 5px 2px; box-shadow:0 2px 4px #6b482216; }
+#stage { box-shadow:inset 0 0 0 2px #fff9e8,0 2px #93755130; }
+#run { background:#426956; border-color:#405d48; }
+@media(min-width:1080px) and (min-height:600px){
+ .brief::before { content:""; width:70px; height:48px; background:url("motor.webp") center/contain no-repeat; }
+}
+@media(min-width:1080px) and (min-height:726px){
+ #tools { background:url("shavings.webp") center bottom 62px/74px auto no-repeat,url("../../assets/game-grain.svg") #fffaf0; }
+}
+dialog { background:#fff9eb url("../../assets/game-grain.svg"); border:1px solid #b99e74; }
+.modal-head { border-bottom:1px dashed #b99e74; }
+
+@media(max-width:720px) and (min-height:431px){
+ #palette { gap:2px; }
+ #palette button { min-width:54px; overflow-wrap:anywhere; }
+ :lang(zh-CN) #palette button, :lang(ja) #palette button, :lang(ko) #palette button { min-width:44px; }
+ #hint { text-wrap:pretty; }
+}
+@media(max-width:345px) and (min-height:431px){
+ #tools { gap:1px; }
+ :lang(zh-CN) #palette { gap:1px; padding-inline:0; }
+ :lang(zh-CN) #palette button { min-width:40px; }
+}

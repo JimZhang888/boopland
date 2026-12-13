@@ -3,12 +3,6 @@
   const E = window.ClimbUp, I = window.BooplandI18n, $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`climbUp.${key}`, values);
   const suits = ['♣', '♦', '♠', '♥'], suitKeys = ['clubs', 'diamonds', 'spades', 'hearts'];
-  const suitInk = [
-    'M12 4c-4-4-9 1-7 5l2 2C-1 9-1 21 7 20l4-2-1 5h7l-2-5c5 5 12 1 10-4-1-3-4-4-7-3 4-5-2-10-6-7Z',
-    'M13 2 23 12 13 24 3 12Z',
-    'M13 2C9 7 2 10 2 16c0 6 8 7 10 2l-2 5h7l-2-5c3 5 10 3 10-2 0-6-6-8-12-14Z',
-    'M13 24 3 14C-3 7 5-1 13 6c7-8 16 0 10 8Z'
-  ];
   const jokerInk = 'M13 2l2.7 7 7.9.7-6.1 5 2 7.5-6.5-4.3-6.5 4.3 2-7.5-6.1-5 7.9-.7Z';
   const names = ['you', 'friend1', 'friend2'];
   const avatar = [
@@ -31,12 +25,15 @@
     if (interactive) { el.type = 'button'; el.setAttribute('aria-pressed', 'false'); }
     const value = document.createElement('span'); value.className = 'card-rank'; value.textContent = rank(card);
     const suit = document.createElement('span'); suit.className = 'card-suit';
-    const mark = card.rank >= 16 ? jokerInk : suitInk[card.suit];
-    suit.innerHTML = `<svg viewBox="-1 0 28 26" focusable="false">
-      <path d="${mark}" fill="currentColor" opacity=".2" transform="translate(.45 1)"/>
-      <path d="${mark}" fill="currentColor" fill-opacity="${card.rank === 16 ? '.19' : '.86'}" stroke="currentColor" stroke-width=".7" stroke-linejoin="round"/>
-      <path d="M6 14q2.7-4.4 7.4-5.5m-4.7 7.8 5.9-5M11 18l5.3-4.2" stroke="#fff3d8" stroke-width=".65" fill="none" stroke-linecap="round" opacity=".68"/>
-    </svg>`;
+    if (card.rank >= 16) {
+      suit.innerHTML = '<svg viewBox="-1 0 28 26" focusable="false"><path d="' + jokerInk +
+        '" fill="' + (card.rank === 16 ? '#fff6d5' : '#d65c39') +
+        '" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+    } else {
+      suit.classList.add('ink-pip');
+      suit.dataset.suit = suits[card.suit];
+      suit.dataset.rank = rank(card);
+    }
     const corner = document.createElement('span'); corner.className = 'card-corner'; corner.textContent = card.rank >= 16 ? '' : rank(card) + suits[card.suit];
     for (const child of [value, suit, corner]) child.setAttribute('aria-hidden', 'true');
     el.append(value, suit, corner); el.setAttribute('aria-label', label(card));
@@ -140,6 +137,11 @@
     if (dialogKind === 'help') {
       $('dialog-title').textContent = t('rulesTitle');
       content.append(paragraph('rules1'));
+      const example = document.createElement('div');
+      example.className = 'deck-example';
+      example.setAttribute('aria-hidden', 'true');
+      example.innerHTML = '<b>5<i class="ink-pip" data-suit="♠"></i></b><b>6<i class="ink-pip" data-suit="♥"></i></b><b>7<i class="ink-pip" data-suit="♣"></i></b><b>8<i class="ink-pip" data-suit="♦"></i></b><b>9<i class="ink-pip" data-suit="♠"></i></b>';
+      content.append(example);
       const order = document.createElement('div'); order.className = 'rule-order'; order.textContent = `3 < 4 < … < 10 < J < Q < K < A < 2 < ☆ < ★`; order.setAttribute('aria-label', t('rankOrder')); content.append(order);
       const list = document.createElement('ul');
       for (const key of ['rules2','rules3','rules4']) { const li = document.createElement('li'); li.textContent = t(key); list.append(li); }

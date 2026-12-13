@@ -210,7 +210,7 @@ h1 {
   user-select: none;
 }
 
-.instrument img {
+.instrument .handle {
   width: 100%;
   height: clamp(108px,20vh,200px);
   object-fit: contain;
@@ -890,7 +890,7 @@ dialog::backdrop {
     width: 82px;
     margin: 0;
   }
-  .instrument img {
+  .instrument .handle {
     height: 53px;
   }
   .crank-caption {
@@ -1016,7 +1016,7 @@ dialog::backdrop {
     width: 100%;
     margin-bottom: 4px;
   }
-  .instrument img {
+  .instrument .handle {
     height: 49px;
   }
   #songs {
@@ -1131,7 +1131,7 @@ dialog::backdrop {
   .instrument {
     top: 49px;
   }
-  .instrument img {
+  .instrument .handle {
     height: 39px;
   }
 }
@@ -1151,15 +1151,12 @@ dialog::backdrop {
   display: block;
 }
 
-.mechanism img {
+.mechanism .handle {
   display: block;
 }
 
 .handle {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  position: relative;
   pointer-events: none;
 }
 
@@ -1231,7 +1228,7 @@ dialog::backdrop {
     margin: 0;
     align-self: center;
   }
-  .instrument img {
+  .instrument .handle {
     height: 31px;
   }
   .crank-caption {
@@ -1310,7 +1307,7 @@ dialog::backdrop {
     --side-width: clamp(140px,27vw,205px);
     grid-template-columns: var(--side-width) minmax(0,1fr);
   }
-  .instrument img {
+  .instrument .handle {
     height: clamp(50px,16dvh,78px);
   }
   #songs {
@@ -1407,7 +1404,7 @@ dialog::backdrop {
   .instrument {
     margin-bottom: 6px;
   }
-  .instrument img {
+  .instrument .handle {
     height: 57px;
   }
   .catalogue {
@@ -1424,7 +1421,7 @@ dialog::backdrop {
     width: 105px;
     top: 56px;
   }
-  .instrument img {
+  .instrument .handle {
     height: 72px;
   }
   .work {
@@ -1449,7 +1446,7 @@ dialog::backdrop {
   .instrument {
     width: 120px;
   }
-  .instrument img {
+  .instrument .handle {
     height: 83px;
   }
   .matrix {
@@ -1473,3 +1470,14 @@ dialog::backdrop {
 #instrument { background-image: linear-gradient(#fff3dca6, #fff3dca6), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
 .editor .paper { background: url("../../assets/game-grain.svg"), repeating-linear-gradient(0deg,#fff2d3 0 6px,#fff5de 7px 14px); box-shadow: 1px 4px 0 #a177433a, inset 0 0 0 2px #ebd7af; } .editor .cell[aria-pressed="true"]::before { box-shadow: inset 1px 2px 1px #2b251e87, 1px 1px 0 #fffcf7; }
 #reference { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
+
+#instrument { background: radial-gradient(ellipse,#fff8dfcc,#eed8a794),url("../../assets/paper-play/oak.webp") center/cover; border-radius: 7px 5px; }
+.crank-caption { color:#694b32; }
+.editor .paper {
+  background: url("../../assets/game-grain.svg"),linear-gradient(to right,#e9c996,#fff1ce 4%,#fff6de 52%,#fff1ce 96%,#e1bf8b);
+  box-shadow: inset 0 2px 4px #80542333,0 2px 1px #7c56311c;
+}
+.editor .cell[aria-pressed=true]::before { background:#30443c; box-shadow:inset 1px 2px 2px #1f241d,0 1px 0 1px #fffaf1; }
+.editor .cell.current[aria-pressed=true]::before { background:#bf613a; }
+#songs .song[aria-current=true] { background:#e5edda; box-shadow:inset 3px 0 #687e56; }
+.track-illustration { padding:1px; }

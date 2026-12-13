@@ -7,6 +7,12 @@
   let session = S.create({ seed: Date.now() }), selected = 'F5', orientation = 0, cursor = [4, 4];
   let size = 400, timer = null, notice = null, storageOK = true, restored = false, corrupt = false;
   let lastResult = '', focusBeforeDialog = null, pointerDown = false;
+  const tiles = ['moss', 'sky'].map(name => {
+    const tile = new Image();
+    tile.onload = draw;
+    tile.src = './' + name + '.webp';
+    return tile;
+  });
   const dialogs = [...document.querySelectorAll('dialog')];
   function load() {
     try {
@@ -49,8 +55,10 @@
   function pieceSVG(piece) {
     const shape = piece.variants[0], width = Math.max(...shape.map(c => c[0])) + 1;
     const height = Math.max(...shape.map(c => c[1])) + 1, unit = 8, ox = (44 - width * unit) / 2, oy = (38 - height * unit) / 2;
-    const cells = shape.map(([x, y]) => `<rect x="${ox + x * unit}" y="${oy + y * unit}" width="7.6" height="7.6" rx=".7"/>`).join('');
-    return `<svg viewBox="0 0 44 38" aria-hidden="true"><g fill="#afc884" stroke="#4f672f" stroke-width=".75">${cells}</g></svg>`;
+    const cells = shape.map(([x, y]) =>
+      '<image href="./moss.webp" x="' + (ox + x * unit) + '" y="' + (oy + y * unit) + '" width="8" height="8"/>'
+    ).join('');
+    return '<svg viewBox="0 0 44 38" aria-hidden="true">' + cells + '</svg>';
   }
   function buildPieces() {
     for (const piece of E.PIECES) {
@@ -130,22 +138,26 @@
         ctx.fillStyle = '#50433020';
         ctx.fillRect(px + 2.2, py + 3, c - 2.5, c - 2.9);
       }
-      const wash = ctx.createLinearGradient(px,py,px+c*.4,py+c);
-      wash.addColorStop(0,preview && !valid ? '#e7a991' : player === 0 ? '#c6d998' : '#b7d4d7');
-      wash.addColorStop(.68,color);
-      wash.addColorStop(1,preview && !valid ? '#ae6955' : player === 0 ? '#87a55c' : '#769ba9');
-      ctx.fillStyle = wash;
-      const radius=Math.min(4,c*.15);
-      ctx.beginPath();
-      ctx.roundRect(px+1.1,py+1.3,c-2.4,c-2.6,[radius,radius-variation,radius,radius*.8]);
-      ctx.fill();
-      ctx.strokeStyle = '#faf5d9a0';
-      ctx.lineWidth = .75;
-      ctx.beginPath();
-      ctx.moveTo(px + c * .16, py + c * .48);
-      ctx.lineTo(px + c * .20, py + c * .22);
-      ctx.lineTo(px + c * .56, py + c * .18 + variation);
-      ctx.stroke();
+      if (valid && tiles[player].naturalWidth) {
+        ctx.drawImage(tiles[player], px, py, c, c);
+      } else {
+        const wash = ctx.createLinearGradient(px,py,px+c*.4,py+c);
+        wash.addColorStop(0,preview && !valid ? '#e7a991' : player === 0 ? '#c6d998' : '#b7d4d7');
+        wash.addColorStop(.68,color);
+        wash.addColorStop(1,preview && !valid ? '#ae6955' : player === 0 ? '#87a55c' : '#769ba9');
+        ctx.fillStyle = wash;
+        const radius=Math.min(4,c*.15);
+        ctx.beginPath();
+        ctx.roundRect(px+1.1,py+1.3,c-2.4,c-2.6,[radius,radius-variation,radius,radius*.8]);
+        ctx.fill();
+        ctx.strokeStyle = '#faf5d9a0';
+        ctx.lineWidth = .75;
+        ctx.beginPath();
+        ctx.moveTo(px + c * .16, py + c * .48);
+        ctx.lineTo(px + c * .20, py + c * .22);
+        ctx.lineTo(px + c * .56, py + c * .18 + variation);
+        ctx.stroke();
+      }
       if (player === 1 || (preview && !valid)) {
         ctx.save(); ctx.beginPath(); ctx.rect(px + 2, py + 2, c - 4, c - 4); ctx.clip();
         ctx.strokeStyle = player === 1 ? '#476e815c' : '#843f3766'; ctx.lineWidth = .8;
@@ -168,7 +180,10 @@
   }
   function draw() {
     const game = session.game, c = size / E.SIZE;
-    ctx.clearRect(0, 0, size, size); ctx.fillStyle = '#fff6df'; ctx.fillRect(0, 0, size, size);
+    ctx.clearRect(0, 0, size, size);
+    const paper = ctx.createLinearGradient(0,0,size*.3,size);
+    paper.addColorStop(0,'#fffaf0'); paper.addColorStop(1,'#f7e6bf');
+    ctx.fillStyle = paper; ctx.fillRect(0,0,size,size);
     ctx.strokeStyle = '#7e6e5319'; ctx.lineWidth = .7;
     for (let row = 0; row < E.SIZE; row++) {
       ctx.beginPath();

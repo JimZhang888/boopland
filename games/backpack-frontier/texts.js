@@ -2,6 +2,8 @@
   'use strict';
   const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
   const rows={
+    goal:['走完 16 站，赢下 10 场，送达云端邮站。','Reach Cloud Post with 10 wins in 16 stops.','16駅で10勝して、雲の郵便所を目指そう。','16개 정거장에서 10승을 거두고 구름 우체국에 도착하세요.','Rejoignez le Relais des nuages avec 10 victoires en 16 étapes.','Erreiche die Wolkenpost mit 10 Siegen in 16 Etappen.','Llega al Correo de las nubes con 10 victorias en 16 etapas.','Chegue ao Correio das nuvens com 10 vitórias em 16 etapas.'],
+    quickStart:['在小铺挑选装备，点选后放进行囊。摆好位置，就可以出发战斗了。','Pick gear at the shop. Select an item, then tap a spot in your pack. Battle when ready.','売店で道具を選び、リュックのマスをタップして配置。準備ができたら戦闘へ。','상점에서 장비를 고르고 배낭의 칸을 눌러 넣으세요. 준비되면 전투를 시작하세요.','Choisissez un objet en boutique, puis touchez une case du sac pour le ranger. Lancez le combat quand tout est prêt.','Wähle im Laden Ausrüstung und tippe dann auf ein Feld im Rucksack. Beginne den Kampf, sobald du bereit bist.','Elige equipo en la tienda y toca una casilla de la mochila para colocarlo. Cuando termines, inicia el combate.','Escolha um item na loja e toque em um espaço na mochila para guardá-lo. Quando terminar, entre em combate.'],
     title:['背包远征','Backpack Frontier','リュックの遠征','배낭 원정','Sac en expédition','Rucksack-Expedition','Expedición de mochila','Expedição de mochila'],
     subtitle:['山路上的十六枚邮戳','Sixteen stamps along the trail','山道で集める16のスタンプ','산길에서 모으는 열여섯 도장','Seize tampons sur le sentier','Sechzehn Stempel am Weg','Dieciséis sellos del sendero','Dezesseis carimbos na trilha'],
     stage0:['苔石溪谷','Moss Creek','苔の渓谷','이끼 계곡','Ruisseau moussu','Moosbach','Arroyo musgoso','Riacho de musgo'],

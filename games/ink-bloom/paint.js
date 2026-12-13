@@ -1,9 +1,9 @@
 'use strict';
 const painter = (() => {
   const canvas=document.querySelector('#field'), g=canvas.getContext('2d');
-  const {at,oval,shape,ink,random,star,palettes,flower,leaf,bee}=Art;
+  const {at,oval,shape,ink,random,star,palettes,flower,bee}=Art;
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const sprites=new Map(), ground=document.createElement('canvas');
+  const ground=document.createElement('canvas');
   let size, left, top, field, state, raf, effect, preview, layers;
   // Join the outside hex edges into a scalloped contour. Shared edges disappear.
   function border(mask) {
@@ -40,75 +40,53 @@ const painter = (() => {
     }
     return path;
   }
-  function sprite(k,i) {
-    const key=k*4+i;
-    if(!sprites.has(key)) {
-      const c=document.createElement('canvas');
-      c.width=c.height=288;
-      const ctx=c.getContext('2d');
-      at(ctx,144,144,2.88,0,g=>flower(g,k,i));
-      sprites.set(key,c);
-    }
-    return sprites.get(key);
-  }
   function context(g) {
     g.setTransform(size,0,0,size,left,top);
     g.lineJoin=g.lineCap='round';
+    g.imageSmoothingQuality='medium';
   }
   function background() {
     const b=ground.getContext('2d');
     context(b);
-    const rand=random(6374);
-    const island=border(field.full);
-    b.save();b.translate(1,4);shape(b,island,'#c0a8845c','#c0a8845c',23);b.restore();
-    shape(b,island,'#fffae8','#998a69',21);
-    shape(b,island,'#dfe8c9','#fffced',18);
-    shape(b,island,'#e5ebd1','#c0c99d',4);
+    const rand=random(6374), island=border(field.full);
+    // A pale wash follows the garden, leaving holes and islands on bare paper.
+    for(const width of [24,14,6])shape(b,island,'#c7cc8420','#c7cc8416',width);
     for(const c of field.cells) {
       const x=c.x*100,y=c.y*100;
-      const angle=rand()*6.28;
-      for(let j=0;j<3;j++) {
-        at(b,x,y,.92+rand()*.23,angle+j*2.2,()=>{
-          b.translate(0,-17);leaf(b,j%2);
-        });
+      const wash=b.createRadialGradient(x,y,8,x,y,63);
+      wash.addColorStop(0,'#a7ae555c');
+      wash.addColorStop(1,'#c6ce8100');
+      oval(b,x,y,64,64,wash);
+      const angle=rand()*Math.PI;
+      for(let j=0;j<2;j++) {
+        const a=angle+j*3.25,dx=Math.sin(a),dy=-Math.cos(a);
+        // Shorter sprigs between neighbours, with a little more growth at the rim.
+        const outside=!c.near.some(d=>(d.x-c.x)*dx+(d.y-c.y)*dy>.78);
+        at(b,x+dx*31,y+dy*31,(outside?1.22:.87)+rand()*.15,a,Art.sprig);
       }
-      for(let j=0;j<5;j++){
-        const t=rand()*6.28;
-        oval(b,x+Math.cos(t)*45,y+Math.sin(t)*45,1.35,1.9,'#83966385');
-      }
-      // Leave narrow gaps between islands legible.
       if(c.near.length>4)continue;
       for(let j=0;j<6;j++) {
         const a=j*Math.PI/3,dx=Math.cos(a),dy=Math.sin(a);
-        if(field.cells.some(d=>Math.hypot(c.x+dx-d.x,c.y+dy-d.y)<.96)||rand()>.34)continue;
-        at(b,x+dx*56,y+dy*56,.55+rand()*.22,a+Math.PI/2,g=>{
-          at(g,0,0,1,.5,leaf);
-          at(g,0,-1,.78,-.59,g=>leaf(g,true));
-          shape(g,'M0 0 Q-3 -20 3 -35',null,'#697654',1.35);
-          oval(g,3,-35,3,4,'#fcdf90',ink);
+        if(field.cells.some(d=>Math.hypot(c.x+dx-d.x,c.y+dy-d.y)<.96)||rand()>.31)continue;
+        at(b,x+dx*45,y+dy*45,.84+rand()*.35,a+Math.PI/2+rand()*.6-.3,()=>{
+          shape(b,'M0 8Q-5 -7 1 -18M-2 -5Q-5 -11 -11 -9',null,'#849356',1.1);
+          oval(b,1,-18,3.1,3.7,'#ffcf6a','#bc8843',.9);
+          oval(b,-11,-9,2.5,2.6,'#fffdf0','#ac9150',.85);
+          oval(b,10,-5,1.6,1.6,'#c3924b');
         });
       }
-    }
-    for(const [x,y,a] of [[-1,-.57,-.4],[1,.65,2.5],[-1,.67,-1],[1,-.64,1.6]]) {
-      at(b,(canvas.width/2-left)/size+x*canvas.width*.423/size,
-        (canvas.height/2-top)/size+y*canvas.height*.51/size,.7,a,()=>{
-          if(field.cells.some(c=>Math.hypot(c.x*100-(b.getTransform().e-left)/size,c.y*100-(b.getTransform().f-top)/size)<100))return;
-          oval(b,0,0,6,11,'#f3ac91','#98664d',1,.72);
-          oval(b,16,-17,2,2,'#bf9462');oval(b,23,-12,1.2,1.2,'#bf9462');
-          oval(b,-10,7,4,7,'#f8cda1','#b38b67',1,1.2);
-        });
     }
   }
   function resize() {
     if(!field)return;
-    const d=Math.min(devicePixelRatio||1,3);
+    const d=Math.min(3,Math.max(1.5,devicePixelRatio||1));
     canvas.width=ground.width=Math.max(1,Math.round(canvas.clientWidth*d));
     canvas.height=ground.height=Math.max(1,Math.round(canvas.clientHeight*d));
     const xs=field.cells.map(c=>c.x),ys=field.cells.map(c=>c.y);
     const w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys);
-    size=Math.min(canvas.width/(w+1.87),canvas.height/(h+1.96),d*132)/100;
+    size=Math.min(canvas.width/(w+1.56),canvas.height/(h+1.6),d*150)/100;
     left=(canvas.width-size*100*w)/2-size*Math.min(...xs)*100;
-    top=(canvas.height-size*100*(h-.08))/2;
+    top=(canvas.height-size*100*h)/2;
     background();
     draw(performance.now());
   }
@@ -122,24 +100,28 @@ const painter = (() => {
     g.drawImage(ground,0,0);
     context(g);
     const tint=palettes[state.color];
-    shape(g,layers,'#fffbef',ink,4.5);
-    shape(g,layers,tint[0]+'88','#fffcdf',2.4);
-    g.setLineDash([4,5]);shape(g,layers,null,tint[1],1.75);g.setLineDash([]);
+    shape(g,layers,'#fffaf0','#fffdf1',7);
+    shape(g,layers,tint[0]+'71',tint[1]+'5c',4);
+    g.setLineDash([5,5]);shape(g,layers,null,tint[1],2.2);g.setLineDash([]);
+    if(preview) {
+      shape(g,preview.path,'#fffbea92','#fffdf3',6);
+      g.setLineDash([3,6]);shape(g,preview.path,null,'#43623b',2.6);g.setLineDash([]);
+    }
     const rand=random(9477);
     for(const [i,c] of field.cells.entries()) {
-      const mine=!!(state.mask & c.bit), next=!!(preview & c.bit);
+      const mine=!!(state.mask & c.bit), next=!!(preview && (preview.mask & c.bit));
       const x=c.x*100,y=c.y*100;
-      let scale=mine?1:.86, k=mine?state.color:c.color;
+      let scale=mine?1:.91, k=mine?state.color:c.color;
       let rotate=(rand()-.5)*.6;
       if(effect&&mine) {
         const t=(elapsed-effect.delays[i])/310;
         const fresh=!(effect.old.mask & c.bit);
         if(t<.23&&!fresh)k=effect.old.color;
-        if(t<0&&fresh)scale=.86;
+        if(t<0&&fresh)scale=.91;
         if(t>=0&&t<1) {
           const fold=Math.min(1,t*2.2);
           scale=1+.16*Math.sin(t*Math.PI)-(fresh?.26:.49)*Math.sin(fold*Math.PI);
-          if(fresh)scale-=.14*(1-fold);
+          if(fresh)scale-=.09*(1-fold);
           rotate+=Math.sin(t*6.28)*.09;
           if(t>.1) {
             g.globalAlpha=(1-t)*(fresh?1:.68);
@@ -150,19 +132,19 @@ const painter = (() => {
         }
       }
       if(next) {
-        g.setLineDash([5,4]);oval(g,x,y,47,47,'#fff9eb95',ink,1.6);g.setLineDash([]);
-        scale=.97;
+        oval(g,x,y,46,46,'#fffef6d9');
+        scale=1.02;
       }
-      at(g,x,y,scale,rotate,g=>g.drawImage(sprite(k,i%4),-50,-50,100,100));
+      at(g,x,y,scale,rotate,g=>flower(g,k));
       if(c.mark) {
         oval(g,x,y,17,17,'#fffbea',ink,1.5);
-        star(g,x,y,15);
+        star(g,x,y,15.5);
       }
     }
     for(const c of field.cells) if(c.mark) {
-      const x=c.x*100+29,y=c.y*100-32;
+      const x=c.x*100+30,y=c.y*100-34;
       const hop=effect?Math.sin(Math.PI*Math.min(1,elapsed/475)):0;
-      at(g,x+hop*7,y-hop*12,.85,-.32-hop*.18,bee);
+      at(g,x+hop*7,y-hop*8,1,-.12-hop*.18,bee);
     }
     if(effect) {
       const r=random(8716);
@@ -182,7 +164,7 @@ const painter = (() => {
   }
   function display(game,now,old) {
     const changed=field!==game;
-    field=game; state=now; preview=0n; effect=null;
+    field=game; state=now; preview=null; effect=null;
     layers=border(now.mask);
     if(old&&!motion.matches) {
       // Start a wave at each bee. Route around open paper and unclaimed flowers.
@@ -200,7 +182,7 @@ const painter = (() => {
     }
     if(changed)resize();else draw(performance.now());
   }
-  function highlight(mask) { preview=mask;draw(performance.now()); }
+  function highlight(mask) { preview=mask?{mask,path:border(mask)}:null;draw(performance.now()); }
   function pick(e) {
     const rect=canvas.getBoundingClientRect();
     const x=((e.clientX-rect.left)*canvas.width/rect.width-left)/size;
@@ -209,5 +191,5 @@ const painter = (() => {
   }
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener('visibilitychange',()=>draw(performance.now()));
-  return {display,highlight,pick};
+  return {display,highlight,pick,resize};
 })();

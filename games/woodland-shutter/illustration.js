@@ -10,46 +10,21 @@
   const trans = (x,y) => 'translate('+f(x)+' '+f(y)+')';
   const place = (s,x,y,k=1,rot=0) => group(s,trans(x,y)+' rotate('+f(rot)+') scale('+f(k)+')');
   function rng(seed) { return () => ((seed = (Math.imul(seed,1664525) + 1013904223)>>>0) / 4294967296); }
-  // Plumage, head, breast, wing, rump, and bill for each species.
-  const plumage = [
-    ['#a48e6f','#a18c70','#bf7655','#8b795f','#e1d3b2',10],
-    ['#749591','#648a8c','#ba845f','#567c82','#d8b688',21],
-    ['#536059','#606962','#e0d7bb','#4a544f','#c47b66',15],
-    ['#929c94','#566158','#e7e1cd','#687970','#e1dcca',10],
-    ['#82979b','#81979b','#cfaa82','#6b8283','#d4ba92',13],
-    ['#8b9c78','#7d999f','#d3bd7b','#708b90','#d8ce9b',7]
+  // Anchor each breast at (0,0) for the exposure model, with feet on the perch.
+  const plates = [
+    ['robin',-30,-30,54,49], ['kingfisher',-35,-28,70,44],
+    ['woodpecker',-40,-26,73,43], ['wagtail',-53,-28,82,45],
+    ['nuthatch',-39,-23,69,39], ['bluetit',-34,-26,59,40],
+    ['dive',-36,-44,74,58]
   ];
   function bird(index, p={}) {
-    if (index === 0) {
-      const singing = p.beak > .3 ? path('M25 -19l6 -5m-4 8 7 -1m-7 5 5 3','none','#815c33',1.8) : '';
-      return '<image x="-30" y="-30" width="54" height="49" preserveAspectRatio="xMidYMid meet" href="./robin.webp" pointer-events="none"/>' + singing;
-    }
-    const [back,head,chest,wing,rump,bill] = plumage[index], open = p.beak||0;
-    const long = [0, -5, 2, 16, -5, -3][index], lean = [0,2,3,0,1,-2][index];
-    let art = path('M-6 7 Q-6 14 -9 17 l-6 1 m6 -1 5 1 M3 8 Q3 14 1 17 l-5 2 m5 -2 5 1','none',ink,1.25);
-    art += group(path('M-9 0 Q-'+(25+long)+' 3 -'+(37+long)+' 13 l2 2 6 -1 -2 2 Q-16 12 -5 8Z',wing,ink,1.15) +
-      path('M-13 5 L-'+(32+long)+' 13','none','#c7c5ac',.85),'rotate('+f((p.tail||0)*50)+' -10 4)');
-    art += path('M-22 4 Q-17 -9 -4 -12 Q4 -14 11 -12 Q21 -7 20 2 C17 13 5 18 -6 14 Q-16 13 -22 4Z',back,ink,1.15);
-    art += path('M-20 4 Q-13 6 -7 3 Q3 0 10 -5 L19 -3 Q21 7 10 12 Q-8 20 -20 4Z',rump);
-    art += path('M1 -8 C3 -19 9 -23 18 -21 Q27 -20 27 -11 Q26 -4 21 -1 Q20 7 10 11 Q3 7 1 -1Z',head,ink,1.05);
-    art += path('M8 -12 Q15 -17 22 -13 L26 -10 Q26 -7 21 -3 Q21 5 13 8 Q5 5 4 -1Z',chest);
-    if (index===1) art += path('M2 -15 Q11 -26 22 -21 L25 -18 Q14 -21 3 -12Z','#58888c') + path('M8 -6 q4 2 8 0 l-3 5 -6 1Z','#efe2c6');
-    if (index===2) art += path('M5 -15 q3 -7 10 -7 l-1 5 -6 3Z','#b56b5b') + path('M13 -14 q9 -4 12 0 l-2 3 -8 1Z','#f1ebd6') + path('M-7 11 q7 -6 14 1 l-8 3Z','#b66b57');
-    if (index===3) art += path('M7 -15 q6 0 13 -3 l5 3 -6 6 -9 1Z','#eae5d3') + path('M12 -5 q5 1 10 -1 l-4 8 -6 1 -4 -6Z','#465149');
-    if (index===4) art += path('M2 -12 Q13 -16 27 -13 l-2 3 Q12 -11 2 -8Z','#414d49');
-    if (index===5) art += path('M5 -17 Q12 -27 22 -20 l2 2 Q14 -20 7 -15Z','#728c96') + path('M5 -12 q7 -7 19 -4 l2 5 -7 6 -10 -1Z','#eee9d7') + path('M4 -12 q11 -1 21 -3 l1 2 -12 4 -6 2Z','#475b58');
-    const wingDrawing = path('M5 -5 C-1 -12 -13 -8 -19 0 L-'+(27+lean)+' 8 Q-16 9 -8 5 Q-2 7 5 -5Z',wing,ink,1.05)
-      + path('M0 -5 Q-8 -4 -16 3 M1 -2 Q-5 2 -11 4 M-8 -3 l-11 8 M-12 -1 l-10 7','none','#d4ccb0',.85)
-      + path('M-3 -6q-4 1-6 3m1 2-2 1.8m-3 .2-3.2 2.1m.2 1.4-2.7 1.4m-4-.1 2.1-1.4','none','#454c415e',.55);
-    art += group(wingDrawing,'rotate('+f((p.wing||0)*63)+' 0 -5)');
-    if(index===2) art += path('M-5 -5 l3 0 m-10 3 3 -1 m-8 4 3 -1 m3 1 3 -1','none','#e9e5d2',2.2);
-    if(index===5 || index===3) art += path('M-11 -5 l7 2 -9 1Z','#e1ddc6');
-    art += path('M25 -14 l'+bill+' '+f(1-open*2)+' -'+(bill-1)+' 3Z','#655e50',ink,.8);
-    if(open>.03) art += path('M25 -11 l9 '+f(1+open*2)+' -9 0Z','#8a715c',ink,.7);
-    art += ellipse(20,-15,2.25,2.25,'#2d372f','#e4d9c1',.65) + ellipse(20.55,-15.7,.63,.63,'#f9f3df');
-    art += path('M9 -13q3 -3 6-3 m-4 4.1 3-1.3m-3 17 2.5-1.1m-7 5 2.9-1.7','none','#f0ddbb',.66);
-    art += path('M4 8 l1 1 m1 -3 2 1 m-10 5 2 1 m6 -2 1 1 m11 -16 2 0 m-8 -13 2 -1','none','#716e5e',.7);
-    return art;
+    const [name,x,y,w,h]=plates[index===1 && p.wing>.34 ? 6 : index];
+    const image=`<image x="${x}" y="${y}" width="${w}" height="${h}" href="./${name}.webp" pointer-events="none"/>`;
+    if(index===0 && p.beak>.3) return image+path('M25 -19l6 -5m-4 8 7 -1m-7 5 5 3','none','#815c33',1.8);
+    if(index!==3 || !p.tail) return image;
+    // The tail pivots at the rump while both feet stay on the rock.
+    const crop = (left,width) => `<svg x="${left}" y="${y}" width="${width}" height="${h}" viewBox="${left} ${y} ${width} ${h}" overflow="hidden">${image}</svg>`;
+    return group(crop(x,31),'rotate('+f(p.tail*50)+' -23 -1)') + crop(-24,53);
   }
   function liveBird(p) {
     if (!p) return '';

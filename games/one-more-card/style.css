@@ -39,7 +39,7 @@ svg:not(.symbols) { width: 21px; height: 21px; fill: none; stroke: currentColor;
 .map {
   grid-area: map; display: grid; grid-template-rows: auto minmax(0,1fr) auto; min-height: 0; min-width: 0;
   position: relative; isolation: isolate; padding: 19px;
-  background: #f1ead3 url("map.svg") center / cover no-repeat;
+  background: #f1ead3 url("../../assets/game-grain.svg");
   border: 1px solid #9c9e86; border-radius: 3px 6px 3px 5px; box-shadow: 1px 3px 0 #c6c7b452;
 }
 .map::before { content: ""; position: absolute; inset: 6px; border: 1px solid #a99e775c; pointer-events: none; z-index: -1; }
@@ -230,7 +230,16 @@ dialog form a { display: inline-flex; align-items: center; min-height: 44px; fon
 .card-art { filter: drop-shadow(0 2px 0 #8e59222b); }
 
 /* Play surface */
-.card-space { background-image: linear-gradient(#fff4d8a6, #fff4d8a6), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+.card-space { background:radial-gradient(ellipse closest-side,#9b682630,transparent); }
+.map .card-art { height:49%; width:80%; }
+.map[data-event="trap"] #face, .map[data-event="bust"] #face {
+  border-color:#a34e2f; box-shadow:inset 0 0 16px #c54a253d;
+}
+.map #card-art, .inventory #counts img {
+  mask-image:linear-gradient(transparent, black 6% 94%,transparent),linear-gradient(90deg, transparent, black 7% 93%,transparent);
+  mask-composite:intersect;
+  filter:none;
+}
 .playing-card #face { background: url("./etching.webp") center / 100% 100% no-repeat #fff3dd; }
 .playing-card { border-color: #79563380; box-shadow: inset 0 0 0 2px #fff9e749, inset 0 0 0 3px #79563327, 1px 2px 0 #79563327; border-radius: 6px 8px 5px 8px; }
 .inventory { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

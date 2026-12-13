@@ -338,22 +338,15 @@
     var d='';
     for(var y=9;y<275;y+=6) d+='M6 '+y+'L54 '+(y-5);
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 280" aria-hidden="true" focusable="false">'+
-      rect(1,1,58,278,'rx="2.6" fill="'+PAPER+'" stroke="#bab9a6"')+rect(5,5,50,270,'rx="1" fill="#718168"')+lines(d,'#c4ceb5',.65)+
+      rect(1,1,58,278,'rx="2.6" fill="'+PAPER+'" stroke="#bab9a6"')+rect(5,5,50,270,'rx="1" fill="#416b65"')+lines(d,'#b4c9aa',.85)+
       rect(9,10,42,260,'fill="none" stroke="#dce2c9" stroke-width=".8"')+
-      path('M30 104L47 140L30 176L13 140Z','fill="#eceddb" stroke="#53684b"')+
+      path('M30 104L47 140L30 176L13 140Z','fill="#f9df92" stroke="#71452b"')+
       group(path('M30 122L38 130L30 138L22 130Z M30 142L38 150L30 158L22 150Z M18 140H42M30 116V164'),'', '#62765a',1.1)+'</svg>';
   }
 
   function avatar(index) {
-    var one = index % 2 === 0;
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'+
-      '<path d="M5 31 Q4 6 31 5 Q59 5 59 32 Q58 59 32 59 Q7 59 5 31 Z" fill="'+(one?'#e3e8d8':'#e9dfd0')+'" stroke="#bec4b0"/>'+
-      '<g stroke="#535b49" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+
-      '<path d="M16 53 Q16 41 26 39 L38 39 Q49 43 49 53" fill="'+(one?'#aab89d':'#baa58c')+'"/>'+
-      '<path d="M23 24 Q21 16 31 16 Q43 16 42 28 L40 36 Q34 43 27 37 Q22 33 23 24 Z" fill="#fff7e4"/>'+
-      (one?'<path d="M21 25 Q17 12 31 11 Q45 11 44 26 L40 24 L39 20 Q31 24 24 21 Z" fill="#69715d"/><path d="M20 22 L15 24 M44 22 L49 23" fill="none"/>':'<path d="M21 26 Q17 15 30 13 Q46 14 44 27 L40 24 Q37 17 31 19 Q27 25 21 26 Z" fill="#786e5b"/><path d="M19 19 Q13 15 18 12 Q23 10 24 15" fill="#786e5b"/>')+
-      '<path d="M27 28 L28 28 M35 28 L36 28 M30 33 Q33 35 35 32 M29 39 L33 44 L37 39 M33 44 L33 54" fill="none"/>'+
-      '<path d="M10 49 L14 51 M50 14 L54 16" fill="none" opacity=".35"/></g></svg>';
+    const portrait = index % 2 ? 'aunt' : 'uncle';
+    return '<img src="./'+portrait+'.webp" alt="">';
   }
   return {card:card, back:back, avatar:avatar};
 });

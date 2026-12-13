@@ -3,7 +3,7 @@
   const bootsArt = typeof Image === 'function' ? new Image() : null;
   if (bootsArt) bootsArt.src = './boots.webp';
   const fallArt = typeof Image === 'function' ? new Image() : null;
-  if (fallArt) fallArt.src = './fall.webp';
+  if (fallArt) fallArt.src = './leap.webp';
   const {Descent,W,H,MAX_FLOORS}=CoreDescent;
   const ZONE_FLOORS=Math.ceil(MAX_FLOORS/5);
   const game=new Descent();
@@ -27,19 +27,13 @@
   function backdrop(){
     const zone=Math.min(4,Math.floor(game.floor/ZONE_FLOORS));
     ctx.fillStyle=['#fbe9c8','#f1d4ac','#dfe8cf','#edd5be','#efd5b0'][zone];ctx.fillRect(0,0,W,H);
-    ctx.strokeStyle='#bcb79e26';ctx.lineWidth=.6;
-    const offset=game.camera*.28%26;
-    for(let y=-offset;y<H;y+=26){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
-    for(let x=0;x<W;x+=26){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    // Fine graphite speckle and slightly irregular strata stay attached to the earth.
-    for(let i=0;i<330;i++){const x=noise(i+17)*W,y=(noise(i+700)*H-game.camera*.2%H+H)%H;ctx.fillStyle=i%3?'#82786215':'#fcfaf08c';ctx.fillRect(x,y,1+(i%2),1);}
     const base=Math.floor(game.camera/90);
     for(let row=base-1;row<=base+9;row++){
       const y=row*90-game.camera;
       const a=15+noise(row+2)*13,b=14+noise(row+20)*15;
-      line([[0,y],[a,y+5],[a+5,y+27],[a-5,y+61],[a+3,y+90],[0,y+92]],'#815235',1,row,true,'#b27e4dbf');
+      line([[0,y],[a,y+5],[a+5,y+27],[a-5,y+61],[a+3,y+90],[0,y+92]],'#815235',1,row,true,'#955b39a8');
       hatch(0,y,Math.max(a-5,4),90,'#603c285e',7);
-      line([[W,y],[W-b,y-5],[W-b-4,y+29],[W-b+4,y+67],[W-b-2,y+90],[W,y+92]],'#815235',1,row+30,true,'#b27e4dbf');
+      line([[W,y],[W-b,y-5],[W-b-4,y+29],[W-b+4,y+67],[W-b-2,y+90],[W,y+92]],'#815235',1,row+30,true,'#955b39a8');
       hatch(W-b+5,y,b,90,'#603c285e',7);
       if(row%3===0){ctx.save();ctx.translate(row%2?W-56:49,y+40);ctx.rotate(row*.7);if(zone===2)gem(0,0,13);else if(zone===1){for(let i=1;i<5;i++)ellipse(0,0,i*3,i*2,'#aba18b',null,.7);line([[-15,0],[15,0]],'#aba18b',.7);}else{line([[-7,-8],[5,-6],[11,3],[1,9],[-8,4]],'#b1a78e',.75,row,true);line([[-7,-8],[0,0],[11,3]],'#b1a78e',.6);}ctx.restore();}
       if(row>2&&row%2===0){ctx.fillStyle='#aaa18b';ctx.font='10px Georgia';ctx.textAlign='right';ctx.fillText(String(Math.max(0,Math.floor((row*90-220)/82))).padStart(3,'0'),W-33,y+15);}
@@ -56,6 +50,7 @@
     if(y<-25||y>H+35)return;
     ctx.save();
     if(platform.timer!==null){ctx.globalAlpha=Math.max(.15,platform.timer/.55);if(!reduced)ctx.translate(Math.sin(game.time*65)*1.4,0);}
+    line([[x+4,y+13],[x+w-2,y+13]],'#65402b38',5,platform.id);
     if(platform.type==='spike'){
       line([[x,y+3],[x+w,y+3],[x+w,y+12],[x,y+13]],rust,1.3,platform.id,true,'#dac2aa');
       for(let i=3;i<w-12;i+=15)line([[x+i,y+3],[x+i+7,y-11],[x+i+14,y+3]],rust,1.2,i,true,'#c56a43');
@@ -67,7 +62,9 @@
     }else{
       const fill=platform.type==='crumble'?'#dda57b':platform.type==='belt'?'#8cb7b3':platform.row===MAX_FLOORS?'#d8ad7f':'#e9ae59';
       line([[x,y+1],[x+w*.34,y-1],[x+w,y],[x+w-2,y+12],[x+3,y+14]],ink,1.4,platform.id,true,fill);
-      hatch(x+4,y+4,w-8,8,'#8e816360',8);
+      line([[x+2,y+2],[x+w*.4,y+1],[x+w-3,y+2]],'#fff1c3',2,platform.id);
+      for(const sx of [x+7,x+w-8])ellipse(sx,y+6,1.45,1.35,'#755236','#ad7348',.7);
+      if(platform.type!=='belt')ellipse(x+w*.32,y+6,4,1.4,'#a96f38',null,.8);
       line([[x+5,y+9],[x+w*.31,y+7.5],[x+w*.58,y+9],[x+w-6,y+8]], '#925d38', .8);
       line([[x+w*.45,y+10],[x+w*.6,y+11.5],[x+w*.83,y+10]], '#f6ead2', .8);
       if(platform.type==='crumble'){
@@ -88,6 +85,7 @@
     const leg=walking?Math.sin(game.time*18)*5:0;
     const pose = p.standing === null ? fallArt : bootsArt;
     if (pose?.naturalWidth) {
+      if (p.standing !== null) ellipse(0,15,15,2.4,'#75492a33','#75492a44',.6);
       const h = 48, w = h * pose.naturalWidth / pose.naturalHeight;
       ctx.drawImage(pose, -w / 2, 15 - h - Math.abs(leg) * .4, w, h);
       ctx.restore();

@@ -157,7 +157,6 @@
   document.addEventListener('visibilitychange', () => { lastTime = performance.now(); save(); refresh(); });
   window.addEventListener('pagehide', save);
   $('title-icon').innerHTML = A.icon('sprout');
-  $('landscape').innerHTML = A.landscape;
   $('coop-art').innerHTML = A.coop; $('workshop-art').innerHTML = A.workshop;
   document.querySelectorAll('[data-icon]').forEach(n => { n.innerHTML = A.icon(n.dataset.icon); });
   I.apply(); save(); refresh();

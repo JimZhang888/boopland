@@ -28,3 +28,8 @@ dialog{overflow:hidden}
 .pencil-doodle { color: #ab672d; }
 .meter { background-color: #e8d5b4; }
 .life-info { color: #95432a; }
+
+.paper-stage canvas {box-shadow:0 0 0 3px #fffaf0,1px 4px 0 #bea684,1px 7px 10px #61472729}
+.controls .pencil-doodle {color:transparent;background:url(pencil.webp) center/contain no-repeat}
+.dashboard .meter {box-shadow:inset 0 1px 2px #98582235}
+.modal-paper .mini-art {background-color:#fff9ed}

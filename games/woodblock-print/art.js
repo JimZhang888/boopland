@@ -1,6 +1,6 @@
 /* Original relief-print motifs. An open cut in a block lets earlier ink show through. */
 const WoodArt = (() => {
-  const inks = { jade: '#778971', clay: '#ad6f60', soot: '#3e5048', ochre: '#bd9d67' };
+  const inks = { jade: '#648163', clay: '#c8593d', soot: '#35463f', ochre: '#bd8c43' };
   const path = d => '<path fill-rule="evenodd" d="' + d + '"/>';
   const line = (d, w = 1) => '<path fill="none" stroke="currentColor" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" d="'+d+'"/>';
   const at = (x, y, scale, angle, content) => '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+')">'+content+'</g>';
@@ -52,6 +52,13 @@ const WoodArt = (() => {
   ];
   windowScene[2] += at(84,158,1,0,roofTiles)+at(176,160,.7,0,roofTiles)+lines(['M55 178h20v13H55zM65 178v13m-10 -7h20','M158 168h12v13h-12zm6 0v13','M101 196v-12h12v12','M87 84l-3 8m23 -19 -2 6m16 13 -3 8m35 12 -2 6m-88 11 -3 8m133 -46 -3 9','M30 202q30 -3 44 -1m40 6 29 -1'],1.25);
   windowScene[3] += lines(['M20 37h199v188H20z','M26 53h11v9H26zm180 0h8v9h-8zM28 203h10v9H28zm176 0h8v10h-8z'],1.2);
+  // Fine cuts and short ink ridges move with the corresponding block.
+  lotus[0] += lines(['M25 194q11-3 32-1m82 17q18-2 38-1m-25 6 13-1','M51 243q16 2 32 0m-20 4h10m116-56h17m-14 4h9'],1.05);
+  lotus[1] += at(122,125,.83,-13,
+    '<path d="M-35-36Q-24-13 0-1Q-17-15-18-24M1-3Q13-33 12-58Q22-41 15-23M7-6Q28-23 35-41" fill="none" stroke="#ffdfad" stroke-width="1.15" opacity=".7"/>');
+  persimmon[2] += lines(['M113 197q7 1 15 0m31-42 10-5M76 202l9-2'],1.2);
+  river[0] += lines(['M20 171q19-4 38-4m-24 6 20-2m102-2 24-4m-15 7 37-6M180 221l19-5'],1.1);
+  windowScene[3] += lines(['M26 93l16-15m-13 19 13-12m153 92 17-16m-13 20 12-12'],1.35);
   const works = [
     {name:'lotus', blocks:lotus, ink:['jade','clay','soot'], rack:[0,1,2], start:[[12,-8,0],[-8,8,0],[10,6,0]]},
     {name:'fruit', blocks:persimmon, ink:['soot','jade','clay'], rack:[2,0,1], start:[[-9,6,-3],[7,10,3],[10,-7,-4]]},
@@ -59,7 +66,7 @@ const WoodArt = (() => {
     {name:'window', blocks:windowScene, ink:['jade','clay','soot','ochre'], rack:[2,0,3,1], start:[[-12,10,-6],[9,-9,4],[11,7,5],[-8,-7,-4]]}
   ];
   function layer(work, id, ink, x=0, y=0, angle=0) {
-    return '<g class="printed-ink" stroke-linecap="round" stroke-linejoin="round" color="'+inks[ink]+'" fill="'+inks[ink]+'" transform="translate('+x+' '+y+') rotate('+angle+' 120 140)">'+work.blocks[id]+'</g>';
+    return '<g class="printed-ink" stroke-linecap="round" stroke-linejoin="round" color="'+inks[ink]+'" fill="url(#wash-'+ink+') '+inks[ink]+'" transform="translate('+x+' '+y+') rotate('+angle+' 120 140)">'+work.blocks[id]+'</g>';
   }
   const proof = work => work.blocks.map((_, i)=>layer(work,i,work.ink[i])).join('');
   return {inks, works, layer, proof};

@@ -40,8 +40,8 @@
   .hero-caption h2 { margin: 4px 0; font-size: 21px; letter-spacing: .04em; }
 }
 @media (min-width: 740px) and (min-height: 560px) {
-  .team-label:first-child::before { content: ""; display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
-.team-label:last-child::before { content: ""; display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: middle; margin-inline-end: 5px; background: url("./fox.webp") center / contain no-repeat; }
+  .team-label:first-child::before { content: ""; display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: middle; margin-inline-end: 5px; background: url("./hare.webp") center / contain no-repeat; }
+.team-label:last-child::before { content: ""; display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: middle; margin-inline-end: 5px; background: url("./vixen.webp") center / contain no-repeat; }
 }
 
 /* Play surface */
@@ -69,3 +69,15 @@
   .result-stats strong { font-size: 19px; }
   .dialog-actions { flex: none; margin-top: 6px; }
 }
+
+.home { background:#fffbef url("../../assets/game-grain.svg"); }
+.hero { background-color:#fcf2df; }
+.hero-caption h2 { color:#563d29; }
+.mission { background:#fff9ea url("../../assets/game-grain.svg"); border-color:#baa07c; border-radius:4px 9px 6px 7px; }
+.mission small { font-weight:700; color:#85472c; }
+.mission:disabled { opacity:.74; }
+.mission.done { background-color:#e1ebcc; }
+.stage { background:#f9efdd url("../../assets/game-grain.svg"); border-radius:8px 5px 9px 6px; }
+.matchbar { background:#fff8ea; border-bottom:1px dashed #c4ab81; }
+#dialog { background:#fff9eb url("../../assets/game-grain.svg"); border:1px solid #b69b6f; }
+.dialog-head { border-bottom:1px dashed #b69b6f; }

@@ -301,11 +301,10 @@
     if ($('dialog').open) renderDialog();
   }
 
-  // The axle is at (271,146) in the illustration's 400 by 250 viewBox.
+  // Use the painted pivot even when the illustration is letterboxed.
   function axle() {
-    const r = $('instrument').querySelector('img').getBoundingClientRect();
-    const scale = Math.min(r.width / 400, r.height / 250);
-    return { x: r.left + r.width / 2 + 71 * scale, y: r.top + r.height / 2 + 21 * scale };
+    const r = $('axle').getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   }
   function abandonGesture() {
     if (!drag) return;

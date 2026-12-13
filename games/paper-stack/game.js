@@ -75,18 +75,16 @@
     ctx.globalAlpha=opacity;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=.85;ctx.lineJoin='round';ctx.stroke();ctx.globalAlpha=1;
   }
   function line(points,color='#a4ac98',dash=[]){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle=color;ctx.lineWidth=.8;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
-  const paperSky = typeof Image === "function" ? new Image() : null;
-  if (paperSky) paperSky.src = "./../../assets/paper-play/vale.webp";
   const veneer = typeof Image === "function" ? new Image() : null;
   if (veneer) veneer.src = "./../../assets/paper-play/oak.webp";
 
-    function block(b,index,opacity=1){
+  function block(b,index,opacity=1){
     const p=palette[index%palette.length],a=project(b.x,b.z,b.y),c=project(b.x+b.w,b.z+b.d,b.y),r=project(b.x+b.w,b.z,b.y),l=project(b.x,b.z+b.d,b.y);
     if(Math.max(a.y,c.y)<-80||Math.min(a.y,c.y)>height+100)return;
     const down=v=>({x:v.x,y:v.y+E.STEP*scale});
-    polygon([l,c,down(c),down(l)],p[2],'#755838',opacity);polygon([r,c,down(c),down(r)],p[1],'#755838',opacity);polygon([a,r,c,l],p[0],'#825f3f',opacity);
+    polygon([l,c,down(c),down(l)],p[2],'#755838',opacity);polygon([r,c,down(c),down(r)],'#f4d9a6','#755838',opacity);polygon([a,r,c,l],p[0],'#825f3f',opacity);
     if(veneer?.naturalWidth){
-      ctx.save(); ctx.clip(); ctx.globalAlpha=opacity*.34;
+      ctx.save(); ctx.clip(); ctx.globalAlpha=opacity*.18;
       ctx.drawImage(veneer,l.x,a.y,Math.max(1,r.x-l.x),Math.max(1,c.y-a.y));
       ctx.restore();
     }
@@ -111,7 +109,13 @@
       line([side(along, layer + .13), side(along + .034, layer)], '#6c624c');
     }
     ctx.globalAlpha = .52 * opacity;
-    line([top(.035,.06), top(.95,.06), top(.965,.91), top(.09,.945)], '#fff3d5');
+    if(Math.min(b.w,b.d)*scale>22) {
+      ctx.globalAlpha = .94 * opacity;
+      const seam=[top(.06,.06),top(.94,.06),top(.94,.94),top(.06,.94),top(.06,.06)];
+      line(seam, '#fffbe2', [4,3]);
+      line([top(0,1),top(1,1),top(1,0)],'#ffefc5');
+      line([side(.05,.09),side(.95,.09)],p[1]);
+    }
     ctx.globalAlpha = .26 * opacity;
     for (let i = 1; i < 14; i++) {
       const x = .06 + (i % 5) * .16;
@@ -123,14 +127,7 @@
   function cloud(x,y,size){ctx.save();ctx.translate(x,y);ctx.scale(size,size);ctx.strokeStyle='#b6beac';ctx.fillStyle='#f7f8ee90';ctx.lineWidth=.9;ctx.beginPath();ctx.moveTo(-35,10);ctx.bezierCurveTo(-53,8,-48,-14,-31,-13);ctx.bezierCurveTo(-28,-39,8,-39,13,-15);ctx.bezierCurveTo(34,-24,47,3,27,10);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-33,14);ctx.quadraticCurveTo(0,17,28,13);ctx.stroke();ctx.restore();}
   function backdrop(){
     ctx.clearRect(0,0,width,height);
-    if (paperSky?.naturalWidth) {
-      ctx.save(); ctx.globalAlpha *= 0.77;
-      ctx.drawImage(paperSky,0,0,width,height);
-      ctx.restore();
-    }
-
-    ctx.strokeStyle='#e9e4d3';ctx.lineWidth=.65;
-    for(let y=25;y<height;y+=34){ctx.beginPath();ctx.moveTo(18,y);ctx.lineTo(width-18,y);ctx.stroke();}
+    ctx.fillStyle='#d6e8f3'; ctx.fillRect(0,0,width,height);
     const drift=reduced?0:Math.sin(clock*.18)*5;
     cloud(width*.19+drift,height*.33,Math.min(.8,scale));cloud(width*.82-drift,height*.17,Math.min(.65,scale));
     const ruler=width-22;ctx.strokeStyle='#c7ceba';ctx.beginPath();ctx.moveTo(ruler,height*.24);ctx.lineTo(ruler,height*.77);
@@ -151,7 +148,7 @@
       // A quiet outline makes the target readable even for a very thin top.
       const y=top.y+E.STEP;
       const corners=[[top.x,top.z],[top.x+top.w,top.z],[top.x+top.w,top.z+top.d],[top.x,top.z+top.d],[top.x,top.z]];
-      line(corners.map(([x,z])=>project(x,z,y)),'#809371',[3,4]);block({...a,y:a.y+16},game.score+1);
+      line(corners.map(([x,z])=>project(x,z,y)),'#634936',[4,3]);block({...a,y:a.y+16},game.score+1);
     }
     for(const p of particles){const at=project(p.x,p.z,p.y);ctx.globalAlpha=Math.max(0,1-p.age/.8);ctx.strokeStyle=p.color;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(at.x-3,at.y);ctx.lineTo(at.x+3,at.y);ctx.moveTo(at.x,at.y-3);ctx.lineTo(at.x,at.y+3);ctx.stroke();}ctx.globalAlpha=1;
   }

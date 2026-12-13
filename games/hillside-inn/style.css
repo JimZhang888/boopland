@@ -60,7 +60,16 @@ h2 { font-size:clamp(19px,1.85vw,26px); font-weight:650; line-height:1.18 }
   border:1px solid #8a7e67; border-radius:2px 4px 2px 3px; background:linear-gradient(0deg,#d6c7a8 0%,#ecdfc3 29%,#f6ecd6 31%,#eee4cc 100%);
   box-shadow:inset 2px 1px 0 #fffcf799; position:relative; touch-action:none; isolation:isolate; text-align:left;
 }
-.room::before { content:""; position:absolute; right:2%; bottom:16%; width:57%; height:62%; background:url("./room.svg") no-repeat right bottom/contain; z-index:-1; opacity:.88 }
+.room::before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--view) center / 100% 100% no-repeat;
+}
+#room-201 { --view:url("./room-201.webp") }
+#room-202 { --view:url("./room-202.webp") }
+#room-203 { --view:url("./room-203.webp") }
+#room-101 { --view:url("./room-101.webp") }
+#room-102 { --view:url("./room-102.webp") }
+#room-103 { --view:url("./room-103.webp") }
 .room:hover:not(:disabled),.room.target { outline:2px dashed #58755e; outline-offset:-3px }
 .room.assigned { background:linear-gradient(0deg,#c0c6a9 0%,#d2d4b9 29%,#e1e6d2 31%,#e8e9d7 100%) }
 .room.selected,.card.selected { outline:2px solid #52745c; outline-offset:-2px; box-shadow:inset 0 0 0 4px #e4eed9 }
@@ -202,7 +211,7 @@ dialog::backdrop { background:#273b30a6 }
   .shell { padding-left:max(6px,env(safe-area-inset-left)); padding-right:max(6px,env(safe-area-inset-right)) }
   h1 .ico,.daydots { display:none }
   .memento { width:18px }
-  .room::before { width:48% }
+
   .totals { gap:6px }
   .primary { font-size:13px }
 }
@@ -248,7 +257,7 @@ dialog::backdrop { background:#273b30a6 }
   background:linear-gradient(90deg,#ab743e19,transparent 8%),linear-gradient(#efd8ab,#fff1cf 18%,#fbe4ba 68%,#cb955e 69%,#f2d194 73%,#dfb179);
   border-color:#946b45;
 }
-.room::before { width:48%; height:88%; bottom:8%; right:1%; opacity:1 }
+
 .roomTop { justify-content:flex-start; gap:4px }
 .roomTop>.ico { color:#506946 }
 .roomGuest { padding:1px 3px; margin-left:-3px; background:#fff0cecf; border-radius:3px }
@@ -256,7 +265,7 @@ dialog::backdrop { background:#273b30a6 }
 .room.assigned .roomGuest { background:#f1f6da; color:#324e39 }
 .room.assigned::after {
   content:""; position:absolute; pointer-events:none; z-index:-1;
-  left:33%; top:32%; width:17%; height:37%; background:url("./key.webp") center / contain no-repeat;
+  left:25%; top:32%; width:17%; height:37%; background:url("./key.webp") center / contain no-repeat;
 }
 @media (max-height:540px) and (orientation:landscape), (max-width:360px) {
   .room.assigned::after { top:54%; left:39%; width:15%; height:38% }
@@ -275,4 +284,26 @@ dialog::backdrop { background:#273b30a6 }
 }
 @media (max-width:460px) {
   header:lang(zh-CN) { grid-template-columns:auto 1fr auto }
+}
+
+.roomTop { width:fit-content; padding:1px 3px; margin-left:-3px; background:#fff0cfde; border-radius:3px 5px 4px 2px }
+.roomGuest { background:#fff3dbee; text-wrap:balance }
+.room.assigned::before { box-shadow:inset 0 0 0 3px #65794e, inset 0 0 10px #4f723866 }
+.room.assigned .roomGuest { color:white; background:#496044 }
+.room.selected, .room.target { outline:3px solid #a45226; outline-offset:-3px }
+.room.assigned::after { filter:drop-shadow(0 1px 1px #7d4f25) }
+@media(min-width:850px) and (min-height:600px) {
+  .cardCopy { padding-inline-start:3px }
+  .card.selected { background:#fff1ce url("../../assets/game-grain.svg") }
+  .card.selected .name { color:#8a4725 }
+}
+
+.card.booked .memento { background:transparent url("./trolley.webp") center/contain no-repeat; border-color:transparent }
+.card.booked .memento svg { visibility:hidden }
+
+@media (min-width:601px) and (max-width:900px) and (orientation:portrait) {
+  header { grid-template-columns:auto minmax(0,1fr) auto; gap:8px }
+  header h1 { font-size:clamp(20px,3.25vw,28px); text-wrap:balance }
+  header h1 .ico { flex:none }
+  header .tools { min-width:0 }
 }

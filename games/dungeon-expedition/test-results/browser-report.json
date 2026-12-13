@@ -461,7 +461,8 @@
     "death (valid fixture)",
     "victory (valid fixture)",
     "restart",
-    "disabled storage"
+    "disabled storage",
+    "step interpolation, camera follow and overview"
   ],
   "exceptions": 0,
   "failedRequests": 0

@@ -4,7 +4,7 @@
   const $ = id => document.getElementById(id);
   const t = (key, values) => I.t(`dispatch.${key}`, values);
   const symbols = ['✚', '⚒', '➤'];
-  const coords = [[19, 35], [60, 34], [85, 35], [22, 72], [60, 74], [83, 76]];
+  const coords = [[20, 34], [54, 34], [84, 34], [19, 75], [54, 78], [83, 77]];
   const STORE = 'boopland-rescue-dispatch-v1';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const time = tick => `${String(8 + Math.floor(tick / 4)).padStart(2, '0')}:${String(tick % 4 * 15).padStart(2, '0')}`;
@@ -15,33 +15,9 @@
     if (raw) { const restored = E.restore(raw); if (restored) state = restored; else corrupted = true; }
   } catch { saveAvailable = false; }
   const portrait = id => {
-    const i = E.HEROES.findIndex(h => h.id === id), def = E.HEROES[i];
-    const skin = ['#dfc5a6', '#c6a27f', '#e2c5a7', '#b18c6e', '#d5b798', '#d9b697'][i];
-    const hair = ['#684135', '#855538', '#553629', '#494039', '#9b643e', '#745943'][i];
-    const headwear = [
-      '<path d="M11 27Q4 17 13 13Q11 6 19 7Q23 0 32 7Q44 5 42 17Q48 20 43 28L40 28Q36 22 36 16Q33 22 24 21L27 16Q22 22 15 22L14 28Z"/>',
-      '<path fill="#95a866" d="M9 20L14 8Q26 4 39 9L45 22 36 23Z"/><path fill="#b5bd78" d="M6 24Q10 17 26 17T48 24Q27 20 6 24Z"/>',
-      '<path d="M10 26Q4 12 17 9Q31 -2 42 13Q51 14 42 29L38 21 35 17Q28 23 20 21L24 15Q21 20 15 22L14 28Z"/><path fill="#d79a46" d="M32 13L41 18 39 20 31 15Z"/>',
-      '<path d="M10 26Q4 24 9 17Q5 11 14 10Q16 3 23 6Q29 1 34 7Q46 6 42 16Q48 21 42 27L39 24Q38 16 32 17Q23 21 15 18L14 26Z"/>',
-      '<path fill="#a199b5" d="M9 19L15 8Q26 5 38 9L44 21Z"/><path fill="#ccc0ce" d="M5 21Q24 15 49 23Q39 27 6 24Z"/>',
-      '<path fill="#fff9e7" d="M13 21Q3 18 9 10Q12 7 18 9Q25 -1 34 8Q50 7 45 18L40 21Z"/><path fill="#f0e4cc" d="M13 16Q25 13 41 17V22Q27 19 13 22Z"/>'
-    ];
-    return `<svg class="portrait" viewBox="0 0 54 64" aria-hidden="true">
-      <path d="M2 3L51 2 52 61 3 62Z" fill="#ffebc8" stroke="#ae8d63"/>
-      <g stroke="#654833" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M7 60Q6 43 22 41H32Q48 43 48 59Z" fill="${def.color}"/>
-        <path d="M22 37V43L27 49 33 43V36" fill="${skin}"/>
-        <path d="M17 42L21 40 27 49 32 40 38 43 32 51 27 49 22 51Z" fill="#fff2d4"/>
-        <path d="M11 27Q4 5 27 8Q47 8 43 30L38 37H15Z" fill="${hair}"/>
-        <path d="M13 26Q7 22 9 30Q10 33 14 33Q19 42 27 41Q38 40 41 32Q47 31 45 26Q44 24 41 26L38 16 24 13 15 17Z" fill="${skin}"/>
-        <g fill="${hair}">${headwear[i]}</g>
-        <path d="M18 25L22 24M31 24L35 25M23 35Q27 38 31 34M27 29L26 32 28 32" fill="none"/>
-        <path d="M20 28V29M34 28V29" stroke-width="2.7"/>
-        <path d="M16 32H20M34 32H38" stroke="#c57d63" stroke-width="2.7" opacity=".62"/>
-        ${i===3||i===5?'<path d="M15 27H25V30Q20 37 15 30ZM29 27H39V30Q34 37 29 30ZM25 28H29" fill="none"/>':''}
-        ${i===0?'<path d="M32 54H40M36 50V58" stroke="#fff5da" stroke-width="2.6"/>':'<path d="M32 53H41V57L36 59 32 57Z" fill="#f8eaca"/>'}
-      </g>
-    </svg>`;
+    const i = E.HEROES.findIndex(h => h.id === id);
+    const position = (i % 3) * 50 + '% ' + Math.floor(i / 3) * 100 + '%';
+    return '<span class="portrait" aria-hidden="true" style="background-position:' + position + '"></span>';
   };
   function persist() {
     try { localStorage.setItem(STORE, E.serialize(state)); saveAvailable = true; }
@@ -83,7 +59,7 @@
     $('pins').innerHTML = state.tasks.map((m, i) => `<button class="pin ${m.status}${i === selectedTask ? ' chosen' : ''}" data-pin="${i}" style="left:${coords[i][0]}%;top:${coords[i][1]}%" aria-label="${esc(t('missionNumber', { n: i + 1, status: t(m.status) }) + ': ' + t(m.kind))}" aria-pressed="${i === selectedTask}">${m.status === 'success' ? '✓' : ['failed', 'missed'].includes(m.status) ? '×' : i + 1}</button>`).join('');
     $('routes').innerHTML = state.tasks.filter(m => m.team.length && m.returnAt > state.tick).map(m => {
       const [x, y] = coords[m.index], returning = m.status !== 'active';
-      return `<path d="M574 294 Q${x * 6.6} 170 ${x * 6.6} ${y * 4}" stroke="${returning ? '#9c7962' : '#638c7d'}" stroke-width="3" stroke-dasharray="7 6" fill="none"/>`;
+      return `<path d="M548 308 Q${x * 6.6} 170 ${x * 6.6} ${y * 4}" stroke="${returning ? '#9c7962' : '#21675e'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 7" fill="none"/>`;
     }).join('');
     $('task-number').textContent = t('missionNumber', { n: selectedTask + 1, status: t(task.status) });
     $('mission-name').textContent = t(task.kind);
@@ -135,7 +111,7 @@
     const button = (key, fn, primary = true) => ({ key, fn, primary });
     if (kind === 'help' || kind === 'welcome') {
       title = t('help');
-      html = `<img src="cover-art-v2.webp" alt=""><p>${esc(t('tutorialIntro'))}</p><ol>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('rule' + i))}</li>`).join('')}</ol><p class="rule-note">${esc(t('effect' + state.day))}</p>`;
+      html = `<img src="main-street.webp" alt=""><p>${esc(t('tutorialIntro'))}</p><ol>${[1, 2, 3, 4, 5].map(i => `<li>${esc(t('rule' + i))}</li>`).join('')}</ol><p class="rule-note">${esc(t('effect' + state.day))}</p>`;
       actions = [button(state.phase === 'ready' ? 'start' : 'resume', () => { closeModal(); if (state.phase === 'ready') act({ type: 'start' }); })];
     } else if (kind === 'restart') {
       title = t('newGame'); html = `<p>${esc(t('restartConfirm'))}</p>`;

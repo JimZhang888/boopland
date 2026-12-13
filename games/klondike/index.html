@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f8f2e5">
   <title data-i18n="klondike.pageTitle">纸间接龙 · Boopland</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="../../analytics.js"></script>
@@ -11,31 +11,66 @@
 <body>
   <main class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
-      <h1 data-i18n="klondike.title">纸间接龙</h1>
-      <button id="help" class="help" data-i18n-label="klondike.help" data-i18n-title="klondike.help">?</button>
+      <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12Q13 11 3 12m8-8-8 8 8 8"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
+      <div class="brand">
+        <span class="emblem" aria-hidden="true"><i class="art hearts"></i></span>
+        <h1 data-i18n="klondike.title">纸间接龙</h1>
+      </div>
+      <section class="scorebar" data-i18n-label="klondike.progress">
+        <div class="journey"><span id="stamps" aria-hidden="true"></span><span id="page-label"></span></div>
+        <div class="stat" data-i18n-title="klondike.moves">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h16l-4-4m4 4-4 4M21 17H5l4-4m-4 4 4 4"/></svg>
+          <span data-i18n="klondike.moves">步数</span><strong id="moves">0</strong>
+        </div>
+        <div class="stat" data-i18n-title="klondike.time">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C-1 2-1 22 12 22S25 2 12 2ZM12 6v6l4 3"/></svg>
+          <span data-i18n="klondike.time">用时</span><strong id="timer">00:00</strong>
+        </div>
+        <div class="stat gathered" data-i18n-title="klondike.foundation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 5 11-3 3 13-11 3z" fill="#abb998"/><path d="M10 6h11v15H10z" fill="#fff9e7"/><path d="m15.5 10 2.4 3.5-2.4 3.5-2.4-3.5Z" stroke="none" fill="#b84e32"/></svg>
+          <strong id="progress">0 / 52</strong>
+        </div>
+      </section>
+      <button id="help" data-i18n-label="klondike.help" data-i18n-title="klondike.help">
+        <svg viewBox="0 0 28 26" aria-hidden="true"><path d="M14 7Q9 3 2 5l.5 16Q9 19 14 23q5-4 12-2V5q-7-2-12 2Z" fill="#fff9e7"/><path d="M14 7v16M6 10l4 1m-4 3 4 1m8-4 4-1m-4 5 4-1"/></svg>
+        <span data-i18n="klondike.help">玩法说明</span>
+      </button>
     </header>
-    <section class="scorebar" data-i18n-label="klondike.progress">
-      <div class="journey"><span class="stamps" id="stamps" aria-hidden="true">○ ○ ○</span><span id="page-label"></span></div>
-      <div class="stat"><span data-i18n="klondike.moves">步数</span><strong id="moves">0</strong></div>
-      <div class="stat"><span data-i18n="klondike.time">用时</span><strong id="timer">00:00</strong></div>
-      <div class="stat gathered"><span aria-hidden="true">♧</span><strong id="progress">0 / 52</strong></div>
-    </section>
     <section class="desk" data-i18n-label="klondike.board">
       <div id="board" class="board"></div>
     </section>
+    <div class="message-row">
+      <span id="save-state" role="img">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4Z"/><path class="saved" d="m8 10 3 3 5-6"/><path class="unsaved" d="m3 3 18 18"/></svg>
+      </span>
+      <p id="message" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
     <footer class="controls" data-i18n-label="klondike.controlsLabel">
-      <button id="undo"><span aria-hidden="true">↶</span><span data-i18n="klondike.undo">撤销</span></button>
-      <button id="hint"><span aria-hidden="true">✧</span><span data-i18n="klondike.hint">提示</span></button>
-      <button id="collect"><span aria-hidden="true">♧</span><span data-i18n="klondike.collect">收牌</span></button>
-      <button id="new-game" class="primary"><span aria-hidden="true">＋</span><span data-i18n="klondike.newGame">牌局</span></button>
+      <button id="undo">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 12Q12 6 20 10c7 4 4 14-5 13l-4-.4M5 5v8l8 2"/></svg>
+        <span data-i18n="klondike.undo">撤销</span>
+      </button>
+      <button id="hint">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ffdc80" d="M11 19C10 16 6 15 7 10c1-8 14-8 14 1 0 4-4 5-4 8Z"/><path d="m12 12 2 2 2-2m-2 2v5m-3 3h6m-5 3h4M2 12l2-.4M4 4l2 2m18-2-2 2m4 6-2-.4"/></svg>
+        <span data-i18n="klondike.hint">提示</span>
+      </button>
+      <button id="collect">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m4 10 10 5 10-5-10-5z" fill="#d4dfb8"/><path d="m4 15 10 5 10-5M4 20l10 5 10-5"/></svg>
+        <span data-i18n="klondike.collect">收牌</span>
+      </button>
+      <button id="new-game" class="primary">
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m8 21-5-2L9 4l11 4-1 3M12 10l12 2-2 14-12-2z"/><path d="m14 18 6 .7m-3.3 2.7.6-6"/></svg>
+        <span data-i18n="klondike.newGame">牌局</span>
+      </button>
     </footer>
-    <div class="message-row"><p id="message" role="status" aria-live="polite" aria-atomic="true"></p><span id="save-state" class="save-state" aria-hidden="true">○</span></div>
   </main>
 
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-head"><h2 id="help-title" data-i18n="klondike.helpTitle">在纸间，慢慢理出秩序</h2><button data-close data-i18n-label="klondike.close">×</button></div>
-    <div class="rules-art" aria-hidden="true"><span class="mini red">Q ♥</span><span class="mini">J ♣</span><span class="mini red">10 ♦</span><span class="art-arrow">↘</span><span class="mini">A ♠</span></div>
+    <div class="rules-art" aria-hidden="true"></div>
     <p data-i18n="klondike.rule1"></p><p data-i18n="klondike.rule2"></p><p data-i18n="klondike.rule3"></p><p data-i18n="klondike.rule4"></p>
     <hr><p data-i18n="klondike.pointerHelp"></p><p data-i18n="klondike.keyboardHelp"></p><p data-i18n="klondike.peekHelp"></p>
     <hr><p data-i18n="klondike.journeyHelp"></p><p data-i18n="klondike.hintHelp"></p><p data-i18n="klondike.saveHelp"></p>
@@ -60,7 +95,7 @@
   </dialog>
 
   <dialog id="result-dialog" aria-labelledby="result-title">
-    <div class="dialog-head"><span class="result-flower" aria-hidden="true">✿</span><button data-close data-i18n-label="klondike.close">×</button></div>
+    <div class="dialog-head"><span class="result-flower art" aria-hidden="true"></span><button data-close data-i18n-label="klondike.close">×</button></div>
     <h2 id="result-title"></h2><p id="result-body"></p><p id="result-stats" class="result-stats"></p>
     <div class="dialog-actions"><button id="next" class="primary"></button><button id="result-undo" data-i18n="klondike.undo">撤销</button><button data-close data-i18n="klondike.review">看看牌面</button></div>
   </dialog>

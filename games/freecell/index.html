@@ -3,36 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#f9f3e6">
   <title data-i18n="freecell.pageTitle">空当接龙 · Boopland</title>
+  <link rel="stylesheet" href="../../assets/pencil-suits.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
   <main class="shell">
     <header class="header">
-      <a class="back" href="../../games.html" data-i18n-label="common.back"><span aria-hidden="true">↶</span><span class="back-text" data-i18n="common.back">返回大厅</span></a>
-      <h1><svg viewBox="0 0 36 38" aria-hidden="true"><path d="M18 3C14 11 4 16 4 23c0 8 10 9 14 2 4 7 14 6 14-2C32 16 22 11 18 3ZM18 24l-6 11h12Z"/><path d="M16 7C12 14 7 18 7 23m13 5 2 5"/></svg><span data-i18n="freecell.name">空当接龙</span></h1>
-      <button class="help-button" id="help" data-i18n-label="freecell.rules" data-i18n-title="freecell.rules">?</button>
+      <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M25 12Q16 11 3 12M12 3 3 12l9 9M4 13l6 4"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
+      <h1>
+        <span class="fan" aria-hidden="true">
+          <i class="ink-pip" data-suit="♦"></i><i class="ink-pip" data-suit="♠"></i>
+          <svg viewBox="0 0 18 18"><path d="M2 8 5 1m2 10 8-6m-5 11 6-1"/></svg>
+        </span>
+        <span data-i18n="freecell.name">空当接龙</span>
+      </h1>
+      <div class="stats">
+        <button id="seed-button" class="seed-button">
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path fill="#fffdf2" d="m6 4 17-1 .5 21-17 .7Z"/>
+            <path d="M10 4v20M4 8h4m-4 6h4m-4 6h4m6-10 6-.5M14 14h4"/>
+          </svg>
+          <span id="journey"></span><span id="seed"></span>
+          <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5"/></svg>
+        </button>
+        <span class="stat">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#e9cd9d" d="M11 4C8 1 6 2 5 6c-1 3 .4 6 3 7l4-1L11 4ZM9 16l4-1c1 4-4 5-4 1Z"/><path fill="#afc3a0" d="M17 10c3-3 6 1 5 5l-2 4-5-1c0-3 .1-6 2-8Zm-2 11 4 1c-1 4-5 3-4-1Z"/></svg>
+          <span id="moves"></span>
+        </span>
+        <span class="stat">
+          <svg viewBox="0 0 26 26" aria-hidden="true"><path fill="#fffaf0" d="M13 5c13-.4 13 19 0 19C0 24 .2 5 13 5Z"/><path d="M13 9v6l4 2M11 2h4m-2 0v3m7 2 2-2"/></svg>
+          <span id="timer" role="timer"></span>
+        </span>
+        <span id="save-mark" role="img"></span>
+      </div>
+      <button id="help" data-i18n-label="freecell.rules" data-i18n-title="freecell.rules">
+        <svg viewBox="0 0 32 30" aria-hidden="true">
+          <path fill="#dcc7a4" d="M2 7q9-3 14 1 5-4 14-1l-.5 19q-7-3-13.5.3-7-3.4-13.5-.3Z"/>
+          <path fill="#fffdf1" d="M4 4q6-2 12 2 6-4 12-2v19q-6-2-12 2-6-4-12-2Z"/>
+          <path d="M16 6v18M7 9q3-.5 6 1m-6 4q2-.6 5 .6m7-4.6q3-1.5 6-1m-6 6q2.2-1.4 5-1"/>
+          <path fill="#c87451" d="M21 4v7l2-2 2 1V3.5Z"/>
+        </svg>
+        <span data-i18n="freecell.rules">玩法与操作</span>
+      </button>
     </header>
-    <div class="stats">
-      <span id="journey" class="journey"></span>
-      <button id="seed-button" class="seed-button"></button>
-      <span id="moves"></span>
-      <span id="timer" class="timer" role="timer"></span>
-      <span id="save-mark" class="save-mark" role="img">●</span>
-    </div>
-    <section class="table" id="table" data-i18n-label="freecell.table" aria-label="空当接龙牌桌">
-      <div class="pile-labels"><span id="cell-label"></span><span id="foundation-label"></span></div>
+    <section class="table" id="table" aria-label="空当接龙牌桌" data-i18n-label="freecell.table">
+      <div class="pile-labels">
+        <span id="cell-label"></span><span id="foundation-label"></span>
+      </div>
       <div class="piles" id="piles"></div>
       <div class="columns" id="columns"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
     </section>
-    <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
     <footer class="toolbar">
-      <button id="undo" data-i18n-label="freecell.undoKey"><span aria-hidden="true">↶</span><span data-i18n="freecell.undo">撤销</span></button>
-      <button id="hint" data-i18n-label="freecell.hintKey"><span aria-hidden="true">✧</span><span data-i18n="freecell.hint">提示</span></button>
-      <button id="collect" data-i18n-label="freecell.collectHelp"><span aria-hidden="true">↑</span><span data-i18n="freecell.collect">归位</span></button>
-      <button id="new-game" class="primary"><span aria-hidden="true">＋</span><span data-i18n="freecell.new">牌局</span></button>
+      <button id="undo" data-i18n-label="freecell.undoKey" data-i18n-title="freecell.undoKey">
+        <svg viewBox="0 0 34 32" aria-hidden="true">
+          <path fill="#a0bca6" d="M14 4 3 14l11 9-.2-6C24 16 27 22 27 28c7-11 0-20-13-19Z"/>
+          <path d="M6 14l6 5m5-8c5 .2 9 2 11 7"/>
+        </svg><span data-i18n="freecell.undo">撤销</span>
+      </button>
+      <button id="hint" data-i18n-label="freecell.hintKey" data-i18n-title="freecell.hintKey">
+        <svg viewBox="0 0 34 34" aria-hidden="true">
+          <path fill="#f4cd68" d="M13 24C13 20 8 19 8 14a9 9 0 0 1 18 0c0 5-5 7-5 10Z"/>
+          <path fill="#b4c7b5" d="m13 24 8-.5-.6 5.5-2 2h-3l-2-2Z"/>
+          <path d="m13 27 8-.6M16 23l-2-9 3 2 3-2-2 9M5 14H2m3-9 2 2m10-6v1.5m12 3-2 2m2.5 6.5H32M5 23l2-2m20 0 2 2"/>
+          <path stroke="#fff6d7" stroke-width="2.5" d="M12 12q.6-2.5 3-3"/>
+        </svg><span data-i18n="freecell.hint">提示</span>
+      </button>
+      <button id="collect" data-i18n-label="freecell.collectHelp" data-i18n-title="freecell.collectHelp">
+        <svg viewBox="0 0 34 32" aria-hidden="true">
+          <path fill="#e8cca0" d="m3 11 7-2 1 13 14-1 1 4-19 4Z"/>
+          <path fill="#fff9ea" d="m9 5 16-1 1 19-16 1Z"/>
+          <path fill="#ba5641" d="M17 18c-9-7-2-10 0-7 3-4 9 0 0 7Z"/>
+          <path stroke-width="2" d="m22 8 5-6 5 5M27 3l1 13"/>
+        </svg><span data-i18n="freecell.collect">归位</span>
+      </button>
+      <button id="new-game" class="primary">
+        <svg viewBox="0 0 34 32" aria-hidden="true">
+          <path fill="#eed4a1" d="m3 8 14-5 7 20-15 5Z"/>
+          <path fill="#fff8e8" d="m15 4 16 3-5 22-16-3Z"/>
+          <path fill="#bd5b42" d="m21 10 4 7-6 5-3-7Z"/>
+        </svg><span data-i18n="freecell.new">牌局</span>
+      </button>
     </footer>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title">

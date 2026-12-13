@@ -3,7 +3,7 @@
   "slug": "xiangqi",
   "tests": {
     "command": "node --test games/xiangqi/engine.test.js games/xiangqi/ui.test.js",
-    "passed": 42,
+    "passed": 43,
     "failed": 0
   },
   "browserVerified": true,

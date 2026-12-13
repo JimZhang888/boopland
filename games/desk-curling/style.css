@@ -71,3 +71,15 @@ dialog p{white-space:pre-line;font-size:.96rem;margin:0 0 1.2em}
 .team.active { background: url("../../assets/game-grain.svg"), #fff0c2; border-color: #bb7a46; }
 .crest { filter: drop-shadow(0 1px #65442032); }
 .controls input { accent-color: #986339; }
+
+.team .crest { border:0; color:transparent; background: center / contain no-repeat url("sun.webp"); }
+.moon .crest { background-image:url("moon.webp"); }
+.tabletop { background-image:url("../../assets/desk-timber.svg"); }
+#dialog-title::before { content:""; display:inline-block; width:2.2em; height:1.25em; margin-right:.35em; vertical-align:middle;
+  background:left center / 53% auto no-repeat url("sun.webp"), right center / 52% auto no-repeat url("moon.webp"); }
+
+.pips { white-space:nowrap; }
+@media (max-height:460px) and (orientation:landscape) {
+  .team>div { max-width:none; }
+  .team .pips { letter-spacing:0; margin-left:3px; }
+}

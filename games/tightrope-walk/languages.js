@@ -4,7 +4,7 @@
     'zh-CN': {
       title:'一根钢丝', help:'玩法', pause:'暂停', resume:'继续行走', route:'三段钢丝', scene:'纸伞行者、楼间钢丝与预报阵风的屋顶旗', 
       stage0:'钟楼巷', stage1:'河湾屋脊', stage2:'双塔之间', left:'向左调重心', right:'向右调重心', start:'踏上钢丝', balance:'倾角',
-      ready:'看旗辨风，轻点反向扶正纸伞。', safe:'起步区有遮风墙，试着左右调重心。', steady:'伞面平稳，继续向前。', leaning:'身体倾斜，向反方向轻点。', danger:'临界倾角！向{dir}扶正。', 
+      ready:'看旗辨风，身体往哪边倾，就轻点另一边。', safe:'前 4 米背风，试着左右调重心。', steady:'伞面平稳，继续向前。', leaning:'身体倾斜，轻点另一边。', danger:'快失去平衡了！向{dir}扶正。',
       sheltered:'背风处', calm:'风平', forecast:'阵风将至 {arrow}', gust:'阵风 {arrow}', dirLeft:'左', dirRight:'右',
       rules:'行者会自动前进。点按或按住两侧按钮，也可用 ← → 或 A / D 调整重心。松手后仍有惯性，伞将回正时就要收力。\n屋顶旗会提前两秒指向风吹去的方向。倾角越大，步子越慢；达到 46° 就会跌落。每段最高 1,000 分，稳定度占七成，用时占三成。',
       close:'知道了', paused:'歇一会儿', pauseCopy:'行者停在原处，风与计时都已暂停。', fell:'脚下踏空了', fallCopy:'走了 {distance}。再试一次，纸伞回正前就松手。', retry:'重走本段',

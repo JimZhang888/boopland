@@ -29,7 +29,7 @@
     </header>
     <div class="desk">
       <aside class="journal">
-        <div class="plate" aria-hidden="true"><img src="piece.webp" alt=""></div>
+        <div class="plate" aria-hidden="true"><img src="tower.webp" alt=""></div>
         <div class="picker">
           <div class="chart-index"><span class="fine-line"></span><span id="index"></span><span class="fine-line"></span></div>
           <nav class="charts" id="charts" data-i18n-label="mirror-lighthouse.charts"></nav>
@@ -60,7 +60,12 @@
                   <path d="m-29 17 9 4 14 2m20-2 13-4m-55-7 7-3m42-1 5 2" fill="none" stroke="#7f8970" stroke-width="1.2"/>
                 </g>
                 <g id="mirror-art" stroke-linejoin="round" stroke-linecap="round">
-                  <image href="./mirror.webp" x="-29" y="-29" width="58" height="58" pointer-events="none"/>
+                  <g transform="rotate(-45)">
+                    <rect x="-37" y="-10" width="74" height="20" rx="6" fill="#b67a3f" stroke="#624b35" stroke-width="2"/>
+                    <rect x="-36" y="-10" width="72" height="17" rx="5" fill="#f4cd89" stroke="#83623f" stroke-width="1.5"/>
+                    <rect x="-33" y="-7" width="66" height="12" rx="3" fill="#c2e4e8" stroke="#537879" stroke-width="1.4"/>
+                    <path d="M-29 2h53m-45-7 7 7m-2-7 7 7m22-7 6 6" stroke="#fffdf2" stroke-width="2.4" fill="none"/>
+                  </g>
                 </g>
                 <g id="split-art" stroke-linejoin="round" stroke-linecap="round">
                   <path d="m-3 5-3 13-7 3h25l-8-4-1-13Z" fill="#c9b88c" stroke="#5a665c" stroke-width="2"/>
@@ -68,14 +73,16 @@
                   <path d="m-26 17 12 10-3-9 33-46m-33 46 46-38" fill="#e5dbea" stroke="#83778c" stroke-width="1.5"/>
                   <path d="m-9 10 23-25" stroke="#fff8ee" stroke-width="2"/>
                 </g>
-                <g id="tower-art" stroke="#4e615b" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"><image x="-28" y="-46" width="56" height="70" preserveAspectRatio="xMidYMid meet" href="./beacon.webp" pointer-events="none"/><circle cy="-32" r="5" fill="var(--window,#898e81)" stroke="#624a35" stroke-width="1.2"/></g>
+                <g id="tower-art">
+                  <image x="-30" y="-48" width="60" height="74" href="./tower.webp"/>
+                  <rect x="-5" y="-37" rx="1.5" width="10" height="7" fill="var(--window,#747361)" stroke="#754e34"/>
+                </g>
                 <g id="flare" fill="none" stroke="#bf8e43" stroke-width="2.5" stroke-linecap="round"><path d="m-15-36-8-5m9 14-12 1m11 5-6 4M15-36l8-5m-8 14 12 1m-11 5 6 4m-22-30v-6"/></g>
-                <g id="lamp-art" stroke="#4c655d" stroke-linejoin="round" stroke-width="2.4">
-                  <path d="m-20 10 4-22 22-7 12 9 2 17-20 12Z" fill="#8eaa99"/>
-                  <path d="m-21-8 20-12 17 7-19 12Z" fill="#698576"/>
-                  <path d="m-2-1 20-9-1 17-18 9Z" fill="#d5c49d"/>
-                  <path d="m5-2 11-5-1 10L4 8Z" fill="#f3ce83" stroke="#8c784e" stroke-width="1.5"/>
-                  <path d="m19-3 11-1m-12-5 8-5m-7 16 8 3" fill="none" stroke="#a98547" stroke-width="1.5"/>
+                <g id="lamp-art">
+                  <image href="./boathouse.webp" x="-34" y="-32" width="68" height="56"/>
+                </g>
+                <g id="emission">
+                  <path d="M26-1h13M26-6l9-5m-9 15 9 5" fill="none" stroke="#c37d2a" stroke-width="2.5" stroke-linecap="round"/>
                 </g>
                 <g id="reef-art" stroke="#57675f" stroke-linejoin="round" stroke-linecap="round"><image x="-38" y="-28" width="76" height="55" preserveAspectRatio="xMidYMid meet" href="./reef.webp" pointer-events="none"/></g>
               </defs>

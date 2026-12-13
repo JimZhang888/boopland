@@ -12,7 +12,7 @@
   class Game {
     constructor(random = Math.random) { this.random = random; this.reset(); }
     reset() {
-      this.status = 'ready'; this.reason = ''; this.time = 0; this.score = 0;
+      this.status = 'ready'; this.reason = ''; this.hitColor = null; this.time = 0; this.score = 0;
       this.idle = 0; this.camera = 0; this.events = []; this.lanes = new Map();
       this.player = { x: 5, row: 0, visualRow: 0, hop: null, facing: 'up' };
       this.lastRow = -1;
@@ -119,7 +119,12 @@
         const lane = this.lane(row);
         if (!lane || Math.abs(row - physicalRow) > 0.58) continue;
         const obstacles = lane.type === 'road' ? lane.objects : lane.type === 'rail' && lane.train ? [lane.train] : [];
-        if (obstacles.some(o => Math.abs(o.x - p.x) < o.width / 2 + 0.22)) { this.fail(lane.type === 'rail' ? 'train' : 'car'); return; }
+        const hit = obstacles.find(o => Math.abs(o.x - p.x) < o.width / 2 + 0.22);
+        if (hit) {
+          this.hitColor = hit.color ?? null;
+          this.fail(lane.type === 'rail' ? 'train' : 'car');
+          return;
+        }
       }
       if (!p.hop && this.lane(p.row)?.type === 'river' && !this.supported(this.lane(p.row), p.x)) { this.fail('water'); return; }
       if (p.x < -0.48 || p.x > COLS - 0.52) { this.fail('drift'); return; }

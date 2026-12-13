@@ -59,6 +59,33 @@
     'm24 6 15 18-15 18L9 24Z'
   ];
 
+  // Each character is one row of the face: side pair, center or blank.
+  const pipRows = [
+    '', '   c   ', 'c     c', 'c  c  c', 'p     p', 'p  c  p',
+    'p  p  p', 'pc p  p', 'pc p cp', 'p pcp p', 'pcp pcp'
+  ];
+  const pipColumns = { p: [25, 75], c: [50], ' ': [] };
+
+  function printFace(rank, suit) {
+    const art = makeElement('span', 'pip');
+    art.setAttribute('aria-hidden', 'true');
+    if (rank > 10) {
+      art.classList.add('court', ranks[rank]);
+    } else {
+      const scale = rank === 1 ? 1.52 : rank <= 3 ? .57 : rank <= 6 ? .52 : .44;
+      const marks = [...pipRows[rank]].map((row, y) => pipColumns[row].map(x => {
+        const transform = `translate(${x} ${14 + y * 12}) rotate(${y > 3 ? 180 : 0}) scale(${scale}) translate(-24 -24)`;
+        return `<path transform="${transform}" d="${suitShapes[suit]}"/>`;
+      }).join('')).join('');
+      art.innerHTML = `<svg viewBox="0 0 100 100">${marks}</svg>`;
+    }
+    return art;
+  }
+
+  function suitStrip(count) {
+    return E.SUITS.slice(0, count).map((suit, index) => makeElement('span', index % 2 ? 'red' : '', suit));
+  }
+
   function cardElement(card, column, index) {
     const element = makeElement(card.faceUp ? 'button' : 'div', `card${card.faceUp ? card.suit % 2 ? ' red' : '' : ' back'}`);
     element.dataset.index = index;
@@ -72,13 +99,7 @@
     corner.setAttribute('aria-hidden', 'true');
     const bottom = corner.cloneNode(true); bottom.classList.add('bottom');
 
-    const pip = makeElement('span', 'pip');
-    pip.setAttribute('aria-hidden', 'true');
-    pip.innerHTML = `<svg viewBox="0 0 48 48" fill="currentColor" stroke-linejoin="round">
-      <path d="${suitShapes[card.suit]}" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="m16 25 4-4m-2 8 4-4m5 7 5-5m-2 6 4-4" fill="none" stroke="#f8edcb" stroke-width="1" stroke-linecap="round" opacity=".64"/>
-    </svg>`;
-    element.append(corner, pip, bottom);
+    element.append(corner, printFace(card.rank, card.suit), bottom);
     return element;
   }
 
@@ -110,11 +131,13 @@
     $('score').textContent = E.score(state);
     $('moves').textContent = state.moves;
     $('collected').textContent = `${state.completed.length} / 8`;
+    $('mode-suits').replaceChildren(...suitStrip(state.difficulty));
     $('difficulty-label').textContent = t(`mode${state.difficulty}`);
     $('stock-count').textContent = t(state.stock.length ? 'stock' : 'emptyStock', { n: state.stock.length / 10 });
     $('deal').disabled = !state.stock.length || E.won(state);
     $('deal').setAttribute('aria-label', `${t('deal')}, ${t(state.stock.length ? 'stock' : 'emptyStock', { n: state.stock.length / 10 })}`);
-    $('stock-art').style.opacity = state.stock.length ? '1' : '.3';
+    const deals = state.stock.length / 10;
+    $('stock-art').replaceChildren(...Array.from({ length: deals }, () => makeElement('i')));
     $('undo').disabled = !history.length;
     $('hint').disabled = E.won(state);
     for (const id of ['undo', 'hint', 'new-game']) {
@@ -131,22 +154,26 @@
   function fitCards() {
     $('tableau').querySelectorAll('.column').forEach((column, col) => {
       const pile = column.querySelector('.pile'), cards = state.columns[col];
+      const atBottom = pile.scrollTop > 0 && pile.scrollHeight - pile.scrollTop <= pile.clientHeight + 1;
       const width = pile.clientWidth;
-      const cardHeight = Math.max(42, Math.min(145, width * 1.43));
+      const cardHeight = Math.max(40, Math.min(180, width * 1.4, pile.clientHeight * .72));
       column.style.setProperty('--card-height', `${cardHeight}px`);
       const overlapCards = cards.slice(0, -1);
       const hidden = overlapCards.filter(card => !card.faceUp).length;
       const visible = overlapCards.length - hidden;
       const available = Math.max(0, pile.clientHeight - cardHeight - 3);
-      const hiddenStep = Math.max(3, Math.min(8, available / Math.max(1, hidden + visible * 3)));
-      const minimumStep = innerHeight <= 500 ? 18 : width > 85 ? 24 : 21;
-      const visibleStep = Math.max(minimumStep, Math.min(width > 85 ? 31 : 25, (available - hidden * hiddenStep) / Math.max(1, visible)));
+      const minimumStep = width < 50 ? 18 : width < 75 ? 22 : 28;
+      // Collapse the backs first, keeping the visible indices readable.
+      const hiddenStep = Math.max(3, Math.min(width * .18, 20,
+        (available - minimumStep * visible) / Math.max(1, hidden)));
+      const visibleStep = Math.max(minimumStep, Math.min(width > 75 ? 36 : 26, (available - hidden * hiddenStep) / Math.max(1, visible)));
       let top = 0;
       pile.querySelectorAll('.card').forEach((element, index) => {
         element.style.setProperty('--top', `${top}px`);
         if (index < cards.length - 1) top += cards[index].faceUp ? visibleStep : hiddenStep;
       });
       pile.querySelector('.pile-content').style.height = `${Math.max(pile.clientHeight, top + cardHeight + 3)}px`;
+      if (atBottom) pile.scrollTop = pile.scrollHeight;
     });
   }
 
@@ -236,7 +263,10 @@
   function renderDialog() {
     $('dialog-copy').replaceChildren(); $('dialog-options').replaceChildren(); $('dialog-actions').replaceChildren();
     const paragraph = (key, values) => $('dialog-copy').append(makeElement('p', '', t(key, values)));
-    $('dialog-art').textContent = dialogMode === 'win' ? '♠ ♡ ♣ ♢' : dialogMode === 'pause' ? '☾' : '♠';
+    const art = $('dialog-art');
+    art.className = 'dialog-art ' + dialogMode;
+    art.replaceChildren();
+    if (dialogMode === 'win') art.append(...['J', 'Q', 'K'].map(rank => makeElement('span', 'court ' + rank)));
     const title = { help: 'help', new: 'newTitle', pause: 'pauseTitle', win: 'winTitle', inspect: 'inspect' }[dialogMode];
     $('dialog-title').textContent = t(title, { n: dialogColumn + 1 });
     if (dialogMode === 'help') {
@@ -251,7 +281,7 @@
       [1, 2, 4].forEach(difficulty => {
         const button = makeElement('button', 'difficulty-option'); button.setAttribute('role', 'radio');
         button.setAttribute('aria-checked', String(pendingDifficulty === difficulty));
-        const suits = makeElement('span', '', E.SUITS.slice(0, difficulty).join('')); suits.setAttribute('aria-hidden', 'true');
+        const suits = makeElement('span'); suits.append(...suitStrip(difficulty)); suits.setAttribute('aria-hidden', 'true');
         const label = makeElement('span'); label.append(makeElement('strong', '', t(`mode${difficulty}`)), makeElement('small', '', t(`diff${difficulty}`)));
         button.append(suits, label);
         button.addEventListener('click', () => { pendingDifficulty = difficulty; renderDialog(); $('dialog-options').querySelector('[aria-checked="true"]').focus(); });
@@ -328,9 +358,15 @@
       drag.active = true; started = true; selected = { from: drag.from, start: drag.start }; hintTarget = -1;
       $('tableau').setPointerCapture(drag.id); decorateSelection();
       const stack = makeElement('div', 'drag-stack'); stack.style.width = `${drag.width}px`; stack.style.setProperty('--card-height', `${drag.height}px`);
+      const originals = $('tableau').children[drag.from].querySelectorAll('.card');
+      const origin = originals[drag.start].offsetTop;
       state.columns[drag.from].slice(drag.start).forEach((card, i) => {
-        const ghost = cardElement(card, drag.from, drag.start + i); ghost.tabIndex = -1; ghost.style.setProperty('--top', `${i * 21}px`); stack.append(ghost);
-        $('tableau').querySelector(`[data-card="${card.id}"]`).classList.add('drag-source');
+        const original = originals[drag.start + i];
+        const ghost = cardElement(card, drag.from, drag.start + i);
+        ghost.tabIndex = -1;
+        ghost.style.setProperty('--top', (original.offsetTop - origin) + 'px');
+        stack.append(ghost);
+        original.classList.add('drag-source');
       });
       $('drag-layer').append(stack);
     }

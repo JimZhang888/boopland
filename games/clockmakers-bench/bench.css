@@ -94,3 +94,6 @@ dialog{background:var(--paper);border:1px solid #928f78;padding:clamp(15px,3vw,2
 @media (min-width:375px) and (max-width:440px) {
   .mast .brand:lang(zh) svg, .mast .brand:lang(ja) svg { display:block }
 }
+
+/* Match the tighter mobile viewBox chosen by resizeDrawing. */
+#drawing[viewBox^="61 "] .bench-tools { display:none }

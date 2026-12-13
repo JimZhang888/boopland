@@ -4,6 +4,14 @@
   const t = (key, values) => i18n.t('rolling-block.' + key, values);
   const $ = id => document.getElementById(id);
   const canvas = $('board'), ctx = canvas.getContext('2d');
+  const surfaces = {};
+  if (typeof Image === 'function') {
+    for (const material of ['sandstone', 'moss']) {
+      const image = surfaces[material] = new Image();
+      image.onload = draw;
+      image.src = './' + material + '.webp';
+    }
+  }
   const modal = $('modal');
   let storage;
   try { storage = window.localStorage; } catch { storage = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } }; }
@@ -213,6 +221,13 @@
     const skew=((x*17+y*11)%5-2)*.16;
     const bevel=s*.055;
     polygon([[x0+bevel,y0+skew],[x1-bevel,y0],[x1,y0+bevel],[x1+skew,y1-bevel],[x1-bevel,y1],[x0+bevel,y1],[x0,y1-bevel],[x0,y0+bevel]],color,bridge?'#758354':'#b78956',1);
+    if (!bridge && type !== '~' && surfaces.sandstone?.naturalWidth) {
+      ctx.save();
+      ctx.clip();
+      ctx.globalAlpha = .58;
+      ctx.drawImage(surfaces.sandstone,x0,y0,x1-x0,y1-y0);
+      ctx.restore();
+    }
     line(x0+3,y1-2,x1-3,y1-2,'#d49f565c',1.3);
     line(x0+2,y0+3,x0+2,y1-4,'#fffbddab',1.4);
     for(let n=0;n<7;n++) {
@@ -264,6 +279,12 @@
     polygon([[x,top],[right,top],[right+slant,top-slant],[right+slant,front-slant],[right,front],[x,front]],'#b4c86f',ink,1.3);
     polygon([[x,top],[x+slant,top-slant],[right+slant,top-slant],[right,top]],'#e4eaac',ink,.9);
     polygon([[right,top],[right+slant,top-slant],[right+slant,front-slant],[right,front]],'#798e44',ink,1);
+    if (surfaces.moss?.naturalWidth) {
+      ctx.save();
+      ctx.globalAlpha *= .65;
+      ctx.drawImage(surfaces.moss,x+1,top+1,w-2,h-2);
+      ctx.restore();
+    }
     line(x+2,top+2,right-2,top+2,'#f6f5bd',1.3);
     line(x+2,top+3,x+2,front-2,'#eaf0a8',1.2);
     line(x+2,front-2,right-3,front-2,'#eff3bd',1.1);

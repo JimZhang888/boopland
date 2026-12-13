@@ -59,6 +59,24 @@ async function tapCell(page,x,y){const b=await page.locator('#board [data-x="'+x
       const context=await browser.newContext({viewport:{width:1280,height:720}}),page=await context.newPage();
       page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'?lang=zh-CN&seed=frontier');await page.locator('#startButton').click();
+      // Sample every cell, including the holes in irregular pockets, in all orientations.
+      const outlineErrors=await page.evaluate(()=>{
+        const errors=[],svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        document.body.append(svg);
+        for(const type of Object.keys(Frontier.ITEMS))for(let rot=0;rot<4;rot++){
+          const item={type,rot,x:0,y:0},cells=Frontier.cells(item);
+          svg.innerHTML=FrontierArt.piece(item,cells,'red','pack');
+          const path=svg.querySelector('.piece-base');
+          for(let y=0;y<Frontier.H;y++)for(let x=0;x<Frontier.W;x++){
+            const covered=path.isPointInFill(new DOMPoint(36+x*48,36+y*48));
+            if(covered!==cells.some(([a,b])=>a===x&&b===y))errors.push({type,rot,x,y});
+          }
+        }
+        svg.remove();
+        return errors;
+      });
+      assert.deepEqual(outlineErrors,[]);
+      results.push({gearOutlines:true,rotations:4});
       await page.locator('[data-offer="3"]').click();await page.locator('#buyButton').click();
       const footprint=page.locator('.selected-footprint rect');
       const coords=rects=>rects.evaluateAll(nodes=>nodes.map(node=>[Number(node.getAttribute('x')),Number(node.getAttribute('y'))]));
@@ -101,7 +119,12 @@ async function tapCell(page,x,y){const b=await page.locator('#board [data-x="'+x
     {
       const context=await browser.newContext({viewport:{width:568,height:320},hasTouch:true}),page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
       await page.goto(base+'?lang=de&seed=123');await page.locator('#startButton').tap();
-      for(let round=1;round<=16;round++){await page.locator('#fight').tap();await page.locator('#skipButton').tap();await page.locator('#nextButton').tap();}
+      for(let round=1;round<=16;round++){
+        assert.equal(await page.locator('#route .current').count(),1);
+        await page.locator('#fight').tap();
+        assert.equal(await page.locator('.battle-scene').evaluate(el=>getComputedStyle(el).backgroundImage), 'none');
+        await page.locator('#skipButton').tap();await page.locator('#nextButton').tap();
+      }
       const state=await page.evaluate(()=>FrontierApp.snapshot());assert.equal(state.phase,'finished');assert.equal(state.history.length,16);assert(state.wins<10);assert.equal(await page.locator('.stamp').count(),16);await reachable(page,'#modalActions button:last-child');await page.screenshot({path:path.join(output,'de-568-finished.png')});
       await page.locator('#modalActions button:first-child').tap();assert.equal((await page.evaluate(()=>FrontierApp.snapshot())).phase,'shop');results.push({fullBrowserCampaign:16,lossEnd:true,restart:true});await context.close();
     }

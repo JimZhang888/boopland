@@ -1,25 +1,11 @@
 /* The stage is printed in layers so the cut-paper joints can move independently. */
 const PaperTheatre = (() => {
-  const ink = '#51463a', red = '#be6247', cream = '#f9eed6', gold = '#c6a46c', blue = '#4f8477';
+  const ink = '#51463a';
   const defs = `<defs>
-    <pattern id="fibers" width="31" height="27" patternUnits="userSpaceOnUse">
-      <path d="m2 7 2-.4m8 11 1.4.3m11-14 2 .4m-5 18 2 .2m-16 1 .8-.2" stroke="#756751" stroke-width=".65" opacity=".26"/>
-    </pattern>
-    <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
-      <path d="M0 0v6" stroke="#4b4036" stroke-width="1" opacity=".24"/>
-    </pattern>
-    <pattern id="cloth" width="5" height="11" patternUnits="userSpaceOnUse">
-      <path d="m1 1 .2 5m2 3 .4 1" stroke="#ead9b7" stroke-width=".75" opacity=".36"/>
-    </pattern>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
       <feColorMatrix type="saturate" values="0"/>
     </filter>
-    <path id="spark" d="M0-11 2-2 9 0 2 2 0 11-2 2-9 0-2-2Z"/>
-    <g id="bell" stroke="${ink}" stroke-width="1.5" fill="${gold}">
-      <path d="M0-4c-5 0-8 5-6 9 2 5 8 5 11 1C8 2 5-3 0-4Z"/>
-      <path d="M-4 2q4 3 9-1M1 5l1 3" fill="none"/><circle cx="-2" cy="0" r="1.5" fill="#ede0b6" stroke="none"/>
-    </g>
     <g id="doll" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
       <image x="-106" y="-134" width="212" height="243" preserveAspectRatio="xMidYMid meet" href="./jester.webp" pointer-events="none"/>
     </g>
@@ -42,25 +28,14 @@ const PaperTheatre = (() => {
       <path d="M-11 26L-10 21M-5 22L-4 27M1 21L3 26M7 19L9 25" stroke="#b18a5e" fill="none"/>
       <path d="M-14 16Q-1 18 10 14L11 18Q-1 22-15 20Z" fill="#dea84d"/>
     </g>
-    <clipPath id="ballClip"><circle r="16"/></clipPath>
-    <g id="orb0"><circle r="16" fill="${red}"/>
-      <g fill="${cream}" clip-path="url(#ballClip)" transform="rotate(25)">
-        <path d="M-17-10q18 8 34-2v5Q0 4-17-5Zm0 12Q1 11 17 0v5Q1 17-17 8Z"/>
-      </g><circle r="16" fill="url(#ballWash)" stroke="#6b4836" stroke-width="1.2"/>
-      <path d="M-12-5q2-6 7-8m12 25 3-3" fill="none" stroke="${ink}" stroke-width=".9"/></g>
-    <g id="orb1"><circle r="16" fill="${blue}"/><g fill="${cream}" clip-path="url(#ballClip)">
-      <path d="m-20-1 7-9 7 9-7 8Zm14 0 7-9 7 9-7 8Zm14 0 7-9 7 9-7 8ZM-6-18l7-9 7 9-7 8Zm0 34 7-9 7 9-7 8Z"/>
-      </g><circle r="16" fill="url(#ballWash)" stroke="#6b4836" stroke-width="1.2"/></g>
-    <g id="orb2"><image href="./piece.webp" x="-18.5" y="-18.5" width="37" height="37" pointer-events="none"/></g>
-    <g id="drape" stroke="${ink}" stroke-width="1.2" stroke-linejoin="round">
-      <path d="M-1-2 151-2q-13 43-40 64-32 28-74 57-4 13 3 31 9 24 12 75-12 1-17-13-4 14-13 11-9-3-13-17l-10 7Z" fill="${red}"/>
-      <path d="M-1-2 151-2q-13 43-40 64-32 28-74 57-4 13 3 31 9 24 12 75-12 1-17-13-4 14-13 11-9-3-13-17l-10 7Z" fill="url(#cloth)" stroke="none"/>
-      <path d="M5-3q3 64 24 118M28-2q6 52 5 103M50 0q1 53-16 112M97-3q-9 40-55 100m67-79Q89 59 46 92M141 3q-36 63-85 92m-24 32q-13 31-9 83m11-77q-1 38 10 74m-24-72q-9 21-11 51" fill="none" stroke="#713f39"/>
-      <path d="M67-3q-2 51-26 97Q63 52 77-3Zm-43 141q-5 37-1 74l5 2q-4-34-1-71Z" fill="url(#shade)" stroke="none"/>
-      <path d="M-1 122q17-2 34-11l4 7Q18 130-1 131Z" fill="${gold}"/>
-      <path d="M34 117q17 4 16 20m-1-6 0 9" fill="none" stroke="#856b38" stroke-width="2"/>
-      <path d="m48 139-4 12q5 4 11-1l-5-12Z" fill="${gold}"/>
-    </g>
+    ${[0,1,2].map(i=>`<g id="orb${i}">
+      <circle cy="1.4" r="16" fill="#744328" opacity=".27"/>
+      <svg x="-16" y="-16" width="32" height="32" viewBox="${i*144} 0 144 144" overflow="hidden">
+        <image href="orbs.webp" width="432" height="144"/>
+      </svg>
+      <circle r="15.8" fill="url(#ballWash)" stroke="#824f31" stroke-width=".86"/>
+      <path d="M-12 -6Q-10 -11 -5 -12" fill="none" stroke="#fff5da" stroke-width="1.25" stroke-linecap="round"/>
+    </g>`).join('')}
   </defs>`;
   const use = (id, transform='') => `<use href="#${id}" transform="${transform}"/>`;
   const f = n => Number(n.toFixed(2));
@@ -109,10 +84,10 @@ const PaperTheatre = (() => {
     }).join('');
     const rings=[0,1].map(side=>{
       const rx=Math.max(L.radius*1.6,Math.min(w*.075,h*.095)), ry=h*(JugglingAct.bottomY-JugglingAct.rimY)/2;
-      return `<g id="zone${side}" transform="translate(${side?w-L.x:L.x} ${(JugglingAct.rimY+JugglingAct.bottomY)*h/2})" fill="#fbf3df" fill-opacity=".32" stroke="${side?'#966154':'#506e70'}">
-       <ellipse rx="${rx}" ry="${ry}" stroke-width="1.4" stroke-dasharray="5 4"/><path d="m${-rx-6} 0h5m${2*rx+2} 0h5" stroke-width="1.5"/></g>`;
+      return `<g id="zone${side}" transform="translate(${side?w-L.x:L.x} ${(JugglingAct.rimY+JugglingAct.bottomY)*h/2})" fill="#fbf3df" fill-opacity=".77" stroke="${side?'#966154':'#506e70'}">
+       <ellipse rx="${rx}" ry="${ry}" stroke-width="2.1" stroke-dasharray="5 4"/><path d="m${-rx-6} 0h5m${2*rx+2} 0h5" stroke-width="1.5"/></g>`;
     }).join('');
-    return `${defs}<g stroke-linejoin="round" stroke-linecap="round"><image width="${w}" height="${h}" href="../../assets/paper-play/theatre.webp" preserveAspectRatio="none" opacity=".81"/>
+    return `${defs}<g stroke-linejoin="round" stroke-linecap="round"><rect width="${w}" height="${h}" fill="#fff1d7"/>
       ${thread(L.x-8*s,h*.855)}${thread(w-L.x+8*s,h*.855)}${thread(cx,base-215*s)}
       ${arm(L,0)}${arm(L,1)}
       ${use('doll',`translate(${cx} ${base-107*s}) scale(${s})`)}

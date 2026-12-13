@@ -22,11 +22,9 @@ dialog{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);border
 
 /* Pencil illustration */
 .control-panel { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
-.brand-mark { display: inline-block; width: 32px; height: 28px; background: url("./piece.webp") center / contain no-repeat; color: transparent; }
+.brand-mark { display: inline-block; width: 32px; height: 28px; background: url("./float.webp") center / contain no-repeat; color: transparent; }
 .recipe svg, #build-tools img { filter: drop-shadow(0 1.5px 0 #76593629); }
 .recipe.selected { box-shadow: inset 3px 0 #547365; }
-.recipe[data-recipe="1"] .food-icon { background: url("./piece.webp") center / contain no-repeat; }
-.recipe[data-recipe="1"] .food-icon > * { visibility: hidden; }
 
 /* Play surface */
 .control-panel { background-image: linear-gradient(#fffae9d6, #fffae9d6), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
@@ -37,4 +35,28 @@ dialog{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);border
 .scene-bottom #tip { pointer-events: none; }
 @media(max-height:650px) {
   .scene-bottom #tip { padding: 3px 6px; line-height: 1.25; }
+}
+
+/* Painted menu and striped canvas awning. */
+.control-panel { border-color:#bd9d73; border-radius:7px 11px 6px 9px; }
+.panel-title { border-bottom:1px dashed #bb9a72; }
+.recipe { border:1px solid #cdaf87; background:#fff9eaf2; border-radius:9px 5px 8px 6px; }
+.recipe.selected { background:#e1eee3; border-color:#518271; box-shadow:inset 4px 0 #487966; }
+.recipe .recipe-price { color:#884523; }
+.buildbar { background:#fffaee url("../../assets/game-grain.svg"); border-top:1px solid #c4a478; }
+#dialog { background:#fffbed url("../../assets/game-grain.svg"); border-color:#af8762; }
+.dialog-heading { border-bottom:1px dashed #b69b6f; }
+.open-button { background:#386558; box-shadow:inset 0 -3px #294a3e6b; }
+@media(min-width:960px) and (min-height:670px){
+ .control-panel { background:url("../../assets/game-grain.svg"),repeating-linear-gradient(102deg,#db926a 0 21px,#fff4d4 21px 42px) top/100% 7px no-repeat,#fff6e3; }
+ .panel-title { padding-top:4px; }
+}
+@media(min-height:710px) and (min-width:480px) {
+ #dialog-content:has(.intro-steps)::before { content:""; display:block; height:min(19vh,164px); background:url("cover-art-v2.webp") center/contain no-repeat; mask-image:radial-gradient(ellipse 27% 54%,#000 58%,transparent); }
+}
+
+.open-button > span:first-child { text-wrap:balance; }
+@media(max-width:360px), (max-height:420px) {
+ .open-button { justify-content:center; padding-inline:4px; }
+ .open-button > span:last-child { display:none; }
 }

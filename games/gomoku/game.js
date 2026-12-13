@@ -50,11 +50,6 @@
     cells.push(button);
   }
 
-  function resizeBoard() {
-    const rect = $('board-stage').getBoundingClientRect();
-    $('board-paper').style.setProperty('--board-size', `${Math.max(0, Math.floor(Math.min(rect.width, rect.height) - 5))}px`);
-  }
-  new ResizeObserver(resizeBoard).observe($('board-stage'));
   function setFocus(index, moveFocus = false) {
     focusIndex = index;
     cells.forEach((cell, i) => { cell.tabIndex = i === index ? 0 : -1; });
@@ -71,18 +66,34 @@
       cell.setAttribute('aria-disabled', String(locked || !!value));
     });
     setFocus(focusIndex);
-    $('human-stone').className = `stone ${config.human === 1 ? 'black' : 'white'}`;
-    $('ai-stone').className = `stone ${config.human === 1 ? 'white' : 'black'}`;
+    // Use the grid's own coordinates so diagonals and overlines follow the stones.
+    const point = index => `${30 + index % 15 * 30} ${30 + Math.floor(index / 15) * 30}`;
+    $('winning-line').setAttribute('d', game.line.length ? `M${point(game.line[0])} L${point(game.line.at(-1))}` : '');
+    const humanColor = config.human === 1 ? 'black' : 'white';
+    const aiColor = config.human === 1 ? 'white' : 'black';
+    boardElement.dataset.color = humanColor;
+    $('human-stone').className = `bowl ${humanColor}`;
+    $('ai-stone').className = `bowl ${aiColor}`;
+    $('human-stone').setAttribute('aria-label', t(humanColor));
+    $('ai-stone').setAttribute('aria-label', t(aiColor));
     $('ai-name').textContent = t('aiLevel', { level: t(config.level) });
     const statusKey = game.over ? game.winner ? game.winner === config.human ? 'youWin' : 'aiWin' : 'draw' : thinking ? 'thinking' : 'yourTurn';
     $('status').textContent = t(statusKey);
-    $('status-dot').classList.toggle('thinking', thinking);
-    $('status-note').textContent = t(game.over ? 'endNote' : thinking ? 'thinkingNote' : notice || (game.moves.length === 0 ? 'firstNote' : 'turnNote'));
+    $('turn').dataset.state = statusKey;
+    const detail = game.over ? 'endNote' : thinking ? 'thinkingNote' : notice || (game.moves.length ? 'turnNote' : 'firstNote');
+    $('status-note').textContent = t(detail);
     $('move-count').textContent = t('moves', { count: game.moves.length });
     $('undo').disabled = !game.moves.some(move => move.player === config.human);
-    document.querySelectorAll('[data-level]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.level === pending.level)));
+    document.querySelectorAll('[data-level]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.level === pending.level));
+      button.title = t(`${button.dataset.level}Note`);
+    });
     document.querySelectorAll('[data-side]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.side) === pending.human)));
-    $('level-note').textContent = t(`${pending.level}Note`);
+    const active = game.over ? game.winner : game.turn;
+    document.querySelector('.human').classList.toggle('active', active === config.human);
+    document.querySelector('.ai').classList.toggle('active', active === 3 - config.human);
+    $('turn').classList.toggle('started', game.moves.length > 0 && !notice);
+    $('pending-note').classList.toggle('by-color', pending.level === config.level);
     $('pending-note').textContent = pending.level !== config.level || pending.human !== config.human ? t('pending') : '';
     if (dialog.open) renderDialog();
   }
@@ -182,5 +193,4 @@
   window.addEventListener('pageshow', event => { if (event.persisted) { render(); queueAI(); } });
   window.addEventListener('boopland:languagechange', render);
   render();
-  resizeBoard();
 })();

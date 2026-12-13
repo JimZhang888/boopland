@@ -47,7 +47,7 @@
   }
   function storageIndicator() {
     const label = t(storageOK ? 'saveOn' : 'saveOff');
-    $('save-state').textContent = storageOK ? '○' : '⊘';
+    $('save-state').setAttribute('aria-label', label);
     $('save-state').classList.toggle('off', !storageOK);
     $('save-state').title = label;
   }
@@ -90,45 +90,64 @@
     board.append(button);
     return button;
   }
-  function label(text, x, y) {
+  function label(text, x, y, width, height, foundation = false) {
     const span = document.createElement('span');
-    span.className = 'pile-label';
+    span.className = foundation ? 'pile-label foundation-label' : 'pile-label';
     span.setAttribute('aria-hidden', 'true');
     span.textContent = text;
-    span.style.left = `${x}px`;
-    span.style.top = `${y}px`;
+    Object.assign(span.style, { left: `${x}px`, top: `${y}px`, width: `${width}px`, height: `${height}px` });
     board.append(span);
   }
+
+  function art(name) {
+    const image = document.createElement('i');
+    image.className = `art ${name}`;
+    image.setAttribute('aria-hidden', 'true');
+    return image;
+  }
+
+  function face(element, card) {
+    const suit = E.SUITS[E.suit(card)];
+    element.classList.toggle('red', E.red(card));
+    const corner = document.createElement('span');
+    corner.className = 'corner';
+    corner.setAttribute('aria-hidden', 'true');
+    corner.textContent = rankText(card);
+    corner.append(art(suit));
+    const foot = corner.cloneNode(true);
+    foot.className = 'foot';
+    const portrait = ['jack', 'queen', 'king'][E.rank(card) - 11];
+    element.append(corner, art(portrait ? `portrait ${portrait}` : `pip ${suit}`), foot);
+  }
+
+  // The two examples show a descending run and a same-suit foundation.
+  for (const cards of [[7, 19, 31], [13, 14, 15]]) {
+    const run = document.createElement('div');
+    for (const card of cards) {
+      const sample = document.createElement('span');
+      sample.className = 'card';
+      face(sample, card);
+      run.append(sample);
+    }
+    document.querySelector('.rules-art').append(run);
+  }
+
   function makeCard(card, ref, x, y, z, options = {}) {
-    const playable = !options.hidden && !options.ghost;
-    const element = playable ? makeButton(`card${E.red(card) ? ' red' : ''}`, t('cardLabel', { card: cardName(card), place: placeName(ref) }), x, y,
-      { from: ref, to: ref.zone === 'tableau' || ref.zone === 'foundation' ? { zone: ref.zone, index: ref.index } : {}, card }) : document.createElement('div');
-    if (!playable) {
-      element.className = options.hidden ? 'card back-card' : `card${E.red(card) ? ' red' : ''}`;
+    let element;
+    if (options.hidden || options.ghost) {
+      element = document.createElement('div');
+      element.className = options.hidden ? 'card back-card' : 'card ghost';
       element.style.left = `${x}px`;
       element.style.top = `${y}px`;
       element.setAttribute('aria-hidden', 'true');
       board.append(element);
+    } else {
+      const to = ref.zone === 'waste' ? {} : { zone: ref.zone, index: ref.index };
+      element = makeButton('card', t('cardLabel', { card: cardName(card), place: placeName(ref) }), x, y, { from: ref, to, card });
+      element.disabled = state().status !== 'playing';
     }
     element.style.zIndex = String(z);
-    if (options.width) element.style.width = `${options.width}px`;
-    if (options.hidden) return element;
-    for (const [cls, content] of [['corner', `${rankText(card)}${symbols[E.suit(card)]}`], ['pip', symbols[E.suit(card)]], ['foot', `${rankText(card)}${symbols[E.suit(card)]}`]]) {
-      const span = document.createElement('span');
-      span.className = cls;
-      if (cls === 'pip') {
-        const shapes = [
-          'M0 -26C-10 -14 -30 -3 -22 11Q-14 23 -3 11L-8 24H9L3 11Q18 23 23 9C28 -5 9 -15 0 -26Z',
-          'M0 23C-8 13 -29 0 -24 -14Q-18 -30 0 -15Q16 -30 24 -14C30 -2 8 15 0 23Z',
-          'M-3 11Q-10 22 -21 15C-31 7 -24 -8 -10 -5C-22 -30 23 -30 10 -5C26 -9 31 10 20 16Q9 22 3 11L8 24H-8Z',
-          'M0 -26L19 0 0 25 -19 0Z'
-        ];
-        span.innerHTML = `<svg viewBox="-28 -28 56 56" fill="currentColor"><path d="${shapes[E.suit(card)]}"/><path d="M-11 4l-3 3m8-2-3 4m14 0 5-6" stroke="#fff2d5" opacity=".55"/></svg>`;
-      } else span.textContent = content;
-      span.setAttribute('aria-hidden', 'true');
-      element.append(span);
-    }
-    if (playable) element.disabled = state().status !== 'playing';
+    if (!options.hidden) face(element, card);
     return element;
   }
 
@@ -141,67 +160,112 @@
     const s = state();
     const w = board.clientWidth, h = board.clientHeight;
     if (w < 1 || h < 1) return;
-    const gap = Math.max(4, Math.min(14, w / 100));
-    const sideways = w > 500 && w / h > 2.5;
-    const cw = Math.max(22, sideways ? Math.min(98, (w - 9 * gap - 18) / 10, (h - 42) / 2.84) : Math.min(116, (w - 6 * gap) / 7, (h - 44) / 2.9));
-    const ch = cw * 1.42;
+
+    // Keep the familiar two rows on a full-size table. On short screens, put
+    // stock and foundations beside the tableau to leave room for long runs.
+    const sideways = w >= 410 && h < 425 && w / h > 1.85;
+    const gap = Math.max(3, Math.min(sideways ? 10 : 20, w * (sideways ? .011 : .016)));
+    const labelHeight = Math.min(30, Math.max(18, h * .05));
+    const header = sideways ? 30 : Math.min(62, Math.max(36, h * .09));
+    const separation = sideways ? gap * 1.5 : 0;
+    const extra = sideways && s.draw === 3 ? .9 : 0;
+    const columns = sideways ? 10 : 7;
+    const ratio = w < 520 && !sideways ? 1.6 : 1.4;
+    const room = h - (sideways ? 2 * labelHeight + 6 : labelHeight + header) - 4;
+    const cw = Math.min((w - (columns - 1) * gap - separation) / (columns + extra),
+      room / (2 * ratio + (sideways ? 0 : 1.22)));
+    const ch = cw * ratio;
+    const step = cw + gap;
+    const start = (w - columns * step + gap - separation - extra * cw) / 2;
+    const spare = Math.max(0, room - 2 * ch);
+    const offset = sideways ? 0 : Math.min(h * .055, Math.max(0, spare - cw * 1.7) * .14);
+    const rowGap = sideways ? Math.max(6, Math.min(24, spare * .32)) : 0;
+    const small = Math.min(40, cw * .39, Math.max(14, cw * .31));
     board.style.setProperty('--cw', `${cw}px`);
     board.style.setProperty('--ch', `${ch}px`);
-    board.style.setProperty('--small', `${Math.min(19, Math.max(12, cw * .26))}px`);
+    board.style.setProperty('--small', `${small}px`);
     board.classList.toggle('sideways', sideways);
-    const start = (w - ((sideways ? 10 : 7) * cw + (sideways ? 9 : 6) * gap + (sideways ? 18 : 0))) / 2;
-    const xy = (col, row = 0) => ({ x: start + col * (cw + gap), y: 17 + row * (ch + 20) });
-    const stockAt = xy(0);
-    const wasteAt = sideways ? xy(0, 1) : xy(1);
-    label(t('stock'), stockAt.x, stockAt.y - 17);
-    label(t('waste'), wasteAt.x, wasteAt.y - 17);
+
+    const firstY = offset + labelHeight;
+    const secondY = firstY + ch + rowGap + labelHeight;
+    const wasteX = sideways ? start : start + step;
+    const wasteY = sideways ? secondY : firstY;
+    const stockWidth = cw * (1 + extra);
+    label(t('stock'), start, offset, stockWidth, labelHeight);
+    label(t('waste'), wasteX, wasteY - labelHeight, stockWidth, labelHeight);
     const stockLabel = s.stock.length ? t('stockDraw', { count: Math.min(s.draw, s.stock.length), left: s.stock.length }) : s.waste.length ? t('stockRecycle') : t('stockEmpty');
-    const stock = makeButton(`pile stock${s.stock.length ? '' : ' empty'}`, stockLabel, stockAt.x, stockAt.y, { action: 'draw' });
+    const stock = makeButton(`pile stock${s.stock.length ? '' : ' empty'}`, stockLabel, start, firstY, { action: 'draw' });
     stock.disabled = s.status !== 'playing' || (!s.stock.length && !s.waste.length);
-    const icon = document.createElement('span'); icon.className = 'stock-icon'; icon.textContent = s.stock.length ? '♧' : '↻'; icon.setAttribute('aria-hidden', 'true');
-    const count = document.createElement('span'); count.className = 'stock-count'; count.textContent = String(s.stock.length); count.setAttribute('aria-hidden', 'true'); stock.append(icon, count);
-    const wasteSlot = makeButton('pile', t('waste'), wasteAt.x, wasteAt.y);
+    if (!s.stock.length) {
+      const icon = document.createElement('span');
+      icon.className = 'stock-icon';
+      icon.textContent = '↻';
+      stock.append(icon);
+    }
+    const count = document.createElement('span');
+    count.className = 'stock-count';
+    count.textContent = String(s.stock.length);
+    stock.append(count);
+    const wasteSlot = makeButton('pile waste-slot', t('waste'), wasteX, wasteY);
     wasteSlot.disabled = true;
     const fan = s.waste.slice(-s.draw);
-    const shift = Math.min(5, cw * .08);
-    fan.forEach((card, index) => makeCard(card, { zone: 'waste' }, wasteAt.x + index * shift, wasteAt.y, index + 2, { ghost: index !== fan.length - 1, width: cw - Math.max(0, fan.length - 1) * shift }));
+    fan.forEach((card, index) => makeCard(card, { zone: 'waste' }, wasteX + index * cw * .45, wasteY, index + 2, { ghost: index !== fan.length - 1 }));
+
+    const foundationX = start + (sideways ? step + extra * cw : 3 * step);
+    const foundationWidth = (sideways ? 2 : 4) * step - gap;
+    label(sideways ? t('foundation') : `${t('foundation')}   A → K`, foundationX, offset, foundationWidth, labelHeight, true);
+    if (sideways) label('A → K', foundationX, secondY - labelHeight, foundationWidth, labelHeight, true);
     for (let i = 0; i < 4; i++) {
-      const point = sideways ? xy(1 + i % 2, Math.floor(i / 2)) : xy(i + 3);
-      label(i === 0 || sideways && i === 2 ? t('foundation') : 'A → K', point.x, point.y - 17);
+      const x = foundationX + (sideways ? i % 2 : i) * step;
+      const y = sideways && i > 1 ? secondY : firstY;
       const ref = { zone: 'foundation', index: i };
-      const pile = makeButton('pile foundation-slot', t('foundationSlot', { suit: t(E.SUITS[i]), count: s.foundations[i].length }), point.x, point.y, { to: ref });
-      const mark = document.createElement('span'); mark.className = `foundation-mark${i % 2 ? ' red' : ''}`; mark.textContent = symbols[i]; mark.setAttribute('aria-hidden', 'true'); pile.append(mark);
-      pile.disabled = s.status !== 'playing';
-      if (s.foundations[i].length) makeCard(s.foundations[i].at(-1), ref, point.x, point.y, 3);
+      if (s.foundations[i].length) {
+        makeCard(s.foundations[i].at(-1), ref, x, y, 3);
+      } else {
+        const pile = makeButton('pile foundation-slot', t('foundationSlot', { suit: t(E.SUITS[i]), count: 0 }), x, y, { to: ref });
+        pile.append(art(E.SUITS[i]));
+        pile.disabled = s.status !== 'playing';
+      }
     }
-    if (!sideways) {
-      const note = document.createElement('div'); note.className = 'desk-note'; note.style.left = `${xy(2).x}px`; note.style.top = `${ch * .28 + 17}px`; note.style.width = `${cw}px`; note.textContent = '✿'; note.setAttribute('aria-hidden', 'true'); board.append(note);
-    }
-    const top = sideways ? 26 : ch + 51;
-    const baseX = sideways ? start + 3 * (cw + gap) + 18 : start;
+
+    const top = sideways ? header : firstY + ch + header;
+    const baseX = sideways ? foundationX + 2 * step + separation : start;
+    const available = h - top - ch - 3;
     s.tableau.forEach((pile, index) => {
-      const x = baseX + index * (cw + gap);
-      const button = makeButton('column-number', t('columnPeek', { column: index + 1, hidden: pile.faceUp, visible: pile.cards.length - pile.faceUp }), x, top - 26, { peek: index });
+      const x = baseX + index * step;
+      const button = makeButton('column-number', t('columnPeek', { column: index + 1, hidden: pile.faceUp, visible: pile.cards.length - pile.faceUp }), x, top - header, { peek: index });
+      button.style.height = `${header}px`;
       button.textContent = String(index + 1);
-      const to = { zone: 'tableau', index };
-      const slot = makeButton('pile tableau-slot', `${t('columnName', { column: index + 1 })} · K`, x, top, { to });
-      slot.disabled = s.status !== 'playing';
-      const mark = document.createElement('span'); mark.className = 'foundation-mark'; mark.textContent = 'K'; mark.setAttribute('aria-hidden', 'true'); slot.append(mark);
-      const down = Math.min(14, Math.max(6, cw * .15));
-      const up = Math.min(30, Math.max(18, cw * .28));
-      const totalGap = pile.faceUp * down + Math.max(0, pile.cards.length - pile.faceUp - 1) * up;
-      const scale = Math.min(1, Math.max(0, h - top - ch - 2) / Math.max(1, totalGap));
+      if (!pile.cards.length) {
+        const slot = makeButton('pile tableau-slot', `${t('columnName', { column: index + 1 })} · K`, x, top, { to: { zone: 'tableau', index } });
+        slot.disabled = s.status !== 'playing';
+        slot.textContent = 'K';
+        return;
+      }
+      // Compress the backs first. Keep exposed ranks legible until even the
+      // face-up cards alone would exceed the available height.
+      const n = pile.cards.length - pile.faceUp - 1;
+      const idealDown = Math.min(cw * .66, available / 6.8);
+      const idealUp = Math.max(24, small * 1.45, idealDown * 1.2);
+      const down = Math.min(idealDown, Math.max(4, (available - n * idealUp) / Math.max(1, pile.faceUp)));
+      const up = Math.min(idealUp, (available - down * pile.faceUp) / Math.max(1, n));
       let y = top;
       pile.cards.forEach((card, at) => {
-        makeCard(card, { zone: 'tableau', index, at }, x, y, at + 2, { hidden: at < pile.faceUp });
-        y += (at < pile.faceUp ? down : up) * scale;
+        const hidden = at < pile.faceUp;
+        const el = makeCard(card, { zone: 'tableau', index, at }, x, y, at + 2, { hidden });
+        if (hidden) {
+          el.style.setProperty('--band', `${down}px`);
+        } else if (at < pile.cards.length - 1) {
+          el.style.setProperty('--exposed', `${up}px`);
+          el.classList.add('stacked');
+        }
+        y += hidden ? down : up;
       });
     });
     updateSelection();
     const focus = focusCard !== undefined ? board.querySelector(`[data-card="${focusCard}"]`) : focusAction ? board.querySelector(`[data-action="${focusAction}"]`) : focusPeek !== undefined ? board.querySelector(`[data-peek="${focusPeek}"]`) : null;
     if (focus && !focus.disabled) focus.focus({ preventScroll: true });
   }
-
   function updateSelection() {
     const s = state();
     board.querySelectorAll('button').forEach(button => {
@@ -213,8 +277,9 @@
         button.setAttribute('aria-pressed', String(!!isSelected));
         button.setAttribute('aria-label', `${t('cardLabel', { card: cardName(Number(button.dataset.card)), place: placeName(from) })}${isSelected ? ` · ${t('selected')}` : ''}`);
       }
-      button.classList.toggle('target', !!(selected && to && E.canMove(s, selected, to)));
-      button.classList.toggle('hinted', !!(suggested && (suggested.type === 'draw' && button.dataset.action === 'draw' || suggested.type === 'move' && (sameRef(from, suggested.from) || to && sameRef(to, suggested.to)))));
+      const destination = to && !button.classList.contains('stacked') && selected && E.canMove(s, selected, to);
+      button.classList.toggle('target', !!destination);
+      button.classList.toggle('hinted', !!(suggested && (suggested.type === 'draw' && button.dataset.action === 'draw' || suggested.type === 'move' && (sameRef(from, suggested.from) || destination && sameRef(to, suggested.to)))));
     });
   }
 
@@ -225,7 +290,8 @@
     $('progress').textContent = `${s.foundations.flat().length} / 52`;
     $('progress').setAttribute('aria-label', t('endStats', { moves: s.moves, time: clockText(), count: s.foundations.flat().length }));
     $('page-label').textContent = t('pageLabel', { page: journey + 1, mode: mode() });
-    $('stamps').textContent = Array.from({ length: 3 }, (_, i) => i < journey + (s.status === 'won' ? 1 : 0) ? '✿' : '○').join(' ');
+    const filled = journey + Number(s.status === 'won');
+    $('stamps').replaceChildren(...Array.from({ length: 3 }, (_, i) => art(i < filled ? 'earned' : 'pending')));
     $('undo').disabled = session.history.length === 0;
     $('hint').disabled = s.status !== 'playing';
     $('collect').disabled = !E.canCollect(s);
@@ -235,15 +301,17 @@
   }
   function commit(action) {
     const s = state();
-    const card = action.type === 'move' ? E.sourceCards(s, action.from)[0] : null;
+    const moved = action.type === 'move' ? E.sourceCards(s, action.from) : [];
     const next = E.act(session, action);
     if (!next) { showMessage('invalid'); return false; }
     session = next;
     selected = null;
     suggested = null;
-    if (action.type === 'move') showMessage('moved', { card: cardName(card), place: placeName(action.to) });
+    if (action.type === 'move') showMessage('moved', { card: cardName(moved[0]), place: placeName(action.to) });
     else if (action.type === 'draw') showMessage(s.stock.length ? 'drawn' : 'recycled', { card: state().waste.length ? cardName(state().waste.at(-1)) : '' });
     render();
+    if (action.type === 'draw' && s.stock.length) moved.push(state().waste.at(-1));
+    moved.forEach(id => board.querySelector(`[data-card="${id}"]`)?.classList.add('landed'));
     const wasOK = storageOK;
     save();
     if (wasOK && !storageOK) showMessage('saveOff');
@@ -285,6 +353,7 @@
     const won = state().status === 'won';
     const complete = won && journey === 2;
     $('result-title').textContent = t(won ? complete ? 'notebookTitle' : 'wonTitle' : 'lossTitle');
+    $('result-dialog').classList.toggle('won', won);
     $('result-body').textContent = t(won ? complete ? 'notebookBody' : 'wonBody' : 'lossBody');
     $('result-stats').textContent = t('endStats', { moves: state().moves, time: clockText(), count: state().foundations.flat().length });
     $('next').textContent = t(won ? complete ? 'newBook' : 'nextPage' : 'newDeal');

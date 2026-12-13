@@ -15,6 +15,16 @@
       this.background = document.createElement('canvas'); this.effects = [];
       this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
       this.width = 0; this.height = 0; this.scale = 1; this.dpr = 1;
+      this.scenery = {};
+      for (const name of ['miner','cart']) {
+        const image = this.scenery[name] = new Image();
+        image.onload = () => {
+          if (!this.scale) return;
+          this.paintBackground();
+          if (this.game) this.draw(this.game);
+        };
+        image.src = './' + name + '.webp';
+      }
       for (const sprite of oreSprites.values()) {
         if (!sprite.complete) sprite.addEventListener('load', () => {
           if (this.game) this.draw(this.game);
@@ -56,73 +66,30 @@
     }
     paintBackground() {
       const c = this.background.getContext('2d');
-      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#f1d9b6'; c.fillRect(0, 0, this.background.width, this.background.height);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#f5e0bc'; c.fillRect(0, 0, this.background.width, this.background.height);
       this.world(c);
-      c.fillStyle = '#fff6e1'; c.fillRect(-2000, -2000, 5000, 2178);
-      c.fillStyle = '#d5dfae'; c.fill(new Path2D('M-2000 165 L-120 143 Q-15 114 95 145 Q193 74 305 143 Q411 102 510 150 Q620 66 731 136 Q829 90 950 146 L2000 130 L2000 192 L-2000 192 Z'));
-      c.fillStyle = '#a5c388'; c.fill(new Path2D('M-2000 175 L-80 175 Q80 140 222 170 Q372 143 495 177 Q682 146 900 169 L2000 160 L2000 190 L-2000 190 Z'));
-      this.line(c, 'M-120 180 Q113 174 229 185 Q332 193 450 183 Q651 174 790 185 Q911 181 1020 179', '#949a77', 2);
-      this.line(c, 'M-120 185 Q115 179 226 190 Q334 198 449 188 Q650 181 791 190 Q910 186 1020 184', '#b1b397', .8);
-      c.fillStyle = '#eac49b'; c.fill(new Path2D('M-2000 380 Q-80 330 120 368 T500 372 T930 381 L2000 360 L2000 456 Q950 467 700 431 T250 442 T-2000 470 Z'));
-      c.fillStyle = '#dfb48c'; c.fill(new Path2D('M-2000 590 Q-80 552 180 580 T570 576 T930 589 L2000 570 L2000 2000 L-2000 2000 Z'));
-      this.line(c, 'M-60 383 Q65 355 166 378 M259 383 Q336 365 413 382 M558 389 Q682 358 812 382 M80 580 Q205 600 329 583 M492 588 Q653 567 788 591', '#b28b64', 1);
-      this.line(c, 'M-900 191Q-190 184 10 191T410 191T840 192T1900 189', '#918258', 2);
-      this.line(c, 'M-150 186l32-2m15 0 12-2m225 7 58-1m510 0 50-1m3 0h12M92 395l22-2m712 5 30 1M283 567l64-3m-72 5-12 1', '#fff0cc', 2);
-      // Tiny flecks and short, repeatable pencil hatches never flicker.
-      for (let i = 0; i < 654; i++) {
-        const x = (i * 137.507 + 71) % (WIDTH + 800) - 400, y = 204 + (i * 87.31 + i*i*1.37) % (HEIGHT - 213);
-        c.fillStyle = i % 3 ? '#a1714a60' : '#c3b99c66'; c.fillRect(x, y, i % 4 ? 1.5 : 3, 1.3);
-        if (i % 12 === 0) this.line(c, `M${x} ${y}l7 -4m-1 8 7 -4`, '#98633770', .8);
-      }
-      this.ellipse(c, 748, 75, 26, 25, '#e9ddb1');
-      this.line(c, 'M748 39v-7m35 43h7m-77 0h-7m17-25-5-5m55 5 5-5', '#c6b785', 1.3);
-      this.line(c, 'M87 88q10-7 19 0m0 0q8-7 16-2M171 65q8-6 14 0m0 0q6-6 13-2', '#a3aa92', 1.3);
-      for (const [x, y, s] of [[114, 181, 1], [792, 180, .85], [216, 184, .55], [677, 181, .55]]) {
-        c.save(); c.translate(x, y); c.scale(s, s);
-        this.line(c, 'M0 0q3-20 0-34m1 14q-14-4-16-16m16 23q13-4 16-15', '#8c9c74', 1.4);
-        this.ellipse(c, -10, -31, 8, 4, '#b0bd96'); this.ellipse(c, 11, -25, 8, 4, '#a4b68c'); c.restore();
-      }
-      // A little cart waiting beside the miner.
-      this.ellipse(c, 596, 178, 12, 12, '#d5d4bf', '#7f866f');
-      this.ellipse(c, 648, 178, 12, 12, '#d5d4bf', '#7f866f');
-      this.path(c, [[575, 139], [665, 137], [655, 169], [586, 171]], '#c6cfaf', '#879176', 1.8);
-      this.line(c, 'M581 148l78-1m-69 10 64-1M595 170v-27m42 26 2-28', '#9ba486', 1);
-      this.path(c, [[591, 138], [598, 124], [614, 122], [621, 137]], '#d9c388', '#ab9564');
-      this.path(c, [[621, 136], [630, 120], [646, 125], [653, 136]], '#e1cc91', '#ab9564');
-      this.line(c, 'M661 146l18-4 4-13', '#838c73', 2);
+      const { miner, cart } = this.scenery;
+      const left = -this.x / this.scale, top = -this.y / this.scale;
+      const width = this.width / this.scale;
+      // Only the ground line separates the winding drum from the ore.
+      c.fillStyle = '#fff7e7';
+      c.fillRect(left, top, width, 184 - top);
+      c.fillStyle = '#b28a56';
+      c.fillRect(left, 183, width, 2);
+      c.fillStyle = '#fff4cc';
+      c.fillRect(left, 186, width, 1);
+      if (cart.naturalWidth) c.drawImage(cart, 566, 67, 128, 128);
+      if (miner.naturalWidth) c.drawImage(miner, 254, 27, 157, 157);
       this.path(c, [[380, 181], [405, 113], [488, 111], [516, 181]], null, '#8b805f', 5);
       this.line(c, 'M397 179l93-2M408 117l73 57M485 116l-74 62', '#a99b75', 2.4);
       this.path(c, [[400, 104], [491, 104], [493, 117], [398, 118]], '#c5b38b', '#8b805f', 1.5);
       this.line(c, 'M406 111q20-2 42 0m13 0 18-2m-68 13q20 2 39 30m-55 6 7-13m89-10 16 38', '#e3cea0', 1.4);
       this.line(c, 'M413 112q9 2 15-1m36 2q8-3 16-1m-31 5q7-2 14-1M415 128l30 29m52-11 9 23', '#99845f', .85);
-      // The miner, with a soft hat, pencil beard, and tiny boots.
-      this.ellipse(c, 340, 177, 42, 5, '#b6b79c44');
-      this.path(c, [[326, 133], [346, 132], [351, 167], [341, 169], [334, 145], [329, 169], [317, 168]], '#718e90', '#6f837b', 1.5);
-      this.line(c, 'M317 169l-8 5 19 1m13-6 14 6-14 1', '#6f7868', 4);
-      this.path(c, [[320, 99], [344, 98], [358, 120], [348, 138], [321, 137], [311, 116]], '#99af77', '#7c8c70', 1.5);
-      this.line(c, 'M320 105l6 28m18-29-3 29M326 118h16', '#75876c', 1.5);
-      // His face and helmet turn towards the winding drum.
-      this.ellipse(c, 336, 84, 21, 23, '#f1c497', '#835838');
-      this.ellipse(c, 336, 92, 5, 3, '#df916c');
-      this.ellipse(c, 348, 86, 2.1, 2.6, '#493a2e');
-      this.line(c,'M342 82q6-5 11-1M354 87q10 4 1 8', '#795637', 1.8);
-      const beard = new Path2D('M316 84q6 0 8 9l9 5q10-8 23-3 4 12-7 17l-3 5-8-3-4 2-12-8q-7-6-6-24Z');
-      c.fillStyle='#fff3d9'; c.fill(beard); c.strokeStyle='#82674b'; c.lineWidth=1.6; c.stroke(beard);
-      this.line(c,'M340 99q5 4 10 0M322 98q3 6 7 7m0-2 6 7m6-3 4 2','#946848',1.3);
-      this.ellipse(c, 319, 87, 5, 6, '#efbb88', '#805539');
-      const helmet = new Path2D('M310 73Q309 47 334 46Q358 46 359 73Z');
-      c.fillStyle='#e8ac4b'; c.fill(helmet); c.strokeStyle='#81522e'; c.lineWidth=2; c.stroke(helmet);
-      this.line(c,'M317 68q1-11 9-15m8-5q-7 8-6 20','#ffe5a0',3);
-      this.line(c,'M333 47q-9 5-9 23M312 67l44-1','#a3723f',1.6);
-      this.path(c, [[305,72],[362,70],[368,77],[306,79]], '#f2c164', '#80532f',2);
-      this.ellipse(c, 353, 62, 10, 11, '#a77a42', '#714f2f');
-      this.ellipse(c, 356, 61, 7, 9, '#fff3bb', '#865f35');
-      this.line(c, 'M327 121l1 10 10-1 1-9m-17-4 2 12m18-11-2 13', '#64784e', 1.6);
     }
     ore(c, item, x = item.x, y = item.y, label = true) {
       c.save(); c.translate(x, y); c.rotate(item.rotation); const r = item.radius;
       const sprite = oreSprites.get(item.kind) || oreSprites.get('gold');
-      this.ellipse(c, 2, r * .83, r * .88, r * .17, '#9d927122');
+      this.ellipse(c, 2, r * .77, r * .86, r * .19, '#8c684531');
       if (sprite?.naturalWidth) {
         const scale = r * 2 / Math.max(sprite.naturalWidth, sprite.naturalHeight);
         const width = sprite.naturalWidth * scale, height = sprite.naturalHeight * scale;

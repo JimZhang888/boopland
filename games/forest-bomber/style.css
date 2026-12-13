@@ -24,3 +24,14 @@
 .sketch-note { color: #76502b; }
 @media (min-height: 720px) { .intro-illustration img { height: min(15vh, 145px); width: min(100%, 240px); } }
 .intro-illustration img { background-color: #fcf2df; }
+
+.field-notes,.backpack {background:#fffaf0cf;border-radius:11px 7px 9px 6px;box-shadow:0 0 0 10px #fffaf0cf}
+.arena-column .board {box-shadow:0 0 0 3px #fff4ce,0 0 0 4px #92875f,1px 5px 9px #59462640}
+.rival-list .rival-dot {border:0;border-radius:0;background:transparent center/contain no-repeat;transform:scale(1.55)}
+.rival-list .blue {background-image:url(raccoon.webp)}
+.rival-list .pink {background-image:url(rabbit.webp)}
+.rival-list .green {background-image:url(bear.webp)}
+.topbar,.hud,.control-deck {text-shadow:0 1px #fffcef}
+
+.intro-illustration img {object-fit:contain;background-color:#fff0d8}
+#help-dialog .help-heading {border-bottom:1px dashed #b8ac7c}

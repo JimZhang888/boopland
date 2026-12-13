@@ -5,6 +5,13 @@
     image.src = './fish' + index + '.webp';
     return image;
   });
+  const shoal = typeof Image === 'function' ? new Image() : null;
+  if (shoal) shoal.src = './shoal.webp';
+  // Source rectangles exclude the empty gutters between fish in the atlas.
+  const species = [
+    [26,22,321,120], [407,5,331,157], [32,172,308,158],
+    [442,170,263,165], [6,339,354,169], [385,340,378,167]
+  ];
   const TAU = Math.PI * 2;
   const noise = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
   class KunScene {
@@ -62,6 +69,15 @@
         c.restore();
         return;
       }
+      if (!player && shoal?.naturalWidth) {
+        const [sx, sy, sw, sh] = species[shape];
+        const width = r * 2.44, height = width * sh / sw;
+        c.globalAlpha = relation === 'peer' ? .7 : .96;
+        c.drawImage(shoal, sx, sy, sw, sh, -1.4*r, -height/2, width, height);
+        c.restore();
+        if (relation === 'danger') this.dangerMark(c, x, y, r);
+        return;
+      }
       const tail = Math.sin(phase) * .13, whale = shape >= 4;
       c.lineWidth = Math.max(.9, r * .018); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = player ? '#45686a' : '#667d77';
       const fill = color; c.fillStyle = fill;
@@ -112,19 +128,20 @@
       c.beginPath(); c.moveTo(r * .85, r * .12); c.quadraticCurveTo(r * .95, r * .18, r * 1.01, r * .07); c.stroke();
       c.beginPath(); c.moveTo(r * .42, -r * .19); c.quadraticCurveTo(r * .3, r * .02, r * .43, r * .16); c.stroke();
       c.restore();
-      if (relation === 'danger') {
-        c.save(); c.translate(x, y - r * .8); c.fillStyle = '#f8f3e4'; c.strokeStyle = '#a16f5e'; c.lineWidth = 1 / this.scale;
-        const s = 7 / this.scale; c.beginPath(); c.moveTo(0, -s); c.lineTo(s, s * .7); c.lineTo(-s, s * .7); c.closePath(); c.fill(); c.stroke();
-        c.fillStyle = '#996551'; c.font = `bold ${9 / this.scale}px sans-serif`; c.textAlign = 'center'; c.fillText('!', 0, s * .4); c.restore();
-      }
+      if (relation === 'danger') this.dangerMark(c, x, y, r);
+    }
+    dangerMark(c, x, y, r) {
+      c.save(); c.translate(x, y - r * .85);
+      c.fillStyle = '#fff8e5'; c.strokeStyle = '#964d34'; c.lineWidth = 1 / this.scale;
+      const s = 7 / this.scale;
+      c.beginPath(); c.moveTo(0, -s); c.lineTo(s, s * .7); c.lineTo(-s, s * .7); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#8b402c'; c.font = 'bold ' + 9 / this.scale + 'px sans-serif';
+      c.textAlign = 'center'; c.fillText('!', 0, s * .4); c.restore();
     }
     draw(dt = 0) {
       const c = this.ctx, g = this.game, w = this.width, h = this.height;
       this.updateCamera(dt); c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, w, h);
       const wash = c.createLinearGradient(0, 0, w * .3, h); wash.addColorStop(0, '#f6eac8'); wash.addColorStop(.65, '#a2d4ce'); wash.addColorStop(1, g.won ? '#93c8bf' : '#72b0b6'); c.fillStyle = wash; c.fillRect(0, 0, w, h);
-      // Wide, very pale watercolour shafts; no high contrast or flashing.
-      c.fillStyle = '#fffcdd36';
-      for (let i = 0; i < 4; i++) { const x = w * (.05 + i * .3); c.beginPath(); c.moveTo(x, 0); c.lineTo(x + 55, 0); c.lineTo(x + 160, h); c.lineTo(x + 40, h); c.closePath(); c.fill(); }
       c.save(); c.translate(w / 2, h / 2); c.scale(this.scale, this.scale); c.translate(-this.camera.x, -this.camera.y);
       const left = this.camera.x - w / this.scale / 2, top = this.camera.y - h / this.scale / 2;
       // Anchored plants and ripples make camera motion readable without a grid.
@@ -135,7 +152,7 @@
           c.beginPath(); c.moveTo(x, y); c.bezierCurveTo(x + 12, y - 7, x + 26, y + 5, x + 40, y - 2); c.stroke();
           c.strokeStyle = '#f8f5e6a0';
           c.beginPath(); c.moveTo(x + 14, y + 6); c.quadraticCurveTo(x + 28, y + 10, x + 49, y + 4); c.stroke();
-          if (noise(seed + 2) > .57) this.plant(x + 80, y + 65, seed);
+          if (noise(seed + 2) > .85) this.plant(x + 80, y + 65, seed);
           c.strokeStyle = '#38798073';
           for (let b = 0; b < 2; b++) { c.beginPath(); c.arc(x + b * 21, y - 65 + Math.sin(g.time * .4 + seed + b) * 5, 2.5 + b, 0, TAU); c.stroke(); }
         }
@@ -147,7 +164,10 @@
       }
       const colors = ['#b8c8a4', '#a4beb7', '#c3c99a', '#b1c3bd'];
       for (const f of g.fish) {
-        const rel = g.relation(f); this.fish(c, f.x, f.y, f.radius, f.angle, rel === 'danger' ? '#b7a9a2' : colors[f.color], f.radius > 70 ? 4 : f.variant, g.time * 7 + f.phase, false, rel);
+        const rel = g.relation(f), danger = rel === 'danger';
+        const speciesIndex = danger ? 4 + f.variant % 2 : f.color;
+        this.fish(c, f.x, f.y, f.radius, f.angle, danger ? '#b7a9a2' : colors[f.color],
+          speciesIndex, g.time * 7 + f.phase, false, rel);
       }
       const p = g.player;
       if (g.dash > 0 || g.won) {
@@ -155,7 +175,11 @@
         for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-p.radius * (1.5 + i * .1), (i - 1) * p.radius * .4); c.quadraticCurveTo(-p.radius * 2.5, (i - 1) * p.radius * .5, -p.radius * (3.3 + Math.sin(g.time * 3 + i) * .3), (i - 1) * p.radius * .2); c.stroke(); } c.restore();
       }
       if (g.invulnerable > 0) { c.strokeStyle = '#f4edd9'; c.lineWidth = 2 / this.scale; c.beginPath(); c.ellipse(p.x, p.y, p.radius * 1.5, p.radius * 1.25, 0, 0, TAU); c.stroke(); }
+      // A small halo keeps the current form legible against the shoal.
+      c.save();
+      c.shadowColor = '#fff8cc'; c.shadowBlur = 7 * this.dpr;
       this.fish(c, p.x, p.y, p.radius, p.angle, window.LittleKun.STAGES[g.stage].color, g.stage, g.time * (g.dash ? 22 : 9), true);
+      c.restore();
       if (g.time < 6 && g.status === 'playing') {
         c.fillStyle = '#546e60'; c.beginPath(); c.moveTo(p.x - 5 / this.scale, p.y - p.radius - 16 / this.scale); c.lineTo(p.x + 5 / this.scale, p.y - p.radius - 16 / this.scale); c.lineTo(p.x, p.y - p.radius - 10 / this.scale); c.fill();
       }

@@ -1,6 +1,18 @@
 # 地底守灯人 / Deep Lamp Keeper
 
-原创的离线单人采矿与守卫游戏。入口：`index.html`，可直接用 `file://` 打开，也可置于普通静态服务器或网站子目录下。运行文件只有本目录的 HTML/CSS/普通 JavaScript/SVG，另按项目规范引用根目录 `i18n.js`、`analytics.js`。无构建、包安装、后端、CDN、网络存档或声音依赖。
+原创的离线单人采矿与守卫游戏。入口：`index.html`，可直接用 `file://` 打开，也可置于普通静态服务器或网站子目录下。运行文件只有本目录的 HTML、CSS、普通 JavaScript、SVG、WebP 和项目公共脚本、纸纹与样式。无构建、包安装、后端、CDN、网络存档或声音依赖。
+
+## 游戏内美术（2026-12-13）
+
+选关页沿用大厅封面里的黄帽守灯人和石灯塔。三张矿区插画用于选关。地表底色随敌袭切换昼夜，井口用绳梯标出。挖掘时看目标格的裂缝和进度条，回程时沿发光的点线返回。宽屏右侧的小地图标出当前视野、位置和遗物。
+
+| 素材 | 用途 |
+| --- | --- |
+| `vigil.webp` | 4 × 4 透明图集，含两种守灯人姿态、灯塔、矿物、遗物、敌人和工具 |
+| `caverns.webp` | 自上而下依次为苔井、盐窟、琥珀矿 |
+| `strata.webp` | 软土、页岩、坚岩的水彩纹理 |
+
+四张图由内置 imagegen 生成。画布渲染和图集取景集中在 `art.js`，菜单及状态栏由 `game.js` 和 `style.css` 管理。玩法规则和 v3 存档格式保持不变。
 
 ## 玩法
 
@@ -41,7 +53,7 @@
 
 仅使用键 `deep-lamp-keeper-v3`：保存当前地图、位置、库存、背负、升级、敌人和波次，以及三个矿区的完成标记。约每秒及暂停/离开时保存。重新打开后先进入菜单，由玩家选择继续；不会离线扣血或跳过倒计时。恢复前检查版本、边界、数组大小、有限数值、遗物唯一性、背包容量和可回地面通路。损坏存档安全放弃；存储不可用时仍可完成整局并显示对应语言说明。
 
-## 实际验证
+## 初版验证记录
 
 测试日期：2026-12-09。使用独立 Chrome headless 进程、隔离浏览器上下文及随机空闲 HTTP 端口。临时浏览器配置由测试创建在本目录 `evidence/`，退出后清理。未使用其他游戏运行文件。
 
@@ -75,7 +87,7 @@ node audit.cjs
 
 证据：`evidence/rules-report.txt`、`evidence/browser-report.json`、`evidence/browser-extra-report.json`、`evidence/browser-final-report.json`、`evidence/audit-report.json`。最后一次补充复核确认损坏数据不会被误报为存储权限不足，并检查了法语状态区无障碍标签。代表截图：`play-320x568.png`、`play-568x320.png`、`play-768x1024.png`、`play-1280x720.png`、`touch-defense-390.png`、`deep-mine-2.png`、`victory-2.png`、`defeat-fr-320.png`。
 
-未验证：实体手机、Safari/Firefox/Edge、辅助读屏软件和公网部署的 Analytics 上报。尚未登记公共大厅卡片；`catalog-entry.json` 交由主会话集成，因此“大厅卡片进入本游戏”的流程留待集成后检查。已经实际验证本游戏返回现有大厅。
+未验证：实体手机、Safari/Firefox/Edge、辅助读屏软件和公网部署的 Analytics 上报。2026-12-13 美术改版时已实测从大厅搜索进入本游戏并返回大厅。
 
 ## 原创与交付范围
 

@@ -45,7 +45,18 @@
   }
   function redrawMap() {
     xy=PostMap.build($('town'),levels[index],index,t);
+    updatePins();
     renderTrace();
+  }
+  function canStamp() {
+    return !running && !delivered && selected<levels[index].steps;
+  }
+  function updatePins() {
+    const enabled=canStamp();
+    for(const pin of $('town').querySelectorAll('[data-land]')){
+      pin.setAttribute('aria-disabled',String(!enabled));
+      pin.setAttribute('tabindex',enabled?'0':'-1');
+    }
   }
   function renderTrace() {
     let trail=[levels[index].start],bad=null;
@@ -79,8 +90,9 @@
       nodes.push(b);
     }
     $('slots').replaceChildren(...nodes);
-    const canStamp=!running&&!delivered&&(stamps.length<l.steps||selected<l.steps);
-    $('tools').querySelectorAll('button').forEach(b=>{b.disabled=!canStamp;});
+    $('tools').querySelectorAll('button').forEach(b=>{b.disabled=!canStamp();});
+    updatePins();
+    $('quality-hint').disabled=running || delivered || (stamps.length===l.steps && inspect(l,stamps).ok);
     $('send').disabled=running || !stamps.length;
     $('send').querySelector('span').textContent=t(delivered?(index===5?'album':'next'):'send');
     const status=$('status');
@@ -89,6 +101,8 @@
     if(running)message=t('running',{n:Math.min(shown+1,stamps.length)});
     else if(delivered)message=t('finished');
     else if(trial)message=bad>=0?t('error',{n:bad+1,reason:t(trial.reason)}):t('incomplete',{n:l.steps-stamps.length});
+    else if(selected===l.steps)message=t('routeFull');
+    else if(selected<stamps.length)message=t('stampSlot',{n:selected+1,name:t(stamps[selected])})+' · '+t('hint');
     status.textContent=message;
   }
   function clearTrial() {
@@ -100,7 +114,7 @@
     $('slots').children[i]?.focus({preventScroll:true});
   }
   function put(token) {
-    if(running||delivered||selected>=levels[index].steps)return;
+    if(!canStamp())return;
     clearTrial();
     stamps[selected]=token;
     selected=stamps.length;
@@ -147,7 +161,7 @@
       const b=button(t('mark',{name:t(kind)}),()=>{closeDialog();put(kind);});
       b.className='legend-item';b.innerHTML=PostArt.icon(kind);
       const label=document.createElement('span');label.textContent=t(kind);b.append(label);
-      b.disabled=running||delivered||selected>=levels[index].steps;grid.append(b);
+      b.disabled=!canStamp();grid.append(b);
     });
     body.append(grid);
   }
@@ -197,7 +211,7 @@
   GameQuality.button('quality-hint','hint',()=>{
     if(running||delivered||dialogKind)return;
     const suggestion=PostRoutes.hint(levels[index],stamps);
-    if(suggestion){stamps=stamps.slice(0,suggestion.index);selected=suggestion.index;put(suggestion.token);}
+    if(suggestion){selected=suggestion.index;put(suggestion.token);}
   },$('erase'));
   for(const key of ['key','help','album'])$(key).addEventListener('click',()=>openDialog(key));
   $('dialog').addEventListener('close',resumeDesk);

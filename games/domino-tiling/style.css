@@ -117,9 +117,9 @@ dialog p { font-size:14px; line-height:1.6; }
 @media (prefers-reduced-motion:no-preference) { button { transition:background .12s,transform .12s; } }
 
 /* Number sheet. The matching entry keeps its ink when another pair is removed. */
-.stage {background:url("../../assets/game-grain.svg"),#fffaf0a6;border-radius:12px 9px 13px 8px}
+.stage {background:transparent;border-radius:12px 9px 13px 8px}
 .stage .board {
-  background:url("../../assets/game-grain.svg"),#fff4d9;
+  background:linear-gradient(#fffaeac9,#fff9e3d9),url(paper.webp) center/cover #fff4d9;
   border:1px solid #b18859;border-radius:9px 6px 10px 8px;
   box-shadow:0 2px #dab887,0 4px #fff4d7,0 5px #b69262,1px 8px 8px #8356291f;
 }
@@ -136,7 +136,8 @@ dialog p { font-size:14px; line-height:1.6; }
 [data-ink="3"] {--wash:#e6d7e9;--rim:#9c7b9c}
 .tile:not(.duplicate),.pair-chip.used {background-color:var(--wash);border-color:var(--rim)}
 .tile {
-  background-image:url("../../assets/game-grain.svg"),linear-gradient(148deg,#fff9df70,transparent 55%,#99673414);
+  background-image:linear-gradient(148deg,#fff9df66,transparent 60%,#98602f20),url(paper.webp);
+  background-size:cover;background-blend-mode:normal,luminosity;
   box-shadow:inset 0 0 0 2px #fff9e690,0 1px 2px #784c2c40;
   border-radius:12px 9px 14px 8px / 9px 12px 9px 11px;
 }
@@ -150,3 +151,24 @@ dialog p { font-size:14px; line-height:1.6; }
   .ledger {padding:16px 11px}
   .ledger-heading {margin-bottom:12px}
 }
+
+.tile::before {
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  background:radial-gradient(circle,#fff7d4 0 1.5px,var(--rim) 2px 3px,transparent 3.5px),
+    linear-gradient(var(--rim),var(--rim)) center/1px 64% no-repeat,var(--wash);
+  opacity:.76;
+}
+.tile.upright::before {background-size:auto,64% 1px,auto}
+.tile.duplicate::before {--rim:#aa4631;--wash:#ffcebe}
+.tools .tool svg {width:1.15em;height:1.05em;flex:none}
+.ledger .pair-chip.used {box-shadow:inset 0 -2px 0 var(--rim)}
+.ledger {box-shadow:0 2px #e1cda6,1px 4px 6px #76553730}
+.topbar,.progress-row,.status {text-shadow:0 0 4px #fff9ef}
+.progress-row,.status {background:#fffaf0bb;border-radius:5px}
+
+.rule-example span {background:linear-gradient(#d9ebc2d9,#cce2abd9),url(paper.webp) center/cover;color:#324129;font-family:Georgia,serif}
+.rule-example span:nth-child(n+4) {background:linear-gradient(#cbe5dce3,#b5dcd0e3),url(paper.webp) center/cover}
+.win-stars {color:#b77827;text-shadow:0 1px 0 #6a501d,0 3px 2px #aa763f30}
+
+.tile:not(.duplicate) {box-shadow:inset 0 0 0 2px #fffae5ac,0 2px 1px #73411644}
+.ledger .pair-chip.used,.rule-example span {font-weight:600}

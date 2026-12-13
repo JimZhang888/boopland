@@ -53,14 +53,30 @@
 
 .map-panel .cell:not(.cleared,.current) { background-image: url("../../assets/game-grain.svg"),linear-gradient(140deg,#fffdec73,transparent 67%,#d091592b); border-color:#b49161; }
 .board .cell.reachable {border:2px solid #688443;box-shadow:0 3px #93a957;}
-.board .cell.monster:not(.current) {background-color:#f8cdac;}
-.board .cell.chest:not(.current) {background-color:#ffdf8d;}
-.board .cell.supply:not(.current) {background-color:#dcedb6;}
+.board .cell.monster:not(.current) {background-color:#f9ddc9;}
+.board .cell.chest:not(.current) {background-color:#ffe9b7;}
+.board .cell.supply:not(.current) {background-color:#e6efc9;}
 .board .cell.current {background:url("../../assets/desk-linen.svg"),#c0ddb2;box-shadow:inset 0 0 0 2px #fffbdc; }
-.cell .cell-art {filter:drop-shadow(1px 2px #65451c27);}
+.board .cell-art svg { filter:drop-shadow(1px 2px 1px #65451c27); }
+.board .cell-art { filter:none; }
+.board .cell.cleared:not(.current) { background:#fff8e3e3; }
+.map-panel .board .cell.reachable {
+  box-shadow: inset 0 0 0 2px #fff9e1, 0 2px 0 #52613b,0 4px 5px #49301e35;
+  border-color:#536d3a;
+}
+.cell.reachable .cell-marker { color:#fff; background:#557440; padding:1px 4px; border-radius:50%; }
+.board .cell.current { background-color:#bddcb4; border-color:#385d41; }
+.board .cell.current.monster:not(.cleared) { background:#f4c0a6; outline-color:#994d39; }
+.journal .event { background: url("../../assets/game-grain.svg"), #fff8e6; }
+.journal .combat { background-color:#fce6d7; }
+.journal .event.treasure { background-color:#fff0c8; }
 .cell .cell-label {font-weight:600;color:#4c3e28;}
 
 /* Play surface */
-#map-area { background-image: linear-gradient(#fff6ddb0, #fff6ddb0), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+#map-area {
+  background:#e6ebd5 url("../../assets/game-grain.svg");
+  border-radius:8px 5px 10px 6px;
+  box-shadow:inset 0 0 0 1px #71502b55;
+}
 .cell { box-shadow: 1px 2px 0 #77542a4d, inset 0 0 0 2px #fffbe378; }
 .journal { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }

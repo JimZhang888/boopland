@@ -88,44 +88,36 @@
   function circle(x,y,r,fill,stroke,width=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}}
   function text(value,x,y,size=12,color='#737c6d',weight=400){ctx.font=`${weight} ${size}px "Segoe UI","Microsoft YaHei",sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;ctx.fillText(value,x,y);}
   function tilePath(x,y,w,h,j=0){ctx.beginPath();ctx.moveTo(x+5,y+j);ctx.lineTo(x+w-5,y+.8);ctx.quadraticCurveTo(x+w,y,x+w+.6,y+5);ctx.lineTo(x+w-.5,y+h-5);ctx.quadraticCurveTo(x+w,y+h,x+w-5,y+h);ctx.lineTo(x+5,y+h-.4);ctx.quadraticCurveTo(x,y+h,x,y+h-5);ctx.lineTo(x+.6,y+5);ctx.quadraticCurveTo(x,y,x+5,y+j);ctx.closePath();}
+  // Four colors, the burst tile, then the blue marble. Gameplay units stay unchanged.
+  const glassArt = new Image();
+  glassArt.src = './glass.webp';
+  function glassSprite(index, x, y, width, height) {
+    const side = glassArt.naturalHeight;
+    ctx.drawImage(glassArt, index * side, 0, side, side, x, y, width, height);
+  }
   function drawTile(tile){
     let {x,y,w,h}=tile;const hit=tile.hit>0?tile.hit/.1:0;ctx.save();if(hit&&!reduced.matches){ctx.translate(x+w/2,y+h/2);ctx.scale(1+hit*.035,1-hit*.03);ctx.translate(-x-w/2,-y-h/2);}
-    const color = tile.type === 'bomb' ? '#e79571' : palette[tile.color];
-    const edge = tile.type === 'bomb' ? '#ac795e' : outlines[tile.color];
-    tilePath(x+2,y+3,w,h);
-    ctx.fillStyle = '#53463124';
+    tilePath(x+1,y+2,w,h);
+    ctx.fillStyle = '#73513230';
     ctx.fill();
-    tilePath(x,y,w,h);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = 1.35;
-    ctx.stroke();
-    ctx.save();
-    ctx.clip();
-    const wash = ctx.createLinearGradient(x,y,x+w,y+h);
-    wash.addColorStop(0,'#fffaf095');
-    wash.addColorStop(.46,'#fff9e42b');
-    wash.addColorStop(1,'#66553f28');
-    ctx.fillStyle = wash;
-    ctx.fillRect(x,y,w,h);
-    ctx.globalAlpha = .46;
-    for (let fiber = -9; fiber < w; fiber += 4) {
-      line(x+fiber,y+h-3,x+fiber+13,y+h-12,edge,.75);
-      line(x+fiber+4,y+7,x+fiber+10,y+2,'#fff9e2',1);
+    if (glassArt.naturalWidth) {
+      glassSprite(tile.type === 'bomb' ? 4 : tile.color, x, y, w, h);
+    } else {
+      tilePath(x,y,w,h);
+      ctx.fillStyle = tile.type === 'bomb' ? '#e79571' : palette[tile.color];
+      ctx.fill();
     }
-    for (let fiber = 0; fiber < h; fiber += 4) {
-      line(x+w-7,y+fiber+5,x+w-1,y+fiber,edge,.7);
-    }
-    ctx.restore();
-    line(x+6,y+3,x+w-7,y+3,'#fff7e7',1.2);
-    line(x+5,y+h-2,x+w-6,y+h-2,edge,.9);
     if(hit){tilePath(x,y,w,h);ctx.fillStyle=`rgba(255,254,247,${hit*.5})`;ctx.fill();}
-    if(tile.type==='bomb'){ctx.save();ctx.translate(x+w/2,y+22);ctx.rotate(tile.id*.17);for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);line(0,-6,0,-15,'#955c43',2.8);}circle(0,0,5,'#955c43');ctx.restore();text(tile.hp,x+w/2,y+46,13,'#895339',600);}
-    else{text(tile.hp,x+w/2,y+h/2,23,'#414b36',600);if(tile.hp<tile.max*.5){line(x+w-8,y+1,x+w-15,y+11,'#7c866f88');line(x+w-15,y+11,x+w-11,y+16,'#7c866f88');}}
+    if(tile.type==='bomb'){ctx.save();ctx.translate(x+w/2,y+22);ctx.rotate(tile.id*.17);for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);line(0,-6,0,-15,'#993d24',2.8);}circle(0,0,5,'#993d24');ctx.restore();text(tile.hp,x+w/2,y+46,13,'#71321d',600);}
+    else{text(tile.hp,x+w/2,y+h/2,24,'#423e2a',700);if(tile.hp<tile.max*.5){line(x+w-8,y+1,x+w-15,y+11,'#7c866f88');line(x+w-15,y+11,x+w-11,y+16,'#7c866f88');}}
     ctx.restore();
   }
   function glassMarble(x,y,r,warm) {
+    if (!warm && glassArt.naturalWidth) {
+      circle(x+1,y+1.5,r,'#58583d2a');
+      glassSprite(5, x-r, y-r, 2*r, 2*r);
+      return;
+    }
     const glass = ctx.createRadialGradient(x-r*.35,y-r*.45,.2,x,y,r);
     glass.addColorStop(0,'#fffaf0');
     glass.addColorStop(.46,warm?'#eb9a3e':'#368da3');
@@ -153,7 +145,7 @@
     for(const tile of game.tiles)if(tile.hp>0)drawTile(tile);
     for(const p of game.pickups){circle(p.x,p.y,17,'#eff3e5','#8da279',1.2);circle(p.x+.5,p.y-.7,14,null,'#8da27955',.7);text('+5',p.x,p.y,14,'#60794f',600);}
     if(game.state==='aim'){
-      const path=game.trajectory();ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);for(const p of path.slice(1))ctx.lineTo(p.x,p.y);ctx.strokeStyle=game.armed?'#b7804eaa':'#758c6199';ctx.lineWidth=1.7;ctx.setLineDash([3,8]);ctx.stroke();ctx.setLineDash([]);const end=path.at(-1);circle(end.x,end.y,8,null,game.armed?'#b7804e':'#758c61');
+      const path=game.trajectory();ctx.beginPath();ctx.moveTo(path[0].x,path[0].y);for(const p of path.slice(1))ctx.lineTo(p.x,p.y);ctx.strokeStyle=game.armed?'#b7804eaa':'#49795bc9';ctx.lineWidth=1.7;ctx.setLineDash([3,8]);ctx.stroke();ctx.setLineDash([]);const end=path.at(-1);circle(end.x,end.y,8,null,game.armed?'#b7804e':'#758c61');
     }
     for(const b of game.balls){
       b.trail??=[];if(game.state==='volley')b.trail.push({x:b.x,y:b.y});if(b.trail.length>4)b.trail.shift();

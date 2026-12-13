@@ -119,9 +119,15 @@ dd{margin:0;color:var(--soft)}
 
 /* Pencil illustration */
 .journal { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
-.plate img { padding: 4px; object-fit: contain; background: #fcf2df; }
+.plate img { padding: 4px; object-fit: contain; object-position:50% 50%; filter:drop-shadow(1px 2px 1px #56351d33) }
+.plate.lit img { background:radial-gradient(ellipse at 50% 24%,#fff6c7,#ffd98966 30%,transparent 67%) }
+.turn:not(:disabled)::before {
+  content:""; position:absolute; inset:7%; border:1px dashed #456c67a8;
+  border-radius:52% 48% 50% 49%;
+}
+.turn:not(:disabled):hover::before, .turn:focus-visible::before { border:2px solid #49645b }
 @media (min-width: 740px) and (min-height: 560px) {
-  #guide-title::before { content: ""; display: inline-block; flex: none; width: 34px; height: 34px; vertical-align: middle; margin-inline-end: 5px; background: url("./piece.webp") center / contain no-repeat; }
+  #guide-title::before { content: ""; display: inline-block; flex: none; width: 34px; height: 34px; vertical-align: middle; margin-inline-end: 5px; background: url("./tower.webp") center / contain no-repeat; }
 }
 #objects > g { filter: drop-shadow(0 1.5px 0 #76593629); }
 

@@ -37,3 +37,10 @@
   .title { min-width:0; }
   html:lang(zh) .title h1 { font-size:19px; }
 }
+
+.sea-label, .health, .sea-note, .sea-bottom > span { color:#264c50; background:#fff9e9cc; box-shadow:0 0 0 4px #fff9e9cc; border-radius:4px; }
+.journey li img { width:32px; height:22px; object-fit:contain; }
+.journey li:not(.active,.done) img { opacity:.56; }
+.journey li.active .step { background:#ffedbc; border-color:#b98a45; }
+.journey li { gap:6px; }
+.growth-track #growth-fill { background:#4e9186; }

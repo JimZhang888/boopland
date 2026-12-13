@@ -3,68 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#fff6e6">
   <meta name="description" content="转动小青蛙，消除彩珠，在纸上的小花园里玩一局祖玛。" data-i18n-content="paperZuma.description">
   <title data-i18n="paperZuma.pageTitle">纸间祖玛 · Boopland</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <main class="game-shell">
+  <main id="shell" data-phase="ready">
     <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
-      <div class="heading"><span class="eyebrow">BOOPLAND / LITTLE GARDEN</span><h1 data-i18n="paperZuma.name">纸间祖玛</h1></div>
+      <a class="back" href="../../games.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3 12l7 7M4 12q10-.5 17 0"/></svg>
+        <span data-i18n="common.back">返回大厅</span>
+      </a>
+      <h1 data-i18n="paperZuma.name">纸间祖玛</h1>
+      <div class="record" id="record" hidden><span data-i18n="paperZuma.best">最佳</span> <strong id="record-score"></strong></div>
       <div class="top-actions">
+        <button class="icon-button" id="pause" disabled data-i18n-label="paperZuma.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-mark" d="M8 5v14M16 5v14"/></svg></button>
         <button class="icon-button" id="sound" aria-pressed="false" data-i18n-label="paperZuma.soundOn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4Z"/><path id="sound-mark" d="m17 9 5 6m0-6-5 6"/></svg></button>
         <button class="icon-button" id="help" data-i18n-label="paperZuma.help">?</button>
       </div>
     </header>
-    <section class="desk">
-      <aside class="margin-note" aria-hidden="true">
-        <span class="little-label" data-i18n="paperZuma.marginLabel">花园观察手记</span>
-        <p class="hand-note" data-i18n="paperZuma.margin">让颜色，\n轻轻相遇。</p>
-        <svg class="study" viewBox="0 0 170 180"><g fill="none" stroke="#697961" stroke-width="1.5" stroke-linecap="round"><path d="M30 135Q80 114 73 43m-8 61Q30 104 35 78q24-4 34 29m5-36Q107 73 111 43q-31-3-37 28m-1 60q35-4 44-36-35 0-44 36"/><path d="M33 137q43-21 41-91m-31 40 21 15m18-33 22-18m-23 71 28-19" opacity=".35"/><path d="M108 149q40-4 29-43m-7 7 6-12 10 10" stroke-dasharray="3 5"/></g><circle cx="39" cy="155" r="9" fill="#d49b87"/><circle cx="62" cy="153" r="9" fill="#d49b87"/><circle cx="85" cy="155" r="9" fill="#d49b87"/><g fill="none" stroke="#805f53"><circle cx="39" cy="155" r="9"/><circle cx="62" cy="153" r="9"/><circle cx="85" cy="155" r="9"/></g></svg>
-        <p class="tiny-note" data-i18n="paperZuma.marginTip">三颗相遇，就有小小的好事发生。</p>
-      </aside>
-      <section class="notebook" data-i18n-label="paperZuma.name" aria-label="纸间祖玛">
-        <div class="binding" aria-hidden="true"></div>
-        <header class="scorebar">
-          <div class="score-item"><span data-i18n="paperZuma.score">得分</span><strong id="score">0000</strong></div>
-          <div class="score-item best"><span data-i18n="paperZuma.best">最佳</span><strong id="best">0000</strong></div>
-          <span class="level-tag" id="level-tag">01 / 06</span>
-        </header>
-        <div class="board-space" id="board-space">
-          <div class="board-wrap" id="board-wrap">
-            <canvas id="board" width="820" height="720" tabindex="0" data-i18n-label="paperZuma.canvas"></canvas>
-          </div>
-          <section class="overlay" id="overlay" aria-labelledby="overlay-title">
-            <div class="overlay-card">
-              <img class="frog-doodle" alt="" src="cover-play.webp">
-              <p class="little-label" id="overlay-kicker" data-i18n="paperZuma.kicker">一只青蛙，一小园颜色</p>
-              <h2 id="overlay-title" data-i18n="paperZuma.ready">来，串起一点快乐。</h2>
-              <p id="overlay-description" data-i18n="paperZuma.intro">发射彩珠，连起三颗同色。别让珠串溜进树洞。</p>
-              <p class="result" id="result" hidden></p>
-              <div class="overlay-actions"><button class="primary" id="start" data-i18n="paperZuma.start">开始游玩 →</button><button class="secondary" id="retry" data-i18n="paperZuma.retry" hidden>重玩本关</button></div>
-              <p class="start-hint" id="start-hint" data-i18n="paperZuma.startHint">移动瞄准 · 点击发射 / 触屏松手发射</p>
-            </div>
-          </section>
+
+    <section class="desk" data-i18n-label="paperZuma.name">
+      <aside class="journal paper">
+        <div class="chapter">
+          <span id="level-tag"></span>
+          <h2 id="chapter-name"></h2>
         </div>
-        <footer class="notebook-foot"><p id="status" data-i18n="paperZuma.tip">三颗同色，刚好是一份小快乐。</p><div class="footer-actions"><button class="icon-button" id="pause" disabled data-i18n-label="paperZuma.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-mark" d="M8 5v14M16 5v14"/></svg></button></div></footer>
-      </section>
-      <aside class="side-panel">
-        <section class="chapter-note"><span class="little-label" data-i18n="paperZuma.chapter">今日的小花园</span><h2 id="chapter-name">曲径初见</h2><p id="remaining"></p><div class="progress-track" aria-hidden="true"><span id="progress"></span></div></section>
-        <section class="ammo-block"><span class="little-label" data-i18n="paperZuma.palette">手边的颜色</span><button class="swap-button" id="swap" disabled data-i18n-label="paperZuma.swapHint"><span class="ammo-pair" aria-hidden="true"><span class="marble" id="current-ball">◇</span><span class="swap-arrow">⇄</span><span class="marble next" id="next-ball">○</span></span><span class="swap-label"><span data-i18n="paperZuma.swap">交换彩珠</span><kbd>Space</kbd></span></button></section>
-        <section class="slow-block"><button id="slow" class="slow-button" disabled><span class="slow-heading"><span aria-hidden="true">❋</span><span data-i18n="paperZuma.slow">慢一点点</span><kbd>F</kbd></span><span class="charge-track" aria-hidden="true"><span id="charge"></span></span><span class="slow-caption" id="slow-caption"></span></button></section>
-        <p class="control-note" data-i18n="paperZuma.controls">鼠标瞄准，点击发射\n触屏拖动，松手发射\n← → 转向 · Enter 发射</p>
-        <div class="paper-stamp" aria-hidden="true"><span data-i18n="paperZuma.stamp">宜 · 好好玩</span><small>TAKE A LITTLE BREAK</small></div>
+        <div class="progress">
+          <span id="remaining"></span>
+          <div class="track" aria-hidden="true"><span id="progress"></span></div>
+        </div>
+        <div class="scores">
+          <div><span data-i18n="paperZuma.score">得分</span><strong id="score">0000</strong></div>
+          <div><span data-i18n="paperZuma.best">最佳</span><strong id="best">0000</strong></div>
+        </div>
       </aside>
+      <div id="board-space">
+        <div id="board-wrap">
+          <canvas id="board" width="820" height="720" tabindex="0" data-i18n-label="paperZuma.canvas"></canvas>
+        </div>
+      </div>
+      <aside class="tools">
+        <button class="paper" id="swap" disabled data-i18n-label="paperZuma.swapHint">
+          <span class="pair" aria-hidden="true">
+            <canvas width="124" height="124" id="current-ball"></canvas>
+            <svg viewBox="0 0 36 26"><path d="M3 9 Q15 6 32 8l-8-6M33 17Q17 20 4 18l7 6"/></svg>
+            <canvas width="124" height="124" id="next-ball"></canvas>
+          </span>
+          <span class="action"><span data-i18n="paperZuma.swap">交换彩珠</span><kbd>Space</kbd></span>
+        </button>
+        <button class="paper" id="slow" disabled>
+          <img src="assets/snail.webp" alt="">
+          <span class="action"><span data-i18n="paperZuma.slow">慢一点点</span><kbd>F</kbd></span>
+          <span class="track" aria-hidden="true"><span id="charge"></span></span>
+          <span id="slow-caption"></span>
+        </button>
+      </aside>
+      <p class="notice" role="status"><span id="status"></span></p>
     </section>
-    <footer class="page-foot"><span data-i18n="paperZuma.footnote">把匆忙放下，让颜色碰个面。</span><span aria-hidden="true">a little frog, a little joy.</span></footer>
+
+    <section id="overlay" aria-labelledby="overlay-title">
+      <div class="message">
+        <h2 id="overlay-title" data-i18n="paperZuma.name">纸间祖玛</h2>
+        <canvas id="vignette" width="1320" height="752" aria-hidden="true"></canvas>
+        <p id="overlay-description" data-i18n="paperZuma.intro">发射彩珠，连起三颗同色。别让珠串溜进树洞。</p>
+        <p id="result" hidden></p>
+        <div class="overlay-actions">
+          <button class="primary" id="start" data-i18n="paperZuma.start">开始游玩 →</button>
+          <button class="secondary" id="retry" data-i18n="paperZuma.retry" hidden>重玩本关</button>
+        </div>
+        <p id="start-hint" data-i18n="paperZuma.startHint">移动瞄准 · 点击发射 / 触屏松手发射</p>
+      </div>
+    </section>
   </main>
+
   <dialog id="help-dialog" aria-labelledby="help-title">
     <button class="icon-button close-help" id="close-help" data-i18n-label="paperZuma.close">×</button>
-    <span class="little-label" data-i18n="paperZuma.marginLabel">花园观察手记</span>
     <h2 id="help-title" data-i18n="paperZuma.helpTitle">小青蛙的游玩指南</h2>
+    <canvas id="example" width="720" height="144" aria-hidden="true"></canvas>
     <p data-i18n="paperZuma.ruleAim">鼠标移动瞄准、点击发射；触屏按住拖动瞄准、松手发射。也可用左右方向键转向、Enter 发射。</p>
     <p data-i18n="paperZuma.ruleMatch">凑齐至少三颗相邻同色彩珠即可消除。断开的珠串会回吸，接上的同色还能再次消除，连锁倍数越高，加分越多。</p>
     <p data-i18n="paperZuma.ruleSwap">点击彩珠按钮或按空格交换当前与下一颗彩珠。每种颜色还有独立图案，方便辨认。</p>
@@ -77,6 +95,7 @@
   <script src="../../i18n.js"></script>
   <script src="translations.js"></script>
   <script src="engine.js"></script>
+  <script src="art.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

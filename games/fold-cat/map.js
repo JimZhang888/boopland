@@ -63,20 +63,20 @@ function createFoldCatMap(onFold) {
       const turn = { E: 0, S: 90, W: 180, N: 270 }[dir];
       const g = element('g', { transform: 'translate(37 37) rotate(' + turn + ')' });
       const light = dir === 'E' || dir === 'S';
-      g.append(element('path', { d:'M0 -11H37V11H0Z', fill:'#6e7975' }),
-        element('path', { d:'M0 -10H37V0H0Z', fill:light ? '#b1c0b7' : '#8ba39c' }),
-        element('path', { d:'M0 0H37V10H0Z', fill:light ? '#8ba39c' : '#b1c0b7' }));
+      g.append(element('path', { d:'M0 -11H37V11H0Z', fill:'#7f5337' }),
+        element('path', { d:'M0 -10H37V0H0Z', fill:light ? '#efb578' : '#d38855' }),
+        element('path', { d:'M0 0H37V10H0Z', fill:light ? '#d38855' : '#efb578' }));
       for (const x of [6, 14, 22, 30]) {
-        g.append(line('M' + x + ' -9q1.6 4.3-1.4 8m1.4 2q2.6 4.1 1.4 8', '#566963', .85, { opacity: .72 }));
-        g.append(line('M' + (x+1.5) + ' -8q1 4-1.1 6.5m.3 4q2 2.6 1.2 5', '#d3dfce', .6, { opacity: .77 }));
+        g.append(line('M' + x + ' -9q1.6 4.3-1.4 8m1.4 2q2.6 4.1 1.4 8', '#93543b', .85, { opacity: .72 }));
+        g.append(line('M' + (x+1.5) + ' -8q1 4-1.1 6.5m.3 4q2 2.6 1.2 5', '#ffe8b9', .6, { opacity: .77 }));
       }
-      g.append(line('M1 -9q14 .8 34 .2m-33 18q14 -.8 32 -.2M1-4q18 1.2 35 .2M1 4q18-1.2 35-.2', '#dbe1cf', .65, { opacity: .74 }));
+      g.append(line('M1 -9q14 .8 34 .2m-33 18q14 -.8 32 -.2M1-4q18 1.2 35 .2M1 4q18-1.2 35-.2', '#fff2c1', .65, { opacity: .74 }));
       tile.append(g);
     }
     for (const dir of arms) {
       const tip = { N:'37 0', E:'74 37', S:'37 74', W:'0 37' }[dir];
-      tile.append(line('M37 37L' + tip, '#646657', 4.2),
-        line('M37 36.6L' + tip, '#d6b68a', 2.4));
+      tile.append(line('M37 37L' + tip, '#915634', 4.2),
+        line('M37 36.6L' + tip, '#ffda91', 2.4));
     }
   }
 
@@ -85,7 +85,7 @@ function createFoldCatMap(onFold) {
     const ports = page.paths.get(key);
     const water = !ports && page.folds.some(f => FoldCatPuzzle.onStrip(f, key));
     const seed = (x * 31 + y * 17 + number * 7) % 19;
-    group.append(rect(0, 0, 74.15, 74.15, water ? '#c7dcd6' : '#f4ecd6'));
+    group.append(rect(0, 0, 74.15, 74.15, water ? (turned ? 'url(#riverWash)' : 'url(#riverWashX)') : ['#fff0d2','#fff1d5','#feefd0'][seed%3]));
     if (water) {
       group.append(stamp('water', 37, 25 + seed, .85), stamp('water', 14, 63, .45));
       group.append(line('M4 29q18-3 33-1m8-1q15 0 24-3M6 36q21-2 31-1m19 12 15-1M10 55q14-2 29-1', '#f3ebcc', 1.4, { opacity:.58 }));
@@ -102,16 +102,10 @@ function createFoldCatMap(onFold) {
           stamp('cottage', 37, 22, .88));
       }
     } else {
-      const decor = [
-        [['tree',24,35,.83],['tree',46,45,.63]],
-        [['garden',39,45,.94],['plant',20,28,.62]],
-        [['tree',40,37,.84],['plant',14,58,.49]],
-        [['plant',25,39,.78],['pebbles',49,52,.75]],
-        [['willow',34,36,.91],['pots',55,56,.58]]
-      ][seed % 5];
-      if (number === 0 && x === 3 && y === 0) group.append(stamp('willow',38,36,.99));
-      else if (number === 0 && x === 0 && y === 1) group.append(stamp('pots',39,40,1.03));
-      else for (const args of decor) group.append(stamp(...args));
+      // Isolated landmarks distinguish the two banks when a sheet is folded.
+      if (number === 0 && x === 3 && y === 0) group.append(stamp('willow',38,36,.94));
+      else if (seed % 5 === 0) group.append(stamp('tree',37,37,.77));
+      else if (seed % 5 === 1) group.append(stamp('pots',37,37,.76));
     }
     group.append(rect(0, 0, 74, 74, 'url(#grain)'));
     const [u, v] = coords(x, y);

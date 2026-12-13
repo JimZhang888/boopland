@@ -40,3 +40,12 @@ html body {background-size:9px 11px,13px 7px,auto}
 .notebook, .card, .stage, .steering .control, body button.primary:enabled:not(.paused) {background-size:9px 11px,13px 7px}
 .hud .stat b { color: #505d42; }
 .card .intro-art { border-radius: 6px 9px 5px 7px; }
+
+.notebook .stage {background:#efeced}
+.hud {background:linear-gradient(100deg,#fff8e7,#edf1ee);border-bottom:1px solid #b1b6af}
+.flight-strip {background:#fff5df}
+.shield-status {color:#315668}
+
+.card .intro-art {object-fit:contain;background-color:#fff0d8}
+.card .panel-stats {background:#f3ead7;border-radius:6px 8px}
+.card[data-panel=help] .eyebrow {background:url(glider.webp) left center/contain no-repeat;padding-inline:1.5em;display:inline-block}

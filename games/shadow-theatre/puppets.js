@@ -2,7 +2,7 @@
    The same filled paths and moving joints are used for projection, picking and scoring. */
 const ShadowPatterns = (() => {
   'use strict';
-  const ink = '#4f5045', teal = '#526c61', rust = '#985f50', gold = '#b18b55', plum = '#796266';
+  const ink = '#4f5045', teal = '#286356', rust = '#ad4028', gold = '#c1822e', plum = '#863e48';
   const cut = (x, y, r) => `M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
   const pattern = (d, color, etch = '', holes = '') => ({
     shape: new Path2D(d + holes), color, etch: new Path2D(etch)

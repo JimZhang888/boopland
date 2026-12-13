@@ -127,6 +127,7 @@
     $('overlay-kicker').textContent = t('introKicker');
     $('close-overlay').hidden = dialog === 'won' || dialog === 'failed';
     if (dialog === 'intro' || dialog === 'help') {
+      art.classList.add('car-emblem'); art.textContent = '';
       $('overlay-title').textContent = t(dialog === 'intro' ? 'name' : 'help');
       $('overlay-description').textContent = t(dialog === 'intro' ? 'intro' : `${game.level.id}Hint`);
       addHelp(content, dialog === 'help'); primary.textContent = t(dialog === 'intro' ? 'start' : 'resume'); primary.onclick = closeDialog;
@@ -277,7 +278,10 @@
     ctx.restore();
   }
   const paintCar = new Image();
-  paintCar.src = './piece.webp';
+  const parkedCar = new Image(), cone = new Image();
+  paintCar.src = './olive.webp';
+  parkedCar.src = './denim.webp';
+  cone.src = './cone.webp';
   function drawCar(car, player = false) {
     ctx.save(); ctx.translate(car.x, car.y); ctx.rotate(car.angle);
     const l = car.length || E.LENGTH, w = car.width || E.WIDTH, x = -l / 2, y = -w / 2;
@@ -287,13 +291,10 @@
       ctx.save(); ctx.translate(axle * l * 0.3, side * (w / 2 + 1)); if (player && axle === 1) ctx.rotate(game.car.steer);
       roundRect(-6, -2.3, 12, 4.6, 1.5, '#59614f'); ctx.restore();
     }
-    if (player && paintCar.naturalWidth) {
-      ctx.drawImage(paintCar, x - l*.065, y - w*.22, l*1.13, w*1.44);
-      // Only add the brake lamps and steering to the painted body.
-      roundRect(-12,-10,18,20,4,'#e5e4bd','#948d63',.9);
-      path([[-10,-7],[-10,6],[-8,8],[0,8]],'#fff2cd',1.1);
-      path([[15,-10],[20,-7],[20,7],[15,10]],'#556e63',1.3);
-      path([[18,-6],[18,3]],'#ebf1d1',1.2);
+    const body = player ? paintCar : parkedCar;
+    if (body.naturalWidth) {
+      // Mirrors overhang the collision rectangle, wheels retain the steering angle.
+      ctx.drawImage(body,x,y-w*.065,l,w*1.13);
     } else {
       sketchBox(x, y, l, w, fill, '#5e6856');
       roundRect(-12, -w / 2 + 4, 24, w - 8, 5, player ? '#dce5cf' : '#e0e4df', '#7c8772', 0.9);
@@ -305,6 +306,10 @@
       path([[x + 11, w / 2 - 7], [x + 16, w / 2 - 10], [x + 21, w / 2 - 9]], '#75694c66', .8);
     }
     for (const side of [-1, 1]) {
+      if (body.naturalWidth) {
+        if (player && input().brake) roundRect(x+1, side*w*.31-2.5, 4, 5, 2, '#ff4326','#b34522',.8);
+        continue;
+      }
       roundRect(l / 2 - 4, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, '#fcf4cb', '#b2ae87', 0.6);
       roundRect(x + 1, side < 0 ? y + 4 : w / 2 - 9, 3, 5, 1, player && input().brake ? '#fd563a' : '#c56a49');
       path([[-5, side * (w / 2 - 2)], [1, side * (w / 2 - 2)]], '#647457', 0.8);
@@ -358,6 +363,15 @@
         c.strokeStyle='#667c4b77'; c.lineWidth=.9; c.stroke();
         stroke(x-r*.6,y,r*.4,-r*.42,'#edf1b48c',1.9);
         stroke(x,y+3,4,-4,'#5c734c99');
+        // Small leaf clusters follow the planted strips and remain inside the curb.
+        if(i%3===0) {
+          for(const angle of [-2.65,-1.8,-.7]) {
+            c.save(); c.translate(x,y); c.rotate(angle);
+            c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(4,-4,10,0);c.quadraticCurveTo(5,4,0,0);
+            c.fillStyle=i%2?'#809a5c':'#d6da94'; c.fill();c.lineWidth=.65;c.strokeStyle='#617449ad';c.stroke();
+            stroke(0,0,6,0,'#f8e5ab94',.8);c.restore();
+          }
+        }
         if(i%7===0) {
           c.beginPath(); c.arc(x,y,3.2,0,Math.PI*2); c.fillStyle='#fff5cb'; c.fill();
           c.beginPath(); c.arc(x,y,1.6,0,Math.PI*2); c.fillStyle='#dc894a'; c.fill();
@@ -372,6 +386,11 @@
     if (item.kind !== 'cone') return;
     ctx.save(); ctx.translate(item.x,item.y);
     roundRect(-12,-6,21,20,4,'#825f3938');
+    if (cone.naturalWidth) {
+      ctx.drawImage(cone,-11,-18,22,29);
+      ctx.restore();
+      return;
+    }
     roundRect(-10,-10,20,20,4,'#cf6533','#93502d',1.6);
     for (const [r,y,fill] of [[8,1,'#ef8e45'],[6,-1,'#fff3d4'],[4.1,-3,'#ef7a32'],[2.3,-5,'#ac4c26']]) {
       ctx.beginPath(); ctx.ellipse(0,y,r,r*.9,0,0,Math.PI*2);

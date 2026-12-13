@@ -1,9 +1,5 @@
 (function () {
   'use strict';
-  const rangerArt = typeof Image === 'function' ? new Image() : null;
-  if (rangerArt) rangerArt.src = './ranger.webp';
-  const jewelArt = typeof Image === 'function' ? new Image() : null;
-  if (jewelArt) jewelArt.src = './jewel.webp';
   const E = window.LadderRescue, levels = window.LadderLevels, I = window.BooplandI18n, Store = window.LadderStorage;
   const $ = id => document.getElementById(id), t = (k, v) => I.t('ladder.' + k, v);
   const canvas = $('board'), ctx = canvas.getContext('2d');
@@ -14,6 +10,14 @@
   let modal = 'welcome', returnModal = 'pause', frameId = null, lastTime = 0, accumulator = 0, pixels = 20, dpr = 1;
   let canSave = true, hasJourney = !!progress.run, pendingAction = null, hintTrail = null, notice = { key: 'statusStart', until: 70 };
   const inputs = new Map();
+  const scenery = {};
+  if (typeof Image === 'function') {
+    for (const key of ['keeper','bricks','granite','ranger','jewel']) {
+      const image = scenery[key] = new Image();
+      image.onload = draw;
+      image.src = './' + key + '.webp';
+    }
+  }
   const formatTime = ticks => { const seconds = Math.floor(ticks / 10); return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0'); };
   function save() { canSave = Store.write(storage, progress, state); }
   function setText(id, text) { if ($(id).textContent !== text) $(id).textContent = text; }
@@ -74,6 +78,12 @@
     ctx.save(); ctx.translate(x,y);
     if (ch === '#' || ch === 'B') {
       const rock=ch==='#', j=((x*11+y*7)%5)*.008;
+      const tile = rock ? scenery.granite : scenery.bricks;
+      if (tile?.naturalWidth) {
+        ctx.drawImage(tile,0,0,1,1);
+        ctx.restore();
+        return;
+      }
       line([[.03,.04+j],[.96,.03],[.98,.94],[.04,.97]],rock?'#6d604e':'#995939',.04,true,rock?'#a9b399':'#e9a36d');
       line([[.09,.17],[.88,.13]],rock?'#c4d2ad':'#ffe5ab',.022);
       if(!rock){line([[.03,.52],[.97,.49]],'#a7613e',.03);line([[.55,.05],[.54,.5]],'#a7613e',.03);line([[.31,.53],[.29,.94]],'#a7613e',.03);}
@@ -98,8 +108,17 @@
     const trapped=guard&&p.trapped, bar=E.tile(state,p.x,p.y)==='-', ladder=E.tile(state,p.x,p.y)==='H';
     const shift=trapped?.16:0, ink=guard?'#655b65':'#3f5744', coat=guard?'#b67267':'#8fa487';
     if(!guard&&p.shield) {ctx.setLineDash([.1,.08]);circle(.5,.5,.47,null,'#5b8065',.045);ctx.setLineDash([]);}
-    if (!guard && rangerArt?.naturalWidth) {
-      ctx.drawImage(rangerArt, .12, -.06, .76, 1.06);
+    if (guard && scenery.keeper?.naturalWidth) {
+      ctx.drawImage(scenery.keeper, .06, -.12+shift, .88, 1.12);
+      if (trapped) {
+        ctx.strokeStyle='#914b36';ctx.lineWidth=.06;ctx.beginPath();
+        ctx.arc(.5,.1,.3,-Math.PI/2,-Math.PI/2+Math.PI*2*p.trapped/E.TRAP_TICKS);ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
+    if (!guard && scenery.ranger?.naturalWidth) {
+      ctx.drawImage(scenery.ranger, .09, -.14, .82, 1.14);
       ctx.restore();
       return;
     }
@@ -120,7 +139,7 @@
   }
   function draw() {
     if(!ctx)return;
-    ctx.setTransform(dpr*pixels,0,0,dpr*pixels,0,0);ctx.clearRect(0,0,23,17);ctx.fillStyle='#fff0ca';ctx.fillRect(0,0,23,17);ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.setTransform(dpr*pixels,0,0,dpr*pixels,0,0);ctx.clearRect(0,0,23,17);ctx.lineCap='round';ctx.lineJoin='round';
     for(let y=0;y<17;y++)for(let x=0;x<23;x++) {
       drawTile(E.tile(state,x,y),x,y);
       if((x*17+y*7)%9===0){ctx.fillStyle='#7a806510';ctx.fillRect(x+.23,y+.55,.025,.025);}
@@ -140,8 +159,9 @@
     }
     for(const pos of state.gold) {
       const [x,y]=pos.split(',').map(Number);
-      if (jewelArt?.naturalWidth) {
-        ctx.drawImage(jewelArt, x + .15, y + .17, .7, .63);
+      if (scenery.jewel?.naturalWidth) {
+        circle(x+.5,y+.5,.43,'#fff9daaa');
+        ctx.drawImage(scenery.jewel, x + .12, y + .14, .76, .69);
         continue;
       }
       line([[x+.5,y+.25],[x+.76,y+.48],[x+.5,y+.78],[x+.24,y+.48]],'#a48348',.05,true,'#ddbf77');

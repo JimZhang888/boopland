@@ -49,7 +49,7 @@ h1,h2,h3 { font: 600 1em/1.2 var(--serif); }
 .atlas-button { margin-left: auto; color: var(--green); flex: none; }
 .atlas-button .icon:last-child { width: 14px; }
 
-/* The map keeps both jetties in view. Only the sky and reeds may be cropped. */
+/* Keep both jetties in view, including on short screens. */
 .map-mat {
   position: relative; align-self: center; width: 100%; aspect-ratio: 840 / 472; max-height: 100%;
   border-radius: 9px 14px 7px 11px; overflow: hidden; border: 1px solid #bfaf91;

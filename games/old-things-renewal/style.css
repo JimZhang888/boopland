@@ -14,8 +14,6 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
 
 /* Pencil illustration */
 .work-tools { background-image: url("../../assets/game-grain.svg"); background-color: #fffaf0; border-color: #cbbda4; box-shadow: 1px 2px 0 #81624618; }
-.tool[data-tool="1"] svg { background: url("./piece.webp") center / contain no-repeat; }
-.tool[data-tool="1"] svg > * { visibility: hidden; }
 .tool.selected { box-shadow: inset 3px 0 #547568; }
 
 /* Play surface */
@@ -31,3 +29,21 @@ dialog[open]{display:flex;flex-direction:column;overflow:hidden}
   border-radius:5px;
 }
 #bench:focus-visible { outline-offset:-3px; outline-width:2px; }
+
+/* Dye on linen, matched to the three implements. */
+.tool[data-tool="0"] { --wash:#dff0ed; --edge:#437974 }
+.tool[data-tool="1"] { --wash:#faeac8; --edge:#9a5e2d }
+.tool[data-tool="2"] { --wash:#e0ecf4; --edge:#4e7695 }
+.tool { background:#fffbef url("../../assets/game-grain.svg"); border-radius:8px 5px 9px 7px; border-color:#caba9f }
+.tool.selected { background-color:var(--wash); border-color:var(--edge); box-shadow:inset 3px 0 var(--edge),0 2px #77603b17 }
+.tool-icon { object-fit:contain; pointer-events:none }
+.residue span:nth-child(1) b { background:#508b81 }
+.residue span:nth-child(2) b { background:#bb804a }
+.residue span:nth-child(3) b { background:#5b8da7 }
+#dialog-body:has(.help-list)::before { content:""; float:right; width:clamp(72px,16vw,146px); aspect-ratio:1; margin-left:14px; background:url(scrub.webp) center/contain no-repeat }
+@media(min-width:761px) and (min-height:501px) {
+  .tool { grid-template-columns:59px 1fr; padding:6px 9px }
+  .tool-icon { width:48px; height:48px }
+  .work-tools { padding-inline:10px; border:1px solid #cfba99 }
+  #bench { outline:1px dashed #c8a576; outline-offset:-10px }
+}

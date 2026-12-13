@@ -157,7 +157,6 @@ dialog ol { padding-inline-start: 22px; font-size: 15px; line-height: 1.55; }dia
 }
 .tray { background: url("../../assets/game-grain.svg"), #dbe3bd; border-color: #87955f; box-shadow: inset 0 0 0 4px #faf1d771, 1px 3px #8365342a; }
 .die-picture { filter: drop-shadow(0 2px #67472345); }
-.die[aria-pressed="true"] .die-face { fill: #ffdf94; stroke: #88572a; }
 .book .line { border-color: #cbbb98; }
 .line-illustration { color: #80572c; }
 
@@ -167,5 +166,11 @@ dialog ol { padding-inline-start: 22px; font-size: 15px; line-height: 1.55; }dia
 }
 .tray .field {background:url("../../assets/desk-linen.svg"),#aec792;border-color:#6e804b;box-shadow:inset 0 0 0 2px #718554, inset 0 3px 9px #41332138;}
 .tray .die-face {filter:drop-shadow(0 3px 0 #8e653b) drop-shadow(1px 5px 3px #48300e47);}
-.tray .die[aria-pressed="true"] {background-color:#ffdc78;box-shadow:0 0 0 2px #965429;}
+.tray .die[aria-pressed="true"] { background-color:#e8edb5; outline:2px solid #4a6638; box-shadow:0 3px #697c43; }
+.tray .die[aria-pressed="true"] .die-face { transform:rotate(0); }
+.keep-label { background:#486435; border-radius:9px 6px; padding:2px 6px; }
+.tray .field::before { content:""; position:absolute; inset:6px; border-radius:inherit; border:1px dashed #fff5cb99; pointer-events:none; }
+.tray .field { background-color:#b5c598; }
+.book .line.locked .value { color:#854029; border:1px solid #c68765; border-radius:50%; transform:rotate(-4deg); }
+.book .line.available:not(.zero) .value { background-color:#e0eac8; color:#385232; }
 .book .line:nth-child(2n):not(:hover) { background-color:#f2e3c578; }

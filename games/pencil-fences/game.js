@@ -77,9 +77,12 @@
       const shade = (row*7 + col*3 + Math.floor((row+col)/2) + current) % 4;
       svg('rect', { x,y,width:step,height:step,fill:palettes[current][shade] },land);
       svg('rect', { x,y,width:step,height:step,fill: (i+current)%3 ? 'url(#stubble)' : 'url(#furrow)' },land);
+      // A shallow lip on the soil lets the numbered plots read as one bed.
+      svg('path',{d:'M'+(x+3)+' '+(y+step-3)+'v-70h70',stroke:'#fff9da','stroke-width':2.2,opacity:.63,fill:'none'},land);
+      svg('path',{d:'M'+(x+4)+' '+(y+step-3)+'h69v-69',stroke:'#ae7441','stroke-width':2.5,opacity:.17,fill:'none'},land);
       if (clue === null) {
         // Small crop sketches are confined to unnumbered plots.
-        svg('use', { href:'#crop-'+theme, x:cx-21, y:cy-18, width:42, height:36, opacity:.73, transform:'rotate('+ ((row+col)%2 ? -7 : 4) +' '+cx+' '+cy+')' },land);
+        svg('image', { href:theme+'.webp', x:cx-23, y:cy-24, width:46, height:46, opacity:.96, transform:'rotate('+ ((row+col)%2 ? -7 : 4) +' '+cx+' '+cy+')' },land);
         return null;
       }
       const circle = svg('ellipse', { cx,cy:cy+1,rx:21,ry:23,fill:'none',stroke:'#a05f48','stroke-width':1.8,'stroke-dasharray':'6 2',visibility:'hidden' },land);
@@ -102,7 +105,9 @@
       const group=svg('g',{ class:'edge-button', role:'button', tabindex:id===cursor?0:-1, 'data-edge':id, transform },edges);
       svg('path',{ d:'M4 0h68',class:'edge-focus' },group);
       const ink=svg('g',{ fill:'none', 'stroke-linecap':'round', 'pointer-events':'none' },group);
-      const line=svg('path',{ d:'M.6 .4Q23 -.6 39 .2T75.5 -.1','stroke-width':4.6 },ink);
+      svg('path',{d:'M1 2Q41 3 75 2',stroke:'#865729',opacity:.29,'stroke-width':6},ink);
+      const line=svg('path',{ d:'M.6 .4Q23 -.6 39 .2T75.5 -.1','stroke-width':5.4 },ink);
+      svg('path',{d:'M12 -2v4m51-4v4',stroke:'#ffdda0','stroke-width':2.2},ink);
       svg('path',{ d:'M4 -.8q13 -.9 24 -.2m8 .4 20-.5m6 .2h10',stroke:'#c6d2b1','stroke-width':.65, opacity:.59 },ink);
       const cross=svg('path',{ d:'m33 -6 10.3 11.4m-.6-12.1L32.6 5.8', fill:'none', stroke:'#9b6550','stroke-width':2.8,'stroke-linecap':'round' },group);
       svg('path',{ d:'M1 0 26 -25H50L75 0 50 25H26Z',class:'hit' },group);
@@ -113,7 +118,7 @@
     postNodes = grid.vertices.map((_,v) => {
       const x = v % (grid.width+1)*step, y = Math.floor(v/(grid.width+1))*step;
       const ring=svg('circle',{cx:x,cy:y,r:7.2,fill:'#f8e6cf',stroke:'#a05a45','stroke-width':1.7},pins);
-      svg('image',{href:'./post.webp', x:x-5.6,y:y-5.6,width:11.2,height:11.2,'pointer-events':'none'},pins);
+      svg('image',{href:'./post.webp', x:x-6.5,y:y-6.5,width:13,height:13,'pointer-events':'none'},pins);
       return ring;
     });
     draw();

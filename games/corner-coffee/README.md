@@ -59,10 +59,34 @@
 - `engine.js`：不依赖 DOM 的营业状态机、配方、萃取、队列、账目、升级与存档校验。
 - `CONFIG` 集中管理初始资金、客人数、耐心、到店间隔、萃取时长、错单惩罚和配送数值；`ITEMS` 为材料成本，`RECIPES` 为配方/售价，`UPGRADES` 为升级价格。金额以 0.1 为整数单位存储，避免浮点账目误差。
 - `game.js`：输入、页面反馈、自动保存和暂停。
-- `art.js` 绘制材料图标、杯内配料、萃取流和窗前委托纪念物。`storefront.webp` 是开店页及大厅共用的店面插画，`cover.svg` 用作页签图标。
+- `art.js` 负责杯内配料、单号、萃取流及委托纪念物。`cover-art-v2.webp` 用于开店页和大厅，`guests.webp` 提供六位客人头像，`cover.svg` 用作页签图标。
 - `translations.js` / `style.css`：八国语言与横竖屏布局。超小窗口或放大文字允许必要滚动；帮助和结算使用可内部滚动的弹层。
 
-## 本次验证（2026-12-11）
+## 游戏内美术与布局（2026-12-13）
+
+开店时，左右两页分别展示递咖啡的插画和当天菜单。营业时，桌面从左到右依次排放订单、双杯吧台和配方，底部放材料和交付按钮。手机竖屏把订单挪到上方，横屏把制作按钮放在吧台右边。小窗的开店和结算内容可以内部滚动，开门或继续营业按钮留在可见区。
+
+- `awning.svg` 提供横向重复的绿白布篷。透明的 `counter.webp` 承载咖啡机和木台。杯子按 440 × 220 的坐标系叠画，杯套上的数字对应订单，绿色标出正在操作的杯子。
+- `menu.webp` 是四列三行的透明图集。第一行依次为杯子、冰、萃取机和水壶，第二行为牛奶、糖浆、杯盖和服务铃，第三行为三款特调及补货用的咖啡豆。各格边长 196 像素。
+- 本次沿用 `engine.js` 和原存档格式。旧版插画保留在目录内，不参与新吧台的加载。
+
+<details><summary>内置 ImageGen 生成提示词</summary>
+
+**吧台（counter.webp）**
+
+> A single isolated horizontal video game asset on transparent background, wide landscape ratio 2:1. A miniature counter for an original cozy Japanese street corner cafe game. Seen from the front at slightly above table level, very little perspective. A charming vintage pastel sage-green espresso machine, with two white espresso cups stored on the top rail, a round brass pressure gauge, three small amber pilot lights, brown wooden portafilter handle pointing left, stainless steam wand and drip tray. The machine sits on the LEFT THIRD of a long light honey maple countertop, it is the hero of the illustration. The drip tray must be EMPTY, no coffee cup below the spout. At the far RIGHT edge a small open kraft bag of coffee beans with a few spilled beans and a wooden scoop sitting against it. Very important: LEAVE THE ENTIRE MIDDLE of the countertop (40% to 78% of width) perfectly empty for placing game pieces later; nothing above or on this middle area. The counter is just a thin long horizontal, slightly rounded rectangular slab of pale natural maple wood with delicate linear grain, stretching across image bottom, all four corners visible, no legs, no cabinet or drawers. The machine is large enough to occupy most of the vertical height on the left, countertop occupies just the bottom 20 percent of image. Warm illustrated watercolor and colored pencil picture book style. Expressive fine warm brown pencil contours, delicate textured shading, cream highlights, restrained details, celebratory cafe mood, vintage design. A crafted hand painted game cutout. No writing or numbers or logo. No scenery, no wall, no window, no people, no plants, no extra objects. Transparent negative space.
+
+**饮品与器具图集（menu.webp）**
+
+> Square transparent sprite atlas for an original cozy street corner coffee shop game. Exactly twelve isolated miniature hand-illustrated objects in a precise grid of FOUR columns and THREE rows with equal cell sizes, no visible grid. Each entirely separate vignette is centered in its own cell with clear empty transparent margins on all sides. Make the artwork warm, crafted and beautiful like a Japanese cafe illustrated menu, hand drawn delicate warm brown pencil outlines, richly pigmented watercolor, matte textured colored pencil shading, subtle ivory highlights, gently nostalgic. Round friendly shapes, front three-quarter view from slightly above, highly legible silhouettes at small sizes. No words, no letters, no numbers, no faces, no frames, no white outline, no background or tabletop. All cells the same visual weight, fill 75 percent of each cell. Row one left to right: 1 a single open ivory paper takeaway cup with kraft sleeve and simple brown coffee bean symbol, 2 a cluster of three sparkling translucent sky-blue ice cubes, 3 a miniature vintage sage green espresso machine with pressure dial and brown portafilter, 4 a muted dusty blue gooseneck hot water kettle with a wooden handle. Row two left to right: 1 creamy milk carton with periwinkle blue stripes and blue droplet motif, 2 round amber caramel syrup bottle with a black pump, 3 a single dark cocoa brown plastic takeaway cup lid seen from above at a diagonal, 4 a shiny brass hotel service bell with wooden base. Bottom row left to right: 1 a flat white coffee with white rosetta latte art in a sage ceramic cup and saucer, 2 iced dark americano in a clear tall glass with chunky sparkling ice and a diagonally tilted striped straw, 3 caramel espresso in a short clear glass with golden crema and a caramel candy at its foot, 4 a small open kraft paper pouch spilling a few roasted coffee beans. Strictly 4 columns x 3 rows.
+
+</details>
+
+### 本次验证
+
+24 项规则和接入测试通过，新增双杯单号和美术文件检查。Chrome 中验证了大厅搜索与往返、本地文件开店、鼠标与模拟触摸、双杯切换、暂停刷新、错单重做、打烊升级、三条委托的首级及重新开店。八种语言均检查了桌面、平板和手机横竖屏，包含 320 × 568 与 568 × 320 的三人排队和六步配方。未在实体手机、Safari 或 Firefox 上测试。
+
+## 历史验证（2026-12-11）
 
 22 项规则及接入测试通过。双杯用例覆盖后台萃取、恢复、超时清台、六秒临界点和旧单迁移。规则旅程通过实际接单、制作和交付走完三条路线的九级目标，并复验最高级重复结算。
 

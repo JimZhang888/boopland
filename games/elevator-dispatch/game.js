@@ -38,7 +38,10 @@
       href: './rider-' + (person.id % 3) + '.webp',
       x:-16, y:-47, width:32, height:47, preserveAspectRatio:'xMidYMax meet'
     });
-    const tag = element('rect', {x:-18,y:-72,width:36,height:23,rx:4,fill:'#fcf6df',stroke:'#737c68','stroke-width':1.4});
+    const tag = element('path', {
+      d:'M-18-69Q-18-73-14-73H14Q18-73 18-69V-53Q18-49 14-49H3L0-45-4-49H-14Q-18-49-18-53Z',
+      fill:person.to>person.from?'#fff5ce':'#e1f1ea',stroke:'#735836','stroke-width':1.3
+    });
     const label = element('text', {x:0,y:-55,'font-family':'Arial,sans-serif','font-size':19,'font-weight':700,'text-anchor':'middle',fill:'#364b3c'});
     label.textContent = (person.to > person.from ? '↑' : '↓') + person.to;
     const base = element('rect', {x:-15,y:2,width:30,height:4,rx:1,fill:'#c8c9b6'});
@@ -77,12 +80,23 @@
     write($('scene-desc'),[t('scene',{f:shift.floor,n:visible.size}),...descriptions].join(' · '));
   }
 
+  let cabinSignature = '';
   function drawSeats() {
+    const signature = shift.riders.map(person=>person.id).join('/');
+    if(signature!==cabinSignature) {
+      cabinSignature=signature;
+      $('aboard').replaceChildren(...shift.riders.map((person,i)=>element('image',{
+        href:'./rider-'+(person.id%3)+'.webp',
+        x:34+(i-(shift.riders.length-1)/2)*13, y:32, width:24, height:37,
+        preserveAspectRatio:'xMidYMax meet'
+      })));
+    }
     const seats = $('seats');
     for (let i = 0; i < 4; i++) {
       const seat = seats.children[i];
       const person = shift.riders[i];
       seat.classList.toggle('full',!!person);
+      if(person) seat.style.setProperty('--portrait','url("./rider-'+(person.id%3)+'.webp")');
       write(seat.lastChild,person ? person.to : '–');
       seat.setAttribute('aria-label',person ? t('rider',{n:person.to}) : t('vacant'));
       seat.title = seat.getAttribute('aria-label');

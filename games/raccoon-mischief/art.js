@@ -39,6 +39,15 @@
   const actors = load('art/cast.webp');
   const scenery = load('art/town.webp');
   const props = load('art/things.webp');
+  const plants=['canopy','hydrangea','flowers','path'].map(name=>load('art/'+name+'.webp'));
+  function plant(c,id,x,y,width,flip=false) {
+    const img=plants[id];
+    if(!img.naturalWidth)return;
+    const height=width*img.height/img.width;
+    c.save();c.translate(x,y);c.scale(flip?-1:1,1);
+    c.drawImage(img,-width/2,-height/2,width,height);
+    c.restore();
+  }
   const grass = load('../../assets/paper-play/grass.webp');
 
   function sprite(c,id,x,y,w,h) {
@@ -104,6 +113,12 @@
       }
       c.restore();
     }
+    // Stones stay underneath the walkable road. The flower borders live outside it.
+    c.globalAlpha=.36;
+    for(const [x,y] of [[32,439],[297,503],[592,399],[860,381]]){
+      plant(c,3,x,y+zone*19,zone===2?68:42,x>450);
+    }
+    c.globalAlpha=1;
     c.globalCompositeOperation='destination-in';
     for (const [x0,y0,x1,y1] of [[-110,0,1010,0],[0,-50,0,710]]) {
       const fade=c.createLinearGradient(x0,y0,x1,y1);
@@ -117,13 +132,20 @@
     c.globalCompositeOperation='source-over';
     c.globalAlpha=.68;
     for (const x of [39,145,750,856]) sprite(c,'fence',x,48,115,53);
-    for (const [x,y,w] of [[5,64,115],[904,76,117],[2,186,79],[903,255,74],
-      [4,608,125],[90,634,89],[822,627,114],[910,587,140]]) sprite(c,'bush',x,y,w);
+    for(const [x,y,w] of [[-4,49,156],[898,35,172],[45,640,154],[886,622,148]]){
+      plant(c,zone===2?1:0,x,y,w,x>450);
+    }
+    c.globalAlpha=.88;
+    for(const [x,y] of [[26,104],[868,86],[80,610],[820,636]]){
+      plant(c,[2,1,0][zone],x,y,zone===2?75:94,x>450);
+    }
+    sprite(c,'bush',2,214,73);
+    sprite(c,'bush',902,264,70);
     c.globalAlpha=1;
     if (zone===0) {
       sprite(c,'fruitstall',195,109,207,164);
       sprite(c,'flowerstall',710,109,202,164);
-      sprite(c,'planter',445,302,145,84);
+      plant(c,2,445,302,129);
       sprite(c,'picnic',170,470,166,99);
       sprite(c,'basket',740,397,110);
       ellipse(c,350,439,34,11,'#b18d5533');
@@ -170,7 +192,7 @@
       this.t=t;
       this.camera={x:0,y:0,scale:1};
       this.resize();
-      for (const image of [grass,scenery]) image.addEventListener('load',()=>{this.base=null});
+      for (const image of [grass,scenery,...plants]) image.addEventListener('load',()=>{this.base=null});
     }
 
     resize() {
@@ -333,6 +355,15 @@
         c.setLineDash([]);
       }
       for (const r of this.world.rings) {
+        c.save();
+        c.translate(r.x,r.y);
+        c.globalAlpha=Math.max(0,1-r.t);
+        for(let i=0;i<8;i++){
+          c.rotate(Math.PI/4);
+          const d=r.t*r.range;
+          path(c,'M'+d+' -4l9 -2m-9 8 7 5','#986533',2.4);
+        }
+        c.restore();
         ellipse(c,r.x,r.y,r.t*r.range,r.t*r.range,null,'rgba(79,112,91,'+(1-r.t)*.75+')',2);
       }
       if (s.zone===1&&s.flags.sprinkler) {
@@ -378,7 +409,10 @@
         else {
           const selected=near===o&&!p.held;
           if (!o.hidden) ellipse(c,o.x,o.y+13,17,4,'#84491c2b');
-          if (selected) ellipse(c,o.x,o.y+10,28,14,'#fffdeb9c','#718551',2);
+          if(selected){
+            ellipse(c,o.x,o.y+11,30,15,'#fff6cec9','#547854',2.5);
+            path(c,'M'+(o.x-24)+' '+(o.y-9)+'l-6 -6m4 14-10 -2m59 -5 7 -6m-4 14 9 -2','#a36728',2);
+          }
           this.item(o);
         }
       }
@@ -400,7 +434,11 @@
       }
       if (p.path.length) {
         const end=p.path[p.path.length-1];
-        ellipse(c,end.x,end.y,7,4,'#fffdf1a0','#758954');
+        c.save();c.translate(end.x,end.y);
+        ellipse(c,0,1,15,12,'#fff9dfcc','#85623c',1.3);
+        ellipse(c,0,4,6,4,'#956238');
+        for(let k=-1;k<=1;k++)ellipse(c,k*6,-4+Math.abs(k)*2,2.3,3,'#956238');
+        c.restore();
       }
     }
 

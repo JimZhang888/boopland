@@ -1,6 +1,6 @@
 # 失落文字簿
 
-入口：`index.html`。原生 HTML/CSS/普通 JavaScript，无构建、CDN、后端或联网游戏内容；双击文件即可游玩。公共依赖仅为项目的 `../../i18n.js` 和 `../../analytics.js`。原创 SVG 封面、24 个抽象符号及全部场景插画均在本目录内。
+入口：`index.html`。原生 HTML/CSS/普通 JavaScript，无构建、CDN、后端或联网游戏内容；双击文件即可游玩。沿用项目的 `../../i18n.js`、`../../analytics.js` 和 `../../assets/game-paper.css`。游戏内的水彩插画放在 `art/`，由 `art.js` 组合场景。24 个符号的路径仍由 `rules.js` 维护。
 
 玩法：在「观察」中对照每章四组情境，到「词典」的两页词卡记录八个词义。看过全部情境且八词正确才能整组确认。然后翻译「机关」里的告示，选择动作与位置。三章分别引入物体与动作、空间关系、数量与时间；最后以四页机关组合三章的知识。错误没有惩罚；提示先引导比较，再解释推理方法，不直接填写词典。
 
@@ -25,7 +25,7 @@
 
 `node games/lost-glyphs/browser-test.cjs`：系统 Chrome 的独立无头实例，CDP 管道、独立 profile、随机空闲本机端口。使用真实鼠标、键盘与触摸事件完成全篇，检查布局与资源。测试需要本机浏览器进程和回环网络可用。测试写入和截图都在 `evidence/`；不借用任何其他游戏的运行文件。
 
-详细结果见 `evidence/VALIDATION.md` 与 `evidence/browser-report.json`。截图是实测状态，不是设计稿。
+原版验证见 `evidence/VALIDATION.md` 与 `evidence/browser-report.json`。该目录中的历史截图早于手绘词簿改版。
 
 ## 集成与范围
 

@@ -2,7 +2,7 @@
   'use strict';
   const sketches = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'carton biscuit'.split(' ')) {
+    for (const key of 'carton biscuit keeper tin treats basil'.split(' ')) {
       const image = new Image();
       image.src = './' + key + '.webp';
       sketches[key] = image;
@@ -29,9 +29,10 @@
     const paw = (x, y, size, color) => { c.save(); c.translate(x, y); c.scale(size, size); ellipse(0, 3, 6, 5, color, null); for (const [a, b] of [[-6, -3], [-2, -7], [3, -7], [7, -2]]) ellipse(a, b, 2.5, 3, color, null); c.restore(); };
     // Plank joints follow the walkable grid. Keep the floor quieter than the patrol wash.
     c.fillStyle = '#fbf5e5'; c.fillRect(0, 0, E.WIDTH, E.HEIGHT);
+    const planks = [['#f7e8cc','#f3e1c2'],['#e3e4cb','#e9e8d3'],['#e2dfd4','#dadad5']];
     for (let row = 1; row < E.ROWS - 1; row++) {
       const y = row * 48;
-      c.fillStyle = row % 2 ? '#f7e8cc' : '#f3e1c2'; c.fillRect(48, y, 672, 48);
+      c.fillStyle = planks[s.index][row % 2]; c.fillRect(48, y, 672, 48);
       line([[48, y], [392, y + .6], [720, y]], '#bb946d99', 1.2);
       line([[48, y + 2], [718, y + 2]], '#fffae8', 1);
       for (let x = 48 + (row % 3) * 48; x < 720; x += 144) {
@@ -48,10 +49,24 @@
       line([[x, 33], [x + 8, 41]], '#cab99a', .9);
       line([[x, 538], [x + 8, 546]], '#cab99a', .9);
     }
+    // Light through the shop window stays below all interactive pieces.
+    c.save();
+    c.beginPath(); c.rect(48,48,672,480); c.clip();
+    c.globalAlpha=.28;
+    for (const x of [18,143,268]) {
+      line([[x,48],[x+106,48],[x+341,528],[x+235,528]],'#fffbe1',1,true,'#fffbe1');
+    }
+    c.restore();
+    if (sketches.basil?.naturalWidth) {
+      for (const [x,y] of [[5,10],[702,7],[710,512]]) c.drawImage(sketches.basil,x,y,55,55);
+    }
     // The exit mat is the same location as the starting point.
     c.save(); c.translate(s.exit.x, s.exit.y);
     line([[-25, -24], [25, -25], [26, 25], [-26, 24]], '#61834c', 1.3, true, '#b8d698');
-    paw(0, -1, 1.35, '#91a17b'); text(options.t('exit'), 0, 41, 14, '#485d40'); c.restore();
+    c.setLineDash([4,3]);
+    line([[-20,-20],[20,-20],[20,20],[-20,20]],'#fff9d7',1.8,true);
+    c.setLineDash([]);
+    paw(0, -1, 1.35, '#648452'); text(options.t('exit'), 0, 41, 14, '#485d40'); c.restore();
     if (s.fish.every(f => f.taken)) {
       c.setLineDash([5, 5]); c.strokeStyle = '#7f9a6b'; c.lineWidth = 2; c.beginPath(); c.arc(s.exit.x, s.exit.y, 34, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
     }
@@ -87,7 +102,10 @@
         const y = r * 48;
         for (let j = 0; j < w; j++) {
           const x = j * 48 + 24;
-          if ((j + r + i) % 3 === 0) {
+          const goods=(j+r+i)%3===0 ? sketches.treats : sketches.tin;
+          if (goods?.naturalWidth) {
+            c.drawImage(goods, x-19, y+5, 38, 38);
+          } else if ((j + r + i) % 3 === 0) {
             // Two lidded tins, one with a tiny paper label.
             for (const dx of [-7, 7]) {
               ellipse(x + dx, y + 38, 8, 2, '#5a5c43', null);
@@ -170,23 +188,30 @@
       c.globalAlpha = 1; ellipse(n.x, n.y, 5, 5, '#fffdf0', '#a8ab92');
     }
     for (const g of s.guards) {
-      c.save(); c.translate(g.x, g.y); ellipse(0, 16, 21, 7, '#707b5e20', null); c.rotate(g.angle + Math.PI / 2);
-      // The cap and muzzle point along the same axis as the cone.
-      ellipse(-10, 13, 6, 9, '#667c61'); ellipse(10, 13, 6, 9, '#667c61');
-      ellipse(0, 6, 18, 14, '#849d82', '#4f644f');
-      line([[-14, 9], [0, 14], [14, 9]], '#53694e', 1.5);
-      ellipse(-17, -7, 7, 12, '#a57750', '#77563f'); ellipse(17, -7, 7, 12, '#a57750', '#77563f');
-      ellipse(0, -9, 17, 16, '#e4b67c', '#785740');
-      ellipse(0, -20, 10, 7, '#ffe7c0', '#906d50');
-      ellipse(0, -25, 4, 3, '#544330', null);
-      for (const side of [-1,1]) {
-        ellipse(8 * side, -15, 2.2, 2.8, '#4b3a2d', null);
-        line([[side * 18, -13], [side * 19, -8], [side * 18, -5]], '#ddb080', 1.4);
+      c.save(); c.translate(g.x, g.y); ellipse(0, 16, 21, 7, '#707b5e20', null);
+      if (sketches.keeper?.naturalWidth) {
+        c.rotate(g.angle);
+        c.drawImage(sketches.keeper, -27, -27, 54, 54);
+      } else {
+        c.rotate(g.angle + Math.PI / 2);
+        // The cap and muzzle point along the same axis as the cone.
+        ellipse(-10, 13, 6, 9, '#667c61'); ellipse(10, 13, 6, 9, '#667c61');
+        ellipse(0, 6, 18, 14, '#849d82', '#4f644f');
+        line([[-14, 9], [0, 14], [14, 9]], '#53694e', 1.5);
+        ellipse(-17, -7, 7, 12, '#a57750', '#77563f'); ellipse(17, -7, 7, 12, '#a57750', '#77563f');
+        ellipse(0, -9, 17, 16, '#e4b67c', '#785740');
+        ellipse(0, -20, 10, 7, '#ffe7c0', '#906d50');
+        ellipse(0, -25, 4, 3, '#544330', null);
+        for (const side of [-1,1]) {
+          ellipse(8 * side, -15, 2.2, 2.8, '#4b3a2d', null);
+          line([[side * 18, -13], [side * 19, -8], [side * 18, -5]], '#ddb080', 1.4);
+        }
+        ellipse(0, -6, 15, 5, '#496553');
+        line([[-17, -6], [0, -9], [17, -6], [14, 4], [0, 9], [-14, 4]], '#506246', 1.5, true, '#93ad83');
+        line([[-11, -3], [-1, -5], [10, -4]], '#c9d8ac', 1.2);
+        ellipse(0, 0, 3.5, 3.5, '#f1cf79');
       }
-      ellipse(0, -6, 15, 5, '#496553');
-      line([[-17, -6], [0, -9], [17, -6], [14, 4], [0, 9], [-14, 4]], '#506246', 1.5, true, '#93ad83');
-      line([[-11, -3], [-1, -5], [10, -4]], '#c9d8ac', 1.2);
-      ellipse(0, 0, 3.5, 3.5, '#f1cf79'); c.restore();
+      c.restore();
       if (g.suspicion > .04 || g.mode !== 'patrol') {
         const alert = g.suspicion > .35;
         ellipse(g.x + 22, g.y - 27, 11, 11, alert ? '#f0d5bc' : '#faf4df', alert ? '#b38863' : '#c6b68c');

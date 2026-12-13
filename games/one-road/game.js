@@ -30,16 +30,16 @@
     rock: '<image x="-35" y="-38" width="70" height="70" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/stone.webp" pointer-events="none"/>',
     water: '<image x="-35" y="-38" width="70" height="70" preserveAspectRatio="xMidYMid meet" href="./../../assets/paper-play/pond.webp" pointer-events="none"/>',
     start: '<ellipse cy="10" rx="27" ry="10" fill="#dce5d2" opacity=".6"/><circle r="19" fill="#e5ecd9" stroke="#6f875e" stroke-width="1.8"/><circle r="11" fill="#829b6c" stroke="#5b7352" stroke-width="1.4"/><path d="m-5 0 4 4 7-8" fill="none" stroke="#fbfcf0" stroke-width="2" stroke-linecap="round"/>',
-    finish: '<ellipse cy="25" rx="24" ry="6" fill="#a89e6180"/><path d="M-7 23L-8-32" stroke="#805337" stroke-width="3.6" stroke-linecap="round"/><path d="M-7-30Q2-36 12-31T33-30Q31-19 35-8Q25-4 13-9T-7-8Z" fill="#df7650" stroke="#8d4a36" stroke-width="2"/><path d="M-3-26Q5-30 14-26T29-25M-3-13Q3-17 14-13" fill="none" stroke="#ffd6a4" stroke-width="1.8"/><circle cx="-8" cy="-33" r="3.5" fill="#c08a46" stroke="#805337"/>'
+    finish: '<image href="./flag.webp" x="-19" y="-42" width="55" height="65" pointer-events="none"/>'
   };
   function house(linked) {
     const tick = linked ? '<circle cx="24" cy="-23" r="12" fill="#56764b" stroke="#fffef7" stroke-width="2"/><path d="m18-23 4 4 8-9" fill="none" stroke="#fffef7" stroke-width="2.5" stroke-linecap="round"/>' : '';
-    return '<image href="./piece.webp" x="-36" y="-36" width="72" height="72" pointer-events="none"/>' + tick;
+    return '<image href="./cottage.webp" x="-36" y="-36" width="72" height="72" pointer-events="none"/>' + tick;
   }
   function renderBoard() {
     const level = state.level;
     const fragment = document.createDocumentFragment();
-    const lattice = svg('g', { fill: 'none', stroke: '#8a8b61', 'stroke-width': 1.55, 'stroke-dasharray': '3 6', 'stroke-linecap':'round', opacity: .66 });
+    const lattice = svg('g', { fill: 'none', stroke: '#917746', 'stroke-width': 2, 'stroke-dasharray': '3 5', 'stroke-linecap':'round', opacity: .66 });
     for (let i = 0; i < level.size; i++) {
       const v = pos([i, i])[0];
       lattice.append(svg('path', { d: `M72 ${v}H528M${v} 72V528` }));
@@ -54,9 +54,9 @@
     fragment.append(grass);
     if (showHint) fragment.append(svg('polyline', { points: points(level.solution), class: 'hint-route', 'aria-hidden': true }));
     if (state.path.length > 1) {
-      for (const cls of ['road-edge', 'road-fill', 'road-stitch']) fragment.append(svg('polyline', { points: points(state.path), class: cls, 'aria-hidden': true }));
+      for (const cls of ['road-shadow', 'road-edge', 'road-fill', 'road-stitch']) fragment.append(svg('polyline', { points: points(state.path), class: cls, 'aria-hidden': true }));
     }
-    const iconScale = level.size < 6 ? 1.27 : level.size === 6 ? 1.08 : .91;
+    const iconScale = Math.min(1.25, spacing() / 85);
     for (let row = 0; row < level.size; row++) for (let col = 0; col < level.size; col++) {
       const p = [col, row], [x, y] = pos(p), houseIndex = level.houses.findIndex(h => E.same(h, p));
       const obstacle = level.obstacles.find(o => E.same(o.position, p));
@@ -72,7 +72,7 @@
         const artwork = svg('g', { transform:`scale(${iconScale})`, 'aria-hidden':true });
         artwork.innerHTML = houseIndex < 0 ? art[type] : house(visited);
         cell.append(artwork);
-      } else cell.append(svg('circle', { r:visited ? 2.5 : reachable ? 6.5 : 5, fill:visited ? '#fff6db' : reachable ? '#53704a' : '#94855d', stroke:visited ? 'none' : '#fffae4', 'stroke-width':1.7 }));
+      } else cell.append(svg('circle', { r:visited ? 2.5 : reachable ? 7 : 6, fill:visited ? '#fff6db' : reachable ? '#53704a' : '#94855d', stroke:visited ? 'none' : '#fffae4', 'stroke-width':1.7 }));
       if (E.same(state.path.at(-1), p) && !state.won) cell.append(svg('circle', { r:(houseIndex >= 0 ? 36 : 27) * iconScale, class:'current-ring', 'aria-hidden':true }));
       cell.append(svg('rect', { x:-spacing()/2, y:-spacing()/2, width:spacing(), height:spacing(), class:'node-target', 'aria-hidden':true }));
       fragment.append(cell);

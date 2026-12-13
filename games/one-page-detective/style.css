@@ -22,13 +22,13 @@
 
 /* Play surface */
 .notebook { background-color: #fffaf0; background-image: url("../../assets/game-grain.svg"); border-color: #cdbb9b; box-shadow: 1px 2px 0 #7b59381d, inset 0 0 0 3px #fffaeb40; border-radius: 6px 8px 5px 9px; }
-.scene-paper { background-image: linear-gradient(#fff2dcb3, #fff2dcb3), url("../../assets/paper-play/oak.webp"); background-size: cover; background-position: center; background-repeat: no-repeat; }
+
 .witness, .evidence-detail { border-color:#c2a677; }
 
 /* Keep the number and the object itself tappable. */
 .scene { container-type: inline-size; }
 .scene>svg { stroke: #715e49; }
-.scene-paper { background-image: linear-gradient(#fff5dece,#fff5dece),url("../../assets/paper-play/oak.webp"); }
+
 .scene .hotspot { box-shadow: none; width: clamp(33px,14cqw,44px); height: clamp(33px,14cqw,44px); min-height: 0; }
 .hotspot span { width: clamp(21px,7cqw,28px); height: clamp(21px,7cqw,28px); font: bold 14px Georgia,serif; background:#fff8e4; color:#655239; }
 .hotspot.found span { background:#59745c; color:#fffef6; }
@@ -38,3 +38,11 @@
   .scene-caption { display:none; }
   .scene-paper { padding: 4px 6px; }
 }
+
+.scene-paper { background: url("paper.svg"),#faf1dc; box-shadow: 2px 3px 5px #77583925; }
+.scene > svg { border-radius:4px; box-shadow:0 1px 4px #79553124; }
+.witness .portrait { overflow:hidden; border-radius:50% 44% 45% 43%; background:#f1e1c8; box-shadow:0 0 0 1px #ac875760; }
+.witness.selected .portrait { box-shadow:0 0 0 2px #657e56; }
+.witness-head { gap:10px; }
+.witness .quote { color:#55493a; }
+#dialog-title::before { content:""; display:inline-block; height:1.5em; width:1.6em; vertical-align:middle; margin-inline-end:8px; background:url("inquiry.webp") center/contain no-repeat; }

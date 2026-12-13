@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 84">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" result="noise"/>
+      <feComposite in="noise" in2="SourceGraphic" operator="in" result="ink"/>
+      <feBlend in="ink" in2="SourceGraphic" mode="soft-light"/>
+    </filter>
+  </defs>
+  <g stroke="#615342" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" filter="url(#grain)">
+    <path fill="#d1a36b" d="M78 32C68 5 21 11 10 42c-9 27 12 38 35 36 15-1 10-10 15-15s15 5 20-5q5-8-2-26Z"/>
+    <path fill="#f2d59f" fill-rule="evenodd" d="M78 27C65 4 21 8 9 40-2 68 24 79 45 74c15-3 8-11 14-15s15 5 21-6q4-10-2-26ZM65 42c-6 0-6 11 1 11 8 0 6-12-1-11Z"/>
+    <path d="M10 55q4 14 20 16M36 16q-16 6-21 18m38-20 7 2m-8 51-4 3" stroke="#ffedbf" fill="none"/>
+    <g stroke-width="1.1">
+      <path fill="#ec7863" d="M18 38q-2-7 5-10c5-3 7-4 10 1q4 9-7 12-6 2-8-3Z"/>
+      <path fill="#efb537" d="M38 22c1-5 14-7 16-1s-4 10-11 9q-7-1-5-8Z"/>
+      <path fill="#87b371" d="M15 52c2-7 9-8 13-3s-2 12-8 11q-6 0-5-8Z"/>
+      <path fill="#60abcd" d="M33 60c1-6 11-9 15-4s1 11-7 12q-10 1-8-8Z"/>
+      <path d="M21 34l4-4m16-7 5-2M18 53l3-3m16 10 4-3" stroke="#fffbe3"/>
+    </g>
+    <path d="M47 43 88 5q9-8 7 0L57 51Z" fill="#7daba5"/>
+    <path d="M45 42 60 30l7 7-12 15Z" fill="#c9caba"/>
+    <path d="M48 41q-7-3-13 5-2 3-8 3 11 7 21 2 7-4 0-10Z" fill="#905641"/>
+    <path d="m52 37 8 8m-5-10 7 8m-21 2-4 4" fill="none" stroke-width="1"/>
+    <path d="m65 29 24-22m-40 34 9-7m-22 13 7-5" fill="none" stroke="#fff9e0" stroke-width="1.2"/>
+  </g>
+</svg>

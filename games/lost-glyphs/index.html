@@ -1,3 +1,49 @@
 <!doctype html>
-<html lang="en" data-i18n-scope="lostGlyphs"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lost Glyph Notebook</title><link rel="icon" href="cover.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><script defer src="../../analytics.js"></script></head>
-<body><main class="shell"><header><a href="../../games.html" data-i18n="common.back"></a><h1 data-i18n="lostGlyphs.title"></h1><button id="help" data-i18n="lostGlyphs.help"></button></header><div class="chapterbar"><select id="chapter" data-i18n-label="lostGlyphs.chapter"></select><span id="progress"></span><button id="pause" data-i18n="lostGlyphs.pause"></button></div><nav id="tabs"><button data-tab="scene" data-i18n="lostGlyphs.observe"></button><button data-tab="book" data-i18n="lostGlyphs.notebook"></button><button data-tab="lock" data-i18n="lostGlyphs.mechanism"></button></nav><section id="stage" class="paper" aria-live="off"></section><p id="status" role="status"></p><footer><span id="save"></span><button id="hint" data-i18n="lostGlyphs.hint"></button><button id="restart" data-i18n="lostGlyphs.restart"></button></footer></main><dialog id="modal"><h2 id="modalTitle"></h2><div id="modalBody"></div><div id="modalActions"></div></dialog><script src="../../i18n.js"></script><script src="locales.js"></script><script src="rules.js"></script><script src="art.js"></script><script src="game.js"></script></body></html>
+<html lang="en" data-i18n-scope="lostGlyphs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Lost Glyph Notebook</title>
+  <link rel="icon" href="art/journal.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a href="../../games.html" data-i18n-label="common.back"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12Q12 11 4 12m7-7-7 7 7 7"/></svg><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="lostGlyphs.title"></h1>
+      <div class="utilities">
+        <button id="help" data-i18n-label="lostGlyphs.help"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12c0 12-18 12-18 0S21 0 21 12ZM9 9c0-4 7-4 6 0-.5 2-3 2-3 5m0 3v.3"/></svg><span data-i18n="lostGlyphs.help"></span></button>
+        <button id="pause" data-i18n-label="lostGlyphs.pause"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5h4l-.5 14H6zM15 5h3l.4 14H15z"/></svg><span data-i18n="lostGlyphs.pause"></span></button>
+      </div>
+    </header>
+    <div class="chapterbar">
+      <select id="chapter" data-i18n-label="lostGlyphs.chapter"></select>
+      <div class="tracker"><span id="progress"></span><div class="track" aria-hidden="true"></div></div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="scene"><img alt="" class="icon" src="art/lens.webp"><span data-i18n="lostGlyphs.observe"></span></button>
+      <button data-tab="book"><img alt="" class="icon" src="art/dictionary.webp"><span data-i18n="lostGlyphs.notebook"></span></button>
+      <button data-tab="lock"><img alt="" class="icon" src="art/key.webp"><span data-i18n="lostGlyphs.mechanism"></span></button>
+    </nav>
+    <section id="stage" class="paper" aria-live="off"></section>
+    <p id="status" role="status"></p>
+    <footer>
+      <span id="save"></span>
+      <button id="hint" data-i18n-label="lostGlyphs.hint"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9C5 0 19 0 19 8c0 5-4 5-4 9Zm0 3h6m-4 2h2m-1-5V11l-2-2m2 2 2-2"/></svg><span data-i18n="lostGlyphs.hint"></span></button>
+      <button id="restart" data-i18n-label="lostGlyphs.restart"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6l6-.5M4 11A8.5 8.5 0 1 1 6 18"/></svg><span data-i18n="lostGlyphs.restart"></span></button>
+    </footer>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody"></div>
+    <div id="modalActions"></div>
+  </dialog>
+  <script src="../../i18n.js"></script>
+  <script src="locales.js"></script>
+  <script src="rules.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

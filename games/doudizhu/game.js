@@ -3,16 +3,15 @@
   const E = window.Doudizhu, I = window.BooplandI18n;
   const $ = id => document.getElementById(id), t = (key, values) => I.t(`ddz.${key}`, values);
   const storageKey = 'boopland-doudizhu-v1';
+  const splitHand = matchMedia('(max-width: 639px) and (min-height: 531px), (max-width: 499px), (min-height: 850px) and (max-aspect-ratio: 9/10)');
   const suits = ['♠', '♥', '♣', '♦'], suitKeys = ['spades', 'hearts', 'clubs', 'diamonds'];
   let state = null, total = 0, credited = false, selected = new Set(), timer = null, dialogKind = null;
   let notice = null, hintIndex = 0, hintKey = '', hintMoves = [];
 
   const pipContours = {
     '♧': ['M23 11c-5-7-16-3-17 5-1 5 2 9 6 10-5 6-3 15 4 16 5 1 8-4 9-8 3 8 12 9 16 2 3-5 0-10-5-13 5-3 6-10 0-14-5-4-10-2-13 2ZM24 30l-3 14','M11 17q3-5 7-4m11 1 4-1m-1 21 5-5'],
-    '♣': ['M24 9c-6 0-10 6-7 11-5-3-11 0-12 6-1 7 5 11 11 10 3 0 5-2 7-4-1 5-3 8-7 10h16c-4-2-6-6-7-10 2 2 5 4 8 4 7 1 12-4 10-10-1-6-7-9-12-6 3-5-1-11-7-11Z','M19 18q-1-5 4-6m-13 15q3-4 7-3m12 7 6-5m-4 8 6-5'],
     '♦': ['M23 5c7 9 13 15 20 20-7 5-14 12-19 20-5-8-13-15-19-20 7-6 13-13 18-20Z','m12 25 11-13m3 28 11-13m-13 9 11-12m-13 10 7-8'],
     '♥': ['M24 43C20 37 4 27 5 17 6 7 16 6 23 14c6-9 18-9 20 1 3 11-12 22-19 28Z','M9 18q0-6 6-7m16 22 7-8m-10 6 8-9m-12 10 8-9'],
-    '♠': ['M24 6c5 8 19 17 19 26-1 8-12 10-17 3 0 5 2 8 6 10H16c4-2 6-6 6-10-5 7-16 4-17-3C4 23 18 15 24 6Z','M9 30q2-5 9-10m12 12 7-7m-4 11 6-6m-19-3 4-5']
   };
 
   function pipDrawing(symbol) {
@@ -44,7 +43,10 @@
     for (const [className, text] of [['card-rank',rankText(id)],['card-suit',suits[id % 4]],['card-center',id >= 52 ? '♧' : suits[id % 4]],['card-corner',id >= 52 ? '✧' : rankText(id)]]) {
       const span = document.createElement('span');
       span.className = className;
-      if (className === 'card-center') span.innerHTML = pipDrawing(text);
+      if (className === 'card-center') {
+        const botanical = text === '♣' ? 'club' : text === '♠' ? 'spade' : null;
+        span.innerHTML = botanical ? `<img class="ink-pip" src="./${botanical}.webp" alt="">` : pipDrawing(text);
+      }
       else span.textContent = text;
       span.setAttribute('aria-hidden','true');
       el.append(span);
@@ -58,34 +60,44 @@
     } else el.setAttribute('role','img');
     return el;
   }
+  function fillRow(row, ids, interactive = false) {
+    row.style.setProperty('--gaps', Math.max(1, ids.length - 1));
+    row.replaceChildren(...ids.map((id, index) => {
+      const el = card(id, interactive);
+      if (interactive) {
+        const offset = (index - (ids.length - 1) / 2) / 10;
+        el.style.setProperty('--tilt', offset);
+        el.style.setProperty('--bend', offset * offset);
+      }
+      return el;
+    }));
+  }
+  function handRows(cards) {
+    if (!splitHand.matches || cards.length <= 10) return [cards];
+    // Keep equal ranks together where possible, with at most ten cards per row.
+    const middle = cards.length / 2;
+    let split = Math.ceil(middle), distance = Infinity;
+    for (let i = 10; i >= cards.length - 10; i--) {
+      if (Math.abs(i - middle) >= distance || E.rank(cards[i - 1]) === E.rank(cards[i])) continue;
+      split = i;
+      distance = Math.abs(i - middle);
+    }
+    return [cards.slice(0, split), cards.slice(split)];
+  }
   function renderHand() {
     const activeId = document.activeElement?.dataset.card;
     const hand = $('hand'); hand.replaceChildren();
-    if (!state) { const p = document.createElement('div'); p.className = 'hand-empty'; p.textContent = t('emptyHand'); hand.append(p); return; }
-    const cards = state.hands[0];
-    const twoRows = window.innerWidth < 650 && window.innerHeight > 550 && cards.length > 10;
-    const split = twoRows ? Math.ceil(cards.length / 2) : cards.length;
-    for (let start = 0; start < cards.length; start += split) {
+    if (!state) return;
+    for (const cards of handRows(state.hands[0])) {
       const row = document.createElement('div'); row.className = 'hand-row';
-      cards.slice(start, start + split).forEach(id => row.append(card(id, true)));
+      fillRow(row, cards, true);
       hand.append(row);
     }
-    fitCards();
     if (activeId != null) hand.querySelector(`[data-card="${activeId}"]`)?.focus({ preventScroll:true });
-  }
-  function fitCards() {
-    for (const row of document.querySelectorAll('.hand-row, .trick-cards')) {
-      const cards = row.querySelectorAll('.card');
-      if (!cards.length) continue;
-      const width = cards[0].getBoundingClientRect().width;
-      const available = row.clientWidth || row.parentElement.clientWidth;
-      const step = cards.length > 1 ? Math.min(width * .66, Math.max(6, (available - width - 4) / (cards.length - 1))) : width;
-      row.style.setProperty('--overlap', `${step - width}px`);
-    }
   }
   function statusText() {
     if (notice) return t(notice);
-    if (!state) return t('ready');
+    if (!state) return '';
     if (state.phase === 'redeal') return t('redeal');
     if (state.phase === 'finished') return t(state.scores[0] > 0 ? 'won' : 'lost');
     if (state.phase === 'bidding') return state.turn === 0 ? t('bidTurn') : t('bidThinking', {name:playerName(state.turn)});
@@ -93,37 +105,51 @@
   }
   function renderSelection() {
     const shape = E.classify([...selected]);
-    $('selection-label').textContent = selected.size ? t(shape ? 'selected' : 'invalidSelection', {n:selected.size, type:shape ? t(shape.type) : ''}) : '';
+    const canPlay = myTurn() && E.beats(shape, state.trick);
+    $('selection-label').textContent = selected.size ? t(shape ? 'selected' : 'invalidSelection', {n:selected.size, type:shape ? t(shape.type) : ''}) : myTurn() ? t('handNote') : '';
+    $('selection-label').classList.toggle('error', !!selected.size && !canPlay);
     $('hand').querySelectorAll('[data-card]').forEach(el => {
       const on = selected.has(Number(el.dataset.card)); el.classList.toggle('selected',on); el.setAttribute('aria-pressed',String(on));
     });
-    $('play').disabled = !myTurn() || !E.beats(shape, state?.trick);
+    $('play').disabled = !canPlay;
     $('clear').disabled = !selected.size;
-    $('status').textContent = statusText(); $('status').classList.toggle('error', Boolean(notice));
+    const tooSmall = myTurn() && shape && !canPlay;
+    $('status').textContent = tooSmall ? t('tooSmall') : statusText();
+    $('status').classList.toggle('error', Boolean(notice || tooSmall));
   }
   function render() {
-    $('base').textContent = state?.highBid || '—'; $('multiplier').textContent = `×${multiplier()}`; $('total').textContent = total;
+    $('shell').dataset.phase = state?.phase || 'ready';
+    $('welcome').hidden = Boolean(state);
+    $('round').hidden = !state;
+    $('restart').hidden = !state;
+    $('total').textContent = total;
+    if (!state) {
+      $('fan').replaceChildren(...[0, 1, 2, 7, 4].map(id => card(id)));
+      return;
+    }
+    $('base').textContent = state.highBid || '—'; $('multiplier').textContent = `×${multiplier()}`;
     for (let i = 0; i < 3; i++) {
-      const role = state?.landlord == null ? 'waiting' : state.landlord === i ? 'landlord' : 'farmer';
+      const role = state.landlord == null ? 'waiting' : state.landlord === i ? 'landlord' : 'farmer';
       $(`role-${i}`).textContent = t(role); $(`role-${i}`).className = `role ${role}`;
-      $(`count-${i}`).textContent = t('cards', {n:state ? state.hands[i].length : '—'});
+      $(`count-${i}`).textContent = t('cards', {n:state.hands[i].length});
+      const active = ['playing','bidding'].includes(state.phase) && state.turn === i;
+      $(`player-${i}`).classList.toggle('active', active);
       if (i) {
-        $(`player-${i}`).classList.toggle('active', Boolean(state && ['playing','bidding'].includes(state.phase) && state.turn === i));
-        const last = state?.last[i];
+        const last = active || state.trick?.player === i ? null : state.last[i];
         $(`action-${i}`).textContent = !last ? '' : last.bid != null ? (last.bid ? t('bidAction',{n:last.bid}) : t('noBid')) : last.pass ? t('pass') : t(last.type);
       }
     }
     $('bottom-cards').replaceChildren();
     for (let i = 0; i < 3; i++) {
-      if (state?.landlord != null) $('bottom-cards').append(card(state.bottom[i]));
+      if (state.landlord != null) $('bottom-cards').append(card(state.bottom[i]));
       else { const back = document.createElement('span'); back.className = 'card back-card'; back.setAttribute('role','img'); back.setAttribute('aria-label',t('backCard')); $('bottom-cards').append(back); }
     }
-    $('center-note').hidden = Boolean(state?.trick);
-    $('trick-label').hidden = !state?.trick;
-    $('trick-cards').hidden = !state?.trick;
-    $('trick-label').textContent = state?.trick ? t('lastPlay', {name:playerName(state.trick.player),type:t(state.trick.type)}) : '';
-    $('trick-cards').replaceChildren(...(state?.trick?.cards || []).map(id => card(id)));
-    $('start').hidden = Boolean(state); $('bid-actions').hidden = state?.phase !== 'bidding'; $('play-actions').hidden = state?.phase !== 'playing'; $('next').hidden = !['finished','redeal'].includes(state?.phase);
+    $('turn-mark').toggleAttribute('hidden', Boolean(state.trick));
+    $('trick-label').hidden = !state.trick;
+    $('trick-cards').hidden = !state.trick;
+    $('trick-label').textContent = state.trick ? t('lastPlay', {name:playerName(state.trick.player),type:t(state.trick.type)}) : '';
+    fillRow($('trick-cards'), state.trick?.cards || []);
+    $('bid-actions').hidden = state.phase !== 'bidding'; $('play-actions').hidden = state.phase !== 'playing'; $('next').hidden = !['finished','redeal'].includes(state.phase);
     document.querySelectorAll('[data-bid]').forEach(el => { const value = Number(el.dataset.bid); el.disabled = state?.phase !== 'bidding' || state.turn !== 0 || (value > 0 && value <= state.highBid); });
     $('pass').disabled = !myTurn() || !state.trick;
     $('hint').disabled = !myTurn();
@@ -208,9 +234,16 @@
     const cardId = event.target.dataset?.card;
     if (cardId != null && ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key)) {
       const buttons = [...$('hand').querySelectorAll('button')], index = buttons.indexOf(event.target);
-      const rowSize = $('hand').firstElementChild?.children.length || 1;
-      const target = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : index + (event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : event.key === 'ArrowUp' ? -rowSize : rowSize);
-      buttons[Math.max(0,Math.min(buttons.length - 1,target))]?.focus({preventScroll:true}); event.preventDefault(); return;
+      const firstRow = $('hand').firstElementChild.children.length;
+      const target = {
+        Home: 0, End: buttons.length - 1,
+        ArrowLeft: index - 1, ArrowRight: index + 1,
+        ArrowUp: index >= firstRow ? Math.min(firstRow - 1, index - firstRow) : index,
+        ArrowDown: index < firstRow && buttons.length > firstRow ? index + firstRow : index
+      }[event.key];
+      buttons[Math.max(0, Math.min(buttons.length - 1, target))].focus({preventScroll:true});
+      event.preventDefault();
+      return;
     }
     if (event.key.toLowerCase() === 'h') { event.preventDefault(); hint(); }
     if (event.key === 'Escape') { selected.clear(); notice = null; renderSelection(); }
@@ -219,7 +252,7 @@
   document.addEventListener('visibilitychange',schedule);
   window.addEventListener('pagehide',() => { clearTimeout(timer); save(); });
   window.addEventListener('pageshow',schedule);
-  window.addEventListener('resize',() => { renderHand(); fitCards(); });
+  splitHand.addEventListener('change', renderHand);
   window.addEventListener('boopland:languagechange',() => { render(); if ($('dialog').open) fillDialog(); });
   load();
   if (state?.phase === 'finished' && !credited) { total += state.scores[0]; credited = true; save(); }

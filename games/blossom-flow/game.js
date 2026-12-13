@@ -1,6 +1,7 @@
 (function(){
  'use strict';
  const E=BlossomEngine,L=BlossomLevels,A=BlossomArt,I=BooplandI18n,$=id=>document.getElementById(id),t=(k,v)=>I.t('blossom.'+k,v),KEY='boopland-blossom-flow-v1';
+ document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=A.icon(el.dataset.icon));
  const empty=i=>({paths:L[i].pairs.map(()=>[]),history:[],strokes:0,hints:0,draft:null});
  let storage=true,recovered=false,db={version:1,current:0,states:{},records:{}},state,level,index=0,cursor=0,keyboard=false,stroke=null,pointer=null,preview=null,request=0,busy=false,dialogKind='',bookTab=0,statusKey='draw',statusValues={},bloom=-1;
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),snapshot=()=>({paths:E.copy(state.paths),strokes:state.strokes});
@@ -18,7 +19,7 @@
  function message(key,values={}){statusKey=key;statusValues=values;$('status').textContent=t(key,values);}
  function dismiss(){request++;busy=false;$('hint').disabled=false;preview=null;$('hint-actions').hidden=true;}
  function choose(i){if(stroke)endStroke(false);dismiss();index=i;level=L[i];state=db.states[i]??empty(i);cursor=level.pairs[0][0];keyboard=false;bookTab=level.book;message(E.validate(level,state.paths).won?'noHint':i===0&&!state.strokes?'first':'draw');persist();render();}
- function resize(){const r=$('board-stage').getBoundingClientRect();$('board').style.setProperty('--side',Math.floor(Math.min(r.width,r.height))+'px');}
+ function resize(){const r=$('board-stage').getBoundingClientRect();$('board-stage').parentElement.style.setProperty('--side',Math.floor(Math.min(r.width,r.height))+'px');}
  function xy(v){return[(v%level.n+.5)*100,((v/level.n|0)+.5)*100];}
  // Round only the bends, keeping every turn inside its own cell.
  function line(path){
@@ -27,31 +28,59 @@
    if(!i)return `M${x} ${y}`;
    if(i===path.length-1||v-path[i-1]===path[i+1]-v)return `L${x} ${y}`;
    const [a,b]=xy(path[i-1]),[u,w]=xy(path[i+1]);
-   return `L${x+(a-x)*.22} ${y+(b-y)*.22}Q${x} ${y} ${x+(u-x)*.22} ${y+(w-y)*.22}`;
+   return `L${x+(a-x)*.29} ${y+(b-y)*.29}Q${x} ${y} ${x+(u-x)*.29} ${y+(w-y)*.29}`;
   }).join(' ');
  }
  function render(){
   const n=level.n,size=n*100,check=E.validate(level,state.paths),ends=new Map(level.pairs.flatMap((a,c)=>a.map(v=>[v,c]))),blocked=new Set(level.blocked);
-  let svg=`<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0V7" stroke="#899781" stroke-width=".8" opacity=".3"/></pattern></defs>`;
+  let svg=A.grid(n);
   for(let v=0;v<n*n;v++){
-   const x=v%n*100,y=(v/n|0)*100;
-   if(blocked.has(v)){svg+=`<g><path d="M${x+10} ${y+43}Q${x+15} ${y+11} ${x+53} ${y+18}Q${x+87} ${y+9} ${x+91} ${y+53}Q${x+90} ${y+87} ${x+54} ${y+85}Q${x+9} ${y+92} ${x+10} ${y+43}Z" fill="#dbe0ce" stroke="#94a28c" stroke-width="1.1"/><ellipse cx="${x+55}" cy="${y+60}" rx="28" ry="19" fill="url(#hatch)"/><path d="M${x+25} ${y+36}Q${x+47} ${y+23} ${x+72} ${y+33}M${x+17} ${y+77}l-5 8m10-6 1 8" fill="none" stroke="#839678" stroke-width="1.5"/></g>`;}
-   else{svg+=`<rect x="${x+.5}" y="${y+.5}" width="99" height="99" fill="${(v*13+v/n|0)%4===0?'#e8dec12e':'transparent'}" stroke="#b69c7080" stroke-width="1.1"/><circle cx="${x+50}" cy="${y+50}" r="1.6" fill="#bcc7b5" opacity=".55"/>`;}
+   const [x,y]=xy(v);
+   if(blocked.has(v))svg+=A.stone(x,y,v%2);
+   else if(!ends.has(v))svg+=`<circle cx="${x}" cy="${y}" r="1.8" fill="#bbae8f" opacity=".55"/>`;
   }
-  state.paths.forEach((p,c)=>{if(p.length<2)return;const done=level.pairs[c].includes(p.at(-1)),d=line(p),conflict=preview?.erase?.includes(c);svg+=A.stream(d,c);
-   if(done)p.slice(1,-1).forEach((v,k)=>{if(ends.has(v))return;const[x,y]=xy(v);svg+=`<g transform="translate(${x} ${y}) rotate(${k%2?25:-25})">
-     <g ${c===bloom?`class="flow-leaf" style="animation-delay:${Math.min(k,14)*28}ms"`:''}>
-      <path d="M0 1Q-5-11-20-9Q-17 4 0 1ZM1 2Q14-6 19 1Q12 12 1 2Z" fill="${A.pale[c]}" stroke="${A.colors[c]}" stroke-width="1.2"/>
-      <path d="M-14-6Q-6-1 0 1L13 2" stroke="#fff8e2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-     </g></g>`;});
-   if(conflict)svg+=`<path d="${d}" class="conflict" fill="none" stroke="#5c3e48" stroke-width="4" stroke-linecap="round"/>`;
+  const connected=c=>state.paths[c].length>1&&level.pairs[c].includes(state.paths[c].at(-1));
+  const active=stroke?.color??(keyboard?ends.get(cursor):undefined);
+  if(active!==undefined){
+   for(const v of level.pairs[active]){
+    const [x,y]=xy(v);
+    svg+=`<circle cx="${x}" cy="${y}" r="45" stroke="${A.colors[active]}" stroke-width="2" stroke-dasharray="5 4" fill="${A.pale[active]}" fill-opacity=".22"/>`;
+   }
+  }
+  state.paths.forEach((p,c)=>{
+   if(p.length<2)return;
+   const d=line(p);
+   svg+=A.stream(d,c);
+   const conflict=preview?.erase?.includes(c);
+   if(conflict){
+    svg+=`<path d="${d}" class="conflict" fill="none" stroke="#663642" stroke-width="4" stroke-linecap="round"/>`;
+   }else if(connected(c)){
+    // A single sprout marks a complete stream without obscuring its bends.
+    const [x,y]=xy(p[Math.floor(p.length/2)]);
+    if(p.length>2)svg+=`<g transform="translate(${x} ${y}) rotate(-18)">
+     <g ${c===bloom?'class="flow-leaf"':''} stroke="#678555" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M1 5Q-3-11-17-10Q-17 5 1 5Z" fill="#b1ca83"/>
+      <path d="M0 5Q4-7 15-4Q12 8 0 5Z" fill="#d4e696"/>
+      <path d="M-11-5Q-2 1 1 9M0 5L10 0" stroke-linecap="round" fill="none"/>
+     </g></g>`;
+   }else{
+    const [x,y]=xy(p.at(-1));
+    svg+=`<circle cx="${x}" cy="${y}" r="7" fill="#fff9df" stroke="${A.colors[c]}" stroke-width="2"/>`;
+   }
   });
   if(preview?.segment)svg+=`<path class="hint-edge" d="${line(preview.segment)}" fill="none" stroke="${A.colors[preview.color]}" stroke-width="9" stroke-dasharray="4 11" stroke-linecap="round"/>`;
-  if(index===0&&!state.strokes&&!state.paths.some(p=>p.length>1)&&!preview){const s=E.solve(level).paths[0].slice(0,3);svg+=`<path class="first-guide" d="${line(s)}" fill="none" stroke="${A.colors[0]}" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round"/>`;}
-  level.pairs.forEach((p,c)=>p.forEach(v=>{const[x,y]=xy(v);svg+=A.paintedFlower(c,x,y,80);}));
+  if(index===0&&!state.strokes&&!state.paths.some(p=>p.length>1)&&!preview){
+   svg+=`<path class="first-guide" d="${line(E.solve(level).paths[0])}" fill="none" stroke="${A.colors[0]}" stroke-width="4.8" stroke-dasharray="5 10" stroke-linecap="round"/>`;
+  }
+  level.pairs.forEach((p,c)=>p.forEach(v=>{
+   const [x,y]=xy(v);
+   svg+=A.paintedFlower(c,x,y,86,true,n>=6);
+  }));
   if(keyboard){const[x,y]=xy(cursor);svg+=`<rect x="${x-44}" y="${y-44}" width="88" height="88" rx="15" fill="none" stroke="#6b7850" stroke-width="3" stroke-dasharray="6 5"/>`;}
   $('drawing').setAttribute('viewBox',`0 0 ${size} ${size}`);$('drawing').innerHTML=svg;
-  $('palette').innerHTML=level.pairs.map((p,c)=>`<button data-flower="${c}" class="${state.paths[c].length>1&&p.includes(state.paths[c].at(-1))?'done ':''}${stroke?.color===c?'selected':''}" aria-label="${t('selectFlower',{n:c+1})}" aria-pressed="${stroke?.color===c}"><svg viewBox="0 0 60 60" aria-hidden="true">${A.paintedFlower(c,30,30,52)}</svg></button>`).join('');
+  $('palette').innerHTML=level.pairs.map((p,c)=>`<button data-flower="${c}" class="${connected(c)?'done ':''}${active===c?'selected':''}" aria-label="${t('selectFlower',{n:c+1})}${connected(c)?' · '+t('kept'):''}" aria-pressed="${active===c}">
+   <svg viewBox="0 0 60 60" aria-hidden="true">${A.paintedFlower(c,30,30,54,true,true)}</svg>${connected(c)?A.icon('check'):''}
+  </button>`).join('');
   $('pairs-status').textContent=t('paired',{n:check.connected,total:level.pairs.length});$('fill-status').textContent=t('filled',{n:Math.round(check.filled/check.total*100)});$('fill-bar').style.width=check.filled/check.total*100+'%';
   $('page-caption').textContent=t('page',{n:String(index+1).padStart(2,'0')});$('dimensions').textContent=n+' × '+n;$('book-caption').textContent=t('book',{n:level.book+1});$('book-title').textContent=t('book'+level.book);$('collection').textContent=t('collection',{n:Object.keys(db.records).length});
   $('undo').disabled=!state.history.length&&!stroke;$('restore').disabled=!state.draft;$('status').textContent=t(statusKey,statusValues);$('save-note').textContent=!storage?t('storage'):recovered?t('recovered'):'';
@@ -112,15 +141,22 @@
  function restoreDialog(){if(!state.draft)return;openDialog('restore',t('restore'),`<p>${t('draftConfirm')}</p><div class="dialog-actions"><button data-action="close">${t('cancel')}</button><button class="primary" data-action="restore">${t('restore')}</button></div>`);}
  $('restore').onclick=restoreDialog;
  function help(){
-  const pictures=[`<path d="M22 40H78" stroke="${A.colors[0]}" stroke-width="9"/>${A.paintedFlower(0,20,40,35)}${A.paintedFlower(0,80,40,35)}`,`<path d="M20 20H80V70H20V45H55" fill="none" stroke="${A.colors[1]}" stroke-width="8" stroke-linejoin="round"/>${A.paintedFlower(1,20,20,30)}${A.paintedFlower(1,55,45,30)}`,`<path d="M10 25H90M50 5V75" stroke="#b7c5ac" stroke-width="8"/><path d="M37 32L63 58M63 32L37 58" stroke="#9c6874" stroke-width="4"/>`];
-  openDialog('help',t('help'),`<div class="help-pictures">${pictures.map((p,i)=>`<div><svg viewBox="0 0 100 90" aria-hidden="true">${p}</svg>${t(['ruleConnect','ruleFill','ruleCross'][i])}</div>`).join('')}</div>${['helpDraw','helpEdit','helpKeys','helpHint','helpSave'].map(k=>`<p class="details">${t(k)}</p>`).join('')}<div class="dialog-actions"><button class="primary" data-action="close">${t('continue')}</button></div>`);
+  const pictures=[
+   `${A.stream('M85 152H275',0)}${A.paintedFlower(0,85,152,106)}${A.paintedFlower(0,275,152,106)}`,
+   `<g transform="translate(30 2)">${A.grid(3)}${A.stream('M50 50H220Q250 50 250 80V220Q250 250 220 250H80Q50 250 50 220V180Q50 150 80 150H150',1)}${A.paintedFlower(1,50,50,88)}${A.paintedFlower(1,150,150,88)}</g>`,
+   `<g transform="translate(30 32)">${A.stream('M28 120H272',1)}${A.stream('M150 20V220',0)}<circle cx="150" cy="120" r="53" fill="#fff7e7" stroke="#aa5349" stroke-width="5"/><path d="M126 96l48 48m0-48-48 48" stroke="#aa5349" stroke-width="12" stroke-linecap="round"/></g>`
+  ];
+  openDialog('help',t('help'),`<div class="help-pictures">${pictures.map((p,i)=>`<div><svg viewBox="0 0 360 306" aria-hidden="true">${p}</svg>${t(['ruleConnect','ruleFill','ruleCross'][i])}</div>`).join('')}</div>${['helpDraw','helpEdit','helpKeys','helpHint','helpSave'].map(k=>`<p class="details">${t(k)}</p>`).join('')}<div class="dialog-actions"><button class="primary" data-action="close">${t('continue')}</button></div>`);
  }
  $('help').onclick=help;
  function library(){
-  const count=Object.keys(db.records).length;openDialog('library',t('library'),`<div class="book-tabs">${Array.from({length:6},(_,i)=>`<button data-book="${i}" aria-pressed="${bookTab===i}">${t('book',{n:i+1})}<br>${[4,5,6,6,7,8][i]} × ${[4,5,6,6,7,8][i]}</button>`).join('')}</div><div class="library-caption"><span>${t('book'+bookTab)}</span><span>${t('collection',{n:count})}</span></div><div class="level-grid">${L.filter(l=>l.book===bookTab).map(l=>`<button data-level="${l.id}" class="${index===l.id?'current ':''}${db.records[l.id]?'completed':''}">${String(l.id+1).padStart(2,'0')}<small>${db.records[l.id]?.unaided?'❧':db.records[l.id]?'✓':db.states[l.id]?.strokes?'·':''}</small></button>`).join('')}</div><button class="daily" data-action="daily">☀ ${t('daily')}</button><p class="details" style="text-align:center;margin:8px 0 0">${t('dailyNote')}</p>`);
+  const count=Object.keys(db.records).length;openDialog('library',t('library'),`<div class="book-tabs">${Array.from({length:6},(_,i)=>`<button data-book="${i}" aria-pressed="${bookTab===i}">${t('book',{n:i+1})}<br>${[4,5,6,6,7,8][i]} × ${[4,5,6,6,7,8][i]}</button>`).join('')}</div><div class="library-caption"><span>${t('book'+bookTab)}</span><span>${t('collection',{n:count})}</span></div><div class="level-grid">${L.filter(l=>l.book===bookTab).map(l=>`<button data-level="${l.id}" class="${index===l.id?'current ':''}${db.records[l.id]?'completed':''}">${String(l.id+1).padStart(2,'0')}<small>${db.records[l.id]?.unaided?A.icon('leaf'):db.records[l.id]?A.icon('check'):db.states[l.id]?.strokes?'·':''}</small></button>`).join('')}</div><button class="daily" data-action="daily">${A.icon('sun')} ${t('daily')}</button><p class="details" style="text-align:center;margin:8px 0 0">${t('dailyNote')}</p>`);
  }
  $('library').onclick=library;
- function showWin(){openDialog('win',t('win'),`<svg class="win-art" viewBox="0 0 300 125" aria-hidden="true"><path d="M20 108Q72 110 102 71T184 60T278 82" fill="none" stroke="#b4c8b0" stroke-width="3"/>${A.paintedFlower(0,79,68,77,false)}${A.paintedFlower(1,154,42,66,false)}${A.paintedFlower(2,225,71,70,false)}<path d="M98 87Q115 65 128 81Q119 99 98 87M178 65Q188 92 207 87Q206 64 178 65" fill="#c3d3af" stroke="#829b75" stroke-width="1"/></svg><div class="win-stamp">${state.hints===0?'❧':'✳'}</div><p class="win-note">${t(state.hints===0?'mastery':'assisted')}</p><div class="win-stats"><div><strong>${state.strokes}</strong><span>${t('strokes')}</span></div><div><strong>${state.hints}</strong><span>${t('hints')}</span></div></div><p class="details win-note">${t(Object.keys(db.records).length===72?'allDone':'collection',{n:Object.keys(db.records).length})}</p><div class="dialog-actions"><button data-action="replay">${t('replay')}</button><button id="next" class="primary" data-action="next">${t(index===71?'returnPlans':'next')}</button></div>`);}
+ function showWin(){openDialog('win',t('win'),`<svg class="win-art" viewBox="0 0 380 125" aria-hidden="true">
+   <g transform="translate(15 18) scale(.76)">${A.stream('M45 91H180Q206 91 206 65V56Q206 30 232 30H416',level.book)}
+    ${A.paintedFlower(level.book,45,91,104,false)}${A.paintedFlower(level.book,416,30,104,false)}
+   </g></svg><div class="win-stamp">${A.icon(state.hints===0?'leaf':'bloom')}</div><p class="win-note">${t(state.hints===0?'mastery':'assisted')}</p><div class="win-stats"><div><strong>${state.strokes}</strong><span>${t('strokes')}</span></div><div><strong>${state.hints}</strong><span>${t('hints')}</span></div></div><p class="details win-note">${t(Object.keys(db.records).length===72?'allDone':'collection',{n:Object.keys(db.records).length})}</p><div class="dialog-actions"><button data-action="replay">${t('replay')}</button><button id="next" class="primary" data-action="next">${t(index===71?'returnPlans':'next')}</button></div>`);}
  $('dialog-body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.book!==undefined){bookTab=+b.dataset.book;library();return;}if(b.dataset.level!==undefined){closeDialog();choose(+b.dataset.level);return;}switch(b.dataset.action){case'close':closeDialog();break;case'reset':case'replay':closeDialog();reset();break;case'next':closeDialog();if(index<71)choose(index+1);else library();break;case'restore':closeDialog();push(snapshot());state.paths=E.copy(state.draft.paths);state.strokes=state.draft.strokes;dismiss();message('restored');persist();render();if(E.validate(level,state.paths).won)checkWin();break;case'daily':{const date=new Date(),stamp=date.getFullYear()*372+date.getMonth()*31+date.getDate();closeDialog();choose((stamp*17+11)%72);break;}}});
  window.addEventListener('boopland:languagechange',()=>{document.title=t('title')+' · Boopland';render();if(dialogKind==='help')help();else if(dialogKind==='library')library();else if(dialogKind==='win')showWin();else if(dialogKind==='restart')restart();else if(dialogKind==='restore')restoreDialog();if(preview)$('apply-hint').textContent=t(preview.erase?'erase':'apply');});
  document.title=t('title')+' · Boopland';choose(db.current);new ResizeObserver(resize).observe($('board-stage'));window.addEventListener('resize',resize);resize();

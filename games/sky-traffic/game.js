@@ -2,8 +2,9 @@
   'use strict';
   const airport = Object.create(null);
   if (typeof Image === 'function') {
-    for (const key of 'windsock tower'.split(' ')) {
+    for (const key of 'windsock tower airfield'.split(' ')) {
       const image = new Image();
+      image.onload = () => { dirty = true; };
       image.src = './' + key + '.webp';
       airport[key] = image;
     }
@@ -15,7 +16,7 @@
   const SAVE_KEY = 'boopland-sky-traffic-v1';
   let state, restored = false, storageNote = '', selected = null, editing = null, modal = '', previousPause = true;
   let preview = [], pointer = null, scale = 1, dirty = true, notice = '', noticeUntil = 0;
-  const canvas = $('map'), ctx = canvas.getContext('2d'), mapImage = new Image();
+  const canvas = $('map'), ctx = canvas.getContext('2d');
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     state = raw ? E.deserialize(raw) : null;
@@ -23,8 +24,6 @@
     if (raw && !state) storageNote = 'saveBroken';
   } catch { storageNote = 'saveUnavailable'; }
   if (!state) state = E.newCampaign(Date.now() >>> 0);
-  mapImage.onload = () => { dirty = true; };
-  mapImage.src = './map.svg';
   const time = n => Math.floor(Math.max(0, n) / 60).toString().padStart(2, '0') + ':' + Math.floor(Math.max(0, n) % 60).toString().padStart(2, '0');
   const chosen = () => E.aircraft(state, selected);
   function save() {
@@ -154,7 +153,7 @@
     $('dialog-eyebrow').textContent = t('duty', { n: state.shift + 1 }) + ' · ' + t('shift' + state.shift);
     if (mode === 'intro' || mode === 'help') {
       $('dialog-title').textContent = t(mode === 'intro' ? 'introTitle' : 'help');
-      const cover = element('img', '', 'intro-art'); cover.src = './cover-art-v2.webp'; cover.alt = ''; body.append(cover);
+      const cover = element('img', '', 'intro-art'); cover.src = './biplane.webp'; cover.alt = ''; body.append(cover);
       if (mode === 'intro') body.append(element('p', t('introLead')));
       if (storageNote || restored && mode === 'intro') body.append(element('p', t(storageNote || 'saveRestored'), 'save-note'));
       body.append(element('p', t('brief' + state.shift), 'brief')); addRules(body);
@@ -226,8 +225,25 @@
   }
   function draw() {
     ctx.clearRect(0, 0, E.W, E.H);
-    if (mapImage.complete && mapImage.naturalWidth) ctx.drawImage(mapImage, 0, 0, E.W, E.H);
-    else { ctx.fillStyle = '#badad5'; ctx.fillRect(0, 0, E.W, E.H); }
+    ctx.fillStyle = '#d3e5d9';
+    ctx.fillRect(0, 0, E.W, E.H);
+    for (let x = 50; x < E.W; x += 50) line([{x,y:0},{x,y:E.H}], '#44766827', .65);
+    for (let y = 50; y < E.H; y += 50) line([{x:0,y},{x:E.W,y}], '#44766827', .65);
+    for (const y of [240, 460]) {
+      ctx.save();
+      ctx.translate(594, y);
+      if (airport.airfield?.naturalWidth) {
+        ctx.beginPath();
+        ctx.roundRect(-157, -59, 314, 124, 60);
+        ctx.clip();
+        ctx.globalAlpha = .78;
+        ctx.drawImage(airport.airfield, -157, -64, 314, 133);
+      } else {
+        ctx.fillStyle = '#c5d594';
+        ctx.beginPath(); ctx.roundRect(-140, -58, 280, 116, 50); ctx.fill();
+      }
+      ctx.restore();
+    }
     for (let i = 0; i < E.HOLDS.length; i++) {
       const h = E.HOLDS[i]; ctx.setLineDash([3 / scale, 4 / scale]); circle(h.x, h.y, 55, null, '#567568', Math.max(1.2, .85 / scale)); ctx.setLineDash([]);
       label('0' + (i + 1), h.x, h.y, '#405d50', 10);
@@ -271,7 +287,7 @@
       if (a.id === selected) line(a.originalRoute, '#9b9b86bb', Math.max(1.4, 1 / scale), [5, 7]);
       if (a.route.length) {
         const route = [{ x: a.x, y: a.y }, ...a.route];
-        line(route, a.id === selected ? '#315d50' : '#56796ecc', Math.max(1.6, (a.id === selected ? 1.6 : .9) / scale), a.id === selected ? [5 / scale, 3 / scale] : [2 / scale, 5 / scale]);
+        line(route, a.id === selected ? '#984427' : '#385e57dd', Math.max(1.6, (a.id === selected ? 1.6 : .9) / scale), a.id === selected ? [5 / scale, 3 / scale] : [2 / scale, 5 / scale]);
         if (a.id === selected) a.route.forEach((q, i) => {
           circle(q.x, q.y, Math.max(4, 3 / scale), '#fffdee', '#5b806d', 1.3);
           if (q.role === 'manual') label(String(i + 1), q.x, q.y - 13 / scale, '#52765f', 9);

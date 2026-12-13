@@ -13,8 +13,8 @@
 <body>
   <main class="game-shell">
     <header class="topbar">
-      <a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
-      <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M13 29V4l15 5-15 6M7 30q8 4 16 0"/><ellipse cx="12" cy="31" rx="9" ry="2"/></svg><h1 data-i18n="paperGolf.name">纸上迷你高尔夫</h1></div>
+      <a class="back" href="../../games.html"><svg viewBox="0 0 26 24" width="25" height="24" stroke-width="1.8" aria-hidden="true"><path d="M10 5 3 12l7 7M4 12q14-2 18 2"/></svg><span data-i18n="common.back">返回大厅</span></a>
+      <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><ellipse cx="12" cy="31" rx="11" ry="3" fill="#bbca7e"/><ellipse cx="12" cy="30" rx="6" ry="1.7" fill="#68543e"/><path d="M14 30 13 3" stroke="#946135" stroke-width="2.3"/><circle cx="13" cy="3" r="2" fill="#ecb451"/><path d="M14 5c7-2 10 5 18 3-5 6-12 4-18 9Z" stroke="#a44123" fill="#ed6437"/></svg><h1 data-i18n="paperGolf.name">纸上迷你高尔夫</h1></div>
       <nav class="tools" data-i18n-label="paperGolf.tools">
         <button class="icon-button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-5 4H2v6h3l5 4Z"/><path id="sound-mark" d="m15 9 6 6m0-6-6 6"/></svg></button>
         <button class="icon-button" id="help" data-i18n-label="paperGolf.help" data-i18n-title="paperGolf.help">?</button>
@@ -23,9 +23,9 @@
     </header>
     <section class="notebook" data-i18n-label="paperGolf.course">
       <div class="paper-top">
-        <button id="scorecard" class="hole-heading" data-i18n-title="paperGolf.scorecard"><b id="hole-number">01</b><span><small id="chapter"></small><strong id="hole-name"></strong></span><span class="grid-icon" aria-hidden="true">▦</span></button>
+        <button id="scorecard" class="hole-heading" data-i18n-title="paperGolf.scorecard"><b id="hole-number">01</b><span><small id="chapter"></small><strong id="hole-name"></strong></span><span class="grid-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" stroke-width="1.55"><path d="M4 5 20 4l1 17H4ZM9 3v4m6-4v4M5 10h15M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg></span></button>
         <div class="stats"><div><span data-i18n="paperGolf.strokes">杆数</span><strong id="strokes">0</strong></div><div><span data-i18n="paperGolf.par">标准杆</span><strong id="par">3</strong></div><div><span data-i18n="paperGolf.best">最佳</span><strong id="best">—</strong></div></div>
-        <button id="restart" class="icon-button" data-i18n-label="paperGolf.restart" data-i18n-title="paperGolf.restart">↻</button>
+        <button id="restart" class="icon-button" data-i18n-label="paperGolf.restart" data-i18n-title="paperGolf.restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a8 8 0 1 1 .6 7M4 4l.4 7 6-1"/></svg></button>
       </div>
       <div class="stage" id="stage">
         <canvas id="game" tabindex="0" data-i18n-label="paperGolf.canvas" data-i18n="paperGolf.canvas">拖动蓄力，松开击球。</canvas>
@@ -39,13 +39,24 @@
       <div class="paper-bottom"><p id="status" role="status" aria-live="polite"></p><div class="hole-progress" id="hole-progress" aria-hidden="true"></div><span id="page-number">01 / 09</span></div>
     </section>
     <footer class="controls">
-      <div class="control-intro"><span class="mini-ball" aria-hidden="true"></span><div><strong data-i18n="paperGolf.controlTitle">一拉一放，刚刚好。</strong><span data-i18n="paperGolf.controlNote">画面任意处拖动 · 或调整下方击球</span></div></div>
+      <div class="control-intro"><svg class="clubs" viewBox="0 0 70 64" aria-hidden="true" stroke="#6b543d" stroke-width="1.45">
+        <ellipse cx="34" cy="58" rx="32" ry="4" fill="#c4cb87" stroke="none"/>
+        <path d="M17 55 41 12m-6 43L53 16M22 47l6-37" stroke-width="2.4"/>
+        <path d="M26 15q-13 2-11-6c0-5 12-5 15-1l-1 6Zm13-3Q28 8 35 4q11-2 10 6l-3 6Zm13 6q-11-4-4-8 12-1 9 5l-3 6Z" fill="#a8bcb1"/>
+        <path d="M21 21q15 1 27 9L33 60 10 53Z" fill="#799568"/>
+        <path d="m24 26-8 26m13-22-8 23" stroke="#c7d59b"/>
+        <path d="M21 19q12 1 29 9l-3 6-29-10Zm-10 29 23 8-2 5-24-8Z" fill="#e4ac5f"/>
+        <path d="m34 29-7 23q13 6 15-4l3-15" fill="#5c7957"/>
+        <path d="m43 53 3-5m13 4 6-8m-5 10 7-3"/>
+        <circle cx="51" cy="53" r="7.5" fill="#fff8e7"/>
+        <path d="M47 52h1m5 0h1m-4 4h1" stroke="#c4a57a"/>
+      </svg><div><strong data-i18n="paperGolf.controlTitle">一拉一放，刚刚好。</strong><span data-i18n="paperGolf.controlNote">画面任意处拖动 · 或调整下方击球</span></div></div>
       <div class="aim-controls"><label for="angle"><span data-i18n="paperGolf.angle">角度</span><output id="angle-value" for="angle">35°</output><input id="angle" type="range" min="0" max="180" value="35"></label><label for="power"><span data-i18n="paperGolf.power">力度</span><output id="power-value" for="power">58%</output><input id="power" type="range" min="3" max="100" value="58"></label></div>
-      <button class="primary strike-button" id="strike"><span data-i18n="paperGolf.strike">挥杆</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 12h27m-8-7 8 7-8 7"/></svg></button>
+      <button class="primary strike-button" id="strike"><span data-i18n="paperGolf.strike">挥杆</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 20Q9 2 27 5" stroke-dasharray="2 4"/><circle cx="27" cy="5" r="3" fill="currentColor"/><path d="M7 21h13m-9-4h5"/></svg></button>
     </footer>
     <p class="desk-foot"><span data-i18n="paperGolf.footer">把忙碌留在纸外，把小球送进风里。</span><span class="edition">BOOPLAND · PAPER GOLF</span></p>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog" class="icon-button" data-i18n-label="paperGolf.close">×</button></div><div id="help-content" hidden><ol><li data-i18n="paperGolf.help1"></li><li data-i18n="paperGolf.help2"></li><li data-i18n="paperGolf.help3"></li><li data-i18n="paperGolf.help4"></li><li data-i18n="paperGolf.help5"></li></ol><p class="help-note" data-i18n="paperGolf.shortcuts"></p></div><div id="score-content" hidden><p id="score-summary"></p><div id="score-grid"></div><p class="help-note" id="save-note"></p></div></dialog>
-  <script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="scene.js"></script><script src="game.js"></script>
+  <script src="../../i18n.js"></script><script src="translations.js"></script><script src="engine.js"></script><script src="fairway.js"></script><script src="scene.js"></script><script src="game.js"></script>
 </body>
 </html>

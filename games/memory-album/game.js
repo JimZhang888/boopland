@@ -59,13 +59,7 @@
   function imageFor(id) {
     const frame = part('span', 'image');
     frame.style.setProperty('--tone', art.color(id));
-    if (id === 'teapot') {
-      const print = document.createElement('img');
-      print.src = './piece.webp';
-      print.alt = '';
-      print.style.cssText = 'width:100%;height:100%;object-fit:contain';
-      frame.append(print);
-    } else frame.append(art.picture(id));
+    frame.append(art.picture(id));
     return frame;
   }
 
@@ -76,7 +70,7 @@
     const turn = part('span', 'turn');
     const back = part('span', 'back');
     const print = part('span', 'print');
-    print.append(art.picture('back'));
+    print.setAttribute('aria-hidden', 'true');
     back.append(print);
     const front = part('span', 'front');
     front.append(imageFor(id));
@@ -167,12 +161,16 @@
     const node = part('div', 'flying-photo');
     node.setAttribute('aria-hidden', 'true');
     node.style.cssText = 'left:' + source.left + 'px;top:' + source.top + 'px;width:' + source.width + 'px;height:' + source.height + 'px;';
+    node.style.transformOrigin = 'top left';
     node.style.setProperty('--tone', art.color(id));
     node.append(art.picture(id));
     document.body.append(node);
+    const scale = Math.min(end.width / source.width, end.height / source.height);
+    const dx = end.left - source.left + (end.width - source.width * scale) / 2;
+    const dy = end.top - source.top + (end.height - source.height * scale) / 2;
     const animation = node.animate([
       { transform: 'translate(0,0) rotate(-2deg)' },
-      { transform: 'translate(' + (end.left - source.left) + 'px,' + (end.top - source.top) + 'px) scale(' + end.width / source.width + ',' + end.height / source.height + ')' }
+      { transform: `translate(${dx}px,${dy}px) scale(${scale})` }
     ], { duration: 360, easing: 'cubic-bezier(.3,.05,.25,1)' });
     flights.set(animation, node);
     animation.onfinish = () => { node.remove(); flights.delete(animation); };

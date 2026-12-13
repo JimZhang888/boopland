@@ -1,13 +1,23 @@
-/* Original pencil illustration, drawn locally; no external assets. */
+/* The pier, cast and fish share a fixed coordinate system across viewports. */
 (() => {
   'use strict';
   const ink='#64705b';
-  const willows = typeof Image === "function" ? new Image() : null;
-  if (willows) willows.src = "./willows.webp";
   const fishingCat = new Image();
-  fishingCat.src = './assets/fishing-cat.webp';
+  fishingCat.src = './angler.webp';
+  const creel = new Image();
+  creel.src = './creel.webp';
+  const fishSheet = new Image();
+  fishSheet.src = './lake-fish.webp';
   function fishSVG(fish, locked=false) {
-    const i=OneCast.FISH.indexOf(fish), color=locked?'#d0d6c7':fish.color;
+    const i=OneCast.FISH.indexOf(fish), color='#d0d6c7';
+    if (!locked) {
+      const x = (i % 4) * 66, y = Math.floor(i / 4) * 44;
+      return `<svg class="specimen" viewBox="0 0 66 44" aria-hidden="true">
+        <svg viewBox="${x} ${y} 66 44" overflow="hidden">
+          <image href="./lake-fish.webp" width="264" height="88"/>
+        </svg>
+      </svg>`;
+    }
     const body=i===5?'M20 22Q33 0 48 21Q35 44 20 22Z':'M16 22Q33 5 51 20Q36 39 16 22Z';
     const stripe=i===2?'<path d="m29 14 2 15m6-17 2 16m5-13 1 9" stroke="#788a68"/>':i===4?'<path d="M24 17q7-7 10 0t8 9q-8 8-14-1Z" fill="#bc8b73" stroke="none"/>':i===7?'<path d="m34 14 2 5 6 1-4 3 1 6-5-3-5 2 1-5-4-4 6 0Z" fill="#f6edc9" stroke="#9a9674" stroke-width=".7"/>':'';
     return `<svg viewBox="0 0 64 44" aria-hidden="true"><path d="m19 22-12-10 1 19Z" fill="${color}" stroke="${ink}" stroke-width="1.1"/><path d="${body}" fill="${color}" stroke="${ink}" stroke-width="1.2"/><path d="m29 12 6-7 6 8M30 31l5 5 5-7" fill="${color}" stroke="${ink}" stroke-width="1"/>${stripe}<path d="M42 16q-5 7-1 13m-15-5 8-5-3 7" fill="none" stroke="${ink}" stroke-width=".8"/><circle cx="46" cy="20" r="1.5" fill="${ink}"/><path d="M17 24q12 13 29 3" fill="none" stroke="${ink}" stroke-width=".4" opacity=".6"/></svg>`;
@@ -17,44 +27,45 @@
     resize() {
       const r=this.canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
       this.width=r.width; this.height=r.height; this.dpr=dpr;
-      const scale=this.sceneScale=Math.min(r.width/780,r.height/560);
+      const scale=this.sceneScale=Math.min(r.width/680,r.height/495);
       this.canvas.parentElement.style.setProperty('--float-x', (r.width/2+133*scale)+'px');
       this.canvas.parentElement.style.setProperty('--float-y', (r.height/2+98*scale)+'px');
       this.canvas.width=Math.round(r.width*dpr); this.canvas.height=Math.round(r.height*dpr);
     }
     path(d,fill,stroke=ink,width=1.5) { const c=this.ctx,p=new Path2D(d); c.lineWidth=width;c.strokeStyle=stroke;if(fill){c.fillStyle=fill;c.fill(p);}if(stroke)c.stroke(p); }
     ellipse(x,y,rx,ry,fill,stroke=ink,width=1.2){const c=this.ctx;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke();}}
-    fish(x,y,s,fish,flip=false) { const c=this.ctx;c.save();c.translate(x,y);c.scale(flip?-s:s,s);this.path('M-20 0-38-13-34 14Z',fish.color);this.path('M-26 0Q-5-25 26-2Q10 25-26 0Z',fish.color);this.path('M-10-13 0-24 7-14M-7 16 2 24 9 12',fish.color);this.path('M13-10Q7 0 13 12M-12 4-1-3-5 8',null,ink,1);this.ellipse(18,-3,1.8,1.8,ink,null);if(fish.id==='perch')this.path('M-12-10-9 12M-3-14 0 15M5-12 7 12',null,'#718267',2);if(fish.id==='koi')this.path('M-15-8Q-2-17 1-2T11 10Q-4 17-15-8Z','#bb8a71',null);if(fish.id==='starfish')this.path('m-2-9 2 6 6 1-5 4 2 6-5-3-5 2 1-6-4-4 6-1Z','#f7efcb','#9a977b',.7);c.restore(); }
+    fish(x,y,s,fish,flip=false) {
+      if (!fishSheet.naturalWidth) return;
+      const i = OneCast.FISH.indexOf(fish);
+      const w = fishSheet.naturalWidth/4, h = fishSheet.naturalHeight/2;
+      const c = this.ctx;
+      c.save();
+      c.translate(x,y);
+      c.scale(flip ? -s : s, s);
+      c.drawImage(fishSheet, (i%4)*w, Math.floor(i/4)*h, w,h, -45,-30,90,60);
+      c.restore();
+    }
     draw(game) {
       const c=this.ctx,w=this.width,h=this.height;if(!w||!h)return;
       const t=this.motion.matches?0:game.clock/1000;
-      c.setTransform(this.dpr,0,0,this.dpr,0,0);c.clearRect(0,0,w,h);c.fillStyle='#f9f8ef';c.fillRect(0,0,w,h);
-      if (willows?.naturalWidth) {
-      c.save(); c.globalAlpha = .73;
-      c.drawImage(willows, 0, 0, w, h);
-      c.restore();
-    }
-    // Keep the complete illustration visible in tall and short viewports.
-      const scale=this.sceneScale;c.translate((w-950*scale)/2,(h-560*scale)/2);c.scale(scale,scale);c.lineCap='round';c.lineJoin='round';
-      if (!willows?.naturalWidth) {
-    this.ellipse(730,112,37,35,'#efe4c6',null);
-      this.path('M695 112q10 34 43 35M678 153q52 10 106-5',null,'#e1d4b1',1);
-      this.path('M40 267Q105 229 150 240T256 220Q324 191 406 234T546 226Q633 193 735 222T910 241L910 337H40Z','#e6e9dc',null);
-      this.path('M40 266Q109 231 154 241M195 237Q270 201 324 214M580 221Q657 196 715 218',null,'#c2cab8',1);
-      this.path('M36 298Q128 274 204 287T360 277Q462 259 536 285T704 271Q815 252 916 288L916 351H36Z','#d8e1d1',null);
-      this.path('M41 299Q114 280 199 291M397 283Q463 267 523 284M707 275Q804 258 899 285',null,'#b7c5ad',1.1);
-      this.path('M61 335Q176 292 367 306T658 300Q829 300 902 347Q962 416 857 474Q724 522 486 509Q276 525 113 465Q30 435 61 335Z','#dce7e1','#aebfb3',1);
-      this.path('M67 344Q195 303 368 316T671 311Q811 305 894 348M117 472Q304 536 508 517',null,'#c1d3c7',.7);
-      }
-    // Faint pencil strokes across the lake, never in front of the controls.
+      c.setTransform(this.dpr,0,0,this.dpr,0,0);
+      c.clearRect(0,0,w,h);
+      const scale=this.sceneScale;
+      c.translate((w-950*scale)/2,(h-560*scale)/2);
+      c.scale(scale,scale);
+      c.lineCap='round'; c.lineJoin='round';
+      // Only the water under the float and the pier needs a wash.
+      const water=c.createLinearGradient(0,290,0,480);
+      water.addColorStop(0,'#d6e5df00');
+      water.addColorStop(.4,'#cbe1da');
+      water.addColorStop(1,'#bedbd8');
+      c.fillStyle=water;
+      c.fillRect(475-w/(2*scale),290,w/scale,h/scale);
+      // Faint pencil strokes across the lake, never in front of the controls.
       c.save();c.globalAlpha=.55;
-      for(let i=0;i<20;i++){const x=135+(i*137)%670,y=335+(i*43)%153,dx=Math.sin(t*.45+i)*4;this.path(`M${x+dx} ${y}q${12+(i%4)*6} ${i%2?2:-2} ${32+(i%5)*9} 0`,null,'#a9c1b0',.7);}
+      for(let i=0;i<20;i++){const x=135+(i*137)%670,y=335+(i*43)%153,dx=Math.sin(t*.45+i)*4;this.path(`M${x+dx} ${y}q${12+(i%4)*6} ${i%2?2:-2} ${32+(i%5)*9} 0`,null,'#82a99e',1.3);}
       c.restore();
-      // Distant lily pads and reed pencil hatching.
-      [[776,399,20],[818,418,14],[712,460,17]].forEach(([x,y,r])=>{this.ellipse(x,y,r,r*.27,'#c2d3b8','#93ac88',.8);this.path(`M${x} ${y}l${r} -3`,null,'#e0ebe5',2);});
-      this.path('M795 420q3-15 11-10-5 15-11 10','#dfc3b7','#ad998b',.8);
-      c.save();c.globalAlpha=.12;this.fish(695+Math.sin(t*.35)*17,431,1.05,OneCast.FISH[2],true);this.fish(470+Math.sin(t*.2)*25,468,.7,OneCast.FISH[0]);c.restore();
-      // Foreground island and the tilted, plank-built pier.
+      // Plank-built pier.
       const extension = Math.max(0,(w/scale-950)/2);
       this.path(`M${-12-extension} ${427+extension*.16} 159 400 167 434 ${-12-extension} ${464+extension*.16}Z`,'#c49a67','#896a4d',1.6);
       for (let i=-Math.ceil(extension/31);i<5;i++) {
@@ -73,17 +84,24 @@
       this.path('M160 421q16 0 31-7m19 1q13-1 21-6m56-12q15 0 26-5m31-5q11-2 24-8',null,'#775f491f',1.4);
       this.path('M178 422q-3 7 5 6 11-2 5-7-3-3-10 1m161-35q-8 5 1 6 9 0 10-5-1-4-11-1',null,'#aa9475',.9);
       this.path('M158 414l218-36m-160 37 151-27',null,'#a17c56',1.1);
-    // Bucket, with a small curved handle.
-      this.path('M199 376q0-28 21-24t20 20',null,'#8f9c83',1.5);
-      this.path('M196 373 203 401q18 10 34-3l6-29Z','#b4c3af','#788b71',1.7);this.ellipse(219,372,24,7,'#dbe0cd','#788b71',1.3);this.path('M205 382 208 395M211 384l1 11M216 384v10',null,'#90a288',1);
+      if (creel.naturalWidth) {
+        this.ellipse(190,405,39,7,'#85623944',null);
+        c.drawImage(creel,158,337,67,70);
+      } else {
+        this.path('M199 376q0-28 21-24t20 20',null,'#8f9c83',1.5);
+        this.path('M196 373 203 401q18 10 34-3l6-29Z','#b4c3af','#788b71',1.7);this.ellipse(219,372,24,7,'#dbe0cd','#788b71',1.3);this.path('M205 382 208 395M211 384l1 11M216 384v10',null,'#90a288',1);
+      }
       // Place the illustrated paw where the independently animated rod begins.
       const illustratedCat = fishingCat.naturalWidth > 0;
-      if (illustratedCat) c.drawImage(fishingCat, 221, 229, 133, 150);
+      if (illustratedCat) {
+        this.ellipse(300,380,66,9,'#6b574659',null);
+        c.drawImage(fishingCat, 210, 194, 195, 210);
+      }
       else this.catOutline();
       const active=['casting','waiting','bite'].includes(game.state), cast=game.state==='casting'?Math.min(1,game.elapsed/650):1;
       const tipX=active?485:462,tipY=active?211:185;
-      const [gripX, gripY] = illustratedCat ? [342, 324] : [313, 345];
-      this.path(`M${gripX} ${gripY}Q395 228 ${tipX} ${tipY}M${gripX+2} ${gripY+3}Q396 235 ${tipX} ${tipY}`,null,'#7b8063',2);
+      const [gripX, gripY] = illustratedCat ? [383, 308] : [313, 345];
+      this.path(`M${gripX} ${gripY}Q411 228 ${tipX} ${tipY}M${gripX+2} ${gripY+3}Q412 235 ${tipX} ${tipY}`,null,'#60462e',2.5);
       if (!illustratedCat) this.path('M304 333q7-9 17 1l7 9q-6 9-16 2Z','#ede1bf','#79816b',1.7);
       this.bobber(game, t, active, cast, tipX, tipY);
     }
@@ -125,11 +143,11 @@
       c.restore();
       // Caught fish springs out of the water then rests above the pier.
       if(game.result?.type==='catch') {
-        const fish=OneCast.FISH.find(f=>f.id===game.result.fish),p=this.motion.matches?1:Math.min(1,game.elapsed/700),fx=608-190*p,fy=378-75*p-Math.sin(p*Math.PI)*120;
+        const fish=OneCast.FISH.find(f=>f.id===game.result.fish),p=this.motion.matches?1:Math.min(1,game.elapsed/700),fx=608-95*p,fy=378-53*p-Math.sin(p*Math.PI)*120;
+        this.path(`M${bx} ${by+bob+8} L${fx-43} ${fy}`,null,'#475f55',1.3*size);
         this.fish(fx,fy,1.1,fish,true);
         if(game.elapsed<2000){this.path(`M${fx-45} ${fy-25}l-5-7m50-14 2-8m24 39 9-1`,null,'#b3a371',1.5);}
       }
-      [[95,394],[116,407],[849,463],[871,451]].forEach(([x,y],i)=>{const sway=this.motion.matches?0:Math.sin(t*.7+i)*2;this.path(`M${x} ${y}q${-4+sway} -24 -12 -36m12 36q${6+sway} -31 11 -44m-10 42q-1 -16 -1 -49`,null,'#94a47e',1.7);this.path(`M${x-1} ${y-47}q-3-13 0-13t1 13`,null,'#ad9c77',3.2);});
     }
   }
   window.FishingArt={Scene,fishSVG};

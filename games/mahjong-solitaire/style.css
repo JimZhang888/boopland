@@ -129,3 +129,19 @@ h2{font:600 25px/1.4 KaiTi,STKaiti,"Segoe UI",serif;margin:0 0 12px;text-wrap:ba
 .board .tile.is-blocked { background:url("../../assets/game-grain.svg"),#dadfc9; border-color:#8f947a; }
 .board .tile.is-selected { background-color:#ffcd69; box-shadow:0 0 0 2px #ae502a; }
 .board .tile .motif {filter:drop-shadow(.4px 1px #6c531a32);}
+
+.board .tile.is-blocked { background-color:#e3e3d3; border-color:#9c9a7f; }
+.board .tile.is-blocked .motif { opacity:.5; filter:saturate(.64); }
+.board .tile.is-free .rank { font-family:Georgia,serif; font-weight:bold; }
+.board .tile.is-selected { border-color:#753c19; }
+.board .tile.is-hint { outline-color:#97431e; background-color:#ffedaf; }
+.board .tile[data-family=journal] { --motif:#526f76; }
+.tile[data-face=sun] .fill, .tile[data-face=moon] .fill { fill:#ebac48; fill-opacity:.8; }
+.tile[data-face=rain] .fill, .tile[data-face=cloud] .fill { fill:#81bbcd; fill-opacity:.7; }
+.tile[data-family=flower] .fill { fill:#d68171; fill-opacity:.66; }
+.tile[data-family=season] .fill { fill:#92af67; fill-opacity:.72; }
+
+.tile:is([data-family=leaf],[data-family=stone],[data-family=star]) .motif {
+  top:26%; height:67%; left:15%;
+}
+.tile .rank { left:8%; top:1%; }

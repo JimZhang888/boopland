@@ -51,6 +51,30 @@ test('file browser: Chinese and German intro, active board, shop and help fit ph
   }
  }finally{await browser.close();}
 });
+test('touch crank and keyboard holds share the same board and score across rotation',async()=>{
+ const browser=await chromium.launch({executablePath:CHROME,headless:true});
+ try{
+  const {page,errors}=await setup(browser,{width:360,height:640},'zh-CN');
+  await page.tap('#modal-actions .primary');
+  await page.tap('#crank');
+  await page.tap('#reels .tile:first-child');
+  await page.keyboard.press('2');
+  const before=await page.evaluate(()=>CharmApp.getState());
+  assert.deepEqual(before.locked.slice(0,2),[true,true]);
+  await page.setViewportSize({width:844,height:390});
+  await fits(page,['#reels','#crank','#primary','#details','.back']);
+  await page.tap('#crank');
+  const after=E.reduce(before,{type:'reroll'});
+  assert.deepEqual(await page.evaluate(()=>CharmApp.getState()),after);
+  assert.equal(await page.locator('#reels .locked').count(),2);
+  assert.ok(await page.isDisabled('#crank'));
+  await page.setViewportSize({width:1920,height:1080});
+  await fits(page,['#reels','#crank','#breakdown','#collection']);
+  const sum=await page.locator('.subtotal strong').evaluateAll(nodes=>nodes.reduce((n,node)=>n+Number(node.textContent),0));
+  assert.equal(sum,E.evaluate(after.board,after.charms,{spins:after.spins}).total);
+  assert.deepEqual(errors,[]);
+ }finally{await browser.close();}
+});
 test('browser: an actual losing run remains readable in short German landscape and can restart',async()=>{
  const browser=await chromium.launch({executablePath:CHROME,headless:true});
  try{

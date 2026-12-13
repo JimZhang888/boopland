@@ -36,14 +36,13 @@ dialog{max-width:510px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);ov
 .rule-illustration b { background:currentColor; height:3px; }
 .journey { border-color:#ccae76; }
 #board-wrap {
-  background: url("../../assets/game-grain.svg"), url("tides.svg"), radial-gradient(ellipse, #f5f7e9, #cde7dd);
+  background: #d0eadf;
   border:1px solid #94b7a490;
   border-radius:12% 17% 10% 15% / 16% 10% 15% 12%;
 }
 .shallows { pointer-events:none; opacity:.8; stroke-linecap:round; }
 .island .shore { fill:url(#sand) #f8e1aa; stroke:#997445; stroke-width:1.6; filter:drop-shadow(0 2px 0 #5875614a); }
-.island .pencil { stroke:#fff6cc; stroke-width:1.6; }
-.island .coast-marks, .island .shore-marks { fill:none; stroke:#997445; opacity:.6; stroke-linecap:round; pointer-events:none; }
+
 .island.complete .shore { fill:#cce3ac; stroke:#557144; }
 .island.neighbor .shore { stroke:#558079; stroke-width:2.4; }
 .island.selected .shore { fill:#ffcb6a; stroke:#ad5325; stroke-width:2.8; }
@@ -54,3 +53,11 @@ dialog{max-width:510px;width:calc(100% - 24px);max-height:calc(100dvh - 24px);ov
 #board .bridge-echo { stroke:#e7bc79; stroke-width:2.6; stroke-dasharray:6 1.5; opacity:1; }
 #board .guide { stroke:#ae5a31; stroke-width:2; stroke-dasharray:4 5; opacity:.88; }
 @media (max-width:800px), (max-height:480px) { .tools { padding-inline:4px; } }
+
+#board-wrap { border-radius:18px 12px 21px 14px; box-shadow:inset 0 0 0 3px #fff4cf7d; }
+#board .island text { paint-order:stroke; stroke:#fff1c6; stroke-width:1.6px; stroke-linejoin:round; }
+#board .island.selected .shore { stroke:#b04c23; stroke-width:4; }
+#board .island.neighbor .shore { stroke:#387b70; stroke-width:3; stroke-dasharray:3 2; }
+#board .island.hinted .shore { stroke:#ae481f; stroke-width:4; }
+#board .island.complete .complete-mark { fill:#2e502a; stroke-width:2.2px; }
+.rule-illustration span { background:url('sand.webp') center/contain no-repeat; border:none; }

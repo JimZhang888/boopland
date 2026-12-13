@@ -35,6 +35,10 @@
     const span = board.size * 100 + 36;
     svg.setAttribute('viewBox', `-18 -18 ${span} ${span}`);
     const defs = make(svg, 'defs', {});
+    const bead = make(defs, 'radialGradient', { id:'bead', cx:'.32', cy:'.26', r:'.78' });
+    for (const [offset, color] of [[0,'#aab977'],[.62,'#70844b'],[1,'#425334']]) {
+      make(bead, 'stop', { offset, 'stop-color':color });
+    }
     const grid = make(defs, 'pattern', {
       id: 'notebook-rule', width: 20, height: 20, patternUnits: 'userSpaceOnUse',
       patternTransform: 'translate(-.5 .5)'
@@ -48,7 +52,7 @@
     });
     for (let side = 0; side < 2; side++) {
       const pattern = make(defs, 'pattern', { id: `grain-${side}`, width: 9, height: 9, patternUnits: 'userSpaceOnUse' });
-      make(pattern, 'path', { d: side ? 'M-2 2 7 11 M7 2l4 4' : 'M-2 7 7-2 M6 9l4-4', fill: 'none', stroke: ink[side], 'stroke-width': .8, opacity: .34 });
+      make(pattern, 'path', { d: side ? 'M-2 2 7 11 M7 2l4 4' : 'M-2 7 7-2 M6 9l4-4', fill: 'none', stroke: ink[side], 'stroke-width': .8, opacity: .21 });
     }
     const cells = make(svg, 'g', { 'aria-hidden': 'true' });
     boxViews = board.boxes.map((_, i) => {
@@ -57,7 +61,9 @@
       const group = make(cells, 'g', { transform: `translate(${x} ${y})`, visibility: 'hidden' });
       const wash = make(group, 'path', { d: 'M.8 2 Q49-.8 99 1.6L98.7 97.5Q46 100 1.6 98Z' });
       const hatch = make(group, 'rect', { x: 4, y: 4, width: 92, height: 92 });
-      const mark = make(group, 'path', { class: 'mark' });
+      const mark = make(group, 'image', {
+        class: 'mark', x: 26, y: 26, width: 48, height: 48
+      });
       return { group, wash, hatch, mark };
     });
     const strokes = make(svg, 'g', { 'aria-hidden': 'true' });
@@ -147,9 +153,10 @@
       const { group, wash, hatch, mark } = boxViews[i];
       wash.setAttribute('fill', paper[box.owner]);
       hatch.setAttribute('fill', `url(#grain-${box.owner})`);
-      mark.setAttribute('d', box.owner ? 'M40 40 60 60 M60 39 40 61' : 'M62 50c0 15-24 16-24 1s23-17 24-1Z');
-      mark.setAttribute('stroke', ink[box.owner]);
-      if (group.getAttribute('visibility') === 'hidden') mark.classList.add('just-closed');
+      if (group.getAttribute('visibility') === 'hidden') {
+        mark.setAttribute('href', box.owner ? './cross.webp' : './circle.webp');
+        mark.classList.add('just-closed');
+      }
       group.setAttribute('visibility', 'visible');
     });
     dotViews.forEach(({ hit, ring }, id) => {

@@ -145,3 +145,11 @@ kbd {display:inline-block;min-width:18px;padding:1px 4px;border:1px solid #9fa79
 @media (max-width:355px) {
   .topbar h1 svg { display:none; }
 }
+
+.cabinet::before {
+  content:""; position:absolute; inset:2% 3%; border-radius:2%;
+  background:#fff3dc;
+}
+#left:not(.active) { background:#d7ece6; border-color:#508d88; }
+#right:not(.active) { background:#ffdeca; border-color:#c6815d; }
+#mechanics #marble { filter:drop-shadow(0 1px 1px #413b34aa); }

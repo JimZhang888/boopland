@@ -36,7 +36,15 @@ async function run(){
   async function key(key,code=key){await send('Input.dispatchKeyEvent',{type:'keyDown',key,code,windowsVirtualKeyCode:key==='Enter'?13:key==='ArrowUp'?38:key==='Escape'?27:0});await send('Input.dispatchKeyEvent',{type:'keyUp',key,code,windowsVirtualKeyCode:key==='Enter'?13:key==='ArrowUp'?38:key==='Escape'?27:0});}
   const saved=()=>evalJS("JSON.parse(localStorage.getItem('boopland-xiangqi-v1'))");
   const moves=n=>until(`JSON.parse(localStorage.getItem('boopland-xiangqi-v1')).moves.length===${n}`);
-  async function newGame(mode='classic',difficulty='easy'){await click('#new-game');await evalJS(`document.getElementById('mode').value=${JSON.stringify(mode)};document.getElementById('difficulty').value=${JSON.stringify(difficulty)};document.getElementById('mode').dispatchEvent(new Event('change'));`);await click('#setup-form [type=submit]');}
+  async function newGame(mode='classic',difficulty='easy'){
+    await click('#new-game');
+    await evalJS(`document.getElementById('mode').value=${JSON.stringify(mode)};
+      document.getElementById('difficulty').value=${JSON.stringify(difficulty)};
+      document.getElementById('mode').dispatchEvent(new Event('change'));
+      document.querySelector('#setup-form [type=submit]').scrollIntoView({block:'center'});`);
+    await click('#setup-form [type=submit]');
+    assert.equal(await evalJS('document.querySelector("dialog[open]")===null'),true);
+  }
   async function check(name,fn){try{await fn();results.push({name,passed:true});console.log('PASS '+name);}catch(e){results.push({name,passed:false,error:e.message});console.log('FAIL '+name+': '+e.message);}}
   await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
   await goto();
@@ -54,6 +62,21 @@ async function run(){
     await key('Enter');await key('ArrowUp');await key('Enter');await moves(2);
   });
   await check('reload restores an active game and correct move history',async()=>{const before=await saved();await goto();assert.deepEqual(await saved(),before);assert((await evalJS("document.getElementById('message').textContent")).includes('恢复'));});
+  await check('move list follows play and undo, pauses AI, and translates without losing the game',async()=>{
+    await newGame();
+    await click('[data-square="64"]');await click('[data-square="1"]');
+    await click('#record');await pause(310);
+    assert.equal((await saved()).moves.length,1);
+    assert.match(await evalJS("document.querySelector('#move-list li').textContent"),/B3 × B10/);
+    assert.match(await evalJS("document.getElementById('captured').textContent"),/你 1/);
+    await evalJS("BooplandI18n.setLanguage('en',false)");
+    assert.match(await evalJS("document.querySelector('#move-list li').textContent"),/Red cannon/);
+    await click('[data-close="history"]');await moves(2);
+    await click('#record');assert.equal(await evalJS("document.querySelectorAll('#move-list li').length"),2);
+    await click('[data-close="history"]');await click('#undo');
+    await click('#record');assert.equal(await evalJS("document.querySelectorAll('#move-list li').length"),0);
+    await click('[data-close="history"]');await evalJS("BooplandI18n.setLanguage('zh-CN',false)");
+  });
   await check('one-move mate, no reply after victory, undo and restart after result',async()=>{
     await newGame('rook','strong');await click('[data-square="9"]');await click('[data-square="0"]');await pause(250);
     assert.equal((await saved()).moves.length,1);assert.equal(await evalJS("document.getElementById('status').textContent"),'你赢了这盘棋');assert(await evalJS("document.getElementById('hint').disabled"));
@@ -78,15 +101,20 @@ async function run(){
   });
   await check('corrupt storage starts a playable game with an explanation',async()=>{await evalJS("localStorage.setItem('boopland-xiangqi-v1','{bad json')");await goto();assert.equal((await saved()).moves.length,0);assert((await evalJS("document.getElementById('message').textContent")).includes('无法读取'));});
   await newGame('classic','easy');
-  await check('all 8 languages fit 9 portrait, landscape, tablet and desktop viewports',async()=>{
+  await check('all 8 languages fit portrait, landscape, tablet and desktop viewports',async()=>{
     for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR']) {
       await evalJS(`BooplandI18n.setLanguage(${JSON.stringify(lang)},false)`);
-      for(const [width,height] of [[320,568],[360,640],[390,844],[568,320],[844,390],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
+      for(const [width,height] of [[320,568],[360,640],[390,844],[568,320],[844,390],[704,591],[768,1024],[1024,768],[1280,720],[1920,1080]]) {
         await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await evalJS('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
         const metrics=await evalJS(`(()=>{const r=document.getElementById('board').getBoundingClientRect();const controls=[...document.querySelectorAll('.topbar a,.actions button:not([hidden])')].map(n=>{const r=n.getBoundingClientRect();return {id:n.id||'back',x:r.x,y:r.y,right:r.right,bottom:r.bottom}});return {width:innerWidth,height:innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,board:{x:r.x,y:r.y,right:r.right,bottom:r.bottom},controls,title:document.title,lang:document.documentElement.lang}})()`);
         const context=`${lang} ${width}×${height}`;
         assert(metrics.scrollWidth<=width+1,context+' horizontal overflow '+JSON.stringify(metrics));assert(metrics.scrollHeight<=height+1,context+' vertical overflow '+JSON.stringify(metrics));assert(metrics.board.x>=0&&metrics.board.y>=0&&metrics.board.right<=width+1&&metrics.board.bottom<=height+1,context+' board clipped');
         for(const c of metrics.controls)assert(c.x>=0&&c.y>=0&&c.right<=width+1&&c.bottom<=height+1,context+' control clipped: '+c.id);
+        assert(Math.abs((metrics.board.right-metrics.board.x)-.9*(metrics.board.bottom-metrics.board.y))<1, context+' board aspect ratio');
+        assert(await evalJS(`['help','record'].every(id=>{
+          const btn=document.getElementById(id), r=btn.getBoundingClientRect();
+          return btn.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        })`),context+' guide or move list unreachable');
         assert.equal(metrics.lang,lang);assert(!metrics.title.includes('xiangqi.'));viewports.push({state:'active',lang,width,height});
       }
     }
@@ -107,7 +135,7 @@ async function run(){
       await evalJS(`localStorage.setItem('boopland-xiangqi-v1',${JSON.stringify(JSON.stringify(data))})`);await goto();
       assert.equal(E.status(S.current(S.restore(JSON.stringify(await saved())))).winner,name==='round-lost'?'b':'r');
       if(name==='challenge-won')assert((await evalJS("document.getElementById('status').textContent")).includes('6 / 6'));
-      for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR'])for(const [width,height] of [[320,568],[568,320]]){
+      for(const lang of ['zh-CN','en','ja','ko','fr','de','es','pt-BR'])for(const [width,height] of [[320,568],[568,320],[704,591],[921,701]]){
         await evalJS(`BooplandI18n.setLanguage(${JSON.stringify(lang)},false)`);await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await evalJS('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
         const m=await evalJS("(()=>{const board=document.getElementById('board').getBoundingClientRect();return {scroll:document.documentElement.scrollHeight,width:document.documentElement.scrollWidth,boardBottom:board.bottom,controls:[...document.querySelectorAll('.actions button:not([hidden])')].map(n=>({id:n.id,bottom:n.getBoundingClientRect().bottom}))}})()");
         assert(m.scroll<=height+1&&m.width<=width+1&&m.boardBottom<=height+1,`${name} ${lang} ${width}x${height}: ${JSON.stringify(m)}`);
@@ -127,6 +155,7 @@ async function run(){
     await new Promise(r=>server.listen(0,'127.0.0.1',r));
     try{await send('Page.navigate',{url:`http://127.0.0.1:${server.address().port}/games/xiangqi/index.html?lang=ja`});await until("document.readyState==='complete'&&document.querySelectorAll('.piece').length===32");assert.equal(await evalJS('document.title'),'紙のシャンチー');assert((await evalJS("document.querySelector('.back').href")).endsWith('/games.html?lang=ja'));}finally{await new Promise(r=>server.close(r));}
   });
+  await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
   await goto('zh-CN');await newGame();
   for(const [name,width,height,lang] of [['desktop',1280,720,'zh-CN'],['portrait',390,844,'en'],['small-portrait',320,568,'de'],['landscape',568,320,'fr']]){
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await evalJS(`BooplandI18n.setLanguage(${JSON.stringify(lang)},false)`);await pause(70);

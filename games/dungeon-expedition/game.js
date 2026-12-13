@@ -3,7 +3,8 @@
   const E=window.DungeonEngine,I=window.BooplandI18n,$=id=>document.getElementById(id),t=(key,values)=>I.t('dungeon.'+key,values);
   const SAVE='boopland-dungeon-expedition-v1',RECORD='boopland-dungeon-record-v1';
   const board=$('board'),dialog=$('dialog'),art=window.DungeonMapArt;
-  const paintMap=art.createRenderer(board);
+  const mapRenderer=art.createRenderer(board);
+  let animationFrame=0;
   let storageOK=true,badSave=false,record={wins:0,floor:0},state=null,started=false,overview=false,aim=null,view=null,dialogView=null,lastFocus=null;
   function read(key){try{return localStorage.getItem(key);}catch{storageOK=false;return null;}}
   function write(key,value){try{localStorage.setItem(key,value);return true;}catch{storageOK=false;return false;}}
@@ -20,6 +21,7 @@
     if(!started||dialog.open)return;
     const oldStatus=state.status,result=E.step(state,action);
     if(!result.accepted){announce(t(result.reason));return;}
+    mapRenderer.transition(state,result.state,action);
     const beforeLog=state.log.map(message).join('|');state=result.state;aim=state.enemies.some(e=>e.id===aim)?aim:null;
     record.floor=Math.max(record.floor,state.floor);
     if(state.status==='won'&&oldStatus!=='won')record.wins++;
@@ -40,7 +42,9 @@
     const journal=$('journal');journal.replaceChildren();for(const entry of state.log.slice(-6)){const li=document.createElement('li');li.textContent=message(entry);journal.append(li);}
     const near=selectedEnemy();$('nearby').textContent=near?t('enemyReadout',{name:t(near.type),hp:near.hp,intent:t(near.intent?'dangerNow':'approaching')}):t('noThreat');
     const pos=E.index(p.x,p.y),onCamp=pos===state.map.camp,onStairs=pos===state.map.exit;
-    setText('interact',onCamp?'camp':onStairs?'descendPrompt':'hoverPrompt');$('interact').classList.toggle('ready',onCamp&&!state.map.campUsed||onStairs&&state.key);
+    setText('interact-label',onCamp?'camp':onStairs?'descendPrompt':'hoverPrompt');
+    updateMark($('interact'),onStairs?'stairs':'camp');
+    $('interact').classList.toggle('ready',onCamp&&!state.map.campUsed||onStairs&&state.key);
     $('interact').disabled=!started||state.status!=='playing'||!onCamp&&!onStairs;
     for(const el of document.querySelectorAll('[data-move],#guard'))el.disabled=!started||state.status!=='playing';
     $('potion').disabled=!started||state.status!=='playing'||!p.potions||p.hp===st.maxHP;
@@ -68,7 +72,11 @@
     canvas.dataset.mark=kind;
     art.paintMarks(container);
   }
-  function draw(){view=paintMap(state,overview,aim);}
+  function draw(){
+    cancelAnimationFrame(animationFrame);
+    view=mapRenderer.paint(state,overview,aim);
+    animationFrame=view?.moving?requestAnimationFrame(draw):0;
+  }
   function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
   function button(key,fn,primary=false){const b=el('button',t(key),primary?'primary':'');b.addEventListener('click',fn);return b;}
   function openDialog(title,kind,canClose=true){
@@ -140,6 +148,7 @@
     const actions=el('div',undefined,'dialog-actions');
     actions.append(button('start',()=>{
       state=E.newGame({seed:seed.value.trim()||freshSeed(),role:role.value,difficulty:difficulty.value});
+      mapRenderer.reset(state);
       started=true;
       document.body.classList.remove('opening');
       badSave=false;
@@ -196,10 +205,27 @@
   $('guard').addEventListener('click',()=>act({type:'guard'}));$('sweep').addEventListener('click',()=>act({type:'sweep'}));$('potion').addEventListener('click',()=>act({type:'potion'}));$('bomb').addEventListener('click',useBomb);$('interact').addEventListener('click',interact);
   $('overview').addEventListener('click',()=>{overview=!overview;render();});$('help').addEventListener('click',showHelp);$('menu').addEventListener('click',()=>state.status!=='playing'&&started?showResult():showMenu());$('dialog-close').addEventListener('click',closeDialog);
   dialog.addEventListener('cancel',e=>{if(dialog.dataset.canClose==='false')e.preventDefault();else dialogView=null;});
-  board.addEventListener('pointerdown',event=>{if(dialog.open||!started||!view)return;const r=board.getBoundingClientRect(),x=Math.floor((event.clientX-r.left-view.ox)/view.cell)+view.x0,y=Math.floor((event.clientY-r.top-view.oy)/view.cell)+view.y0;const enemy=state.enemies.find(e=>e.x===x&&e.y===y&&E.visible(state)[E.index(x,y)]);if(enemy){aim=enemy.id;render();announce(t('target')+': '+t(enemy.type));}else{const dx=x-state.player.x,dy=y-state.player.y;if(Math.abs(dx)+Math.abs(dy)===1)act({type:'move',dx,dy});}board.focus({preventScroll:true});});
+  board.addEventListener('pointerdown',event=>{
+    if(dialog.open||!started||!view)return;
+    const r=board.getBoundingClientRect();
+    const x=(event.clientX-r.left-view.ox)/view.cell;
+    const y=(event.clientY-r.top-view.oy)/view.cell;
+    const actor=view.actors.find(e=>x>=e.x&&x<e.x+1&&y>=e.y&&y<e.y+1);
+    const enemy=actor&&visibleEnemies().find(e=>e.id===actor.id);
+    if(enemy){
+      aim=enemy.id;
+      render();
+      announce(t('target')+': '+t(enemy.type));
+    }else{
+      const dx=Math.floor(x)-state.player.x,dy=Math.floor(y)-state.player.y;
+      if(Math.abs(dx)+Math.abs(dy)===1)act({type:'move',dx,dy});
+    }
+    board.focus({preventScroll:true});
+  });
   document.addEventListener('keydown',event=>{if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.target.matches('input,select,textarea'))return;const k=event.key.toLowerCase(),dirs={arrowup:[0,-1],w:[0,-1],arrowright:[1,0],d:[1,0],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0]};if(dirs[k]||['g',' ','h','b','x','e','m','?'].includes(k)){event.preventDefault();if(event.repeat)return;if(dirs[k]){const[dx,dy]=dirs[k];act({type:'move',dx,dy});}else if(k==='g'||k===' ')act({type:'guard'});else if(k==='h')act({type:'potion'});else if(k==='b')useBomb();else if(k==='x')act({type:'sweep'});else if(k==='e')interact();else if(k==='m'){overview=!overview;render();}else showHelp();}});
   window.addEventListener('boopland:languagechange',()=>{const active=dialogView;render();announce(message(state.log.at(-1)));if(active)({setup:showSetup,menu:showMenu,help:showHelp,camp:showCamp,result:showResult})[active]();});
   new ResizeObserver(draw).observe(board.parentElement);
+  document.addEventListener('visibilitychange',draw);
   window.addEventListener('pagehide',()=>{if(started)persist();});
   document.body.classList.toggle('opening',!started);
   art.load(draw);

@@ -137,7 +137,7 @@ dialog { width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 
 .intro-art {
   height: clamp(120px,24vh,186px);
   margin: -16px 0 4px;
-  background: url("cover-play.webp") center / contain no-repeat;
+  background: url("cover-art-v2.webp") center / contain no-repeat;
   mix-blend-mode: multiply;
   mask-image: radial-gradient(ellipse closest-side, black 75%, transparent 100%);
   aspect-ratio: 1.65;
@@ -179,7 +179,7 @@ dialog { width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 
   .locations button { font-size: 12px; padding-inline: 3px; }
   .locations button:lang(de) { flex: auto; font-size: 11px; padding-inline: 1px; }
   .locations #notes { flex: none; padding: 4px 6px; gap: 3px; }
-  #notes svg { width: 17px; }
+  #notes img { width: 17px; height:auto; }
   footer p { display: none; }
   footer #action, footer #noise { flex: 1; min-width: 0; font-size: 13px; padding: 5px; overflow-wrap: anywhere; }
   #panel { padding: 16px; }
@@ -208,4 +208,18 @@ dialog { width: 548px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 
   .picnic { float: right; width: 42%; margin: 6px 0 6px 10px; }
   #panel[data-type=complete] h2 { font-size: 21px; margin: 5px 0; }
   #panel[data-type=complete] .buttons { margin-top: 8px; }
+}
+
+.locations button { border-radius:10px 10px 4px 4px; border-bottom:3px solid #c7af87; }
+.locations button.active { background:#dfe8c5; color:#3e542f; border-bottom-color:#71834b; }
+#objective { background:#fff9e9f5; border-radius:4px 10px 5px 9px; border-color:#99794f; }
+#stage { background-color:#fcf1d9; }
+#notes { background:#fbeaCD; border:1px dashed #b58655; }
+#action { background:#536c40; border-radius:10px 5px 8px 5px; box-shadow:inset 0 -3px #314f334d; }
+#noise { background:#fff2d5; border-color:#ba905c; }
+#dialog-nav { background:#fbf0d7 url("../../assets/game-grain.svg"); }
+#panel { background:url("../../assets/game-grain.svg"); }
+#panel[data-type=intro] .rules { border-color:#bca178; }
+@media(min-width:720px) and (min-height:510px){
+ #dialog-nav { background:url("art/flowers.webp") right 24px top 6px/63px auto no-repeat,#fbf0d7 url("../../assets/game-grain.svg"); }
 }

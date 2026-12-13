@@ -20,20 +20,39 @@ function svg(tag,attrs={},text){const e=document.createElementNS(NS,tag);for(con
 function draw(){
  const root=$('#map');root.replaceChildren();const span=[20,12,7][zoom];root.setAttribute('viewBox',`${camera.x-span/2} ${camera.y-span/2} ${span} ${span}`);$('#zoom').textContent=zoom===2?'−':'＋';
  const defs=svg('defs');const pat=svg('pattern',{id:'hatch',width:.35,height:.35,patternUnits:'userSpaceOnUse',patternTransform:'rotate(35)'});pat.append(svg('path',{d:'M0 0V.35',stroke:'#9f9385','stroke-width':.035}));defs.append(pat);root.append(defs);
+ // Dilute ink rings on the paper chart, centred on the mixing well.
+ const chart=svg('g',{'pointer-events':'none'});
+ for(const radius of [2.5,5.5,8.5]){
+   chart.append(svg('circle',{r:radius,fill:'none',stroke:'#a88655','stroke-opacity':.34,'stroke-width':.035,'stroke-dasharray':'.19 .13'}));
+ }
+ root.append(chart);
  const grid=svg('g',{stroke:'#cbd1bf','stroke-width':.025,'stroke-dasharray':'.08 .2'});for(let n=-8;n<=8;n+=2){grid.append(svg('path',{d:`M${n} -9V9 M-9 ${n}H9`}));}root.append(grid);
  root.append(svg('path',{d:'M-9.4-9.1 Q0-9.4 9.2-9.2 L9.3 9.2 Q0 9.4-9.2 9.2Z',fill:'none',stroke:'#b6bda9','stroke-width':.045}));
- C.HAZARDS.forEach((h,i)=>{root.append(svg('path',{d:`M${h.x-h.r} ${h.y} Q${h.x-h.r-.2} ${h.y-h.r} ${h.x} ${h.y-h.r} Q${h.x+h.r+.2} ${h.y-h.r-.1} ${h.x+h.r} ${h.y} Q${h.x+h.r} ${h.y+h.r+.2} ${h.x} ${h.y+h.r} Q${h.x-h.r-.15} ${h.y+h.r} ${h.x-h.r} ${h.y}`,fill:'#dfd8cc',stroke:'#ae9e8e','stroke-width':.04}));root.append(svg('circle',{cx:h.x,cy:h.y,r:h.r,fill:'url(#hatch)'}));root.append(svg('text',{x:h.x,y:h.y+.2,'text-anchor':'middle','font-size':.55,fill:'#8c7766'},'×'));});
+ C.HAZARDS.forEach((h,i)=>{root.append(svg('path',{d:`M${h.x-h.r} ${h.y} Q${h.x-h.r-.2} ${h.y-h.r} ${h.x} ${h.y-h.r} Q${h.x+h.r+.2} ${h.y-h.r-.1} ${h.x+h.r} ${h.y} Q${h.x+h.r} ${h.y+h.r+.2} ${h.x} ${h.y+h.r} Q${h.x-h.r-.15} ${h.y+h.r} ${h.x-h.r} ${h.y}`,fill:'#ebc5a9',stroke:'#b36849','stroke-width':.04}));root.append(svg('circle',{cx:h.x,cy:h.y,r:h.r,fill:'url(#hatch)'}));root.append(svg('text',{x:h.x,y:h.y+.2,'text-anchor':'middle','font-size':.55,fill:'#8c7766'},'×'));});
  root.append(svg('circle',{cx:0,cy:0,r:.5,fill:'#dce6e6',stroke:'#94a8a3','stroke-width':.05}));root.append(svg('path',{d:'M-.2 .1Q0-.6.2.1Q0 .4-.2.1',fill:'none',stroke:'#809791','stroke-width':.06}));
  const line=(points,attrs)=>root.append(svg('path',{d:points.map((p,i)=>(i?'L':'M')+p.x.toFixed(3)+' '+p.y.toFixed(3)).join(' '),fill:'none','stroke-linejoin':'round','stroke-linecap':'round',...attrs}));
  const b=state.batch;
- line(b.trail,{stroke:'#7a8c6a','stroke-width':.065});
- if(b.queue.length)line([{x:b.x,y:b.y},...b.queue],{stroke:'#5b7352','stroke-width':.07,'stroke-dasharray':'.17 .13'});
- if(!b.failed){const from=b.queue.length?b.queue[b.queue.length-1]:b;line([from,...C.path(selected,grind,from)],{stroke:'#b69a74','stroke-width':.08,opacity:.6});}
- C.NODES.forEach(n=>{const known=state.found.includes(n.id),seen=state.seen.includes(n.id),g=svg('g',{'class':'node','data-node':n.id});g.append(svg('circle',{cx:n.x,cy:n.y,r:.66,fill:known?'#b1cd99':seen?'#e5bd82':'#fff3d4',stroke:marked===n.id?'#aa7a5d':'#a1ae93','stroke-width':marked===n.id?.12:.055,'stroke-dasharray':seen||known?'none':'.11 .08'}));g.append(svg('circle',{cx:n.x,cy:n.y,r:.17,fill:'none',stroke:'#a3ae96','stroke-width':.025}));g.append(svg('text',{x:n.x,y:n.y+.23,'text-anchor':'middle','font-size':.7,fill:'#4b5c43'},known?'✧':String(n.id+1)));g.onclick=()=>{if(suppressClick)return;marked=n.id;render();open('node',n.id);};root.append(g);});
+ line(b.trail,{stroke:'#587f55','stroke-width':.09});
+ if(b.queue.length)line([{x:b.x,y:b.y},...b.queue],{stroke:'#306949','stroke-width':.11,'stroke-dasharray':'.17 .13'});
+ if(!b.failed){const from=b.queue.length?b.queue[b.queue.length-1]:b;line([from,...C.path(selected,grind,from)],{stroke:'#a7512a','stroke-width':.095,opacity:.86});}
+ // Give the numbered seals room at overview scale. Zoom keeps the authored map coordinates.
+ const compact=span===20 && Math.min(root.clientWidth,root.clientHeight)<335;
+ const radius=compact?1.02:.72;
+ C.NODES.forEach(n=>{
+   const known=state.found.includes(n.id),seen=state.seen.includes(n.id);
+   const g=svg('g',{'class':'node','data-node':n.id,transform:'translate('+n.x+' '+n.y+')'});
+   g.append(svg('circle',{r:radius,fill:known?'#bfda9f':seen?'#f6c37e':'#fff8df',
+     stroke:marked===n.id?'#aa5537':'#8d8f63','stroke-width':marked===n.id?.14:.06,
+     'stroke-dasharray':seen||known?'none':'.15 .08'}));
+   if(known)g.append(svg('image',{href:'elixir.webp',x:-radius*.8,y:-radius*.8,width:radius*1.6,height:radius*1.6}));
+   else g.append(svg('text',{y:radius*.35,'text-anchor':'middle','font-size':radius*1.1,'font-weight':600,fill:'#493a24'},String(n.id+1)));
+   g.onclick=()=>{if(suppressClick)return;marked=n.id;render();open('node',n.id);};
+   root.append(g);
+ });
  const bottle=svg('g',{transform:`translate(${b.x} ${b.y})`,'pointer-events':'none'});bottle.append(svg('circle',{r:.7,fill:'none',stroke:b.failed?'#ae7968':'#5b7352','stroke-width':.04}));bottle.append(svg('path',{d:'M-.18-.45H.18V-.12L.35.16Q.42.48 0 .5Q-.42.48-.35.16L-.18-.12Z',fill:b.failed?'#d9b4a5':'#a8c7bd',stroke:'#4f6557','stroke-width':.07}));bottle.append(svg('path',{d:'M-.27 .18Q-.03 .1 .27 .18L.31 .32Q.2 .51 0 .47Q-.27 .49-.31 .31Z',fill:b.failed?'#ba8271':'#729c8e',opacity:.7}));
  bottle.append(svg('path',{d:'M-.21-.49L.2-.48.16-.34H-.17Z',fill:'#ceb898',stroke:'#746950','stroke-width':.04}));
  bottle.append(svg('path',{d:'M-.15-.45l.05 .06m.04-.06 .06 .06m.06-.06 .06 .06M-.21 .03Q-.29 .14-.24 .24M-.18 .31q.11 .05.25 .04',fill:'none',stroke:'#fff4dc','stroke-width':.035,'stroke-linecap':'round'}));
- if (!b.failed) bottle.append(svg('image',{href:'./piece.webp',x:-.56,y:-.55,width:1.12,height:1.12}));
+ if (!b.failed) bottle.append(svg('image',{href:'elixir.webp',x:-.65,y:-.66,width:1.3,height:1.3}));
  root.append(bottle);
  $('#coordinates').textContent=`${b.x.toFixed(1)}, ${(-b.y).toFixed(1)}`;
  const hit=C.result(state);$('#map-note').textContent=hit?t('ready',{name:name(hit.id),stars:stars(hit.grade)}):t('mapHint');
@@ -49,7 +68,7 @@ function close(){modal=null;$('#dialog').close();}
 function open(type,data){modal={type,data};renderDialog();if(!$('#dialog').open)$('#dialog').showModal();}
 function dialogAction(fn,refresh){const r=notify(fn());if(state.won&&!wonShown)return;if(refresh&&modal&&modal.type!=='victory')renderDialog();return r;}
 function renderDialog(){
- const {type,data}=modal,body=$('#dialog-body'),foot=$('#dialog-foot');body.replaceChildren();foot.replaceChildren();
+ const {type,data}=modal,body=$('#dialog-body'); $('#dialog').dataset.view=type;const foot=$('#dialog-foot');body.replaceChildren();foot.replaceChildren();
  const titles={intro:'welcome',help:'help',pause:'paused',orders:'orders',book:'book',market:'market',day:'dayTitle',restart:'restart',discard:'resetBatch',victory:'victory',node:'mapTitle',recipe:'recipeDetail'};$('#dialog-title').textContent=t(titles[type]);
  const action=(key,fn,primary=false)=>foot.append(button(t(key),fn,false,primary?'primary':''));
  if(type==='intro'||type==='help'){
@@ -98,5 +117,6 @@ function autoPause(){if(state.tutorial&&!$('#dialog').open)open('pause');save();
 window.addEventListener('blur',autoPause);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoPause();});window.addEventListener('pagehide',save);
 window.addEventListener('boopland:languagechange',()=>{render();if(modal)renderDialog();});
 window.HerbalAlchemy=Object.freeze({snapshot:()=>C.clone(state),storageKey:KEY});
+new ResizeObserver(draw).observe($('#map'));
 render();if(!state.tutorial)open('intro');save();
 })();

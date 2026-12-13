@@ -13,9 +13,9 @@
     ]
   };
   const definitions = [
-    {id:'letter',art:'cafe',actor:1,points:[[25,26],[75,40],[68,72],[59,31],[27,69],[11,72]]},
+    {id:'letter',art:'cafe',actor:1,points:[[32,29],[75,38],[68,72],[59,31],[27,69],[11,72]]},
     {id:'picture',art:'gallery',actor:1,points:[[15,32],[83,34],[67,22],[32,76],[72,78],[15,64]]},
-    {id:'flower',art:'greenhouse',actor:1,points:[[75,26],[46,69],[18,30],[67,77],[88,53],[30,76]]}
+    {id:'flower',art:'greenhouse',actor:1,points:[[74,27],[45,67],[16,30],[68,77],[89,55],[27,78]]}
   ].map(c => ({...c,pairs:[{w:0,e:0},{w:1,e:1}],order:[0,1,2]}));
   window.DetectiveCases = {fields,stories,definitions};
 })();

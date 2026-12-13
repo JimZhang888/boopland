@@ -67,7 +67,12 @@
       ctx.lineWidth = width;
       ctx.stroke(path);
     }
-    if (kind === 'lantern') {
+    if (kind === 'direction') {
+      ink('M3 14Q10 9 14 2Q18 9 25 14L19 13L15 15L15 25L12 26L12 15L9 13Z','#f3e7bc','#484e34',1.35);
+      ink('M5 13L14 4L13 14L9 12Z','#839664','#516044',.8);
+      ink('M14 4L15 13L19 11L23 13Z','#fff4d6','#786746',.8);
+      ink('M7 18L10 21M7 21L10 24M20 18L17 21M20 21L17 24',null,'#697352',1.35);
+    } else if (kind === 'lantern') {
       ink('M10 7C7 0 21 0 18 7');
       ink('M6 10Q13 0 22 10L21 23Q14 25 7 23Z','#cba262');
       ink('M7 11L21 10.8L20 22H8Z','#ffe5a2');
@@ -100,10 +105,14 @@
       ellipse(ctx, 16, 12, 7, 6, '#dfbb78', '#816547');
       ellipse(ctx, 16, 12, 3.8, 3, '#ecd198', '#a78253');
     } else if (kind === 'chest') {
-      pencil(ctx, [[3, 12], [5, 7], [17, 5], [24, 9], [25, 20], [20, 23], [4, 21]], '#806345', 1.3, '#c2996c');
-      pencil(ctx, [[3, 12], [20, 13], [24, 9], [17, 5], [5, 7]], '#806345', 1, '#e4c89b');
-      pencil(ctx, [[20, 13], [20, 23]], '#806345', 1);
-      pencil(ctx, [[10, 11], [15, 12], [15, 17], [10, 16]], '#806345', 0.9, '#efd499');
+      ink('M3 13L20 12L25 10L25 21L20 24L3 22Z','#ba7548');
+      ink('M20 14L25 11V21L20 24Z','#965e42');
+      ink('M2 13Q2 6 8 5L19 4Q26 4 26 11L20 15Z','#d89658');
+      ink('M2 13Q2 6 7 6L17 7Q21 8 20 15Z','#e9ac61');
+      ink('M6 13Q6 8 9 6L12 6Q9 9 9 14Z M15 14Q15 9 12 6L15 6Q18 9 18 15Z','#ffe2a0','#905c37',.8);
+      ink('M4 18L19 20M6 21V14M17 23V16',null,'#704634',.75);
+      ink('M9 13L14 14L14 18L11 19L9 17Z','#ffe193');
+      ink('M11.5 15L11.5 16',null,'#855233',1.4);
     } else {
       ctx.fillStyle = '#5f5545';
       ctx.font = '22px Georgia, serif';
@@ -141,90 +150,180 @@
     for (let i = 0; i < 2300; i++) {
       const x = next() * paper.width;
       const y = next() * paper.height;
-      grain.fillStyle = i % 3 ? '#68563a0b' : '#fffdf63d';
+      grain.fillStyle = i % 3 ? '#68563a09' : '#fffdf623';
       grain.fillRect(x, y, 0.6 + next() * 1.4, 0.5 + next() * 0.85);
     }
     return ctx.createPattern(paper, 'repeat');
   }
 
-  // Tile variants depend on world coordinates so the pencil marks stay put as the camera moves.
-  function drawWall(ctx, x, y, cell, visible, variant) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(cell, cell);
-    const edge = visible ? '#78745e' : '#a9a48d';
-    const top = ['#c4c5a7','#d4cbb0','#c1c3a6','#cfc9ac'][variant % 4];
-    const chip = .07 + .018 * (variant % 4);
-    pencil(ctx, [[.04,.18],[.95,.18],[.98,.82],[.91,.95],[.18,.97],[.03,.88]],
-      edge,.022,visible ? '#a39f83' : '#c2bfaa');
-    pencil(ctx, [[.025,.13],[chip,.04],[.83,.025],[.96,.11],[.98,.58],[1-chip,.72],
-      [.12,.74],[.02,.65]], edge,.021,visible ? top : '#d8d4c0');
-    if (cell >= 22) {
-      pencil(ctx, [[.075,.39],[.08,.15],[chip+.045,.085],[.62,.07]],'#fff9dbb3',.03);
-      pencil(ctx, [[.15,.78],[.77,.765],[.91,.71]],'#68634f66',.024);
-      for(let n=0;n<3;n++){
-        const u = .58 + n*.082;
-        pencil(ctx,[[u,.895],[u+.057,.804]],'#655b464d',.019);
+  const { createTiles, wash } = window.DungeonTerrain;
+  const mix = (a,b,t) => a + (b-a)*t;
+  const smooth = t => t*t*(3-2*t);
+  const between = (a,b,t) => ({x:mix(a.x,b.x,t),y:mix(a.y,b.y,t)});
+
+  function initialCamera(state) {
+    const {player,map} = state;
+    // Even-sized rooms put the entry half a cell off centre.
+    if (index(player.x,player.y)!==map.entry) return player;
+    const open = i => map.seen[i] && map.tiles[i]===1;
+    return {
+      x:player.x - (open(map.entry-3) ? .5 : 0),
+      y:player.y - (open(map.entry-3*W) ? .5 : 0)
+    };
+  }
+
+  // Keep a short path of actual turns. Fast input speeds up playback without
+  // cutting diagonally through a corner or delaying the rules and autosave.
+  function createMotion() {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const path = [];
+    let camera, facing = 1, lastTime = 0, progress = 0;
+
+    function reset(state) {
+      path.length = 0;
+      progress = 0;
+      camera = initialCamera(state);
+      facing = 1;
+    }
+
+    function transition(from, to, action) {
+      if (from.floor !== to.floor || to.status !== 'playing') {
+        reset(to);
+        return;
       }
-      if (variant % 3 === 0) {
-        pencil(ctx, [[.56,.03],[.48,.22],[.53,.29],[.39,.38]],'#776c547e',.02);
-      } else {
-        ellipse(ctx,.23,.55,.056,.021,'#7e724938');
-        ellipse(ctx,.33,.49,.025,.018,'#7e724942');
+      const last = path.at(-1);
+      const start = last?.end || camera || initialCamera(from);
+      // Leave a little room to walk before panning the page.
+      const follow = (a,b) => Math.max(b-1,Math.min(b+1,a));
+      const end = {x:follow(start.x,to.player.x),y:follow(start.y,to.player.y)};
+      const walk = from.player.x !== to.player.x || from.player.y !== to.player.y;
+      const bump = action.type==='move' && !walk ? action : null;
+      const direction = action.dx || last?.direction || facing;
+      const seen = getVisible(from);
+      const actors = new Map(from.enemies.filter(e=>seen[index(e.x,e.y)]).map(e=>[e.id,e]));
+      const chase = to.enemies.some(e=>{
+        const old = actors.get(e.id);
+        return old && (old.x!==e.x || old.y!==e.y);
+      });
+      if (!walk && !bump && !chase) {
+        if (last) last.to = to;
+        return;
       }
-      if (variant === 5 || variant === 8) {
-        pencil(ctx, [[.13,.20],[.21,.4],[.36,.58],[.36,.83]],'#596543',.026);
-        for (const [a,b,angle] of [[.18,.32,-1],[.28,.48,1],[.36,.68,-1]]) {
-          ctx.save();
-          ctx.translate(a,b);
-          ctx.scale(angle,1);
-          pencil(ctx,[[0,0],[.08,-.065],[.22,-.03],[.15,.075],[.05,.084],[0,0]],'#65704e',.018,visible?'#8c9e68':'#b1b597');
-          ctx.restore();
+      if (!last) lastTime = performance.now();
+      path.push({from,to,start,end,walk,bump,direction,seen,actors,duration:walk?192:144});
+    }
+
+    function sample(state) {
+      const now = performance.now();
+      if (path.length) {
+        let delta = now-lastTime;
+        lastTime = now;
+        while (path.length) {
+          const step = path[0];
+          const duration = step.duration/path.length;
+          const remaining = (1-progress)*duration;
+          if (!reduced.matches && !document.hidden && delta<remaining) {
+            progress += delta/duration;
+            const t = smooth(Math.min(1,progress*1.19));
+            const lift = Math.sin(t*Math.PI);
+            const hero = between(step.from.player,step.to.player,t);
+            if (step.bump) {
+              hero.x += .21*step.bump.dx*lift;
+              hero.y += .21*step.bump.dy*lift;
+            }
+            return {
+              state:step.to, step, hero, lift:step.walk?lift:0, facing:step.direction,
+              camera:between(step.start,step.end,smooth(progress**1.6)), t
+            };
+          }
+          delta -= remaining;
+          progress = 0;
+          camera = step.end;
+          facing = step.direction;
+          path.shift();
+        }
+      }
+      return {state,hero:state.player,camera:camera || initialCamera(state),facing,t:1,lift:0};
+    }
+    return {transition,reset,sample};
+  }
+
+  function makeView(width, height, camera, overview) {
+    // The origin stays fractional during a pan. Convert to cells only after
+    // applying that origin when hit testing or enumerating visible tiles.
+    const rows = Math.max(6.3, Math.min(8.65,height/45));
+    const cell = overview ? Math.min(width/(W+.8),height/(H+.8)) : Math.min(88,width/8.45,height/rows);
+    return {
+      cell,
+      ox: (width - (overview ? W : camera.x*2+1)*cell)/2,
+      oy: (height - (overview ? H : camera.y*2+1)*cell)/2
+    };
+  }
+
+  function terrain(ctx, tile, frame, visible, view, width, height, overview) {
+    const {map,floor} = frame.state;
+    const {cell,ox,oy} = view;
+    const walls = [], paving = [];
+    const xMin = Math.max(0, Math.floor(-ox/cell)-1);
+    const xMax = Math.min(W, Math.ceil((width-ox)/cell)+1);
+    const yMin = Math.max(0, Math.floor(-oy/cell)-1);
+    const yMax = Math.min(H, Math.ceil((height-oy)/cell)+1);
+    const known = (x,y,type) => x>=0 && x<W && y>=0 && y<H &&
+      map.seen[index(x,y)] && map.tiles[index(x,y)]===type;
+    for (let y=yMin; y<yMax; y++) {
+      for (let x=xMin; x<xMax; x++) {
+        const i = index(x,y), px = ox+x*cell, py = oy+y*cell;
+        if (!map.seen[i]) {
+          if (overview) ellipse(ctx,px+cell/2,py+cell/2,.85,.85,'#93764a77');
+          continue;
+        }
+        const v = (Math.imul(i+floor*W,2654435761)>>>16)%13;
+        const light = frame.step ? mix(+frame.step.seen[i],+visible[i],frame.t) : +visible[i];
+        const alpha = frame.step && !frame.step.from.map.seen[i] ? frame.t : 1;
+        let kind = 'floor';
+        if (map.tiles[i]===0) {
+          const across = known(x-1,y,0) || known(x+1,y,0);
+          const along = known(x,y-1,0) || known(x,y+1,0);
+          kind = across && along ? 'pillar' :
+            known(x,y+1,1) && (x+y)%4===2 ? 'lamp' :
+            v<4 ? 'vine' : 'wall';
+        }
+        (kind==='floor'?paving:walls).push({kind,v,px,py,light,alpha});
+      }
+    }
+    // Foundation, then the flagstones, then the shadows of the raised walls.
+    for (const group of [paving,walls]) {
+      for (const {px,py,alpha} of group) {
+        ctx.fillStyle = '#6c51362b';
+        ctx.globalAlpha = alpha;
+        ctx.fillRect(px-.025*cell,py+.068*cell,cell*1.05,cell*1.04);
+        ctx.fillRect(px,py+.035*cell,cell,cell*1.015);
+      }
+      for (const {kind,v,px,py,light,alpha} of group) {
+        ctx.globalAlpha = alpha*(.68+.32*light);
+        tile(ctx,kind,v,floor,px,py,cell);
+        if (light<1 && kind==='floor') {
+          ctx.globalAlpha = alpha*(1-light);
+          ctx.fillStyle='#747e783d';
+          ctx.fillRect(px,py,cell+.3,cell+.3);
         }
       }
     }
-    ctx.restore();
-  }
-
-  function drawFloor(ctx, x, y, cell, visible, distance, variant) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.scale(cell, cell);
-    const paper = visible ? (distance <= 1 ? '#fff1c9' : distance <= 3 ? '#fff9e7' : '#f9efd9') : '#e5dfce';
-    ctx.fillStyle = '#c8b998';
-    ctx.fillRect(0,0,1,1);
-    const shift = .005 * variant;
-    pencil(ctx, [[.016,.06],[.07,.017],[.95,.01],[.987,.05+shift],[.98,.92],[.93,.973],
-      [.32,.975-shift/3],[.012,.98]],'#bba78099',.014,paper);
-    if (cell >= 25 && variant % 4 === 1) {
-      pencil(ctx, [[.1, .85], [.21, .73]], '#b0966266', .017);
-      pencil(ctx, [[.19, .85], [.27, .77]], '#b0966266', .017);
-    } else if (cell >= 25 && variant === 2) {
-      pencil(ctx, [[.74,.04],[.73,.16],[.64,.18],[.56,.28]], '#9f8a6966', .017);
+    for (const {kind,px,py,light,alpha} of walls) {
+      if (kind!=='lamp' || !light) continue;
+      ctx.globalAlpha = light*alpha;
+      wash(ctx,px+cell*.5,py+cell*.55,cell*1.33,'#ffc65c80');
     }
-    ctx.restore();
-  }
-
-  function makeView(width, height, player, overview) {
-    // Follow at room scale. A portrait view should not shrink the player's tile to fit the whole floor.
-    const target = Math.max(36, Math.min(78, height / 9, width / 9));
-    const fit = (length, min, max) => Math.min(max, Math.max(min, 2 * Math.floor(length / (target * 2)) + 1));
-    const cols = overview ? W : fit(width, 7, 17);
-    const rows = overview ? H : fit(height, 5, 13);
-    const cell = Math.min(width / cols, height / rows);
-    return {
-      x0: overview ? 0 : player.x - Math.floor(cols / 2),
-      y0: overview ? 0 : player.y - Math.floor(rows / 2),
-      cols, rows, cell,
-      ox: (width - cols * cell) / 2, oy: (height - rows * cell) / 2
-    };
+    ctx.globalAlpha = 1;
   }
 
   function createRenderer(canvas) {
     const ctx = canvas.getContext('2d');
+    const tile = createTiles();
+    const motion = createMotion();
     const grain = makeGrain(ctx);
 
-    return function paint(state, overview, aim) {
+    function paint(current, overview, aim) {
       const { width, height } = canvas.getBoundingClientRect();
       if (width < 1 || height < 1) return null;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -235,90 +334,101 @@
         canvas.height = pixelHeight;
       }
       ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+      ctx.imageSmoothingQuality = 'medium';
       ctx.clearRect(0, 0, width, height);
-
-      const { player, map } = state;
-      const view = makeView(width, height, player, overview);
-      const { x0, y0, cols, rows, cell, ox, oy } = view;
+      const frame = motion.sample(current);
+      const {state,hero,camera,step,t,lift,facing} = frame;
+      const {map} = state;
+      const view = makeView(width,height,camera,overview);
+      const {cell,ox,oy} = view;
       const visible = getVisible(state);
-      const enemies = state.enemies.filter(enemy => visible[index(enemy.x, enemy.y)]);
+      const enemies = state.enemies.filter(enemy => visible[index(enemy.x,enemy.y)]);
       const targets = new Set(enemies.flatMap(enemy => enemy.intent?.tiles || []));
-      const inView = (x, y) => x >= x0 && y >= y0 && x < x0 + cols && y < y0 + rows;
-      const left = x => ox + (x - x0) * cell;
-      const top = y => oy + (y - y0) * cell;
-      const markOnTile = (kind, x, y, scale = 0.9) => {
-        const gap = (1 - scale) * cell / 2;
-        drawMark(ctx, kind, left(x) + gap, top(y) + gap, scale * cell);
+      const left = x => ox+x*cell;
+      const top = y => oy+y*cell;
+      const mark = (kind,x,y,scale,offset=0,flip=false) => {
+        ctx.save();
+        ctx.translate(left(x+.5),top(y+.5+offset));
+        if (flip) ctx.scale(-1,1);
+        const size = cell*scale;
+        drawMark(ctx,kind,-size/2,-size/2,size);
+        ctx.restore();
       };
-
-      for (let y = Math.max(0, y0); y < Math.min(H, y0 + rows); y++) {
-        for (let x = Math.max(0, x0); x < Math.min(W, x0 + cols); x++) {
-          const i = index(x, y);
-          const px = left(x), py = top(y), variation = (x * 17 + y * 29 + x * y * 3) % 11;
-          if (!map.seen[i]) {
-            if (overview) ellipse(ctx, px + cell / 2, py + cell / 2, 0.85, 0.85, '#93764a77');
-          } else if (map.tiles[i] === 1) {
-            drawFloor(ctx, px, py, cell, visible[i], Math.hypot(x - player.x, y - player.y), variation);
-          } else {
-            drawWall(ctx, px, py, cell, visible[i], variation);
-          }
-        }
-      }
-      // The lamp and ochre line locate the player even in a cleared room.
-      const playerX = left(player.x), playerY = top(player.y);
-      const glow = ctx.createRadialGradient(playerX+cell*.75, playerY+cell*.36,0,
-        playerX+cell*.75, playerY+cell*.36,cell*1.7);
-      glow.addColorStop(0,'#ffcb5480');
-      glow.addColorStop(1,'#ffce5800');
-      ctx.fillStyle = glow;
-      ctx.fillRect(playerX-cell,playerY-1.4*cell,3.5*cell,3.5*cell);
-      ctx.strokeStyle = '#ba8434';
-      ctx.lineWidth = Math.max(1,cell*.04);
-      ctx.strokeRect(playerX+.04*cell,playerY+.04*cell,.92*cell,.92*cell);
+      terrain(ctx,tile,frame,visible,view,width,height,overview);
+      const px = left(hero.x+.5), py = top(hero.y+.5);
+      const lampX = px+cell*.38*facing, lampY = py-cell*(.25+.12*lift);
+      wash(ctx,lampX,lampY,cell*2.18,'#ffc44d87');
+      ctx.save();
+      ctx.translate(ox,oy);
       ctx.fillStyle = grain;
-      ctx.fillRect(0, 0, width, height);
+      ctx.fillRect(-ox,-oy,width,height);
+      ctx.restore();
 
+      const opacity = i => (visible[i]?1:.55)*(step && !step.from.map.seen[i]?t:1);
       for (const i of [map.exit, map.camp]) {
-        const x = i % W, y = Math.floor(i / W);
-        if (!map.seen[i] || !inView(x, y)) continue;
-        const camp = i === map.camp;
-        ctx.globalAlpha = (visible[i] ? 1 : 0.55) * (camp && map.campUsed ? 0.46 : 1);
-        markOnTile(camp ? 'camp' : 'stairs', x, y, 0.92);
+        if (!map.seen[i]) continue;
+        const camp = i===map.camp;
+        ctx.globalAlpha = opacity(i)*(camp && map.campUsed ? .46 : 1);
+        mark(camp?'camp':'stairs',i%W,Math.floor(i/W),.92);
       }
       ctx.globalAlpha = 1;
       for (const i of targets) {
-        const x = i % W, y = Math.floor(i / W);
-        if (visible[i] && inView(x, y) && map.tiles[i] === 1) drawDanger(ctx, left(x), top(y), cell);
+        if (visible[i] && map.tiles[i]===1) drawDanger(ctx,left(i%W),top(Math.floor(i/W)),cell);
       }
       for (const item of state.items) {
-        const i = index(item.x, item.y);
-        if (!map.seen[i] || !inView(item.x, item.y)) continue;
-        ctx.globalAlpha = visible[i] ? 1 : 0.55;
-        markOnTile(item.type, item.x, item.y, 0.8);
+        const i = index(item.x,item.y);
+        if (!map.seen[i]) continue;
+        ctx.globalAlpha = opacity(i);
+        ellipse(ctx,left(item.x+.5),top(item.y+.81),cell*.29,cell*.068,'#6f472223');
+        mark(item.type,item.x,item.y,.78);
       }
-      ctx.globalAlpha = 1;
-      for (const enemy of enemies) {
-        if (!inView(enemy.x, enemy.y)) continue;
-        const px = left(enemy.x), py = top(enemy.y);
-        ellipse(ctx, px + cell * 0.5, py + cell * 0.79, cell * 0.30, cell * 0.095, '#70534026');
-        markOnTile(enemy.type, enemy.x, enemy.y, 0.95);
-        const hpWidth = cell * 0.58, hpHeight = Math.max(1.5, cell * 0.055);
-        ctx.fillStyle = '#c5ad9e';
-        ctx.fillRect(px + cell * 0.21, py + cell * 0.91, hpWidth, hpHeight);
-        ctx.fillStyle = '#9b554c';
-        ctx.fillRect(px + cell * 0.21, py + cell * 0.91, hpWidth * enemy.hp / enemy.maxHP, hpHeight);
-        if (enemy.id === aim) {
-          ctx.setLineDash([cell * 0.11, cell * 0.052]);
-          ctx.strokeStyle = '#634d39';
-          ctx.lineWidth = Math.max(1, cell * 0.038);
-          ctx.strokeRect(px + cell * 0.06, py + cell * 0.06, cell * 0.88, cell * 0.88);
-          ctx.setLineDash([]);
+      if (step && state.items.length<step.from.items.length) {
+        const loot = step.from.items.find(i=>i.x===state.player.x && i.y===state.player.y);
+        if (loot) {
+          ctx.globalAlpha = 1-t;
+          mark(loot.type,loot.x,loot.y,.78,-t*.6);
         }
       }
-      ellipse(ctx, playerX + cell * 0.5, playerY + cell * 0.79, cell * 0.34, cell * 0.12, '#ead096', '#937542');
-      markOnTile('player', player.x, player.y, 1);
+      ctx.globalAlpha = 1;
+      view.actors = [];
+      for (const enemy of enemies) {
+        const old = step?.actors.get(enemy.id);
+        const {x,y} = old ? between(old,enemy,t) : enemy;
+        if (step && !old) ctx.globalAlpha = t;
+        view.actors.push({x,y,id:enemy.id});
+        ellipse(ctx,left(x+.5),top(y+.81),cell*.34,cell*.095,'#67462f48');
+        mark(enemy.type,x,y,1,-.05,x>hero.x);
+        const hpWidth = cell*.64, hpHeight = Math.max(1.6,cell*.062);
+        ctx.fillStyle = '#674438';
+        ctx.fillRect(left(x+.18)-.8,top(y+.9)-.8,hpWidth+1.6,hpHeight+1.6);
+        ctx.fillStyle = '#d7634d';
+        ctx.fillRect(left(x+.18),top(y+.9),hpWidth*enemy.hp/enemy.maxHP,hpHeight);
+        if (enemy.id===aim) {
+          ctx.setLineDash([cell*.11,cell*.052]);
+          ctx.strokeStyle = '#634d39';
+          ctx.lineWidth = Math.max(1,cell*.038);
+          ctx.strokeRect(left(x+.06),top(y+.06),cell*.88,cell*.88);
+          ctx.setLineDash([]);
+        }
+        ctx.globalAlpha = 1;
+      }
+      // The feet lift away from the shadow. The pool of light travels with the lantern.
+      ellipse(ctx,px,py+cell*.34,cell*(.46-.07*lift),cell*.13,'#f3bf61bc','#ab6c31');
+      ellipse(ctx,px,py+cell*.33,cell*.31,cell*.076,'#71422765');
+      mark('player',hero.x,hero.y,1.24,-.1-.12*lift,facing<0);
+      wash(ctx,lampX,lampY,cell*.32,'#ffe17291');
+      if (overview) {
+        ctx.strokeStyle='#ab5a23';
+        ctx.lineWidth=1.6;
+        ctx.beginPath();
+        ctx.arc(px,py,cell*.73,0,2*Math.PI);
+        ctx.stroke();
+      }
+      view.moving = !!step;
       return view;
-    };
+    }
+
+    return {paint,transition:motion.transition,reset:motion.reset};
   }
 
   function paintMarks(root = document) {

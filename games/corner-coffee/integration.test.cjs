@@ -35,3 +35,38 @@ test('lobby registers exactly one localized game with a local cover and preserve
   for (const lang of Object.keys(translations).filter(k => k !== 'zh-CN')) { assert.equal(entry.locales[lang].title, translations[lang].name); assert.ok(entry.locales[lang].description.length > 10); }
   assert.ok(fs.existsSync(path.join(root, entry.cover))); assert.ok(list.some(x => x.path === './games/midnight-pancake/index.html')); assert.equal(new Set(list.map(x => x.path)).size, list.length);
 });
+
+test('the illustrated counter keeps both ticket numbers when switching cups', () => {
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'art.js'), 'utf8'), context);
+  const art = context.window.CoffeeArt;
+  const game = new E.Game();
+  game.start();
+  game.callGuest();
+  game.accept(1);
+  game.add('cup');
+  game.add('espresso');
+  game.accept(2);
+  game.add('cup');
+  const draw = () => art.counter(game.shift.cup, game.selected?.id,
+    game.shift.orders.filter(order => order.parked), !!game.machineOrder);
+  const both = draw();
+  assert.match(both, />#1<\/text>/);
+  assert.match(both, />#2<\/text>/);
+  assert.match(both, /coffee-stream/);
+  game.stopExtraction();
+  game.spawn(false);
+  game.accept(3);
+  const full = draw();
+  assert.doesNotMatch(full, /coffee-stream|>#3<|undefined/);
+  assert.equal((full.match(/<text /g) || []).length, 2);
+  assert.equal((art.keepsakes({ pairs: 3, rush: 2, gold: 1 }).match(/<svg /g) || []).length, 6);
+});
+
+test('styles and counter use locally available artwork', () => {
+  const css = fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8');
+  const art = fs.readFileSync(path.join(__dirname, 'art.js'), 'utf8');
+  for (const [, resource] of [...css.matchAll(/url\(["']?([^"')]+)["']?\)/g), ...art.matchAll(/href="([^"]+)"/g)]) {
+    assert.ok(fs.existsSync(path.resolve(__dirname, resource)), resource);
+  }
+});

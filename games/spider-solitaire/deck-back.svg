@@ -1,25 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 112">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" preserveAspectRatio="none">
   <defs>
-    <pattern id="grain" width="9" height="8" patternUnits="userSpaceOnUse">
-      <path d="m1 1 3 2m2 2 2 1m-8 0 1 1m6-7 2 1" fill="none" stroke="#5c735c" stroke-width=".5" opacity=".32"/>
+    <pattern id="grain" width="11" height="8" patternUnits="userSpaceOnUse">
+      <path d="m1 1 3 2m3 1 2 1m-8 0 1 1m7-5 2 1" stroke="#516941" stroke-width=".6" opacity=".22"/>
     </pattern>
-    <path id="vine" d="M15 38Q20 19 36 13M18 31q-8-9-5-13 7 2 7 8m1-2q4-8 9-3-5 6-9 3m3-5q-4-7 1-10 4 4 1 8m1 0q6-3 10 1-5 5-10-1m-10 15q5-4 9-2-2 5-9 4"/>
-    <g id="web" fill="none" stroke-linejoin="round">
-      <path d="M40 28v56M13 56h54m-46-20 38 40m0-40L21 76M40 32l16 9 6 15-6 16-16 8-16-8-6-16 6-15Z"/>
-      <path d="M40 40l10 6 5 10-5 11-10 5-11-5-4-11 4-10Z"/>
+    <g id="branch" stroke="#53683e" stroke-linejoin="round" stroke-width=".85" fill="#718a50">
+      <path d="M8 9Q24 19 45 10" fill="none"/>
+      <path d="M17 13q-5 1-6 5 6 1 6-5Zm7 1q-2-6-9-7 2 6 9 7Zm4 0q-6-1-8 5 6 1 8-5Zm6-1q-3-6-9-6 3 6 9 6Zm3 0q-6 0-7 5 6 0 7-5Zm1-1q0-5 6-5-1 5-6 5Z"/>
+      <circle cx="42" cy="16" r="1.65" fill="#ffda81"/>
+    </g>
+    <g id="garland">
+      <use href="#branch"/><use href="#branch" transform="translate(100) scale(-1 1)"/>
+      <path d="m50 6 3 5-3 5-3-5Z" fill="#ffe9a6" stroke="#73814c" stroke-width=".6"/>
     </g>
   </defs>
-  <rect x="1" y="1" width="78" height="110" rx="5" fill="#799344"/>
-  <rect x="2" y="2" width="76" height="108" rx="4" fill="#b6c3a1" stroke="#f5ecce" stroke-width="1.1"/>
-  <rect x="4" y="4" width="72" height="104" rx="2" fill="url(#grain)" stroke="#607854" stroke-width=".8"/>
-  <g fill="#869c72" stroke="#5c7252" stroke-width=".8">
-    <use href="#vine"/><use href="#vine" transform="translate(80) scale(-1 1)"/>
-    <use href="#vine" transform="translate(0 112) scale(1 -1)"/><use href="#vine" transform="translate(80 112) scale(-1)"/>
+  <rect width="100" height="140" fill="#b6c68e"/>
+  <rect width="100" height="140" fill="url(#grain)"/>
+  <rect x="2" y="2" width="96" height="136" rx="7" stroke="#fff7d6" stroke-width="2" fill="none"/>
+  <rect x="4.5" y="4.5" width="91" height="131" rx="5" fill="none" stroke="#6a8052"/>
+  <use href="#garland"/><use href="#garland" transform="translate(100 140) rotate(180)"/>
+  <g fill="none" stroke="#fff2c8" stroke-width="1.6">
+    <path d="M50 23v94M10 70h80M13 33l74 74m0-74-74 74M50 30Q62 45 79 41Q75 58 89 70Q75 82 79 99Q62 95 50 110Q38 95 21 99Q25 82 11 70Q25 58 21 41Q38 45 50 30Z"/>
+    <path d="M50 42Q58 51 70 50Q69 62 78 70Q69 78 70 90Q58 89 50 98Q42 89 30 90Q31 78 22 70Q31 62 30 50Q42 51 50 42Z"/>
   </g>
-  <use href="#web" stroke="#f8efd1" stroke-width="1.15"/>
-  <path d="M40 44q15 7 8 19l-8 7-8-7q-7-12 8-19Z" fill="#7c936a" stroke="#f9f0d3"/>
-  <g fill="none" stroke="#4b644d" stroke-width=".9" stroke-linecap="round">
-    <path d="m37 54-3-3m3 5-5-2m5 4-5 1m5 1-4 3m10-9 3-3m-3 5 5-2m-5 4 5 1m-5 1 4 3"/>
-    <ellipse cx="40" cy="58" rx="3" ry="4" fill="#5e7455"/><circle cx="40" cy="53" r="1.7" fill="#5e7455"/>
-  </g>
+  <path d="M50 51C44 60 34 62 34 73q1 12 14 6l-3 9h10l-3-9q13 6 14-6c0-11-10-13-16-22Z" fill="#536941" stroke="#fff4c6" stroke-width="1.5"/>
 </svg>

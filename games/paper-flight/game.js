@@ -17,14 +17,12 @@
   let target = null, pointerId = null, audio = null, soundEnabled = false, lastShotSound = 0;
   const keys = new Set();
   const graphite = '#4e503f', sage = '#627a42', red = '#b45f44';
-  const paintedSky = new Image();
-  paintedSky.src = './sky-boop.webp';
   const airframes = Object.fromEntries(['player', 'dart', 'wing', 'heavy'].map(name => {
     const image = new Image();
     image.src = `./airframe-${name}.webp`;
     return [name, image];
   }));
-  for (const image of [paintedSky, ...Object.values(airframes)]) image.addEventListener('load', render);
+  for (const image of Object.values(airframes)) image.addEventListener('load', render);
 
   // Slightly offset strokes and clipped hatching keep the artwork pencil-like at any size.
   function line(points, color = graphite, width = 1.2, close = false, fill = null) {
@@ -55,15 +53,21 @@
       const width = type === 'dart' ? 55 : 74;
       const height = Math.min(62, width * image.naturalHeight / image.naturalWidth);
       const drawWidth = Math.max(width * .82, height * image.naturalWidth / image.naturalHeight);
+      context.shadowColor = enemy ? '#4e393b77' : '#3646358c';
+      context.shadowOffsetY = 2 * pixelRatio;
+      context.shadowBlur = 2 * pixelRatio;
       if (flash) context.globalAlpha *= .65;
       context.drawImage(image, -drawWidth / 2, -height / 2 - 3, drawWidth, height);
+      context.shadowColor = "transparent";
     } else {
       line(points, color, 1.25, true, flash ? '#c9ad7e' : enemy ? '#eeece1' : '#e2e7d7');
       hatch([[0, -30], [0, 13], [type === 'dart' ? 25 : 35, type === 'dart' ? 24 : 15]], color);
       line([[0, -31], [0, 13], [-7, 21], [0, -31]], color, .8);
     }
     if (!enemy) {
-      context.globalAlpha *= .55;
+      context.globalAlpha *= .86;
+      line([[-8, 21], [-11, 49], [-17, 72]], '#fffcdf', 3);
+      line([[8, 21], [11, 49], [17, 72]], '#fffcdf', 3);
       line([[-8, 28], [-10, 42], [-8, 52]], '#627a72', 1.25);
       line([[8, 28], [10, 42], [9, 49]], '#627a72', 1.25);
       line([[-5, 35], [-5, 47]], '#fff7d2', 1.4);
@@ -79,12 +83,11 @@
   function background() {
     const w = flight.width, h = flight.height;
     context.fillStyle = '#fbf9f1'; context.fillRect(0, 0, w, h);
-    if (paintedSky.naturalWidth) context.drawImage(paintedSky, 0, 0, w, h);
     context.lineWidth = .65; context.strokeStyle = '#a0ada044';
     const offset = reducedMotion.matches ? 0 : (flight.time * 13) % 30;
     context.beginPath(); for (let y = offset; y < h; y += 30) { context.moveTo(0, y); context.lineTo(w, y); } context.stroke();
     context.strokeStyle = '#bd978b52'; context.beginPath(); context.moveTo(38, 0); context.lineTo(38, h); context.stroke();
-    context.globalAlpha = .4;
+    context.globalAlpha = .28;
     for (let i = 0; i < 4; i++) {
       const y = (i * h / 3 + (reducedMotion.matches ? 0 : flight.time * (9 + i))) % (h + 130) - 55;
       cloud(w * (i % 2 ? .81 : .19), y, .65 + i * .12);
@@ -98,9 +101,9 @@
     context.setTransform(pixelRatio * scale, 0, 0, pixelRatio * scale, 0, 0);
     background(); context.save();
     if (shake && !reducedMotion.matches) context.translate(Math.sin(flight.time * 73) * shake * 4, Math.cos(flight.time * 61) * shake * 3);
-    for (const bullet of flight.bullets) line([[bullet.x, bullet.y + 8], [bullet.x + .6, bullet.y - 6]], sage, 2);
+    for (const bullet of flight.bullets) line([[bullet.x, bullet.y + 8], [bullet.x + .6, bullet.y - 6]], "#3c6854", 2.7);
     for (const bullet of flight.hostile) {
-      context.strokeStyle = red; context.lineWidth = 1.4; context.beginPath(); context.ellipse(bullet.x, bullet.y, 4, 6, -.25, 0, Math.PI * 2); context.stroke();
+      context.fillStyle = "#f7b368"; context.strokeStyle = red; context.lineWidth = 1.8; context.beginPath(); context.ellipse(bullet.x, bullet.y, 4, 6, -.25, 0, Math.PI * 2); context.fill(); context.stroke();
     }
     for (const enemy of flight.enemies) {
       plane(enemy.x, enemy.y, enemy.r, true, enemy.type, Math.sin(enemy.age * 1.7 + enemy.phase) * .12, enemy.flash > 0);

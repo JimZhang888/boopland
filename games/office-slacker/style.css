@@ -88,3 +88,14 @@ svg.goal-fish > * { visibility: hidden; }
   .stage .result-stats { margin: 3px 0; }
   .stage .result-stats strong { font-size: 17px; }
 }
+
+.stage .office { overflow:hidden; }
+.boss-head .watch, .boss-head .surprise,
+.stage:is([data-phase=watch],[data-phase=turn]) .glance { display:none; }
+.stage[data-phase=watch] .boss-head .watch,
+.stage[data-phase=turn] .boss-head .surprise { display:block; }
+.stage[data-phase=watch] #boss-alert path:first-child { fill:#ee9d71; stroke:#863b2a; }
+.stage[data-activity=slack] .screen-fish { filter:saturate(1.32); }
+.game-paper .stage {
+  background:url("../../assets/game-grain.svg"), radial-gradient(ellipse at 30% 18%,#fff8e4,#f6e8c9);
+}

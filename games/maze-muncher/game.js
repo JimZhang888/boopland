@@ -17,7 +17,13 @@
   let routeShown = false, routeCells = [], routeStamp = '', currentDialog = '', previousDialog = '';
   let raf = 0, lastFrame = null, lastSave = 0, lastHud = 0, boardSize = 1, dpr = 1;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#ee9172', '#81b9c8', '#bd97cb', '#86b798'];
+  const art = window.MazeArt;
+  for (const icon of document.querySelectorAll('[data-art]')) art.sketch(icon, icon.dataset.art);
+  for (const button of document.querySelectorAll('[data-dir]')) {
+    button.append(document.querySelector('.back svg').cloneNode(true));
+  }
+  const pageMarks = Array.from({ length: E.LEVELS }, () => document.createElement('i'));
+  $('pages').append(...pageMarks);
   function save() {
     try { localStorage.setItem(KEY, E.serialize(state)); savedOnce = true; storageOkay = true; }
     catch { storageOkay = false; }
@@ -33,7 +39,10 @@
   function updateHud() {
     $('level').textContent = String(state.level).padStart(2, '0') + ' / 12';
     $('beans').textContent = state.remaining;
-    $('lives').textContent = '♡ ' + state.lives;
+    $('lives').textContent = state.lives;
+    pageMarks.forEach((mark, i) => {
+      mark.className = i+1 === state.level ? 'current' : i < state.level ? 'read' : '';
+    });
     $('score').textContent = state.score.toLocaleString(I.language);
     $('chapter').textContent = t('act' + Math.ceil(state.level / 4));
     $('caption').textContent = modeText();
@@ -44,7 +53,6 @@
     $('pause').disabled = !['playing', 'paused'].includes(state.phase);
     $('pause').setAttribute('aria-label', t(state.phase === 'paused' ? 'resume' : 'pause'));
     $('pause').title = t(state.phase === 'paused' ? 'resume' : 'pause');
-    $('pause').firstElementChild.textContent = state.phase === 'paused' ? '▷' : 'Ⅱ';
     $('help').textContent = currentDialog === 'help' ? '×' : '?';
     $('help').setAttribute('aria-label', t(currentDialog === 'help' ? 'close' : 'help'));
     $('help').title = t(currentDialog === 'help' ? 'close' : 'help');
@@ -67,6 +75,8 @@
   function showDialog(kind, focus = true) {
     if (currentDialog !== kind) document.querySelector('.paper-card').scrollTop = 0;
     currentDialog = kind;
+    document.body.dataset.view = kind;
+    art.sketch($('vignette'), kind);
     $('overlay').hidden = false;
     $('dialog-kicker').textContent = t('kicker');
     $('dialog-detail').replaceChildren();
@@ -74,11 +84,6 @@
     const title = $('dialog-title'), body = $('dialog-body'), detail = $('dialog-detail');
     if (kind === 'ready') {
       title.textContent = t('introTitle'); body.textContent = badSave ? t('corrupted') : t('introBody');
-      const example = document.createElement('img');
-      example.className = 'route-example';
-      example.src = './cover-play.webp';
-      example.alt = '';
-      detail.append(example);
       const note = document.createElement('div'); note.className = 'start-note'; note.textContent = t('startNote'); detail.append(note);
       primary('start', resume); extra('secondary', 'help', openHelp);
     } else if (kind === 'pause') {
@@ -100,6 +105,10 @@
         const section = document.createElement('section'), h = document.createElement('h3'), p = document.createElement('p');
         h.textContent = t(key + 'Title'); p.textContent = t(key + 'Body'); section.append(h, p); instructions.append(section);
       });
+      const figures = document.createElement('canvas');
+      figures.setAttribute('aria-hidden', 'true');
+      art.sketch(figures, 'rivals');
+      instructions.children[3].querySelector('h3').append(figures);
       detail.append(instructions); primary('close', () => showDialog(previousDialog || phaseDialog()));
     }
     updateHud();
@@ -109,7 +118,7 @@
   function resume() {
     E.start(state);
     if (state.phase !== 'playing') return;
-    currentDialog = ''; $('overlay').hidden = true;
+    currentDialog = ''; $('overlay').hidden = true; document.body.dataset.view = 'playing';
     badSave = false; lastFrame = null; updateHud(); save();
     announce(t('levelAnnounce', { level: state.level }));
     canvas.focus({ preventScroll: true });
@@ -147,161 +156,15 @@
     canvas.width = Math.max(1, Math.round(boardSize * dpr)); canvas.height = Math.max(1, Math.round(boardSize * dpr));
     draw();
   }
-  function line(points, color, width = .055, dash = []) {
-    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.beginPath();
-    points.forEach((p, i) => { if (i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); }); ctx.stroke(); ctx.setLineDash([]);
-  }
-  function star(x, y, radius, color) {
-    ctx.fillStyle = color; ctx.strokeStyle = '#897844'; ctx.lineWidth = .05; ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const angle = i * Math.PI / 5 - Math.PI / 2, r = i % 2 ? radius * .49 : radius;
-      const px = x + Math.cos(angle) * r, py = y + Math.sin(angle) * r;
-      if (!i) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    } ctx.closePath(); ctx.fill(); ctx.stroke();
-  }
-  // Paint a continuous wall along neighbouring cell centres. The same layer
-  // serves every frame until the map or raster resolution changes.
-  const paper = document.createElement('canvas');
-  let paintedGrid;
-  function paintWalls(grid) {
-    if (paintedGrid === grid && paper.width === canvas.width) return;
-    paintedGrid = grid;
-    paper.width = paper.height = canvas.width;
-    const brush = paper.getContext('2d');
-    brush.scale(paper.width / 23, paper.height / 23);
-    brush.fillStyle = '#fff5df';
-    brush.fillRect(0, 0, 23, 23);
-    const walls = new Path2D(), hatch = new Path2D();
-    grid.forEach((row, y) => {
-      for (let x = 0; x < row.length; ++x) {
-        if (row[x] !== '#') continue;
-        const cx = x + .5, cy = y + .5;
-        walls.moveTo(cx, cy);
-        walls.lineTo(row[x+1] === '#' ? cx + 1 : cx + .001, cy);
-        if (grid[y+1]?.[x] === '#') {
-          walls.moveTo(cx, cy);
-          walls.lineTo(cx, cy + 1);
-        }
-        if ((3*x + y) % 5 < 2) {
-          for (let j = -1; j <= 1; j++) {
-            hatch.moveTo(cx + j*.14 - .14, cy + .24);
-            hatch.lineTo(cx + j*.14 + .04, cy - .03 - j*.036);
-          }
-        }
-      }
-    });
-    brush.lineCap = 'round';
-    function wash(color, width, offset) {
-      brush.save();
-      brush.translate(0, offset);
-      brush.lineWidth = width;
-      brush.strokeStyle = color;
-      brush.stroke(walls);
-      brush.restore();
-    }
-    wash('#806c4436', .97, .06);
-    wash('#7e8358', .96, 0);
-    wash('#afba80', .86, 0);
-    wash('#ebebbb', .78, -.045);
-    wash('#ced79c', .72, .01);
-    wash('#d7dda7', .56, -.03);
-    brush.strokeStyle = '#838d574f';
-    brush.lineWidth = .033;
-    brush.stroke(hatch);
-  }
-  function drawMaze() {
-    paintWalls(state.map.grid);
-    ctx.drawImage(paper, 0, 0, 23, 23);
-    for (let y = 0; y < 23; y++) for (let x = 0; x < 23; x++) {
-      const pellet = state.pellets[E.index(x, y)];
-      const cx = x + .5, cy = y + .5;
-      if (pellet === 1) {
-        ctx.fillStyle = '#d58d3a'; ctx.strokeStyle = '#995725'; ctx.lineWidth = .043;
-        ctx.beginPath(); ctx.ellipse(cx, cy, .148, .101, -.6, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
-        line([[cx-.06,cy],[cx+.01,cy-.055]], '#ffe9a7', .046);
-      } else if (pellet === 2) {
-        const r = reducedMotion.matches ? .36 : .35 + Math.sin(state.totalMs / 230) * .025;
-        ctx.strokeStyle = '#c4a45b9c'; ctx.lineWidth = .034;
-        ctx.beginPath(); ctx.arc(cx, cy, .43, 0, Math.PI*2); ctx.stroke();
-        star(cx, cy, r, '#ffca52');
-      }
-    }
-    for (const x of [.2, 22.8]) {
-      const sign = x < 1 ? -1 : 1;
-      line([[x-sign*.12,11.27],[x+sign*.08,11.5],[x-sign*.12,11.73]],'#7b98a0',.065);
-    }
-    if (routeShown) {
-      const stamp = [state.level,state.player.x,state.player.y,state.remaining].join(':');
-      if (stamp !== routeStamp) { routeCells = E.escapePath(state); routeStamp = stamp; }
-      for (let i = 1; i < routeCells.length; i++) {
-        const a = routeCells[i-1], b = routeCells[i];
-        if (Math.abs(a.x-b.x) > 1) continue;
-        line([[a.x+.5,a.y+.5],[b.x+.5,b.y+.5]],'#6f8d9e99',.095,[.10,.16]);
-      }
-    }
-  }
-  function bean(x, y) {
-    ctx.save(); ctx.translate(x+.5,y+.5);
-    const angle = { right:0, down:Math.PI/2, left:Math.PI, up:-Math.PI/2 }[state.player.dir] || 0;
-    ctx.rotate(angle);
-    // Keep the face upright when running left.
-    if (state.player.dir === 'left') ctx.scale(1, -1);
-    if (state.invincibleMs > 0) {
-      ctx.strokeStyle = '#7c9560'; ctx.lineWidth = .035; ctx.setLineDash([.10,.08]);ctx.beginPath();ctx.arc(0,0,.47,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
-    }
-    ctx.scale(1.1, 1.1);
-    ctx.beginPath();
-    ctx.moveTo(-.29,-.28);
-    ctx.bezierCurveTo(-.05,-.54,.4,-.34,.4,.03);
-    ctx.bezierCurveTo(.4,.41,-.08,.49,-.31,.28);
-    ctx.bezierCurveTo(-.44,.13,-.12,.06,-.29,-.28);
-    ctx.closePath();
-    ctx.fillStyle = state.powerMs > 0 ? '#ffdf5b' : '#ffbd43';
-    ctx.strokeStyle = '#70401f'; ctx.lineWidth = .064;
-    ctx.fill(); ctx.stroke();
-    line([[-.25,.24],[-.12,.29],[.03,.3],[.17,.25]],'#db7839',.07);
-    line([[-.18,-.26],[-.06,-.31],[.05,-.29]],'#fff3b0',.067);
-    ctx.fillStyle = '#54331d';
-    ctx.beginPath(); ctx.ellipse(.17,-.106,.052,.07,0,0,Math.PI*2); ctx.fill();
-    line([[.13,.055],[.20,.107],[.28,.067]],'#633b20',.05);
-    line([[-.024,.054],[.03,.045]],'#ef8252',.08);
-    ctx.restore();
-  }
-  function enemyShape(enemy, x, y) {
-    ctx.save();ctx.translate(x+.5,y+.5);
-    if (enemy.releaseMs > 0) ctx.globalAlpha = .65;
-    if (enemy.mode === 'return') {
-      ctx.strokeStyle='#8b957d';ctx.lineWidth=.045;ctx.beginPath();ctx.ellipse(0,0,.20,.13,.2,0,Math.PI*2);ctx.stroke();
-      line([[-.13,-.05],[.12,.04]],'#8b957d',.03);ctx.restore();return;
-    }
-    ctx.scale(1.1, 1.1);
-    const frightened = state.powerMs > 0;
-    const warning = frightened && state.powerMs < 1800;
-    ctx.fillStyle = frightened ? '#badef0' : colors[enemy.id];
-    ctx.strokeStyle = frightened ? '#567482' : '#624f3d'; ctx.lineWidth=.06;
-    ctx.beginPath();ctx.moveTo(-.35,-.27);ctx.lineTo(.05,-.39);ctx.lineTo(.35,-.23);ctx.lineTo(.31,.12);ctx.lineTo(.35,.32);ctx.lineTo(.10,.28);ctx.lineTo(-.10,.36);ctx.lineTo(-.36,.23);ctx.closePath();ctx.fill();ctx.stroke();
-    line([[-.30,-.20],[-.21,-.27],[-.12,-.29]],'#fffef788',.04);
-    line([[-.3,.17],[-.09,.29],[.09,.22],[.28,.25]],'#523b413d',.074);
-    ctx.fillStyle='#354532';ctx.beginPath();ctx.arc(-.12,-.02,.047,0,Math.PI*2);ctx.moveTo(.167,-.02);ctx.arc(.12,-.02,.047,0,Math.PI*2);ctx.fill();
-    if (frightened) {
-      line([[-.16,.17],[-.07,.11],[.02,.18],[.12,.12]],'#486575',.045);
-      if (warning) line([[-.05,-.25],[-.05,-.14]],'#486575',.08);
-    } else if (enemy.id === 0) line([[-.11,.22],[0,.10],[.11,.22],[-.11,.22]],'#59614f',.038);
-    else if (enemy.id === 1) line([[0,.10],[.10,.18],[0,.27],[-.10,.18],[0,.10]],'#536872',.038);
-    else if (enemy.id === 2) {line([[-.12,.13],[.12,.17]],'#685e78',.04);line([[-.12,.22],[.12,.26]],'#685e78',.04);}
-    else {ctx.strokeStyle='#536c49';ctx.lineWidth=.035;ctx.beginPath();ctx.arc(0,.18,.08,0,Math.PI*2);ctx.stroke();}
-    ctx.restore();
-  }
   function draw() {
-    ctx.setTransform(canvas.width / 23,0,0,canvas.height / 23,0,0);ctx.lineCap='round';ctx.lineJoin='round';
-    drawMaze();
-    for (const enemy of state.enemies) {
-      const p = E.position(enemy); enemyShape(enemy,p.x,p.y);
-      if (p.y === E.TUNNEL_Y && p.x > 22) enemyShape(enemy,p.x-23,p.y);
+    if (routeShown) {
+      const stamp = [state.level, state.player.x, state.player.y, state.remaining].join(':');
+      if (stamp !== routeStamp) {
+        routeCells = E.escapePath(state);
+        routeStamp = stamp;
+      }
     }
-    const p = E.position(state.player); bean(p.x,p.y);
-    if (p.y === E.TUNNEL_Y && p.x > 22) bean(p.x-23,p.y);
+    art.draw(ctx, state, routeShown ? routeCells : null, reducedMotion.matches);
   }
   function frame(timestamp) {
     raf = 0;

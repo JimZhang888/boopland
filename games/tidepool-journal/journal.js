@@ -3,10 +3,10 @@
   const $ = id => document.getElementById(id);
   const tr = (key, values) => BooplandI18n.t('tidepool.' + key, values);
   const {flats, species, capacity, limit} = Tidepool;
-  const svg = ShoreArt.svg;
+  const artFor = ShoreArt.render;
   const storage = 'boopland-tidepool-journal-v1';
   let trip = Tidepool.newTrip(false,true), suspended = null, notice = {key:'observe'};
-  let modal = '', drawnZone = -1;
+  let modal = '';
   function readBook() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(storage)) || {}; } catch {}
@@ -27,18 +27,7 @@
     if (value !== undefined) node.textContent = value;
     return node;
   }
-  function sketch() {
-    const {group,icons,path} = ShoreArt;
-    const put=(id,x,y,size,tilt=0)=>'<g transform="translate('+x+' '+y+') rotate('+tilt+') scale('+size+')">'+group(icons[id])+'</g>';
-    return '<svg viewBox="0 0 265 135" aria-hidden="true">'+
-      '<g stroke="#c3c4af" stroke-width=".9" fill="none"><path d="M18 109 q39 -2 65 -1 m58 5 q30 -2 71 -3 M34 117 l26 -2 m6 0 l18 -1 m67 3 l34 0 M63 106 l-12 1 m126 1 l30 -2 M98 120 l56 -3"/><ellipse cx="126" cy="106" rx="66" ry="5" fill="#d3d1bc" stroke="none"/></g>'+
-      '<g transform="translate(7 16)">'+put('net',99,-10,.96,-13)+put('spade',74,-10,.89,-25)+
-      '<g transform="translate(54 9) rotate(-6 55 52) scale(1.14 .98)">'+group(icons.bucket)+'</g></g>'+
-      put('shell',151,83,.39,15)+put('razor',51,88,.38,52)+
-      group(path('M169 107 Q182 102 194 106 Q211 110 219 102 Q225 96 218 94 Q211 94 209 100 Q208 106 216 105 Q223 104 221 99 M176 108 l7 -2 m5 2 l5 1','none','stroke-width="1.2"'))+'</svg>';
-  }
-  document.querySelectorAll('[data-art]').forEach(el => {el.innerHTML = svg(el.dataset.art);});
-  $('bucket-art').innerHTML = sketch();
+  document.querySelectorAll('[data-art]').forEach(el => {el.innerHTML = artFor(el.dataset.art);});
   const spotButtons = [];
   for (let i=0;i<flats[0].spots.length;i++) {
     const button = element('button','spot');
@@ -54,7 +43,8 @@
   }
   const flatButtons = flats.map((flat,index) => {
     const button = element('button','flat');
-    button.append(element('span','flat-num',String(index+1).padStart(2,'0')),element('span'));
+    button.dataset.zone=flat.name;
+    button.append(element('i','landmark'),element('span'),element('small'));
     button.addEventListener('click', () => {
       if (!Tidepool.move(trip,index)) return;
       notice={key:'arrived'};
@@ -65,20 +55,37 @@
   });
   const toolButtons = ['spade','net','tongs'].map(tool => {
     const button=element('button','tool');
-    button.innerHTML=svg(tool);
+    button.innerHTML=artFor(tool);
     button.append(element('span'));
     button.addEventListener('click', () => {
+      const source=spotButtons[trip.selected];
       const outcome=Tidepool.gather(trip,tool);
       notice={key:outcome, id:trip.bucket.at(-1)};
       update();
+      if (trip.result || !button.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (outcome==='caught') showCatch(source);
+      if (outcome==='wrong') button.animate(
+        {translate:['0','-3px','3px','-2px','0']}, {duration:230}
+      );
     });
     $('tools').append(button);
     return button;
   });
-  function redrawSea() {
-    const rect=$('map').getBoundingClientRect();
-    if (rect.width && rect.height) $('seascape').innerHTML=ShoreMap.scene(trip.zone,Math.round(rect.width),Math.round(rect.height));
-    drawnZone=trip.zone;
+  // Animate the real slot image so a repaint never leaves a second catch on the map.
+  function showCatch(source) {
+    const item=$('bucket-slots').children[trip.bucket.length-1].querySelector('img');
+    const from=source.getBoundingClientRect(), to=item.getBoundingClientRect();
+    if (!to.width || !to.height) return;
+    const x=from.left+from.width/2-to.left-to.width/2;
+    const y=from.top+from.height/2-to.top-to.height/2;
+    const size=Math.min(from.width,82)/Math.min(to.width,to.height);
+    const lift=Math.min(38,from.height*.46);
+    item.animate([
+      {transform:`translate(${x}px,${y}px) scale(.55)`,opacity:0},
+      {transform:`translate(${x}px,${y-lift}px) scale(${size}) rotate(-7deg)`,opacity:1,offset:.24},
+      {transform:`translate(${x}px,${y-lift}px) scale(${size})`,offset:.43,easing:'ease-in-out'},
+      {transform:'translate(0,0) scale(1)',opacity:1}
+    ], {duration:660});
   }
   function note() {
     const zone=(trip.flats||flats)[trip.zone], key=notice.key;
@@ -93,8 +100,8 @@
     if (key==='sign' && chosen) return [chosen+'Sign','signHelp',chosen+'Sign'];
     if (trip.left<=zone.walk+1) return ['hurry','hurryHelp','flag'];
     if (key==='caught') return ['caught','catchHelp',notice.id];
-    if (key==='arrived') return ['arrived','placeHelp','pin'];
-    return ['observe',key==='choose'?'chooseHelp':'observeHelp','shell'];
+    if (key==='arrived') return ['arrived','placeHelp',trip.zone===0?'lighthouse':'pin'];
+    return ['observe',key==='choose'?'chooseHelp':'observeHelp','cockle'];
   }
   function paint() {
     const zone=(trip.flats||flats)[trip.zone], covered=trip.holes[trip.zone];
@@ -112,10 +119,8 @@
     $('book-count').textContent=countKinds()+'/6';
     $('journal').setAttribute('aria-label',tr('journal')+' · '+tr('guideCount',{n:countKinds()}));
     $('journal').title=$('journal').getAttribute('aria-label');
-    $('site').textContent=tr(zone.name);
-    $('depth').textContent=tr(zone.depth);
-    $('map-number').textContent=tr('chart',{n:String(trip.zone+1).padStart(2,'0')});
-    if (drawnZone!==trip.zone) redrawSea();
+    $('map').dataset.zone=zone.name;
+    $('map').setAttribute('aria-label',tr('map')+' · '+tr(zone.name)+' · '+tr('chart',{n:String(trip.zone+1).padStart(2,'0')}));
     zone.spots.forEach(([id,x,y],index) => {
       const button=spotButtons[index], used=covered.includes(index);
       button.style.left=x+'%'; button.style.top=y+'%';
@@ -127,39 +132,48 @@
       button.title=label;button.setAttribute('aria-label',label);
       const art=used?'used':id+'Sign';
       if (button.dataset.artId!==art) {
-        button.innerHTML=svg(art);
+        button.innerHTML=artFor(art);
         button.append(element('span','tag',index+1));
         button.dataset.artId=art;
       }
     });
     flatButtons.forEach((b,i)=>{
-      b.lastChild.textContent=tr(flats[i].name);
+      b.children[1].textContent=tr(flats[i].name);
+      b.lastChild.textContent=tr(flats[i].depth);
       b.disabled=trip.practice && i!==trip.zone;
       b.setAttribute('aria-pressed',String(i===trip.zone));
-      b.title=tr(flats[i].name)+' · '+tr('cross',{n:Math.abs(i-trip.zone)*2});
+      b.title=tr(flats[i].name)+' · '+tr(flats[i].depth)+' · '+tr('cross',{n:Math.abs(i-trip.zone)*2});
       b.setAttribute('aria-label',b.title);
     });
     toolButtons.forEach((b,i)=>{b.lastChild.textContent=tr(['spade','net','tongs'][i]);});
+    toolButtons[0].classList.toggle('guided',trip.practice && trip.tutorialStep===1);
+    $('return').classList.toggle('guided',trip.practice && trip.tutorialStep===2);
     $('bucket-count').textContent=trip.bucket.length+' / '+capacity;
     $('bucket-slots').replaceChildren(...Array.from({length:capacity},(_,i)=>{
       const id=trip.bucket[i], slot=element('div',id?'slot filled':'slot');
       if (id) {
-        slot.innerHTML=svg(id);slot.title=tr(id);slot.setAttribute('role','img');slot.setAttribute('aria-label',tr(id));
+        slot.innerHTML=artFor(id);slot.title=tr(id);slot.setAttribute('role','img');slot.setAttribute('aria-label',tr(id));
       } else slot.setAttribute('aria-hidden','true');
       return slot;
     }));
     const [heading,detail,art]=note();
     const values={n:zone.walk, name:tr(notice.key==='caught'?notice.id:zone.name)};
+    $('note-icon').parentElement.dataset.state=heading;
     $('note-title').textContent=tr(heading,values);
     $('note-detail').textContent=tr(detail,values);
-    $('note-icon').innerHTML=svg(art);
+    $('note-icon').innerHTML=artFor(art);
     if (modal) drawSheet();
   }
   function specimen(id) {
     const card=element('article','specimen'+(book[id]?' collected':''));
-    card.innerHTML=svg(id);
-    card.append(element('b','',tr(id)),element('small','',tr(id+'Sign')+' · '+tr(species[id])),
-      element('small','',book[id]?tr('recorded',{n:book[id]}):tr('unrecorded')));
+    card.innerHTML=artFor(id);
+    card.append(element('b','',tr(id)),element('small','record',book[id]?tr('recorded',{n:book[id]}):tr('unrecorded')));
+    for (const key of [id+'Sign',species[id]]) {
+      const row=element('small','sample');
+      row.innerHTML=artFor(key);
+      row.append(element('span','',tr(key)));
+      card.append(row);
+    }
     return card;
   }
   function catchList(ids) {
@@ -180,7 +194,9 @@
     } else {
       const result=trip.result, type=result.type;
       $('sheet-heading').textContent=tr(type);
-      const art=element('div','result-art');art.innerHTML=svg(type==='rescued'?'wave':'bucket');body.append(art);
+      const art=element('div','result-art');
+      art.innerHTML=artFor(type==='rescued'?'wave':'bucket')+trip.bucket.map(artFor).join('');
+      body.append(art);
       body.append(element('p','sheet-copy',tr(type+'Copy',{n:trip.bucket.length})));
       body.append(element('p','result-line',tr('kept')+' · '+catchList(result.kept)));
       if (type!=='landed') body.append(element('p','result-line',tr('released')+' · '+catchList(result.lost)));
@@ -224,6 +240,5 @@
   });
   window.addEventListener('boopland:languagechange',paint);
   window.addEventListener('storage',e=>{if(e.key===storage){book=readBook();paint();}});
-  new ResizeObserver(redrawSea).observe($('map'));
   paint();
 })();
