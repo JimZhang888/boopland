@@ -5991,6 +5991,207 @@ window.GAME_LIST = [
       "pt-BR": { title: "Esconde-esconde na sombra", description: "Mova a lanterna para unir as sombras e guiar o pequeno espírito até o portal lunar." }
     }
   },
+  // 新游第四辑 · 2026-12-16
+  {
+    title: "企鹅搬家公司",
+    description: "拖家具，转企鹅，抬着沙发挤过窄门，稳稳落在绿毯上。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/penguin-movers/index.html",
+    category: "解谜",
+    color: "#fcf2df",
+    cover: "./games/penguin-movers/cover-play.webp",
+    compositeScore: 93,
+    order: 237,
+    locales: {
+      en: { title: "Penguin Movers", description: "Steer two penguins carrying furniture through tight turns and onto the green rug." },
+      ja: { title: "ペンギン引越し便", description: "ペンギンと一緒に家具を回し、狭いドアを抜けて緑のラグまで運ぼう。" },
+      ko: { title: "펭귄 이삿짐센터", description: "펭귄 둘과 함께 가구를 돌려 좁은 문을 지나 초록 러그 위에 내려놓으세요." },
+      fr: { title: "Les manchots déménagent", description: "Aide deux manchots à faire pivoter les meubles et à les poser sur le tapis vert." },
+      de: { title: "Pinguin-Umzug", description: "Dirigiere zwei Pinguine mit ihren Möbeln durch enge Türen bis zum grünen Teppich." },
+      es: { title: "Mudanzas Pingüino", description: "Ayuda a dos pingüinos a girar los muebles y llevarlos hasta la alfombra verde." },
+      "pt-BR": { title: "Mudanças Pinguim", description: "Ajude dois pinguins a girar os móveis e passar por portas estreitas até o tapete verde." }
+    }
+  },
+  {
+    title: "打水漂",
+    description: "挑一颗扁石，划个弧线，看它跳过荷花池、点中一圈圈涟漪。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/skipping-stones/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/skipping-stones/cover-play.webp",
+    compositeScore: 92.5,
+    order: 238,
+    locales: {
+      en: { title: "Skipping Stones", description: "Pick a flat pebble and curve your swipe to skip it from ring to ring across the lotus pond." },
+      ja: { title: "水切り", description: "平たい石を選び、弧を描いて投げよう。ハスの池で波紋の輪を狙ってね。" },
+      ko: { title: "물수제비", description: "납작한 돌을 고르고 곡선을 그어 던져 보세요. 연못의 물결 고리를 맞혀 봐요." },
+      fr: { title: "Ricochets", description: "Choisis un galet plat et trace une courbe pour le faire rebondir de cercle en cercle parmi les lotus." },
+      de: { title: "Steine hüpfen", description: "Wähle einen flachen Kiesel und wische im Bogen. Triff die Ringe auf dem Lotusteich." },
+      es: { title: "Saltos de piedra", description: "Elige una piedra plana y traza un arco para que rebote de aro en aro entre los lotos." },
+      "pt-BR": { title: "Pedrinhas", description: "Escolha uma pedra lisa e deslize em curva para fazê-la quicar de aro em aro no lago de lótus." }
+    }
+  },
+  {
+    title: "口袋水族馆",
+    description: "喂鱼造景，孵出星纹宝宝，把一口小鱼缸扩建成梦幻水族馆。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/pocket-aquarium/index.html",
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/pocket-aquarium/cover-play.webp",
+    compositeScore: 94.3,
+    order: 239,
+    locales: {
+      en: { title: "Pocket Aquarium", description: "Feed fish, decorate their home and breed star patterns as you grow a tiny tank into a dream aquarium." },
+      ja: { title: "ポケット水族館", description: "魚にエサをやり、水槽を飾って星柄の赤ちゃんを育てよう。小さな水槽から夢の水族館へ。" },
+      ko: { title: "포켓 수족관", description: "먹이를 주고 어항을 꾸며 별무늬 새끼를 키우세요. 작은 어항을 꿈의 수족관으로 키워 보세요." },
+      fr: { title: "Aquarium de poche", description: "Nourris tes poissons, décore leur bac et élève des petits étoilés pour bâtir un aquarium de rêve." },
+      de: { title: "Taschenaquarium", description: "Füttere Fische, gestalte ihr Becken und züchte Sternmuster auf dem Weg zum Traumaquarium." },
+      es: { title: "Acuario de bolsillo", description: "Alimenta a los peces, decora la pecera y cría peces estrellados hasta crear el acuario de tus sueños." },
+      "pt-BR": { title: "Aquário de bolso", description: "Alimente os peixes, decore o aquário e crie filhotes estrelados até ter o aquário dos sonhos." }
+    }
+  },
+  {
+    title: "火锅争夺战",
+    description: "看准绿勾下筷，和小动物抢肉卷、丸子和青菜，小心夹到辣椒！",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/hotpot-party/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/hotpot-party/cover-play.webp",
+    compositeScore: 94.3,
+    order: 240,
+    locales: {
+      en: { title: "Hotpot Party", description: "Watch for green ticks and race your furry friends for beef, fish balls and greens. Mind the chilies!" },
+      ja: { title: "お鍋争奪戦", description: "緑のチェックがついたら食べごろ。動物たちより先に肉巻きや団子を取ろう。唐辛子に注意！" },
+      ko: { title: "훠궈 쟁탈전", description: "초록색 체크가 뜨면 동물 친구들보다 먼저 고기와 어묵, 채소를 집으세요. 고추는 조심하세요!" },
+      fr: { title: "À vos baguettes !", description: "Guette la coche verte et attrape les bouchées avant les animaux. Gare au piment !" },
+      de: { title: "Ran an den Topf!", description: "Warte auf das grüne Häkchen und schnapp dir die besten Happen vor den Tieren. Vorsicht vor Chilis!" },
+      es: { title: "¡A la olla!", description: "Espera la marca verde y atrapa los bocados antes que los animales. ¡Cuidado con el chile!" },
+      "pt-BR": { title: "Disputa na panela", description: "Espere a marca verde e pegue a comida antes dos bichinhos. Cuidado com a pimenta!" }
+    }
+  },
+  {
+    title: "磁铁总动员",
+    description: "轻点磁铁，红推蓝吸。借惯性穿过旋转闸，带小机器人收齐星星回站充电。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/magnet-bots/index.html",
+    category: "益智",
+    color: "#fcf2df",
+    cover: "./games/magnet-bots/cover-play.webp",
+    compositeScore: 93,
+    order: 241,
+    locales: {
+      en: { title: "Magnet Bots", description: "Red pushes, blue pulls. Glide past spinning gates, gather the stars and bring your bot home to charge." },
+      ja: { title: "マグネット大作戦", description: "赤で押して青で引こう。回転ゲートを抜け、星を集めてロボットを充電台へ。" },
+      ko: { title: "자석 대작전", description: "빨강은 밀고 파랑은 당겨요. 회전문을 지나 별을 모으고 로봇을 충전대로 보내세요." },
+      fr: { title: "Robots aimantés", description: "Le rouge repousse, le bleu attire. Passe les tourniquets et ramène ton robot et ses étoiles à la borne." },
+      de: { title: "Magnetroboter", description: "Rot stößt ab, Blau zieht an. Gleite durch Drehtore, sammle Sterne und bring den Roboter zur Ladestation." },
+      es: { title: "Robots magnéticos", description: "El rojo repele y el azul atrae. Cruza las barreras giratorias, recoge las estrellas y vuelve a la base de carga." },
+      "pt-BR": { title: "Robôs magnéticos", description: "Vermelho repele, azul atrai. Passe pelas catracas, pegue as estrelas e leve o robô à base de recarga." }
+    }
+  },
+  {
+    title: "猫咪照相馆",
+    description: "晃晃羽毛，摇响小铃，趁猫咪们都看镜头拍张全家福。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/cat-portrait/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/cat-portrait/cover-play.webp",
+    compositeScore: 92.5,
+    order: 242,
+    locales: {
+      en: { title: "Kitty Photo Studio", description: "Wave a feather or shake a bell. Catch the moment every kitten looks your way." },
+      ja: { title: "ねこ写真館", description: "猫じゃらしや鈴で気を引いて、みんながこっちを向いたらパチリ！" },
+      ko: { title: "고양이 사진관", description: "깃털을 흔들고 방울을 울려 보세요. 모두 카메라를 볼 때 찰칵!" },
+      fr: { title: "Studio félin", description: "Agite une plume ou un grelot et prends la photo quand tous les chats te regardent." },
+      de: { title: "Katzenfotostudio", description: "Wackle mit der Feder oder läute das Glöckchen. Drück ab, wenn alle Katzen in die Kamera schauen." },
+      es: { title: "Estudio felino", description: "Agita una pluma o un cascabel y haz la foto cuando todos los gatos miren a cámara." },
+      "pt-BR": { title: "Estúdio felino", description: "Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera." }
+    }
+  },
+  {
+    title: "铲雪小队",
+    description: "开着小黄车推开积雪，用滚刷清走雪堆，赶在倒计时结束前打通出口。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/snow-plow/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/snow-plow/cover-play.webp",
+    compositeScore: 91.8,
+    order: 243,
+    locales: {
+      en: { title: "Snow Patrol", description: "Plow snowy streets, sweep away drifts and reach the exit before time runs out." },
+      ja: { title: "雪かき隊", description: "小さな黄色い除雪車で雪を押し、雪山を掃いて時間内に出口へ。" },
+      ko: { title: "제설 대원", description: "노란 제설차로 눈을 밀고 눈더미를 쓸어 시간 안에 출구까지 가세요." },
+      fr: { title: "Équipe de déneigement", description: "Pousse la neige, balaie les tas et rejoins la sortie à temps." },
+      de: { title: "Schneeräumteam", description: "Schiebe Schnee, kehre Haufen weg und erreiche rechtzeitig die Ausfahrt." },
+      es: { title: "Equipo quitanieves", description: "Empuja la nieve, barre los montones y llega a la salida a tiempo." },
+      "pt-BR": { title: "Equipe limpa-neve", description: "Empurre a neve, varra os montes e chegue à saída a tempo." }
+    }
+  },
+  {
+    title: "气球快递员",
+    description: "给柯基的包裹增减气球，借风越过屋顶，把易碎品轻放在星星垫上。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/balloon-parcel/index.html",
+    category: "动作",
+    color: "#fcf2df",
+    cover: "./games/balloon-parcel/cover-play.webp",
+    compositeScore: 93,
+    order: 244,
+    locales: {
+      en: { title: "Balloon Courier", description: "Add or release balloons to help a corgi sail over rooftops and land fragile parcels gently on the star." },
+      ja: { title: "風船の配達屋さん", description: "風船を増やしたり減らしたりして、コーギーと屋根を越え、星のマットに荷物をそっと届けよう。" },
+      ko: { title: "풍선 배달부", description: "풍선을 더하고 빼며 코기와 함께 지붕을 넘어 별 매트에 소포를 살포시 내려놓으세요." },
+      fr: { title: "Livraison en ballon", description: "Ajoute ou lâche des ballons pour aider le corgi à survoler les toits et poser ses colis fragiles sur l’étoile." },
+      de: { title: "Ballonpost", description: "Hilf dem Corgi mit mehr oder weniger Ballons über die Dächer und lande mit der zerbrechlichen Fracht sanft auf dem Stern." },
+      es: { title: "Correo en globo", description: "Añade o suelta globos para que el corgi vuele sobre los tejados y deje los paquetes con cuidado en la estrella." },
+      "pt-BR": { title: "Correio de balão", description: "Adicione ou solte balões para ajudar o corgi a passar pelos telhados e pousar os pacotes delicados na estrela." }
+    }
+  },
+  {
+    title: "沙滩城堡",
+    description: "挖沟分流，给沙墙嵌上贝壳，和小螃蟹一起守住浪尖上的红旗。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/sandcastle-bay/index.html",
+    category: "策略",
+    color: "#fcf2df",
+    cover: "./games/sandcastle-bay/cover-play.webp",
+    compositeScore: 93.5,
+    order: 245,
+    locales: {
+      en: { title: "Sandcastle Bay", description: "Dig channels and line your walls with shells to help a little crab keep the red flag flying." },
+      ja: { title: "砂のお城", description: "溝を掘って波をそらし、貝殻で壁を補強。子ガニと一緒に赤い旗を守ろう。" },
+      ko: { title: "모래성", description: "도랑을 파고 조개껍데기로 벽을 보강해 아기 게와 함께 빨간 깃발을 지켜요." },
+      fr: { title: "Château de sable", description: "Creuse des fossés et renforce les murs de coquillages pour aider le petit crabe à protéger le drapeau." },
+      de: { title: "Sandburg", description: "Zieh Gräben und verstärke Wälle mit Muscheln. Hilf der kleinen Krabbe, die rote Fahne zu schützen." },
+      es: { title: "Castillo de arena", description: "Cava canales y refuerza los muros con conchas para ayudar al cangrejo a proteger la bandera." },
+      "pt-BR": { title: "Castelo de areia", description: "Cave canais e reforce os muros com conchas. Ajude o caranguejinho a proteger a bandeira." }
+    }
+  },
+  {
+    title: "狐狸面包房",
+    description: "帮小狐狸揉面、包馅、切花，烤一炉森林客人最爱的动物面包。",
+    searchAliases: ["新游第四辑", "第四辑新作", "Boopland Vol. 4"],
+    path: "./games/fox-bakery/index.html",
+    category: "休闲",
+    color: "#fcf2df",
+    cover: "./games/fox-bakery/cover-play.webp",
+    compositeScore: 93,
+    order: 246,
+    locales: {
+      en: { title: "Fox Bakery", description: "Knead, fill and shape little animal buns for the woodland crowd. Pull them out just as they turn golden." },
+      ja: { title: "キツネのパン屋", description: "こねて、包んで、切り込みを入れて。森のお客さんに動物パンを焼こう。" },
+      ko: { title: "여우 빵집", description: "반죽하고 속을 채워 숲속 손님들이 좋아하는 동물 빵을 노릇하게 구워 보세요." },
+      fr: { title: "Le fournil du renard", description: "Pétris, garnis et façonne des pains en forme d’animaux pour les gourmands de la forêt." },
+      de: { title: "Fuchsbäckerei", description: "Knete, fülle und forme kleine Tierbrötchen und backe sie für deine Waldgäste goldbraun." },
+      es: { title: "El horno del zorro", description: "Amasa, rellena y hornea panecillos con forma de animales al gusto de tus vecinos del bosque." },
+      "pt-BR": { title: "Padaria da Raposa", description: "Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

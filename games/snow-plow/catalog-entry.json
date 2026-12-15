@@ -1,0 +1,38 @@
+{
+  "title": "铲雪小队",
+  "description": "开着小黄车推开积雪，用滚刷清走雪堆，赶在倒计时结束前打通出口。",
+  "category": "动作",
+  "path": "./games/snow-plow/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/snow-plow/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Snow Patrol",
+      "description": "Plow snowy streets, sweep away drifts and reach the exit before time runs out."
+    },
+    "ja": {
+      "title": "雪かき隊",
+      "description": "小さな黄色い除雪車で雪を押し、雪山を掃いて時間内に出口へ。"
+    },
+    "ko": {
+      "title": "제설 대원",
+      "description": "노란 제설차로 눈을 밀고 눈더미를 쓸어 시간 안에 출구까지 가세요."
+    },
+    "fr": {
+      "title": "Équipe de déneigement",
+      "description": "Pousse la neige, balaie les tas et rejoins la sortie à temps."
+    },
+    "de": {
+      "title": "Schneeräumteam",
+      "description": "Schiebe Schnee, kehre Haufen weg und erreiche rechtzeitig die Ausfahrt."
+    },
+    "es": {
+      "title": "Equipo quitanieves",
+      "description": "Empuja la nieve, barre los montones y llega a la salida a tiempo."
+    },
+    "pt-BR": {
+      "title": "Equipe limpa-neve",
+      "description": "Empurre a neve, varra os montes e chegue à saída a tempo."
+    }
+  }
+}

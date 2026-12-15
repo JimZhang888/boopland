@@ -1,0 +1,38 @@
+{
+  "title": "企鹅搬家公司",
+  "description": "拖家具，转企鹅，抬着沙发挤过窄门，稳稳落在绿毯上。",
+  "category": "解谜",
+  "path": "./games/penguin-movers/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/penguin-movers/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Penguin Movers",
+      "description": "Steer two penguins carrying furniture through tight turns and onto the green rug."
+    },
+    "ja": {
+      "title": "ペンギン引越し便",
+      "description": "ペンギンと一緒に家具を回し、狭いドアを抜けて緑のラグまで運ぼう。"
+    },
+    "ko": {
+      "title": "펭귄 이삿짐센터",
+      "description": "펭귄 둘과 함께 가구를 돌려 좁은 문을 지나 초록 러그 위에 내려놓으세요."
+    },
+    "fr": {
+      "title": "Les manchots déménagent",
+      "description": "Aide deux manchots à faire pivoter les meubles et à les poser sur le tapis vert."
+    },
+    "de": {
+      "title": "Pinguin-Umzug",
+      "description": "Dirigiere zwei Pinguine mit ihren Möbeln durch enge Türen bis zum grünen Teppich."
+    },
+    "es": {
+      "title": "Mudanzas Pingüino",
+      "description": "Ayuda a dos pingüinos a girar los muebles y llevarlos hasta la alfombra verde."
+    },
+    "pt-BR": {
+      "title": "Mudanças Pinguim",
+      "description": "Ajude dois pinguins a girar os móveis e passar por portas estreitas até o tapete verde."
+    }
+  }
+}

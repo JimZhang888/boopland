@@ -1,0 +1,17 @@
+{
+  "title": "口袋水族馆",
+  "description": "喂鱼造景，孵出星纹宝宝，把一口小鱼缸扩建成梦幻水族馆。",
+  "category": "策略",
+  "path": "./games/pocket-aquarium/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/pocket-aquarium/cover-play.webp",
+  "locales": {
+    "en": {"title":"Pocket Aquarium","description":"Feed fish, decorate their home and breed star patterns as you grow a tiny tank into a dream aquarium."},
+    "ja": {"title":"ポケット水族館","description":"魚にエサをやり、水槽を飾って星柄の赤ちゃんを育てよう。小さな水槽から夢の水族館へ。"},
+    "ko": {"title":"포켓 수족관","description":"먹이를 주고 어항을 꾸며 별무늬 새끼를 키우세요. 작은 어항을 꿈의 수족관으로 키워 보세요."},
+    "fr": {"title":"Aquarium de poche","description":"Nourris tes poissons, décore leur bac et élève des petits étoilés pour bâtir un aquarium de rêve."},
+    "de": {"title":"Taschenaquarium","description":"Füttere Fische, gestalte ihr Becken und züchte Sternmuster auf dem Weg zum Traumaquarium."},
+    "es": {"title":"Acuario de bolsillo","description":"Alimenta a los peces, decora la pecera y cría peces estrellados hasta crear el acuario de tus sueños."},
+    "pt-BR": {"title":"Aquário de bolso","description":"Alimente os peixes, decore o aquário e crie filhotes estrelados até ter o aquário dos sonhos."}
+  }
+}

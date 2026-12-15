@@ -1,0 +1,17 @@
+{
+  "title": "火锅争夺战",
+  "description": "看准绿勾下筷，和小动物抢肉卷、丸子和青菜，小心夹到辣椒！",
+  "category": "休闲",
+  "path": "./games/hotpot-party/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/hotpot-party/cover-play.webp",
+  "locales": {
+    "en": {"title":"Hotpot Party","description":"Watch for green ticks and race your furry friends for beef, fish balls and greens. Mind the chilies!"},
+    "ja": {"title":"お鍋争奪戦","description":"緑のチェックがついたら食べごろ。動物たちより先に肉巻きや団子を取ろう。唐辛子に注意！"},
+    "ko": {"title":"훠궈 쟁탈전","description":"초록색 체크가 뜨면 동물 친구들보다 먼저 고기와 어묵, 채소를 집으세요. 고추는 조심하세요!"},
+    "fr": {"title":"À vos baguettes !","description":"Guette la coche verte et attrape les bouchées avant les animaux. Gare au piment !"},
+    "de": {"title":"Ran an den Topf!","description":"Warte auf das grüne Häkchen und schnapp dir die besten Happen vor den Tieren. Vorsicht vor Chilis!"},
+    "es": {"title":"¡A la olla!","description":"Espera la marca verde y atrapa los bocados antes que los animales. ¡Cuidado con el chile!"},
+    "pt-BR": {"title":"Disputa na panela","description":"Espere a marca verde e pegue a comida antes dos bichinhos. Cuidado com a pimenta!"}
+  }
+}

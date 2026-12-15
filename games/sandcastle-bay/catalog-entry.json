@@ -1,0 +1,17 @@
+{
+  "title": "沙滩城堡",
+  "description": "挖沟分流，给沙墙嵌上贝壳，和小螃蟹一起守住浪尖上的红旗。",
+  "category": "策略",
+  "path": "./games/sandcastle-bay/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/sandcastle-bay/cover-play.webp",
+  "locales": {
+    "en": {"title":"Sandcastle Bay","description":"Dig channels and line your walls with shells to help a little crab keep the red flag flying."},
+    "ja": {"title":"砂のお城","description":"溝を掘って波をそらし、貝殻で壁を補強。子ガニと一緒に赤い旗を守ろう。"},
+    "ko": {"title":"모래성","description":"도랑을 파고 조개껍데기로 벽을 보강해 아기 게와 함께 빨간 깃발을 지켜요."},
+    "fr": {"title":"Château de sable","description":"Creuse des fossés et renforce les murs de coquillages pour aider le petit crabe à protéger le drapeau."},
+    "de": {"title":"Sandburg","description":"Zieh Gräben und verstärke Wälle mit Muscheln. Hilf der kleinen Krabbe, die rote Fahne zu schützen."},
+    "es": {"title":"Castillo de arena","description":"Cava canales y refuerza los muros con conchas para ayudar al cangrejo a proteger la bandera."},
+    "pt-BR": {"title":"Castelo de areia","description":"Cave canais e reforce os muros com conchas. Ajude o caranguejinho a proteger a bandeira."}
+  }
+}

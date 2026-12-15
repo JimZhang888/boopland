@@ -1,0 +1,17 @@
+{
+  "title": "打水漂",
+  "description": "挑一颗扁石，划个弧线，看它跳过荷花池、点中一圈圈涟漪。",
+  "category": "休闲",
+  "path": "./games/skipping-stones/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/skipping-stones/cover-play.webp",
+  "locales": {
+    "en": {"title":"Skipping Stones","description":"Pick a flat pebble and curve your swipe to skip it from ring to ring across the lotus pond."},
+    "ja": {"title":"水切り","description":"平たい石を選び、弧を描いて投げよう。ハスの池で波紋の輪を狙ってね。"},
+    "ko": {"title":"물수제비","description":"납작한 돌을 고르고 곡선을 그어 던져 보세요. 연못의 물결 고리를 맞혀 봐요."},
+    "fr": {"title":"Ricochets","description":"Choisis un galet plat et trace une courbe pour le faire rebondir de cercle en cercle parmi les lotus."},
+    "de": {"title":"Steine hüpfen","description":"Wähle einen flachen Kiesel und wische im Bogen. Triff die Ringe auf dem Lotusteich."},
+    "es": {"title":"Saltos de piedra","description":"Elige una piedra plana y traza un arco para que rebote de aro en aro entre los lotos."},
+    "pt-BR": {"title":"Pedrinhas","description":"Escolha uma pedra lisa e deslize em curva para fazê-la quicar de aro em aro no lago de lótus."}
+  }
+}

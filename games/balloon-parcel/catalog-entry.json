@@ -1,0 +1,17 @@
+{
+  "title": "气球快递员",
+  "description": "给柯基的包裹增减气球，借风越过屋顶，把易碎品轻放在星星垫上。",
+  "category": "动作",
+  "path": "./games/balloon-parcel/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/balloon-parcel/cover-play.webp",
+  "locales": {
+    "en": {"title":"Balloon Courier","description":"Add or release balloons to help a corgi sail over rooftops and land fragile parcels gently on the star."},
+    "ja": {"title":"風船の配達屋さん","description":"風船を増やしたり減らしたりして、コーギーと屋根を越え、星のマットに荷物をそっと届けよう。"},
+    "ko": {"title":"풍선 배달부","description":"풍선을 더하고 빼며 코기와 함께 지붕을 넘어 별 매트에 소포를 살포시 내려놓으세요."},
+    "fr": {"title":"Livraison en ballon","description":"Ajoute ou lâche des ballons pour aider le corgi à survoler les toits et poser ses colis fragiles sur l’étoile."},
+    "de": {"title":"Ballonpost","description":"Hilf dem Corgi mit mehr oder weniger Ballons über die Dächer und lande mit der zerbrechlichen Fracht sanft auf dem Stern."},
+    "es": {"title":"Correo en globo","description":"Añade o suelta globos para que el corgi vuele sobre los tejados y deje los paquetes con cuidado en la estrella."},
+    "pt-BR": {"title":"Correio de balão","description":"Adicione ou solte balões para ajudar o corgi a passar pelos telhados e pousar os pacotes delicados na estrela."}
+  }
+}

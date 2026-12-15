@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="fox-bakery">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="fox-bakery.title">狐狸面包房</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="bakery.css">
+<main>
+<header>
+  <a href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="fox-bakery.title"></h1>
+  <button data-do="shop" id="purse"><img alt="" src="assets/coin.webp"><b></b></button>
+  <button data-do="album" data-icon="book"></button>
+  <button data-do="help" data-icon="help"></button>
+  <button data-do="pause" data-icon="pause"></button>
+</header>
+<section id="kitchen">
+  <div id="counter"><img id="baker" alt=""><div id="order"></div><img id="guest" alt=""></div>
+  <div id="board"><canvas tabindex="0"></canvas><div id="notice" role="status" hidden></div></div>
+  <div id="note">
+    <div id="day"></div>
+    <div id="demo"></div>
+    <div id="steps"></div>
+    <h2 id="task"></h2>
+    <div id="hint" aria-live="polite"></div>
+    <div id="controls"></div>
+  </div>
+</section>
+</main>
+<dialog aria-labelledby="heading"><article>
+  <nav><a href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"></a><h2 id="heading"></h2><button data-do="close" data-icon="close"></button></nav>
+  <div id="content"></div>
+  <footer></footer>
+</article></dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="recipe.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

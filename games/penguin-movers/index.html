@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="penguin-movers">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">企鹅搬家公司</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<main>
+  <header>
+    <a href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <button id="help" data-icon="help" data-i18n-label="help"></button>
+    <button id="pause" data-icon="pause" data-i18n-label="pause"></button>
+  </header>
+  <section id="floor"><canvas width="400" height="500" tabindex="0" role="application"></canvas></section>
+  <aside>
+    <div id="job">
+      <button id="levels" data-icon="levels"><b></b></button>
+      <div id="item"><canvas width="248" height="124"></canvas><span></span></div>
+      <div id="record"><div class="stars"></div><span></span></div>
+    </div>
+    <div id="note"><div id="clue"></div><div id="message" role="status"></div></div>
+    <div id="tools">
+      <button id="undo" data-icon="undo"><span data-i18n="undo"></span></button>
+      <button id="hint" data-icon="hint"><span data-i18n="hint"></span></button>
+      <button id="retry" data-icon="retry"><span data-i18n="retry"></span></button>
+    </div>
+  </aside>
+</main>
+<dialog aria-labelledby="heading">
+  <header><a href="../../games.html" data-icon="back" data-i18n-label="common.back"></a><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="close"></button></header>
+  <article></article>
+  <footer></footer>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="rooms.js"></script>
+<script src="physics.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

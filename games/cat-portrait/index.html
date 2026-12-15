@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cat-portrait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="cat-portrait.title">猫咪照相馆</title>
+<script src="../../game-loader.js?v=1" data-scripts="5" data-load-images=".tools img,#snap img"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M20 12H4m8-8-8 8 8 8"/></svg></a>
+<h1 data-i18n="cat-portrait.title"></h1>
+<button id="album" data-i18n-label="cat-portrait.album" data-i18n-title="cat-portrait.album"><svg viewBox="0 0 24 24"><path d="m5 6-3 1 3 15 14-3-.5-2M6 2l16 1-1 14-16-1Z M6 13l5-5 4 4 3-2 3 4"/><circle cx="17" cy="7" r="1"/></svg></button>
+<button id="help" data-i18n-label="cat-portrait.help" data-i18n-title="cat-portrait.help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9c0-4 6-4 6 0 0 3-3 2-3 5m0 3v.2"/></svg></button>
+<button id="pause" data-i18n-label="cat-portrait.pause" data-i18n-title="cat-portrait.pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+</header>
+<section class="meta">
+<button id="book"><span></span>⌄</button>
+<div class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M10 1h4m-2 4V1m0 7v5l3 2"/></svg><b id="time"></b></div>
+<button id="retry" data-i18n-label="cat-portrait.again" data-i18n-title="cat-portrait.again"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg></button>
+</section>
+<section class="stage">
+<div id="frame">
+<canvas width="1080" height="792" role="img" data-i18n-label="cat-portrait.title"></canvas>
+<i></i><i></i><i></i><i></i>
+<div id="guides"></div>
+<div id="prop"></div>
+</div>
+</section>
+<section class="deck">
+<div id="meter"><b id="focused"></b><b id="gold"></b><b id="moves"></b></div>
+<p id="hint" aria-live="polite"></p>
+<div class="tools">
+<button><img src="assets/wand.webp" alt=""><span data-i18n="cat-portrait.wand"></span><small>0.8 s</small></button>
+<button><img src="assets/bell.webp" alt=""><span data-i18n="cat-portrait.bell"></span><small>0.3 s</small></button>
+<button><img src="assets/fish.webp" alt=""><span data-i18n="cat-portrait.fish"></span><small>1.3 s</small></button>
+</div>
+<button id="snap"><img src="assets/camera.webp" alt=""><span data-i18n="cat-portrait.snap"></span></button>
+</section>
+</main>
+<div id="veil" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading">
+<div class="bar"><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">←</a><h2 id="heading"></h2><button id="close">×</button></div>
+<div id="content"></div>
+<footer></footer>
+</article></div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="studio.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body></html>

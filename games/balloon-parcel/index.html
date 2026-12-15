@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="balloon-parcel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">气球快递员</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-icon="back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <button data-icon="help" id="help" data-i18n-label="help" data-i18n-title="help"></button>
+    <button data-icon="pause" id="pause" data-i18n-label="pause" data-i18n-title="pause"></button>
+  </header>
+  <div id="stats">
+    <button data-icon="grid" id="orders" data-i18n-title="orders"><b></b></button>
+    <span id="stars"><img src="assets/star.webp" alt=""><b></b></span>
+    <span id="letters" data-icon="mail"><b></b></span>
+  </div>
+  <section id="zone"><canvas role="img" data-i18n-label="goal"></canvas></section>
+  <section id="desk">
+    <div id="cargo">
+      <img alt="">
+      <div><h2></h2><span></span></div>
+      <strong id="speed"></strong>
+    </div>
+    <div id="hint" role="status"></div>
+    <div id="count">
+      <img src="assets/red.webp" alt="">
+      <img src="assets/mint.webp" alt="">
+      <img src="assets/gold.webp" alt="">
+      <img src="assets/red.webp" alt="">
+      <b></b>
+    </div>
+    <div id="fly">
+      <button id="minus" data-i18n-label="minus"><strong>−</strong><span>↓</span></button>
+      <button id="reset" data-icon="reset" data-i18n-label="reset" data-i18n-title="reset"></button>
+      <button id="plus" data-i18n-label="plus"><strong>+</strong><span>↑</span></button>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="head">
+  <div id="sheet">
+    <div id="bar">
+      <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back" data-icon="back"></a>
+      <h2 id="head"></h2>
+      <button id="close" data-icon="close" data-i18n-label="close"></button>
+    </div>
+    <div id="content"></div>
+    <div id="actions"></div>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="flight.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

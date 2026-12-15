@@ -1,0 +1,110 @@
+*{box-sizing:border-box}
+:root{--paper:#fffdf3;--edge:#d8d3be;--ink:#494636;--green:#4b6b56;--ochre:#af502d;color:var(--ink);font:16px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f3eb}
+body{margin:0;background-image:var(--grain)}
+main{margin:auto;height:100vh;height:100dvh;width:100%;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;gap:16px 32px;align-content:center;justify-content:center;grid-template-areas:"head head" "floor side";grid-template-rows:auto minmax(250px,min(810px,calc(100dvh - 112px),72vw));grid-template-columns:min(648px,calc(80dvh - 90px),57.6vw,calc(100vw - 310px)) clamp(245px,24vw,302px);user-select:none;-webkit-user-select:none}
+main>header{grid-area:head}
+header{display:flex;align-items:center;gap:5px}
+h1,h2{font:600 clamp(22px,2.2vw,32px)/1.12 "KaiTi","STKaiti","Kaiti SC",Georgia,serif;flex:1;margin:0 4px;text-align:center;letter-spacing:.025em;text-wrap:balance}
+button,a{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;color:var(--green);background:none;border:none;text-decoration:none;padding:0 6px;border-radius:11px;transition:background .15s,transform .14s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button svg,a svg,#clue svg{width:24px;height:24px;flex:none}
+header a{font-size:14px}
+header a svg{width:23px}
+header button{border:1px solid #d6d6c5;border-radius:50%;background:#fffdf390}
+button:disabled{cursor:default;color:#868879;opacity:.66}
+:focus-visible{outline:3px solid #a56834;outline-offset:2px}
+#floor{grid-area:floor;position:relative;min-width:0;min-height:0;display:grid;place-items:center}
+#floor canvas{position:absolute;touch-action:none;cursor:grab;border-radius:3%;box-shadow:0 5px 10px #62491e17,0 2px 1px #87613633}
+#floor canvas:active{cursor:grabbing}
+aside{grid-area:side;display:flex;flex-direction:column;gap:18px;align-self:center}
+#job{background:var(--paper) var(--grain);padding:18px 18px 17px;box-shadow:0 4px 7px #58381e0e;border:1px solid var(--edge);border-radius:15px 12px 16px 13px;display:grid;gap:14px}
+#levels{color:var(--paper);background:var(--green);font-size:17px;gap:12px;border-radius:10px 12px 10px 11px}
+#item{display:flex;flex-direction:column;align-items:center;gap:6px;font:600 23px/1.3 KaiTi,"STKaiti",Georgia,serif}
+#item canvas{width:124px}
+#record{border-top:1px dashed var(--edge);padding-top:14px;display:flex;align-items:center;justify-content:space-between;font-size:15px}
+.stars{display:flex;align-items:center;gap:1px}
+.stars svg{width:26px;height:26px}
+#record span{font-variant-numeric:tabular-nums}
+#note{display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:4px;min-height:72px}
+#clue{color:var(--ochre);display:flex}
+#clue svg{width:32px;height:32px}
+#message{line-height:1.5;text-wrap:pretty}
+#tools,footer{display:flex;align-items:stretch;justify-content:center;gap:9px}
+#tools button,footer button{flex:1;padding:8px 3px;color:var(--ink);border:1px solid #cfcab4;background:var(--paper) var(--grain);box-shadow:0 2px 0 #d9d5c4}
+#tools button{flex-direction:column;font-size:14px;gap:3px}
+#tools button svg{color:var(--green)}
+#tools #hint{background:#ffefc8;color:#64471d;border-color:#d9b875;box-shadow:0 2px 0 #d9b875}
+#tools #hint svg{color:#996224}
+#tools #hint[aria-pressed=true]{background:#ffdf96;outline:2px solid #af692c;outline-offset:1px}
+dialog{width:min(428px,96vw);border:1px solid var(--edge);background:var(--paper) var(--grain);border-radius:20px;padding:13px 18px 20px;max-height:94vh;max-height:94dvh;max-width:96vw;color:inherit;box-shadow:0 9px 32px #462c1222}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#38362660}
+h2{font-size:23px}
+article{text-align:center;margin:12px 0;overflow:auto;overscroll-behavior:contain}
+article p{margin:7px 0}
+article .stars{justify-content:center}
+article .stars svg{width:42px;height:42px}
+article canvas{width:min(230px,70vw,40dvh)}
+article .instructions{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:11px;text-align:left;font-size:15px}
+.instructions svg{width:25px;height:25px;color:var(--green)}
+#jobs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:4px}
+#jobs button{flex-direction:column;gap:0;background:#f4f0e4}
+#jobs button[aria-current]{outline:2px solid var(--green);background:#e5efd8}
+#jobs .stars svg{width:12px;height:12px}
+footer button:last-child{color:white;background:var(--green);border-color:var(--green)}
+:is(h1,h2,#item):not(:lang(zh),:lang(ja),:lang(ko)){font-family:Georgia,serif}
+@media(hover:hover){button:enabled:hover,a:hover{background-color:#e7ebd9;transform:translateY(-1px)}#levels:hover,footer button:last-child:hover{background-color:#385b43}}
+button:enabled:active,a:active{transform:translateY(1px) scale(.975)}
+@media(max-height:660px) and (orientation:landscape){
+  main{gap:5px 20px;grid-template-areas:"floor head" "floor side";grid-template-columns:min(49vw,calc(80dvh - 20px)) min(44vw,300px);grid-template-rows:auto auto}
+  header a span,h1,#item canvas{display:none}
+  header a{margin-right:auto}
+  aside{gap:7px}
+  #job{grid-template-columns:auto 1fr;align-items:center;gap:6px 10px;padding:6px 10px}
+  #record{grid-column:1/-1;padding-top:4px;font-size:14px}
+  #item{font-size:18px}
+  #levels{font-size:15px;gap:6px}
+  #note{min-height:52px;font-size:14px}
+  #message{line-height:1.24}
+  #tools button{padding:4px 0;font-size:13px}
+  #floor{height:calc(100dvh - 24px);max-height:610px;align-self:center}
+  dialog{padding:6px 10px 10px;width:min(560px,96vw)}
+  article{margin:5px 0}
+  #jobs{grid-template-columns:repeat(8,1fr)}
+  article canvas{width:120px}
+  .instructions{padding-inline:6px}
+}
+@media(orientation:portrait),(max-width:695px) and (min-height:661px){
+  main{grid-template-areas:"head" "job" "floor" "note" "tools";grid-template-columns:min(100%,660px);grid-template-rows:auto auto minmax(220px, min(810px,122vw)) auto auto;gap:clamp(6px,1.5vh,16px);padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+  aside{display:contents}
+  #job{grid-area:job;grid-template-columns:auto 1fr auto;align-items:center;padding:5px 9px;gap:6px}
+  #levels{font-size:15px;gap:6px;padding:0 10px}
+  #item{font-size:18px}
+  #item canvas{display:none}
+  #record{padding:0;border:0;flex-direction:column;font-size:13px}
+  #record svg{width:21px;height:21px}
+  #tools{grid-area:tools}
+  #tools button{flex-direction:row;padding:9px 1px;gap:6px}
+  #note{grid-area:note;font-size:15px;min-height:46px}
+  #message{line-height:1.35}
+  header a span{display:none}
+  h1{font-size:clamp(18px,5.5vw,28px)}
+}
+@media(max-width:365px){
+  main{gap:5px;padding-inline:7px}
+  #job{padding:4px}
+  #levels{padding:0 5px}
+  #item{font-size:16px}
+  #note{font-size:14px;gap:6px}
+  #tools{gap:5px}
+  #tools button{gap:3px;font-size:13px}
+  h2{font-size:20px}
+  dialog{padding:8px 7px 12px}
+  #jobs{gap:3px}
+}
+@media(max-height:370px) and (orientation:landscape){
+  #tools button{padding:3px 0}
+  #note{min-height:46px}
+  #record{padding-top:2px}
+  #job{gap:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,17 @@
+{
+  "title": "猫咪照相馆",
+  "description": "晃晃羽毛，摇响小铃，趁猫咪们都看镜头拍张全家福。",
+  "category": "休闲",
+  "path": "./games/cat-portrait/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/cat-portrait/cover-play.webp",
+  "locales": {
+    "en": {"title":"Kitty Photo Studio","description":"Wave a feather or shake a bell. Catch the moment every kitten looks your way."},
+    "ja": {"title":"ねこ写真館","description":"猫じゃらしや鈴で気を引いて、みんながこっちを向いたらパチリ！"},
+    "ko": {"title":"고양이 사진관","description":"깃털을 흔들고 방울을 울려 보세요. 모두 카메라를 볼 때 찰칵!"},
+    "fr": {"title":"Studio félin","description":"Agite une plume ou un grelot et prends la photo quand tous les chats te regardent."},
+    "de": {"title":"Katzenfotostudio","description":"Wackle mit der Feder oder läute das Glöckchen. Drück ab, wenn alle Katzen in die Kamera schauen."},
+    "es": {"title":"Estudio felino","description":"Agita una pluma o un cascabel y haz la foto cuando todos los gatos miren a cámara."},
+    "pt-BR": {"title":"Estúdio felino","description":"Balance a pena ou o guizo e tire a foto quando todos os gatos olharem para a câmera."}
+  }
+}

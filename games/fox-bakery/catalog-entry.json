@@ -1,0 +1,17 @@
+{
+  "title": "狐狸面包房",
+  "description": "帮小狐狸揉面、包馅、切花，烤一炉森林客人最爱的动物面包。",
+  "category": "休闲",
+  "path": "./games/fox-bakery/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/fox-bakery/cover-play.webp",
+  "locales": {
+    "en": {"title":"Fox Bakery","description":"Knead, fill and shape little animal buns for the woodland crowd. Pull them out just as they turn golden."},
+    "ja": {"title":"キツネのパン屋","description":"こねて、包んで、切り込みを入れて。森のお客さんに動物パンを焼こう。"},
+    "ko": {"title":"여우 빵집","description":"반죽하고 속을 채워 숲속 손님들이 좋아하는 동물 빵을 노릇하게 구워 보세요."},
+    "fr": {"title":"Le fournil du renard","description":"Pétris, garnis et façonne des pains en forme d’animaux pour les gourmands de la forêt."},
+    "de": {"title":"Fuchsbäckerei","description":"Knete, fülle und forme kleine Tierbrötchen und backe sie für deine Waldgäste goldbraun."},
+    "es": {"title":"El horno del zorro","description":"Amasa, rellena y hornea panecillos con forma de animales al gusto de tus vecinos del bosque."},
+    "pt-BR": {"title":"Padaria da Raposa","description":"Sove, recheie e asse pãezinhos em forma de bichos para os clientes da floresta."}
+  }
+}

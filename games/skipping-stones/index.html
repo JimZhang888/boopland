@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="skipping">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="skipping.title">打水漂</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="lake.css">
+<main>
+<header class="topbar">
+  <a href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="skipping.title"></h1>
+  <button id="help" data-icon="help" data-i18n-label="skipping.help" data-i18n-title="skipping.help"></button>
+  <button id="pause" data-icon="pause" data-i18n-label="skipping.pause" data-i18n-title="skipping.pause"></button>
+</header>
+<section id="bar">
+  <button id="levels" data-icon="grid" data-i18n-label="skipping.levels"><strong></strong><span></span></button>
+  <div id="goal"></div>
+  <button id="mode" data-icon="cup"></button>
+</section>
+<div id="stage">
+  <canvas id="lake" role="img"></canvas>
+  <div id="live"></div>
+</div>
+<footer>
+  <div id="notes" role="status"><b id="headline"></b><span id="hint"></span></div>
+  <div id="tray"></div>
+  <div id="actions">
+    <button id="retry" data-icon="retry" data-i18n-label="skipping.retry" data-i18n-title="skipping.retry"></button>
+    <button id="next" class="primary" hidden></button>
+  </div>
+</footer>
+</main>
+<dialog aria-labelledby="heading">
+  <header><a href="../../games.html" data-icon="back" data-i18n-label="common.back" data-i18n-title="common.back"></a><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="skipping.close"></button></header>
+  <article></article>
+  <div id="options"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="paint.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

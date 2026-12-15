@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="mb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="mb.title">磁铁总动员</title>
+<script src="../../game-loader.js?v=1" data-scripts="7"></script>
+<script defer src="../../analytics.js"></script>
+<link rel="icon" href="assets/bot.webp">
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="paper.css">
+<main>
+<header>
+<a id="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span data-icon="back"></span><span data-i18n="common.back"></span></a>
+<h1 data-i18n="mb.title"></h1>
+<div><button id="help" data-icon="help" data-i18n-label="mb.help"></button><button id="pause" data-icon="pause" data-i18n-label="mb.pause"></button></div>
+</header>
+<section id="play">
+<div id="board" class="paper-panel"><canvas></canvas><div id="switches"></div></div>
+<div id="dash">
+<button id="map" data-i18n-label="mb.map"><span data-icon="grid"></span><span id="number"></span></button>
+<div id="energy"><span data-i18n="mb.moves"></span><strong id="charge"></strong><div id="cells"></div></div>
+<div id="medal"><span data-icon="medal"></span><span data-i18n="mb.flips"></span><b id="score"></b></div>
+<div id="collected"><span data-icon="star"></span><b id="count"></b></div>
+</div>
+<div id="lower">
+<div id="key"><span class="blue"><img src="assets/pull.webp" alt=""><span data-i18n="mb.pull"></span></span><span class="red"><img src="assets/push.webp" alt=""><span data-i18n="mb.push"></span></span></div>
+<div id="talk"><img src="assets/bot.webp" alt=""><div id="message" role="status"></div></div>
+<div id="tools">
+<button id="coast" class="primary" data-action="-1"><span data-icon="glide"></span><span data-i18n="mb.glide"></span></button>
+<button id="undo" data-icon="undo" data-i18n-label="mb.undo"></button>
+<button id="again" data-icon="reset" data-i18n-label="mb.retry"></button>
+<button id="eye" data-icon="eye" data-i18n-label="mb.preview"></button>
+<button id="hint" data-icon="hint" data-i18n-label="mb.hint"></button>
+</div>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="heading">
+<div class="modalHead"><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="mb.close"></button></div>
+<div id="content"></div>
+<div id="actions"></div>
+<a class="home" href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="physics.js"></script>
+<script src="rails.js"></script>
+<script src="levels.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

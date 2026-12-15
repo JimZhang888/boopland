@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="sandcastle-bay">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">沙滩城堡</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header>
+    <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="title"></h1>
+    <button id="levels"></button>
+    <button class="icon" id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+    <button class="icon" id="pause" data-i18n-label="pause" data-i18n-title="pause"></button>
+  </header>
+  <section id="field">
+    <div class="stats">
+      <div class="health" data-i18n-title="life"><span>♥</span><strong id="hp"></strong><div class="meter"><b></b></div></div>
+      <button id="front"></button>
+      <button id="preview" data-i18n-title="forecast" data-i18n-label="forecast"></button>
+    </div>
+    <div class="stage"><canvas id="map" tabindex="0" data-i18n-label="guide"></canvas></div>
+  </section>
+  <aside>
+    <div class="voice"><img id="mate" alt="" src="assets/crab.webp"><div role="status" id="tip"></div></div>
+    <div id="tools"></div>
+    <div class="actions">
+      <button class="icon" id="undo" data-i18n-title="undo" data-i18n-label="undo"></button>
+      <button class="icon" id="reset" data-i18n-title="reset" data-i18n-label="reset"></button>
+      <button id="speed" data-i18n-label="speed" data-i18n-title="speed"></button>
+      <button id="go"></button>
+    </div>
+  </aside>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="dialogtop"><h2 id="heading"></h2><button class="icon" id="close" data-i18n-label="close">×</button></div>
+  <div id="content"></div>
+  <div id="choices"></div>
+  <a href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script><script src="words.js"></script>
+<script src="engine.js"></script><script src="paint.js"></script><script src="game.js"></script>
+</body>
+</html>

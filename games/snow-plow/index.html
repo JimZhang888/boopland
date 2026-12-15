@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="snow-plow">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="snow-plow.title">铲雪小队</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<main>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back" data-icon="back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="snow-plow.title"></h1>
+    <button id="help" data-icon="help" data-i18n-label="snow-plow.help"></button>
+    <button id="pause" data-icon="pause" data-i18n-label="snow-plow.pause"></button>
+  </header>
+  <section id="board"><canvas tabindex="0" role="application" data-i18n-label="snow-plow.drive"></canvas></section>
+  <div id="sheet">
+    <div class="row">
+      <button id="levels" data-i18n-label="snow-plow.levels"><b></b><span></span><i data-icon="down"></i></button>
+      <strong id="time" data-icon="clock"><span></span></strong>
+    </div>
+    <div class="meters">
+      <div id="clean"><span data-i18n="snow-plow.clean"></span><b></b><div class="track"><i></i></div></div>
+      <div id="haul"><span data-i18n="snow-plow.haul"></span><b></b><div class="track"><i></i></div></div>
+    </div>
+    <div id="guide"><img src="map.webp" alt=""><span role="status"></span></div>
+    <div class="actions">
+      <button id="sweep"><img src="brush.webp" alt=""><span></span></button>
+      <button id="garage"><i data-icon="tool"></i><span data-i18n="snow-plow.garage"></span><b></b></button>
+    </div>
+  </div>
+</main>
+<dialog aria-labelledby="heading">
+  <div class="paper">
+    <div class="row"><a href="../../games.html" data-icon="back" data-i18n-label="common.back"></a><h2 id="heading"></h2><button id="close" data-icon="close" data-i18n-label="snow-plow.close"></button></div>
+    <div id="content"></div>
+    <footer></footer>
+  </div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="snow.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

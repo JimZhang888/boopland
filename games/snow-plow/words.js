@@ -1,0 +1,47 @@
+(() => {
+  const lines=[["title","铲雪小队","Snow Patrol","雪かき隊","제설 대원","Équipe de déneigement","Schneeräumteam","Equipo quitanieves","Equipe limpa-neve"],
+    ["help","驾驶手册","Driver’s guide","運転ガイド","운전 안내","Guide de conduite","Fahranleitung","Guía de conducción","Guia de direção"],
+    ["pause","休息一下","Paused","休憩中","일시 정지","Pause","Pause","Pausa","Pausa"],
+    ["levels","选择关卡","Routes","コース選択","코스 선택","Parcours","Strecken","Rutas","Rotas"],
+    ["clean","清扫","Cleared","除雪","제설","Dégagé","Geräumt","Limpio","Limpo"],
+    ["haul","运走","Hauled","搬出","운반","Évacué","Abtransport","Retirado","Removido"],
+    ["garage","车库","Garage","車庫","차고","Garage","Garage","Garaje","Oficina"],
+    ["close","关闭","Close","閉じる","닫기","Fermer","Schließen","Cerrar","Fechar"],
+    ["area0","道路","Road","道路","도로","Route","Straße","Calle","Rua"],
+    ["area1","停车场","Parking","駐車場","주차장","Parking","Parkplatz","Aparcamiento","Estacionamento"],
+    ["area2","校园","School","校庭","학교","École","Schule","Escuela","Escola"],
+    ["area3","庭院","Yard","中庭","안뜰","Cour","Innenhof","Patio","Pátio"],
+    ["sweep","扫雪","Sweep","掃く","쓸기","Balayer","Kehren","Barrer","Varrer"],
+    ["win","清扫完成","All clear!","除雪完了！","제설 완료!","Voie libre !","Bahn frei!","¡Vía libre!","Tudo limpo!"],
+    ["loss","时间到了","Time’s up","時間切れ","시간 종료","Temps écoulé","Zeit abgelaufen","Tiempo agotado","Tempo esgotado"],
+    ["final","全线通车！","All routes open!","全線開通！","전 구간 개통!","Tout est ouvert !","Alles frei!","¡Rutas abiertas!","Rotas livres!"],
+    ["retry","重试","Retry","やり直す","재시도","Rejouer","Neustart","Reintentar","Repetir"],
+    ["next","下一关","Next","次へ","다음","Suite","Weiter","Siguiente","Próxima"],
+    ["resume","继续","Resume","続ける","계속","Reprendre","Weiter","Seguir","Continuar"],
+    ["best","最快用时 {n} 秒","Best time {n} s","最速 {n} 秒","최고 기록 {n}초","Record {n} s","Bestzeit {n} s","Récord {n} s","Recorde {n} s"],
+    ["blade","铲斗","Blade","ブレード","삽날","Lame","Schild","Pala","Pá"],
+    ["tire","轮胎","Tires","タイヤ","타이어","Pneus","Reifen","Neumáticos","Pneus"],
+    ["brush","滚刷","Brush","ブラシ","브러시","Brosse","Bürste","Cepillo","Escova"],
+    ["bladeInfo","加宽清扫范围","Wider path","除雪幅アップ","제설 폭 증가","Passage plus large","Breitere Spur","Mayor anchura","Faixa mais larga"],
+    ["tireInfo","提速，厚雪中更稳","Faster in deep snow","深雪でも速く","눈길 속도 향상","Plus vite dans la neige","Mehr Tempo im Schnee","Más tracción y velocidad","Mais velocidade na neve"],
+    ["brushInfo","扫得更远，充能更快","More range, faster recharge","範囲と充電速度アップ","범위와 충전 속도 증가","Portée et recharge accrues","Mehr Reichweite und Ladetempo","Más alcance y recarga","Mais alcance e recarga"],
+    ["earn","用关卡星星升级","Spend route stars on upgrades","星で強化しよう","별로 장비를 강화하세요","Utilise tes étoiles ici","Mit Sternen aufrüsten","Mejora con estrellas","Melhore com estrelas"],
+    ["replace","换关将重新出发","Switching routes starts a new run.","別のコースは最初からです。","코스를 바꾸면 새로 시작합니다.","Changer de parcours lance une nouvelle partie.","Beim Wechsel beginnt eine neue Fahrt.","Cambiar de ruta inicia otra partida.","Mudar de rota inicia outra partida."],
+    ["temp","存储不可用，进度只保留在本页。","Storage unavailable. Progress lasts for this session only.","保存できません。このページでのみ有効です。","저장 불가. 이 페이지에서만 진행됩니다.","Sauvegarde indisponible. Progression temporaire.","Speichern nicht möglich. Fortschritt nur hier gültig.","Sin almacenamiento. Progreso temporal.","Sem armazenamento. Progresso temporário."],
+    ["drive","点按或拖动来开车，把雪推到路边。","Tap or drag to plow snow to the edges.","タップかドラッグで雪を端に寄せよう。","누르거나 드래그해 눈을 가장자리로 미세요.","Touche ou fais glisser pour pousser la neige au bord.","Tippe oder ziehe, um Schnee an den Rand zu schieben.","Toca o arrastra para empujar la nieve al borde.","Toque ou arraste para empurrar a neve até a borda."],
+    ["basic","清扫率按露出的路面算。限时内达标，驶入右侧箭头出口。","Exposed pavement counts. Meet the targets and drive to the right arrow before time runs out.","露出した路面が得点。時間内に目標を達成して右の矢印へ。","드러난 노면이 점수입니다. 시간 내에 목표를 달성하고 오른쪽 화살표로 가세요.","Seul le sol dégagé compte. Atteins les objectifs et rejoins la flèche à droite avant la fin.","Freier Boden zählt. Erreiche die Ziele und fahre rechtzeitig zum Pfeil rechts.","Cuenta el suelo despejado. Cumple las metas y llega a la flecha derecha a tiempo.","O chão descoberto conta. Cumpra as metas e chegue à seta à direita a tempo."],
+    ["blue","把雪推到蓝色雪花，或按扫雪运走附近积雪。","Push snow to the blue flake or sweep to haul nearby snow.","青い結晶へ雪を押すか、掃いて周囲の雪を運ぼう。","파란 눈송이로 밀거나 쓸기로 주변 눈을 옮기세요.","Pousse vers le flocon bleu ou balaie pour évacuer la neige.","Zum blauen Kristall schieben oder Schnee in der Nähe wegkehren.","Empuja al copo azul o barre para retirar nieve cercana.","Empurre até o floco azul ou varra a neve próxima."],
+    ["avoid","红框内禁止堆雪。出现叹号就把雪推开或扫走。","Keep red bays clear. Push or sweep away snow marked !","赤枠は雪置き禁止。！の雪は押すか掃こう。","빨간 칸은 비워 두세요. 느낌표가 뜨면 밀거나 쓸어내세요.","Garde les cases rouges libres. Au signe ! pousse ou balaie.","Rote Felder frei halten. Bei ! Schnee wegschieben oder kehren.","Deja libres las zonas rojas. Si aparece !, empuja o barre.","Deixe a área vermelha livre. Ao ver !, empurre ou varra."],
+    ["bad","红框被堵！开到叹号旁按扫雪，或向外推。","Blocked! Sweep by the ! or push the snow out.","赤枠に雪！近くで掃くか押し出そう。","막혔어요! 느낌표 근처에서 쓸거나 밀어내세요.","Case bloquée ! Balaie près du signe ou pousse la neige dehors.","Blockiert! Am ! kehren oder Schnee hinausschieben.","¡Bloqueo! Barre junto al signo o empuja la nieve fuera.","Bloqueio! Varra junto ao sinal ou empurre a neve para fora."],
+    ["exit","道路已通，开到右侧绿色箭头！","Drive to the green arrow on the right!","右の緑の矢印へ！","오른쪽 녹색 화살표로 가세요!","Rejoins la flèche verte à droite !","Zum grünen Pfeil rechts fahren!","¡Ve a la flecha verde de la derecha!","Vá até a seta verde à direita!"],
+    ["use","靠近雪堆，按扫雪把它运走。","Drive near a bank and sweep it away.","雪山に近づいて掃おう。","눈더미 근처에서 쓸어내세요.","Approche d’un tas et balaie.","Fahre zum Schneehaufen und kehre ihn weg.","Acércate a un montón y barre.","Chegue perto do monte e varra."],
+    ["charge","继续开车为滚刷充能，满格后再扫雪。","Drive to recharge the brush. Sweep when full.","走って充電し、満タンで掃こう。","달려서 충전한 뒤 다시 쓸어내세요.","Roule pour recharger la brosse avant de balayer.","Fahren lädt die Bürste wieder auf. Dann kehren.","Conduce para recargar el cepillo y volver a barrer.","Dirija para recarregar a escova e varrer de novo."],
+    ["empty","附近没有积雪，再靠近一点。","No snow nearby. Move closer.","近くに雪がありません。","눈에 더 가까이 가세요.","Pas de neige ici. Rapproche-toi.","Kein Schnee hier. Fahr näher heran.","No hay nieve cerca. Acércate.","Sem neve por perto. Chegue mais perto."],
+    ["medals","过关得一星。清扫超目标 9 个百分点、剩时至少 45% 各加一星。","One star for finishing. Earn one more for 9 extra clearing points and one for 45% time left.","クリアで星1つ。除雪目標を9ポイント上回ると＋1、残り時間45%以上で＋1。","완료 시 별 하나. 제설 목표보다 9%p 더 달성하거나 시간 45% 이상을 남기면 각각 별 하나 추가.","Une étoile à l’arrivée. Une de plus pour 9 points de dégagement en plus, une pour 45 % de temps restant.","Ein Stern fürs Ziel. Je einer extra für 9 Prozentpunkte mehr und 45 % Restzeit.","Una estrella por terminar. Una más por 9 puntos extra de limpieza y otra por conservar el 45 % del tiempo.","Uma estrela por concluir. Mais uma por 9 pontos extras de limpeza e outra por sobrar 45% do tempo."],
+    ["keys","方向键驾驶，空格扫雪，Esc 暂停。","Arrow keys drive, Space sweeps, Esc pauses.","矢印で運転、スペースで掃く、Escで休憩。","방향키 운전, 스페이스 쓸기, Esc 일시 정지.","Flèches pour conduire, espace pour balayer, Échap pour la pause.","Pfeiltasten fahren, Leertaste kehrt, Esc pausiert.","Flechas para conducir, espacio para barrer y Esc para pausa.","Setas para dirigir, espaço para varrer e Esc para pausar."]]
+  const words={}
+  ;['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((lang,i)=>{
+    words[lang]=Object.fromEntries(lines.map(row=>[row[0],row[i+1]]))
+  })
+  BooplandI18n.register('snow-plow',words)
+})()

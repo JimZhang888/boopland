@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hotpot-party">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">火锅争夺战</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="arrow" viewBox="0 0 28 28"><path d="M11 6 3 14l8 8M4 14q12 -1 20 0"/></symbol>
+  <symbol id="clock" viewBox="0 0 28 28"><path fill="#ffe1a0" d="M14 5C27 4 29 25 14 25S0 5 14 5ZM11 2h6M14 2v3m9 0-2 2M14 9v6l4 2"/></symbol>
+  <symbol id="bowl" viewBox="0 0 28 28"><path fill="#fde5b5" d="M2 12q12 1 24 0c-1 15-23 14-24 0ZM9 24h10"/><path d="M9 9C11 6 6 6 9 3M15 9C17 6 11 6 15 2M17 12l7-8m-4 8 6-5"/></symbol>
+ </defs>
+</svg>
+<main>
+<header>
+ <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+ <h1><svg><use href="#bowl"/></svg><span data-i18n="title"></span></h1>
+ <div id="status" hidden><span id="round"></span><svg><use href="#clock"/></svg><b id="seconds"></b><span id="boost"></span></div>
+ <nav>
+ <button id="help" data-i18n-label="help" data-i18n-title="help"><svg viewBox="0 0 28 28"><path d="M14 2C30 1 30 26 14 26S-2 2 14 2ZM10 10C10 4 21 6 17 12Q14 14 14 16M14 20v.8"/></svg></button>
+ <button id="pause" hidden data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 28 28"><path fill="#9aac87" d="M6 5h5l-.3 18H6ZM17 5h5l-.3 18H17Z"/></svg></button>
+ </nav>
+</header>
+<section id="stage"><canvas role="img" tabindex="0" data-i18n-label="goal"></canvas></section>
+<footer>
+ <div id="hint" role="status"></div>
+ <div id="setup">
+  <div class="pick"><button id="solo" data-i18n="solo"></button><button id="duo" data-i18n="duo"></button></div>
+  <div class="pick"><button id="quick" data-i18n-title="quick"><svg><use href="#clock"/></svg>30 s</button><button id="series" data-i18n-title="series">3 × 20 s</button></div>
+  <button class="primary" id="start"><span data-i18n="start"></span><svg viewBox="0 0 28 28"><path d="m8 5 14 9-14 9Z" fill="#ffda92"/></svg></button>
+ </div>
+ <div id="best"></div>
+ <div id="legend" hidden></div>
+</footer>
+</main>
+<dialog aria-labelledby="heading">
+ <div class="top">
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arrow"/></svg></a>
+  <h2 id="heading"></h2>
+  <button id="close" data-i18n-label="close" data-i18n-title="close"><svg viewBox="0 0 28 28"><path d="m6 6 16 16M6 22 22 6"/></svg></button>
+ </div>
+ <article></article>
+ <div id="actions"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="kitchen.js"></script>
+<script src="paint.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "title": "磁铁总动员",
+  "description": "轻点磁铁，红推蓝吸。借惯性穿过旋转闸，带小机器人收齐星星回站充电。",
+  "category": "益智",
+  "path": "./games/magnet-bots/index.html",
+  "color": "#fcf2df",
+  "cover": "./games/magnet-bots/cover-play.webp",
+  "locales": {
+    "en": {"title":"Magnet Bots","description":"Red pushes, blue pulls. Glide past spinning gates, gather the stars and bring your bot home to charge."},
+    "ja": {"title":"マグネット大作戦","description":"赤で押して青で引こう。回転ゲートを抜け、星を集めてロボットを充電台へ。"},
+    "ko": {"title":"자석 대작전","description":"빨강은 밀고 파랑은 당겨요. 회전문을 지나 별을 모으고 로봇을 충전대로 보내세요."},
+    "fr": {"title":"Robots aimantés","description":"Le rouge repousse, le bleu attire. Passe les tourniquets et ramène ton robot et ses étoiles à la borne."},
+    "de": {"title":"Magnetroboter","description":"Rot stößt ab, Blau zieht an. Gleite durch Drehtore, sammle Sterne und bring den Roboter zur Ladestation."},
+    "es": {"title":"Robots magnéticos","description":"El rojo repele y el azul atrae. Cruza las barreras giratorias, recoge las estrellas y vuelve a la base de carga."},
+    "pt-BR": {"title":"Robôs magnéticos","description":"Vermelho repele, azul atrai. Passe pelas catracas, pegue as estrelas e leve o robô à base de recarga."}
+  }
+}

@@ -1,0 +1,58 @@
+'use strict';
+(()=>{
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const messages=Object.fromEntries(langs.map(l=>[l,{}]));
+  const rows={
+    title:'猫咪照相馆|Kitty Photo Studio|ねこ写真館|고양이 사진관|Studio félin|Katzenfotostudio|Estudio felino|Estúdio felino',
+    album:'本地相册|Album|アルバム|앨범|Album|Album|Álbum|Álbum',
+    help:'拍摄指南|Photo tips|撮影のコツ|촬영 안내|Conseils photo|Fototipps|Consejos|Dicas',
+    job:'委托|Job|依頼|의뢰|Mission|Auftrag|Encargo|Pedido',
+    jobs:'拍摄委托|Photo jobs|依頼一覧|촬영 의뢰|Missions|Aufträge|Encargos|Pedidos',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausa',
+    resume:'继续拍摄|Resume|再開|계속|Reprendre|Weiter|Continuar|Continuar',
+    again:'重拍|Retry|撮り直す|다시 찍기|Refaire|Nochmal|Repetir|Repetir',
+    next:'下一组|Next|次へ|다음|Suite|Weiter|Siguiente|Avançar',
+    close:'返回|Back|戻る|돌아가기|Retour|Zurück|Volver|Voltar',
+    keep:'收入相册|Save|保存|저장|Garder|Speichern|Guardar|Guardar',
+    download:'下载|Download|ダウンロード|다운로드|Télécharger|Herunterladen|Descargar|Baixar',
+    cancel:'取消|Cancel|やめる|취소|Annuler|Abbrechen|Cancelar|Cancelar',
+    remove:'确认删除|Delete|削除する|삭제|Supprimer|Löschen|Eliminar|Excluir',
+    delete:'删除照片|Delete photo|写真を削除|사진 삭제|Supprimer la photo|Foto löschen|Eliminar foto|Excluir foto',
+    confirm:'从相册永久删除这张照片？|Permanently delete this photo?|この写真を完全に削除しますか？|사진을 영구 삭제할까요?|Effacer cette photo définitivement ?|Dieses Foto endgültig löschen?|¿Borrar esta foto para siempre?|Apagar esta foto para sempre?',
+    photo:'照片|Photo|写真|사진|Photo|Foto|Foto|Foto',
+    empty:'拍完照点「收入相册」，搞笑的也可以！|Tap Save after a shot. Bloopers welcome!|撮影後に保存しよう。失敗写真も大歓迎！|촬영 후 저장하세요. 우스운 사진도 좋아요!|Après la photo, touche Garder. Même les ratés !|Nach dem Foto auf Speichern tippen. Auch bei Pannen!|Pulsa Guardar tras la foto. ¡También si sale mal!|Toque em Guardar depois da foto. Vale até careta!',
+    full:'相册已满。删除一张后可回来保存。|Album full. Delete one, then return to save.|満杯です。1枚消して戻ると保存できます。|앨범이 꽉 찼어요. 한 장 지우고 돌아오세요.|Album plein. Supprime une photo puis reviens.|Album voll. Lösche ein Foto und komm zurück.|Álbum lleno. Borra una foto y vuelve.|Álbum cheio. Apague uma foto e volte.',
+    offline:'存储不可用或已满，修改仅在本页保留。|Storage blocked or full. Changes may only last this session.|保存容量不足または利用不可。変更はこのページ限りです。|저장 공간 부족 또는 차단. 변경 사항은 이 페이지에서만 유지돼요.|Stockage bloqué ou plein. Modifications temporaires.|Speicher voll oder gesperrt. Änderungen nur für diese Sitzung.|Sin espacio o acceso. Los cambios son temporales.|Armazenamento cheio ou bloqueado. Alterações temporárias.',
+    damage:'已跳过损坏的记录。|Damaged records skipped.|壊れた記録を除外しました。|손상된 기록을 건너뛰었어요.|Données abîmées ignorées.|Fehlerhafte Daten übersprungen.|Se omitieron datos dañados.|Dados corrompidos ignorados.',
+    wand:'逗猫棒|Feather|猫じゃらし|깃털|Plume|Feder|Pluma|Pena',
+    bell:'摇铃|Bell|鈴|방울|Grelot|Glocke|Cascabel|Guizo',
+    fish:'鱼干|Fish|にぼし|말린 생선|Poisson|Fisch|Pescado|Peixe',
+    snap:'拍照|Snap|撮影|촬영|Photo !|Auslösen|Foto|Fotografar',
+    moves:'道具次数|Uses|使用|사용|Gestes|Einsätze|Usos|Usos',
+    start:'点气泡里的同款道具，等大家都亮起 ★ 或 ✓ 再拍照。|Tap the matching props. Shoot when all show ★ or ✓.|吹き出しと同じ道具をタップ。全員が★か✓で撮影！|말풍선과 같은 도구를 눌러요. 모두 ★ 또는 ✓일 때 촬영!|Touche les bons objets. Vise ★ ou ✓ pour chaque chat.|Tippe auf passende Dinge. Bei allen ★ oder ✓ auslösen.|Toca los objetos indicados. Dispara cuando todos tengan ★ o ✓.|Toque nos itens indicados. Fotografe todos com ★ ou ✓.',
+    slow:'Z 会多等 1.5 秒才转头，先逗它。|Z takes 1.5 s longer. Start with sleepy cats.|Zは1.5秒遅いので先に誘おう。|Z는 1.5초 더 걸려요. 먼저 유인해요.|Z prend 1,5 s de plus. Commence par lui.|Z braucht 1,5 s länger. Locke es zuerst.|Z tarda 1,5 s más. Empieza por él.|Z leva mais 1,5 s. Comece por ele.',
+    fast:'! 只专注 1.3 秒，算好它转头的时机。|! holds for just 1.3 s. Time the turn.|! は1.3秒だけ集中。振り向く時を合わせよう。|!는 1.3초만 집중해요. 타이밍을 맞춰요.|! ne tient que 1,3 s. Synchronise les regards.|! passt nur 1,3 s auf. Plane den Moment.|! solo posa 1,3 s. Calcula el momento.|! só posa por 1,3 s. Calcule o momento.',
+    dual:'两个图案任选一个。用另一个会让它重新转头。|Two icons? Either works. The next match resets the pose.|絵が2つならどちらでも。次の道具でポーズはリセット。|그림이 둘이면 하나만 써요. 또 쓰면 처음부터예요.|Deux images ? Au choix. Chaque objet assorti relance la pose.|Zwei Bilder? Eins reicht. Jeder Treffer startet die Pose neu.|Dos iconos, elige uno. Otro acierto reinicia la pose.|Dois ícones? Escolha um. Outro acerto reinicia a pose.',
+    match:'还有猫没看过来，试试它想要的道具。|Use the props in the remaining bubbles.|残りの吹き出しの道具も使おう。|남은 말풍선의 도구도 써 보세요.|Utilise les objets des bulles restantes.|Nutze die Dinge in den übrigen Blasen.|Usa los objetos de las burbujas restantes.|Use os itens dos balões restantes.',
+    wait:'正在转头，等所有气泡都变成 ★ 或 ✓。|Wait until every bubble shows ★ or ✓.|全部が★か✓になるまで待とう。|모두 ★ 또는 ✓가 될 때까지 기다려요.|Attends ★ ou ✓ dans chaque bulle.|Warte auf ★ oder ✓ in jeder Blase.|Espera a que todos tengan ★ o ✓.|Espere todos ficarem com ★ ou ✓.',
+    reset:'避开眨眼。走神了就再逗一次。|Watch for blinks. Lure distracted cats again.|まばたきに注意。よそ見したらもう一度。|눈 깜박임에 주의! 한눈팔면 다시 유인해요.|Évite les clignements. Attire à nouveau les distraits.|Achtung, Blinzeln! Locke abgelenkte Katzen erneut.|Evita parpadeos. Atrae de nuevo a los distraídos.|Cuidado com as piscadas. Chame de novo os distraídos.',
+    now:'都看过来了，快拍！|All eyes on you. Snap!|みんなこっちを見た！撮ろう！|모두 이쪽을 봐요. 찰칵!|Tous te regardent. Vite !|Alle schauen her. Jetzt!|¡Todos te miran! ¡Ya!|Todos olhando. Já!',
+    perfect:'完美全家福！|Perfect portrait!|最高の一枚！|완벽한 가족사진!|Portrait parfait !|Perfektes Foto!|¡Retrato perfecto!|Retrato perfeito!',
+    done:'24 组拍摄完成！|All 24 jobs complete!|全24組の撮影完了！|24팀 촬영 완료!|24 missions réussies !|24 Aufträge geschafft!|¡24 encargos listos!|24 pedidos concluídos!',
+    win:'全员入镜|All together|全員集合|모두 모였어요|Tous ensemble|Alle zusammen|Todos juntos|Todos juntos',
+    funny:'花絮一张|Outtake|おもしろ写真|웃긴 사진|Bêtisier|Pannenfoto|Toma falsa|Foto divertida',
+    auto:'时间到，自动拍摄。|Time up. Auto shot.|時間切れで自動撮影。|시간 종료로 자동 촬영했어요.|Temps écoulé. Photo auto.|Zeit um. Automatisch ausgelöst.|Se acabó el tiempo. Foto automática.|Tempo esgotado. Foto automática.',
+    idle:'走神了|Distracted|よそ見|한눈팔기|Distrait|Abgelenkt|Distracción|Distração',
+    blink:'眨眼了|Blink|まばたき|눈 깜박임|Clignement|Blinzeln|Parpadeo|Piscada',
+    jump:'跳走了|Jumped away|飛び出した|뛰어감|Saut|Weggesprungen|Salto|Pulou',
+    yawn:'打哈欠|Yawn|あくび|하품|Bâillement|Gähnen|Bostezo|Bocejo',
+    turn:'还在转头|Still turning|まだ振り向き中|고개 돌리는 중|En mouvement|Dreht sich noch|Aún girando|Ainda virando',
+    how:'点道具开始计时。所有喜欢它的猫都会转头，再次使用会重新计时。每组只拍一张，到时自动拍。|Tap a prop to start. Every cat that likes it turns. Reuse resets their pose. One shot per job, automatic at zero.|道具をタップすると開始。好きな猫が一斉に反応し、再使用でポーズがリセット。1回1枚、時間切れで自動撮影。|도구를 누르면 시작해요. 좋아하는 고양이가 모두 반응하며 또 쓰면 포즈가 초기화돼요. 한 번에 한 장, 시간이 끝나면 자동 촬영해요.|Touche un objet pour commencer. Tous ses fans réagissent. Le réutiliser relance leur pose. Une photo par essai, automatique à zéro.|Tippe zum Start ein Objekt an. Alle Fans reagieren. Erneutes Tippen startet ihre Pose neu. Ein Foto pro Versuch, bei null automatisch.|Toca un objeto para empezar. Reaccionan todos los gatos a los que les gusta. Repetir reinicia su pose. Una foto por intento, automática al llegar a cero.|Toque num item para começar. Todos que gostam dele reagem. Repetir reinicia a pose. Uma foto por tentativa, automática ao zerar.',
+    times:'道具下方是转头所需秒数。先用慢的，再用快的。气泡下的线会随注意力缩短。|Seconds under props show turn time. Try slow ones first. The line shrinks as attention fades.|道具の下は反応までの秒数。遅い順に使おう。線が縮むと集中が切れるよ。|도구 아래는 반응 시간(초)이에요. 느린 것부터 써요. 선이 줄면 집중이 풀려요.|Les secondes indiquent le délai. Essaie le plus lent en premier. Le trait diminue avec l’attention.|Sekunden zeigen die Reaktionszeit. Beginne langsam. Mit der Aufmerksamkeit schrumpft der Strich.|Los segundos indican la demora. Empieza por el más lento. La línea se acorta al perder atención.|Os segundos indicam a demora. Comece pelo mais lento. A linha diminui com a atenção.',
+    score:'全员 ✓ 或 ★ 才过关。每只 ✓ 计 80 分，★ 计 100 分，其余 0 分，取平均。|All need ✓ or ★. Average points per cat, ✓ 80, ★ 100, others 0.|全員✓か★で成功。✓80点、★100点、他0点の平均。|모두 ✓ 또는 ★면 성공. ✓ 80점, ★ 100점, 나머지 0점의 평균이에요.|Il faut ✓ ou ★ pour tous. Moyenne par chat, ✓ 80, ★ 100, sinon 0.|Alle brauchen ✓ oder ★. Durchschnitt je Katze, ✓ 80, ★ 100, sonst 0.|Todos necesitan ✓ o ★. Media por gato, ✓ 80, ★ 100, resto 0.|Todos precisam de ✓ ou ★. Média por gato, ✓ 80, ★ 100, demais 0.',
+    stars:'全员看镜头得一星。全员 ★、道具次数不超目标各加一星。|One star for all looking. One more for all ★, one for meeting the use limit.|全員注目で星1つ。全員★と使用回数以内で各1つ追加。|모두 보면 별 하나. 전원 ★와 횟수 목표 달성 시 각각 하나씩 추가돼요.|Une étoile pour tous les regards. Une de plus pour tous ★ et une pour la limite de gestes respectée.|Ein Stern für alle Blicke. Je einer extra für alle ★ und das Einhalten des Einsatzlimits.|Una estrella si todos miran. Otra por todos ★ y otra por respetar el límite de usos.|Uma estrela se todos olharem. Outra por todos ★ e mais uma pelo limite de usos.',
+    keys:'1 / 2 / 3 使用道具，空格拍照，Esc 暂停或返回。|1 / 2 / 3 props, Space to shoot, Esc to pause or go back.|1 / 2 / 3 道具、スペースで撮影、Esc で停止・戻る。|1 / 2 / 3 도구, 스페이스 촬영, Esc 정지 또는 뒤로.|1 / 2 / 3 objets, espace photo, Échap pause ou retour.|1 / 2 / 3 Objekte, Leertaste Foto, Esc Pause oder zurück.|1 / 2 / 3 objetos, espacio para la foto, Esc pausa o volver.|1 / 2 / 3 itens, espaço para foto, Esc pausa ou voltar.'
+  };
+  for(const [k,row] of Object.entries(rows))row.split('|').forEach((s,i)=>messages[langs[i]][k]=s);
+  BooplandI18n.register('cat-portrait',messages);
+})();
