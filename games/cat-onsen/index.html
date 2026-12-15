@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="cat-onsen">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="cat-onsen.title">猫咪温泉旅馆</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<div id="shell">
+ <header class="topbar">
+  <a href="../../games.html" data-i18n-label="common.back"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h18"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="cat-onsen.title"></h1>
+  <nav id="nav"></nav>
+ </header>
+ <main>
+  <div id="stats"></div>
+  <section id="house"></section>
+  <section id="ledger">
+   <button id="event" data-act="detail"></button>
+   <div id="tickets"></div>
+   <div id="hint" role="status"></div>
+   <footer></footer>
+  </section>
+ </main>
+</div>
+<dialog aria-labelledby="heading">
+ <div class="bar"><a href="../../games.html" data-i18n="common.back"></a><button data-act="close" id="close"></button></div>
+ <div id="page"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="inn.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

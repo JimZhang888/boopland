@@ -1,0 +1,38 @@
+{
+  "title": "一笔画滑道",
+  "description": "一笔画出滑道，让仓鼠小车飞过断口，摘齐三颗星，落在终点旗旁。",
+  "path": "./games/hamster-track/index.html",
+  "category": "益智",
+  "color": "#fdf2df",
+  "cover": "./games/hamster-track/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Hamster Tracks",
+      "description": "Draw a ramp in one stroke. Help the hamster jump gaps, grab three stars and land by the flag."
+    },
+    "ja": {
+      "title": "ひと筆スライダー",
+      "description": "ひと筆で坂を描いて、ハムスターの車をジャンプさせよう。星を3つ集めて旗のそばに着地！"
+    },
+    "ko": {
+      "title": "한 줄 미끄럼틀",
+      "description": "한 번에 길을 그려 햄스터 자동차를 날려 보세요. 별 세 개를 모아 깃발 옆에 착지하세요."
+    },
+    "fr": {
+      "title": "Piste au crayon",
+      "description": "Tracez la piste d’un seul trait. Aidez le hamster à franchir les trous, à prendre trois étoiles et à atterrir au drapeau."
+    },
+    "de": {
+      "title": "Hamsterbahn",
+      "description": "Zeichne die Bahn in einem Zug. Spring mit dem Hamster über Lücken, sammle drei Sterne und lande an der Fahne."
+    },
+    "es": {
+      "title": "Pista a lápiz",
+      "description": "Dibuja una pista de un solo trazo. Ayuda al hámster a saltar, recoger tres estrellas y aterrizar junto a la bandera."
+    },
+    "pt-BR": {
+      "title": "Pista a lápis",
+      "description": "Desenhe a pista com um só traço. Ajude o hamster a saltar, pegar três estrelas e pousar junto à bandeira."
+    }
+  }
+}

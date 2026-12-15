@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="shuttle-rally">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="title">指尖羽毛球</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back"><svg viewBox="0 0 30 30"><path d="M12 6 3 15l9 9M4 15q14 -1 23 0"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<button id="mode"><svg viewBox="0 0 30 30"><path d="M8 4Q14 5 22 4C22 22 8 22 8 4M8 7H3Q4 14 10 14M22 7H27Q25 14 20 14M15 18V24M9 25Q15 24 21 25" fill="#f1c47c"/></svg><span></span><svg viewBox="0 0 24 24"><path d="m5 10 7 6 7-6"/></svg></button>
+<button id="help" data-i18n-label="help" data-i18n-title="help"><svg viewBox="0 0 30 30"><path d="M14 3C30 1 31 27 16 27C-1 28 -1 4 14 3ZM11 11C13 4 24 10 17 15Q14 16 15 18M15 22v.1"/></svg></button>
+<button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 30 30"><path d="M10 6v18m10-18v18" stroke-width="5"/></svg></button>
+</header>
+<section>
+<div id="arena">
+<div id="score">
+<div class="team"><canvas width="132" height="132"></canvas><div><b data-i18n="you"></b><i></i></div></div>
+<div class="board"><div><strong>0</strong><em>:</em><strong>0</strong></div><small></small></div>
+<button class="team" id="rival"><canvas width="132" height="132"></canvas><div><b></b><i></i></div></button>
+</div>
+<div id="stage"><canvas id="court" role="img" data-i18n-label="alt"></canvas>
+<div id="call" hidden></div></div>
+</div>
+<div class="pad">
+<div id="status" aria-live="polite"></div>
+<div id="meter"><div></div><i></i></div>
+<div id="shots">
+<button class="shot" data-shot="0"><canvas width="200" height="100"></canvas><b></b></button>
+<button class="shot" data-shot="1"><canvas width="200" height="100"></canvas><b></b></button>
+<button class="shot" data-shot="2"><canvas width="200" height="100"></canvas><b></b></button>
+</div>
+<div id="hint"></div>
+</div>
+</section>
+</main>
+<dialog aria-labelledby="head"><div id="panel"></div></dialog>
+<script src="../../i18n.js"></script>
+<script src="./words.js"></script>
+<script src="./match.js"></script>
+<script src="./art.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-i18n-scope="club">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="club.title">三秒大挑战</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="club.css">
+<main hidden>
+<header>
+  <a href="../../games.html"><svg viewBox="0 0 28 28"><path d="M25 14L3 14M13 4L3 14L13 24"/></svg><span data-i18n="common.back"></span></a>
+  <button id="pause" class="flat" data-i18n-label="club.pause" hidden><svg viewBox="0 0 28 28"><path stroke-width="5" d="M9 6L9 22M19 6L19 22"/></svg></button>
+  <button id="help" class="flat" data-i18n-label="club.help"><svg viewBox="0 0 28 28"><path d="M13 2C-3 3-1 27 14 26C30 25 30 2 13 2ZM10 11C10 4 22 8 17 13Q13 16 14 17M14 21L14.1 21" /></svg></button>
+</header>
+<section id="home" class="split">
+  <div class="picture"><canvas id="hero" width="1000" height="670"></canvas></div>
+  <div class="column">
+    <h1 data-i18n="club.title"></h1>
+    <div class="stats"><span><i data-i18n="club.best"></i> <b id="best"></b></span><span><i data-i18n="club.chain"></i> <b id="chain"></b></span></div>
+    <button class="go" id="start"><canvas data-art="46"></canvas><span data-i18n="club.start"></span></button>
+    <button id="practice" data-i18n="club.practice"></button>
+    <button class="flat" id="album"><canvas data-art="37"></canvas><span data-i18n="club.album"></span><b id="count"></b></button>
+  </div>
+</section>
+<section id="book" hidden class="split">
+  <div class="column">
+    <h2 id="bookTitle"></h2>
+    <div class="stats" id="totals"></div>
+    <div id="speeds"><button>3.35 s</button><button>2.75 s</button><button>2.25 s</button></div>
+    <p id="selected"></p>
+    <button data-menu data-i18n="club.menu"></button>
+  </div>
+  <div id="grid"></div>
+</section>
+<section id="stage" hidden>
+  <div id="board"><canvas width="1000" height="900" id="field" role="img"></canvas></div>
+  <div id="hud">
+    <div id="run">
+      <b id="num"></b>
+      <span id="lives"><canvas data-art="47"></canvas><canvas data-art="47"></canvas><canvas data-art="47"></canvas></span>
+      <b id="score"></b>
+    </div>
+    <div id="clock"><canvas data-art="46"></canvas><div id="rail"><div id="bar"></div></div><b id="secs"></b></div>
+    <h2 id="prompt" aria-live="polite"></h2>
+  </div>
+  <div id="notice" aria-live="polite">
+    <svg id="gesture" viewBox="0 0 48 48"><path fill="#f7d8aa" d="M19 42L9 28Q7 23 12 23L19 28L19 9C19 3 26 4 26 9L26 20Q31 16 33 21Q38 19 39 25Q45 24 44 31L40 42Z"/><path id="sign"></path></svg>
+    <strong id="msg"></strong>
+  </div>
+</section>
+<section id="result" hidden class="split">
+  <div class="picture"><canvas id="face" width="600" height="600"></canvas></div>
+  <div class="column">
+    <h2 id="verdict"></h2>
+    <div id="summary" class="stats"></div>
+    <button class="go" id="retry" data-i18n="club.retry"></button>
+    <button id="learn"></button>
+    <button data-menu class="flat" data-i18n="club.menu"></button>
+  </div>
+</section>
+<section id="rest" hidden class="split">
+  <div class="picture"><canvas width="600" height="600" data-art="15"></canvas></div>
+  <div class="column">
+    <h2 data-i18n="club.pause"></h2>
+    <p id="tip"></p>
+    <button class="go" id="resume" data-i18n="club.resume"></button>
+    <button id="restart" data-i18n="club.retry"></button>
+    <button data-menu class="flat" data-i18n="club.menu"></button>
+  </div>
+</section>
+<section id="rules" hidden>
+  <h2 data-i18n="club.help"></h2>
+  <article>
+    <p><canvas data-art="46"></canvas><span data-i18n="club.rules"></span></p>
+    <p><canvas data-art="47"></canvas><span data-i18n="club.life"></span></p>
+    <p><canvas data-art="37"></canvas><span data-i18n="club.collect"></span></p>
+    <p id="offline" hidden data-i18n="club.offline"></p>
+  </article>
+  <button id="close" class="go" data-i18n="club.close"></button>
+</section>
+</main>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="paint.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

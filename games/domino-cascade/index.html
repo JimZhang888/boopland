@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="domino">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="domino.title">Domino Master</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-icon="back"><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="domino.title"></h1>
+    <div><button id="help" data-icon="help"></button><button id="pause" data-icon="pause"></button></div>
+  </header>
+  <section id="panel">
+    <nav>
+      <button id="levels" data-icon="levels"><span></span></button>
+      <button id="studio" data-icon="studio"><span></span></button>
+      <strong id="goals" data-icon="bell"><span></span></strong>
+    </nav>
+    <div id="stage"><canvas tabindex="0" data-i18n-label="domino.board"></canvas></div>
+    <aside>
+      <p id="msg" aria-live="polite"></p>
+      <section id="edit">
+        <div class="row">
+          <button data-kind="tile" id="tile" data-icon="tile"><span></span></button>
+          <button data-kind="fork" id="fork" data-icon="fork"><span></span></button>
+          <button data-kind="bell" id="bell" data-icon="bell"></button>
+          <button id="undo" data-icon="undo"></button>
+          <button id="erase" data-icon="erase"></button>
+          <button id="hint" data-icon="hint"></button>
+          <button id="reset" data-icon="reset"></button>
+        </div>
+        <div class="row action">
+          <button id="left" data-icon="left"></button>
+          <button class="push" id="push" data-icon="push"><span data-i18n="domino.push"></span></button>
+          <button id="right" data-icon="right"></button>
+        </div>
+      </section>
+      <section id="review" hidden>
+        <div class="row">
+          <button id="play" data-icon="pause"></button>
+          <input id="seek" type="range" min="0" max="1" value="0" data-i18n-label="domino.seek">
+          <button id="speed">1×</button>
+        </div>
+        <div class="row action">
+          <button id="retry" data-icon="undo"><span data-i18n="domino.retry"></span></button>
+          <button class="push" id="next"><span></span></button>
+        </div>
+      </section>
+    </aside>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <section><a href="../../games.html" data-icon="back" data-i18n-label="common.back"></a>
+    <h2 id="heading"></h2><button id="close" data-icon="close"></button></section>
+  <article></article>
+  <footer></footer>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="mechanics.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

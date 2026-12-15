@@ -1,0 +1,17 @@
+{
+  "title": "卷卷寿司",
+  "description": "铺上彩色食材，卷起竹帘，切出食谱里的花样。",
+  "path": "./games/sushi-scroll/index.html",
+  "category": "益智",
+  "color": "#fdf2e1",
+  "cover": "./games/sushi-scroll/cover-play.webp",
+  "locales": {
+    "en": { "title": "Sushi Scroll", "description": "Layer the fillings, roll the mat and slice to match the pattern." },
+    "ja": { "title": "くるり寿司", "description": "具を並べてくるりと巻こう。切り口はお手本どおりかな？" },
+    "ko": { "title": "돌돌 초밥", "description": "색색의 재료를 놓고 돌돌 말아 목표 무늬를 완성해 보세요." },
+    "fr": { "title": "Sushis roulés", "description": "Placez les ingrédients, roulez la natte et coupez pour retrouver le motif." },
+    "de": { "title": "Sushirolle", "description": "Belege die Matte, rolle das Sushi und schneide es passend zur Vorlage auf." },
+    "es": { "title": "Sushi en rollo", "description": "Coloca el relleno, enrolla y corta para reproducir el dibujo." },
+    "pt-BR": { "title": "Rolo de sushi", "description": "Distribua o recheio, enrole e corte para formar o desenho." }
+  }
+}

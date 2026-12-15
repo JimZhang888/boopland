@@ -1,0 +1,86 @@
+'use strict';
+(() => {
+  const langs=['zh-CN','en','ja','ko','fr','de','es','pt-BR'];
+  const book=Object.fromEntries(langs.map(k=>[k,{}]));
+  const entries={
+    title:'三秒大挑战|Three-Second Club|3秒チャレンジ|3초 챌린지|Défi en 3 secondes|3-Sekunden-Club|Reto de 3 segundos|Desafio de 3 segundos',
+    start:'开始挑战|Challenge|チャレンジ|도전|Défi|Herausforderung|Desafío|Desafio',
+    practice:'自由练习|Practice|練習|자유 연습|Entraînement|Üben|Practicar|Treinar',
+    album:'贴纸册|Stickers|シール帳|스티커북|Album|Stickerheft|Álbum|Álbum',
+    best:'最高分|Best|ベスト|최고 점수|Record|Rekord|Récord|Recorde',
+    chain:'最长连胜|Best streak|最高連勝|최다 연승|Meilleure série|Beste Serie|Mejor racha|Melhor série',
+    round:'第 {n} 题|Round {n}|第 {n} 問|{n}라운드|Manche {n}|Runde {n}|Ronda {n}|Rodada {n}',
+    score:'得分|Score|スコア|점수|Score|Punkte|Puntos|Pontos',
+    streak:'连胜 {n}|Streak {n}|{n} 連勝|{n}연승|Série de {n}|Serie {n}|Racha de {n}|Série de {n}',
+    hearts:'还剩 {n} 颗心|{n} lives left|残り {n} ライフ|생명 {n}개|Vies restantes : {n}|Leben übrig: {n}|Vidas restantes: {n}|Vidas restantes: {n}',
+    pause:'暂停|Pause|一時停止|일시 정지|Pause|Pause|Pausa|Pausar',
+    resume:'继续|Resume|続ける|계속|Reprendre|Weiter|Continuar|Continuar',
+    retry:'再来一次|Retry|もう一度|다시 하기|Rejouer|Nochmal|Reintentar|Tentar de novo',
+    menu:'主菜单|Menu|メニュー|메뉴|Menu|Menü|Menú|Menu',
+    help:'怎么玩|How to play|遊び方|게임 방법|Règles|Spielregeln|Cómo jugar|Como jogar',
+    close:'知道了|Got it|わかった|확인|Compris|Verstanden|Entendido|Entendi',
+    over:'挑战结束|Time for a break|チャレンジ終了|도전 종료|Défi terminé|Runde vorbei|Fin del reto|Fim do desafio',
+    record:'新纪录！|New record!|新記録！|신기록!|Nouveau record !|Neuer Rekord!|¡Nuevo récord!|Novo recorde!',
+    rules:'每题看图动手，成功得 1 分。每 5 题加速，最快 2.25 秒。|Follow the picture. Each win scores 1. Speed rises every 5 rounds down to 2.25 s.|絵を見て操作。成功で1点。5問ごとに加速し、最短2.25秒。|그림을 보고 성공하면 1점! 5문제마다 빨라져 최단 2.25초가 돼요.|Suivez le dessin. Un succès vaut 1 point. Le temps baisse toutes les 5 manches jusqu’à 2,25 s.|Folge dem Bild. Jeder Erfolg zählt 1 Punkt. Alle 5 Runden wird es schneller, bis auf 2,25 s.|Sigue el dibujo. Cada acierto vale 1 punto. El tiempo baja cada 5 rondas hasta 2,25 s.|Siga a figura. Cada acerto vale 1 ponto. O tempo diminui a cada 5 rodadas até 2,25 s.',
+    life:'失误扣 1 颗心。每连胜 8 题补 1 颗，最多 3 颗。|Lose a heart per miss. Every 8 straight wins restore one, up to 3.|失敗でハートが1個減り、8連勝ごとに1個回復。最大3個。|실패하면 하트가 하나 줄고 8연승마다 하나 회복해요. 최대 3개예요.|Une erreur coûte un cœur. Gagnez-en un tous les 8 succès de suite, jusqu’à 3.|Ein Fehler kostet ein Herz. 8 Erfolge in Folge geben ein Herz zurück, maximal 3.|Cada fallo cuesta un corazón. Recupera uno cada 8 aciertos seguidos, hasta 3.|Cada erro custa um coração. Recupere um a cada 8 acertos seguidos, até 3.',
+    collect:'成功得贴纸，最快档成功加星。点贴纸就能练习。|Win for a sticker, win at top speed for a star. Tap any sticker to practice.|成功でシール、最速で成功すると星も獲得。シールをタップして練習。|성공하면 스티커, 최고 속도에서 성공하면 별도 받아요. 스티커를 눌러 연습하세요.|Réussissez pour un autocollant, à vitesse maxi pour une étoile. Touchez une image pour jouer.|Erfolg bringt einen Sticker, Höchsttempo einen Stern dazu. Tippe zum Üben auf ein Bild.|Gana una pegatina al acertar y una estrella a máxima velocidad. Toca una imagen para practicar.|Acerte para ganhar um adesivo e, na velocidade máxima, uma estrela. Toque na figura para treinar.',
+    offline:'无法保存，仅本页有效|Storage unavailable · this page only|保存不可・このページのみ|저장 불가 · 현재 페이지만 유지|Sauvegarde indisponible|Speichern nicht möglich|No se puede guardar|Não é possível salvar',
+    good:'成功！|Nice!|やった！|성공!|Bravo !|Geschafft!|¡Genial!|Boa!',
+    time:'时间到|Time’s up|時間切れ|시간 초과|Temps écoulé|Zeit vorbei|Se acabó el tiempo|Tempo esgotado',
+    miss:'没对准|Off target|ずれたよ|빗나갔어요|À côté|Daneben|Fallaste|Errou o alvo',
+    bee:'拍到蜜蜂了|That’s a bee|ハチだよ|꿀벌이에요|C’est une abeille|Das ist eine Biene|Es una abeja|É uma abelha',
+    wet:'淋湿了|Soaked!|びしょぬれ|젖었어요|Tout mouillé !|Klatschnass!|¡Te mojaste!|Se molhou!',
+    bump:'撞到蘑菇了|Hit the mushroom|キノコに衝突|버섯에 부딪혔어요|Champignon heurté|Pilz berührt|Chocaste con la seta|Bateu no cogumelo',
+    spill:'倒多了|Too full|入れすぎ|넘쳤어요|Trop rempli|Zu voll|Demasiado|Encheu demais',
+    late:'鱼跑了|It got away|逃げられた|놓쳤어요|Poisson échappé|Fisch entwischt|Se escapó|Escapou',
+    seen:'被发现了|Spotted!|見つかった|들켰어요|Repéré !|Erwischt!|¡Te vio!|Te viu!',
+    ground:'落地了|Hit the ground|落ちちゃった|떨어졌어요|Au sol !|Am Boden|Tocó el suelo|Caiu no chão',
+    higher:'向上多划一点|Swipe further up|もっと上へ|더 위로|Plus haut|Weiter hoch|Más arriba|Mais para cima',
+    order:'顺序错了|Wrong order|順番が違う|순서가 달라요|Mauvais ordre|Falsche Folge|Orden incorrecto|Ordem errada',
+    pair:'不配对|No match|ペアが違う|짝이 아니에요|Pas la paire|Kein Paar|No coinciden|Não combina',
+    center:'划过中心|Cross the center|真ん中を切ろう|중심을 지나세요|Passez au centre|Durch die Mitte|Cruza el centro|Corte pelo centro',
+    more:'再倒一点|A bit more|もう少し|조금 더|Encore un peu|Etwas mehr|Un poco más|Mais um pouco',
+    route:'从信封重新拖|Drag from the letter|手紙からやり直し|편지부터 다시|Repartez de la lettre|Beim Brief anfangen|Desde la carta|Comece pela carta',
+    early:'太早了|Too soon|早すぎる|너무 빨라요|Trop tôt|Zu früh|Muy pronto|Muito cedo',
+    wait:'再等等|Wait…|待って|기다려요|Patientez|Warte|Espera|Espere',
+    cup:'选错杯了|Wrong cup|別のカップだよ|다른 컵이에요|Mauvais gobelet|Falscher Becher|Otro vaso|Copo errado',
+    wrong:'方向反了|Wrong way|逆だよ|반대 방향|Sens inverse|Falsche Richtung|Al revés|Ao contrário',
+    star:'满速星|Top-speed stars|最速の星|최고 속도 별|Étoiles turbo|Temposterne|Estrellas turbo|Estrelas turbo',
+    choose:'选一题练习|Pick a game|選んで練習|연습할 게임 선택|Choisir un jeu|Spiel wählen|Elige un juego|Escolha um jogo',
+    tap:'点一下|Tap|タップ|탭|Toucher|Tippen|Toca|Toque',
+    drag:'拖动|Drag|ドラッグ|드래그|Glisser|Ziehen|Arrastra|Arraste',
+    swipe:'滑动|Swipe|スワイプ|밀기|Balayer|Wischen|Desliza|Deslize',
+    hold:'按住|Hold|長押し|길게 누르기|Maintenir|Halten|Mantén|Segure',
+    rapid:'连点|Tap fast|連打|연타|Tapoter|Oft tippen|Toca rápido|Toque rápido',
+    letgo:'松手！|Let go!|離して！|떼세요!|Lâchez !|Loslassen!|¡Suelta!|Solte!',
+    now:'快点！|Tap now!|今だ！|지금 탭!|Vite !|Jetzt tippen!|¡Toca ya!|Toque já!',
+    retryLast:'练习这题|Practice this|この問題を練習|이 문제 연습|Revoir ce jeu|Hier üben|Practicar este|Treinar este'
+  };
+  const prompts=[
+    '左右移动接住蛋|Move to catch the egg|左右に動いて卵をキャッチ|좌우로 움직여 알 받기|Attrapez l’œuf|Fang das Ei|Atrapa el huevo|Pegue o ovo',
+    '拍蚊子|Swat the mosquito|蚊をたたけ|모기 잡기|Tapez le moustique|Triff die Mücke|Dale al mosquito|Acerte o mosquito',
+    '向上拔萝卜|Pull the carrot up|上に引き抜け|당근 뽑기|Tirez la carotte|Zieh die Möhre hoch|Saca la zanahoria|Puxe a cenoura',
+    '移伞跟紧小鸭|Keep the duck dry|傘でアヒルを守れ|우산으로 오리 보호|Abritez le caneton|Schütz die Ente|Cubre al patito|Proteja o patinho',
+    '跳过蘑菇|Jump the mushroom|キノコを飛び越せ|버섯 뛰어넘기|Sautez le champignon|Über den Pilz!|Salta la seta|Pule o cogumelo',
+    '擦净泥巴|Wipe off the mud|泥を落とせ|진흙 닦기|Essuyez la boue|Wisch den Dreck ab|Limpia el barro|Limpe a lama',
+    '绕圈转风车|Spin the pinwheel|くるっと回せ|바람개비 돌리기|Tournez en rond|Dreh das Windrad|Gira el molinillo|Gire o catavento',
+    '从 1 开始点|Pop in order from 1|1から順にタップ|1부터 차례로|Dans l’ordre dès 1|Bei 1 anfangen|En orden desde el 1|Em ordem a partir do 1',
+    '找另一只袜子|Find its match|同じ靴下は？|같은 양말 찾기|Trouvez la paire|Finde den Partner|Busca su pareja|Ache o par',
+    '一划切开苹果|Slice through the apple|リンゴを切れ|사과 자르기|Coupez la pomme|Halbiere den Apfel|Corta la manzana|Corte a maçã',
+    '对准再点落下|Tap to stack|重なったらタップ|맞춰서 떨어뜨리기|Empilez en touchant|Passend ablegen|Toca para apilar|Toque para empilhar',
+    '倒到线就松手|Release at the line|線で離せ|선에서 떼기|Lâchez au trait|Am Strich loslassen|Suelta en la línea|Solte na linha',
+    '沿虚线拖信|Follow the mail route|点線に沿って配達|점선을 따라 배달|Suivez le tracé|Folge der Postroute|Sigue la ruta|Siga o trajeto',
+    '浮漂下沉再点|Tap when it dips|沈んだらタップ|찌가 잠기면 탭|Touchez à la plongée|Bei Biss tippen|Toca al hundirse|Toque quando afundar',
+    '向篮筐划球|Flick into the hoop|ゴールへはじけ|골대로 튕기기|Visez le panier|Zum Korb wischen|Lanza al aro|Mire na cesta',
+    '记住星星在哪|Track the star|星を追え|별 따라가기|Suivez l’étoile|Verfolge den Stern|Sigue la estrella|Siga a estrela',
+    '连点浇开花|Tap to bloom|連打で咲かせろ|연타로 꽃 피우기|Arrosez vite|Gieß ganz schnell|Riega rápido|Regue rápido',
+    '依次划动摇铃|Swipe in order|順番にスワイプ|순서대로 밀기|Glissez dans l’ordre|Pfeilen nachwischen|Sigue las flechas|Siga as setas',
+    '猫睡着才按住|Hold while cat sleeps|寝ている間だけ押せ|잘 때만 길게 누르기|Avancez si le chat dort|Nur im Schlaf halten|Pulsa si duerme|Segure se dormir',
+    '别让气球落地|Keep it afloat|落とさないで|풍선 띄우기|Gardez-le en l’air|Halt ihn oben|Que no caiga|Não deixe cair'
+  ];
+  prompts.forEach((line,i)=>entries['g'+i]=line);
+  for(const [k,line] of Object.entries(entries)){
+    line.split('|').forEach((v,i)=>book[langs[i]][k]=v);
+  }
+  BooplandI18n.register('club',book);
+})();

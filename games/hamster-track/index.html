@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hamster-track">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">一笔画滑道</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-back" viewBox="0 0 32 32"><path d="M28 15Q17 16 4 15M14 6L4 15L14 25"/></symbol>
+<symbol id="i-help" viewBox="0 0 32 32"><path d="M29 16Q28 29 16 29Q3 28 3 16C3-1 28-1 29 16ZM11 12C11 5 23 7 20 13C19 16 15 15 15 19M15 23h.5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 32 32"><path d="M8 6H12V26H8ZM20 6H24L24 26H20Z" fill="#85aa8b"/></symbol>
+<symbol id="i-choose" viewBox="0 0 32 32"><path d="M4 4H13V13H4ZM19 4H28V13H19ZM4 19H13V28H4ZM19 19H28V28H19Z" fill="#edbb77"/></symbol>
+<symbol id="i-hint" viewBox="0 0 32 32"><path d="M12 22C12 17 6 17 7 10C9-1 25 1 25 12C25 17 20 18 20 22Z" fill="#ffce69"/><path d="M12 25H20M14 28Q16 30 18 28M16 21L14 13L18 13Z"/></symbol>
+<symbol id="i-replay" viewBox="0 0 32 32"><path d="M5 12C9 0 27 2 28 15C29 29 9 33 5 20M4 5L4 13L11 12"/><path d="M14 11L22 16L14 21Z" fill="#9bbb97"/></symbol>
+<symbol id="i-retry" viewBox="0 0 32 32"><path d="M4 12C9-1 30 3 28 18Q26 30 9 26M4 4L4 13L13 13"/></symbol>
+<symbol id="i-next" viewBox="0 0 32 32"><path d="M4 16H26M16 6L27 16L17 26"/></symbol>
+<symbol id="i-close" viewBox="0 0 32 32"><path d="M7 7L25 25M25 7L7 25"/></symbol>
+<symbol id="i-edit" viewBox="0 0 32 32"><path d="M4 27L6 18L21 3Q28 3 28 10L13 25Z M6 18L13 25M17 7L24 14" fill="#93b79a"/></symbol>
+</defs></svg>
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<button id="help" data-i18n-label="help" data-i18n-title="help"><svg><use href="#i-help"/></svg></button>
+<button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg><use href="#i-pause"/></svg></button>
+</header>
+<section id="hud">
+<button id="choose" class="key" data-i18n-title="choose"><svg><use href="#i-choose"/></svg><b></b></button>
+<div id="supply"><canvas width="80" height="80"></canvas><div><i></i></div><small></small></div>
+<canvas id="stars" width="220" height="80" role="img"></canvas>
+</section>
+<section id="board">
+<canvas id="field" data-i18n-label="intro"></canvas>
+</section>
+<footer>
+<div id="status" role="status"></div>
+<input id="timeline" type="range" min="0" value="0" data-i18n-label="replay" hidden>
+<nav>
+<button id="hint" class="key"></button>
+<button id="replay" class="key"></button>
+<button id="retry" class="key primary"></button>
+<button id="next" class="key primary" hidden></button>
+</nav>
+</footer>
+</main>
+<dialog aria-labelledby="heading">
+<div class="bar"><a href="../../games.html" data-i18n-label="common.back"><svg><use href="#i-back"/></svg></a><h2 id="heading"></h2><button id="close" data-i18n-label="close"><svg><use href="#i-close"/></svg></button></div>
+<section id="content"></section>
+<p id="storage" data-i18n="storage" hidden></p>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="levels.js"></script>
+<script src="physics.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="sushi-scroll">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="sushi-scroll.title">卷卷寿司</title>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arr" viewBox="0 0 28 28"><path d="M13 5Q8 9 4 14L13 23M4 14L25 13"/></symbol>
+    <symbol id="book" viewBox="0 0 28 28"><path fill="#efd5a7" d="M2 5Q9 3 14 7Q20 3 26 5L25 24Q20 22 14 25Q9 22 3 24ZM14 7V25"/><path d="M18 11l4-1M18 15l4-1"/><path fill="#b56143" stroke="none" d="M8 17C-1 9 9 8 8 12C12 7 14 13 8 17Z"/></symbol>
+    <symbol id="light" viewBox="0 0 28 28"><path fill="#ffda7f" d="M10 19C9 15 5 15 6 9C8 0 21 1 22 10C22 15 18 16 18 19Z"/><path d="M11 22H17M13 25H15M10 10Q10 7 14 7"/></symbol>
+    <symbol id="cross" viewBox="0 0 28 28"><path d="M6 6L22 22M22 6L6 22"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arr"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="sushi-scroll.title"></h1>
+    <button id="menu"><svg><use href="#book"/></svg><span></span></button>
+    <button id="help" data-i18n-label="help" data-i18n-title="help"><svg viewBox="0 0 28 28"><path d="M14 2C30 3 29 26 14 26S-2 2 14 2ZM9.8 10Q10 6 14 6C20 6 19 12 15 13Q13 14 14 16M14 20V21"/></svg></button>
+    <button id="pause" data-i18n-label="pause" data-i18n-title="pause"><svg viewBox="0 0 28 28"><path fill="#99ad82" d="M6 5h5l-.4 18H6ZM17 5h5l-.3 18H17Z"/></svg></button>
+  </header>
+  <section id="kitchen">
+    <aside>
+      <div id="guide"><i class="chef"></i><strong id="recipe"></strong></div>
+      <canvas id="target" role="img"></canvas>
+      <div id="tips">
+        <div id="moves"></div>
+        <button id="hint" class="chip"><svg><use href="#light"/></svg><span></span></button>
+      </div>
+    </aside>
+    <div id="message" role="status"></div>
+    <div id="work">
+      <div id="mat">
+        <canvas id="base"></canvas><canvas id="motion" hidden></canvas>
+        <div id="cells"></div>
+        <button id="gesture"></button>
+      </div>
+    </div>
+    <div id="tray"></div>
+    <footer>
+      <button id="undo" class="chip" data-i18n-title="undo" data-i18n-label="undo"><svg viewBox="0 0 28 28"><path d="M10 4 3 11 11 17M4 11C28 2 31 25 10 23"/></svg></button>
+      <button id="flip" class="chip"><svg><use href="#arr"/></svg><span></span></button>
+      <button id="action" class="chip"></button>
+    </footer>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <div id="dialogHead">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arr"/></svg></a>
+    <h2 id="heading"></h2>
+    <button id="close" data-i18n-label="close" data-i18n-title="close"><svg><use href="#cross"/></svg></button>
+  </div>
+  <div id="page"></div>
+  <small id="warn" hidden data-i18n="memory"></small>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="kitchen.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

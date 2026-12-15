@@ -1,0 +1,38 @@
+{
+  "title": "牧羊犬出动",
+  "description": "绕到羊群身后，领它们过桥，赶进各自的羊圈。",
+  "path": "./games/meadow-herder/index.html",
+  "category": "动作",
+  "color": "#fdf1dc",
+  "cover": "./games/meadow-herder/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Sheepdog Dash",
+      "description": "Circle behind the flock and guide the lambs across the bridge to their pens."
+    },
+    "ja": {
+      "title": "牧羊犬の出番",
+      "description": "群れの後ろに回り、橋を渡って羊をそれぞれの囲いへ。"
+    },
+    "ko": {
+      "title": "양치기 개 출동",
+      "description": "양 떼 뒤로 돌아 다리를 건너게 하고 각자의 우리로 몰아 보세요."
+    },
+    "fr": {
+      "title": "Chien de berger",
+      "description": "Contournez le troupeau et guidez les agneaux sur le pont jusqu’à leur enclos."
+    },
+    "de": {
+      "title": "Hütehund im Einsatz",
+      "description": "Lauf hinter die Herde und treib die Lämmer über die Brücke in ihre Pferche."
+    },
+    "es": {
+      "title": "Perro pastor",
+      "description": "Rodea el rebaño y guía a los corderos por el puente hasta sus corrales."
+    },
+    "pt-BR": {
+      "title": "Cão pastor",
+      "description": "Contorne o rebanho e guie as ovelhas pela ponte até seus cercados."
+    }
+  }
+}

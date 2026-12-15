@@ -1,0 +1,17 @@
+{
+  "title": "透视小镇",
+  "description": "转动纸艺小镇，让远近的屋顶接成小路，陪小鼠回家。",
+  "path": "./games/parallax-village/index.html",
+  "category": "解谜",
+  "color": "#fdeeda",
+  "cover": "./games/parallax-village/cover.webp",
+  "locales": {
+    "en": {"title":"Parallax Village","description":"Turn the paper village to line up distant rooftops and guide a little mouse home."},
+    "ja": {"title":"遠近の町","description":"紙の町を回して離れた屋根をつなぎ、小さなネズミを家まで案内しよう。"},
+    "ko": {"title":"원근 마을","description":"종이 마을을 돌려 멀리 있는 지붕을 잇고 생쥐를 집까지 안내하세요."},
+    "fr": {"title":"Village en perspective","description":"Faites pivoter le village de papier pour relier les toits et ramener la souris chez elle."},
+    "de": {"title":"Blickwinkel-Dorf","description":"Drehe das Papierdorf und verbinde ferne Dächer zum Heimweg für die kleine Maus."},
+    "es": {"title":"Villa en perspectiva","description":"Gira la villa de papel para unir techos lejanos y guiar al ratoncito a casa."},
+    "pt-BR": {"title":"Vila em Perspectiva","description":"Gire a vila de papel para unir telhados distantes e guiar o ratinho até casa."}
+  }
+}

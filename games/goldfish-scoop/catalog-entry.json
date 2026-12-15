@@ -1,0 +1,38 @@
+{
+  "title": "夜市捞金鱼",
+  "description": "顺着鱼游，等绿圈蓄满再轻轻抬网。集齐十二种金鱼，布置自己的鱼缸。",
+  "path": "./games/goldfish-scoop/index.html",
+  "category": "休闲",
+  "color": "#fdeed8",
+  "cover": "./games/goldfish-scoop/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Night Market Goldfish",
+      "description": "Follow the fish and lift when the green ring fills. Collect twelve goldfish and decorate your tank."
+    },
+    "ja": {
+      "title": "夜市の金魚すくい",
+      "description": "金魚を追い、緑の輪が満ちたらそっとすくおう。12種の金魚を集めて水槽を飾ろう。"
+    },
+    "ko": {
+      "title": "야시장 금붕어 뜰채",
+      "description": "물고기를 따라가다 초록 고리가 차면 살며시 떠요. 금붕어 12종을 모아 어항을 꾸며요."
+    },
+    "fr": {
+      "title": "Poissons de la foire",
+      "description": "Suivez le poisson et soulevez le filet quand le cercle vert est plein. Attrapez les douze poissons et décorez votre bocal."
+    },
+    "de": {
+      "title": "Goldfischmarkt",
+      "description": "Folge dem Fisch und hebe das Netz bei vollem grünen Ring. Sammle zwölf Goldfische und schmücke dein Aquarium."
+    },
+    "es": {
+      "title": "Peces de feria",
+      "description": "Sigue al pez y levanta la red al llenarse el aro verde. Colecciona doce peces y decora tu pecera."
+    },
+    "pt-BR": {
+      "title": "Peixes da feira",
+      "description": "Siga o peixe e levante a rede quando o aro verde se completar. Colecione doze peixes e decore o aquário."
+    }
+  }
+}

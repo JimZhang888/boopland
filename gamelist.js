@@ -5589,6 +5589,207 @@ window.GAME_LIST = [
       "pt-BR": { title: "Carrinhos de papel", description: "Dirija o carro vermelho e solte com a carga cheia para tirar os rivais da mesa que encolhe." }
     }
   },
+  // 新游十选 · 2026-12-15
+  {
+    title: "牧羊犬出动",
+    description: "绕到羊群身后，领它们过桥，赶进各自的羊圈。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/meadow-herder/index.html",
+    category: "动作",
+    color: "#fdf1dc",
+    cover: "./games/meadow-herder/cover-play.webp",
+    compositeScore: 93,
+    order: 217,
+    locales: {
+      en: { title: "Sheepdog Dash", description: "Circle behind the flock and guide the lambs across the bridge to their pens." },
+      ja: { title: "牧羊犬の出番", description: "群れの後ろに回り、橋を渡って羊をそれぞれの囲いへ。" },
+      ko: { title: "양치기 개 출동", description: "양 떼 뒤로 돌아 다리를 건너게 하고 각자의 우리로 몰아 보세요." },
+      fr: { title: "Chien de berger", description: "Contournez le troupeau et guidez les agneaux sur le pont jusqu’à leur enclos." },
+      de: { title: "Hütehund im Einsatz", description: "Lauf hinter die Herde und treib die Lämmer über die Brücke in ihre Pferche." },
+      es: { title: "Perro pastor", description: "Rodea el rebaño y guía a los corderos por el puente hasta sus corrales." },
+      "pt-BR": { title: "Cão pastor", description: "Contorne o rebanho e guie as ovelhas pela ponte até seus cercados." }
+    }
+  },
+  {
+    title: "三秒大挑战",
+    description: "接蛋、拍蚊子、躲雨，和小鸭连闯 20 种生活小挑战。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/three-second-club/index.html",
+    category: "动作",
+    color: "#fdf2de",
+    cover: "./games/three-second-club/cover.webp",
+    compositeScore: 93,
+    order: 218,
+    locales: {
+      en: { title: "Three-Second Club", description: "Catch eggs, swat mosquitoes and dodge rain in 20 quick games with a duckling." },
+      ja: { title: "3秒チャレンジ", description: "卵をキャッチ、蚊をパチン。アヒルと一緒に20種類のミニゲームに挑戦。" },
+      ko: { title: "3초 챌린지", description: "아기 오리와 함께 알 받기, 모기 잡기 등 20가지 미니 게임에 도전하세요." },
+      fr: { title: "Défi en 3 secondes", description: "Attrapez les œufs et évitez la pluie avec un caneton dans 20 mini-jeux." },
+      de: { title: "3-Sekunden-Club", description: "Fang Eier und weich dem Regen aus. 20 schnelle Spiele mit einem Entenküken." },
+      es: { title: "Reto de 3 segundos", description: "Atrapa huevos y esquiva la lluvia con un patito en 20 minijuegos." },
+      "pt-BR": { title: "Desafio de 3 segundos", description: "Pegue ovos e fuja da chuva com um patinho em 20 minijogos." }
+    }
+  },
+  {
+    title: "一笔画滑道",
+    description: "一笔画出滑道，让仓鼠小车飞过断口，摘齐三颗星，落在终点旗旁。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/hamster-track/index.html",
+    category: "益智",
+    color: "#fdf2df",
+    cover: "./games/hamster-track/cover-play.webp",
+    compositeScore: 93.8,
+    order: 219,
+    locales: {
+      en: { title: "Hamster Tracks", description: "Draw a ramp in one stroke. Help the hamster jump gaps, grab three stars and land by the flag." },
+      ja: { title: "ひと筆スライダー", description: "ひと筆で坂を描いて、ハムスターの車をジャンプさせよう。星を3つ集めて旗のそばに着地！" },
+      ko: { title: "한 줄 미끄럼틀", description: "한 번에 길을 그려 햄스터 자동차를 날려 보세요. 별 세 개를 모아 깃발 옆에 착지하세요." },
+      fr: { title: "Piste au crayon", description: "Tracez la piste d’un seul trait. Aidez le hamster à franchir les trous, à prendre trois étoiles et à atterrir au drapeau." },
+      de: { title: "Hamsterbahn", description: "Zeichne die Bahn in einem Zug. Spring mit dem Hamster über Lücken, sammle drei Sterne und lande an der Fahne." },
+      es: { title: "Pista a lápiz", description: "Dibuja una pista de un solo trazo. Ayuda al hámster a saltar, recoger tres estrellas y aterrizar junto a la bandera." },
+      "pt-BR": { title: "Pista a lápis", description: "Desenhe a pista com um só traço. Ajude o hamster a saltar, pegar três estrelas e pousar junto à bandeira." }
+    }
+  },
+  {
+    title: "别让小猫掉下去",
+    description: "看准重心，把小猫一只只放上跷跷板。别把打盹的邻座挤下去！",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/cat-seesaw/index.html",
+    category: "休闲",
+    color: "#feefd6",
+    cover: "./games/cat-seesaw/cover-play.webp",
+    compositeScore: 92,
+    order: 220,
+    locales: {
+      en: { title: "Kitten Seesaw", description: "Balance the kittens one by one. Leave room for sleepy paws near the edge!" },
+      ja: { title: "子ねこのシーソー", description: "重心を見ながら子ねこを乗せよう。お昼寝中の子を押し出さないでね！" },
+      ko: { title: "아기 고양이 시소", description: "무게 중심을 보며 고양이를 한 마리씩 올려요. 졸고 있는 친구가 떨어지지 않게 조심하세요!" },
+      fr: { title: "Bascule à chatons", description: "Posez les chatons un par un sans faire glisser les voisins endormis." },
+      de: { title: "Katzenwippe", description: "Setze die Kätzchen einzeln auf die Wippe, ohne die schlafenden Nachbarn herunterzuschubsen." },
+      es: { title: "Balancín de gatitos", description: "Coloca los gatitos uno a uno sin empujar al que duerme en el borde." },
+      "pt-BR": { title: "Gangorra de gatinhos", description: "Equilibre os gatinhos um por um. Cuidado para não empurrar quem está cochilando!" }
+    }
+  },
+  {
+    title: "夜市捞金鱼",
+    description: "顺着鱼游，等绿圈蓄满再轻轻抬网。集齐十二种金鱼，布置自己的鱼缸。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/goldfish-scoop/index.html",
+    category: "休闲",
+    color: "#fdeed8",
+    cover: "./games/goldfish-scoop/cover-play.webp",
+    compositeScore: 93,
+    order: 221,
+    locales: {
+      en: { title: "Night Market Goldfish", description: "Follow the fish and lift when the green ring fills. Collect twelve goldfish and decorate your tank." },
+      ja: { title: "夜市の金魚すくい", description: "金魚を追い、緑の輪が満ちたらそっとすくおう。12種の金魚を集めて水槽を飾ろう。" },
+      ko: { title: "야시장 금붕어 뜰채", description: "물고기를 따라가다 초록 고리가 차면 살며시 떠요. 금붕어 12종을 모아 어항을 꾸며요." },
+      fr: { title: "Poissons de la foire", description: "Suivez le poisson et soulevez le filet quand le cercle vert est plein. Attrapez les douze poissons et décorez votre bocal." },
+      de: { title: "Goldfischmarkt", description: "Folge dem Fisch und hebe das Netz bei vollem grünen Ring. Sammle zwölf Goldfische und schmücke dein Aquarium." },
+      es: { title: "Peces de feria", description: "Sigue al pez y levanta la red al llenarse el aro verde. Colecciona doce peces y decora tu pecera." },
+      "pt-BR": { title: "Peixes da feira", description: "Siga o peixe e levante a rede quando o aro verde se completar. Colecione doze peixes e decore o aquário." }
+    }
+  },
+  {
+    title: "多米诺大师",
+    description: "补上骨牌，转好分岔，轻推第一块，让金铃齐响。过完 24 关，还能自由搭建。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/domino-cascade/index.html",
+    category: "益智",
+    color: "#fbeedc",
+    cover: "./games/domino-cascade/cover-play.webp",
+    compositeScore: 93,
+    order: 222,
+    locales: {
+      en: { title: "Domino Master", description: "Fill the gaps, turn the splitters and tip the first domino to ring every bell. Solve 24 puzzles or build your own." },
+      ja: { title: "ドミノ名人", description: "ドミノを足して分岐を調整。最初の1枚を押して全てのベルを鳴らそう。全24ステージと自由制作。" },
+      ko: { title: "도미노 마스터", description: "도미노를 채우고 갈림길을 돌려 모든 종을 울려 보세요. 24단계에 도전하거나 직접 길을 만들어요." },
+      fr: { title: "Maître domino", description: "Complète le parcours et oriente les fourches pour faire sonner toutes les cloches. Résous 24 défis ou crée tes parcours." },
+      de: { title: "Domino-Meister", description: "Setze Steine, drehe Verteiler und bring alle Glocken zum Läuten. Löse 24 Rätsel oder baue eigene Bahnen." },
+      es: { title: "Maestro dominó", description: "Coloca las fichas y gira las bifurcaciones para tocar todas las campanas. Resuelve 24 niveles o crea tus recorridos." },
+      "pt-BR": { title: "Mestre do dominó", description: "Coloque as peças e gire as bifurcações para tocar todos os sinos. Resolva 24 fases ou crie seus percursos." }
+    }
+  },
+  {
+    title: "透视小镇",
+    description: "转动纸艺小镇，让远近的屋顶接成小路，陪小鼠回家。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/parallax-village/index.html",
+    category: "解谜",
+    color: "#fdeeda",
+    cover: "./games/parallax-village/cover.webp",
+    compositeScore: 93,
+    order: 223,
+    locales: {
+      en: { title: "Parallax Village", description: "Turn the paper village to line up distant rooftops and guide a little mouse home." },
+      ja: { title: "遠近の町", description: "紙の町を回して離れた屋根をつなぎ、小さなネズミを家まで案内しよう。" },
+      ko: { title: "원근 마을", description: "종이 마을을 돌려 멀리 있는 지붕을 잇고 생쥐를 집까지 안내하세요." },
+      fr: { title: "Village en perspective", description: "Faites pivoter le village de papier pour relier les toits et ramener la souris chez elle." },
+      de: { title: "Blickwinkel-Dorf", description: "Drehe das Papierdorf und verbinde ferne Dächer zum Heimweg für die kleine Maus." },
+      es: { title: "Villa en perspectiva", description: "Gira la villa de papel para unir techos lejanos y guiar al ratoncito a casa." },
+      "pt-BR": { title: "Vila em Perspectiva", description: "Gire a vila de papel para unir telhados distantes e guiar o ratinho até casa." }
+    }
+  },
+  {
+    title: "指尖羽毛球",
+    description: "高远球调开对手，网前轻吊，抓住高点扣杀。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/shuttle-rally/index.html",
+    category: "动作",
+    color: "#fdefd8",
+    cover: "./games/shuttle-rally/cover-play.webp",
+    compositeScore: 91.8,
+    order: 224,
+    locales: {
+      en: { title: "Fingertip Badminton", description: "Push your rival back with a clear, drop it short or jump for a smash." },
+      ja: { title: "指先バドミントン", description: "クリアで奥に追い込み、ネット際に落として高い球をスマッシュ。" },
+      ko: { title: "손끝 배드민턴", description: "클리어로 상대를 뒤로 밀고 드롭과 스매시로 득점하세요." },
+      fr: { title: "Badminton du bout des doigts", description: "Repoussez votre rival au fond, puis tentez un amorti ou un smash." },
+      de: { title: "Fingerspitzen-Badminton", description: "Dränge den Gegner mit einem Clear zurück und punkte per Drop oder Smash." },
+      es: { title: "Bádminton al toque", description: "Mueve al rival con un despeje y sorpréndelo con una dejada o un remate." },
+      "pt-BR": { title: "Badminton na ponta dos dedos", description: "Mande o rival para o fundo e surpreenda com um drop ou smash." }
+    }
+  },
+  {
+    title: "卷卷寿司",
+    description: "铺上彩色食材，卷起竹帘，切出食谱里的花样。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/sushi-scroll/index.html",
+    category: "益智",
+    color: "#fdf2e1",
+    cover: "./games/sushi-scroll/cover-play.webp",
+    compositeScore: 90.8,
+    order: 225,
+    locales: {
+      en: { title: "Sushi Scroll", description: "Layer the fillings, roll the mat and slice to match the pattern." },
+      ja: { title: "くるり寿司", description: "具を並べてくるりと巻こう。切り口はお手本どおりかな？" },
+      ko: { title: "돌돌 초밥", description: "색색의 재료를 놓고 돌돌 말아 목표 무늬를 완성해 보세요." },
+      fr: { title: "Sushis roulés", description: "Placez les ingrédients, roulez la natte et coupez pour retrouver le motif." },
+      de: { title: "Sushirolle", description: "Belege die Matte, rolle das Sushi und schneide es passend zur Vorlage auf." },
+      es: { title: "Sushi en rollo", description: "Coloca el relleno, enrolla y corta para reproducir el dibujo." },
+      "pt-BR": { title: "Rolo de sushi", description: "Distribua o recheio, enrole e corte para formar o desenho." }
+    }
+  },
+  {
+    title: "猫咪温泉旅馆",
+    description: "配好房间、温泉和饭菜，邀稀客来泡汤。",
+    searchAliases: ["新游十选", "新游第二辑", "Fresh Picks 10"],
+    path: "./games/cat-onsen/index.html",
+    category: "策略",
+    color: "#fef0d7",
+    cover: "./games/cat-onsen/cover-play.webp",
+    compositeScore: 93.5,
+    order: 226,
+    locales: {
+      en: { title: "Kitty Hot Springs", description: "Pair rooms, baths and meals to welcome rare guests." },
+      ja: { title: "ねこ温泉旅館", description: "部屋とお風呂、食事を工夫して珍しいお客さまを迎えよう。" },
+      ko: { title: "고양이 온천 여관", description: "방과 온천, 식사를 맞춰 특별한 손님을 맞이하세요." },
+      fr: { title: "Les bains du chat", description: "Accordez chambres, bains et repas pour attirer des visiteurs rares." },
+      de: { title: "Katzen-Therme", description: "Locke mit Zimmern, Bädern und Speisen seltene Gäste an." },
+      es: { title: "Termas del gato", description: "Combina habitaciones, baños y platos para atraer visitas especiales." },
+      "pt-BR": { title: "Termas do Gato", description: "Combine quartos, banhos e refeições para atrair hóspedes raros." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

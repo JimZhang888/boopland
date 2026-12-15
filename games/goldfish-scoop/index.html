@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="goldfish">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="goldfish.title">Night Market Goldfish</title>
+<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="scoop.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-art="back"></i><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="goldfish.title"></h1>
+    <button data-act="help" data-i18n-label="goldfish.help" data-i18n-title="goldfish.help"><i data-art="help"></i></button>
+    <button data-act="pause" data-i18n-label="goldfish.pause" data-i18n-title="goldfish.pause"><i data-art="pause"></i></button>
+  </header>
+  <section id="play">
+    <div id="stats">
+      <button id="place"></button>
+      <div id="status"></div>
+      <button data-act="retry" data-i18n-label="goldfish.retry" data-i18n-title="goldfish.retry"><i data-art="retry"></i></button>
+    </div>
+    <div id="stage"><canvas id="pond" role="img"></canvas></div>
+    <div id="feedback">
+      <div id="meters">
+        <div id="nets"></div>
+        <label><i data-art="drop"></i><span data-i18n="goldfish.wet"></span></label>
+        <div id="bar"><div id="water"></div><div id="wear"></div></div>
+        <output id="percent">0%</output>
+      </div>
+      <div id="tools" hidden></div>
+      <div id="hint" role="status"></div>
+    </div>
+    <nav>
+      <button data-act="pools"><i data-art="net"></i><span data-i18n="goldfish.practice"></span></button>
+      <button data-act="levels"><i data-art="lantern"></i><span data-i18n="goldfish.challenge"></span></button>
+      <button data-act="book"><i data-art="book"></i><span data-i18n="goldfish.book"></span><small id="count"></small></button>
+      <button data-act="tank"><i data-art="tank"></i><span data-i18n="goldfish.tank"></span></button>
+    </nav>
+  </section>
+</main>
+<dialog aria-labelledby="caption">
+  <header><h2 id="caption"></h2><button data-act="close" data-i18n-label="goldfish.close"><i data-art="close"></i></button></header>
+  <article></article>
+  <footer><a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-art="back"></i></a><div id="actions"></div></footer>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

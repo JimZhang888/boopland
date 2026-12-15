@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="pv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="pv.title">透视小镇</title>
+<script src="../../game-loader.js?v=1" data-scripts="6"></script>
+<script defer src="../../analytics.js"></script>
+<link rel="icon" href="../../assets/paper-plane.svg" type="image/svg+xml">
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="town.css">
+<img id="sheet" hidden src="traveller.webp" alt="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="ic-back" viewBox="0 0 32 32"><path d="M28 16Q16 15 4 16M14 6L4 16L14 26"/></symbol>
+ <symbol id="ic-book" viewBox="0 0 32 32"><path fill="#ffebbe" d="M2 5Q8 3 16 8Q23 3 30 5L29 26Q22 24 16 28Q10 24 3 26Z"/><path d="M16 8V28M7 11L12 12M7 16L12 17M20 14Q24 16 25 10"/></symbol>
+ <symbol id="ic-help" viewBox="0 0 32 32"><path d="M28.8 16C29 33 3 33 3 16C3 -1 29 -1 28.8 16ZM11 12C10 5 22 5 21 12C20 16 15 15 15 19M15 23V24"/></symbol>
+ <symbol id="ic-pause" viewBox="0 0 32 32"><path fill="#8daa8a" d="M8 5H12L13 27H7ZM20 5H25L24 27H19Z"/></symbol>
+ <symbol id="ic-left" viewBox="0 0 38 32"><path fill="#fff4cd" d="M14 5L13 10C38 8 43 26 22 27Q35 19 13 18L14 23L2 14Z"/></symbol>
+ <symbol id="ic-undo" viewBox="0 0 32 32"><path d="M4 15C12 4 28 6 28 17Q28 26 14 26M4 5V16H15"/></symbol>
+ <symbol id="ic-retry" viewBox="0 0 32 32"><path d="M5 13C10 0 29 3 28 17C27 29 11 32 5 21M5 4L4 14L14 13"/></symbol>
+ <symbol id="ic-hint" viewBox="0 0 32 32"><path fill="#ffd77d" d="M12 22C12 17 7 18 7 11C7 0 25 0 25 11C25 18 20 18 20 22Z"/><path d="M16 22V15L13 12M16 15L19 12M12 25H20M14 29H18"/></symbol>
+ <symbol id="ic-close" viewBox="0 0 32 32"><path d="M7 7L25 25M25 7L7 25"/></symbol>
+ <symbol id="ic-sun" viewBox="0 0 32 32"><path fill="#f1a13e" stroke="#a35e23" d="M16 1L20 6L27 5L26 12L31 16L26 20L27 27L20 26L16 31L12 26L5 27L6 20L1 16L6 12L5 5L12 6Z"/><circle fill="#ffda6c" stroke="#aa6525" cx="16" cy="16" r="9"/><path d="M13 15v1M19 15v1M15 19q1 1 2 0"/></symbol>
+</defs>
+</svg>
+<main>
+<header class="topbar">
+<a href="../../games.html" data-i18n-label="common.back"><svg><use href="#ic-back"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="pv.title"></h1>
+<div><button id="help" data-i18n-label="pv.help"><svg><use href="#ic-help"/></svg></button><button id="pause" data-i18n-label="pv.pause"><svg><use href="#ic-pause"/></svg></button></div>
+</header>
+<section id="hud">
+<button id="map" data-i18n-title="pv.map"><svg><use href="#ic-book"/></svg><b></b></button>
+<span id="score"></span>
+<span id="suns"><svg><use href="#ic-sun"/></svg><b></b></span>
+</section>
+<section id="stage" data-i18n-label="pv.play">
+<canvas></canvas><div id="places"></div>
+</section>
+<div id="status" role="status"></div>
+<nav>
+<button id="undo" data-i18n-label="pv.undo"><svg><use href="#ic-undo"/></svg></button>
+<button id="left" class="turn" data-i18n-label="pv.left"><svg><use href="#ic-left"/></svg></button>
+<div id="compass"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" stroke="#b7a27d" stroke-dasharray="2 4"/><path d="M22 2L31 22L22 42L13 22Z" fill="#fff3cd"/><path d="M22 2L31 22H13Z" fill="#d66b4b"/><circle cx="22" cy="22" r="2" fill="#ffefbd"/></svg></div>
+<button id="right" class="turn" data-i18n-label="pv.right"><svg><use href="#ic-left"/></svg></button>
+<button id="hint" data-i18n-label="pv.hint"><svg><use href="#ic-hint"/></svg></button>
+<button id="retry" data-i18n-label="pv.retry"><svg><use href="#ic-retry"/></svg></button>
+</nav>
+</main>
+<dialog aria-labelledby="heading">
+<div class="head"><a href="../../games.html" data-i18n-label="common.back"><svg><use href="#ic-back"/></svg></a><h2 id="heading"></h2><button id="close" data-i18n-label="pv.close"><svg><use href="#ic-close"/></svg></button></div>
+<section id="panel"></section>
+<footer></footer>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="levels.js"></script>
+<script src="rules.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

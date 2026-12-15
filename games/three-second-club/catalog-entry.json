@@ -1,0 +1,38 @@
+{
+  "title": "三秒大挑战",
+  "description": "接蛋、拍蚊子、躲雨，和小鸭连闯 20 种生活小挑战。",
+  "path": "./games/three-second-club/index.html",
+  "category": "动作",
+  "color": "#fdf2de",
+  "cover": "./games/three-second-club/cover.webp",
+  "locales": {
+    "en": {
+      "title": "Three-Second Club",
+      "description": "Catch eggs, swat mosquitoes and dodge rain in 20 quick games with a duckling."
+    },
+    "ja": {
+      "title": "3秒チャレンジ",
+      "description": "卵をキャッチ、蚊をパチン。アヒルと一緒に20種類のミニゲームに挑戦。"
+    },
+    "ko": {
+      "title": "3초 챌린지",
+      "description": "아기 오리와 함께 알 받기, 모기 잡기 등 20가지 미니 게임에 도전하세요."
+    },
+    "fr": {
+      "title": "Défi en 3 secondes",
+      "description": "Attrapez les œufs et évitez la pluie avec un caneton dans 20 mini-jeux."
+    },
+    "de": {
+      "title": "3-Sekunden-Club",
+      "description": "Fang Eier und weich dem Regen aus. 20 schnelle Spiele mit einem Entenküken."
+    },
+    "es": {
+      "title": "Reto de 3 segundos",
+      "description": "Atrapa huevos y esquiva la lluvia con un patito en 20 minijuegos."
+    },
+    "pt-BR": {
+      "title": "Desafio de 3 segundos",
+      "description": "Pegue ovos e fuja da chuva com um patinho em 20 minijogos."
+    }
+  }
+}

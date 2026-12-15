@@ -1,0 +1,38 @@
+{
+  "title": "别让小猫掉下去",
+  "description": "看准重心，把小猫一只只放上跷跷板。别把打盹的邻座挤下去！",
+  "path": "./games/cat-seesaw/index.html",
+  "category": "休闲",
+  "color": "#feefd6",
+  "cover": "./games/cat-seesaw/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Kitten Seesaw",
+      "description": "Balance the kittens one by one. Leave room for sleepy paws near the edge!"
+    },
+    "ja": {
+      "title": "子ねこのシーソー",
+      "description": "重心を見ながら子ねこを乗せよう。お昼寝中の子を押し出さないでね！"
+    },
+    "ko": {
+      "title": "아기 고양이 시소",
+      "description": "무게 중심을 보며 고양이를 한 마리씩 올려요. 졸고 있는 친구가 떨어지지 않게 조심하세요!"
+    },
+    "fr": {
+      "title": "Bascule à chatons",
+      "description": "Posez les chatons un par un sans faire glisser les voisins endormis."
+    },
+    "de": {
+      "title": "Katzenwippe",
+      "description": "Setze die Kätzchen einzeln auf die Wippe, ohne die schlafenden Nachbarn herunterzuschubsen."
+    },
+    "es": {
+      "title": "Balancín de gatitos",
+      "description": "Coloca los gatitos uno a uno sin empujar al que duerme en el borde."
+    },
+    "pt-BR": {
+      "title": "Gangorra de gatinhos",
+      "description": "Equilibre os gatinhos um por um. Cuidado para não empurrar quem está cochilando!"
+    }
+  }
+}

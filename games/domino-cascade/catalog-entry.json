@@ -1,0 +1,38 @@
+{
+  "title": "多米诺大师",
+  "description": "补上骨牌，转好分岔，轻推第一块，让金铃齐响。过完 24 关，还能自由搭建。",
+  "path": "./games/domino-cascade/index.html",
+  "category": "益智",
+  "color": "#fbeedc",
+  "cover": "./games/domino-cascade/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Domino Master",
+      "description": "Fill the gaps, turn the splitters and tip the first domino to ring every bell. Solve 24 puzzles or build your own."
+    },
+    "ja": {
+      "title": "ドミノ名人",
+      "description": "ドミノを足して分岐を調整。最初の1枚を押して全てのベルを鳴らそう。全24ステージと自由制作。"
+    },
+    "ko": {
+      "title": "도미노 마스터",
+      "description": "도미노를 채우고 갈림길을 돌려 모든 종을 울려 보세요. 24단계에 도전하거나 직접 길을 만들어요."
+    },
+    "fr": {
+      "title": "Maître domino",
+      "description": "Complète le parcours et oriente les fourches pour faire sonner toutes les cloches. Résous 24 défis ou crée tes parcours."
+    },
+    "de": {
+      "title": "Domino-Meister",
+      "description": "Setze Steine, drehe Verteiler und bring alle Glocken zum Läuten. Löse 24 Rätsel oder baue eigene Bahnen."
+    },
+    "es": {
+      "title": "Maestro dominó",
+      "description": "Coloca las fichas y gira las bifurcaciones para tocar todas las campanas. Resuelve 24 niveles o crea tus recorridos."
+    },
+    "pt-BR": {
+      "title": "Mestre do dominó",
+      "description": "Coloque as peças e gire as bifurcações para tocar todos os sinos. Resolva 24 fases ou crie seus percursos."
+    }
+  }
+}

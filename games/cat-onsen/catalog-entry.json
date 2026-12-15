@@ -1,0 +1,38 @@
+{
+  "title": "猫咪温泉旅馆",
+  "description": "配好房间、温泉和饭菜，邀稀客来泡汤。",
+  "category": "策略",
+  "path": "./games/cat-onsen/index.html",
+  "color": "#fef0d7",
+  "cover": "./games/cat-onsen/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Kitty Hot Springs",
+      "description": "Pair rooms, baths and meals to welcome rare guests."
+    },
+    "ja": {
+      "title": "ねこ温泉旅館",
+      "description": "部屋とお風呂、食事を工夫して珍しいお客さまを迎えよう。"
+    },
+    "ko": {
+      "title": "고양이 온천 여관",
+      "description": "방과 온천, 식사를 맞춰 특별한 손님을 맞이하세요."
+    },
+    "fr": {
+      "title": "Les bains du chat",
+      "description": "Accordez chambres, bains et repas pour attirer des visiteurs rares."
+    },
+    "de": {
+      "title": "Katzen-Therme",
+      "description": "Locke mit Zimmern, Bädern und Speisen seltene Gäste an."
+    },
+    "es": {
+      "title": "Termas del gato",
+      "description": "Combina habitaciones, baños y platos para atraer visitas especiales."
+    },
+    "pt-BR": {
+      "title": "Termas do Gato",
+      "description": "Combine quartos, banhos e refeições para atrair hóspedes raros."
+    }
+  }
+}

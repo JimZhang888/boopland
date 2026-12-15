@@ -1,0 +1,38 @@
+{
+  "title": "指尖羽毛球",
+  "description": "高远球调开对手，网前轻吊，抓住高点扣杀。",
+  "path": "./games/shuttle-rally/index.html",
+  "category": "动作",
+  "color": "#fdefd8",
+  "cover": "./games/shuttle-rally/cover-play.webp",
+  "locales": {
+    "en": {
+      "title": "Fingertip Badminton",
+      "description": "Push your rival back with a clear, drop it short or jump for a smash."
+    },
+    "ja": {
+      "title": "指先バドミントン",
+      "description": "クリアで奥に追い込み、ネット際に落として高い球をスマッシュ。"
+    },
+    "ko": {
+      "title": "손끝 배드민턴",
+      "description": "클리어로 상대를 뒤로 밀고 드롭과 스매시로 득점하세요."
+    },
+    "fr": {
+      "title": "Badminton du bout des doigts",
+      "description": "Repoussez votre rival au fond, puis tentez un amorti ou un smash."
+    },
+    "de": {
+      "title": "Fingerspitzen-Badminton",
+      "description": "Dränge den Gegner mit einem Clear zurück und punkte per Drop oder Smash."
+    },
+    "es": {
+      "title": "Bádminton al toque",
+      "description": "Mueve al rival con un despeje y sorpréndelo con una dejada o un remate."
+    },
+    "pt-BR": {
+      "title": "Badminton na ponta dos dedos",
+      "description": "Mande o rival para o fundo e surpreenda com um drop ou smash."
+    }
+  }
+}
