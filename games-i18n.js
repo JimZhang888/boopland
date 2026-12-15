@@ -1,6 +1,7 @@
 /* Lobby copy. Game-specific names and descriptions live with GAME_LIST records. */
 window.BooplandI18n.register('lobby', {
   'zh-CN': {
+    preparing: '正在准备', slowLoad: '加载时间较长', loadFailed: '加载失败', retry: '重新加载',
     pagination: '游戏列表分页', previousPage: '上一页', nextPage: '下一页', pageStatus: '第 {page} / {pages} 页', pageRange: '显示 {start}-{end} / {total} 款', goToPage: '翻到第 {page} 页', selectPage: '选择页码',
     home: '回到首页', filterCategory: '分类', allCategories: '全部分类',
     myHistory: '我的历史', lastPlayed: '上次游玩', noHistory: '还没有游玩记录。', historyHelp: '玩过的游戏会出现在这里，最近玩的排在最前面。',
@@ -12,6 +13,7 @@ window.BooplandI18n.register('lobby', {
     noResults: '这一页，暂时没有找到。', noGames: '下一份小快乐，还在路上。', missingList: '游戏清单暂时没有翻开。', searchHelp: '换个分类或关键词，或者看看所有的小世界。', emptyHelp: '这里会慢慢收集更多小游戏。', loadHelp: '请刷新页面，再来看看。'
   },
   en: {
+    preparing: 'Loading', slowLoad: 'Taking longer than usual', loadFailed: 'Could not load the game', retry: 'Retry',
     pagination: 'Game list pages', previousPage: 'Previous', nextPage: 'Next', pageStatus: 'Page {page} of {pages}', pageRange: 'Showing {start}-{end} of {total}', goToPage: 'Go to page {page}', selectPage: 'Choose a page',
     home: 'Home', filterCategory: 'Category', allCategories: 'All',
     myHistory: 'My history', lastPlayed: 'Last played', noHistory: 'No games played yet.', historyHelp: 'Games you play will appear here, most recent first.',
@@ -23,6 +25,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'Nothing on this page just yet.', noGames: 'The next little joy is on its way.', missingList: 'The game list could not be opened.', searchHelp: 'Try another category or word, or explore all the little worlds.', emptyHelp: 'More little games will find a home here.', loadHelp: 'Refresh the page and try again.'
   },
   ja: {
+    preparing: '準備中', slowLoad: '読み込みに時間がかかっています', loadFailed: '読み込めませんでした', retry: '再試行',
     pagination: 'ゲーム一覧のページ切り替え', previousPage: '前へ', nextPage: '次へ', pageStatus: '{page} / {pages} ページ', pageRange: '{total} 件中 {start}-{end} 件', goToPage: '{page} ページへ', selectPage: 'ページを選択',
     home: 'ホーム', filterCategory: 'カテゴリ', allCategories: 'すべて',
     myHistory: 'プレイ履歴', lastPlayed: '最終プレイ', noHistory: 'まだプレイ履歴がありません。', historyHelp: '遊んだゲームが新しい順にここに並びます。',
@@ -34,6 +37,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'このページでは見つかりませんでした。', noGames: '次の小さな喜びは、まだ旅の途中。', missingList: 'ゲーム一覧を開けませんでした。', searchHelp: 'カテゴリや言葉を変えるか、すべての世界を見てみよう。', emptyHelp: 'ここに少しずつゲームが集まります。', loadHelp: 'ページを再読み込みしてください。'
   },
   ko: {
+    preparing: '준비 중', slowLoad: '로딩이 지연되고 있어요', loadFailed: '게임을 불러오지 못했어요', retry: '다시 시도',
     pagination: '게임 목록 페이지', previousPage: '이전', nextPage: '다음', pageStatus: '{page} / {pages} 페이지', pageRange: '전체 {total}개 중 {start}-{end}개', goToPage: '{page}페이지로 이동', selectPage: '페이지 선택',
     home: '홈', filterCategory: '카테고리', allCategories: '전체',
     myHistory: '내 기록', lastPlayed: '마지막 플레이', noHistory: '아직 플레이 기록이 없어요.', historyHelp: '최근에 플레이한 게임부터 여기에 표시돼요.',
@@ -45,6 +49,7 @@ window.BooplandI18n.register('lobby', {
     noResults: '아직 찾은 게임이 없어요.', noGames: '다음 작은 기쁨이 오고 있어요.', missingList: '게임 목록을 열 수 없어요.', searchHelp: '다른 카테고리나 단어로 찾거나 모든 게임을 둘러보세요.', emptyHelp: '이곳에 작은 게임들이 하나씩 모일 거예요.', loadHelp: '페이지를 새로고침해 주세요.'
   },
   fr: {
+    preparing: 'Chargement', slowLoad: 'Le chargement prend du temps', loadFailed: 'Chargement impossible', retry: 'Réessayer',
     pagination: 'Pages de jeux', previousPage: 'Précédent', nextPage: 'Suivant', pageStatus: 'Page {page} sur {pages}', pageRange: '{start}-{end} sur {total} jeux', goToPage: 'Aller à la page {page}', selectPage: 'Choisir une page',
     home: 'Accueil', filterCategory: 'Catégorie', allCategories: 'Toutes',
     myHistory: 'Historique', lastPlayed: 'Dernière partie', noHistory: 'Aucune partie pour le moment.', historyHelp: 'Les jeux auxquels vous avez joué apparaîtront ici, du plus récent au plus ancien.',
@@ -56,6 +61,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'Aucun résultat sur cette page.', noGames: 'Le prochain petit bonheur arrive.', missingList: 'La liste des jeux est indisponible.', searchHelp: 'Essayez une autre catégorie ou un autre mot, ou explorez tous les jeux.', emptyHelp: 'D’autres petits jeux trouveront leur place ici.', loadHelp: 'Actualisez la page et réessayez.'
   },
   de: {
+    preparing: 'Wird geladen', slowLoad: 'Das Laden dauert etwas länger', loadFailed: 'Laden fehlgeschlagen', retry: 'Erneut versuchen',
     pagination: 'Seiten der Spieleliste', previousPage: 'Zurück', nextPage: 'Weiter', pageStatus: 'Seite {page} von {pages}', pageRange: '{start}-{end} von {total} Spielen', goToPage: 'Zu Seite {page}', selectPage: 'Seite auswählen',
     home: 'Startseite', filterCategory: 'Kategorie', allCategories: 'Alle',
     myHistory: 'Verlauf', lastPlayed: 'Zuletzt gespielt', noHistory: 'Noch keine Spiele gespielt.', historyHelp: 'Hier erscheinen deine zuletzt gespielten Spiele, die neuesten zuerst.',
@@ -67,6 +73,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'Hier wurde noch nichts gefunden.', noGames: 'Das nächste kleine Glück ist unterwegs.', missingList: 'Die Spieleliste konnte nicht geöffnet werden.', searchHelp: 'Versuche eine andere Kategorie oder ein anderes Wort, oder entdecke alle Spiele.', emptyHelp: 'Hier werden nach und nach neue Spiele einziehen.', loadHelp: 'Lade die Seite neu und versuche es noch einmal.'
   },
   es: {
+    preparing: 'Cargando', slowLoad: 'La carga tarda más de lo habitual', loadFailed: 'No se pudo cargar el juego', retry: 'Reintentar',
     pagination: 'Páginas de juegos', previousPage: 'Anterior', nextPage: 'Siguiente', pageStatus: 'Página {page} de {pages}', pageRange: '{start}-{end} de {total} juegos', goToPage: 'Ir a la página {page}', selectPage: 'Elegir una página',
     home: 'Inicio', filterCategory: 'Categoría', allCategories: 'Todas',
     myHistory: 'Historial', lastPlayed: 'Última partida', noHistory: 'Aún no has jugado.', historyHelp: 'Aquí verás los juegos que has jugado, empezando por el más reciente.',
@@ -78,6 +85,7 @@ window.BooplandI18n.register('lobby', {
     noResults: 'No hay resultados en esta página.', noGames: 'La próxima pequeña alegría está en camino.', missingList: 'No se pudo abrir la lista de juegos.', searchHelp: 'Prueba otra categoría o palabra, o explora todos los juegos.', emptyHelp: 'Poco a poco llegarán más juegos.', loadHelp: 'Actualiza la página e inténtalo de nuevo.'
   },
   'pt-BR': {
+    preparing: 'Carregando', slowLoad: 'O carregamento está demorando', loadFailed: 'Falha ao carregar o jogo', retry: 'Tentar novamente',
     pagination: 'Páginas de jogos', previousPage: 'Anterior', nextPage: 'Próxima', pageStatus: 'Página {page} de {pages}', pageRange: '{start}-{end} de {total} jogos', goToPage: 'Ir para a página {page}', selectPage: 'Escolher uma página',
     home: 'Início', filterCategory: 'Categoria', allCategories: 'Todas',
     myHistory: 'Histórico', lastPlayed: 'Última partida', noHistory: 'Você ainda não jogou.', historyHelp: 'Os jogos que você já jogou aparecerão aqui, do mais recente ao mais antigo.',

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 148" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .plane { animation: float 4.5s ease-in-out infinite alternate; transform-origin: 108px 62px }
+      .shade { animation: soften 4.5s ease-in-out infinite alternate }
+      @keyframes float { to { transform: translate(1.5px,-4px) rotate(-1.5deg) } }
+      @keyframes soften { to { opacity: .6 } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="far" x1="70" y1="35" x2="81" y2="66" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ecd3ac"/><stop offset=".76" stop-color="#d9b581"/><stop offset="1" stop-color="#b99061"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="90" y1="59" x2="100" y2="76" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#805735"/><stop offset=".64" stop-color="#ae7c47"/><stop offset="1" stop-color="#c49a65"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="150" y1="89" x2="119" y2="44" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b78954"/><stop offset=".78" stop-color="#d2a974"/><stop offset="1" stop-color="#e9cb9a"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#6c6347" stop-opacity=".18"/><stop offset="1" stop-color="#837c60" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="paper" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".67 .88" numOctaves="3" seed="17"/>
+      <feColorMatrix values="2.8 0 0 0 -.76
+                             2.8 0 0 0 -.96
+                             2.8 0 0 0 -1.18
+                             0 0 0 0 1"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <pattern id="fibres" patternUnits="userSpaceOnUse" width="43" height="31" patternTransform="rotate(-17)">
+      <path stroke="#784722" stroke-width=".75" opacity=".55"
+        d="M2 5l2 .3m10 8 3-1m16 14 1.5.3M6 24l.7-.8M25 4l.8.3M39 16l-2 .5M22 22l.8-.1"/>
+      <path stroke="#ffebc4" stroke-width=".7" opacity=".8"
+        d="M5 16q2-.8 5-.4M19 7l1.2-.4M12 28l3-.5M34 10l2 1M26 19q2 0 4-1M40 2l1.5.5"/>
+      <g fill="#774826" opacity=".52">
+        <circle cx="9" cy="8" r=".55"/><circle cx="29" cy="13" r=".72"/>
+        <circle cx="16" cy="21" r=".45"/><circle cx="38" cy="29" r=".48"/>
+      </g>
+    </pattern>
+    <path id="sheet" d="M21 50Q101 33 187 14L138 105 103 79 75 101 72 70Z"/>
+  </defs>
+  <g class="shade">
+    <ellipse cx="106" cy="131" rx="65" ry="7" fill="url(#shadow)"/>
+    <ellipse cx="106" cy="131" rx="34" ry="3" fill="url(#shadow)" opacity=".45"/>
+  </g>
+  <g class="plane" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M21 50Q101 33 187 14L72 70Z" fill="url(#far)" stroke="#aa814e" stroke-width="1.1"/>
+    <path d="M72 70 187 14 75 101Z" fill="url(#fold)" stroke="#865d34" stroke-width="1.1"/>
+    <path d="M75 101 92 71 187 14 103 79Z" fill="#754924" stroke="#704929"/>
+    <path d="M92 71Q140 43 187 14L138 105Z" fill="url(#wing)" stroke="#966a3b" stroke-width="1.1"/>
+    <use href="#sheet" fill="white" filter="url(#paper)" opacity=".115"/>
+    <use href="#sheet" fill="url(#fibres)"/>
+    <path d="M94 71Q142 43 182 18M136 101 96 72M73 71 157 30" stroke="#ffebbf" stroke-width="1.25" opacity=".83"/>
+    <path d="M76 98 92 71M138 104 182 23" stroke="#69421f" opacity=".48" stroke-width=".8"/>
+  </g>
+</svg>

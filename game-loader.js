@@ -5,27 +5,24 @@
   const entry = document.currentScript;
   // Only a same-origin game opened by the lobby has a live list to return to.
   const player = window.frameElement?.booplandPlayer;
+  // A lobby that owns the loading screen keeps it until the game is playable.
+  // Direct visits and older lobbies still use the standalone dialog below.
+  const reportProgress = player?.reportProgress;
   const total = Number(entry.dataset.scripts) || Infinity;
   const root = document.documentElement;
   const lobby = new URL('games.html', entry.src);
   const language = new URL(location.href).searchParams.get('lang');
-  const originalLang = root.lang;
-  const originalTitle = document.title;
-
-  let selectedTitle;
-  try {
-    const saved = JSON.parse(sessionStorage.getItem('boopland-launch'));
-    if (saved?.href === location.href) selectedTitle = saved.title;
-  } catch { /* Direct and storage-free visits use the document title. */ }
+  // A direct entry can paint before the optional notes or i18n have downloaded.
+  let note;
   const words = {
-    'zh-CN': ['正在准备', '返回大厅', '加载时间较长', '加载失败', '重新加载', '正在返回大厅…'],
-    en: ['Loading', 'Back to the lobby', 'Taking longer than usual', 'Could not load the game', 'Retry', 'Returning to the lobby…'],
-    ja: ['準備中', 'ロビーに戻る', '読み込みに時間がかかっています', '読み込めませんでした', '再試行', 'ロビーに戻っています…'],
-    ko: ['준비 중', '로비로 돌아가기', '로딩이 지연되고 있어요', '게임을 불러오지 못했어요', '다시 시도', '로비로 돌아가는 중…'],
-    fr: ['Chargement', 'Retour aux jeux', 'Le chargement prend du temps', 'Chargement impossible', 'Réessayer', 'Retour aux jeux…'],
-    de: ['Wird geladen', 'Zurück zur Spielewelt', 'Das Laden dauert etwas länger', 'Laden fehlgeschlagen', 'Erneut versuchen', 'Zurück zur Spielewelt…'],
-    es: ['Cargando', 'Volver a los juegos', 'La carga tarda más de lo habitual', 'No se pudo cargar el juego', 'Reintentar', 'Volviendo a los juegos…'],
-    'pt-BR': ['Carregando', 'Voltar aos jogos', 'O carregamento está demorando', 'Falha ao carregar o jogo', 'Tentar novamente', 'Voltando aos jogos…']
+    'zh-CN': ['正在准备', '返回大厅', '加载时间较长', '加载失败', '重新加载', '正在返回大厅…', '这一刻，留给自己'],
+    en: ['Loading', 'Back to the lobby', 'Taking longer than usual', 'Could not load the game', 'Retry', 'Returning to the lobby…', 'A moment just for you'],
+    ja: ['準備中', 'ロビーに戻る', '読み込みに時間がかかっています', '読み込めませんでした', '再試行', 'ロビーに戻っています…', '今だけは、自分の時間'],
+    ko: ['준비 중', '로비로 돌아가기', '로딩이 지연되고 있어요', '게임을 불러오지 못했어요', '다시 시도', '로비로 돌아가는 중…', '오롯이 나를 위한 시간'],
+    fr: ['Chargement', 'Retour aux jeux', 'Le chargement prend du temps', 'Chargement impossible', 'Réessayer', 'Retour aux jeux…', 'Un instant rien qu’à toi'],
+    de: ['Wird geladen', 'Zurück zur Spielewelt', 'Das Laden dauert etwas länger', 'Laden fehlgeschlagen', 'Erneut versuchen', 'Zurück zur Spielewelt…', 'Ein Moment nur für dich'],
+    es: ['Cargando', 'Volver a los juegos', 'La carga tarda más de lo habitual', 'No se pudo cargar el juego', 'Reintentar', 'Volviendo a los juegos…', 'Un momento solo para ti'],
+    'pt-BR': ['Carregando', 'Voltar aos jogos', 'O carregamento está demorando', 'Falha ao carregar o jogo', 'Tentar novamente', 'Voltando aos jogos…', 'Um momento só seu']
   };
 
   const hide = document.createElement('style');
@@ -98,12 +95,10 @@
     host.lang = code;
     lobby.searchParams.set('lang', code);
     back.href = lobby.href;
-    back.textContent = text[1];
+    back.querySelector('span').textContent = text[1];
     retry.textContent = text[4];
     retry.hidden = !slow && !failed;
-    const name = document.title.split(/\s+[·|]\s+/)[0].trim();
-    const translated = originalLang === code || document.title !== originalTitle;
-    title.textContent = (language === code && selectedTitle) || (translated && name) || 'boopland.';
+    title.textContent = note ? note(code) : text[6];
     status.textContent = text[failed ? 3 : slow ? 2 : 0];
     bar.setAttribute('aria-valuenow', progress);
     bar.style.setProperty('--progress', progress + '%');
@@ -112,6 +107,7 @@
 
   function show() {
     if (finished || host) return;
+    note = window.pickBooplandNote?.();
     host = document.createElement('div');
     host.id = 'boopland-loader';
     const shadow = host.attachShadow({ mode: 'open' });
@@ -120,58 +116,77 @@
         :host { all: initial; }
         dialog {
           position: fixed; inset: 0; margin: 0; border: 0; box-sizing: border-box;
-          width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
-          padding: max(14px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom));
-          color: #344b3b; background: #f8f5ed; text-align: center;
-          font: 15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+          width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; place-content: center;
+          padding: max(20px,env(safe-area-inset-top)) 24px max(76px,10svh);
+          text-align: center; color: #394437; font: 15px/1.5 "Huiwen Loading","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+          background: radial-gradient(ellipse at 48% 38%, #fcfbf5, #f7f5ec);
         }
-        dialog[open], :host([inert]) dialog { display: grid; place-items: center; z-index: 2147483647; }
+        dialog[open], :host([inert]) dialog { display: grid; z-index: 2147483647; }
         :host([inert]) dialog { pointer-events: none; }
         dialog::backdrop { background: #f8f5ed; }
-        section { width: min(264px,100%); min-width: 0; outline: none; }
-        svg { width: 126px; height: clamp(46px,12svh,84px); color: #536747; }
-        h1 { font: 500 clamp(21px,4.5vw,26px)/1.35 KaiTi,"Kaiti SC",Georgia,serif;
-          margin: 10px 0 24px; letter-spacing: .04em; overflow-wrap: anywhere; }
-        .track { height: 5px; border-radius: 6px; background: #e1e3d6; }
-        .track::after { content: ""; display: block; height: 100%; border-radius: inherit;
-          width: var(--progress); background: #80986b; transition: width .16s ease-out; }
-        .row { margin-top: 10px; display: flex; justify-content: space-between; gap: 8px;
-          color: #596951; font-size: 13px; font-variant-numeric: tabular-nums; text-align: left; }
-        a,button { display: inline-flex; align-items: center; justify-content: center;
-          color: #596951; font: inherit; font-size: 14px; min-height: 44px; padding: 0 12px;
-          cursor: pointer; border: 0; background: transparent; text-decoration: none; }
-        a::before { content: '←'; margin-right: 6px; }
-        a:active, a[aria-busy="true"] { background: #e3e9d7; border-radius: 8px; }
-        a:hover,button:hover { text-decoration: underline; }
-        a:focus-visible,button:focus-visible { outline: 2px solid #80986b; border-radius: 8px; }
-        button { font-weight: 600; color: #37562b; }
-        [hidden] { display: none; }
-        nav { margin-top: clamp(16px,5svh,42px); }
-        @media (prefers-reduced-motion: no-preference) {
-          .plane { animation: drift 2.8s ease-in-out infinite alternate; }
-          @keyframes drift { to { transform: translate(3px,-4px); } }
+        section { display: grid; grid-template-columns: minmax(0,350px); outline: none; }
+        [hidden] { display: none !important; }
+        img {
+          display: block; justify-self: center; width: 100%; height: clamp(94px,15svh,132px);
+          object-fit: contain; margin: 0 0 clamp(22px,3.4svh,32px);
         }
-        @media (prefers-reduced-motion: reduce) { .track::after { transition: none; } }
-        @media (max-height: 420px) { h1 { margin: 4px 0 14px; } nav { margin-top: 8px; } }
+        h1 {
+          margin: 0; font: 400 clamp(20px,5.6vw,26px)/1.5 "Huiwen Loading",Georgia,"Songti SC",STSong,SimSun,serif;
+          text-wrap: balance; overflow-wrap: anywhere;
+        }
+        h1:lang(zh) { letter-spacing: .06em; padding-left: .06em; }
+        .track {
+          width: min(100%,206px); justify-self: center; height: 2px;
+          margin-top: clamp(26px,4svh,36px); border-radius: 2px; background: #e3e3d7;
+        }
+        .track::before {
+          content: ""; display: block; width: var(--progress); height: 100%; border-radius: inherit; background: #829174;
+        }
+        .row {
+          display: flex; justify-content: center; align-items: baseline; gap: 10px;
+          margin-top: 14px; color: #696f61; font-size: 14px; font-variant-numeric: tabular-nums;
+        }
+        .row:lang(zh) { letter-spacing: .08em; }
+        #value { width: 5ch; margin-right: -1ch; text-align: left; letter-spacing: .025em; }
+        nav {
+          position: absolute; inset-inline: 0; bottom: max(5svh,env(safe-area-inset-bottom));
+          display: flex; align-items: center; justify-content: center;
+        }
+        :is(a,button) {
+          display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+          gap: 9px; padding: 0 14px; border: 0; color: #656d5e; font: inherit;
+          background: transparent; text-decoration: none; cursor: pointer;
+        }
+        a:lang(zh) { letter-spacing: .08em; }
+        a svg { width: 18px; }
+        button { color: #40563a; font-weight: 600; }
+        :is(a,button):is(:hover,:active) { color: #344631; }
+        :is(a,button):focus-visible { outline: 2px solid #75855e; outline-offset: 2px; border-radius: 6px; }
+        @media (prefers-reduced-motion: no-preference) {
+          .track::before { transition: width .22s ease-out; }
+        }
+        @media (min-height: 440px) {
+          nav { flex-direction: column-reverse; }
+        }
+        @media (max-height: 520px) {
+          dialog { padding-block: max(8px,env(safe-area-inset-top)) max(56px,calc(44px + env(safe-area-inset-bottom))); }
+          img { height: clamp(56px,21svh,88px); margin-bottom: 12px; }
+          h1 { font-size: 21px; }
+          .track { margin-top: 16px; }
+          .row { margin-top: 9px; }
+          nav { bottom: max(5px,env(safe-area-inset-bottom)); }
+        }
       </style>
       <dialog aria-labelledby="name">
         <section tabindex="-1" autofocus>
-          <svg viewBox="0 0 126 84" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 70Q31 74 39 61C49 45 28 43 30 56S61 60 69 42" stroke="#a48c66" stroke-width="1.6" stroke-dasharray="4 5"/>
-            <g class="plane" stroke="currentColor" stroke-width="1.7">
-              <path fill="#abc096" d="M44 30 115 9 92 60 76 46 61 56 62 39Z"/>
-              <path fill="#fff3d6" d="M44 30 115 9 62 39Z"/>
-              <path fill="#819769" d="M61 56 70 42 115 9 62 39Z"/>
-              <path d="M70 42 76 46M92 60 115 9"/>
-            </g>
-            <path d="M28 16q0 7-6 7 6 0 6 7 0-7 6-7-6 0-6-7Z" stroke="#b48b50" fill="#f4d694"/>
-          </svg>
+          <img alt="">
           <h1 id="name"></h1>
           <div class="track" role="progressbar" aria-labelledby="status" aria-valuemin="0" aria-valuemax="100"></div>
           <div class="row"><span id="status" role="status"></span><span id="value"></span></div>
-          <nav><button type="button" hidden></button><a></a></nav>
+          <nav><a><svg width="21" height="14" viewBox="0 0 21 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7Q12 6 1 7M8 1Q5 4 1 7Q5 9 8 13"/></svg><span></span></a><button type="button" hidden></button></nav>
         </section>
       </dialog>`;
+    shadow.querySelector('img').src = new URL('assets/paper-plane.svg', entry.src).href;
     panel = shadow.querySelector('dialog');
     title = shadow.querySelector('h1');
     status = shadow.querySelector('#status');
@@ -197,6 +212,7 @@
 
   function advance(percent) {
     progress = Math.max(progress, Math.round(percent));
+    if (reportProgress) return reportProgress(progress);
     paint();
   }
   function cleanup() {
@@ -215,6 +231,7 @@
     // A missing stylesheet can leave full-size artwork wider than a phone viewport.
     hide.textContent += 'html,body{overflow:hidden!important;max-width:100vw!important;height:100vh!important}';
     cleanup();
+    if (reportProgress) return reportProgress(progress, true);
     show();
     paint();
   }
@@ -293,11 +310,21 @@
       if (!started && !failed) pending.add(Promise.resolve(task).catch(fail));
     }
   };
-  const delay = setTimeout(show, Math.max(0, 300 - (player ? player.elapsed() : performance.now())));
-  const timeout = setTimeout(() => { slow = true; paint(); }, 15000);
+  let delay, timeout;
+  if (reportProgress) {
+    reportProgress(progress);
+  } else {
+    const notes = document.createElement('script');
+    notes.async = true;
+    notes.dataset.preloadFont = 'true';
+    notes.src = new URL('loading-notes.js?v=20261215', entry.src).href;
+    document.head.append(notes);
+    delay = setTimeout(show, Math.max(0, 300 - (player ? player.elapsed() : performance.now())));
+    timeout = setTimeout(() => { slow = true; paint(); }, 15000);
+    window.addEventListener('boopland:languagechange', paint);
+  }
   document.addEventListener('load', loaded, true);
   window.addEventListener('error', error, true);
-  window.addEventListener('boopland:languagechange', paint);
   document.addEventListener('readystatechange', parsed);
   document.addEventListener('DOMContentLoaded', start, { once: true });
 })();
