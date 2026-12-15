@@ -1,0 +1,12 @@
+{
+  "description": "折起河道接通屋檐，放下吊桥找钥匙。24 张谜页，每页都藏着一只猫。",
+  "locales": {
+    "en": { "description": "Fold rivers to join roofs, lower bridges and find keys. A kitten hides on each of 24 pages." },
+    "ja": { "description": "川を折って屋根をつなぎ、橋を下ろして鍵を探そう。全24ページに子猫が1匹ずつ隠れているよ。" },
+    "ko": { "description": "강을 접어 지붕을 잇고 다리를 내려 열쇠를 찾아요. 24쪽마다 아기 고양이가 한 마리씩 숨어 있어요." },
+    "fr": { "description": "Pliez les rivières, reliez les toits et abaissez les ponts. Un chaton se cache sur chacune des 24 pages." },
+    "de": { "description": "Falte Flüsse, verbinde Dächer und senke Brücken. Auf jeder der 24 Seiten wartet ein Kätzchen." },
+    "es": { "description": "Pliega ríos, une tejados y baja puentes. Hay un gatito escondido en cada una de las 24 páginas." },
+    "pt-BR": { "description": "Dobre rios, una telhados e baixe pontes. Há um gatinho escondido em cada uma das 24 páginas." }
+  }
+}

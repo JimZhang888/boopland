@@ -3,61 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#e4eadb">
+  <meta name="theme-color" content="#faf5e7">
   <title data-i18n="school-goalkeeper.title">放学守门员</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images="#pitch image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="../../i18n.js"></script>
-  <script defer src="messages.js"></script>
-  <script defer src="./quality.js"></script>
-  <script defer src="game.js"></script>
+<link rel="stylesheet" href="style.css">
+<script defer src="../../i18n.js"></script>
+<script defer src="messages.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="pitch.js"></script>
+<script defer src="game.js"></script>
 <main class="shell">
-  <header><a href="../../games.html"><span aria-hidden="true">‹</span> <span data-i18n="common.back">返回大厅</span></a><h1 data-i18n="school-goalkeeper.title">放学守门员</h1><button id="help" data-i18n-label="school-goalkeeper.rules" aria-haspopup="dialog">?</button></header>
+  <header>
+    <a href="../../games.html" data-i18n-label="common.back"><svg viewBox="0 0 24 20"><path d="M9 3 2 10l7 7M3 10Q9 9 22 10"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="school-goalkeeper.title"></h1>
+    <button id="records" data-i18n-label="school-goalkeeper.records" data-i18n-title="school-goalkeeper.records"><svg viewBox="0 0 24 24"><path d="M5 3Q7 19 12 16T19 3ZM5 5H2q0 7 6 7m11-7h3q0 6-6 7m-4 4v4m-5 1h10"/><path d="m12 6 .9 2 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3Z" fill="#fff5ce" stroke-width=".9"/></svg></button>
+    <button id="help" data-i18n-label="school-goalkeeper.rules" data-i18n-title="school-goalkeeper.rules">?</button>
+  </header>
   <div class="layout">
-  <section class="field" data-i18n-label="school-goalkeeper.pitch">
-    <svg id="pitch" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" aria-labelledby="pitch-title">
-      <title id="pitch-title" data-i18n="school-goalkeeper.pitch">学校球场</title>
-      <defs>
-        <pattern id="net" width="15" height="13" patternUnits="userSpaceOnUse"><path d="m0 0 7.5 6.5L15 0m0 13L7.5 6.5 0 13" fill="none" stroke="#798d83" stroke-width=".85"/></pattern>
-        <pattern id="windows" width="22" height="17" patternUnits="userSpaceOnUse"><path d="M3 3h12v9H3z" fill="#91a49e" stroke="#798b84" stroke-width=".75"/><path d="M9 3v9" stroke="#e4e4d2"/></pattern>
-        <pattern id="grass" width="63" height="39" patternUnits="userSpaceOnUse"><path d="m5 26 2-3 1 3m25-17 3-1m17 19q1-5 4-6m-8 5 1.6-3m-39 9 4-.5" fill="none" stroke="#708468" stroke-width=".8" stroke-linecap="round" opacity=".59"/><path d="m12 9 3-1m22 27 4-1m17-23q2-.7 4 0" fill="none" stroke="#faf1d7" stroke-width=".8" opacity=".7"/></pattern>
-        <g id="football"><circle r="11.5" fill="#faf0d6" stroke="#474b42" stroke-width="1.7"/><path d="m0-4 4 2-1 5-5 1-2-5zM-10-5l4-3 1-3m11 1 1 4 4 2M6 9l-1-3m-14-2 4 1 1 4" fill="#957346" stroke="#675943" stroke-width="1.1"/><path d="m-7-2 2.6 1.2m8.4.2 3.9-1.2M-2 5l1.2 4.5" fill="none" stroke="#9f875f" stroke-width=".7" stroke-dasharray=".8 1.4" stroke-linecap="round"/></g>
-        <path id="chalk-corners" d="M11 0H0v10m80-10h11v10M0 32v10h11m69 0h11V32" fill="none" stroke-linecap="round"/>
-      </defs>
-      <rect width="640" height="400" fill="#faf3de"/>
-      <path d="M0 148Q297 144 640 148V400H0Z" fill="#c3d19a"/>
-      <rect y="207" width="640" height="193" fill="#b5c995" opacity=".24"/>
-      <path d="M0 148h640v252H0z" fill="url(#grass)"/>
-      <g fill="none" stroke="#f3efd6" stroke-width="3"><path d="m65 235-54 49 617-1-53-49M0 357q320 8 640-4"/><ellipse cx="318" cy="325" rx="5" ry="2"/></g>
-      <path d="m80 233 12-47 453-2 22 47Z" fill="#718f782e"/>
-      <path d="M65 233 86 88l464-2 25 146" fill="none" stroke="#7e8b7c" stroke-width="3"/>
-      <path d="M65 234V61l510 1v172z" fill="#faffee4f"/>
-      <path d="M65 234V61l510 1v172z" fill="url(#net)" opacity=".4"/>
-      <path d="M65 235V61l510 1v173" fill="none" stroke="#566a5b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M65 235V61l510 1v173" fill="none" stroke="#fff9e6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M235 65v166m170-166v166M69 148h502" stroke="#687b69" stroke-dasharray="5 6" stroke-width="1.2" opacity=".68"/>
-      <g fill="none" stroke="#779474" stroke-width="2.2" aria-hidden="true" pointer-events="none">
-        <use href="#chalk-corners" x="104" y="85"/><use href="#chalk-corners" x="274" y="85"/><use href="#chalk-corners" x="444" y="85"/>
-        <use href="#chalk-corners" x="104" y="169"/><use href="#chalk-corners" x="274" y="169"/><use href="#chalk-corners" x="444" y="169"/>
-      </g>
-      <g id="targets"></g>
-      <g id="keeper" transform="translate(320 200)" fill="none" stroke="#39483e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" pointer-events="none">
-        <ellipse id="keeper-shadow" cy="32" rx="21" ry="4" fill="#405a4428" stroke="none"/>
-        <image id="stance" href="ready.webp" x="-39" y="-50" width="78" height="84"/>
-        <image id="dive" href="dive.webp" x="-62" y="-34" width="124" height="68" visibility="hidden"/>
-        <image id="jump" href="jump.webp" x="-52" y="-52" width="104" height="104" visibility="hidden"/>
-      </g>
-      <g id="shooter" transform="translate(264 312)" stroke="#484a42" stroke-linecap="round" stroke-linejoin="round" fill="none" pointer-events="none">
+    <nav>
+      <button data-mode="match" data-i18n="school-goalkeeper.match"></button>
+      <button data-mode="cup" data-i18n="school-goalkeeper.cup"></button>
+      <button data-mode="drill" data-i18n="school-goalkeeper.drill"></button>
+    </nav>
+    <section class="field" data-i18n-label="school-goalkeeper.pitch">
+      <svg id="pitch" viewBox="0 0 640 428" xmlns="http://www.w3.org/2000/svg" aria-labelledby="pitch-title">
+        <title id="pitch-title" data-i18n="school-goalkeeper.pitch"></title>
+        <defs>
+          <pattern id="net" width="22" height="20" patternUnits="userSpaceOnUse">
+            <path d="M0 0Q6 6 11 10L22 0M0 20L11 10Q17 16 22 20" fill="none" stroke="#859182" stroke-width=".83"/>
+            <path d="m10 10 1 1" stroke="#71806e" stroke-width="1.5"/>
+          </pattern>
+          <linearGradient id="grass" x2="0" y2="1">
+            <stop stop-color="#d8dfb9"/><stop offset=".54" stop-color="#c0d39f"/><stop offset="1" stop-color="#b6c991"/>
+          </linearGradient>
+          <linearGradient id="post" x2="0" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#e7d9bc"/></linearGradient>
+          <pattern id="pencil" patternUnits="userSpaceOnUse" width="4" height="5" patternTransform="rotate(32)"><path d="M0 0V5" stroke="#7a7346" opacity=".24"/></pattern>
+          <path id="posts" d="M32 242Q30 134 32 26Q294 23 608 26L608 242"/>
+          <clipPath id="tuck"><path d="M-32-47H32V-18L20 11 49 46V67H-49V46L-20 11-32-18Z"/></clipPath>
+          <g id="pair">
+            <path d="M-17-45Q-30-45-30-31L-24-6-12-9-14-30Z" fill="#7c913f" stroke="#4d5a30" stroke-width="1.3"/><path d="M-25-13l12-3m-15-13 9 3" stroke="#50602e" fill="none"/>
+            <path d="M-3-4Q-6-13-12-11L-14-6Q-19-11-21-8L-20-1Q-25-6-26-2L-21 8Q-17 12-10 11L-4 8Z" fill="#ecddb9" stroke="#725a3e" stroke-width="1.2"/>
+            <path d="m-14-6 4 5m-10 0 4 5m-6 0 4 4" fill="none" stroke="#ad9166" stroke-width=".9"/>
+          </g>
+          <g id="bootprint" fill="#6a5136">
+            <path d="M-6-1Q-9-9-6-15Q-1-21 5-16Q10-11 6-2L4 1Z"/><path d="m-5 3 9 2q2 9-4 8q-7 0-5-10"/>
+            <path d="M-5-12l5 3 5-2m-10 4 5 3 5-2" stroke="#ffedc0" stroke-width="1.3" fill="none"/>
+          </g>
+        </defs>
+        <path fill="#fcf4dd" d="M0 0h640v428H0Z"/>
+        <path fill="url(#grass)" d="M0 142Q180 136 340 141T640 140V428H0Z"/>
+        <path d="M0 202Q343 181 640 196V290Q330 278 0 291Z" fill="#d3deae" opacity=".5"/>
+        <path d="M0 400Q310 409 640 394M0 300Q303 309 640 299M23 239 0 276m618-37 22 40" stroke="#fffde4" stroke-width="4.3" fill="none" opacity=".85"/>
+        <path id="grassLight" stroke="#fffae2" opacity=".69" fill="none"/>
+        <path id="grassDark" stroke="#798c57" opacity=".5" fill="none"/>
+        <ellipse cx="320" cy="374" rx="14" ry="5" fill="#faf4d7"/>
+        <path d="M32 242 70 195H575L608 242Z" fill="#7e9469" opacity=".34"/>
+        <path d="M32 242 70 195H575L608 242Z" fill="url(#pencil)"/>
+        <path d="M32 242 69 55 572 56 608 242M69 55v140m503-139v139" fill="none" stroke="#91a08c" stroke-width="3"/>
+        <path d="M32 242V26L608 25V242Z" fill="#fffff1" opacity=".42"/>
+        <path d="M32 242V26L608 25V242Z" fill="url(#net)" opacity=".68"/>
+        <path d="M32 242 31 26H608V242M32 26l37 29m503 1 36-30" stroke="#68593b" fill="none" stroke-width="2" opacity=".4"/>
+        <use href="#posts" stroke="#665d48" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        <use href="#posts" stroke="url(#post)" stroke-width="10" stroke-linejoin="round" fill="none"/>
+        <path d="M28 234 29 24Q300 22 611 24L611 238" stroke="#fffef8" stroke-width="2" fill="none"/>
+        <path d="M31 241 33 29Q338 26 607 30L606 238" stroke="#887050" opacity=".44" stroke-width="1" fill="none"/>
+        <path d="M224 33v207m192-207v207M38 134h564" stroke="#5a7359" stroke-dasharray="6 6" stroke-width="1.6" opacity=".74"/>
+        <g id="targets"></g>
+        <path id="trail" fill="none" stroke-linecap="round" pointer-events="none"/>
+        <g id="impact" stroke-linecap="round" fill="none" pointer-events="none"></g>
+        <ellipse id="keeper-shadow" cx="320" cy="243" rx="50" ry="6" fill="#526a48" opacity=".28"/>
+        <g id="keeper" pointer-events="none">
+          <image id="stance" href="ready.webp" x="-55" y="-60" width="110" height="120"/>
+          <image id="dive" href="dive.webp" x="-88" y="-48" width="176" height="96"/>
+          <image id="jump" href="jump.webp" x="-65" y="-65" width="130" height="130"/>
+          <g id="block">
+            <image clip-path="url(#tuck)" href="ready.webp" x="-52" y="-45" width="104" height="112"/>
+            <g transform="translate(0 34)"><use href="#pair"/><use href="#pair" transform="scale(-1 1)"/></g>
+          </g>
+        </g>
+        <g id="footsteps" pointer-events="none"></g>
+        <g id="shooter" transform="translate(264 312)" stroke="#484a42" stroke-linecap="round" stroke-linejoin="round" fill="none" pointer-events="none">
         <ellipse cx="0" cy="23" rx="26" ry="4" fill="#405a4433" stroke="none"/>
         <defs>
           <linearGradient id="jersey" x2=".8" y2=".45">
-            <stop stop-color="#d6906d"/><stop offset=".62" stop-color="#bd6851"/><stop offset="1" stop-color="#9d5543"/>
+            <stop id="jerseyA"/><stop offset=".62" id="jerseyB"/><stop offset="1" id="jerseyC"/>
           </linearGradient>
           <linearGradient id="hair" x2=".3" y2="1">
-            <stop stop-color="#976c49"/><stop offset=".52" stop-color="#6a4936"/><stop offset="1" stop-color="#47382c"/>
+            <stop stop-color="var(--hair)"/><stop offset=".52" stop-color="#6a4936"/><stop offset="1" stop-color="#47382c"/>
           </linearGradient>
           <g id="arm" stroke="#76533b" stroke-width="1">
             <path d="M17-35L23-28 30-32Q32-35 34-33L36-31Q37-29 33-28L23-22Q21-21 14-30Z" fill="#e6b284"/>
@@ -77,36 +112,73 @@
         <g stroke-width="6.8" stroke="#ac5945" stroke-dasharray="1.6 2.2 1.6 20" stroke-linecap="butt">
           <use href="#plant-leg"/><use href="#swing-leg"/>
         </g>
-        <path id="boot" stroke="#463e34" stroke-width="6.6"/>
+        <g id="boot"><path d="M-4 1Q-6-2-4-10L-2-14Q2-17 5-13L5-3Q4 4-4 1Z" fill="#493c31" stroke="#493c31" stroke-width="1.2"/><path d="M-3-6h7m-7-3h7M-2-12l2-1 2 1" stroke="#f7e8cf" stroke-width="1"/></g>
         <use href="#cleat" id="swing-shoe"/>
         <g id="chest" stroke="#684832" stroke-width="1.15">
-          <use href="#arm" transform="rotate(14 14 -37)"/><use href="#arm" transform="scale(-1 1) rotate(-21 14 -37)"/>
+          <use href="#arm" id="armR"/><use href="#arm" id="armL"/>
           <path d="M-14-9Q-17-1-16 7L-4 9 0 3 2 8 14 7 12-8Z" fill="#e9dec1"/>
           <path d="M-12-4L-14 5M-9 0L-10 4M9-1L12 5M2 2L6 5" stroke="#a19374" stroke-width=".9"/>
           <path d="M-6-45L-13-43Q-18-42-22-32L-14-27 -12-30Q-11-19-15-8L-14-5Q-2-3 13-6L12-10Q9-19 12-31L15-27 22-33Q16-44 6-44Z" fill="url(#jersey)"/>
           <path d="M-14-41L-19-35M13-40L19-34M-20-34L-14-30M14-30L20-35" stroke="#f4dbaf" stroke-width="1.6"/>
           <path d="M-12-11L-6-9M11-13L5-10M8-29L9-20M-10-26L-9-32M-13-7Q-5-5 10-8" stroke="#864737" stroke-width=".85"/>
-          <path d="M-5-33L5-34 5-31Q0-25 0-17L-4-17Q-3-25 1-31L-5-30Z" fill="#fff1c9" stroke="none"/>
+          <text id="number" y="-17" text-anchor="middle" fill="#fff4d8" stroke-width=".35" font-size="17" font-family="Georgia" font-weight="bold">7</text>
           <path d="M-6-49L-6-44Q-1-39 5-44L5-50" fill="#c0885d"/>
           <path d="M-8-44Q-3-37 7-44" stroke="#f1d8ac" stroke-width="1.8"/>
-          <path d="M-11-57Q-16-58-12-51L-9-50Q-3-41 8-50Q14-51 11-56L9-62H-9Z" fill="#f2c18e"/>
+          <g id="head"><path d="M-11-57Q-16-58-12-51L-9-50Q-3-41 8-50Q14-51 11-56L9-62H-9Z" fill="#f2c18e"/>
           <path d="M-11-55Q-14-58-11-63L-14-62Q-12-66-7-66L-9-68Q-4-71 2-68L6-70 5-68Q11-67 12-61L14-59 11-59 10-53 8-55 7-50 5-51 4-48 1-50-1-48-3-50-7-48-8-52-10-51Z" fill="url(#hair)"/>
           <path d="M-10-61Q-9-65-5-65M-5-63Q-3-67 0-66M3-66Q7-65 8-62" stroke="#c39669" stroke-width=".83"/>
-          <path d="M-7-58L-6-54M-3-57Q-3-54-1-53M6-60Q8-58 7-55" stroke="#523b2c" stroke-width=".8"/>
+          <path d="M-7-58L-6-54M-3-57Q-3-54-1-53M6-60Q8-58 7-55" stroke="#523b2c" stroke-width=".8"/><path d="M-11-61Q-10-66-5-66M-6-59Q-6-62-3-63M0-61Q2-64 6-62M7-64Q10-62 10-59" stroke="#eac68f" opacity=".5" stroke-width=".55"/><g id="tie"><path d="M-8-59Q-15-68-21-62T-18-50Q-11-47-8-59Z" fill="url(#hair)"/><path d="M-9-61l-2 5" stroke="#f8c164" stroke-width="2.2"/></g><path id="bandana" d="M-11-59Q-4-56 11-59L11-56Q0-53-11-56Z" fill="#ffdfa4" stroke-width=".65"/></g>
         </g>
       </g>
-      <g id="ball" transform="translate(320 326)" pointer-events="none"><image href="football.webp" x="-14" y="-14" width="28" height="28" pointer-events="none"/></g>
-    </svg>
-  </section>
-  <aside class="sheet">
-    <div class="scoreline"><h2 data-i18n="school-goalkeeper.shots">点球记录</h2><strong id="counter">1 / 10</strong></div>
-    <div id="history" aria-live="off"></div>
-    <div class="signal"><div id="arrow" aria-hidden="true">⚽</div><div><h2 id="phase" aria-live="polite"></h2><p id="message" role="status"></p></div></div>
-    <div class="meter-block"><div class="meter-caption"><span data-i18n="school-goalkeeper.timing">起扑时机</span><span aria-hidden="true">◷</span></div><div id="meter"><i id="window"></i><b id="needle"></b></div></div>
-    <button id="action"></button>
-    <p id="play-hint" hidden><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 1h22v14H1zM8 1v14m8-14v14M1 8h22"/></svg><span data-i18n="school-goalkeeper.pick">点球门扑救</span></p>
-  </aside>
+
+        <g id="read" pointer-events="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-41 4-57 13-42 17Q-43 35-30 35L33 34Q45 33 44 21L45-21Q44-35 28-34L-30-35Q-44-34-42-21Z" fill="#fff9e5" stroke="#8b8059" stroke-width="1.7"/>
+          <use id="toe" href="#bootprint" transform="translate(-17 0)"/>
+          <path id="footArrow" stroke="#395640" fill="none" stroke-width="4.3"/>
+          <path id="spinArrow" stroke="#b14f2f" fill="none" stroke-width="4"/>
+        </g>
+        <ellipse id="ball-shadow" cx="320" cy="377" rx="19" ry="4" fill="#4c5834" opacity=".27"/>
+        <g id="ball" pointer-events="none">
+          <image href="football.webp" x="-18" y="-18" width="36" height="36"/>
+          <circle r="17.5" fill="none" stroke="#674526" stroke-width="1.35"/>
+        </g>
+        <g id="motion" pointer-events="none" fill="none" stroke="#8f482f" stroke-linecap="round" stroke-width="2.6"><path d="M-20 7Q-26-6-16-16M-23 12Q-29 3-27-4M19-10Q27 3 14 17"/></g>
+      </svg>
+      <div class="clock">
+        <div class="meter-caption"><b id="meterLabel"></b><span id="timing"></span></div>
+        <div id="meter"><i id="stepBand"></i><i id="window"></i><i id="strike"></i><b id="needle"></b><i id="attempt"></i></div>
+      </div>
+    </section>
+    <aside class="sheet">
+      <div class="head"><strong id="opponent"></strong><b id="counter"></b></div>
+      <div id="history"></div>
+      <div class="score"><span data-i18n="school-goalkeeper.stops"></span><b id="score"></b><span data-i18n="school-goalkeeper.goals"></span></div>
+      <div class="signal">
+        <div id="arrow" aria-hidden="true"></div>
+        <div><h2 id="phase" aria-live="polite"></h2><p id="message"></p></div>
+      </div>
+      <div class="buttons">
+        <button id="action"></button>
+        <button id="pause" data-i18n="school-goalkeeper.pause"></button>
+        <button id="replay" data-i18n="school-goalkeeper.replay"></button>
+        <button id="quality-retry" data-i18n="school-goalkeeper.retry"></button>
+        <button id="change" data-i18n="school-goalkeeper.choose"></button>
+        <button id="leaveReplay" data-i18n="school-goalkeeper.closeReplay"></button>
+      </div>
+      <div class="replay-tools" hidden>
+        <button id="prev">‹</button><button id="play">Ⅱ</button>
+        <input id="seek" type="range" min="0" step="1" data-i18n-label="school-goalkeeper.replay">
+        <button id="next">›</button>
+      </div>
+      <div class="footnote"><span id="badge"></span><button id="restart" data-i18n-title="school-goalkeeper.restart" data-i18n-label="school-goalkeeper.restart">↻</button></div>
+    </aside>
   </div>
 </main>
-<dialog id="dialog"><form method="dialog"><h2 data-i18n="school-goalkeeper.rules">玩法</h2><p data-i18n="school-goalkeeper.how"></p><p data-i18n="school-goalkeeper.keys"></p><button data-i18n="school-goalkeeper.close">知道了</button></form></dialog>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <form method="dialog">
+    <h2 id="dialogTitle"></h2>
+    <section id="body"></section>
+    <button id="close" data-i18n="school-goalkeeper.close"></button>
+  </form>
+</dialog>
 </body></html>

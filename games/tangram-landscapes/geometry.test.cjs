@@ -57,10 +57,45 @@ const stacked = Array.from({length:7},() => mountain[0]);
 const pile = G.measure(mountain,stacked);
 assert(near(pile.coverage,.25) && near(pile.overlap,.75));
 const offset = (poly,dx,dy) => poly.map(([x,y]) => [x+dx,y+dy]);
-assert(G.measure(mountain,mountain.map(tile => offset(tile,.001,0))).won);
+// Preserve near-drop forgiveness at the magnet, not in the winning area.
+const nearMiss=mountain.map(tile=>offset(tile,.001,0)), variants=G.solve(mountain);
+assert(!G.measure(mountain,nearMiss).won);
+assert(G.measure(mountain,nearMiss.map((tile,i)=>G.magnet(variants,matchingPose(tile,i),.01).poly)).won);
 const away = mountain.slice();
 away[6] = offset(away[6],10,10);
 assert(!G.measure(mountain,away).won);
 const correction = G.alignment(offset(mountain[0],.03,-.02),G.outline(mountain),.1);
 assert(near(correction.x,-.03) && near(correction.y,.02));
-console.log('All eight scenes, alternate tiling, mirror requirement, snapping and area checks passed.');
+// Arc length and the integral of distance squared to the area centroid
+// are invariant to translation, rotation, reflection and edge subdivision.
+const fingerprints=new Set();
+let alternatives=0;
+for (const {key,tiles} of scenes) {
+  const centroid=tiles.map(G.center).reduce(([x,y],[u,v],i)=>[x+u*G.size[i]/8,y+v*G.size[i]/8],[0,0]);
+  const boundary=G.outline(tiles);
+  const radial=boundary.reduce((sum,[[x,y],[u,v]])=>{
+    const a=x-centroid[0],b=y-centroid[1],dx=u-x,dy=v-y;
+    return sum+Math.hypot(dx,dy)*(a*a+b*b+a*dx+b*dy+(dx*dx+dy*dy)/3);
+  },0);
+  const fingerprint=[perimeter(boundary),radial].map(n=>n.toFixed(6)).join(',');
+  assert(!fingerprints.has(fingerprint),'repeat shape '+key); fingerprints.add(fingerprint);
+  const layouts=G.solve(tiles);
+  assert(layouts.length,key+' has at least one solution');
+  alternatives+=layouts.length;
+  for(const layout of layouts){
+    assert(G.measure(tiles,layout.map(p=>G.polygon(p))).won);
+    assert.equal(G.continuation(layouts,layout.slice(0,5)).used.length,5);
+    for(const q of layout){
+      const shifted={...q,x:q.x+.024,y:q.y-.012};
+      assert.equal(G.magnet(layouts,shifted,.2).index,q.index);
+    }
+  }
+  for(let i=0;i<7;i++)for(const [dx,dy] of [[.001,0],[-.001,0],[0,.001],[0,-.001],[1,1]]){
+    const modified=tiles.slice();modified[i]=offset(tiles[i],dx,dy);
+    assert(!G.measure(tiles,modified).won,key+' displaced '+i);
+  }
+  console.log(key,layouts.length,fingerprint);
+}
+assert(fingerprints.size>=24);
+assert(G.solve(pavilion).some(l=>l.some(q=>G.signature(q.poly)===G.signature(alternate[5]))));
+console.log('PASS',scenes.length,'unique scenes,',alternatives,'vertex-aligned layouts,',scenes.length*35,'rejected offsets, plus alternate tiling, mirror, stacking and snapping.');

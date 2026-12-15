@@ -1,0 +1,12 @@
+{
+  "description": "摇铃唤船，追蝶换昼夜。逛三幅姑苏画卷，解开二十四封委托，或挑战随机寻物。",
+  "locales": {
+    "en": { "description": "Call a boat and follow butterflies from day to night. Explore three Suzhou scrolls in 24 requests or a random hunt." },
+    "ja": { "description": "鈴で舟を呼び、蝶を追って昼から夜へ。蘇州の絵巻三巻で24の依頼とランダム探索を楽しもう。" },
+    "ko": { "description": "종을 울려 배를 부르고 나비를 따라 낮과 밤을 오가요. 쑤저우 그림 세 폭에서 의뢰 24개와 무작위 탐색에 도전하세요." },
+    "fr": { "description": "Appelez la barque et suivez les papillons du jour à la nuit. Explorez trois vues de Suzhou en 24 missions ou en défi aléatoire." },
+    "de": { "description": "Rufe das Boot und folge Faltern durch Tag und Nacht. Erkunde drei Bilder von Suzhou in 24 Aufträgen oder auf Zufallssuche." },
+    "es": { "description": "Llama a la barca y sigue mariposas de día y de noche. Explora tres escenas de Suzhou con 24 encargos o una búsqueda al azar." },
+    "pt-BR": { "description": "Chame o barco e siga borboletas de dia e à noite. Explore três cenas de Suzhou em 24 pedidos ou em uma busca aleatória." }
+  }
+}

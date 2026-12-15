@@ -1,156 +1,277 @@
-(() => {
+(()=>{
   'use strict';
-  const $ = id => document.getElementById(id);
-  const t = (key,values) => BooplandI18n.t('kiteWind.'+key,values);
-  const route = [...$('route').children];
-  const controls = [$('reel'),$('feed')];
-  const heldKeys = new Set();
-  const contacts = new Map();
-  let state = KiteFlight.launch(), mode = 'ready', previous = 'ready', poster = true;
-  let raf = 0, lastTime = 0, bucket = 0, nextPanel = 0;
-  const visible = (el, on) => { el.hidden = !on; };
-  function say(el, value) { if (el.textContent !== value) el.textContent=value; }
-  function held(value){
-    return heldKeys.has(value===1?'ArrowUp':'ArrowDown') || [...contacts.values()].includes(value);
+  if(!window.BooplandI18n||typeof KiteSky==='undefined'||!KiteSky||typeof FlightLog==='undefined'||!FlightLog)return;
+  const $=id=>document.getElementById(id);
+  const F=KiteFlight, book=FlightLog, log=book.data;
+  const t=(key,values)=>BooplandI18n.t('kiteWind.'+key,values);
+  const show=(el,on)=>{el.hidden=!on;};
+  const say=(el,value)=>{if(el.textContent!==String(value))el.textContent=value;};
+  const signs={rise:'↑',roll:'↻',dive:'↓','':''};
+  const label=move=>signs[move]+' '+t(move);
+  const legLabel=g=>signs[g.need]+g.height+(g.fork?'/'+g.fork:'')+' m';
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+  const offsetText=value=>Math.abs(value)<.05?'0.0':(value>0?'+':'')+value.toFixed(1);
+  const medalTotal=()=>F.routes.reduce((sum,_,i)=>sum+(book.get(i+1)?.stars||0),0);
+  const courses=l=>l?F.routes[l-1]:F.courses;
+  const title=l=>l>0?t('stage',{n:l}):t(l?'endless':'classic');
+  const controls=[$('reel'),$('feed')], footer=document.querySelector('footer');
+  const keys=new Set(),pointers=new Map();
+  let mode='ready',previous='ready',s=F.launch(null,log.level,log.rig),unlocked=null;
+  let frameId=0,bucket=0,last=0,refresh=0;
+  const playing=()=>mode==='playing';
+  function input(sign){
+    return keys.has(sign===1?'ArrowUp':'ArrowDown')||[...pointers.values()].includes(sign);
   }
-  function showPress() {
-    controls.forEach((el,i)=>el.classList.toggle('active', held(i===0?1:-1)));
+  function press(){
+    controls.forEach((b,i)=>b.classList.toggle('active',input(i?-1:1)));
   }
-  function release(){
-    contacts.clear();heldKeys.clear();showPress();
+  function release(){keys.clear();pointers.clear();press();}
+  function node(parent,tag,text,cls){
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(text!==undefined)el.textContent=text;
+    parent.append(el);
+    return el;
   }
-  function updatePanel(){
-    const s=state;
-    route.forEach((item,i)=>{
-      const cleared=s.practice===null?i<s.passed:i===s.section&&s.passed===1;
-      item.classList.toggle('current',i===s.section);
-      item.classList.toggle('done',cleared);
-      if(i===s.section)item.setAttribute('aria-current','step');else item.removeAttribute('aria-current');
-      say(item.querySelector('.token'),cleared?'✓':String(i+1));
-    });
-    say($('altitude'),String(Math.round(s.altitude)));
-    const future=KiteFlight.wind(s.section,s.legTime+1.6);
-    const direction=Math.abs(future)<.12?'·':(future>=0?'→':'←').repeat(Math.ceil(Math.abs(future)*3));
-    say($('weather'),t('ahead',{arrows:direction}));
-    const stall=s.tension<.24, strain=s.tension>.85;
-    say($('condition'),t(stall?'loose':strain?'tight':'stable'));
+  function homePanel(){
+    const l=log.level, best=book.get(l);
+    say($('number'),title(l)+(l?' / 18':''));
+    say($('record'),best?stars(best.stars)+' · '+best.score+'/100':t(F.rigs[log.rig].name));
+    say($('name'),t(l?'level'+l:'classic'));
+    const hint=!l||l===1?'intro':l===2?'brakeTip':l<=4?'gustTip':l<=6?'precisionTip':
+      [11,13,17].includes(l)?'moveTip':[12,14,16,18].includes(l)?'forkTip':'trickTip';
+    say($('intro'),t(hint));
+    $('mini').src=KiteSky.kites[log.rig].src;
+    $('route').replaceChildren();
+    node($('route'),'img').src='piece.webp';
+    for(const g of courses(l))node($('route'),'span',legLabel(g));
+  }
+  function panel(){
+    const g=s.leg, total=s.level<0?'∞':courses(s.level).length;
+    say($('count'),s.practice!==null?'◎ '+(s.section+1):(s.section+1)+'/'+total);
+    say($('legName'),t(g.name));
+    say($('altitude'),s.altitude.toFixed(1));
+    say($('target'),legLabel(g));
+    const clock=$('eta');
+    const seconds=Math.max(0,F.remaining(s));
+    say(clock,(g.need&&!s.trick?signs[g.need]+' ':'')+seconds.toFixed(1)+' s');
+    clock.classList.toggle('urgent',seconds<=3);
+    clock.style.setProperty('--time',Math.min(1,seconds/3));
+    const arrow=a=>Math.abs(a)<.12?'·':(a>0?'→':'←').repeat(Math.ceil(Math.abs(a)*3));
+    say($('weather'),arrow(F.wind(g.pattern,s.legTime)));
+    say($('ahead'),arrow(F.forecast(s)));
+    say($('points'),s.points);
+    say($('combo'),'×'+s.combo);
+    const low=s.tension<.24,high=s.tension>.85;
+    say($('condition'),t(low?'loose':high?'tight':'stable')+' '+Math.round(100*s.tension)+'%');
     $('needle').style.left=(s.tension*100)+'%';
-    let key='';
-    if(stall)key='stall';else if(strain)key='strain';else if(s.noticeTime>0)key=s.notice;
-    const el=$('status');visible(el,mode==='playing'&&!!key);
-    if(key) {
-      el.dataset.kind=key;
-      say(el,t(key,{n:Math.max(1,Math.ceil(3-s.strain))}));
-    }
+    const next=F.next(s);
+    show($('preview'),!!next);
+    if(next)say($('preview'),'›  ⚑ '+legLabel(next));
+    $('needle').parentNode.dataset.aim=s.trick?'':g.need;
+    const move=F.attitude(s), need=g.need, soon=F.remaining(s)<=3.0001;
+    const key=low?'stall':high?'strain':s.noticeTime>0?s.notice:
+      !s.trick&&need&&move!==need?'adjust':!s.trick&&soon?'trick':
+      s.level===1||s.practice!==null?coach():'aim';
+    const status=$('status');
+    status.dataset.alert=String(['stall','strain','missed','noTrick','adjust'].includes(key));
+    const n=key==='missed'?offsetText(s.offset):key==='linked'?s.combo:key==='strain'?Math.max(1,Math.ceil(3-s.strain)):g.fork?g.height+' / '+g.fork:g.height;
+    say(status,key==='trick'?label(move)+' · '+t('trick'):t(key,{n,move:need?label(need):''}));
+    const b=$('trick');
+    b.classList.toggle('lit',F.ready(s));
+    say(b.firstElementChild,s.trick?'✓ '+label(s.trick):label(move));
+    say(b.lastElementChild,s.trick?'×'+(s.combo+(s.outcome?0:1)):soon?t('trick')+' !':t('trick')+' · 3 s');
+    b.setAttribute('aria-label',t('trick')+' · '+label(move));
+    b.title=t('tricks');
   }
-  function addButton(container, key, action, cls='secondary') {
-    const b=document.createElement('button');b.type='button';b.className=cls;
-    b.textContent=t(key);b.addEventListener('click',action);container.append(b);return b;
+  function coach(){
+    const to=F.coast(s),g=s.leg;
+    const goal=g.fork&&to>(g.height+g.fork)/2?g.fork:g.height;
+    if(to<goal-2&&s.tension<.70)return 'up';
+    if(to>goal+2&&s.tension>.33)return s.speed>0?'brake':'down';
+    return 'safe';
   }
-  function paragraph(parent,key) {
-    const p=document.createElement('p');p.textContent=t(key);parent.append(p);
+  const body=$('sheetBody'),actions=$('sheetActions');
+  function button(parent,text,action,cls){
+    const b=node(parent,'button',text,cls);
+    b.onclick=action;
+    return b;
   }
-  function sheet(nowFocus=false) {
-    const body=$('sheetBody'), actions=$('sheetActions');
+  function action(key,fn,primary=false){return button(actions,t(key),fn,primary?'primary':'secondary');}
+  function report(rows){
+    const box=node(body,'div',undefined,'report');
+    for(const [key,value] of rows)node(node(box,'div',t(key)),'b',value);
+  }
+  const p=key=>node(body,'p',t(key));
+  function sheet(focus){
     body.replaceChildren();actions.replaceChildren();
-    const titleKey={guide:'guide',choose:'practice',paused:'pause',end:state.outcome}[mode];
-    if(!titleKey)return;
-    say($('sheetTitle'),t(titleKey));
-    visible($('close'),mode!=='end');
+    const titles={guide:'guide',choose:'practice',routes:'map',hangar:'hangar',endless:'endless',paused:'pause',end:s.outcome};
+    say($('sheetTitle'),t(titles[mode]));
+    show($('close'),mode!=='end');
+    if(mode==='routes')say($('sheetTitle'),t('map')+' · ★ '+medalTotal()+'/54');
     if(mode==='guide'){
-      for(const key of ['help1','help2','help3'])paragraph(body,key);
-      addButton(actions,previous==='playing'?'resume':'close',back,'primary');
-    } else if(mode==='choose'){
-      KiteFlight.courses.forEach((leg,i)=>{
-        const b=addButton(body,leg.name,()=>start(i),'pick');
-        const small=document.createElement('small');small.textContent=leg.height+' m';b.append(small);
+      for(const key of ['help1','help2','gustTip','help3','tricks','moveTip','forkTip','medals','endlessTip'])p(key);
+      action(previous==='playing'?'resume':'close',back,true);
+    }else if(mode==='routes'){
+      const tiles=node(body,'div',undefined,'tiles');
+      for(let i=1;i<=18;i++){
+        const best=book.get(i),locked=i>book.completed()+1;
+        const b=button(tiles,i,()=>select(i),i===log.level?'chosen':'');
+        b.disabled=locked;b.title=t('level'+i);
+        b.setAttribute('aria-label',title(i)+' · '+b.title+(best?' '+stars(best.stars):''));
+        node(b,'small',locked?'—':best?stars(best.stars):'▷');
+      }
+      const record=book.get(0);
+      const b=button(body,t('classic'),()=>select(0),'pick'+(!log.level?' chosen':''));
+      node(b,'small',record?stars(record.stars)+' '+record.score+'/100':'34 · 61 · 43 m');
+      p('medals');
+    }else if(mode==='hangar'){
+      F.rigs.forEach((r,i)=>{
+        const locked=r.unlock>book.completed();
+        const b=button(body,'',()=>{log.rig=i;book.save();home();},'pick'+(i===log.rig?' chosen':''));
+        b.disabled=locked;
+        const img=node(b,'img');img.src=KiteSky.kites[i].src;img.alt='';
+        const desc=node(b,'div',t(r.name));
+        node(desc,'small',t(r.name+'Info'));
+        if(locked)node(desc,'small',t('unlock',{n:r.unlock}));
+        if(i===log.rig)node(b,'b','✓');
       });
-    } else if(mode==='paused'){
-      addButton(actions,'resume',()=>change('playing'),'primary');
-      addButton(actions,'restart',()=>start(state.practice));
-      addButton(actions,'home',home);
-    } else {
-      const end=state.outcome;
-      paragraph(body,end==='finish'?(state.practice===null?'complete':'practiced'):end+'Tip');
-      const report=document.createElement('div');report.className='report';
-      for(const [key,value] of [['gates',state.passed+' / '+(state.practice===null?3:1)],['peak',Math.round(state.peak)+' m']]){
-        const column=document.createElement('div'),number=document.createElement('b');column.append(t(key));number.textContent=value;column.append(number);report.append(column);
+    }else if(mode==='choose'){
+      const l=previous==='end'?s.level:log.level;
+      node(body,'strong',title(l));
+      courses(l).forEach((leg,i)=>{
+        const b=button(body,(i+1)+' · '+t(leg.name),()=>start(l,i),'pick');
+        const record=book.get(l,i);
+        node(b,'small',legLabel(leg)+(record?' · '+record.score+'/100':''));
+      });
+      if(l!==0)action('classic',()=>{select(0);open('choose');});
+    }else if(mode==='endless'){
+      p('endlessTip');
+      report([['best',log.points],['gates',log.gates],['chain','×'+log.chain]]);
+      p('trickTip');
+      action('start',()=>start(-1),true);
+    }else if(mode==='paused'){
+      node(body,'strong',title(s.level)+' · '+t(s.leg.name)+' · '+legLabel(s.leg));
+      p(s.leg.need?'trickTip':'help1');
+      action('resume',()=>change('playing'),true);
+      action('restart',retry);
+      action('home',home);
+    }else if(mode==='end'){
+      const won=s.outcome==='finish', infinite=s.level<0, practice=s.practice!==null;
+      if(won){
+        const best=book.get(s.level,s.practice);
+        node(body,'div',stars(F.stars(s))+'  '+F.score(s)+'/100','score');
+        node(body,'p',(practice?t('practiced'):title(s.level))+' · '+t('best')+' '+best.score+'/100 · '+t('points')+' '+best.points);
+        if(s.level===18&&!practice)node(body,'strong','⚑ 18 / 18    ·    ★ '+medalTotal()+' / 54');
+        if(unlocked)node(body,'strong',t('unlocked',{kite:t(unlocked.name)}));
+      }else if(s.outcome==='lost'){
+        node(body,'p',s.notice==='noTrick'?t('noTrick',{move:label(s.leg.need)}):t('aim',{n:s.leg.height})+' · '+s.altitude.toFixed(1)+' m');
+      }else p(s.outcome+'Tip');
+      report([['gates',s.passed+(practice?' / 1':infinite?'':' / '+courses(s.level).length)],['points',s.points],['chain','×'+s.chain],['peak',Math.round(s.peak)+' m']]);
+      if(infinite)node(body,'p',t('best')+' '+log.points+' · '+log.gates+' ⚑ · ×'+log.chain);
+      if(s.log.length){
+        const tags=node(body,'div',undefined,'tags');
+        for(const r of s.log)node(tags,'span',(r.gold?'★ ':'')+signs[r.trick]+' '+offsetText(r.offset)+' m');
       }
-      body.append(report);
-      if(end==='finish'){
-        const score=Math.round(state.precision.reduce((a,b)=>a+b,0)/Math.max(1,state.precision.length));
-        const key='boopland-kite-precision-'+(state.practice??'route');let best=score;
-        try{const old=Number(localStorage.getItem(key));if(Number.isFinite(old)&&old>=0&&old<=100)best=Math.max(score,old);localStorage.setItem(key,String(best));}catch{}
-        const grade=document.createElement('p');grade.textContent='★'.repeat(score>=85?3:score>=55?2:1)+'  '+score+'/100 · '+GameQuality.t('best')+' '+best;body.append(grade);
-      }
-      addButton(actions,'restart',()=>start(state.practice),'primary');
-      addButton(actions,'practice',()=>open('choose'));
-      if(state.practice!==null)addButton(actions,'home',home);
+      if(won&&!practice&&s.level>0&&s.level<18)action('next',()=>select(s.level+1),true);
+      if(won&&practice)action('start',()=>start(s.level),true);
+      action('restart',retry,!actions.children.length);
+      if(infinite)action('newWind',()=>start(-1));
+      else if(!won&&!practice)action('retryLeg',()=>start(s.level,s.section));
+      else action('practice',()=>open('choose'));
+      action('home',home);
     }
-    if(nowFocus){
-      $('dialog').scrollTop=0;
-      (actions.querySelector('button')||body.querySelector('button')||$('close')).focus({preventScroll:true});
+    if(book.blocked)p('blocked');
+    let badge=$('badge');
+    if(!badge){
+      badge=node($('sheetTitle').parentNode,'img');
+      badge.id='badge';badge.alt='';
+    }
+    show(badge,mode==='end');
+    badge.src=KiteSky.kites[unlocked&&mode==='end'?F.rigs.indexOf(unlocked):s.rig].src;
+    if(focus){
+      body.scrollTop=0;
+      (actions.querySelector('.primary')||$('close')).focus({preventScroll:true});
     }
   }
   function sync(focus){
-    const playing=mode==='playing', ready=mode==='ready', overlay=!playing&&!ready;
-    visible($('launch'),ready);visible($('veil'),overlay);visible($('instruments'),!poster);
-    visible($('pause'),playing);controls.forEach(el=>el.disabled=!playing);
+    const overlay=mode!=='ready'&&!playing();
+    const poster=mode==='ready'||overlay&&previous==='ready'&&!['end','paused'].includes(mode);
+    show($('launch'),poster);show($('menu'),poster);show(footer,!poster);
+    show($('instruments'),!poster);show($('pause'),playing());show($('veil'),overlay);
     $('guide').disabled=overlay;
-    updatePanel();KiteSky.draw(state,poster);
+    for(const el of [...controls,$('trick')])el.disabled=!playing();
+    $('menu').inert=$('launch').inert=overlay;
+    show($('eta'),!poster);
+    if(poster)homePanel();else panel();
+    KiteSky.draw(s,poster);
     if(overlay)sheet(focus);
-    else if(focus)(ready?$('start'):$('reel')).focus({preventScroll:true});
+    else if(focus)(playing()?$('reel'):$('start')).focus({preventScroll:true});
   }
   function change(next){
-    if(raf)cancelAnimationFrame(raf);
-    raf=0;lastTime=0;bucket=0;nextPanel=0;
-    release();mode=next;sync(true);
-    if(next==='playing')raf=requestAnimationFrame(frame);
+    cancelAnimationFrame(frameId);
+    last=0;refresh=0;release();mode=next;
+    sync(true);
+    if(playing())frameId=requestAnimationFrame(frame);
   }
   function frame(time){
-    if(mode!=='playing')return;
-    if(lastTime)bucket+=Math.min((time-lastTime)/1000,.1);
-    lastTime=time;
-    const action=Number(held(1))-Number(held(-1));
-    while(bucket>=KiteFlight.stepSize&&!state.outcome){
-      KiteFlight.advance(state,action);bucket-=KiteFlight.stepSize;
+    if(!playing())return;
+    if(last)bucket+=Math.min((time-last)/1000,.2);
+    last=time;
+    const pull=Number(input(1))-Number(input(-1));
+    while(bucket+1e-10>=F.stepSize&&!s.outcome){
+      F.advance(s,pull);bucket-=F.stepSize;
     }
-    if(state.outcome){change('end');return;}
-    if(time>=nextPanel){updatePanel();nextPanel=time+80;}
-    KiteSky.draw(state,false);
-    raf=requestAnimationFrame(frame);
+    if(s.level<0&&(s.passed>log.gates||s.points>log.points||s.chain>log.chain)&&!s.outcome)book.finish(s);
+    if(s.outcome){
+      unlocked=book.finish(s);
+      change('end');return;
+    }
+    if(time>=refresh){panel();refresh=time+42;}
+    KiteSky.draw(s,false);
+    frameId=requestAnimationFrame(frame);
   }
-  function start(practice){state=KiteFlight.launch(practice);poster=false;change('playing');}
-  function home(){state=KiteFlight.launch();poster=true;change('ready');}
+  function start(l,p=null,seed=Math.floor(Math.random()*4294967296)){
+    s=F.launch(p,l,log.rig,seed);bucket=0;change('playing');
+  }
+  function retry(){start(s.level,s.practice,s.seed);}
+  function select(l){log.level=l;book.save();home();}
+  function home(){s=F.launch(null,log.level,log.rig);change('ready');}
   function open(next){previous=mode;change(next);}
   function back(){
     if(mode==='paused')change('playing');
-    else if(mode==='choose'||mode==='guide')change(previous);
+    else if(mode==='end')home();
+    else if(!playing()&&mode!=='ready')change(previous);
   }
-  $('start').onclick=()=>start(null);$('pause').onclick=()=>change('paused');
-  $('guide').onclick=()=>open('guide');$('choose').onclick=()=>open('choose');$('close').onclick=back;
+  $('start').onclick=()=>start(log.level);
+  $('pause').onclick=()=>change('paused');
+  for(const id of ['guide','choose','routes','hangar','endless'])$(id).onclick=()=>open(id);
+  $('close').onclick=back;
+  function trick(){if(playing()){F.stunt(s);panel();KiteSky.draw(s,false);}}
+  $('trick').onclick=trick;
   controls.forEach((el,i)=>{
     el.addEventListener('pointerdown',e=>{
-      if(mode!=='playing'||e.button!==0)return;
-      e.preventDefault();el.setPointerCapture(e.pointerId);contacts.set(e.pointerId,i===0?1:-1);showPress();
+      if(!playing()||e.button!==0)return;
+      e.preventDefault();el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,i?-1:1);press();
     });
     for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,e=>{
-      contacts.delete(e.pointerId);showPress();
+      pointers.delete(e.pointerId);press();
     });
     el.addEventListener('contextmenu',e=>e.preventDefault());
   });
   window.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey)return;
     if(e.key==='Escape'){
-      if(e.repeat)return;
-      if(mode==='playing')change('paused');else back();
-    } else if(mode==='playing'&&['ArrowUp','ArrowDown'].includes(e.key)){
-      e.preventDefault();heldKeys.add(e.key);showPress();
+      if(!e.repeat)playing()?change('paused'):back();
+    }else if(playing()&&['ArrowUp','ArrowDown'].includes(e.key)){
+      e.preventDefault();keys.add(e.key);press();
+    }else if(playing()&&e.code==='Space'){
+      e.preventDefault();if(!e.repeat)trick();
     }
   });
-  window.addEventListener('keyup',e=>{heldKeys.delete(e.key);showPress();});
+  window.addEventListener('keyup',e=>{keys.delete(e.key);press();});
   function suspend(){
-    if(mode==='playing')change('paused');
+    if(playing())change('paused');
     if(mode==='guide'&&previous==='playing'){previous='paused';sheet();}
     release();
   }
@@ -158,5 +279,6 @@
   window.addEventListener('pagehide',suspend);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
   window.addEventListener('boopland:languagechange',()=>sync(false));
+  if(KiteSky.kites[log.rig].decode)window.BooplandLoader?.waitFor(KiteSky.kites[log.rig].decode());
   sync(false);
 })();

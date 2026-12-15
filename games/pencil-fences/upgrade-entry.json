@@ -1,0 +1,26 @@
+{
+  "description": "按数字把田埂连成一圈围栏，挑战 36 张谜田和每日一题。",
+  "locales": {
+    "en": {
+      "description": "Follow the numbers to make one loop in 36 fields and a daily puzzle."
+    },
+    "ja": {
+      "description": "数字を手がかりに柵を一つの輪につなごう。全36問と毎日の一問。"
+    },
+    "ko": {
+      "description": "숫자에 맞게 울타리를 한 고리로 이으세요. 36개 밭과 매일 한 문제가 기다려요."
+    },
+    "fr": {
+      "description": "Reliez les clôtures en une boucle en suivant les chiffres. 36 champs et un défi par jour."
+    },
+    "de": {
+      "description": "Ziehe nach den Zahlen einen einzigen Zaunring. 36 Felder und ein tägliches Rätsel."
+    },
+    "es": {
+      "description": "Guíate por los números y cierra una sola cerca en 36 campos y un reto diario."
+    },
+    "pt-BR": {
+      "description": "Siga os números e forme uma única cerca fechada em 36 campos e no desafio diário."
+    }
+  }
+}

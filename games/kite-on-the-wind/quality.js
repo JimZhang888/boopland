@@ -1,13 +1,63 @@
-/* Local, offline controls; each game owns its own copy. */
-(() => {
-  const I=window.BooplandI18n;
-  I.register('quality', {"zh-CN": {"hint": "提示一步", "undo": "撤销", "preview": "预览", "new": "新挑战", "advanced": "进阶", "practice": "练习", "noHint": "暂无线索，请先检查标记", "assisted": "已使用辅助", "best": "最佳", "next": "下一步", "retry": "重试本关", "tomorrow": "明日预订", "challenge": "挑战 {n}", "hold": "按住观察，松手继续"}, "en": {"hint": "One hint", "undo": "Undo", "preview": "Preview", "new": "New challenge", "advanced": "Advanced", "practice": "Practice", "noHint": "No deduction; check your marks first", "assisted": "Assisted", "best": "Best", "next": "Next step", "retry": "Retry stage", "tomorrow": "Tomorrow’s bookings", "challenge": "Challenge {n}", "hold": "Hold to look; release to continue"}, "ja": {"hint": "ヒント", "undo": "元に戻す", "preview": "確認", "new": "新しい挑戦", "advanced": "上級", "practice": "練習", "noHint": "印を確認してください", "assisted": "補助あり", "best": "ベスト", "next": "次の一手", "retry": "再挑戦", "tomorrow": "明日の予約", "challenge": "挑戦 {n}", "hold": "長押しで確認、離して再開"}, "ko": {"hint": "힌트", "undo": "되돌리기", "preview": "미리 보기", "new": "새 도전", "advanced": "고급", "practice": "연습", "noHint": "표시를 먼저 확인하세요", "assisted": "도움 사용", "best": "최고", "next": "다음 수", "retry": "다시 도전", "tomorrow": "내일 예약", "challenge": "도전 {n}", "hold": "누르면 확인, 놓으면 계속"}, "fr": {"hint": "Indice", "undo": "Annuler", "preview": "Aperçu", "new": "Nouveau défi", "advanced": "Avancé", "practice": "Entraînement", "noHint": "Vérifiez vos marques", "assisted": "Avec aide", "best": "Record", "next": "Étape suivante", "retry": "Réessayer", "tomorrow": "Réservations de demain", "challenge": "Défi {n}", "hold": "Maintenez pour voir, relâchez pour jouer"}, "de": {"hint": "Hinweis", "undo": "Zurück", "preview": "Vorschau", "new": "Neue Aufgabe", "advanced": "Fortgeschritten", "practice": "Übung", "noHint": "Markierungen zuerst prüfen", "assisted": "Mit Hilfe", "best": "Bestwert", "next": "Nächster Zug", "retry": "Erneut versuchen", "tomorrow": "Buchungen für morgen", "challenge": "Aufgabe {n}", "hold": "Zum Ansehen halten, zum Spielen loslassen"}, "es": {"hint": "Pista", "undo": "Deshacer", "preview": "Vista previa", "new": "Nuevo reto", "advanced": "Avanzado", "practice": "Práctica", "noHint": "Revisa primero las marcas", "assisted": "Con ayuda", "best": "Récord", "next": "Siguiente paso", "retry": "Reintentar", "tomorrow": "Reservas de mañana", "challenge": "Reto {n}", "hold": "Mantén para ver; suelta para jugar"}, "pt-BR": {"hint": "Dica", "undo": "Desfazer", "preview": "Prévia", "new": "Novo desafio", "advanced": "Avançado", "practice": "Treino", "noHint": "Confira as marcações primeiro", "assisted": "Com ajuda", "best": "Recorde", "next": "Próximo passo", "retry": "Tentar de novo", "tomorrow": "Reservas de amanhã", "challenge": "Desafio {n}", "hold": "Segure para ver; solte para jogar"}});
-  const t=(key,values)=>I.t('quality.'+key,values);
-  const style=document.createElement('style');
-  style.textContent='.quality-button{min-width:44px;min-height:44px;padding:6px 10px;border:1px solid #a5b19c;border-radius:8px 5px 9px 6px;background:#fffdf2;color:#424c40;font:inherit;cursor:pointer;flex-shrink:0}.quality-button:focus-visible{outline:2px solid #5b7352;outline-offset:2px}.quality-hint{outline:3px dashed #6a8460!important;outline-offset:-4px}.quality-button:disabled{opacity:.5;cursor:default}';
-  document.head.append(style);
-  function button(id,key,action,anchor){
-    const b=document.createElement('button');b.id=id;b.type='button';b.className='quality-button';b.dataset.i18n='quality.'+key;b.textContent=t(key);b.addEventListener('click',action);anchor.before(b);return b;
+/* Local flight log. High scores are merged on write, including the four
+   original precision keys. A blocked store still permits session progress. */
+const FlightLog=(()=>{
+  'use strict';
+  if(typeof KiteFlight==='undefined')return null;
+  const key='boopland-kite-log-v2';
+  const old='boopland-kite-precision-';
+  const valid=(v,max=1e9)=>Number.isSafeInteger(v)&&v>=0&&v<=max;
+  let blocked=false;
+  function read(k){try{return localStorage.getItem(k);}catch{blocked=true;return null;}}
+  function write(k,value){try{localStorage.setItem(k,value);}catch{blocked=true;}}
+  const empty=()=>({records:{},points:0,gates:0,chain:0,rig:0,level:1});
+  function merge(log,data){
+    for(const field of ['points','gates','chain'])if(valid(data?.[field]))log[field]=Math.max(log[field],data[field]);
+    for(const [id,r] of Object.entries(data?.records||{})){
+      if(!/^(?:[0-9]|1[0-8])\.(?:all|[0-5])$/.test(id)||!valid(r?.score,100)||!valid(r?.stars,3)||!r.stars||!valid(r?.points))continue;
+      const before=log.records[id];
+      log.records[id]={score:Math.max(r.score,before?.score||0),stars:Math.max(r.stars,before?.stars||0),points:Math.max(r.points,before?.points||0)};
+    }
   }
-  window.GameQuality={t,button};
+  function update(log,initial){
+    let data;
+    try{data=JSON.parse(read(key));}catch{}
+    merge(log,data);
+    for(const suffix of ['route',0,1,2]){
+      const raw=read(old+suffix);
+      if(!raw?.trim())continue;
+      const n=Number(raw);
+      if(!Number.isFinite(n)||n<0||n>100)continue;
+      merge(log,{records:{['0.'+(suffix==='route'?'all':suffix)]:{score:Math.round(n),stars:n>=85?3:n>=55?2:1,points:0}}});
+    }
+    if(initial){
+      if(valid(data?.rig,3))log.rig=data.rig;
+      if(valid(data?.level,18))log.level=data.level;
+    }
+  }
+  const data=empty();
+  update(data,true);
+  const get=(level,p=null)=>data.records[level+'.'+(p??'all')];
+  function completed(){
+    let n=0;
+    while(n<18&&get(n+1))n++;
+    return n;
+  }
+  if(data.level>completed()+1)data.level=completed()+1;
+  if(KiteFlight.rigs[data.rig].unlock>completed())data.rig=0;
+  function save(){update(data,false);write(key,JSON.stringify(data));}
+  function finish(s){
+    const previous=completed();
+    if(s.level<0){
+      merge(data,{points:s.points,chain:s.chain,gates:s.passed});
+    }else if(s.outcome==='finish'){
+      const id=s.level+'.'+(s.practice??'all');
+      merge(data,{records:{[id]:{score:KiteFlight.score(s),stars:KiteFlight.stars(s),points:s.points}}});
+      if(!s.level)write(old+(s.practice??'route'),String(get(0,s.practice).score));
+      if(s.level>0&&s.practice===null&&s.level===previous+1)data.level=Math.min(s.level+1,18);
+    }
+    save();
+    return completed()!==previous?KiteFlight.rigs.find(r=>r.unlock===completed()):null;
+  }
+  window.addEventListener('storage',e=>{if(e.key===key)update(data,false);});
+  return {data,get,completed,finish,save,get blocked(){return blocked;}};
 })();

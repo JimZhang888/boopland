@@ -1,0 +1,26 @@
+{
+  "description": "十球定胜负。识破假动作，预判弧线，扑向校园杯冠军。",
+  "locales": {
+    "en": {
+      "description": "Read feints, judge the curl and save six of ten to advance in the school cup."
+    },
+    "ja": {
+      "description": "10本のPK勝負。フェイントとカーブを見抜き、学校杯優勝を目指そう。"
+    },
+    "ko": {
+      "description": "페인트와 감아 차기를 읽어 열 번의 슛을 막고 학교 컵 우승에 도전하세요."
+    },
+    "fr": {
+      "description": "Dix tirs pour déjouer les feintes et les effets et remporter la coupe de l’école."
+    },
+    "de": {
+      "description": "Lies Finten und Drall, halte sechs von zehn und kämpfe um den Schulpokal."
+    },
+    "es": {
+      "description": "Lee los amagos y el efecto en diez penaltis y lucha por la copa escolar."
+    },
+    "pt-BR": {
+      "description": "Leia as fintas e as curvas em dez pênaltis e dispute a copa da escola."
+    }
+  }
+}

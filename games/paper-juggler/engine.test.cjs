@@ -85,3 +85,91 @@ test('three drops end the act exactly once, and a new act restores the initial s
   assert.equal(next.balls[0].duration,next.tempo);
   assert.equal(next.score+next.streak+next.drops,0);
 });
+
+function assertSpacing(act) {
+  for(const side of [0,1]) {
+    const flight=act.balls.filter(b=>b.phase==='flight' && b.target===side)
+      .sort((a,b)=>a.duration-a.age-(b.duration-b.age));
+    for(let i=1;i<flight.length;i++){
+      const a=flight[i-1],b=flight[i];
+      assert.ok(b.duration-b.age-(a.duration-a.age+a.window)>=.229999);
+    }
+  }
+}
+test('all eight acts reach three stars at 15, 24, 30, 60, 90, 120 and 144 Hz',()=>{
+  for(const fps of [15,24,30,60,90,120,144]){
+    for(let i=0;i<Act.acts.length;i++){
+      const a=new Act('challenge',i);
+      for(let f=0;f<fps*90&&!a.ended;f++){
+        a.advance(1/fps);
+        for(const b of a.balls){
+          if(a.ended || b.phase!=='flight'|| b.age<b.duration+b.window*.45)continue;
+          const high=i===1||i===2||i===6&&b.type==='ring'||(i===5||i===7)&&!b.high;
+          assert.equal(a.catch(b.target,high),b.id);
+          assertSpacing(a);
+        }
+      }
+      assert.equal(a.drops,0);
+      assert.equal(a.catches,a.sheet.limit);
+      assert.equal(a.stars,3,JSON.stringify([fps,i,a.tricks]));
+      assert.equal(a.won,true);
+    }
+  }
+});
+test('step rehearsal waits forever at center and never scores by holding a prop',()=>{
+  const a=new Act('practice',4,true);
+  a.advance(10);
+  const time=a.time;
+  a.advance(20);
+  assert.equal(a.time,time);
+  const left=a.grab(0);
+  assert.equal(a.grab(0),null);
+  assert.equal(a.catch(1),1);
+  assert.equal(a.release(left),0);
+  assert.equal(a.release(left),null);
+  assert.equal(a.tricks.pairs,1);
+  assert.equal(a.tricks.perfect,2);
+});
+test('a ring loops normally but a high toss passes it and buys time',()=>{
+  const a=new Act('challenge',2), b=a.balls[0];
+  const duration=b.duration;
+  waitFor(a,()=>Act.inZone(b));
+  a.catch(0);
+  assert.equal(b.target,0);
+  waitFor(a,()=>Act.inZone(b));
+  a.catch(0,true);
+  assert.equal(b.target,1);
+  assert.ok(b.duration>duration);
+  assert.equal(a.tricks.switches,1);
+  waitFor(a,()=>Act.inZone(b));
+  a.catch(1);
+  assert.equal(a.tricks.weave,1);
+});
+test('early tolerance is bounded, and plain catches cannot pass a trick objective',()=>{
+  const a=new Act('challenge',1),b=a.balls[0];
+  a.advance(b.duration-.14);
+  assert.equal(a.grab(0),null);
+  a.advance(.015);
+  assert.equal(a.catch(0),0);
+  while(!a.ended){
+    waitFor(a,()=>Act.inZone(b));
+    a.catch(b.target);
+  }
+  assert.equal(a.stars,0);
+  assert.equal(a.drops,0);
+  assert.equal(a.catches,8);
+  assert.equal(a.won,false);
+});
+test('mixed throws, misses and re-serves never double-book a hand (seed 7731)',()=>{
+  let seed=7731;
+  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+  for(const i of [3,4,5,6,7]){
+    const a=new Act('practice',i);
+    for(let n=0;n<6000;n++){
+      a.advance(.05+random()*.045);
+      for(const b of a.balls)if(Act.inZone(b)&&random()<.28)a.catch(b.target,random()<.43);
+      assertSpacing(a);
+    }
+    assert.ok(a.drops>10&&a.catches>200&&!a.ended);
+  }
+});

@@ -1,226 +1,212 @@
-const KiteSky = (() => {
+const KiteSky=(()=>{
   'use strict';
-  const canvas = document.getElementById('sky');
-  const ctx = canvas.getContext('2d');
-  const lake = typeof Image === "function" ? new Image() : null;
-  if (lake) lake.src = "./lake.webp";
-  const kite = new Image();
-  const quiet = matchMedia('(prefers-reduced-motion: reduce)');
-  let width = 0, height = 0;
-  let last;
-  const ink = '#50655c';
-  function path(d, color, stroke, weight = 1) {
-    const shape = new Path2D(d);
-    if (color) { ctx.fillStyle = color; ctx.fill(shape); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = weight; ctx.stroke(shape); }
+  if(typeof KiteFlight==='undefined')return null;
+  const canvas=document.getElementById('sky'), c=canvas.getContext('2d');
+  const launch=document.getElementById('launch');
+  const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+  const F=KiteFlight, tau=2*Math.PI, ink='#795031';
+  let w=0,h=0,last,raf=0,idle=0;
+  function load(url){
+    const img=new Image();
+    img.onload=()=>{if(last)paint(...last);};
+    img.src=url;return img;
   }
-  function ellipse(x, y, rx, ry, fill, stroke) {
-    ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); }
+  const kites=F.rigs.map((r,i)=>load(r.name+(i?'.svg':'.webp')));
+  const reel=load('reel.webp');
+  function size(){
+    const rect=canvas.getBoundingClientRect(), dpr=Math.min(devicePixelRatio||1,2);
+    w=rect.width;h=rect.height;
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    if(w&&h)c.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    if(last)paint(...last);
   }
-  function size() {
-    const bounds = canvas.getBoundingClientRect();
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    width = bounds.width; height = bounds.height;
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    if (width && height) ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-    if (last) draw(...last);
+  function path(d,stroke=ink,width=1,fill=''){
+    const p=new Path2D(d);
+    if(fill){c.fillStyle=fill;c.fill(p);}
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke(p);}
   }
-  new ResizeObserver(size).observe(canvas);
-  kite.onload = () => { if (last) draw(...last); };
-  lake.onload = kite.onload;
-  const reel=new Image(), sock=new Image();
-  reel.onload=sock.onload=kite.onload;
-  reel.src='./reel.webp';
-  sock.src='./windsock.webp';
-  kite.src = 'swallow.webp';
-  function cloud(x,y,k) {
-    ctx.save(); ctx.translate(x,y); ctx.scale(k,k);
-    path('M-69 10q6-5 22-5 5-13 18-11 10-17 27-12 10-14 26-5 10 4 12 15 14-4 22 7 18 0 25 7-33 2-63 1-24 4-51 3Z','#f5f4e8','#b9c8be',.9);
-    path('M-55 13q26 1 48-1m24-3 46-2m-61-18q10-13 21-7m-37 9q4-6 12-6',null,'#c6d0c4',.8);
-    ctx.restore();
+  function circle(x,y,r,fill,stroke){
+    c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=fill;c.fill();
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=1.1;c.stroke();}
   }
-  function sky(t) {
-    const w=width,h=height,scale=Math.min(w/1000,h/510,1.35);
-    if (lake?.naturalWidth) {
-      // Crop the painting around the shoreline, keeping the hills in proportion.
-      const zoom = Math.max(w/lake.naturalWidth,h/lake.naturalHeight);
-      const dw=lake.naturalWidth*zoom, dh=lake.naturalHeight*zoom;
-      ctx.drawImage(lake,(w-dw)*.18,(h-dh)*.77,dw,dh);
-      ctx.fillStyle = '#fff3db4a';
-      ctx.fillRect(0, 0, w, h);
-      return;
+  function text(str,x,y,font=14,color='#514835'){
+    c.font='600 '+font+'px Georgia,serif';c.textAlign='center';c.textBaseline='middle';
+    c.lineWidth=3;c.strokeStyle='#fff6e3';c.strokeText(str,x,y);
+    c.fillStyle=color;c.fillText(str,x,y);
+  }
+  function stream(x,y,scale,dir){
+    c.save();c.translate(x,y);c.scale(dir<0?-scale:scale,scale);
+    path('M-66 6Q-37-6 2-5T51-17Q60-31 44-30Q34-27 38-19M-39 6Q-20 2 20 1T74-11M1 8Q26 4 40 5','#c29558',1.3);
+    path('M-54 12Q-43 9-36 9M56-23Q58-29 49-32','#c29558',.8);
+    c.restore();
+  }
+  function flag(x,y,d,k,t,gold){
+    c.save();c.translate(x,y);c.scale(gold?-k:k,d*k);
+    const wave=Math.sin(t*3+x*.006)*3;
+    path('M-2 0L-3 26Q-1 28 1 26L2 0Z',ink,1,'#cf9a58');
+    path('M0 4L-1 24','#ffe1a0',1);
+    path('M2 4q9 -3 17 0t19 '+wave+'l-7 7 5 5q-7 3-17 0t-18 1Z',gold?'#9e6426':'#9a4a2a',1,gold?'#ecae37':'#ce5938');
+    path('M2 6q8-2 16 0t13 '+wave+'M3 15Q10 13 17 15','#ffbc76',1.3);
+    path('M4 4V16M8 5l-2 6m5-6-3 7m6-7-2 4','#9c492a',.65);
+    circle(0,0,3.1,'#ffedbd',ink);
+    c.restore();
+  }
+  function streamer(x,y,len,dir,t,side,color){
+    c.save();c.translate(x,y);
+    // Offset each edge along the local normal. An oblique gust must never
+    // collapse the two edges into an invisible hairline.
+    const spine=[];
+    for(let i=0;i<=22;i++){
+      const u=i/22,phase=u*8-t*4+side*.45;
+      const ripple=(Math.sin(phase)-Math.sin(phase-8*u))*.07;
+      spine.push([len*((dir*.77+side*.21)*u+ripple),
+        len*(u*(.93-.36*Math.abs(dir))+.035*u*Math.sin(phase))]);
     }
-    const sunX=w*.84,sunY=h*.21,r=Math.max(15,Math.min(39,h*.08));
-    ellipse(sunX,sunY,r,r,'#e3c18e','#c9ac7b');
-    ctx.save();ctx.translate(sunX,sunY);ctx.rotate(-.18);
-    path(`M${-r-9} ${r*.83}q${r} -1 ${r*1.9} 0m-13 4h22`,null,'#cbbda0');
-    path(`M${-r*.72} ${-r*.23}q${r*.1} ${-r*.38} ${r*.46} ${-r*.49}m${r*.27} ${-r*.08}h${r*.19}`,null,'#f6e3ba',.8);
-    ctx.restore();
-    const drift=quiet.matches?0:Math.sin(t*.09)*5;
-    cloud(w*.15+drift,h*.15,Math.max(.38,scale*.88));
-    cloud(w*.50-drift*.6,h*.22,Math.max(.38,scale*.77));
-    cloud(w*.87+drift,h*.35,Math.max(.4,scale*1.12));
-    cloud(w*.31+drift*.6,h*.56,Math.max(.33,scale*.57));
-    // Pairs of fine streamlines keep the wind legible against the open sky.
-    ctx.save();ctx.translate(w*.55,h*.12);ctx.scale(scale,scale);
-    path('M-58 0q27-7 49-4t44-5m-58 13q28 1 43-3',null,'#aabfb4',1);
-    ctx.restore();
-    ctx.save();ctx.translate(w*.76,h*.53);ctx.scale(scale*.9,scale*.9);
-    path('M-58 0q18 5 40 0t41-3m-25 7q20-4 36-5',null,'#afc1b4',1);
-    ctx.restore();
+    const points=sign=>spine.map(([x,y],i)=>{
+      const a=spine[Math.max(0,i-1)],b=spine[Math.min(22,i+1)];
+      const dx=b[0]-a[0],dy=b[1]-a[1];
+      const k=sign*Math.max(.95,len*(.021+i*.001))/Math.hypot(dx,dy);
+      return [x+k*dy,y-k*dx];
+    });
+    const edge=points(1),inner=points(-1);
+    path('M'+edge.join('L')+'L'+inner.reverse().join('L')+'Z','#985734',.75,color);
+    path('M'+points(.28).join('L'),'#ffdda1aa',1.2);
+    circle(0,0,Math.max(1.5,len*.015),'#e2aa55',ink);c.restore();
   }
-  function tree(x,y,k,forecast,t) {
-    ctx.save();ctx.translate(x,y);ctx.scale(k,k);
-    const sway=forecast*11 + (quiet.matches?0:Math.sin(t*1.8)*Math.abs(forecast)*1.3);
-    path('M-8 3Q-3-24-5-49l3-38 3 1q-5 45 5 84Z','#8b927e','#657767',1.2);
-    path('M-2-9q2-42 23-67m-23 54q1-32-22-48m21-11 7-18',null,'#6c7b69',2);
-    const clusters=[[-23,-57, .74],[-41,-55,.57],[25,-71,.83],[4,-84,.93],[-4,-99,.74]];
-    for (let i=0;i<clusters.length;i++) {
-      const [bx,by,s]=clusters[i];
-      ctx.save();ctx.translate(bx+sway*s,by);ctx.scale(s,s);
-      path('M-28 1q-2-5 4-10-2-8 7-10 3-8 12-6 7-8 14-2 8-3 14 4 9 1 8 9 7 5 1 12-8 4-15 2-9 6-16 1-10 4-18 0Z',i%2?'#9eb39b':'#aabea7','#7f9986',1.1);
-      for(let j=0;j<7;j++) {
-        const nx=-22+j*7,ny=-12+Math.sin(j*3.6+i)*6;
-        path('M'+nx+' '+ny+'q3-4 6-3',null,'#869e88',1);
+  function fly(s,poster,t,x,y,size,anchorX,anchorY,wind,ahead){
+    const stalled=s.tension<.24,tight=s.tension>.85;
+    const sag=Math.min(h*.18,(anchorY-y)*.5+10)*(poster?.48:Math.pow(1-s.tension,1.45)*1.8);
+    const drift=Math.sin(t*5)*Math.min(7,sag*.16);
+    const midX=(anchorX+x)/2+drift,midY=(anchorY+y)/2+sag;
+    if(s.outcome==='snap'){
+      path('M'+anchorX+' '+anchorY+'Q'+midX+' '+midY+' '+(midX+6)+' '+(midY-8)+'m9 -12 7 -9','#a74727',2);
+    }else{
+      const rope='M'+anchorX+' '+anchorY+'Q'+midX+' '+midY+' '+x+' '+y;
+      path(rope,'#fffbec',3.4);
+      path(rope,tight?'#bc4c31':stalled?'#66848c':'#855c3d',tight?2.3:1.45);
+      if(tight||s.action){
+        c.save();c.translate(midX,midY-sag*.5);c.rotate(Math.atan2(y-anchorY,x-anchorX));
+        const a=s.action<0?-1:1;
+        c.scale(a,1);
+        path('M-7-5L-12 0L-7 5M3-5L-2 0L3 5',tight?'#ae4322':'#7a6140',1.8);c.restore();
       }
-      ctx.restore();
     }
-    ctx.restore();
-  }
-  function windsock(x,y,k,f,t,poster) {
-    ctx.save();ctx.translate(x,y);ctx.scale(k,k);
-    // A moored float keeps the wind indicator grounded on the lake.
-    path('M-19 5q9 2 28 0m-20 4 18 1m-9 4 6 1',null,'#799189',1.2);
-    path('M-12 1Q-10-6 0-6Q9-6 12 2Q6 7-12 4Z','#bf6945','#795b44',1.3);
-    path('M-8-1q8 2 16 0',null,'#ffedbf',2.8);
-    if(poster && sock.naturalWidth) {
-      ctx.scale(f<0?-1:1,1);
-      ctx.drawImage(sock,-3,-62,56,58);
-      ctx.restore();
-      return;
+    c.save();c.translate(anchorX,anchorY);c.rotate(-.34+.04*Math.sin(t*12)*s.action);
+    const rw=Math.min(size*.48,w*.14,h*.14,98);
+    if(reel.naturalWidth)c.drawImage(reel,-rw/2,-rw*.232,rw,rw*.464);
+    c.restore();
+    const theta=(poster?.28+.042*Math.sin(t*1.9):stalled?.99:.12+wind*.23-s.speed*.016)+
+      (s.spin>0&&!quiet.matches?tau*(1-s.spin/.7)*(s.trick==='dive'?-1:1):0);
+    const pin=[.19,.12,.06,.21][s.rig], py=[.295,.305,.297,.25][s.rig];
+    for(const side of [-1,1]){
+      const bx=x+size*(side*pin*Math.cos(theta)-py*Math.sin(theta));
+      const by=y+size*(side*pin*Math.sin(theta)+py*Math.cos(theta));
+      const length=Math.min(size*(poster?.44:.72),Math.max(6,(h-by-4)/(.96-.36*Math.abs(ahead))));
+      streamer(bx,by,length,poster?-.86:ahead,t,side,side<0?'#db6041':'#efa63b');
     }
-    path('M0-5 2-57',null,'#765b42',2);
-    path('M2-6 4-55',null,'#fff2cb',1);
-    const strength=Math.min(1,Math.abs(f));
-    ctx.translate(2,-54);ctx.scale(f<0?-1:1,1);
-    // The streamer's droop indicates wind strength even with motion reduced.
-    const tip=17*(1-strength)+(quiet.matches?0:Math.sin(t*3)*1.5);
-    const end=9+strength*34;
-    path('M0 0 6-6V6Z',null,'#845433',1);
-    const edge=(u,side)=>[6+end*u,tip*u*u+side*(6-3.5*u)];
-    for(let j=0;j<5;j++){
-      const a=j/5,b=(j+1)/5;
-      const outline=[edge(a,-1),edge(b,-1),edge(b,1),edge(a,1)];
-      path('M'+outline.join('L')+'Z',j%2?'#ffedc6':'#c95531','#884822',.7);
-      path('M'+edge(a,-.5)+'L'+edge(b,-.5),null,'#fff0c780',1.5);
-    }
-    ellipse(6,0,2.2,6,'#963e26','#70391e');
-    ctx.restore();
-  }
-  function tail(x,y,length,forecast,t) {
-    const sway=Math.max(-1,Math.min(1,forecast*1.4));
-    const at = n => [x + length*(sway*.74*n+Math.sin(n*6-t*2.2)*n*.14),y + length*n*(1-.27*Math.abs(forecast))];
-    ctx.beginPath();ctx.moveTo(x,y);
-    for(let j=1;j<=24;j++)ctx.lineTo(...at(j/24));
-    ctx.strokeStyle='#6c7166';ctx.lineWidth=1.2;ctx.stroke();
-    for(let j=1;j<=4;j++){
-      const n=j/4.5,[bx,by]=at(n),[nx,ny]=at(n+.02),s=Math.min(11,length*.105)*(1-n*.35);
-      ctx.save();ctx.translate(bx,by);ctx.rotate(Math.atan2(ny-by,nx-bx)-Math.PI/2+.2);
-      path(`M0 0l${-s} ${-s*.62}l0 ${s}Z M0 0l${s} ${-s*.43}l-1 ${s*1.12}Z`,j%2?'#c24e31':'#f6b744','#6b7365',.8);
-      path(`M${-s*.68} ${-s*.25} 0 0 ${s*.62} ${-s*.12}`,null,'#f8e5c9',.62);
-      ctx.restore();
-    }
-  }
-  function gate(x,y,space,t,alt) {
-    const flag=Math.max(12,Math.min(26,width*.036));
-    ctx.save();ctx.translate(x,y);
-    const wash=ctx.createLinearGradient(-flag,0,flag,0);
-    wash.addColorStop(0,'#fff5ab00'); wash.addColorStop(.5,'#fff5ab77'); wash.addColorStop(1,'#fff5ab00');
-    ctx.fillStyle=wash;ctx.fillRect(-flag,-space,flag*2,space*2);
-    ctx.setLineDash([3,5]);
-    path(`M0 ${-space}v${space*2}`,null,'#707c6c',1.2);
-    ctx.setLineDash([]);
-    for(const d of [-1,1]){
-      ctx.save();ctx.translate(0,d*space);
-      path(`M0 0 1 ${d*17}`,null,'#5d6d5c',2);
-      const wave=Math.sin(3*t+d)*2;
-      path(`M1 ${d*3}q${flag*.45} ${-d*3+wave} ${flag} ${d*1+wave}l-5 ${d*4} 4 ${d*4}q${-flag*.5} ${-d*3} ${-flag+1} ${d*1}Z`,'#d77148','#804f35',1);
-      path(`M3 ${d*6}q${flag*.28} ${wave} ${flag*.53} ${d*2}`,null,'#ffe097',1.6);
-      ellipse(0,0,3.1,3.1,'#fff5cb','#704b31');ctx.restore();
-    }
-    ctx.font='600 13px Georgia,serif';ctx.textAlign='center';ctx.fillStyle='#495c4e';
-    ctx.fillText(alt+' m',0,-space-21);ctx.restore();
-  }
-  function draw(s, poster) {
-    last=[s,poster];
-    if(!width||!height)return;
-    const w=width,h=height,t=s.elapsed, artTime=quiet.matches?0:t;
-    ctx.clearRect(0,0,w,h);ctx.lineCap='round';ctx.lineJoin='round';sky(artTime);
-    const airflow=KiteFlight.wind(s.section,s.legTime);
-    const forecast=KiteFlight.wind(s.section,s.legTime+1.6);
-    const k=Math.min(w/850,h/470,1.4);
-    ctx.save();ctx.translate(0,h);ctx.scale(k,k);
-    path('M0-31Q49-24 86-9L138 0H0Z','#a2a57b','#85835d');
-    path('M0-20Q54-17 99 0H0Z','#d4ba84','#99865e');
-    path('M5-18l12 2m-8-6 22 3m30 11 14 4M19-11l7 1',null,'#f4dfb4',1.8);
-    ctx.restore();
-    tree(42*k,h-12*k,Math.max(.48,k)*1.12,forecast,artTime);
-    windsock(w*.86,h*.899,Math.max(.65,k),forecast,artTime,poster);
-    const narrow=w<=640&&h/w>.77;
-    const baseY=h*.923, range=h*.79;
-    const toY=alt=>baseY-range*alt/95;
-    const birdSize=poster?Math.min(w*(narrow ? .61 : .30),h*.52,360):Math.max(32,Math.min(w*(narrow ? .183 : .14),h*.26,138));
-    const x=w*(poster?(narrow ? .57 : .687):.30+.057*airflow);
-    const y=poster?h*(narrow ? .28 : .36):toY(s.altitude);
-    const anchorX=w*(poster ? .27 : .13),anchorY=h*.958;
+    c.save();c.translate(x,y);c.rotate(theta);
+    const img=kites[s.rig].naturalWidth?kites[s.rig]:kites[0];
+    const ratio=s.rig?.7:.614;
+    if(img.naturalWidth)c.drawImage(img,-size/2,-size*ratio/2,size,size*ratio);
+    c.restore();
     if(!poster){
-      const course=KiteFlight.courses[s.section];
-      const gx=x+(w*.91-x)*(1-s.legTime/course.duration),gy=toY(course.height);
-      gate(gx,gy,range*course.radius/95,artTime,course.height);
-      ctx.save();ctx.setLineDash([3,5]);const labelSide=x+birdSize*.47;
-      path(`M${labelSide} ${y}h${Math.min(27,w*.05)}`,null,'#82998b');ctx.restore();
-    }
-    const stalled=!poster&&s.tension<.24, tight=!poster&&s.tension>.85;
-    const sag=poster?h*.22:h*(.018+(1-s.tension)**1.6*.29);
-    const bx=x-.03*birdSize,by=y+.05*birdSize;
-    ctx.save();
-    if(s.outcome==='snap') {
-      path(`M${anchorX} ${anchorY}q${(bx-anchorX)*.4} ${(by-anchorY)*.3} ${(bx-anchorX)*.6} ${(by-anchorY)*.51}m9 -12 7 -9`,null,'#92664f',1.4);
-    } else {
-      path(`M${anchorX} ${anchorY}Q${(anchorX+bx)/2} ${(anchorY+by)/2+sag} ${bx} ${by}`,null,tight?'#a86952':'#667467',tight?2:1.15);
-      if(tight){
-        ctx.translate((bx+anchorX)/2,(by+anchorY)/2+sag*.53);ctx.rotate(-.8);
-        path('M-9-6q9-3 17-1m-13 11q10 3 16-1',null,'#a96c51',1.8);
-      }
-    }
-    ctx.restore();
-    ctx.save();ctx.translate(anchorX,anchorY);ctx.scale(Math.max(.78,k),Math.max(.78,k));ctx.rotate(-.38);
-    if(reel.naturalWidth) {
-      const size=Math.min(poster?50:42, h*.074/Math.max(.78,k));
-      ctx.drawImage(reel,-size/2,-size*.232,size,size*.464);
-    } else {
-      path('M-13-5H11V5H-13Z','#c89059','#74563e');
-      path('M-9-5Q0-7 7-5V5Q0 7-9 5Z','#f5deae','#966843');
-      path('M-7-5l1 9m2-9 1 10m3-10 1 10m3-10 1 9',null,'#af8459',1.1);
-      path('M-13-8v16m24-16v16',null,'#774e33',4);
-      path('M-13-8v14m24-14v14',null,'#e2aa65',2);
-    }
-    ctx.restore();
-    const angle=poster?-.24:stalled?1.16:-.19-airflow*.19+s.speed*.008;
-    // Rotate the attachment with the wing, but let the ribbon bend downwind in world space.
-    const pinX=-birdSize*.184, pinY=birdSize*.30;
-    tail(x+pinX*Math.cos(angle)-pinY*Math.sin(angle),
-      y+pinX*Math.sin(angle)+pinY*Math.cos(angle),birdSize*(poster ? .58 : .64),forecast,artTime);
-    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
-    if(kite.complete&&kite.naturalWidth)ctx.drawImage(kite,-birdSize/2,-birdSize*.325,birdSize,birdSize*.65);
-    ctx.restore();
-    if(stalled){
-      ctx.save();ctx.translate(x+birdSize*.4,y+4);
-      path('M-4 0l4 6 4-6m-8 7 4 6 4-6',null,'#567784',2);ctx.restore();
+      circle(x,y,4.3,'#fff7d6','#68432b');circle(x,y,2.1,'#713c25');
+      if(stalled)path('M'+(x+size*.35)+' '+y+'l5 6 5-6m-10 7 5 6 5-6','#406579',2);
     }
   }
+  function posterArt(s,t){
+    const narrow=launch.offsetWidth>w*.72;
+    const free=narrow?launch.offsetTop:h;
+    const size=Math.min(w*(narrow?.62:.364),free*.73,436);
+    const x=w*(narrow?.57:.736),y=free*.415+Math.sin(t*1.8)*size*.018;
+    const ax=x-size*.41,ay=free*.87;
+    c.save();c.globalAlpha=.66;
+    stream(x-size*.44,y-size*.25,size/600,1);
+    stream(x+size*.32,y+size*.28,size/710,1);
+    c.restore();
+    flag(x+size*.29,ay-size*.15,1,size/228,t,false);
+    fly(s,true,t,x,y,size,ax,ay,.32,-.8);
+  }
+  function paint(s,poster){
+    if(!w||!h)return;
+    const t=quiet.matches?0:poster?idle:s.elapsed;
+    c.clearRect(0,0,w,h);c.lineCap='round';c.lineJoin='round';
+    if(poster){posterArt(s,t);return;}
+    const g=s.leg,wind=F.wind(g.pattern,s.legTime),ahead=F.forecast(s);
+    const left=F.remaining(s),f=Math.max(0,left/g.duration);
+    const bird=Math.min(162,w*.218,h*.277);
+    const base=h-.38*bird-5,range=base-.4*bird-5;
+    const Y=a=>base-a*range/95;
+    const x=w*(.30+.035*wind),y=Y(s.altitude),gx=x+(.855*w-x)*f;
+    const label=w<450||h<260?13:16;
+    c.save();
+    for(let n=0;n<=90;n+=h<240?30:10){
+      path('M4 '+Y(n)+'h'+(n%30?5:10),'#b19d80',1);
+      if(n%30===0)text(n,25,Y(n),12,'#86795e');
+    }
+    c.globalAlpha=.52;
+    for(let i=0;i<4;i++){
+      const u=(.18+i*.29+t*.047*(wind<0?-1:1)+1000)%1;
+      stream(u*w,h*[.17,.77,.38,.61][i],Math.min(.94,w/840)*(.56+Math.abs(wind)),wind);
+    }
+    c.restore();
+    const k=Math.max(.42,Math.min(w*.002,h/410,1.17));
+    function pair(alt,radius,drift,gold){
+      const center=Y(alt),space=range*radius/95;
+      const live=Y(alt+drift*Math.sin(f*tau));
+      const match=Math.abs(s.altitude-alt)<=radius;
+      const fill=gold?'#e5ad39':match?'#78ab84':'#e59762';
+      c.save();
+      c.fillStyle=fill+(match?'32':'1e');
+      c.fillRect(x-bird*.16,center-space,w-x+bird*.16,space*2);
+      c.setLineDash([5,5]);
+      path('M'+x+' '+center+'H'+w,fill,1.45);
+      c.setLineDash([]);
+      if(drift)path('M'+gx+' '+center+'V'+live,'#b9a787',1);
+      const scale=Math.min(k,g.fork?range*.00185+.18:1.2);
+      for(const d of [-1,1])flag(gx,live+space*d,d,scale,t,gold);
+      const labelX=w-(w<440?30:45);
+      text((gold?'★ ':'')+alt+' m',labelX,center,label,gold?'#955516':match?'#265946':'#913e24');
+      c.restore();
+    }
+    if(g.fork)pair(g.fork,g.radius*.74,0,true);
+    pair(g.height,g.radius,g.drift,false);
+    const coast=F.coast(s),cx=x+Math.min(1.6,left)/g.duration*(.855*w-x);
+    c.save();c.setLineDash([3,4]);
+    path('M'+x+' '+y+'Q'+((cx+x)/2)+' '+Y(s.altitude+s.speed*Math.min(left,1.6)*.5)+' '+cx+' '+Y(coast),'#3c7761',2);
+    c.restore();
+    fly(s,false,t,x,y,bird,.125*w,h-Math.min(40,bird*.24),wind,ahead);
+    if(left>1.5)circle(cx,Y(coast),3.6,'#fff3c8','#315948');
+    if(gx-x<bird*.55){
+      // Keep the actual boundaries visible when a wing masks the flagpoles.
+      for(const d of [-1,1])for(const alt of g.fork?[g.height,g.fork]:[g.height]){
+        const mark=Y(alt+(alt===g.fork?0:g.drift*Math.sin(f*tau))+d*g.radius*(alt===g.fork?.74:1));
+        path('M'+(gx-6)+' '+mark+'h12','#fff3d8',4);
+        path('M'+(gx-6)+' '+mark+'h12','#99502e',1.8);
+      }
+    }
+    if(!quiet.matches&&s.noticeTime>1&&['linked','gold','cleared'].includes(s.notice)){
+      c.save();c.globalAlpha=(s.noticeTime-1)/.6;
+      for(let i=0;i<10;i++){
+        const a=i*tau/10,r=bird*(.57+(1.6-s.noticeTime)*.55);
+        circle(x+r*Math.cos(a),y+r*Math.sin(a),2+i%3,i%2?'#d0953d':'#629a78');
+      }c.restore();
+    }
+  }
+  function animate(time){
+    raf=0;
+    if(!last?.[1]||quiet.matches||document.hidden)return;
+    if(time/1000-idle>.04){idle=time/1000;paint(...last);}
+    raf=requestAnimationFrame(animate);
+  }
+  function draw(s,poster){
+    last=[s,poster];paint(s,poster);
+    if(poster&&!raf)raf=requestAnimationFrame(animate);
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&last)draw(...last);});
+  quiet.addEventListener('change',()=>{if(last)draw(...last);});
+  new ResizeObserver(size).observe(canvas);
+  new ResizeObserver(()=>{if(last?.[1])paint(...last);}).observe(launch);
   size();
-  return {draw};
+  return {draw,kites};
 })();

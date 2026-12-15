@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f2e8">
   <title data-i18n="woodblock.title">木版套色</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
   <link rel="icon" type="image/svg+xml" href="./mark.svg">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -13,15 +13,11 @@
   <link rel="stylesheet" href="./studio.css">
   <script defer src="../../i18n.js"></script>
   <script defer src="./art.js"></script>
-  <script defer src="./words.js"></script>
+  <script defer src='./press.js'></script>
+  <script defer src='./render.js'></script>
+  <script defer src='./words.js'></script>
   <script defer src="./studio.js"></script>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-  <filter id="print-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".87" numOctaves="2" seed="17" result="grain"/>
-    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 .98  0 0 0 0 .93  0 0 0 0 .82  .85 .75 .7 0 -1.05" result="fibres"/>
-    <feComposite in="fibres" in2="SourceAlpha" operator="in" result="ink-fibres"/>
-    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ink-fibres"/></feMerge>
-  </filter>
   <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5q5-1 9 2 4-3 9-2v14q-5-1-9 1-4-2-9-1zM12 7v13"/></symbol>
   <symbol id="i-gallery" viewBox="0 0 24 24"><path d="M3 4h8v7H3zm11 0h7v7h-7zM3 14h8v7H3zm11 0h7v7h-7z"/></symbol>
@@ -33,46 +29,58 @@
 <header class="bar">
   <div class="brand"><img src="./piece.webp" alt=""><h1 data-i18n="woodblock.title">木版套色</h1></div>
   <nav>
-    <button id="help" class="navlink"><svg><use href="#i-book"/></svg><span data-i18n="woodblock.guide">印制指南</span></button>
-    <a class="navlink" href="../../games.html"><svg><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+    <button id="help" class="navlink" data-i18n-label="woodblock.guide"><svg><use href="#i-book"/></svg><span data-i18n="woodblock.guide"></span></button>
+    <button id="pause" class="navlink" data-i18n-label="woodblock.pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8 -14v14" stroke-width="3"/></svg><span data-i18n="woodblock.pause"></span></button>
+    <a class="navlink" href="../../games.html" data-i18n-label="common.back"><svg><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
   </nav>
 </header>
 <main>
   <div class="work-title">
     <div class="caption"><span id="folio"></span><h2 id="work-name"></h2></div>
-    <button id="collection" class="text-btn"><svg><use href="#i-gallery"/></svg><span data-i18n="woodblock.gallery">作品册</span></button>
+    <div class="modes">
+      <button id="trial" class="text-btn"><svg viewBox="0 0 24 24"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z"/></svg><span data-i18n="woodblock.trial"></span></button>
+      <button id="free" class="text-btn"><svg viewBox="0 0 24 24"><path d="M4 20l2-6 12-12 4 4-12 12Z M6 14l4 4m5-13 4 4M3 21h17"/></svg><span data-i18n="woodblock.free"></span></button>
+      <button id="collection" class="text-btn"><svg><use href="#i-gallery"/></svg><span data-i18n="woodblock.gallery"></span></button>
+    </div>
   </div>
   <div class="bench">
     <section class="desk" data-i18n-label="woodblock.studio">
       <div class="print-pair">
-        <figure class="sample"><figcaption><span class="type-dot"></span><span data-i18n="woodblock.proof">样张</span></figcaption>
-          <div class="mount"><div class="sheet"><svg id="reference" viewBox="0 0 240 280" role="img" data-i18n-label="woodblock.proof"></svg></div></div>
+        <figure class="sample"><figcaption id="proof-label"></figcaption>
+          <div class="mount"><div class="sheet"><svg id="reference" viewBox="0 0 240 280" role="img" data-i18n-label="woodblock.proof"></svg>
+          <button class="zoom" data-i18n-label="woodblock.zoom"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="5.7"/><path d="m14.5 14.5 5 5M7.5 10h5M10 7.5v5"/></svg></button></div></div>
         </figure>
-        <figure class="edition"><figcaption><span class="type-dot"></span><span data-i18n="woodblock.sheet">我的印张</span></figcaption>
-          <div class="mount"><div class="sheet"><svg id="surface" viewBox="0 0 240 280" tabindex="0" role="group" data-i18n-label="woodblock.board"></svg></div></div>
+        <figure class="edition"><figcaption><span data-i18n="woodblock.sheet"></span><b id="register"></b></figcaption>
+          <div class="mount"><div class="sheet"><svg id="surface" viewBox="0 0 240 280" tabindex="0" role="group" data-i18n-label="woodblock.board"></svg>
+            <img id="baren" src="./baren.webp" alt=""></div></div>
         </figure>
       </div>
       <div class="desk-note"><svg><use href="#i-pin"/></svg><span id="tip" aria-live="polite"></span></div>
     </section>
     <aside class="tools">
-      <div class="tray-head"><span data-i18n="woodblock.progress">印制进度</span><div id="progress"></div></div>
+      <div class="tray-head"><span id="status"></span><div id="progress"></div></div>
       <div id="settings">
-        <section class="choice blocks"><div class="heading"><h3 data-i18n="woodblock.blocks">木版</h3><span id="block-code"></span></div><div id="blocks" class="picks"></div></section>
-        <section class="choice inks"><div class="heading"><h3 data-i18n="woodblock.inks">墨色</h3><span id="ink-name"></span></div><div id="inks" class="picks"></div></section>
-        <section class="align"><div class="heading"><h3 data-i18n="woodblock.align">对位</h3><span id="angle"></span></div>
+        <section class="choice blocks"><div class="heading"><h3 data-i18n="woodblock.blocks"></h3><span id="block-code"></span></div><div id="blocks" class="picks"></div></section>
+        <section class="choice inks"><div class="heading"><h3 data-i18n="woodblock.inks"></h3><span id="ink-name"></span></div><div class="paint"><div id="inks" class="picks"></div><button id="mix"><i></i><span data-i18n="woodblock.mix"></span></button></div></section>
+        <section class="align"><div class="heading"><h3 data-i18n="woodblock.align"></h3><span id="angle"></span></div>
           <div class="move-row"><div id="moves"><button data-dx="-1" data-dy="0" data-i18n-label="woodblock.left">←</button><button data-dx="0" data-dy="-1" data-i18n-label="woodblock.up">↑</button><button data-dx="0" data-dy="1" data-i18n-label="woodblock.down">↓</button><button data-dx="1" data-dy="0" data-i18n-label="woodblock.right">→</button></div>
           <div id="turns"><button data-turn="-1" data-i18n-label="woodblock.ccw"><svg class="reverse"><use href="#i-turn"/></svg></button><button data-turn="1" data-i18n-label="woodblock.cw"><svg><use href="#i-turn"/></svg></button></div></div>
         </section>
-        <div class="actions"><button id="undo" class="secondary"><svg><use href="#i-undo"/></svg><span data-i18n="woodblock.undo">撤销</span></button><button id="print" class="primary"><svg><use href="#i-print"/></svg><span data-i18n="woodblock.print">落印</span></button></div>
+        <div class="actions"><button id="undo" class="secondary"><svg><use href="#i-undo"/></svg><span data-i18n="woodblock.undo"></span></button><button id="finish" class="secondary" data-i18n="woodblock.finished"></button><button id="print" class="primary"><img src="./baren.webp" alt=""><span data-i18n="woodblock.print"></span></button></div>
       </div>
       <div id="result" hidden>
-        <div class="result-heading"><h3 data-i18n="woodblock.finished">印成</h3><strong id="score"></strong></div>
+        <div class="result-heading"><h3 data-i18n="woodblock.finished"></h3><strong id="score"></strong></div>
         <div id="scores"></div>
-        <div class="result-actions"><button id="revise" class="secondary" data-i18n="woodblock.undo">撤销</button><button id="retry" class="secondary" data-i18n="woodblock.retry">重印此作</button><button id="next" class="primary"></button></div>
+        <div class="result-actions">
+          <button id="collect"></button><button id="export">PNG ↓</button>
+          <button id="revise" data-i18n="woodblock.undo"></button><button id="retry" data-i18n="woodblock.retry"></button>
+          <button id="next" class="primary"></button>
+        </div>
       </div>
     </aside>
   </div>
 </main>
-<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" data-i18n-label="woodblock.close">×</button></div><div id="dialog-content"></div></dialog>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" data-i18n-label="woodblock.close">×</button></div><div id="dialog-content"></div></dialog>
+<div role="status" id="notice" hidden></div>
 </body>
 </html>

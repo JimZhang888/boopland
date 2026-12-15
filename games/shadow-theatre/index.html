@@ -5,52 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4f0e6">
   <title data-i18n="shadowTheatre.title">皮影戏班</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6" data-load-images="#silk"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="./style.css">
-  <script src="../../i18n.js"></script>
-  <script defer src="./words.js"></script>
-  <script defer src="./puppets.js"></script>
-  <script defer src="./quality.js"></script>
-  <script defer src="./game.js"></script>
+<link rel="stylesheet" href="./style.css?v=24">
+<script src="../../i18n.js"></script>
+<script defer src="./words.js?v=24"></script>
+<script defer src="./puppets.js?v=24"></script>
+<script defer src="./quality.js"></script>
+<script defer src="./stage.js"></script>
+<script defer src="./game.js?v=24"></script>
 <main class="shell">
   <header class="mast">
-    <div class="brand"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2.5" y="2.5" width="47" height="47" rx="10" fill="#975e50"/><rect x="5.5" y="5.5" width="41" height="41" rx="7" fill="none" stroke="#d5b19a"/><g fill="none" stroke="#fcf0ce" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 34q7-8 13-9-11-2-14-15 8 10 18 11l-5-11q8 5 10 13l4-5 5 3-4 2q-6 13-20 9l-8 7 5-7Z"/><path d="m15 17 12 9m-2 6-6 10m10-11 1 10"/></g></svg>
-    <h1 data-i18n="shadowTheatre.title">皮影戏班</h1></div>
-    <nav><button class="help link-tool" id="help" aria-controls="help-panel" aria-expanded="false" data-i18n-title="shadowTheatre.help" data-i18n-label="shadowTheatre.help"><span class="question" aria-hidden="true">?</span><span data-i18n="shadowTheatre.help">玩法</span></button>
-    <a class="back link-tool" href="../../games.html" data-i18n-title="common.back" data-i18n-label="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a></nav>
+    <canvas width="84" height="84" id="seal" aria-hidden="true"></canvas>
+    <h1 data-i18n="shadowTheatre.title"></h1>
+    <nav>
+      <button id="book" data-key="book"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q16 2 12 6V21M6 8L9 9M15 9L18 8M6 12L9 13M15 13L18 12"/></svg></button>
+      <button id="pause" data-key="pause"><svg viewBox="0 0 24 24"><path d="M6 4H9V20H6ZM15 4H18V20H15Z"/></svg></button>
+      <button id="help" data-key="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17h.1"/></svg></button>
+      <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 24 24"><path d="M11 5L4 12L11 19M5 12H21"/></svg><span data-i18n="common.back"></span></a>
+    </nav>
   </header>
   <section class="workarea">
-    <header class="billing"><div class="scene-title"><span id="act" class="act"></span><h2 id="scene"></h2></div><div id="steps" class="steps" aria-hidden="true"></div></header>
-    <div class="workspace">
-      <section class="play">
-        <div class="stage" id="stage">
-          <canvas id="screen" tabindex="0" role="group" data-i18n-label="shadowTheatre.board"></canvas>
-          <div class="curtain-call" id="success" hidden><span id="result" role="status"></span><button id="next"><span id="next-label"></span><span aria-hidden="true"> →</span></button></div>
-        </div>
-        <div class="tray"><div class="tray-label" data-i18n="shadowTheatre.tray">影偶匣</div><div id="cast"></div><button id="reset" class="reset" data-i18n-label="shadowTheatre.reset" data-i18n-title="shadowTheatre.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 1 1-.2 6M4 4v5h5"/></svg><span data-i18n="shadowTheatre.reset">重置</span></button></div>
-      </section>
-      <aside class="guide">
-        <div class="cue"><div class="cue-top"><span class="diamond" aria-hidden="true">❖</span><h3 data-i18n="shadowTheatre.plate">本场影谱</h3><span class="hairline"></span></div>
+    <div id="work">
+      <header class="billing">
+        <div class="scene-title"><span id="act"></span><div><small id="play"></small><h2 id="scene"></h2></div></div>
+        <button id="mode"><span id="modeName"></span><b id="moves"></b></button>
+      </header>
+      <div class="workspace">
+        <section class="board">
+          <div id="stage">
+            <img id="silk" src="../../assets/paper-play/theatre.webp" alt="" draggable="false">
+            <canvas id="screen" tabindex="0" role="group" data-i18n-label="shadowTheatre.board"></canvas>
+          </div>
+          <div id="tools">
+            <div class="tray">
+              <div id="cast"></div>
+              <button id="hint" data-key="hint"><svg viewBox="0 0 24 24"><path d="M8 17Q8 15 6 13A8 8 0 1 1 18 13Q16 15 16 17ZM9 20H15M11 23H13M10 10L12 13L14 10M12 13V17"/></svg></button>
+              <button id="quality-undo" data-key="undo"><svg viewBox="0 0 24 24"><path d="M9 4L3 10L9 16M4 10H14Q22 10 20 17Q19 21 12 20"/></svg></button>
+              <button id="reset" data-key="reset"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1-.2 6M4 4v5h5"/></svg></button>
+            </div>
+            <div class="fine">
+              <button id="place" data-key="point"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2V8M12 16V22M2 12H8M16 12H22"/></svg></button>
+              <div id="arrows"></div>
+              <button id="mirror" data-key="mirror"><svg viewBox="0 0 24 24"><path d="M9 5V20H2ZM15 5V20H22ZM12 3V6M12 10V13M12 17V21"/></svg></button>
+              <button id="link" data-key="link"><svg viewBox="0 0 24 24"><path d="M6 8L2 12L6 16M2 12H10M18 8L22 12L18 16M14 12H22M12 4V20"/></svg></button>
+            </div>
+          </div>
+          <div id="success" hidden>
+            <b id="result" role="status"></b>
+            <div><button id="finish-undo" data-i18n-label="shadowTheatre.undo" data-i18n-title="shadowTheatre.undo"><svg viewBox="0 0 24 24"><path d="M9 4L3 10L9 16M4 10H14Q22 10 20 17Q19 21 12 20"/></svg></button><button id="retry" data-i18n="quality.retry"></button><button id="replay" data-i18n="shadowTheatre.replay"></button><button id="next" class="primary"></button></div>
+          </div>
+        </section>
+        <aside class="guide">
+          <h3 data-i18n="shadowTheatre.plate"></h3>
           <div class="specimen"><canvas id="reference" aria-hidden="true"></canvas></div>
-          <p id="cue"></p>
-        </div>
-        <div class="adjust" id="adjust" hidden>
-          <label id="distance-row" hidden><span><b data-i18n="shadowTheatre.depth">灯距</b><output id="distance-value" for="distance"></output></span><input id="distance" type="range" min="65" max="140" step="1"></label>
-          <label id="angle-row" hidden><span><b data-i18n="shadowTheatre.angle">关节</b><output id="angle-value" for="angle"></output></span><input id="angle" type="range" min="-65" max="65" step="1"></label>
-        </div>
-        <div class="meters">
-          <div class="metric"><div><span data-i18n="shadowTheatre.coverage">轮廓覆盖</span><strong id="coverage"></strong></div><div class="track"><i id="coverage-bar"></i></div></div>
-          <div class="metric extra"><div><span data-i18n="shadowTheatre.spill">多余阴影</span><strong id="spill"></strong></div><div class="track"><i id="spill-bar"></i></div></div>
-        </div>
-      </aside>
+          <p id="cue" role="status"></p>
+          <div class="adjust" id="adjust">
+            <label id="distance-row"><span><b data-i18n="shadowTheatre.depth"></b><output id="distance-value" for="distance"></output></span><input id="distance" type="range" min="65" max="140" step="1"></label>
+            <label id="angle-row"><span><b data-i18n="shadowTheatre.angle"></b><output id="angle-value" for="angle"></output></span><input id="angle" type="range" min="-65" max="65" step="1"></label>
+          </div>
+          <div class="meters">
+            <div class="metric"><div><span data-i18n="shadowTheatre.coverage"></span><strong id="coverage"></strong></div><div class="track"><i id="coverage-bar"></i></div></div>
+            <div class="metric extra"><div><span data-i18n="shadowTheatre.spill"></span><strong id="spill"></strong></div><div class="track"><i id="spill-bar"></i></div></div>
+          </div>
+        </aside>
+      </div>
     </div>
-    <div class="veil" id="help-panel" hidden><section class="help-page" role="dialog" aria-labelledby="help-title"><h2 id="help-title" data-i18n="shadowTheatre.help">玩法</h2>
-      <div class="help-copy"><p data-i18n="shadowTheatre.helpMove"></p><p data-i18n="shadowTheatre.helpLight"></p><p data-i18n="shadowTheatre.helpScore"></p></div>
-      <button id="close-help" class="primary" data-i18n="shadowTheatre.resume">回到戏台</button>
-    </section></div>
+    <div id="veil" hidden>
+      <section class="panel" role="dialog" aria-labelledby="caption">
+        <h2 id="caption"></h2>
+        <div id="copy" tabindex="0"></div>
+        <button id="close" class="primary" data-i18n="shadowTheatre.resume"></button>
+      </section>
+    </div>
   </section>
 </main>
 </body></html>

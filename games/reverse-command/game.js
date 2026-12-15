@@ -1,65 +1,41 @@
 (() => {
   'use strict';
-  const E = window.ReverseCommand;
-  const i18n = window.BooplandI18n;
-  const t = (key, values) => i18n.t(`reverse.${key}`, values);
-  const $ = id => document.getElementById(id);
-  const storageKey = 'boopland-reverse-command';
-  const palette = { red: '#d7644d', blue: '#537eaf', yellow: '#e4b442', green: '#508960' };
-  const turns = { right: 0, down: 90, left: 180, up: 270 };
-
-  const arrow = (id, asset = 'sage') => `<svg viewBox="0 0 108 108" aria-hidden="true">
-    <image href="./${asset}.webp" x="4" y="22" width="100" height="64" transform="rotate(${turns[id]} 54 54)"/>
-  </svg>`;
-  function paint(id, position = '') {
-    return `<svg ${position} viewBox="0 0 108 108" aria-hidden="true">
-      <path d="M13 21Q16 10 29 11L90 15Q100 16 98 30L94 87Q93 99 78 98L20 94Q8 91 10 77Z" fill="#a46c3b" stroke="#845631" stroke-width="2"/>
-      <path d="M14 19Q16 8 29 9L90 12Q99 13 98 27L94 85Q93 94 80 93L20 90Q9 89 10 76Z" fill="${palette[id]}" stroke="#835637" stroke-width="2"/>
-      <path d="M18 60L81 23 28 62 91 29 35 71 88 45 49 77 86 58" stroke="#fff1bd" stroke-width="5" fill="none" stroke-linecap="round" opacity=".2"/>
-      <path d="M17 37L18 23Q18 15 26 15L58 16M66 16L78 17" stroke="#fff1bd" stroke-width="2" fill="none"/>
-    </svg>`;
-  }
-  function introArt() {
-    const arrows = '<image href="./sage.webp" x="52" y="0" width="82" height="53" transform="rotate(180 93 26.5)"/><image href="./coral.webp" x="80" y="47" width="82" height="53"/>';
-    const colors = Object.keys(palette).map((id,i) =>
-      paint(id,`x="${60+i%2*52}" y="${Math.floor(i/2)*50}" width="48" height="48"`)
-    ).join('');
-    const motif = mode==='direction' ? arrows : mode==='color' ? colors :
-      '<g transform="translate(-51 7) scale(.87)">'+arrows+'</g><g transform="translate(51 7) scale(.87)">'+colors+'</g>';
-    return '<svg class="intro-art" viewBox="0 0 214 100" aria-hidden="true">'+motif+'</svg>';
-  }
-  let mode = 'direction';
-  let game = E.newGame(mode);
-  let phase = 'ready';
-  let resumePhase = 'playing';
-  let countdown = 3000;
-  let shownCount = 0;
-  let transition = 0;
-  let lastTick = 0;
-  let animation = 0;
-  let sound = false;
-  let records = {};
-  let audioContext;
-  let resultReason = '';
-  let newBest = false;
-  let feedback = null;
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    if (saved && typeof saved === 'object') {
-      sound = saved.sound === true;
-      for (const key of ['direction', 'color', 'mixed']) {
-        records[key] = Number.isFinite(saved.records?.[key]) ? Math.max(0, saved.records[key]) : 0;
-      }
-    }
-  } catch { /* Scores are optional when storage is unavailable. */ }
-
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify({ records, sound })); } catch { /* Play remains available. */ }
+  // The shared loader owns failure, retry and back if a required script failed.
+  if(!window.ReverseCommand||!window.ReverseArt||!window.BooplandI18n)return;
+  const E=window.ReverseCommand, {friend,tile,mark}=window.ReverseArt;
+  const $=id=>document.getElementById(id);
+  const t=(key,values)=>window.BooplandI18n.t('reverse.'+key,values);
+  const key='boopland-reverse-command';
+  let data, volatile=false, audioContext;
+  try { data=E.profile(localStorage.getItem(key)); }
+  catch { data=E.profile(null); volatile=true; }
+  function save(){
+    try { localStorage.setItem(key,JSON.stringify(data)); }
+    catch { volatile=true; }
   }
 
+  let phase='ready', beforePause, mode='route', classic='direction', stage=data.stage;
+  let seed=data.seed??Math.floor(Math.random()*10000);
+  let game, lastResult, reason, newBest, previousBest, drillOrigin;
+  let stamp=0, loop=0, delay=0, duration=0, lastCount=0;
+  const route=()=>mode==='route', drill=()=>mode==='drill';
+  const recordKey=()=>seed+'-'+(route()?stage:mode);
+  const code=()=>'#'+String(seed).padStart(4,'0');
+  const title=()=>route()? (stage+1)+' · '+t('s'+stage):t(mode);
+  const rule=q=>q.same?'＝':'⇄';
+  const label=q=>t(q.same?'same':'flip');
+  const medals=bits=>[1,2,4].map(bit=>bits&bit?'★':'☆').join('');
+  const hearts=()=>'<span class="hearts" aria-label="'+t('livesLabel',{count:game.lives})+'">'+'♥'.repeat(game.lives)+'♡'.repeat(3-game.lives)+'</span>';
+  const action=(id,text=t(id),style='',off=false)=>`<button class="${style}" data-action="${id}" ${off?'disabled':''}>${text}</button>`;
+  const entry=()=>action('drill',t('drill')+' · '+data.misses.length,'',!data.misses.length);
+  const pair=(a,b)=>`<span class="pair">${tile(a)}<b>⇄</b>${tile(b,true)}</span>`;
+  const demo=()=>`<div class="examples">${pair('up','down')}${pair('left','right')}${pair('red','blue')}${pair('yellow','green')}</div>`;
+  const info=()=>`<small>${code()} · ${title()}${volatile?' · '+t('session'):''}</small>`;
+  const heading=text=>`<h2 id="overlay-title">${text}</h2>`;
+  const poster=(face,copy='')=>`<aside>${friend(face)}${copy}</aside>`;
+  const stats=()=>`<div class="stats">${[['correct',game.correct+'/'+game.attempts],['accuracy',Math.round(100*game.correct/(game.attempts||1))+'%'],['maxCombo',game.maxStreak]].map(([k,v])=>`<span><b>${v}</b>${t(k)}</span>`).join('')}</div>`;
   function tone(correct = true) {
-    if (!sound) return;
+    if (!data.sound) return;
     try {
       audioContext ??= new (window.AudioContext || window.webkitAudioContext)();
       if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
@@ -77,161 +53,358 @@
 
   function renderTools() {
     const pauseLabel = t(phase === 'paused' ? 'resume' : 'pause');
-    $('pause').disabled = ['ready', 'result'].includes(phase);
+    $('pause').disabled = ['ready', 'result', 'choice'].includes(phase);
     $('pause').setAttribute('aria-label', pauseLabel);
     $('pause').title = pauseLabel;
     $('pause-icon').setAttribute('d', phase === 'paused' ? 'm8 5 12 7-12 7Z' : 'M8 5v14M16 5v14');
-    $('sound').setAttribute('aria-pressed', String(sound));
-    $('sound').setAttribute('aria-label', t(sound ? 'soundOff' : 'soundOn'));
-    $('sound').title = t(sound ? 'soundOff' : 'soundOn');
-    $('sound-wave').setAttribute('d', sound ? 'M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm16 9 5 6m0-6-5 6');
+    $('sound').setAttribute('aria-pressed', String(data.sound));
+    $('sound').setAttribute('aria-label', t(data.sound ? 'soundOff' : 'soundOn'));
+    $('sound').title = t(data.sound ? 'soundOff' : 'soundOn');
+    $('sound-wave').setAttribute('d', data.sound ? 'M16 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14' : 'm16 9 5 6m0-6-5 6');
   }
 
-  function renderStats() {
-    $('score').textContent = game.score;
-    $('time').textContent = Math.ceil(game.remaining / 1000);
-    $('time').classList.toggle('low', game.remaining <= 10000);
-    $('combo').textContent = `×${game.streak}`;
-    $('lives').textContent = [0, 1, 2].map(n => n < game.lives ? '♥' : '♡').join(' ');
-    $('lives').setAttribute('aria-label', t('livesLabel', { count: game.lives }));
-    $('round').textContent = phase === 'ready' ? '' : t('round', { count: game.attempts + 1 });
-    $('level').textContent = phase === 'ready' ? '' : t('level', { level: game.level });
-  }
 
-  function renderFeedback() {
-    $('feedback').textContent = feedback ? t(feedback.key, { points: feedback.points, value: t(feedback.expected) }) : '';
-    $('feedback').className = `feedback ${feedback ? feedback.key === 'positive' ? 'success' : 'error' : ''}`;
-  }
 
-  function renderAnswers() {
-    const type = game.current?.type || (mode === 'color' ? 'color' : 'direction');
-    const items = type === 'direction' ? E.DIRECTIONS : E.COLORS;
-    $('answers').innerHTML = items.map(item => `<button class="answer" data-answer="${item.id}" aria-label="${t('choose', { value: t(item.id) })}" ${phase !== 'playing' || transition ? 'disabled' : ''}>${item.color ? paint(item.id) : arrow(item.id, 'coral')}<span class="answer-text"><span class="answer-name">${t(item.id)}</span><kbd>${item.key}</kbd></span></button>`).join('');
-    $('keyboard-hint').textContent = t(type === 'direction' ? 'keyboardDirections' : 'keyboardColors');
-  }
 
-  function renderPrompt() {
-    $('prompt').hidden = !game.current;
-    if (!game.current) return;
-    const q = game.current;
-    $('command').textContent = t(q.id);
-    $('prompt-art').innerHTML = q.type === 'direction' ? arrow(q.id) : paint(q.id);
+  function menu(){
+    const tabs=['route','classic'].map((k,i)=>`<button data-tab="${k}" aria-pressed="${route()!==!!i}">${t(k)}</button>`).join('');
+    const selectors=route()?E.STAGES.map((_,i)=>`<button data-stage="${i}" aria-pressed="${stage===i}" aria-label="${i+1} · ${t('s'+i)} ${medals(data.stars[i])}">${i+1}<small>${medals(data.stars[i])}</small></button>`).join(''):
+      Object.keys(E.MODES).map(k=>`<button class="mode" data-mode="${k}" aria-pressed="${mode===k}">${t(k)}</button>`).join('');
+    return poster('idle',heading(t('name')))+`<div class="panel">
+      <div class="row tabs">${tabs}</div>
+      <div class="row selectors ${route()?'levels':''}">${selectors}</div>
+      <div class="summary"><h3>${route()?title():t('flip')}</h3>
+      <p>${route()?t('d'+stage):t('intro')}</p>${demo()}</div>
+      ${action('start',t('start'),'primary')}
+      <small>${t(route()?'seedBest':'best',{score:route()?data.scores[recordKey()]||0:data.records[mode]})}${volatile?' · '+t('session'):''}</small>
+      <div class="row sub">${action('seed',t('seed')+' '+code()+' ✎')}${entry()}</div></div>`;
   }
-
-  function renderOverlay() {
-    $('overlay').hidden = phase === 'playing';
-    $('question-clock').hidden = phase !== 'playing';
-    $('overlay').dataset.phase = phase;
-    let html = '';
-    if (phase === 'ready') {
-      html = `${introArt()}<h2 id="overlay-title">${t('name')}</h2><p class="overlay-description">${t('intro')}</p><div class="mode-selector" role="group" aria-label="${t('changeMode')}">${['direction', 'color', 'mixed'].map(key => `<button class="mode" data-mode="${key}" aria-pressed="${key === mode}">${t(key)}</button>`).join('')}</div><button class="primary" data-action="start">${t('start')}</button><p class="best-line">${t('best', { score: records[mode] || 0 })}</p>`;
-    } else if (phase === 'countdown') {
-      shownCount = Math.max(1, Math.ceil(countdown / 1000));
-      html = `<h2 id="overlay-title">${t('countdownTitle')}</h2><div class="countdown">${shownCount}</div><p class="overlay-description">${t(mode)}</p>`;
-    } else if (phase === 'paused') {
-      html = `<div class="pause-mark" aria-hidden="true">Ⅱ</div><h2 id="overlay-title">${t('pausedTitle')}</h2><p class="overlay-description">${t('pausedCopy')}</p><div class="overlay-actions"><button class="primary" data-action="resume">${t('resume')}</button><button class="secondary" data-action="home">${t('changeMode')}</button></div>`;
-    } else if (phase === 'result') {
-      const accuracy = game.attempts ? Math.round(game.correct / game.attempts * 100) : 0;
-      html = `${newBest ? `<span class="new-best">${t('newBest')}</span>` : ''}<h2 id="overlay-title" class="result-title">${t('resultTitle')}</h2><div class="result-score">${game.score}</div><p class="overlay-description">${t(resultReason === 'time' ? 'timeOver' : 'livesOver')}</p><div class="result-stats"><span><b>${game.correct}</b>${t('correct')}</span><span><b>${accuracy}%</b>${t('accuracy')}</span><span><b>${game.maxStreak}</b>${t('maxCombo')}</span></div><div class="overlay-actions"><button class="primary" data-action="start">${t('again')}</button><button class="secondary" data-action="home">${t('changeMode')}</button></div>`;
+  function choice(){
+    const path=game.packs.map((set,i)=>{
+      const h=game.history[i];
+      return `<div class="${i===game.pack?'on':''}"><small>${t('group',{n:i+1})}</small>
+        <b>${h?(h.risk&&!h.broken?'×2 ':'')+'+'+h.points:set.order.map(j=>rule(set.cards[j])).join(' ')}</b></div>`;
+    }).join('');
+    return poster(game.history.at(-1)?.broken?'oops':game.pack?'joy':'idle',
+      `<div class="scoreline">${hearts()} · ${game.score} · ${t('combo')} ${game.streak}</div>`)+`
+      <div class="panel">${info()}${heading(t('group',{n:game.pack+1})+' / 3')}
+      <p>${t('d'+stage)}</p>
+      <div class="road">${path}</div>
+      <div class="row choices">
+        ${action('safe',`<b>♢ ${t('safe')}</b><span>${t('safeText')}</span>`)}
+        ${action('boost',`<b>${t('boost')} · ${game.boosts}</b><span>${t('boostText')}</span>`,'risk',!game.boosts)}
+      </div>
+      <div class="row sub">${action('home')}<small>${t('stars')}</small></div></div>`;
+  }
+  function result(){
+    const passed=route()&&reason==='clear';
+    const hint=drill()?'done':passed?'clear':reason==='time'?'timeOver':'livesOver';
+    const best=drill()?'':`<small>${newBest?t('newBest')+' · ':''}${t('seedBest',{score:Math.max(previousBest,game.score)})} ${code()}</small>`;
+    const again=drill()?'':action('retry',t('retry'),passed?'':'primary');
+    const next=passed&&stage<5?action('next',t('next'),'primary'):'';
+    return poster(reason==='lives'?'oops':'joy',drill()?info():`<div class="compact-score"><b>${game.score}</b>${best}</div>`+info())+`<div class="panel">
+      ${heading(t(hint))}
+      ${drill()?'':`<div class="total">${game.score}</div>${best}`}
+      ${stats()}
+      ${route()?`<div class="medals">${medals(E.medals(game))}<small>${t('stars')}</small></div>`:''}
+      <div class="row">${next}${again}${drill()||!next?action('home',t('home'),drill()?'primary':''):''}</div>
+      <div class="row sub">${next?action('home'):''}${drill()?'':entry()}${!route()&&!drill()?action('again'):''}</div>
+    </div>`;
+  }
+  function preview(){
+    const cards=drill()?game.queue[0].cards:game.packs[game.pack].cards;
+    const canPin=route()&&!game.pinSpent;
+    const strip=cards.map((c,i)=>{
+      const inner=`<b>${i+1}</b>${tile(c.id)}<span>${t(c.id)}</span>`;
+      return canPin?`<button class="memory-card" data-pin="${i}" aria-pressed="${game.pin===i}">${inner}</button>`:
+        `<div class="memory-card">${inner}</div>`;
+    }).join('');
+    return `<div class="panel wide">${heading(t('memory'))}${canPin?`<p class="pin-hint">${t('pin')}</p>`:''}<div class="strip">${strip}</div>
+      <div class="track" ${drill()?'hidden':''}><div id="preview-bar"></div></div>
+      ${action('ready',t('ready'),'primary')}</div>`;
+  }
+  function overlay(){
+    switch(phase){
+      case 'ready': return menu();
+      case 'choice': return choice();
+      case 'result': return result();
+      case 'preview': return preview();
+      case 'paused': return poster('idle')+`<div class="panel">${info()}${heading(t('pausedTitle'))}<p>${t('pausedCopy')}</p>
+        <div class="scoreline">${drill()?t('drill'):hearts()+' · '+game.score} · ${t('combo')} ${game.streak}</div>
+        ${action('resume',t('resume'),'primary')}<div class="row">${drill()?'':action('retry')}${action('home')}</div></div>`;
+      case 'countdown':
+        lastCount=Math.ceil(delay/1000);
+        return `<div class="panel wide">${info()}${heading(route()?t('d'+stage):t('countdownTitle'))}
+          <strong id="count">${lastCount}</strong>${demo()}</div>`;
     }
-    if (phase !== 'playing') $('overlay-card').innerHTML = html;
+  }
+  function statsText(){
+    const sec=Math.ceil(game.remaining/1000);
+    $('time').textContent=route()?(game.risk&&!game.broken?game.pot:game.guard?'♢':'×1'):drill()?'∞':sec;
+    $('time').classList.toggle('low',!route()&&!drill()&&sec<=10);
+  }
+  function play(){
+    const q=game.current, r=lastResult, memory=drill()?game.queue[0].cards.length>1:route()&&E.STAGES[stage].recall;
+    $('score-label').textContent=t(drill()?'correct':'score');
+    $('score').textContent=drill()?game.correct:game.score;
+    $('time-label').textContent=t(route()?game.risk&&!game.broken?'pot':game.guard?'safe':'factor': 'time');
+    $('combo').textContent=drill()?game.streak:game.streak+' · ×'+Math.min(4,1+Math.floor(game.streak/5));
+    $('life-label').textContent=t(drill()?'drill':'lives');
+    $('lives').innerHTML=drill()?game.queue.length:hearts();
+    statsText();
+    const pack=route()?game.pack-Number(!!r?.groupEnd):0;
+    $('round').textContent=route()?t('group',{n:pack+1})+' · '+(game.index+Number(!r))+'/'+game.packs[pack].order.length:t('round',{count:game.attempts+Number(!r)});
+    $('level').textContent=route()?title():drill()?t('drill'):t('level',{level:game.level});
+    const pinned=route()&&game.pin===game.slot;
+    const show=!memory||r||pinned;
+    const main=show?tile(q.id):`<strong class="slot">${game.slot+1}</strong>`;
+    const cue=`<div id="prompt-art" class="focus">${main}</div>`;
+    const extra=q.decoy?`<div class="decoy">${tile(q.decoy)}</div>`:'';
+    const kind=t(q.type==='direction'?'kindDirection':'kindColor');
+    $('prompt').innerHTML=`<div class="badge ${q.same?'same':''}"><b>${rule(q)}</b> ${label(q)} </div>
+      <div class="table ${q.decoy?'dual':''}">
+        ${q.decoy?'':friend(r?r.correct?'joy':'oops':'idle',false)}
+        ${q.type==='direction'?cue+extra:extra+cue}
+      </div>
+      <h2 id="command">${show?(pinned?'½ · ':'')+t(q.id):'#'+(game.slot+1)+' · '+kind}</h2>`;
+    const items=q.type==='direction'?E.DIRECTIONS:E.COLORS;
+    $('answers').innerHTML=items.map(x=>`<button class="answer ${r?.expected===x.id?'good':r?.picked===x.id?'bad':''}" data-answer="${x.id}"
+       aria-label="${t('choose',{value:t(x.id)})}" ${r?'disabled':''}>${tile(x.id,true)}<span>${t(x.id)}</span><kbd>${x.key}</kbd></button>`).join('');
+    $('keyboard-hint').textContent=t(q.type==='direction'?'keyboardDirections':'keyboardColors');
+    if(q.same)$('keyboard-hint').textContent=(q.type==='direction'?'↑ ← ↓ → / WASD':'1 – 4')+' · ＝ '+t('same');
+    $('question-clock').hidden=drill();
+    const pairHint=q.type==='direction'?'↑ ⇄ ↓    ·    ← ⇄ →':'● ⇄ ■    ·    ▲ ⇄ ◆';
+    const prev=game.queue?.[0].picked;
+    const hint=q.same?'＝ '+t('same'):pairHint;
+    let feedback=drill()?t('previous')+' · '+(prev?t(prev):'⌛')+'   /   '+hint:hint;
+    if(r){
+      if(!r.correct) feedback=t(r.timeout?'timeout':'wrong',{value:mark(r.expected)+' '+t(r.expected)})+
+        (r.saved?' · '+t('guarded'):r.lost?' · −'+r.lost:'');
+      else if(drill()) feedback='✓ '+t(r.expected);
+      else if(r.bank)feedback='✓ ×2 · +'+r.bank;
+      else if(game.pot)feedback=t('pot')+' +'+2*r.points;
+      else feedback=t('positive',{points:r.points});
+    }
+    $('feedback').className=r?r.correct?'success':'error':'';
+    $('feedback').textContent=feedback;
+    progress();
+  }
+  function render(){
+    const playing=phase==='playing';
+    $('play').hidden=!playing;
+    $('overlay').hidden=playing;
+    $('overlay').dataset.phase=phase;
+    renderTools();
+    if(playing)play();
+    else $('overlay-card').innerHTML=overlay();
+    progress();
+  }
+  function progress(){
+    if(phase==='preview'&&!drill()) $('preview-bar').style.transform='scaleX('+delay/duration+')';
+    if(phase==='playing'&&!drill()){
+      const ratio=game.questionRemaining/game.questionLimit;
+      $('question-bar').style.transform='scaleX('+ratio+')';
+      $('question-bar').classList.toggle('urgent',ratio<.25);
+    }
   }
 
-  function render() {
-    renderStats(); renderTools(); renderPrompt(); renderAnswers(); renderFeedback(); renderOverlay();
-  }
-
-  function stopLoop() { cancelAnimationFrame(animation); animation = 0; }
-  function startLoop() { stopLoop(); lastTick = performance.now(); animation = requestAnimationFrame(frame); }
-  function ready() {
-    stopLoop(); phase = 'ready'; game = E.newGame(mode); transition = 0; feedback = null; render();
-  }
-  function start() {
-    game = E.newGame(mode); phase = 'countdown'; countdown = 3000; transition = 0; feedback = null;
-    render(); tone(); startLoop();
-  }
-  function beginQuestion() {
-    transition = 0; feedback = null; E.nextQuestion(game);
-    renderStats(); renderPrompt(); renderAnswers(); renderFeedback();
-    $('question-bar').style.transform = 'scaleX(1)';
-  }
-  function finish(reason) {
-    stopLoop(); phase = 'result'; resultReason = reason;
-    newBest = game.score > (records[mode] || 0);
-    if (newBest) { records[mode] = game.score; save(); }
+  function setPhase(next,ms=0){
+    cancelAnimationFrame(loop);
+    const uninterrupted=phase==='playing'&&next==='playing';
+    phase=next;
+    delay=duration=ms;
     render();
+    if(!uninterrupted)stamp=performance.now();
+    if(next==='countdown'||next==='playing'&&(!drill()||lastResult)||next==='preview'&&!drill()){
+      loop=requestAnimationFrame(frame);
+    }
   }
-  function submit(id) {
-    if (phase !== 'playing' || transition) return;
-    const result = E.answer(game, id);
-    if (!result) return;
-    feedback = { key: result.correct ? 'positive' : id === null ? 'timeout' : 'wrong', expected: result.expected, points: result.points };
-    tone(result.correct);
-    if (result.ended) { finish('lives'); return; }
-    transition = result.correct ? 230 : 850;
-    renderStats(); renderFeedback(); renderAnswers();
+  function home(){
+    if(drill())mode=drillOrigin;
+    lastResult=null;
+    setPhase('ready');
   }
-  function pause() {
-    if (!['playing', 'countdown'].includes(phase)) return;
-    resumePhase = phase; phase = 'paused'; stopLoop();
-    if (audioContext?.state === 'running') audioContext.suspend().catch(() => {});
-    render();
+  function start(){
+    game=E.newGame(mode,seed,stage);
+    data.seed=seed;
+    if(route())data.stage=stage;
+    save();
+    lastResult=null;
+    tone();
+    if(route()){
+      setPhase('choice');
+    }else if(drill()){
+      game.queue=data.misses.slice();
+      practice();
+    }else setPhase('countdown',3000);
   }
-  function resume() {
-    if (phase !== 'paused') return;
-    phase = resumePhase; render(); startLoop();
+  function practice(){
+    if(!game.queue.length) finish('done');
+    else if(game.queue[0].cards.length>1)setPhase('preview');
+    else begin();
   }
-  function frame(now) {
-    const dt = Math.max(0, now - lastTick); lastTick = now;
-    if (phase === 'countdown') {
-      countdown -= dt;
-      if (countdown <= 0) { phase = 'playing'; beginQuestion(); renderTools(); renderOverlay(); }
-      else if (Math.ceil(countdown / 1000) !== shownCount) renderOverlay();
-    } else if (phase === 'playing') {
-      const expired = E.advanceClock(game, dt, !transition);
-      $('time').textContent = Math.ceil(game.remaining / 1000);
-      $('time').classList.toggle('low', game.remaining <= 10000);
-      if (expired === 'time') finish('time');
-      else if (transition) { transition = Math.max(0, transition - dt); if (!transition) beginQuestion(); }
-      else {
-        const ratio = game.questionRemaining / game.questionLimit;
-        $('question-bar').style.transform = `scaleX(${ratio})`;
-        $('question-bar').style.background = ratio < .25 ? '#bd8172' : '#9aac88';
-        if (expired === 'question') submit(null);
+  function begin(){
+    lastResult=null;
+    E.nextQuestion(game);
+    setPhase('playing');
+  }
+  function finish(why){
+    reason=why;
+    if(!drill()){
+      previousBest=data.scores[recordKey()]||0;
+      newBest=game.score>previousBest;
+      data.scores[recordKey()]=Math.max(previousBest,game.score);
+      data.scores=Object.fromEntries(Object.entries(data.scores).slice(-72));
+      if(route()){
+        data.stars[stage]|=E.medals(game);
+        if(why==='clear')data.stage=Math.min(5,stage+1);
+      }else data.records[mode]=Math.max(data.records[mode],game.score);
+      save();
+    }
+    setPhase('result');
+  }
+  function submit(id){
+    if(phase!=='playing'||lastResult)return;
+    const pack=route()&&game.packs[game.pack];
+    const r=E.answer(game,id);
+    if(!r)return;
+    lastResult={...r,picked:id};
+    if(!r.correct&&!drill()){
+      const memory=route()&&E.STAGES[stage].recall;
+      const miss=E.readMiss({cards:memory?pack.cards:[game.current],slot:memory?game.slot:0,picked:id});
+      data.misses=[...data.misses,miss].slice(-12);
+      save();
+    }
+    if(drill()){
+      if(r.correct)data.misses=data.misses.filter(x=>x!==game.queue[0]);
+      else game.queue[0].picked=id;
+      save();
+    }
+    tone(r.correct);
+    setPhase('playing',!r.correct?1150:r.bank?720:drill()?520:230);
+  }
+  function advance(){
+    if(drill()){
+      const row=game.queue.shift();
+      if(!lastResult.correct)game.queue.push(row);
+      practice();
+    }else if(lastResult.ended)finish(game.lives?'clear':'lives');
+    else if(lastResult.groupEnd)setPhase('choice');
+    else begin();
+  }
+  // Use the same monotonic clock for frames, keyboard, pointer release and pause.
+  // A late event expires its own question and never carries through to the next one.
+  function tick(){
+    const now=performance.now(),dt=Math.max(0,now-stamp);
+    stamp=now;
+    if(phase==='playing'){
+      const expired=E.advanceClock(game,dt,!lastResult);
+      if(expired==='time')return finish('time');
+      if(expired==='question')return submit(null);
+      if(lastResult&&(delay-=dt)<=0)return advance();
+      if(!route()&&!drill()&&Number($('time').textContent)!==Math.ceil(game.remaining/1000))statsText();
+    }else if(phase==='countdown'||phase==='preview'&&!drill()){
+      if((delay-=dt)<=0)return begin();
+      if(phase==='countdown'&&lastCount!==Math.ceil(delay/1000)){
+        lastCount=Math.ceil(delay/1000);
+        $('count').textContent=lastCount;
       }
     }
-    if (['playing', 'countdown'].includes(phase)) animation = requestAnimationFrame(frame);
+    progress();
   }
-
-  $('overlay').addEventListener('click', event => {
-    const button = event.target.closest('button');
-    if (!button) return;
-    if (button.dataset.mode && phase === 'ready') { mode = button.dataset.mode; ready(); }
-    if (button.dataset.action === 'start') start();
-    if (button.dataset.action === 'resume') resume();
-    if (button.dataset.action === 'home') ready();
+  function frame(){
+    loop=0;
+    tick();
+    if(!loop&&(phase==='countdown'||phase==='playing'&&(!drill()||lastResult)||phase==='preview'&&!drill()))
+      loop=requestAnimationFrame(frame);
+  }
+  function input(id){
+    if(phase!=='playing'||lastResult)return;
+    tick();
+    submit(id);
+  }
+  function pause(){
+    if(!['playing','countdown','preview'].includes(phase))return;
+    tick();
+    if(!['playing','countdown','preview'].includes(phase))return;
+    beforePause={phase,duration,delay};
+    if(audioContext?.state==='running')audioContext.suspend().catch(()=>{});
+    setPhase('paused');
+  }
+  function resume(){
+    if(phase!=='paused')return;
+    setPhase(beforePause.phase,beforePause.delay);
+    duration=beforePause.duration;
+    progress();
+  }
+  $('overlay').addEventListener('click',event=>{
+    const b=event.target.closest('button');
+    if(!b||b.disabled)return;
+    const d=b.dataset;
+    if(phase==='preview'&&d.pin!==undefined){
+      tick();
+      if(phase==='preview'&&E.togglePin(game,Number(d.pin))){
+        document.querySelectorAll('[data-pin]').forEach(x=>x.setAttribute('aria-pressed',String(game.pin===Number(x.dataset.pin))));
+      }
+      return;
+    }
+    if(phase==='ready'&&(d.tab||d.stage!==undefined||d.mode)){
+      if(d.tab)mode=d.tab==='route'?'route':classic;
+      if(d.stage!==undefined)stage=Number(d.stage);
+      if(d.mode)mode=classic=d.mode;
+      render();
+      if(!event.detail)$('overlay').querySelector(d.tab?'[data-tab][aria-pressed=true]':'.selectors [aria-pressed=true]')?.focus();
+      return;
+    }
+    switch(d.action){
+      case 'seed':
+        $('seed').value=code().slice(1);
+        $('seed-dialog').showModal();
+        $('seed').select();
+        break;
+      case 'safe':case 'boost':
+        if(phase==='choice'&&E.choose(game,d.action==='boost')){
+          if(E.STAGES[stage].recall)setPhase('preview',1900+game.packs[game.pack].cards.length*1150);
+          else setPhase('countdown',1000);
+        }
+        break;
+      case 'ready': if(phase==='preview')begin();break;
+      case 'drill': if(data.misses.length){drillOrigin=mode;mode='drill';start();}break;
+      case 'home': home();break;
+      case 'resume':resume();break;
+      case 'next':stage++;start();break;
+      case 'again':seed=(seed+1+Math.floor(Math.random()*9999))%10000;start();break;
+      case 'start':case 'retry':start();break;
+    }
   });
-  $('answers').addEventListener('click', event => {
-    const button = event.target.closest('[data-answer]');
-    if (button) submit(button.dataset.answer);
+  $('shuffle').onclick=()=>$('seed').value=String((seed+1+Math.floor(Math.random()*9999))%10000).padStart(4,'0');
+  $('close-seed').onclick=()=>$('seed-dialog').close();
+  $('seed-form').onsubmit=event=>{
+    event.preventDefault();seed=Number($('seed').value);data.seed=seed;save();
+    $('seed-dialog').close();render();
+  };
+  $('answers').addEventListener('click',event=>{
+    const button=event.target.closest('[data-answer]');
+    if(button&&!button.disabled)input(button.dataset.answer);
   });
-  $('pause').addEventListener('click', () => phase === 'paused' ? resume() : pause());
-  $('sound').addEventListener('click', () => { sound = !sound; save(); renderTools(); tone(); });
-  $('help').addEventListener('click', () => { pause(); $('help-dialog').showModal(); });
-  $('close-help').addEventListener('click', () => $('help-dialog').close());
-  $('got-it').addEventListener('click', () => $('help-dialog').close());
-  document.addEventListener('keydown', event => {
-    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || $('help-dialog').open) return;
-    const key = event.key.toLowerCase();
-    if (key === 'escape' || key === 'p') { if (phase === 'paused') resume(); else pause(); return; }
-    if (phase !== 'playing') return;
-    const directions = { arrowup: 'up', w: 'up', arrowleft: 'left', a: 'left', arrowdown: 'down', s: 'down', arrowright: 'right', d: 'right' };
-    const colors = { 1: 'red', 2: 'blue', 3: 'yellow', 4: 'green' };
-    const id = (game.current.type === 'direction' ? directions : colors)[key];
-    if (id) { event.preventDefault(); submit(id); }
+  $('pause').onclick=()=>phase==='paused'?resume():pause();
+  $('sound').onclick=()=>{data.sound=!data.sound;save();renderTools();tone();};
+  $('help').onclick=()=>{pause();$('help-dialog').showModal();$('help-dialog').scrollTop=0;};
+  $('close-help').onclick=$('got-it').onclick=()=>$('help-dialog').close();
+  document.addEventListener('keydown',event=>{
+    if(event.repeat||event.ctrlKey||event.metaKey||event.altKey||document.querySelector('dialog[open]'))return;
+    const k=event.key.toLowerCase();
+    if(k==='escape'||k==='p'){if(phase==='paused')resume();else pause();return;}
+    if(phase!=='playing')return;
+    const dirs={arrowup:'up',w:'up',arrowleft:'left',a:'left',arrowdown:'down',s:'down',arrowright:'right',d:'right'};
+    const id=game.current.type==='direction'?dirs[k]:E.COLORS[Number(k)-1]?.id;
+    if(id){event.preventDefault();input(id);}
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  window.addEventListener('blur', pause);
-  window.addEventListener('boopland:languagechange', render);
-  ready();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+  window.addEventListener('blur',pause);
+  document.addEventListener('freeze',pause);
+  window.addEventListener('pagehide',pause);
+  window.addEventListener('boopland:languagechange',render);
+  $('examples').innerHTML=demo();
+  home();
 })();

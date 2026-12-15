@@ -1,0 +1,26 @@
+{
+  "description": "双手抛接花球、飞环和丝巾，练出高低连抛，挑战八幕演出。",
+  "locales": {
+    "en": {
+      "description": "Juggle balls, rings and scarves. Mix high and low tosses through eight acts."
+    },
+    "ja": {
+      "description": "玉、輪、布を両手で操り、高低の投げ分けで全8幕に挑戦。"
+    },
+    "ko": {
+      "description": "양손으로 공과 링, 스카프를 높고 낮게 던져 여덟 막에 도전하세요."
+    },
+    "fr": {
+      "description": "Jonglez avec balles, anneaux et foulards. Variez les hauteurs au fil de huit actes."
+    },
+    "de": {
+      "description": "Jongliere mit Bällen, Ringen und Tüchern. Wechsle in acht Akten die Wurfhöhe."
+    },
+    "es": {
+      "description": "Alterna lanzamientos altos y bajos con pelotas, aros y pañuelos en ocho actos."
+    },
+    "pt-BR": {
+      "description": "Alterne lances altos e baixos com bolas, aros e lenços em oito atos."
+    }
+  }
+}

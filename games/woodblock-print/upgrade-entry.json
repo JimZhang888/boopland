@@ -1,0 +1,12 @@
+{
+  "description": "调出渐变墨色，对准十字印出 24 幅版画。也能自由刻版、叠印，收藏自己的作品。",
+  "locales": {
+    "en": {"description": "Blend inks and line up the crosses for 24 woodcuts, or carve, layer and collect your own prints."},
+    "ja": {"description": "色をぼかし、十字を合わせて24枚の版画を刷ろう。自由に彫って重ね刷りした作品も保存できるよ。"},
+    "ko": {"description": "잉크를 섞고 십자를 맞춰 판화 24점을 찍어 보세요. 직접 새기고 겹쳐 찍은 작품도 보관할 수 있어요."},
+    "fr": {"description": "Créez des dégradés et alignez les repères de 24 estampes, ou gravez et collectionnez vos propres tirages."},
+    "de": {"description": "Mische Farben und richte für 24 Holzschnitte die Kreuze aus. Schnitze und sammle auch eigene Drucke."},
+    "es": {"description": "Mezcla tintas y alinea las cruces de 24 xilografías, o talla, superpón y guarda tus propias estampas."},
+    "pt-BR": {"description": "Misture tintas e alinhe as cruzes de 24 xilogravuras ou grave, sobreponha e guarde suas próprias estampas."}
+  }
+}

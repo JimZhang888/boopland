@@ -1,0 +1,26 @@
+{
+  "description": "拖影偶、调灯距，双杆合演狐兔闹灯、梁祝化蝶等二十四幕纸影戏。",
+  "locales": {
+    "en": {
+      "description": "Move puppets, adjust the light and pair the rods in 24 shadow scenes."
+    },
+    "ja": {
+      "description": "人形と灯りを操り、二本の棒で全24幕の影絵を演じよう。"
+    },
+    "ko": {
+      "description": "인형과 등불 거리를 조절하고 두 막대로 24막의 그림자극을 펼쳐 보세요."
+    },
+    "fr": {
+      "description": "Maniez les figurines, la lumière et les deux tiges dans 24 scènes d’ombres."
+    },
+    "de": {
+      "description": "Führe Figuren mit zwei Stäben und spiele mit Licht in 24 Schattenszenen."
+    },
+    "es": {
+      "description": "Mueve las figuras, ajusta la luz y usa dos varillas en 24 escenas de sombras."
+    },
+    "pt-BR": {
+      "description": "Mova os bonecos, ajuste a luz e use duas hastes em 24 cenas de sombras."
+    }
+  }
+}

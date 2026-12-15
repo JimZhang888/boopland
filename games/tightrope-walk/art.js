@@ -49,11 +49,7 @@ const RopeArt = (() => {
         <path d="M-14 4L4-1"/>
       </g>
     </defs>
-    <g id="swifts" opacity=".76">
-      <use href="#swift" transform="rotate(-9)"/>
-      <use href="#swift" transform="translate(37 -15) rotate(10) scale(.64)"/>
-      <use href="#swift" transform="translate(-29 20) rotate(-13) scale(.44)"/>
-    </g>
+    <g id="rain" stroke="#639298" stroke-width="1.8" opacity=".56"></g>
     <g id="gust" fill="none" stroke="#467a71" opacity=".93">
       <path d="M-151 5Q-41-9-23 0M-77 9q27-4 37-3M-30 37q32 5 65-3t26-17c-8-7-19 8 4 10l36-2" stroke-width="1.6"/>
       <use href="#leaf"/>
@@ -86,10 +82,20 @@ const RopeArt = (() => {
       <path stroke="#c78d45" stroke-width="2.8"/>
       <path stroke="#ffe1a9" stroke-width="1.35" stroke-dasharray="3.4 2.2" transform="translate(0 -.65)"/>
     </g>
+    <g id="loads"></g>
     <g id="walker">
       <g id="rear" stroke="#695b34" stroke-width=".72"></g>
       <g id="front" stroke="#695b34" stroke-width=".72"></g>
       <image id="torso" x="-71.5" y="-98.5" width="147.8" height="106.4" href="walker.webp"/>
+      <g id="staff" stroke="#715136">
+        <path d="M-48 2Q33-3 119 1" fill="none" stroke-width="4.2"/>
+        <path d="M-48 1.5Q33-3.6 119 .5" fill="none" stroke="#e3b471" stroke-width="2.6"/>
+        <path d="M-39 .8L-15-.4M14-1.2L66-1.8M72-1.6L108-.7" fill="none" stroke="#fff1b0" stroke-width=".8"/>
+        <path d="M-50-1h8v6h-8zM113-2h8v6h-8z" fill="#a85432"/>
+        <path d="M-47 0v4M116-1v4M-5-2l1 4m2-4 1 4M1-2l1 4M4-2l1 4" stroke="#ffe4aa"/>
+        <path d="M-4-1q0 4 2 3l1-3q0 5 2 3l1-3q0 4 2 2l1-2" fill="#f9bf7e" stroke="#ae6138" stroke-width=".65"/>
+        <g id="tassel"><path d="M0 0q-5 8-3 15l3-2 3 2Q6 9 0 0" fill="#d96842" stroke="#97412c" stroke-width=".9"/><path d="M-1 6v6M1 8v3" stroke="#f6ac6f"/><circle cy="4" r="2.2" fill="#f6c87a"/></g>
+      </g>
       <path id="wobble" fill="none" stroke="#b44327" stroke-width="2"
         d="M-25-9q-6-4-6-11m0 15q-7-4-8-11M26-9q6-4 6-11m0 15q7-4 8-11"/>
     </g>`;
@@ -133,40 +139,71 @@ const RopeArt = (() => {
     const first = Math.max(0, 1 - s.distance * 2);
     const angle = s.angle * (1 + .35 * fall);
     const hipX = 29 * Math.sin(angle / degrees);
-    const hipY = -49 + 2 * reach ** 2 + 6 * (1 - Math.cos(angle / degrees));
+    const glide = s.trick ? Math.sin(Math.PI*s.trick/1.35) : 0;
+    const hipY = -49 + s.brace*12 - 1.4*glide + 2 * reach ** 2 + 6 * (1 - Math.cos(angle / degrees));
     const pitch = Math.atan(slope)*degrees;
     for (const side of [-1,1]) {
       const swing = Math.max(0, -side * lift);
-      const step = side * reach * 14 + (side === 1 ? first * 13 : 0);
-      const rise = swing * 12 + (side === 1 ? first * 9 : 0);
+      const step = (side * reach * 14 + (side === 1 ? first * 13 : 0))*(1-glide) + (side===1?-34:2)*glide;
+      const rise = (swing * 12 + (side === 1 ? first * 9 : 0))*(1-glide)+(side===1?26:0)*glide;
       bend(side === 1 ? nodes.rear.children : nodes.front.children,
         hipX + side*3, hipY+2, step-3, (step-3)*slope - rise, pitch - swing*reach*side*24 - first*rise);
     }
-    transform(nodes.torso, translate(hipX,hipY) + rotate(angle * 1.1 + 1.5*lift));
+    const lean=angle*1.1+1.5*lift+glide*11;
+    const body=translate(hipX,hipY)+rotate(lean);
+    transform(nodes.torso, body);
+    transform(nodes.staff,body+translate(-39,-14)+rotate(s.pole-lean+glide*6));
+    transform(nodes.tassel,translate(118,3)+rotate(-s.pole+7*Math.sin(phase)+9*s.weight));
     transform(nodes.walker, translate(x + Math.sign(angle)*fall*24, y + fall*101) + 'scale('+scale+')');
     nodes.wobble.style.display = Math.abs(angle) >= RopeWalk.warning && s.status === 'walking' ? '' : 'none';
   }
 
-  function flyFlag(cloth, wind, time) {
+  function flyFlag(cloth, wind, time, rise) {
     const slack = !wind.direction;
-    const tip = slack ? 42 : 58;
+    const tip = slack ? 22 : 34+wind.strength*.53;
     const wave = wind.phase === 'gust' && !motion.matches ? Math.sin(12*time) * 5 : 0;
-    transform(cloth, 'translate(0 -80) scale('+(wind.direction || -1)+' 1)' + rotate(slack ? 19 : 0));
+    transform(cloth, translate(0,-80-rise)+'scale('+(wind.direction || -1)+' 1)' + rotate(slack ? 58 : wind.in ? wind.in*9 : 0));
     cloth.firstElementChild.setAttribute('d',
       `M0 1C17 -4 26 ${10+wave} ${tip} ${wave}l-9 10 8 8C26 ${29+wave} 14 15 0 20Z`);
   }
 
+  // The hanging weights are pinned to the very same curve as the boots.
+  const lantern=`
+    <path d="M-6 18Q0 7 6 18" fill="none"/>
+    <path d="M0 42v10m-2-4-1 8m5-8 1 8m-3-8v10" stroke="#b25435" stroke-width="1.7"/>
+    <rect x="-7" y="16" width="14" height="30" rx="2" fill="#a16d37"/>
+    <path class="paper" d="M-6 18C-21 21-19 40-6 43H6C20 40 21 21 6 18Z" fill="#ed8358"/>
+    <path d="M-5 18Q-14 30-5 43M5 18Q14 30 5 43M0 18v25" fill="none" stroke="#a75832" opacity=".72"/>
+    <path d="M-7 19Q0 21 7 19M-7 42Q0 40 7 42M-12 26l2-3" stroke="#ffe5a1" fill="none"/>
+    <path d="M0 24l5 6-5 6-5-6Z" fill="#ffedab" stroke="#854729"/>`;
+  const fish=`
+    <path d="M-13 26L0 12L12 26" fill="none"/>
+    <path class="paper" d="M-13 25Q-6 14 12 24L21 18 18 27 21 34 10 30Q-7 38-13 30Z" fill="#72b9a7"/>
+    <path d="M-4 20Q1 25-4 33M1 22q5 3 0 5 5 2 0 4m6-8q4 3 0 6" fill="none"/>
+    <circle cx="-8" cy="25" r="3" fill="#fff0be"/><circle cx="-9" cy="25" r="1"/>
+    <path d="M5 23l5 2m-5 2 5 1m-5 1 4 1" stroke="#fbf2be"/>
+    <path d="M-9 44H11M-2 37l-8 7 8 7" stroke="#346458" stroke-width="3.6" fill="none"/>`;
   function mount(el) {
     el.innerHTML = artwork;
     const nodes = Object.fromEntries([...el.querySelectorAll('[id]')].map(node=>[node.id,node]));
     nodes.front.innerHTML = nodes.rear.innerHTML = leg;
-    let w=0, stage=-1, lastWind='', scale;
+    let w=0, route=null,lastWind='',scale,short;
+    nodes.rain.innerHTML=Array.from({length:48},()=>'<path d="M0 0l-3 15"/>').join('');
+    function prepare(r){
+      route=r;
+      nodes.loads.innerHTML=r.loads.map(m=>`<g stroke="#714a2d" stroke-width="1.3">
+        <path d="M0 0v14M-4-3l1 6m3-6 1 6m2-6 1 6" stroke-width="2"/>
+        ${m.side?fish:lantern}
+        <path class="spark" d="M-17 14l-5-5M15 15l6-4M-21 38l-5 4M20 37l6 3" stroke="#ba6c2e" stroke-width="2"/>
+      </g>`).join('');
+    }
     function resize(width,height) {
+      short=innerHeight<=540;
       w = 500 * width / Math.max(1,height);
       el.setAttribute('viewBox','0 0 '+w+' 500');
       const size = Math.max(340, w * .323);
       const clearance = (width <= 720 && height > 300 ? 110 : height < 300 ? 35 : 64) * 500 / Math.max(height,1);
-      scale = Math.min(1.58,w/249,Math.max(1.03,(rightY-clearance)/145));
+      scale = Math.min(1.50,w/300,Math.max(.92,(rightY-clearance-8)/146));
       for (const ledge of [nodes.departure,nodes.arrival]) {
         const house = ledge.firstElementChild;
         house.setAttribute('width',size);
@@ -178,34 +215,60 @@ const RopeArt = (() => {
 
     function draw(s,wind,mode,fall=0) {
       if (!w) return;
-      if (s.stage !== stage) {
-        stage = s.stage;
-        nodes.roofs.style.filter = ['saturate(.78)','sepia(.16)','saturate(.6) brightness(.82)'][stage];
-      }
-      const p = s.distance / s.route.length;
-      const from = Math.max(.27*w,75*scale);
-      const to = Math.min(.665*w,w-92*scale);
-      const span = w*(.82 + stage*.025) - from;
-      const sag = Math.min(49,span*.117);
-      const start = from + (to-from-span)*p, end = start+span;
-      const foot = p + (1-p)*Math.min(.135,13.5*scale/span);
-      const x = start + span*foot;
-      const y = leftY + (rightY-leftY)*foot + 4*sag*foot*(1-foot);
-      const slope = (rightY-leftY + 4*sag*(1-2*foot))/span;
-      const wire = `M${start} ${leftY}q${span/2} ${(rightY-leftY)/2+2*sag} ${span} ${rightY-leftY}`;
-      for (const path of nodes.wire.children) path.setAttribute('d',wire);
+      if(route!==s.route)prepare(s.route);
+      const p=s.distance/s.route.length;
+      const from=Math.max(.27*w,92*scale);
+      const to=Math.min(.665*w,w-99*scale);
+      const span=w*.815-from;
+      const start=from+(to-from-span)*p,end=start+span;
+      const offset=Math.min(.12,13.5*scale/span);
+      const foot=p+(1-p)*offset;
+      const spring=motion.matches?0:2*Math.sin(s.distance*7)+s.bounce*9*Math.sin(17*s.bounce);
+      const sag=Math.min(short?34:44,span*.115)+spring+3*s.brace;
+      const yAt=u=>leftY+(rightY-leftY)*u+4*sag*u*(1-u);
+      const x=start+span*foot,y=yAt(foot);
+      const slope=(rightY-leftY+4*sag*(1-2*foot))/span;
+      const wire=`M${start} ${leftY}q${span/2} ${(rightY-leftY)/2+2*sag} ${span} ${rightY-leftY}`;
+      for(const path of nodes.wire.children)path.setAttribute('d',wire);
       transform(nodes.departure,translate(start,leftY));
       transform(nodes.arrival,translate(end,rightY));
+      const size=Math.min(short?1.75:1.15,w/425);
+      s.route.loads.forEach((m,i)=>{
+        const node=nodes.loads.children[i],hit=s.marks[i];
+        // On narrow screens distant ornaments would fuse into a single mass.
+        const far=w<640&&Math.abs(i-s.passed)>2;
+        if(far){node.style.display='none';return;}
+        if(node.style.display)node.style.display='';
+        const f=offset+(1-offset)*m.at/s.route.length;
+        const swing=Math.sin(s.time*3+i)*7-wind.force*.19+(s.passed===i+1?s.bounce*25*Math.sin(s.bounce*11):0);
+        const focused=i===s.passed;
+        const factor=size*(focused?1:Math.min(.82,span/s.route.length*5/(42*size)));
+        transform(node,translate(start+span*f,yAt(f))+rotate(swing)+'scale('+(m.side===1?-factor:factor)+' '+factor+')');
+        const status=hit?'hit':hit===false?'missed':focused?'active':'waiting';
+        if(node.getAttribute('class')!==status)node.setAttribute('class',status);
+      });
+      const rainy=wind.rain&&wind.phase==='gust';
+      nodes.rain.style.display=rainy?'':'none';
+      if(rainy){
+        const clock=motion.matches?0:s.time;
+        for(let i=0;i<nodes.rain.children.length;i++){
+          transform(nodes.rain.children[i],translate(w*((i*.618+clock*.09*wind.direction+10)%1),(i*83+clock*370)%510-15)+rotate(-12-13*wind.direction));
+        }
+      }
       const flagScale = Math.max(.64, Math.min(1.13,w/490));
       const pole = Math.min(88*flagScale, w-end-70*flagScale);
+      const rise=Math.max(0,Math.min(70,(680-w)*.23));
+      nodes.flag.children[1].setAttribute('d','M-2.4 10L-1.7-'+(85+rise)+'H1.6L2 10Z');
       transform(nodes.flag,translate(pole,10*(1-flagScale))+'scale('+flagScale+')');
-      const windKey = wind.direction + '/' + (wind.phase==='gust' ? Math.floor(15*s.time) : '');
+      for(const node of Array.from(nodes.flag.children).slice(3,5))
+        transform(node,translate(0,-rise));
+      const windKey = rise+'/'+wind.direction + '/' + (wind.direction ? Math.floor(15*s.time) : '');
       if (lastWind !== windKey) {
-        flyFlag(nodes.cloth,wind,s.time);
+        flyFlag(nodes.cloth,wind,s.time,rise);
         lastWind=windKey;
       }
 
-      transform(nodes.swifts,translate(w*(.706 - (motion.matches ? 0 : .23*p)),143)+'scale('+Math.min(1,w/670)+')');
+
       // Use crossing time so a pause freezes the leaves along with the flag.
       const gusting = wind.phase === 'gust' && !motion.matches;
       nodes.gust.style.display = gusting ? '' : 'none';

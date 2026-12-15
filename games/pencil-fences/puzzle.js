@@ -25,7 +25,12 @@ const PencilFences = (() => {
       const top = row * width + col, left = verticalStart + row * stride + col;
       cells.push({ row, col, clue: char === '.' ? null : Number(char), edges: [top, left + 1, top + width, left] });
     }));
-    return { width, height, edges, vertices, cells };
+    const rules = [];
+    cells.forEach(({ edges: ids, clue }, cell) => {
+      if (clue !== null) rules.push({ ids, clue, cell });
+    });
+    vertices.forEach((ids, vertex) => rules.push({ ids, vertex }));
+    return { width, height, edges, vertices, cells, rules };
   }
 
   function inspect(board, marks) {
@@ -78,16 +83,115 @@ const PencilFences = (() => {
     return { solved, matched, clues, badCells, badVertices, badEdges, issues, fenceCount };
   }
 
-  function hint(board,marks) {
-    if(inspect(board,marks).issues.size)return null;
-    for(let id=0;id<marks.length;id++){
-      if(marks[id]!==EMPTY)continue;
-      const options=[FENCE,CROSS].filter(value=>{const trial=marks.slice();trial[id]=value;return inspect(board,trial).issues.size===0;});
-      if(options.length===1)return {id,value:options[0]};
+  // For a post the permitted degree is 0 or 2. A single available exit
+  // therefore forces a cross if unused, or a fence if already entered.
+  function deduction(rule, marks) {
+    let on = 0, free = 0, id;
+    for (const e of rule.ids) {
+      if (marks[e] === EMPTY) { free++; id = e; }
+      else if (marks[e] === FENCE) on++;
+    }
+    const n = rule.clue;
+    let reason, value = CROSS;
+    if (n != null) {
+      if (on > n || on + free < n) return { fail: on > n ? 'tooMany' : 'tooFew', rule };
+      if (!free) return;
+      if (on === n) reason = 'full';
+      else if (on + free === n) { reason = 'need'; value = FENCE; }
+    } else {
+      if (on > 2 || (on === 1 && !free)) return { fail: on > 2 ? 'branch' : 'deadEnd', rule };
+      if (!free) return;
+      if (on === 2) reason = 'pair';
+      else if (free === 1) {
+        reason = on ? 'exit' : 'lone';
+        value = on ? FENCE : CROSS;
+      }
+    }
+    if (reason) return { rule, id, value, reason, free, on };
+  }
+
+  function propagate(board, marks, trace) {
+    let changed, steps = 0;
+    do {
+      changed = false;
+      for (const rule of board.rules) {
+        const move = deduction(rule, marks);
+        if (!move) continue;
+        if (move.fail) return { ...move, steps };
+        for (const id of rule.ids) if (!marks[id]) {
+          if (trace) trace.push({ ...move, id, free: rule.ids.filter(e=>!marks[e]).length });
+          marks[id] = move.value;
+          steps++;
+          changed = true;
+        }
+      }
+    } while (changed);
+    const state = inspect(board, marks);
+    if (state.issues.size) return { fail: state.issues.values().next().value, steps };
+    return { solved: state.solved, steps };
+  }
+  // Suggestions only. Completion always uses the topology in inspect().
+  function solve(board, marks = board.edges.map(() => EMPTY), stats = { nodes: 0 }) {
+    const trial = marks.slice();
+    stats.nodes++;
+    const result = propagate(board, trial);
+    if (result.fail) return null;
+    if (result.solved) return trial.map(v => v || CROSS);
+    const id = trial.indexOf(EMPTY);
+    if (id < 0) return null;
+    for (const value of [FENCE, CROSS]) {
+      trial[id] = value;
+      const answer = solve(board, trial, stats);
+      if (answer) return answer;
     }
     return null;
   }
-  return { build, inspect, hint, EMPTY, FENCE, CROSS };
+
+  // All published fields are independently certified unique. Never overwrite
+  // an assumption silently. A check can instead offer to erase one wrong mark.
+  const answers = new WeakMap();
+  function mistake(board, marks) {
+    if (!answers.has(board)) answers.set(board, solve(board));
+    const answer = answers.get(board);
+    if (!answer) return null;
+    const id = marks.findIndex((v,i) => v && v !== answer[i]);
+    return id < 0 ? null : { id, value: EMPTY, reason: 'mistake' };
+  }
+
+  function hint(board, marks) {
+    const state = inspect(board, marks);
+    if (state.solved || state.issues.size || mistake(board, marks)) return null;
+    for (const rule of board.rules) {
+      const move = deduction(rule, marks);
+      if (move) return move;
+    }
+    const answer = answers.get(board);
+    let shortest;
+    for (let id=0; id<marks.length; id++) {
+      if (marks[id]) continue;
+      const trial = marks.slice();
+      trial[id] = 3 - answer[id];
+      const conflict = propagate(board, trial);
+      if (conflict.fail && (!shortest || conflict.steps < shortest.steps)) {
+        shortest = { ...conflict, reason: 'assume', id, value: answer[id] };
+        if (!conflict.steps) break;
+      }
+    }
+    if (shortest) return shortest;
+    const id = marks.indexOf(EMPTY), trial = marks.slice(), stats = {nodes:0};
+    trial[id] = 3 - answer[id];
+    if (!solve(board, trial, stats)) return { id, value: answer[id], reason:'search', nodes:stats.nodes };
+    return null;
+  }
+  function explain(board, marks, move) {
+    if (move.reason !== 'assume') return [];
+    const first = {id:move.id,value:3-move.value,reason:'suppose'};
+    const trace = [first], trial = marks.slice();
+    trial[first.id]=first.value;
+    const result=propagate(board,trial,trace);
+    trace.push({reason:result.fail,rule:result.rule});
+    return trace;
+  }
+  return { build, inspect, hint, solve, mistake, explain, EMPTY, FENCE, CROSS };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = PencilFences;
-

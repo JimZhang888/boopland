@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fbf4e5">
   <title data-i18n="tidepool.title">赶海日记</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6" data-load-images="#spots image,#tools img"></script>
   <link rel="icon" type="image/webp" href="art/crab.webp">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -16,6 +16,7 @@
   <header class="mast">
     <div class="brand"><img src="art/crab.webp" alt=""><h1 data-i18n="tidepool.title">赶海日记</h1></div>
     <nav class="head-nav">
+      <button id="pause" data-i18n-label="tidepool.pause" data-i18n-title="tidepool.pause"><i>Ⅱ</i></button>
       <button id="teach"><i class="question" aria-hidden="true">?</i><span id="teach-name"></span></button>
       <button id="journal"><img src="art/book.webp" alt=""><span data-i18n="tidepool.journal">图鉴</span><small id="book-count"></small></button>
       <a class="lobby" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><i data-art="back"></i><span data-i18n="common.back">返回大厅</span></a>
@@ -23,6 +24,11 @@
   </header>
   <div class="spread">
     <section class="atlas">
+      <div class="plan">
+        <button id="season"></button>
+        <button id="requests"></button>
+        <button id="wait"></button>
+      </div>
       <div class="meters">
         <i data-art="wave"></i>
         <div class="tide-text"><span class="caption" data-i18n="tidepool.tide">潮位</span><strong id="tide-name"></strong></div>
@@ -31,7 +37,7 @@
         <div class="walk-meter"><i data-art="foot"></i><span class="caption" data-i18n="tidepool.walk">回岸耗时</span><strong id="walk-time"></strong></div>
       </div>
       <div class="map" id="map" role="group" data-i18n-label="tidepool.map">
-        <div id="spots"></div>
+        <div id="sand"></div><div id="surf"></div><div id="spots"></div>
       </div>
       <div class="flats" id="flats" role="group" data-i18n-label="tidepool.map"></div>
     </section>
@@ -48,16 +54,16 @@
         <div class="tools" id="tools"></div>
       </section>
       <div class="note"><i id="note-icon"></i><div aria-live="polite" aria-atomic="true"><strong id="note-title"></strong><p id="note-detail"></p></div></div>
-      <button class="go-back" id="return"><i data-art="flag"></i><span data-i18n="tidepool.return">回岸</span><i data-art="arrow"></i></button>
+      <button class="go-back" id="return"><i data-art="flag"></i><span data-i18n="tidepool.return">回岸</span><small id="bank"></small><i data-art="arrow"></i></button>
     </aside>
   </div>
 </main>
 <dialog id="sheet" aria-labelledby="sheet-heading">
   <header class="sheet-head"><h2 id="sheet-heading"></h2><button id="close" data-i18n-label="tidepool.close" data-i18n-title="tidepool.close">×</button></header>
   <div id="sheet-body"></div>
-  <footer class="sheet-foot"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button class="primary" id="sheet-action"></button></footer>
+  <footer class="sheet-foot"><a href="../../games.html" data-i18n="common.back">返回大厅</a><button id="secondary" hidden></button><button class="primary" id="sheet-action"></button></footer>
 </dialog>
-<script src="shore.js"></script><script src="drawings.js"></script>
+<script src="shore.js"></script><script src="sketches.js"></script><script src="drawings.js"></script>
 <script src="words.js"></script><script src="journal.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-BooplandI18n.register('woodblock', {
+(()=>{ const words={
   "zh-CN": {
     "title": "木版套色",
     "guide": "印制指南",
@@ -252,13 +252,13 @@ BooplandI18n.register('woodblock', {
   "de": {
     "title": "Die Holzschnittwerkstatt",
     "guide": "Anleitung",
-    "gallery": "Druckalbum",
+    "gallery": "Album",
     "studio": "Drucktisch",
     "proof": "Vorlage",
     "sheet": "Dein Druck",
     "board": "Druckbogen. Ziehe den Druckstock oder bewege ihn mit den Pfeiltasten.",
     "progress": "Abzüge",
-    "blocks": "Druckstöcke",
+    "blocks": "Platten",
     "inks": "Farben",
     "align": "Passung",
     "undo": "Zurück",
@@ -399,4 +399,94 @@ BooplandI18n.register('woodblock', {
     "blockLabel": "Matriz {letter}",
     "zoom": "Ampliar a prova"
   }
+};
+const extra=`
+theme0|江南旧景|Riverside|水郷|강마을|Rives|Flussufer|Ribera|À beira do rio
+theme1|碧水游踪|Underwater|水の中|물속|Sous l’eau|Unter Wasser|Bajo el agua|Sob as águas
+theme2|庭院小客|Garden guests|庭の客|정원 손님|Au jardin|Gartengäste|En el jardín|No jardim
+theme3|手作光影|Light & craft|手仕事と光|빛과 공예|Arts et lumière|Licht und Form|Luz y artesanía|Luz e arte
+theme4|山海行记|Journeys|旅の記憶|여행|Voyages|Unterwegs|Viajes|Viagens
+theme5|四时飞羽|Wings|翼の四季|날갯짓|À tire-d’aile|Flügelschlag|Alas|Asas
+koi|荷间双鲤|Koi in the reeds|二匹の鯉|잉어 한 쌍|Deux carpes|Zwei Koi|Dos carpas|Duas carpas
+turtle|海龟逐浪|Sea turtle|海亀の旅|바다거북|Tortue marine|Meeresschildkröte|Tortuga marina|Tartaruga
+whale|鲸歌落日|Whale at dusk|夕暮れの鯨|노을과 고래|Baleine du soir|Wal im Abendrot|Ballena al sol|Baleia ao sol
+jelly|水母流光|Jellyfish glow|光るクラゲ|빛나는 해파리|Méduse de feu|Leuchtqualle|Medusa de luz|Água-viva
+rabbit|萝卜与兔|Carrot thief|兎と人参|토끼와 당근|Lapin gourmand|Möhrendieb|Conejo glotón|Coelho guloso
+cat|狸奴扑蝶|Cat and butterfly|猫と蝶|고양이와 나비|Chat et papillon|Katzenpfote|Gato y mariposa|Gato e borboleta
+fox|月下小狐|Moon fox|月夜の狐|달빛 여우|Renard de lune|Mondfuchs|Zorro lunar|Raposa ao luar
+hedgehog|刺猬拾果|Autumn hedgehog|秋のハリネズミ|가을 고슴도치|Petit hérisson|Herbstigel|Erizo de otoño|Ouriço de outono
+tea|一壶春|Spring tea|春のお茶|봄차|Thé de printemps|Frühlingstee|Té de primavera|Chá de primavera
+lantern|上元灯火|Lantern night|灯籠の夜|등불의 밤|Lampions|Lampionfest|Farolillos|Lanternas
+chime|风铃入夏|Wind chime|夏の風鈴|여름 풍경|Carillon d’été|Windspiel|Campanilla|Sino de vento
+fan|扇底千山|Folding fan|山の扇|산수 부채|Éventail|Fächer|Abanico|Leque
+rail|山麓小火车|Mountain train|山の汽車|산악 열차|Petit train|Bergbahn|Tren de montaña|Trem da serra
+balloon|乘风|Balloon ride|気球の旅|열기구|Montgolfière|Ballonfahrt|En globo|De balão
+light|灯塔守望|Lighthouse|岬の灯台|등대|Le phare|Leuchtturm|El faro|Farol
+bike|单车花篮|Flower basket|花の自転車|꽃 자전거|Vélo fleuri|Blumenrad|Bici en flor|Bicicleta em flor
+crane|丹顶映霞|Sunset crane|夕鶴|석양의 학|Grue au soleil|Abendkranich|Grulla al sol|Grou ao sol
+owl|林间夜巡|Night owl|夜の梟|밤의 부엉이|Hibou de nuit|Nachteule|Búho nocturno|Coruja
+dive|翠鸟入水|Kingfisher|翡翠の狩り|물총새|Martin-pêcheur|Eisvogel|Martín pescador|Martim-pescador
+swallow|春燕归檐|Swallows return|帰る燕|돌아온 제비|Hirondelles|Heimkehr|Golondrinas|Andorinhas
+lake|湖蓝|Lagoon|浅葱|청록|Lagon|Türkis|Laguna|Lagoa
+blue|靛青|Indigo|藍|남색|Indigo|Indigo|Añil|Índigo
+plum|梅紫|Plum|梅紫|자두|Prune|Pflaume|Ciruela|Ameixa
+gold|藤黄|Amber|藤黄|등황|Ambre|Gold|Ámbar|Âmbar
+copy|临摹|Study|模写|모사|Étude|Studie|Estudio|Estudo
+trial|记色挑战|Memory|記憶刷り|기억 도전|Mémoire|Merkspiel|Memoria|Memória
+free|自由创作|Create|自由制作|창작|Création|Freidruck|Crear|Criar
+pause|暂停|Pause|一休み|일시 정지|Pause|Pause|Pausa|Pausa
+resume|继续|Resume|続ける|계속|Reprendre|Weiter|Seguir|Continuar
+album|我的收藏|My prints|お気に入り|내 작품|Mes tirages|Sammlung|Mis obras|Minhas obras
+collect|收藏|Keep|保存|보관|Garder|Sammeln|Guardar|Guardar
+collected|已收藏|Kept|保存済み|보관됨|Conservé|Gesammelt|Guardado|Salvo
+mix|调墨|Mix|調色|혼합|Mélange|Mischen|Mezcla|Mistura
+mid|交界|Blend point|境目|경계|Transition|Übergang|Transición|Transição
+ink|起色|Start|始め|시작|Début|Anfang|Inicio|Início
+to|末色|End|終わり|끝|Fin|Ende|Fin|Fim
+thin|薄印|Light|薄刷り|옅게|Voile|Lasur|Veladura|Leve
+flat|单色|Solid|単色|단색|Uni|Einfarbig|Liso|Uma cor
+swap|互换|Swap|入れ替え|교환|Permuter|Tauschen|Invertir|Inverter
+apply|确定|Apply|決定|확인|Valider|OK|Aceptar|Confirmar
+preview|点任一版，看到这一步的印样。|Tap a block to see the proof up to that step.|版を押すと、その段階の見本が見られます。|목판을 눌러 그 단계까지의 견본을 보세요.|Touchez un bois pour voir cette étape.|Tippe auf eine Platte für die Vorschau bis zu diesem Schritt.|Toca un bloque para ver la prueba hasta ese paso.|Toque em uma matriz para ver a prova até esse passo.
+recipe|印序与配方|Order & inks|順番と色|순서와 잉크|Ordre et encres|Folge und Farben|Orden y tintas|Ordem e tintas
+peek|再看一次|Peek once|もう一度|한 번 더|Revoir|Nachsehen|Ver otra vez|Rever
+blind|墨稿|Outline|下絵|밑그림|Esquisse|Skizze|Boceto|Esboço
+carve|刻版|Carve|彫る|새기기|Graver|Schnitzen|Tallar|Gravar
+cut|刻去|Gouge|削る|깎기|Creuser|Kerben|Vaciar|Escavar
+pen|绘制|Draw|描く|그리기|Tracer|Zeichnen|Dibujar|Desenhar
+drawer|木版匣|Blocks|版木箱|목판함|Bois|Druckstöcke|Bloques|Matrizes
+choose|选版|Pick|選ぶ|선택|Choisir|Wahl|Elegir|Escolher
+motifs|小印与空白版|Stamps & blank block|模様と白紙|도장과 빈 판|Motifs et bois vierge|Motive und leere Platte|Sellos y bloque en blanco|Selos e matriz em branco
+smaller|缩小|Shrink|縮小|축소|Réduire|Kleiner|Reducir|Reduzir
+larger|放大|Enlarge|拡大|확대|Agrandir|Größer|Ampliar|Ampliar
+flip|镜像|Mirror|反転|반전|Miroir|Spiegeln|Reflejar|Espelhar
+remove|移除|Remove|削除|삭제|Retirer|Entfernen|Eliminar|Remover
+remix|再创作|Remix|アレンジ|재창작|Recréer|Bearbeiten|Recrear|Recriar
+saved|已保存印制进度。|Your print is saved.|進み具合を保存しました。|진행 상황이 저장됐어요.|Progression enregistrée.|Fortschritt gespeichert.|Progreso guardado.|Progresso salvo.
+session|无法保存，仅本次有效，请导出 PNG。|Storage unavailable. Export a PNG before leaving.|保存できません。閉じる前に PNG を出力してください。|저장할 수 없어요. 나가기 전에 PNG로 내보내세요.|Stockage indisponible. Exportez le PNG avant de partir.|Kein Speicher. Vor dem Verlassen als PNG sichern.|Sin almacenamiento. Exporta un PNG antes de salir.|Sem armazenamento. Exporte o PNG antes de sair.
+deleteAsk|从收藏移除这张印画？|Remove this print from your collection?|この作品を削除しますか？|이 작품을 삭제할까요?|Retirer ce tirage de la collection ?|Diesen Druck entfernen?|¿Eliminar esta obra de tu colección?|Remover esta obra da coleção?
+resetAsk|替换当前草稿？已收藏的作品会保留。|Replace the draft? Your collection stays intact.|下書きを上書きしますか？保存した作品は残ります。|초안을 바꿀까요? 보관한 작품은 남아요.|Remplacer le brouillon ? Les tirages conservés restent intacts.|Entwurf ersetzen? Die Sammlung bleibt erhalten.|¿Reemplazar el borrador? Se conserva la colección.|Substituir o rascunho? A coleção será mantida.
+empty|印成后点「收藏」，就能在这里回看或再创作。|Keep a finished print to view or remix it here.|完成した作品を保存すると、ここで鑑賞やアレンジができます。|완성작을 보관하면 여기서 보고 다시 만들 수 있어요.|Gardez un tirage pour le revoir ou le retravailler ici.|Sammle fertige Drucke zum Ansehen und Bearbeiten.|Guarda una obra para verla o recrearla aquí.|Guarde uma obra para revê-la ou recriá-la aqui.
+full|收藏已满，移除一张后再收藏。|Collection full. Remove a print first.|空きがありません。先に一枚削除してください。|보관함이 가득 찼어요. 한 장을 삭제하세요.|Collection pleine. Retirez un tirage.|Sammlung voll. Entferne einen Druck.|Colección llena. Elimina una obra.|Coleção cheia. Remova uma obra.
+failed|导出失败，请重试。|Export failed. Try again.|出力できません。再試行してください。|내보내기에 실패했어요. 다시 시도하세요.|Échec de l’export. Réessayez.|Export fehlgeschlagen. Erneut versuchen.|Error de exportación. Reintenta.|Erro ao exportar. Tente de novo.
+cutLimit|每版最多 32 笔。|32 strokes per block.|一版につき32画まで。|목판당 최대 32획.|32 traits par bois.|32 Striche je Platte.|32 trazos por bloque.|32 traços por matriz.
+inspect|点样张看配方。拖版对齐两组十字。|Tap the proof for inks. Drag to match both crosses.|見本で色を確認。二組の十字を合わせよう。|견본을 눌러 색을 보고 십자를 맞추세요.|Touchez le témoin pour les encres. Alignez les croix.|Vorlage für Farben antippen. Kreuze ausrichten.|Toca la prueba para ver tintas. Alinea las cruces.|Toque na prova para ver tintas. Alinhe as cruzes.
+blendTip|点样张看渐变方向，再调墨。|Check the proof for gradients, then mix.|見本でぼかしの向きを見て調色。|견본에서 그라데이션 방향을 확인하세요.|Touchez le témoin pour voir les dégradés.|Vorlage antippen, Verlauf prüfen und mischen.|Toca la prueba para ver los degradados.|Toque na prova para ver os degradês.
+thinTip|点样张查配方。调墨时可选薄印。|Tap proof for inks. Mix also offers a light wash.|見本で色を確認。調色で薄刷りも選べます。|견본에서 색을 보고 혼합에서 농도를 고르세요.|Touchez le témoin. Mélange propose aussi le voile.|Vorlage prüfen. Lasur findest du im Farbmischer.|Toca la prueba. Mezcla incluye veladura.|Toque na prova. Mistura inclui a opção leve.
+remember|点样张记住配方，首印后褪色。|Tap proof to study it. Color fades after one print.|見本をタップ。最初の一刷りで色が消えます。|견본을 누르세요. 첫 인쇄 후 색이 사라져요.|Touchez le témoin avant que le premier passage ne l’efface.|Vorlage antippen. Nach dem ersten Druck verblassen die Farben.|Toca la prueba. El color se va tras la primera capa.|Toque na prova. A cor some após a primeira camada.
+recall|凭记忆套色，点墨稿可再看一次。|Print from memory. Tap the outline for one peek.|記憶で刷ろう。下絵を一度だけ確認できます。|기억해서 찍으세요. 밑그림을 한 번 더 볼 수 있어요.|De mémoire ! Touchez le croquis pour un rappel.|Aus dem Gedächtnis drucken. Ein Blick bleibt.|De memoria. Toca el boceto para mirar una vez.|Use a memória. Toque no esboço para rever uma vez.
+lastLook|下一印后，样张将再次褪色。|The next impression hides the colors again.|次の一刷りで色が消えます。|다음 인쇄 후 색이 사라져요.|Les couleurs disparaîtront au prochain passage.|Nach dem nächsten Druck verblassen die Farben.|La próxima capa oculta los colores.|A próxima camada esconde as cores.
+review|点样张复盘|Tap proof to review|見本で確認|견본으로 확인|Comparer au témoin|Vorlage prüfen|Revisa la prueba|Confira a prova
+freeTip|点左版刻绘，拖动右图，逐层落印。|Carve on the left. Drag on the right and print.|左で彫り、右で動かして刷ろう。|왼쪽에서 새기고 오른쪽에서 옮겨 찍으세요.|Gravez à gauche. Déplacez et imprimez à droite.|Links schnitzen, rechts ziehen und drucken.|Talla a la izquierda. Mueve e imprime a la derecha.|Grave à esquerda. Arraste e imprima à direita.
+saveTip|收藏后可再创作，点 PNG 导出。|Keep to remix later, or export as PNG.|保存して再編集、または PNG で出力。|보관해 다시 만들거나 PNG로 내보내세요.|Gardez pour retravailler ou exportez en PNG.|Sammeln und bearbeiten oder als PNG sichern.|Guarda para recrear o exporta en PNG.|Guarde para recriar ou exporte em PNG.
+blendHelp|点样张看版序和配方。在调墨中选起色、末色、渐变方向和交界。薄印能透出底色。|Tap the proof for the order and ink recipes. Mix two colors, choose the gradient direction and blend point. Light lets earlier layers show through.|見本で刷り順と色を確認。調色で二色、方向、境目を選びます。薄刷りで下の色が透けます。|견본을 눌러 순서와 색을 확인하세요. 혼합에서 두 색과 방향, 경계를 고르세요. 옅게 찍으면 아래 색이 비쳐요.|Touchez le témoin pour l’ordre et les encres. Réglez deux couleurs, le sens et la transition. Le voile laisse transparaître le fond.|Tippe auf die Vorlage für die Druckfolge. Mische zwei Farben mit Richtung und Übergang. Eine Lasur lässt die unteren Farben durchscheinen.|Toca la prueba para ver el orden y las tintas. Elige dos colores, dirección y transición. La veladura deja ver el fondo.|Toque na prova para ver ordem e tintas. Escolha duas cores, direção e transição. A opção leve revela o fundo.
+scoreHelp|位置 35、角度 15、版序 20、用色 30。临摹允许偏移 2 格、偏转 1°。长按箭头连续微调。|Position 35, angle 15, order 20, ink 30. Studies allow 2 units and 1° of error. Hold arrows to repeat.|位置35、角度15、順番20、色30。模写はずれ2、角度1°まで許容。矢印長押しで連続移動。|위치 35, 각도 15, 순서 20, 색 30점. 모사는 2칸과 1° 오차까지 허용해요. 화살표를 길게 누르면 계속 움직여요.|Position 35, angle 15, ordre 20, encre 30. Tolérance de 2 unités et 1° en étude. Maintenez les flèches pour répéter.|Position 35, Winkel 15, Folge 20, Farbe 30. Studien erlauben 2 Einheiten und 1° Abweichung. Pfeile für mehrere Schritte halten.|Posición 35, ángulo 15, orden 20, tinta 30. El estudio admite 2 unidades y 1° de error. Mantén las flechas para repetir.|Posição 35, ângulo 15, ordem 20, tinta 30. O estudo aceita erro de 2 unidades e 1°. Segure as setas para repetir.
+freeHelp|自由创作可跨作品选版，点左版绘制或刻去。最多叠印 16 层。印成时只保留已落印的层。|Create with blocks from any print. Tap the left block to draw or cut. Finish keeps only printed layers, up to 16.|自由制作は全作品から版を選べます。左で描く・削る。刷った層だけ最大16層を残します。|창작에서는 모든 작품에서 목판을 고를 수 있어요. 왼쪽에서 그리거나 깎으세요. 찍은 층만 최대 16개 남아요.|En création, choisissez tout bois. À gauche, tracez ou creusez. Seules les couches imprimées sont gardées, jusqu’à 16.|Wähle beim Freidruck beliebige Platten. Links zeichnen oder kerben. Nur gedruckte Schichten bleiben, höchstens 16.|Combina bloques de cualquier obra. Toca el izquierdo para dibujar o tallar. Solo se guardan las capas impresas, hasta 16.|Use matrizes de qualquer obra. Toque à esquerda para desenhar ou escavar. Só ficam as camadas impressas, até 16.
+challengeHelp|换一套配色，记住版序和用墨。首印后可再看一次彩样，下一印后隐藏。挑战需精确对位，不能撤销。|A new palette. Memorize the order and inks. After the first impression, peek once until your next print. Exact alignment, no undo.|配色が変わります。順番と色を覚えましょう。最初の一刷り後、一度だけ次の印刷まで色が見られます。ずれと取り消しは不可。|새 색과 순서를 기억하세요. 첫 인쇄 후 한 번만 다음 인쇄까지 색을 볼 수 있어요. 정확히 맞추세요. 되돌리기는 없어요.|Nouvelle palette. Mémorisez l’ordre et les encres. Après la première couche, un seul rappel jusqu’au passage suivant. Repérage exact, sans annulation.|Neue Farben. Merke dir Folge und Farben. Nach der ersten Schicht darfst du einmal bis zum nächsten Druck nachsehen. Exakte Passung, kein Zurück.|Nueva paleta. Memoriza orden y tintas. Tras la primera capa, puedes mirar una vez hasta la próxima impresión. Ajuste exacto, sin deshacer.|Nova paleta. Memorize ordem e tintas. Após a primeira camada, reveja uma vez até a próxima impressão. Alinhamento exato, sem desfazer.
+`;
+extra.trim().split('\n').forEach(row=>{
+  const [k,...values]=row.trim().split('|');
+  Object.keys(words).forEach((lang,i)=>words[lang][k]=values[i]);
 });
+BooplandI18n.register('woodblock',words);
+})();

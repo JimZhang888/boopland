@@ -1,0 +1,12 @@
+{
+  "description": "看潮汐，选掌舵人，给回程留点灯油。三十处渡口和每日一渡，等你找出最短航线。",
+  "locales": {
+    "en": { "description": "Read the tide, pick a rower and save oil for the return. Find the shortest route at 30 crossings and in a daily puzzle." },
+    "ja": { "description": "潮を読み、漕ぎ手を選び、帰りの灯油を残そう。30の渡し場と毎日の一問で最短航路を探して。" },
+    "ko": { "description": "물때를 보고 노 젓는 사람을 골라 돌아올 등유를 아껴요. 나루 30곳과 매일 새 문제에서 최단 항로를 찾아보세요." },
+    "fr": { "description": "Suivez la marée, choisissez qui rame et gardez de l’huile pour le retour. Trouvez le trajet idéal à 30 escales et dans le défi du jour." },
+    "de": { "description": "Achte auf die Gezeiten, wähle die Ruderer und spare Öl für die Rückfahrt. Finde den kürzesten Weg an 30 Fährstellen und im Tagesrätsel." },
+    "es": { "description": "Calcula la marea, elige quién rema y guarda aceite para la vuelta. Busca la ruta más corta en 30 pasos y un reto diario." },
+    "pt-BR": { "description": "Observe a maré, escolha quem rema e guarde óleo para a volta. Ache a rota mais curta em 30 travessias e no desafio diário." }
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="post99.title">九十九号邮局</title>
-  <script src="../../game-loader.js?v=1" data-scripts="7"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="8" data-load-images="#town image"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -13,6 +13,7 @@
   <script src="../../i18n.js"></script>
   <script defer src="words.js"></script>
   <script defer src="routes.js"></script>
+  <script defer src="ledger.js"></script>
   <script defer src="art.js"></script>
   <script defer src="map.js"></script>
   <script defer src="./quality.js"></script>
@@ -25,27 +26,28 @@
       </div>
       <nav>
         <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a>
-        <button id="album" class="album-link" data-i18n-label="post99.album" data-i18n-title="post99.album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13l2 2v16H6q-2 0-2-2V6q0-3 2-3Zm2 1v16m3-13h7v7h-7z"/></svg><span data-i18n="post99.album"></span><small id="album-count"></small></button>
+        <button id="daily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H3V5Zm0 5h16M8 3v4m8-4v4M7 14h3v3H7Zm7 0h3v3h-3Z"/></svg><span></span></button><button id="album" class="album-link" data-i18n-label="post99.album" data-i18n-title="post99.album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h13l2 2v16H6q-2 0-2-2V6q0-3 2-3Zm2 1v16m3-13h7v7h-7z"/></svg><span data-i18n="post99.album"></span><small id="album-count"></small></button>
         <button id="help" class="help" data-i18n-label="post99.help" data-i18n-title="post99.help">?</button>
       </nav>
     </header>
     <div class="dispatch">
       <section class="map-paper">
-        <header class="sheet-head"><h2><span class="map-glyph" aria-hidden="true">⌖</span> <span data-i18n="post99.map"></span></h2><button class="quiet" id="key" data-i18n="post99.legend"></button></header>
+        <header class="sheet-head"><h2><span id="insignia" aria-hidden="true"></span><span id="district"></span></h2><button class="quiet" id="key" data-i18n="post99.legend"></button></header>
         <div class="map-frame"><svg id="town" viewBox="0 0 640 360" role="group" data-i18n-label="post99.map"></svg></div>
-        <div class="map-foot"><span><i class="origin"></i><b data-i18n="post99.start"></b></span><span><i class="end"></i><b data-i18n="post99.target"></b></span><span id="closure-key"><i class="closed">×</i><b data-i18n="post99.closed"></b></span><span class="map-scale" aria-hidden="true">1 : 2 500</span></div>
+        <div class="map-foot"><span><i class="origin"></i><b data-i18n="post99.start"></b></span><span><i class="end"></i><b data-i18n="post99.target"></b></span><span id="closure-key"><i class="closed">×</i><b data-i18n="post99.closed"></b></span><span id="once" data-i18n="post99.once"></span></div>
       </section>
       <article class="envelope">
         <div class="air-stripe"></div>
         <div class="letter-top"><span id="folio"></span><div class="letter-seal" aria-hidden="true"><svg viewBox="0 0 122 55"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="26" cy="26" r="21"/><circle cx="26" cy="26" r="17"/><path d="M44 16c15-8 22 7 40-1s19 5 31 0M45 23c15-8 22 7 40-1s19 5 31 0M45 30c15-8 22 7 40-1s19 5 31 0M45 37c15-8 22 7 40-1s19 5 31 0"/></g><text x="26" y="31" text-anchor="middle" fill="currentColor" font-size="15" font-family="Georgia,serif">99</text></svg></div></div>
-        <div class="recipient"><div id="portrait"></div><div><span class="small-label" data-i18n="post99.target"></span><h2 id="recipient-name"></h2></div></div>
+        <div class="recipient"><div id="portrait"></div><div><span id="destination" class="small-label"></span><h2 id="recipient-name"></h2></div></div>
         <ol id="clues" data-i18n-label="post99.clues"></ol>
+        <p id="reply" class="reply" hidden></p>
         <div class="post-code" aria-hidden="true"><span>BOOPLAND</span><i></i><b id="code"></b></div>
       </article>
     </div>
     <section class="counter">
       <div class="route-sheet">
-        <div class="route-head"><h2 data-i18n="post99.route"></h2><small id="n-stamps"></small><button id="erase" class="erase" data-i18n-title="post99.erase" data-i18n-label="post99.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 9-9q1-1 2 0l5 5q1 1 0 2l-8 8H8l-4-4q-1-1 0-2Zm4-4 7 7m-4 3h10"/></svg></button></div>
+        <div class="route-head"><h2 data-i18n="post99.route"></h2><small id="n-stamps"></small><button id="reset" class="erase" data-i18n-title="post99.reset" data-i18n-label="post99.reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 3 6M4 5v7h7"/></svg></button><button id="erase" class="erase" data-i18n-title="post99.erase" data-i18n-label="post99.erase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 9-9q1-1 2 0l5 5q1 1 0 2l-8 8H8l-4-4q-1-1 0-2Zm4-4 7 7m-4 3h10"/></svg></button></div>
         <div id="slots" class="slots" role="group" data-i18n-label="post99.route"></div>
       </div>
       <div class="inkpad">
@@ -57,9 +59,8 @@
     </section>
   </main>
   <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-card">
-    <header><h2 id="dialog-title"></h2><button class="dialog-close" id="close" data-i18n-label="post99.close">×</button></header>
+    <header><h2 id="dialog-title"></h2><a class="dialog-back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">↶</a><button class="dialog-close" id="close" data-i18n-label="post99.close">×</button></header>
     <div id="dialog-body"></div>
-    <a class="dialog-back" href="../../games.html" data-i18n="common.back"></a>
   </div></dialog>
 </body>
 </html>

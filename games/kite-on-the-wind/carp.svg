@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="-150 -105 300 210" stroke="#753d2d" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<defs>
+ <linearGradient id="wash" x2=".35" y2="1"><stop stop-color="#f6ad65"/><stop offset=".6" stop-color="#dc6348"/><stop offset="1" stop-color="#ab4338"/></linearGradient>
+ <pattern id="hatch" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+ <path d="M1 1l5 .4M6 5l6-.2M0 8h7m2 1h2" stroke="#653521" stroke-width=".77" opacity=".32"/>
+ <path d="M0 2l9 .2M1 6h4m3 1h4" stroke="#fff4d5" stroke-width="1" opacity=".65"/></pattern>
+ <g id="eye"><path d="M-9-4Q0-12 9-4Q9 8 0 8T-9-4" fill="#f8c373"/><circle r="6" fill="#3e3128"/><circle cx="2" cy="-2" r="2.4" fill="#fffbed" stroke="none"/></g>
+ <g id="bloom" fill="#f8cf95" stroke-width=".9"><path d="M0-5C5-19 13-10 6-4C19-6 15 6 6 3C13 14 0 17 0 6C-5 17-13 9-6 3C-18 7-18-7-6-3C-14-11-3-16 0-5Z"/><circle r="3.1" fill="#b34e3b"/></g>
+ <g id="half">
+ <path d="M-18-30Q-69-56-121-12Q-142 7-148 22L-129 21L-130 32L-103 30L-101 44Q-58 38-17 12Z" fill="url(#wash)"/>
+ <path d="M-18-29Q-65-54-131 2Q-86-22-21-18M-139 18Q-89-12-40-15Q-77-17-139 18M-123 28Q-90 1-36-7Q-59-3-123 28M-98 36Q-56 9-30 5Q-53 7-98 36" fill="#fbd09a" stroke-width="1.1"/>
+ <path d="M-43-25Q-98-42-142 19M-46-19Q-94-12-119 22" stroke="#ffe0aa" stroke-dasharray="3 4"/>
+ <path d="M-18-30Q-69-56-121-12Q-142 7-148 22L-129 21L-130 32L-103 30L-101 44Q-58 38-17 12Z" fill="url(#hatch)"/>
+ <path d="M0 28Q-34 61-80 64Q-62 96-16 82L0 65" fill="#d56140"/>
+ <path d="M-11 52Q-28 69-71 68Q-56 80-23 75L-3 58" fill="#f9d199"/>
+ <path d="M0-84Q-42-87-54-41Q-60 4-9 56L1 57" fill="#ffebbf"/>
+ <path d="M0-82Q-36-84-48-41Q-29-57-14-38Q-8-31 1-29M-53-34Q-38-9-19-16Q-15 6 0 1L1 52Q-46 20-53-34" fill="url(#wash)"/>
+ <path d="M-48-62Q-62-88-76-73M-43-68Q-47-95-63-91" stroke-width="2.2"/>
+ <circle cx="-32" cy="-49" r="15" fill="#fef2ce"/><use href="#eye" x="-32" y="-49"/>
+ <path d="M-42-26Q-28-12-16-26M-42-8q10 13 20 0q9 12 22 0M-36 5q9 13 17 0q8 12 19 0M-28 17q9 11 13 0q6 12 15 0M-17 29q7 11 17 0" stroke="#ffe9b6" stroke-width="2.4"/>
+ <path d="M0-84Q-42-87-54-41Q-60 4-9 56L1 57" fill="url(#hatch)"/></g>
+</defs>
+<use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+<ellipse cy="-81" rx="16" ry="6" fill="#cf634d"/><path d="M-10-82H10M0 4L0 62" stroke="#fcc184"/><use href="#bloom" y="-15"/>
+</svg>

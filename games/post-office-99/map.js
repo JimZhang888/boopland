@@ -4,9 +4,9 @@ window.PostMap = (() => {
     const coords = Object.keys(level.nodes).map(id => [id,...PostRoutes.grid(id)]);
     const xs = coords.map(p=>p[1]), ys = coords.map(p=>p[2]);
     const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
-    const margin=Math.max(43,w*.11);
-    const top=Math.max(69,h*(maxY-minY>1?.22:.33));
-    const bottom=h*(maxY-minY>1?.85:.80);
+    const margin=Math.max(46,w*(maxX-minX===2?.16:.12));
+    const top=Math.max(66,h*(maxY-minY>1?.19:.33));
+    const bottom=h*(maxY-minY>1?.87:.81);
     return Object.fromEntries(coords.map(([id,x,y])=>[id,[
       margin+(x-minX)*(w-2*margin)/(maxX-minX), top+(y-minY)*(bottom-top)/(maxY-minY)
     ]]));
@@ -42,7 +42,7 @@ window.PostMap = (() => {
       const [a]=PostRoutes.grid(edge.from),[b]=PostRoutes.grid(edge.to);
       if(level.river && Math.min(a,b)===1 && Math.max(a,b)===2){
         const x=(p[0]+q[0])/2,y=(p[1]+q[1])/2-(q[0]-p[0])*.031;
-        art+='<g transform="translate('+x+' '+y+')" stroke="#706d58" fill="#d9c7a4"><path d="M-29-8 29-9 29 9-29 8Z"/><path d="m-24-8 1 16m9-17v17m11-17v17m10-17v17m10-17v17m7-17v16" stroke-width="1"/><path d="M-30-10q25-5 59 0m-59 20q26-4 59 0" fill="none" stroke-width="2.5"/></g>';
+        art+='<g transform="translate('+x+' '+y+')" class="bridge" stroke="#706d58" fill="#d9c7a4"><path d="M-29-8 29-9 29 9-29 8Z"/><path d="m-24-8 1 16m9-17v17m11-17v17m10-17v17m10-17v17m7-17v16" stroke-width="1"/><path d="M-30-10q25-5 59 0m-59 20q26-4 59 0" fill="none" stroke-width="2.5"/></g>';
         if(edge.closed)art+='<g transform="translate('+x+' '+y+')" stroke-linecap="round"><circle r="13" fill="#fbf3df" stroke="#a56353" stroke-width="2"/><path d="m-6-6 12 12m-12 0L6-6" stroke="#a45e50" stroke-width="3"/></g>';
       }
     }
@@ -54,11 +54,11 @@ window.PostMap = (() => {
     const aspect=frame.width/Math.max(1,frame.height);
     const w=Math.min(725,Math.max(396,Math.round(frame.width*.9),Math.round(310*aspect)));
     const h=Math.max(310,Math.min(640,Math.round(w/aspect)));
-    const labelSize=Math.min(20,Math.max(12,Math.round(11*w/Math.max(1,frame.width))));
+    const labelSize=Math.min(22,Math.max(14,Math.round(12*Math.max(w/Math.max(1,frame.width),h/Math.max(1,frame.height)))));
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
     const xy=positions(level,w,h);
-    const compass='<g transform="translate('+(w-26)+' 31) scale(.8)" stroke="#707962" stroke-linejoin="round"><circle r="18" fill="none" opacity=".5"/><path d="m0-24 5 23-5-3-5 3Z" fill="#60765d"/><path d="m0 16 5-17-5 3-5-3Z" fill="#f5f0de"/><path d="M-14 0h9m10 0h9" fill="none"/></g>';
-    svg.innerHTML='<defs><pattern id="mapgrain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="m1 2 1-.4m2 3 1-.5" stroke="#695e42" stroke-width=".55" opacity=".17"/></pattern></defs><rect width="100%" height="100%" fill="#fcf2da"/>'+river(level,xy,index,h)+roadArt(level,xy)+'<g class="trail" fill="none" stroke-linecap="round"></g>'+compass+
+    const compass=frame.width<430&&level.nodes.D?'':'<g transform="translate('+(w-26)+' 31) scale(.8)" stroke="#707962" stroke-linejoin="round"><circle r="18" fill="none" opacity=".5"/><path d="m0-24 5 23-5-3-5 3Z" fill="#60765d"/><path d="m0 16 5-17-5 3-5-3Z" fill="#f5f0de"/><path d="M-14 0h9m10 0h9" fill="none"/></g>';
+    svg.innerHTML='<defs><pattern id="mapgrain" width="6" height="6" patternUnits="userSpaceOnUse"><path d="m1 2 1-.4m2 3 1-.5" stroke="#695e42" stroke-width=".55" opacity=".17"/></pattern></defs><rect width="100%" height="100%" class="wash" fill="#fcf2da"/>'+river(level,xy,index,h)+roadArt(level,xy)+'<g class="trail" pointer-events="none" fill="none" stroke-linecap="round"></g>'+compass+
     '<g transform="translate(14 '+(h-13)+')" stroke="#738169"><path d="M0-3v5h43v-5m-21 0v5" fill="none"/></g><rect width="100%" height="100%" fill="url(#mapgrain)" pointer-events="none"/>';
     for(const [id,kind] of Object.entries(level.nodes)){
       const [x,y]=xy[id];
@@ -68,18 +68,18 @@ window.PostMap = (() => {
       art.setAttribute('transform','translate('+x+' '+y+')');
       art.setAttribute('pointer-events','none');
       art.setAttribute('aria-hidden','true');
-      const pin=kind==='cross'?43:60;
+      const pin=(kind==='cross'?44:60)*(level.steps===3?1.26:Math.min(1.12,h/340));
       art.innerHTML=
-        (id===level.stop?'<ellipse cx="0" cy="-20" rx="38" ry="37" fill="#f4e7c9" stroke="#aa6e5a" stroke-dasharray="3 4" stroke-width="1.8"/>':'')+
+        (id===level.stop?'<ellipse cx="0" cy="-23" rx="39" ry="40" fill="#f4e7c9" stroke="#aa6e5a" stroke-dasharray="3 4" stroke-width="1.8"/>':'')+
         '<ellipse cy="-1" rx="22" ry="5" fill="#8e9a7e" opacity=".2"/>'+icon(kind,-pin/2,-pin+1,pin)+circ(0,3,4.5,'#f8f2dc').replace('/>',' stroke="#616b58" stroke-width="2"/>');
       if(id===level.start)art.innerHTML+=circ(0,3,2,'#51705f');
-      if(index===0 && kind==='roof'){
+      if(!level.rules && index===0 && kind==='roof'){
         art.innerHTML+='<g transform="translate(-30 -10) rotate(-24)" fill="#9c7462" opacity=".85"><path d="M0 0q3-6 6 0t-6 0Zm-7 7q2-5 5 0t-5 0Z"/><circle cx="-1" cy="-4" r="1"/><circle cx="2" cy="-6" r="1"/><circle cx="5" cy="-5" r="1"/><circle cx="-8" cy="4" r="1"/><circle cx="-5" cy="2" r="1"/><circle cx="-2" cy="3" r="1"/></g>';
       }
       const g=document.createElementNS(svg.namespaceURI,'g');
       g.setAttribute('transform',art.getAttribute('transform'));
       g.setAttribute('class','pin'+(id===level.stop?' destination':''));
-      g.setAttribute('role','button');g.setAttribute('tabindex','0');g.dataset.land=kind;
+      g.setAttribute('role','button');g.setAttribute('tabindex','0');g.dataset.land=kind;g.dataset.id=id;
       g.setAttribute('aria-label',t('mark',{name:t(kind)}));
       const width=Math.min(134,w*.215);
       g.innerHTML='<title></title><rect x="'+(-width/2)+'" y="-63" width="'+width+'" height="95" rx="9" fill="transparent"/>';
@@ -101,16 +101,19 @@ window.PostMap = (() => {
     const carrier=document.createElementNS('http://www.w3.org/2000/svg','g');
     carrier.setAttribute('class','carrier');
     carrier.setAttribute('pointer-events','none');
-    carrier.innerHTML='<ellipse cx="12" cy="7" rx="13" ry="3.5" fill="#5e6958" opacity=".22"/>'+icon('courier',-5,-27,36);
+    carrier.innerHTML='<ellipse cx="12" cy="7" rx="13" ry="3.5" fill="#5e6958" opacity=".22"/>'+'<g class="walker">'+icon('courier',-5,-38,44)+'</g>';
     svg.appendChild(carrier);
     return xy;
   }
-  function trace(svg,xy,trail,bad) {
-    const lines=trail.slice(1).map((node,i)=>path(curve(xy[trail[i]],xy[node]),'none','stroke="#56776a" stroke-width="4" stroke-dasharray="5 5"'));
+  function trace(svg,xy,trail,bad,preview) {
+    svg.querySelector('.trail').classList.toggle('preview',preview);
+    const lines=trail.slice(1).map((node,i)=>path(curve(xy[trail[i]],xy[node]),'none','stroke="#56776a" stroke-width="4" stroke-dasharray="6 7"'));
     if(bad && xy[bad])lines.push(path(curve(xy[trail[trail.length-1]],xy[bad]),'none','stroke="#a25b4d" stroke-width="4" stroke-dasharray="2 7"'));
     svg.querySelector('.trail').innerHTML=lines.join('');
     const [x,y]=xy[trail[trail.length-1]];
-    svg.querySelector('.carrier').style.transform='translate('+x+'px,'+(y+4)+'px)';
+    const carrier=svg.querySelector('.carrier');
+    carrier.classList.toggle('west',trail.length>1&&x<xy[trail.at(-2)][0]);
+    carrier.style.transform='translate('+x+'px,'+(y+4)+'px)';
   }
   return {build,trace};
 })();

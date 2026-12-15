@@ -1,0 +1,26 @@
+{
+  "description": "撑纸伞，读风旗，走过三十段钢丝。迎风蹲稳，风歇时来个燕式！",
+  "locales": {
+    "en": {
+      "description": "Read the flags across 30 wires. Duck into gusts and glide on one foot when the wind drops."
+    },
+    "ja": {
+      "description": "旗で風を読み、番傘で30本の綱を渡ろう。突風をしゃがんでしのぎ、凪に燕のポーズ！"
+    },
+    "ko": {
+      "description": "깃발로 바람을 읽고 종이 양산을 들고 줄 30개를 건너세요. 돌풍에는 웅크리고 바람이 멎으면 제비 자세를 취하세요!"
+    },
+    "fr": {
+      "description": "Lisez les fanions sur 30 fils. Baissez-vous dans les rafales et planez sur un pied dès que le vent tombe."
+    },
+    "de": {
+      "description": "Lies die Fahnen auf 30 Seilen. Duck dich in Böen und gleite bei Windstille auf einem Fuß."
+    },
+    "es": {
+      "description": "Lee los banderines en 30 alambres. Agáchate ante las ráfagas y planea a un pie cuando amaine."
+    },
+    "pt-BR": {
+      "description": "Leia as bandeiras em 30 fios. Agache nas rajadas e plane num pé só quando o vento parar."
+    }
+  }
+}

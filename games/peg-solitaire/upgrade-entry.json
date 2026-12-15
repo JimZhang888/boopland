@@ -1,0 +1,26 @@
+{
+  "description": "跳过相邻的青豆，只留最后一颗。九种棋盘、120 局和每日一题，试试一手连跳，落进星孔。",
+  "locales": {
+    "en": {
+      "description": "Hop over peas and leave just one. Link jumps and land on stars in 120 puzzles across nine boards, plus a daily challenge."
+    },
+    "ja": {
+      "description": "豆を飛び越え、最後の一粒を残そう。9種類の盤で連続ジャンプや星の穴を狙う全120問と、毎日の一問。"
+    },
+    "ko": {
+      "description": "완두콩을 뛰어넘어 한 알만 남겨 보세요. 아홉 가지 판에서 연속 점프와 별 착지에 도전하는 120문제와 오늘의 퍼즐이 기다려요."
+    },
+    "fr": {
+      "description": "Sautez par-dessus les pois pour n’en garder qu’un. Enchaînez les sauts et visez les étoiles dans 120 défis sur neuf plateaux, plus un défi quotidien."
+    },
+    "de": {
+      "description": "Springe über Erbsen, bis nur eine bleibt. Verkette Sprünge und triff die Sterne in 120 Rätseln auf neun Brettern. Dazu gibt es ein Tagesrätsel."
+    },
+    "es": {
+      "description": "Salta sobre los guisantes y deja solo uno. Encadena saltos y apunta a las estrellas en 120 retos en nueve tableros y un desafío diario."
+    },
+    "pt-BR": {
+      "description": "Pule sobre as ervilhas até sobrar uma. Emende saltos e mire nas estrelas em 120 desafios em nove tabuleiros, além do desafio diário."
+    }
+  }
+}

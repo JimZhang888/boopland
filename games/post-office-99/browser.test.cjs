@@ -3,7 +3,10 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
-const {chromium} = require('playwright');
+const {chromium} = (() => {
+  try { return require('playwright-core'); }
+  catch { return require('playwright'); }
+})();
 
 test('landmark hit areas, single-stamp corrections and all six deliveries', async () => {
   const browser = await chromium.launch({channel: 'chrome'});

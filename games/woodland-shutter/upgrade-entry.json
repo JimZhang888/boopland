@@ -1,0 +1,26 @@
+{
+  "description": "探访三处栖地，给十八种鸟拍招牌动作，用六张底片完成今日委托。",
+  "locales": {
+    "en": {
+      "description": "Visit three habitats and catch 18 birds in action. Six frames for each day’s assignment."
+    },
+    "ja": {
+      "description": "3つの生息地で18種の鳥のしぐさを撮影。6枚で今日の依頼に挑もう。"
+    },
+    "ko": {
+      "description": "세 서식지에서 새 18종의 몸짓을 찍고 필름 여섯 장으로 오늘의 의뢰를 완성하세요."
+    },
+    "fr": {
+      "description": "Trois habitats et 18 oiseaux à saisir en plein geste. Six vues pour le défi du jour."
+    },
+    "de": {
+      "description": "18 Vogelarten in drei Lebensräumen. Erfülle den Tagesauftrag mit sechs Fotos."
+    },
+    "es": {
+      "description": "Capta los gestos de 18 aves en tres hábitats. Tienes seis fotos para el encargo diario."
+    },
+    "pt-BR": {
+      "description": "Registre 18 aves em ação em três habitats. Cumpra o pedido do dia em seis fotos."
+    }
+  }
+}

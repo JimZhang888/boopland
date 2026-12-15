@@ -1,264 +1,344 @@
 (() => {
   'use strict';
-  const $ = id => document.getElementById(id);
-  const t = (key, values) => BooplandI18n.t('school-goalkeeper.' + key, values);
-  const arrows = ['↖','↑','↗','↙','↓','↘'];
-  const letters = ['q','w','e','a','s','d'];
-  const marks = {save:'✓',tip:'≈',miss:'×'};
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const FLIGHT = 500;
-  const OPEN = -260, CLOSE = 145, GRAZE = 130;
-  let kicks, records, state, elapsed, dive, outcome, lastFrame, frame, vertical;
-  let lastCopy = '';
-  const zones = [];
-  const shot = () => kicks[Math.min(records.length, kicks.length - 1)];
-  const clamp = (n, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, n));
-  const smooth = n => n * n * (3 - 2 * n);
-  const position = zone => ({x: [143, 320, 496][zone % 3], y: zone < 3 ? 99 : 210});
-
-  function makeKicks() {
-    const order = [];
-    while (order.length < 10) {
-      const bag = [0,1,2,3,4,5];
-      for (let i = bag.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [bag[i], bag[j]] = [bag[j], bag[i]];
-      }
-      if (bag[0] === order[order.length - 1]) [bag[0],bag[1]] = [bag[1],bag[0]];
-      order.push(...bag);
-    }
-    return order.slice(0,10).map((zone, i) => ({
-      zone,
-      strike: i === 0 ? 2750 : [2110,2390,2670][Math.floor(Math.random() * 3)]
-    }));
+  const $=id=>document.getElementById(id);
+  const E=KeeperEngine, P=KeeperPitch;
+  const t=(key,values)=>BooplandI18n.t('school-goalkeeper.'+key,values);
+  const arrows=['↖','↑','↗','↙','↓','↘'], keys='qweasd';
+  const marks={save:'✓',miss:'×',tip:'≈'};
+  const storage='boopland:school-goalkeeper:v1';
+  let local=true, raw;
+  try {raw=localStorage.getItem(storage);} catch {local=false;}
+  const book=E.restore(raw);
+  function persist() {
+    try {localStorage.setItem(storage,JSON.stringify(book));} catch {local=false;}
   }
-
-  function verdict(kick, chosen) {
-    if (!chosen) return {type:'miss',reason:'stood'};
-    if (chosen.zone !== kick.zone) return {type:'miss',reason:'wrong'};
-    const offset = chosen.time - kick.strike;
-    if (offset >= OPEN && offset <= CLOSE) return {type:'save'};
-    const reason = offset < OPEN ? 'early' : 'late';
-    const close = offset >= OPEN - GRAZE && offset <= CLOSE + GRAZE;
-    return {type:close ? 'tip' : 'miss',reason};
+  let game,kicks,stats,state,tickId,stamp,time,move,index,paused,vertical,modal,lastCopy;
+  const shot=()=>kicks[index];
+  const isDrill=()=>E.modes.indexOf(game.mode)>1;
+  const cup=()=>game.mode==='cup';
+  const emptyMove=()=>({lean:null,step:null,dive:null});
+  const endTime=()=>shot().flight+230;
+  function freeze() {
+    cancelAnimationFrame(tickId);
+    tickId=stamp=vertical=null;
   }
-
-  function newMatch() {
-    stopFrame();
-    kicks = makeKicks();
-    records = [];
-    state = 'ready';
-    elapsed = 0;
-    dive = outcome = vertical = null;
-    paint();
+  function run() {
+    if(tickId==null && !paused && !document.hidden && !$('dialog').open && ['live','replay'].includes(state))
+      tickId=requestAnimationFrame(frame);
   }
-
-  function startShot() {
-    if (state === 'live') return;
-    if (records.length === 10) newMatch();
-    state = 'live';
-    elapsed = 0;
-    dive = outcome = vertical = null;
-    paint();
-    resume();
-  }
-
-  function choose(zone) {
-    if (state !== 'live' || dive || $('dialog').open || document.hidden) return;
-    dive = {zone,time:elapsed};
-    vertical = null;
-    paint();
-  }
-
-  function stopFrame() {
-    cancelAnimationFrame(frame);
-    frame = lastFrame = null;
-    vertical = null;
-  }
-  function resume() {
-    if (state !== 'live' || frame != null || document.hidden || $('dialog').open) return;
-    lastFrame = null;
-    frame = requestAnimationFrame(tick);
-  }
-  function tick(stamp) {
-    frame = null;
-    if (document.hidden || $('dialog').open || state !== 'live') return;
-    if (lastFrame !== null) elapsed += Math.min(100, Math.max(0, stamp - lastFrame));
-    lastFrame = stamp;
-    const kick = shot();
-    if (elapsed >= kick.strike + FLIGHT) {
-      elapsed = kick.strike + FLIGHT;
-      outcome = {...verdict(kick,dive), kick};
-      records.push(outcome);
-      state = 'review';
-      vertical = null;
-      paint();
+  function frame(now) {
+    tickId=null;
+    if(paused||document.hidden||$('dialog').open)return;
+    if(stamp!=null)time+=Math.min(85,Math.max(0,now-stamp))*(state==='replay'?.4:1);
+    stamp=now;
+    if(time>=endTime()) {
+      time=endTime();
+      if(state==='live') finish();
+      else togglePause(true);
       return;
     }
     paint();
-    frame = requestAnimationFrame(tick);
+    run();
   }
-
-  function drawShooter(kick) {
-    const runEnd = kick.strike - 850;
-    const run = clamp(elapsed / runEnd);
-    const plant = clamp((elapsed - runEnd) / 220);
-    const swing = clamp((elapsed - kick.strike + 110) / 230);
-    const stride = reducedMotion.matches ? 0 : Math.sin(run * Math.PI * 6) * (1 - plant);
-    const side = kick.zone % 3 - 1;
-    const high = kick.zone < 3;
-    const x = 245 + 62 * smooth(run);
-    const y = 331 - 25 * run - 2 * Math.abs(stride);
-    $('shooter').setAttribute('transform','translate(' + x + ' ' + y + ')');
-    $('chest').setAttribute('transform','rotate(' + (side * plant * 10 - stride * 4) + ' 0 4)');
-    const toeX = -7 + side * plant * 11;
-    $('plant-leg').setAttribute('d','M-8 6 -8 15 ' + (-7 - 7*stride) + ' 21');
-    $('boot').setAttribute('d','M' + (-7 - 7*stride) + ' 21l' + (toeX + 7 + (side === 0 ? 0 : side*3)) + ' ' + (side === 0 ? -5 : 1));
-    const ankleX = 12 + stride * 10 + plant * (1 - swing) * (side * 8 + 9) - 6 * swing;
-    const ankleY = 19 - plant * (high ? 29 : 10) * (1 - swing) - swing * 20;
-    $('swing-shoe').setAttribute('transform', 'translate(' + ankleX + ' ' + ankleY + ') rotate(' + (side * plant * 25) + ')');
-    $('swing-leg').setAttribute('d','M7 6 14 14 ' + ankleX + ' ' + ankleY);
+  function togglePause(value) {
+    if(state!=='live'&&state!=='replay')return;
+    freeze();
+    paused=value;
+    if(state==='replay'&&!paused&&time>=endTime())time=-shot().strike;
+    paint();
+    run();
   }
-
-  function drawPitch(kick) {
-    const target = position(kick.zone);
-    const flying = clamp((elapsed - kick.strike) / FLIGHT);
-    const flight = smooth(flying);
-    let ballX = 320 + (target.x - 320) * flight;
-    let ballY = 326 + (target.y - 326) * flight - Math.sin(Math.PI * flying) * (kick.zone < 3 ? 32 : 14);
-    const result = outcome || verdict(kick, dive);
-    if (result.type === 'tip') {
-      const deflection = smooth(clamp((flying - .80) / .20));
-      ballX += (kick.zone % 3 === 2 ? -22 : 22) * deflection;
-      ballY -= 7 * deflection;
+  function load(mode,reset=false,level=0) {
+    freeze();
+    paused=false;
+    book.mode=mode;
+    if(E.modes.indexOf(mode)>1) book.drill=mode;
+    if(reset||!book.games[mode]) book.games[mode]=E.fresh(mode,level);
+    game=book.games[mode];
+    kicks=E.makeKicks(game);
+    stats=E.summary(game,kicks);
+    if(game.moves.length) review();
+    else {
+      state='ready';
+      move=emptyMove();
+      index=0;
+      time=-shot().strike;
     }
-    const spin = reducedMotion.matches ? 0 : flying * 300;
-    $('ball').setAttribute('transform','translate(' + ballX + ' ' + ballY + ') scale(' + (1 - flight * .24) + ') rotate(' + spin + ')');
-    drawShooter(kick);
-    let x = 320, y = 199, tilt = 0, facing = 1, pose = 'stance';
-    if (dive) {
-      const dest = position(dive.zone);
-      const age = elapsed - dive.time;
-      const reach = smooth(clamp(age / 300));
-      const drop = result.type === 'miss' ? smooth(clamp((age - 570) / 300)) : 0;
-      const direction = dive.zone % 3 - 1;
-      const high = dive.zone < 3;
-      // The leading gloves, not the centre of the sprite, meet the shot.
-      if (reach > .12) pose = direction ? 'dive' : high ? 'jump' : 'stance';
-      facing = direction || 1;
-      tilt = direction * (high ? -13 : 7) * reach;
-      const radians = tilt * Math.PI / 180;
-      const gx = direction * 54, gy = direction ? -10 : high ? -45 : -6;
-      x += (dest.x - gx*Math.cos(radians) + gy*Math.sin(radians) - x) * reach;
-      y += (dest.y - gx*Math.sin(radians) - gy*Math.cos(radians) - y) * reach;
-      y += (211 - y) * drop;
-    }
-    if ($('keeper').dataset.pose !== pose) {
-      for (const id of ['stance','dive','jump']) $(id).setAttribute('visibility',id===pose?'visible':'hidden');
-      $('keeper').dataset.pose = pose;
-    }
-    $('keeper').setAttribute('transform','translate('+x+' '+y+') rotate('+tilt+') scale('+facing+' 1)');
-    $('keeper-shadow').style.visibility = dive ? 'hidden' : 'visible';
+    persist();
+    lastCopy=null;
+    paint();
   }
-
-  function copy(kick) {
-    if (state === 'ready') return ['ready','intro','◎','start'];
-    if (state === 'review') {
-      const target = t('z' + kick.zone);
-      const details = [outcome.reason && t(outcome.reason),target,dive?(dive.time-kick.strike>0?'+':'')+Math.round(dive.time-kick.strike)+' ms':''].filter(Boolean).join(' · ');
-      if (records.length === 10) {
-        const saves = records.filter(item => item.type === 'save').length;
-        return [t('done',{s:saves}),t(outcome.type) + ' · ' + details,marks[outcome.type],'again',true];
-      }
-      return [t(outcome.type),details,marks[outcome.type],'next',true];
+  function start(retry=false) {
+    if(state!=='review'&&state!=='ready')return;
+    if(retry) {
+      if(cup() || state!=='review')return;
+      game.assisted=true;
+      game.moves.pop();
+      stats=E.summary(game,kicks);
+      persist();
+    } else if(stats.done) {
+      const nextLevel=cup()?(stats.result==='win'?(game.level+1)%3:game.level):0;
+      load(game.mode,true,nextLevel);
+      if(cup())return;
     }
-    if (dive) return [t('diving'),t('z' + dive.zone),arrows[dive.zone],'pick',true];
-    if (elapsed < kick.strike - 850) return ['run','watch','…','pick'];
-    return [t(elapsed < kick.strike ? 'aim' : 'flight'),t('z' + kick.zone),arrows[kick.zone],'pick',true];
+    state='live';
+    index=game.moves.length;
+    time=-shot().strike;
+    move=emptyMove();
+    paused=false;
+    paint();
+    run();
   }
-
+  function finish() {
+    game.moves.push(move);
+    stats=E.summary(game,kicks);
+    if(stats.done && !game.assisted) {
+      const i=E.modes.indexOf(game.mode);
+      book.best[i]=Math.max(book.best[i],stats.saves);
+      book.streak=Math.max(book.streak,stats.best);
+      book.played++;
+      if(cup()&&game.level===2&&stats.result==='win') book.cups++;
+    }
+    persist();
+    review();
+  }
+  function review() {
+    freeze();
+    paused=false;
+    state='review';
+    index=game.moves.length-1;
+    move=game.moves[index];
+    time=endTime();
+    paint();
+  }
+  function replay(i) {
+    if(i<0||i>=game.moves.length)return;
+    freeze();
+    index=i;
+    move=game.moves[i];
+    state='replay';
+    time=Math.max(-shot().strike,-1510);
+    paused=false;
+    paint();
+    run();
+  }
+  function choose(zone) {
+    if(state!=='live'||paused||move.dive||$('dialog').open||document.hidden||time>=shot().flight)return;
+    if(time< -650) {
+      if(move.lean!=null)return;
+      move.lean=zone;
+      move.step=time;
+    } else move.dive={zone,delta:time};
+    vertical=null;
+    paint();
+  }
+  function offset(delta) {
+    const n=Math.round(delta);
+    return (n>0?'+':'')+n+' ms';
+  }
+  function tip(k) {
+    return t('hint'+(k.kind==='hook'?'curl':k.kind==='rush'?'feint':k.kind));
+  }
+  function describe(k) {
+    const result=stats.results[index];
+    const dive=move.dive&&time>=move.dive.delta?move.dive:null;
+    if(state==='ready')return ['№'+E.profiles[k.player].number,isDrill()?t(game.mode):cup()?t('round'+game.level):t('ready'),
+      isDrill()?tip(k):cup()?t('rival'+game.level):t('intro')];
+    if(paused&&state==='live')return ['Ⅱ',t('pause'),t('pick')];
+    if(time>=k.flight && result) {
+      const label=stats.done&&state==='review'?(isDrill()?t('trained'):
+        cup()&&game.level===2&&stats.result==='win'?t('champion'):t(stats.result)):t(result.type);
+      const parts=[stats.done&&state==='review'?t(result.type):null,result.reason==='save'?null:t(result.reason),t('z'+k.zone)];
+      return [marks[result.type],label,parts.filter(Boolean).join(' · ')];
+    }
+    if(dive)return [arrows[dive.zone],t('diving'),t('z'+dive.zone)];
+    if(state==='live'&&time>=k.flight)return [marks.miss,t('miss'),t('stood')];
+    const cue=E.cue(k,time);
+    if(cue==null)return [move.lean==null?'···':['←','•','→'][move.lean%3],t(k.kind),move.lean==null?tip(k):t('leaned')];
+    if(time<k.reveal)return [arrows[cue],t('fake'),t('wait')];
+    const spin=k.spin>0?' ↷':k.spin<0?' ↶':'';
+    return [arrows[cue],t('z'+cue)+spin,k.spin?t(k.spin>0?'curveR':'curveL'):t('pick')];
+  }
+  function nextLabel() {
+    if(!stats.done)return state==='ready'?'start':'next';
+    if(!cup())return isDrill()?'repeat':'again';
+    if(stats.result!=='win')return 'rematch';
+    return game.level===2?'newCup':'advance';
+  }
   function paint() {
-    if(typeof retry!=='undefined')retry.disabled=state!=='review';
-    const kick = outcome ? outcome.kick : shot();
-    drawPitch(kick);
-    const end = kick.strike + FLIGHT;
-    $('needle').style.left = (elapsed / end * 100) + '%';
-    $('window').style.left = ((kick.strike + OPEN) / end * 100) + '%';
-    $('window').style.width = ((CLOSE - OPEN) / end * 100) + '%';
-    const words = copy(kick);
-    const fingerprint = JSON.stringify([words,BooplandI18n.language,state,records.length,dive?.zone]);
-    if (fingerprint === lastCopy) return;
-    lastCopy = fingerprint;
-    $('phase').textContent = words[4] ? words[0] : t(words[0]);
-    $('message').textContent = words[4] ? words[1] : t(words[1]);
-    $('arrow').textContent = words[2];
-    $('action').textContent = t(words[3]);
-    $('action').disabled = state === 'live';
-    $('action').hidden = state === 'live';
-    $('play-hint').hidden = state !== 'live';
-    $('play-hint').style.visibility = dive ? 'hidden' : 'visible';
-    const number = Math.min(10,records.length + (state === 'review' ? 0 : 1));
-    $('counter').textContent = number + ' / 10';
-    zones.forEach((zone,i) => {
-      zone.setAttribute('aria-label', t('z'+i) + ' (' + letters[i].toUpperCase() + ')');
-      zone.setAttribute('aria-disabled',String(state !== 'live' || !!dive));
-      zone.setAttribute('tabindex',state === 'live' && !dive ? '0' : '-1');
-      zone.classList.toggle('selected',dive?.zone === i);
-      zone.classList.toggle('target-result',!!outcome && i === kick.zone);
-      zone.classList.toggle('good-result',outcome?.type === 'save' && i === kick.zone);
-    });
-    $('history').replaceChildren(...Array.from({length:10},(_,i) => {
-      const span = document.createElement('span');
-      const result = records[i]?.type;
-      const label = String(i + 1) + (result ? ' · ' + t(result) : '');
-      span.className = 'shot ' + (result || (i + 1 === number ? 'playing' : ''));
-      span.textContent = result ? marks[result] : i + 1;
-      span.setAttribute('aria-label',label);
-      span.title = label;
-      return span;
-    }));
-  }
-
-  for (let i = 0; i < 6; i++) {
-    const zone = document.createElementNS('http://www.w3.org/2000/svg','rect');
-    for (const [name,value] of Object.entries({x:66 + (i%3)*169,y:i<3 ? 63 : 147,width:169,height:85,class:'zone',role:'button'}))
-      zone.setAttribute(name,value);
-    zone.addEventListener('click',() => choose(i));
-    zone.addEventListener('keydown',event => {
-      if (['Enter',' '].includes(event.key)) { event.preventDefault(); choose(i); }
-    });
-    $('targets').append(zone);
-    zones.push(zone);
-  }
-  document.addEventListener('keydown',event => {
-    if (state !== 'live' || $('dialog').open || event.altKey || event.metaKey || event.ctrlKey) return;
-    const key = event.key.toLowerCase();
-    if (letters.includes(key) || key.startsWith('arrow')) {
-      event.preventDefault();
-      if (dive || event.repeat) return;
-      if (letters.includes(key)) choose(letters.indexOf(key));
-      else if (key === 'arrowup' || key === 'arrowdown') vertical = key;
-      else if (key === 'arrowleft' || key === 'arrowright') choose((vertical === 'arrowup' ? 0 : 3) + (key === 'arrowright' ? 2 : 0));
+    const k=shot();
+    const live=state==='live', replaying=state==='replay', reviewing=state==='review';
+    P.paint(k,move,time,reviewing,replaying);
+    if(replaying) {
+      $('seek').min=-k.strike;
+      $('seek').max=endTime();
+      $('seek').value=Math.round(time);
     }
+    const texts=describe(k);
+    const actual=move.dive&&move.dive.delta<=time?move.dive:null;
+    const stepped=move.lean!=null&&time>=move.step;
+    const {open,close}=E.band(k,stepped?move.lean:null);
+    const signal=actual?offset(actual.delta):time< -650? t(stepped?'set':'shift'):
+      time<open?t('waitBeat'):time<=close?t('now'):t('late');
+    const tag=[book.mode,game.level,game.assisted,game.moves.length,BooplandI18n.language,index,state,paused,local,time>=-650,time>=k.flight,signal,...texts].join('|');
+    if(lastCopy===tag)return;
+    lastCopy=tag;
+    $('meterLabel').textContent=replaying?'0.4× · '+t(k.kind):reviewing?t(k.kind):t('timing');
+    $('timing').textContent=reviewing&&!actual?t('stood'):signal;
+    $('arrow').textContent=texts[0];
+    if(reviewing && stats.done && cup() && game.level===2 && stats.result==='win')
+      $('arrow').replaceChildren($('records').firstElementChild.cloneNode(true));
+    $('phase').textContent=texts[1];
+    $('message').textContent=texts[2];
+    $('arrow').dataset.tone=time>=k.flight?stats.results[index]?.type||'miss':'';
+    const small=innerWidth<=359;
+    $('opponent').textContent=cup()?t('round'+game.level)+(small?'':' · №'+E.profiles[k.player].number):
+      isDrill()?t(game.mode):t(small?'match':'shots');
+    $('counter').textContent=(index+1)+' / '+kicks.length;
+    $('score').textContent=stats.saves+' : '+stats.goals;
+    $('history').style.setProperty('--count',kicks.length);
+    $('history').replaceChildren(...kicks.map((_,i)=>{
+      const n=document.createElement('span'), type=stats.results[i]?.type;
+      n.className='shot '+(type||'')+(i===index?' playing':'');
+      n.textContent=type?marks[type]:i+1;
+      n.title=(i+1)+(type?' · '+t(type):'');
+      n.setAttribute('aria-label',n.title);
+      return n;
+    }));
+    P.zones.forEach((el,i)=>{
+      const enabled=live&&!paused&&!actual&&time<k.flight&&(!stepped||time>=-650);
+      el.setAttribute('aria-label',t('z'+i)+' ('+keys[i].toUpperCase()+')');
+      el.setAttribute('aria-disabled',!enabled);
+      el.setAttribute('tabindex',enabled?'0':'-1');
+    });
+    for(const b of document.querySelectorAll('nav button')) {
+      b.setAttribute('aria-pressed',String(b.dataset.mode===(isDrill()?'drill':game.mode)));
+      b.disabled=live||replaying;
+    }
+    $('action').hidden=live||replaying;
+    $('action').textContent=t(nextLabel());
+    $('quality-retry').hidden=!reviewing||cup();
+    $('replay').hidden=!reviewing;
+    $('change').hidden=!isDrill()||live||replaying||reviewing;
+    $('pause').hidden=!live;
+    $('pause').textContent=t(paused?'resume':'pause');
+    $('leaveReplay').hidden=!replaying;
+    document.querySelector('.replay-tools').hidden=!replaying;
+    $('prev').disabled=index<=0;
+    $('next').disabled=index===game.moves.length-1;
+    $('play').textContent=paused?'▶':'Ⅱ';
+    for(const id of ['prev','next','play']) $(id).setAttribute('aria-label',t(id==='play'?(paused?'resume':'pause'):id));
+    $('restart').hidden=replaying;
+    let badge=stats.done?t('bestRun',{n:stats.best,p:stats.perfect}):isDrill()?t('guide'):cup()?t('six'):t('target');
+    if(live)badge=stepped?t('leaned'):t('target');
+    if(reviewing&&stepped&&!stats.done)badge=t('interval')+' '+offset(open)+' … '+offset(close);
+    if(replaying)badge=t('interval')+' '+offset(open)+' … '+offset(close);
+    if(!local)badge=t('offline');
+    else if(game.assisted&&!replaying)badge=t('assisted');
+    $('badge').textContent=badge;
+    $('badge').parentElement.hidden=replaying && innerHeight<480;
+    document.querySelector('.layout').dataset.state=state;
+  }
+  function populate() {
+    $('dialogTitle').textContent=t(modal);
+    const body=$('body');
+    body.replaceChildren();
+    const add=(tag,text)=>{
+      const item=document.createElement(tag);
+      item.textContent=text;
+      body.append(item);
+      return item;
+    };
+    if(modal==='rules') {
+      for(const key of ['how','read','step','competition','keys'])add('p',t(key));
+    } else if(modal==='records') {
+      add('p',t('totals',{c:book.cups,s:book.streak,n:book.played}));
+      for(const [i,mode] of E.modes.entries()) {
+        const line=add('div',t(mode));
+        const b=document.createElement('b');
+        b.textContent=book.best[i]+' / '+E.count(mode);
+        line.append(b);
+      }
+      add('p',t(local?'clean':'offline'));
+    } else if(modal==='choose') {
+      for(const mode of E.modes.slice(2)) {
+        const b=add('button',t(mode)+' · '+t('hint'+mode));
+        b.type='button';
+        b.dataset.drill=mode;
+        b.onclick=()=>{load(mode);$('dialog').close();};
+      }
+    } else {
+      add('p',t('clear'));
+      const yes=add('button',t('restart'));
+      yes.type='button';
+      yes.id='confirm';
+      yes.onclick=()=>{load(game.mode,true,game.level);$('dialog').close();};
+    }
+    $('close').textContent=t(modal==='restart'||modal==='choose'?'cancel':'close');
+  }
+  function open(type) {
+    freeze();
+    modal=type;
+    populate();
+    $('dialog').showModal();
+    $('close').focus({preventScroll:true});
+    $('dialog').scrollTop=0;
+  }
+  P.zones.forEach((z,i)=>{
+    z.addEventListener('pointerdown',event=>{
+      if(event.isPrimary&&event.button===0){event.preventDefault();choose(i);}
+    });
+    z.addEventListener('click',event=>{if(event.detail===0)choose(i);});
+    z.addEventListener('keydown',event=>{
+      if(!event.repeat && ['Enter',' '].includes(event.key)){event.preventDefault();choose(i);}
+    });
   });
-  document.addEventListener('keyup',event => {
-    if (vertical && event.key.toLowerCase() === vertical) {
-      const zone = vertical === 'arrowup' ? 1 : 4;
-      vertical = null;
+  $('action').onclick=()=>start();
+  $('quality-retry').onclick=()=>start(true);
+  $('pause').onclick=()=>togglePause(!paused);
+  $('replay').onclick=()=>replay(index);
+  $('prev').onclick=()=>replay(index-1);
+  $('next').onclick=()=>replay(index+1);
+  $('leaveReplay').onclick=review;
+  $('play').onclick=()=>togglePause(!paused);
+  $('seek').oninput=()=>{time=+$('seek').value;togglePause(true);};
+  $('change').onclick=()=>open('choose');
+  $('restart').onclick=()=>open('restart');
+  $('records').onclick=()=>open('records');
+  $('help').onclick=()=>open('rules');
+  $('dialog').onclose=()=>{modal=null;run();};
+  for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+    const mode=b.dataset.mode;
+    if(mode==='drill') open('choose');
+    else load(mode);
+  };
+  document.addEventListener('keydown',event=>{
+    if($('dialog').open||event.altKey||event.ctrlKey||event.metaKey||event.repeat)return;
+    const key=event.key.toLowerCase();
+    if(key==='escape'||key==='p') {
+      if(state==='replay'&&key==='escape')review();
+      else togglePause(!paused);
+      return;
+    }
+    if(state!=='live'||paused||move.dive)return;
+    if(key.length===1&&keys.includes(key))choose(keys.indexOf(key));
+    if(!key.startsWith('arrow'))return;
+    event.preventDefault();
+    if(key==='arrowup'||key==='arrowdown')vertical=key;
+    else choose((vertical==='arrowup'?0:3)+(key==='arrowright'?2:0));
+  });
+  document.addEventListener('keyup',event=>{
+    if(vertical&&event.key.toLowerCase()===vertical){
+      const zone=vertical==='arrowup'?1:4;
+      vertical=null;
       choose(zone);
     }
   });
-  const retry=GameQuality.button('quality-retry','retry',()=>{
-    if(state!=='review'||$('dialog').open)return;
-    records.pop();state='ready';startShot();
-  },$('help'));
-  $('action').addEventListener('click', startShot);
-  $('help').addEventListener('click', () => { stopFrame(); $('dialog').showModal(); });
-  $('dialog').addEventListener('close',resume);
-  document.addEventListener('visibilitychange',() => document.hidden ? stopFrame() : resume());
-  window.addEventListener('pagehide',stopFrame);
-  window.addEventListener('pageshow',resume);
-  window.addEventListener('blur',() => { vertical = null; });
-  window.addEventListener('boopland:languagechange',paint);
-  newMatch();
+  window.addEventListener('blur',()=>{vertical=null;});
+  document.addEventListener('visibilitychange',()=>document.hidden?togglePause(true):run());
+  window.addEventListener('pagehide',()=>togglePause(true));
+  window.addEventListener('pageshow',run);
+  window.addEventListener('resize',()=>{lastCopy=null;paint();});
+  window.addEventListener('boopland:languagechange',()=>{paint();if(modal)populate();});
+  load(book.mode);
 })();

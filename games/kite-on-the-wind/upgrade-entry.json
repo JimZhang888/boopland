@@ -1,0 +1,12 @@
+{
+  "description": "收放线借风闯过 18 条航线，集齐四款纸鸢，串起俯冲与翻转。",
+  "locales": {
+    "en": { "description": "Work the line through 18 routes, collect four kites and chain dives and rolls between the flags." },
+    "ja": { "description": "糸を操って18コースに挑戦。4種類の凧を集め、急降下や回転をつなごう。" },
+    "ko": { "description": "실을 감고 풀며 18개 코스를 날아보세요. 연 4종을 모으고 급강하와 회전을 이어 보세요." },
+    "fr": { "description": "Jouez du fil sur 18 parcours, collectionnez quatre cerfs-volants et enchaînez piqués et vrilles." },
+    "de": { "description": "Sammle vier Drachen und verbinde auf 18 Routen Sturzflüge und Rollen." },
+    "es": { "description": "Ajusta el hilo en 18 rutas, reúne cuatro cometas y encadena picados y giros entre banderas." },
+    "pt-BR": { "description": "Controle a linha em 18 rotas, colecione quatro pipas e combine mergulhos e giros entre as bandeiras." }
+  }
+}

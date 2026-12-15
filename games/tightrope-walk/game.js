@@ -1,220 +1,310 @@
 (() => {
   'use strict';
-  const byId = id => document.getElementById(id);
-  const t = (key, values) => BooplandI18n.t('tightrope.' + key, values);
-  const view = RopeArt.mount(byId('world'));
-  const scene = byId('scene'), sheet = byId('sheet'), pause = byId('pause');
-  const panel = byId('panel'), panelLayer = byId('panel-layer'), action = byId('panel-action');
-  const held = new Map();
-  let state = RopeWalk.start(0), mode = 'ready', helpReturn = 'ready', scores = [];
-  let last = null, bank = 0, frame = 0, fallStart = 0;
-  let impulse = { left: 0, right: 0 };
-  let decimals, integers;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  function formatters() {
-    decimals = new Intl.NumberFormat(BooplandI18n.language, {maximumFractionDigits:1,minimumFractionDigits:1});
-    integers = new Intl.NumberFormat(BooplandI18n.language, {maximumFractionDigits:0});
+  const $=id=>document.getElementById(id), W=RopeWalk,R=RopeRecords;
+  const t=(key,values)=>BooplandI18n.t('tightrope.'+key,values);
+  const view=RopeArt.mount($('world')), held=new Map(), motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const sheet=$('sheet'), action=$('panel-action'), panel=$('panel'), scene=$('scene');
+  let openingScores=[];
+  const pad=n=>String(n+1).padStart(2,'0'), arrows=['←','◇','→'];
+  let s=W.start(R.current()),mode='ready',helpReturn,mapReturn,selected=s.stage;
+  let last=null,bank=0,frame=0,fallStart=0,impulse={},checkpoint,trail=[],rescues=0;
+  let total=0,points=0,decimal,finalRun=false;
+  const row=i=>R.book.rows[i];
+  const mark=m=>arrows[m.side+1];
+  const length=m=>Math.floor(m)+' m';
+  const stars=n=>[1,2,4].map(bit=>n&bit?'★':'☆').join('');
+  const place=i=>i<3?t('stage'+i):t('area'+Math.floor(i/5))+' · '+(1+i%5);
+  function put(id,value){
+    const el=$(id);if(el.textContent!==value)el.textContent=value;
   }
-  function put(id, text) {
-    const node = byId(id);
-    if (node.textContent !== text) node.textContent = text;
+  function has(side){return Array.from(held.values()).includes(side)||s.time<impulse[side];}
+  function reset(){
+    held.clear();impulse={};
+    for(const side of ['left','right','brace','stunt'])$(side).classList.remove('pressed');
   }
-  function distance(value) { return integers.format(Math.floor(value)) + ' m'; }
-  function has(side) { return [...held.values()].includes(side) || state.time < impulse[side]; }
-  function resetInput() {
-    held.clear();
-    impulse = {left:0, right:0};
-    byId('left').classList.remove('pressed'); byId('right').classList.remove('pressed');
+  function push(id,side){
+    if(mode!=='walking')return;
+    if(side==='stunt') W.stunt(s);
+    else {held.set(id,side);impulse[side]=s.time+.11;}
+    $(side).classList.add('pressed');
   }
-  function push(token, side) {
-    if (mode !== 'walking') return;
-    held.set(token,side);
-    // A fast tap that begins and ends between two frames still moves the walker.
-    impulse[side] = Math.max(impulse[side], state.time + .11);
-    byId(side).classList.add('pressed');
+  function tip(wind){
+    if(mode==='ready')return s.stage<3?t('ready'):t('tip'+Math.floor(s.stage/5));
+    if(mode!=='walking')return t('stopped');
+    if(Math.abs(s.angle)>=W.warning)return t('danger',{dir:t(s.angle>0?'dirLeft':'dirRight')});
+    if(s.spent)return t('tired');
+    if(s.trick)return t('landing')+' · '+decimal.format(s.trick)+' s';
+    if(s.time<s.until)return t(s.notice)+(s.gain?' +'+s.gain+(s.chain>1?'  ·  ◆'+s.chain:''):'');
+    const m=s.route.loads[s.passed];
+    if(m&&m.at-s.distance<=4.5)return t(m.side?'aim':'centre',{arrow:mark(m)})+' · '+decimal.format(m.at-s.distance)+' m';
+    if(s.distance<4)return s.kind==='practice'?t('practiceInfo'):s.stage<3?t('safe'):t('tip'+Math.floor(s.stage/5));
+    if(Math.abs(s.angle)>12)return t('leaning');
+    if(wind.phase==='forecast')return t(wind.rain?'wet':wind.twin?'tip3':'counter',{arrow:wind.direction>0?'←':'→'});
+    if(s.brace>.5)return t('low');
+    if(wind.phase==='gust')return t('counter',{arrow:wind.direction>0?'←':'→'});
+    return t(s.tricks<s.route.goal&&s.energy>=30&&s.route.length-s.distance>4?'try':'steady');
   }
-  function currentStatus() {
-    if (mode === 'ready' || (mode === 'help' && helpReturn === 'ready')) return t('ready');
-    if (mode === 'fell') return t('lost');
-    if (mode === 'crossed') return t('arrived');
-    if (mode !== 'walking') return t('stopped');
-    if (Math.abs(state.angle) >= RopeWalk.warning) return t('danger',{dir:t(state.angle>0?'dirLeft':'dirRight')});
-    if (state.distance < 4) return t('safe');
-    return t(Math.abs(state.angle)>12?'leaning':'steady');
+  function read(fall=0){
+    const wind=W.weather(s), phase=wind.phase==='safe'?'sheltered':wind.phase;
+    view.draw(s,wind,mode,fall);
+    put('wind-text',(wind.rain?'☂ ':'')+t(phase,{arrow:wind.direction>0?'→':'←'})+(wind.twin?' ×2':''));
+    put('forecast',wind.in?decimal.format(wind.in)+'s':'');
+    if($('weather').dataset.phase!==phase)$('weather').dataset.phase=phase;
+    put('distance',s.kind==='endless'?length(total+s.distance):Math.floor(s.distance)+' / '+length(s.route.length));
+    put('timer',decimal.format(s.time)+' s');
+    put('angle',Math.round(s.angle)+'°');
+    put('energy',Math.floor(s.energy)+'%');
+    put('status',tip(wind));
+    put('counts','✦ '+s.tricks+'/'+s.route.goal+(s.route.loads.length?'   ◇ '+s.hits+'/'+s.route.loads.length:''));
+    put('bonus',s.kind==='endless'?'∞ '+(points+s.bonus):'+'+s.bonus);
+    const danger=Math.abs(s.angle)>=W.warning;
+    $('balance').style.setProperty('--tilt',Math.max(0,Math.min(100,50+50*s.angle/W.limit))+'%');
+    $('balance').style.setProperty('--drift',Math.max(1,Math.min(99,50+50*(s.angle+.42*s.velocity)/W.limit))+'%');
+    $('journey').style.setProperty('--progress',100*s.distance/s.route.length+'%');
+    $('energy').parentElement.style.setProperty('--energy',s.energy+'%');
+    $('energy').parentElement.classList.toggle('empty',s.energy<30);
+    $('balance').classList.toggle('danger',danger);
+    const target=s.route.loads[s.passed];
+    const aim=target&&target.at-s.distance<=4.5?target.side:0;
+    if($('balance').dataset.aim!==String(aim))$('balance').dataset.aim=aim;
+    $('status').classList.toggle('danger',danger);
+    $('status').classList.toggle('good',!danger&&s.time<s.until&&s.gain>0);
+    for(const side of ['left','right','brace'])$(side).classList.toggle('pressed',mode==='walking'&&has(side));
+    $('stunt').classList.toggle('pressed',!!s.trick);
+    $('stunt').classList.toggle('locked',!s.trick&&(s.cool>0||s.energy<30||s.distance<4||Math.abs(s.angle)>12||s.route.length-s.distance<s.route.speed*1.6));
+    $('stunt').style.setProperty('--cool',100*(1-s.cool/1.6)+'%');
   }
-  function readings(fall=0) {
-    const wind = RopeWalk.weather(state);
-    view.draw(state, wind, mode, fall);
-    const phase = wind.phase === 'safe' ? 'sheltered' : wind.phase;
-    const windText = t(phase,{arrow:wind.direction>0?'→':'←'});
-    put('wind-text',windText);
-    byId('weather').dataset.phase = phase;
-    put('distance',integers.format(Math.floor(state.distance))+' / '+distance(state.route.length));
-    put('timer',decimals.format(state.time)+' s');
-    put('angle',String(Math.round(state.angle))+'°');
-    put('status',currentStatus());
-    byId('balance').style.setProperty('--tilt',Math.max(0,Math.min(100,50+50*state.angle/RopeWalk.limit))+'%');
-    byId('journey').style.setProperty('--progress',100*state.distance/state.route.length+'%');
-    const danger=mode==='walking' && Math.abs(state.angle)>=RopeWalk.warning;
-    byId('balance').classList.toggle('danger',danger);
-    byId('status').classList.toggle('danger',danger||mode==='fell');
-    for (const side of ['left','right']) byId(side).classList.toggle('pressed',mode==='walking' && has(side));
+  function unlocked(i){return !i||row(i-1).medals||row(i).medals;}
+  function goal(r,result){
+    let i=0;
+    const text=t('target',{accuracy:r.accuracy,n:r.goal,m:r.loads.length});
+    const aims=r.loads.length?text:text.split('+')[0].trim();
+    return result?aims.replace(/★/g,()=>result.medals&(1<<i++)?'★':'☆'):aims;
   }
-  function resultCells(result) {
-    const root=byId('results');
-    root.replaceChildren();
-    let best=result.points;const key='boopland-tightrope-best-'+state.stage;
-    try{const old=Number(localStorage.getItem(key));if(Number.isInteger(old)&&old>=0&&old<=1000)best=Math.max(best,old);localStorage.setItem(key,String(best));}catch{}
-    root.title=GameQuality.t('best')+' '+best;
-
-    for (const [key, value] of [['stability',integers.format(result.stability)+'%'],['time',decimals.format(result.time)+' s'],['score',integers.format(result.points)]]) {
-      const item=document.createElement('div'), label=document.createElement('span'), number=document.createElement('b');
-      label.textContent=t(key); number.textContent=value; item.append(label,number);
-      if(key==='score'){const record=document.createElement('small');record.textContent=GameQuality.t('best')+' '+integers.format(best);item.append(record);}
-      root.append(item);
+  function map(){
+    const c=Math.floor(selected/5),r=W.routes[selected],book=row(selected);
+    put('chapter',(c+1)+' / 6  ·  '+t('area'+c));
+    $('prev').disabled=!c;$('more').disabled=c===5;
+    $('prev').ariaLabel=t('prev');$('more').ariaLabel=t('more');
+    const list=$('itinerary');list.replaceChildren();
+    for(let i=c*5;i<c*5+5;i++){
+      const el=document.createElement('button'),small=document.createElement('small');
+      el.textContent=pad(i);small.textContent=unlocked(i)?stars(row(i).medals):'–';
+      el.setAttribute('aria-label',pad(i)+' '+place(i)+' '+stars(row(i).medals));
+      el.setAttribute('aria-pressed',String(i===selected));el.dataset.stage=i;
+      el.append(small);
+      el.onclick=()=>{selected=i;map();list.children[i%5].focus({preventScroll:true});};list.append(el);
     }
+    put('preview',place(selected)+' · '+length(r.length)+' · '+GameQuality.t('best')+' '+book.best);
+    const sky=Array.from(r.sky).map(c=>('<>()'.includes(c)?'☂':'')+('rR>])'.includes(c)?'→':'←')+('[]()'.includes(c)?'²':'')).join(' ');
+    put('track',sky+(r.loads.length?'   |   '+r.loads.map(mark).join(' '):''));
+    put('panel-copy',goal(r)+'\n'+t(unlocked(selected)?'practiceInfo':'locked'));
+    action.disabled=!unlocked(selected);
+    put('panel-action',t('start'));
   }
-  function render(focus=false) {
-    byId('quality-retry').hidden=!['crossed','paused'].includes(mode);
-    sheet.dataset.mode=mode;
-    put('place',t('stage'+state.stage));
-    put('stage-no','0'+(state.stage+1)+' / 03');
-    [...byId('itinerary').children].forEach((node,i)=>{
-      node.classList.toggle('done',i<state.stage || (mode==='crossed' && i===state.stage));
-      if(i===state.stage) node.setAttribute('aria-current','step'); else node.removeAttribute('aria-current');
-    });
-    pause.disabled=!['walking','paused'].includes(mode);
-    const pauseLabel=t(mode==='paused'?'resume':'pause');
-    pause.dataset.i18nLabel=pause.dataset.i18nTitle='tightrope.'+(mode==='paused'?'resume':'pause');
-    pause.setAttribute('aria-label',pauseLabel); pause.title=pauseLabel;
-    byId('pause-icon').setAttribute('href',mode==='paused'?'#i-play':'#i-pause');
-    byId('help').disabled=mode==='help';
-    byId('left').disabled=byId('right').disabled=mode!=='walking';
-    byId('start').hidden=mode!=='ready'; byId('balance').hidden=mode==='ready';
-    const open=!['ready','walking'].includes(mode);
-    panelLayer.hidden=!open;
-    byId('results').hidden=mode!=='crossed';
-    const place=t('stage'+state.stage);
-    const final=state.stage===RopeWalk.routes.length-1;
-    if (open) {
-      let title, copy, button;
-      if(mode==='help') {title=t('help'); copy=t('rules'); button=t('close');}
-      if(mode==='paused') {title=t('paused'); copy=t('pauseCopy'); button=t('resume');}
-      if(mode==='fell') {title=t('fell'); copy=t('fallCopy',{distance:distance(state.distance)}); button=t('retry');}
-      if(mode==='crossed') {
-        title=t(final?'finish':'crossed');
-        copy=final?t('total',{score:integers.format(scores.reduce((sum,r)=>sum+r.points,0))}):
-          t('crossedCopy',{place,length:distance(RopeWalk.routes[state.stage+1].length)});
-        button=t(final?'replay':'next'); resultCells(scores[state.stage]);
+  function cells(items){
+    $('results').replaceChildren(...items.map(([key,value,info])=>{
+      const div=document.createElement('div');
+      for(const [tag,text] of [['span',t(key)],['b',value],['small',info]]){
+        if(text===undefined)continue;
+        const child=document.createElement(tag);child.textContent=text;div.append(child);
       }
-      put('panel-title',title); put('panel-copy',copy); put('panel-action',button);
-      byId('panel-body').tabIndex=mode==='help'?0:-1;
-      if(focus) {byId('panel-body').scrollTop=0; panel.scrollTop=0; panel.focus({preventScroll:true});}
+      return div;
+    }));
+  }
+  function dialog(focus){
+    const end=s.kind==='endless',practice=s.kind==='practice',lastStage=s.stage===29;
+    $('picker').hidden=mode!=='map';
+    $('free').hidden=mode!=='map';
+    $('results').hidden=mode!=='crossed'&&!(mode==='fell'&&end);
+    $('menu').hidden=['help','map'].includes(mode);
+    $('practice').hidden=$('close').hidden=mode!=='map';
+    $('quality-retry').hidden=!['paused','crossed'].includes(mode)&&!(mode==='fell'&&practice);
+    action.disabled=false;
+    if(mode==='map'){
+      put('panel-title',t('map')+' · '+R.book.rows.reduce((sum,r)=>sum+stars(r.medals).split('★').length-1,0)+' / 90 ★');
+      map();
     }
-    byId('timerBox').title=t('time'); byId('distanceBox').title=t('distance');
-    readings(mode==='fell'?1:0);
+    else {
+      let title,copy,cta;
+      if(mode==='help'){
+        title=t('help');copy=t('rules')+'\n\n'+t('guide')+'\n\n'+t('medalGuide');cta='close';
+      }else if(mode==='paused'){
+        title=t('paused');copy=t('pauseCopy')+'\n'+(end?t('endless')+' · '+length(total+s.distance):goal(s.route));cta='resume';
+      }else if(mode==='fell'){
+        title=t('fell');copy=t('fallCopy',{distance:length(s.distance)})+'\n'+(s.angle>0?'46° →':'← −46°')+'  ·  '+t(s.energy<18?'tired':'leaning');
+        cta=practice?'rewind':'retry';
+        if(end){
+          title=t('endless');copy=t('lost')+' · '+pad(s.stage);
+          cells([['distance',length(total+s.distance)],['show',points+s.bonus],['record',length(R.book.metres),R.book.show+' ✦']]);
+        }
+      }else if(mode==='crossed'){
+        const result=W.reward(s);
+        title=practice?GameQuality.t('practice'):t(lastStage?'finish':'crossed');
+        copy=goal(s.route,result)+'\n'+(practice?t('saves',{n:rescues}):lastStage?
+          t('total',{score:R.book.rows.reduce((sum,v)=>sum+v.best,0)}):t('next')+' · '+place(s.stage+1)+' · '+length(W.routes[s.stage+1].length));
+        if(!practice&&s.stage===2&&openingScores.filter(Boolean).length===3)
+          copy+='  ·  Ⅰ–Ⅲ  '+openingScores.reduce((a,b)=>a+b,0);
+        cells([['stability',result.stability+'%',decimal.format(result.time)+' s'],['score',result.points,'+'+s.bonus],['show',result.show,practice?undefined:GameQuality.t('best')+' '+row(s.stage).best]]);
+        cta=practice?(unlocked(s.stage)?'tour':'practiceAgain'):lastStage?'replay':'next';
+      }
+      put('panel-title',title);put('panel-copy',copy);put('panel-action',t(cta));
+    }
+    if(R.temporary&&mode!=='help')$('panel-copy').append(' · '+t('temporary'));
+    $('panel-body').tabIndex=mode==='help'?0:-1;
+    if(focus){$('panel-body').scrollTop=0;panel.scrollTop=0;panel.focus({preventScroll:true});}
   }
-  GameQuality.button('quality-retry','retry',()=>{
-    if(['crossed','paused'].includes(mode)) begin(state.stage);
-  },action);
-  function updateMode(next, focus=true) {
-    cancelAnimationFrame(frame); frame=0; last=null; bank=0; resetInput(); mode=next;
-    render(focus);
-    if (mode==='walking') frame=requestAnimationFrame(tick);
-    if (mode==='fell' && !reducedMotion.matches) {
-      fallStart=performance.now();
-      readings(0); frame=requestAnimationFrame(fallFrame);
+  function render(focus=false){
+    const open=!['walking','ready'].includes(mode);
+    sheet.dataset.mode=mode;
+    put('place',s.kind==='tour'?place(s.stage):s.kind==='endless'?t('endless'):GameQuality.t('practice'));
+    put('stage-no',s.kind==='endless'?'∞ '+pad(s.stage):pad(s.stage)+' / 30');
+    put('summary',stars(row(s.stage)?.medals||0)+'   '+GameQuality.t('best')+' '+(row(s.stage)?.best||0)+'    ·    ∞ '+length(R.book.metres)+(R.temporary?' · '+t('temporary'):''));
+    $('pause').disabled=!['walking','paused'].includes(mode);
+    const key=mode==='paused'?'resume':'pause';
+    $('pause').dataset.i18nLabel=$('pause').dataset.i18nTitle='tightrope.'+key;
+    $('pause').ariaLabel=$('pause').title=t(key);
+    $('pause-icon').setAttribute('href',key==='resume'?'#i-play':'#i-pause');
+    $('help').disabled=mode==='help'||mode==='map';
+    $('panel-layer').hidden=!open;
+    $('timerBox').title=t('time');$('distanceBox').title=t('distance');
+    $('counts').title=goal(s.route);
+    $('journey').querySelectorAll('b').forEach(el=>el.remove());
+    for(const m of s.route.loads){
+      const pin=document.createElement('b');
+      pin.style.left=100*m.at/s.route.length+'%';
+      pin.className=m.side?'streamer':'lamp';$('journey').append(pin);
+    }
+    $('stunt').title=t('try');$('brace').title=t('low');
+    if(open)dialog(focus);
+    read(mode==='fell'?1:0);
+  }
+  function change(next,focus=true){
+    cancelAnimationFrame(frame);frame=0;last=null;bank=0;reset();mode=next;render(focus);
+    if(mode==='walking')frame=requestAnimationFrame(tick);
+    if(mode==='fell'&&!motion.matches){
+      fallStart=performance.now();read(0);frame=requestAnimationFrame(fallFrame);
     }
   }
-  function fallFrame(now) {
-    frame=0;
-    if(mode!=='fell'||document.hidden) return;
-    const p=Math.min(1,(now-fallStart)/320);
-    readings(p*p);
-    if (p<1) frame=requestAnimationFrame(fallFrame);
+  function fallFrame(now){
+    if(mode!=='fell'||document.hidden)return;
+    const p=Math.min(1,(now-fallStart)/320);read(p*p);
+    if(p<1)frame=requestAnimationFrame(fallFrame);
   }
-  function tick(now) {
-    frame=0;
-    if (mode!=='walking') return;
-    if(document.hidden) {updateMode('paused');return;}
-    if (last!==null) bank+=Math.min(.1,Math.max(0,(now-last)/1000));
+  const snapshot=()=>({...s,marks:s.marks.slice()});
+  function logPractice(){
+    if(s.kind!=='practice')return;
+    if(!trail.length||s.distance-trail[trail.length-1].distance>=1)trail.push(snapshot());
+    if(trail.length>5)checkpoint=trail.shift();
+  }
+  function settle(){
+    if(s.kind==='endless'){
+      if(s.status==='crossed'){
+        total+=s.route.length;points+=W.reward(s).show;
+        R.run(total,points);
+        s=W.start(s.stage+1,'endless',Math.min(100,s.energy+20));
+        reset();render();return false;
+      }
+      R.run(total+s.distance,points+s.bonus);finalRun=true;
+    }else if(s.kind==='tour'&&s.status==='crossed'){
+      const result=W.reward(s);
+      if(s.stage<3)openingScores[s.stage]=result.points;
+      R.record(s,result);
+    }
+    change(s.status);return true;
+  }
+  function tick(now){
+    if(mode!=='walking')return;
+    if(document.hidden){change('paused');return;}
+    if(last!==null)bank+=Math.min(.1,Math.max(0,(now-last)/1000));
     last=now;
-    while(bank>=RopeWalk.dt) {
-      RopeWalk.step(state,Number(has('right'))-Number(has('left')));
-      bank-=RopeWalk.dt;
-      if(state.status==='fell') {updateMode('fell');return;}
-      if(state.status==='crossed') {scores[state.stage]=RopeWalk.reward(state);updateMode('crossed');return;}
+    while(bank>=W.dt){
+      W.step(s,Number(has('right'))-Number(has('left')),has('brace'));
+      bank-=W.dt;
+      if(s.status!=='walking'){if(settle())return;}
+      else logPractice();
     }
-    readings();
-    frame=requestAnimationFrame(tick);
+    read();frame=requestAnimationFrame(tick);
   }
-  function begin(stage) {
-    state=RopeWalk.start(stage);
-    updateMode('walking',false);
-    if (document.activeElement===action || panel.contains(document.activeElement)) document.activeElement.blur();
+  function storeRun(){
+    if(s.kind==='endless'&&!finalRun)R.run(total+s.distance,points+s.bonus);
   }
-  function togglePause() {
-    if(mode==='walking') updateMode('paused');
-    else if(mode==='paused' && !document.hidden) updateMode('walking');
+  function begin(i,kind='tour'){
+    if(i===0&&kind==='tour')openingScores=[];
+    storeRun();total=points=rescues=0;finalRun=false;
+    s=W.start(i,kind);checkpoint=snapshot();trail=[];change('walking',false);
   }
-  function closeHelp() {
-    updateMode(helpReturn);
-    (helpReturn==='ready'?byId('help'):action).focus({preventScroll:true});
+  function retry(){begin(s.kind==='endless'?0:s.stage,s.kind);}
+  GameQuality.button('quality-retry','retry',retry,action);
+  function pause(){
+    if(mode==='walking')change('paused');
+    else if(mode==='paused'&&!document.hidden)change('walking');
   }
-  action.addEventListener('click',()=>{
-    if(mode==='help') return closeHelp();
-    if(mode==='paused') return togglePause();
-    if(mode==='fell') return begin(state.stage);
-    if(mode==='crossed') {
-      if(state.stage===RopeWalk.routes.length-1) {scores=[];begin(0);} else begin(state.stage+1);
+  function openMap(){
+    R.read();mapReturn=mode;selected=s.kind==='endless'?R.current():s.stage;change('map');
+  }
+  function close(){
+    const previous=mode==='help'?helpReturn:mapReturn;
+    change(previous);if(previous==='ready')$('start').focus({preventScroll:true});
+  }
+  action.onclick=()=>{
+    if(mode==='help')return close();
+    if(mode==='map')return begin(selected);
+    if(mode==='paused')return pause();
+    if(mode==='fell'){
+      if(s.kind!=='practice')return retry();
+      s={...checkpoint,marks:checkpoint.marks.slice()};trail=[];rescues++;return change('walking');
+    }
+    if(mode==='crossed'){
+      if(s.kind==='practice')return begin(s.stage,unlocked(s.stage)?'tour':'practice');
+      begin((s.stage+1)%30);
+    }
+  };
+  $('start').onclick=()=>begin(s.stage);
+  $('free').onclick=$('endless').onclick=()=>begin(0,'endless');
+  $('map').onclick=$('menu').onclick=openMap;
+  $('prev').onclick=()=>{selected-=5;map();};$('more').onclick=()=>{selected+=5;map();};
+  $('practice').onclick=()=>begin(selected,'practice');
+  $('close').onclick=close;
+  $('pause').onclick=pause;
+  $('help').onclick=()=>{helpReturn=mode==='walking'?'paused':mode;change('help');};
+  for(const side of ['left','right','brace','stunt']){
+    const el=$(side);
+    el.onpointerdown=e=>{
+      if(e.button!==0||mode!=='walking')return;
+      e.preventDefault();el.setPointerCapture(e.pointerId);push('p'+e.pointerId,side);
+    };
+    for(const event of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(event,e=>held.delete('p'+e.pointerId));
+    el.oncontextmenu=e=>e.preventDefault();
+    el.onclick=e=>{if(e.detail===0){push('tap',side);held.delete('tap');}};
+  }
+  const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brace',KeyS:'brace',ArrowUp:'stunt',KeyW:'stunt'};
+  window.addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(keys[e.code]&&mode==='walking'){
+      e.preventDefault();if(!e.repeat)push(e.code,keys[e.code]);
+    }else if(['KeyP','Escape'].includes(e.code)&&!e.repeat){
+      e.preventDefault();if(['help','map'].includes(mode))close();else pause();
     }
   });
-  byId('start').addEventListener('click',()=>begin(0));
-  pause.addEventListener('click',togglePause);
-  byId('help').addEventListener('click',()=>{
-    helpReturn=mode==='walking'?'paused':mode;
-    updateMode('help');
-  });
-  for(const side of ['left','right']) {
-    const button=byId(side);
-    button.addEventListener('pointerdown',event=>{
-      if(event.button!==0) return;
-      event.preventDefault();
-      button.setPointerCapture(event.pointerId);
-      push('p'+event.pointerId,side);
-    });
-    for(const name of ['pointerup','pointercancel','lostpointercapture']) {
-      button.addEventListener(name,event=>held.delete('p'+event.pointerId));
-    }
-    button.addEventListener('contextmenu',e=>e.preventDefault());
-    button.addEventListener('click',e=>{
-      if(e.detail===0 && mode==='walking') impulse[side]=state.time+.18;
-    });
+  window.addEventListener('keyup',e=>held.delete(e.code));
+  function leave(){
+    if(mode==='walking')change('paused',false);
+    else {reset();if(mode==='fell'){cancelAnimationFrame(frame);read(1);}}
+    storeRun();
   }
-  const keys={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
-  window.addEventListener('keydown',event=>{
-    if(event.altKey||event.ctrlKey||event.metaKey) return;
-    if(keys[event.code] && mode==='walking') {
-      event.preventDefault();
-      if(!event.repeat) push(event.code,keys[event.code]);
-    } else if((event.code==='KeyP'||event.code==='Escape') && !event.repeat) {
-      if(mode==='help') {event.preventDefault();closeHelp();}
-      else if(mode==='walking'||mode==='paused') {event.preventDefault();togglePause();}
-    }
-  });
-  window.addEventListener('keyup',event=>held.delete(event.code));
-  function leave() {
-    if(mode==='walking') updateMode('paused',false);
-    else {resetInput();if(mode==='fell') {cancelAnimationFrame(frame);readings(1);}}
-  }
-  document.addEventListener('visibilitychange',()=>{if(document.hidden) leave();});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();});
   document.addEventListener('freeze',leave);
-  window.addEventListener('blur',leave); window.addEventListener('pagehide',leave);
-  window.addEventListener('boopland:languagechange',()=>{formatters();render();});
-  function resize() {
-    view.resize(scene.clientWidth,scene.clientHeight);
-    readings(mode==='fell'?1:0);
+  window.addEventListener('blur',leave);window.addEventListener('pagehide',leave);
+  function language(){
+    decimal=new Intl.NumberFormat(BooplandI18n.language,{minimumFractionDigits:1,maximumFractionDigits:1});
+    render();
   }
-  formatters(); resize(); render();
-  new ResizeObserver(resize).observe(scene);
+  const meters=document.querySelector('.meters');
+  function resize(){
+    const holder=innerHeight<=540?sheet:scene;
+    if(meters.parentElement!==holder)holder.append(meters);
+    view.resize(scene.clientWidth,scene.clientHeight);read(mode==='fell'?1:0);}
+  window.addEventListener('boopland:languagechange',language);
+  language();resize();new ResizeObserver(resize).observe(scene);
 })();

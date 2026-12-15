@@ -1,0 +1,26 @@
+{
+  "locales": {
+    "en": {
+      "description": "Follow clues through four districts, collect 24 stamps and tackle three fresh deliveries each day."
+    },
+    "ja": {
+      "description": "手紙を頼りに4つの街区を巡り、24枚の切手を集めよう。日替わりの配達も毎日3通。"
+    },
+    "ko": {
+      "description": "편지 속 단서로 네 동네를 돌며 우표 24장을 모으세요. 매일 새 편지 세 통도 기다려요."
+    },
+    "fr": {
+      "description": "Suivez les indices dans quatre quartiers, collectionnez 24 timbres et livrez trois nouvelles lettres par jour."
+    },
+    "de": {
+      "description": "Folge den Hinweisen durch vier Viertel, sammle 24 Marken und stelle täglich drei neue Briefe zu."
+    },
+    "es": {
+      "description": "Sigue las pistas por cuatro barrios, reúne 24 sellos y reparte tres cartas nuevas cada día."
+    },
+    "pt-BR": {
+      "description": "Siga as pistas por quatro bairros, colecione 24 selos e entregue três novas cartas por dia."
+    }
+  },
+  "description": "读信排邮路，穿过四个街区集齐 24 枚邮戳。每天还有三封新委托。"
+}

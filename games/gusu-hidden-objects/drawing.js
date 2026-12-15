@@ -55,7 +55,7 @@ const GusuDrawing = (() => {
         <image href="pingjiang.webp" clip-path="url(#steps)" width="${W}" height="${H}"/>
       </svg>
       <g clip-path="url(#arch)"><g id="boat-layer"></g></g>
-      <g id="object-layer"></g>
+      <g id="dusk"></g><g id="object-layer"></g>
     </g>`;
   }
 
@@ -140,5 +140,5 @@ const GusuDrawing = (() => {
     }
     return { vessel: boat(s), art };
   }
-  return {W, H, berth, ids, routes, defs, world, dynamic, icon};
+  return {W, H, berth, ids, routes, defs, world, dynamic, icon, sprite, at, shadow};
 })();

@@ -1,0 +1,12 @@
+{
+  "description": "认面单、盖中转章，按顺序连投包裹。挑战每日班，集满星章晋升金牌局长。",
+  "locales": {
+    "en": { "description": "Sort parcels, stamp transfers and bank streak bonuses. Try the daily route or earn stars in career shifts." },
+    "ja": { "description": "小包を仕分け、中継便に押印。日替わり便に挑戦したり、星を集めて郵便局長を目指そう。" },
+    "ko": { "description": "택배를 분류하고 경유 도장을 찍어요. 오늘의 노선에 도전하거나 별을 모아 우체국장이 되세요." },
+    "fr": { "description": "Triez les colis, tamponnez les relais et enchaînez les livraisons sur la tournée du jour." },
+    "de": { "description": "Sortiere Pakete, stemple Weiterleitungen ab und liefere auf der täglichen Tour in der richtigen Reihenfolge." },
+    "es": { "description": "Clasifica paquetes y sella las escalas. Prueba la ruta diaria o gana estrellas para ascender." },
+    "pt-BR": { "description": "Separe os pacotes e carimbe as escalas. Encare a rota diária ou ganhe estrelas para subir de cargo." }
+  }
+}

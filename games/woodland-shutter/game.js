@@ -5,21 +5,31 @@
   const ns = 'http://www.w3.org/2000/svg';
   const two = n => String(n).padStart(2,'0');
   const stage = $('stage'), dialog = $('dialog'), body = $('dialog-body');
-  const albumKey = 'boopland.woodland-shutter.journal.v1';
-  const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const save = (k,v) => { try { localStorage.setItem(k,v); } catch { /* still playable in memory */ } };
-  let best = Array(6).fill(0);
-  try {
-    const saved = JSON.parse(read(albumKey));
-    if (Array.isArray(saved)) best = best.map((_,i) =>
-      Number.isInteger(saved[i]) && saved[i]>=40 && saved[i]<=100 ? saved[i] : 0);
-  } catch { /* An old or interrupted save starts a new journal. */ }
-  let state = F.outing(), view, background, nextPlate = 0;
-  let sound = read(albumKey+'.audio') === 'on', audio = null;
-  let latest = null, noteTimer = 0, visibleNote = '', phaseKey = '', locked = false;
-  let previousTime = null, raf = 0, lastDraw = -1, dialogView = null, pointer = null;
-  const held = new Set(), plates = new Map();
-
+  const J=WoodlandJournal;
+  let memory=false;
+  const read=k=>{try{return localStorage.getItem(k)}catch{memory=true;return null}};
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{memory=true}};
+  let today=F.daily();
+  const book=J.load(read,today),best=book.best;
+  let state=book.state,view,ready=false;
+  let sound=read(J.legacy+'.audio')==='on',audio=null;
+  let latest=state.shots.at(-1),noteTimer=0,phaseKey='',locked=false;
+  let previousTime=null,raf=0,dialogView=null,pointer=null;
+  const held=new Set();
+  let waiting=!state.shots.length&&!state.time;
+  if(waiting)state.time=3.65;
+  const persist=()=>{if(ready&&!waiting)J.save(book,save)};
+  const put=(el,value)=>{if(el.textContent!==value)el.textContent=value};
+  const label=(el,value)=>{el.title=value;el.setAttribute('aria-label',value)};
+  const routeName=r=>t('site'+Math.floor(r/3))+' · '+t('time'+r%3);
+  const goal=()=>F.brief(state.route,state.route===today.route?today:null);
+  const count=()=>best.filter(Boolean).length+' / 18';
+  const stars=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+  function checkDay(){
+    const date=F.daily();
+    if(today.day===date.day)return;
+    today=date;book.daily={day:today.day,stars:0};translate();
+  }
   function unlockSound() {
     if (!sound) return;
     try {
@@ -59,46 +69,48 @@
   function printLabel(shot){return t('photo',{name:speciesName(shot.index),n:shot.total});}
   function birdDrawing(p,focus) {
     if (!p) return '';
-    const blur=(1-focus)*.85;
+    const blur=(1-focus)*.48;
     return '<g style="filter:blur('+blur.toFixed(2)+'px)">'+Art.liveBird(p)+'</g>';
   }
-  function collectUnusedPlates() {
-    const active = new Set([background,...state.shots.map(s=>s.plate)]);
-    for (const [key,node] of plates) if (!active.has(key)) {node.remove();plates.delete(key);}
-  }
-  function resize() {
-    const w=stage.clientWidth, h=stage.clientHeight;
-    if(w<1||h<1) return;
+
+  const live=()=>F.fieldView(state,view);
+  function resize(){
+    const w=stage.clientWidth,h=stage.clientHeight;
+    if(w<1||h<1)return;
     view=F.world(w,h);
-    const vb='0 0 '+view.w+' '+view.h;
-    if ($('land').getAttribute('viewBox')===vb) return;
-    $('land').setAttribute('viewBox',vb);
-    const plate=document.createElementNS(ns,'g');
-    background='woodland-plate-'+(++nextPlate); plate.id=background;
-    plate.innerHTML=Art.scene(view.w,view.h);
-    $('landscapes').append(plate); plates.set(background,plate); collectUnusedPlates();
-    $('land-use').setAttribute('href','#'+background);
-    refreshScene(true);
+    $('land').setAttribute('viewBox','0 0 '+view.w+' '+view.h);
+    stamp='';refreshScene();
   }
-  function makePrint(shot,cls='') {
-    const cam=shot.camera, vb=[cam.x-cam.w/2,cam.y-cam.h/2,cam.w,cam.h].join(' ');
-    return artSvg('<use href="#'+shot.plate+'"/>'+shot.subject+shot.leafArt+shot.signArt,vb,cls);
+  function makePrint(shot,cls=''){
+    const {camera:c,view:v,time,i,focus}=shot;
+    return artSvg(Art.scene(i,v)+birdDrawing(F.pose(i,time,v),focus)+Art.foreground(i,v)+
+      (time<F.cueEnd?Art.sign(i,v,time):''),[c.x-c.w/2,c.y-c.h/2,c.w,c.h].join(' '),cls);
   }
-  function card(index) {
-    const b=button('',()=>openPanel('species',index),'card'+(best[index]?' caught':''));
-    b.append(textNode('span',two(index+1),'number'));
-    b.append(artSvg(Art.bird(index),'-59 -34 112 65'), textNode('strong',speciesName(index)),
-      textNode('span',best[index]?'✓':'','seal'));
-    const status=best[index]?t('best',{n:best[index]}):t('unknown');
-    b.setAttribute('aria-label',speciesName(index)+' · '+status);
+  const portrait=(i,active=false)=>artSvg(Art.bird(i,active?{wave:1,beak:1}:{}),'-53 -48 100 82');
+  function card(i){
+    const b=button('',()=>openPanel('species',i),'card'+(best[i]?' caught':''));
+    b.dataset.bird=i;
+    const rare=F.rare.includes(i);
+    b.append(textNode('span',rare?'✦ '+t('rare'):two(i+1),'number'),
+      portrait(i),textNode('strong',speciesName(i)),textNode('span',best[i]?'✓':'','seal'));
+    label(b,[speciesName(i),t('act'+i),best[i]?t('best',{n:best[i]}):t('unknown')].join(' · '));
     return b;
   }
-  function guide(container) {
-    container.replaceChildren(...F.birds.map((_,i)=>card(i)));
+  function journal(){
+    put($('count'),count()+' ›');
+    put($('visitors'),t('visitors'));
+    $('guide').replaceChildren(...F.routes[state.route].map(card));
+    stamp='';
   }
-  function journal() {
-    $('count').textContent=best.filter(Boolean).length+' / 6';
-    guide($('guide'));
+  function summary(){
+    const r=state.route,daily=r===today.route;
+    put($('daily'),(book.daily.stars===3?'✓ ':'✦ ')+t('daily'));
+    put($('route').querySelector('span'),routeName(r));
+    const g=goal();
+    put($('mission'),stars(F.stars(state.shots,g))+'  '+(daily?t('daily'):t('mission'))+' ›');
+    label($('mission'),speciesName(g.target)+' · '+t('act'+g.target));
+    label($('route'),t('routes')+' · '+routeName(r));
+    put($('print-note'),latest?printLabel(latest):t('rule'));
   }
   function roll() {
     $('film').textContent=two(state.film);
@@ -111,11 +123,15 @@
         b.setAttribute('aria-label',t('frame',{n:i+1})+' · '+printLabel(shot)); strip.append(b);
       }
     }
-    $('print-note').textContent=latest?printLabel(latest):t('rule');
-    $('focus').disabled=!state.film;
+
+    summary();
+    $('next').disabled=$('focus').disabled=!state.film;
     const shotLabel=$('shoot').querySelector('span');
     shotLabel.dataset.i18n='woodland-shutter.'+(state.film?'shutter':'review');
-    shotLabel.textContent=t(state.film?'shutter':'review');
+    put(shotLabel,t(state.film?'shutter':'review'));
+    put($('next').querySelector('span'),t('next'));
+    label($('next'),t('skip'));label($('film-button'),t('review'));
+    label($('pause'),t('pause'));label($('count'),t('guide'));
   }
   function audioButton(){
     const b=$('sound'), label=t(sound?'mute':'unmute');
@@ -123,16 +139,32 @@
     $('speaker').setAttribute('href',sound?'#ic-sound':'#ic-muted');
     $('book-button').title=t('guide');
   }
-  function caption() {
-    const index=F.current(state), bird=F.pose(index,state.time,view);
-    const phase = bird ? (bird.moment?'moment':'perched') : state.time<F.cueEnd ? F.birds[index].cue : 'departed';
-    if(phaseKey!==index+'-'+phase) {
-      if(phase==='moment' || (!bird && state.time<F.cueEnd)) tone('sign');
-      phaseKey=index+'-'+phase;
+
+  let stamp='';
+  function caption(b,cam){
+    const i=F.current(state);
+    const phase=b?(b.moment?'moment':b.ready?'ready':'perched'):state.time<F.cueEnd?F.birds[i].cue:'departed';
+    if(phaseKey!==i+'-'+phase){
+      if(phase==='moment'||(!b&&state.time<F.cueEnd))tone('sign');
+      phaseKey=i+'-'+phase;
     }
-    const text = latest && noteTimer>0 ? printLabel(latest) :
-      t(phase,{name:speciesName(index),action:t('act'+index)});
-    if (visibleNote!==text) { $('cue').textContent=text; visibleNote=text; }
+    const args={name:speciesName(i),action:t('act'+i)};
+    const hint=waiting?t('start'):b&&!state.focusing&&!b.moment?t('tap',{name:args.name}):
+      b&&state.focusing&&!b.moment&&!b.ready?t('watch',{action:args.action}):t(phase,args);
+    put($('cue'),latest&&noteTimer>0?printLabel(latest)+' · '+advice(latest):hint);
+    const estimate=F.score(b,cam,state.focus,F.leaves(i,live()));
+    const mode=!estimate.visible?t('aim'):estimate.visible<.97?t('hidden'):t(estimate.lead?'lead':'center')+' '+estimate.position+'/40';
+    put($('framing'),mode);
+    put($('pose'),b?.moment?'✦ '+args.action:!waiting&&b?.ready?'… '+args.action:'');
+    $('pose').classList.toggle('now',!!b?.moment);
+  }
+  function advice(s){
+    if(!s.visible)return t('aim');
+    if(s.visible<.97)return t('hidden');
+    if(s.clarity<37)return t('needFocus');
+    if(s.position<35)return t('aim');
+    if(!s.action)return t('timing');
+    return '✦ '+t('act'+s.index);
   }
   function focusIndicator() {
     const isLocked=state.focus>=.995;
@@ -144,29 +176,34 @@
     if($('focus-label').textContent!==label) $('focus-label').textContent=label;
     $('focus').setAttribute('aria-pressed',String(state.focusing));
   }
-  let leafStamp='';
-  function drawFinder(){
-    const cam=F.viewfinder(state,view); $('finder').setAttribute('transform','translate('+cam.x+' '+cam.y+')');
-  }
-  function refreshScene(force=false) {
-    if(!view) return;
-    const index=F.current(state), stamp=background+'-'+index;
-    if(leafStamp!==stamp) { $('leaves').innerHTML=Art.foreground(index,view); leafStamp=stamp; }
-    const step=Math.floor(state.time*16);
-    if(force || step!==lastDraw) {
-      $('creature').innerHTML=birdDrawing(F.pose(index,state.time,view),state.focus);
-      $('signal').innerHTML=state.time<F.cueEnd ? Art.sign(index,view,state.time):'';
-      lastDraw=step;
+
+  function refreshScene(){
+    if(!view)return;
+    const i=F.current(state),v=live(),key=i+'-'+state.drift;
+    if(key!==stamp){
+      $('land-use').innerHTML=Art.scene(i,v);
+      $('leaves').innerHTML=Art.foreground(i,v);
+      $('guide').querySelectorAll('button').forEach(b=>b.classList.toggle('active',+b.dataset.bird===i));
+      stamp=key;
     }
-    drawFinder(); focusIndicator(); caption();
+    const b=F.pose(i,state.time,v),cam=F.viewfinder(state,v);
+    $('creature').innerHTML=birdDrawing(b,waiting?1:state.focus);
+    $('signal').innerHTML=state.time<F.cueEnd?Art.sign(i,v,state.time):'';
+    $('finder').setAttribute('transform','translate('+cam.x+' '+cam.y+')');
+    $('lead').setAttribute('cx',-F.birds[i].face*cam.w/6);
+    $('timeline').firstElementChild.style.transform='scaleX('+(state.time/F.visitEnd)+')';
+    focusIndicator();caption(b,cam);
   }
   function resetInputs(){ held.clear();pointer=null;previousTime=null; }
   function stopLoop(){cancelAnimationFrame(raf);raf=0;resetInputs();}
-  function startLoop(){if(!raf && !dialogView && !document.hidden && state.film) raf=requestAnimationFrame(loop);}
+  function startLoop(){if(ready && !waiting && !raf && !dialogView && !document.hidden && state.film) raf=requestAnimationFrame(loop);}
   function loop(now){
     raf=0;
     if(document.hidden||dialogView||!state.film) {previousTime=null;return;}
     const dt=previousTime===null ? 0 : Math.min((now-previousTime)/1000,.08);
+    // Advance the simulation and paint together. Shutter presses between
+    // frames then always score the exact pose visible on screen.
+    if(previousTime!==null && dt<.031){startLoop();return}
     previousTime=now;
     const dx=Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft'));
     const dy=Number(held.has('ArrowDown'))-Number(held.has('ArrowUp'));
@@ -174,74 +211,148 @@
       const cam=F.viewfinder(state,view), dist=dt*225/Math.hypot(dx,dy);
       F.aimAt(state,cam.x+dx*dist,cam.y+dy*dist,view);
     }
-    F.tick(state,dt,view); noteTimer-=dt; refreshScene();startLoop();
+    if(!view){startLoop();return} F.tick(state,dt,view); noteTimer-=dt; refreshScene();if(now-dayChecked>5000){dayChecked=now;checkDay()}startLoop();
   }
+
+  let dayChecked=0;
+  function engage(){waiting=false;startLoop()}
   function focus(){
-    if(dialogView||!state.film) return;
-    unlockSound();state.focusing=true;noteTimer=0;focusIndicator();caption();
+    if(!ready||dialogView||!state.film)return;
+    engage();unlockSound();state.focusing=true;noteTimer=0;refreshScene();
   }
   function shoot(){
-    if(dialogView||!view) return;
+    if(!ready||dialogView||!view)return;
     if(!state.film){openPanel('results');return;}
-    unlockSound();
-    const i=F.current(state), cam=F.viewfinder(state,view), b=F.pose(i,state.time,view);
-    const shot=F.shoot(state,view);
-    shot.plate=background; shot.camera=cam;shot.subject=birdDrawing(b,state.focus);
-    shot.leafArt=$('leaves').innerHTML;
-    shot.signArt=state.time<F.cueEnd ? Art.sign(i,view,state.time):'';
-    latest=shot;noteTimer=1.9;
-    if(shot.index!==null && shot.total>=40 && shot.total>best[shot.index]){
-      best[shot.index]=shot.total;save(albumKey,JSON.stringify(best));journal();
-    }
+    engage();unlockSound();checkDay();
+    latest=F.shoot(state,view);noteTimer=1.65;
+    J.record(book,today);persist();
+    if(latest.total>=40)journal();
     tone('shot');
     const flash=$('flash');flash.classList.remove('fired');void flash.offsetWidth;flash.classList.add('fired');
-    roll();refreshScene(true);
-    if(!state.film) openPanel('results');
+    roll();refreshScene();
+    if(!state.film)openPanel('results');
   }
-  function newOuting(){
-    state=F.outing(Math.random,true);leafStamp='';latest=null;noteTimer=0;phaseKey='';lastDraw=-1;locked=false;
-    collectUnusedPlates();roll();refreshScene(true);closePanel();
+  function newOuting(r=state.route,target=null){
+    checkDay();
+    state=book.state=F.outing(Math.random,true,r,target??(r===today.route?today.target:null));
+    latest=null;noteTimer=0;phaseKey='';locked=false;waiting=false;
+    persist();journal();roll();refreshScene();closePanel();
+  }
+  function requestTrip(r,target){
+    if(state.shots.length&&state.film)return openPanel('confirm',{r,target});
+    newOuting(r,target);
+  }
+  function briefPanel(r,day,shots){
+    const g=F.brief(r,day),lines=F.progress(shots,g);
+    const box=textNode('div','','brief');
+    const target=textNode('div','','target');
+    target.append(portrait(g.target,true),textNode('h3',speciesName(g.target)+' · '+t('act'+g.target)));
+    box.append(target);
+    [t('variety'),t('task',{n:g.min}),t('style'+g.style,{n:g.min})].forEach((str,i)=>{
+      const [n,max]=lines[i],line=textNode('div','','task'+(n>=max?' done':''));
+      line.append(textNode('span',str),textNode('b',(n>=max?'✓ ':'')+Math.min(n,max)+'/'+max));
+      box.append(line);
+    });
+    return box;
+  }
+  function scoreDetails(s){
+    const table=textNode('dl','','scores');
+    for(const [k,m] of [['position',40],['clarity',40],['action',20]]){
+      const row=document.createElement('div');
+      row.append(textNode('dt',t(k)+(k==='position'&&s.visible?' · '+t(s.lead?'lead':'center'):'')),textNode('dd',s[k]+' / '+m));table.append(row);
+    }
+    return table;
   }
   function panelContents(){
     if(!dialogView)return;
-    const {mode,index}=dialogView;
-    body.replaceChildren(); const title=$('dialog-title');
+    const {mode,index}=dialogView,r=state.route;
+    const title=$('dialog-title'),p=str=>textNode('p',str,'plate-desc');
+    const primary=(str,fn)=>button(str,fn,'primary');
+    const link=(str,fn)=>button(str,fn,'link');
+    const go=m=>()=>openPanel(m);
+    const resume=()=>primary(t(state.film?'resume':'review'),state.film?closePanel:go('results'));
+    body.replaceChildren();dialog.dataset.mode=mode;
     if(mode==='help'){
       title.textContent=t('help');
-      const list=document.createElement('ol');list.className='help-list';
-      for(let i=0;i<4;i++) list.append(textNode('li',t('helpStep'+i)));
-      body.append(list,button(t('okay'),closePanel,'primary'));
-    } else if(mode==='guide'){
-      title.textContent=t('guide')+' · '+best.filter(Boolean).length+'/6';
-      const cards=document.createElement('div');cards.className='guide-grid dialog-guide';
-      guide(cards);body.append(cards,textNode('p',t('rule'),'plate-desc'));
-      if(state.shots.length) body.append(button(t('review'),()=>openPanel('results'),'primary'));
-    } else if(mode==='species'){
-      title.textContent=speciesName(index);
-      body.append(artSvg(Art.bird(index),'-59 -34 112 65','detail-art'),
-        textNode('p',t('act'+index)+' · '+(best[index]?t('best',{n:best[index]}):t('unknown')),'plate-desc'),
-        button(t('guide'),()=>openPanel('guide'),'primary'));
-    } else if(mode==='print'){
-      const shot=state.shots[index];title.textContent=t('frame',{n:two(index+1)});
-      body.append(makePrint(shot,'large-print'),textNode('h3',printLabel(shot),'plate-desc'));
-      const scores=document.createElement('dl');scores.className='scores';
-      for(const [key,max] of [['position',40],['clarity',40],['action',20]]){
-        const line=document.createElement('div');
-        line.append(textNode('dt',t(key)),textNode('dd',shot[key]+' / '+max));scores.append(line);
+      const list=textNode('ol','','help-list');
+      for(let i=0;i<6;i++)list.append(textNode('li',t('helpStep'+i)));
+      body.append(list,primary(t('okay'),closePanel));
+    }else if(mode==='routes'){
+      title.textContent=t('routes');
+      for(let site=0;site<3;site++){
+        const row=textNode('div','','route-list');
+        body.append(textNode('h3',t('site'+site)),row);
+        for(let j=0;j<3;j++){
+          const k=3*site+j,d=k===today.route;
+          const btn=button('',()=>openPanel('trip',k),k===r?'chosen':'');
+          btn.dataset.route=k;
+          btn.append(textNode('strong',(d?'✦ ':'')+t('time'+j)),portrait(F.routes[k][0]),textNode('span',stars(book.records[k])));
+          row.append(btn);
+        }
       }
-      body.append(scores,button(t('review'),()=>openPanel('results'),'primary'));
-    } else {
+      body.append(p(t('rareHelp')),link(t('daily'),go('daily')));
+    }else if(['trip','daily','mission'].includes(mode)){
+      const k=mode==='trip'?index:mode==='daily'?today.route:r;
+      const day=k===today.route&&mode!=='trip'?today:null;
+      title.textContent=day?t('daily'):t('mission');
+      body.append(p(routeName(k)+'   '+stars(day?book.daily.stars:book.records[k])),
+        briefPanel(k,day,state.route===k?state.shots:[]));
+      const visitors=textNode('div','','visitors');
+      for(const i of F.routes[k])visitors.append(card(i));
+      body.append(visitors,p(t('criteria')));
+      if(k===r&&state.film)body.append(resume());
+      body.append(primary(t(k===r?'retry':'travel'),()=>requestTrip(k,F.brief(k,day).target)));
+      if(k===today.route)body.append(link(t(day?'mission':'daily'),()=>openPanel(day?'trip':'daily',k)));
+      body.append(link(t('routes'),go('routes')));
+    }else if(mode==='confirm'){
+      title.textContent=t('retry');
+      body.append(p(t('replace')),primary(t('travel'),()=>newOuting(index.r,index.target)),resume());
+    }else if(mode==='pause'){
+      title.textContent=t('pause');
+      body.append(p(routeName(r)),resume(),link(t('review'),go('results')),link(t('retry'),()=>requestTrip(r)),link(t('guide'),go('guide')));
+    }else if(mode==='guide'){
+      title.textContent=t('guide')+' · '+count();
+      body.append(p(t('rule')),p(t('rareHelp')));
+      for(let j=0;j<3;j++){
+        const grid=textNode('div','','visitors');
+        grid.append(...F.birds.slice(j*6,j*6+6).map((_,k)=>card(j*6+k)));
+        body.append(grid);
+      }
+      body.append(link(t('review'),go('results')));
+    }else if(mode==='species'){
+      const s=book.album[index];
+      title.textContent=speciesName(index);
+      if(s)body.append(makePrint(s,'large-print'),p(routeName(s.view.route)+' · '+printLabel(s)),scoreDetails(s));
+      else body.append(artSvg(Art.bird(index,{wave:1,beak:1}),'-53 -51 102 87','detail-art'));
+      body.append(p(t('act'+index)+' · '+(best[index]?t('best',{n:best[index]}):t('unknown'))));
+      if(best[index]&&!s)body.append(p(t('legacy')));
+      body.append(p(t('find')));
+      F.routes.forEach((pool,k)=>{if(pool.includes(index))body.append(link(routeName(k)+' ›',()=>openPanel('trip',k)))});
+      body.append(primary(t('guide'),go('guide')));
+    }else if(mode==='print'){
+      const shot=state.shots[index];title.textContent=t('frame',{n:two(index+1)});
+      body.append(makePrint(shot,'large-print'),p(printLabel(shot)),scoreDetails(shot),p(advice(shot)),primary(t('review'),go('results')));
+    }else{
       title.textContent=t('roll');
-      const total=document.createElement('div');total.className='total-line';
-      total.append(textNode('span',t('total')),textNode('b',String(state.shots.reduce((s,p)=>s+p.total,0))));
-      const grid=document.createElement('div');grid.className='print-grid';
+      const total=textNode('div','','total-line');
+      total.append(textNode('span',t('total')),textNode('b',String(state.shots.reduce((s,p)=>s+p.total,0))+' / 600'));
+      const grid=textNode('div','','print-grid');
       state.shots.forEach((shot,i)=>{
         const b=button('',()=>openPanel('print',i),'print');
         b.append(makePrint(shot),textNode('span',two(i+1)+' · '+printLabel(shot)));grid.append(b);
       });
-      body.append(total,grid,button(t(state.film?'resume':'retry'),state.film?closePanel:newOuting,'primary'));
+      body.append(total,grid);
+      if(!state.shots.length)body.append(p(t('start')));
+      const tasks=[null,...(today.route===r?[today]:[])];
+      for(const day of tasks){
+        const n=F.stars(state.shots,F.brief(r,day));
+        body.append(textNode('h3',t(day?'daily':'mission')+' · '+stars(n),'outcome'),briefPanel(r,day,state.shots));
+      }
+      body.append(state.film?resume():primary(t('retry'),()=>newOuting()),link(t('routes'),go('routes')),link(t('guide')+' · '+count(),go('guide')));
     }
+    if(memory)body.prepend(p(t('memory')));
   }
+
   function openPanel(mode,index=null){
     stopLoop();dialogView={mode,index};panelContents();
     if(!dialog.open)dialog.showModal();
@@ -263,11 +374,11 @@
     if(!view||dialogView||!state.film)return;
     const box=$('land').getBoundingClientRect();
     F.aimAt(state,(e.clientX-box.left)*view.w/box.width,(e.clientY-box.top)*view.h/box.height,view);
-    drawFinder();
+    refreshScene();
   }
   stage.addEventListener('pointerdown',e=>{
     if(e.button!==0||pointer!==null)return;
-    unlockSound();pointer=e.pointerId;stage.setPointerCapture(e.pointerId);aim(e);
+    unlockSound();pointer=e.pointerId;stage.setPointerCapture(e.pointerId);aim(e);focus();
   });
   stage.addEventListener('pointermove',e=>{if(pointer===e.pointerId) aim(e);});
   stage.addEventListener('lostpointercapture',e=>{if(pointer===e.pointerId)pointer=null;});
@@ -275,7 +386,7 @@
   document.addEventListener('keydown',e=>{
     if(e.code==='Space' && shutterKeyHeld){e.preventDefault();return;}
     if(dialogView || e.altKey || e.ctrlKey || e.metaKey)return;
-    if(e.code.startsWith('Arrow')){e.preventDefault();held.add(e.code);}
+    if(e.code.startsWith('Arrow')){e.preventDefault();engage();held.add(e.code);}
     else if(e.code==='KeyF'){e.preventDefault();if(!e.repeat)focus();}
     else if(e.code==='Space'){
       if(document.activeElement?.closest('button,a') && document.activeElement!==$('shoot') && document.activeElement!==$('focus'))return;
@@ -288,15 +399,24 @@
   });
   window.addEventListener('blur',()=>{shutterKeyHeld=false;resetInputs();});
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){stopLoop();if(audio?.state==='running')audio.suspend().catch(()=>{});}
-    else {unlockSound();startLoop();}
+    if(document.hidden){persist();stopLoop();if(audio?.state==='running')audio.suspend().catch(()=>{});}
+    else {checkDay();unlockSound();startLoop();}
   });
-  window.addEventListener('pagehide',stopLoop);window.addEventListener('pageshow',startLoop);
+  window.addEventListener('pagehide',()=>{persist();stopLoop()});window.addEventListener('pageshow',startLoop);
   // Expose on the press edge, including a second finger while the first holds the frame.
+  // A touch can synthesize its click on the newly opened results sheet.
+  // Require a fresh press before allowing any pointer action on that sheet.
+  let openedOnPress=false;
+  document.addEventListener('pointerdown',()=>{openedOnPress=false},true);
+  document.addEventListener('click',e=>{
+    if(openedOnPress && e.detail && dialog.contains(e.target)){
+      e.preventDefault();e.stopImmediatePropagation();openedOnPress=false;
+    }
+  },true);
   function cameraControl(element, action) {
     element.addEventListener('pointerdown',event=>{
       if(event.button!==0 || element.disabled)return;
-      event.preventDefault();element.focus({preventScroll:true});action();
+      event.preventDefault();element.focus({preventScroll:true});action();openedOnPress=dialog.open;
     });
     // Keyboard and assistive activation dispatch a click without a pointer press.
     element.addEventListener('click',event=>{if(event.detail===0)action();});
@@ -304,9 +424,36 @@
   cameraControl($('shoot'),shoot);cameraControl($('focus'),focus);
   $('help').onclick=()=>openPanel('help');$('book-button').onclick=()=>openPanel('guide');
   $('dismiss').onclick=closePanel;
-  $('sound').onclick=()=>{sound=!sound;save(albumKey+'.audio',sound?'on':'off');unlockSound();audioButton();};
-  function translate(){audioButton();journal();roll();refreshScene(true);panelContents();}
+  $('sound').onclick=()=>{sound=!sound;save(J.legacy+'.audio',sound?'on':'off');unlockSound();audioButton()};
+  $('pause').onclick=()=>openPanel('pause');
+  $('daily').onclick=()=>{checkDay();openPanel('daily')};
+  $('route').onclick=()=>openPanel('routes');
+  $('mission').onclick=()=>openPanel('mission');
+  $('film-button').onclick=()=>openPanel('results');
+  $('count').onclick=()=>openPanel('guide');
+  $('next').onclick=()=>{
+    if(dialogView||!state.film)return;
+    engage();F.next(state);noteTimer=0;refreshScene();
+  };
+  function translate(){audioButton();journal();roll();refreshScene();panelContents()}
   window.addEventListener('boopland:languagechange',translate);
-  resize();new ResizeObserver(resize).observe(stage);translate();startLoop();
+  window.addEventListener('storage',event=>{
+    if(event.key!==J.key)return;
+    J.merge(book,J.load(read,today));
+    translate();
+  });
+  function preload(name){
+    const img=new Image();
+    img.src='./'+name+'.webp';
+    return img.decode();
+  }
+  resize();new ResizeObserver(resize).observe(stage);translate();
+  // A bird from any route or the album can be requested on the first tap.
+  const loading=Promise.all([...F.birds.flatMap((_,i)=>Art.assets(i)),'oak','rowan','reed','rock','piece','hazel','autumn','birch'].map(preload));
+  window.BooplandLoader?.waitFor(loading);
+  loading.then(()=>{
+    ready=true;
+    if(!state.film)openPanel('results');
+    else startLoop();
+  },()=>{ /* Shared loader displays its localized retry and return controls. */ });
 })();
-

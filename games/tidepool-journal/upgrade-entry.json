@@ -1,0 +1,26 @@
+{
+  "description": "循着沙孔和水纹赶海，趁潮水合适完成四季委托，把 50 种海边生物画进图鉴。",
+  "locales": {
+    "en": {
+      "description": "Follow tracks and ripples through four seasons. Time your trips to record 50 species and fill shore requests."
+    },
+    "ja": {
+      "description": "砂穴や波紋を追い、潮に合わせて四季の依頼に挑戦。50種の生き物を図鑑に記そう。"
+    },
+    "ko": {
+      "description": "모래 구멍과 물결을 따라 사계절 의뢰를 해결하고 바닷가 생물 50종을 도감에 담으세요."
+    },
+    "fr": {
+      "description": "Suivez les traces au fil des marées. Remplissez les missions des quatre saisons et notez 50 espèces."
+    },
+    "de": {
+      "description": "Lies die Spuren im Watt, erfülle Aufträge in vier Jahreszeiten und erfasse 50 Arten."
+    },
+    "es": {
+      "description": "Sigue rastros y mareas, cumple encargos en las cuatro estaciones y anota 50 especies."
+    },
+    "pt-BR": {
+      "description": "Siga rastros e marés, cumpra pedidos nas quatro estações e registre 50 espécies."
+    }
+  }
+}

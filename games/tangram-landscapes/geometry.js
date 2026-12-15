@@ -75,7 +75,8 @@ const Tangram = (() => {
       }
     }
     const coverage=Math.min(1,covered/8), overlap=Math.max(0,(8-union)/8);
-    return {coverage,overlap,won:coverage>=0.986 && overlap<=0.008};
+    const outside=Math.max(0,(union-covered)/8);
+    return {coverage,overlap,outside,won:pieces.length===7 && coverage>=1-eps && outside<=eps && overlap<=eps};
   }
   // Split the edges at T-junctions before cancelling shared segments. Only
   // the actual silhouette perimeter (including holes) is magnetic.
@@ -118,6 +119,85 @@ const Tangram = (() => {
     }
     return vertex || edge || {x:0,y:0};
   }
-  return {blocks, polygon, center, bounds, edges, outline, measure, alignment};
+  // Convex SAT. Shared edges / tips are allowed.
+  function intersects(a,b){
+    for(const shape of [a,b]){
+      for(let i=0,j=shape.length-1;i<shape.length;j=i++){
+        const x=shape[i][1]-shape[j][1],y=shape[j][0]-shape[i][0];
+        let al=Infinity, ah=-Infinity, bl=Infinity, bh=-Infinity;
+        for(const p of a){const v=p[0]*x+p[1]*y;al=Math.min(v,al);ah=Math.max(v,ah)}
+        for(const p of b){const v=p[0]*x+p[1]*y;bl=Math.min(v,bl);bh=Math.max(v,bh)}
+        if(ah<=bl+eps || bh<=al+eps)return false;
+      }
+    }
+    return true;
+  }
+  const size=[2,2,1,1,1,.5,.5];
+  const signature=poly=>poly.map(p=>p.map(v=>Math.round(v*1e6)).join(',')).sort().join('|');
+  const pieceType=[0,0,2,3,4,5,5];
+  const poseKey=p=>signature(polygon({...p,x:0,y:0}));
+  // Search a finite set of vertex-aligned dissections for magnets and hints.
+  // Scoring never depends on this set. A new drawing always contributes its own vertices.
+  function solve(tiles){
+    const area=bounds(tiles.flat()), vertices=tiles.flat(), options=[], result=[];
+    for(const id of [0,2,3,4,5]){
+      const orientations=new Set(), seen=new Set(), list=options[id]=[];
+      for(const flip of id===4?[false,true]:[false])for(let turn=0;turn<8;turn++){
+        const p={id,turn,flip,x:0,y:0}, key=poseKey(p);
+        if(orientations.has(key))continue;
+        orientations.add(key);
+        const local=polygon(p), b=bounds(local);
+        for(const [u,v] of local)for(const [a,bv] of vertices){
+          const x=a-u, y=bv-v;
+          if(x+b.l<area.l-eps||x+b.r>area.r+eps||y+b.t<area.t-eps||y+b.b>area.b+eps)continue;
+          const k=key+'@'+Math.round(x*1e6)+','+Math.round(y*1e6);
+          if(seen.has(k))continue;
+          seen.add(k);
+          const poly=polygon({...p,x,y});
+          if(measure(tiles,[poly]).coverage*8>=size[id]-eps)list.push({...p,x,y,key,poly,index:list.length});
+        }
+      }
+    }
+    const stack=[], order=[0,1,4,3,2,5,6];
+    function visit(i){
+      if(i===7){result.push(stack.slice());return}
+      const id=order[i], type=pieceType[id];
+      for(const candidate of options[type]){
+        if(type!==id && stack[type].index>=candidate.index)continue;
+        if(stack.some(q=>q && intersects(q.poly,candidate.poly)))continue;
+        stack[id]=candidate;visit(i+1);stack[id]=null;
+      }
+    }
+    visit(0);
+    return result;
+  }
+  const matches=(p,q)=>pieceType[p.id]===pieceType[q.id] && poseKey(p)===q.key && Math.hypot(p.x-q.x,p.y-q.y)<1e-6;
+  // Prefer a complete continuation with the most pieces already in place.
+  function continuation(solutions,placed){
+    let best, max=-1;
+    for(const solution of solutions){
+      const open=solution.slice();
+      const used=[];
+      for(const p of placed){
+        const i=open.findIndex(q=>matches(p,q));
+        if(i<0)continue;
+        open.splice(i,1);used.push(p.id);
+      }
+      if(used.length>max){best={open,used,solution};max=used.length}
+    }
+    return best;
+  }
+  function magnet(solutions,p,radius){
+    let best=null, d=radius;
+    const key=poseKey(p);
+    for(const solution of solutions)for(const q of solution){
+      if(pieceType[p.id]!==pieceType[q.id]||key!==q.key)continue;
+      const dist=Math.hypot(p.x-q.x,p.y-q.y);
+      if(dist<=d){best=q;d=dist}
+    }
+    return best;
+  }
+  return {blocks, polygon, center, bounds, edges, outline, measure, alignment,
+    size,intersects,signature,pieceType,poseKey,solve,continuation,magnet};
 })();
 if (typeof module !== 'undefined') module.exports=Tangram;

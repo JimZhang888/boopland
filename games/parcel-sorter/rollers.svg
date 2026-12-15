@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="50" viewBox="0 0 48 50" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="slat" x2="0" y2="1">
+      <stop stop-color="#949e85"/><stop offset=".68" stop-color="#b9bca6"/><stop offset="1" stop-color="#8e9984"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 1Q20 0 47 1L46 49H1Z" fill="url(#slat)" stroke="#66715e"/>
+  <path d="M3 3L3 47M6 45l36 1M6 5l24-1" fill="none" stroke="#d3d5b8"/>
+  <path d="M6 36l8-2m12 5 12-1M11 12l8-2m19 10 4-1" fill="none" stroke="#879076" stroke-linecap="round"/>
+  <path d="M21 17l7 7-7 8" stroke="#63735e" opacity=".5" fill="none" stroke-width="2.5"/>
+</svg>

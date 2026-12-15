@@ -1,43 +1,43 @@
 {
   "order": 71,
   "title": "七巧山河",
-  "description": "把七块纸板拼成八幅山水剪影。",
+  "description": "七块拼出二十四景，也能自创剪影，收藏再解。",
   "category": "益智",
   "path": "./games/tangram-landscapes/index.html",
-  "cover": "./games/tangram-landscapes/cover-boop.webp",
-  "color": "#dbe0ce",
+  "cover": "./games/tangram-landscapes/cover-art-v2.webp",
+  "color": "#fdecd5",
   "locales": {
     "zh-CN": {
       "title": "七巧山河",
-      "description": "把七块纸板拼成八幅山水剪影。"
+      "description": "七块拼出二十四景，也能自创剪影，收藏再解。"
     },
     "en": {
       "title": "Tangram Landscapes",
-      "description": "Arrange seven paper shapes into eight landscapes."
+      "description": "Piece together 24 scenes or save your own silhouettes to solve again."
     },
     "ja": {
       "title": "七巧山水",
-      "description": "七枚の紙片で八つの山水の影を組み立てよう。"
+      "description": "七枚で24の景色を完成。自作の影絵も保存して遊べます。"
     },
     "ko": {
       "title": "칠교 산수",
-      "description": "종잇조각 일곱 개로 여덟 가지 산수 실루엣을 맞춰 보세요."
+      "description": "일곱 조각으로 풍경 24개를 맞추고 직접 만든 그림도 저장해 보세요."
     },
     "fr": {
       "title": "Paysages en tangram",
-      "description": "Assemblez sept pièces de papier pour composer huit paysages."
+      "description": "Reconstituez 24 paysages ou créez vos propres silhouettes à résoudre."
     },
     "de": {
       "title": "Tangram-Landschaften",
-      "description": "Lege acht Landschaften aus sieben Papiertans."
+      "description": "Lege 24 Motive oder speichere eigene Umrisse als Rätsel."
     },
     "es": {
       "title": "Paisajes de tangram",
-      "description": "Combina siete piezas de papel para formar ocho paisajes."
+      "description": "Monta 24 escenas o guarda tus propias siluetas para resolverlas."
     },
     "pt-BR": {
       "title": "Paisagens em tangram",
-      "description": "Monte oito paisagens com sete peças de papel."
+      "description": "Monte 24 cenas ou salve suas próprias silhuetas como desafios."
     }
   }
 }

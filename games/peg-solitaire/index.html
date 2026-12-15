@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f3e9">
   <title data-i18n="peg.title">孤子跳棋</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images="#board image"></script>
   <link rel="icon" href="data:,">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <symbol id="i-brand" viewBox="0 0 36 36"><path d="M4 27C5 10 16 8 28 7l4-3c-2 14-10 27-25 25Z" fill="#c3d0a9"/><path d="M5 27C9 18 19 13 31 6M4 27l-2 5" fill="none"/><g fill="#72916a"><circle cx="11" cy="23" r="3"/><circle cx="17" cy="18" r="3.3"/><circle cx="23" cy="13" r="3"/></g></symbol>
@@ -23,74 +23,145 @@
       <symbol id="i-list" viewBox="0 0 24 24"><path d="M5 4h14l1 16H5ZM3 8h4m-4 5h4m-4 4h4m3-9h6m-6 5h6"/></symbol>
       <symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
       <symbol id="i-tick" viewBox="0 0 24 24"><path d="m4 12 5 6L21 5"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.3" d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-day" viewBox="0 0 24 24"><path d="M3 5Q11 4 21 5L20 21H3ZM3 10h17M8 2v5m8-5v5"/><path fill="#d88e50" stroke="none" d="M12 11l1.4 3 3 .1-2.3 2 .7 3-2.8-1.7-2.6 1.7.7-3-2.4-2 3-.1Z"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+      <symbol id="i-medal" viewBox="0 0 24 24"><path d="M8 15 6 22l6-4 6 4-2-7" fill="#a7ba88"/><circle cx="12" cy="10" r="7.6" fill="#f8d28b"/><path d="m9 10 2 2 4-5"/></symbol>
     </defs>
   </svg>
-  <main class="shell">
+  <main class="shell" data-state="playing">
     <header class="mast">
-      <span class="brand"><svg class="icon" aria-hidden="true"><use href="#i-brand"/></svg>BOOPLAND</span>
+      <a class="back" href="../../games.html" data-i18n-label="common.back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back"></span></a>
+      <h1 data-i18n="peg.title">孤子跳棋</h1>
       <nav>
-        <a class="back" href="../../games.html"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
+        <button id="pause" data-i18n-label="peg.pause" data-i18n-title="peg.pause"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
         <button id="help" data-i18n-label="peg.help" data-i18n-title="peg.help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
       </nav>
     </header>
-    <div class="heading"><h1 data-i18n="peg.title">孤子跳棋</h1><p data-i18n="peg.goal">横竖跳吃，最后只留一颗。</p></div>
-    <div class="desk">
-      <section class="plate" aria-labelledby="levelName">
-        <div class="plate-head">
-          <div class="current"><small id="index">01 / 08</small><h2 id="levelName"></h2></div>
-          <dl class="stats"><div><dt data-i18n="peg.pegs">余子</dt><dd id="count"></dd></div><div><dt data-i18n="peg.jumps">跳数</dt><dd id="steps"></dd></div></dl>
-        </div>
-        <div class="stage">
-          <svg id="board" xmlns="http://www.w3.org/2000/svg" role="group" data-i18n-label="peg.board">
-            <defs>
-              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v5" stroke="#877d61" stroke-width="1"/></pattern>
-              <pattern id="fibres" width="59" height="47" patternUnits="userSpaceOnUse"><path d="m2 9 7-1m22 19 4-.6m15 9 4-.5M13 45l3-.5" stroke="#8e7956" opacity=".18" stroke-width=".8"/></pattern>
-              <pattern id="stock-fleck" width="41" height="28" patternUnits="userSpaceOnUse">
-                <path d="M1 9q4-2 8-1m14 10 6-2m-14 9 4-1m15-18 4-.9m-36 17 3-.9m21-15 3-.4" fill="none" stroke="#887050" stroke-opacity=".31" stroke-width=".64" stroke-linecap="round"/>
-              </pattern>
-              <linearGradient id="socket" x2=".26" y2="1">
-                <stop stop-color="#955522"/><stop offset=".45" stop-color="#ce9153"/><stop offset="1" stop-color="#ffe0a2"/>
-              </linearGradient>
-              <g id="well">
-                <ellipse cy="1.4" rx="13.3" ry="12.1" fill="#ffe7b6"/>
-                <ellipse rx="13" ry="12" fill="url(#socket)" stroke="#a56d3d" stroke-width=".88"/>
-                <path d="M-11 -2Q-7-13 6-9M-7-5L-4-7" fill="none" stroke="#7c492f" opacity=".63" stroke-linecap="round"/>
-                <path d="M9 5Q6 9 1 9" stroke="#fff1d1" stroke-width="1.5" fill="none"/>
-              </g>
-              <g id="pea">
-                <ellipse cx="1" cy="5" rx="16" ry="13" fill="#7e42174a"/>
-                <image x="-16.5" y="-17" width="33" height="33" href="marble.webp"/>
-              </g>
-            </defs>
-            <g id="geometry"></g><g id="holes"></g><g id="instruction" pointer-events="none" aria-hidden="true"></g>
-          </svg>
-        </div>
-        <div class="message"><svg class="icon" aria-hidden="true"><use id="stateIcon" href="#i-note"/></svg><span id="message" role="status" aria-live="polite"></span></div>
-      </section>
-      <aside class="sidebar">
-        <section class="selection" aria-labelledby="selectTitle">
-          <h2 id="selectTitle"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="peg.levels">选择棋局</span></h2>
-          <div id="levels"></div>
-        </section>
-        <div class="actions">
-          <button class="primary" id="hint"><svg class="icon" aria-hidden="true"><use id="actionIcon" href="#i-hint"/></svg><span id="actionLabel"></span></button>
-          <button id="undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n="peg.undo">撤销一步</span></button>
-          <button id="restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span data-i18n="peg.restart">重新摆盘</span></button>
-        </div>
-      </aside>
+    <section class="plate" aria-labelledby="levelName">
+      <div class="stage">
+        <svg id="board" xmlns="http://www.w3.org/2000/svg" role="group" data-i18n-label="peg.board">
+          <defs>
+            <marker id="tip" orient="auto" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5">
+              <path d="M2 2L10 6 2 10" fill="none" stroke="#435932" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
+            <linearGradient id="amber" x2=".3" y2="1"><stop stop-color="#ffe2a8"/><stop offset=".55" stop-color="#ffd38d"/><stop offset="1" stop-color="#f2b870"/></linearGradient>
+            <linearGradient id="socket" x2=".33" y2="1">
+              <stop stop-color="#884b21"/><stop offset=".26" stop-color="#d39857"/><stop offset=".75" stop-color="#ffe3af"/><stop offset="1" stop-color="#ffebc8"/>
+            </linearGradient>
+            <pattern id="wood-block" width="320" height="320" patternUnits="userSpaceOnUse">
+              <image x="-24" y="-24" width="370" height="370" preserveAspectRatio="none" href="../../assets/paper-play/oak.webp"/>
+            </pattern>
+            <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 0v5" stroke="#784021" opacity=".35" stroke-width=".75"/></pattern>
+            <g id="well">
+              <ellipse cy="1.3" rx="13.9" ry="13.5" fill="#ffeec1"/>
+              <ellipse rx="13.8" ry="13.1" fill="url(#socket)" stroke="#b67539" stroke-width=".78"/>
+              <path d="M-12 -2Q-9-14 6-11M-10-3L-6-8m.5 0 2-2m-5 7 2-3" fill="none" stroke="#73421f" opacity=".48" stroke-width=".76" stroke-linecap="round"/>
+              <path d="M10 6Q7 11 0 11" stroke="#fff2cf" opacity=".8" stroke-width="1.1" fill="none"/>
+            </g>
+            <g id="pea">
+              <ellipse cx="1" cy="4" rx="16.3" ry="14.7" fill="#79421d54"/>
+              <image x="-16.5" y="-17" width="33" height="33" href="marble.webp"/>
+              <ellipse rx="16.15" ry="16.1" cy="-.6" fill="#c7dc503d" stroke="#735d29" stroke-opacity=".65" stroke-width=".62"/>
+              <path d="M-11-6Q-9-11-4-12" stroke="#ffffdf" opacity=".85" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            </g>
+            <path id="star" d="M0-9 2.7-3.2 9-2 4.5 2.6 5.6 9 0 5.8-6 9-4.5 2.5-9-2-3-3Z" fill="#d97137" stroke="#913e26" stroke-linejoin="round"/>
+          </defs>
+          <g id="geometry"></g><g id="holes"></g><g id="instruction" pointer-events="none" aria-hidden="true"></g><g id="fx" pointer-events="none" aria-hidden="true"></g>
+        </svg>
+      </div>
+    </section>
+    <div class="book">
+      <div class="spread">
+        <button id="album"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-i18n="peg.levels"></span><small id="total"></small></button>
+        <button id="daily"><svg class="icon" aria-hidden="true"><use href="#i-day"/></svg><span id="dailyLabel"></span></button>
+      </div>
+      <div class="slip">
+        <div id="identity"><small id="index"></small><h2 id="levelName"></h2></div>
+        <p id="goal"></p>
+      </div>
+      <dl class="stats">
+        <div><dt data-i18n="peg.pegs"></dt><dd id="count"></dd></div>
+        <div><dt data-i18n="peg.jumps"></dt><dd id="steps"></dd></div>
+        <div><dt data-i18n="peg.turns"></dt><dd id="turns"></dd></div>
+      </dl>
+      <button id="records"><svg class="icon" aria-hidden="true"><use href="#i-medal"/></svg><span id="par"></span><span id="best"></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+      <div class="message">
+        <svg id="scout" viewBox="0 0 102 100" aria-hidden="true" stroke="#585533" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+          <defs>
+            <radialGradient id="skin" cx=".32" cy=".24" r=".8"><stop stop-color="#f5f5a5"/><stop offset=".62" stop-color="#cee077"/><stop offset="1" stop-color="#94af60"/></radialGradient>
+            <pattern id="pencil" width="4" height="7" patternTransform="rotate(28)" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke-width=".8" stroke="#64682c"/></pattern>
+          </defs>
+          <ellipse cx="50" cy="90" rx="32" ry="4" fill="#83563429" stroke="none"/>
+          <g class="body">
+            <path d="M46 35Q52 22 44 12M47 23Q27 23 26 5Q44 5 47 23M49 26Q56 4 74 12Q66 29 49 26" fill="#91b473"/>
+            <path d="M34 12L48 25 65 15" fill="none" stroke-width="1.1"/>
+            <path d="M29 80q-11 10 4 11 11 0 9-8m13 0q-2 11 13 8 10-2-2-11" fill="#8aa859"/>
+            <path d="M19 59C15 25 52 21 70 34 96 52 80 89 51 87 31 87 21 76 19 59Z" fill="url(#skin)"/>
+            <path d="M21 57Q43 98 81 52C81 99 19 95 21 57" fill="url(#pencil)" stroke="none" opacity=".4"/>
+            <path d="M27 47q3-7 10-9m5-2 1-.2" stroke="#ffffdb" stroke-width="4" fill="none"/>
+            <path d="M21 60Q5 61 14 71q6 4 10-3" fill="#bed668"/>
+            <g class="arm"><path d="M75 63Q90 44 91 57 92 69 78 70" fill="#c9df76"/></g>
+            <g class="face">
+              <path d="M34 65h6m25 0h7" stroke-width="5" stroke="#dd9569" opacity=".8"/>
+              <path class="eyes" d="M42 55v4m21-4v4" stroke-width="4.8" stroke="#493b2b"/>
+              <path class="happy" d="M38 58q4-8 8 0m13 0q4-8 8 0" fill="none" stroke-width="3"/>
+              <path id="smile" d="M49 63q4 6 8 0" fill="none" stroke-width="2.1"/>
+            </g>
+          </g>
+          <path class="spark" d="M84 17v14m-6-7h12M9 34v9m-4-5h8" stroke="#c17c30" stroke-width="3"/>
+        </svg>
+        <p id="message" role="status" aria-live="polite"></p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="hint"><svg class="icon" aria-hidden="true"><use id="actionIcon" href="#i-hint"/></svg><span id="actionLabel"></span></button>
+        <button id="undo" data-i18n-title="peg.undo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg><span data-i18n="peg.undo"></span></button>
+        <button id="redo" data-i18n-title="peg.redo" data-i18n-label="peg.redo"><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button id="restart" data-i18n-title="peg.restart" data-i18n-label="peg.restart"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg></button>
+      </div>
     </div>
   </main>
+  <dialog id="picker" aria-labelledby="selectTitle">
+    <div class="cap"><h2 id="selectTitle" data-i18n="peg.levels"></h2><button class="close"></button></div>
+    <div class="chapters">
+      <button id="prev" data-i18n-label="peg.prev"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <select id="chap" data-i18n-label="peg.levels"></select>
+      <button id="next" data-i18n-label="peg.forward"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+    </div>
+    <div id="levels"></div>
+    <p id="chapterTip"></p>
+  </dialog>
   <dialog id="rules" aria-labelledby="rulesTitle">
-    <h2 id="rulesTitle" data-i18n="peg.help">玩法</h2>
-    <svg class="demo" viewBox="0 0 210 64" aria-hidden="true"><path d="M12 48h183" stroke="#c3bba4" stroke-dasharray="3 5"/><use href="#well" x="166" y="41"/><use href="#pea" x="103" y="40"/><use href="#pea" x="40" y="40"/><path d="M53 25Q102-11 156 26" fill="none" stroke="#7c5039" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#tip)"/></svg>
-    <p data-i18n="peg.rules">点选一枚棋子，横向或纵向跳过相邻的一枚，落到紧接着的空孔。被跳过的棋子会移走，剩一枚即通关。</p>
-    <p data-i18n="peg.keys">也可用方向键选择孔位，按回车或空格确认。</p>
-    <form method="dialog"><button class="primary" data-i18n="peg.close">回到棋盘</button></form>
+    <div class="cap"><h2 id="rulesTitle" data-i18n="peg.help"></h2><button class="close"></button></div>
+    <svg class="demo" viewBox="0 0 210 68" aria-hidden="true"><rect x="13" y="24" width="180" height="42" rx="9" fill="url(#amber)" stroke="#ac743a"/><use href="#well" x="166" y="45"/><use href="#pea" x="103" y="45"/><use href="#pea" x="40" y="45"/><path d="M53 29Q102-11 156 29" fill="none" stroke="#435932" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#tip)"/></svg>
+    <p data-i18n="peg.rules"></p><p data-i18n="peg.controls"></p><p data-i18n="peg.medals"></p><p data-i18n="peg.keys"></p>
+    <button class="primary closeText" data-i18n="peg.close"></button>
+  </dialog>
+  <dialog id="paused" aria-labelledby="pauseTitle">
+    <h2 id="pauseTitle" data-i18n="peg.paused"></h2>
+    <button class="primary closeText" data-i18n="peg.close"></button>
+    <a href="../../games.html" data-i18n="common.back"></a>
+  </dialog>
+  <dialog id="journal" aria-labelledby="journalTitle">
+    <div class="cap"><h2 id="journalTitle" data-i18n="peg.records"></h2><button class="close"></button></div>
+    <p id="summary"></p>
+    <section id="film">
+      <svg id="preview" viewBox="-26 -26 316 316" aria-hidden="true"></svg>
+      <div class="transport">
+        <button id="before" data-i18n-label="peg.prev"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <output id="moveText"></output>
+        <button id="after" data-i18n-label="peg.forward"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+      </div>
+    </section>
+    <p id="weekTitle" data-i18n="peg.week"></p>
+    <div id="week"></div>
+    <p id="storage" hidden data-i18n="peg.unsaved"></p>
+    <p data-i18n="peg.medals"></p>
   </dialog>
   <script src="../../i18n.js"></script>
-  <script src="translations.js"></script>
-  <script src="puzzles.js"></script>
-  <script src="./quality.js"></script>
-<script src="game.js"></script>
+  <script src="translations.js?v=3"></script>
+  <script src="puzzles.js?v=3"></script>
+  <script src="notebook.js?v=3"></script>
+  <script src="game.js?v=3"></script>
 </body>
 </html>

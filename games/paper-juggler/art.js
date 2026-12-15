@@ -2,10 +2,26 @@
 const PaperTheatre = (() => {
   const ink = '#51463a';
   const defs = `<defs>
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
-      <feColorMatrix type="saturate" values="0"/>
-    </filter>
+    <g id="ring" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse ry="16" rx="13.7" cy="1" stroke="#735039" stroke-width="7.4" fill="none"/>
+      <ellipse ry="16" rx="13.7" stroke="#efd48b" stroke-width="5.8" fill="none"/>
+      <ellipse ry="16" rx="13.7" stroke="#b9593e" stroke-width="5.7" stroke-dasharray="7 6.35" fill="none"/>
+      <ellipse ry="14.7" rx="12.5" stroke="#fff6d0" stroke-width=".85" opacity=".72" fill="none"/>
+      <path d="M9-12Q11-19 18-16L14-13 17-10Z M10-13Q8-23 3-20L4-14Z" fill="#55897d" stroke="#51463a" stroke-width=".75"/>
+      <circle cx="10" cy="-12.5" r="2.5" fill="#ffdc8c" stroke="#755b3e" stroke-width=".9"/>
+    </g>
+    <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#eef3c8"/><stop offset=".4" stop-color="#6ea69a"/>
+      <stop offset=".65" stop-color="#467e7b"/><stop offset="1" stop-color="#a8c8a8"/>
+    </linearGradient>
+    <g id="scarf" stroke-linejoin="round" stroke-linecap="round" stroke="#4a6255" stroke-width=".95">
+      <path d="M-5-17Q-1-23 3-16Q8-7 18-4Q11 0 11 4Q11 15 19 18Q12 18 5 14L-1 10Q-9 10-16 18Q-13 12-18 5Q-9-3-5-17Z" fill="url(#silk)"/>
+      <path d="M-4-14Q-6 4-16 14Q-8 7-2 8Q2 9 7 13Q13 17 17 17Q5 6 2-13" fill="#fff5cf" fill-opacity=".25"/>
+      <path d="M-15 6Q-6 1-1 3Q6 3 11 8M-14 9Q-6 4-1 5T12 11" stroke="#ffebad" fill="none" stroke-width="1.2"/>
+      <path d="M0-10L1-6 5-5 1-4 0 0-1-4-5-5-1-6Z" fill="#fff0bd" stroke="#f9df99"/>
+      <path d="M-4-14Q-3-9-9-3M2-13Q6-5 12-4M-3 9Q4 9 10 15" fill="none" opacity=".68"/>
+      <path d="M-6-15Q0-12 4-15L3-12Q-1-10-6-12Z" fill="#df995b"/>
+    </g>
     <g id="doll" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
       <image x="-106" y="-134" width="212" height="243" preserveAspectRatio="xMidYMid meet" href="./jester.webp" pointer-events="none"/>
     </g>
@@ -41,9 +57,11 @@ const PaperTheatre = (() => {
   const f = n => Number(n.toFixed(2));
 
   function layout(w,h) {
-    const x = w * (w/h < 1.15 ? .19 : .235);
-    const s = Math.min(h / 445, w / 445);
-    return { w, h, x, span:w-2*x, cx:w/2, base:.952*h, s, radius:Math.max(7, Math.min(w*.032, h*.043)), handScale:Math.min(h/335,w/410) };
+    const span=Math.min(w*.64,h*1.16);
+    const x=(w-span)/2;
+    const s=Math.min(h/456,w/389);
+    return {w,h,x,span,cx:w/2,base:.963*h,s,
+      radius:Math.max(8.5,Math.min(w*.049,h*.051)),handScale:Math.min(h/346,w/420)};
   }
 
   function arm(L,side) {
@@ -67,12 +85,12 @@ const PaperTheatre = (() => {
         <path d="M0 -.72 Q${length*.45} -.9 ${length} -.5" stroke="#fff5d9" opacity=".7" stroke-dasharray="2 3" stroke-width=".8" vector-effect="non-scaling-stroke" fill="none"/>
       </g>`;
     }
-    return sleeve(sx,sy,ex,ey,width,side?'#af5946':'#537e71')+
+    return `<g id="arm${side}">`+sleeve(sx,sy,ex,ey,width,side?'#af5946':'#537e71')+
       sleeve(ex,ey,wx,wy,width*.86,side?'#537e71':'#af5946')+
       `<g transform="translate(${ex} ${ey}) scale(${width})">
         <circle r=".66" fill="#98603b"/><circle r=".56" cy="-.06" fill="#e1af5b"/>
         <path d="M-.43-.16Q-.34-.46-.05-.45" fill="none" stroke="#fff1b2" stroke-width=".1"/>
-        <circle r=".16" fill="#7c5233"/></g>`;
+        <circle r=".16" fill="#7c5233"/></g></g>`;
   }
 
   function print(L) {
@@ -84,32 +102,43 @@ const PaperTheatre = (() => {
     }).join('');
     const rings=[0,1].map(side=>{
       const rx=Math.max(L.radius*1.6,Math.min(w*.075,h*.095)), ry=h*(JugglingAct.bottomY-JugglingAct.rimY)/2;
-      return `<g id="zone${side}" transform="translate(${side?w-L.x:L.x} ${(JugglingAct.rimY+JugglingAct.bottomY)*h/2})" fill="#fbf3df" fill-opacity=".77" stroke="${side?'#966154':'#506e70'}">
-       <ellipse rx="${rx}" ry="${ry}" stroke-width="2.1" stroke-dasharray="5 4"/><path d="m${-rx-6} 0h5m${2*rx+2} 0h5" stroke-width="1.5"/></g>`;
+      return `<g id="zone${side}" transform="translate(${side?w-L.x:L.x} ${(JugglingAct.rimY+JugglingAct.bottomY)*h/2})" fill="#fbf3df" fill-opacity=".77" stroke="${side?'#a55341':'#426e65'}">
+        <ellipse rx="${rx}" ry="${ry}" stroke-width="1.6" stroke-dasharray="4 5"/>
+        <ellipse rx="${rx+4}" ry="${ry+4}" fill="none" stroke-width="2.7" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(180)"/>
+        <path d="m${-rx-8} -3 5 3-5 3m${2*rx+16} 0-5-3 5-3" stroke-width="1.7" fill="none"/>
+      </g>`;
     }).join('');
-    return `${defs}<g stroke-linejoin="round" stroke-linecap="round"><rect width="${w}" height="${h}" fill="#fff1d7"/>
-      ${thread(L.x-8*s,h*.855)}${thread(w-L.x+8*s,h*.855)}${thread(cx,base-215*s)}
+    return `${defs}<g stroke-linejoin="round" stroke-linecap="round">
+      ${thread(L.x-8*s,h*.855)}${thread(w-L.x+8*s,h*.855)}${thread(cx,base-199*s)}
       ${arm(L,0)}${arm(L,1)}
-      ${use('doll',`translate(${cx} ${base-107*s}) scale(${s})`)}
+      <ellipse cx="${cx}" cy="${base}" rx="${s*113}" ry="${s*8}" fill="#9d7036" opacity=".15"/><g id="actor">${use('doll',`translate(${cx} ${base-107*s}) scale(${s})`)}</g>
       ${hands}${rings}<g id="trails" fill="none"></g><g id="props"></g>
-      <rect width="${w}" height="${h}" filter="url(#grain)" opacity=".055" style="mix-blend-mode:multiply" pointer-events="none"/>
+
     </g>`;
   }
   function trail(L,ball,t0,t1) {
     const p=t=>{const point=JugglingAct.at(ball,t);return [L.x+point.x*L.span,point.y*L.h];};
-    const a=p(t0),b=p(t1),mid=p((t0+t1)/2);
-    return `M${f(a[0])} ${f(a[1])}Q${f(2*mid[0]-(a[0]+b[0])/2)} ${f(2*mid[1]-(a[1]+b[1])/2)} ${f(b[0])} ${f(b[1])}`;
+    const count=ball.type==='scarf'?16:ball.target===ball.from?9:2;
+    let d='';
+    for(let i=0;i<count;i++){
+      const start=t0+(t1-t0)*i/count,end=t0+(t1-t0)*(i+1)/count;
+      const a=p(start),b=p(end),mid=p((start+end)*.5);
+      if(!i)d='M'+f(a[0])+' '+f(a[1]);
+      d+=`Q${f(2*mid[0]-(a[0]+b[0])/2)} ${f(2*mid[1]-(a[1]+b[1])/2)} ${f(b[0])} ${f(b[1])}`;
+    }
+    return d;
   }
-  const palette=['#966152','#597572','#8c713c'];
-  function preview(L) {
+  const palette=['#b46445','#527763','#ad792b'];
+  const symbol=b=>b.type==='ball'?'orb'+b.id:b.type;
+  function preview(L,types) {
     const ball={id:0,from:0,startY:.704};
-    const ts=[.16,.5,.84], ids=[0,2,1];
-    const line=`<path d="${trail(L,ball,.04,.96)}" fill="none" stroke="#8a7c62" stroke-width="1.35" stroke-dasharray="5 7"/>`;
+    const ts=[.14,.5,.86];
+    const line=`<path d="${trail(L,ball,.04,.96)}" fill="none" stroke="#92775a" stroke-width="1.35" stroke-dasharray="5 7"/>`;
     return line+ts.map((t,i)=>{
       const p=JugglingAct.at(ball,t), x=L.x+p.x*L.span, y=L.h*p.y;
-      return `<g transform="translate(${x} ${y}) rotate(${(i-1)*17}) scale(${L.radius/11.4})">
-        <path d="m-19 5-5 3m7 .8-3 2" fill="none" stroke="#8f8266" stroke-width=".9"/>${use('orb'+ids[i])}</g>`;
+      return `<g transform="translate(${x} ${y}) rotate(${(i-1)*16}) scale(${L.radius/11.6})">
+        <path d="m-19 5-5 3m7 .8-3 2" fill="none" stroke="#8f8266" stroke-width=".9"/>${use(symbol({type:types[i],id:[0,2,1][i]}))}</g>`;
     }).join('');
   }
-  return { layout, print, preview, trail, palette };
+  return { symbol, layout, print, preview, trail, palette };
 })();

@@ -1,0 +1,26 @@
+{
+  "description": "七块拼出二十四景，也能自创剪影，收藏再解。",
+  "locales": {
+    "en": {
+      "description": "Piece together 24 scenes or save your own silhouettes to solve again."
+    },
+    "ja": {
+      "description": "七枚で24の景色を完成。自作の影絵も保存して遊べます。"
+    },
+    "ko": {
+      "description": "일곱 조각으로 풍경 24개를 맞추고 직접 만든 그림도 저장해 보세요."
+    },
+    "fr": {
+      "description": "Reconstituez 24 paysages ou créez vos propres silhouettes à résoudre."
+    },
+    "de": {
+      "description": "Lege 24 Motive oder speichere eigene Umrisse als Rätsel."
+    },
+    "es": {
+      "description": "Monta 24 escenas o guarda tus propias siluetas para resolverlas."
+    },
+    "pt-BR": {
+      "description": "Monte 24 cenas ou salve suas próprias silhuetas como desafios."
+    }
+  }
+}

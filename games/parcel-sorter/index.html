@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f3eb"><title data-i18n="parcelSorter.title">快递分拣局 · Boopland</title>
-<script src="../../game-loader.js?v=1" data-scripts="5"></script>
+<script src="../../game-loader.js?v=1" data-scripts="5" data-load-images=".stock"></script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -19,27 +19,95 @@
 <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-3 5 6-1 12 6c6-7 15-1 8.5 6.5Z"/></symbol>
 <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5V4Zm4 4c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></symbol>
 </defs></svg>
+<img class="stock" hidden src="box.webp" alt="">
 <main class="game-shell">
-  <header class="topbar"><a class="back" href="../../games.html"><span aria-hidden="true">↶</span><span data-i18n="common.back">返回大厅</span></a><h1 data-i18n="parcelSorter.name">快递分拣局</h1><div class="header-actions"><button id="soundButton" class="icon-button" aria-pressed="false" data-i18n-label="parcelSorter.soundOn"><svg><use href="#i-volume"/></svg><span class="mute-slash"></span></button><button id="helpButton" class="icon-button" data-i18n-label="parcelSorter.help">?</button></div></header>
-  <div class="stats-row"><div class="stat"><span data-i18n="parcelSorter.score">积分</span><div><b id="score">000</b></div></div><div class="stat"><span data-i18n="parcelSorter.time">剩余时间</span><div><b id="time">01:30</b></div></div><div class="stat"><span data-i18n="parcelSorter.combo">连击</span><div><b id="combo">0</b><small id="multiplier">×1</small></div></div><div class="stat"><span data-i18n="parcelSorter.lives">机会</span><div id="lives" class="hearts" role="img"></div></div></div>
-  <section class="station" data-i18n-label="parcelSorter.name">
-    <div class="station-toolbar"><div><span class="status-dot"></span><b data-i18n="parcelSorter.desk">一号工作台</b><span id="statusLabel"></span></div><button id="pauseButton" class="pause-button" disabled data-i18n="parcelSorter.pause">暂停</button></div>
-    <div class="scene" id="scene">
-      <div class="warehouse" aria-hidden="true"><div class="wall-line"></div><div class="window"><span></span><span></span><i></i></div><div class="wall-sign"><svg><use href="#i-box"/></svg><div data-i18n="parcelSorter.wall">期待中转站</div></div><div class="shelf"><div class="stored-box one"></div><div class="stored-box two"></div><div class="stored-box three"></div><span></span></div><div class="plant"><i></i><i></i><i></i><span></span></div></div>
-      <div class="conveyor-label" aria-hidden="true"><span>01 — 02 — 03</span><span>→</span></div>
-      <div class="conveyor"><div class="belt-surface"></div><div class="roller-row"></div><div class="belt-leg left"></div><div class="belt-leg right"></div><div class="intake" aria-hidden="true"><span></span><i></i></div><div class="exit-marker" aria-hidden="true"><span>!</span></div></div>
-      <div class="parcels" id="parcels" data-i18n-label="parcelSorter.parcels"></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div>
-      <div class="stage-overlay" id="stageOverlay"><section class="welcome-card" id="welcomeCard" aria-labelledby="overlayTitle"></section></div>
+  <header class="topbar">
+    <a class="back" href="../../games.html" data-i18n-label="common.back"><svg aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="common.back"></span></a>
+    <h1 data-i18n="parcelSorter.name">快递分拣局</h1>
+    <div class="header-actions">
+      <button id="soundButton" class="icon-button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-volume"/></svg><span class="mute-slash"></span></button>
+      <button id="helpButton" class="icon-button" data-i18n-label="parcelSorter.help">?</button>
+      <button id="pauseButton" class="icon-button" hidden data-i18n-label="parcelSorter.pause"><svg aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3.6"/></svg></button>
     </div>
-    <div class="sorting-area"><div class="sorting-caption"><span data-i18n="parcelSorter.destinations">目的地分拣口</span><span id="selectionHint"></span></div><div class="destinations">
-      <button class="destination green" data-destination="0" data-i18n-label="parcelSorter.bin0"><div class="bin-opening"></div><div class="bin-front"><span class="destination-icon"><svg><use href="#i-leaf"/></svg></span><div><b data-i18n="parcelSorter.station0">青禾站</b><small>01</small></div><kbd>1</kbd></div><span class="bin-foot"></span></button>
-      <button class="destination blue" data-destination="1" data-i18n-label="parcelSorter.bin1"><div class="bin-opening"></div><div class="bin-front"><span class="destination-icon"><svg><use href="#i-cloud"/></svg></span><div><b data-i18n="parcelSorter.station1">晴空站</b><small>02</small></div><kbd>2</kbd></div><span class="bin-foot"></span></button>
-      <button class="destination coral" data-destination="2" data-i18n-label="parcelSorter.bin2"><div class="bin-opening"></div><div class="bin-front"><span class="destination-icon"><svg><use href="#i-sun"/></svg></span><div><b data-i18n="parcelSorter.station2">日落站</b><small>03</small></div><kbd>3</kbd></div><span class="bin-foot"></span></button>
-    </div></div>
-    <footer class="station-footer"><span id="deliveredLabel"></span><span id="bestLabel"></span></footer>
+    <div class="stats-row" hidden>
+      <div class="stat"><span data-i18n="parcelSorter.score"></span><b id="score"></b></div>
+      <div class="stat"><span id="timerLabel"></span><b id="time"></b></div>
+      <div class="stat"><span data-i18n="parcelSorter.combo"></span><div><b id="combo"></b><small id="multiplier"></small></div></div>
+      <div class="stat"><span id="lifeLabel"></span><div id="lives" class="hearts" role="img"></div></div>
+    </div>
+  </header>
+  <section class="stage-overlay" id="stageOverlay" aria-labelledby="overlayTitle">
+    <div class="welcome-card" id="welcomeCard"></div>
+  </section>
+  <section class="station" hidden data-i18n-label="parcelSorter.desk">
+    <div class="dispatch">
+      <div class="clerk">
+        <svg class="bird" viewBox="0 0 156 144" aria-hidden="true" stroke="#664f39" stroke-width="1.7" fill="none">
+          <defs>
+            <linearGradient id="coat" x2=".6" y2="1"><stop stop-color="#e4ae70"/><stop offset=".75" stop-color="#b27649"/><stop offset="1" stop-color="#986243"/></linearGradient>
+            <linearGradient id="cap" x2=".5" y2="1"><stop stop-color="#96aaa0"/><stop offset="1" stop-color="#476e68"/></linearGradient>
+          </defs>
+          <ellipse cx="74" cy="134" rx="53" ry="6" fill="#a57a43" stroke="none" opacity=".18"/>
+          <path d="M68 115l-2 17 9 1m-9-2-6 3m33-17 2 15 10 2m-10-2-6 3" stroke-width="3.3"/>
+          <path d="M53 101Q24 107 5 99c3 11 12 17 28 19l-17 1c6 8 26 9 44-1" fill="#926748"/>
+          <g class="body">
+            <path d="M42 60C31 35 62 17 88 21c28 4 40 25 34 50 16 28-6 58-42 57-35-1-49-16-44-44Z" fill="url(#coat)"/>
+            <path d="M65 61Q79 49 100 61l20 3c18 29 2 63-39 62-28-1-46-37-16-65" fill="#fff2d1" stroke="none"/>
+            <path d="M45 80Q82 98 124 77l2 9q-41 23-85 3Z" fill="#b85437"/>
+            <path d="M53 90l-23 7 5-9-16-2q9-10 30-5" fill="#cf724e"/>
+            <path d="M62 76q16 26 54 35l-7 7Q78 108 58 83Z" fill="#9d623b"/>
+            <path d="M91 107l24-7 3 17-23 6Z" fill="#df9c52"/>
+            <path d="M90 106l24-6 1 9-22 5Z" fill="#f5bf75"/>
+            <path d="M100 111l4-1 1 4-4 1Z" fill="#fff3b3"/>
+            <g class="wing">
+              <path d="M63 88Q47 66 32 89l-6 24q8-1 15-6l-4 10q14-2 23-14l-3 8Q70 103 63 88" fill="url(#coat)"/>
+              <path d="M39 88q6 8 18 6m-23 3 9 4m6-17 5 3" stroke="#f5d497" stroke-width="2.3"/>
+            </g>
+            <path d="M72 98q2 5 5 3m2 8q2 4 5 1m-10 5 3 2M50 50l4-2m-5 7 6-2" stroke="#c49060" stroke-width="1.2"/>
+            <g class="face">
+              <path d="M46 40Q26 34 44 20C59 6 96 2 113 21q6 7 2 16" fill="url(#cap)"/>
+              <path d="M45 36Q70 21 115 31l1 9Q68 33 45 46Z" fill="#315452"/>
+              <path d="M78 36q54-5 62 6c-4 6-30 5-62-1Z" fill="url(#cap)"/>
+              <path d="M53 23Q70 14 85 15M49 40l20-6" stroke="#d6ddbe" stroke-dasharray="3 3"/>
+              <path d="M88 18l17 1-1 11-17-1Z" fill="#fff3ce"/><path d="M88 19l8 7 8-6"/>
+              <path d="M106 60q8-9 26 2l-17 4Z" fill="#f8bd48"/><path d="M110 64l18-1-11 7Z" fill="#d68938"/>
+              <ellipse cx="76" cy="69" rx="11" ry="5" fill="#ee9674" stroke="none" opacity=".65"/>
+              <g class="eye"><ellipse cx="90" cy="55" rx="5.3" ry="7" fill="#463526"/><circle cx="92" cy="53" r="2" fill="white" stroke="none"/></g>
+              <path class="smile" d="M84 58q7-11 13 0" stroke-width="3"/>
+              <path d="M70 69l3-3m2 4 3-3m3 3 3-3" stroke="#b97753" stroke-width="1"/>
+            </g>
+          </g>
+        </svg>
+        <div id="guide" aria-live="polite"></div>
+      </div>
+      <div id="routeBar" hidden>
+        <div id="ticket"></div>
+        <button id="cash"></button>
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <div id="tracks" aria-hidden="true"></div>
+      <div id="parcels" data-i18n-label="parcelSorter.parcels"></div>
+    </div>
+    <div id="feedback" role="status"></div>
+    <div class="destinations"></div>
+    <footer class="station-footer"><span id="deliveredLabel"></span><b id="objective"></b><span id="bestLabel"></span></footer>
   </section>
 </main>
-<dialog id="helpDialog"><div class="dialog-heading"><h2 data-i18n="parcelSorter.help">玩法说明</h2><button class="icon-button" id="closeHelp" data-i18n-label="parcelSorter.close">×</button></div><div class="help-steps"><p data-i18n="parcelSorter.helpDrag"></p><p data-i18n="parcelSorter.helpKeys"></p><p data-i18n="parcelSorter.helpScore"></p><p data-i18n="parcelSorter.helpLives"></p></div><button id="helpDone" class="primary-button" data-i18n="parcelSorter.gotIt"></button></dialog>
-<script src="../../i18n.js"></script><script src="translations.js"></script><script src="game.js"></script><script src="./notes.js"></script>
-<script src="app.js"></script>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dialog-heading"><h2 id="helpTitle" data-i18n="parcelSorter.help"></h2><button class="icon-button" id="closeHelp" data-i18n-label="parcelSorter.close">×</button></div>
+  <div class="help-steps">
+    <p data-i18n="parcelSorter.helpDrag"></p><p data-i18n="parcelSorter.helpKeys"></p>
+    <p data-i18n="parcelSorter.helpScore"></p><p data-i18n="parcelSorter.helpLives"></p>
+    <p data-i18n="qualityNotes.note"></p>
+    <h3 data-i18n="parcelSorter.route"></h3>
+    <p data-i18n="parcelSorter.chainHelp"></p><p data-i18n="parcelSorter.cashHelp"></p>
+    <p data-i18n="parcelSorter.plusTip"></p><p data-i18n="parcelSorter.minusTip"></p>
+    <p data-i18n="parcelSorter.fastTip"></p><p data-i18n="parcelSorter.relayTip"></p>
+    <p data-i18n="parcelSorter.practiceTip"></p>
+  </div>
+  <button id="helpDone" class="primary-button" data-i18n="parcelSorter.gotIt"></button>
+</dialog>
+<script src="../../i18n.js"></script><script src="translations.js"></script><script src="game.js"></script>
+<script src="notes.js"></script><script src="app.js"></script>
 </body></html>

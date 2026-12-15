@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="-150 -105 300 210" stroke="#634126" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<defs>
+ <linearGradient id="wash" x2=".35" y2="1"><stop stop-color="#eaa446"/><stop offset=".6" stop-color="#d77745"/><stop offset="1" stop-color="#8a4540"/></linearGradient>
+ <pattern id="hatch" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+ <path d="M1 1l5 .4M6 5l6-.2M0 8h7m2 1h2" stroke="#653521" stroke-width=".77" opacity=".32"/>
+ <path d="M0 2l9 .2M1 6h4m3 1h4" stroke="#fff4d5" stroke-width="1" opacity=".65"/></pattern>
+ <g id="eye"><path d="M-9-4Q0-12 9-4Q9 8 0 8T-9-4" fill="#f8c373"/><circle r="6" fill="#3e3128"/><circle cx="2" cy="-2" r="2.4" fill="#fffbed" stroke="none"/></g>
+ <g id="bloom" fill="#f8cf95" stroke-width=".9"><path d="M0-5C5-19 13-10 6-4C19-6 15 6 6 3C13 14 0 17 0 6C-5 17-13 9-6 3C-18 7-18-7-6-3C-14-11-3-16 0-5Z"/><circle r="3.1" fill="#b34e3b"/></g>
+ <g id="half">
+ <path id="wing" d="M0-21C-29-62-101-109-141-87Q-151-49-115 4Q-102 16-75 15Q-122 43-94 66Q-67 95-43 72L-36 95Q-31 99-27 92L-19 63L0 46Z" fill="#574639"/>
+ <path d="M-5-15Q-68-94-128-81Q-143-35-104 2Q-67 18-9 7Q-64 12-91 40Q-85 81-49 65Q-29 62-7 34Z" fill="url(#wash)"/>
+ <path d="M-13-9Q-82-76-116-70Q-78-31-13-9M-14-5Q-96-36-118-56Q-115-15-14-5M-21 2Q-85-13-110-25Q-97 6-21 2M-17 15Q-90 26-78 52Q-41 46-17 15M-16 23Q-52 57-53 59Q-22 62-16 23" fill="#f7c167" stroke-width="1.4"/>
+ <path d="M-4-13Q-73-88-138-86M-4 10Q-60 14-99 57" stroke="#e1b479" stroke-width="2"/>
+ <path d="M-11-17Q-86-99-135-84Q-144-36-107 9Q-71 18-36 10Q-101 27-93 50Q-74 90-32 59" stroke="#fff2d6" stroke-dasharray="2 4" stroke-width="2"/>
+ <g fill="#faf0ba"><circle cx="-126" cy="-33" r="5"/><circle cx="-116" cy="-14" r="4"/><circle cx="-81" cy="66" r="4"/><circle cx="-66" cy="72" r="3"/></g>
+ <path d="M-8-31Q-16-63-37-69" stroke-width="2.3"/><ellipse cx="-38" cy="-70" rx="4" ry="3" fill="#995534"/>
+ <circle cx="-70" cy="-33" r="16" fill="#844439"/><use href="#bloom" x="-70" y="-33"/>
+ <circle cx="-51" cy="40" r="13" fill="#49726b"/><circle cx="-51" cy="40" r="7" fill="#ffe4b3"/>
+ <use href="#wing" style="fill:url(#hatch)" opacity=".1"/>
+ <path d="M0-21C-29-62-101-109-141-87Q-151-49-115 4Q-102 16-75 15Q-122 43-94 66Q-67 95-43 72L-36 95Q-31 99-27 92L-19 63L0 46Z" fill="url(#hatch)" stroke-width=".9"/></g>
+</defs>
+<use href="#half"/><use href="#half" transform="scale(-1 1)"/>
+<path d="M-8-22Q-19-45 0-44Q19-44 8-22Q20 27 0 67Q-17 26-8-22Z" fill="#534638"/><path d="M0-19Q-9 18 0 48Q9 14 0-19M-8 1H8M-8 11H8M-6 23H6" fill="#ebac58"/><g transform="translate(0 -32) scale(.6)"><use href="#eye" x="-9"/><use href="#eye" x="9"/></g>
+</svg>

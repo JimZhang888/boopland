@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e5">
   <title data-i18n="last-ferry.title">最后一班渡船</title>
-  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="5" data-load-images=".mark,.ticket img"></script>
   <link rel="icon" href="art/boat.webp" type="image/webp">
   <script defer src="../../analytics.js"></script>
 </head>
@@ -14,7 +14,7 @@
   <script defer src="../../i18n.js"></script>
   <script defer src="words.js"></script>
   <script defer src="puzzles.js"></script>
-  <script defer src="./quality.js"></script>
+  <script defer src="journal.js"></script>
   <script defer src="ferry.js"></script>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <symbol id="glyph-oar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 16 8m-2 1 2 1 5-6-1-2-6 5Z"/></g></symbol>
@@ -32,23 +32,51 @@
   <symbol id="glyph-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9q1-4 4-3 4 1 1 5-2 1-2 4m0 3v.1"/></g></symbol>
   <symbol id="glyph-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></g></symbol>
   <symbol id="glyph-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></g></symbol>
+  <symbol id="glyph-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-day" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="5" fill="#f7d596"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></symbol>
+  <symbol id="glyph-oil" viewBox="0 0 24 24"><g fill="#fad394" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2C9 8 4 12 6 17c2 6 11 5 12 0 2-6-4-9-6-15Z"/><path d="M9 14q-1 3 2 4" fill="none"/></g></symbol>
+  <symbol id="glyph-hint" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 16C9 13 5 13 5 9a7 7 0 0 1 14 0c0 4-4 4-4 7Z" fill="#f9e5af"/><path d="M9 19h6m-5 3h4m-2-6v-5L9 9m3 2 3-2"/></g></symbol>
+  <symbol id="glyph-seal" viewBox="0 0 80 80">
+    <g fill="none" stroke="#ad5834" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M39 4C86 4 88 75 40 76 19 77 4 61 4 40 4 21 19 3 39 4Z" fill="#f9e9cf" stroke-width="2.3"/>
+      <path d="M14 59C-2 34 16 6 42 8m8 2C70 16 78 44 66 58 54 74 34 76 21 65" stroke-width="1.4" stroke-dasharray="5 3 10 2"/>
+      <path d="m40 13 3 7 8 1-6 5 1 7-6-4-7 4 2-7-6-5 8-1Z" fill="#d8964c" stroke-width="1.4"/>
+      <path d="M17 41Q37 46 63 40l-8 11-30 1Z" fill="#ca7d49" stroke-width="1.9"/>
+      <path d="M21 41V31q0-7 6-4m0 1v4m-7 25q6-3 11 0t10 0 10 0 10 0M29 62q6-3 11 0t10 0M33 47l14-10" stroke-width="2"/>
+    </g>
+  </symbol>
 </svg>
 <main class="folio">
   <header class="masthead">
     <a class="back" href="../../games.html" data-i18n-label="common.back"><svg class="icon" aria-hidden="true"><use href="#glyph-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
     <h1><img class="mark" src="art/boat.webp" alt=""><span data-i18n="last-ferry.title">最后一班渡船</span></h1>
-    <button id="help" class="plain help" data-i18n-label="last-ferry.help"><svg class="icon" aria-hidden="true"><use href="#glyph-help"/></svg><span data-i18n="last-ferry.help">玩法</span></button>
+    <div class="tools"><button id="pause" data-i18n-label="last-ferry.pause" data-i18n-title="last-ferry.pause"><svg class="icon"><use href="#glyph-pause"/></svg></button><button id="help" class="plain help" data-i18n-label="last-ferry.help"><svg class="icon" aria-hidden="true"><use href="#glyph-help"/></svg><span data-i18n="last-ferry.help">玩法</span></button></div>
   </header>
   <div class="spread">
     <section class="chart" aria-labelledby="place">
       <div class="chart-head">
         <div class="number" id="chart-number" aria-hidden="true">01</div>
         <div class="chart-title"><small id="stage-label"></small><h2 id="place"></h2></div>
+        <button id="daily" data-i18n-label="last-ferry.daily" data-i18n-title="last-ferry.daily"><svg class="icon"><use href="#glyph-day"/></svg><span data-i18n="last-ferry.daily"></span></button>
         <button class="atlas-button" id="atlas" data-i18n-label="last-ferry.routes"><svg class="icon" aria-hidden="true"><use href="#glyph-map"/></svg><span data-i18n="last-ferry.routes">航线图</span><svg class="icon" aria-hidden="true"><use href="#glyph-chevron"/></svg></button>
       </div>
       <div class="map-mat">
         <svg class="map" viewBox="0 0 840 472" aria-hidden="true">
-          <rect width="840" height="472" fill="#d6e8db"/>
+          <defs>
+            <linearGradient id="wash" x2=".14" y2="1">
+              <stop stop-color="#e8eee0"/><stop offset=".67" stop-color="#b9dace"/><stop offset="1" stop-color="#d3e3d5"/>
+            </linearGradient>
+            <g id="ripple" fill="none" stroke-linecap="round">
+              <path d="M0 2q20-3 43 1t55-1m8-1 14 1M45 13q16-2 36 0" stroke="#fffce6" stroke-width="3"/>
+              <path d="M12 7q22-2 36 0m6-1h5" stroke="#72a398" stroke-width="1.4"/>
+            </g>
+          </defs>
+          <rect width="840" height="472" fill="url(#wash)"/>
+          <g class="ripples" opacity=".78">
+            <use href="#ripple" x="60" y="89"/><use href="#ripple" x="533" y="188"/><use href="#ripple" x="138" y="422"/>
+            <use href="#ripple" transform="translate(377 242) scale(.56)"/><use href="#ripple" transform="translate(715 119) scale(.61)"/>
+            <use href="#ripple" transform="translate(235 165) scale(.54)"/><use href="#ripple" transform="translate(629 411) scale(.8)"/>
+          </g>
           <g fill="none" stroke="#fffbea" stroke-width="3" stroke-linecap="round">
             <path d="M110 255q28 6 59 0m-42 9h15m506 7q31-5 63 0m-50 9h29"/>
             <path d="M328 389q46 7 79 0m33 4h21m-82 9h44"/>
@@ -63,6 +91,8 @@
             <path d="M73 296h15v32q-9 4-15 0Z" fill="#cf9562"/>
             <ellipse cx="80.5" cy="296" rx="7.5" ry="3.4" fill="#ffe2af"/>
             <path d="M70 309l21-2m-21 6 21-2" stroke-width="3" stroke-linecap="round"/>
+            <path d="M3 343h18m6 4h14m9-3 12-1m-51 10v6m70-5v7M3 335h12m17-14h6m14 3h7m17-24v5m6-4v3" stroke="#875f42" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+            <path d="M74 309l2-1m3 1 3-2m-5 6 2-1m5-1 2-1" stroke="#efc790" stroke-width="1.5" stroke-linecap="round"/>
           </g>
           <use href="#pier" transform="translate(840 0) scale(-1 1)"/>
           <g id="course">
@@ -70,7 +100,7 @@
             <path d="M710 333 L724 341 713 353"/>
           </g>
           <g id="vessel">
-            <g id="orientation">
+            <g id="orientation"><g id="rock">
               <ellipse cx="-5" cy="18" rx="152" ry="13" fill="#3d8678" opacity=".18"/>
               <g fill="none" stroke-linecap="round" stroke-width="3">
                 <path d="M-163 15q50 14 130 8m26-2q108 7 151-6m-222 18q39 4 82 1" stroke="#fff5d7"/>
@@ -78,23 +108,30 @@
               </g>
               <g id="aboard"></g>
               <image href="art/boat.webp" x="-160" y="-130" width="320" height="155" preserveAspectRatio="xMidYMax meet"/>
+              <g class="wake" fill="none" stroke="#fffce8" stroke-width="3.5" stroke-linecap="round">
+                <path d="M-126 29q-24 11-64-1m19 7h-31m-10 0h-7M-143 18q-18-13-32-11m14 11-24-2"/>
+                <path d="M106 23q28-3 40-14m-9 14 22-5"/>
+              </g>
+              <path class="droplets" d="M-159 23q-10-9-17-6m19 2-5-9m15 17q-4 7-21 4" stroke="#fffbe4" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+              <ellipse class="light" cx="-136" cy="-61" rx="10" ry="9" fill="#ffe79b"/>
+              </g>
             </g>
           </g>
         </svg>
+        <div id="arrival"><svg class="icon"><use href="#glyph-east"/></svg><span></span></div>
+        <button id="plan" hidden><span data-i18n="last-ferry.look"></span><svg class="icon"><use href="#glyph-arrow"/></svg></button>
         <span class="pier-sign" id="west-sign" data-i18n="last-ferry.west">西岸</span>
         <span class="pier-sign" id="east-sign" data-i18n="last-ferry.east">东岸</span>
       </div>
-      <section class="notice" aria-labelledby="notice-title">
-        <h3 id="notice-title"><svg class="icon" aria-hidden="true"><use href="#glyph-paper"/></svg><span data-i18n="last-ferry.notice">渡口告示</span></h3>
-        <dl>
-          <div><svg class="icon" aria-hidden="true"><use href="#glyph-weight"/></svg><dt data-i18n="last-ferry.capacity">限载</dt><dd id="capacity"></dd></div>
-          <div><svg class="icon" aria-hidden="true"><use href="#glyph-oar"/></svg><dt data-i18n="last-ferry.pilots">掌舵</dt><dd id="pilots"></dd></div>
-          <div><svg class="icon" aria-hidden="true"><use href="#glyph-pair"/></svg><dt data-i18n="last-ferry.pairs">不可独处</dt><dd id="pairs"></dd></div>
-        </dl>
+      <section class="notice">
+        <h3><svg class="icon"><use href="#glyph-paper"/></svg><span data-i18n="last-ferry.notice"></span></h3>
+        <button id="rules" data-i18n-label="last-ferry.help">
+          <span id="limits"></span><span id="pilots"></span><span id="pairs"></span>
+        </button>
       </section>
     </section>
     <section class="manifest" aria-labelledby="list-title">
-      <div class="manifest-head"><h2 id="list-title" data-i18n="last-ferry.manifest">登船名册</h2><div class="trip-counter"><span data-i18n="last-ferry.trips">航次</span><strong id="trips">00</strong></div></div>
+      <div class="manifest-head"><h2 id="list-title" data-i18n="last-ferry.manifest">登船名册</h2><button class="trip-counter" id="log" data-i18n-title="last-ferry.log"><svg class="icon"><use href="#glyph-paper"/></svg><span data-i18n="last-ferry.trips"></span><strong id="trips"></strong><span data-i18n="last-ferry.par"></span><strong id="par"></strong></button></div>
       <div class="banks">
         <section class="bank" data-bank="west">
           <div class="bank-head"><h3><svg class="icon" aria-hidden="true"><use href="#glyph-west"/></svg><span data-i18n="last-ferry.west">西岸</span></h3><span class="dock"><svg class="icon" aria-hidden="true"><use href="#glyph-boat"/></svg><span data-i18n="last-ferry.docked">船在此岸</span></span></div>
@@ -106,10 +143,11 @@
         </section>
       </div>
       <div class="dispatch">
-        <div class="load-line"><span><svg class="icon" aria-hidden="true"><use href="#glyph-weight"/></svg><span data-i18n="last-ferry.load">已选载重</span></span><strong><b id="load">0</b> / <span id="max-load"></span> kg</strong></div>
+        <div class="load-line"><span><svg class="icon" aria-hidden="true"><use href="#glyph-weight"/></svg><span data-i18n="last-ferry.load">已选载重</span></span><strong id="fuel"></strong><strong><b id="load">0</b> / <span id="max-load"></span> kg</strong></div>
         <div class="gauge" aria-hidden="true"><i></i></div>
         <div class="feedback" role="status" aria-live="polite"><span id="message"></span></div>
         <div class="actions">
+          <button id="quality-hint" data-i18n-label="last-ferry.hint"><svg class="icon"><use href="#glyph-hint"/></svg><span data-i18n="last-ferry.hint"></span></button>
           <button class="undo" id="undo" data-i18n-label="last-ferry.undo"><svg class="icon" aria-hidden="true"><use href="#glyph-undo"/></svg><span data-i18n="last-ferry.undo">撤销</span></button>
           <button class="sail primary" id="sail"><span id="sail-text"></span><svg class="icon" aria-hidden="true"><use href="#glyph-arrow"/></svg></button>
         </div>
@@ -118,12 +156,11 @@
   </div>
 </main>
 <dialog id="dialog" aria-labelledby="dialog-title">
-  <div class="dialog-content">
-    <button id="close" class="close" data-i18n-label="last-ferry.close"><svg class="icon" aria-hidden="true"><use href="#glyph-close"/></svg></button>
-    <div class="dialog-mark" aria-hidden="true"></div>
+  <div class="dialog-content"><div class="dialog-top">
+    <a class="dialog-back" href="../../games.html"><svg class="icon" aria-hidden="true"><use href="#glyph-back"/></svg><span data-i18n="common.back">返回大厅</span></a><button id="close" class="close" data-i18n-label="last-ferry.close"><svg class="icon" aria-hidden="true"><use href="#glyph-close"/></svg></button>
+    </div><div class="dialog-mark" aria-hidden="true"></div>
     <h2 id="dialog-title"></h2>
     <div id="dialog-body"></div>
-    <a class="dialog-back" href="../../games.html"><svg class="icon" aria-hidden="true"><use href="#glyph-back"/></svg><span data-i18n="common.back">返回大厅</span></a>
   </div>
 </dialog>
 </body>

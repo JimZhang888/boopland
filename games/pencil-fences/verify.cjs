@@ -57,10 +57,16 @@ module.exports = { solve };
 if (require.main === module) {
   const maps = require('./maps.js');
   let prevArea = 0;
-  for (const [i, def] of maps.entries()) {
+  assert.equal(maps.length,36);
+  const clues = new Set();
+  const reasons = {};
+  const fields = [...maps, ...Array.from({length:84}, (_,i)=>maps.dailyField(i))];
+  for (const [i, def] of fields.entries()) {
+    assert.ok(!clues.has(def.clues.join('/')));
+    clues.add(def.clues.join('/'));
     assert.ok(def.clues.every(row => row.length === def.clues[0].length && /^[0-3.]+$/.test(row)));
     const board = build(def.clues);
-    assert.ok(board.cells.length > prevArea);
+    if (i < maps.length) assert.ok(i % 6 ? board.cells.length === prevArea : board.cells.length > prevArea);
     prevArea = board.cells.length;
     const solutions = solve(board);
     assert.equal(solutions.length, 1, 'Map '+(i+1)+' must have exactly one loop solution');
@@ -71,8 +77,38 @@ if (require.main === module) {
       assert.equal(inspect(board,draft).solved, k === used.length-1);
     });
     assert.ok(inspect(board, final.map(v => v === EMPTY ? CROSS : v)).solved);
+    const logic = require('./puzzle.js'), paper = draft.map(()=>0);
+    assert.deepEqual(logic.solve(board),final.map(v=>v||CROSS));
+    while (!inspect(board,paper).solved) {
+      const m=logic.hint(board,paper);
+      assert.ok(m && paper[m.id]===EMPTY && m.value===(final[m.id]||CROSS));
+      reasons[m.reason]=(reasons[m.reason]||0)+1;
+      if (m.reason==='assume') {
+        const trace=logic.explain(board,paper,m);
+        assert.equal(trace.length,m.steps+2);
+        const trial=paper.slice();
+        for (const step of trace.slice(0,-1)) {
+          assert.equal(trial[step.id],EMPTY);
+          trial[step.id]=step.value;
+        }
+        const conflict=inspect(board,trial);
+        assert.equal(conflict.solved,false);
+        assert.ok(conflict.issues.has(trace.at(-1).reason));
+      }
+      paper[m.id]=m.value;
+    }
+    for (let e=0;e<final.length;e++) {
+      const partial=final.map(()=>EMPTY);
+      partial[e]=final[e]?CROSS:FENCE;
+      assert.equal(logic.mistake(board,partial).id,e);
+      assert.equal(logic.hint(board,partial),null);
+      const broken=final.slice();
+      broken[e]=1-final[e];
+      assert.ok(!inspect(board,broken).solved);
+    }
     console.log('Map '+(i+1)+' ('+board.width+'x'+board.height+'): unique solution, '+used.length+' fences, replay passed.');
   }
+  console.log('Hint replay:',reasons);
   const plain = build(['...','...','...']);
   const blank = plain.edges.map(() => EMPTY);
   function drawCells(ids) {
@@ -99,6 +135,13 @@ if (require.main === module) {
   assert.ok(blocked.issues.has('deadEnd') && blocked.badVertices.size===2);
   const crowded=inspect(build(['3..','...','...']),blank.map(()=>CROSS));
   assert.ok(crowded.badCells.has(0) && crowded.issues.has('tooFew'));
+  // All clues can match well before the only component closes.
+  const partial=build(['1..','...','...']);
+  const single=blank.slice();single[0]=FENCE;
+  const local=inspect(partial,single);
+  assert.equal(local.matched,local.clues);
+  assert.ok(!local.solved);
+  const orphan=ring.slice();orphan[8]=FENCE;
+  assert.ok(!inspect(plain,orphan).solved && inspect(plain,orphan).issues.has('separate'));
   console.log('Passed: empty, crosses only, wrong clue, isolated cycles, branching, open paths, and blocked clues/posts.');
 }
-

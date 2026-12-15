@@ -1,43 +1,43 @@
 {
   "order": 95,
   "title": "赶海日记",
-  "description": "循着沙孔、气泡和水纹探访三片滩涂，赶在涨潮前把六种海边生物记进图鉴。",
+  "description": "循着沙孔和水纹赶海，趁潮水合适完成四季委托，把 50 种海边生物画进图鉴。",
   "category": "休闲",
   "path": "./games/tidepool-journal/index.html",
-  "cover": "./games/tidepool-journal/cover-boop.webp",
-  "color": "#c6dcd6",
+  "cover": "./games/tidepool-journal/cover-art-v2.webp",
+  "color": "#fdeed5",
   "locales": {
     "zh-CN": {
       "title": "赶海日记",
-      "description": "循着沙孔、气泡和水纹探访三片滩涂，赶在涨潮前把六种海边生物记进图鉴。"
+      "description": "循着沙孔和水纹赶海，趁潮水合适完成四季委托，把 50 种海边生物画进图鉴。"
     },
     "en": {
       "title": "Tidepool Journal",
-      "description": "Read the sand, bubbles and ripples across three tidal flats. Bring six shore creatures back to your journal before high tide."
+      "description": "Follow tracks and ripples through four seasons. Time your trips to record 50 species and fill shore requests."
     },
     "ja": {
       "title": "潮干狩り日記",
-      "description": "砂穴や泡、水の波紋をたよりに三つの干潟を歩こう。満潮までに岸へ戻り、六種類の生き物を図鑑に記そう。"
+      "description": "砂穴や波紋を追い、潮に合わせて四季の依頼に挑戦。50種の生き物を図鑑に記そう。"
     },
     "ko": {
       "title": "갯벌 일기",
-      "description": "모래 구멍과 기포, 물결을 따라 세 갯벌을 탐사하세요. 밀물이 차기 전에 돌아와 여섯 생물을 도감에 기록하세요."
+      "description": "모래 구멍과 물결을 따라 사계절 의뢰를 해결하고 바닷가 생물 50종을 도감에 담으세요."
     },
     "fr": {
       "title": "Carnet de l’estran",
-      "description": "Explorez trois estrans en suivant les trous, les bulles et les rides de l’eau. Rentrez avant la marée haute pour consigner six espèces."
+      "description": "Suivez les traces au fil des marées. Remplissez les missions des quatre saisons et notez 50 espèces."
     },
     "de": {
       "title": "Watt-Tagebuch",
-      "description": "Folge Sandlöchern, Blasen und Wellen durch drei Wattgebiete. Bring deine Funde vor der Flut heim und halte sechs Arten im Tagebuch fest."
+      "description": "Lies die Spuren im Watt, erfülle Aufträge in vier Jahreszeiten und erfasse 50 Arten."
     },
     "es": {
       "title": "Diario de la bajamar",
-      "description": "Sigue agujeros, burbujas y ondas por tres playas de marea. Vuelve antes de la pleamar para anotar seis especies en tu diario."
+      "description": "Sigue rastros y mareas, cumple encargos en las cuatro estaciones y anota 50 especies."
     },
     "pt-BR": {
       "title": "Diário da maré",
-      "description": "Siga furos na areia, bolhas e ondulações por três praias de maré. Volte antes da maré alta para registrar seis espécies no diário."
+      "description": "Siga rastros e marés, cumpra pedidos nas quatro estações e registre 50 espécies."
     }
   }
 }

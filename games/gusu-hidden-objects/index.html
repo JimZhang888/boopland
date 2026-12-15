@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title data-i18n="gusu.title">姑苏寻物记</title>
-  <script src="../../game-loader.js?v=1" data-scripts="4" data-load-images="#map image"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="7" data-load-images="#map image"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
-  <link rel="preload" href="pingjiang.webp" as="image">
+
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -14,6 +14,9 @@
   <script defer src="../../i18n.js"></script>
   <script defer src="words.js"></script>
   <script defer src="drawing.js"></script>
+  <script defer src="journey.js"></script>
+  <script defer src="atelier.js"></script>
+  <script defer src="ledger.js"></script>
   <script defer src="game.js"></script>
   <svg class="symbols" aria-hidden="true"><defs>
     <path id="i-back" d="M20 12H4m7-7-7 7 7 7"/>
@@ -35,15 +38,15 @@
         <svg class="seal" viewBox="0 0 42 45" aria-hidden="true"><path d="m3 3 35-1 1 40-36 1Z" fill="currentColor"/><g stroke="#fbf2df" stroke-width="1.6" stroke-linecap="square" fill="none"><path d="m8 8 24-.4v10H9ZM11 12h18m-9-4v10m-9 5v13m5-15v11m5-12v16m5-14v9m5-10v14M9 26h8m6 1h10"/></g></svg>
         <h1 data-i18n="gusu.title">姑苏寻物记</h1>
       </div>
-      <div class="progress"><span class="tally-label" data-i18n="gusu.found">已寻获</span><b id="total">0 / 8</b><div id="marks" aria-hidden="true"></div></div>
+      <button id="book" class="secondary"><svg class="icon" viewBox="0 0 24 24"><use href="#i-book"/></svg><span data-i18n="ledger.book"></span><b id="page"></b></button><div class="progress"><span class="tally-label" data-i18n="gusu.found">已寻获</span><b id="total">0 / 8</b><div id="marks" aria-hidden="true"></div></div>
+      <button id="pause" class="round" data-i18n-label="ledger.pause"><svg class="icon" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="3"/></svg></button>
       <button id="help" class="round" data-i18n-label="gusu.help"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-help"/></svg></button>
     </header>
     <div class="spread">
       <section class="map-panel" data-i18n-label="gusu.map">
         <div class="viewport" id="viewport" tabindex="0" role="group" data-i18n-label="gusu.map">
           <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-          <div class="map-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-map"/></svg><span data-i18n="gusu.street">平江河街</span></div>
-          <div class="toast" id="toast" role="status" hidden></div>
+          <div id="pulse" hidden></div>
         </div>
         <div class="map-tools">
           <div class="navigator">
@@ -51,14 +54,15 @@
             <input id="position" type="range" min="0" max="1000" value="300" data-i18n-label="gusu.position">
             <button id="east" data-i18n-label="gusu.east"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
-          <div class="gesture"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hand"/></svg><span data-i18n="gusu.gesture">拖动画卷，轻点寻物</span></div>
+          <div id="location"></div>
+          <button id="time" data-i18n-label="ledger.swap"></button>
           <div class="zoom"><button id="out" data-i18n-label="gusu.out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"/></svg></button><button id="in" data-i18n-label="gusu.in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
         </div>
       </section>
       <aside class="journal">
         <div class="journal-heading"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><h2 data-i18n="gusu.journal">寻物手记</h2></div>
-        <div class="list" id="list"></div>
-        <div class="current"><div id="current-icon" aria-hidden="true"></div><span class="clue-number" id="number"></span><h3 id="current-name"></h3><p id="verse"></p></div>
+        <div id="brief"></div><div class="list" id="list"></div>
+        <div class="current"><div id="current-icon" aria-hidden="true"></div><span class="clue-number" id="number"></span><h3 id="current-name"></h3><p id="verse"></p><div class="toast" id="toast" role="status" hidden></div></div>
         <div class="actions"><button id="browse" class="secondary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span data-i18n="gusu.journal">寻物手记</span></button><button id="hint" class="primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-glass"/></svg><span id="hint-label"></span></button></div>
       </aside>
     </div>

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f2e8">
   <title data-i18n="tightrope.title">一根钢丝</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="7" data-load-images="#torso, #roofs image"></script>
   <link rel="icon" href="cover.svg" type="image/svg+xml">
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=30">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3.1 3.1 0 1 1 4.7 2.8q-1.7 1-1.7 2.4m0 2.1v.1"/></symbol>
@@ -46,29 +46,36 @@
       <svg id="world" role="img" data-i18n-label="tightrope.scene" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"></svg>
       <div class="instruments">
         <div class="place">
-          <span class="stage-no" id="stage-no">01 / 03</span>
+          <span class="stage-no" id="stage-no">01 / 30</span>
           <strong id="place"></strong>
         </div>
-        <div class="weather" id="weather" role="status"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg><span id="wind-text"></span></div>
+        <div class="weather" id="weather" role="status"><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg><span id="wind-text"></span><b id="forecast"></b></div>
         <div class="readings">
           <span class="reading" id="distanceBox"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span id="distance"></span></span>
           <span class="reading" id="timerBox"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="timer"></span></span>
           <div class="journey" id="journey" aria-hidden="true"><i></i></div>
         </div>
       </div>
+      <div class="meters">
+        <div class="vital"><span data-i18n="tightrope.energy"></span> <b id="energy"></b><div class="tank"><i></i></div></div>
+        <div id="balance" class="balance">
+          <div class="gauge"><div class="safe-band"></div><div class="target"></div><div class="needle"></div></div>
+          <div class="gauge-caption"><span data-i18n="tightrope.balance"></span><b id="angle"></b></div>
+        </div>
+        <div class="bonus"><b id="counts"></b><span id="bonus"></span></div>
+      </div>
+      <div id="summary"></div>
     </section>
     <div class="console">
       <div class="caption"><svg class="icon" aria-hidden="true"><use href="#i-tip"/></svg><span class="status" id="status" role="status"></span></div>
       <footer class="controls">
-        <button class="lean" id="left" disabled><svg class="icon" aria-hidden="true"><use href="#i-lean"/></svg><span data-i18n="tightrope.left">向左</span><kbd aria-hidden="true">←</kbd></button>
-        <div class="middle">
-          <button id="start" class="primary"><span data-i18n="tightrope.start">踏上钢丝</span><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg></button>
-          <div id="balance" class="balance" hidden>
-            <div class="gauge" aria-hidden="true"><div class="safe-band"></div><div class="needle"></div></div>
-            <span class="gauge-caption"><span data-i18n="tightrope.balance">倾角</span><b id="angle"></b></span>
-          </div>
-        </div>
-        <button class="lean" id="right" disabled><kbd aria-hidden="true">→</kbd><span data-i18n="tightrope.right">向右</span><svg class="icon mirror" aria-hidden="true"><use href="#i-lean"/></svg></button>
+        <button id="map" class="secondary"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span data-i18n="tightrope.map"></span></button>
+        <button id="start" class="primary"><span data-i18n="tightrope.start"></span><svg class="icon" aria-hidden="true"><use href="#i-step"/></svg></button>
+        <button id="endless" class="secondary"><b aria-hidden="true">∞</b><span data-i18n="tightrope.endless"></span></button>
+        <button class="lean play" id="left"><svg class="icon" aria-hidden="true"><use href="#i-lean"/></svg><span data-i18n="tightrope.left"></span><kbd aria-hidden="true">←</kbd></button>
+        <button class="lean play" id="brace"><svg class="icon" aria-hidden="true" viewBox="0 0 30 24"><path d="M2 20h26M6 8q8-8 18 0M10 11l5 5 5-5M15 6v10"/></svg><span data-i18n="tightrope.brace"></span><kbd aria-hidden="true">↓</kbd></button>
+        <button class="lean play" id="stunt"><svg class="icon" aria-hidden="true" viewBox="0 0 30 24"><path d="M2 6q7 0 13 6Q21 5 28 4q-7 5-11 11l-1 6-2-4-3 2 1-5Z" fill="currentColor"/></svg><span data-i18n="tightrope.stunt"></span><kbd aria-hidden="true">↑</kbd></button>
+        <button class="lean play" id="right"><kbd aria-hidden="true">→</kbd><span data-i18n="tightrope.right"></span><svg class="icon mirror" aria-hidden="true"><use href="#i-lean"/></svg></button>
       </footer>
     </div>
     <div class="panel-layer" id="panel-layer" hidden>
@@ -76,21 +83,25 @@
         <svg class="mark" aria-hidden="true"><use href="#i-umbrella"/></svg>
         <h2 id="panel-title"></h2>
         <div class="panel-body" id="panel-body">
-          <ol class="itinerary" id="itinerary" data-i18n-label="tightrope.route">
-            <li>24 m</li><li>38 m</li><li>56 m</li>
-          </ol>
+          <div id="picker" hidden>
+            <div class="chapters"><button id="prev">‹</button><b id="chapter"></b><button id="more">›</button></div>
+            <div id="itinerary" data-i18n-label="tightrope.route"></div>
+            <strong id="preview"></strong>
+            <div id="track"></div>
+          </div>
           <p id="panel-copy"></p>
         </div>
         <div id="results" class="results" hidden></div>
-        <div class="panel-actions"><button id="panel-action" class="primary"></button></div>
+        <div class="panel-actions"><button id="menu" data-i18n="tightrope.map"></button><button id="free" data-i18n-label="tightrope.endless" data-i18n-title="tightrope.endless">∞</button><button id="practice" data-i18n="quality.practice"></button><button id="close" data-i18n-label="tightrope.close">×</button><button id="panel-action" class="primary"></button></div>
       </section>
     </div>
   </main>
   <script src="../../i18n.js"></script>
-  <script src="languages.js"></script>
-  <script src="walk.js"></script>
-  <script src="art.js"></script>
-  <script src="quality.js"></script>
-  <script src="game.js"></script>
+  <script src="languages.js?v=30"></script>
+  <script src="walk.js?v=30"></script>
+  <script src="art.js?v=30"></script>
+  <script src="quality.js?v=30"></script>
+  <script src="records.js?v=30"></script>
+  <script src="game.js?v=30"></script>
 </body>
 </html>

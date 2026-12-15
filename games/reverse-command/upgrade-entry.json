@@ -1,0 +1,26 @@
+{
+  "description": "箭头和颜色，照着选还是反着选？记住藏起的牌，挑两组冲双倍。",
+  "locales": {
+    "en": {
+      "description": "Match or flip arrows and colors. Remember the hidden cards and pick two sets to double."
+    },
+    "ja": {
+      "description": "矢印と色は同じ？ 反対？ 伏せたカードを覚えて、2組で倍の得点を狙おう。"
+    },
+    "ko": {
+      "description": "화살표와 색을 그대로, 때로는 반대로! 가려진 카드를 기억하고 두 세트에서 두 배에 도전해요."
+    },
+    "fr": {
+      "description": "Flèches et couleurs, à suivre ou à inverser. Mémorisez les cartes et doublez deux séries."
+    },
+    "de": {
+      "description": "Pfeile und Farben nachmachen oder umkehren. Merke dir die Karten und verdopple zwei Runden."
+    },
+    "es": {
+      "description": "Copia o invierte flechas y colores. Recuerda las cartas y elige dos series para duplicar puntos."
+    },
+    "pt-BR": {
+      "description": "Siga ou inverta setas e cores. Lembre as cartas e escolha duas séries para dobrar os pontos."
+    }
+  }
+}

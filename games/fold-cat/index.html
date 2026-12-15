@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title data-i18n="foldCat.title">折页寻猫</title>
-  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script src="../../game-loader.js?v=1" data-scripts="6" data-load-images="#actor image, #squares image"></script>
   <script defer src="../../analytics.js"></script>
 </head>
 <body>
@@ -13,23 +13,31 @@
   <script defer src="./words.js"></script>
   <script defer src="./puzzle.js"></script>
   <script defer src="./map.js"></script>
-  <script defer src="./quality.js"></script>
+  <script defer src="./cats.js"></script>
   <script defer src="./game.js"></script>
 <main class="shell">
   <header>
     <a class="back" href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><span aria-hidden="true">←</span><span data-i18n="common.back">返回大厅</span></a>
     <h1><svg class="book-icon" viewBox="0 0 36 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 8 10-4 12 4 10-4v19l-10 4-12-4-10 4z"/><path d="M12 4v19M24 8v19" stroke-dasharray="3 2"/></g></svg><span data-i18n="foldCat.title">折页寻猫</span></h1>
-    <button id="help" class="tool" type="button" data-i18n-label="foldCat.help" data-i18n-title="foldCat.help">?</button>
+    <div class="header-tools">
+      <button id="pause" class="tool" data-i18n-label="foldCat.pause" data-i18n-title="foldCat.pause"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/></svg></button>
+      <button id="help" class="tool" type="button" data-i18n-label="foldCat.help" data-i18n-title="foldCat.help">?</button></div>
   </header>
   <section class="folio">
     <div class="chapter"><div class="chapter-name"><button id="pages" type="button" data-i18n-title="foldCat.pages"></button><h2 id="name"></h2></div>
-      <button id="reset" class="tool" type="button" data-i18n-label="foldCat.reset" data-i18n-title="foldCat.reset">↺</button>
+      <div class="header-tools">
+      <button id="undo" class="tool" data-i18n-label="foldCat.undo" data-i18n-title="foldCat.undo"><svg viewBox="0 0 24 24"><path d="M9 3L3 9l6 6M4 9h8q10 0 8 7q-1 4 -9 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></button>
+      <button id="reset" class="tool" type="button" data-i18n-label="foldCat.reset" data-i18n-title="foldCat.reset">↺</button></div>
+    </div>
+    <div class="record">
+      <span id="moves"></span>
+      <button id="homeGoal"></button><button id="catGoal"></button>
     </div>
     <div class="board" id="board">
       <svg id="map" role="group" data-i18n-label="foldCat.board" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="grain" width="25" height="21" patternUnits="userSpaceOnUse"><path d="M2 5l4-.4m8 9 2-.5m3-10 1-.2" fill="none" stroke="#826e52" opacity=".17" stroke-width=".65"/></pattern>
-          <linearGradient id="creaseShadow"><stop stop-color="#4d5748" stop-opacity="0"/><stop offset=".46" stop-color="#655b45" stop-opacity=".19"/><stop offset=".52" stop-color="#fff9df" stop-opacity=".7"/><stop offset="1" stop-color="#fffaed" stop-opacity="0"/></linearGradient>
+          <linearGradient id="creaseShadow"><stop stop-color="#4d5748" stop-opacity="0"/><stop offset=".46" stop-color="#655b45" stop-opacity=".12"/><stop offset=".52" stop-color="#fff9df" stop-opacity=".27"/><stop offset="1" stop-color="#fffaed" stop-opacity="0"/></linearGradient>
           <linearGradient id="creaseShadowY" x2="0" y2="1" href="#creaseShadow"/>
           <g id="paperboat">
             <path d="M-21 9q18 5 40-1m-22 6h17" fill="none" stroke="#fff5d7" stroke-width="2"/>
@@ -64,8 +72,11 @@
         <g id="sheet"></g><g id="squares" aria-hidden="true"></g><g id="seams"></g>
         <g id="actor" aria-hidden="true"><g id="cat-facing"><g class="cat-pose">
           <ellipse cx="0" cy="12" rx="17" ry="3" fill="#514838" opacity=".23"/>
-          <image href="ginger.webp" x="-28" y="-31" width="56" height="44"/>
-        </g></g></g>
+          <image href="kitten-boop.webp" x="-33" y="-35" width="66" height="49"/>
+        </g></g>
+          <g id="friend" transform="translate(-19 8) scale(.36)"></g>
+          <g class="heart"><path d="M0 -34Q-20 -47 -10 -51Q-4 -54 0 -47Q6 -55 11 -51Q18 -45 0 -34Z" fill="#ce6551" stroke="#fff8de" stroke-width="2"/></g>
+        </g>
       </svg>
     </div>
     <div class="caption"><span class="status-icon" aria-hidden="true"><svg viewBox="-9 -9 18 18"><use href="#paw"/></svg></span><span id="message" role="status" aria-live="polite"></span><button id="hint" type="button" data-i18n="foldCat.hint">提示</button></div>
