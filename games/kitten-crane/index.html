@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="kitten-crane">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="kitten-crane.title">小猫抓娃娃</title>
+  <script src="../../game-loader.js?v=1" data-scripts="5"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<main>
+  <header class="topbar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back">
+      <svg viewBox="0 0 30 26" aria-hidden="true"><path d="M12 4Q6 10 3 13L12 22M4 13Q15 12 27 13"/></svg>
+      <span data-i18n="common.back"></span>
+    </a>
+    <h1 data-i18n="kitten-crane.title"></h1>
+    <button id="book" data-i18n-title="kitten-crane.album">
+      <svg viewBox="0 0 30 28" aria-hidden="true"><path fill="#f4d399" d="M3 3Q8 1 15 5Q21 1 27 3V24Q21 22 15 26Q10 22 3 24ZM15 5V25"/><path fill="#b66d48" stroke="none" d="M9 10C7 6 3 10 9 15Q15 9 11 9Z"/><path d="M19 10l5 -1M19 15l4 -1"/></svg>
+      <span id="count"></span>
+    </button>
+    <button id="help" data-i18n-label="kitten-crane.help" data-i18n-title="kitten-crane.help">
+      <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M28 14C29 31 2 32 2 15C1-1 27-3 28 14ZM11 11C11 5 21 6 19 12Q19 13 16 15L15 17M15 22v-1"/></svg>
+    </button>
+  </header>
+  <section id="panel">
+    <div id="strip">
+      <button id="choose" data-i18n-title="kitten-crane.choose">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path fill="#fff1d1" d="M5 12v14h20V12"/><path fill="#eba687" d="M5 4H25L28 12Q25 18 20 13Q15 18 10 13Q6 18 2 12Z"/><path d="M10 13L11 5M20 13L19 5M11 26V19H18V26"/></svg>
+        <span id="machine"></span><svg viewBox="0 0 18 16" aria-hidden="true"><path d="M3 5L9 11L15 5"/></svg>
+      </button>
+      <div id="goal"></div>
+      <button id="reset" data-i18n-title="kitten-crane.again" data-i18n-label="kitten-crane.again">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 4L5 13L13 11M6 12Q11 1 21 7C31 13 22 31 10 23L7 20"/></svg>
+      </button>
+    </div>
+    <div id="stage">
+      <canvas id="glass" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-describedby="hint" data-i18n-label="kitten-crane.board"></canvas>
+    </div>
+    <div id="play">
+      <div id="hint" role="status" aria-live="polite"></div>
+      <div id="controls">
+        <button class="arrow" id="left" data-i18n-label="kitten-crane.left"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M21 4Q14 5 4 16Q13 25 21 28V22L35 23V10L21 11Z"/></svg></button>
+        <button id="act"></button>
+        <button class="arrow" id="right" data-i18n-label="kitten-crane.right"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M21 4Q14 5 4 16Q13 25 21 28V22L35 23V10L21 11Z"/></svg></button>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+  <div id="bar">
+    <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg viewBox="0 0 30 26" aria-hidden="true"><path d="M12 4L3 13L12 22M4 13Q15 12 27 13"/></svg></a>
+    <h2 id="heading"></h2>
+    <button id="close" data-i18n-label="kitten-crane.close"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 6L22 22M6 22L22 6"/></svg></button>
+  </div>
+  <div id="body"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="physics.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

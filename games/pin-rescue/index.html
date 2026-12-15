@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="rescue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="rescue.title">Pin Rescue</title>
+<script src="../../game-loader.js?v=1" data-scripts="6" data-load-images="#art"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="style.css">
+<img hidden id="art" src="art.webp" alt="">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M4 12Q12 11.5 21 12"/></symbol>
+ <symbol id="ask" viewBox="0 0 24 24"><path d="M7.5 8a4.6 4.4 0 1 1 7 3.7Q12 13 12 15m0 4v-.6"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+ <symbol id="back" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M4 9h10c8 0 9 10 0 10H9"/></symbol>
+ <symbol id="again" viewBox="0 0 24 24"><path d="M4.6 8A8.4 8.4 0 1 1 4 15M4 3v6h6"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24"><path fill="#ffe295" d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z"/><path d="M10 21h4m-2-5v-5l-2-2m2 2 2-2"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<main>
+ <header>
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#arr"/></svg><span data-i18n="common.back"></span></a>
+  <h1 data-i18n="rescue.title"></h1>
+  <button id="help" data-i18n-label="rescue.help" data-i18n-title="rescue.help"><svg><use href="#ask"/></svg></button>
+ </header>
+ <div class="stats">
+  <button id="levels"><svg><use href="#grid"/></svg><span id="counter"></span></button>
+  <div id="par"></div><div id="badge" role="img"></div>
+ </div>
+ <section id="stage">
+  <div id="board"><canvas id="drawing" role="img"></canvas><div id="pins"></div></div>
+ </section>
+ <footer>
+  <div id="message" role="status" aria-live="polite"></div>
+  <div class="controls">
+   <button id="undo"><svg><use href="#back"/></svg><span data-i18n="rescue.undo"></span></button>
+   <button id="reset"><svg><use href="#again"/></svg><span data-i18n="rescue.retry"></span></button>
+   <button id="hint"><svg><use href="#bulb"/></svg><span data-i18n="rescue.hint"></span></button>
+   <button id="next" hidden><span></span><svg><use href="#arr"/></svg></button>
+  </div>
+ </footer>
+</main>
+<dialog aria-labelledby="heading">
+ <div class="top"><h2 id="heading"></h2><button id="close" data-i18n-label="rescue.close"><svg><use href="#cross"/></svg></button></div>
+ <div id="content"></div>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="text.js"></script>
+<script src="engine.js"></script>
+<script src="levels.js"></script>
+<script src="paint.js"></script>
+<script src="play.js"></script>
+</body></html>

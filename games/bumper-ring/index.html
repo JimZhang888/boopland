@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-i18n-scope="bumper-ring">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="title">Paper Bumpers</title>
+<script src="../../game-loader.js?v=1" data-scripts="5" data-load-images="#atlas"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="paper.css">
+<img hidden id="atlas" src="drivers.webp" alt="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 3L18 3Q18 15 12 15Q6 14 6 3Z" fill="#f2cd7c"/><path d="M6 5H2Q2 11 8 11M18 5H22Q22 11 16 11M12 15V19M8 20Q12 19 16 20L17 22H7Z"/><path d="m10 8 1.5 1.3 3-3"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22 7 3M7 4Q10 1 14 4T22 4L20 14Q16 16 13 13T6 13Z" fill="#e9ac89"/><path d="m10 6-.3 3m5 0-.5 2"/></symbol>
+<symbol id="bolt" viewBox="0 0 24 24"><path d="m14 2-11 12 8-1-1 9 11-13-9 1Z" fill="#f7cd79"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M21 12Q13 11 3 12M10 5 3 12l7 7"/></symbol>
+</defs></svg>
+<main>
+<header>
+<a href="../../games.html" data-i18n-label="common.back"><svg aria-hidden="true"><use href="#arrow"/></svg><span data-i18n="common.back"></span></a>
+<h1 data-i18n="title"></h1>
+<div class="tools">
+<button id="records" data-i18n-label="records" data-i18n-title="records"><svg aria-hidden="true"><use href="#cup"/></svg></button>
+<button id="help" data-i18n-label="help" data-i18n-title="help"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2C-1 2-1 22 12 22S26 1 11 2M9 9C9 5 16 5 15 9C15 11 11 11 12 14M12 17v.3"/></svg></button>
+<button id="pause" hidden data-i18n-label="stop" data-i18n-title="stop"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5-.3 14M16 5l.3 14" stroke-width="4"/></svg></button>
+</div>
+</header>
+<div class="strip">
+  <div id="modes">
+    <button id="quick"><svg aria-hidden="true"><use href="#flag"/></svg><span data-i18n="quick"></span></button>
+    <button id="tour"><svg aria-hidden="true"><use href="#cup"/></svg><span data-i18n="tour"></span></button>
+  </div>
+  <div id="live" hidden><b id="count" aria-live="polite"></b><span id="score" aria-live="polite"></span><b id="clock"></b></div>
+</div>
+<section id="stage">
+  <canvas tabindex="0" role="application" data-i18n-label="controls" aria-describedby="hint"></canvas>
+  <span id="tag" data-i18n="you"></span>
+  <span id="note" role="status" hidden></span>
+</section>
+<div class="lower">
+  <div id="picker">
+    <button id="prev" data-i18n-label="prev"><svg aria-hidden="true"><use href="#left"/></svg></button>
+    <div aria-live="polite"><strong id="map"></strong><small id="rule"></small><div id="mapdots" aria-hidden="true"></div></div>
+    <button id="next" data-i18n-label="next"><svg aria-hidden="true"><use href="#left"/></svg></button>
+  </div>
+  <div id="meter" hidden><svg aria-hidden="true"><use href="#bolt"/></svg><div><i></i></div><b id="boost"></b></div>
+  <div id="hint"><svg aria-hidden="true" viewBox="0 0 46 50"><path d="M9 29Q1 20 9 12T24 12M8 5l8-3-1 8" stroke="#a55839"/><path d="M15 31V15Q18 10 21 15V25Q25 21 27 25Q30 22 33 26Q39 24 40 29Q41 38 36 46L22 47L8 33Q6 26 15 31Z" fill="#fbe1bf"/><path d="M21 24v5M27 24v5M33 26v4"/></svg><div><strong id="prompt"></strong><small id="sub"></small></div></div>
+</div>
+</main>
+<div id="veil" hidden>
+  <section id="sheet" role="dialog" aria-labelledby="heading">
+    <div id="art" aria-hidden="true"></div>
+    <h2 id="heading"></h2>
+    <div id="copy"></div>
+    <div id="actions"></div>
+  </section>
+</div>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="ring.js"></script>
+<script src="paint.js"></script>
+<script src="game.js"></script>
+</body></html>

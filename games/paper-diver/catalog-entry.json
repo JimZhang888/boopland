@@ -1,0 +1,38 @@
+{
+  "title": "火柴人跳水",
+  "description": "按住团身翻转，松开展体，看看几圈之后还能压住水花。",
+  "path": "./games/paper-diver/index.html",
+  "category": "动作",
+  "cover": "./games/paper-diver/cover-play.webp",
+  "color": "#fcf1e0",
+  "locales": {
+    "en": {
+      "title": "Stick Diver",
+      "description": "Hold to tuck and spin. Let go at just the right moment for a tiny splash."
+    },
+    "ja": {
+      "title": "棒人間ダイビング",
+      "description": "長押しで抱え込んで回転。タイミングよく離して、水しぶきを抑えよう。"
+    },
+    "ko": {
+      "title": "막대 인간 다이빙",
+      "description": "길게 눌러 몸을 접고 회전하세요. 알맞은 순간에 놓아 물보라를 줄여 보세요."
+    },
+    "fr": {
+      "title": "Le petit plongeur",
+      "description": "Maintenez pour tourner, puis relâchez au bon moment pour plonger sans éclabousser."
+    },
+    "de": {
+      "title": "Strichmännchen-Springen",
+      "description": "Zum Drehen gedrückt halten und rechtzeitig loslassen. Wie leise tauchst du ein?"
+    },
+    "es": {
+      "title": "Clavados de palito",
+      "description": "Mantén para girar y suelta en el momento justo para entrar sin salpicar."
+    },
+    "pt-BR": {
+      "title": "Mergulho do Palito",
+      "description": "Segure para girar e solte na hora certa para mergulhar sem espirrar água."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "黑洞大吞噬",
+  "description": "拖动黑洞，从铅笔一路吞到钟楼。追着金星挑战限时连吞，或悠闲扫空三片街区。",
+  "path": "./games/pocket-vortex/index.html",
+  "category": "动作",
+  "cover": "./games/pocket-vortex/cover-featured.webp",
+  "color": "#fbeacf",
+  "locales": {
+    "en": {
+      "title": "Pocket Vortex",
+      "description": "Drag a black hole from pencils to clock towers. Chase stars against the clock or clear three districts at your own pace."
+    },
+    "ja": {
+      "title": "ブラックホールの大食い",
+      "description": "ブラックホールを動かし、鉛筆から時計塔まで吸い込もう。星を追ってタイムに挑むも、3つの街をのんびり巡るも自由。"
+    },
+    "ko": {
+      "title": "블랙홀 대작전",
+      "description": "블랙홀을 끌어 연필부터 시계탑까지 삼켜요. 별을 쫓아 시간에 도전하거나 세 지역을 느긋하게 비워 보세요."
+    },
+    "fr": {
+      "title": "Trou noir glouton",
+      "description": "Dirige un trou noir et avale tout, du crayon à la tour. Vise les étoiles contre la montre ou vide trois quartiers à ton rythme."
+    },
+    "de": {
+      "title": "Alles im Sog",
+      "description": "Zieh das schwarze Loch von Stift zu Uhrturm. Jage Sterne gegen die Zeit oder leere drei Viertel in aller Ruhe."
+    },
+    "es": {
+      "title": "Agujero voraz",
+      "description": "Arrastra el agujero negro y traga desde lápices hasta torres. Persigue estrellas a contrarreloj o vacía tres barrios sin prisa."
+    },
+    "pt-BR": {
+      "title": "Buraco voraz",
+      "description": "Arraste o buraco negro e engula de lápis a torres. Persiga estrelas contra o tempo ou esvazie três bairros sem pressa."
+    }
+  }
+}

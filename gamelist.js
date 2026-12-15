@@ -5388,6 +5388,207 @@ window.GAME_LIST = [
       'pt-BR': { title: "Quem é diferente?", description: "Uma orelha em pé ou um rabo enrolado? Toque no único bichinho diferente dos outros." }
     }
   },
+  // 精品十款 · 2026-12-15
+  {
+    title: "黑洞大吞噬",
+    description: "拖动黑洞，从铅笔一路吞到钟楼。追着金星挑战限时连吞，或悠闲扫空三片街区。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/pocket-vortex/index.html",
+    category: "动作",
+    color: "#fbeacf",
+    cover: "./games/pocket-vortex/cover-featured.webp",
+    compositeScore: 93,
+    order: 207,
+    locales: {
+      en: { title: "Pocket Vortex", description: "Drag a black hole from pencils to clock towers. Chase stars against the clock or clear three districts at your own pace." },
+      ja: { title: "ブラックホールの大食い", description: "ブラックホールを動かし、鉛筆から時計塔まで吸い込もう。星を追ってタイムに挑むも、3つの街をのんびり巡るも自由。" },
+      ko: { title: "블랙홀 대작전", description: "블랙홀을 끌어 연필부터 시계탑까지 삼켜요. 별을 쫓아 시간에 도전하거나 세 지역을 느긋하게 비워 보세요." },
+      fr: { title: "Trou noir glouton", description: "Dirige un trou noir et avale tout, du crayon à la tour. Vise les étoiles contre la montre ou vide trois quartiers à ton rythme." },
+      de: { title: "Alles im Sog", description: "Zieh das schwarze Loch von Stift zu Uhrturm. Jage Sterne gegen die Zeit oder leere drei Viertel in aller Ruhe." },
+      es: { title: "Agujero voraz", description: "Arrastra el agujero negro y traga desde lápices hasta torres. Persigue estrellas a contrarreloj o vacía tres barrios sin prisa." },
+      "pt-BR": { title: "Buraco voraz", description: "Arraste o buraco negro e engula de lápis a torres. Persiga estrelas contra o tempo ou esvazie três bairros sem pressa." }
+    }
+  },
+  {
+    title: "画线救小狗",
+    description: "一笔搭个小窝，挡住蜜蜂、滚石和水流。试试用更少的墨救下小狗。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/puppy-shelter/index.html",
+    category: "解谜",
+    color: "#fdf0d7",
+    cover: "./games/puppy-shelter/cover-play.webp",
+    compositeScore: 91.8,
+    order: 208,
+    locales: {
+      en: { title: "Draw to Save the Pup", description: "Draw one line to shield the pup from bees, boulders and water. Can you use less ink?" },
+      ja: { title: "線で子犬を守ろう", description: "一筆でハチ、岩、水から子犬を守ろう。インクの節約にも挑戦！" },
+      ko: { title: "선을 그려 강아지 구하기", description: "한 줄로 벌과 바위, 물줄기를 막아 강아지를 지켜요. 잉크도 아껴 보세요." },
+      fr: { title: "Un abri pour le chiot", description: "D’un trait, protégez le chiot des abeilles, des rochers et de l’eau. Économisez l’encre !" },
+      de: { title: "Rette den Welpen", description: "Schütze den Welpen mit einem Strich vor Bienen, Steinen und Wasser. Wie wenig Tinte brauchst du?" },
+      es: { title: "Protege al cachorro", description: "Con un trazo, protege al cachorro de las abejas, las rocas y el agua. ¿Puedes usar menos tinta?" },
+      "pt-BR": { title: "Salve o filhote", description: "Com um traço, proteja o filhote das abelhas, das pedras e da água. Tente usar menos tinta!" }
+    }
+  },
+  {
+    title: "沙画消除",
+    description: "让彩砂块落地散开，同色细沙连通两岸就会消除。看准落点，接出连锁！",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/sand-ribbons/index.html",
+    category: "益智",
+    color: "#fcefdf",
+    cover: "./games/sand-ribbons/cover-play.webp",
+    compositeScore: 94.3,
+    order: 209,
+    locales: {
+      en: { title: "Sand Ribbons", description: "Drop blocks that crumble into sand. Link both sides with one color to clear a ribbon and start a chain." },
+      ja: { title: "砂のリボン", description: "着地すると砂に崩れるブロック。同じ色で左右をつなげて消し、連鎖を狙おう。" },
+      ko: { title: "모래 리본", description: "블록을 떨어뜨리면 모래가 돼요. 같은 색으로 양쪽을 이어 모래를 없애고 연쇄에 도전하세요." },
+      fr: { title: "Rubans de sable", description: "Les blocs se changent en sable. Reliez les deux bords avec une couleur pour effacer un ruban et déclencher une chaîne." },
+      de: { title: "Sandbänder", description: "Die Blöcke zerfallen zu Sand. Verbinde beide Seiten mit einer Farbe, um ein Band aufzulösen und Ketten auszulösen." },
+      es: { title: "Cintas de arena", description: "Los bloques se deshacen en arena. Une las dos orillas con un color para borrar una cinta y provocar una reacción en cadena." },
+      "pt-BR": { title: "Fitas de areia", description: "Os blocos viram areia. Ligue as duas margens com uma cor para apagar uma fita e começar uma cascata." }
+    }
+  },
+  {
+    title: "小猫抓娃娃",
+    description: "稳住猫爪，夹起布偶送到左边出口。在三台娃娃机里集齐星冠伙伴。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/kitten-crane/index.html",
+    category: "休闲",
+    color: "#fcefd9",
+    cover: "./games/kitten-crane/cover-play.webp",
+    compositeScore: 91.3,
+    order: 210,
+    locales: {
+      en: { title: "Kitty Claw", description: "Steady the claw and carry plush friends to the left chute. Find star crowns across three machines." },
+      ja: { title: "ねこのクレーン", description: "アームの揺れを抑えて、ぬいぐるみを左の出口へ。3台で星の王冠のなかまを集めよう。" },
+      ko: { title: "고양이 뽑기", description: "집게를 안정시키고 인형을 왼쪽 출구로 옮기세요. 세 기계에서 별 왕관 친구들을 모아 보세요." },
+      fr: { title: "Pince à chatons", description: "Stabilisez la pince et déposez les peluches à gauche. Retrouvez les couronnes étoilées dans trois machines." },
+      de: { title: "Katzenkralle", description: "Bring die Kuscheltiere mit ruhiger Hand zum Schacht links. Sammle Sternenkronen an drei Automaten." },
+      es: { title: "Garra gatuna", description: "Estabiliza la garra y lleva los peluches a la salida izquierda. Busca las coronas en tres máquinas." },
+      "pt-BR": { title: "Garra do gatinho", description: "Firme a garra e leve as pelúcias até a saída à esquerda. Encontre as coroas em três máquinas." }
+    }
+  },
+  {
+    title: "拆楼大师",
+    description: "点掉彩色积木，让小鸡滚进星星篮。30 座纸板塔，别碰倒小屋！",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/tumble-town/index.html",
+    category: "益智",
+    color: "#fcf0d9",
+    cover: "./games/tumble-town/cover.webp",
+    compositeScore: 93.8,
+    order: 211,
+    locales: {
+      en: { title: "Tumble Town", description: "Tap away blocks and tip the chicks into star baskets. Keep the little houses safe in 30 puzzles." },
+      ja: { title: "つみき名人", description: "色積み木を消して、ひよこを星のかごへ。小さな家を守りながら全30ステージに挑戦。" },
+      ko: { title: "블록 정리왕", description: "색 블록을 없애 병아리를 별 바구니에 담으세요. 30개의 탑에서 작은 집도 지켜 주세요." },
+      fr: { title: "Tour de blocs", description: "Retirez des blocs pour guider les poussins dans les paniers étoilés. Protégez les maisons au fil des 30 niveaux." },
+      de: { title: "Klotzmeister", description: "Entferne Klötze und lass die Küken in Sternkörbe purzeln. Schütze die Häuschen in 30 Rätseln." },
+      es: { title: "Torres de cartón", description: "Quita bloques y lleva a los pollitos a las cestas con estrella. Protege las casitas en 30 niveles." },
+      "pt-BR": { title: "Torres de papelão", description: "Retire blocos e leve os pintinhos às cestas com estrela. Proteja as casinhas em 30 fases." }
+    }
+  },
+  {
+    title: "蚂蚁王国",
+    description: "挖隧道、建菌圃，调派工蚁赶在入冬前运回琥珀、备足口粮。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/ant-burrow/index.html",
+    category: "策略",
+    color: "#fdefd4",
+    cover: "./games/ant-burrow/cover-play.webp",
+    compositeScore: 93.5,
+    order: 212,
+    locales: {
+      en: { title: "Ant Kingdom", description: "Carve tunnels, raise workers and carry amber home before winter." },
+      ja: { title: "アリの王国", description: "巣穴を掘って働きアリを育て、冬までに琥珀と食料を運ぼう。" },
+      ko: { title: "개미 왕국", description: "굴을 파고 일개미를 키워 겨울 전에 호박석과 식량을 모으세요." },
+      fr: { title: "Royaume des fourmis", description: "Creusez des galeries et élevez des ouvrières pour rapporter vivres et ambre avant l’hiver." },
+      de: { title: "Ameisenreich", description: "Grabe Gänge und ziehe Ameisen auf. Sichere Futter und Bernstein vor dem Winter." },
+      es: { title: "Reino hormiga", description: "Cava túneles y cría obreras para reunir comida y ámbar antes del invierno." },
+      "pt-BR": { title: "Reino Formiga", description: "Cave túneis e crie operárias para juntar comida e âmbar antes do inverno." }
+    }
+  },
+  {
+    title: "消失的橡皮擦",
+    description: "擦开衣篮里的毛巾，找出偷懒的小猫。24 幅手绘谜题，看看哪一笔能让故事反转。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/hidden-eraser/index.html",
+    category: "解谜",
+    color: "#fff2dd",
+    cover: "./games/hidden-eraser/cover-featured.webp",
+    compositeScore: 90.8,
+    order: 213,
+    locales: {
+      en: { title: "The Missing Eraser", description: "Rub away a towel to find a kitten. A few careful strokes change the story in 24 illustrated puzzles." },
+      ja: { title: "消えた消しゴム", description: "洗濯かごのタオルを消したら子猫が！ ひとこすりで物語が変わる、24枚の手描きの謎。" },
+      ko: { title: "사라진 지우개", description: "빨래 바구니 속 수건을 지워 아기 고양이를 찾아요. 한 획으로 이야기가 바뀌는 손그림 퍼즐 24개!" },
+      fr: { title: "La gomme disparue", description: "Gommez la serviette pour débusquer le chaton. Un coup de gomme change tout dans ces 24 énigmes illustrées." },
+      de: { title: "Der verschwundene Radierer", description: "Radiere das Handtuch weg und finde das Kätzchen. In 24 gezeichneten Rätseln ändert ein Strich die Geschichte." },
+      es: { title: "La goma perdida", description: "Borra la toalla y encuentra al gatito. Un trazo cambia la historia en 24 acertijos ilustrados." },
+      "pt-BR": { title: "A borracha perdida", description: "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." }
+    }
+  },
+  {
+    title: "拔针救援",
+    description: "拔出彩色插销，放水凝住熔岩，托起小熊猫，摘颗星星再回家。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/pin-rescue/index.html",
+    category: "解谜",
+    color: "#fcf0db",
+    cover: "./games/pin-rescue/cover.webp",
+    compositeScore: 90.8,
+    order: 214,
+    locales: {
+      en: { title: "Pin Rescue", description: "Pull the pins, cool the lava and float the red panda home with a star." },
+      ja: { title: "ピン抜き救出", description: "ピンを抜いて水で溶岩を固めよう。星を拾ってレッサーパンダを家まで送ろう。" },
+      ko: { title: "핀 뽑기 구조대", description: "핀을 뽑고 물로 용암을 굳혀요. 별을 모아 레서판다를 집으로 보내세요." },
+      fr: { title: "Sauvetage à goupilles", description: "Retirez les goupilles, refroidissez la lave et ramenez le panda roux chez lui avec une étoile." },
+      de: { title: "Stiftrettung", description: "Zieh die Stifte, kühle die Lava ab und bring den Roten Panda mit einem Stern nach Hause." },
+      es: { title: "Rescate con pasadores", description: "Quita los pasadores, enfría la lava y lleva al panda rojo a casa con una estrella." },
+      "pt-BR": { title: "Resgate com pinos", description: "Puxe os pinos, esfrie a lava e leve o panda-vermelho para casa com uma estrela." }
+    }
+  },
+  {
+    title: "火柴人跳水",
+    description: "按住团身翻转，松开展体，看看几圈之后还能压住水花。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/paper-diver/index.html",
+    category: "动作",
+    color: "#fcf1e0",
+    cover: "./games/paper-diver/cover-play.webp",
+    compositeScore: 92,
+    order: 215,
+    locales: {
+      en: { title: "Stick Diver", description: "Hold to tuck and spin. Let go at just the right moment for a tiny splash." },
+      ja: { title: "棒人間ダイビング", description: "長押しで抱え込んで回転。タイミングよく離して、水しぶきを抑えよう。" },
+      ko: { title: "막대 인간 다이빙", description: "길게 눌러 몸을 접고 회전하세요. 알맞은 순간에 놓아 물보라를 줄여 보세요." },
+      fr: { title: "Le petit plongeur", description: "Maintenez pour tourner, puis relâchez au bon moment pour plonger sans éclabousser." },
+      de: { title: "Strichmännchen-Springen", description: "Zum Drehen gedrückt halten und rechtzeitig loslassen. Wie leise tauchst du ein?" },
+      es: { title: "Clavados de palito", description: "Mantén para girar y suelta en el momento justo para entrar sin salpicar." },
+      "pt-BR": { title: "Mergulho do Palito", description: "Segure para girar e solte na hora certa para mergulhar sem espirrar água." }
+    }
+  },
+  {
+    title: "纸上碰碰车",
+    description: "拖动红车，蓄满松手冲刺，把对手撞下越缩越小的纸桌。",
+    searchAliases: ["精品十款", "精品新作", "Pocket Picks 10"],
+    path: "./games/bumper-ring/index.html",
+    category: "动作",
+    color: "#fdf1de",
+    cover: "./games/bumper-ring/cover-play.webp",
+    compositeScore: 93,
+    order: 216,
+    locales: {
+      en: { title: "Paper Bumpers", description: "Steer the red car and release at full charge to bump rivals off a shrinking paper table." },
+      ja: { title: "紙のバンパーカー", description: "赤い車をドラッグ。力をためて指を離し、小さくなる紙のテーブルから相手を押し出そう。" },
+      ko: { title: "종이 범퍼카", description: "빨간 차를 드래그하고 충전되면 손을 놓아 줄어드는 종이 탁자에서 상대를 밀어내세요." },
+      fr: { title: "Autos de papier", description: "Pilotez la voiture rouge. Relâchez à pleine charge pour éjecter vos rivaux de la table qui rétrécit." },
+      de: { title: "Papierflitzer", description: "Lenke das rote Auto und lass bei voller Ladung los. Schubse die anderen vom schrumpfenden Papiertisch." },
+      es: { title: "Coches de papel", description: "Conduce el coche rojo y suelta al cargar el turbo para sacar a tus rivales de la mesa menguante." },
+      "pt-BR": { title: "Carrinhos de papel", description: "Dirija o carro vermelho e solte com a carga cheia para tirar os rivais da mesa que encolhe." }
+    }
+  },
   // 新增示例（删除每行开头的 //，修改内容即可）：
   // {
   //   title: "游戏名字",

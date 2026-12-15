@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="puppy">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title data-i18n="puppy.title">画线救小狗</title>
+  <script src="../../game-loader.js?v=1" data-scripts="6"></script>
+  <script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="style.css">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+ <defs>
+  <symbol id="paw" viewBox="0 0 32 32"><g fill="currentColor" stroke="none">
+    <ellipse cx="5" cy="14" rx="3.4" ry="4.5" transform="rotate(-23 5 14)"/><ellipse cx="27" cy="14" rx="3.4" ry="4.5" transform="rotate(23 27 14)"/>
+    <ellipse cx="11.7" cy="7.6" rx="3.6" ry="5"/><ellipse cx="20.6" cy="7.6" rx="3.6" ry="5"/>
+    <path d="M7 21 Q16 7 25 21 C30 29 23 31 18 29 Q16 28 13 29 C7 31 2 27 7 21"/></g></symbol>
+  <symbol id="medal" viewBox="0 0 32 32"><path d="M16 2Q17 1 21 11L31 13 23 20 24 30 16 25 7 29 9 20 2 12 12 11Z" fill="#f6c359" stroke="#986532"/><path stroke="#fff3b7" d="M7 14L13 13 16 7"/></symbol>
+  <symbol id="clock" viewBox="0 0 32 32"><path d="M13 2h6m-3 1v3m9 5 2-2M25 7l4 4"/><circle cx="16" cy="18" r="11" fill="#fffaf0"/><path d="M16 10v8l5 3"/></symbol>
+  <symbol id="lamp" viewBox="0 0 32 32"><path d="M13 24Q13 21 10 18C2 6 18 1 23 9Q26 14 21 19L19 24Z" fill="#f9d783" stroke="#86643d"/><path d="M13 27h6m-4 3h2m-1-7-2-9 3 2 2-2-2 9M2 12h2M5 4l2 2m22 6h2M25 5l2-2"/></symbol>
+  <symbol id="eraser" viewBox="0 0 32 32"><path fill="#f1aa90" d="M3 19 17 4Q19 2 21 4L29 11 14 27H9Z"/><path d="M11 11 21 20 14 27 9 27 3 21Q2 19 4 17Z" fill="#ffedcf"/><path d="M17 27h12"/></symbol>
+  <symbol id="grid" viewBox="0 0 32 32"><g fill="#ede6d2"><rect x="4" y="4" width="10" height="10" rx="2"/><rect x="18" y="4" width="10" height="10" rx="2"/><rect x="4" y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2" fill="#97af83"/></g></symbol>
+  <symbol id="drop" viewBox="0 0 32 32"><path d="M16 2 Q20 9 24 15 C34 34 -1 34 8 15Z" fill="#588e86" stroke="#396558"/><path d="M11 17q-2 5 2 7" stroke="#e1f5df"/></symbol>
+  <symbol id="pin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#fbde96" stroke="#ae6d38"/><circle cx="16" cy="16" r="8" fill="#dd9342" stroke="#a76633"/><path stroke="#ffebbc" d="M12 14q1-3 4-3"/></symbol>
+ </defs>
+</svg>
+<main>
+ <header class="topbar">
+  <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg aria-hidden="true"><path d="M26 16H5m9-9-9 9 9 9"/></svg><span data-i18n="common.back"></span></a>
+  <h1><svg aria-hidden="true"><use href="#paw"/></svg><span data-i18n="puppy.title"></span></h1>
+  <button id="help" data-i18n-label="puppy.help" data-i18n-title="puppy.help"><svg aria-hidden="true"><path d="M29 17C29 33 3 34 3 16 3-2 29-1 29 17ZM12 12Q12 8 16 8C23 8 21 15 17 16Q16 17 16 19M16 23v1"/></svg></button>
+ </header>
+ <section id="sheet">
+  <div id="stats">
+   <button id="levels" data-i18n-title="puppy.levels"><svg aria-hidden="true"><use href="#grid"/></svg><b id="num"></b><small>/ 24</small></button>
+   <div id="ink">
+    <div id="gauge"><svg><use href="#drop"/></svg><div id="bar"><i></i><em></em></div></div>
+    <div id="amount"><b id="cost"></b><span id="limit"></span><svg><use href="#medal"/></svg><span id="par"></span></div>
+   </div>
+   <div id="time"><svg><use href="#clock"/></svg><b id="seconds"></b></div>
+  </div>
+  <div id="stage"><canvas tabindex="0" width="540" height="500" role="application" data-i18n-label="puppy.draw" aria-describedby="status"></canvas></div>
+  <div id="note"><svg hidden id="award"><use href="#medal"/></svg><div id="status" role="status" aria-live="polite"></div></div>
+  <nav>
+   <button id="hint"><svg aria-hidden="true"><use href="#lamp"/></svg><span></span></button>
+   <button id="reset"><svg aria-hidden="true"><use href="#eraser"/></svg><span data-i18n="puppy.reset"></span></button>
+   <button id="speed" data-i18n-title="puppy.speed" data-i18n-label="puppy.speed"><svg aria-hidden="true"><path d="M3 7 15 16 3 25ZM16 7 29 16 16 25Z" fill="#93a981"/></svg><b>1×</b></button>
+   <button class="primary" id="next" hidden><span></span><svg aria-hidden="true"><path d="M5 16h22m-9-9 9 9-9 9"/></svg></button>
+  </nav>
+ </section>
+</main>
+<dialog id="book" aria-labelledby="heading">
+ <div class="row"><h2 id="heading"></h2><button id="close" data-i18n-label="puppy.close"><svg aria-hidden="true"><path d="m8 8 16 16M8 24 24 8"/></svg></button></div>
+ <div id="rules">
+  <p><svg><use href="#paw"/></svg><span data-i18n="puppy.how"></span></p>
+  <p><svg><use href="#pin"/></svg><span data-i18n="puppy.fix"></span></p>
+  <p><svg><use href="#medal"/></svg><span data-i18n="puppy.save"></span></p>
+  <p class="keys" data-i18n="puppy.keys"></p>
+ </div>
+ <div id="map"><div id="total"></div><div id="cells"></div></div>
+ <a href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script>
+<script src="words.js"></script>
+<script src="physics.js"></script>
+<script src="levels.js"></script>
+<script src="drawing.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

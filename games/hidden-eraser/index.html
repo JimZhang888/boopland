@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" data-i18n-scope="hidden-eraser">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i18n="title">消失的橡皮擦</title>
+<script src="../../game-loader.js?v=1" data-scripts="4"></script>
+<script defer src="../../analytics.js"></script>
+</head>
+<body>
+<link rel="stylesheet" href="../../assets/game-paper.css">
+<link rel="stylesheet" href="./paper.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="backIcon" viewBox="0 0 32 32"><path d="M13 6 3 16l10 10M4 16h25"/></symbol>
+ <symbol id="undoIcon" viewBox="0 0 32 32"><path d="M11 5 3 13l9 7M4 13c16-2 23-1 23 13"/></symbol>
+ <symbol id="resetIcon" viewBox="0 0 32 32"><path d="M6 5v9l9-1M6 14C10-1 30 3 27 19 25 29 13 30 7 23"/></symbol>
+ <symbol id="bookIcon" viewBox="0 0 32 32"><path fill="#e6ebcd" d="M16 9C13 6 6 5 2 6l1 19q7-1 13 2 6-3 13-2l1-19Q21 5 16 9Z"/><path d="M16 9v18M7 12l4 1M7 17l4 1M21 13l4-1M21 18l4-1"/></symbol>
+ <symbol id="bulb" viewBox="0 0 32 32"><path fill="#ffd579" d="M11 21C-6 1 37-3 21 21l-1 4h-8Z"/><path d="M14 29h4M16 24l-2-10 4 1M3 5l2 2M2 16h2M28 16h2M28 5l-2 2"/></symbol>
+ <symbol id="award" viewBox="0 0 32 32"><path fill="#ffcf6c" d="m16 2 4 9 10 2-7 7 1 10-8-5-9 5 2-10-7-7 10-2Z"/></symbol>
+</defs></svg>
+<main>
+<header>
+ <a href="../../games.html" data-i18n-label="common.back" data-i18n-title="common.back"><svg><use href="#backIcon"/></svg><span data-i18n="common.back"></span></a>
+ <h1 data-i18n="title"></h1>
+ <button id="help" data-i18n-label="help" data-i18n-title="help">?</button>
+</header>
+<section>
+ <button id="album" data-i18n-title="album"><svg><use href="#bookIcon"/></svg><strong></strong><small>/ 24</small></button>
+ <h2 id="goal"></h2>
+</section>
+<div id="pad"><div id="paper">
+ <canvas id="drawing" role="application" tabindex="0" aria-describedby="keys"></canvas>
+ <canvas id="effect" aria-hidden="true"></canvas>
+</div></div>
+<footer>
+ <div id="note" role="status" aria-live="polite"></div>
+ <div id="controls">
+ <button id="undo" data-i18n-title="undo" data-i18n-label="undo"><svg><use href="#undoIcon"/></svg><span data-i18n="undo"></span></button>
+ <button id="reset" data-i18n-title="retry" data-i18n-label="retry"><svg><use href="#resetIcon"/></svg><span data-i18n="retry"></span></button>
+ <div id="meter" role="meter" aria-valuemin="0" aria-valuemax="100" data-i18n-label="rubber"><i></i></div>
+ <button id="hint" data-i18n-title="hint" data-i18n-label="hint"><svg><use href="#bulb"/></svg><span data-i18n="hint"></span></button>
+ <button class="primary" id="next" hidden><span></span><svg><use href="#backIcon"/></svg></button>
+ </div>
+</footer>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="row"><h2 id="panelTitle"></h2><button id="close" data-i18n-label="close">×</button></div>
+ <div id="guide"><p data-i18n="how"></p><p data-i18n="how2"></p><p><svg><use href="#award"/></svg> <span data-i18n="perfect"></span></p><p id="keys" data-i18n="keys"></p></div>
+ <div id="pages"></div>
+ <div id="stats"></div>
+ <a class="exit" href="../../games.html" data-i18n="common.back"></a>
+</dialog>
+<script src="../../i18n.js"></script><script src="./words.js"></script><script src="./art.js"></script><script src="./play.js"></script>
+</body></html>

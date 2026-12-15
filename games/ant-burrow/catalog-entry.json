@@ -1,0 +1,38 @@
+{
+  "title": "蚂蚁王国",
+  "description": "挖隧道、建菌圃，调派工蚁赶在入冬前运回琥珀、备足口粮。",
+  "category": "策略",
+  "path": "./games/ant-burrow/index.html",
+  "cover": "./games/ant-burrow/cover-play.webp",
+  "color": "#fdefd4",
+  "locales": {
+    "en": {
+      "title": "Ant Kingdom",
+      "description": "Carve tunnels, raise workers and carry amber home before winter."
+    },
+    "ja": {
+      "title": "アリの王国",
+      "description": "巣穴を掘って働きアリを育て、冬までに琥珀と食料を運ぼう。"
+    },
+    "ko": {
+      "title": "개미 왕국",
+      "description": "굴을 파고 일개미를 키워 겨울 전에 호박석과 식량을 모으세요."
+    },
+    "fr": {
+      "title": "Royaume des fourmis",
+      "description": "Creusez des galeries et élevez des ouvrières pour rapporter vivres et ambre avant l’hiver."
+    },
+    "de": {
+      "title": "Ameisenreich",
+      "description": "Grabe Gänge und ziehe Ameisen auf. Sichere Futter und Bernstein vor dem Winter."
+    },
+    "es": {
+      "title": "Reino hormiga",
+      "description": "Cava túneles y cría obreras para reunir comida y ámbar antes del invierno."
+    },
+    "pt-BR": {
+      "title": "Reino Formiga",
+      "description": "Cave túneis e crie operárias para juntar comida e âmbar antes do inverno."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+'use strict';
+(() => {
+  const rows = {
+    title:'画线救小狗|Draw to Save the Pup|線で子犬を守ろう|선을 그려 강아지 구하기|Un abri pour le chiot|Rette den Welpen|Protege al cachorro|Salve o filhote',
+    levels:'选关|Levels|ステージ|단계 선택|Niveaux|Level|Niveles|Fases',
+    level:'第 {n} 关|Level {n}|ステージ {n}|{n}단계|Niveau {n}|Level {n}|Nivel {n}|Fase {n}',
+    count:'救援 {n} / 24　★ 省墨 {s} / 24|Saved {n} / 24　★ Ink goals {s} / 24|クリア {n} / 24　★ 節約 {s} / 24|구조 {n} / 24　★ 잉크 절약 {s} / 24|Sauvetages {n} / 24　★ Encre {s} / 24|Gerettet {n} / 24　★ Sparziele {s} / 24|Rescates {n} / 24　★ Tinta {s} / 24|Resgates {n} / 24　★ Tinta {s} / 24',
+    best:'最少用墨 {n}|Best ink use {n}|最少インク {n}|최소 잉크 {n}|Record d’encre {n}|Tintenrekord {n}|Récord de tinta {n}|Recorde de tinta {n}',
+    ink:'用墨 {n}，上限 {max}，星星目标 {g}|Ink used {n} of {max}, star target {g}|インク {n} / {max}、星の目標 {g}|잉크 {n} / {max}, 별 목표 {g}|Encre {n} sur {max}, objectif {g}|Tinte {n} von {max}, Sternziel {g}|Tinta {n} de {max}, meta {g}|Tinta {n} de {max}, meta {g}',
+    help:'怎么玩|How to play|遊び方|게임 방법|Comment jouer|Spielanleitung|Cómo jugar|Como jogar',
+    close:'关闭|Close|閉じる|닫기|Fermer|Schließen|Cerrar|Fechar',
+    reset:'重画|Redraw|描き直す|다시|Refaire|Neu malen|Redibujar|Redesenhar',
+    hint:'提示|Hint|ヒント|힌트|Indice|Tipp|Pista|Dica',
+    show:'显示示范|Trace|お手本|본보기|Voir le tracé|Linie zeigen|Ver trazo|Ver traço',
+    mine:'最佳线条|My best|自己ベスト|내 기록|Record|Rekord|Mi récord|Recorde',
+    hide:'隐藏示范|Hide|隠す|숨기기|Masquer|Ausblenden|Ocultar|Ocultar',
+    speed:'切换模拟速度|Change speed|速度切り替え|속도 전환|Changer la vitesse|Tempo wechseln|Cambiar velocidad|Mudar velocidade',
+    next:'下一关|Next|次へ|다음|Suite|Weiter|Siguiente|Próxima',
+    draw:'一笔画个罩，护住小狗 4 秒|Draw one line to protect the pup for 4s|一筆で子犬を4秒間守ろう|한 줄로 강아지를 4초간 지켜요|Un seul trait pour protéger le chiot 4 s|Schütze den Welpen 4 s mit einem Strich|Protege al cachorro 4 s con un trazo|Proteja o filhote por 4 s com um traço',
+    how:'按住画一笔，松手后线会下落。别让线压到小狗，也别让蜜蜂、石头或水滴碰到它。|Drag in one stroke. The line falls when released. Keep it and any bees, rocks or drops away from the pup.|一筆で描き、指を離すと線が落ちます。線もハチも岩も水滴も子犬に当てないでね。|한 번에 그리고 손을 떼면 선이 떨어져요. 선과 벌, 바위, 물방울이 강아지에 닿지 않게 해요.|Tracez un seul trait. Il tombe dès que vous lâchez. Ni le trait, ni les abeilles, les rochers ou les gouttes ne doivent toucher le chiot.|Zeichne in einem Zug. Beim Loslassen fällt die Linie. Halte Linie, Bienen, Steine und Tropfen vom Welpen fern.|Dibuja de un trazo. Al soltar, la línea cae. Evita que la línea, las abejas, las rocas o las gotas toquen al cachorro.|Desenhe de uma vez. Ao soltar, a linha cai. Evite que a linha, as abelhas, as pedras ou as gotas toquem no filhote.',
+    fix:'让线搭在木梁上。穿过一枚图钉，线会绕它转；穿过两枚就能固定。|Rest the line on wood. Cross one pin to make a hinge or two to lock the line in place.|木に線をのせよう。ピンを1つ通すと回転し、2つ通すと固定されます。|나무 위에 선을 걸쳐요. 핀 하나를 지나면 회전하고 둘을 지나면 고정돼요.|Posez le trait sur le bois. Une punaise sert de pivot, deux le bloquent.|Stütze die Linie auf Holz ab. Ein Stift dient als Drehpunkt, zwei halten sie fest.|Apoya la línea en la madera. Con una chincheta gira, con dos queda fija.|Apoie a linha na madeira. Passe por um pino para girar ou por dois para fixar.',
+    save:'用墨不超过星标就能摘星。轻点提示看思路，再点看一种画法。选关页记录最省墨的成绩。|Stay at or below the ★ cost to earn a star. Tap Hint for a clue, then Trace for one solution. Levels shows your best costs.|★以下のインクで星を獲得。ヒントの次にお手本を押すと一例が見られます。最少記録はステージ一覧へ。|★ 이하로 잉크를 쓰면 별을 얻어요. 힌트 다음에 본보기를 누르면 한 가지 해법이 나와요. 단계 선택에서 최고 기록을 확인해요.|Gagnez une étoile en respectant le seuil ★. Touchez Indice puis Voir le tracé pour un exemple. Vos records figurent dans Niveaux.|Bis zum ★-Wert gibt es einen Stern. Tipp und dann Linie zeigen liefert ein Beispiel. Unter Level findest du deine Rekorde.|Consigue una estrella sin superar el límite ★. Pulsa Pista y luego Ver trazo para ver un ejemplo. Tus récords están en Niveles.|Ganhe uma estrela sem passar do limite ★. Toque em Dica e Ver traço para ver um exemplo. Veja seus recordes em Fases.',
+    keys:'键盘聚焦画布后，方向键移动，Shift 微调，空格起笔或松手，R 重画。|Focus the drawing area. Arrows move, Shift fine-tunes, Space starts or releases, R redraws.|描画面で矢印キーで移動、Shiftで微調整、空白キーで開始・終了、Rで描き直し。|그림판에서 방향키로 이동, Shift로 미세 조정, 스페이스로 시작과 끝, R로 다시 그려요.|Sur la feuille, flèches pour bouger, Maj pour affiner, espace pour tracer ou lâcher, R pour effacer.|Im Zeichenfeld mit Pfeilen bewegen, mit Umschalt präzisieren, Leertaste zum Starten und Loslassen, R zum Löschen.|En el lienzo usa flechas para mover, Mayús para afinar, espacio para empezar o soltar y R para borrar.|Na tela, use as setas para mover, Shift para ajustar, espaço para começar ou soltar e R para apagar.',
+    hold:'守住 4 秒|Hold for 4s|4秒守ろう|4초간 지켜요|Tenez 4 s|4 s durchhalten|Resiste 4 s|Resista por 4 s',
+    release:'松手，看看能不能撑住|Release to test your shelter|離して試そう|손을 떼서 시험해요|Relâchez pour tester|Loslassen zum Testen|Suelta para probar|Solte para testar',
+    hinge:'一枚图钉，线会转动|One pin allows rotation|ピン1つで回転|핀 하나면 회전해요|Une punaise fait pivot|Ein Stift als Drehpunkt|Gira sobre una chincheta|Um pino permite girar',
+    locked:'两枚图钉，线已固定|Two pins lock the line|ピン2つで固定|핀 두 개로 고정됐어요|Deux punaises bloquent le trait|Zwei Stifte halten die Linie|Dos chinchetas fijan la línea|Dois pinos fixam a linha',
+    wood:'碰到木梁，线停在这里|The line stops at the wood|木に当たると線が止まります|나무에 닿아 선이 멈춰요|Le bois arrête le trait|Die Linie endet am Holz|La línea se detiene en la madera|A linha para na madeira',
+    source:'避开危险源再画|Draw clear of the hazard|危険な場所を避けてね|위험한 곳을 피해 그려요|Évitez la source du danger|Zeichne um die Gefahr herum|Dibuja lejos del peligro|Desenhe longe do perigo',
+    dog:'别画到小狗身上|Draw around the pup|子犬を避けて描こう|강아지를 피해 그려요|Contournez le chiot|Zeichne um den Welpen|Rodea al cachorro|Contorne o filhote',
+    short:'按住拖动，画长一点|Drag a longer line|もっと長く描こう|조금 더 길게 그려요|Tracez un trait plus long|Ziehe eine längere Linie|Haz un trazo más largo|Faça um traço mais longo',
+    empty:'墨用完了，松手试试|Out of ink. Release to test|インク切れ。離して試そう|잉크가 없어요. 손을 떼요|Plus d’encre. Relâchez|Tinte leer. Loslassen|Sin tinta. Suelta para probar|Sem tinta. Solte para testar',
+    safe:'救到了！用墨 {n}|Safe! Ink used {n}|成功！インク {n}|구조 성공! 잉크 {n}|Sauvé ! Encre {n}|Gerettet! Tinte {n}|¡A salvo! Tinta {n}|A salvo! Tinta {n}',
+    record:'新纪录！用墨 {n}|New best! Ink {n}|新記録！インク {n}|신기록! 잉크 {n}|Record ! Encre {n}|Rekord! Tinte {n}|¡Récord! Tinta {n}|Recorde! Tinta {n}',
+    complete:'24 关全救到啦！|All 24 rescues complete!|全24ステージクリア！|24단계 모두 성공!|24 sauvetages réussis !|Alle 24 Level geschafft!|¡24 rescates completos!|24 resgates concluídos!',
+    gold:'省墨之星|Ink star|節約の星|절약의 별|Étoile d’économie|Sparstern|Estrella de ahorro|Estrela de economia',
+    target:'用墨 ≤ {n} 得星|★ at {n} or less|{n} 以下で★|{n} 이하면 ★|★ si ≤ {n}|★ bis {n}|★ con {n} o menos|★ até {n}',
+    bee:'蜜蜂钻进来了，封住缺口|A bee slipped in. Close the gap|ハチが入ったよ。隙間をふさごう|벌이 들어왔어요. 틈을 막아요|Une abeille est passée. Bouchez le trou|Biene im Versteck! Schließe die Lücke|Se coló una abeja. Cierra el hueco|Uma abelha entrou. Feche a brecha',
+    crush:'线压到了小狗，给它找个支点|The line fell on the pup. Add support|線が落ちたよ。支えを作ろう|선이 강아지에 닿았어요. 받쳐 주세요|Le trait a touché le chiot. Calez-le|Die Linie traf den Welpen. Stütze sie ab|La línea tocó al cachorro. Añade apoyo|A linha tocou no filhote. Dê apoio',
+    rock:'滚石撞到了小狗，把它引向两侧|Rock hit! Deflect it to the side|岩が当たったよ。横へそらそう|돌에 맞았어요. 옆으로 굴려요|Un rocher ! Déviez-le de côté|Steintreffer! Lenke ihn zur Seite|¡Una roca! Desvíala a un lado|Uma pedra! Desvie para o lado',
+    water:'小狗淋湿了，换个角度引开水|Wet paws! Tilt the line to drain|ぬれちゃった。傾けて水を流そう|젖었어요. 선을 기울여 물을 흘려요|Pattes mouillées ! Inclinez le trait|Nasse Pfoten! Leite das Wasser ab|¡Patas mojadas! Inclina la línea|Patas molhadas! Incline a linha',
+    arch:'两端落在木梁上，搭个拱顶|Set both ends of an arch on wood|アーチの両端を木にのせよう|아치의 양 끝을 나무에 걸쳐요|Posez les deux bouts de l’arche sur le bois|Beide Bogenenden aufs Holz setzen|Apoya los dos extremos del arco|Apoie as pontas do arco na madeira',
+    door:'画扇带底座的小门|Draw a door with a flat foot|底のある扉を描こう|밑받침이 있는 문을 그려요|Tracez une porte avec un pied plat|Zeichne eine Tür mit flachem Fuß|Dibuja una puerta con base plana|Desenhe uma porta com base plana',
+    feet:'两边收回来，落在窄台上|Tuck both ends onto the narrow ledge|狭い足場に両端を戻そう|양 끝을 좁은 발판에 올려요|Rabattez les bouts sur la plateforme|Zieh die Enden auf den schmalen Steg|Dobla los extremos hacia la base|Dobre as pontas até a base estreita',
+    both:'一笔护住两只小狗，留意下方|Cover both pups. Watch the gaps below|2匹を一緒に守ろう。下の隙間に注意|두 마리를 지켜요. 아래 틈도 조심해요|Abritez les deux chiots. Attention en bas|Schütze beide. Achte auf Lücken unten|Protege a los dos. Vigila los huecos|Proteja os dois. Cuidado com as brechas',
+    bridge:'借两边的木柱搭座桥|Bridge the wooden posts|柱に橋をかけよう|나무 기둥에 다리를 걸쳐요|Reliez les piliers par un pont|Überbrücke die Pfosten|Une los postes con un puente|Ligue os postes com uma ponte',
+    roll:'滚石会顺着斜面滚下|Rocks roll down slopes|岩は坂を転がるよ|바위는 경사면을 따라 굴러요|Les rochers suivent la pente|Steine rollen bergab|Las rocas ruedan cuesta abajo|Pedras rolam ladeira abaixo',
+    peak:'中间高，两侧低|Raise the middle of the roof|真ん中を高くしよう|가운데를 높여요|Relevez le centre du toit|Erhöhe die Dachmitte|Eleva el centro del techo|Eleve o meio do teto',
+    pin2:'画过两枚图钉就能固定|Draw through two pins to lock the line|ピンを2つ通して固定|핀 두 개를 지나면 고정돼요|Passez par deux punaises pour fixer|Verbinde beide Stifte zum Fixieren|Pasa por dos chinchetas para fijar|Passe por dois pinos para fixar',
+    pin1:'一枚图钉会转，另一头搭在木柱上|One pin pivots. Rest the end on wood|ピンを軸に、片端を木にのせよう|핀 하나는 회전해요. 끝을 나무에 걸쳐요|Un pivot. Posez l’autre bout sur le bois|Ein Drehpunkt. Stütze das Ende auf Holz|Con un pivote, apoya la punta en madera|Com um pivô, apoie a ponta na madeira',
+    elbow:'在图钉处拐弯，挡住侧面|Turn at the pin to cover the side|ピンで曲がって横を守ろう|핀에서 꺾어 옆을 막아요|Tournez à la punaise pour fermer le côté|Knicke am Stift zur Seite ab|Gira en la chincheta y cubre el lado|Vire no pino e feche a lateral',
+    rain:'让水顺着屋檐流走|Let water run off the roof|屋根から水を流そう|지붕으로 물을 흘려보내요|Laissez l’eau couler du toit|Leite Wasser über das Dach ab|Deja que el agua escurra por el techo|Deixe a água escorrer pelo teto',
+    jet:'在水流前竖一道挡板|Put a wall across the jet|水の前に壁を立てよう|물줄기 앞에 벽을 세워요|Dressez un mur devant le jet|Stelle eine Wand vor den Strahl|Pon una pared ante el chorro|Erga uma parede diante do jato',
+    drain:'把水引到两座平台之间|Drain into the middle gap|真ん中の隙間に水を流そう|가운데 틈으로 물을 빼요|Dirigez l’eau vers le trou central|Leite Wasser in die Lücke|Lleva el agua al hueco central|Leve a água para o vão central',
+    slope:'屋檐向图钉那一边倾斜|Slope the roof toward the pin|ピンへ向けて屋根を傾けよう|핀 쪽으로 지붕을 기울여요|Inclinez le toit vers la punaise|Neige das Dach zum Stift|Inclina el techo hacia la chincheta|Incline o telhado para o pino',
+    prop:'用一条腿支起屋檐|Prop up the roof with one leg|片足で屋根を支えよう|한쪽 다리로 지붕을 받쳐요|Soutenez le toit avec un pied|Stütze das Dach mit einem Bein|Sujeta el techo con una pata|Sustente o teto com uma perna'
+  };
+  const dict={};
+  ['zh-CN','en','ja','ko','fr','de','es','pt-BR'].forEach((code,i)=>{
+    dict[code]=Object.fromEntries(Object.entries(rows).map(([k,row])=>[k,row.split('|')[i]]));
+  });
+  BooplandI18n.register('puppy',dict);
+})();

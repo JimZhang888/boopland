@@ -1,0 +1,38 @@
+{
+  "title": "画线救小狗",
+  "description": "一笔搭个小窝，挡住蜜蜂、滚石和水流。试试用更少的墨救下小狗。",
+  "category": "解谜",
+  "path": "./games/puppy-shelter/index.html",
+  "cover": "./games/puppy-shelter/cover-play.webp",
+  "color": "#fdf0d7",
+  "locales": {
+    "en": {
+      "title": "Draw to Save the Pup",
+      "description": "Draw one line to shield the pup from bees, boulders and water. Can you use less ink?"
+    },
+    "ja": {
+      "title": "線で子犬を守ろう",
+      "description": "一筆でハチ、岩、水から子犬を守ろう。インクの節約にも挑戦！"
+    },
+    "ko": {
+      "title": "선을 그려 강아지 구하기",
+      "description": "한 줄로 벌과 바위, 물줄기를 막아 강아지를 지켜요. 잉크도 아껴 보세요."
+    },
+    "fr": {
+      "title": "Un abri pour le chiot",
+      "description": "D’un trait, protégez le chiot des abeilles, des rochers et de l’eau. Économisez l’encre !"
+    },
+    "de": {
+      "title": "Rette den Welpen",
+      "description": "Schütze den Welpen mit einem Strich vor Bienen, Steinen und Wasser. Wie wenig Tinte brauchst du?"
+    },
+    "es": {
+      "title": "Protege al cachorro",
+      "description": "Con un trazo, protege al cachorro de las abejas, las rocas y el agua. ¿Puedes usar menos tinta?"
+    },
+    "pt-BR": {
+      "title": "Salve o filhote",
+      "description": "Com um traço, proteja o filhote das abelhas, das pedras e da água. Tente usar menos tinta!"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "title": "纸上碰碰车",
+  "description": "拖动红车，蓄满松手冲刺，把对手撞下越缩越小的纸桌。",
+  "category": "动作",
+  "path": "./games/bumper-ring/index.html",
+  "cover": "./games/bumper-ring/cover-play.webp",
+  "color": "#fdf1de",
+  "locales": {
+    "en": {
+      "title": "Paper Bumpers",
+      "description": "Steer the red car and release at full charge to bump rivals off a shrinking paper table."
+    },
+    "ja": {
+      "title": "紙のバンパーカー",
+      "description": "赤い車をドラッグ。力をためて指を離し、小さくなる紙のテーブルから相手を押し出そう。"
+    },
+    "ko": {
+      "title": "종이 범퍼카",
+      "description": "빨간 차를 드래그하고 충전되면 손을 놓아 줄어드는 종이 탁자에서 상대를 밀어내세요."
+    },
+    "fr": {
+      "title": "Autos de papier",
+      "description": "Pilotez la voiture rouge. Relâchez à pleine charge pour éjecter vos rivaux de la table qui rétrécit."
+    },
+    "de": {
+      "title": "Papierflitzer",
+      "description": "Lenke das rote Auto und lass bei voller Ladung los. Schubse die anderen vom schrumpfenden Papiertisch."
+    },
+    "es": {
+      "title": "Coches de papel",
+      "description": "Conduce el coche rojo y suelta al cargar el turbo para sacar a tus rivales de la mesa menguante."
+    },
+    "pt-BR": {
+      "title": "Carrinhos de papel",
+      "description": "Dirija o carro vermelho e solte com a carga cheia para tirar os rivais da mesa que encolhe."
+    }
+  }
+}

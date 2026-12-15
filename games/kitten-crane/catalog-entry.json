@@ -1,0 +1,38 @@
+{
+  "title": "小猫抓娃娃",
+  "description": "稳住猫爪，夹起布偶送到左边出口。在三台娃娃机里集齐星冠伙伴。",
+  "path": "./games/kitten-crane/index.html",
+  "category": "休闲",
+  "cover": "./games/kitten-crane/cover-play.webp",
+  "color": "#fcefd9",
+  "locales": {
+    "en": {
+      "title": "Kitty Claw",
+      "description": "Steady the claw and carry plush friends to the left chute. Find star crowns across three machines."
+    },
+    "ja": {
+      "title": "ねこのクレーン",
+      "description": "アームの揺れを抑えて、ぬいぐるみを左の出口へ。3台で星の王冠のなかまを集めよう。"
+    },
+    "ko": {
+      "title": "고양이 뽑기",
+      "description": "집게를 안정시키고 인형을 왼쪽 출구로 옮기세요. 세 기계에서 별 왕관 친구들을 모아 보세요."
+    },
+    "fr": {
+      "title": "Pince à chatons",
+      "description": "Stabilisez la pince et déposez les peluches à gauche. Retrouvez les couronnes étoilées dans trois machines."
+    },
+    "de": {
+      "title": "Katzenkralle",
+      "description": "Bring die Kuscheltiere mit ruhiger Hand zum Schacht links. Sammle Sternenkronen an drei Automaten."
+    },
+    "es": {
+      "title": "Garra gatuna",
+      "description": "Estabiliza la garra y lleva los peluches a la salida izquierda. Busca las coronas en tres máquinas."
+    },
+    "pt-BR": {
+      "title": "Garra do gatinho",
+      "description": "Firme a garra e leve as pelúcias até a saída à esquerda. Encontre as coroas em três máquinas."
+    }
+  }
+}

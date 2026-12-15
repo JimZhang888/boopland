@@ -1,0 +1,38 @@
+{
+  "title": "拔针救援",
+  "description": "拔出彩色插销，放水凝住熔岩，托起小熊猫，摘颗星星再回家。",
+  "category": "解谜",
+  "path": "./games/pin-rescue/index.html",
+  "cover": "./games/pin-rescue/cover.webp",
+  "color": "#fcf0db",
+  "locales": {
+    "en": {
+      "title": "Pin Rescue",
+      "description": "Pull the pins, cool the lava and float the red panda home with a star."
+    },
+    "ja": {
+      "title": "ピン抜き救出",
+      "description": "ピンを抜いて水で溶岩を固めよう。星を拾ってレッサーパンダを家まで送ろう。"
+    },
+    "ko": {
+      "title": "핀 뽑기 구조대",
+      "description": "핀을 뽑고 물로 용암을 굳혀요. 별을 모아 레서판다를 집으로 보내세요."
+    },
+    "fr": {
+      "title": "Sauvetage à goupilles",
+      "description": "Retirez les goupilles, refroidissez la lave et ramenez le panda roux chez lui avec une étoile."
+    },
+    "de": {
+      "title": "Stiftrettung",
+      "description": "Zieh die Stifte, kühle die Lava ab und bring den Roten Panda mit einem Stern nach Hause."
+    },
+    "es": {
+      "title": "Rescate con pasadores",
+      "description": "Quita los pasadores, enfría la lava y lleva al panda rojo a casa con una estrella."
+    },
+    "pt-BR": {
+      "title": "Resgate com pinos",
+      "description": "Puxe os pinos, esfrie a lava e leve o panda-vermelho para casa com uma estrela."
+    }
+  }
+}

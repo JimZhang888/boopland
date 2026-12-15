@@ -1,0 +1,38 @@
+{
+  "title": "拆楼大师",
+  "description": "点掉彩色积木，让小鸡滚进星星篮。30 座纸板塔，别碰倒小屋！",
+  "category": "益智",
+  "path": "./games/tumble-town/index.html",
+  "cover": "./games/tumble-town/cover.webp",
+  "color": "#fcf0d9",
+  "locales": {
+    "en": {
+      "title": "Tumble Town",
+      "description": "Tap away blocks and tip the chicks into star baskets. Keep the little houses safe in 30 puzzles."
+    },
+    "ja": {
+      "title": "つみき名人",
+      "description": "色積み木を消して、ひよこを星のかごへ。小さな家を守りながら全30ステージに挑戦。"
+    },
+    "ko": {
+      "title": "블록 정리왕",
+      "description": "색 블록을 없애 병아리를 별 바구니에 담으세요. 30개의 탑에서 작은 집도 지켜 주세요."
+    },
+    "fr": {
+      "title": "Tour de blocs",
+      "description": "Retirez des blocs pour guider les poussins dans les paniers étoilés. Protégez les maisons au fil des 30 niveaux."
+    },
+    "de": {
+      "title": "Klotzmeister",
+      "description": "Entferne Klötze und lass die Küken in Sternkörbe purzeln. Schütze die Häuschen in 30 Rätseln."
+    },
+    "es": {
+      "title": "Torres de cartón",
+      "description": "Quita bloques y lleva a los pollitos a las cestas con estrella. Protege las casitas en 30 niveles."
+    },
+    "pt-BR": {
+      "title": "Torres de papelão",
+      "description": "Retire blocos e leve os pintinhos às cestas com estrela. Proteja as casinhas em 30 fases."
+    }
+  }
+}

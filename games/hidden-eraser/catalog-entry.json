@@ -1,0 +1,17 @@
+{
+  "title": "消失的橡皮擦",
+  "description": "擦开衣篮里的毛巾，找出偷懒的小猫。24 幅手绘谜题，看看哪一笔能让故事反转。",
+  "category": "解谜",
+  "path": "./games/hidden-eraser/index.html",
+  "cover": "./games/hidden-eraser/cover-featured.webp",
+  "color": "#fff2dd",
+  "locales": {
+    "en": { "title": "The Missing Eraser", "description": "Rub away a towel to find a kitten. A few careful strokes change the story in 24 illustrated puzzles." },
+    "ja": { "title": "消えた消しゴム", "description": "洗濯かごのタオルを消したら子猫が！ ひとこすりで物語が変わる、24枚の手描きの謎。" },
+    "ko": { "title": "사라진 지우개", "description": "빨래 바구니 속 수건을 지워 아기 고양이를 찾아요. 한 획으로 이야기가 바뀌는 손그림 퍼즐 24개!" },
+    "fr": { "title": "La gomme disparue", "description": "Gommez la serviette pour débusquer le chaton. Un coup de gomme change tout dans ces 24 énigmes illustrées." },
+    "de": { "title": "Der verschwundene Radierer", "description": "Radiere das Handtuch weg und finde das Kätzchen. In 24 gezeichneten Rätseln ändert ein Strich die Geschichte." },
+    "es": { "title": "La goma perdida", "description": "Borra la toalla y encuentra al gatito. Un trazo cambia la historia en 24 acertijos ilustrados." },
+    "pt-BR": { "title": "A borracha perdida", "description": "Apague a toalha e encontre o gatinho. Um traço muda a história em 24 enigmas ilustrados." }
+  }
+}

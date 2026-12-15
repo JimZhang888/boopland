@@ -1,0 +1,17 @@
+{
+  "title": "沙画消除",
+  "description": "让彩砂块落地散开，同色细沙连通两岸就会消除。看准落点，接出连锁！",
+  "path": "./games/sand-ribbons/index.html",
+  "category": "益智",
+  "cover": "./games/sand-ribbons/cover-play.webp",
+  "color": "#fcefdf",
+  "locales": {
+    "en": { "title": "Sand Ribbons", "description": "Drop blocks that crumble into sand. Link both sides with one color to clear a ribbon and start a chain." },
+    "ja": { "title": "砂のリボン", "description": "着地すると砂に崩れるブロック。同じ色で左右をつなげて消し、連鎖を狙おう。" },
+    "ko": { "title": "모래 리본", "description": "블록을 떨어뜨리면 모래가 돼요. 같은 색으로 양쪽을 이어 모래를 없애고 연쇄에 도전하세요." },
+    "fr": { "title": "Rubans de sable", "description": "Les blocs se changent en sable. Reliez les deux bords avec une couleur pour effacer un ruban et déclencher une chaîne." },
+    "de": { "title": "Sandbänder", "description": "Die Blöcke zerfallen zu Sand. Verbinde beide Seiten mit einer Farbe, um ein Band aufzulösen und Ketten auszulösen." },
+    "es": { "title": "Cintas de arena", "description": "Los bloques se deshacen en arena. Une las dos orillas con un color para borrar una cinta y provocar una reacción en cadena." },
+    "pt-BR": { "title": "Fitas de areia", "description": "Os blocos viram areia. Ligue as duas margens com uma cor para apagar uma fita e começar uma cascata." }
+  }
+}
